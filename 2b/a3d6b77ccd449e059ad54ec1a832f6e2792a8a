@@ -1,0 +1,20 @@
+lib/inventory/fetchRate.js
+  s_241594f681f4ea::t_0dba2097f7a9ff 338
+  s_241594f681f4ea::t_b011f6d82c688c 335-337
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "2ba3d6b77ccd449e059ad54ec1a832f6e2792a8a",
+  "prompts": {},
+  "sessions": {
+    "s_241594f681f4ea": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_ee3bac6f-4815-46d0-8474-cad8976cfb90",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
