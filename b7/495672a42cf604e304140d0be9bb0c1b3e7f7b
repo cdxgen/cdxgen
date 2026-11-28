@@ -1,0 +1,19 @@
+lib/inventory/fetchBatch.overrides.poku.js
+  s_ecf054496a20e3::t_27a2f0c08262a8 273-276,280,284-285
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "b7495672a42cf604e304140d0be9bb0c1b3e7f7b",
+  "prompts": {},
+  "sessions": {
+    "s_ecf054496a20e3": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ef897ea6-e470-4515-9ec1-4ac8ef14c83f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
