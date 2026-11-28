@@ -16,7 +16,11 @@
  * every request through `cdxgenAgent` so those policies, the activity recorder
  * and the test cassette interceptor all still apply. The JS pool keeps the same
  * on-disk conditional cache as cdxrs (`fetchDiskCache.js`), in the same
- * directory and layout.
+ * directory and layout. A fetch override (`CDXGEN_FETCH_CONCURRENCY`,
+ * `CDXGEN_FETCH_HOST_CONCURRENCY` or `CDXGEN_FETCH_HOST_INTERVAL_MS`) keeps
+ * every batch on the JS pool as well, because cdxrs accepts no interval flag
+ * and its per-host flag would replace the cap for every host, published
+ * policies included.
  *
  * Two properties are deliberate and load-bearing:
  *

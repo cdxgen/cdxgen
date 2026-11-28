@@ -17,6 +17,15 @@
  * second, orders of magnitude slower than that registry asks for. Hosts that
  * publish a limit get an interval; hosts that do not are bounded by the
  * per-host concurrency cap alone, and by whatever `Retry-After` they send.
+ *
+ * Operators can lower the global cap with `CDXGEN_FETCH_CONCURRENCY`, and
+ * tighten the allowance for the hosts that publish nothing with
+ * `CDXGEN_FETCH_HOST_CONCURRENCY` and `CDXGEN_FETCH_HOST_INTERVAL_MS`. None of
+ * them can raise a limit. They are applied by the JS pool alone: cdxrs accepts
+ * no minimum-interval flag, and its per-host concurrency flag would replace
+ * the cap for every host, published policies included. A run that tightens
+ * any of them therefore keeps every request on the JS pool, and the table
+ * stays the one shared with Rust.
  */
 export type Credentials = ("anonymous" | "authenticated");
 export type HostPolicy = {
@@ -33,14 +42,72 @@ export type HostPolicy = {
  * Concurrency allowed for a host with no published limit. Registries that are
  * CDN-fronted document store fronts (npm, PyPI, RubyGems, NuGet, pub.dev) sit
  * here; the global cap is what bounds them.
+ *
+ * This is the fallback value, also the default of
+ * `CDXGEN_FETCH_HOST_CONCURRENCY`. The value this process actually applies to
+ * unlisted hosts is {@link HOST_CONCURRENCY}.
  */
 export declare const DEFAULT_HOST_CONCURRENCY = 16;
 /**
  * Global cap on in-flight requests across every host. Per-host caps cannot
  * sum past this; a 16-way global batch saturates a large npm run without
  * putting any single host above its published allowance.
+ *
+ * This is the fallback value, also the default of
+ * `CDXGEN_FETCH_CONCURRENCY`. The value this process actually applies is
+ * {@link GLOBAL_CONCURRENCY}.
  */
 export declare const DEFAULT_GLOBAL_CONCURRENCY = 16;
+/**
+ * Read the three fetch override variables for this process.
+ *
+ * `CDXGEN_FETCH_CONCURRENCY` lowers the cap on requests in flight across
+ * every host, `CDXGEN_FETCH_HOST_CONCURRENCY` the cap on requests in flight to
+ * one host with no entry in the published table, and
+ * `CDXGEN_FETCH_HOST_INTERVAL_MS` sets the gap between two requests to such a
+ * host. The concurrency caps accept nothing above their defaults. Hosts in
+ * the table keep their published allowance whatever the overrides say.
+ *
+ * @param {(name: string) => string|undefined} [reader] Environment reader;
+ *   defaults to `readEnvironmentVariable` so dry-run mode can report the
+ *   reads.
+ * @returns {{globalConcurrency: number, hostConcurrency: number, hostInterval: number, overridden: boolean}}
+ *   The effective values, and `overridden` set when any of the three
+ *   variables tightens its default, which is what routes a run to the JS
+ *   pool. A value equal to the default changes nothing, so it leaves the
+ *   transport choice alone.
+ */
+export declare function readFetchOverrides(reader?: (name: string) => string | undefined): {
+    globalConcurrency: number;
+    hostConcurrency: number;
+    hostInterval: number;
+    overridden: boolean;
+};
+/**
+ * Effective global cap on in-flight requests for this process: the default,
+ * or the `CDXGEN_FETCH_CONCURRENCY` override.
+ */
+export declare const GLOBAL_CONCURRENCY: number;
+/**
+ * Effective per-host cap for a host with no entry in the table: the default,
+ * or the `CDXGEN_FETCH_HOST_CONCURRENCY` override.
+ */
+export declare const HOST_CONCURRENCY: number;
+/**
+ * Effective minimum gap between two requests to such a host, in
+ * milliseconds: 0, or the `CDXGEN_FETCH_HOST_INTERVAL_MS` override.
+ */
+export declare const HOST_INTERVAL_MS: number;
+/**
+ * The overrides themselves, so the transport layer can see `overridden` and
+ * keep every batch on the JS pool when any variable tightens its default.
+ */
+export declare const fetchOverrides: Readonly<{
+    globalConcurrency: number;
+    hostConcurrency: number;
+    hostInterval: number;
+    overridden: boolean;
+}>;
 /**
  * Resolve the credential class for a host based on the environment.
  *
@@ -53,7 +120,8 @@ export declare const DEFAULT_GLOBAL_CONCURRENCY = 16;
  */
 export declare function credentialsFor(host: string): Credentials;
 /**
- * Resolve the published policy for a host, or the CDN default.
+ * Resolve the published policy for a host, or the allowance for a host with
+ * none, which the `CDXGEN_FETCH_HOST_*` overrides may have tightened.
  *
  * @param {string} host The hostname.
  * @param {Credentials} [credentials] Credential class; defaults to what the
