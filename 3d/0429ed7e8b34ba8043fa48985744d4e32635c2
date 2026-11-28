@@ -1,0 +1,43 @@
+lib/inventory/fetchRate.js
+  s_ecf054496a20e3::t_508a0ba0858fe7 258-263,331
+  s_ecf054496a20e3::t_7ae0a2394efa63 21-28,189-192,227,236,245,270-272,280,286,333
+  s_ecf054496a20e3::t_91d91369317041 20,32,170-173,181-184,188,193-226,228-235,237-244,246-257,264-269,273-279,281-285,287-330,332,334-336,338-340,364-365,392-394
+  s_ecf054496a20e3::t_7146b3dfe899f5 337
+lib/inventory/fetchRate.poku.js
+  s_ecf054496a20e3::t_91d91369317041 4,14,278-321,323-327,329-331,360,363-364,369-376,378-388,390-430
+  s_ecf054496a20e3::t_e6ffd4f8f9b296 322,328,332-359,361-362,365-368,377,389
+  s_ecf054496a20e3::t_18ab411b643a45 431-432
+lib/inventory/fetchBatch.overrides.poku.js
+  s_ecf054496a20e3::t_91d91369317041 1-340,364-387
+  s_ecf054496a20e3::t_e6ffd4f8f9b296 341-363
+lib/inventory/fetchBatch.js
+  s_ecf054496a20e3::t_3d92b716358ed7 21-23
+  s_ecf054496a20e3::t_91d91369317041 19-20,69-70,138,745-749,755
+docs/ENV.md
+  s_ecf054496a20e3::t_7146b3dfe899f5 53-55
+types/lib/inventory/fetchBatch.d.ts
+  s_ecf054496a20e3::t_2ed36d8b7d37b4 19-23
+types/lib/inventory/fetchRate.d.ts
+  s_ecf054496a20e3::t_2ed36d8b7d37b4 20-28,45-48,55-58,61-63,70-102,104-110,123-124
+  s_ecf054496a20e3::t_508a0ba0858fe7 64-69,103
+types/lib/inventory/fetchBatch.d.ts.map
+  s_ecf054496a20e3::t_e2e906ef3cb74e 1
+types/lib/inventory/fetchRate.d.ts.map
+  s_ecf054496a20e3::t_edf1689860546d 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "3d0429ed7e8b34ba8043fa48985744d4e32635c2",
+  "prompts": {},
+  "sessions": {
+    "s_ecf054496a20e3": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ef897ea6-e470-4515-9ec1-4ac8ef14c83f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
