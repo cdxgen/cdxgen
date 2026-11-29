@@ -199,7 +199,6 @@
       "pipes",
       "pipes_snapshot",
       "portage_packages",
-      "process_events",
       "secureboot_certificates",
       "processes",
       "python_packages",

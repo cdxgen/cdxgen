@@ -18,7 +18,7 @@ Use this as your default host collection profile when you need:
 - endpoint control posture (firewall, encryption, security products)
 - immediate high/critical runtime findings from built-in OBOM rules
 - Windows LOLBAS / ATT&CK-enriched context for run keys, tasks, WMI, services, and live processes
-- Linux GTFOBins-enriched context for sudo, privilege-transition, elevated-process, reverse-shell, and privileged-listener telemetry
+- Linux GTFOBins-enriched context for elevated-process, reverse-shell, and privileged-listener telemetry
 - Linux hardening drift checks based on `sysctl_hardening` and `mount_hardening` query-pack entries
 - platform trust evidence such as macOS code-sign/notarization state and Windows Authenticode / WDAC policy inventory
 
@@ -30,9 +30,11 @@ Most early compromise persistence techniques show up in host startup surfaces.
 
 ### What to review first
 
-- Linux: `systemd_units`, `sudoers_snapshot`, `authorized_keys_snapshot`, `elevated_processes`, `sudo_executions`, `privilege_transitions`, `privileged_listening_ports`, `behavioral_reverse_shell`, `ld_preload`, `crontab_snapshot`, `sysctl_hardening`, `mount_hardening`, `secureboot_certificates`
+- Linux: `systemd_units`, `sudoers_snapshot`, `authorized_keys_snapshot`, `elevated_processes`, `privileged_listening_ports`, `behavioral_reverse_shell`, `ld_preload`, `crontab_snapshot`, `sysctl_hardening`, `mount_hardening`, `secureboot_certificates`
 - Windows: `windows_run_keys`, `scheduled_tasks`, `services_snapshot`, `startup_items`, `appcompat_shims`, WMI tables, `processes`, `listening_ports`, `process_open_handles_snapshot`, plus Authenticode and WDAC trust properties on discovered binaries/components
 - macOS: `launchd_services`, `launchd_overrides`, `alf_exceptions`, `gatekeeper`, `apps`, `npm_packages`, plus code-signing and notarization properties on discovered apps/components
+
+On the Linux process categories (`elevated_processes`, `privileged_listening_ports`), `service_unit` is the nearest `.service` or `.scope` unit in the process's cgroup path. It stays empty for kernel threads and on cgroup v1 or hybrid hosts, where osquery reads only the first line of `/proc/<pid>/cgroup`.
 
 ### REPL quick flow
 
@@ -44,7 +46,6 @@ cdxi obom.json
 .launchd_services
 .gatekeeper
 .elevated_processes
-.sudo_executions
 .privileged_listening_ports
 ```
 
@@ -56,14 +57,13 @@ Focus on runtime records that often correlate with intrusion playbooks:
 
 - shells/processes with network sockets (`process_open_sockets`, `listening_ports`)
 - privileged listeners and admin surfaces (`privileged_listening_ports`, `elevated_processes`)
-- interactive privilege changes (`sudo_executions`, `privilege_transitions`)
 - suspicious startup references to temp/user-writable paths
 - encoded script launches (`-enc`) and script interpreters from startup keys/tasks
 - Windows LOLBAS helpers such as `powershell.exe`, `certutil.exe`, `regsvr32.exe`, `rundll32.exe`, `mshta.exe`, and `cmstp.exe`
 
 Then map findings to:
 
-- process lineage in `processes` + `process_events`
+- process lineage in `processes`
 - user/session inventory (`users_snapshot`, `logged_in_users_snapshot`, `logon_sessions`)
 
 ## 4) Compliance lesson: evidence mapping for SOC2/GDPR controls
@@ -71,7 +71,7 @@ Then map findings to:
 Use OBOM sections as auditable evidence artifacts:
 
 - **Access control / privileged operations**: `sudoers_snapshot`, account/session tables
-- **Privileged package exposure**: `elevated_processes`, `sudo_executions`, `privilege_transitions`, `privileged_listening_ports`
+- **Privileged package exposure**: `elevated_processes`, `privileged_listening_ports`
 - **Change and configuration management**: startup/task/service/launchd/run-key tables
 - **Endpoint protection and hardening**: `windows_security_center`, `windows_security_products`, `alf`, `windows_bitlocker_info`, `sysctl_hardening`, `mount_hardening`
 - **Platform trust and execution policy**: `gatekeeper`, `secureboot_certificates`, macOS code-sign/notarization properties, Windows Authenticode / WDAC properties
@@ -109,8 +109,8 @@ Use this when you want BOM audit to spotlight packages and services that run wit
 
 1. Generate an OBOM with audit enabled.
 2. Review `obom-runtime` findings for `OBOM-LNX-006` through `OBOM-LNX-019`.
-3. Inspect `elevated_processes`, `sudo_executions`, `privilege_transitions`, `privileged_listening_ports`, `behavioral_reverse_shell`, `ld_preload`, `sysctl_hardening`, and `mount_hardening` in the REPL.
-4. Confirm whether the package, listener, or privilege transition maps to an approved change.
+3. Inspect `elevated_processes`, `privileged_listening_ports`, `behavioral_reverse_shell`, `ld_preload`, `sysctl_hardening`, and `mount_hardening` in the REPL.
+4. Confirm whether the package or listener maps to an approved change.
 5. Compare periodic OBOMs to catch newly introduced privileged packages and admin surfaces.
 
 ## 8) Windows LOLBAS and ATT&CK workflow
