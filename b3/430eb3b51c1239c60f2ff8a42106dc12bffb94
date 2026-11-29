@@ -1,0 +1,27 @@
+lib/managers/binary.poku.js
+  s_51547b1258a2dd::t_0ae75f55d31f3e 256
+lib/managers/osqueryPacks.poku.js
+  s_51547b1258a2dd::t_039174be08ad93 1-35,43-69,74-130
+  s_51547b1258a2dd::t_6f2602f4e7f7a7 36-42
+  s_51547b1258a2dd::t_6e991ae1395d7b 70-73
+lib/cli/index.poku.js
+  s_51547b1258a2dd::t_6e991ae1395d7b 2479,2499-2502
+  s_51547b1258a2dd::t_de034657d13621 2459-2478,2480-2498,2503-2561
+  s_51547b1258a2dd::t_4f9c01ff9e6897 8
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "b3430eb3b51c1239c60f2ff8a42106dc12bffb94",
+  "prompts": {},
+  "sessions": {
+    "s_51547b1258a2dd": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_2fdb6c62-9ea0-4bfe-b58f-d6dafd46d6c6",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}

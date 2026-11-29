@@ -1,0 +1,28 @@
+lib/cli/index.poku.js
+  s_058236709d7e13::t_5e2a73a4250c74 2490-2492,2497-2540
+  s_058236709d7e13::t_61cf689ef89e3b 2493-2496
+.github/workflows/repotests-quick.yml
+  s_058236709d7e13::t_e7a7ae7b91e65e 247-252
+  s_058236709d7e13::t_f4eb4cdd291acb 242-243
+lib/cli/index.js
+  s_058236709d7e13::t_96d26bf744af41 2597-2647,3052
+  s_058236709d7e13::t_8684f5fa71167c 2948-2950
+  s_058236709d7e13::t_468db5c20d780c 2864,3061
+  s_058236709d7e13::t_17348f95acfb99 2863,2865-2943,2946-2947,2951-3051,3053-3060,3062-3065
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "59cde9383d9c8f7c885f3efea1a956e75e9afe42",
+  "prompts": {},
+  "sessions": {
+    "s_058236709d7e13": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_5faf93ef-4258-4e58-8d8f-f1de06af7373",
+        "model": "unknown"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
