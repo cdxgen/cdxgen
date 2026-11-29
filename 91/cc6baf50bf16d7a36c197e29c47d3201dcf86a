@@ -1,0 +1,20 @@
+lib/cli/index.js
+  s_aa52769619f830::t_edae5cf01bb059 2863-2878,2884-3086
+  s_aa52769619f830::t_1afc6b2c784ac8 3087-3088
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "91cc6baf50bf16d7a36c197e29c47d3201dcf86a",
+  "prompts": {},
+  "sessions": {
+    "s_aa52769619f830": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b2268e03-8321-4c6c-95c6-82021d1d222c",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
