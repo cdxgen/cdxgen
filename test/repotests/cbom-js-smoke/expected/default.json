@@ -2,10 +2,74 @@
   "bomFormat": "CycloneDX",
   "components": [
     {
+      "bom-ref": "cryptographic-asset:PBKDF2:",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "algorithmFamily": "PBKDF2",
+          "cryptoFunctions": [
+            "keyderive"
+          ],
+          "primitive": "kdf"
+        },
+        "assetType": "algorithm",
+        "oid": "1.2.840.113549.1.5.12"
+      },
+      "description": "PBKDF2 key derivation algorithm",
+      "evidence": {
+        "identity": [
+          {
+            "concludedValue": "PBKDF2",
+            "confidence": 1,
+            "field": "name",
+            "methods": [
+              {
+                "confidence": 1,
+                "technique": "source-code-analysis",
+                "value": "src/crypto.js#12"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "additionalContext": "kdf",
+            "line": 12,
+            "location": "src/crypto.js",
+            "symbol": "node:crypto.pbkdf2Sync"
+          }
+        ]
+      },
+      "name": "PBKDF2",
+      "properties": [
+        {
+          "name": "cdx:crypto:primitive",
+          "value": "kdf"
+        },
+        {
+          "name": "cdx:crypto:sourceLocation",
+          "value": "src/crypto.js:12:9"
+        },
+        {
+          "name": "cdx:crypto:sourceType",
+          "value": "js-ast:node:crypto.pbkdf2Sync"
+        },
+        {
+          "name": "internal:SrcFile",
+          "value": "$ROOT/src/crypto.js"
+        }
+      ],
+      "type": "cryptographic-asset"
+    },
+    {
       "bom-ref": "cryptographic-asset:aes256-GCM:",
       "cryptoProperties": {
         "algorithmProperties": {
-          "algorithmFamily": "AES"
+          "algorithmFamily": "AES",
+          "cryptoFunctions": [
+            "encrypt"
+          ],
+          "mode": "gcm",
+          "primitive": "ae"
         },
         "assetType": "algorithm",
         "oid": "2.16.840.1.101.3.4.1.46"
@@ -28,7 +92,7 @@
         ],
         "occurrences": [
           {
-            "additionalContext": "cipher",
+            "additionalContext": "ae",
             "line": 16,
             "location": "src/crypto.js",
             "symbol": "node:crypto.createCipheriv"
@@ -39,7 +103,7 @@
       "properties": [
         {
           "name": "cdx:crypto:primitive",
-          "value": "cipher"
+          "value": "ae"
         },
         {
           "name": "cdx:crypto:sourceLocation",
@@ -57,11 +121,122 @@
       "type": "cryptographic-asset"
     },
     {
+      "bom-ref": "cryptographic-asset:hmacWithSHA256:",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "algorithmFamily": "HMAC",
+          "cryptoFunctions": [
+            "tag"
+          ],
+          "primitive": "mac"
+        },
+        "assetType": "algorithm",
+        "oid": "1.2.840.113549.2.9"
+      },
+      "description": "HMAC-SHA-256 message authentication scheme",
+      "evidence": {
+        "identity": [
+          {
+            "concludedValue": "hmacWithSHA256",
+            "confidence": 1,
+            "field": "name",
+            "methods": [
+              {
+                "confidence": 1,
+                "technique": "source-code-analysis",
+                "value": "src/crypto.js#4"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "additionalContext": "mac",
+            "line": 4,
+            "location": "src/crypto.js",
+            "symbol": "node:crypto.createHmac"
+          }
+        ]
+      },
+      "name": "hmacWithSHA256",
+      "properties": [
+        {
+          "name": "cdx:crypto:primitive",
+          "value": "mac"
+        },
+        {
+          "name": "cdx:crypto:sourceLocation",
+          "value": "src/crypto.js:4:9"
+        },
+        {
+          "name": "cdx:crypto:sourceType",
+          "value": "js-ast:node:crypto.createHmac"
+        },
+        {
+          "name": "internal:SrcFile",
+          "value": "$ROOT/src/crypto.js"
+        }
+      ],
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "cryptographic-asset:secret-key@src/crypto.js:4:9:",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "relatedCryptographicAssets": [
+            {
+              "ref": "crypto/algorithm/hmacWithSHA256@1.2.840.113549.2.9",
+              "type": "algorithm"
+            }
+          ],
+          "type": "secret-key"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "line": 4,
+            "location": "src/crypto.js",
+            "symbol": "node:crypto.createHmac"
+          }
+        ]
+      },
+      "name": "secret-key@src/crypto.js:4:9",
+      "properties": [
+        {
+          "name": "cdx:crypto:keyOrigin",
+          "value": "parameter"
+        },
+        {
+          "name": "cdx:crypto:keyOriginLocation",
+          "value": "src/crypto.js:4:30"
+        },
+        {
+          "name": "cdx:crypto:keyScope",
+          "value": "call"
+        },
+        {
+          "name": "cdx:crypto:sourceLocation",
+          "value": "src/crypto.js:4:9"
+        },
+        {
+          "name": "cdx:crypto:sourceType",
+          "value": "js-ast:node:crypto.createHmac"
+        },
+        {
+          "name": "internal:SrcFile",
+          "value": "$ROOT/src/crypto.js"
+        }
+      ],
+      "type": "cryptographic-asset"
+    },
+    {
       "bom-ref": "cryptographic-asset:sha-256:",
       "cryptoProperties": {
         "algorithmProperties": {
           "algorithmFamily": "SHA-2",
-          "primitive": "kdf"
+          "primitive": "hash"
         },
         "assetType": "algorithm",
         "oid": "2.16.840.1.101.3.4.2.1"
@@ -77,28 +252,28 @@
               {
                 "confidence": 1,
                 "technique": "source-code-analysis",
-                "value": "src/crypto.js#12"
+                "value": "src/crypto.js#4"
               },
               {
                 "confidence": 1,
                 "technique": "source-code-analysis",
-                "value": "src/crypto.js#4"
+                "value": "src/crypto.js#12"
               }
             ]
           }
         ],
         "occurrences": [
           {
-            "additionalContext": "kdf",
-            "line": 12,
-            "location": "src/crypto.js",
-            "symbol": "node:crypto.pbkdf2Sync"
-          },
-          {
-            "additionalContext": "hmac",
+            "additionalContext": "hash",
             "line": 4,
             "location": "src/crypto.js",
-            "symbol": "node:crypto.createHmac"
+            "symbol": "node:crypto.createHmac:hash"
+          },
+          {
+            "additionalContext": "hash",
+            "line": 12,
+            "location": "src/crypto.js",
+            "symbol": "node:crypto.pbkdf2Sync:hash"
           }
         ]
       },
@@ -106,11 +281,7 @@
       "properties": [
         {
           "name": "cdx:crypto:primitive",
-          "value": "hmac"
-        },
-        {
-          "name": "cdx:crypto:primitive",
-          "value": "kdf"
+          "value": "hash"
         },
         {
           "name": "cdx:crypto:sourceLocation",
@@ -122,11 +293,11 @@
         },
         {
           "name": "cdx:crypto:sourceType",
-          "value": "js-ast:node:crypto.createHmac"
+          "value": "js-ast:node:crypto.createHmac:hash"
         },
         {
           "name": "cdx:crypto:sourceType",
-          "value": "js-ast:node:crypto.pbkdf2Sync"
+          "value": "js-ast:node:crypto.pbkdf2Sync:hash"
         },
         {
           "name": "internal:SrcFile",
@@ -140,6 +311,9 @@
       "cryptoProperties": {
         "algorithmProperties": {
           "algorithmFamily": "SHA-2",
+          "cryptoFunctions": [
+            "digest"
+          ],
           "primitive": "hash"
         },
         "assetType": "algorithm",

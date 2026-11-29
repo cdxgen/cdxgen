@@ -2318,5 +2318,9 @@
   "id-hmacWithSHA3-512": {
     "oid": "2.16.840.1.101.3.4.2.16",
     "description": "NIST Algorithm"
+  },
+  "PBES2": {
+    "oid": "1.2.840.113549.1.5.13",
+    "description": "Password-Based Encryption Scheme 2 (RFC 8018), a password-based key derivation with an underlying encryption scheme"
   }
 }
