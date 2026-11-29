@@ -1,0 +1,46 @@
+lib/stages/postgen/specVersionCompat.js
+  s_058236709d7e13::t_b7090dbda9bc25 650-654,660
+  s_058236709d7e13::t_8f7515c7b5f5e5 655-659,661-669
+lib/inventory/protobom.js
+  s_058236709d7e13::t_24d38ac797ecd5 151-177,263,314-317
+  s_058236709d7e13::t_b4f839bb1f7b59 126-150,209
+lib/stages/postgen/specVersionCompat.poku.js
+  s_058236709d7e13::t_8355ac8c40a052 488-490,494
+  s_058236709d7e13::t_bcb157bcad7cba 473-475,477,491-493,498-500,502
+  s_058236709d7e13::t_61cf689ef89e3b 453-464
+  s_058236709d7e13::t_e3741beac78225 435-452,465-472,476,478-487,495-497,501,503-506
+lib/inventory/cyclonedx20.poku.js
+  s_058236709d7e13::t_3862853cf939bd 1530,1561-1564
+lib/inventory/pqcMigration.poku.js
+  s_058236709d7e13::t_381d107e4b8046 901-955
+lib/inventory/pqcMigration.js
+  s_058236709d7e13::t_08d8d7b2532ae2 296-298,316-317,319-322
+  s_058236709d7e13::t_86bdcfc789a1d2 295,299-306,308-312,324-325
+  s_058236709d7e13::t_c206f19bcc0380 313,323
+lib/inventory/protobom.poku.js
+  s_058236709d7e13::t_61cf689ef89e3b 575-582,600-607
+  s_058236709d7e13::t_64a7eefdf5c4e8 556-574,583-599,608-609
+lib/inventory/cyclonedx20Readers.poku.js
+  s_058236709d7e13::t_1578f4bb5ff7b7 1131-1132
+  s_058236709d7e13::t_61cf689ef89e3b 1106-1117,1133-1134
+  s_058236709d7e13::t_972859599cfe7d 1088-1105,1118-1130,1135-1159
+lib/stages/postgen/auditBom.poku.js
+  s_058236709d7e13::t_61cf689ef89e3b 6727
+  s_058236709d7e13::t_905f6cfc4b6aa4 6682-6726,6728-6758
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "8c0dee50d7ac6e0627cca48eea8051f6dea4f2ea",
+  "prompts": {},
+  "sessions": {
+    "s_058236709d7e13": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_5faf93ef-4258-4e58-8d8f-f1de06af7373",
+        "model": "unknown"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
