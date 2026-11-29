@@ -1,19 +1,37 @@
 lib/stages/postgen/auditBom.poku.js
   s_34208e6b8042c6::t_a4c3f95e5dfb59 5030,6016
+  s_51547b1258a2dd::t_9d3391e9e68527 5030
+  s_51547b1258a2dd::t_a1420b7e607a6f 6016
 lib/inventory/gtfobins.poku.js
   s_34208e6b8042c6::t_a4c3f95e5dfb59 53,65
+  s_51547b1258a2dd::t_2cc13ef0a3c9e2 53,65
 data/queries.json
   s_34208e6b8042c6::t_a4c3f95e5dfb59 172,208,214,256
+  s_51547b1258a2dd::t_69a58ff8aedff3 208
+  s_51547b1258a2dd::t_26f0f16fc06a05 256
+  s_51547b1258a2dd::t_b9ded24e164dd4 172
+  s_51547b1258a2dd::t_812fa8ec553eae 214
 data/rules/obom-runtime.yaml
   s_34208e6b8042c6::t_a4c3f95e5dfb59 1056
+  s_51547b1258a2dd::t_e5c97e7293130f 1056
 docs/OBOM_LESSONS.md
   s_34208e6b8042c6::t_a4c3f95e5dfb59 21,33,37-38,66,74,112-113
+  s_51547b1258a2dd::t_126896ac130ab0 21
+  s_51547b1258a2dd::t_8b4522fcb95ca4 74
+  s_51547b1258a2dd::t_347606bee7bb53 66
+  s_51547b1258a2dd::t_09c584a851ad05 33,37
+  s_51547b1258a2dd::t_75d35a4818ac75 112-113
+  s_51547b1258a2dd::t_7fa5fbba3dfa62 38
 lib/managers/binary.js
   s_34208e6b8042c6::t_a4c3f95e5dfb59 3968-3973
+  s_51547b1258a2dd::t_5464d91701eb6c 3968-3973
 docs/BOM_AUDIT.md
   s_34208e6b8042c6::t_a4c3f95e5dfb59 503
+  s_51547b1258a2dd::t_ca3e865acceb2a 503
 lib/core/activity.poku.js
   s_34208e6b8042c6::t_a4c3f95e5dfb59 1023,1050
+  s_51547b1258a2dd::t_bd06e4337fbc84 1050
+  s_51547b1258a2dd::t_4e7f83328abeda 1023
 ---
 {
   "schema_version": "authorship/3.0.0",
@@ -28,6 +46,14 @@ lib/core/activity.poku.js
         "model": "claude-opus-5-5"
       },
       "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    },
+    "s_51547b1258a2dd": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_2fdb6c62-9ea0-4bfe-b58f-d6dafd46d6c6",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
     }
   }
 }
