@@ -1,0 +1,27 @@
+lib/inventory/cryptoAlgorithmFamily.poku.js
+  s_058236709d7e13::t_697294a85f0b81 242-313,318-456
+  s_058236709d7e13::t_ffc1360cfd2519 10
+  s_058236709d7e13::t_61cf689ef89e3b 314-317
+lib/inventory/cryptoAlgorithmFamily.js
+  s_058236709d7e13::t_e2ec8edf411977 248,280
+  s_058236709d7e13::t_36bd1f44cc2d34 182-247,249-279,281-284,286-467,475-522
+  s_058236709d7e13::t_b2bb6425e578bf 23-25
+  s_058236709d7e13::t_61cf689ef89e3b 285,468-474
+  s_058236709d7e13::t_a0b168188345f0 584-588,608-614
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "17ea42bbba4e628dd80c60bffe9d3a5ec665a28f",
+  "prompts": {},
+  "sessions": {
+    "s_058236709d7e13": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_5faf93ef-4258-4e58-8d8f-f1de06af7373",
+        "model": "unknown"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
