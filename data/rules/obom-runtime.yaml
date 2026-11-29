@@ -415,9 +415,7 @@
       )
       and (
         $safeStr($prop($, 'uid')) = '0'
-        or $safeStr($prop($, 'euid')) = '0'
         or $safeStr($prop($, 'account')) = 'root'
-        or $safeStr($prop($, 'effective_user')) = 'root'
       )
     ]
   location: |
@@ -433,7 +431,6 @@
       "path": $prop($, 'path'),
       "cmdline": $prop($, 'cmdline'),
       "account": $prop($, 'account'),
-      "effectiveUser": $prop($, 'effective_user'),
       "serviceUnit": $prop($, 'service_unit'),
       "address": $prop($, 'address'),
       "port": $prop($, 'port'),
@@ -1084,7 +1081,7 @@
       "purl": purl
     }
   message: "Runtime artifact '{{ name }}' matches GTFOBins helper(s) {{ $prop($, 'cdx:gtfobins:names') }} in '{{ $prop($, 'cdx:osquery:category') }}'"
-  mitigation: "Validate the binary provenance and operator intent, then review related sudo, privilege-transition, listener, and remote-connection telemetry before suppressing the finding."
+  mitigation: "Validate the binary provenance and operator intent, then review related elevated-process, listener, and remote-connection telemetry before suppressing the finding."
   evidence: |
     {
       "queryCategory": $prop($, 'cdx:osquery:category'),
