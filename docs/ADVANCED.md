@@ -1252,7 +1252,7 @@ what one looks like:
   "type": "cryptographic-asset",
   "bom-ref": "crypto/algorithm/hmacWithSHA256@1.2.840.113549.2.9",
   "name": "hmacWithSHA256",
-  "description": "HMAC-SHA-256 message authentication code (RFC 4231)",
+  "description": "HMAC-SHA-256 message authentication scheme",
   "cryptoProperties": {
     "assetType": "algorithm",
     "oid": "1.2.840.113549.2.9",
@@ -1300,10 +1300,12 @@ alone means: `sha-256` is a `hash`, `hmacWithSHA256` is a `mac`,
 same algorithm resolves to the same primitive whatever order the scanned files
 sort in, and however many calls use it.
 
-When the identity alone decides nothing — `rsaEncryption` signs and encrypts,
-`ecPublicKey` names a key of any EC scheme, bare `aes` states no mode — the
-usages decide: a key that is only ever encrypted with becomes `pke`, one that
-is only ever signed with becomes `signature`. An algorithm whose usages
+When the identity alone decides nothing (`rsaEncryption` signs and encrypts,
+`ecPublicKey` names a key of any EC scheme, bare `aes` states no mode), the
+usages decide: an RSA key that is only ever encrypted with becomes `pke`, one
+that is only ever signed with becomes `signature`. Encryption implies `pke`
+only for an asymmetric family; a symmetric cipher the table does not list
+keeps no primitive. An algorithm whose usages
 disagree carries no primitive rather than a misleading `unknown`.
 
 A detector may still report a kind the enum cannot express. rusi, for
@@ -1369,21 +1371,32 @@ straight to a MAC or an HMAC JWS all produce one:
 the algorithms of the operations it flows into (a `crypto.sign('sha256', data,
 rsaKey)` on a tracked key resolves to `sha256WithRSAEncryption` with `sign`,
 and its digest is recorded as a hash), and the other half of a pair. Only
-components that exist in the BOM are linked. `size` is written only for the
-RSA, DSA and finite-field DH modulus lengths and symmetric key lengths — never
-for EC, EdDSA, X25519/X448 or the ML schemes, whose sizes mean something else.
+components that exist in the BOM are linked. `size` is written for the
+modulus of an RSA, RSA-PSS or DSA key, the prime length of a finite-field DH
+key (`generateKeyPairSync('dh', { primeLength })`, `createDiffieHellman(1024)`)
+and the length of a symmetric key. It is never written for EC, EdDSA,
+X25519/X448 or the ML schemes, whose sizes mean something else.
+
 The origin vocabulary is closed: `generated`, `derived`, `unwrapped`, `file`,
-`environment`, `literal`, `parameter`, `module` (an import that could not be
-followed) and `unknown`, repeatable when one binding has several possible
-origins. `keyScope` says whether a module-level binding holds the key
+`environment`, `literal`, `parameter` and `unknown`, repeatable when one
+binding has several possible origins. Both sides of a fallback count, so
+`process.env.HMAC_SECRET || "dev-secret"` gives `environment` and `literal`,
+and a string built from literal parts (`"prefix" + id`, a template with
+literal text) is a `literal` origin. `keyPath` names the file a key was read
+from when the path is a literal or a constant; a path held in a parameter is
+not recorded. `keyScope` says whether a module-level binding holds the key
 (`module`) or it lives only inside a function (`call`).
 
+Bindings follow JavaScript scoping: a parameter or a block-scoped `const`
+shadows an outer binding of the same name, and a local `crypto`, `jwt` or
+`subtle` that is not the library is not treated as one.
+
 The analysis is file-local plus one step across files: a key imported from a
-relative path resolves when that module exports a tracked key; anything
-further is recorded as `module` origin with no link. Key values, PEM bodies,
-literals and environment values are never copied into any field, property,
-description or log — the location and the origin are the facts, not the
-secret. A JWE `enc` of `A128CBC-HS256` and its siblings are skipped and
+relative path (`import`, `require`, a namespace or a `module.exports` object)
+resolves when that module exports a tracked key; a use further away is not
+linked. Key values, PEM bodies, literals and environment values are never
+copied into any field, property, description or log. The location and the
+origin are the facts, not the secret. A JWE `enc` of `A128CBC-HS256` and its siblings are skipped and
 logged whole rather than split, because writing `aes128-CBC` would report an
 authenticated composite as unauthenticated CBC.
 
