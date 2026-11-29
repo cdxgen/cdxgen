@@ -1,0 +1,24 @@
+.github/workflows/repotests-quick.yml
+  s_aa52769619f830::t_508b9928bd6ef7 250,252-253
+lib/evinser/evinser.js
+  s_aa52769619f830::t_875c14a98262cf 216-218,263-274,277-294
+  s_aa52769619f830::t_4ea48be8fa495f 295
+lib/evinser/scalasem.poku.js
+  s_aa52769619f830::t_5c0675b76ac2ed 266-286
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "610afad696b395794c5c5ff2fba19e344a865249",
+  "prompts": {},
+  "sessions": {
+    "s_aa52769619f830": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b2268e03-8321-4c6c-95c6-82021d1d222c",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}

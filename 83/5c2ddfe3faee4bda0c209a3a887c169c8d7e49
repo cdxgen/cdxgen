@@ -1,0 +1,19 @@
+test/repotests/cbom-js-smoke/expected/default.json
+  s_aa52769619f830::t_74b9dba2cbed1d 4-62,67-72,95,106,123-233,239,255,260,267-268,270,273-274,276,284,296,300,314-316
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "835c2ddfe3faee4bda0c209a3a887c169c8d7e49",
+  "prompts": {},
+  "sessions": {
+    "s_aa52769619f830": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b2268e03-8321-4c6c-95c6-82021d1d222c",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}

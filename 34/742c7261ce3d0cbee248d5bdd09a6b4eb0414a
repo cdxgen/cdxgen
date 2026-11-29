@@ -1,0 +1,19 @@
+lib/inventory/analyzer.poku.js
+  s_aa52769619f830::t_2df846e39f840c 4178
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "34742c7261ce3d0cbee248d5bdd09a6b4eb0414a",
+  "prompts": {},
+  "sessions": {
+    "s_aa52769619f830": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b2268e03-8321-4c6c-95c6-82021d1d222c",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
