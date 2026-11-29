@@ -500,7 +500,7 @@ Rules that evaluate OBOM runtime components from osquery-derived host telemetry 
 
 Recent additions broaden the Linux and trust-aware host coverage:
 
-- live Linux GTFOBins enrichment is applied to osquery runtime rows such as sudo executions, privilege transitions, elevated processes, and privileged listeners
+- live Linux GTFOBins enrichment is applied to osquery runtime rows such as elevated processes and privileged listeners
 - Linux hardening checks review dedicated `sysctl_hardening` and `mount_hardening` query-pack entries inspired by Lynis and CIS baselines
 - trustinspector-backed properties such as `cdx:windows:authenticode:*`, `cdx:windows:wdac:*`, and `cdx:darwin:notarization:*` are used directly in the built-in rules
 
@@ -513,10 +513,7 @@ Recent additions broaden the Linux and trust-aware host coverage:
 | OBOM-LNX-005 | critical | Docker API exposed over unauthenticated TCP port                     |
 | OBOM-LNX-006 | high     | Privileged Linux listener exposed on a non-local interface           |
 | OBOM-LNX-007 | high     | Administrative Linux surface running with elevated privileges        |
-| OBOM-LNX-008 | high     | Interactive sudo chain touched sensitive administrative binary       |
-| OBOM-LNX-009 | high     | Unexpected Linux privilege transition for non-allowlisted executable |
 | OBOM-LNX-010 | critical | Elevated Linux process launched from user-writable or unusual path   |
-| OBOM-LNX-011 | medium   | Interactive shell parent spawned privileged Linux execution          |
 | OBOM-LNX-014 | critical | Linux reverse shell behavior detected in live process telemetry      |
 | OBOM-LNX-015 | high     | Linux process uses LD_PRELOAD from writable or temporary path        |
 | OBOM-LNX-016 | high     | Linux cron entry fetches remote content or runs from writable path   |

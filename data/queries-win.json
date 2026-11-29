@@ -42,24 +42,9 @@
     "purlType": "generic",
     "componentType": "file"
   },
-  "browser_plugins": {
-    "query": "select browser_plugins.* from users join browser_plugins using (uid);",
-    "description": "Retrieves the list of C/NPAPI browser plugin in the target system.",
-    "purlType": "swid"
-  },
   "ie_extensions": {
     "query": "select * from ie_extensions;",
     "description": "Retrieves the list of extensions for IE in the target system.",
-    "purlType": "swid"
-  },
-  "opera_extensions": {
-    "query": "select opera_extensions.* from users join opera_extensions using (uid);",
-    "description": "Retrieves the list of extensions for opera in the target system.",
-    "purlType": "swid"
-  },
-  "safari_extensions": {
-    "query": "select safari_extensions.* from users join safari_extensions using (uid);",
-    "description": "Retrieves the list of extensions for safari in the target system.",
     "purlType": "swid"
   },
   "python_packages": {
