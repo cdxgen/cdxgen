@@ -1250,21 +1250,21 @@ what one looks like:
 ```json
 {
   "type": "cryptographic-asset",
-  "bom-ref": "cryptographic-asset:sha-256:",
-  "name": "sha-256",
-  "description": "NIST Algorithm",
+  "bom-ref": "crypto/algorithm/hmacWithSHA256@1.2.840.113549.2.9",
+  "name": "hmacWithSHA256",
+  "description": "HMAC-SHA-256 message authentication code (RFC 4231)",
   "cryptoProperties": {
     "assetType": "algorithm",
-    "oid": "2.16.840.1.101.3.4.2.1",
+    "oid": "1.2.840.113549.2.9",
     "algorithmProperties": {
-      "algorithmFamily": "SHA-2",
-      "primitive": "kdf"
+      "algorithmFamily": "HMAC",
+      "primitive": "mac",
+      "cryptoFunctions": ["tag"]
     }
   },
   "properties": [
-    { "name": "cdx:crypto:primitive", "value": "hmac" },
-    { "name": "cdx:crypto:primitive", "value": "kdf" },
-    { "name": "cdx:crypto:sourceLocation", "value": "src/crypto.js:12:9" },
+    { "name": "cdx:crypto:primitive", "value": "mac" },
+    { "name": "cdx:crypto:sourceLocation", "value": "src/auth.js:12:9" },
     {
       "name": "cdx:crypto:sourceType",
       "value": "js-ast:node:crypto.createHmac"
@@ -1291,20 +1291,101 @@ algorithm name in three stages:
 identified by its OID and name, and a wrong family is worse than an absent one —
 it would silently mis-group assets in any query that pivots on family.
 
-#### `primitive` and the properties that back it up
+#### `primitive` comes from the algorithm, not the call
 
 `primitive` is also a closed enum (`hash`, `kdf`, `mac`, `signature`,
-`block-cipher`, `kem`, …). Two things follow from that:
+`block-cipher`, `kem`, …). cdxgen decides it from what the algorithm identity
+alone means: `sha-256` is a `hash`, `hmacWithSHA256` is a `mac`,
+`aes256-GCM` is `ae`, `x25519` is `key-agree`, `ml-kem-768` is a `kem`. The
+same algorithm resolves to the same primitive whatever order the scanned files
+sort in, and however many calls use it.
 
-- A detector may report a kind the enum cannot express. rusi, for instance,
-  reports kinds like `key-generation`. cdxgen drops the non-conforming value
-  from the structured field so the document stays schema-valid, and keeps the
-  raw detection on a property: `cdx:crypto:primitive`, or
-  `cdx:rusi:crypto:kind` for rusi-sourced assets. Nothing detected is lost.
-- One asset can be used several ways. In the example above `sha-256` appears as
-  both an HMAC and a KDF, but `algorithmProperties.primitive` holds a single
-  value. The repeated `cdx:crypto:primitive` properties carry the full set, so
-  **query the properties, not the structured field, when you need every usage**.
+When the identity alone decides nothing — `rsaEncryption` signs and encrypts,
+`ecPublicKey` names a key of any EC scheme, bare `aes` states no mode — the
+usages decide: a key that is only ever encrypted with becomes `pke`, one that
+is only ever signed with becomes `signature`. An algorithm whose usages
+disagree carries no primitive rather than a misleading `unknown`.
+
+A detector may still report a kind the enum cannot express. rusi, for
+instance, reports kinds like `key-generation`. cdxgen drops the
+non-conforming value from the structured field so the document stays
+schema-valid, and keeps the raw detection on a property:
+`cdx:rusi:crypto:kind` for rusi-sourced assets. Nothing detected is lost.
+
+`cdx:crypto:primitive` records the primitive of each individual usage of the
+component, resolved the same way, so **query the properties, not the
+structured field, when you need every usage**. A digest that appears as an
+argument is always a `hash` there: the `sha256` of `crypto.sign('sha256', data,
+key)` is the hash the key turns into a signature scheme, not a MAC and not the
+scheme itself. The old non-enum labels (`hmac`, `cipher`, `key-generation`,
+`key-management`) no longer appear in the property.
+
+`cryptoFunctions` carries what the code does with the algorithm, as the union
+of its usages in schema order: `generateKeyPairSync('ed25519')` gives
+`["keygen"]`, `createCipheriv('aes-256-gcm', …)` gives `["encrypt"]`, an
+`id-ecDH` key that is generated and then agreed over gives
+`["keygen", "keyderive"]`. A symmetric cipher's `mode` (`ecb`, `cbc`, `gcm`,
+…, the 1.7 enum) is set from its name, so the cipher-mode rules see it.
+
+#### Keys made or loaded in JavaScript source
+
+For every call that makes or loads key material, cdxgen emits a
+`related-crypto-material` component, one per key site and material type, never
+merged across sites. Generated calls (`generateKeyPairSync`, `createECDH`
+plus `generateKeys`, `subtle.generateKey`, jose `generateKeyPair` and
+`generateSecret`), loaded calls (`createPrivateKey`, `createSecretKey`,
+`createPublicKey`, `KeyObject.from`, `setPrivateKey`, `subtle.importKey`,
+jose `importPKCS8`/`importSPKI`/`importX509`/`importJWK`), derived and
+unwrapped keys (`subtle.deriveKey`, `subtle.unwrapKey`) and the secrets handed
+straight to a MAC or an HMAC JWS all produce one:
+
+```json
+{
+  "type": "cryptographic-asset",
+  "bom-ref": "crypto/related-crypto-material/private-key/js:sign.js:5:16",
+  "name": "private-key@sign.js:5:16",
+  "cryptoProperties": {
+    "assetType": "related-crypto-material",
+    "relatedCryptoMaterialProperties": {
+      "type": "private-key",
+      "size": 2048,
+      "relatedCryptographicAssets": [
+        { "type": "algorithm", "ref": "crypto/algorithm/rsaEncryption@1.2.840.113549.1.1.1-2048" },
+        { "type": "algorithm", "ref": "crypto/algorithm/sha256WithRSAEncryption@1.2.840.113549.1.1.11" },
+        { "type": "publicKey", "ref": "crypto/related-crypto-material/public-key/js:sign.js:5:16" }
+      ]
+    }
+  },
+  "properties": [
+    { "name": "cdx:crypto:keyOrigin", "value": "generated" },
+    { "name": "cdx:crypto:keyScope", "value": "module" },
+    { "name": "cdx:crypto:sourceType", "value": "js-ast:node:crypto.generateKeyPairSync" },
+    { "name": "cdx:crypto:sourceLocation", "value": "sign.js:5:16" }
+  ]
+}
+```
+
+`relatedCryptographicAssets` links the key to the algorithm it is made from,
+the algorithms of the operations it flows into (a `crypto.sign('sha256', data,
+rsaKey)` on a tracked key resolves to `sha256WithRSAEncryption` with `sign`,
+and its digest is recorded as a hash), and the other half of a pair. Only
+components that exist in the BOM are linked. `size` is written only for the
+RSA, DSA and finite-field DH modulus lengths and symmetric key lengths — never
+for EC, EdDSA, X25519/X448 or the ML schemes, whose sizes mean something else.
+The origin vocabulary is closed: `generated`, `derived`, `unwrapped`, `file`,
+`environment`, `literal`, `parameter`, `module` (an import that could not be
+followed) and `unknown`, repeatable when one binding has several possible
+origins. `keyScope` says whether a module-level binding holds the key
+(`module`) or it lives only inside a function (`call`).
+
+The analysis is file-local plus one step across files: a key imported from a
+relative path resolves when that module exports a tracked key; anything
+further is recorded as `module` origin with no link. Key values, PEM bodies,
+literals and environment values are never copied into any field, property,
+description or log — the location and the origin are the facts, not the
+secret. A JWE `enc` of `A128CBC-HS256` and its siblings are skipped and
+logged whole rather than split, because writing `aes128-CBC` would report an
+authenticated composite as unauthenticated CBC.
 
 #### `ellipticCurve` and the deprecated `curve`
 
@@ -1330,10 +1411,11 @@ namedCurve: "prime256v1" })` emits an `ecPublicKey` component whose
 `createECDH(curve)` and WebCrypto `ECDH` keys become `id-ecDH` (RFC 5480) with
 their curve, and `createDiffieHellman(2048)` or `getDiffieHellman("modp14")`
 becomes `dhKeyAgreement` (PKCS #3) with the prime length or group as its
-parameter set. The modulus length, group and curve are part of the component
-identity, so RSA-2048 and RSA-4096 are two components, not one. A key length
-that the algorithm name already states, such as the 256 of `aes256-GCM`, adds
-nothing.
+parameter set. Node's `rsa` key type is RSA encryption, so the component is
+`rsaEncryption` (PKCS #1) rather than the ambiguous X.500 `rsa` OID. The
+modulus length, group and curve are part of the component identity, so RSA-2048
+and RSA-4096 are two components, not one. A key length that the algorithm name
+already states, such as the 256 of `aes256-GCM`, adds nothing.
 
 The source analysis accepts the names Node.js takes, which come from OpenSSL.
 They map to the name in `data/crypto-oid.json` that carries the OID the OpenSSL
