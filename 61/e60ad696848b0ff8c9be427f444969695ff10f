@@ -1,0 +1,140 @@
+.agents/prompts/plugins-bin-rusi-cache-summaries-compiler-cdxgen.md
+  s_9a841b6bccbee8::t_f2414e94d6c642 2-12,17,21-26,29-60,68-70,72-77,80-81,164-331,337-356,361-363
+  s_9a841b6bccbee8::t_d7f142faf86cd4 1,13-16,18-20,27-28,61-67,71,78-79,82-163
+  s_9a841b6bccbee8::t_2c8d0993d39078 332-336,357-360
+lib/inventory/analyzer.poku.js
+  s_48ee2e792b03eb::t_297f0e6a19051e 4581
+  s_48ee2e792b03eb::t_1ba2ce58ce43b9 4433-4465,4468,4470-4575,4577-4580,4582-4587
+  s_48ee2e792b03eb::t_d3d7315eaa0047 4576
+  s_48ee2e792b03eb::t_eb654ebf0d680e 4466-4467,4469
+docs/CUSTOM_PROPERTIES.md
+  s_48ee2e792b03eb::t_00ccc693d737b4 1934,2570
+docs/BOM_AUDIT.md
+  s_48ee2e792b03eb::t_b3e3b7bc5cdf54 715-716
+docs/ADVANCED.md
+  s_48ee2e792b03eb::t_06a0a8d91cbdb1 1456-1498
+.agents/prompts/cdxgen-4923-js-rsa-cbom.md
+  s_bc9f2ea9f43568::t_a61b520a1f7e47 1-133
+  s_bc9f2ea9f43568::t_c612c8c3ae6aa8 134-618
+lib/inventory/analyzer.js
+  s_48ee2e792b03eb::t_7302488ca4bb6d 5671-5675
+lib/inventory/cbomutils.poku.js
+  s_48ee2e792b03eb::t_5e7f02a83cd22b 2477
+  s_48ee2e792b03eb::t_4c5f2915467111 2424,2427,2430,2433,2436,2439,2443-2444,2454,2457
+  s_48ee2e792b03eb::t_44190d3f704451 1957-1959,1961-1964,1983,1985-1987,1989,2009-2015,2035,2037,2046-2049,2064-2066,2070,2073-2075,2078,2185,2207-2208
+  s_48ee2e792b03eb::t_479b6fb9763523 1932-1956,1960,1965-1974,1979-1982,1984,1988,1995-2008,2016-2034,2036,2038-2045,2050-2063,2067-2069,2071-2072,2076-2077,2079-2113,2115-2124,2130-2184,2186-2206,2209-2231,2237-2238,2249-2270,2276-2423,2425-2426,2428-2429,2431-2432,2434-2435,2437-2438,2440-2442,2445-2453,2455-2456,2458-2460,2468-2473,2475-2476
+  s_48ee2e792b03eb::t_08a39968061022 1931,1975-1978,2114,2125-2129,2232-2236,2239-2248,2271-2275,2461-2467,2474
+  s_48ee2e792b03eb::t_0bc89b8e013c48 1990-1994
+lib/inventory/cbomRsaOracle.poku.js
+  s_48ee2e792b03eb::t_742a0cc1355ed9 275-276,278-289,325-331,346-352
+  s_48ee2e792b03eb::t_e4690049bb580f 340-342,354-374
+  s_48ee2e792b03eb::t_34ee19b3676650 1-9,12-24,27-94,99-152,159-164,171-199,204-208,215-218,225-238,247-259,262,267-268,271-274,277,290-297,301-306,308-311,314-315,332-339,343-345,353,375-377,384-387
+  s_48ee2e792b03eb::t_e39e02df9ee3bc 10-11,25-26,95-98,153-158,165-170,200-203,209-214,219-224,239-246,316-321
+  s_48ee2e792b03eb::t_690e39433f191a 260-261,263-266,269-270,298-300,307,312-313,322-324,378-383
+.agents/prompts/plugins-bin-rusi-summary-cache-redesign.md
+  s_9a841b6bccbee8::t_4a3472afa04c73 1-138
+lib/stages/postgen/auditBom.poku.js
+  s_48ee2e792b03eb::t_2a79ec01646edc 6741-6825
+.agents/prompts/issue-4906-cmake-find-dependency.md
+  s_e1aeffa773f1f5::t_e4b24b396704e6 1-120
+.agents/prompts/issues-4896-4901.md
+  s_55994c560e73d0::t_4a77d6ead70cbd 1-312
+.agents/prompts/parked/plugins-bin-helpers-offline.md
+  s_9a841b6bccbee8::t_142d7e3cb5d7da 1-261
+.agents/prompts/plugins-bin-rusi-cache-store-load.md
+  s_34208e6b8042c6::t_0042de90484c09 1-267
+.agents/prompts/issue-4887-onnx-safetensors.md
+  s_8f4eb4652356ac::t_ba5b7be02f32a4 1-283
+.agents/prompts/issue-4915-fetch-rate-overrides.md
+  s_c8652e23839ccf::t_757fddd7ce8d7b 1-152
+.agents/prompts/issue-4915-review.md
+  s_9a841b6bccbee8::t_347792421a8c1b 1-66
+.agents/prompts/issue-4919-osquery-query-costs.md
+  s_34208e6b8042c6::t_79d21d432b44d5 1-276
+.agents/prompts/plugins-bin-rusi-cache-keys.md
+  s_9a841b6bccbee8::t_e3d33f62a42f88 1-276
+.agents/prompts/plugins-bin-rusi-cache-serialise.md
+  s_9a841b6bccbee8::t_6ea4d648afdc97 1-193
+.agents/prompts/plugins-bin-rusi-context-impls-fixup.md
+  s_9a841b6bccbee8::t_0645d2764c6940 1-165
+.agents/prompts/plugins-bin-rusi-context-impls.md
+  s_9a841b6bccbee8::t_1f6d59258f761d 1-216
+.agents/prompts/plugins-bin-rusi-deps-bodies-on-demand.md
+  s_9a841b6bccbee8::t_e6b7b68f66a35f 1-185
+.agents/prompts/plugins-bin-rusi-determinism-callgraph.md
+  s_9a841b6bccbee8::t_0bba5771312811 1-198
+.agents/prompts/plugins-bin-rusi-parse-once-memory.md
+  s_9a841b6bccbee8::t_a6efafe18e1905 1-170
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "61e60ad696848b0ff8c9be427f444969695ff10f",
+  "prompts": {},
+  "sessions": {
+    "s_34208e6b8042c6": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "0493439b-8db2-47ca-ba75-46525bd94bdc",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    },
+    "s_48ee2e792b03eb": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_0b22344a-9ba0-4b26-a170-a6d6f4970194",
+        "model": "unknown"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    },
+    "s_55994c560e73d0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "06deb818-1b96-49f7-a969-412e3a0859ce",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    },
+    "s_8f4eb4652356ac": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "24aaf74f-db5e-4681-a23e-b8dcd4bf2ff9",
+        "model": "unknown"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    },
+    "s_9a841b6bccbee8": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d6317d63-6d3e-4df0-bcaa-98ab71527b87",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    },
+    "s_bc9f2ea9f43568": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "0dc2ce7a-e7b7-40bf-8d23-0ddd59b0f944",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    },
+    "s_c8652e23839ccf": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-a5ce15c92630707fc",
+        "model": "unknown"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    },
+    "s_e1aeffa773f1f5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e1177d81-eaa0-4b99-97d4-e1b063cd97bc",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
