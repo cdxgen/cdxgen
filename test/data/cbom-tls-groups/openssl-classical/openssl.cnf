@@ -1,0 +1,16 @@
+# The section the system_default chain points to is classical. The GOST
+# section below carries a Groups setting, but nothing refers to it.
+openssl_conf = openssl_init
+
+[openssl_init]
+ssl_conf = ssl_sect
+
+[ssl_sect]
+system_default = system_default_sect
+
+[system_default_sect]
+# Groups = X25519MLKEM768:X25519
+Curves = prime256v1:secp384r1
+
+[gost_sect]
+Groups = X25519MLKEM768

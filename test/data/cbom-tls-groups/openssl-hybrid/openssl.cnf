@@ -1,0 +1,12 @@
+# A system-wide OpenSSL configuration that turns the hybrid group on
+# explicitly.
+openssl_conf = openssl_init
+
+[openssl_init]
+ssl_conf = ssl_sect
+
+[ssl_sect]
+system_default = system_default_sect
+
+[system_default_sect]
+Groups = X25519MLKEM768:X25519

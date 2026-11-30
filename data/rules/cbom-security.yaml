@@ -451,3 +451,60 @@
       "signatureAlgorithmOid": $prop($, 'cdx:crypto:signatureAlgorithmOid'),
       "name": name
     }
+
+# TLS key-exchange group configuration, read from nginx, Apache, openssl.cnf
+# and java.security (cdx:crypto:tls:configured* properties), and the
+# handshakes a traced run observed on the egress services
+# (cdx:crypto:tls:pqOutcome).
+- id: CBS-007
+  name: "TLS group configuration leaves out post-quantum key exchange"
+  description: "An explicit key-exchange group list replaces the library default: every group the list omits is no longer offered, however new the TLS library behind it is. A list written before hybrid groups existed therefore turns post-quantum key exchange off even after an upgrade that would have enabled it, and the server never selects a hybrid group the client did not offer."
+  severity: medium
+  category: cbom-security
+  dry-run-support: full
+  standards:
+    nist-800-53:
+      - "SC-13 Cryptographic Protection"
+  condition: |
+    components[
+      cryptoProperties.assetType = 'protocol'
+      and cryptoProperties.protocolProperties.type = 'tls'
+      and $prop($, 'cdx:crypto:tls:configuredHybridPq') = 'false'
+    ]
+  location: |
+    {
+      "bomRef": $firstNonEmpty($."bom-ref", bom.serialNumber),
+      "configSource": $prop($, 'cdx:crypto:tls:configSource')
+    }
+  message: "TLS group configuration in '{{ name }}' ({{ $prop($, 'cdx:crypto:tls:configSource') }}) offers only '{{ $prop($, 'cdx:crypto:tls:configuredGroups') }}', which leaves out post-quantum key exchange"
+  mitigation: "Add X25519MLKEM768 as the first group of the list (every major TLS library negotiates it with a classical fallback, so the change is safe on connections where the peer lacks it). Hybrid key shares make the ClientHello larger than one 1,500-byte packet, so test any middlebox on the path that cannot reassemble a split ClientHello before the change. Re-check the list when the TLS library is upgraded: the explicit setting keeps replacing whatever the new default would be."
+  evidence: |
+    {
+      "configSource": $prop($, 'cdx:crypto:tls:configSource'),
+      "configuredGroups": $prop($, 'cdx:crypto:tls:configuredGroups'),
+      "sourceLocation": $prop($, 'cdx:crypto:sourceLocation')
+    }
+
+- id: CBS-008
+  name: "Observed TLS client did not offer post-quantum key exchange"
+  description: "A traced run watched this service's TLS client offer only classical key-exchange groups, so no server could select a hybrid one: the client's TLS library or its configuration does not offer a hybrid group. The defaultKeyExchange property of the library component in the same BOM usually explains which."
+  severity: low
+  category: cbom-security
+  dry-run-support: full
+  condition: |
+    services[
+      $exists(properties[name = 'cdx:crypto:tls:pqOutcome'].value[$ = 'not-offered'])
+    ]
+  location: |
+    {
+      "name": name,
+      "endpoints": endpoints
+    }
+  message: "TLS connections to '{{ name }}' offered no post-quantum key exchange (the client offered only classical groups)"
+  mitigation: "Upgrade or reconfigure the client's TLS library to offer X25519MLKEM768; the server declines a group the client never offered, so nothing on the server side can fix this alone. Hybrid key shares make the ClientHello larger than one 1,500-byte packet, so test middleboxes that cannot reassemble a split ClientHello."
+  evidence: |
+    {
+      "offeredGroups": properties[name = 'cdx:crypto:tls:offeredGroups'].value,
+      "negotiatedGroup": $prop($, 'cdx:crypto:tls:negotiatedGroup'),
+      "endpoints": endpoints
+    }
