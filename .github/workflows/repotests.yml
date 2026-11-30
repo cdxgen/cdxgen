@@ -2274,6 +2274,108 @@ jobs:
           );
           EOF
         shell: bash
+      - name: repotests rust dependency analysis with the package cache
+        run: |
+          RUSI_CMD="$(node --input-type=module <<'EOF'
+          import { resolvePluginBinary } from "./lib/inventory/plugins.js";
+
+          const cmd = resolvePluginBinary("rusi");
+          if (cmd) {
+            console.log(cmd);
+          }
+          EOF
+          )"
+          if [ -z "$RUSI_CMD" ]; then
+            echo "Unable to resolve the bundled rusi plugin binary" >&2
+            exit 1
+          fi
+          cd test/data/rust-dataflow-repotest
+          cargo fetch || true
+          cd "$GITHUB_WORKSPACE"
+
+          # Two evinse runs with --rusi-deps: the first fills the dependency
+          # package cache, the second reads it. The run must produce
+          # dependency call edges, and the second run prints its time next
+          # to the first's; CI timing is too noisy to assert on.
+          node --input-type=module - "$RUSI_CMD" <<'EOF'
+          import { spawnSync } from "node:child_process";
+          import { readFileSync } from "node:fs";
+
+          const rusi = process.argv[2];
+          const probe = spawnSync(rusi, ["analyze", "--help"], { encoding: "utf-8" });
+          const help = `${probe.stdout || ""}${probe.stderr || ""}`;
+          if (!/--deps\b/.test(help)) {
+            throw new Error(
+              "The bundled rusi does not document --deps; update the plugins-bin dependency",
+            );
+          }
+
+          const times = [];
+          let secondBom = null;
+          for (const run of ["first", "second"]) {
+            const started = Date.now();
+            const result = spawnSync(
+              "node",
+              [
+                "bin/evinse.js",
+                "-i",
+                "bomresults/bom-rust-dataflow-fixture.json",
+                "-o",
+                `bomresults/bom-rust-deps-${run}.evinse.json`,
+                "-l",
+                "rust",
+                "--with-data-flow",
+                "--rusi-deps",
+                "test/data/rust-dataflow-repotest",
+              ],
+              { encoding: "utf-8", env: { ...process.env, RUSI_CMD: rusi } },
+            );
+            if (result.status !== 0) {
+              throw new Error(`evinse ${run} run failed: ${result.stderr}`);
+            }
+            times.push(`${run}: ${((Date.now() - started) / 1000).toFixed(1)}s`);
+            if (run === "second") {
+              secondBom = JSON.parse(
+                readFileSync(
+                  "bomresults/bom-rust-deps-second.evinse.json",
+                  "utf-8",
+                ),
+              );
+            }
+          }
+          console.log(`rusi --deps run times: ${times.join(", ")}`);
+
+          // Dependency call edges, as the evinse BOM carries them: the
+          // callstack frames of a component other than the analyzed
+          // project. The app depends on sha2, so frames on the sha2
+          // component mean calls into the dependency resolved.
+          const components = secondBom.components || [];
+          const dependencyFrames = components
+            .filter(
+              (component) =>
+                component.name !== "rust-dataflow-repotest" &&
+                !String(component.purl || "").includes(
+                  "rust-dataflow-repotest",
+                ),
+            )
+            .reduce(
+              (total, component) =>
+                total +
+                ((component.evidence?.callstack?.frames || []).length > 0
+                  ? 1
+                  : 0),
+              0,
+            );
+          if (dependencyFrames === 0) {
+            throw new Error(
+              "No dependency callstack evidence in the --rusi-deps BOM; dependency analysis did not resolve into the call graph",
+            );
+          }
+          console.log(
+            `components with dependency callstack frames: ${dependencyFrames} of ${components.length}`,
+          );
+          EOF
+        shell: bash
 
   gradle-fixture-hosted:
     runs-on: ubuntu-latest
