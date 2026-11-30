@@ -1,0 +1,19 @@
+.github/workflows/repotests.yml
+  s_ad1f8ed61e1b31::t_b6b48360a483d6 2348-2367,2369,2371,2375
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "6ea7f1b786d0f8f83be74d854e5c97895c0bd495",
+  "prompts": {},
+  "sessions": {
+    "s_ad1f8ed61e1b31": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_3d154f1e-f339-4279-b605-3da88c92f6da",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
