@@ -1,0 +1,44 @@
+lib/inventory/tlsKeyExchange.poku.js
+  s_69c87b02cf69b2::t_ca9a04f4b60a23 397-400,601-609,627-635
+  s_69c87b02cf69b2::t_5cc1338e0d09db 16,99,108-111,119-128,130-173,186-203,214-220,222-224,227,233-236,262,272,277,371-376,378-389,396,401-419,424,431-434,446-449,456-457,465-466,474-477,484-487,650,657-663,669-675,681,683-714
+lib/managers/binary.js
+  s_69c87b02cf69b2::t_19154068fe441b 4184-4189
+lib/inventory/goBuildInfo.js
+  s_69c87b02cf69b2::t_19154068fe441b 224-225,231,252,278-280,288,313-331,347
+  s_69c87b02cf69b2::t_ca9a04f4b60a23 226-230
+docs/CBOM_CERTIFICATES.md
+  s_69c87b02cf69b2::t_03c21032e1e104 227,236-239,246-257,293
+lib/inventory/tlsKeyExchange.js
+  s_69c87b02cf69b2::t_0e37a587c722b8 19-26,32-35
+  s_69c87b02cf69b2::t_0ffb25f58247f8 190-196
+  s_69c87b02cf69b2::t_abb3ef751fc481 403,554-563,568-574,576,579,585,590-626
+  s_69c87b02cf69b2::t_8b924d99127cf9 250,252,254,265-402
+  s_69c87b02cf69b2::t_e57876d7a9c37c 638-639,642,659,662,676-679,683,686-688,690-697,700-707
+  s_69c87b02cf69b2::t_ca9a04f4b60a23 680-682
+  s_69c87b02cf69b2::t_aa620fa6fc68f9 87-100
+  s_69c87b02cf69b2::t_0b20f4ffd72c30 404,627
+data/tls-key-exchange-defaults.json
+  s_69c87b02cf69b2::t_03c21032e1e104 2
+lib/inventory/goBuildInfo.poku.js
+  s_69c87b02cf69b2::t_90f1e188ababde 368-422
+  s_69c87b02cf69b2::t_402198513f134d 443
+docs/CUSTOM_PROPERTIES.md
+  s_69c87b02cf69b2::t_c85063d6d38803 524
+  s_69c87b02cf69b2::t_875fe6fdb93e25 2592
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "9f31a8be49d0c20c423bfb6eb4fa2436c832becd",
+  "prompts": {},
+  "sessions": {
+    "s_69c87b02cf69b2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "55ea4b70-6274-4c0d-8b9e-3b7e02e70413",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
