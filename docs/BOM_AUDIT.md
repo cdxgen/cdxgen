@@ -719,11 +719,33 @@ Rules that evaluate cryptographic assets in a CBOM for weak or deprecated algori
 | CBC-005 | low      | Classical-only CA certificate valid past the 2035-01-01 post-quantum cutoff (NIST IR 8547 final, Tables 2 and 4) |
 | CBC-006 | medium   | Post-quantum public key certified with a classical signature                                                     |
 | CBC-007 | low      | Key or signature algorithm known only by its dotted OID (composite or pre-standard)                              |
+| CBS-007 | medium   | TLS group configuration in nginx, Apache, openssl.cnf or java.security that leaves out post-quantum key exchange |
+| CBS-008 | low      | Observed TLS client offered no post-quantum key exchange (a `dynamic-<host>-<port>` service with `cdx:crypto:tls:pqOutcome` of `not-offered`) |
 
 CBC-005 and CBC-006 decide "classical" from the certificate's key and
 signature algorithm OIDs: the same set of OIDs whose algorithm components
 carry `nistQuantumSecurityLevel: 0`. An algorithm with no known OID (reported
 by CBC-007) is not counted as classical by CBC-005.
+
+CBS-007 fires on the `protocol` component the cbom scan builds for a
+configuration file that names key-exchange groups explicitly
+(`cdx:crypto:tls:configuredHybridPq` of `false`). An explicit list replaces
+the library default, so a list written before hybrid groups existed turns
+post-quantum key exchange off even after the TLS library behind it is
+upgraded to one whose default includes X25519MLKEM768. Files whose setting
+means "the library default" (`ssl_ecdh_curve auto`, an absent property), a
+commented-out setting, and openssl.cnf sections nothing refers to are not
+read and cannot fire the rule.
+
+CBS-008 is the client side: a traced run watched the TLS client of that
+egress service offer only classical groups, so no server could have selected
+a hybrid one. The `defaultKeyExchange` property of the library component in
+the same BOM usually explains it, which is why the rule's severity is low:
+the fix is the library upgrade or override CBS-007's sibling properties
+describe, not a per-server change. `server-declined` stays a recorded
+property without a rule, because the server that declined the hybrid offer
+is usually outside the BOM owner's control, and there is nothing the owner of
+the client can change about a peer's choice.
 
 ### `go-security`
 

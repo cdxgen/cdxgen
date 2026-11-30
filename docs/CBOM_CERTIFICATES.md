@@ -219,6 +219,71 @@ algorithm it may not know. Unknown algorithms (composite ML-DSA,
 pre-standard OQS OIDs) keep their dotted OID as the name, and CBC-007 reports
 them.
 
+## Will this service offer a post-quantum key exchange?
+
+Whether a TLS client offers a hybrid ML-KEM group is decided almost entirely
+by which TLS library it uses and that library's version, not by anything
+visible in the application code. cdxgen answers the question from three
+sources, in decreasing order of confidence.
+
+**Library defaults.** `data/tls-key-exchange-defaults.json` records, per
+library, the groups each version range offers by default (Go `crypto/tls`,
+OpenSSL, rustls, Chromium and the Electron releases that pin it, Node.js
+through the OpenSSL it bundles, and the JDK), each entry citing the upstream
+release note or changelog that states the default. One pass over the finished
+BOM adds `cdx:crypto:tls:defaultKeyExchange` (`hybrid-pq`,
+`pre-standard-hybrid` or `classical`), `cdx:crypto:tls:defaultGroups` and
+`cdx:crypto:tls:defaultSource` to every component the data decides: Go
+toolchains (`cdx:go:resolvedToolchain` and friends, with the go.mod `godebug`
+block as `cdx:go:godebug`), OS packages named `libssl3`/`openssl-libs` and
+the like, `pkg:cargo/rustls` with its provider crates, `pkg:npm/electron`,
+Node.js runtime components, JDK components and OS packages carrying
+`cdx:java:version`. When a version is unknown, out of range or not
+comparable, the component gains nothing: the BOM never guesses. Runtimes
+that use the operating system's TLS library (Python, .NET, Ruby, PHP) are
+answered by the system OpenSSL entry instead.
+
+**Explicit configuration.** The cbom scan reads key-exchange group settings
+from nginx (`ssl_ecdh_curve`), Apache (`SSLOpenSSLConfCmd Groups` and
+`Curves`), the `system_default` chain of `openssl.cnf`, and
+`jdk.tls.namedGroups` in `java.security`. Each file with an explicit setting
+becomes one `protocol` component carrying `cdx:crypto:tls:configuredGroups`,
+`cdx:crypto:tls:configuredHybridPq` and `cdx:crypto:tls:configSource`, and
+rule CBS-007 reports a list that leaves the hybrid groups out: an explicit
+list replaces the library default, so a pre-hybrid list disables
+post-quantum key exchange even on an upgraded library. Comments, `auto`
+values and sections nothing refers to are not read, and includes are never
+followed.
+
+**Observed handshakes.** A traced run's egress proxy reads the cleartext
+hellos of each tunnel, so the `dynamic-<host>-<port>` service carries what
+the client actually offered (`cdx:crypto:tls:offeredGroups`,
+`cdx:crypto:tls:keyShareGroups`), what was negotiated
+(`cdx:crypto:tls:negotiatedGroup`) and the outcome
+(`cdx:crypto:tls:pqOutcome`): `negotiated` when the connection used a hybrid
+or pure ML-KEM group, `server-declined` when the client offered one and the
+server chose classical, `not-offered` when the client offered none. Rule
+CBS-008 reports `not-offered` services; `server-declined` stays a property,
+because the server is usually outside the BOM owner's control. A connection
+that negotiated the draft X25519Kyber768 hybrid marks its protocol component
+`cdx:crypto:tls:preStandardHybrid`, since the draft KEM has no OID and the
+hybrid would otherwise be invisible beyond its curve.
+
+What cdxgen does not read: application code that picks groups at runtime
+(Go `tls.Config.CurvePreferences`, Node.js `tls.connect`'s `ecdhCurve`, Java
+`SSLParameters.setNamedGroups`), environment variables, and cipher suites or
+protocol versions beyond what was already recorded. The static claim and the
+observed facts are produced independently, which is what makes agreement
+between them meaningful: a Go 1.24 component says `hybrid-pq`, and a traced
+run of a Go 1.24 client says `pqOutcome` `negotiated`, for the same reason.
+
+One deployment note belongs with every change in this area: a hybrid key
+share makes the ClientHello larger than one 1,500-byte packet. Go's default
+client already sends 1,501 bytes; middleboxes that cannot reassemble a
+ClientHello split across packets drop or truncate such connections, which is
+why CBS-007's mitigation asks for reassembly testing before a classical-only
+list is widened.
+
 ## Limitations
 
 - **TLS 1.3 chains cannot be observed passively.** The Certificate message is
