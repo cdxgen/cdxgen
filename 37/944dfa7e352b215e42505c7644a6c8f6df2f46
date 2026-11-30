@@ -1,0 +1,53 @@
+test/data/cbom-js-rsa/review/r02-loaded-key-scheme.js
+  s_bc9f2ea9f43568::t_7c3e0272666494 1-12
+test/data/cbom-js-rsa/review/r04-verify-only.js
+  s_bc9f2ea9f43568::t_7c3e0272666494 1-10
+test/data/cbom-js-rsa/review/r01-sign-only.js
+  s_bc9f2ea9f43568::t_7c3e0272666494 1-19
+data/rules/cbom-security.yaml
+  s_bc9f2ea9f43568::t_8706173967201c 113
+lib/inventory/analyzer.js
+  s_bc9f2ea9f43568::t_070e0f470c8448 7744-7754
+  s_bc9f2ea9f43568::t_b3c82d78990053 6485-6491
+  s_bc9f2ea9f43568::t_44cc5da1010247 5734-5735,7315
+  s_bc9f2ea9f43568::t_47ada33b7f1333 6108,6142-6143,6146-6148,6165-6169,6181,7527,7538,7573,7984,7987-7990,8007-8011,8023,8454-8455
+  s_bc9f2ea9f43568::t_a7699801232944 5497-5500,5634-5656,5710-5727,5729-5733,5736-5737,5755-5760,7309-7314,7316-7320,7365-7376,8456
+test/data/cbom-js-rsa/review/r03-options-written-later.js
+  s_bc9f2ea9f43568::t_7c3e0272666494 1-19
+docs/ADVANCED.md
+  s_bc9f2ea9f43568::t_44cc5da1010247 1464-1467,1496-1497,1500-1502
+lib/inventory/analyzer.poku.js
+  s_bc9f2ea9f43568::t_4647d83e0f49f0 4473,4486-4501,4513-4531
+  s_bc9f2ea9f43568::t_44cc5da1010247 4502-4512
+docs/BOM_AUDIT.md
+  s_bc9f2ea9f43568::t_10511fd9b8098e 716
+test/data/cbom-js-rsa/review/package.json
+  s_bc9f2ea9f43568::t_7c3e0272666494 1
+test/data/cbom-js-primitives/m-sign-digest.js
+  s_bc9f2ea9f43568::t_a6fd6e027694d6 8
+lib/inventory/cbomutils.poku.js
+  s_bc9f2ea9f43568::t_44cc5da1010247 2504-2508
+  s_bc9f2ea9f43568::t_1b77acaeead5b5 346-348,352-355,360-361,570-571,576-578
+  s_bc9f2ea9f43568::t_4647d83e0f49f0 2465-2503,2509-2552,2560
+lib/stages/postgen/auditBom.poku.js
+  s_bc9f2ea9f43568::t_602bcdf0ac67e8 6745-6748,6800-6815
+  s_bc9f2ea9f43568::t_17cc040529ff9c 6816
+lib/inventory/cbomutils.js
+  s_bc9f2ea9f43568::t_e843085181facb 969-973
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "37944dfa7e352b215e42505c7644a6c8f6df2f46",
+  "prompts": {},
+  "sessions": {
+    "s_bc9f2ea9f43568": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "0dc2ce7a-e7b7-40bf-8d23-0ddd59b0f944",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
