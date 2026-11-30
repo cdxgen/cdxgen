@@ -1461,7 +1461,10 @@ argument is the key itself (`publicEncrypt(key, data)`), and the two
 private-key calls are recorded with the `sign` and `verify` operations they
 perform. The options argument is read the same way however the call writes
 it: an object literal in the call, behind a name with one assignment, built
-from a spread, or passed through a TypeScript wrapper.
+from a spread, or passed through a TypeScript wrapper. A name assigned more
+than once, or written after its declaration through a member
+(`options.padding = …`) or `Object.assign`, leaves the options it writes
+unknown.
 
 For every option the analysis keeps absent, stated and unreadable apart. An
 absent option takes the Node.js default (OAEP for `publicEncrypt` and
@@ -1490,10 +1493,13 @@ over the full digest tables including SHA-3 and the unusual SHA-2 lengths.
 An `RSA-` prefixed digest name (`RSA-SHA256`) is a digest alias of OpenSSL,
 not a scheme: beside a tracked key of any type the key decides, and nothing
 named with `WithRSAEncryption` is recorded for that call. Only when the key
-never resolves does the name keep giving the RSA scheme. PSS padding
+is not tracked, or is loaded without a stated type (`createPrivateKey(pem)`),
+does the name keep giving the RSA scheme, with its digest as a hash. PSS padding
 refines an RSA scheme to `rsassa-pss` with the digest as its companion
 hash; it never makes a scheme, so an EC key with a PSS constant still signs
-ECDSA. An `rsa-pss` key generated with `hashAlgorithm` signs a null digest
+ECDSA. The companion hash takes none of the key's parameters: the
+`sha-256` of a 4096-bit RSA signature is the same component as every other
+`sha-256`. An `rsa-pss` key generated with `hashAlgorithm` signs a null digest
 with that hash.
 
 Several names have no OID in any registry and are skipped rather than emitted

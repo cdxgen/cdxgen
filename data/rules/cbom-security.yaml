@@ -110,7 +110,7 @@
     components[
       cryptoProperties.assetType = 'algorithm'
       and $lowercase(name) = 'rsaencryption'
-      and $exists(cryptoProperties.algorithmProperties.cryptoFunctions[$lowercase($) = 'encrypt' or $lowercase($) = 'decrypt'])
+      and cryptoProperties.algorithmProperties.primitive = 'pke'
       and $exists(properties[name = 'cdx:crypto:padding'].value[$lowercase($) = 'pkcs1v15'])
     ]
   location: |
