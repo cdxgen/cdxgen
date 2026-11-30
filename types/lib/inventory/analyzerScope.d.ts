@@ -1,3 +1,4 @@
+export declare const getStaticNumberValue: (astNode: any) => any;
 /**
  * Flatten a scalar or nested-array value into a single-level array of
  * individual resolved values.
