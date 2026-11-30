@@ -712,6 +712,8 @@ Rules that evaluate cryptographic assets in a CBOM for weak or deprecated algori
 | CBS-002 | high     | Algorithm uses ECB mode, or CBC without authenticated encryption                                                 |
 | CBS-003 | high     | Symmetric security level below 128 bits or RSA private key below 2048 bits                                       |
 | CBS-004 | critical | Outdated TLS or DTLS protocol version such as SSL, TLS 1.0, or TLS 1.1                                           |
+| CBS-005 | high     | RSA encryption run with `RSA_NO_PADDING` (`cdx:crypto:padding` of `raw` on an encrypting `rsaEncryption`)         |
+| CBS-006 | medium   | RSA encryption run with PKCS #1 v1.5 padding instead of OAEP (`cdx:crypto:padding` of `pkcs1v15` on an encrypting `rsaEncryption`) |
 | CBC-003 | high     | Certificate or key SPKI SHA-256 is one of the eight intermediates Go 1.27.3/1.26.10 distrust (CVE-2026-111943)   |
 | CBC-004 | high     | Certificate issued under a Go-distrusted key, by `issuerSpkiSha256` or `authorityKeyId` match                    |
 | CBC-005 | low      | Classical-only CA certificate valid past the 2035-01-01 post-quantum cutoff (NIST IR 8547 final, Tables 2 and 4) |
