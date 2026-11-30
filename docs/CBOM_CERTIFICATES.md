@@ -224,7 +224,7 @@ them.
 Whether a TLS client offers a hybrid ML-KEM group is decided almost entirely
 by which TLS library it uses and that library's version, not by anything
 visible in the application code. cdxgen answers the question from three
-sources, in decreasing order of confidence.
+sources: library defaults, explicit configuration and observed handshakes.
 
 **Library defaults.** `data/tls-key-exchange-defaults.json` records, per
 library, the groups each version range offers by default (Go `crypto/tls`,
@@ -233,15 +233,27 @@ through the OpenSSL it bundles, and the JDK), each entry citing the upstream
 release note or changelog that states the default. One pass over the finished
 BOM adds `cdx:crypto:tls:defaultKeyExchange` (`hybrid-pq`,
 `pre-standard-hybrid` or `classical`), `cdx:crypto:tls:defaultGroups` and
-`cdx:crypto:tls:defaultSource` to every component the data decides: Go
-toolchains (`cdx:go:resolvedToolchain` and friends, with the go.mod `godebug`
-block as `cdx:go:godebug`), OS packages named `libssl3`/`openssl-libs` and
-the like, `pkg:cargo/rustls` with its provider crates, `pkg:npm/electron`,
+`cdx:crypto:tls:defaultSource` to every component the data decides: the Go
+main module of a source scan and Go binaries, OS packages named
+`libssl3`/`openssl-libs` and the like, `pkg:cargo/rustls` when its crypto
+provider is known from its resolved features or its dependencies, `pkg:npm/electron`,
 Node.js runtime components, JDK components and OS packages carrying
 `cdx:java:version`. When a version is unknown, out of range or not
 comparable, the component gains nothing: the BOM never guesses. Runtimes
 that use the operating system's TLS library (Python, .NET, Ruby, PHP) are
 answered by the system OpenSSL entry instead.
+
+Go needs two facts, not one. A Go release turns a hybrid group on, but the
+main module's `go` line sets the GODEBUG defaults the program runs with: a
+module whose go line is older than 1.24 runs with `tlsmlkem=0`, and so
+offers no hybrid group, even when Go 1.26 builds it. For a source scan cdxgen
+reads the go line, the go.mod `godebug` block (carried as `cdx:go:godebug`)
+and the resolved toolchain; when go list did not run, it claims a default
+only if every toolchain the module allows gives the same answer. For a
+binary it reads the toolchain from the build info and the TLS settings of the
+`DefaultGODEBUG` line the linker recorded. `cdx:crypto:tls:defaultOverride`
+names the setting that turned the default off, as `godebug:tlsmlkem=0` or
+`go-directive:go1.22`. A dependency module's own go line decides nothing.
 
 **Explicit configuration.** The cbom scan reads key-exchange group settings
 from nginx (`ssl_ecdh_curve`), Apache (`SSLOpenSSLConfCmd Groups` and
@@ -278,8 +290,7 @@ between them meaningful: a Go 1.24 component says `hybrid-pq`, and a traced
 run of a Go 1.24 client says `pqOutcome` `negotiated`, for the same reason.
 
 One deployment note belongs with every change in this area: a hybrid key
-share makes the ClientHello larger than one 1,500-byte packet. Go's default
-client already sends 1,501 bytes; middleboxes that cannot reassemble a
+share makes the ClientHello larger than one 1,500-byte packet, and middleboxes that cannot reassemble a
 ClientHello split across packets drop or truncate such connections, which is
 why CBS-007's mitigation asks for reassembly testing before a classical-only
 list is widened.
