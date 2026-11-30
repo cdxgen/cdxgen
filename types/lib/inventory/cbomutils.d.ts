@@ -7,7 +7,11 @@
 export declare function collectOSCryptoLibs(options: Object, executeOsQueryFn: any): any[];
 /**
  * Build cryptographic-asset components by running source-level JS crypto
- * detection over the given directory.
+ * detection over the given directory. The primitive of every algorithm comes
+ * from what the algorithm identity alone decides, whatever order the files
+ * that use it sort in; only when the identity decides nothing does the
+ * agreement of all its usages decide, and an algorithm nobody's usages pin
+ * down carries no primitive rather than `unknown`.
  *
  * @param {string} src Path to the source directory to scan.
  * @param {object} [options] Collection options forwarded to the detector and evidence normalizer.

@@ -1453,6 +1453,55 @@ call. When the name comes from the environment (`process.env`,
 component carries `cdx:crypto:runtimeConfigurable=true`: the algorithm
 recorded is the fallback in the code, and the one used at run time may differ.
 
+#### The four raw RSA calls, their options and their padding
+
+`publicEncrypt`, `privateDecrypt`, `privateEncrypt` and `publicDecrypt` say
+RSA whatever key they take, so the entry is recorded even when the first
+argument is the key itself (`publicEncrypt(key, data)`), and the two
+private-key calls are recorded with the `sign` and `verify` operations they
+perform. The options argument is read the same way however the call writes
+it: an object literal in the call, behind a name with one assignment, built
+from a spread, or passed through a TypeScript wrapper. A name assigned more
+than once, or written after its declaration through a member
+(`options.padding = …`) or `Object.assign`, leaves the options it writes
+unknown.
+
+For every option the analysis keeps absent, stated and unreadable apart. An
+absent option takes the Node.js default (OAEP for `publicEncrypt` and
+`privateDecrypt`, PKCS #1 v1.5 for `privateEncrypt` and `publicDecrypt`), an
+option that resolves to a known value is that value, and an option the
+source states but the analysis cannot read (a parameter, a call result, an
+unresolved spread or import) is unknown, and the scanner then records only
+what the call itself proves: `rsaEncryption`, never `id-RSAES-OAEP`. The
+padding each RSA usage runs with is written on a per-usage property,
+`cdx:crypto:padding`, from the CycloneDX enum (`oaep`, `pkcs1v15`, `raw`,
+`unknown`; `rsassa-pss` needs no padding value), and the structured
+`algorithmProperties.padding` is set only when all usages of the component
+agree. The padding never enters the bom-ref, so one algorithm stays one
+component.
+
+With no `oaepHash` the OAEP calls run with SHA-1, a digest no line of the
+source names; it is recorded as `sha-1` with role hash and the source type
+`js-ast:<call>:hash:default`, so a migration report finds the SHA-1 that
+would otherwise be invisible.
+
+For `crypto.sign` and `crypto.verify` (and the trailing `sign` or `verify`
+of a `createSign` or `createVerify` object, chained or held by a name) the
+tracked key decides the scheme: `sha256` beside an `rsa` key is
+`sha256WithRSAEncryption`, beside an EC key `ecdsaWithSHA256`, and so on
+over the full digest tables including SHA-3 and the unusual SHA-2 lengths.
+An `RSA-` prefixed digest name (`RSA-SHA256`) is a digest alias of OpenSSL,
+not a scheme: beside a tracked key of any type the key decides, and nothing
+named with `WithRSAEncryption` is recorded for that call. Only when the key
+is not tracked, or is loaded without a stated type (`createPrivateKey(pem)`),
+does the name keep giving the RSA scheme, with its digest as a hash. PSS padding
+refines an RSA scheme to `rsassa-pss` with the digest as its companion
+hash; it never makes a scheme, so an EC key with a PSS constant still signs
+ECDSA. The companion hash takes none of the key's parameters: the
+`sha-256` of a 4096-bit RSA signature is the same component as every other
+`sha-256`. An `rsa-pss` key generated with `hashAlgorithm` signs a null digest
+with that hash.
+
 Several names have no OID in any registry and are skipped rather than emitted
 without one: AES in CTR, CFB1, CFB8, CBC-CTS, OCB, SIV and GCM-SIV modes, the
 inverse key wraps, ChaCha20 without Poly1305, Keccak, cSHAKE, SHA-256/192,

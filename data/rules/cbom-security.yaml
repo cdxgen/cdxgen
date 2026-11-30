@@ -69,6 +69,62 @@
       "primitive": cryptoProperties.algorithmProperties.primitive
     }
 
+- id: CBS-005
+  name: "RSA Encryption With No Padding"
+  description: "RSA encryption run with RSA_NO_PADDING applies the raw RSA primitive to the block. Raw RSA is deterministic, reveals the block when the exponent is small, and gives an attacker full control of the value that gets transformed, so the ciphertext is trivially malleable."
+  severity: high
+  category: cbom-security
+  dry-run-support: full
+  standards:
+    nist-800-53:
+      - "SC-13 Cryptographic Protection"
+  condition: |
+    components[
+      cryptoProperties.assetType = 'algorithm'
+      and $lowercase(name) = 'rsaencryption'
+      and $exists(cryptoProperties.algorithmProperties.cryptoFunctions[$lowercase($) = 'encrypt' or $lowercase($) = 'decrypt'])
+      and $exists(properties[name = 'cdx:crypto:padding'].value[$lowercase($) = 'raw'])
+    ]
+  location: |
+    {
+      "bomRef": $firstNonEmpty($."bom-ref", bom.serialNumber)
+    }
+  message: "RSA encryption without padding detected in component '{{ name }}'"
+  mitigation: "Use RSAES-OAEP instead of raw RSA encryption."
+  evidence: |
+    {
+      "padding": properties[name = 'cdx:crypto:padding'].value,
+      "primitive": cryptoProperties.algorithmProperties.primitive
+    }
+
+- id: CBS-006
+  name: "RSA Encryption With PKCS #1 v1.5 Padding"
+  description: "RSA encryption run with RSA_PKCS1_PADDING uses the PKCS #1 v1.5 encoding, which is vulnerable to padding-oracle attacks such as Bleichenbacher's and is deprecated for encryption. RSA encryption should use OAEP."
+  severity: medium
+  category: cbom-security
+  dry-run-support: full
+  standards:
+    nist-800-53:
+      - "SC-13 Cryptographic Protection"
+  condition: |
+    components[
+      cryptoProperties.assetType = 'algorithm'
+      and $lowercase(name) = 'rsaencryption'
+      and cryptoProperties.algorithmProperties.primitive = 'pke'
+      and $exists(properties[name = 'cdx:crypto:padding'].value[$lowercase($) = 'pkcs1v15'])
+    ]
+  location: |
+    {
+      "bomRef": $firstNonEmpty($."bom-ref", bom.serialNumber)
+    }
+  message: "RSA encryption with PKCS #1 v1.5 padding detected in component '{{ name }}'"
+  mitigation: "Use RSAES-OAEP instead of RSAES-PKCS1-v1_5 for encryption."
+  evidence: |
+    {
+      "padding": properties[name = 'cdx:crypto:padding'].value,
+      "primitive": cryptoProperties.algorithmProperties.primitive
+    }
+
 - id: CBS-003
   name: "Insufficient Classical Security Level or Key Size"
   description: "Symmetric algorithms with security levels under 128 bits, or asymmetric algorithms (like RSA) with keys under 2048 bits, are vulnerable to brute-force attacks."

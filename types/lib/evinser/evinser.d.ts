@@ -28,8 +28,9 @@ export declare function evidenceProjectTypes(projectType: string[] | undefined):
  * A directory with a Scala build takes the scalasem path. Otherwise the
  * generated BOM decides: Java when it lists Maven packages, as before, and
  * else the language most of its packages belong to. A BOM with no package in
- * a language the evidence step analyses gives no language, so no analyzer
- * runs over sources it cannot read.
+ * a language the evidence step analyses falls back to the Maven, Gradle or
+ * Python build manifest at the project root, and without one gives no
+ * language, so no analyzer runs over sources it cannot read.
  *
  * @param {string} dirPath Project directory
  * @param {Object} [bomJson] The BOM generated for the directory

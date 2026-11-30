@@ -87,14 +87,22 @@ export declare const analyzeJsCapabilitiesFile: (filePath: string) => {
 /**
  * AST-scan JavaScript source for cryptographic algorithm and library usage,
  * detecting calls to Node.js `crypto`, WebCrypto, JWT/JOSE libraries, and
- * literal algorithm references.
+ * literal algorithm references. Files that use one of those libraries also
+ * get their key material followed: the calls that make or load a key become
+ * key sites, and the calls a tracked key flows into record the key's
+ * algorithm.
  *
  * @param {string} source JavaScript source code to analyze.
- * @returns {{algorithms: Object[], libraries: string[]}} Detected crypto algorithms and library names (empty arrays when the source cannot be parsed).
+ * @returns {{algorithms: Object[], libraries: string[], keys?: {sites: Object[], uses: Object[]}, keyExports?: Object[]}} Detected crypto algorithms, library names, and, for files with a crypto library or a `subtle` alias, the key sites and uses found.
  */
 export declare function analyzeJsCryptoSource(source: string): {
     algorithms: Object[];
     libraries: string[];
+    keys?: {
+        sites: Object[];
+        uses: Object[];
+    };
+    keyExports?: Object[];
 };
 /**
  * Read a JavaScript/TypeScript file from disk and return detected
@@ -107,17 +115,13 @@ export declare const analyzeJsCryptoFile: (filePath: string) => {
     algorithms: Object[];
     libraries: string[];
 } | undefined;
-/**
- * Walk a source tree aggregating cryptographic inventory (algorithms and
- * libraries) across all JavaScript/TypeScript files found.
- *
- * @param {string} src Path to the source directory to scan.
- * @param {boolean|Object} [deep=false] When true, includes node_modules and nested directories. An object `{ deep, exclude, noIgnore }` also names the exclude patterns.
- * @returns {Promise<{algorithms: Object[], libraries: string[]}>} Aggregated crypto inventory (empty arrays when no files are found).
- */
-export declare const detectJsCryptoInventory: (src: string, deep?: boolean | Object) => Promise<{
-    algorithms: Object[];
-    libraries: string[];
+export declare const detectJsCryptoInventory: (src: any, deep?: boolean) => Promise<{
+    algorithms: any[];
+    libraries: any[];
+    keys?: {
+        sites: never[];
+        uses: never[];
+    } | undefined;
 }>;
 /**
  * Detect browser-extension capability signals from source code using Babel AST analysis.

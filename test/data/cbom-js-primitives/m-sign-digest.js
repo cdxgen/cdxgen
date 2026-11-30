@@ -5,7 +5,7 @@ function byDigest(privateKey, data) {
   return crypto.createSign('sha256').update(data).sign(privateKey);
 }
 
-// The OpenSSL name states the whole scheme.
+// An RSA- prefixed name gives the RSA scheme while the key is not tracked.
 function byScheme(privateKey, data) {
   return crypto.createSign('RSA-SHA256').update(data).sign(privateKey);
 }
