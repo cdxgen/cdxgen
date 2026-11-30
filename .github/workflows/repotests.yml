@@ -2345,26 +2345,34 @@ jobs:
           }
           console.log(`rusi --deps run times: ${times.join(", ")}`);
 
-          // Dependency call edges: an edge whose caller or callee lives in a
-          // crate other than the analyzed project's. The app depends on the
-          // sha2 crate, so a resolved dependency node means --deps worked.
-          const nodes = secondBom.call_graph?.nodes || [];
-          const edges = secondBom.call_graph?.edges || [];
-          const nodeById = new Map(nodes.map((node) => [node.id, node]));
-          const dependencyEdges = edges.filter((edge) => {
-            const target = nodeById.get(edge.target_id) || {};
-            return (
-              target.purl &&
-              !String(target.purl).includes("rust-dataflow-repotest")
+          // Dependency call edges, as the evinse BOM carries them: the
+          // callstack frames of a component other than the analyzed
+          // project. The app depends on sha2, so frames on the sha2
+          // component mean calls into the dependency resolved.
+          const components = secondBom.components || [];
+          const dependencyFrames = components
+            .filter(
+              (component) =>
+                component.name !== "rust-dataflow-repotest" &&
+                !String(component.purl || "").includes(
+                  "rust-dataflow-repotest",
+                ),
+            )
+            .reduce(
+              (total, component) =>
+                total +
+                ((component.evidence?.callstack?.frames || []).length > 0
+                  ? 1
+                  : 0),
+              0,
             );
-          });
-          if (dependencyEdges.length === 0) {
+          if (dependencyFrames === 0) {
             throw new Error(
-              "No dependency call edges in the --rusi-deps BOM; dependency analysis did not resolve into the call graph",
+              "No dependency callstack evidence in the --rusi-deps BOM; dependency analysis did not resolve into the call graph",
             );
           }
           console.log(
-            `dependency call edges: ${dependencyEdges.length} of ${edges.length}`,
+            `components with dependency callstack frames: ${dependencyFrames} of ${components.length}`,
           );
           EOF
         shell: bash
