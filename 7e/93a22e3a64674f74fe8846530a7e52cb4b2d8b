@@ -1,0 +1,39 @@
+bin/evinse.js
+  s_ad1f8ed61e1b31::t_d60a1fcc98df34 228-233
+.github/workflows/repotests.yml
+  s_ad1f8ed61e1b31::t_39978a41535874 2277-2370
+docs/ENV.md
+  s_ad1f8ed61e1b31::t_cdb91665b6babc 268
+lib/ecosystems/rusi.js
+  s_ad1f8ed61e1b31::t_238786920a1d87 1060,1209
+  s_ad1f8ed61e1b31::t_6b265acca27519 5-8,30,1017-1059,1061,1074-1076
+  s_ad1f8ed61e1b31::t_d21ad2f3fc869f 1062-1073
+  s_ad1f8ed61e1b31::t_110fe5f3bbd678 1186-1208,1210-1213,1221
+  s_ad1f8ed61e1b31::t_cf03ab3a5d59c0 4,1077
+docs/EVINSE.md
+  s_ad1f8ed61e1b31::t_737c507f49b629 175-192
+  s_ad1f8ed61e1b31::t_45f49ca4bd94d1 62
+lib/ecosystems/rusi.poku.js
+  s_ad1f8ed61e1b31::t_55c863709c3b68 657-660,1362-1363,1373,1385-1388,1400-1404,1415,1423-1427,1440-1443,1445,1462,1467-1470,1476-1482
+  s_ad1f8ed61e1b31::t_855b8401b2cfe2 1336-1342
+  s_ad1f8ed61e1b31::t_167b2b2fa1c20a 1372,1393,1399,1413-1414,1417,1444,1447,1459-1461,1463-1464
+  s_ad1f8ed61e1b31::t_620fffc244a96c 616-619,676-679,681
+  s_ad1f8ed61e1b31::t_7e1d3b46d617f3 995,1314-1335,1343-1361,1364-1371,1374-1384,1389-1392,1394-1398,1405-1412,1416,1418-1422,1428-1439,1446,1448-1458,1465-1466,1471-1475,1483-1490
+  s_ad1f8ed61e1b31::t_03108b18255252 592-596,656,696-700,746-750,862-866,941-945,991-994
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "7e93a22e3a64674f74fe8846530a7e52cb4b2d8b",
+  "prompts": {},
+  "sessions": {
+    "s_ad1f8ed61e1b31": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_3d154f1e-f339-4279-b605-3da88c92f6da",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
