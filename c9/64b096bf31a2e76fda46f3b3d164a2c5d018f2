@@ -1,0 +1,31 @@
+lib/inventory/dynamic.poku.js
+  s_7fbe5d854ea023::t_ef13344ec82705 3,6,532
+lib/stages/postgen/auditBom.poku.js
+  s_7fbe5d854ea023::t_27bf499240877a 7415
+lib/cli/cryptoTlsGroups.poku.js
+  s_7fbe5d854ea023::t_ef13344ec82705 10-17,29,48-53,55-78,103
+lib/inventory/tracedCrypto.poku.js
+  s_7fbe5d854ea023::t_27bf499240877a 962-968,1040-1043,1057,1099-1101
+  s_7fbe5d854ea023::t_6a92efac6d10ac 1102
+lib/inventory/tlsGroupConfig.poku.js
+  s_7fbe5d854ea023::t_27bf499240877a 15-22,88,122,232-234
+  s_7fbe5d854ea023::t_5840a6e13af49a 235
+lib/inventory/tlsKeyExchange.poku.js
+  s_7fbe5d854ea023::t_27bf499240877a 183-186,208-211,263-266,289-292,316-318,404-408,439-446,523-534
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "c964b096bf31a2e76fda46f3b3d164a2c5d018f2",
+  "prompts": {},
+  "sessions": {
+    "s_7fbe5d854ea023": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_3e1cc981-f4b7-4fd5-b8d0-7b9b56d51484",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
