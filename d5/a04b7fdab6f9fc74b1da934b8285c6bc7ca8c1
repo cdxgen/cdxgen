@@ -1,0 +1,23 @@
+lib/inventory/cbomRsaOracle.poku.js
+  s_48ee2e792b03eb::t_39d29c6581ec4d 1-387
+lib/inventory/cbomutils.poku.js
+  s_48ee2e792b03eb::t_2a6e531b8925cb 1931-2477
+lib/stages/postgen/auditBom.poku.js
+  s_48ee2e792b03eb::t_ec13e8e5bbdd1a 6741-6825
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "d5a04b7fdab6f9fc74b1da934b8285c6bc7ca8c1",
+  "prompts": {},
+  "sessions": {
+    "s_48ee2e792b03eb": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_0b22344a-9ba0-4b26-a170-a6d6f4970194",
+        "model": "unknown"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
