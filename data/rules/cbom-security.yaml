@@ -476,7 +476,7 @@
       "bomRef": $firstNonEmpty($."bom-ref", bom.serialNumber),
       "configSource": $prop($, 'cdx:crypto:tls:configSource')
     }
-  message: "TLS group configuration in '{{ name }}' ({{ $prop($, 'cdx:crypto:tls:configSource') }}) offers only '{{ $prop($, 'cdx:crypto:tls:configuredGroups') }}', which leaves out post-quantum key exchange"
+  message: "TLS group configuration at '{{ $prop($, 'cdx:crypto:sourceLocation') }}' ({{ $prop($, 'cdx:crypto:tls:configSource') }}) offers only '{{ $prop($, 'cdx:crypto:tls:configuredGroups') }}', which leaves out post-quantum key exchange"
   mitigation: "Add X25519MLKEM768 as the first group of the list (every major TLS library negotiates it with a classical fallback, so the change is safe on connections where the peer lacks it). Hybrid key shares make the ClientHello larger than one 1,500-byte packet, so test any middlebox on the path that cannot reassemble a split ClientHello before the change. Re-check the list when the TLS library is upgraded: the explicit setting keeps replacing whatever the new default would be."
   evidence: |
     {
