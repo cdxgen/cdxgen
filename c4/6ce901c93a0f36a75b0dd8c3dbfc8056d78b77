@@ -1,0 +1,29 @@
+lib/cli/managedBom.js
+  s_69c87b02cf69b2::t_d79cc845994208 173
+  s_69c87b02cf69b2::t_8a8ace1cbbcd1f 3035-3039,3041-3043
+lib/inventory/tlsGroupConfig.js
+  s_69c87b02cf69b2::t_8a8ace1cbbcd1f 17-20,488-493,495-498
+  s_69c87b02cf69b2::t_d79cc845994208 38-95
+  s_69c87b02cf69b2::t_c22711b630e5e3 325-341,343-361,364-377,385,397-400,417-423,425-436,500,502-504,513,557
+docs/CBOM_CERTIFICATES.md
+  s_69c87b02cf69b2::t_e8776a6a633fa8 267-275
+lib/inventory/tlsGroupConfig.poku.js
+  s_69c87b02cf69b2::t_2a5a2205044a33 1-9,18,373-380,410-413,420-423
+  s_69c87b02cf69b2::t_b0fcd2fb979a21 345-372,381-409,414-419,424-435
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "c46ce901c93a0f36a75b0dd8c3dbfc8056d78b77",
+  "prompts": {},
+  "sessions": {
+    "s_69c87b02cf69b2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "55ea4b70-6274-4c0d-8b9e-3b7e02e70413",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
