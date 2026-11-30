@@ -1,0 +1,71 @@
+test/data/cbom-tls-groups/apache2/classical.conf
+  s_7fbe5d854ea023::t_564e44a9fe1ed8 1-5
+test/data/cbom-tls-groups/java-hybrid/java.security
+  s_7fbe5d854ea023::t_564e44a9fe1ed8 1-2
+test/data/cbom-tls-groups/nginx/classical.conf
+  s_7fbe5d854ea023::t_564e44a9fe1ed8 1-5
+test/data/cbom-tls-groups/apache2/hybrid.conf
+  s_7fbe5d854ea023::t_564e44a9fe1ed8 1-6
+lib/inventory/tlsGroupConfig.js
+  s_7fbe5d854ea023::t_2f726dbe4c97c5 290
+  s_7fbe5d854ea023::t_ec170ed0ba00da 224-225,229-230,234-235
+  s_7fbe5d854ea023::t_f64d923cd8a0f3 1-141,143-157,159-223,226-228,231-233,236-264,266-289,291-345
+  s_7fbe5d854ea023::t_30ca6acf207ba0 265
+  s_7fbe5d854ea023::t_0d7df7833d05b7 142,158
+test/data/cbom-tls-groups/java-classical/java.security
+  s_7fbe5d854ea023::t_564e44a9fe1ed8 1-2
+test/data/cbom-tls-groups/openssl-hybrid/openssl.cnf
+  s_7fbe5d854ea023::t_564e44a9fe1ed8 1-12
+lib/inventory/tlsGroupConfig.poku.js
+  s_7fbe5d854ea023::t_5ef9d53233e2f3 1-95,98-140,142-235
+  s_7fbe5d854ea023::t_0902f0447866a3 96-97,141
+lib/cli/managedBom.js
+  s_7fbe5d854ea023::t_821029d18949e6 172-175
+  s_7fbe5d854ea023::t_aa31be17cc9e01 2998-3039
+  s_3c9d2cf4cc7896::t_d248baf0907c82 171,3040
+test/data/cbom-tls-groups/openssl-classical/openssl.cnf
+  s_7fbe5d854ea023::t_564e44a9fe1ed8 1-16
+lib/stages/postgen/auditBom.poku.js
+  s_7fbe5d854ea023::t_bced390c53ba7c 7390-7392
+  s_7fbe5d854ea023::t_b52522708af284 7326-7389,7393-7421
+test/data/cbom-tls-groups/nginx/hybrid.conf
+  s_7fbe5d854ea023::t_564e44a9fe1ed8 1-6
+data/rules/cbom-security.yaml
+  s_7fbe5d854ea023::t_e06715698ac8a4 454-510
+test/data/cbom-tls-groups/random.conf
+  s_7fbe5d854ea023::t_564e44a9fe1ed8 1-2
+lib/cli/cryptoTlsGroups.poku.js
+  s_7fbe5d854ea023::t_f5f0369720cc11 1-9,11-51,54,56-99,101-136,138-153
+  s_7fbe5d854ea023::t_6efb53bd8c8bfc 10,137
+  s_7fbe5d854ea023::t_b2b2ad56753a3a 52-53,55,100
+test/data/cbom-tls-groups/nginx/commented.conf
+  s_7fbe5d854ea023::t_564e44a9fe1ed8 1-5
+test/data/cbom-tls-groups/nginx.conf
+  s_7fbe5d854ea023::t_564e44a9fe1ed8 1-8
+test/data/cbom-tls-groups/openssl-unreferenced/openssl.cnf
+  s_7fbe5d854ea023::t_564e44a9fe1ed8 1-4
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "b30decad4ba11aea76795a6522d1b94aded714e3",
+  "prompts": {},
+  "sessions": {
+    "s_3c9d2cf4cc7896": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_e804091d-8bda-4b0a-9012-67329fe226a7",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    },
+    "s_7fbe5d854ea023": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_3e1cc981-f4b7-4fd5-b8d0-7b9b56d51484",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
