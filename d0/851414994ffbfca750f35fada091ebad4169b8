@@ -1,0 +1,20 @@
+lib/inventory/analyzer.js
+  s_48ee2e792b03eb::t_0fef2b870d53f2 5337-5344,5358
+  s_48ee2e792b03eb::t_4453be0e40cbb2 4622-4624,5345-5357,5663,5698-5744,7270-7279,7291,7636-7648,7660,7699-7704,7706,7708-7713,7716,7722-7725,7727-7740,7753
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "d0851414994ffbfca750f35fada091ebad4169b8",
+  "prompts": {},
+  "sessions": {
+    "s_48ee2e792b03eb": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_0b22344a-9ba0-4b26-a170-a6d6f4970194",
+        "model": "unknown"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
