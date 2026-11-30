@@ -66,13 +66,13 @@ export declare function selectCargoProject(dir: string, options?: Object): {
 export declare function resolveCargoProjectDir(dir: string, options?: Object): string;
 /**
  * Whether the installed rusi can analyze resolved dependency crates
- * (`--deps`) and opt out of its dependency package cache (`--no-cache`).
+ * (`--deps`) and opt out of its on-disk cache (`--no-cache`).
  *
- * The answer comes from one probe of the subcommand's help text, remembered
- * per executable, so it follows the binary and not a version number. The two
- * flags do not have to be present together: an older rusi that knows `--deps`
- * but not `--no-cache` reports `{ deps: true, noCache: false }`, and cdxgen
- * then passes `--deps` alone and sets no cache variables.
+ * The answer comes from the subcommand's help text, so it follows the binary
+ * and not a version number. The two flags do not have to be present
+ * together: a rusi that knows `--deps` but not `--no-cache` reports
+ * `{ deps: true, noCache: false }`, and cdxgen then passes `--deps` alone and
+ * sets no cache variables.
  *
  * @param {string} executable Path of the rusi binary
  * @param {string} mode `analyze` or `cryptos`
@@ -83,8 +83,9 @@ export declare function rusiDepsSupport(executable: string, mode?: string): {
     noCache: boolean;
 };
 /**
- * The environment a rusi child process runs with, pointing its dependency
- * package cache into cdxgen's cache directory.
+ * The environment a rusi child process runs with, pointing rusi's on-disk
+ * cache (dependency packages and compiler backend outputs) into cdxgen's
+ * cache directory.
  *
  * The user's own `RUSI_CACHE_DIR` wins: cdxgen only fills in a default when
  * the variable is unset. Environment variables are read through

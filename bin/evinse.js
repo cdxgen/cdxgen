@@ -231,6 +231,12 @@ const args = yargs(hideBin(process.argv))
     default: false,
     type: "boolean",
   })
+  .option("cache", {
+    type: "boolean",
+    default: true,
+    description:
+      "Use on-disk caches, such as rusi's dependency package cache. Pass --no-cache to run without them.",
+  })
   .option("force", {
     description: "Force creation of the database",
     default: false,
@@ -359,6 +365,13 @@ const evinseArt = `
 
 if (readEnvironmentVariable("CDXGEN_NODE_OPTIONS")) {
   process.env.NODE_OPTIONS = `${process.env.NODE_OPTIONS || ""} ${process.env.CDXGEN_NODE_OPTIONS}`;
+}
+
+// `--no-cache` is a front-end for CDXGEN_NO_CACHE, which every on-disk cache
+// reads. Declared as `cache` (default true) so yargs' boolean negation
+// produces the flag.
+if (args.cache === false) {
+  process.env.CDXGEN_NO_CACHE = "true";
 }
 
 console.log(evinseArt);

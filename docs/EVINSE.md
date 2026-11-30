@@ -60,6 +60,7 @@ evinse -i bom.json -o bom.evinse.json -l java --with-data-flow .
 | `--rusi-dataflow`                | `none` or `security`     | Rusi data-flow mode. Defaults to security with --with-data-flow, research profile, or --deep, and none otherwise.    |
 | `--rusi-patterns`                | off                      | Custom Rusi data-flow pattern JSON file.                                                                             |
 | `--rusi-deps`                    | off, on with `--profile research` | Analyze the resolved dependency crates, so calls into dependencies resolve into dependency evidence. The dependency package cache under the cdxgen cache directory then pays off on the next run; `--no-cache` and secure mode disable it for the run. |
+| `--no-cache`                     | off                      | Run without on-disk caches, such as rusi's dependency package cache (sets `CDXGEN_NO_CACHE` for the run).           |
 | `--force`                        | off                      | Rebuild the evidence database                                                                                        |
 | `--install-deps`                 | on, off in secure mode   | Let evinse run the project's build tools (Maven, SwiftPM, rusi's cargo). Pass `--no-install-deps` for untrusted code |
 | `--skip-maven-collector`         | off                      | Skip Maven and Gradle cache collection                                                                               |
@@ -186,9 +187,11 @@ re-analyzes only what changed. cdxgen points rusi at
 `<cdxgen cache directory>/rusi` by setting `RUSI_CACHE_DIR` in the rusi
 process only; a `RUSI_CACHE_DIR` you set yourself wins, so CI can keep the
 cache across jobs by pointing it at a directory the job restores (for example
-an `actions/cache` step keyed on `Cargo.lock`). `--no-cache` and secure mode
-disable the cache for the run, and a rusi without `--no-cache` support gets
-`--deps` alone and no cache variables.
+an `actions/cache` step keyed on `Cargo.lock`). `--no-cache`, `CDXGEN_NO_CACHE`
+and secure mode disable the cache for the run, and a rusi without
+`--no-cache` support gets `--deps` alone and no cache variables. The
+compiler backend (`--rusi-backend compiler`) keeps its per-crate outputs in
+the same cache directory, with or without `--rusi-deps`.
 
 ### .NET evidence powered by dosai
 
