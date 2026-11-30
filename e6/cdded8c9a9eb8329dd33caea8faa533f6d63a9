@@ -1,0 +1,21 @@
+lib/cli/managedBom.js
+  s_69c87b02cf69b2::t_e58622a76f916a 3004-3006,3011,3014
+lib/cli/cryptoTlsGroups.poku.js
+  s_69c87b02cf69b2::t_a31899d22ba98b 180-193
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "e6cdded8c9a9eb8329dd33caea8faa533f6d63a9",
+  "prompts": {},
+  "sessions": {
+    "s_69c87b02cf69b2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "55ea4b70-6274-4c0d-8b9e-3b7e02e70413",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
