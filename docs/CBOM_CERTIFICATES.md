@@ -264,8 +264,15 @@ becomes one `protocol` component carrying `cdx:crypto:tls:configuredGroups`,
 rule CBS-007 reports a list that leaves the hybrid groups out: an explicit
 list replaces the library default, so a pre-hybrid list disables
 post-quantum key exchange even on an upgraded library. Comments, `auto`
-values and sections nothing refers to are not read, and includes are never
-followed.
+values and sections nothing refers to are not read. In a container or rootfs
+scan an absolute `.include` in `openssl.cnf` is followed inside the image,
+which is how a distribution's system-wide crypto policy is read: on RHEL 9
+and UBI 9 the DEFAULT policy sets `Groups` without any ML-KEM group, so
+OpenSSL 3.5 there offers no hybrid group even though its own default would.
+The library component still records the library default; the protocol
+component and CBS-007 show the policy that replaces it. A source scan does
+not follow includes, because an absolute path there names the scanning
+host's own files.
 
 **Observed handshakes.** A traced run's egress proxy reads the cleartext
 hellos of each tunnel, so the `dynamic-<host>-<port>` service carries what
