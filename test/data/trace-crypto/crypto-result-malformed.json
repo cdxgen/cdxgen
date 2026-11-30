@@ -1,0 +1,28 @@
+{
+  "ciphers": [
+    {
+      "name": "TLS_AES_128_GCM_SHA256",
+      "ianaName": "TLS_AES_128_GCM_SHA256",
+      "protocol": "TLSv1.3",
+      "group": "CURVE-X25519-PQ",
+      "host": "junk.fixture.test:443",
+      "offeredGroups": [
+        "not-a-group",
+        "x25519",
+        "TLS_CURVE_42",
+        "0x12G8"
+      ],
+      "keyShareGroups": [
+        "x25519",
+        "pq-kyber"
+      ],
+      "retryKeyShareGroups": [
+        "X25519MLKEM768"
+      ],
+      "clientHelloBytes": "many",
+      "pqOutcome": "maybe",
+      "source": "proxy"
+    }
+  ],
+  "platform": "linux"
+}

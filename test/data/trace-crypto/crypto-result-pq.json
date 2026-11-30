@@ -1,0 +1,59 @@
+{
+  "ciphers": [
+    {
+      "name": "TLS_AES_128_GCM_SHA256",
+      "ianaName": "TLS_AES_128_GCM_SHA256",
+      "ianaId": 4865,
+      "protocol": "TLSv1.3",
+      "bits": 128,
+      "keyExchange": "ECDHE+ML-KEM",
+      "encryption": "AES",
+      "encryptionBits": 128,
+      "hash": "SHA256",
+      "mode": "GCM",
+      "group": "X25519MLKEM768",
+      "postQuantum": true,
+      "host": "pq.fixture.test:443",
+      "serverName": "fixture.test",
+      "offeredGroups": [
+        "X25519MLKEM768",
+        "x25519",
+        "secp256r1",
+        "secp384r1",
+        "secp521r1"
+      ],
+      "keyShareGroups": [
+        "X25519MLKEM768",
+        "x25519"
+      ],
+      "clientHelloBytes": 1501,
+      "pqOutcome": "negotiated",
+      "source": "proxy"
+    },
+    {
+      "name": "TLS_AES_128_GCM_SHA256",
+      "ianaName": "TLS_AES_128_GCM_SHA256",
+      "ianaId": 4865,
+      "protocol": "TLSv1.3",
+      "bits": 128,
+      "keyExchange": "ECDHE",
+      "encryption": "AES",
+      "encryptionBits": 128,
+      "hash": "SHA256",
+      "mode": "GCM",
+      "group": "secp256r1",
+      "host": "classical.fixture.test:443",
+      "offeredGroups": [
+        "secp256r1",
+        "secp384r1"
+      ],
+      "keyShareGroups": [
+        "secp256r1"
+      ],
+      "clientHelloBytes": 287,
+      "pqOutcome": "not-offered",
+      "source": "proxy"
+    }
+  ],
+  "platform": "darwin"
+}
