@@ -1,0 +1,105 @@
+test/data/cbom-js-rsa/encryption/f-own-key-options.js
+  s_48ee2e792b03eb::t_24218d57d24a22 1-9
+test/data/cbom-js-rsa/extra/x11-gen-options-name.js
+  s_48ee2e792b03eb::t_e6a8fb6e15afd0 1-8
+test/data/cbom-js-rsa/encryption/d-options-name.js
+  s_48ee2e792b03eb::t_24218d57d24a22 1-9
+test/data/cbom-js-rsa/signature/f-sign-pss.js
+  s_48ee2e792b03eb::t_24218d57d24a22 1-8
+test/data/cbom-js-rsa/extra/x05-loaded-key.js
+  s_48ee2e792b03eb::t_e6a8fb6e15afd0 1-11
+test/data/cbom-js-rsa/extra/x06-createsign-unchained.js
+  s_48ee2e792b03eb::t_e6a8fb6e15afd0 1-21
+test/data/cbom-js-rsa/encryption/g-no-padding.js
+  s_48ee2e792b03eb::t_24218d57d24a22 1-8
+test/data/cbom-js-rsa/extra/x01-destructured-import.js
+  s_48ee2e792b03eb::t_e6a8fb6e15afd0 1-14
+test/data/cbom-js-rsa/encryption/a-options.js
+  s_48ee2e792b03eb::t_24218d57d24a22 1-8
+test/data/cbom-js-rsa/extra2/y01-jwt-default-name.js
+  s_48ee2e792b03eb::t_e6a8fb6e15afd0 1-5
+test/data/cbom-js-rsa/extra2/y02-padding-param.js
+  s_48ee2e792b03eb::t_e6a8fb6e15afd0 1-10
+test/data/cbom-js-rsa/extra/x02-esm-named.mjs
+  s_48ee2e792b03eb::t_e6a8fb6e15afd0 1-9
+test/data/cbom-js-rsa/signature/package.json
+  s_48ee2e792b03eb::t_24218d57d24a22 1
+test/data/cbom-js-rsa/extra/x03-namespace.mjs
+  s_48ee2e792b03eb::t_e6a8fb6e15afd0 1-6
+test/data/cbom-js-rsa/encryption/c-decrypt-key.js
+  s_48ee2e792b03eb::t_24218d57d24a22 1-8
+test/data/cbom-js-rsa/extra/x12-webcrypto-name.mjs
+  s_48ee2e792b03eb::t_e6a8fb6e15afd0 1-13
+test/data/cbom-js-rsa/signature/c-sign-own-key.js
+  s_48ee2e792b03eb::t_24218d57d24a22 1-9
+test/data/cbom-js-rsa/signature/d-sign-own-key-pss.js
+  s_48ee2e792b03eb::t_24218d57d24a22 1-10
+test/data/cbom-js-rsa/signature/e-sign-own-pss-key.js
+  s_48ee2e792b03eb::t_24218d57d24a22 1-9
+test/data/cbom-js-rsa/extra/x13-jwt-options-name.js
+  s_48ee2e792b03eb::t_e6a8fb6e15afd0 1-16
+test/data/cbom-js-rsa/extra/x15-cross-file-options.js
+  s_48ee2e792b03eb::t_e6a8fb6e15afd0 1-8
+test/data/cbom-js-rsa/signature/g-verify-pss.js
+  s_48ee2e792b03eb::t_24218d57d24a22 1-8
+test/data/cbom-js-rsa/extra/x07-sign-options-name.js
+  s_48ee2e792b03eb::t_e6a8fb6e15afd0 1-9
+test/data/cbom-js-rsa/extra/x09-scheme-digest.js
+  s_48ee2e792b03eb::t_e6a8fb6e15afd0 1-14
+test/data/cbom-js-rsa/extra/x14-ec-padding-hint.js
+  s_48ee2e792b03eb::t_e6a8fb6e15afd0 1-13
+test/data/cbom-js-rsa/encryption/package.json
+  s_48ee2e792b03eb::t_24218d57d24a22 1
+test/data/cbom-js-rsa/matrix/m01-digest-matrix.js
+  s_48ee2e792b03eb::t_e6a8fb6e15afd0 1-15
+test/data/cbom-js-rsa/signature/i-createsign-pss.js
+  s_48ee2e792b03eb::t_24218d57d24a22 1-11
+test/data/cbom-js-rsa/extra/x15-shared.js
+  s_48ee2e792b03eb::t_e6a8fb6e15afd0 1-2
+test/data/cbom-js-rsa/matrix/package.json
+  s_48ee2e792b03eb::t_e6a8fb6e15afd0 1
+test/data/cbom-js-rsa/signature/a-private-encrypt.js
+  s_48ee2e792b03eb::t_24218d57d24a22 1-8
+test/data/cbom-js-rsa/encryption/e-own-key.js
+  s_48ee2e792b03eb::t_24218d57d24a22 1-9
+test/data/cbom-js-rsa/extra/x17-oaep-sha1-explicit.js
+  s_48ee2e792b03eb::t_e6a8fb6e15afd0 1-10
+test/data/cbom-js-rsa/encryption/b-key.js
+  s_48ee2e792b03eb::t_24218d57d24a22 1-8
+test/data/cbom-js-rsa/signature/j-sign-key.js
+  s_48ee2e792b03eb::t_24218d57d24a22 1-8
+test/data/cbom-js-rsa/extra/package.json
+  s_48ee2e792b03eb::t_e6a8fb6e15afd0 1
+test/data/cbom-js-rsa/extra/x08-other-key-types.js
+  s_48ee2e792b03eb::t_e6a8fb6e15afd0 1-30
+test/data/cbom-js-rsa/extra/x10-async-callback.js
+  s_48ee2e792b03eb::t_e6a8fb6e15afd0 1-11
+test/data/cbom-js-rsa/extra2/package.json
+  s_48ee2e792b03eb::t_e6a8fb6e15afd0 1
+test/data/cbom-js-rsa/signature/h-sign-pkcs1.js
+  s_48ee2e792b03eb::t_24218d57d24a22 1-8
+test/data/cbom-js-rsa/extra/x16-ts-typed.ts
+  s_48ee2e792b03eb::t_e6a8fb6e15afd0 1-10
+test/data/cbom-js-rsa/extra2/y03-pss-key-params.js
+  s_48ee2e792b03eb::t_e6a8fb6e15afd0 1-11
+test/data/cbom-js-rsa/extra/x04-padding-name.js
+  s_48ee2e792b03eb::t_e6a8fb6e15afd0 1-13
+test/data/cbom-js-rsa/signature/b-public-decrypt.js
+  s_48ee2e792b03eb::t_24218d57d24a22 1-8
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "ed79e1634839ccd9cc325fa480642fcafe826b8c",
+  "prompts": {},
+  "sessions": {
+    "s_48ee2e792b03eb": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_0b22344a-9ba0-4b26-a170-a6d6f4970194",
+        "model": "unknown"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}

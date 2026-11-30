@@ -1,0 +1,20 @@
+lib/inventory/cbomutils.js
+  s_48ee2e792b03eb::t_d6bf779e82e1b0 1015-1025,1107-1113
+  s_48ee2e792b03eb::t_be7a04980558b2 1114
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "ea7cf19df1fb80f77cce828f11301e2a0439dcec",
+  "prompts": {},
+  "sessions": {
+    "s_48ee2e792b03eb": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_0b22344a-9ba0-4b26-a170-a6d6f4970194",
+        "model": "unknown"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}

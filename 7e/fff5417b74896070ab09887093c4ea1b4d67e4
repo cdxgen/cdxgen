@@ -1,0 +1,23 @@
+docs/CUSTOM_PROPERTIES.md
+  s_48ee2e792b03eb::t_00ccc693d737b4 1934,2570
+docs/BOM_AUDIT.md
+  s_48ee2e792b03eb::t_b3e3b7bc5cdf54 715-716
+docs/ADVANCED.md
+  s_48ee2e792b03eb::t_06a0a8d91cbdb1 1456-1498
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "7efff5417b74896070ab09887093c4ea1b4d67e4",
+  "prompts": {},
+  "sessions": {
+    "s_48ee2e792b03eb": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_0b22344a-9ba0-4b26-a170-a6d6f4970194",
+        "model": "unknown"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}

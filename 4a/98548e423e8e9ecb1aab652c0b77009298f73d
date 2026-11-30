@@ -1,0 +1,29 @@
+lib/inventory/cbomutils.js
+  s_48ee2e792b03eb::t_f4b530a0db4773 15-19,996-1001,1014,1025,1028-1030,1032-1034,1049-1051,1055-1058,1062-1071,1073-1074,1079-1080
+  s_48ee2e792b03eb::t_4d6cff35e23e92 954-967
+  s_48ee2e792b03eb::t_965e871cceee4a 14,1075-1077,1081-1083
+lib/inventory/analyzer.js
+  s_48ee2e792b03eb::t_413790a8308369 6335
+  s_48ee2e792b03eb::t_fd2743c9ba97c4 5402-5406,7518-7554
+  s_48ee2e792b03eb::t_965e871cceee4a 32,6292,7686-7701,7715,8194-8231,8236
+  s_48ee2e792b03eb::t_dd6fae11e974ec 7294-7296
+  s_48ee2e792b03eb::t_b115c3b9dca0eb 7297-7304,7325-7342,7349,7352,7729-7739,7763-7782,7789,7792
+lib/inventory/digestNames.js
+  s_48ee2e792b03eb::t_18fcc1aa6c3270 1-142
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "4a98548e423e8e9ecb1aab652c0b77009298f73d",
+  "prompts": {},
+  "sessions": {
+    "s_48ee2e792b03eb": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_0b22344a-9ba0-4b26-a170-a6d6f4970194",
+        "model": "unknown"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}

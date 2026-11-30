@@ -1,0 +1,52 @@
+types/lib/inventory/analyzerScope.d.ts
+  s_bc9f2ea9f43568::t_1e22f662af0136 1
+types/lib/inventory/digestNames.d.ts
+  s_bc9f2ea9f43568::t_1e22f662af0136 1-39
+types/lib/inventory/cryptoAlgorithmFamily.d.ts
+  s_bc9f2ea9f43568::t_1e22f662af0136 2-12,35-39
+  s_bc9f2ea9f43568::t_729318798efa2d 1
+types/lib/inventory/cbomutils.d.ts
+  s_bc9f2ea9f43568::t_1e22f662af0136 10-14
+types/lib/evinser/evinser.d.ts
+  s_bc9f2ea9f43568::t_1e22f662af0136 31-33
+types/lib/inventory/analyzer.d.ts
+  s_bc9f2ea9f43568::t_1e22f662af0136 90-93,96,101-105,118-124
+types/lib/cli/index.d.ts.map
+  s_bc9f2ea9f43568::t_a77130633049c7 1
+types/lib/evinser/evinser.d.ts.map
+  s_bc9f2ea9f43568::t_a9b63265c969e9 1
+types/lib/inventory/analyzer.d.ts.map
+  s_bc9f2ea9f43568::t_f11384050c73b2 1
+types/lib/inventory/analyzerScope.d.ts.map
+  s_bc9f2ea9f43568::t_ba13dd34b8fb9f 1
+types/lib/inventory/cbomutils.d.ts.map
+  s_bc9f2ea9f43568::t_05e27a5db015db 1
+types/lib/inventory/cryptoAlgorithmFamily.d.ts.map
+  s_bc9f2ea9f43568::t_27c05261b10d1b 1
+types/lib/inventory/digestNames.d.ts.map
+  s_bc9f2ea9f43568::t_d9a88912205652 1
+types/lib/inventory/pqcMigration.d.ts.map
+  s_bc9f2ea9f43568::t_29cef75ffa11e5 1
+types/lib/inventory/protobom.d.ts.map
+  s_bc9f2ea9f43568::t_96c947ed286a1f 1
+types/lib/managers/binary.d.ts.map
+  s_bc9f2ea9f43568::t_394139d1035b72 1
+types/lib/stages/postgen/specVersionCompat.d.ts.map
+  s_bc9f2ea9f43568::t_0d27b427b881fa 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "95ad8bbadfaf88db156fba6c1406af8a58f2559e",
+  "prompts": {},
+  "sessions": {
+    "s_bc9f2ea9f43568": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "0dc2ce7a-e7b7-40bf-8d23-0ddd59b0f944",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}

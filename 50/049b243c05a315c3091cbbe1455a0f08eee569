@@ -1,0 +1,25 @@
+lib/inventory/cbomutils.js
+  s_48ee2e792b03eb::t_28b896268f9ba8 668-670,968,1096-1118,1467,1641-1645
+  s_48ee2e792b03eb::t_a7751044a6d045 1646
+lib/inventory/analyzer.js
+  s_48ee2e792b03eb::t_d11402039b9fd8 4680,7977,7997-8005
+  s_48ee2e792b03eb::t_4bee50cacc963a 8006-8007
+data/rules/cbom-security.yaml
+  s_48ee2e792b03eb::t_0f0dc1c7ca10f2 72-127
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "50049b243c05a315c3091cbbe1455a0f08eee569",
+  "prompts": {},
+  "sessions": {
+    "s_48ee2e792b03eb": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_0b22344a-9ba0-4b26-a170-a6d6f4970194",
+        "model": "unknown"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}

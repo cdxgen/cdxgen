@@ -1,0 +1,37 @@
+lib/inventory/analyzer.js
+  s_48ee2e792b03eb::t_d6f0f217c90bfb 4607-4609,4612,4615,4619,4626-4627
+  s_48ee2e792b03eb::t_15816df20d8d56 6287,6290-6294,6307
+  s_48ee2e792b03eb::t_9da13f33108113 6381,6392
+  s_48ee2e792b03eb::t_81fe464baa3370 7065
+  s_48ee2e792b03eb::t_f0d74fcadac78b 5983,7598-7612,7614-7615,7617,7619-7646,7648,7650-7663
+  s_48ee2e792b03eb::t_a1758e26c65122 7547-7556,7567
+  s_48ee2e792b03eb::t_ac74ee37366184 7192-7201,7212
+  s_48ee2e792b03eb::t_706f2437c59723 5616-5620,6353-6356
+  s_48ee2e792b03eb::t_053a9a6c7dfc5a 5594-5608,5610-5615,5621-5625,5627-5641,5643-5691,5984
+  s_48ee2e792b03eb::t_236e0ac4abc0c0 5609,5626,5642
+  s_48ee2e792b03eb::t_a58e69cd05ff27 4622-4625
+  s_48ee2e792b03eb::t_a2f5904136bc2a 6295-6300,6368-6369,6465-6469
+  s_48ee2e792b03eb::t_828915e8c12a3b 5974-5982
+  s_48ee2e792b03eb::t_8d72972705e2ee 5692-5701,7736,7738-7739,7798,7800-7801,7837,7839-7840
+  s_48ee2e792b03eb::t_318cd675b45dbe 7094,7107,7136,7151
+  s_48ee2e792b03eb::t_ffaf0818d0687c 6346,6348-6352
+  s_48ee2e792b03eb::t_46e368f8cfadab 7478-7481
+  s_48ee2e792b03eb::t_471c2552007dcb 5315-5323,5325-5329,5331,5333
+  s_48ee2e792b03eb::t_2807b0d801b5d9 7577,7580-7581,7583-7584
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "fc83c82fdde91b76470e50caa151dde583aaf43e",
+  "prompts": {},
+  "sessions": {
+    "s_48ee2e792b03eb": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_0b22344a-9ba0-4b26-a170-a6d6f4970194",
+        "model": "unknown"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
