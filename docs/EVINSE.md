@@ -59,6 +59,7 @@ evinse -i bom.json -o bom.evinse.json -l java --with-data-flow .
 | `--rusi-callgraph`               | `static`                 | Rusi call graph mode.                                                                                                |
 | `--rusi-dataflow`                | `none` or `security`     | Rusi data-flow mode. Defaults to security with --with-data-flow, research profile, or --deep, and none otherwise.    |
 | `--rusi-patterns`                | off                      | Custom Rusi data-flow pattern JSON file.                                                                             |
+| `--rusi-deps`                    | off, on with `--profile research` | Analyze the resolved dependency crates, so calls into dependencies resolve into dependency evidence. The dependency package cache under the cdxgen cache directory then pays off on the next run; `--no-cache` and secure mode disable it for the run. |
 | `--force`                        | off                      | Rebuild the evidence database                                                                                        |
 | `--install-deps`                 | on, off in secure mode   | Let evinse run the project's build tools (Maven, SwiftPM, rusi's cargo). Pass `--no-install-deps` for untrusted code |
 | `--skip-maven-collector`         | off                      | Skip Maven and Gradle cache collection                                                                               |
@@ -170,6 +171,24 @@ After enrichment, import the BOM into `cdxi` and use `.golemsummary`, `.golemhot
 ### Rust evidence powered by rusi
 
 For Rust projects, `evinse -l rust` uses the bundled `rusi` help from `@cdxgen/cdxgen-plugins-bin` when available.
+
+`--rusi-deps` analyzes the resolved dependency crates too, so a call from the
+project into a dependency resolves into dependency evidence instead of staying
+external: call-graph edges land on dependency functions and data-flow slices
+can cross the project boundary. `--profile research` implies it. The option
+needs a rusi whose help documents `--deps`; an older one analyzes the project
+alone, exactly as without the option.
+
+Dependency analysis is what makes the dependency package cache pay off. Rusi
+caches what it computes per dependency package under its cache directory and
+reloads it on the next run, so the second evinse run over the same checkout
+re-analyzes only what changed. cdxgen points rusi at
+`<cdxgen cache directory>/rusi` by setting `RUSI_CACHE_DIR` in the rusi
+process only; a `RUSI_CACHE_DIR` you set yourself wins, so CI can keep the
+cache across jobs by pointing it at a directory the job restores (for example
+an `actions/cache` step keyed on `Cargo.lock`). `--no-cache` and secure mode
+disable the cache for the run, and a rusi without `--no-cache` support gets
+`--deps` alone and no cache variables.
 
 ### .NET evidence powered by dosai
 

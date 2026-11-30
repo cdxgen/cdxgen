@@ -2274,6 +2274,100 @@ jobs:
           );
           EOF
         shell: bash
+      - name: repotests rust dependency analysis with the package cache
+        run: |
+          RUSI_CMD="$(node --input-type=module <<'EOF'
+          import { resolvePluginBinary } from "./lib/inventory/plugins.js";
+
+          const cmd = resolvePluginBinary("rusi");
+          if (cmd) {
+            console.log(cmd);
+          }
+          EOF
+          )"
+          if [ -z "$RUSI_CMD" ]; then
+            echo "Unable to resolve the bundled rusi plugin binary" >&2
+            exit 1
+          fi
+          cd test/data/rust-dataflow-repotest
+          cargo fetch || true
+          cd "$GITHUB_WORKSPACE"
+
+          # Two evinse runs with --rusi-deps: the first fills the dependency
+          # package cache, the second reads it. The run must produce
+          # dependency call edges, and the second run prints its time next
+          # to the first's; CI timing is too noisy to assert on.
+          node --input-type=module - "$RUSI_CMD" <<'EOF'
+          import { spawnSync } from "node:child_process";
+          import { readFileSync } from "node:fs";
+
+          const rusi = process.argv[2];
+          const probe = spawnSync(rusi, ["analyze", "--help"], { encoding: "utf-8" });
+          const help = `${probe.stdout || ""}${probe.stderr || ""}`;
+          if (!/--deps\b/.test(help)) {
+            throw new Error(
+              "The bundled rusi does not document --deps; update the plugins-bin dependency",
+            );
+          }
+
+          const times = [];
+          let secondBom = null;
+          for (const run of ["first", "second"]) {
+            const started = Date.now();
+            const result = spawnSync(
+              "node",
+              [
+                "bin/evinse.js",
+                "-i",
+                "bomresults/bom-rust-dataflow-fixture.json",
+                "-o",
+                `bomresults/bom-rust-deps-${run}.evinse.json`,
+                "-l",
+                "rust",
+                "--with-data-flow",
+                "--rusi-deps",
+                "test/data/rust-dataflow-repotest",
+              ],
+              { encoding: "utf-8", env: { ...process.env, RUSI_CMD: rusi } },
+            );
+            if (result.status !== 0) {
+              throw new Error(`evinse ${run} run failed: ${result.stderr}`);
+            }
+            times.push(`${run}: ${((Date.now() - started) / 1000).toFixed(1)}s`);
+            if (run === "second") {
+              secondBom = JSON.parse(
+                readFileSync(
+                  "bomresults/bom-rust-deps-second.evinse.json",
+                  "utf-8",
+                ),
+              );
+            }
+          }
+          console.log(`rusi --deps run times: ${times.join(", ")}`);
+
+          // Dependency call edges: an edge whose caller or callee lives in a
+          // crate other than the analyzed project's. The app depends on the
+          // sha2 crate, so a resolved dependency node means --deps worked.
+          const nodes = secondBom.call_graph?.nodes || [];
+          const edges = secondBom.call_graph?.edges || [];
+          const nodeById = new Map(nodes.map((node) => [node.id, node]));
+          const dependencyEdges = edges.filter((edge) => {
+            const target = nodeById.get(edge.target_id) || {};
+            return (
+              target.purl &&
+              !String(target.purl).includes("rust-dataflow-repotest")
+            );
+          });
+          if (dependencyEdges.length === 0) {
+            throw new Error(
+              "No dependency call edges in the --rusi-deps BOM; dependency analysis did not resolve into the call graph",
+            );
+          }
+          console.log(
+            `dependency call edges: ${dependencyEdges.length} of ${edges.length}`,
+          );
+          EOF
+        shell: bash
 
   gradle-fixture-hosted:
     runs-on: ubuntu-latest

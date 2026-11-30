@@ -225,6 +225,12 @@ const args = yargs(hideBin(process.argv))
   .option("rusi-patterns", {
     description: "Custom Rusi data-flow pattern JSON file.",
   })
+  .option("rusi-deps", {
+    description:
+      "Analyze the resolved dependency crates too, so a call into a dependency resolves into dependency evidence and reuse of the dependency analysis between runs pays off. Implied by --profile research; needs a rusi that documents --deps. The dependency package cache lives under the cdxgen cache directory unless RUSI_CACHE_DIR is set, and is disabled by --no-cache and in secure mode.",
+    default: false,
+    type: "boolean",
+  })
   .option("force", {
     description: "Force creation of the database",
     default: false,

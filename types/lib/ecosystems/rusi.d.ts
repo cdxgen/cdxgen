@@ -65,6 +65,38 @@ export declare function selectCargoProject(dir: string, options?: Object): {
  */
 export declare function resolveCargoProjectDir(dir: string, options?: Object): string;
 /**
+ * Whether the installed rusi can analyze resolved dependency crates
+ * (`--deps`) and opt out of its dependency package cache (`--no-cache`).
+ *
+ * The answer comes from one probe of the subcommand's help text, remembered
+ * per executable, so it follows the binary and not a version number. The two
+ * flags do not have to be present together: an older rusi that knows `--deps`
+ * but not `--no-cache` reports `{ deps: true, noCache: false }`, and cdxgen
+ * then passes `--deps` alone and sets no cache variables.
+ *
+ * @param {string} executable Path of the rusi binary
+ * @param {string} mode `analyze` or `cryptos`
+ * @returns {{deps: boolean, noCache: boolean}} Which flags the binary documents
+ */
+export declare function rusiDepsSupport(executable: string, mode?: string): {
+    deps: boolean;
+    noCache: boolean;
+};
+/**
+ * The environment a rusi child process runs with, pointing its dependency
+ * package cache into cdxgen's cache directory.
+ *
+ * The user's own `RUSI_CACHE_DIR` wins: cdxgen only fills in a default when
+ * the variable is unset. Environment variables are read through
+ * `readEnvironmentVariable` so a dry-run reports them; the parent process's
+ * environment is passed through for cargo and rustc, which the run needs,
+ * and `process.env` is never written.
+ *
+ * @returns {Object} The child process environment.
+ * @private
+ */
+export declare function rusiChildEnv(): Object;
+/**
  * Whether the installed rusi can analyze every crate below a directory in one
  * report (`--discover`, with `--exclude`). The answer comes from the help text
  * of the subcommand, so it follows the binary and not a version number, and it
