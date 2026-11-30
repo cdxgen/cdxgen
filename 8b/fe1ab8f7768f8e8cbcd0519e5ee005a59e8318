@@ -1,0 +1,31 @@
+bin/evinse.js
+  s_9a841b6bccbee8::t_0a82be21b62d2a 234-239,370-376
+docs/ENV.md
+  s_9a841b6bccbee8::t_3a4b6fb3fcfd4e 268
+docs/EVINSE.md
+  s_9a841b6bccbee8::t_b02fee4bd30ecf 63,190-194
+lib/ecosystems/rusi.js
+  s_9a841b6bccbee8::t_20a304313e3f9e 1015,1017-1033,1037,1039-1043,1050-1054,1058-1060,1100,1198-1205,1207,1211-1214
+lib/ecosystems/rusi.poku.js
+  s_9a841b6bccbee8::t_99f16aa0dbce9b 852-855,935-938,989-992,1327-1329,1349,1364-1365,1369-1370,1374-1385,1388,1393-1399,1405,1414-1427,1433-1439,1447-1454,1458,1466,1468-1483,1487,1490-1496,1499-1500,1507-1509,1512-1514,1516-1519,1526-1542
+types/lib/ecosystems/rusi.d.ts
+  s_9a841b6bccbee8::t_2670caa89539bb 69,71-75,86-88
+types/lib/ecosystems/rusi.d.ts.map
+  s_9a841b6bccbee8::t_dcf7c934773e5e 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "8bfe1ab8f7768f8e8cbcd0519e5ee005a59e8318",
+  "prompts": {},
+  "sessions": {
+    "s_9a841b6bccbee8": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d6317d63-6d3e-4df0-bcaa-98ab71527b87",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
