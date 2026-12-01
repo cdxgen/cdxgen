@@ -474,6 +474,12 @@ list is widened.
   DNS names from a bounded structural walk, but does not emit key-usage bits or
   EKU names, and cannot open PKCS#12 stores (they appear as
   `keystoreReadable=false`, and the plugin's certificates for them are kept).
+  Both readers list the DNS names of a certificate that a strict parser
+  refused only when the strict parser accepts its subjectAltName extension,
+  whatever else is wrong with the certificate, and only 7-bit values. When a
+  certificate has more than one defect, both readers report the first one in
+  Go's parse order (version, serial, signature algorithm match, names,
+  validity, key, extensions).
 - **The parse issue codes follow Go's `crypto/x509`.** The Node reader decides
   them with its own checks, which reproduce Go 1.27's refusals for the classes
   above (including `net/url` for URI names in a subjectAltName). A Go upgrade
