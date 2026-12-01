@@ -1,0 +1,14 @@
+lib/inventory/certificateFixtures.poku.js
+  h_0926447d100ad2 9,327-329
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "35e3951f15718d4ff041b8aebeec9abbcd7967e7",
+  "prompts": {},
+  "humans": {
+    "h_0926447d100ad2": {
+      "author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
