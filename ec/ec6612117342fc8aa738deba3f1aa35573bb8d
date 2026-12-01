@@ -1,0 +1,215 @@
+test/data/cbom-nonconformant/single/sigalg-mismatch.crt
+  s_9ad211f97b9495::t_923905aef15dd0 1-19
+test/data/cbom-nonconformant/single/sigalg-no-null.crt
+  s_9ad211f97b9495::t_923905aef15dd0 1-19
+test/data/cbom-nonconformant/single/ext-crldp-bad.crt
+  s_9ad211f97b9495::t_923905aef15dd0 1-18
+test/data/cbom-nonconformant/single/ext-keyusage-empty.crt
+  s_9ad211f97b9495::t_923905aef15dd0 1-18
+test/data/cbom-nonconformant/single/rsa-16384.crt
+  s_9ad211f97b9495::t_923905aef15dd0 1-56
+test/data/cbom-nonconformant/single/x25519.crt
+  s_9ad211f97b9495::t_923905aef15dd0 1-13
+test/data/cbom-nonconformant/single/ml-kem-768.crt
+  s_9ad211f97b9495::t_923905aef15dd0 1-38
+test/data/cbom-nonconformant/single/ec-brainpoolP256r1.crt
+  s_9ad211f97b9495::t_923905aef15dd0 1-15
+test/data/cbom-nonconformant/single/rsa-exp-2p64plus1.crt
+  s_9ad211f97b9495::t_923905aef15dd0 1-19
+test/data/cbom-nonconformant/containers/trusted-good.pem
+  s_9ad211f97b9495::t_923905aef15dd0 1-21
+test/data/cbom-nonconformant/single/gost2012-256.crt
+  s_9ad211f97b9495::t_923905aef15dd0 1-15
+test/data/cbom-nonconformant/containers.sh
+  s_9ad211f97b9495::t_923905aef15dd0 1-45
+test/data/cbom-nonconformant/single/ext-san-uri-space.crt
+  s_9ad211f97b9495::t_923905aef15dd0 1-18
+test/data/cbom-nonconformant/single/serial-nonminimal.crt
+  s_9ad211f97b9495::t_923905aef15dd0 1-19
+test/data/cbom-nonconformant/single/ext-san-email-nonascii.crt
+  s_9ad211f97b9495::t_923905aef15dd0 1-18
+test/data/cbom-nonconformant/single/rsa-512.crt
+  s_9ad211f97b9495::t_923905aef15dd0 1-14
+test/data/cbom-nonconformant/single/rsa-modulus-negative.crt
+  s_9ad211f97b9495::t_923905aef15dd0 1-19
+test/data/cbom-nonconformant/single/serial-40-octets.crt
+  s_9ad211f97b9495::t_923905aef15dd0 1-19
+test/data/cbom-nonconformant/single/version-2-explicit.crt
+  s_9ad211f97b9495::t_923905aef15dd0 1-17
+test/data/cbom-nonconformant/single/ext-eku-empty.crt
+  s_9ad211f97b9495::t_923905aef15dd0 1-18
+test/data/cbom-nonconformant/single/ber-long-length.crt
+  s_9ad211f97b9495::t_923905aef15dd0 1-19
+test/data/cbom-nonconformant/single/sigalg-unknown.crt
+  s_9ad211f97b9495::t_923905aef15dd0 1-19
+test/data/cbom-nonconformant/single/slh-dsa-sha2-128s.crt
+  s_9ad211f97b9495::t_923905aef15dd0 1-14
+test/data/cbom-nonconformant/single/ed25519.crt
+  s_9ad211f97b9495::t_923905aef15dd0 1-13
+test/data/cbom-nonconformant/single/ec-point-off-curve.crt
+  s_9ad211f97b9495::t_923905aef15dd0 1-15
+test/data/cbom-nonconformant/single/ec-p256.crt
+  s_9ad211f97b9495::t_923905aef15dd0 1-14
+test/data/cbom-nonconformant/single/ed448.crt
+  s_9ad211f97b9495::t_923905aef15dd0 1-14
+test/data/cbom-nonconformant/single/rsa-trailing-in-bitstring.crt
+  s_9ad211f97b9495::t_923905aef15dd0 1-19
+test/data/cbom-nonconformant/single/ext-duplicate.crt
+  s_9ad211f97b9495::t_923905aef15dd0 1-18
+test/data/cbom-nonconformant/single/ec-brainpoolP384r1.crt
+  s_9ad211f97b9495::t_923905aef15dd0 1-15
+test/data/cbom-nonconformant/containers/bundle-pem.p7b
+  s_9ad211f97b9495::t_923905aef15dd0 1-36
+test/data/cbom-nonconformant/single/ber-indefinite.crt
+  s_9ad211f97b9495::t_923905aef15dd0 1-19
+test/data/cbom-nonconformant/single/ext-san-empty-seq.crt
+  s_9ad211f97b9495::t_923905aef15dd0 1-18
+test/data/cbom-nonconformant/single/ext-policy-oid-huge-arc.crt
+  s_9ad211f97b9495::t_923905aef15dd0 1-18
+test/data/cbom-nonconformant/single/ext-unknown-critical.crt
+  s_9ad211f97b9495::t_923905aef15dd0 1-18
+test/data/cbom-nonconformant/containers/trusted-refused.pem
+  s_9ad211f97b9495::t_923905aef15dd0 1-21
+test/data/cbom-nonconformant/single/name-empty-subject.crt
+  s_9ad211f97b9495::t_923905aef15dd0 1-17
+test/data/cbom-nonconformant/single/generalized-before-2050.crt
+  s_9ad211f97b9495::t_923905aef15dd0 1-19
+test/data/cbom-nonconformant/containers/corrupt-middle.pem
+  s_9ad211f97b9495::t_923905aef15dd0 1-36
+test/data/cbom-nonconformant/single/ext-basic-constraints-negative.crt
+  s_9ad211f97b9495::t_923905aef15dd0 1-18
+test/data/cbom-nonconformant/single/ext-san-uri-percent.crt
+  s_9ad211f97b9495::t_923905aef15dd0 1-18
+test/data/cbom-nonconformant/single/name-utf8-invalid.crt
+  s_9ad211f97b9495::t_923905aef15dd0 1-18
+test/data/cbom-nonconformant/single/name-printable-at.crt
+  s_9ad211f97b9495::t_923905aef15dd0 1-19
+test/data/cbom-nonconformant/single/rsa-exp-3.crt
+  s_9ad211f97b9495::t_923905aef15dd0 1-19
+test/data/cbom-nonconformant/single/ext-keyusage-bad-unused.crt
+  s_9ad211f97b9495::t_923905aef15dd0 1-18
+test/data/cbom-nonconformant/single/rsa-params-oid.crt
+  s_9ad211f97b9495::t_923905aef15dd0 1-19
+test/data/cbom-nonconformant/single/ec-p224.crt
+  s_9ad211f97b9495::t_923905aef15dd0 1-14
+test/data/cbom-nonconformant/gen.mjs
+  s_9ad211f97b9495::t_923905aef15dd0 1-208
+test/data/cbom-nonconformant/single/ext-not-sequence.crt
+  s_9ad211f97b9495::t_923905aef15dd0 1-18
+test/data/cbom-nonconformant/single/ec-compressed-point.crt
+  s_9ad211f97b9495::t_923905aef15dd0 1-14
+test/data/cbom-nonconformant/single/rsa-exp-2p256plus1.crt
+  s_9ad211f97b9495::t_923905aef15dd0 1-19
+test/data/cbom-nonconformant/single/rsa-exp-negative.crt
+  s_9ad211f97b9495::t_923905aef15dd0 1-19
+test/data/cbom-nonconformant/single/utctime-offset.crt
+  s_9ad211f97b9495::t_923905aef15dd0 1-19
+test/data/cbom-nonconformant/single/version-4.crt
+  s_9ad211f97b9495::t_923905aef15dd0 1-19
+test/data/cbom-nonconformant/single/good-rsa.crt
+  s_9ad211f97b9495::t_923905aef15dd0 1-19
+test/data/cbom-nonconformant/single/name-t61.crt
+  s_9ad211f97b9495::t_923905aef15dd0 1-19
+test/data/cbom-nonconformant/single/ext-name-constraints-bad.crt
+  s_9ad211f97b9495::t_923905aef15dd0 1-18
+test/data/cbom-nonconformant/single/name-bmp-odd.crt
+  s_9ad211f97b9495::t_923905aef15dd0 1-18
+test/data/cbom-nonconformant/single/trailing-data-in-der.crt
+  s_9ad211f97b9495::t_923905aef15dd0 1-19
+test/data/cbom-nonconformant/containers/legacy-label-refused.pem
+  s_9ad211f97b9495::t_923905aef15dd0 1-19
+test/data/cbom-nonconformant/single/unique-ids.crt
+  s_9ad211f97b9495::t_923905aef15dd0 1-19
+test/data/cbom-nonconformant/single/ec-brainpoolP512r1.crt
+  s_9ad211f97b9495::t_923905aef15dd0 1-16
+test/data/cbom-nonconformant/single/generalized-fraction.crt
+  s_9ad211f97b9495::t_923905aef15dd0 1-19
+test/data/cbom-nonconformant/single/serial-21-octets.crt
+  s_9ad211f97b9495::t_923905aef15dd0 1-19
+test/data/cbom-nonconformant/README.md
+  s_9ad211f97b9495::t_9b063b93912f45 1-33
+test/data/cbom-nonconformant/single/rsa-pss-spki.crt
+  s_9ad211f97b9495::t_923905aef15dd0 1-19
+test/data/cbom-nonconformant/single/ec-secp256k1.crt
+  s_9ad211f97b9495::t_923905aef15dd0 1-14
+test/data/cbom-nonconformant/single/ext-aia-bad.crt
+  s_9ad211f97b9495::t_923905aef15dd0 1-18
+test/data/cbom-nonconformant/single/ec-explicit-p256.crt
+  s_9ad211f97b9495::t_923905aef15dd0 1-19
+test/data/cbom-nonconformant/single/rsa-exp-2p31plus1.crt
+  s_9ad211f97b9495::t_923905aef15dd0 1-19
+test/data/cbom-nonconformant/containers/mixed-bundle.pem
+  s_9ad211f97b9495::t_923905aef15dd0 1-86
+test/data/cbom-nonconformant/single/version-1-with-extensions.crt
+  s_9ad211f97b9495::t_923905aef15dd0 1-19
+test/data/cbom-nonconformant/single/ext-san-ip-5-bytes.crt
+  s_9ad211f97b9495::t_923905aef15dd0 1-18
+test/data/cbom-nonconformant/single/unknown-key-oid.crt
+  s_9ad211f97b9495::t_923905aef15dd0 1-14
+test/data/cbom-nonconformant/single/lab-ca.crt
+  s_9ad211f97b9495::t_923905aef15dd0 1-18
+test/data/cbom-nonconformant/single/name-ia5-high.crt
+  s_9ad211f97b9495::t_923905aef15dd0 1-19
+test/data/cbom-nonconformant/single/ext-critical-false-explicit.crt
+  s_9ad211f97b9495::t_923905aef15dd0 1-18
+test/data/cbom-nonconformant/single/rsa-bitstring-unused-bits.crt
+  s_9ad211f97b9495::t_923905aef15dd0 1-19
+test/data/cbom-nonconformant/single/dsa-2048.crt
+  s_9ad211f97b9495::t_923905aef15dd0 1-30
+test/data/cbom-nonconformant/single/ext-ski-not-octet.crt
+  s_9ad211f97b9495::t_923905aef15dd0 1-18
+test/data/cbom-nonconformant/single/issue-refused-exponent.crt
+  s_9ad211f97b9495::t_923905aef15dd0 1-18
+test/data/cbom-nonconformant/single/name-printable-underscore.crt
+  s_9ad211f97b9495::t_923905aef15dd0 1-19
+test/data/cbom-nonconformant/single/utctime-no-seconds.crt
+  s_9ad211f97b9495::t_923905aef15dd0 1-19
+test/data/cbom-nonconformant/single/utctime-no-z.crt
+  s_9ad211f97b9495::t_923905aef15dd0 1-19
+test/data/cbom-nonconformant/single/version-1-no-extensions.crt
+  s_9ad211f97b9495::t_923905aef15dd0 1-17
+test/data/cbom-nonconformant/single/ec-p192.crt
+  s_9ad211f97b9495::t_923905aef15dd0 1-14
+test/data/cbom-nonconformant/single/ec-sm2.crt
+  s_9ad211f97b9495::t_923905aef15dd0 1-14
+test/data/cbom-nonconformant/single/x448.crt
+  s_9ad211f97b9495::t_923905aef15dd0 1-14
+test/data/cbom-nonconformant/single/rsa-exp-even.crt
+  s_9ad211f97b9495::t_923905aef15dd0 1-19
+test/data/cbom-nonconformant/single/serial-negative.crt
+  s_9ad211f97b9495::t_923905aef15dd0 1-19
+test/data/cbom-nonconformant/single/ml-dsa-65.crt
+  s_9ad211f97b9495::t_923905aef15dd0 1-54
+test/data/cbom-nonconformant/single/issue-no-null.crt
+  s_9ad211f97b9495::t_923905aef15dd0 1-18
+test/data/cbom-nonconformant/manifest.json
+  s_9ad211f97b9495::t_923905aef15dd0 1-88
+test/data/cbom-nonconformant/containers/chain.pem
+  s_9ad211f97b9495::t_923905aef15dd0 1-38
+test/data/cbom-nonconformant/single/ec-unknown-curve-oid.crt
+  s_9ad211f97b9495::t_923905aef15dd0 1-15
+test/data/cbom-nonconformant/single/rsa-exp-1.crt
+  s_9ad211f97b9495::t_923905aef15dd0 1-19
+test/data/cbom-nonconformant/single/rsa-exp-2p255plus1.crt
+  s_9ad211f97b9495::t_923905aef15dd0 1-19
+test/data/cbom-nonconformant/single/rsa-no-null.crt
+  s_9ad211f97b9495::t_923905aef15dd0 1-19
+test/data/cbom-nonconformant/single/serial-zero.crt
+  s_9ad211f97b9495::t_923905aef15dd0 1-19
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "ecec6612117342fc8aa738deba3f1aa35573bb8d",
+  "prompts": {},
+  "sessions": {
+    "s_9ad211f97b9495": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3a42d9df-7e2c-494e-9a5a-b06ff905ecc5",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
