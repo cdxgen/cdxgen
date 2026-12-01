@@ -1,0 +1,1347 @@
+test/data/cbom-rsa-grid/crt/n8192-e65537.params-absent.crt
+  s_62fcc23089f60d::t_11fc09bb8823cd 27-34
+  s_62fcc23089f60d::t_c096df20aa84cc 1-26,35
+test/data/cbom-rsa-grid/crt/n2048-e3.pss-oid.crt
+  s_62fcc23089f60d::t_11fc09bb8823cd 10-18
+  s_62fcc23089f60d::t_d0d954c7a06f48 1-9,19
+test/data/cbom-rsa-grid/crt/n2048-e2p256p1.standard.crt
+  s_62fcc23089f60d::t_11fc09bb8823cd 11-19
+  s_62fcc23089f60d::t_8db7073af246c3 1-10,20
+test/data/cbom-rsa-grid/chain/n2048-e65537.exponent-leading-zero.chain.pem
+  s_62fcc23089f60d::t_11fc09bb8823cd 11-37
+  s_62fcc23089f60d::t_3f0ffb35178d88 1-10,38
+test/data/cbom-rsa-grid/crt/n1024-e65537.exponent-leading-zero.crt
+  s_62fcc23089f60d::t_11fc09bb8823cd 8-15
+  s_62fcc23089f60d::t_8100e3578eaec5 1-7,16
+test/data/cbom-rsa-grid/crt/n768-e65537.standard.crt
+  s_62fcc23089f60d::t_11fc09bb8823cd 7-14
+  s_62fcc23089f60d::t_8b6502652cd76e 1-6,15
+test/data/cbom-rsa-grid/crt/n768-e65537.unused-bits.crt
+  s_62fcc23089f60d::t_11fc09bb8823cd 7-14
+  s_62fcc23089f60d::t_d81de5dcd575c6 1-6,15
+test/data/cbom-rsa-grid/chain/n4096-e65537.ber-length.chain.pem
+  s_62fcc23089f60d::t_11fc09bb8823cd 16,18-42
+  s_62fcc23089f60d::t_431cdceae13ac5 2-15,17
+  s_62fcc23089f60d::t_3c8072373e8750 1,43
+test/data/cbom-public-keys/openssh/rsa-2048.rfc4716.pub
+  s_62fcc23089f60d::t_6af6f4e444e232 2-7
+  s_62fcc23089f60d::t_b2a91e7222f589 1,8
+types/lib/inventory/certificateParse.d.ts
+  s_1a5a8626c06f87::t_b88f5cc72eb239 45-57
+  s_1a5a8626c06f87::t_78bce113663005 44
+test/data/cbom-rsa-grid/crt/n8192-e65537.ber-length.crt
+  s_62fcc23089f60d::t_431cdceae13ac5 2-26,28
+  s_62fcc23089f60d::t_11fc09bb8823cd 27,29-34
+  s_62fcc23089f60d::t_01c056476e984e 1,35
+test/data/cbom-rsa-grid/chain/n2048-e3.params-absent.chain.pem
+  s_62fcc23089f60d::t_11fc09bb8823cd 10-37
+  s_62fcc23089f60d::t_d59b088ca06c9e 1-9,38
+test/data/cbom-rsa-grid/chain/n2048-e2p32p1.ber-length.chain.pem
+  s_62fcc23089f60d::t_431cdceae13ac5 2-10,12
+  s_62fcc23089f60d::t_11fc09bb8823cd 11,13-37
+  s_62fcc23089f60d::t_320a4cee4fe5a6 1,38
+test/data/cbom-rsa-grid/chain/n512-e65537.ber-length.chain.pem
+  s_62fcc23089f60d::t_431cdceae13ac5 2-5
+  s_62fcc23089f60d::t_11fc09bb8823cd 6-33
+  s_62fcc23089f60d::t_4ca128bea9f909 1,34
+test/data/cbom-rsa-grid/chain/n2048-e65537.params-oid.chain.pem
+  s_62fcc23089f60d::t_11fc09bb8823cd 11-37
+  s_62fcc23089f60d::t_14d2bfbf9073e6 1-10,38
+test/data/cbom-rsa-grid/chain/n2048-e2p64p1.standard.chain.pem
+  s_62fcc23089f60d::t_11fc09bb8823cd 11-37
+  s_62fcc23089f60d::t_a45535a647eddb 1-10,38
+test/data/cbom-rsa-grid/crt/n8192-e65537.params-oid.crt
+  s_62fcc23089f60d::t_11fc09bb8823cd 27-34
+  s_62fcc23089f60d::t_248953b57f892d 1-26,35
+.gitattributes
+  s_62fcc23089f60d::t_c98f18fd887e7c 20
+test/data/cbom-rsa-grid/chain/n2048-e17.unused-bits.chain.pem
+  s_62fcc23089f60d::t_11fc09bb8823cd 11-37
+  s_62fcc23089f60d::t_61cc88bc5f9c7e 1-10,38
+test/data/cbom-rsa-grid/chain/n1024-e65537.unused-bits.chain.pem
+  s_62fcc23089f60d::t_11fc09bb8823cd 8-34
+  s_62fcc23089f60d::t_f2dca289b520a2 1-7,35
+test/data/cbom-rsa-grid/chain/n512-e65537.unused-bits.chain.pem
+  s_62fcc23089f60d::t_11fc09bb8823cd 6-33
+  s_62fcc23089f60d::t_38aec7fa3888f8 1-5,34
+test/data/cbom-rsa-grid/chain/n2048-e65537.ber-length.chain.pem
+  s_62fcc23089f60d::t_431cdceae13ac5 2-10,12
+  s_62fcc23089f60d::t_11fc09bb8823cd 11,13-37
+  s_62fcc23089f60d::t_540032330546ff 1,38
+test/data/cbom-rsa-grid/crt/n2048-e17.params-oid.crt
+  s_62fcc23089f60d::t_11fc09bb8823cd 11-18
+  s_62fcc23089f60d::t_1163d458ddf17d 1-10,19
+test/data/cbom-public-keys/openssh/ecdsa-384.spki.pem
+  s_62fcc23089f60d::t_6af6f4e444e232 2-4
+  s_62fcc23089f60d::t_b2a91e7222f589 1,5
+lib/inventory/rootfsCerts.js
+  s_62fcc23089f60d::t_4d6063e787c5a1 196-198,373,379,405,421
+  s_62fcc23089f60d::t_2631a14d79fe30 20,89-100,136-138,335-340,384-400,402
+  s_62fcc23089f60d::t_991aaaeaccf976 401
+test/data/cbom-public-keys/openssh/ecdsa-384.pub
+  s_62fcc23089f60d::t_6af6f4e444e232 1
+test/data/cbom-rsa-grid/spki/n512-e65537.ber-length.pub
+  s_62fcc23089f60d::t_431cdceae13ac5 2-4
+  s_62fcc23089f60d::t_5dbb8e15d11c20 1,5
+test/data/cbom-rsa-grid/chain/n2048-e2p64p1.unused-bits.chain.pem
+  s_62fcc23089f60d::t_11fc09bb8823cd 11-37
+  s_62fcc23089f60d::t_ac16c8f77c0797 1-10,38
+lib/inventory/certificateParse.js
+  s_62fcc23089f60d::t_1dcaa63983cb1f 143
+  s_62fcc23089f60d::t_e9e112762aa7fa 745-771
+  s_62fcc23089f60d::t_ee01e7f807a33b 744
+test/data/cbom-rsa-grid/chain/n1024-e65537.params-oid.chain.pem
+  s_62fcc23089f60d::t_11fc09bb8823cd 8-34
+  s_62fcc23089f60d::t_c1306563796dd1 1-7,35
+test/data/cbom-rsa-grid/crt/n3072-e65537.params-absent.crt
+  s_62fcc23089f60d::t_11fc09bb8823cd 13-21
+  s_62fcc23089f60d::t_9b2fdf7048dd61 1-12,22
+test/data/cbom-public-keys/openssh/ecdsa-521.pub
+  s_62fcc23089f60d::t_6af6f4e444e232 1
+test/data/cbom-rsa-grid/crt/n2048-e2p255p1.standard.crt
+  s_62fcc23089f60d::t_11fc09bb8823cd 11-19
+  s_62fcc23089f60d::t_1fa0b538430b58 1-10,20
+test/data/cbom-rsa-grid/chain/n2048-e17.pss-oid.chain.pem
+  s_62fcc23089f60d::t_11fc09bb8823cd 10-37
+  s_62fcc23089f60d::t_a3bc1f39eac58e 1-9,38
+test/data/cbom-rsa-grid/chain/n2048-e3.params-oid.chain.pem
+  s_62fcc23089f60d::t_11fc09bb8823cd 11-37
+  s_62fcc23089f60d::t_719758c1bbdd0e 1-10,38
+test/data/cbom-rsa-grid/chain/n2048-e2p32p1.params-oid.chain.pem
+  s_62fcc23089f60d::t_11fc09bb8823cd 11-37
+  s_62fcc23089f60d::t_d019a703da4acd 1-10,38
+test/data/cbom-rsa-grid/chain/n2048-e2p255p1.standard.chain.pem
+  s_62fcc23089f60d::t_11fc09bb8823cd 11-38
+  s_62fcc23089f60d::t_773ee946a64644 1-10,39
+test/data/cbom-rsa-grid/crt/n2048-e2p32p1.modulus-leading-zero.crt
+  s_62fcc23089f60d::t_11fc09bb8823cd 11-18
+  s_62fcc23089f60d::t_ec75058b1f3226 1-10,19
+test/data/cbom-rsa-grid/chain/n1024-e65537.params-absent.chain.pem
+  s_62fcc23089f60d::t_11fc09bb8823cd 8-34
+  s_62fcc23089f60d::t_38f339ee338d84 1-7,35
+test/data/cbom-rsa-grid/chain/n2048-e65536.ber-length.chain.pem
+  s_62fcc23089f60d::t_11fc09bb8823cd 11,13-37
+  s_62fcc23089f60d::t_431cdceae13ac5 2-10,12
+  s_62fcc23089f60d::t_4f2ca311bc9b8b 1,38
+test/data/cbom-rsa-grid/crt/n2048-e1.ber-length.crt
+  s_62fcc23089f60d::t_431cdceae13ac5 2-9
+  s_62fcc23089f60d::t_11fc09bb8823cd 10-18
+  s_62fcc23089f60d::t_7e5cf4139fb565 1,19
+test/data/cbom-rsa-grid/crt/n2048-e1.params-absent.crt
+  s_62fcc23089f60d::t_11fc09bb8823cd 10-18
+  s_62fcc23089f60d::t_acb32c5ed899fe 1-9,19
+test/data/cbom-rsa-grid/chain/n2048-e2p256p1.standard.chain.pem
+  s_62fcc23089f60d::t_11fc09bb8823cd 11-38
+  s_62fcc23089f60d::t_c914bf550bcd05 1-10,39
+test/data/cbom-rsa-grid/chain/n8192-e65537.standard.chain.pem
+  s_62fcc23089f60d::t_11fc09bb8823cd 27-53
+  s_62fcc23089f60d::t_bf99e0bf5ec1cc 1-26,54
+test/data/cbom-rsa-grid/crt/n2048-e1.unused-bits.crt
+  s_62fcc23089f60d::t_11fc09bb8823cd 10-18
+  s_62fcc23089f60d::t_dc1f0f71ab405d 1-9,19
+test/data/cbom-rsa-grid/chain/n1024-e65537.pss-oid.chain.pem
+  s_62fcc23089f60d::t_11fc09bb8823cd 8-34
+  s_62fcc23089f60d::t_0826761cabc720 1-7,35
+test/data/cbom-rsa-grid/crt/n2048-e3.ber-length.crt
+  s_62fcc23089f60d::t_11fc09bb8823cd 10-18
+  s_62fcc23089f60d::t_431cdceae13ac5 2-9
+  s_62fcc23089f60d::t_c49be0fae5834a 1,19
+test/data/cbom-rsa-grid/crt/n2048-e3.modulus-leading-zero.crt
+  s_62fcc23089f60d::t_11fc09bb8823cd 11-18
+  s_62fcc23089f60d::t_965da7495f94b8 1-10,19
+test/data/cbom-rsa-grid/crt/n4096-e65537.exponent-leading-zero.crt
+  s_62fcc23089f60d::t_11fc09bb8823cd 16-23
+  s_62fcc23089f60d::t_f1490a54d00d51 1-15,24
+test/data/cbom-rsa-grid/spki/n2048-e2p31p1.ber-length.pub
+  s_62fcc23089f60d::t_431cdceae13ac5 2-8
+  s_62fcc23089f60d::t_f1b2b41195508e 1,9
+lib/inventory/certificateIssuerLinks.poku.js
+  s_1a5a8626c06f87::t_b88f5cc72eb239 16
+  s_1a5a8626c06f87::t_55866b92072925 1-15,17-74
+test/data/cbom-rsa-grid/crt/n2048-e2p64p1.exponent-leading-zero.crt
+  s_62fcc23089f60d::t_11fc09bb8823cd 11-18
+  s_62fcc23089f60d::t_d79cf8711c544b 1-10,19
+test/data/cbom-rsa-grid/crt/n2048-e65536.modulus-leading-zero.crt
+  s_62fcc23089f60d::t_11fc09bb8823cd 11-18
+  s_62fcc23089f60d::t_af90f6f392aad5 1-10,19
+test/data/cbom-rsa-grid/chain/n2048-e17.standard.chain.pem
+  s_62fcc23089f60d::t_11fc09bb8823cd 10-37
+  s_62fcc23089f60d::t_2403bc4a59e9a7 1-9,38
+test/data/cbom-rsa-grid/crt/n2048-e65536.unused-bits.crt
+  s_62fcc23089f60d::t_11fc09bb8823cd 11-18
+  s_62fcc23089f60d::t_848c17eb21c64e 1-10,19
+test/data/cbom-rsa-grid/crt/n2048-e65537.standard.crt
+  s_62fcc23089f60d::t_11fc09bb8823cd 11-18
+  s_62fcc23089f60d::t_c05d75299800e7 1-10,19
+test/data/cbom-rsa-grid/crt/n2048-e2p32p1.exponent-leading-zero.crt
+  s_62fcc23089f60d::t_11fc09bb8823cd 11-18
+  s_62fcc23089f60d::t_0255716b1fd78e 1-10,19
+test/data/cbom-rsa-grid/chain/n2048-e2p64p1.ber-length.chain.pem
+  s_62fcc23089f60d::t_431cdceae13ac5 2-10,12
+  s_62fcc23089f60d::t_11fc09bb8823cd 11,13-37
+  s_62fcc23089f60d::t_b0c00f2e513d9d 1,38
+test/data/cbom-rsa-grid/chain/n3072-e65537.params-absent.chain.pem
+  s_62fcc23089f60d::t_11fc09bb8823cd 13-40
+  s_62fcc23089f60d::t_4b329247c7b88e 1-12,41
+test/data/cbom-rsa-grid/crt/n2048-e1.params-oid.crt
+  s_62fcc23089f60d::t_11fc09bb8823cd 11-18
+  s_62fcc23089f60d::t_e03b5fddc03da6 1-10,19
+test/data/cbom-rsa-grid/spki/n2048-e2p256p1.ber-length.pub
+  s_62fcc23089f60d::t_431cdceae13ac5 2-8
+  s_62fcc23089f60d::t_4773a306b31596 1,9
+lib/inventory/rootfsCerts.poku.js
+  s_1a5a8626c06f87::t_3aef628de89d2e 202-234
+test/data/cbom-rsa-grid/chain/n8192-e65537.unused-bits.chain.pem
+  s_62fcc23089f60d::t_11fc09bb8823cd 27-53
+  s_62fcc23089f60d::t_e624e1bff38d80 1-26,54
+test/data/cbom-rsa-grid/chain/n8192-e65537.ber-length.chain.pem
+  s_62fcc23089f60d::t_11fc09bb8823cd 27,29-53
+  s_62fcc23089f60d::t_431cdceae13ac5 2-26,28
+  s_62fcc23089f60d::t_9d67745cf11d2e 1,54
+test/data/cbom-rsa-grid/chain/n2048-e2p32p1.pss-oid.chain.pem
+  s_62fcc23089f60d::t_11fc09bb8823cd 11-37
+  s_62fcc23089f60d::t_3f84aafd22fec4 1-10,38
+test/data/cbom-rsa-grid/crt/n2048-e2p32p1.unused-bits.crt
+  s_62fcc23089f60d::t_11fc09bb8823cd 11-18
+  s_62fcc23089f60d::t_e3618b635976f4 1-10,19
+test/data/cbom-rsa-grid/crt/n2048-e2p64p1.unused-bits.crt
+  s_62fcc23089f60d::t_11fc09bb8823cd 11-18
+  s_62fcc23089f60d::t_4c44d268b25512 1-10,19
+test/data/cbom-rsa-grid/crt/n2048-e17.modulus-leading-zero.crt
+  s_62fcc23089f60d::t_11fc09bb8823cd 11-18
+  s_62fcc23089f60d::t_96ea56cf353152 1-10,19
+test/data/cbom-rsa-grid/crt/n2048-e3.unused-bits.crt
+  s_62fcc23089f60d::t_11fc09bb8823cd 10-18
+  s_62fcc23089f60d::t_da73280d677856 1-9,19
+test/data/cbom-rsa-grid/chain/n2048-e2p31p1.params-absent.chain.pem
+  s_62fcc23089f60d::t_11fc09bb8823cd 11-37
+  s_62fcc23089f60d::t_27cc6a4ea8ca7e 1-10,38
+lib/managers/binary.js
+  s_62fcc23089f60d::t_4d6063e787c5a1 1941-1943,2666,2695-2699,2702
+  s_62fcc23089f60d::t_a621614b6e208a 1936-1940,1944-1956
+test/data/cbom-rsa-grid/ca/grid-good.crt
+  s_62fcc23089f60d::t_11fc09bb8823cd 10-18
+  s_62fcc23089f60d::t_beb8eac7ad9d84 1-9,19
+test/data/cbom-rsa-grid/chain/n8192-e65537.params-absent.chain.pem
+  s_62fcc23089f60d::t_11fc09bb8823cd 27-53
+  s_62fcc23089f60d::t_a34538256963fa 1-26,54
+test/data/cbom-rsa-grid/chain/n8192-e65537.exponent-leading-zero.chain.pem
+  s_62fcc23089f60d::t_11fc09bb8823cd 27-53
+  s_62fcc23089f60d::t_17c7d740f85bbe 1-26,54
+test/data/cbom-rsa-grid/spki/n768-e65537.ber-length.pub
+  s_62fcc23089f60d::t_431cdceae13ac5 2-4
+  s_62fcc23089f60d::t_f83d836fd0de3e 1,5
+test/data/cbom-rsa-grid/crt/n1024-e65537.modulus-leading-zero.crt
+  s_62fcc23089f60d::t_11fc09bb8823cd 8-15
+  s_62fcc23089f60d::t_f6760da9cdc48b 1-7,16
+test/data/cbom-rsa-grid/spki/n4096-e65537.ber-length.pub
+  s_62fcc23089f60d::t_431cdceae13ac5 2-13
+  s_62fcc23089f60d::t_738433cb76dce4 1,14
+test/data/cbom-rsa-grid/crt/n4096-e65537.unused-bits.crt
+  s_62fcc23089f60d::t_11fc09bb8823cd 16-23
+  s_62fcc23089f60d::t_ea42232c4bf8c4 1-15,24
+docs/CBOM_CERTIFICATES.md
+  s_1a5a8626c06f87::t_5d76e47118c785 302-344
+test/data/cbom-rsa-grid/chain/n2048-e65536.standard.chain.pem
+  s_62fcc23089f60d::t_11fc09bb8823cd 11-37
+  s_62fcc23089f60d::t_2b37838e85f970 1-10,38
+test/data/cbom-rsa-grid/chain/n3072-e65537.unused-bits.chain.pem
+  s_62fcc23089f60d::t_11fc09bb8823cd 13-40
+  s_62fcc23089f60d::t_39a484bf429db6 1-12,41
+test/data/cbom-rsa-grid/chain/n2048-e17.params-absent.chain.pem
+  s_62fcc23089f60d::t_11fc09bb8823cd 11-37
+  s_62fcc23089f60d::t_0f0f79f69fd5f5 1-10,38
+test/data/cbom-rsa-grid/chain/n3072-e65537.standard.chain.pem
+  s_62fcc23089f60d::t_11fc09bb8823cd 13-40
+  s_62fcc23089f60d::t_c2dcb62730b123 1-12,41
+test/data/cbom-rsa-grid/chain/n2048-e1.pss-oid.chain.pem
+  s_62fcc23089f60d::t_11fc09bb8823cd 10-37
+  s_62fcc23089f60d::t_74d20171c2339b 1-9,38
+test/data/cbom-rsa-grid/crt/n2048-e3.standard.crt
+  s_62fcc23089f60d::t_11fc09bb8823cd 10-18
+  s_62fcc23089f60d::t_55657c64ba4b65 1-9,19
+test/data/cbom-rsa-grid/crt/n2048-e1.exponent-leading-zero.crt
+  s_62fcc23089f60d::t_11fc09bb8823cd 11-18
+  s_62fcc23089f60d::t_9caa354df2c0df 1-10,19
+test/data/cbom-rsa-grid/crt/n2048-e65537.params-oid.crt
+  s_62fcc23089f60d::t_11fc09bb8823cd 11-18
+  s_62fcc23089f60d::t_3b158ae878f0a8 1-10,19
+test/data/cbom-rsa-grid/crt/n8192-e65537.standard.crt
+  s_62fcc23089f60d::t_11fc09bb8823cd 27-34
+  s_62fcc23089f60d::t_8a2b266bd22e96 1-26,35
+test/data/cbom-rsa-grid/chain/n2048-e3.modulus-leading-zero.chain.pem
+  s_62fcc23089f60d::t_11fc09bb8823cd 11-37
+  s_62fcc23089f60d::t_11832f700c7a56 1-10,38
+test/data/cbom-rsa-grid/chain/n2048-e65536.params-absent.chain.pem
+  s_62fcc23089f60d::t_11fc09bb8823cd 11-37
+  s_62fcc23089f60d::t_55515d45063315 1-10,38
+test/data/cbom-rsa-grid/crt/n2048-e1.pss-oid.crt
+  s_62fcc23089f60d::t_11fc09bb8823cd 10-18
+  s_62fcc23089f60d::t_d035d8ee57d95d 1-9,19
+test/data/cbom-rsa-grid/chain/n2048-e2p255p1.modulus-leading-zero.chain.pem
+  s_62fcc23089f60d::t_11fc09bb8823cd 11-38
+  s_62fcc23089f60d::t_1bde54f6c99ca5 1-10,39
+test/data/cbom-rsa-grid/crt/n2048-e2p255p1.unused-bits.crt
+  s_62fcc23089f60d::t_11fc09bb8823cd 11-19
+  s_62fcc23089f60d::t_3f68163b885564 1-10,20
+test/data/cbom-rsa-grid/chain/n2048-e2p64p1.modulus-leading-zero.chain.pem
+  s_62fcc23089f60d::t_11fc09bb8823cd 11-37
+  s_62fcc23089f60d::t_19af2cf7cb5db7 1-10,38
+test/data/cbom-rsa-grid/crt/n2048-e2p31p1.params-absent.crt
+  s_62fcc23089f60d::t_11fc09bb8823cd 11-18
+  s_62fcc23089f60d::t_360db9e9fd6486 1-10,19
+test/data/cbom-rsa-grid/chain/n2048-e17.modulus-leading-zero.chain.pem
+  s_62fcc23089f60d::t_11fc09bb8823cd 11-37
+  s_62fcc23089f60d::t_f17abb7d6e47d0 1-10,38
+test/data/cbom-rsa-grid/chain/n1024-e65537.exponent-leading-zero.chain.pem
+  s_62fcc23089f60d::t_11fc09bb8823cd 8-34
+  s_62fcc23089f60d::t_7b51551225ba9e 1-7,35
+test/data/cbom-rsa-grid/crt/n2048-e2p64p1.params-absent.crt
+  s_62fcc23089f60d::t_11fc09bb8823cd 11-18
+  s_62fcc23089f60d::t_00f0c3a8357a48 1-10,19
+test/data/cbom-rsa-grid/manifest.json
+  s_62fcc23089f60d::t_8a03d616ee5325 1138-1139
+  s_62fcc23089f60d::t_431cdceae13ac5 225-228,231,284-287,290,343-346,349,402-405,408,461-464,467,520-523,526,579-582,585,635-638,640,689-692,695,747-750,753,806-809,812,865-868,871,924-927,930,983-986,989,1042-1045,1048,1101-1104,1107
+  s_62fcc23089f60d::t_11fc09bb8823cd 2,207-208,215-216,222-223,229-230,236-237,244-245,252-253,259-260,266-267,274-275,281-282,288-289,295-296,303-304,311-312,318-319,325-326,333-334,340-341,347-348,354-355,362-363,370-371,377-378,384-385,392-393,399-400,406-407,413-414,421-422,429-430,436-437,443-444,451-452,458-459,465-466,472-473,480-481,488-489,495-496,502-503,510-511,517-518,524-525,531-532,539-540,547-548,554-555,561-562,569-570,576-577,583-584,590-591,598-599,606-607,613-614,620,627,633,639,645,652,659,665,671-672,679-680,686-687,693-694,700-701,708-709,716-717,723,729-730,737-738,744-745,751-752,758-759,766-767,774-775,781-782,788-789,796-797,803-804,810-811,817-818,825-826,833-834,840-841,847-848,855-856,862-863,869-870,876-877,884-885,892-893,899-900,906-907,914-915,921-922,928-929,935-936,943-944,951-952,958-959,965-966,973-974,980-981,987-988,994-995,1002-1003,1010-1011,1017-1018,1024-1025,1032-1033,1039-1040,1046-1047,1053-1054,1061-1062,1069-1070,1076-1077,1083-1084,1091-1092,1098-1099,1105-1106,1112-1113,1120-1121,1128-1129,1135-1136
+  s_62fcc23089f60d::t_9f2bdf359136f9 11,94-100,192-200
+  s_62fcc23089f60d::t_6fc3b63de615ae 101,203-206,209-214,217-221,224,232-235,238-243,246-251,254-258,261-265,268-273,276-280,283,291-294,297-302,305-310,313-317,320-324,327-332,335-339,342,350-353,356-361,364-369,372-376,379-383,386-391,394-398,401,409-412,415-420,423-428,431-435,438-442,445-450,453-457,460,468-471,474-479,482-487,490-494,497-501,504-509,512-516,519,527-530,533-538,541-546,549-553,556-560,563-568,571-575,578,586-589,592-597,600-605,608-612,615-619,621-626,628-632,634,641-644,646-651,653-658,660-664,666-670,673-678,681-685,688,696-699,702-707,710-715,718-722,724-728,731-736,739-743,746,754-757,760-765,768-773,776-780,783-787,790-795,798-802,805,813-816,819-824,827-832,835-839,842-846,849-854,857-861,864,872-875,878-883,886-891,894-898,901-905,908-913,916-920,923,931-934,937-942,945-950,953-957,960-964,967-972,975-979,982,990-993,996-1001,1004-1009,1012-1016,1019-1023,1026-1031,1034-1038,1041,1049-1052,1055-1060,1063-1068,1071-1075,1078-1082,1085-1090,1093-1097,1100,1108-1111,1114-1119,1122-1127,1130-1134,1137
+  s_62fcc23089f60d::t_32e268cf80dc82 1,3-10,12-93,102-191,201-202,1140-1141
+test/data/cbom-rsa-grid/spki/n2048-e2p64p1.ber-length.pub
+  s_62fcc23089f60d::t_431cdceae13ac5 2-8
+  s_62fcc23089f60d::t_af66aca6e3f398 1,9
+test/data/cbom-public-keys/openssh/dsa.spki.pem
+  s_62fcc23089f60d::t_6af6f4e444e232 2-11
+  s_62fcc23089f60d::t_fb207cc9a10a86 1,12
+test/data/cbom-rsa-grid/chain/n2048-e2p32p1.unused-bits.chain.pem
+  s_62fcc23089f60d::t_11fc09bb8823cd 11-37
+  s_62fcc23089f60d::t_cb4e255d30b5ba 1-10,38
+test/data/cbom-rsa-grid/chain/n2048-e65537.modulus-leading-zero.chain.pem
+  s_62fcc23089f60d::t_11fc09bb8823cd 11-37
+  s_62fcc23089f60d::t_abe987f3e9c4b8 1-10,38
+test/data/cbom-rsa-grid/spki/n2048-e2p255p1.ber-length.pub
+  s_62fcc23089f60d::t_431cdceae13ac5 2-8
+  s_62fcc23089f60d::t_10a54e91b46a63 1,9
+test/data/cbom-rsa-grid/crt/n2048-e17.unused-bits.crt
+  s_62fcc23089f60d::t_11fc09bb8823cd 11-18
+  s_62fcc23089f60d::t_13f5c9c3d8c926 1-10,19
+test/data/cbom-rsa-grid/crt/n512-e65537.ber-length.crt
+  s_62fcc23089f60d::t_431cdceae13ac5 2-5
+  s_62fcc23089f60d::t_11fc09bb8823cd 6-14
+  s_62fcc23089f60d::t_ad68a33832870d 1,15
+test/data/cbom-rsa-grid/crt/n1024-e65537.ber-length.crt
+  s_62fcc23089f60d::t_11fc09bb8823cd 8,10-15
+  s_62fcc23089f60d::t_431cdceae13ac5 2-7,9
+  s_62fcc23089f60d::t_095f31852df0e6 1,16
+test/data/cbom-rsa-grid/crt/n2048-e2p255p1.exponent-leading-zero.crt
+  s_62fcc23089f60d::t_11fc09bb8823cd 12-19
+  s_62fcc23089f60d::t_d2f41aaa74ae16 1-11,20
+test/data/cbom-rsa-grid/generate.mjs
+  s_62fcc23089f60d::t_11fc09bb8823cd 408-409,417,480
+  s_62fcc23089f60d::t_a0c7f4b29a6194 1-131,133-162,164-244,253-255,257-344,346-369,374-376,378-380,382-407,410-416,418,420-424,426-439,448-451,458-479,481-490,500-512,522
+  s_62fcc23089f60d::t_8a03d616ee5325 245-252,256,513-521
+  s_62fcc23089f60d::t_9f2bdf359136f9 370-373,377,419,447,491-497
+  s_62fcc23089f60d::t_6fc3b63de615ae 381,425,440-446,498-499
+  s_62fcc23089f60d::t_431cdceae13ac5 132
+  s_62fcc23089f60d::t_21f62b42b08cf5 163,345,452-457
+test/data/cbom-rsa-grid/chain/n3072-e65537.params-oid.chain.pem
+  s_62fcc23089f60d::t_11fc09bb8823cd 13-40
+  s_62fcc23089f60d::t_62fa0d6f2fd19c 1-12,41
+test/data/cbom-rsa-grid/spki/n2048-e3.ber-length.pub
+  s_62fcc23089f60d::t_431cdceae13ac5 2-8
+  s_62fcc23089f60d::t_46f0fe3a336222 1,9
+test/data/cbom-rsa-grid/crt/n4096-e65537.params-oid.crt
+  s_62fcc23089f60d::t_11fc09bb8823cd 16-23
+  s_62fcc23089f60d::t_3d36caf4d3e98b 1-15,24
+test/data/cbom-rsa-grid/chain/n2048-e2p255p1.exponent-leading-zero.chain.pem
+  s_62fcc23089f60d::t_11fc09bb8823cd 12-38
+  s_62fcc23089f60d::t_c6abaea1f4b2a2 1-11,39
+test/data/cbom-rsa-grid/chain/n2048-e3.pss-oid.chain.pem
+  s_62fcc23089f60d::t_11fc09bb8823cd 10-37
+  s_62fcc23089f60d::t_c43340918c8ad5 1-9,38
+test/data/cbom-rsa-grid/crt/n2048-e2p255p1.params-oid.crt
+  s_62fcc23089f60d::t_11fc09bb8823cd 11-19
+  s_62fcc23089f60d::t_aad2ceac7b11e9 1-10,20
+test/data/cbom-rsa-grid/crt/n768-e65537.params-absent.crt
+  s_62fcc23089f60d::t_11fc09bb8823cd 7-14
+  s_62fcc23089f60d::t_0f50d55b4170ec 1-6,15
+test/data/cbom-rsa-grid/chain/n2048-e3.ber-length.chain.pem
+  s_62fcc23089f60d::t_431cdceae13ac5 2-9
+  s_62fcc23089f60d::t_11fc09bb8823cd 10-37
+  s_62fcc23089f60d::t_190d15989c6126 1,38
+test/data/cbom-rsa-grid/crt/n2048-e2p64p1.pss-oid.crt
+  s_62fcc23089f60d::t_11fc09bb8823cd 11-18
+  s_62fcc23089f60d::t_1f34f323cd7d45 1-10,19
+lib/cli/cryptoCertsRsaGrid.poku.js
+  s_62fcc23089f60d::t_11fc09bb8823cd 252,255-257,259-262
+  s_62fcc23089f60d::t_926cf963b436e8 266,283-284,294-295,320,328
+  s_62fcc23089f60d::t_c98f18fd887e7c 1-116,135-163,165-173,175-181,183-186,188-195,197-200,202-206,208-214,217,221-224,227,229-235,237-248,251,253-254,263,265,267,269-274,276-281,285-292,296-299,301-309,311-313,315-319,321-327,329-400
+  s_62fcc23089f60d::t_e9e1d3f8ecd322 117-134,164,174,182,187,196,201,207,215-216,218-220,225-226,228,236,249-250,258,264,268,275,282,293,300,310,314
+test/data/cbom-rsa-grid/chain/n2048-e3.exponent-leading-zero.chain.pem
+  s_62fcc23089f60d::t_11fc09bb8823cd 11-37
+  s_62fcc23089f60d::t_77a668f78aae2d 1-10,38
+test/data/cbom-rsa-grid/chain/n2048-e2p256p1.pss-oid.chain.pem
+  s_62fcc23089f60d::t_11fc09bb8823cd 11-37
+  s_62fcc23089f60d::t_3272ef1eebdd31 1-10,38
+test/data/cbom-rsa-grid/crt/n512-e65537.params-absent.crt
+  s_62fcc23089f60d::t_11fc09bb8823cd 6-14
+  s_62fcc23089f60d::t_1a1d6d021d41ba 1-5,15
+test/data/cbom-rsa-grid/crt/n1024-e65537.params-absent.crt
+  s_62fcc23089f60d::t_11fc09bb8823cd 8-15
+  s_62fcc23089f60d::t_1ee51441cd0b43 1-7,16
+test/data/cbom-rsa-grid/crt/n4096-e65537.standard.crt
+  s_62fcc23089f60d::t_11fc09bb8823cd 16-23
+  s_62fcc23089f60d::t_332728f2670ca9 1-15,24
+test/data/cbom-rsa-grid/crt/n512-e65537.params-oid.crt
+  s_62fcc23089f60d::t_11fc09bb8823cd 6-14
+  s_62fcc23089f60d::t_5d38175efb8c29 1-5,15
+test/data/cbom-rsa-grid/crt/n2048-e2p256p1.params-absent.crt
+  s_62fcc23089f60d::t_11fc09bb8823cd 11-19
+  s_62fcc23089f60d::t_666cbcc9bc8561 1-10,20
+test/data/cbom-rsa-grid/crt/n768-e65537.pss-oid.crt
+  s_62fcc23089f60d::t_11fc09bb8823cd 7-14
+  s_62fcc23089f60d::t_7e9b02f28ac223 1-6,15
+test/data/cbom-rsa-grid/chain/n4096-e65537.unused-bits.chain.pem
+  s_62fcc23089f60d::t_11fc09bb8823cd 16-42
+  s_62fcc23089f60d::t_a2f67e18858f7d 1-15,43
+test/data/cbom-rsa-grid/chain/n768-e65537.unused-bits.chain.pem
+  s_62fcc23089f60d::t_11fc09bb8823cd 7-33
+  s_62fcc23089f60d::t_0f6c66c20e2126 1-6,34
+test/data/cbom-rsa-grid/chain/n1024-e65537.ber-length.chain.pem
+  s_62fcc23089f60d::t_431cdceae13ac5 2-7,9
+  s_62fcc23089f60d::t_11fc09bb8823cd 8,10-34
+  s_62fcc23089f60d::t_4b414e665b359f 1,35
+test/data/cbom-rsa-grid/chain/n2048-e2p255p1.pss-oid.chain.pem
+  s_62fcc23089f60d::t_11fc09bb8823cd 11-37
+  s_62fcc23089f60d::t_0e6abbc467a88f 1-10,38
+test/data/cbom-rsa-grid/crt/n1024-e65537.params-oid.crt
+  s_62fcc23089f60d::t_11fc09bb8823cd 8-15
+  s_62fcc23089f60d::t_a58f254ce2ee41 1-7,16
+test/data/cbom-rsa-grid/crt/n2048-e2p31p1.standard.crt
+  s_62fcc23089f60d::t_11fc09bb8823cd 11-18
+  s_62fcc23089f60d::t_a17cbc5d5be1bb 1-10,19
+lib/cli/managedBom.js
+  s_62fcc23089f60d::t_2631a14d79fe30 144
+  s_62fcc23089f60d::t_3e0ee7b9799dd5 2861-2867,2870,2872
+  s_62fcc23089f60d::t_635ee5d973db58 3003-3008,3035-3041,3043-3044,3291
+  s_62fcc23089f60d::t_a621614b6e208a 3010-3012
+  s_62fcc23089f60d::t_793a9f450e3b11 2868-2869,2871,3042
+  s_1a5a8626c06f87::t_741195b71044d7 2874
+test/data/cbom-rsa-grid/spki/n2048-e2p32p1.ber-length.pub
+  s_62fcc23089f60d::t_431cdceae13ac5 2-8
+  s_62fcc23089f60d::t_19d9afb0c4265a 1,9
+test/data/cbom-rsa-grid/crt/n2048-e65536.params-absent.crt
+  s_62fcc23089f60d::t_11fc09bb8823cd 11-18
+  s_62fcc23089f60d::t_4f74389779f4ab 1-10,19
+test/data/cbom-rsa-grid/chain/n8192-e65537.params-oid.chain.pem
+  s_62fcc23089f60d::t_11fc09bb8823cd 27-53
+  s_62fcc23089f60d::t_19887fd7b23ddb 1-26,54
+test/data/cbom-rsa-grid/chain/n2048-e2p31p1.pss-oid.chain.pem
+  s_62fcc23089f60d::t_11fc09bb8823cd 11-37
+  s_62fcc23089f60d::t_258c76c342f4a6 1-10,38
+test/data/cbom-rsa-grid/chain/n2048-e2p64p1.exponent-leading-zero.chain.pem
+  s_62fcc23089f60d::t_11fc09bb8823cd 11-37
+  s_62fcc23089f60d::t_88dfa62dcd5226 1-10,38
+test/data/cbom-rsa-grid/crt/n2048-e17.ber-length.crt
+  s_62fcc23089f60d::t_431cdceae13ac5 2-10,12
+  s_62fcc23089f60d::t_11fc09bb8823cd 11,13-18
+  s_62fcc23089f60d::t_6c280e86b98e99 1,19
+test/data/cbom-rsa-grid/chain/n2048-e1.modulus-leading-zero.chain.pem
+  s_62fcc23089f60d::t_11fc09bb8823cd 11-37
+  s_62fcc23089f60d::t_54a087ecf9af03 1-10,38
+test/data/cbom-rsa-grid/chain/n2048-e65536.unused-bits.chain.pem
+  s_62fcc23089f60d::t_11fc09bb8823cd 11-37
+  s_62fcc23089f60d::t_a27ae11a1b7860 1-10,38
+test/data/cbom-rsa-grid/spki/n1024-e65537.ber-length.pub
+  s_62fcc23089f60d::t_431cdceae13ac5 2-5
+  s_62fcc23089f60d::t_93f59cb87ed3bd 1,6
+test/data/cbom-public-keys/openssh/rsa-2048.pub
+  s_62fcc23089f60d::t_6af6f4e444e232 1
+lib/inventory/publicKeys.poku.js
+  s_1a5a8626c06f87::t_5f03b9fdffd9fa 162
+  s_1a5a8626c06f87::t_b88f5cc72eb239 117-119,134
+  s_1a5a8626c06f87::t_108df6a4fb20a1 1-116,120-133,135-161,163-169
+test/data/cbom-rsa-grid/chain/n8192-e65537.pss-oid.chain.pem
+  s_62fcc23089f60d::t_11fc09bb8823cd 26-53
+  s_62fcc23089f60d::t_7ca2b0184ee2b6 1-25,54
+test/data/cbom-rsa-grid/plugin-reports/trustinspector-fix.json
+  s_62fcc23089f60d::t_11fc09bb8823cd 1
+lib/inventory/signatureVerify.js
+  s_62fcc23089f60d::t_a621614b6e208a 188-192
+  s_62fcc23089f60d::t_11c203e31c293d 1-11,13-187,193-209
+  s_62fcc23089f60d::t_1dcaa63983cb1f 12
+test/data/cbom-rsa-grid/crt/n2048-e2p32p1.standard.crt
+  s_62fcc23089f60d::t_11fc09bb8823cd 11-18
+  s_62fcc23089f60d::t_b133a1394774e9 1-10,19
+test/data/cbom-rsa-grid/chain/n2048-e2p64p1.params-oid.chain.pem
+  s_62fcc23089f60d::t_11fc09bb8823cd 11-37
+  s_62fcc23089f60d::t_5d33dd1d3997d8 1-10,38
+test/data/cbom-public-keys/dsa-line.mjs
+  s_62fcc23089f60d::t_6af6f4e444e232 1-30
+test/data/cbom-rsa-grid/chain/n1024-e65537.modulus-leading-zero.chain.pem
+  s_62fcc23089f60d::t_11fc09bb8823cd 8-34
+  s_62fcc23089f60d::t_cc5a0bfa283135 1-7,35
+test/data/cbom-rsa-grid/chain/n768-e65537.params-oid.chain.pem
+  s_62fcc23089f60d::t_11fc09bb8823cd 7-33
+  s_62fcc23089f60d::t_1a44261136238a 1-6,34
+test/data/cbom-rsa-grid/chain/n2048-e2p32p1.standard.chain.pem
+  s_62fcc23089f60d::t_11fc09bb8823cd 11-37
+  s_62fcc23089f60d::t_d8fb5a0308f9db 1-10,38
+test/data/cbom-rsa-grid/chain/n2048-e2p255p1.unused-bits.chain.pem
+  s_62fcc23089f60d::t_11fc09bb8823cd 11-38
+  s_62fcc23089f60d::t_8b9d91c14d50ec 1-10,39
+test/data/cbom-rsa-grid/chain/n2048-e2p256p1.params-absent.chain.pem
+  s_62fcc23089f60d::t_11fc09bb8823cd 11-38
+  s_62fcc23089f60d::t_ef841133dd04cb 1-10,39
+test/data/cbom-rsa-grid/chain/n4096-e65537.pss-oid.chain.pem
+  s_62fcc23089f60d::t_11fc09bb8823cd 16-42
+  s_62fcc23089f60d::t_f2ff7094811492 1-15,43
+test/data/cbom-rsa-grid/crt/n3072-e65537.params-oid.crt
+  s_62fcc23089f60d::t_11fc09bb8823cd 13-21
+  s_62fcc23089f60d::t_ee2e7de305f4b9 1-12,22
+test/data/cbom-rsa-grid/crt/n3072-e65537.standard.crt
+  s_62fcc23089f60d::t_11fc09bb8823cd 13-21
+  s_62fcc23089f60d::t_1ecffcd31616cb 1-12,22
+test/data/cbom-rsa-grid/crt/n512-e65537.unused-bits.crt
+  s_62fcc23089f60d::t_11fc09bb8823cd 6-14
+  s_62fcc23089f60d::t_7a39e05e300394 1-5,15
+test/data/cbom-rsa-grid/chain/n1024-e65537.standard.chain.pem
+  s_62fcc23089f60d::t_11fc09bb8823cd 8-34
+  s_62fcc23089f60d::t_5bbfcda8595e69 1-7,35
+test/data/cbom-rsa-grid/crt/n2048-e17.params-absent.crt
+  s_62fcc23089f60d::t_11fc09bb8823cd 11-18
+  s_62fcc23089f60d::t_445e46fbf19a03 1-10,19
+test/data/cbom-rsa-grid/chain/n2048-e2p31p1.ber-length.chain.pem
+  s_62fcc23089f60d::t_431cdceae13ac5 2-10,12
+  s_62fcc23089f60d::t_11fc09bb8823cd 11,13-37
+  s_62fcc23089f60d::t_cbd941240cc52c 1,38
+test/data/cbom-rsa-grid/chain/n2048-e65536.exponent-leading-zero.chain.pem
+  s_62fcc23089f60d::t_11fc09bb8823cd 11-37
+  s_62fcc23089f60d::t_50de8b47f275d7 1-10,38
+test/data/cbom-rsa-grid/crt/n2048-e2p64p1.modulus-leading-zero.crt
+  s_62fcc23089f60d::t_11fc09bb8823cd 11-18
+  s_62fcc23089f60d::t_a4ab844de155a0 1-10,19
+test/data/cbom-rsa-grid/chain/n768-e65537.exponent-leading-zero.chain.pem
+  s_62fcc23089f60d::t_11fc09bb8823cd 7-34
+  s_62fcc23089f60d::t_e5f4f89e2e45cf 1-6,35
+test/data/cbom-rsa-grid/crt/n2048-e65537.params-absent.crt
+  s_62fcc23089f60d::t_11fc09bb8823cd 11-18
+  s_62fcc23089f60d::t_839856facbc3eb 1-10,19
+test/data/cbom-rsa-grid/chain/n512-e65537.standard.chain.pem
+  s_62fcc23089f60d::t_11fc09bb8823cd 6-33
+  s_62fcc23089f60d::t_57510eadd84bfd 1-5,34
+test/data/cbom-rsa-grid/chain/n768-e65537.params-absent.chain.pem
+  s_62fcc23089f60d::t_11fc09bb8823cd 7-33
+  s_62fcc23089f60d::t_76b4595539cce1 1-6,34
+test/data/cbom-rsa-grid/crt/n2048-e2p256p1.pss-oid.crt
+  s_62fcc23089f60d::t_11fc09bb8823cd 11-18
+  s_62fcc23089f60d::t_32245708d24225 1-10,19
+test/data/cbom-rsa-grid/spki/n2048-e65537.ber-length.pub
+  s_62fcc23089f60d::t_431cdceae13ac5 2-8
+  s_62fcc23089f60d::t_4609dbd30ef641 1,9
+test/data/cbom-rsa-grid/chain/n2048-e2p256p1.exponent-leading-zero.chain.pem
+  s_62fcc23089f60d::t_11fc09bb8823cd 12-38
+  s_62fcc23089f60d::t_3a3fb9359a1d80 1-11,39
+test/data/cbom-rsa-grid/chain/n2048-e2p32p1.params-absent.chain.pem
+  s_62fcc23089f60d::t_11fc09bb8823cd 11-37
+  s_62fcc23089f60d::t_1db9aee4ea0ac6 1-10,38
+test/data/cbom-rsa-grid/chain/n3072-e65537.ber-length.chain.pem
+  s_62fcc23089f60d::t_431cdceae13ac5 2-12
+  s_62fcc23089f60d::t_11fc09bb8823cd 13-40
+  s_62fcc23089f60d::t_1d70750d5dd9c0 1,41
+test/data/cbom-rsa-grid/crt/n2048-e2p255p1.pss-oid.crt
+  s_62fcc23089f60d::t_11fc09bb8823cd 11-18
+  s_62fcc23089f60d::t_f028210308a249 1-10,19
+test/data/cbom-rsa-grid/crt/n2048-e65537.unused-bits.crt
+  s_62fcc23089f60d::t_11fc09bb8823cd 11-18
+  s_62fcc23089f60d::t_4b126227cd90e3 1-10,19
+test/data/cbom-rsa-grid/crt/n3072-e65537.unused-bits.crt
+  s_62fcc23089f60d::t_11fc09bb8823cd 13-21
+  s_62fcc23089f60d::t_2f9b6171fdc435 1-12,22
+test/data/cbom-rsa-grid/crt/n2048-e2p31p1.ber-length.crt
+  s_62fcc23089f60d::t_11fc09bb8823cd 11,13-18
+  s_62fcc23089f60d::t_431cdceae13ac5 2-10,12
+  s_62fcc23089f60d::t_b112ce8c61ad96 1,19
+types/lib/inventory/signatureVerify.d.ts
+  s_1a5a8626c06f87::t_b88f5cc72eb239 1-14
+test/data/cbom-rsa-grid/crt/n4096-e65537.modulus-leading-zero.crt
+  s_62fcc23089f60d::t_11fc09bb8823cd 16-23
+  s_62fcc23089f60d::t_4d3d89916ede0f 1-15,24
+types/lib/inventory/rootfsCerts.d.ts
+  s_1a5a8626c06f87::t_b88f5cc72eb239 19-21
+test/data/cbom-rsa-grid/crt/n2048-e2p255p1.modulus-leading-zero.crt
+  s_62fcc23089f60d::t_11fc09bb8823cd 11-19
+  s_62fcc23089f60d::t_6bc1578335661e 1-10,20
+test/data/cbom-rsa-grid/chain/n3072-e65537.exponent-leading-zero.chain.pem
+  s_62fcc23089f60d::t_11fc09bb8823cd 14-40
+  s_62fcc23089f60d::t_db0b732af9b39c 1-13,41
+test/data/cbom-rsa-grid/crt/n2048-e2p256p1.exponent-leading-zero.crt
+  s_62fcc23089f60d::t_11fc09bb8823cd 12-19
+  s_62fcc23089f60d::t_5aa9909412a235 1-11,20
+test/data/cbom-rsa-grid/crt/n3072-e65537.exponent-leading-zero.crt
+  s_62fcc23089f60d::t_11fc09bb8823cd 14-21
+  s_62fcc23089f60d::t_b9e45ab177c5da 1-13,22
+test/data/cbom-rsa-grid/chain/n8192-e65537.modulus-leading-zero.chain.pem
+  s_62fcc23089f60d::t_11fc09bb8823cd 27-53
+  s_62fcc23089f60d::t_8ba5abc935240f 1-26,54
+test/data/cbom-rsa-grid/crt/n512-e65537.pss-oid.crt
+  s_62fcc23089f60d::t_11fc09bb8823cd 6-14
+  s_62fcc23089f60d::t_3402f6c234ed2f 1-5,15
+docs/CUSTOM_PROPERTIES.md
+  s_1a5a8626c06f87::t_774f39b7fe734d 2587
+test/data/cbom-rsa-grid/chain/n2048-e2p255p1.ber-length.chain.pem
+  s_62fcc23089f60d::t_431cdceae13ac5 2-10
+  s_62fcc23089f60d::t_11fc09bb8823cd 11-38
+  s_62fcc23089f60d::t_e4c09312ae5225 1,39
+test/data/cbom-rsa-grid/crt/n1024-e65537.unused-bits.crt
+  s_62fcc23089f60d::t_11fc09bb8823cd 8-15
+  s_62fcc23089f60d::t_3ba5db1bb00e22 1-7,16
+test/data/cbom-rsa-grid/crt/n2048-e65536.standard.crt
+  s_62fcc23089f60d::t_11fc09bb8823cd 11-18
+  s_62fcc23089f60d::t_f2055df54eac6a 1-10,19
+test/data/cbom-rsa-grid/crt/n8192-e65537.exponent-leading-zero.crt
+  s_62fcc23089f60d::t_11fc09bb8823cd 27-34
+  s_62fcc23089f60d::t_471593c771e260 1-26,35
+test/data/cbom-rsa-grid/chain/n2048-e2p255p1.params-oid.chain.pem
+  s_62fcc23089f60d::t_11fc09bb8823cd 11-38
+  s_62fcc23089f60d::t_162414be5c0461 1-10,39
+test/data/cbom-rsa-grid/crt/n2048-e2p31p1.modulus-leading-zero.crt
+  s_62fcc23089f60d::t_11fc09bb8823cd 11-18
+  s_62fcc23089f60d::t_2aea75fa8d2c51 1-10,19
+test/data/cbom-rsa-grid/chain/n2048-e65536.params-oid.chain.pem
+  s_62fcc23089f60d::t_11fc09bb8823cd 11-37
+  s_62fcc23089f60d::t_db6da839a53692 1-10,38
+test/data/cbom-rsa-grid/chain/n2048-e1.params-absent.chain.pem
+  s_62fcc23089f60d::t_11fc09bb8823cd 10-37
+  s_62fcc23089f60d::t_f0c2fd0c75fc74 1-9,38
+test/data/cbom-rsa-grid/chain/n3072-e65537.modulus-leading-zero.chain.pem
+  s_62fcc23089f60d::t_11fc09bb8823cd 13-40
+  s_62fcc23089f60d::t_c1b5df5b704882 1-12,41
+test/data/cbom-rsa-grid/crt/n3072-e65537.ber-length.crt
+  s_62fcc23089f60d::t_11fc09bb8823cd 13-21
+  s_62fcc23089f60d::t_431cdceae13ac5 2-12
+  s_62fcc23089f60d::t_72aee59f558bc8 1,22
+test/data/cbom-public-keys/generate.sh
+  s_62fcc23089f60d::t_6af6f4e444e232 43
+  s_62fcc23089f60d::t_694a7cc944b1bd 18-25,27,29-32
+  s_62fcc23089f60d::t_b2a91e7222f589 1-17,26,28,44-49
+  s_62fcc23089f60d::t_3f6b2cc684f512 33-42
+test/data/cbom-rsa-grid/spki/n3072-e65537.ber-length.pub
+  s_62fcc23089f60d::t_431cdceae13ac5 2-10
+  s_62fcc23089f60d::t_1d5a1ef118b96b 1,11
+test/data/cbom-rsa-grid/crt/n8192-e65537.pss-oid.crt
+  s_62fcc23089f60d::t_11fc09bb8823cd 26-34
+  s_62fcc23089f60d::t_cd86767c6ee97a 1-25,35
+test/data/cbom-rsa-grid/chain/n2048-e3.unused-bits.chain.pem
+  s_62fcc23089f60d::t_11fc09bb8823cd 10-37
+  s_62fcc23089f60d::t_2229e051cf3ec4 1-9,38
+test/data/cbom-rsa-grid/crt/n2048-e1.modulus-leading-zero.crt
+  s_62fcc23089f60d::t_11fc09bb8823cd 11-18
+  s_62fcc23089f60d::t_5909d7abe6661e 1-10,19
+test/data/cbom-rsa-grid/crt/n2048-e2p64p1.params-oid.crt
+  s_62fcc23089f60d::t_11fc09bb8823cd 11-18
+  s_62fcc23089f60d::t_34bcd4375c6763 1-10,19
+lib/inventory/certificates.js
+  s_62fcc23089f60d::t_75f1123864c5e2 1717,1766-1778,1803-1817,1819-1829,1833-1855,1857-1862,1864-1872
+  s_62fcc23089f60d::t_262c244b98cba7 2375-2378,2382-2386,2392-2395
+  s_62fcc23089f60d::t_1dcaa63983cb1f 31,870-876,881,1071-1083,1122,1166-1172
+  s_62fcc23089f60d::t_2eeba213be81c5 24,30,2373,2391,2448-2451,2455-2521
+  s_62fcc23089f60d::t_a621614b6e208a 877-880,1630
+  s_62fcc23089f60d::t_6fc3b63de615ae 1645-1652,1818,1830-1832
+  s_62fcc23089f60d::t_748d8804eb009c 1621-1627,1629,1631-1632,1642-1644,1669
+  s_62fcc23089f60d::t_703f85fbacffa6 2522
+test/data/cbom-rsa-grid/crt/n2048-e2p256p1.unused-bits.crt
+  s_62fcc23089f60d::t_11fc09bb8823cd 11-19
+  s_62fcc23089f60d::t_22270ee39f0ca1 1-10,20
+test/data/cbom-public-keys/openssl/ec-brainpoolP256r1.spki.pem
+  s_62fcc23089f60d::t_6af6f4e444e232 2-3
+  s_62fcc23089f60d::t_694a7cc944b1bd 1,4
+test/data/cbom-rsa-grid/chain/n2048-e65537.params-absent.chain.pem
+  s_62fcc23089f60d::t_11fc09bb8823cd 11-37
+  s_62fcc23089f60d::t_d78275bd068667 1-10,38
+test/data/cbom-rsa-grid/crt/n2048-e65536.exponent-leading-zero.crt
+  s_62fcc23089f60d::t_11fc09bb8823cd 11-18
+  s_62fcc23089f60d::t_2902ef01fbdb70 1-10,19
+test/data/cbom-public-keys/openssl/ml-dsa-65.spki.pem
+  s_62fcc23089f60d::t_694a7cc944b1bd 1,44
+  s_62fcc23089f60d::t_6af6f4e444e232 2-43
+test/data/cbom-rsa-grid/chain/n2048-e2p31p1.params-oid.chain.pem
+  s_62fcc23089f60d::t_11fc09bb8823cd 11-37
+  s_62fcc23089f60d::t_88ac2bd5d7506b 1-10,38
+test/data/cbom-rsa-grid/crt/n2048-e1.standard.crt
+  s_62fcc23089f60d::t_11fc09bb8823cd 10-18
+  s_62fcc23089f60d::t_bd1594fda0b1b5 1-9,19
+test/data/cbom-rsa-grid/crt/n8192-e65537.modulus-leading-zero.crt
+  s_62fcc23089f60d::t_11fc09bb8823cd 27-34
+  s_62fcc23089f60d::t_eb946312e67b4e 1-26,35
+test/data/cbom-rsa-grid/spki/n2048-e1.ber-length.pub
+  s_62fcc23089f60d::t_431cdceae13ac5 2-8
+  s_62fcc23089f60d::t_d0c6f481736910 1,9
+test/data/cbom-rsa-grid/chain/n2048-e17.exponent-leading-zero.chain.pem
+  s_62fcc23089f60d::t_11fc09bb8823cd 11-37
+  s_62fcc23089f60d::t_5cef4b119c2f5b 1-10,38
+test/data/cbom-rsa-grid/chain/n2048-e1.params-oid.chain.pem
+  s_62fcc23089f60d::t_11fc09bb8823cd 11-37
+  s_62fcc23089f60d::t_60b37c01bc4ec5 1-10,38
+test/data/cbom-rsa-grid/chain/n2048-e1.ber-length.chain.pem
+  s_62fcc23089f60d::t_11fc09bb8823cd 10-37
+  s_62fcc23089f60d::t_431cdceae13ac5 2-9
+  s_62fcc23089f60d::t_859d5549aa7023 1,38
+test/data/cbom-rsa-grid/chain/n512-e65537.modulus-leading-zero.chain.pem
+  s_62fcc23089f60d::t_11fc09bb8823cd 7-33
+  s_62fcc23089f60d::t_771a5f6c204420 1-6,34
+test/data/cbom-rsa-grid/crt/n2048-e2p255p1.params-absent.crt
+  s_62fcc23089f60d::t_11fc09bb8823cd 11-19
+  s_62fcc23089f60d::t_063d78f7e78a66 1-10,20
+test/data/cbom-rsa-grid/chain/n768-e65537.modulus-leading-zero.chain.pem
+  s_62fcc23089f60d::t_11fc09bb8823cd 7-34
+  s_62fcc23089f60d::t_150f2f6233b2e7 1-6,35
+test/data/cbom-rsa-grid/chain/n2048-e2p256p1.modulus-leading-zero.chain.pem
+  s_62fcc23089f60d::t_11fc09bb8823cd 11-38
+  s_62fcc23089f60d::t_6f0f712e00bf43 1-10,39
+test/data/cbom-rsa-grid/crt/n2048-e2p32p1.params-absent.crt
+  s_62fcc23089f60d::t_11fc09bb8823cd 11-18
+  s_62fcc23089f60d::t_6ecbbff47ae020 1-10,19
+test/data/cbom-public-keys/openssh/ecdsa-521.spki.pem
+  s_62fcc23089f60d::t_b2a91e7222f589 1,6
+  s_62fcc23089f60d::t_6af6f4e444e232 2-5
+test/data/cbom-rsa-grid/chain/n2048-e17.params-oid.chain.pem
+  s_62fcc23089f60d::t_11fc09bb8823cd 11-37
+  s_62fcc23089f60d::t_2fde86ccc27bb3 1-10,38
+test/data/cbom-rsa-grid/crt/n2048-e2p64p1.standard.crt
+  s_62fcc23089f60d::t_11fc09bb8823cd 11-18
+  s_62fcc23089f60d::t_1bae22df2e15cd 1-10,19
+test/data/cbom-rsa-grid/chain/n2048-e2p256p1.unused-bits.chain.pem
+  s_62fcc23089f60d::t_11fc09bb8823cd 11-38
+  s_62fcc23089f60d::t_a70b067ab70197 1-10,39
+test/data/cbom-rsa-grid/crt/n2048-e65537.exponent-leading-zero.crt
+  s_62fcc23089f60d::t_11fc09bb8823cd 11-18
+  s_62fcc23089f60d::t_ed0007ad419a87 1-10,19
+test/data/cbom-rsa-grid/crt/n512-e65537.exponent-leading-zero.crt
+  s_62fcc23089f60d::t_11fc09bb8823cd 7-14
+  s_62fcc23089f60d::t_5d01fedc8a37a2 1-6,15
+test/data/cbom-rsa-grid/crt/n3072-e65537.modulus-leading-zero.crt
+  s_62fcc23089f60d::t_11fc09bb8823cd 13-21
+  s_62fcc23089f60d::t_2c61811aea370f 1-12,22
+test/data/cbom-rsa-grid/chain/n2048-e17.ber-length.chain.pem
+  s_62fcc23089f60d::t_431cdceae13ac5 2-10,12
+  s_62fcc23089f60d::t_11fc09bb8823cd 11,13-37
+  s_62fcc23089f60d::t_821642981c0bdc 1,38
+test/data/cbom-rsa-grid/chain/n2048-e3.standard.chain.pem
+  s_62fcc23089f60d::t_11fc09bb8823cd 10-37
+  s_62fcc23089f60d::t_15763daf890940 1-9,38
+test/data/cbom-rsa-grid/crt/n1024-e65537.standard.crt
+  s_62fcc23089f60d::t_11fc09bb8823cd 8-15
+  s_62fcc23089f60d::t_bd9fad9638f1f2 1-7,16
+test/data/cbom-rsa-grid/crt/n2048-e3.params-absent.crt
+  s_62fcc23089f60d::t_11fc09bb8823cd 10-18
+  s_62fcc23089f60d::t_04e5cb46439f50 1-9,19
+test/data/cbom-rsa-grid/crt/n2048-e17.exponent-leading-zero.crt
+  s_62fcc23089f60d::t_11fc09bb8823cd 11-18
+  s_62fcc23089f60d::t_03d76bd3a2399b 1-10,19
+test/data/cbom-public-keys/openssh/ed25519.pub
+  s_62fcc23089f60d::t_6af6f4e444e232 1
+test/data/cbom-rsa-grid/chain/n2048-e65536.modulus-leading-zero.chain.pem
+  s_62fcc23089f60d::t_11fc09bb8823cd 11-37
+  s_62fcc23089f60d::t_8791f06287c07d 1-10,38
+test/data/cbom-rsa-grid/crt/n768-e65537.modulus-leading-zero.crt
+  s_62fcc23089f60d::t_11fc09bb8823cd 7-15
+  s_62fcc23089f60d::t_b970477ed682f9 1-6,16
+test/data/cbom-rsa-grid/crt/n2048-e65536.ber-length.crt
+  s_62fcc23089f60d::t_11fc09bb8823cd 11,13-18
+  s_62fcc23089f60d::t_431cdceae13ac5 2-10,12
+  s_62fcc23089f60d::t_6db18b43b616bb 1,19
+test/data/cbom-rsa-grid/chain/n2048-e1.unused-bits.chain.pem
+  s_62fcc23089f60d::t_11fc09bb8823cd 10-37
+  s_62fcc23089f60d::t_5d511baa04679e 1-9,38
+test/data/cbom-rsa-grid/crt/n2048-e3.params-oid.crt
+  s_62fcc23089f60d::t_11fc09bb8823cd 11-18
+  s_62fcc23089f60d::t_2912fc9618ac35 1-10,19
+test/data/cbom-rsa-grid/crt/n2048-e17.standard.crt
+  s_62fcc23089f60d::t_11fc09bb8823cd 10-18
+  s_62fcc23089f60d::t_e4080def7d1f7a 1-9,19
+test/data/cbom-rsa-grid/crt/n2048-e2p31p1.unused-bits.crt
+  s_62fcc23089f60d::t_11fc09bb8823cd 11-18
+  s_62fcc23089f60d::t_bc182a5417f563 1-10,19
+test/data/cbom-rsa-grid/chain/n2048-e2p256p1.params-oid.chain.pem
+  s_62fcc23089f60d::t_11fc09bb8823cd 11-38
+  s_62fcc23089f60d::t_8995ac9bd2abf0 1-10,39
+types/lib/inventory/publicKeys.d.ts
+  s_1a5a8626c06f87::t_b88f5cc72eb239 1-13
+test/data/cbom-rsa-grid/chain/n2048-e2p31p1.exponent-leading-zero.chain.pem
+  s_62fcc23089f60d::t_11fc09bb8823cd 11-37
+  s_62fcc23089f60d::t_8000ffe9e9a058 1-10,38
+test/data/cbom-rsa-grid/chain/n768-e65537.ber-length.chain.pem
+  s_62fcc23089f60d::t_431cdceae13ac5 2-6
+  s_62fcc23089f60d::t_11fc09bb8823cd 7-33
+  s_62fcc23089f60d::t_c12752bcbf5552 1,34
+test/data/cbom-rsa-grid/spki/n2048-e17.ber-length.pub
+  s_62fcc23089f60d::t_431cdceae13ac5 2-8
+  s_62fcc23089f60d::t_629836cd700dbc 1,9
+test/data/cbom-rsa-grid/chain/n4096-e65537.standard.chain.pem
+  s_62fcc23089f60d::t_11fc09bb8823cd 16-42
+  s_62fcc23089f60d::t_9a1202877e9b57 1-15,43
+test/data/cbom-rsa-grid/chain/n2048-e1.exponent-leading-zero.chain.pem
+  s_62fcc23089f60d::t_11fc09bb8823cd 11-37
+  s_62fcc23089f60d::t_c81d36fbe7b80c 1-10,38
+test/data/cbom-rsa-grid/chain/n2048-e2p31p1.modulus-leading-zero.chain.pem
+  s_62fcc23089f60d::t_11fc09bb8823cd 11-37
+  s_62fcc23089f60d::t_38407f0758a1bb 1-10,38
+test/data/cbom-rsa-grid/crt/n3072-e65537.pss-oid.crt
+  s_62fcc23089f60d::t_11fc09bb8823cd 13-20
+  s_62fcc23089f60d::t_ee86f2fc0a639a 1-12,21
+test/data/cbom-rsa-grid/chain/n768-e65537.pss-oid.chain.pem
+  s_62fcc23089f60d::t_11fc09bb8823cd 7-33
+  s_62fcc23089f60d::t_6b93a29660599c 1-6,34
+test/data/cbom-rsa-grid/crt/n2048-e2p31p1.params-oid.crt
+  s_62fcc23089f60d::t_11fc09bb8823cd 11-18
+  s_62fcc23089f60d::t_6225f840b965d8 1-10,19
+test/data/cbom-rsa-grid/crt/n2048-e65536.params-oid.crt
+  s_62fcc23089f60d::t_11fc09bb8823cd 11-18
+  s_62fcc23089f60d::t_be62d779e13fa5 1-10,19
+test/data/cbom-rsa-grid/chain/n2048-e2p31p1.standard.chain.pem
+  s_62fcc23089f60d::t_11fc09bb8823cd 11-37
+  s_62fcc23089f60d::t_031866e4bf8c07 1-10,38
+test/data/cbom-rsa-grid/chain/n512-e65537.exponent-leading-zero.chain.pem
+  s_62fcc23089f60d::t_11fc09bb8823cd 7-33
+  s_62fcc23089f60d::t_8473cb55c28dd0 1-6,34
+test/data/cbom-rsa-grid/chain/n2048-e65537.pss-oid.chain.pem
+  s_62fcc23089f60d::t_11fc09bb8823cd 10-37
+  s_62fcc23089f60d::t_86ff7130d666de 1-9,38
+test/data/cbom-rsa-grid/crt/n768-e65537.params-oid.crt
+  s_62fcc23089f60d::t_11fc09bb8823cd 7-14
+  s_62fcc23089f60d::t_3893b75aa40896 1-6,15
+lib/inventory/certificates.poku.js
+  s_62fcc23089f60d::t_262c244b98cba7 195-200,206,261-275,277-290
+test/data/cbom-public-keys/openssl/rsa-2048.pkcs1.pem
+  s_62fcc23089f60d::t_6af6f4e444e232 2-7
+  s_62fcc23089f60d::t_b2a91e7222f589 1,8
+test/data/cbom-rsa-grid/chain/n2048-e2p64p1.pss-oid.chain.pem
+  s_62fcc23089f60d::t_11fc09bb8823cd 11-37
+  s_62fcc23089f60d::t_5df70a4ec7c65b 1-10,38
+test/data/cbom-rsa-grid/ca/grid-ca.crt
+  s_62fcc23089f60d::t_11fc09bb8823cd 4-17
+  s_62fcc23089f60d::t_d89b7d49e246f1 1-3,18
+test/data/cbom-rsa-grid/chain/n2048-e2p64p1.params-absent.chain.pem
+  s_62fcc23089f60d::t_11fc09bb8823cd 11-37
+  s_62fcc23089f60d::t_ef1562ca43cd3d 1-10,38
+test/data/cbom-rsa-grid/crt/n1024-e65537.pss-oid.crt
+  s_62fcc23089f60d::t_11fc09bb8823cd 8-15
+  s_62fcc23089f60d::t_f013ca20c2d3c4 1-7,16
+test/data/cbom-rsa-grid/crt/n768-e65537.ber-length.crt
+  s_62fcc23089f60d::t_11fc09bb8823cd 7-14
+  s_62fcc23089f60d::t_431cdceae13ac5 2-6
+  s_62fcc23089f60d::t_490d1b0d48862f 1,15
+test/data/cbom-rsa-grid/chain/n4096-e65537.params-oid.chain.pem
+  s_62fcc23089f60d::t_11fc09bb8823cd 16-42
+  s_62fcc23089f60d::t_98f673fdfb93d4 1-15,43
+test/data/cbom-rsa-grid/crt/n2048-e17.pss-oid.crt
+  s_62fcc23089f60d::t_11fc09bb8823cd 10-18
+  s_62fcc23089f60d::t_6c172051f837c0 1-9,19
+test/data/cbom-rsa-grid/crt/n2048-e2p256p1.params-oid.crt
+  s_62fcc23089f60d::t_11fc09bb8823cd 11-19
+  s_62fcc23089f60d::t_4d695874a44767 1-10,20
+test/data/cbom-rsa-grid/chain/n4096-e65537.exponent-leading-zero.chain.pem
+  s_62fcc23089f60d::t_11fc09bb8823cd 16-42
+  s_62fcc23089f60d::t_34a5e87b521ed4 1-15,43
+test/data/cbom-rsa-grid/chain/n2048-e65536.pss-oid.chain.pem
+  s_62fcc23089f60d::t_11fc09bb8823cd 10-37
+  s_62fcc23089f60d::t_af4fcd898d29a4 1-9,38
+test/data/cbom-rsa-grid/crt/n2048-e65537.modulus-leading-zero.crt
+  s_62fcc23089f60d::t_11fc09bb8823cd 11-18
+  s_62fcc23089f60d::t_69213bbdd4cf83 1-10,19
+lib/inventory/publicKeys.js
+  s_62fcc23089f60d::t_15c3e08b61d3b0 1-57,63-236,243-474,476-507
+  s_62fcc23089f60d::t_635ee5d973db58 475
+  s_62fcc23089f60d::t_a621614b6e208a 58-62,237-242
+test/data/cbom-rsa-grid/crt/n2048-e2p256p1.modulus-leading-zero.crt
+  s_62fcc23089f60d::t_11fc09bb8823cd 11-19
+  s_62fcc23089f60d::t_e551c160665630 1-10,20
+test/data/cbom-rsa-grid/crt/n512-e65537.standard.crt
+  s_62fcc23089f60d::t_11fc09bb8823cd 6-14
+  s_62fcc23089f60d::t_000a308efdb622 1-5,15
+test/data/cbom-rsa-grid/crt/n4096-e65537.ber-length.crt
+  s_62fcc23089f60d::t_11fc09bb8823cd 16,18-23
+  s_62fcc23089f60d::t_431cdceae13ac5 2-15,17
+  s_62fcc23089f60d::t_1692ae97a8a0c0 1,24
+test/data/cbom-public-keys/openssh/ecdsa-256.spki.pem
+  s_62fcc23089f60d::t_b2a91e7222f589 1,4
+  s_62fcc23089f60d::t_6af6f4e444e232 2-3
+test/data/cbom-public-keys/openssh/dsa.pub
+  s_62fcc23089f60d::t_6af6f4e444e232 1
+test/data/cbom-rsa-grid/crt/n512-e65537.modulus-leading-zero.crt
+  s_62fcc23089f60d::t_11fc09bb8823cd 7-14
+  s_62fcc23089f60d::t_1d80ab1dcedd10 1-6,15
+lib/cli/cryptoCertsPlugin.poku.js
+  s_1a5a8626c06f87::t_1491b89b01807f 1
+  s_1a5a8626c06f87::t_9ccee3577c9b07 246,281,296-301,303
+test/data/cbom-rsa-grid/crt/n2048-e2p31p1.pss-oid.crt
+  s_62fcc23089f60d::t_11fc09bb8823cd 11-18
+  s_62fcc23089f60d::t_d99feb24df75b4 1-10,19
+test/data/cbom-rsa-grid/crt/n2048-e2p256p1.ber-length.crt
+  s_62fcc23089f60d::t_11fc09bb8823cd 11-19
+  s_62fcc23089f60d::t_431cdceae13ac5 2-10
+  s_62fcc23089f60d::t_6898fa08f5322f 1,20
+test/data/cbom-rsa-grid/crt/n2048-e65536.pss-oid.crt
+  s_62fcc23089f60d::t_11fc09bb8823cd 10-18
+  s_62fcc23089f60d::t_83e37d8eceeffe 1-9,19
+test/data/cbom-rsa-grid/crt/n2048-e2p255p1.ber-length.crt
+  s_62fcc23089f60d::t_431cdceae13ac5 2-10
+  s_62fcc23089f60d::t_11fc09bb8823cd 11-19
+  s_62fcc23089f60d::t_4cc634cb30394b 1,20
+test/data/cbom-rsa-grid/chain/n512-e65537.pss-oid.chain.pem
+  s_62fcc23089f60d::t_11fc09bb8823cd 6-33
+  s_62fcc23089f60d::t_93ab7f4f8dfb92 1-5,34
+test/data/cbom-rsa-grid/chain/n4096-e65537.modulus-leading-zero.chain.pem
+  s_62fcc23089f60d::t_11fc09bb8823cd 16-42
+  s_62fcc23089f60d::t_354363c3575b1c 1-15,43
+test/data/cbom-rsa-grid/chain/n2048-e2p31p1.unused-bits.chain.pem
+  s_62fcc23089f60d::t_11fc09bb8823cd 11-37
+  s_62fcc23089f60d::t_b2970a93d6a81e 1-10,38
+test/data/cbom-rsa-grid/crt/n4096-e65537.pss-oid.crt
+  s_62fcc23089f60d::t_11fc09bb8823cd 16-23
+  s_62fcc23089f60d::t_b9763e7edddece 1-15,24
+test/data/cbom-rsa-grid/crt/n2048-e65537.ber-length.crt
+  s_62fcc23089f60d::t_431cdceae13ac5 2-10,12
+  s_62fcc23089f60d::t_11fc09bb8823cd 11,13-18
+  s_62fcc23089f60d::t_00b7c37de16cca 1,19
+test/data/cbom-rsa-grid/chain/n768-e65537.standard.chain.pem
+  s_62fcc23089f60d::t_11fc09bb8823cd 7-33
+  s_62fcc23089f60d::t_95172c0a17d73c 1-6,34
+test/data/cbom-rsa-grid/crt/n768-e65537.exponent-leading-zero.crt
+  s_62fcc23089f60d::t_11fc09bb8823cd 7-15
+  s_62fcc23089f60d::t_4cdb1cabf69e03 1-6,16
+test/data/cbom-public-keys/openssh/ecdsa-256.pub
+  s_62fcc23089f60d::t_6af6f4e444e232 1
+test/data/cbom-rsa-grid/chain/n2048-e2p255p1.params-absent.chain.pem
+  s_62fcc23089f60d::t_11fc09bb8823cd 11-38
+  s_62fcc23089f60d::t_34a9a669eb39bb 1-10,39
+test/data/cbom-rsa-grid/chain/n512-e65537.params-absent.chain.pem
+  s_62fcc23089f60d::t_11fc09bb8823cd 6-33
+  s_62fcc23089f60d::t_6517e593f6748c 1-5,34
+test/data/cbom-rsa-grid/chain/n512-e65537.params-oid.chain.pem
+  s_62fcc23089f60d::t_11fc09bb8823cd 6-33
+  s_62fcc23089f60d::t_9c442212ee6943 1-5,34
+test/data/cbom-public-keys/openssl/rsa-2048.spki.pem
+  s_62fcc23089f60d::t_b2a91e7222f589 1,9
+  s_62fcc23089f60d::t_6af6f4e444e232 2-8
+test/data/cbom-rsa-grid/chain/n2048-e2p256p1.ber-length.chain.pem
+  s_62fcc23089f60d::t_11fc09bb8823cd 11-38
+  s_62fcc23089f60d::t_431cdceae13ac5 2-10
+  s_62fcc23089f60d::t_e253b8039af2b1 1,39
+test/data/cbom-rsa-grid/chain/n2048-e2p32p1.modulus-leading-zero.chain.pem
+  s_62fcc23089f60d::t_11fc09bb8823cd 11-37
+  s_62fcc23089f60d::t_9b41c18f08339f 1-10,38
+test/data/cbom-rsa-grid/crt/n2048-e2p64p1.ber-length.crt
+  s_62fcc23089f60d::t_431cdceae13ac5 2-10,12
+  s_62fcc23089f60d::t_11fc09bb8823cd 11,13-18
+  s_62fcc23089f60d::t_d25319df436b7d 1,19
+test/data/cbom-rsa-grid/chain/n2048-e65537.standard.chain.pem
+  s_62fcc23089f60d::t_11fc09bb8823cd 11-37
+  s_62fcc23089f60d::t_1e23cd3490f2bb 1-10,38
+test/data/cbom-rsa-grid/crt/n2048-e3.exponent-leading-zero.crt
+  s_62fcc23089f60d::t_11fc09bb8823cd 11-18
+  s_62fcc23089f60d::t_3bbc28f4cd4845 1-10,19
+test/data/cbom-rsa-grid/chain/n2048-e2p32p1.exponent-leading-zero.chain.pem
+  s_62fcc23089f60d::t_11fc09bb8823cd 11-37
+  s_62fcc23089f60d::t_2481bb845e015d 1-10,38
+test/data/cbom-rsa-grid/crt/n2048-e2p31p1.exponent-leading-zero.crt
+  s_62fcc23089f60d::t_11fc09bb8823cd 11-18
+  s_62fcc23089f60d::t_78be7c5954b0e0 1-10,19
+test/data/cbom-rsa-grid/spki/n2048-e65536.ber-length.pub
+  s_62fcc23089f60d::t_431cdceae13ac5 2-8
+  s_62fcc23089f60d::t_559ffbdbbe0d7d 1,9
+test/data/cbom-rsa-grid/chain/n2048-e1.standard.chain.pem
+  s_62fcc23089f60d::t_11fc09bb8823cd 10-37
+  s_62fcc23089f60d::t_f9f588c033ca33 1-9,38
+test/data/cbom-rsa-grid/crt/n4096-e65537.params-absent.crt
+  s_62fcc23089f60d::t_11fc09bb8823cd 16-23
+  s_62fcc23089f60d::t_4f30a05b420215 1-15,24
+test/data/cbom-rsa-grid/chain/n2048-e65537.unused-bits.chain.pem
+  s_62fcc23089f60d::t_11fc09bb8823cd 11-37
+  s_62fcc23089f60d::t_c5717ed01ac927 1-10,38
+test/data/cbom-rsa-grid/crt/n2048-e2p32p1.params-oid.crt
+  s_62fcc23089f60d::t_11fc09bb8823cd 11-18
+  s_62fcc23089f60d::t_06ec7f364f904c 1-10,19
+types/lib/inventory/certificates.d.ts
+  s_1a5a8626c06f87::t_b88f5cc72eb239 187,192-199,270-281
+test/data/cbom-rsa-grid/crt/n2048-e2p32p1.pss-oid.crt
+  s_62fcc23089f60d::t_11fc09bb8823cd 11-18
+  s_62fcc23089f60d::t_71512c749f5f3a 1-10,19
+test/data/cbom-rsa-grid/chain/n4096-e65537.params-absent.chain.pem
+  s_62fcc23089f60d::t_11fc09bb8823cd 16-42
+  s_62fcc23089f60d::t_a0af0cba90ce3e 1-15,43
+test/data/cbom-rsa-grid/crt/n2048-e65537.pss-oid.crt
+  s_62fcc23089f60d::t_11fc09bb8823cd 10-18
+  s_62fcc23089f60d::t_4c03a357453169 1-9,19
+test/data/cbom-rsa-grid/crt/n8192-e65537.unused-bits.crt
+  s_62fcc23089f60d::t_11fc09bb8823cd 27-34
+  s_62fcc23089f60d::t_41f3aa844891cd 1-26,35
+test/data/cbom-rsa-grid/chain/n3072-e65537.pss-oid.chain.pem
+  s_62fcc23089f60d::t_11fc09bb8823cd 13-39
+  s_62fcc23089f60d::t_f2494d14876a37 1-12,40
+test/data/cbom-rsa-grid/crt/n2048-e2p32p1.ber-length.crt
+  s_62fcc23089f60d::t_431cdceae13ac5 2-10,12
+  s_62fcc23089f60d::t_11fc09bb8823cd 11,13-18
+  s_62fcc23089f60d::t_924087ac506aaf 1,19
+test/data/cbom-rsa-grid/spki/n8192-e65537.ber-length.pub
+  s_62fcc23089f60d::t_431cdceae13ac5 2-24
+  s_62fcc23089f60d::t_7526f3e72a12f3 1,25
+test/data/cbom-rsa-grid/openssh/n1024-e65537.exponent-leading-zero.openssh.pub
+  s_62fcc23089f60d::t_c1dd081de050d4 1
+test/data/cbom-rsa-grid/openssh/n1024-e65537.modulus-leading-zero.openssh.pub
+  s_62fcc23089f60d::t_3773f087172f90 1
+test/data/cbom-rsa-grid/openssh/n1024-e65537.standard.openssh.pub
+  s_62fcc23089f60d::t_5792688276bba3 1
+test/data/cbom-rsa-grid/openssh/n2048-e1.exponent-leading-zero.openssh.pub
+  s_62fcc23089f60d::t_9f87c6c160ef5b 1
+test/data/cbom-rsa-grid/openssh/n2048-e1.modulus-leading-zero.openssh.pub
+  s_62fcc23089f60d::t_61298148cd4b27 1
+test/data/cbom-rsa-grid/openssh/n2048-e1.standard.openssh.pub
+  s_62fcc23089f60d::t_62b8c51c3f533a 1
+test/data/cbom-rsa-grid/openssh/n2048-e17.exponent-leading-zero.openssh.pub
+  s_62fcc23089f60d::t_1539d32972e90a 1
+test/data/cbom-rsa-grid/openssh/n2048-e17.modulus-leading-zero.openssh.pub
+  s_62fcc23089f60d::t_bc21f80d5f944b 1
+test/data/cbom-rsa-grid/openssh/n2048-e17.standard.openssh.pub
+  s_62fcc23089f60d::t_93f2012b9a8630 1
+test/data/cbom-rsa-grid/openssh/n2048-e2p255p1.exponent-leading-zero.openssh.pub
+  s_62fcc23089f60d::t_47f9b8255488f2 1
+test/data/cbom-rsa-grid/openssh/n2048-e2p255p1.modulus-leading-zero.openssh.pub
+  s_62fcc23089f60d::t_814ef701e1ac79 1
+test/data/cbom-rsa-grid/openssh/n2048-e2p255p1.standard.openssh.pub
+  s_62fcc23089f60d::t_8b02cb024bdce9 1
+test/data/cbom-rsa-grid/openssh/n2048-e2p256p1.exponent-leading-zero.openssh.pub
+  s_62fcc23089f60d::t_8fef0b40ec8c02 1
+test/data/cbom-rsa-grid/openssh/n2048-e2p256p1.modulus-leading-zero.openssh.pub
+  s_62fcc23089f60d::t_5cba6c05286aa7 1
+test/data/cbom-rsa-grid/openssh/n2048-e2p256p1.standard.openssh.pub
+  s_62fcc23089f60d::t_befcb7bd4b197f 1
+test/data/cbom-rsa-grid/openssh/n2048-e2p31p1.exponent-leading-zero.openssh.pub
+  s_62fcc23089f60d::t_9f826e4db34340 1
+test/data/cbom-rsa-grid/openssh/n2048-e2p31p1.modulus-leading-zero.openssh.pub
+  s_62fcc23089f60d::t_fd801b6de01da2 1
+test/data/cbom-rsa-grid/openssh/n2048-e2p31p1.standard.openssh.pub
+  s_62fcc23089f60d::t_c7a2c37ade4918 1
+test/data/cbom-rsa-grid/openssh/n2048-e2p32p1.exponent-leading-zero.openssh.pub
+  s_62fcc23089f60d::t_326d940f2d183d 1
+test/data/cbom-rsa-grid/openssh/n2048-e2p32p1.modulus-leading-zero.openssh.pub
+  s_62fcc23089f60d::t_3e5a850b16bb82 1
+test/data/cbom-rsa-grid/openssh/n2048-e2p32p1.standard.openssh.pub
+  s_62fcc23089f60d::t_e5d6214137b5fc 1
+test/data/cbom-rsa-grid/openssh/n2048-e2p64p1.exponent-leading-zero.openssh.pub
+  s_62fcc23089f60d::t_a03b83d236372e 1
+test/data/cbom-rsa-grid/openssh/n2048-e2p64p1.modulus-leading-zero.openssh.pub
+  s_62fcc23089f60d::t_44b58c2b91bc89 1
+test/data/cbom-rsa-grid/openssh/n2048-e2p64p1.standard.openssh.pub
+  s_62fcc23089f60d::t_03042e0192aaad 1
+test/data/cbom-rsa-grid/openssh/n2048-e3.exponent-leading-zero.openssh.pub
+  s_62fcc23089f60d::t_2e32a594b32bfa 1
+test/data/cbom-rsa-grid/openssh/n2048-e3.modulus-leading-zero.openssh.pub
+  s_62fcc23089f60d::t_276a1f9090ff79 1
+test/data/cbom-rsa-grid/openssh/n2048-e3.standard.openssh.pub
+  s_62fcc23089f60d::t_15eef765e89bbe 1
+test/data/cbom-rsa-grid/openssh/n2048-e65536.exponent-leading-zero.openssh.pub
+  s_62fcc23089f60d::t_5a90ecdf54615d 1
+test/data/cbom-rsa-grid/openssh/n2048-e65536.modulus-leading-zero.openssh.pub
+  s_62fcc23089f60d::t_074ec9130df965 1
+test/data/cbom-rsa-grid/openssh/n2048-e65536.standard.openssh.pub
+  s_62fcc23089f60d::t_d30be6451e5bc8 1
+test/data/cbom-rsa-grid/openssh/n2048-e65537.exponent-leading-zero.openssh.pub
+  s_62fcc23089f60d::t_26c8d0265f548c 1
+test/data/cbom-rsa-grid/openssh/n2048-e65537.modulus-leading-zero.openssh.pub
+  s_62fcc23089f60d::t_ff6ac597278cb7 1
+test/data/cbom-rsa-grid/openssh/n2048-e65537.standard.openssh.pub
+  s_62fcc23089f60d::t_e4e8f11703c202 1
+test/data/cbom-rsa-grid/openssh/n3072-e65537.exponent-leading-zero.openssh.pub
+  s_62fcc23089f60d::t_779a3a39a2d885 1
+test/data/cbom-rsa-grid/openssh/n3072-e65537.modulus-leading-zero.openssh.pub
+  s_62fcc23089f60d::t_1660b4f84485c7 1
+test/data/cbom-rsa-grid/openssh/n3072-e65537.standard.openssh.pub
+  s_62fcc23089f60d::t_e423d61675c3b6 1
+test/data/cbom-rsa-grid/openssh/n4096-e65537.exponent-leading-zero.openssh.pub
+  s_62fcc23089f60d::t_c0d757ea46beaa 1
+test/data/cbom-rsa-grid/openssh/n4096-e65537.modulus-leading-zero.openssh.pub
+  s_62fcc23089f60d::t_c8b984cbd6bb75 1
+test/data/cbom-rsa-grid/openssh/n4096-e65537.standard.openssh.pub
+  s_62fcc23089f60d::t_09f8d7f779c5ce 1
+test/data/cbom-rsa-grid/openssh/n512-e65537.exponent-leading-zero.openssh.pub
+  s_62fcc23089f60d::t_278a7b3d26e54a 1
+test/data/cbom-rsa-grid/openssh/n512-e65537.modulus-leading-zero.openssh.pub
+  s_62fcc23089f60d::t_04240615655f13 1
+test/data/cbom-rsa-grid/openssh/n512-e65537.standard.openssh.pub
+  s_62fcc23089f60d::t_cb72ed3bedb782 1
+test/data/cbom-rsa-grid/openssh/n768-e65537.exponent-leading-zero.openssh.pub
+  s_62fcc23089f60d::t_fbc26ef0b565f8 1
+test/data/cbom-rsa-grid/openssh/n768-e65537.modulus-leading-zero.openssh.pub
+  s_62fcc23089f60d::t_05c799927053e5 1
+test/data/cbom-rsa-grid/openssh/n768-e65537.standard.openssh.pub
+  s_62fcc23089f60d::t_154793a6975df4 1
+test/data/cbom-rsa-grid/openssh/n8192-e65537.exponent-leading-zero.openssh.pub
+  s_62fcc23089f60d::t_72410fa3c95ee4 1
+test/data/cbom-rsa-grid/openssh/n8192-e65537.modulus-leading-zero.openssh.pub
+  s_62fcc23089f60d::t_031453c028d7e0 1
+test/data/cbom-rsa-grid/openssh/n8192-e65537.standard.openssh.pub
+  s_62fcc23089f60d::t_327f4f5e232403 1
+test/data/cbom-rsa-grid/spki/n1024-e65537.exponent-leading-zero.pub
+  s_62fcc23089f60d::t_2f92712bb4a89f 1-6
+test/data/cbom-rsa-grid/spki/n1024-e65537.modulus-leading-zero.pub
+  s_62fcc23089f60d::t_90f13133044960 1-6
+test/data/cbom-rsa-grid/spki/n1024-e65537.params-absent.pub
+  s_62fcc23089f60d::t_8c49d3fa7a5624 1-6
+test/data/cbom-rsa-grid/spki/n1024-e65537.params-oid.pub
+  s_62fcc23089f60d::t_13489c6f238b7a 1-6
+test/data/cbom-rsa-grid/spki/n1024-e65537.pss-oid.pub
+  s_62fcc23089f60d::t_96faf775cb1621 1-6
+test/data/cbom-rsa-grid/spki/n1024-e65537.standard.pub
+  s_62fcc23089f60d::t_7c972fbb18fac1 1-6
+test/data/cbom-rsa-grid/spki/n1024-e65537.unused-bits.pub
+  s_62fcc23089f60d::t_52c70959c638ea 1-6
+test/data/cbom-rsa-grid/spki/n2048-e1.exponent-leading-zero.pub
+  s_62fcc23089f60d::t_1962b1532caece 1-9
+test/data/cbom-rsa-grid/spki/n2048-e1.modulus-leading-zero.pub
+  s_62fcc23089f60d::t_117c63f8d7531b 1-9
+test/data/cbom-rsa-grid/spki/n2048-e1.params-absent.pub
+  s_62fcc23089f60d::t_ee74acf9b55f06 1-9
+test/data/cbom-rsa-grid/spki/n2048-e1.params-oid.pub
+  s_62fcc23089f60d::t_30e2dfe81f2327 1-9
+test/data/cbom-rsa-grid/spki/n2048-e1.pss-oid.pub
+  s_62fcc23089f60d::t_0fa728a2d63c4d 1-9
+test/data/cbom-rsa-grid/spki/n2048-e1.standard.pub
+  s_62fcc23089f60d::t_da360d800f669a 1-9
+test/data/cbom-rsa-grid/spki/n2048-e1.unused-bits.pub
+  s_62fcc23089f60d::t_f0c3fb3839e170 1-9
+test/data/cbom-rsa-grid/spki/n2048-e17.exponent-leading-zero.pub
+  s_62fcc23089f60d::t_7d3a2d0c69b333 1-9
+test/data/cbom-rsa-grid/spki/n2048-e17.modulus-leading-zero.pub
+  s_62fcc23089f60d::t_e83157511fa1fc 1-9
+test/data/cbom-rsa-grid/spki/n2048-e17.params-absent.pub
+  s_62fcc23089f60d::t_2bfe8c216fcbaa 1-9
+test/data/cbom-rsa-grid/spki/n2048-e17.params-oid.pub
+  s_62fcc23089f60d::t_2ad24f2a7e4ad4 1-9
+test/data/cbom-rsa-grid/spki/n2048-e17.pss-oid.pub
+  s_62fcc23089f60d::t_4416a5535e40fb 1-9
+test/data/cbom-rsa-grid/spki/n2048-e17.standard.pub
+  s_62fcc23089f60d::t_07062e78fb9678 1-9
+test/data/cbom-rsa-grid/spki/n2048-e17.unused-bits.pub
+  s_62fcc23089f60d::t_324520176bf447 1-9
+test/data/cbom-rsa-grid/spki/n2048-e2p255p1.exponent-leading-zero.pub
+  s_62fcc23089f60d::t_aceffb066c1c44 1-9
+test/data/cbom-rsa-grid/spki/n2048-e2p255p1.modulus-leading-zero.pub
+  s_62fcc23089f60d::t_16c88e58ec41de 1-9
+test/data/cbom-rsa-grid/spki/n2048-e2p255p1.params-absent.pub
+  s_62fcc23089f60d::t_532863e2e5c986 1-9
+test/data/cbom-rsa-grid/spki/n2048-e2p255p1.params-oid.pub
+  s_62fcc23089f60d::t_a4bf89c152fb2b 1-9
+test/data/cbom-rsa-grid/spki/n2048-e2p255p1.pss-oid.pub
+  s_62fcc23089f60d::t_9eb8efbb7c14f6 1-9
+test/data/cbom-rsa-grid/spki/n2048-e2p255p1.standard.pub
+  s_62fcc23089f60d::t_0a79a2b4e30e7e 1-9
+test/data/cbom-rsa-grid/spki/n2048-e2p255p1.unused-bits.pub
+  s_62fcc23089f60d::t_8ea7238635084d 1-9
+test/data/cbom-rsa-grid/spki/n2048-e2p256p1.exponent-leading-zero.pub
+  s_62fcc23089f60d::t_72059099a0c19d 1-9
+test/data/cbom-rsa-grid/spki/n2048-e2p256p1.modulus-leading-zero.pub
+  s_62fcc23089f60d::t_a33e40646149eb 1-9
+test/data/cbom-rsa-grid/spki/n2048-e2p256p1.params-absent.pub
+  s_62fcc23089f60d::t_0371ea151ac328 1-9
+test/data/cbom-rsa-grid/spki/n2048-e2p256p1.params-oid.pub
+  s_62fcc23089f60d::t_2ac1f10f5ef72f 1-9
+test/data/cbom-rsa-grid/spki/n2048-e2p256p1.pss-oid.pub
+  s_62fcc23089f60d::t_2f8863d8561578 1-9
+test/data/cbom-rsa-grid/spki/n2048-e2p256p1.standard.pub
+  s_62fcc23089f60d::t_c229963f562528 1-9
+test/data/cbom-rsa-grid/spki/n2048-e2p256p1.unused-bits.pub
+  s_62fcc23089f60d::t_a6808fb4e9b664 1-9
+test/data/cbom-rsa-grid/spki/n2048-e2p31p1.exponent-leading-zero.pub
+  s_62fcc23089f60d::t_dce82da2b4ec36 1-9
+test/data/cbom-rsa-grid/spki/n2048-e2p31p1.modulus-leading-zero.pub
+  s_62fcc23089f60d::t_a33e0b08619d26 1-9
+test/data/cbom-rsa-grid/spki/n2048-e2p31p1.params-absent.pub
+  s_62fcc23089f60d::t_e3ada5378fa783 1-9
+test/data/cbom-rsa-grid/spki/n2048-e2p31p1.params-oid.pub
+  s_62fcc23089f60d::t_b2d4550e2c26c7 1-9
+test/data/cbom-rsa-grid/spki/n2048-e2p31p1.pss-oid.pub
+  s_62fcc23089f60d::t_1f243a0169dfc5 1-9
+test/data/cbom-rsa-grid/spki/n2048-e2p31p1.standard.pub
+  s_62fcc23089f60d::t_b46d0093939193 1-9
+test/data/cbom-rsa-grid/spki/n2048-e2p31p1.unused-bits.pub
+  s_62fcc23089f60d::t_9f401b311fff02 1-9
+test/data/cbom-rsa-grid/spki/n2048-e2p32p1.exponent-leading-zero.pub
+  s_62fcc23089f60d::t_700959b9ba90a3 1-9
+test/data/cbom-rsa-grid/spki/n2048-e2p32p1.modulus-leading-zero.pub
+  s_62fcc23089f60d::t_a68214d54f1ec4 1-9
+test/data/cbom-rsa-grid/spki/n2048-e2p32p1.params-absent.pub
+  s_62fcc23089f60d::t_be601eeba11798 1-9
+test/data/cbom-rsa-grid/spki/n2048-e2p32p1.params-oid.pub
+  s_62fcc23089f60d::t_c83117e4e816cd 1-9
+test/data/cbom-rsa-grid/spki/n2048-e2p32p1.pss-oid.pub
+  s_62fcc23089f60d::t_7975dcbd8787ef 1-9
+test/data/cbom-rsa-grid/spki/n2048-e2p32p1.standard.pub
+  s_62fcc23089f60d::t_8d789c63b0b03d 1-9
+test/data/cbom-rsa-grid/spki/n2048-e2p32p1.unused-bits.pub
+  s_62fcc23089f60d::t_add15066fa54e0 1-9
+test/data/cbom-rsa-grid/spki/n2048-e2p64p1.exponent-leading-zero.pub
+  s_62fcc23089f60d::t_92e5ab9f7075cd 1-9
+test/data/cbom-rsa-grid/spki/n2048-e2p64p1.modulus-leading-zero.pub
+  s_62fcc23089f60d::t_d780d4498d260a 1-9
+test/data/cbom-rsa-grid/spki/n2048-e2p64p1.params-absent.pub
+  s_62fcc23089f60d::t_215f8635799b2d 1-9
+test/data/cbom-rsa-grid/spki/n2048-e2p64p1.params-oid.pub
+  s_62fcc23089f60d::t_6d1b04c4f82b3d 1-9
+test/data/cbom-rsa-grid/spki/n2048-e2p64p1.pss-oid.pub
+  s_62fcc23089f60d::t_0830fedf0c9cfd 1-9
+test/data/cbom-rsa-grid/spki/n2048-e2p64p1.standard.pub
+  s_62fcc23089f60d::t_7c7d89b8f8c288 1-9
+test/data/cbom-rsa-grid/spki/n2048-e2p64p1.unused-bits.pub
+  s_62fcc23089f60d::t_78b972e5470449 1-9
+test/data/cbom-rsa-grid/spki/n2048-e3.exponent-leading-zero.pub
+  s_62fcc23089f60d::t_ba1f20dd931ee6 1-9
+test/data/cbom-rsa-grid/spki/n2048-e3.modulus-leading-zero.pub
+  s_62fcc23089f60d::t_d1e682a6310933 1-9
+test/data/cbom-rsa-grid/spki/n2048-e3.params-absent.pub
+  s_62fcc23089f60d::t_e1a6f79ca97a0e 1-9
+test/data/cbom-rsa-grid/spki/n2048-e3.params-oid.pub
+  s_62fcc23089f60d::t_c1e41441ed16a0 1-9
+test/data/cbom-rsa-grid/spki/n2048-e3.pss-oid.pub
+  s_62fcc23089f60d::t_b5b991bf75c7c5 1-9
+test/data/cbom-rsa-grid/spki/n2048-e3.standard.pub
+  s_62fcc23089f60d::t_0c576135cf8a27 1-9
+test/data/cbom-rsa-grid/spki/n2048-e3.unused-bits.pub
+  s_62fcc23089f60d::t_12388d70e3e4ac 1-9
+test/data/cbom-rsa-grid/spki/n2048-e65536.exponent-leading-zero.pub
+  s_62fcc23089f60d::t_c3e31a0de5aff4 1-9
+test/data/cbom-rsa-grid/spki/n2048-e65536.modulus-leading-zero.pub
+  s_62fcc23089f60d::t_9619ebc0a0e019 1-9
+test/data/cbom-rsa-grid/spki/n2048-e65536.params-absent.pub
+  s_62fcc23089f60d::t_a7af048b923e9d 1-9
+test/data/cbom-rsa-grid/spki/n2048-e65536.params-oid.pub
+  s_62fcc23089f60d::t_faa3d499348262 1-9
+test/data/cbom-rsa-grid/spki/n2048-e65536.pss-oid.pub
+  s_62fcc23089f60d::t_5c38b6fe235dd2 1-9
+test/data/cbom-rsa-grid/spki/n2048-e65536.standard.pub
+  s_62fcc23089f60d::t_b30f73f9619a4a 1-9
+test/data/cbom-rsa-grid/spki/n2048-e65536.unused-bits.pub
+  s_62fcc23089f60d::t_c3a602d5f2e490 1-9
+test/data/cbom-rsa-grid/spki/n2048-e65537.exponent-leading-zero.pub
+  s_62fcc23089f60d::t_140d8f30151b49 1-9
+test/data/cbom-rsa-grid/spki/n2048-e65537.modulus-leading-zero.pub
+  s_62fcc23089f60d::t_6c7ef0a1436052 1-9
+test/data/cbom-rsa-grid/spki/n2048-e65537.params-absent.pub
+  s_62fcc23089f60d::t_f15840583c6e9d 1-9
+test/data/cbom-rsa-grid/spki/n2048-e65537.params-oid.pub
+  s_62fcc23089f60d::t_76e80ce00f455c 1-9
+test/data/cbom-rsa-grid/spki/n2048-e65537.pss-oid.pub
+  s_62fcc23089f60d::t_e9417c268f9c81 1-9
+test/data/cbom-rsa-grid/spki/n2048-e65537.standard.pub
+  s_62fcc23089f60d::t_2afead561bce23 1-9
+test/data/cbom-rsa-grid/spki/n2048-e65537.unused-bits.pub
+  s_62fcc23089f60d::t_7727e47b7cb5c0 1-9
+test/data/cbom-rsa-grid/spki/n3072-e65537.exponent-leading-zero.pub
+  s_62fcc23089f60d::t_33963a9f221c69 1-11
+test/data/cbom-rsa-grid/spki/n3072-e65537.modulus-leading-zero.pub
+  s_62fcc23089f60d::t_1248c865d15d7c 1-11
+test/data/cbom-rsa-grid/spki/n3072-e65537.params-absent.pub
+  s_62fcc23089f60d::t_4652e02f9a183f 1-11
+test/data/cbom-rsa-grid/spki/n3072-e65537.params-oid.pub
+  s_62fcc23089f60d::t_4e3f5f9f7f1aa8 1-11
+test/data/cbom-rsa-grid/spki/n3072-e65537.pss-oid.pub
+  s_62fcc23089f60d::t_2f4f06d4dc3148 1-11
+test/data/cbom-rsa-grid/spki/n3072-e65537.standard.pub
+  s_62fcc23089f60d::t_3ba93e17e52c26 1-11
+test/data/cbom-rsa-grid/spki/n3072-e65537.unused-bits.pub
+  s_62fcc23089f60d::t_8ed8e8a12d896f 1-11
+test/data/cbom-rsa-grid/spki/n4096-e65537.exponent-leading-zero.pub
+  s_62fcc23089f60d::t_b528071161a175 1-14
+test/data/cbom-rsa-grid/spki/n4096-e65537.modulus-leading-zero.pub
+  s_62fcc23089f60d::t_ee6a5aa883b6f4 1-14
+test/data/cbom-rsa-grid/spki/n4096-e65537.params-absent.pub
+  s_62fcc23089f60d::t_9f0707ffa506bc 1-14
+test/data/cbom-rsa-grid/spki/n4096-e65537.params-oid.pub
+  s_62fcc23089f60d::t_0ce19e90a2ff1a 1-14
+test/data/cbom-rsa-grid/spki/n4096-e65537.pss-oid.pub
+  s_62fcc23089f60d::t_22fa8390eebc94 1-14
+test/data/cbom-rsa-grid/spki/n4096-e65537.standard.pub
+  s_62fcc23089f60d::t_5846ddbf8df829 1-14
+test/data/cbom-rsa-grid/spki/n4096-e65537.unused-bits.pub
+  s_62fcc23089f60d::t_025fa40e91fdcb 1-14
+test/data/cbom-rsa-grid/spki/n512-e65537.exponent-leading-zero.pub
+  s_62fcc23089f60d::t_ef3f2b43398efe 1-4
+test/data/cbom-rsa-grid/spki/n512-e65537.modulus-leading-zero.pub
+  s_62fcc23089f60d::t_17df67c5ea8a6b 1-4
+test/data/cbom-rsa-grid/spki/n512-e65537.params-absent.pub
+  s_62fcc23089f60d::t_f961755bc46764 1-4
+test/data/cbom-rsa-grid/spki/n512-e65537.params-oid.pub
+  s_62fcc23089f60d::t_0fec17ca2c9cff 1-5
+test/data/cbom-rsa-grid/spki/n512-e65537.pss-oid.pub
+  s_62fcc23089f60d::t_ad05f0afcc79f6 1-4
+test/data/cbom-rsa-grid/spki/n512-e65537.standard.pub
+  s_62fcc23089f60d::t_172bb3c962bca8 1-4
+test/data/cbom-rsa-grid/spki/n512-e65537.unused-bits.pub
+  s_62fcc23089f60d::t_e7dfa2f37a4fac 1-4
+test/data/cbom-rsa-grid/spki/n768-e65537.exponent-leading-zero.pub
+  s_62fcc23089f60d::t_33a3ed081c485c 1-5
+test/data/cbom-rsa-grid/spki/n768-e65537.modulus-leading-zero.pub
+  s_62fcc23089f60d::t_d9c80c69235c0d 1-5
+test/data/cbom-rsa-grid/spki/n768-e65537.params-absent.pub
+  s_62fcc23089f60d::t_46e34ccf5ab269 1-5
+test/data/cbom-rsa-grid/spki/n768-e65537.params-oid.pub
+  s_62fcc23089f60d::t_591368de63d012 1-5
+test/data/cbom-rsa-grid/spki/n768-e65537.pss-oid.pub
+  s_62fcc23089f60d::t_9d12f9d1b7d15a 1-5
+test/data/cbom-rsa-grid/spki/n768-e65537.standard.pub
+  s_62fcc23089f60d::t_8824afa4f5577a 1-5
+test/data/cbom-rsa-grid/spki/n768-e65537.unused-bits.pub
+  s_62fcc23089f60d::t_b117554ae9e0b8 1-5
+test/data/cbom-rsa-grid/spki/n8192-e65537.exponent-leading-zero.pub
+  s_62fcc23089f60d::t_ee6fb2f4b78892 1-25
+test/data/cbom-rsa-grid/spki/n8192-e65537.modulus-leading-zero.pub
+  s_62fcc23089f60d::t_35bdc63f1b9e3c 1-25
+test/data/cbom-rsa-grid/spki/n8192-e65537.params-absent.pub
+  s_62fcc23089f60d::t_44b03491ec16e8 1-25
+test/data/cbom-rsa-grid/spki/n8192-e65537.params-oid.pub
+  s_62fcc23089f60d::t_4ea3fe2700806d 1-25
+test/data/cbom-rsa-grid/spki/n8192-e65537.pss-oid.pub
+  s_62fcc23089f60d::t_5bdc0b5a535894 1-25
+test/data/cbom-rsa-grid/spki/n8192-e65537.standard.pub
+  s_62fcc23089f60d::t_9bedf3449d2e97 1-25
+test/data/cbom-rsa-grid/spki/n8192-e65537.unused-bits.pub
+  s_62fcc23089f60d::t_46158584467f5b 1-25
+types/lib/cli/managedBom.d.ts.map
+  s_1a5a8626c06f87::t_5c44a27cd468bf 1
+types/lib/inventory/certificateParse.d.ts.map
+  s_1a5a8626c06f87::t_87d8caf4b602f4 1
+types/lib/inventory/certificates.d.ts.map
+  s_1a5a8626c06f87::t_ba8c278632592b 1
+types/lib/inventory/publicKeys.d.ts.map
+  s_1a5a8626c06f87::t_8a0c3e570e24a1 1
+types/lib/inventory/rootfsCerts.d.ts.map
+  s_1a5a8626c06f87::t_b37530bd2e3b6e 1
+types/lib/inventory/signatureVerify.d.ts.map
+  s_1a5a8626c06f87::t_995113193e5e6f 1
+types/lib/managers/binary.d.ts.map
+  s_1a5a8626c06f87::t_029abb90ac6165 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "9116fbe057aadeece60401d26d17cf8776b9228f",
+  "prompts": {},
+  "sessions": {
+    "s_1a5a8626c06f87": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b28f6418-4150-4619-acc4-f9c9969c1398",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    },
+    "s_62fcc23089f60d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "22c78f4b-7243-4de1-acba-56cabf23be25",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
