@@ -1,0 +1,86 @@
+/**
+ * TLS key-exchange defaults for the libraries that bundle a TLS stack
+ * (cdxgen/cdxgen). The facts come from data/tls-key-exchange-defaults.json,
+ * whose every entry cites the upstream release note, changelog, commit or
+ * source file that states the default; this module adds no fact of its own.
+ *
+ * applyTlsKeyExchangeDefaults runs once per BOM from postProcess. It makes
+ * one pass over the components: a component that is one of the versioned
+ * libraries in the data file, with a version that can be compared, gains the
+ * cdx:crypto:tls:defaultKeyExchange, cdx:crypto:tls:defaultGroups and
+ * cdx:crypto:tls:defaultSource properties, plus cdx:crypto:tls:defaultOverride
+ * when a GODEBUG-style override entry matched. When a version is unknown, out
+ * of range, or not comparable, or when a rustls component does not say which
+ * crypto provider it uses, the component gains nothing: the BOM never
+ * guesses.
+ *
+ * How each library is recognised:
+ *
+ * - Go: the main module of a source scan (the component with
+ *   cdx:go:goDirective, usually metadata.component) and Go binaries
+ *   (cdx:go:buildVersion). Go turns a hybrid group on per release, but the
+ *   main module's go line sets the GODEBUG defaults: a go line older than the
+ *   release that turned a group on keeps it off (tlsmlkem=0 below go 1.24)
+ *   whatever toolchain builds the module. The go.mod godebug block, and for a
+ *   binary the DefaultGODEBUG line the linker recorded, travel as
+ *   cdx:go:godebug. Dependency modules decide nothing.
+ * - OpenSSL: an OS package called openssl, libssl3, libssl3t64, libssl1.1,
+ *   libssl1.0.0, libcrypto3 or openssl-libs (the upstream version inside the
+ *   distro version string decides: backports do not change the default
+ *   groups), or a traced crypto library with the cdx:dynamic:cryptoLibrary
+ *   property naming OpenSSL.
+ * - rustls: pkg:cargo/rustls whose crypto provider is known, from its own
+ *   cdx:cargo:resolvedFeatures or from the aws-lc-rs or ring crate the
+ *   dependency graph lists under it; with both providers or neither, nothing
+ *   is claimed.
+ * - Chromium: an OS package called chromium, chromium-browser, chrome,
+ *   google-chrome, google-chrome-stable or google-chrome-beta. Electron:
+ *   pkg:npm/electron, whose version is the Electron release.
+ * - Node.js: the runtime component the container scan builds (name node,
+ *   pkg:generic/node, cdx:node:buildVersion) or a nodejs OS package.
+ * - JDK: the platform component named java, or an OS package or process row
+ *   carrying cdx:java:version or cdx:java:runtimeVersion.
+ *
+ * Runtimes that use the operating system's TLS library (Python, .NET, Ruby,
+ * PHP) are deliberately absent: their answer is the system OpenSSL entry.
+ */
+/**
+ * The leading numeric segments of a version string, so comparisons ignore a
+ * distro suffix, an epoch ("1:3.5.8-1.el9_8"), a build ("25.0.5+12") or an
+ * update level ("1.8.0_392"), and accept the "go" prefix of Go build
+ * versions. A string that starts with anything else ("unknown-pre-1.18")
+ * yields undefined: the version cannot be compared, so nothing is claimed.
+ *
+ * @param {string} text Raw version string
+ * @returns {number[]|undefined} Numeric segments, or undefined
+ */
+export declare function comparableVersion(text: string): number[] | undefined;
+/**
+ * The data file entry that decides a component's default key exchange, or
+ * undefined when the BOM says nothing that decides one. Entries are matched
+ * in file order, so a condition entry precedes the broader entry it refines.
+ *
+ * @param {Object} component
+ * @param {Object} context Pre-collected facts of the whole BOM
+ * @returns {Object|undefined}
+ */
+export declare function matchTlsKeyExchangeEntry(component: Object, context: Object): Object | undefined;
+/**
+ * The cdx:crypto:tls:* properties a matched entry adds to the component, or
+ * undefined when no entry matched. defaultGroups is left out when the entry
+ * records no group list.
+ *
+ * @param {Object} component
+ * @param {Object} context Pre-collected facts of the whole BOM
+ * @returns {Object[]|undefined}
+ */
+export declare function tlsKeyExchangeProperties(component: Object, context: Object): Object[] | undefined;
+/**
+ * Enriches every component the data file decides, once per BOM, in one pass
+ * over the components. Returns the BOM unchanged when it has no components.
+ *
+ * @param {Object} bomJson The BOM model postProcess works on
+ * @returns {Object} The same BOM with the default key-exchange properties added
+ */
+export declare function applyTlsKeyExchangeDefaults(bomJson: Object): Object;
+//# sourceMappingURL=tlsKeyExchange.d.ts.map

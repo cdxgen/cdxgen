@@ -219,6 +219,102 @@ algorithm it may not know. Unknown algorithms (composite ML-DSA,
 pre-standard OQS OIDs) keep their dotted OID as the name, and CBC-007 reports
 them.
 
+## Will this service offer a post-quantum key exchange?
+
+Whether a TLS client offers a hybrid ML-KEM group is decided almost entirely
+by which TLS library it uses and that library's version, not by anything
+visible in the application code. cdxgen answers the question from three
+sources: library defaults, explicit configuration and observed handshakes.
+
+**Library defaults.** `data/tls-key-exchange-defaults.json` records, per
+library, the groups each version range offers by default (Go `crypto/tls`,
+OpenSSL, rustls, Chromium and the Electron releases that pin it, Node.js
+through the OpenSSL it bundles, and the JDK), each entry citing the upstream
+release note or changelog that states the default. One pass over the finished
+BOM adds `cdx:crypto:tls:defaultKeyExchange` (`hybrid-pq`,
+`pre-standard-hybrid` or `classical`), `cdx:crypto:tls:defaultGroups` and
+`cdx:crypto:tls:defaultSource` to every component the data decides: the Go
+main module of a source scan and Go binaries, OS packages named
+`libssl3`/`openssl-libs` and the like, `pkg:cargo/rustls` when its crypto
+provider is known from its resolved features or its dependencies, `pkg:npm/electron`,
+Node.js runtime components, JDK components and OS packages carrying
+`cdx:java:version`. When a version is unknown, out of range or not
+comparable, the component gains nothing: the BOM never guesses. Runtimes
+that use the operating system's TLS library (Python, .NET, Ruby, PHP) are
+answered by the system OpenSSL entry instead.
+
+Go needs two facts, not one. A Go release turns a hybrid group on, but the
+main module's `go` line sets the GODEBUG defaults the program runs with: a
+module whose go line is older than 1.24 runs with `tlsmlkem=0`, and so
+offers no hybrid group, even when Go 1.26 builds it. For a source scan cdxgen
+reads the go line, the go.mod `godebug` block (carried as `cdx:go:godebug`)
+and the resolved toolchain; when go list did not run, it claims a default
+only if every toolchain the module allows gives the same answer. For a
+binary it reads the toolchain from the build info and the TLS settings of the
+`DefaultGODEBUG` line the linker recorded. `cdx:crypto:tls:defaultOverride`
+names the setting that turned the default off, as `godebug:tlsmlkem=0` or
+`go-directive:go1.22`. A dependency module's own go line decides nothing.
+
+**Explicit configuration.** The cbom scan reads key-exchange group settings
+from nginx (`ssl_ecdh_curve`), Apache (`SSLOpenSSLConfCmd Groups` and
+`Curves`), the `system_default` chain of `openssl.cnf`, and
+`jdk.tls.namedGroups` in `java.security`. Each file with an explicit setting
+becomes one `protocol` component carrying `cdx:crypto:tls:configuredGroups`,
+`cdx:crypto:tls:configuredHybridPq` and `cdx:crypto:tls:configSource`, and
+rule CBS-007 reports a list that leaves the hybrid groups out: an explicit
+list replaces the library default, so a pre-hybrid list disables
+post-quantum key exchange even on an upgraded library. Comments, `auto`
+values and sections nothing refers to are not read. A container or rootfs
+scan reads the image's own files next to its other trust material:
+everything under `/etc/nginx`, `/etc/apache2` and `/etc/httpd` (sites-enabled
+files carry no `.conf` suffix), `openssl.cnf` under `/etc/ssl`,
+`/etc/pki/tls`, `/usr/lib/ssl` and `/usr/local/ssl`, and
+`conf/security/java.security` in the JDK homes under `/usr/lib/jvm` and
+`/opt`. There an absolute `.include` in `openssl.cnf` is followed inside the image,
+which is how a distribution's system-wide crypto policy is read: on RHEL 9
+and UBI 9 the DEFAULT policy sets `Groups` without any ML-KEM group, so
+OpenSSL 3.5 there offers no hybrid group even though its own default would.
+Container image layers are unpacked without their symbolic links, and
+the RHEL back-end file is a link to
+`/usr/share/crypto-policies/<POLICY>/opensslcnf.txt`, so when the link is
+missing cdxgen reads the policy named in `/etc/crypto-policies/config` and
+the file under `/usr/share/crypto-policies` it would point to. A policy with
+subpolicies (`DEFAULT:PQ`) writes its back-ends as regular files, which the
+image keeps. Every file under `/etc/nginx` is read, so a site in
+`sites-available` that no enabled site links to is reported too.
+The library component still records the library default; the protocol
+component and CBS-007 show the policy that replaces it. A source scan does
+not follow includes, because an absolute path there names the scanning
+host's own files.
+
+**Observed handshakes.** A traced run's egress proxy reads the cleartext
+hellos of each tunnel, so the `dynamic-<host>-<port>` service carries what
+the client actually offered (`cdx:crypto:tls:offeredGroups`,
+`cdx:crypto:tls:keyShareGroups`), what was negotiated
+(`cdx:crypto:tls:negotiatedGroup`) and the outcome
+(`cdx:crypto:tls:pqOutcome`): `negotiated` when the connection used a hybrid
+or pure ML-KEM group, `server-declined` when the client offered one and the
+server chose classical, `not-offered` when the client offered none. Rule
+CBS-008 reports `not-offered` services; `server-declined` stays a property,
+because the server is usually outside the BOM owner's control. A connection
+that negotiated the draft X25519Kyber768 hybrid marks its protocol component
+`cdx:crypto:tls:preStandardHybrid`, since the draft KEM has no OID and the
+hybrid would otherwise be invisible beyond its curve.
+
+What cdxgen does not read: application code that picks groups at runtime
+(Go `tls.Config.CurvePreferences`, Node.js `tls.connect`'s `ecdhCurve`, Java
+`SSLParameters.setNamedGroups`), environment variables, and cipher suites or
+protocol versions beyond what was already recorded. The static claim and the
+observed facts are produced independently, which is what makes agreement
+between them meaningful: a Go 1.24 component says `hybrid-pq`, and a traced
+run of a Go 1.24 client says `pqOutcome` `negotiated`, for the same reason.
+
+One deployment note belongs with every change in this area: a hybrid key
+share makes the ClientHello larger than one 1,500-byte packet, and middleboxes that cannot reassemble a
+ClientHello split across packets drop or truncate such connections, which is
+why CBS-007's mitigation asks for reassembly testing before a classical-only
+list is widened.
+
 ## Limitations
 
 - **TLS 1.3 chains cannot be observed passively.** The Certificate message is

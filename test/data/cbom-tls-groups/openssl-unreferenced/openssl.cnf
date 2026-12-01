@@ -1,0 +1,4 @@
+# No openssl_conf chain points at the section below, so its setting is
+# inert and must be ignored.
+[standalone_sect]
+Groups = X25519MLKEM768:X25519

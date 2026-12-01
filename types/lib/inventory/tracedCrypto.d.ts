@@ -61,4 +61,31 @@ export declare function cryptoLibrariesByPath(cryptoEntries: Object[]): Map<stri
     name: string;
     version: string;
 }>;
+/**
+ * Normalises a proxy target to the "host:port" key the egress services use:
+ * the host lower-cased and without IPv6 brackets, the port 443 when the
+ * target names none.
+ *
+ * @param {string} target A "host:port" target, as safer-exec reports it
+ * @returns {string|undefined} The key, or undefined for an empty target
+ */
+export declare function egressTargetKey(target: string): string | undefined;
+/**
+ * The handshake facts a traced run's proxy observed, per egress target, as
+ * the cdx:crypto:tls:* properties of the matching dynamic-<host>-<port>
+ * service: what the client offered, what was negotiated, the outcome of the
+ * post-quantum negotiation, the size of the largest first ClientHello and whether a
+ * HelloRetryRequest preceded the handshake. Older safer-exec releases do not
+ * report these fields, and a value the report channel cannot vouch for (a
+ * group name that is neither an IANA name nor a hex code point, an outcome
+ * outside the closed set) adds nothing.
+ *
+ * When several connections to one target differ, every distinct value is
+ * recorded once, sorted, so the properties never depend on the connection
+ * order the engine happened to report.
+ *
+ * @param {Object} cryptoResult safer-exec CRYPTO result (`result.crypto`)
+ * @returns {Map<string, Object[]>} Properties per "host:port" target
+ */
+export declare function observedHandshakePropertiesByHost(cryptoResult: Object): Map<string, Object[]>;
 //# sourceMappingURL=tracedCrypto.d.ts.map

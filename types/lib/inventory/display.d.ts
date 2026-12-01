@@ -110,6 +110,8 @@ export declare function printOSTable(bomJson: Object): void;
 /**
  * Prints the services listed in the BOM as a formatted table.
  * Includes endpoint URLs, authentication flag, and cross-trust-boundary flag.
+ * A traced run's post-quantum key-exchange outcome shows in a column of its
+ * own when any service carries it.
  *
  * @param {Object} bomJson CycloneDX BOM JSON object
  * @returns {void}

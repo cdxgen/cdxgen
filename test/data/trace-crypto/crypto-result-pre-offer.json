@@ -1,0 +1,15 @@
+{
+  "ciphers": [
+    {
+      "name": "TLS_AES_128_GCM_SHA256",
+      "ianaName": "TLS_AES_128_GCM_SHA256",
+      "ianaId": 4865,
+      "protocol": "TLSv1.3",
+      "library": "OpenSSL",
+      "group": "X25519MLKEM768",
+      "host": "old-fixture.test:443",
+      "source": "ebpf_uprobe"
+    }
+  ],
+  "platform": "linux"
+}

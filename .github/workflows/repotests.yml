@@ -28,6 +28,8 @@ on:
       - 'test/data/cargo-cache-fixture/**'
       - 'test/data/cache-disable-repotest/**'
       - 'test/data/cbom-js-repotest/**'
+      - 'test/data/cbom-tls-groups/**'
+      - 'test/data/trace-crypto/**'
       - 'test/data/terraform-*/**'
       - 'test/data/cargo-workspace-repotest/**'
       - 'test/data/evinse-php-repotest/**'
@@ -1377,6 +1379,15 @@ jobs:
           rm -rf bintests gobintests || true
         shell: bash
         if: matrix.os != 'windows-latest'
+      - name: repotests cbom tls groups
+        run: |
+          mkdir -p bomresults
+          node bin/cdxgen.js -t js test/data/cbom-tls-groups -o bomresults/bom-tls-groups.json --spec-version 1.7 --include-crypto --bom-audit --bom-audit-categories cbom > bomresults/bom-tls-groups-audit.txt 2>&1 || true
+          node -e "const assert = require('node:assert'); const bom = require('./bomresults/bom-tls-groups.json'); const configs = (bom.components||[]).filter((c) => (c.properties||[]).some((p) => p.name === 'cdx:crypto:tls:configSource')); assert.strictEqual(configs.length, 8, 'expected 8 TLS group configuration protocol components, got ' + configs.length); assert.ok(configs.every((c) => c.cryptoProperties && c.cryptoProperties.assetType === 'protocol' && c.cryptoProperties.protocolProperties && c.cryptoProperties.protocolProperties.type === 'tls')); const classical = configs.filter((c) => (c.properties||[]).some((p) => p.name === 'cdx:crypto:tls:configuredHybridPq' && p.value === 'false')); assert.strictEqual(classical.length, 4, 'expected 4 configurations without hybrid groups, got ' + classical.length); const hybrid = configs.filter((c) => (c.properties||[]).some((p) => p.name === 'cdx:crypto:tls:configuredHybridPq' && p.value === 'true')); assert.strictEqual(hybrid.length, 4);"
+          grep -q "CBS-007" bomresults/bom-tls-groups-audit.txt
+          grep -q "TLS group configuration at" bomresults/bom-tls-groups-audit.txt
+          rm -f bomresults/bom-tls-groups-audit.txt
+        shell: bash
       - name: repotests 1.7
         run: |
           bin/cdxgen.js -r -t java repotests/shiftleft-java-example -o bomresults/1.7-bom-java.json --generate-key-and-sign --tlp-classification AMBER --spec-version 1.7
