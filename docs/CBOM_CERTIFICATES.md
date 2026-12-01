@@ -299,6 +299,49 @@ prints the plugin's warnings, each candidate file that gave no component from
 either reader and each certificate the Node reader added; the last two also
 appear as thought-log lines without debug mode.
 
+**Standalone public keys.** The Node reader recognises a public key file by its
+content, whatever its name: PEM `PUBLIC KEY` (SPKI) and `RSA PUBLIC KEY`
+(PKCS #1, RFC 8017 appendix A.1.1), DER SPKI and DER `RSAPublicKey`, OpenSSH
+public keys one per line as in `.pub` and `authorized_keys` files (`ssh-rsa`,
+`ssh-dss`, `ecdsa-sha2-nistp256`, `-nistp384`, `-nistp521`, `ssh-ed25519`, and
+the security keys `sk-ssh-ed25519@openssh.com` and
+`sk-ecdsa-sha2-nistp256@openssh.com`; RFC 4253 section 6.6, RFC 5656, RFC 8709),
+with the options an `authorized_keys` line may carry, and RFC 4716
+`---- BEGIN SSH2 PUBLIC KEY ----` blocks. `authorized_keys` and
+`authorized_keys2` are read only under a `.ssh` directory and under `etc/ssh`;
+a rootfs scan reads them for root, for each user under `/home` and in
+`/etc/ssh`, with the `.pub` host keys. Comments, options and RFC 4716 headers
+are never copied into the BOM. Each key becomes the same public-key component a
+certificate's key becomes, with `crypto/public-key/<keyName>@spki-sha256:<hash>`
+as its bom-ref, its size, algorithm reference, `cdx:crypto:rsaPublicExponent`,
+`cdx:crypto:parseIssues` from the checks applied to a certificate's key,
+`relatedCryptoMaterialProperties.format` (`SPKI`, `PKCS1`, `OpenSSH` or `SSH2`)
+and one occurrence per file. For PKCS #1 and OpenSSH keys cdxgen builds the SPKI
+the key has in a certificate (rsaEncryption with NULL parameters,
+id-ecPublicKey with the named curve and the point, Ed25519 without parameters,
+DSA with its parameters), so a key found in a certificate and in a key file, or
+in an SPKI file and an OpenSSH file, is one component with every occurrence.
+OpenSSH security keys have no SPKI equivalent: their bom-ref uses the SHA-256 of
+the key blob in place of the SPKI hash and their names are `sk-ssh-ed25519` and
+`sk-ecdsa-P256`. Line length, the number of keys per file and the blob length
+are bounded, and a file or key that does not parse as a key gives no component
+(a PEM `PUBLIC KEY` block that does not parse stays a file-level component).
+This changes the bom-ref of a standalone public key from
+`crypto/related-crypto-material/public-key/<file>@sha256:<file hash>` to the
+shared form above. OpenPGP keys are unchanged.
+
+**Issuer links.** The Node reader links a certificate to its issuer by checking
+the certificate's signature value over its raw `tbsCertificate` bytes with the
+issuer's SubjectPublicKeyInfo, so the answer does not depend on which
+algorithms the runtime's `X509Certificate` supports or on whether it parsed the
+certificate at all: parsed and lenient certificates link alike. The signature
+algorithm OID selects the digest and padding (PKCS #1 v1.5 with MD5, SHA-1,
+SHA-2 and SHA-3; RSASSA-PSS with its parameters; ECDSA with SHA-1, SHA-2 and
+SHA-3; Ed25519; Ed448; DSA). Only a signature the runtime cannot check lands in
+`cdx:crypto:unverifiedIssuerSpkiSha256`. Over `test/data/cbom-nonconformant`,
+Node, Deno and Bun link the same certificates to the same issuers as the
+plugin.
+
 **File digests.** The plugin reports the SHA-1 and SHA-256 of a file on the
 certificates found in it. cdxgen puts them in the component's `hashes` only for
 a certificate that is in one file and is the only certificate entry the plugin

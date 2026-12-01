@@ -184,10 +184,19 @@ export declare class CertificateCollector {
     recordsBySha: Map<any, any>;
     locationsBySha: Map<any, any>;
     pins: any[];
+    publicKeys: any[];
     constructor();
     addRecord(record: any): void;
     addRecords(records: any): void;
     addTrustInspectorMaterials(materials: any, context: any): void;
+    /**
+     * Add a key found in a public key file (see {@link publicKeyRecordsFromEntries}).
+     * It becomes the same public-key component a certificate's key becomes, so
+     * a key seen in both places is one component with every occurrence.
+     *
+     * @param {object} keyRecord one record from publicKeyRecordsFromEntries
+     */
+    addPublicKey(keyRecord: object): void;
     addPin({ spkiSha256, location }: {
         location: any;
         spkiSha256: any;
@@ -258,6 +267,18 @@ export declare function androidNetworkSecurityConfigPins(xmlText: any, { file }?
  *   `{kind:"keystore", format}` or `{kind:"unknown"}`
  */
 export declare function classifyCryptoFile(bytes: Buffer): object;
+/**
+ * Build the public-key records of the keys a file holds (see
+ * {@link classifyCryptoFile}, `publicKeys`): one record per key, in file
+ * order, for {@link CertificateCollector#addPublicKey}. The key is named, sized
+ * and checked from its SubjectPublicKeyInfo exactly as the key of a
+ * certificate is, and a key that is not shaped like one is left out.
+ *
+ * @param {object[]} entries `publicKeys` of a classification
+ * @param {object} context `{location}` of the file
+ * @returns {object[]} key records
+ */
+export declare function publicKeyRecordsFromEntries(entries: object[], context?: object): object[];
 /**
  * What a reader could tell about a keystore, as the `keystoreReadable`
  * value: `undefined` when every certificate was read and the store holds no

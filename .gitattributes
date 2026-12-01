@@ -17,3 +17,4 @@ test/data/ide-extensions/**/*.vsix binary
 # the tests hash the PEM and DER files and look for literal newlines, so a CRLF
 # checkout would change every digest. Never convert these files.
 test/data/cbom-nonconformant/** -text
+test/data/cbom-rsa-grid/** -text

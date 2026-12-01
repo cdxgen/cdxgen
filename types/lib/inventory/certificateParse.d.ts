@@ -42,6 +42,20 @@ export declare function readExtensions(walk: object): {
     ok: boolean;
 };
 /**
+ * Read a SubjectPublicKeyInfo that is not inside a certificate (a public key
+ * file) and apply the checks a strict parser makes of the key in one: the
+ * result has the fields {@link readPublicKeyInfo} gives and the fixed code
+ * from the shared list, or none when a strict parser accepts the key.
+ *
+ * @param {Buffer} spkiDer one SubjectPublicKeyInfo, as stored
+ * @returns {{info: object, issues: string[]}|undefined} the key and its
+ *   parse issues; undefined when the bytes are not shaped like an SPKI
+ */
+export declare function inspectSpki(spkiDer: Buffer): {
+    info: object;
+    issues: string[];
+} | undefined;
+/**
  * Say why a strict parser would refuse a walked certificate, as the first
  * fixed code from the shared list (see docs/CBOM_CERTIFICATES.md). An empty
  * list means a strict parser accepts it.
