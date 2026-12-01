@@ -719,8 +719,20 @@ Rules that evaluate cryptographic assets in a CBOM for weak or deprecated algori
 | CBC-005 | low      | Classical-only CA certificate valid past the 2035-01-01 post-quantum cutoff (NIST IR 8547 final, Tables 2 and 4) |
 | CBC-006 | medium   | Post-quantum public key certified with a classical signature                                                     |
 | CBC-007 | low      | Key or signature algorithm known only by its dotted OID (composite or pre-standard)                              |
+| CBC-008 | medium   | RSA public exponent that FIPS 186-5 does not allow for signature keys: even, 2^16 or below, or 2^256 or above   |
+| CBC-009 | low      | Certificate with `cdx:crypto:parseIssues` or `cdx:crypto:certificateReadable=false`, which strict TLS stacks refuse |
 | CBS-007 | medium   | TLS group configuration in nginx, Apache, openssl.cnf or java.security that leaves out post-quantum key exchange |
 | CBS-008 | low      | Observed TLS client offered no post-quantum key exchange (a `dynamic-<host>-<port>` service with `cdx:crypto:tls:pqOutcome` of `not-offered`) |
+
+CBC-008 reads `cdx:crypto:rsaPublicExponent` on public-key components (FIPS
+186-5 section 5.1 item (e) and appendix A.1.1: the exponent is odd and
+2^16 < e < 2^256). The exponent is a decimal string, compared as text because
+JSONata numbers lose precision above 2^53. An exponent Go refuses but FIPS
+allows (2^64+1, 2^255+1) is not reported by CBC-008; CBC-009 reports the
+certificate instead. CBC-009 fires on a certificate that a strict parser (Go,
+rustls and BoringSSL-based clients) refuses although OpenSSL reads it, and on an
+entry no reader could parse; see the states and codes in
+[CBOM_CERTIFICATES.md](CBOM_CERTIFICATES.md#certificate-states-and-parse-issues).
 
 CBC-005 and CBC-006 decide "classical" from the certificate's key and
 signature algorithm OIDs: the same set of OIDs whose algorithm components

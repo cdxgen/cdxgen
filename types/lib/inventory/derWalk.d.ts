@@ -1,0 +1,106 @@
+export declare const MAX_CHILDREN = 20000;
+/**
+ * Read one tag-length-value header. Multi-byte tags are rejected (none of
+ * the fields walked use them). Long-form lengths of up to four octets are
+ * accepted, including non-minimal ones; an indefinite length is followed to
+ * its end-of-contents marker.
+ *
+ * @param {Buffer} der input buffer
+ * @param {number} offset start of the TLV
+ * @param {number} end exclusive end
+ * @param {number} [depth] indefinite-length nesting so far
+ * @returns {object|undefined} `{tag, constructed, start, contentStart, contentEnd, next, ber}` or undefined on malformed input; `ber` is true when the encoding is not DER
+ */
+export declare function readTLV(der: Buffer, offset: number, end: number, depth?: number): object | undefined;
+/**
+ * Read the children of a constructed element.
+ *
+ * @param {Buffer} der input buffer
+ * @param {object} parent TLV from readTLV
+ * @returns {{items: object[], ok: boolean}} children read before the first
+ *   malformed one; ok is false when the content is not a clean run of TLVs
+ */
+export declare function readChildren(der: Buffer, parent: object): {
+    items: object[];
+    ok: boolean;
+};
+/**
+ * Decode OBJECT IDENTIFIER content octets (X.690 section 8.19).
+ *
+ * @param {Buffer} der input buffer
+ * @param {number} start content start
+ * @param {number} end content end
+ * @returns {string|undefined} dotted OID
+ */
+export declare function readOID(der: Buffer, start: number, end: number): string | undefined;
+/**
+ * The OID of an OBJECT IDENTIFIER TLV, or of the first element of an
+ * AlgorithmIdentifier-like SEQUENCE.
+ *
+ * @param {Buffer} der input buffer
+ * @param {object} tlv OID TLV, or a SEQUENCE whose first element is one
+ * @returns {string|undefined} dotted OID
+ */
+export declare function oidOf(der: Buffer, tlv: object): string | undefined;
+/**
+ * Value of an INTEGER's content octets (two's complement).
+ *
+ * @param {Buffer} der input buffer
+ * @param {object} tlv INTEGER TLV
+ * @returns {bigint|undefined} the value
+ */
+export declare function readInteger(der: Buffer, tlv: object): bigint | undefined;
+/**
+ * Significant bit length of a positive INTEGER's content.
+ *
+ * @param {bigint} value positive value
+ * @returns {number} bits
+ */
+export declare function bitLength(value: bigint): number;
+/**
+ * Decode a directory string the way the shared contract says: UTF8,
+ * Printable, IA5, Numeric and Visible strings as UTF-8 with U+FFFD for
+ * invalid sequences; T61 as Latin-1; BMP as UTF-16BE with a dangling odd
+ * byte as U+FFFD; Universal as UTF-32BE; any other tag as lowercase hex.
+ *
+ * @param {number} tag ASN.1 tag
+ * @param {Buffer} bytes content octets
+ * @returns {string} decoded text
+ */
+export declare function decodeAsn1String(tag: number, bytes: Buffer): string;
+/**
+ * Whether a directory string value is valid for its ASN.1 string type, by
+ * the rules Go's crypto/x509 applies when it parses a name.
+ *
+ * @param {number} tag ASN.1 tag
+ * @param {Buffer} bytes content octets
+ * @returns {boolean} false when a strict parser refuses the value
+ */
+export declare function isValidNameString(tag: number, bytes: Buffer): boolean;
+/**
+ * Parse a Name (RFC 5280 section 4.1.2.4) into relative distinguished names.
+ *
+ * @param {Buffer} der input buffer
+ * @param {object} nameTlv the Name SEQUENCE
+ * @returns {{rdns: object[][], ok: boolean}} each attribute is
+ *   `{oid, tag, bytes}`; ok is false when the structure is damaged (the
+ *   attributes read before the damage are kept)
+ */
+export declare function parseName(der: Buffer, nameTlv: object): {
+    rdns: object[][];
+    ok: boolean;
+};
+/**
+ * Render a parsed name like Go's `pkix.Name.String()`: country, province,
+ * locality, street address, postal code, organization, organizational unit,
+ * common name and serial number in that order (one relative name per value),
+ * after any other attribute in the certificate's order, the whole sequence
+ * printed in reverse and joined by commas. Attribute types without a short
+ * name print as dotted OIDs. The last common name and serial number win, as
+ * in `Name.FillFromRDNSequence`.
+ *
+ * @param {object[][]} rdns result of {@link parseName}
+ * @returns {string} rendered name
+ */
+export declare function renderName(rdns: object[][]): string;
+//# sourceMappingURL=derWalk.d.ts.map

@@ -14,9 +14,10 @@ export declare function splitPemBlocks(text: string): {
     body: string;
 }[];
 /**
- * Decode the CERTIFICATE blocks of a PEM bundle (RFC 7468) into DER buffers.
- * `TRUSTED CERTIFICATE` blocks (OpenSSL aux data after the DER) are not
- * decoded here; the trustinspector plugin parses their trust/reject lists.
+ * Decode the certificates of a PEM bundle (RFC 7468) into DER buffers: the
+ * `CERTIFICATE`, `X509 CERTIFICATE` and `TRUSTED CERTIFICATE` blocks and the
+ * certificates of PKCS#7 blocks. A block whose base64 is invalid is not
+ * decoded (see {@link pemEntries} for the entries that keep it as unreadable).
  *
  * @param {string} text PEM file contents
  * @returns {Buffer[]} DER buffers in file order
@@ -94,18 +95,44 @@ export declare function commonNameFromDn(dn: any): string | undefined;
  */
 export declare function certRecordFromTrustInspector(material: object, context?: object): object | undefined;
 /**
- * Build a certificate record from a parsed certificate (Node fallback path).
- * The DER walk supplies the SPKI, algorithm OIDs, version and key
- * identifiers; the X509Certificate supplies names, validity and, on runtimes
- * that expose them, the signature algorithm. Fields the platform cannot
- * provide (key usage bits, path length) stay unset and are documented as
- * fallback limits.
+ * Build the record of a certificate entry that no reader could parse: not
+ * even the structural walk succeeded (corrupt base64, truncated DER, a
+ * SEQUENCE that is not shaped like a certificate). The component still
+ * exists so the inventory shows that the file holds something.
+ *
+ * @param {string} certSha256 SHA-256 of the entry (the PEM block text, or
+ *   the entry's bytes in a binary container)
+ * @param {object} [context] `{location, sourceType, fileBase, index, fileExtension}`
+ * @returns {object} record with `readable: false`
+ */
+export declare function certRecordUnreadable(certSha256: string, context?: object): object;
+/**
+ * Build a certificate record from certificate DER (Node fallback path). The
+ * structural walk supplies every identity field, so a certificate Node
+ * refuses is still described; `parseIssues` lists why a strict parser
+ * refuses it. Each Node getter is read on its own guard, because one
+ * certificate Node cannot format (an empty subjectAltName, say) must not
+ * stop the run. Fields the platform cannot provide (key usage bits) stay
+ * unset and are documented as fallback limits. Never throws: bytes the walk
+ * cannot read give an unreadable record.
  *
  * @param {Buffer} der certificate DER
- * @param {object} context `{location, sourceType, pem}`
- * @returns {object|undefined} record
+ * @param {object} [context] `{location, sourceType, trailing, fileBase, index}`;
+ *   `trailing` marks bytes after the certificate inside one PEM block
+ * @returns {object} record
  */
-export declare function certRecordFromDer(der: Buffer, context?: object): object | undefined;
+export declare function certRecordFromDer(der: Buffer, context?: object): object;
+/**
+ * Build the records of the entries a file or container holds (see
+ * {@link classifyCryptoFile}): one record per entry, in file order. An entry
+ * the structural walk could not read becomes an unreadable record named
+ * `<file name>#<position>`.
+ *
+ * @param {object[]} entries certificate entries
+ * @param {object} context `{location, sourceType, fileBase, fileExtension}`
+ * @returns {object[]} records
+ */
+export declare function recordsFromEntries(entries: object[], context?: object): object[];
 export declare function toWellFormedText(value: any): string | undefined;
 /**
  * Normalise one certificate of the chain a server presented in a TLS ≤ 1.2
@@ -217,4 +244,30 @@ export declare function androidNetworkSecurityConfigPins(xmlText: any, { file }?
  *   `{kind:"keystore", format}` or `{kind:"unknown"}`
  */
 export declare function classifyCryptoFile(bytes: Buffer): object;
+/**
+ * What a reader could tell about a keystore, as the `keystoreReadable`
+ * value: `undefined` when every certificate was read and the store holds no
+ * private key, `"true"` when every certificate was read and the store holds
+ * private-key entries, `"partial"` when some were read and `"false"` when
+ * none were. The Node reader reads JKS and JCEKS; any other container is
+ * unreadable to it.
+ *
+ * @param {object} classification result of {@link classifyCryptoFile} for a keystore
+ * @returns {{state: string|undefined, privateKeyEntries: number}} state and key entry count
+ */
+export declare function keystoreReadability(classification: object): {
+    state: string | undefined;
+    privateKeyEntries: number;
+};
+/**
+ * The properties a keystore component carries besides `internal:SrcFile`.
+ *
+ * @param {object} material `{sourceType, state, privateKeyEntries}`; an
+ *   undefined `state` means the keystore was read completely
+ * @returns {{name: string, value: string}[]} properties
+ */
+export declare function keystoreProperties(material: object): {
+    name: string;
+    value: string;
+}[];
 //# sourceMappingURL=certificates.d.ts.map

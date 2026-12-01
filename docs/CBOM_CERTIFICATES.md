@@ -42,6 +42,99 @@ Private keys are classified from their PEM header only and never decoded.
 Keystore passwords are never tried beyond the JDK defaults, and unreadable
 keystores appear as `cdx:crypto:keystoreReadable=false`/`partial`.
 
+## Certificate states and parse issues
+
+Every certificate entry in a file becomes one component, whichever reader
+finds it, in one of three states. An entry is a `CERTIFICATE`, `X509
+CERTIFICATE` or `TRUSTED CERTIFICATE` PEM block, a top-level element of a DER
+file, an element of a PKCS#7 certificate set, a trusted entry or a private-key
+entry's chain in a JKS or JCEKS store, or a PKCS#12 certificate bag.
+
+- **Parsed:** a strict parser (Go's `crypto/x509` is the reference both
+  readers follow) accepts the certificate.
+- **Lenient:** the strict parser refuses it, but a structural walk of
+  `Certificate ::= SEQUENCE { tbsCertificate, signatureAlgorithm, signature }`
+  (RFC 5280 section 4.1) reads it. The component carries every identity field
+  the walk reached and `cdx:crypto:parseIssues`. The walk accepts BER lengths
+  and indefinite-length encodings, which OpenSSL reads too, and never takes a
+  private key or another SEQUENCE for a certificate.
+- **Unreadable:** not even the walk reads it (corrupt base64, truncated DER,
+  a SEQUENCE that is not shaped like a certificate). The component has
+  `cdx:crypto:certificateReadable=false` and the parse issue
+  `malformed-encoding`, takes its name from the file (`<file name>#<n>`, the
+  1-based position among the certificate entries of that file) and keeps the
+  SHA-256 of the entry in `hashes`. A PEM block counts as unreadable when its
+  base64 is invalid by the rules of RFC 7468: Node's own decoder would drop the
+  invalid characters and read the rest.
+
+The identity of an entry is the same in both readers. `certSha256` is the
+SHA-256 of the outer `Certificate` TLV as stored (not re-encoded, and without
+bytes after it); for an unreadable PEM block it is the SHA-256 of the block text
+from the first `-` of `-----BEGIN` through the last `-` of `-----END ...-----`,
+and for an unreadable entry in a binary container the SHA-256 of the entry's
+bytes. A certificate is named by its last common name, else its first non-blank
+subject value, else the file name.
+
+`cdx:crypto:parseIssues` holds fixed codes, sorted and comma-separated. A code
+is never a parser message, because messages embed certificate content (a URI
+with credentials, for one).
+
+| Code                           | Meaning                                                                                                       |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------------- |
+| `rsa-parameters-not-null`      | the rsaEncryption parameters are absent or not NULL (RFC 8017 appendix A.1; golang/go#30205)                  |
+| `rsa-exponent-out-of-range`    | a positive public exponent the strict parser cannot hold (Go reads it into an `int`)                          |
+| `rsa-exponent-not-positive`    | the public exponent is zero or negative                                                                       |
+| `rsa-modulus-not-positive`     | the modulus is zero or negative                                                                               |
+| `invalid-public-key`           | other damage to the SubjectPublicKeyInfo (unused bits in the BIT STRING, a key that is not a valid structure) |
+| `ec-unsupported-curve`         | a named curve the strict parser does not implement (brainpool, secp256k1, SM2, P-192, unknown OIDs)           |
+| `ec-explicit-parameters`       | ECParameters instead of a named curve (RFC 5480 section 2.1.1 forbids them in PKIX)                           |
+| `ec-compressed-point`          | the EC point is compressed                                                                                    |
+| `ec-invalid-point`             | the EC point is not on the curve or has the wrong length                                                      |
+| `invalid-name-string`          | a subject or issuer value is not valid for its string type                                                    |
+| `duplicate-extension:<oid>`    | the extension appears twice                                                                                   |
+| `invalid-extension:<oid>`      | the extension with that OID does not parse                                                                    |
+| `malformed-serial`             | the serial number is not a minimal INTEGER                                                                    |
+| `invalid-version`              | the version is not v1, v2 or v3                                                                               |
+| `malformed-validity`           | a validity time is not in a format RFC 5280 allows                                                            |
+| `signature-algorithm-mismatch` | the inner and outer signature algorithm identifiers differ                                                    |
+| `trailing-data`                | bytes follow the certificate inside one PEM block                                                             |
+| `non-der-encoding`             | BER lengths (a non-minimal length, an indefinite length)                                                      |
+| `malformed-encoding`           | unreadable (see above)                                                                                        |
+| `rejected`                     | refused for a reason not in this table                                                                        |
+
+A `.der` file followed by bytes outside the certificate keeps its old behaviour:
+the certificate is accepted and the bytes are ignored, because they are not part
+of it. A negative serial number is a valid INTEGER and the plugin's Go build
+accepts it, so it is not an issue.
+
+Both readers also record the **public exponent** of every RSA and RSA-PSS key
+whose exponent is a positive INTEGER, as a decimal string in
+`cdx:crypto:rsaPublicExponent` on the public-key component (`oversized` above
+4096 bits). CBC-008 reads it.
+
+## Key names
+
+Both readers name a key from its SubjectPublicKeyInfo, never from its size.
+
+| SubjectPublicKeyInfo                                             | Name                                                                                                                 | Size                                                                                          |
+| ---------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| rsaEncryption                                                    | `RSA-<modulus bits>`; `RSA` without a positive modulus or a decodable key                                            | modulus bits                                                                                  |
+| id-RSASSA-PSS                                                    | `RSA-PSS-<modulus bits>`                                                                                             | modulus bits                                                                                  |
+| id-dsa                                                           | `DSA-<p bits>`                                                                                                       | p bits                                                                                        |
+| id-ecPublicKey, P-192, P-224, P-256, P-384, P-521                | `ECDSA-P192` to `ECDSA-P521`                                                                                         | curve size                                                                                    |
+| id-ecPublicKey, SM2 (`1.2.156.10197.1.301`)                      | `SM2`                                                                                                                | 256                                                                                           |
+| id-ecPublicKey, any other curve of `data/cryptography-defs.json` | `ECDSA-<first registry name>`, such as `ECDSA-brainpoolP256r1`, `ECDSA-secp256k1`, `ECDSA-prime239v1`, `ECDSA-K-163` | first run of digits in the name (FRP256v1 is 256; the WTLS curves have none)                  |
+| id-ecPublicKey, unknown curve OID or explicit parameters         | `ECDSA`                                                                                                              | explicit: the prime field's bits; unknown OID: the length of an uncompressed point, else none |
+| Ed25519, Ed448, X25519, X448                                     | the same names                                                                                                       | 256, 448, 256, 448                                                                            |
+| post-quantum algorithms                                          | `ML-DSA-65`, `SLH-DSA-SHA2-128s`, `ML-KEM-768`...                                                                    | none                                                                                          |
+| anything else                                                    | the dotted OID                                                                                                       | none                                                                                          |
+
+This changes the bom-ref of public-key components for RSA-PSS, DSA and non-NIST
+EC keys, and the name of the algorithm component for RSA-PSS keys. The old names
+were wrong: every EC key was `ECDSA-P<bits>`, so a secp256k1 or SM2 key looked
+like NIST P-256 to a policy keyed on that name, and an RSA-PSS key was named
+`RSA-2048`. A BOM compared with one from an older cdxgen differs in those refs.
+
 ## Q2: where is a key?
 
 ```bash
@@ -134,12 +227,12 @@ or with cdxi: `.certs` lists every certificate with its occurrence count;
 
 ## Where certificates are found
 
-| Producer                                         | Covers                                                                                                                          | Notes                                                                                                                                                                                                                                                                                                                                     |
-| ------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Source scan (`createCryptoCertsBom`)             | certificate, key and keystore files under the scanned paths, Kubernetes TLS secrets, Android `network_security_config.xml` pins | With the trustinspector plugin (report-2) it parses the files; otherwise cdxgen's own parser does                                                                                                                                                                                                                                         |
-| trustinspector `rootfs`                          | CA stores, blocklists, server configs, Java truststores, language bundles of a rootfs or container                              | Plugin only                                                                                                                                                                                                                                                                                                                               |
-| Rootfs fallback (`lib/inventory/rootfsCerts.js`) | the same locations as the plugin, plus Kubernetes secrets and Android pins                                                      | Runs for `-t rootfs` and container scans **only when no plugin is available**, so nothing is counted twice. Symlinks are skipped, only regular files are opened, files over 16 MiB are skipped, and a walk stops at 20,000 files, 500,000 entries or depth 12. Does not read `etc/ca-certificates.conf` (`ca-deselected`) or GPG keyrings |
-| Observed TLS (tracebom)                          | chains a server presented                                                                                                       | see Q3                                                                                                                                                                                                                                                                                                                                    |
+| Producer                                         | Covers                                                                                                                          | Notes                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| ------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Source scan (`createCryptoCertsBom`)             | certificate, key and keystore files under the scanned paths, Kubernetes TLS secrets, Android `network_security_config.xml` pins | The Node reader classifies every candidate file. With the trustinspector plugin (report-2) the plugin's certificates come first and the Node reader adds each certificate (by SHA-256) the plugin did not list for that file, so a 4.4.0 plugin, which drops what Go refuses, still gives a complete inventory; with a plugin that reports `certificate-parse-issues` it adds nothing                                                                                    |
+| trustinspector `rootfs`                          | CA stores, blocklists, server configs, Java truststores, language bundles of a rootfs or container                              | Plugin only                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| Rootfs fallback (`lib/inventory/rootfsCerts.js`) | the same locations as the plugin, plus Kubernetes secrets and Android pins                                                      | Runs for `-t rootfs` and container scans when no plugin is available, or when the plugin's report lacks the `certificate-parse-issues` feature; it then adds only the certificates the plugin did not report, so nothing is counted twice. Symlinks are skipped, only regular files are opened, files over 16 MiB are skipped, and a walk stops at 20,000 files, 500,000 entries or depth 12. Does not read `etc/ca-certificates.conf` (`ca-deselected`) or GPG keyrings |
+| Observed TLS (tracebom)                          | chains a server presented                                                                                                       | see Q3                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
 
 **Container layers.** Whiteouts are applied while the layers are extracted:
 `.wh.<name>` removes `<name>` and `.wh..wh..opq` empties a directory, both for
@@ -150,10 +243,15 @@ the extraction directory. Package databases follow the same rule: a replaced
 `var/lib/dpkg/status` is read at its final content and a removed one is absent.
 
 **Keystores.** A keystore (JKS, PKCS#12, JCEKS) always gets a
-`related-crypto-material` component, wherever it is read. One the plugin could
-read carries no `cdx:crypto:keystoreReadable` property and depends on the
-certificates it holds; one that cannot be read is `keystoreReadable=false` with
-no certificates. Passwords and keystore contents are never written to the BOM.
+`related-crypto-material` component, wherever it is read, and the component
+depends on every certificate read from its location. `cdx:crypto:keystoreReadable`
+says how much was read: no property means every certificate was read and the
+store holds no private key, `true` means every certificate was read and the
+store holds private-key entries (their number is `cdx:crypto:privateKeyEntries`,
+and the keys themselves are skipped by length and never read), `partial` means
+some certificates were read, and `false` means none were. A private-key entry's
+certificate chain is read like any other certificate. Passwords and keystore
+contents are never written to the BOM.
 
 **Kubernetes secrets.** `kubernetes.io/tls` secrets are read from `data`
 (base64) and `stringData` (plain PEM); `stringData` wins when both define a
@@ -162,6 +260,29 @@ key, as in Kubernetes. Each key has its own occurrence
 the file path and `cdx:crypto:k8sSecretName` the secret's name. `tls.key` is
 never read. A malformed document in a multi-document file does not hide the
 others.
+
+**The Node reader.** It reads PEM bundles with `CERTIFICATE`, `X509 CERTIFICATE`
+and `TRUSTED CERTIFICATE` blocks (the trust and reject purposes of the latter
+are kept as `cdx:crypto:trustAcceptedPurposes` and `trustRejectedPurposes`),
+PKCS#7 SignedData in DER and in PEM (`PKCS7`, `CMS`), every certificate of a DER
+file that holds several, and the trusted entries and private-key chains of JKS
+and JCEKS keystores. A DER private key (PKCS#1, SEC 1, PKCS#8, encrypted PKCS#8)
+is classified as a `private-key` from the tags of its outer elements, with the
+same format names as the PEM path. PKCS#12 stays unreadable to it
+(`keystoreReadable=false`): the plugin reads those. Container scans of
+distributions that keep trust stores as `TRUSTED CERTIFICATE` files
+(`/var/lib/ca-certificates/openssl/*.pem` on openSUSE,
+`/etc/pki/ca-trust/extracted/openssl/ca-bundle.trust.crt` on UBI) are read in
+full.
+
+**Merging the two readers.** For a file given to the plugin, the Node reader's
+certificate is added when its `certSha256` is not among the plugin's certificate
+materials for that location, and its keystore or private-key component is added
+when the plugin reported none for the file. The collector keys on `certSha256`,
+so a certificate both readers list is one component. With `DEBUG_MODE` cdxgen
+prints the plugin's warnings, each candidate file that gave no component from
+either reader and each certificate the Node reader added; the last two also
+appear as thought-log lines without debug mode.
 
 **One certificate, several producers.** A certificate found by more than one
 producer (disk, observed TLS, container) is one component whose
@@ -174,14 +295,16 @@ first.
 
 `--bom-audit --bom-audit-categories cbom` runs:
 
-| Rule                | Fires when                                                                                                                                                                     |
-| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `CBC-001`/`CBC-002` | a certificate expired, or expires within 30 days. A date-only `notValidAfter` (`2026-01-31`) is valid through the end of that day in UTC; values that do not parse are skipped |
-| `CBC-003`           | a certificate or key's SPKI SHA-256 is one of the eight Go-distrusted hashes                                                                                                   |
-| `CBC-004`           | a certificate was issued under a Go-distrusted key (`issuerSpkiSha256` or `authorityKeyId` match)                                                                              |
-| `CBC-005`           | a CA certificate whose key and signature are both classical stays valid past 2035-01-01 (NIST IR 8547 final, Tables 2 and 4)                                                   |
-| `CBC-006`           | a post-quantum key certified with a classical signature                                                                                                                        |
-| `CBC-007`           | an algorithm named only by its dotted OID (composite or pre-standard)                                                                                                          |
+| Rule                | Fires when                                                                                                                                                                      |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `CBC-001`/`CBC-002` | a certificate expired, or expires within 30 days. A date-only `notValidAfter` (`2026-01-31`) is valid through the end of that day in UTC; values that do not parse are skipped  |
+| `CBC-003`           | a certificate or key's SPKI SHA-256 is one of the eight Go-distrusted hashes                                                                                                    |
+| `CBC-004`           | a certificate was issued under a Go-distrusted key (`issuerSpkiSha256` or `authorityKeyId` match)                                                                               |
+| `CBC-005`           | a CA certificate whose key and signature are both classical stays valid past 2035-01-01 (NIST IR 8547 final, Tables 2 and 4)                                                    |
+| `CBC-006`           | a post-quantum key certified with a classical signature                                                                                                                         |
+| `CBC-007`           | an algorithm named only by its dotted OID (composite or pre-standard)                                                                                                           |
+| `CBC-008`           | an RSA public exponent FIPS 186-5 does not allow for signature keys: even, 2^16 or below, or 2^256 or above (it reads `cdx:crypto:rsaPublicExponent`)                           |
+| `CBC-009`           | a certificate with `cdx:crypto:parseIssues` or `cdx:crypto:certificateReadable=false`: strict TLS stacks (Go, rustls, BoringSSL-based clients) refuse it, so it deserves a look |
 
 `GO-TLS-001` (category `go-security`) flags Go binaries built with unpatched
 toolchains. Bring your own deny list with
@@ -322,10 +445,18 @@ list is widened.
 - **DER-embedded certificates are out of scope.** PEM blocks embedded in
   binaries are found by trustinspector's opt-in `--embedded` scan; raw DER
   blobs are not.
-- **The Node fallback parser** (used when the trustinspector plugin is absent
-  or predates report-2) derives subject, issuer, validity, serial, SPKI hash,
-  signature/key OIDs and SKI/AKI from a bounded DER walk, but does not emit
-  key-usage bits, path length or EKU names, and cannot read PKCS#7, JKS or
-  PKCS#12 containers (they appear as `keystoreReadable=false`).
+- **The Node reader** (used when the trustinspector plugin is absent, predates
+  report-2 or lacks `certificate-parse-issues`) derives subject, issuer,
+  validity, serial, SPKI hash, signature/key OIDs, SKI/AKI, basic constraints and
+  DNS names from a bounded structural walk, but does not emit key-usage bits or
+  EKU names, and cannot open PKCS#12 stores (they appear as
+  `keystoreReadable=false`, and the plugin's certificates for them are kept).
+- **The parse issue codes follow Go's `crypto/x509`.** The Node reader decides
+  them with its own checks, which reproduce Go 1.27's refusals for the classes
+  above (including `net/url` for URI names in a subjectAltName). A Go upgrade
+  that refuses more can make the readers disagree until the table is updated;
+  the fixture tests under `test/data/cbom-nonconformant` catch the drift.
+- **An unreadable entry has no identity beyond its bytes.** Two corrupt blocks
+  with the same text are one component.
 - **JKS integrity is not verified.** trustinspector reads trusted-certificate
   entries without checking the store digest; the docs of the helper say so.
