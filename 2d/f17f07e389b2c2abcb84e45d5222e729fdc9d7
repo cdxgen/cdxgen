@@ -1,0 +1,23 @@
+docs/CBOM_CERTIFICATES.md
+  s_cf7d54722aacab::t_bf9b7d8bc686ef 477-482
+lib/inventory/certificateParse.js
+  s_cf7d54722aacab::t_868236e9fb83f2 775-788
+lib/inventory/certificateFixtures.poku.js
+  s_cf7d54722aacab::t_70ad6796d33e07 370-395
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "2df17f07e389b2c2abcb84e45d5222e729fdc9d7",
+  "prompts": {},
+  "sessions": {
+    "s_cf7d54722aacab": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "52369816-c1fe-4b1e-bbb7-9a61b0e0554a",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
