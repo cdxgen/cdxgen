@@ -1,0 +1,76 @@
+lib/inventory/signatureVerify.poku.js
+  s_a8367095a758b0::t_3caf039595c172 9-13,94-96,98,104-115,120-122
+  s_a8367095a758b0::t_b1bce9e37b81bf 1-8,14-93,97,99-103,116-119,123-169
+docs/CUSTOM_PROPERTIES.md
+  s_a8367095a758b0::t_a24dbcdce409bf 2590
+types/lib/inventory/publicKeys.d.ts
+  s_a8367095a758b0::t_fa46f57f91686a 5-6
+lib/cli/managedBom.js
+  s_a8367095a758b0::t_216a3a4a74addd 2901,2976,3169
+  s_a8367095a758b0::t_fb6dce2efd4bda 140
+docs/CBOM_CERTIFICATES.md
+  s_a8367095a758b0::t_a24dbcdce409bf 313-321,333-346,360-367
+lib/inventory/signatureVerify.js
+  s_a8367095a758b0::t_dfd65dc50b888d 13-14,16-23,133-203,270-276
+  s_a8367095a758b0::t_fb6dce2efd4bda 15
+lib/inventory/publicKeys.js
+  s_a8367095a758b0::t_746d265e65ad9a 215-219,225-226,228-230,275,283-285,297-299,348,404-406,409-419,421-424,427-429,432-442,444-446,448-455,457,477-481,516-517,546,576
+  s_a8367095a758b0::t_b8b17f90058e40 29-33,87-103,201-202,207-214,220-224,227
+types/lib/inventory/certificates.d.ts
+  s_a8367095a758b0::t_fa46f57f91686a 1-10,144-145,176,178-180
+.gitattributes
+  s_a8367095a758b0::t_a24dbcdce409bf 21
+types/lib/inventory/signatureProbeVectors.d.ts
+  s_a8367095a758b0::t_fa46f57f91686a 1-43
+test/data/cbom-rsa-grid/generate.mjs
+  s_a8367095a758b0::t_3b1127d81ade6b 301-305,430,449
+test/data/cbom-rsa-grid/manifest.json
+  s_a8367095a758b0::t_3b1127d81ade6b 209-210,239,247,268-269,298,306,327-328,357,365,386-387,416,424,445-446,475,483,504-505,534,542,563-564,593,601,621-622,647,654,673-674,703,711,731-732,761,769,790-791,820,828,849-850,879,887,908-909,938,946,967-968,997,1005,1026-1027,1056,1064,1085-1086,1115,1123
+lib/inventory/publicKeys.poku.js
+  s_a8367095a758b0::t_71dbc88a71a7f3 81-84,100-127,297-305,312-354,356-409,411-416,418-426,428-429
+  s_a8367095a758b0::t_746d265e65ad9a 276-277,285-287
+  s_a8367095a758b0::t_38bb23e5c7cf8e 227-231
+  s_a8367095a758b0::t_01779882f3ff59 12-13,203-226,232-275,278-284,288-296,355
+  s_a8367095a758b0::t_6b1006a3717124 410,417,427
+  s_a8367095a758b0::t_9193b2ed15167a 306-311
+lib/inventory/certificates.js
+  s_a8367095a758b0::t_216a3a4a74addd 138-148,939,952-953,1073,1089-1099,1138,1140,1179,1183,1903
+  s_a8367095a758b0::t_0256e8de91536a 1866-1868,1888-1889,1901-1902
+  s_a8367095a758b0::t_746d265e65ad9a 2542
+lib/inventory/certificateIssuerLinks.poku.js
+  s_a8367095a758b0::t_cc7eaa6b705da0 11-15,79-125
+  s_a8367095a758b0::t_9c26912abce8fc 126
+lib/inventory/rootfsCerts.js
+  s_a8367095a758b0::t_fb6dce2efd4bda 16
+  s_a8367095a758b0::t_216a3a4a74addd 213,330,444
+lib/inventory/signatureProbeVectors.js
+  s_a8367095a758b0::t_a387e7abb3385e 1-76
+types/lib/cli/managedBom.d.ts.map
+  s_a8367095a758b0::t_1b7786d508c2fa 1
+types/lib/inventory/certificates.d.ts.map
+  s_a8367095a758b0::t_80eeeadc970bb0 1
+types/lib/inventory/publicKeys.d.ts.map
+  s_a8367095a758b0::t_3995c0a175f564 1
+types/lib/inventory/rootfsCerts.d.ts.map
+  s_a8367095a758b0::t_634e3758135a57 1
+types/lib/inventory/signatureProbeVectors.d.ts.map
+  s_a8367095a758b0::t_6ab132c28b5788 1
+types/lib/inventory/signatureVerify.d.ts.map
+  s_a8367095a758b0::t_883e3ec48880d0 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "33616b962e2d078ebb4b448c3fc9eca7d2b0eb42",
+  "prompts": {},
+  "sessions": {
+    "s_a8367095a758b0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "08470326-7edc-49bd-8a6f-3b01d03d8b14",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
