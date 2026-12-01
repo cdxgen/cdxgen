@@ -1,0 +1,51 @@
+types/lib/inventory/goBuildInfo.d.ts
+  s_69c87b02cf69b2::t_93c6e408493c94 16,26,41-43,50
+types/lib/inventory/tlsKeyExchange.d.ts
+  s_69c87b02cf69b2::t_93c6e408493c94 1-86
+types/lib/inventory/tracedCrypto.d.ts
+  s_69c87b02cf69b2::t_93c6e408493c94 64-90
+types/lib/ecosystems/parsers-go.d.ts
+  s_69c87b02cf69b2::t_93c6e408493c94 101-103,106-108,113
+types/lib/inventory/tlsGroupConfig.d.ts
+  s_69c87b02cf69b2::t_93c6e408493c94 1-125
+types/lib/inventory/display.d.ts
+  s_69c87b02cf69b2::t_93c6e408493c94 113-114
+types/lib/cli/managedBom.d.ts.map
+  s_69c87b02cf69b2::t_06baf88eb57484 1
+types/lib/cli/nativeBom.d.ts.map
+  s_69c87b02cf69b2::t_721616e4376750 1
+types/lib/ecosystems/parsers-go.d.ts.map
+  s_69c87b02cf69b2::t_7ffeb485a1ae33 1
+types/lib/inventory/display.d.ts.map
+  s_69c87b02cf69b2::t_782528a529bcf9 1
+types/lib/inventory/dynamic.d.ts.map
+  s_69c87b02cf69b2::t_45d74df730dea4 1
+types/lib/inventory/goBuildInfo.d.ts.map
+  s_69c87b02cf69b2::t_8880489a5905fd 1
+types/lib/inventory/tlsGroupConfig.d.ts.map
+  s_69c87b02cf69b2::t_7de472298fc6b3 1
+types/lib/inventory/tlsKeyExchange.d.ts.map
+  s_69c87b02cf69b2::t_1e40b073d1b733 1
+types/lib/inventory/tracedCrypto.d.ts.map
+  s_69c87b02cf69b2::t_e2affae14083b1 1
+types/lib/managers/binary.d.ts.map
+  s_69c87b02cf69b2::t_6ffd4006ab294e 1
+types/lib/stages/postgen/postgen.d.ts.map
+  s_69c87b02cf69b2::t_d00353fd9956f7 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "33221ba84925dc5d0a0640bef006c339a03cf940",
+  "prompts": {},
+  "sessions": {
+    "s_69c87b02cf69b2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "55ea4b70-6274-4c0d-8b9e-3b7e02e70413",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
