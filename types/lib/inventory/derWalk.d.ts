@@ -25,6 +25,18 @@ export declare function readChildren(der: Buffer, parent: object): {
     ok: boolean;
 };
 /**
+ * Whether an element, or any element inside it, uses a BER-only length form
+ * (a non-minimal long form or an indefinite length). Go's parser reads DER
+ * only, at every depth, so this is what makes a certificate `non-der-encoding`.
+ * Primitive content is not descended into, so a DER structure wrapped in an
+ * OCTET STRING (an extension value) is not looked at.
+ *
+ * @param {Buffer} der input buffer
+ * @param {object} element TLV from readTLV
+ * @returns {boolean} true when any visited element is BER-encoded
+ */
+export declare function containsBER(der: Buffer, element: object): boolean;
+/**
  * Decode OBJECT IDENTIFIER content octets (X.690 section 8.19).
  *
  * @param {Buffer} der input buffer
@@ -83,21 +95,25 @@ export declare function isValidNameString(tag: number, bytes: Buffer): boolean;
  * @param {Buffer} der input buffer
  * @param {object} nameTlv the Name SEQUENCE
  * @returns {{rdns: object[][], ok: boolean}} each attribute is
- *   `{oid, tag, bytes}`; ok is false when the structure is damaged (the
- *   attributes read before the damage are kept)
+ *   `{oid, tag, bytes, full}` (`full` is the whole value element); ok is
+ *   false when the structure is damaged (the attributes read before the
+ *   damage are kept)
  */
 export declare function parseName(der: Buffer, nameTlv: object): {
     rdns: object[][];
     ok: boolean;
 };
 /**
- * Render a parsed name like Go's `pkix.Name.String()`: country, province,
- * locality, street address, postal code, organization, organizational unit,
- * common name and serial number in that order (one relative name per value),
- * after any other attribute in the certificate's order, the whole sequence
- * printed in reverse and joined by commas. Attribute types without a short
- * name print as dotted OIDs. The last common name and serial number win, as
- * in `Name.FillFromRDNSequence`.
+ * Render a parsed name like Go's `pkix.Name.String()`: every attribute whose
+ * type Go keeps in a named field (country, province, locality, street
+ * address, postal code, organization, organizational unit, common name and
+ * serial number) is printed in that order, one relative name per type, after
+ * the other attributes in the certificate's order; the whole sequence is
+ * printed in reverse and joined by commas. Only the nine named types have
+ * short names; any other type prints as a dotted OID, with a string value
+ * escaped and any other value as `#` and the hex of its DER element. A
+ * named attribute whose value is not a string type is not printed. The last
+ * common name and serial number win, as in `Name.FillFromRDNSequence`.
  *
  * @param {object[][]} rdns result of {@link parseName}
  * @returns {string} rendered name

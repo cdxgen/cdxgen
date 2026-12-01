@@ -2,6 +2,9 @@
  * Find PEM blocks anywhere in a text, the way trustinspector does: a BEGIN
  * marker, the END marker with the same label, and no other BEGIN in
  * between. A BEGIN without its END is skipped and the scan goes on after it.
+ * The END markers are indexed once and read with one cursor per label, so
+ * the scan is linear in the size of the text however many BEGIN markers it
+ * holds.
  *
  * @param {string} text file contents decoded as Latin-1 (one character per
  *   byte, so `raw` hashes to the bytes in the file)
@@ -57,10 +60,22 @@ export declare function readPkcs7Entries(bytes: Buffer): object[] | undefined;
  */
 export declare function pemEntries(text: string): object[];
 /**
- * Certificate entries of a DER file: every top-level element, walked on its
- * own so one bad element does not hide the others. Bytes after the last
- * element that do not start a SEQUENCE are ignored (a trailing newline or
- * padding is not a certificate).
+ * Whether bytes begin like a Certificate: SEQUENCE { SEQUENCE { [0] version
+ * or INTEGER serial, SEQUENCE { OID ... That tells a damaged certificate
+ * from a private key, a CSR or any other SEQUENCE, and it reads element
+ * headers only, so a private key body is never decoded.
+ *
+ * @param {Buffer} data bytes at the start of a DER element
+ * @returns {boolean} true when the prefix is shaped like a certificate
+ */
+export declare function looksLikeCertificatePrefix(data: Buffer): boolean;
+/**
+ * Certificate entries of a DER file: every top-level element that is shaped
+ * like a certificate, walked on its own so one bad element does not hide the
+ * others. The walk stops at the first element that is not shaped like a
+ * certificate (a private key, a CSR, a trailing newline or padding), so what
+ * follows is neither read nor hashed. An element that is cut short but
+ * begins like a certificate is one unreadable entry.
  *
  * @param {Buffer} bytes file contents
  * @returns {object[]|undefined} entries, undefined when the first element is

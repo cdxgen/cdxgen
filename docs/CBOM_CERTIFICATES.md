@@ -56,8 +56,11 @@ entry's chain in a JKS or JCEKS store, or a PKCS#12 certificate bag.
   `Certificate ::= SEQUENCE { tbsCertificate, signatureAlgorithm, signature }`
   (RFC 5280 section 4.1) reads it. The component carries every identity field
   the walk reached and `cdx:crypto:parseIssues`. The walk accepts BER lengths
-  and indefinite-length encodings, which OpenSSL reads too, and never takes a
-  private key or another SEQUENCE for a certificate.
+  and indefinite-length encodings, which OpenSSL reads too. A DER file yields
+  only elements shaped like a certificate (a certificate prefix check on the
+  element headers, never on a key body): the walk stops at the first element
+  that is a private key, a CSR or any other SEQUENCE, so the bytes of a key
+  that follows a certificate are neither read nor hashed.
 - **Unreadable:** not even the walk reads it (corrupt base64, truncated DER,
   a SEQUENCE that is not shaped like a certificate). The component has
   `cdx:crypto:certificateReadable=false` and the parse issue
@@ -85,7 +88,7 @@ with credentials, for one).
 | `rsa-exponent-out-of-range`    | a positive public exponent the strict parser cannot hold (Go reads it into an `int`)                          |
 | `rsa-exponent-not-positive`    | the public exponent is zero or negative                                                                       |
 | `rsa-modulus-not-positive`     | the modulus is zero or negative                                                                               |
-| `invalid-public-key`           | other damage to the SubjectPublicKeyInfo (unused bits in the BIT STRING, a key that is not a valid structure) |
+| `invalid-public-key`           | other damage to the SubjectPublicKeyInfo: unused bits in the BIT STRING, a non-minimal RSA or DSA INTEGER, an Ed25519 or ML-DSA key with parameters or the wrong length, DSA parameters absent or not positive |
 | `ec-unsupported-curve`         | a named curve the strict parser does not implement (brainpool, secp256k1, SM2, P-192, unknown OIDs)           |
 | `ec-explicit-parameters`       | ECParameters instead of a named curve (RFC 5480 section 2.1.1 forbids them in PKIX)                           |
 | `ec-compressed-point`          | the EC point is compressed                                                                                    |
@@ -98,9 +101,16 @@ with credentials, for one).
 | `malformed-validity`           | a validity time is not in a format RFC 5280 allows                                                            |
 | `signature-algorithm-mismatch` | the inner and outer signature algorithm identifiers differ                                                    |
 | `trailing-data`                | bytes follow the certificate inside one PEM block                                                             |
-| `non-der-encoding`             | BER lengths (a non-minimal length, an indefinite length)                                                      |
+| `non-der-encoding`             | BER lengths (a non-minimal length, an indefinite length) at any depth, a Name or an extension included         |
 | `malformed-encoding`           | unreadable (see above)                                                                                        |
 | `rejected`                     | refused for a reason not in this table                                                                        |
+
+Go checks RSA, EC, DSA, Ed25519 and ML-DSA keys and ignores the rest, so an
+X25519 or Ed448 key with parameters or the wrong length is parsed and is not an
+issue. Names are printed as Go's `pkix.Name.String()` prints them: only the nine
+attribute types Go knows get a short name (a `DC` or `UID` attribute prints as
+its dotted OID), a value that is not one of the six string types Go parses
+prints as `#` and the hex of its DER element, and a NUL is not escaped.
 
 A `.der` file followed by bytes outside the certificate keeps its old behaviour:
 the certificate is accepted and the bytes are ignored, because they are not part
@@ -123,7 +133,7 @@ Both readers name a key from its SubjectPublicKeyInfo, never from its size.
 | id-dsa                                                           | `DSA-<p bits>`                                                                                                       | p bits                                                                                        |
 | id-ecPublicKey, P-192, P-224, P-256, P-384, P-521                | `ECDSA-P192` to `ECDSA-P521`                                                                                         | curve size                                                                                    |
 | id-ecPublicKey, SM2 (`1.2.156.10197.1.301`)                      | `SM2`                                                                                                                | 256                                                                                           |
-| id-ecPublicKey, any other curve of `data/cryptography-defs.json` | `ECDSA-<first registry name>`, such as `ECDSA-brainpoolP256r1`, `ECDSA-secp256k1`, `ECDSA-prime239v1`, `ECDSA-K-163` | first run of digits in the name (FRP256v1 is 256; the WTLS curves have none)                  |
+| id-ecPublicKey, any other curve of `data/cryptography-defs.json` | `ECDSA-<first registry name>`, such as `ECDSA-brainpoolP256r1`, `ECDSA-secp256k1`, `ECDSA-prime239v1`, `ECDSA-K-163` | the digits of the name (163 for `c2pnb163v1`, 256 for FRP256v1; the WTLS curves have none)    |
 | id-ecPublicKey, unknown curve OID or explicit parameters         | `ECDSA`                                                                                                              | explicit: the prime field's bits; unknown OID: the length of an uncompressed point, else none |
 | Ed25519, Ed448, X25519, X448                                     | the same names                                                                                                       | 256, 448, 256, 448                                                                            |
 | post-quantum algorithms                                          | `ML-DSA-65`, `SLH-DSA-SHA2-128s`, `ML-KEM-768`...                                                                    | none                                                                                          |
@@ -279,10 +289,23 @@ full.
 certificate is added when its `certSha256` is not among the plugin's certificate
 materials for that location, and its keystore or private-key component is added
 when the plugin reported none for the file. The collector keys on `certSha256`,
-so a certificate both readers list is one component. With `DEBUG_MODE` cdxgen
+so a certificate both readers list is one component. In a container scan, where
+the Node reader runs next to a plugin that lacks the `certificate-parse-issues`
+feature, a certificate the plugin already has keeps its component and gains the
+occurrences and properties the Node reader found in other files, and the Node
+reader's dependency edges (a keystore to its certificates, a certificate to its
+issuer) are merged into the plugin's entries. With `DEBUG_MODE` cdxgen
 prints the plugin's warnings, each candidate file that gave no component from
 either reader and each certificate the Node reader added; the last two also
 appear as thought-log lines without debug mode.
+
+**File digests.** The plugin reports the SHA-1 and SHA-256 of a file on the
+certificates found in it. cdxgen puts them in the component's `hashes` only for
+a certificate that is in one file and is the only certificate entry the plugin
+lists for that file; a bundle, a PKCS#7 file or a keystore with several
+certificates would otherwise give each of them the digest of the whole file. A
+certificate in several files has no file digest, and the Node reader records
+none. An unreadable entry always has the SHA-256 of its own bytes.
 
 **One certificate, several producers.** A certificate found by more than one
 producer (disk, observed TLS, container) is one component whose

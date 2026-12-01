@@ -90,7 +90,9 @@ export declare function commonNameFromDn(dn: any): string | undefined;
  * certificate record. Returns undefined for non-certificate kinds.
  *
  * @param {object} material trustinspector material
- * @param {object} [context] `{locationRoot}` to relativise container paths
+ * @param {object} [context] `{locationRoot}` to relativise container paths;
+ *   `certificatesInFile` (a Map of path to the number of certificate
+ *   materials in that file) decides whether file digests are kept
  * @returns {object|undefined} record
  */
 export declare function certRecordFromTrustInspector(material: object, context?: object): object | undefined;
@@ -221,6 +223,18 @@ export declare function srcFileOfLocation(location: string): string;
  * @returns {Map<string, string[]>} sorted certificate bom-refs per location
  */
 export declare function certificateRefsByLocation(components: object[], normalizeLocation?: (location: string) => string): Map<string, string[]>;
+/**
+ * Fold a component into one that describes the same asset: the union of
+ * their occurrences (sorted, one per location), the properties the first
+ * does not have, and the first's source file kept in step with its evidence.
+ * File digests describe one file, so a certificate found in several files no
+ * longer has them.
+ *
+ * @param {object} existing component that stays in the BOM; it is changed
+ * @param {object} component component whose evidence and properties are added
+ * @returns {object} existing
+ */
+export declare function mergeCryptoComponentInto(existing: object, component: object): object;
 /**
  * Merge already-built certificate/public-key components that describe the
  * same asset (same bom-ref), unioning occurrences and properties. Used at the
