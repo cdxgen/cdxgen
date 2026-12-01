@@ -138,6 +138,30 @@ for (const [name, alg, opts] of [["ed25519", "ed25519"], ["ed448", "ed448"], ["x
 }
 add("gost2012-256", { spki: seq(seq(oid("1.2.643.7.1.1.1.1"), seq(oid("1.2.643.7.1.2.1.1.1"), oid("1.2.643.7.1.1.2.2"))), bitstr(octet(Buffer.alloc(64, 7)))) });
 add("unknown-key-oid", { spki: seq(seq(oid("1.3.6.1.4.1.99999.2")), bitstr(Buffer.alloc(32, 9))) });
+// Public keys that Go's parser refuses beyond the RSA and EC cases above:
+// non-minimal INTEGERs (checkASN1Integer), Ed25519 and X25519 with parameters
+// or the wrong length, ML-DSA of the wrong length, and DSA with absent or
+// non-positive parameters. Go does not look inside Ed448 and X448 keys, so
+// ed448-params is the control that stays parsed.
+{
+  const modulus = Buffer.from(N.toString(16).padStart(512, "0"), "hex");
+  const rsaAlg = seq(oid("1.2.840.113549.1.1.1"), NULL);
+  add("rsa-modulus-nonminimal", { spki: seq(rsaAlg, bitstr(seq(intRaw(Buffer.concat([Buffer.from([0, 0]), modulus])), intBig(65537)))) });
+  add("rsa-exponent-nonminimal", { spki: seq(rsaAlg, bitstr(seq(intBig(N), intRaw(Buffer.from([0, 1, 0, 1]))))) });
+  const edwards = (keyOid, size, params) => seq(seq(oid(keyOid), ...(params ? [params] : [])), bitstr(Buffer.alloc(size, 5)));
+  add("ed25519-params", { spki: edwards("1.3.101.112", 32, NULL) });
+  add("ed25519-short", { spki: edwards("1.3.101.112", 31) });
+  add("x25519-params", { spki: edwards("1.3.101.110", 32, NULL) });
+  add("x25519-short", { spki: edwards("1.3.101.110", 31) });
+  add("ed448-params", { spki: edwards("1.3.101.113", 57, NULL) });
+  add("ml-dsa-65-short", { spki: edwards("2.16.840.1.101.3.4.3.18", 1951) });
+  const dsaP = (1n << 2047n) | 0x1234567890abcdefn;
+  const dsaQ = (1n << 255n) | 0x10001n;
+  const dsaY = (1n << 2040n) | 0xfedcba987654321n;
+  const dsa = (params) => seq(seq(oid("1.2.840.10040.4.1"), ...(params ? [params] : [])), bitstr(intBig(dsaY)));
+  add("dsa-params-absent", { spki: dsa(null) });
+  add("dsa-nonpositive-g", { spki: dsa(seq(intBig(dsaP), intBig(dsaQ), intBig(-2n))) });
+}
 // Serial number
 add("serial-negative", { serial: intBig(-5) });
 add("serial-zero", { serial: intBig(0) });
@@ -163,6 +187,19 @@ add("name-bmp-odd", { subject: seq(rdn("2.5.4.3", tlv(0x1e, Buffer.from([0, 0x62
 add("name-t61", { subject: seq(rdn("2.5.4.3", tlv(0x14, Buffer.from("t61-name\xe9", "latin1")))) });
 add("name-empty-subject", { subject: seq(), exts: [ext("2.5.29.17", seq(tlv(0x82, Buffer.from("empty.example"))), true)] });
 add("name-ia5-high", { subject: seq(rdn("1.2.840.113549.1.9.1", tlv(0x16, Buffer.from([0x61, 0xe9, 0x40, 0x62])))) });
+// Name strings where Go and a naive reader differ: Go accepts a NUL in a
+// UTF8String, '*' and '&' in a PrintableString and a trailing U+0000 in a
+// BMPString, and refuses BMP surrogates and noncharacters. Go prints the
+// attribute types it has no short name for (DC, UID) as dotted OIDs, prints a
+// non-string value of such a type as '#' and the hex of its DER, and leaves a
+// non-string value of a named type (O here) out.
+add("name-utf8-nul", { subject: seq(rdn("2.5.4.3", tlv(0x0c, Buffer.from("name-utf8-nul\0end", "latin1")))) });
+add("name-printable-star-amp", { subject: seq(rdn("2.5.4.3", printable("*.name-printable-star-amp&co"))) });
+add("name-bmp-terminated", { subject: seq(rdn("2.5.4.3", tlv(0x1e, Buffer.concat([Buffer.from("name-bmp-terminated", "utf16le").swap16(), Buffer.from([0, 0])])))) });
+add("name-bmp-surrogate", { subject: seq(rdn("2.5.4.3", tlv(0x1e, Buffer.from([0, 0x78, 0xd8, 0x00])))) });
+add("name-bmp-noncharacter", { subject: seq(rdn("2.5.4.3", tlv(0x1e, Buffer.from([0, 0x78, 0xff, 0xff])))) });
+add("name-dc-uid", { subject: seq(rdn("0.9.2342.19200300.100.1.25", ia5("example")), rdn("0.9.2342.19200300.100.1.25", ia5("com")), rdn("0.9.2342.19200300.100.1.1", utf8("u1")), rdn("2.5.4.3", utf8("name-dc-uid"))) });
+add("name-nonstring-values", { subject: seq(rdn("1.3.6.1.4.1.99999.5", intBig(5)), rdn("2.5.4.10", intBig(7)), rdn("2.5.4.3", utf8("name-nonstring-values"))) });
 // Extensions
 const aki = ext("2.5.29.35", seq(tlv(0x80, caSki)));
 add("ext-duplicate", { exts: [ext("2.5.29.19", seq(), true), ext("2.5.29.19", seq(), true), aki] });
@@ -187,6 +224,12 @@ add("ext-ski-not-octet", { exts: [ext("2.5.29.14", Buffer.from([0x05, 0x00])), a
 add("sigalg-mismatch", {}, { outerSigAlg: seq(oid("1.2.840.113549.1.1.5"), NULL) });
 add("sigalg-unknown", { sigAlg: seq(oid("1.3.6.1.4.1.99999.4")) }, { outerSigAlg: seq(oid("1.3.6.1.4.1.99999.4")) });
 add("sigalg-no-null", { sigAlg: seq(oid("1.2.840.113549.1.1.11")) }, { outerSigAlg: seq(oid("1.2.840.113549.1.1.11")) });
+// BER lengths below the top two levels: inside a Name and inside an extension
+// element. Go reads DER only, at every depth (the content of an extension
+// value is a separate OCTET STRING and is not looked at).
+const berLength = (tag, ...parts) => { const c = Buffer.concat(parts); return Buffer.concat([Buffer.from([tag, 0x81, c.length]), c]); };
+add("ber-in-name", { subject: seq(set(seq(oid("2.5.4.3"), berLength(0x0c, Buffer.from("ber-in-name"))))) });
+add("ber-in-extension", { exts: [berLength(0x30, oid("2.5.29.19"), bool(true), octet(seq())), ext("2.5.29.35", seq(tlv(0x80, caSki)))] });
 // Unique IDs
 add("unique-ids", { extra: [tlv(0x81, Buffer.from([0, 1, 2])), tlv(0x82, Buffer.from([0, 3, 4]))] });
 // Encoding

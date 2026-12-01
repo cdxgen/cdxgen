@@ -12,7 +12,8 @@ PKCS#7, PKCS#12, JKS, JCEKS and OpenSSL `TRUSTED CERTIFICATE` files, including a
 bundle with a corrupt block. `manifest.json` lists the SHA-256 of every
 certificate in `single/` that `gen.mjs` wrote.
 
-The files are generated, not hand-edited. Regenerate them with:
+The files are generated, not hand-edited. `.gitattributes` marks them `-text`
+so a checkout on Windows keeps the bytes the tests hash. Regenerate them with:
 
 ```bash
 node gen.mjs <out>
@@ -39,7 +40,7 @@ reports over `single/` and `containers/`, recorded for the end-to-end test in
 `lib/cli/cryptoCertsNonconformant.poku.js`. `trustinspector-main-188189ff.json`
 comes from a build of cdxgen-plugins-bin at commit 188189ff (the 4.4.0 line):
 it drops every certificate Go refuses and gives no certificate for a PKCS#12
-store that has a certificate Go refuses. `trustinspector-fix-d09da133.json`
+store that has a certificate Go refuses. `trustinspector-fix.json`
 comes from the build with the fix for the same issue (branch
 `fix/trustinspector-unparsed-certs`): it lists every certificate entry and has
 `features: ["certificate-parse-issues"]`. The files contain paths relative to
