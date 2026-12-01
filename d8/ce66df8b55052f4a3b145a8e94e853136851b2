@@ -1,0 +1,16 @@
+lib/cli/cryptoCertsNonconformant.poku.js
+  h_0926447d100ad2 79-90,93-95
+lib/managers/binaryRootfsCerts.poku.js
+  h_0926447d100ad2 68-78,81-83
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "d8ce66df8b55052f4a3b145a8e94e853136851b2",
+  "prompts": {},
+  "humans": {
+    "h_0926447d100ad2": {
+      "author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
