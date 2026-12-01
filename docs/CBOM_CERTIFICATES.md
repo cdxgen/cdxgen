@@ -274,6 +274,14 @@ files carry no `.conf` suffix), `openssl.cnf` under `/etc/ssl`,
 which is how a distribution's system-wide crypto policy is read: on RHEL 9
 and UBI 9 the DEFAULT policy sets `Groups` without any ML-KEM group, so
 OpenSSL 3.5 there offers no hybrid group even though its own default would.
+Container image layers are unpacked without their symbolic links, and
+the RHEL back-end file is a link to
+`/usr/share/crypto-policies/<POLICY>/opensslcnf.txt`, so when the link is
+missing cdxgen reads the policy named in `/etc/crypto-policies/config` and
+the file under `/usr/share/crypto-policies` it would point to. A policy with
+subpolicies (`DEFAULT:PQ`) writes its back-ends as regular files, which the
+image keeps. Every file under `/etc/nginx` is read, so a site in
+`sites-available` that no enabled site links to is reported too.
 The library component still records the library default; the protocol
 component and CBS-007 show the policy that replaces it. A source scan does
 not follow includes, because an absolute path there names the scanning
