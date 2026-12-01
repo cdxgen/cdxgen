@@ -57,8 +57,6 @@ const KNOWN_GAPS = {
       "spawns a helper that assumes the node CLI",
     "lib/inventory/cbomRsaOracle.poku.js":
       "checks what Node.js and its OpenSSL do, and deno's node:crypto has no ML-KEM key types and needs a digest for an RSA signature",
-    "lib/managers/binaryRootfsCerts.poku.js":
-      "spawns process.execPath directly, which under deno needs a run subcommand and permission flags",
     "lib/managers/dockerConnection.poku.js":
       "listening on a unix socket in the temp dir fails under deno",
     "lib/stages/postgen/introspection/reflect.poku.js": "spawns the node CLI directly",
