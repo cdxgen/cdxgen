@@ -13,7 +13,7 @@ export declare function readGoBuildVersion(filePath: string): string | undefined
  * about the build; flag values stay in the binary.
  *
  * @param {string} filePath absolute path to a possible Go binary
- * @returns {{buildVersion: string, cgoEnabled: boolean|undefined, cgoEnvFlagNames: string[], trimpath: boolean, buildmode: string|undefined}|undefined}
+ * @returns {{buildVersion: string, cgoEnabled: boolean|undefined, cgoEnvFlagNames: string[], trimpath: boolean, buildmode: string|undefined, tlsGodebug: string[]}|undefined}
  *   undefined when the file carries no Go buildinfo; `cgoEnabled` is
  *   undefined when the binary records no CGO_ENABLED line
  */
@@ -23,6 +23,7 @@ export declare function readGoBuildSettings(filePath: string): {
     cgoEnvFlagNames: string[];
     trimpath: boolean;
     buildmode: string | undefined;
+    tlsGodebug: string[];
 } | undefined;
 /**
  * Parse the `build` settings out of a module-info string.
@@ -37,12 +38,15 @@ export declare function readGoBuildSettings(filePath: string): {
  *
  * @param {string|undefined} moduleInfo raw module-info string with the
  *   16-byte sentinels Go wraps it in, or undefined
- * @returns {{cgoEnabled: boolean|undefined, cgoEnvFlagNames: string[], trimpath: boolean, buildmode: string|undefined}}
+ * @returns {{cgoEnabled: boolean|undefined, cgoEnvFlagNames: string[], trimpath: boolean, buildmode: string|undefined, tlsGodebug: string[]}}
+ *   `tlsGodebug` lists the crypto/tls key-exchange settings of the
+ *   DefaultGODEBUG line, as sorted `name=value` pairs
  */
 export declare function parseGoBuildModuleSettings(moduleInfo: string | undefined): {
     cgoEnabled: boolean | undefined;
     cgoEnvFlagNames: string[];
     trimpath: boolean;
     buildmode: string | undefined;
+    tlsGodebug: string[];
 };
 //# sourceMappingURL=goBuildInfo.d.ts.map
