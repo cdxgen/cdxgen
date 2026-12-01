@@ -310,8 +310,15 @@ with the options an `authorized_keys` line may carry, and RFC 4716
 `---- BEGIN SSH2 PUBLIC KEY ----` blocks. `authorized_keys` and
 `authorized_keys2` are read only under a `.ssh` directory and under `etc/ssh`;
 a rootfs scan reads them for root, for each user under `/home` and in
-`/etc/ssh`, with the `.pub` host keys. Comments, options and RFC 4716 headers
-are never copied into the BOM. Each key becomes the same public-key component a
+`/etc/ssh`, with the `.pub` host keys. In a container or rootfs BOM the
+occurrence of such a file is its real path, `/home/<user>/.ssh/authorized_keys`
+as every other occurrence is, because which account a file grants access to is
+what a reviewer needs; the account name is the one thing in a key file's path
+that an operator may want to keep out of a published BOM, and a BOM built from
+an image with real accounts should be treated accordingly. Comments, options
+and RFC 4716 headers are never copied into the BOM. On an `authorized_keys`
+line the key type is read as sshd reads it, as the first word or the second
+after one options word, so a key in a comment is not read. Each key becomes the same public-key component a
 certificate's key becomes, with `crypto/public-key/<keyName>@spki-sha256:<hash>`
 as its bom-ref, its size, algorithm reference, `cdx:crypto:rsaPublicExponent`,
 `cdx:crypto:parseIssues` from the checks applied to a certificate's key,
@@ -323,8 +330,20 @@ DSA with its parameters), so a key found in a certificate and in a key file, or
 in an SPKI file and an OpenSSH file, is one component with every occurrence.
 OpenSSH security keys have no SPKI equivalent: their bom-ref uses the SHA-256 of
 the key blob in place of the SPKI hash and their names are `sk-ssh-ed25519` and
-`sk-ecdsa-P256`. Line length, the number of keys per file and the blob length
-are bounded, and a file or key that does not parse as a key gives no component
+`sk-ecdsa-P256`. The reader walks a file line by line and stops at 20,000
+lines, 1,000 keys, 32 KiB per line and 16 KiB per key blob; an RFC 4716 block
+larger than any key can be is skipped without being copied. Such a key
+component has `cdx:crypto:sourceType=public-key-file` (alone, or with
+`certificate` when a certificate carries the same key). A DER file with no PEM
+label is read as a PKCS #1 key only when its modulus is odd and at least 512 bits
+and its exponent is odd and at least 3, so DH and DSA parameter files and pairs
+of integers such as a signature give no key. PKCS #1 and OpenSSH keys are
+rebuilt as an SPKI with minimal integers, so the numbers as written are
+checked first: a number that is not a minimal INTEGER (X.690 8.3.2), or an
+OpenSSH mpint with an unnecessary leading byte (RFC 4251 section 5), gives
+`invalid-public-key`, and a modulus or exponent that is not positive gives
+`rsa-modulus-not-positive` or `rsa-exponent-not-positive`, as in a
+certificate. A file or key that does not parse as a key gives no component and a file or key that does not parse as a key gives no component
 (a PEM `PUBLIC KEY` block that does not parse stays a file-level component).
 This changes the bom-ref of a standalone public key from
 `crypto/related-crypto-material/public-key/<file>@sha256:<file hash>` to the
@@ -338,7 +357,14 @@ certificate at all: parsed and lenient certificates link alike. The signature
 algorithm OID selects the digest and padding (PKCS #1 v1.5 with MD5, SHA-1,
 SHA-2 and SHA-3; RSASSA-PSS with its parameters; ECDSA with SHA-1, SHA-2 and
 SHA-3; Ed25519; Ed448; DSA). Only a signature the runtime cannot check lands in
-`cdx:crypto:unverifiedIssuerSpkiSha256`. Over `test/data/cbom-nonconformant`,
+`cdx:crypto:unverifiedIssuerSpkiSha256`. Before a runtime's answer is trusted,
+a signature made once with Node.js is verified for the same key family and
+digest; a runtime that fails it (Bun returns false for a valid RSA signature
+with SHA-3) gives "cannot check" instead of "not signed". A key that costs
+milliseconds per check is left unchecked: an RSA key with an exponent above
+2^64 or a modulus above 16,384 bits, and a DSA key with a p above 3,072 bits.
+The self-signed checks made while records are read and the issuer checks share
+one budget of 5,000 checks per scan. Over `test/data/cbom-nonconformant`,
 Node, Deno and Bun link the same certificates to the same issuers as the
 plugin.
 

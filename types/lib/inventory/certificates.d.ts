@@ -1,3 +1,13 @@
+/**
+ * A budget of signature checks, shared by the self-signed checks made while
+ * records are built and by {@link linkFallbackIssuers}, so one collection
+ * spends at most ISSUER_VERIFY_LIMIT checks in all.
+ *
+ * @returns {{left: number}} a fresh budget
+ */
+export declare function createVerifyBudget(): {
+    left: number;
+};
 export declare function toLowerHex(value: any): any;
 export declare function normalizeSerialHex(value: any): string | undefined;
 export declare function serialDecimalToHex(value: any): string | undefined;
@@ -131,7 +141,8 @@ export declare function certRecordFromDer(der: Buffer, context?: object): object
  * `<file name>#<position>`.
  *
  * @param {object[]} entries certificate entries
- * @param {object} context `{location, sourceType, fileBase, fileExtension}`
+ * @param {object} context `{location, sourceType, fileBase, fileExtension,
+ *   verifyBudget}`, the budget being a {@link createVerifyBudget} result
  * @returns {object[]} records
  */
 export declare function recordsFromEntries(entries: object[], context?: object): object[];
@@ -162,8 +173,11 @@ export declare function certRecordFromObservedChainEntry(entry: object, context?
  * remaining records stay unlinked.
  *
  * @param {object[]} records records from certRecordFromDer
+ * @param {{left: number}} [budget] checks left for this collection
  */
-export declare function linkFallbackIssuers(records: object[]): void;
+export declare function linkFallbackIssuers(records: object[], budget?: {
+    left: number;
+}): void;
 /**
  * Relativise a host path against a scan root so producers agree on
  * locations: `/tmp/x/rootfs/etc/ssl` with root `/tmp/x/rootfs` becomes

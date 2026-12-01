@@ -298,6 +298,11 @@ function expectedIssue(key, way) {
   if (way === "pss-oid") return undefined;
   return key.e > INT64_MAX ? "rsa-exponent-out-of-range" : undefined;
 }
+// A key file whose numbers are not minimal (the OpenSSH leading-zero ways)
+// adds invalid-public-key to the component every file holding the same key
+// shares, because the key is rebuilt as the standard SPKI before it is merged.
+const sharedKeyIssues = (key) =>
+  [...new Set([expectedIssue(key, "standard"), "invalid-public-key"].filter(Boolean))].sort();
 // FIPS 186-5 section 5.1 (e) and appendix A.1.1: odd, and 2^16 < e < 2^256.
 const cbc008 = (e) => e % 2n === 0n || e <= 1n << 16n || e >= 1n << 256n;
 function publicKeyExpectation(key, way, spkiSha256, format) {
@@ -422,7 +427,7 @@ for (const key of KEYS) {
     emit(
       "spki",
       `${base}.pub`,
-      { certificates: [], publicKeys: [{ ...keyExpectation, keyFileFormat: "SPKI", parseIssues: issue ? [issue] : [] }], mustNot: mustNot.filter((m) => m !== "unreadable-certificate") },
+      { certificates: [], publicKeys: [{ ...keyExpectation, keyFileFormat: "SPKI", parseIssues: way === "standard" ? sharedKeyIssues(key) : issue ? [issue] : [] }], mustNot: mustNot.filter((m) => m !== "unreadable-certificate") },
       "The SubjectPublicKeyInfo as written, in a PEM PUBLIC KEY block.",
     );
     if (OPENSSH_WAYS.has(way)) {
@@ -441,7 +446,7 @@ for (const key of KEYS) {
             {
               ...publicKeyExpectation(key, "standard", standardSha, "SPKI"),
               keyFileFormat: "OpenSSH",
-              parseIssues: expectedIssue(key, "standard") ? [expectedIssue(key, "standard")] : [],
+              parseIssues: sharedKeyIssues(key),
             },
           ],
           mustNot: ["file-hash-key-component"],
