@@ -1,0 +1,19 @@
+.github/workflows/repotests.yml
+  s_69c87b02cf69b2::t_af7497a649f5cd 1388
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "246053eaef02ba073772d20bbb872cf55c8a2dde",
+  "prompts": {},
+  "sessions": {
+    "s_69c87b02cf69b2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "55ea4b70-6274-4c0d-8b9e-3b7e02e70413",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}

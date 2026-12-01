@@ -1,0 +1,25 @@
+docs/CBOM_CERTIFICATES.md
+  s_7fbe5d854ea023::t_cc127489f66665 222-286
+.github/workflows/repotests.yml
+  s_7fbe5d854ea023::t_d99a97e10ae12f 31-32
+  s_7fbe5d854ea023::t_a20d7864d163d8 1382-1390
+docs/BOM_AUDIT.md
+  s_7fbe5d854ea023::t_6ee52aae00e7bd 722-723,730-748
+  s_7fbe5d854ea023::t_cd65b6526f35c4 749
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "41502e3fc7152beab2d0091185e5ad85e65c596b",
+  "prompts": {},
+  "sessions": {
+    "s_7fbe5d854ea023": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_3e1cc981-f4b7-4fd5-b8d0-7b9b56d51484",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}

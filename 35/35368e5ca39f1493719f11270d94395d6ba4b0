@@ -1,0 +1,35 @@
+lib/inventory/dynamic.js
+  s_69c87b02cf69b2::t_0aee722213fa8b 18
+  s_69c87b02cf69b2::t_42d246098951ad 386
+lib/inventory/tracedCrypto.poku.js
+  s_69c87b02cf69b2::t_0aee722213fa8b 17
+  s_69c87b02cf69b2::t_62545d299ad64c 1100-1101,1163-1169
+  s_69c87b02cf69b2::t_9ade8a8c1d0e1f 1170-1171
+lib/inventory/tlsGroupConfig.js
+  s_69c87b02cf69b2::t_306cac3e76fcb8 68-69,72-75,79,81-83,145-199,202-209,212,216,223-224,227-230,236-245,249-258,290,319-320,322,325-327,329-349,353-359,389
+  s_69c87b02cf69b2::t_b2311e5665a330 350-352
+  s_69c87b02cf69b2::t_1315d471b34209 21-32,217-220
+lib/inventory/tracedCrypto.js
+  s_69c87b02cf69b2::t_42d246098951ad 24,453,465,487-495,520,543,554,577,603-611
+lib/inventory/tlsGroupConfig.poku.js
+  s_69c87b02cf69b2::t_b2311e5665a330 238-286,291-335
+  s_69c87b02cf69b2::t_0aee722213fa8b 287-290
+data/rules/cbom-security.yaml
+  s_69c87b02cf69b2::t_42d246098951ad 479
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "3535368e5ca39f1493719f11270d94395d6ba4b0",
+  "prompts": {},
+  "sessions": {
+    "s_69c87b02cf69b2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "55ea4b70-6274-4c0d-8b9e-3b7e02e70413",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}

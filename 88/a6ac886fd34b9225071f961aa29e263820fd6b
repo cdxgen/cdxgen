@@ -1,0 +1,43 @@
+lib/inventory/display.js
+  s_7fbe5d854ea023::t_2863b56109503a 990-991,1000-1013,1020
+test/data/trace-crypto/crypto-result-malformed.json
+  s_7fbe5d854ea023::t_f3788f76cf7c1d 1-28
+test/data/trace-crypto/crypto-result-pre-offer.json
+  s_7fbe5d854ea023::t_54c90601594ca2 10
+  s_7fbe5d854ea023::t_8042e72ddbb482 1-9,11-15
+test/data/trace-crypto/crypto-result-pq.json
+  s_7fbe5d854ea023::t_8042e72ddbb482 1-59
+lib/inventory/dynamic.poku.js
+  s_7fbe5d854ea023::t_3e1d04ced84211 9,418-423,425-508,510-541
+  s_7fbe5d854ea023::t_c3f192dc4fc5bb 10-11,20-27,424,509
+test/data/trace-crypto/cbom-draft-kyber.json
+  s_7fbe5d854ea023::t_8042e72ddbb482 1-103
+lib/inventory/tracedCrypto.poku.js
+  s_7fbe5d854ea023::t_969e7e36bb39e0 3,962,964,997,1003,1012
+  s_7fbe5d854ea023::t_74f4220023da70 19,957-961,963,965-996,998-1002,1004-1011,1013-1110,1114,1116-1155
+  s_7fbe5d854ea023::t_54c90601594ca2 1111-1113,1115
+lib/inventory/dynamic.js
+  s_7fbe5d854ea023::t_32365c826eee51 384-396
+  s_7fbe5d854ea023::t_0f8f6544f15923 20
+  s_7fbe5d854ea023::t_ca6199d16f62d9 347-351
+  s_7fbe5d854ea023::t_2432423e8f3f1c 397
+lib/inventory/tracedCrypto.js
+  s_7fbe5d854ea023::t_a375eb7959bab4 437-606
+  s_7fbe5d854ea023::t_550577a8adfd0f 274-282
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "88a6ac886fd34b9225071f961aa29e263820fd6b",
+  "prompts": {},
+  "sessions": {
+    "s_7fbe5d854ea023": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_3e1cc981-f4b7-4fd5-b8d0-7b9b56d51484",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}

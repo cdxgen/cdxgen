@@ -1,0 +1,47 @@
+lib/inventory/tlsKeyExchange.poku.js
+  s_7fbe5d854ea023::t_6eb982c633fbff 318
+  s_7fbe5d854ea023::t_b29763443d3826 1-39,42-216,224-226,228-233,235-240,242-317,319-511
+  s_7fbe5d854ea023::t_044905c3fd56cf 217-223,227,234,241
+  s_7fbe5d854ea023::t_49d17910c4fad8 40
+  s_7fbe5d854ea023::t_e2a4eea160e101 41
+docs/CUSTOM_PROPERTIES.md
+  s_7fbe5d854ea023::t_ae697b2707267a 524,1939-1952,2592-2593
+lib/ecosystems/parsers-go.js
+  s_7fbe5d854ea023::t_3f74523ab22408 770-776,786,791-793,795-798
+  s_7fbe5d854ea023::t_67df135ce4ec25 758-760,763-765,769,779-785,787-790,794,799-801
+lib/stages/postgen/postgen.js
+  s_7fbe5d854ea023::t_0f00256084bf12 61
+  s_7fbe5d854ea023::t_64020d8daca3b3 651-654
+data/tls-key-exchange-defaults.json
+  s_7fbe5d854ea023::t_2b596a0c543055 1-17,19-27,29-37,39-47,49-56,58-65,67-74,76-84,87-97,99-138,140-144,167-170,172-178,180,182-190,192-204,206-213,215-222,224-236,238-245,247-254,256-268,270,272-277,279-286,288-304,306-327,329-336,338-353
+  s_7fbe5d854ea023::t_ffad49200ddd05 145-148,150-159,161-166,179
+  s_7fbe5d854ea023::t_f177ab13175263 18,28,38,48,57,66,75,98,139,149,160,171,181,191,205,214,223,237,246,255,269,278,287,305,328,337
+  s_7fbe5d854ea023::t_114af630116991 85-86,271
+lib/cli/nativeBom.js
+  s_7fbe5d854ea023::t_608dd7f44449ea 321-333
+lib/inventory/tlsKeyExchange.js
+  s_7fbe5d854ea023::t_e54ecdf5b24c01 337,364-367,372,378,382-385
+  s_7fbe5d854ea023::t_1870a4f6521970 277-279,281-284
+  s_7fbe5d854ea023::t_ec170ed0ba00da 263,271-273,358-359,361,401-403,433-435,507-509
+  s_7fbe5d854ea023::t_a39043da20fcce 360
+  s_7fbe5d854ea023::t_6702ded9d2b78e 353,421
+  s_7fbe5d854ea023::t_6e0a11481bc933 119-121
+  s_7fbe5d854ea023::t_a89e0060d160e4 1-118,122-194,219-262,264-270,274-276,280,285-336,338-352,354-357,362-363,368-371,373-377,379-381,386-400,404-420,422-432,436-506,510-531
+  s_7fbe5d854ea023::t_2689de2a9a03df 195-218
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "46ae17cdddf26b58aa501d9ee6da3f12e3cfdf3d",
+  "prompts": {},
+  "sessions": {
+    "s_7fbe5d854ea023": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_3e1cc981-f4b7-4fd5-b8d0-7b9b56d51484",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
