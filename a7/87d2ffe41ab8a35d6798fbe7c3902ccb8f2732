@@ -1,0 +1,39 @@
+lib/inventory/certificates.js
+  s_e01265992d6659::t_066749f0a5a0d0 1664-1689,1698,1730-1732,1753,1755-1757,1768-1773,1858-1859,1862-1866,1868
+  s_e01265992d6659::t_5ae7dcaf07b1d1 29-35
+  s_e01265992d6659::t_cb7cb0ce8b0a4b 264-281,284-293
+  s_e01265992d6659::t_22b2eebafad5f2 396
+  s_e01265992d6659::t_9dad7895afcbc2 747,759-764,771
+  s_e01265992d6659::t_8691f510c2ca1a 1110
+  s_e01265992d6659::t_5a1909ae517a01 1498-1500,1503
+  s_e01265992d6659::t_a3d30725a86814 538-541,546-547
+  s_e01265992d6659::t_c75e5a33ff8d5d 542-545,765-770,1308-1311,1502,1556-1558,1754,1861
+  s_e01265992d6659::t_ebddad3034ac47 1460
+  s_e01265992d6659::t_44662ccfbaee16 1535-1539,1541-1542,1546-1555,1559
+lib/inventory/pqcMigration.poku.js
+  s_e01265992d6659::t_5d38408cdc2aab 753
+lib/inventory/cryptoIdentity.js
+  s_e01265992d6659::t_5d1a55b7b729aa 236-239,241-244
+lib/inventory/certificateEntries.poku.js
+  s_e01265992d6659::t_d0aceb43f3ab02 413
+  s_e01265992d6659::t_436c2f2b7cb957 16
+lib/inventory/certificates.poku.js
+  s_e01265992d6659::t_d0aceb43f3ab02 765-767,770-771,773,781-786
+  s_e01265992d6659::t_436c2f2b7cb957 23,774-780
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "a787d2ffe41ab8a35d6798fbe7c3902ccb8f2732",
+  "prompts": {},
+  "sessions": {
+    "s_e01265992d6659": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_cd5e3b1a-309c-453f-954b-13c5946d3e04",
+        "model": "GLM-5.3-Flash"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
