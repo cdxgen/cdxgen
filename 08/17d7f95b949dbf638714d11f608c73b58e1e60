@@ -1,0 +1,40 @@
+lib/inventory/cryptoReviewRound1.poku.js
+  s_d2e041ce80fafb::t_7d18dad7caf8f2 1-531
+  s_d2e041ce80fafb::t_08a44e515a0ef7 532-544
+bin/validate.js
+  s_d2e041ce80fafb::t_9a699472ffaa1f 355-361
+contrib/check-cbom-invariants.mjs
+  s_d2e041ce80fafb::t_80eec68a4e3365 2-3,5,11,13-17,19-33,39,41-42
+lib/cli/bomAssembly.js
+  s_d2e041ce80fafb::t_4d6a82fa592741 69-74,2281-2293
+lib/cli/cryptoPqGrid.poku.js
+  s_d2e041ce80fafb::t_0cf1a2a59efb22 13,79-86,88-90,145-146
+lib/cli/cryptoPqMixed.poku.js
+  s_d2e041ce80fafb::t_e22eb5feb06228 1,7,83-84
+lib/cli/cryptoPqTlsCode.poku.js
+  s_d2e041ce80fafb::t_a273acb398742b 1,6,81-82
+lib/inventory/depsUtils.js
+  s_d2e041ce80fafb::t_ee140f8eb6e6cb 758-860,923
+lib/validator/bomValidator.js
+  s_d2e041ce80fafb::t_0cd5c34dd29b89 958-960,966-970,979,982-991,995-1001,1003-1007,1014-1016,1019-1020,1022-1023,1025,1027,1032-1035,1037,1040-1042,1048,1050-1059,1061-1075,1078
+lib/validator/cbomInvariants.js
+  s_d2e041ce80fafb::t_e3bbd4455faf07 1-283
+lib/validator/index.js
+  s_d2e041ce80fafb::t_f01b9cbb84e548 21,134,154-159,169,221,235-236,298
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "0817d7f95b949dbf638714d11f608c73b58e1e60",
+  "prompts": {},
+  "sessions": {
+    "s_d2e041ce80fafb": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5d809593-e6ca-4c74-89e8-26346f480cef",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
