@@ -2056,10 +2056,10 @@ jobs:
             (component) => component.type === "cryptographic-asset",
           );
           const aes = cryptoAssets.find(
-            (component) => component.name === "aes",
+            (component) => component.name === "AES",
           );
           const sha256 = cryptoAssets.find(
-            (component) => component.name === "sha-256",
+            (component) => component.name === "SHA-256",
           );
           // Golem evidence lands in metadata, components and dependencies;
           // formulation holds toolchain and git metadata of the checkout.

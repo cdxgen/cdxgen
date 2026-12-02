@@ -27,7 +27,7 @@
               {
                 "confidence": 1,
                 "technique": "source-code-analysis",
-                "value": "src/crypto.js:16:15"
+                "value": "src/crypto.js#16"
               }
             ]
           }
@@ -37,7 +37,6 @@
             "additionalContext": "primitive=ae",
             "line": 16,
             "location": "src/crypto.js",
-            "offset": 15,
             "symbol": "node:crypto.createCipheriv"
           }
         ]
@@ -87,7 +86,7 @@
               {
                 "confidence": 1,
                 "technique": "source-code-analysis",
-                "value": "src/crypto.js:4:9"
+                "value": "src/crypto.js#4"
               }
             ]
           }
@@ -97,7 +96,6 @@
             "additionalContext": "primitive=mac",
             "line": 4,
             "location": "src/crypto.js",
-            "offset": 9,
             "symbol": "node:crypto.createHmac"
           }
         ]
@@ -147,7 +145,7 @@
               {
                 "confidence": 1,
                 "technique": "source-code-analysis",
-                "value": "src/crypto.js:12:9"
+                "value": "src/crypto.js#12"
               }
             ]
           }
@@ -157,7 +155,6 @@
             "additionalContext": "primitive=kdf",
             "line": 12,
             "location": "src/crypto.js",
-            "offset": 9,
             "symbol": "node:crypto.pbkdf2Sync"
           }
         ]
@@ -205,12 +202,12 @@
               {
                 "confidence": 1,
                 "technique": "source-code-analysis",
-                "value": "src/crypto.js:4:9"
+                "value": "src/crypto.js#4"
               },
               {
                 "confidence": 1,
                 "technique": "source-code-analysis",
-                "value": "src/crypto.js:12:9"
+                "value": "src/crypto.js#12"
               }
             ]
           }
@@ -220,14 +217,12 @@
             "additionalContext": "primitive=hash",
             "line": 4,
             "location": "src/crypto.js",
-            "offset": 9,
             "symbol": "node:crypto.createHmac:hash"
           },
           {
             "additionalContext": "primitive=hash",
             "line": 12,
             "location": "src/crypto.js",
-            "offset": 9,
             "symbol": "node:crypto.pbkdf2Sync:hash"
           }
         ]
@@ -286,7 +281,7 @@
               {
                 "confidence": 1,
                 "technique": "source-code-analysis",
-                "value": "src/crypto.js:8:9"
+                "value": "src/crypto.js#8"
               }
             ]
           }
@@ -296,7 +291,6 @@
             "additionalContext": "primitive=hash",
             "line": 8,
             "location": "src/crypto.js",
-            "offset": 9,
             "symbol": "node:crypto.createHash"
           }
         ]
