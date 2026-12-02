@@ -78,13 +78,18 @@ export declare function appendUniqueProperty(properties: Object[], name: string,
  */
 export declare function mergeServices(services: Object[] | Object, newServices: Object[] | Object): Object[];
 /**
- * Trim duplicate components by retaining all the properties
+ * Trim duplicate components by retaining all the properties. When two
+ * sightings of one component spell their bom-refs differently (case, or two
+ * ref schemes for the same identity), the first sighting's ref survives and
+ * every reference to the dropped ref, in the remaining components and in
+ * the dependency entries, is rewritten through an alias map.
  *
  * @param {Array} components Components
+ * @param {Array} [dependencies] Dependency entries, rewritten in place
  *
  * @returns {Array} Filtered components
  */
-export declare function trimComponents(components: any[]): any[];
+export declare function trimComponents(components: any[], dependencies?: any[]): any[];
 /**
  * Filter out invalid cryptographic-asset components from a component list.
  * Removes algorithm components without a valid cryptoProperties.oid and

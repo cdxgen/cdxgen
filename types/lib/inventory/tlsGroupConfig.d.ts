@@ -49,6 +49,7 @@ export declare function readTlsConfigInclude(rootDir: string, includePath: strin
     location: string;
     text: string;
 }[];
+export declare const PQ_GROUPS: Set<string>;
 /**
  * Names the configuration format a file carries TLS group settings in.
  *

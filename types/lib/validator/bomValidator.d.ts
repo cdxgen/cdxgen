@@ -36,6 +36,15 @@ export declare const validatePurls: (bomJson: object) => boolean;
  */
 export declare const validateRefs: (bomJson: object) => boolean;
 /**
+ * Validate that every cryptographic reference resolves inside the same BOM:
+ * the crypto fields of a component, the `crypto/`-prefixed dependency refs
+ * and the dependency edges of crypto components. A crypto asset without a
+ * bom-ref cannot be referenced at all.
+ *
+ * @param {object} bomJson Bom json object
+ */
+export declare const validateCryptoRefIntegrity: (bomJson: object) => boolean;
+/**
  * Validate the component properties
  *
  * @param {object} bomJson Bom json object
