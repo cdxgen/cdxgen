@@ -1,0 +1,27 @@
+contrib/check-cbom-invariants.mjs
+  s_e01265992d6659::t_4bd768a982362b 1-287
+lib/validator/bomValidator.js
+  s_e01265992d6659::t_83aaa0a431f375 363,937-1074,1076,1078
+  s_e01265992d6659::t_8c9e28728c87a7 1075,1077,1079
+lib/validator/cryptoRefIntegrity.poku.js
+  s_e01265992d6659::t_66211c61581bf1 3
+  s_e01265992d6659::t_36abd81aac1951 1-2,4-63,65-72,75-76,78-89,91-110
+  s_e01265992d6659::t_aa1899e01ee949 73
+  s_e01265992d6659::t_9720d52cb91fee 64,74,77,90
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "7f7bc647f168adfcc8d093fac2e1f030390d9883",
+  "prompts": {},
+  "sessions": {
+    "s_e01265992d6659": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_cd5e3b1a-309c-453f-954b-13c5946d3e04",
+        "model": "GLM-5.3-Flash"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
