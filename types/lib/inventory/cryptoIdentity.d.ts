@@ -16,7 +16,7 @@ export declare function pqAlgorithmOidByName(name: string): string | undefined;
 export declare function pqAlgorithmEntry(oid: string): object | undefined;
 /**
  * Whether an OID names a post-quantum algorithm: a FIPS 203/204/205 set, its
- * pre-hash form, or an RFC 10082 composite. A composite key or signature
+ * pre-hash form, or an RFC 10073 composite. A composite key or signature
  * counts as post-quantum material even though no NIST category is assigned to
  * the combination.
  *
@@ -94,13 +94,26 @@ export declare function signatureAlgorithmName(context: object): string | undefi
 /**
  * The algorithmProperties an OID alone decides: primitive, parameter set and
  * NIST quantum security level from the shared table for a post-quantum
- * algorithm; level 0 for a classical one, which is a fact, not a policy. The
- * size and curve variants are the caller's to add.
+ * algorithm; the category the standard states for a classical one (0 for an
+ * algorithm a quantum computer breaks, the AES and SHA categories for a
+ * symmetric cipher or a digest) and nothing where the standard states none.
+ * The size and curve variants are the caller's to add.
  *
  * @param {string} oid dotted algorithm OID
  * @returns {object|undefined} `{primitive, parameterSetIdentifier, nistQuantumSecurityLevel}` when known
  */
 export declare function algorithmComponentMetadata(oid: string): object | undefined;
+/**
+ * The algorithm family of an id-ecPublicKey component from the operations
+ * seen for it. ECDH when a key derivation is seen and no signing, verifying
+ * or tagging is; ECDSA otherwise, including when nothing is seen.
+ *
+ * @param {string} oid dotted algorithm OID of the component
+ * @param {string[]} [cryptoFunctions] operations seen for the component
+ * @returns {string|undefined} `"ECDH"` or `"ECDSA"` for an id-ecPublicKey
+ *   component, undefined for every other OID
+ */
+export declare function ecPublicKeyFamily(oid: string, cryptoFunctions?: string[]): string | undefined;
 /**
  * One identity for an algorithm: the canonical name, its bom-ref, and every
  * algorithmProperties field the identity alone decides. The producer passes

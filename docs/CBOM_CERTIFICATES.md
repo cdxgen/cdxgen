@@ -30,8 +30,8 @@ cdxi bom.json   # then: .certs   .certchain <spki-prefix>
   signature actually verifies. A leaf issued under a cross-signed key depends
   on both twins.
 - **Algorithm components** carry the OID, primitive, parameter set and
-  `nistQuantumSecurityLevel` (0 for classical algorithms, which is a fact,
-  not a policy).
+  `nistQuantumSecurityLevel`, which follows the rules under "Quantum
+  security levels" below.
 
 Roles (`cdx:crypto:certRole`) are `root`, `intermediate` and `leaf`.
 Self-signed means the signature was verified; when the runtime cannot check
@@ -168,6 +168,55 @@ OID (`crypto/algorithm/RSA@1.2.840.113549.1.1.1`) and the code path spelled
 the same algorithm `rsaEncryption@...-2048` or
 `sha256WithRSAEncryption@1.2.840.113549.1.1.11`. The old spellings no longer
 appear; references to them break.
+
+### Component names
+
+Component names follow the variant patterns of the CycloneDX cryptography
+registry (`data/cryptography-defs.json`), not the spelling of the OID table:
+`SHA-256`, `SHA-3-256`, `AES-256-GCM`, `HMAC-SHA-256`, `RSA-OAEP`,
+`ChaCha20-Poly1305`, `FFDH-2048`, `ECDH-P256` and `x25519` (the registry
+writes the Montgomery groups in lower case, as IANA does). A name no rule
+recognises keeps the OID table's spelling instead of a guessed one. The
+signature algorithms keep the names Go prints (`SHA256-RSA`,
+`ECDSA-SHA256`). A bare curve OID found on its own (`prime256v1`) resolves
+to the EC public key with the curve set, and the X.500 `rsa` algorithm
+(`2.5.8.1.1`) resolves to the RSA key.
+
+### Quantum security levels
+
+`nistQuantumSecurityLevel` follows NIST's post-quantum call for proposals
+(section 4.A.5). AES, and the ciphers that state a key size in the name, take
+1, 3 or 5 for 128, 192 or 256 bits whatever the mode. SHA-256 and SHA3-256
+take 2, SHA-384 and SHA3-384 take 4. SHA-512 and SHA3-512 take 5 by the same
+collision-cost argument; NIST's text does not name them, so that last pair is
+the one assignment that is a derived reading rather than a quotation. HMAC,
+the key derivation functions and the extendable-output functions carry no
+level. Level 0 is stated for what a quantum computer breaks outright (RSA,
+DSA, finite-field and elliptic-curve algorithms and the signature OIDs that
+pair them with a digest) and for the primitives already broken classically
+(MD2, MD4, MD5, SHA-1, DES, 3DES, RC2 and RC4). An algorithm cdxgen does not
+recognise has no level: the field is left out, never defaulted to 0.
+
+### Which family an EC key belongs to
+
+`id-ecPublicKey` names the key, not its use. The family is ECDH when the
+only operation seen on the key is key agreement (`createECDH`, or
+`diffieHellman` with EC keys), and ECDSA otherwise. `createECDH` itself
+resolves to the `id-ecDH` OID and the name `ECDH-<curve>`. When a key found
+by one scan is later seen to agree keys, the family and the `key-agree`
+primitive change but the name stays that of the OID.
+
+### Occurrences and locations
+
+Every algorithm component written from source carries
+`evidence.occurrences[]`: the `location` relative to the scanned directory,
+the `line`, the `offset` (column), the `symbol` of the call and an
+`additionalContext` string with the name source and primitive of that call.
+The same entries are merged across producers, so an algorithm used in code
+and named by a certificate lists both. A scan of a mounted root filesystem
+keeps the path inside the image. TLS group settings are one `protocol`
+component per setting site (`crypto/protocol/tls-config/js:<file>:<line>:<col>`),
+with the groups in the order the code wrote them.
 
 ### Merging and reference integrity
 
@@ -483,9 +532,14 @@ key. An SPKI that carries HashML-DSA gets the parse issue code
 these keys in X.509 certificates; the certificate is still inventoried and
 the issue states the fact.
 
-Composite ML-DSA is named from RFC 10082 (`MLDSA65-RSA3072-PSS-SHA512` and
-the rest). No NIST quantum security category is assigned to a composite, so
-the component carries none. Pre-standard names (Kyber, Dilithium, SPHINCS+)
+Composite ML-DSA is named from RFC 10073, the X.509 specification (RFC
+10082, its CMS companion, repeats the OIDs): `MLDSA65-RSA3072-PSS-SHA512` and
+the rest. No NIST quantum security category is assigned to a combination, so
+a composite component carries none. It also carries no
+`parameterSetIdentifier`: a reader who checks that field alone, without the
+family, would take `44` for plain ML-DSA-44 although the key is a pair. The
+ML-DSA part of each composite is in its registered name.
+Pre-standard names (Kyber, Dilithium, SPHINCS+)
 and TLS hybrid group names (`X25519MLKEM768` and friends) resolve to no
 `algorithmFamily`: an algorithm the FIPS standards did not name carries no
 FIPS family, and a group name is not an algorithm. CBC-007 still reports

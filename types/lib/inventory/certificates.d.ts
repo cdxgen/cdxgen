@@ -60,7 +60,8 @@ export declare function commonNameFromDn(dn: any): string | undefined;
  * certificate record. Returns undefined for non-certificate kinds.
  *
  * @param {object} material trustinspector material
- * @param {object} [context] `{locationRoot}` to relativise container paths;
+ * @param {object} [context] `{locationRoot}` to relativise container paths,
+ *   or `{mapLocation}` to relativise a source-scan path to the scan root;
  *   `certificatesInFile` (a Map of path to the number of certificate
  *   materials in that file) decides whether file digests are kept
  * @returns {object|undefined} record

@@ -5,6 +5,7 @@
  * @returns osPkgsList Array of OS crypto packages
  */
 export declare function collectOSCryptoLibs(options: Object, executeOsQueryFn: any): any[];
+export declare function isRuntimeRejectedSpelling(name: any, source: any): boolean;
 /**
  * Build cryptographic-asset components by running source-level JS crypto
  * detection over the given directory. The primitive of every algorithm comes
