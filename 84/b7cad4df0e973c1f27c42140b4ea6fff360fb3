@@ -1,0 +1,30 @@
+lib/inventory/cryptoMerge.js
+  s_e01265992d6659::t_34cd7af7641dfb 253
+  s_e01265992d6659::t_25e1ad4bc6123d 1-68,71-133,137-240,247-252,254-267,272-277,279-330,334-335,337-343,362-366
+  s_e01265992d6659::t_5ba3b8826ee736 69-70,134-136,241-246,331-333,336,344-361
+  s_e01265992d6659::t_88c99928436e0e 268-271,278
+lib/cli/bomAssembly.js
+  s_e01265992d6659::t_d20f4d715b76a8 2270-2273,2275
+  s_e01265992d6659::t_c0f09eb84a7bec 68
+lib/cli/managedBom.js
+  s_e01265992d6659::t_e59acf37e1a6fb 3209-3213
+  s_e01265992d6659::t_c0f09eb84a7bec 148
+lib/inventory/depsUtils.js
+  s_e01265992d6659::t_88c99928436e0e 2,759-763,766,770,775-777,814-820,925-929
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "84b7cad4df0e973c1f27c42140b4ea6fff360fb3",
+  "prompts": {},
+  "sessions": {
+    "s_e01265992d6659": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_cd5e3b1a-309c-453f-954b-13c5946d3e04",
+        "model": "GLM-5.3-Flash"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
