@@ -19,6 +19,7 @@
 // violation. Pass --quiet to print a summary only.
 
 import { readFileSync } from "node:fs";
+
 import { createHash } from "node:crypto";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -266,7 +267,9 @@ function main() {
   for (const file of args) {
     let bom;
     try {
-      bom = JSON.parse(readFileSync(file, "utf-8"));
+      bom = JSON.parse(
+        file === "-" ? readFileSync(0, "utf-8") : readFileSync(file, "utf-8"),
+      );
     } catch (error) {
       console.log(`${file}: unreadable (${error.message})`);
       total++;
