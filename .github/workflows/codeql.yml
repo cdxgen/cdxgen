@@ -41,7 +41,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Initialize CodeQL
-        uses: github/codeql-action/init@52cf1852265d99e9bea071b03366fc777a602909  # codeql-bundle-v2.27.4
+        uses: github/codeql-action/init@38112626f97ac1fd7acf3df7ebca51f4677c1b38  # codeql-bundle-v2.27.6
         with:
           languages: ${{ matrix.language }}
           build-mode: ${{ matrix.build-mode }}
@@ -57,6 +57,6 @@ jobs:
           exit 1
 
       - name: Perform CodeQL Analysis
-        uses: github/codeql-action/analyze@52cf1852265d99e9bea071b03366fc777a602909  # codeql-bundle-v2.27.4
+        uses: github/codeql-action/analyze@38112626f97ac1fd7acf3df7ebca51f4677c1b38  # codeql-bundle-v2.27.6
         with:
           category: "/language:${{matrix.language}}"
