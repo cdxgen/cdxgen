@@ -1,0 +1,184 @@
+lib/stages/pregen/pregen.poku.js
+  s_763551501d4087::t_4f296da8eda511 277
+  s_763551501d4087::t_1211bfe158211a 47-49
+  s_763551501d4087::t_b2e303c2ece7c8 336
+  s_763551501d4087::t_318fd5db8ff087 316
+  s_763551501d4087::t_36909fc88a4e19 779
+  s_763551501d4087::t_62c414c643308b 1386,1391-1394
+ci/images/debian/Dockerfile.python3.13
+  s_763551501d4087::t_7e53b78309e65f 2,12
+ci/images/Dockerfile.python3.11
+  s_763551501d4087::t_7e53b78309e65f 13,23
+docs/PROJECT_TYPES.md
+  s_763551501d4087::t_dd4fa83606bf81 91
+ci/images/debian/Dockerfile.ruby4
+  s_763551501d4087::t_7e53b78309e65f 2,18
+ci/images/alpine/Dockerfile.node26
+  s_763551501d4087::t_7e53b78309e65f 2
+ci/images/alpine/Dockerfile.python3.12
+  s_763551501d4087::t_7e53b78309e65f 2
+ci/images/alpine/Dockerfile.ruby4
+  s_763551501d4087::t_7e53b78309e65f 2
+.versions/gradle_9
+  s_763551501d4087::t_82140dc57ddc59 2
+ci/Dockerfile-bun
+  s_763551501d4087::t_7e53b78309e65f 21-22,24-25,27,29
+.oss-scanner/Dockerfile
+  s_763551501d4087::t_7e53b78309e65f 5
+ci/images/debian/Dockerfile.dart3
+  s_763551501d4087::t_7e53b78309e65f 2,12
+ci/images/debian/Dockerfile.php8.5
+  s_763551501d4087::t_7e53b78309e65f 2,19
+ci/images/alpine/Dockerfile.ruby3.4
+  s_763551501d4087::t_7e53b78309e65f 2
+ci/images/debian/Dockerfile.dotnet9
+  s_763551501d4087::t_7e53b78309e65f 13
+ci/images/debian/Dockerfile.python3.14
+  s_763551501d4087::t_7e53b78309e65f 2,12
+.versions/maven_3
+  s_763551501d4087::t_1e4fa2c81e86bd 2
+docs/ENV.md
+  s_763551501d4087::t_4e63c0baa319fe 62-64,71
+ci/images/alpine/Dockerfile.rust1
+  s_763551501d4087::t_7e53b78309e65f 2
+ci/images/debian/Dockerfile.dotnet8
+  s_763551501d4087::t_7e53b78309e65f 13
+ci/images/debian/Dockerfile.python3.15
+  s_763551501d4087::t_7e53b78309e65f 2,12
+ci/images/debian/Dockerfile.golang1.23
+  s_763551501d4087::t_7e53b78309e65f 12
+ci/images/temurin/Dockerfile.java27
+  s_763551501d4087::t_7e53b78309e65f 2,14,18-19
+ci/images/alpine/Dockerfile.java27
+  s_763551501d4087::t_7e53b78309e65f 2
+ci/images/debian/Dockerfile.rust1
+  s_763551501d4087::t_7e53b78309e65f 2,12
+ci/images/ubuntu/Dockerfile.dotnet10
+  s_763551501d4087::t_7e53b78309e65f 2,12
+ci/images/debian/Dockerfile.golang1.24
+  s_763551501d4087::t_7e53b78309e65f 12
+deno.json
+  s_763551501d4087::t_88fbe0ba6403f8 96
+  s_763551501d4087::t_cccbce52b27435 78,80,86,89-93,101,105-106
+ci/images/alpine/Dockerfile.elixir1
+  s_763551501d4087::t_7e53b78309e65f 2
+ci/Dockerfile-ppc64
+  s_763551501d4087::t_7e53b78309e65f 19,21,23,30
+ci/images/debian/Dockerfile.python3.12
+  s_763551501d4087::t_7e53b78309e65f 2,12
+ci/images/Dockerfile.java11
+  s_763551501d4087::t_7e53b78309e65f 20
+ci/images/temurin/Dockerfile.java26
+  s_763551501d4087::t_7e53b78309e65f 14,18-19
+ci/images/alpine/Dockerfile.java25
+  s_763551501d4087::t_7e53b78309e65f 2
+ci/images/alpine/Dockerfile.python3.13
+  s_763551501d4087::t_7e53b78309e65f 2
+ci/images/debian/Dockerfile.node24
+  s_763551501d4087::t_7e53b78309e65f 2
+ci/images/debian/Dockerfile.golang1.25
+  s_763551501d4087::t_7e53b78309e65f 12
+ci/images/Dockerfile.ruby2.5
+  s_763551501d4087::t_7e53b78309e65f 2,9
+.nvmrc
+  s_763551501d4087::t_61ce11dadd4123 1
+ci/images/alpine/Dockerfile.php8.3
+  s_763551501d4087::t_7e53b78309e65f 2
+ci/images/debian/Dockerfile.elixir1
+  s_763551501d4087::t_7e53b78309e65f 2,12
+ci/images/Dockerfile.java17
+  s_763551501d4087::t_7e53b78309e65f 18
+ci/images/debian/Dockerfile.ruby3.3
+  s_763551501d4087::t_7e53b78309e65f 2,9,19,103
+ci/images/alpine/Dockerfile.php8.5
+  s_763551501d4087::t_7e53b78309e65f 2
+biome.json
+  s_763551501d4087::t_3a62bdf4a2cdd3 2
+ci/images/debian/Dockerfile.golang1.26
+  s_763551501d4087::t_7e53b78309e65f 2,12
+ci/images/ubuntu/Dockerfile.dotnet11
+  s_763551501d4087::t_7e53b78309e65f 2,12
+ci/images/al10/Dockerfile.ruby-builder
+  s_763551501d4087::t_7e53b78309e65f 13
+ci/images/debian/Dockerfile.swift6
+  s_763551501d4087::t_7e53b78309e65f 8,18,20,24
+ci/images/alpine/Dockerfile.python3.14
+  s_763551501d4087::t_7e53b78309e65f 2
+ci/images/temurin/Dockerfile.java21
+  s_763551501d4087::t_7e53b78309e65f 2,14,18-19
+.versions/nvm
+  s_763551501d4087::t_9f8284b7ca96bc 2
+ci/images/alpine/Dockerfile.java21
+  s_763551501d4087::t_7e53b78309e65f 2
+.versions/gradle_8
+  s_763551501d4087::t_49ba87aa9f6bf1 2
+ci/images/Dockerfile.python3.13
+  s_763551501d4087::t_7e53b78309e65f 20
+ci/Dockerfile-deno
+  s_763551501d4087::t_7e53b78309e65f 21-22,24-25,27,29,33-34
+ci/images/alpine/Dockerfile.python3.15
+  s_763551501d4087::t_7e53b78309e65f 2
+ci/images/debian/Dockerfile.php8.4
+  s_763551501d4087::t_7e53b78309e65f 2,19
+ci/Dockerfile
+  s_763551501d4087::t_7e53b78309e65f 5-6,8-9,11,13,17-18,20,95
+package.json
+  s_763551501d4087::t_8dce81c6d17881 147-148,152,154,156-158,165,171,180-181,199,201
+  s_763551501d4087::t_bfb59246aa800b 163
+.versions/node_26
+  s_763551501d4087::t_bd36d914b953f2 2
+ci/images/opensuse/Dockerfile.python3.10
+  s_763551501d4087::t_7e53b78309e65f 12,19
+.versions/node_24
+  s_763551501d4087::t_12e7b0da758c38 2
+ci/images/debian/Dockerfile.ruby3.4
+  s_763551501d4087::t_7e53b78309e65f 2,18
+ci/images/debian/Dockerfile.ruby2.6
+  s_763551501d4087::t_7e53b78309e65f 4,14,97
+ci/images/temurin/Dockerfile.java24
+  s_763551501d4087::t_7e53b78309e65f 14,18-19
+ci/images/temurin/Dockerfile.java25
+  s_763551501d4087::t_7e53b78309e65f 2,14,18-19
+ci/images/debian/Dockerfile.node26
+  s_763551501d4087::t_7e53b78309e65f 2
+ci/images/debian/Dockerfile.golang1.27
+  s_763551501d4087::t_7e53b78309e65f 2,12
+lib/inventory/envcontext.js
+  s_763551501d4087::t_0c3932b34a8ebe 194-200,207
+ci/images/debian/Dockerfile.php8.3
+  s_763551501d4087::t_7e53b78309e65f 2,19
+ci/images/Dockerfile.python3.12
+  s_763551501d4087::t_7e53b78309e65f 20
+ci/images/Dockerfile.python3.6
+  s_763551501d4087::t_7e53b78309e65f 2,20
+ci/images/alpine/Dockerfile.node24
+  s_763551501d4087::t_7e53b78309e65f 2
+ci/images/alpine/Dockerfile.php8.4
+  s_763551501d4087::t_7e53b78309e65f 2
+ci/images/opensuse/Dockerfile.python3.9
+  s_763551501d4087::t_7e53b78309e65f 16
+ci/images/alpine/Dockerfile.ruby3.3
+  s_763551501d4087::t_7e53b78309e65f 2
+ci/images/opensuse/Dockerfile.rolling
+  s_763551501d4087::t_7e53b78309e65f 2,22,26
+ci/images/temurin/Dockerfile.java8
+  s_763551501d4087::t_7e53b78309e65f 2,14,18
+pnpm-lock.yaml
+  s_763551501d4087::t_9c04ec0ce4e797 10-11,15-16,20-21,25-26,30-31,35-36,40-41,46-47,52-59,64-65,70-71,76-77,82-83,88-94,98-99,103-104,110-116,119,122,125,128,131,134,137,140,143,146,149,152,155,158,160-175,197-198,200-201,212-213,218-219,224-225,227-228,230-231,245-246,251-252,264-265,286-287,289-290,343-344,348-349,351-352,356-357,361-362,364-365,370-371,376-377,382-383,388-389,393-394,398-399,403-404,408-409,413-414,418-419,423-424,428-429,433-434,442-443,450-451,458-459,463-464,467-468,471-472,475-476,480-481,486-487,492-493,498-499,504-505,511-512,518-519,525-526,532-533,538-539,696-697,704-705,980-981,1057-1058,1120-1121,1178-1179,1317-1318,1347-1348,1406,1409,1412,1415,1418,1421,1424,1427,1430,1432-1433,1438-1443,1448,1451,1454,1456-1464,1467,1470,1473,1476,1479,1482,1490,1492-1493,1501,1505,1507,1509,1512-1513,1515,1518,1520-1522,1525,1527,1530,1532-1541,1543,1546,1549,1552,1555,1558,1561,1564,1567,1570,1698,1701-1703,1707,1710,1942,2022,2085,2136,2308,2356
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "13f13b68184806b8d417798e4a842c3584dbd12a",
+  "prompts": {},
+  "sessions": {
+    "s_763551501d4087": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_b1a3c287-e278-42ab-9144-b3e3359eb509",
+        "model": "GLM-5.3-Flash"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
