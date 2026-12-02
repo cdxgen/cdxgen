@@ -452,6 +452,79 @@
       "name": name
     }
 
+# FIPS 186-5 section 5.1 item (e) and appendix A.1.1: the public exponent of an
+# RSA signature key is odd and 2^16 < e < 2^256. The exponent is a decimal
+# string (`oversized` past 4096 bits), compared by digit count and as text
+# (equal-length digit strings order like their numbers) because JSONata numbers
+# lose precision above 2^53; 2^16 = 65536 and
+# 2^256 = 115792089237316195423570985008687907853269984665640564039457584007913129639936.
+- id: CBC-008
+  name: "RSA public exponent outside the FIPS 186-5 range"
+  description: "FIPS 186-5 allows an odd RSA public exponent e with 2^16 < e < 2^256 for signature keys. A smaller exponent (1, 3, 17) or an even one weakens or breaks the key, and one above 2^256 is out of range. An exponent that Go refuses but FIPS allows (2^64+1, say) is not reported here; CBC-009 reports the certificate Go refuses."
+  severity: medium
+  category: cbom-security
+  dry-run-support: full
+  standards:
+    nist-800-53:
+      - "SC-13 Cryptographic Protection"
+  condition: |
+    components[
+      cryptoProperties.assetType = 'related-crypto-material'
+      and cryptoProperties.relatedCryptoMaterialProperties.type = 'public-key'
+      and $length($safeStr($prop($, 'cdx:crypto:rsaPublicExponent'))) > 0
+      and (
+        $safeStr($prop($, 'cdx:crypto:rsaPublicExponent')) = 'oversized'
+        or $contains('02468', $substring($safeStr($prop($, 'cdx:crypto:rsaPublicExponent')), $length($safeStr($prop($, 'cdx:crypto:rsaPublicExponent'))) - 1))
+        or $length($safeStr($prop($, 'cdx:crypto:rsaPublicExponent'))) < 5
+        or (
+          $length($safeStr($prop($, 'cdx:crypto:rsaPublicExponent'))) = 5
+          and $safeStr($prop($, 'cdx:crypto:rsaPublicExponent')) <= '65536'
+        )
+        or $length($safeStr($prop($, 'cdx:crypto:rsaPublicExponent'))) > 78
+        or (
+          $length($safeStr($prop($, 'cdx:crypto:rsaPublicExponent'))) = 78
+          and $safeStr($prop($, 'cdx:crypto:rsaPublicExponent')) >= '115792089237316195423570985008687907853269984665640564039457584007913129639936'
+        )
+      )
+    ]
+  location: |
+    {
+      "bomRef": $firstNonEmpty($."bom-ref", bom.serialNumber)
+    }
+  message: "RSA public key '{{ name }}' has the public exponent {{ $prop($, 'cdx:crypto:rsaPublicExponent') }}, which FIPS 186-5 does not allow for signature keys"
+  mitigation: "Generate a new key pair with an odd public exponent between 2^16 and 2^256 (65537 is the usual choice) and re-issue the certificates that carry the key."
+  evidence: |
+    {
+      "publicExponent": $prop($, 'cdx:crypto:rsaPublicExponent'),
+      "keySize": cryptoProperties.relatedCryptoMaterialProperties.size
+    }
+
+- id: CBC-009
+  name: "Certificate a strict parser refuses or no reader could parse"
+  description: "The certificate carries cdx:crypto:parseIssues, so a strict parser (Go, rustls and BoringSSL-based clients refuse what OpenSSL still reads), or cdx:crypto:certificateReadable is false and no reader could parse the entry at all. The inventory lists it, but TLS clients built on a strict stack will not accept it."
+  severity: low
+  category: cbom-compliance
+  dry-run-support: full
+  condition: |
+    components[
+      cryptoProperties.assetType = 'certificate'
+      and (
+        $length($safeStr($prop($, 'cdx:crypto:parseIssues'))) > 0
+        or $safeStr($prop($, 'cdx:crypto:certificateReadable')) = 'false'
+      )
+    ]
+  location: |
+    {
+      "bomRef": $firstNonEmpty($."bom-ref", bom.serialNumber)
+    }
+  message: "Certificate '{{ name }}' {{ $safeStr($prop($, 'cdx:crypto:certificateReadable')) = 'false' ? 'could not be parsed' : 'is refused by strict parsers' }} ({{ $firstNonEmpty($prop($, 'cdx:crypto:parseIssues'), 'malformed-encoding') }})"
+  mitigation: "Re-issue the certificate with a conformant encoding, or confirm that every client that must trust it accepts it."
+  evidence: |
+    {
+      "parseIssues": $prop($, 'cdx:crypto:parseIssues'),
+      "readable": $prop($, 'cdx:crypto:certificateReadable')
+    }
+
 # TLS key-exchange group configuration, read from nginx, Apache, openssl.cnf
 # and java.security (cdx:crypto:tls:configured* properties), and the
 # handshakes a traced run observed on the egress services

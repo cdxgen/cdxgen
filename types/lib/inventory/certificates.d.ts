@@ -1,3 +1,13 @@
+/**
+ * A budget of signature checks, shared by the self-signed checks made while
+ * records are built and by {@link linkFallbackIssuers}, so one collection
+ * spends at most ISSUER_VERIFY_LIMIT checks in all.
+ *
+ * @returns {{left: number}} a fresh budget
+ */
+export declare function createVerifyBudget(): {
+    left: number;
+};
 export declare function toLowerHex(value: any): any;
 export declare function normalizeSerialHex(value: any): string | undefined;
 export declare function serialDecimalToHex(value: any): string | undefined;
@@ -14,9 +24,10 @@ export declare function splitPemBlocks(text: string): {
     body: string;
 }[];
 /**
- * Decode the CERTIFICATE blocks of a PEM bundle (RFC 7468) into DER buffers.
- * `TRUSTED CERTIFICATE` blocks (OpenSSL aux data after the DER) are not
- * decoded here; the trustinspector plugin parses their trust/reject lists.
+ * Decode the certificates of a PEM bundle (RFC 7468) into DER buffers: the
+ * `CERTIFICATE`, `X509 CERTIFICATE` and `TRUSTED CERTIFICATE` blocks and the
+ * certificates of PKCS#7 blocks. A block whose base64 is invalid is not
+ * decoded (see {@link pemEntries} for the entries that keep it as unreadable).
  *
  * @param {string} text PEM file contents
  * @returns {Buffer[]} DER buffers in file order
@@ -89,23 +100,52 @@ export declare function commonNameFromDn(dn: any): string | undefined;
  * certificate record. Returns undefined for non-certificate kinds.
  *
  * @param {object} material trustinspector material
- * @param {object} [context] `{locationRoot}` to relativise container paths
+ * @param {object} [context] `{locationRoot}` to relativise container paths;
+ *   `certificatesInFile` (a Map of path to the number of certificate
+ *   materials in that file) decides whether file digests are kept
  * @returns {object|undefined} record
  */
 export declare function certRecordFromTrustInspector(material: object, context?: object): object | undefined;
 /**
- * Build a certificate record from a parsed certificate (Node fallback path).
- * The DER walk supplies the SPKI, algorithm OIDs, version and key
- * identifiers; the X509Certificate supplies names, validity and, on runtimes
- * that expose them, the signature algorithm. Fields the platform cannot
- * provide (key usage bits, path length) stay unset and are documented as
- * fallback limits.
+ * Build the record of a certificate entry that no reader could parse: not
+ * even the structural walk succeeded (corrupt base64, truncated DER, a
+ * SEQUENCE that is not shaped like a certificate). The component still
+ * exists so the inventory shows that the file holds something.
+ *
+ * @param {string} certSha256 SHA-256 of the entry (the PEM block text, or
+ *   the entry's bytes in a binary container)
+ * @param {object} [context] `{location, sourceType, fileBase, index, fileExtension}`
+ * @returns {object} record with `readable: false`
+ */
+export declare function certRecordUnreadable(certSha256: string, context?: object): object;
+/**
+ * Build a certificate record from certificate DER (Node fallback path). The
+ * structural walk supplies every identity field, so a certificate Node
+ * refuses is still described; `parseIssues` lists why a strict parser
+ * refuses it. Each Node getter is read on its own guard, because one
+ * certificate Node cannot format (an empty subjectAltName, say) must not
+ * stop the run. Fields the platform cannot provide (key usage bits) stay
+ * unset and are documented as fallback limits. Never throws: bytes the walk
+ * cannot read give an unreadable record.
  *
  * @param {Buffer} der certificate DER
- * @param {object} context `{location, sourceType, pem}`
- * @returns {object|undefined} record
+ * @param {object} [context] `{location, sourceType, trailing, fileBase, index}`;
+ *   `trailing` marks bytes after the certificate inside one PEM block
+ * @returns {object} record
  */
-export declare function certRecordFromDer(der: Buffer, context?: object): object | undefined;
+export declare function certRecordFromDer(der: Buffer, context?: object): object;
+/**
+ * Build the records of the entries a file or container holds (see
+ * {@link classifyCryptoFile}): one record per entry, in file order. An entry
+ * the structural walk could not read becomes an unreadable record named
+ * `<file name>#<position>`.
+ *
+ * @param {object[]} entries certificate entries
+ * @param {object} context `{location, sourceType, fileBase, fileExtension,
+ *   verifyBudget}`, the budget being a {@link createVerifyBudget} result
+ * @returns {object[]} records
+ */
+export declare function recordsFromEntries(entries: object[], context?: object): object[];
 export declare function toWellFormedText(value: any): string | undefined;
 /**
  * Normalise one certificate of the chain a server presented in a TLS ≤ 1.2
@@ -133,8 +173,11 @@ export declare function certRecordFromObservedChainEntry(entry: object, context?
  * remaining records stay unlinked.
  *
  * @param {object[]} records records from certRecordFromDer
+ * @param {{left: number}} [budget] checks left for this collection
  */
-export declare function linkFallbackIssuers(records: object[]): void;
+export declare function linkFallbackIssuers(records: object[], budget?: {
+    left: number;
+}): void;
 /**
  * Relativise a host path against a scan root so producers agree on
  * locations: `/tmp/x/rootfs/etc/ssl` with root `/tmp/x/rootfs` becomes
@@ -155,10 +198,19 @@ export declare class CertificateCollector {
     recordsBySha: Map<any, any>;
     locationsBySha: Map<any, any>;
     pins: any[];
+    publicKeys: any[];
     constructor();
     addRecord(record: any): void;
     addRecords(records: any): void;
     addTrustInspectorMaterials(materials: any, context: any): void;
+    /**
+     * Add a key found in a public key file (see {@link publicKeyRecordsFromEntries}).
+     * It becomes the same public-key component a certificate's key becomes, so
+     * a key seen in both places is one component with every occurrence.
+     *
+     * @param {object} keyRecord one record from publicKeyRecordsFromEntries
+     */
+    addPublicKey(keyRecord: object): void;
     addPin({ spkiSha256, location }: {
         location: any;
         spkiSha256: any;
@@ -195,6 +247,18 @@ export declare function srcFileOfLocation(location: string): string;
  */
 export declare function certificateRefsByLocation(components: object[], normalizeLocation?: (location: string) => string): Map<string, string[]>;
 /**
+ * Fold a component into one that describes the same asset: the union of
+ * their occurrences (sorted, one per location), the properties the first
+ * does not have, and the first's source file kept in step with its evidence.
+ * File digests describe one file, so a certificate found in several files no
+ * longer has them.
+ *
+ * @param {object} existing component that stays in the BOM; it is changed
+ * @param {object} component component whose evidence and properties are added
+ * @returns {object} existing
+ */
+export declare function mergeCryptoComponentInto(existing: object, component: object): object;
+/**
  * Merge already-built certificate/public-key components that describe the
  * same asset (same bom-ref), unioning occurrences and properties. Used at the
  * final assembly step where producer component lists meet.
@@ -217,4 +281,42 @@ export declare function androidNetworkSecurityConfigPins(xmlText: any, { file }?
  *   `{kind:"keystore", format}` or `{kind:"unknown"}`
  */
 export declare function classifyCryptoFile(bytes: Buffer): object;
+/**
+ * Build the public-key records of the keys a file holds (see
+ * {@link classifyCryptoFile}, `publicKeys`): one record per key, in file
+ * order, for {@link CertificateCollector#addPublicKey}. The key is named, sized
+ * and checked from its SubjectPublicKeyInfo exactly as the key of a
+ * certificate is, and a key that is not shaped like one is left out.
+ *
+ * @param {object[]} entries `publicKeys` of a classification
+ * @param {object} context `{location}` of the file
+ * @returns {object[]} key records
+ */
+export declare function publicKeyRecordsFromEntries(entries: object[], context?: object): object[];
+/**
+ * What a reader could tell about a keystore, as the `keystoreReadable`
+ * value: `undefined` when every certificate was read and the store holds no
+ * private key, `"true"` when every certificate was read and the store holds
+ * private-key entries, `"partial"` when some were read and `"false"` when
+ * none were. The Node reader reads JKS and JCEKS; any other container is
+ * unreadable to it.
+ *
+ * @param {object} classification result of {@link classifyCryptoFile} for a keystore
+ * @returns {{state: string|undefined, privateKeyEntries: number}} state and key entry count
+ */
+export declare function keystoreReadability(classification: object): {
+    state: string | undefined;
+    privateKeyEntries: number;
+};
+/**
+ * The properties a keystore component carries besides `internal:SrcFile`.
+ *
+ * @param {object} material `{sourceType, state, privateKeyEntries}`; an
+ *   undefined `state` means the keystore was read completely
+ * @returns {{name: string, value: string}[]} properties
+ */
+export declare function keystoreProperties(material: object): {
+    name: string;
+    value: string;
+}[];
 //# sourceMappingURL=certificates.d.ts.map

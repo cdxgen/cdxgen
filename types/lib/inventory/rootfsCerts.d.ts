@@ -16,7 +16,9 @@ export declare const ROOTFS_CERT_LIMITS: Readonly<{
  * file, size and depth limits.
  *
  * @param {string} rootDir extracted root filesystem
- * @param {object} [limits] overrides for ROOTFS_CERT_LIMITS (tests)
+ * @param {object} [limits] overrides for ROOTFS_CERT_LIMITS (tests);
+ *   `publicKeysOnly: true` reads only the ssh public key locations, for a
+ *   caller whose other producer already lists the certificates
  * @returns {{components: object[], dependencies: object[], warnings: string[]}}
  */
 export declare function collectRootfsCertificates(rootDir: string, limits?: object): {

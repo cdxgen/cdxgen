@@ -12,3 +12,10 @@ contrib/arborist-patches/*.patch text eol=lf
 
 # A .vsix is a zip archive whose SHA-256 the tests compare.
 test/data/ide-extensions/**/*.vsix binary
+
+# The nonconformant certificate lab (issue 4929) is compared byte for byte:
+# the tests hash the PEM and DER files and look for literal newlines, so a CRLF
+# checkout would change every digest. Never convert these files.
+test/data/cbom-nonconformant/** -text
+test/data/cbom-rsa-grid/** -text
+test/data/cbom-public-keys/** -text
