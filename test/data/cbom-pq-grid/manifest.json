@@ -1,0 +1,859 @@
+{
+ "about": "Reduced, representative subset of the 600-file lab the issue reporter modeled (six ML sets times ten ways to reach generateKeyPairSync times ten ways to write the name). Each folder holds one lab file. The runtime oracle (Node 26.13.1 executing the file) and the canonical component a scan must give it come from the shared table.",
+ "lab": "six sets, ten reaches, ten spellings; 600 files under ~/sandbox/cbom-pq-4930/lab (regenerate with gen-lab.mjs and oracle.mjs)",
+ "node": "v26.13.1",
+ "files": {
+  "ml-kem-512--require--literal": {
+   "set": "ml-kem-512",
+   "reach": "require",
+   "spelling": "literal",
+   "nodeRuns": true,
+   "expected": {
+    "name": "ML-KEM-512",
+    "oid": "2.16.840.1.101.3.4.4.1",
+    "algorithmFamily": "ML-KEM",
+    "primitive": "kem",
+    "parameterSetIdentifier": "512",
+    "nistQuantumSecurityLevel": 1
+   }
+  },
+  "ml-kem-512--requireCrypto--constLocal": {
+   "set": "ml-kem-512",
+   "reach": "requireCrypto",
+   "spelling": "constLocal",
+   "nodeRuns": true,
+   "expected": {
+    "name": "ML-KEM-512",
+    "oid": "2.16.840.1.101.3.4.4.1",
+    "algorithmFamily": "ML-KEM",
+    "primitive": "kem",
+    "parameterSetIdentifier": "512",
+    "nistQuantumSecurityLevel": 1
+   }
+  },
+  "ml-kem-512--importDefault--enumMember": {
+   "set": "ml-kem-512",
+   "reach": "importDefault",
+   "spelling": "enumMember",
+   "nodeRuns": true,
+   "expected": {
+    "name": "ML-KEM-512",
+    "oid": "2.16.840.1.101.3.4.4.1",
+    "algorithmFamily": "ML-KEM",
+    "primitive": "kem",
+    "parameterSetIdentifier": "512",
+    "nistQuantumSecurityLevel": 1
+   }
+  },
+  "ml-kem-512--importNamed--templateNoSubst": {
+   "set": "ml-kem-512",
+   "reach": "importNamed",
+   "spelling": "templateNoSubst",
+   "nodeRuns": true,
+   "expected": {
+    "name": "ML-KEM-512",
+    "oid": "2.16.840.1.101.3.4.4.1",
+    "algorithmFamily": "ML-KEM",
+    "primitive": "kem",
+    "parameterSetIdentifier": "512",
+    "nistQuantumSecurityLevel": 1
+   }
+  },
+  "ml-kem-512--destructured--orDefault": {
+   "set": "ml-kem-512",
+   "reach": "destructured",
+   "spelling": "orDefault",
+   "nodeRuns": true,
+   "expected": {
+    "name": "ML-KEM-512",
+    "oid": "2.16.840.1.101.3.4.4.1",
+    "algorithmFamily": "ML-KEM",
+    "primitive": "kem",
+    "parameterSetIdentifier": "512",
+    "nistQuantumSecurityLevel": 1
+   }
+  },
+  "ml-kem-512--renamed--nullishDefault": {
+   "set": "ml-kem-512",
+   "reach": "renamed",
+   "spelling": "nullishDefault",
+   "nodeRuns": true,
+   "expected": {
+    "name": "ML-KEM-512",
+    "oid": "2.16.840.1.101.3.4.4.1",
+    "algorithmFamily": "ML-KEM",
+    "primitive": "kem",
+    "parameterSetIdentifier": "512",
+    "nistQuantumSecurityLevel": 1
+   }
+  },
+  "ml-kem-512--promisified--ternary": {
+   "set": "ml-kem-512",
+   "reach": "promisified",
+   "spelling": "ternary",
+   "nodeRuns": true,
+   "nodeKeyType": "ml-kem-512",
+   "expected": {
+    "name": "ML-KEM-512",
+    "oid": "2.16.840.1.101.3.4.4.1",
+    "algorithmFamily": "ML-KEM",
+    "primitive": "kem",
+    "parameterSetIdentifier": "512",
+    "nistQuantumSecurityLevel": 1
+   }
+  },
+  "ml-kem-512--subtleGenerateKey--defaultParam": {
+   "set": "ml-kem-512",
+   "reach": "subtleGenerateKey",
+   "spelling": "defaultParam",
+   "nodeRuns": true,
+   "nodeKeyType": "ML-KEM-512",
+   "expected": {
+    "name": "ML-KEM-512",
+    "oid": "2.16.840.1.101.3.4.4.1",
+    "algorithmFamily": "ML-KEM",
+    "primitive": "kem",
+    "parameterSetIdentifier": "512",
+    "nistQuantumSecurityLevel": 1
+   }
+  },
+  "ml-kem-512--rawSeed--concat": {
+   "set": "ml-kem-512",
+   "reach": "rawSeed",
+   "spelling": "concat",
+   "nodeRuns": false,
+   "nodeError": "node:internal/crypto/keys:1042",
+   "expected": {
+    "name": "ML-KEM-512",
+    "oid": "2.16.840.1.101.3.4.4.1",
+    "algorithmFamily": "ML-KEM",
+    "primitive": "kem",
+    "parameterSetIdentifier": "512",
+    "nistQuantumSecurityLevel": 1
+   }
+  },
+  "ml-kem-512--keyObjectFromPem--upperCase": {
+   "set": "ml-kem-512",
+   "reach": "keyObjectFromPem",
+   "spelling": "upperCase",
+   "nodeRuns": false,
+   "nodeError": "node:internal/crypto/keygen:328",
+   "expected": {
+    "name": "ML-KEM-512",
+    "oid": "2.16.840.1.101.3.4.4.1",
+    "algorithmFamily": "ML-KEM",
+    "primitive": "kem",
+    "parameterSetIdentifier": "512",
+    "nistQuantumSecurityLevel": 1
+   }
+  },
+  "ml-kem-768--require--constLocal": {
+   "set": "ml-kem-768",
+   "reach": "require",
+   "spelling": "constLocal",
+   "nodeRuns": true,
+   "expected": {
+    "name": "ML-KEM-768",
+    "oid": "2.16.840.1.101.3.4.4.2",
+    "algorithmFamily": "ML-KEM",
+    "primitive": "kem",
+    "parameterSetIdentifier": "768",
+    "nistQuantumSecurityLevel": 3
+   }
+  },
+  "ml-kem-768--requireCrypto--enumMember": {
+   "set": "ml-kem-768",
+   "reach": "requireCrypto",
+   "spelling": "enumMember",
+   "nodeRuns": true,
+   "expected": {
+    "name": "ML-KEM-768",
+    "oid": "2.16.840.1.101.3.4.4.2",
+    "algorithmFamily": "ML-KEM",
+    "primitive": "kem",
+    "parameterSetIdentifier": "768",
+    "nistQuantumSecurityLevel": 3
+   }
+  },
+  "ml-kem-768--importDefault--templateNoSubst": {
+   "set": "ml-kem-768",
+   "reach": "importDefault",
+   "spelling": "templateNoSubst",
+   "nodeRuns": true,
+   "expected": {
+    "name": "ML-KEM-768",
+    "oid": "2.16.840.1.101.3.4.4.2",
+    "algorithmFamily": "ML-KEM",
+    "primitive": "kem",
+    "parameterSetIdentifier": "768",
+    "nistQuantumSecurityLevel": 3
+   }
+  },
+  "ml-kem-768--importNamed--orDefault": {
+   "set": "ml-kem-768",
+   "reach": "importNamed",
+   "spelling": "orDefault",
+   "nodeRuns": true,
+   "expected": {
+    "name": "ML-KEM-768",
+    "oid": "2.16.840.1.101.3.4.4.2",
+    "algorithmFamily": "ML-KEM",
+    "primitive": "kem",
+    "parameterSetIdentifier": "768",
+    "nistQuantumSecurityLevel": 3
+   }
+  },
+  "ml-kem-768--destructured--nullishDefault": {
+   "set": "ml-kem-768",
+   "reach": "destructured",
+   "spelling": "nullishDefault",
+   "nodeRuns": true,
+   "expected": {
+    "name": "ML-KEM-768",
+    "oid": "2.16.840.1.101.3.4.4.2",
+    "algorithmFamily": "ML-KEM",
+    "primitive": "kem",
+    "parameterSetIdentifier": "768",
+    "nistQuantumSecurityLevel": 3
+   }
+  },
+  "ml-kem-768--renamed--ternary": {
+   "set": "ml-kem-768",
+   "reach": "renamed",
+   "spelling": "ternary",
+   "nodeRuns": true,
+   "expected": {
+    "name": "ML-KEM-768",
+    "oid": "2.16.840.1.101.3.4.4.2",
+    "algorithmFamily": "ML-KEM",
+    "primitive": "kem",
+    "parameterSetIdentifier": "768",
+    "nistQuantumSecurityLevel": 3
+   }
+  },
+  "ml-kem-768--promisified--defaultParam": {
+   "set": "ml-kem-768",
+   "reach": "promisified",
+   "spelling": "defaultParam",
+   "nodeRuns": true,
+   "nodeKeyType": "ml-kem-768",
+   "expected": {
+    "name": "ML-KEM-768",
+    "oid": "2.16.840.1.101.3.4.4.2",
+    "algorithmFamily": "ML-KEM",
+    "primitive": "kem",
+    "parameterSetIdentifier": "768",
+    "nistQuantumSecurityLevel": 3
+   }
+  },
+  "ml-kem-768--subtleGenerateKey--concat": {
+   "set": "ml-kem-768",
+   "reach": "subtleGenerateKey",
+   "spelling": "concat",
+   "nodeRuns": true,
+   "nodeKeyType": "ML-KEM-768",
+   "expected": {
+    "name": "ML-KEM-768",
+    "oid": "2.16.840.1.101.3.4.4.2",
+    "algorithmFamily": "ML-KEM",
+    "primitive": "kem",
+    "parameterSetIdentifier": "768",
+    "nistQuantumSecurityLevel": 3
+   }
+  },
+  "ml-kem-768--rawSeed--upperCase": {
+   "set": "ml-kem-768",
+   "reach": "rawSeed",
+   "spelling": "upperCase",
+   "nodeRuns": false,
+   "nodeError": "node:internal/crypto/keys:1042",
+   "expected": {
+    "name": "ML-KEM-768",
+    "oid": "2.16.840.1.101.3.4.4.2",
+    "algorithmFamily": "ML-KEM",
+    "primitive": "kem",
+    "parameterSetIdentifier": "768",
+    "nistQuantumSecurityLevel": 3
+   }
+  },
+  "ml-kem-768--keyObjectFromPem--literal": {
+   "set": "ml-kem-768",
+   "reach": "keyObjectFromPem",
+   "spelling": "literal",
+   "nodeRuns": true,
+   "nodeKeyType": "ml-kem-768",
+   "expected": {
+    "name": "ML-KEM-768",
+    "oid": "2.16.840.1.101.3.4.4.2",
+    "algorithmFamily": "ML-KEM",
+    "primitive": "kem",
+    "parameterSetIdentifier": "768",
+    "nistQuantumSecurityLevel": 3
+   }
+  },
+  "ml-kem-1024--require--enumMember": {
+   "set": "ml-kem-1024",
+   "reach": "require",
+   "spelling": "enumMember",
+   "nodeRuns": true,
+   "expected": {
+    "name": "ML-KEM-1024",
+    "oid": "2.16.840.1.101.3.4.4.3",
+    "algorithmFamily": "ML-KEM",
+    "primitive": "kem",
+    "parameterSetIdentifier": "1024",
+    "nistQuantumSecurityLevel": 5
+   }
+  },
+  "ml-kem-1024--requireCrypto--templateNoSubst": {
+   "set": "ml-kem-1024",
+   "reach": "requireCrypto",
+   "spelling": "templateNoSubst",
+   "nodeRuns": true,
+   "expected": {
+    "name": "ML-KEM-1024",
+    "oid": "2.16.840.1.101.3.4.4.3",
+    "algorithmFamily": "ML-KEM",
+    "primitive": "kem",
+    "parameterSetIdentifier": "1024",
+    "nistQuantumSecurityLevel": 5
+   }
+  },
+  "ml-kem-1024--importDefault--orDefault": {
+   "set": "ml-kem-1024",
+   "reach": "importDefault",
+   "spelling": "orDefault",
+   "nodeRuns": true,
+   "expected": {
+    "name": "ML-KEM-1024",
+    "oid": "2.16.840.1.101.3.4.4.3",
+    "algorithmFamily": "ML-KEM",
+    "primitive": "kem",
+    "parameterSetIdentifier": "1024",
+    "nistQuantumSecurityLevel": 5
+   }
+  },
+  "ml-kem-1024--importNamed--nullishDefault": {
+   "set": "ml-kem-1024",
+   "reach": "importNamed",
+   "spelling": "nullishDefault",
+   "nodeRuns": true,
+   "expected": {
+    "name": "ML-KEM-1024",
+    "oid": "2.16.840.1.101.3.4.4.3",
+    "algorithmFamily": "ML-KEM",
+    "primitive": "kem",
+    "parameterSetIdentifier": "1024",
+    "nistQuantumSecurityLevel": 5
+   }
+  },
+  "ml-kem-1024--destructured--ternary": {
+   "set": "ml-kem-1024",
+   "reach": "destructured",
+   "spelling": "ternary",
+   "nodeRuns": true,
+   "expected": {
+    "name": "ML-KEM-1024",
+    "oid": "2.16.840.1.101.3.4.4.3",
+    "algorithmFamily": "ML-KEM",
+    "primitive": "kem",
+    "parameterSetIdentifier": "1024",
+    "nistQuantumSecurityLevel": 5
+   }
+  },
+  "ml-kem-1024--renamed--defaultParam": {
+   "set": "ml-kem-1024",
+   "reach": "renamed",
+   "spelling": "defaultParam",
+   "nodeRuns": true,
+   "expected": {
+    "name": "ML-KEM-1024",
+    "oid": "2.16.840.1.101.3.4.4.3",
+    "algorithmFamily": "ML-KEM",
+    "primitive": "kem",
+    "parameterSetIdentifier": "1024",
+    "nistQuantumSecurityLevel": 5
+   }
+  },
+  "ml-kem-1024--promisified--concat": {
+   "set": "ml-kem-1024",
+   "reach": "promisified",
+   "spelling": "concat",
+   "nodeRuns": true,
+   "nodeKeyType": "ml-kem-1024",
+   "expected": {
+    "name": "ML-KEM-1024",
+    "oid": "2.16.840.1.101.3.4.4.3",
+    "algorithmFamily": "ML-KEM",
+    "primitive": "kem",
+    "parameterSetIdentifier": "1024",
+    "nistQuantumSecurityLevel": 5
+   }
+  },
+  "ml-kem-1024--subtleGenerateKey--upperCase": {
+   "set": "ml-kem-1024",
+   "reach": "subtleGenerateKey",
+   "spelling": "upperCase",
+   "nodeRuns": true,
+   "nodeKeyType": "ML-KEM-1024",
+   "expected": {
+    "name": "ML-KEM-1024",
+    "oid": "2.16.840.1.101.3.4.4.3",
+    "algorithmFamily": "ML-KEM",
+    "primitive": "kem",
+    "parameterSetIdentifier": "1024",
+    "nistQuantumSecurityLevel": 5
+   }
+  },
+  "ml-kem-1024--rawSeed--literal": {
+   "set": "ml-kem-1024",
+   "reach": "rawSeed",
+   "spelling": "literal",
+   "nodeRuns": false,
+   "nodeError": "node:internal/crypto/keys:1042",
+   "expected": {
+    "name": "ML-KEM-1024",
+    "oid": "2.16.840.1.101.3.4.4.3",
+    "algorithmFamily": "ML-KEM",
+    "primitive": "kem",
+    "parameterSetIdentifier": "1024",
+    "nistQuantumSecurityLevel": 5
+   }
+  },
+  "ml-kem-1024--keyObjectFromPem--constLocal": {
+   "set": "ml-kem-1024",
+   "reach": "keyObjectFromPem",
+   "spelling": "constLocal",
+   "nodeRuns": true,
+   "nodeKeyType": "ml-kem-1024",
+   "expected": {
+    "name": "ML-KEM-1024",
+    "oid": "2.16.840.1.101.3.4.4.3",
+    "algorithmFamily": "ML-KEM",
+    "primitive": "kem",
+    "parameterSetIdentifier": "1024",
+    "nistQuantumSecurityLevel": 5
+   }
+  },
+  "ml-dsa-44--require--templateNoSubst": {
+   "set": "ml-dsa-44",
+   "reach": "require",
+   "spelling": "templateNoSubst",
+   "nodeRuns": true,
+   "expected": {
+    "name": "ML-DSA-44",
+    "oid": "2.16.840.1.101.3.4.3.17",
+    "algorithmFamily": "ML-DSA",
+    "primitive": "signature",
+    "parameterSetIdentifier": "44",
+    "nistQuantumSecurityLevel": 2
+   }
+  },
+  "ml-dsa-44--requireCrypto--orDefault": {
+   "set": "ml-dsa-44",
+   "reach": "requireCrypto",
+   "spelling": "orDefault",
+   "nodeRuns": true,
+   "expected": {
+    "name": "ML-DSA-44",
+    "oid": "2.16.840.1.101.3.4.3.17",
+    "algorithmFamily": "ML-DSA",
+    "primitive": "signature",
+    "parameterSetIdentifier": "44",
+    "nistQuantumSecurityLevel": 2
+   }
+  },
+  "ml-dsa-44--importDefault--nullishDefault": {
+   "set": "ml-dsa-44",
+   "reach": "importDefault",
+   "spelling": "nullishDefault",
+   "nodeRuns": true,
+   "expected": {
+    "name": "ML-DSA-44",
+    "oid": "2.16.840.1.101.3.4.3.17",
+    "algorithmFamily": "ML-DSA",
+    "primitive": "signature",
+    "parameterSetIdentifier": "44",
+    "nistQuantumSecurityLevel": 2
+   }
+  },
+  "ml-dsa-44--importNamed--ternary": {
+   "set": "ml-dsa-44",
+   "reach": "importNamed",
+   "spelling": "ternary",
+   "nodeRuns": true,
+   "expected": {
+    "name": "ML-DSA-44",
+    "oid": "2.16.840.1.101.3.4.3.17",
+    "algorithmFamily": "ML-DSA",
+    "primitive": "signature",
+    "parameterSetIdentifier": "44",
+    "nistQuantumSecurityLevel": 2
+   }
+  },
+  "ml-dsa-44--destructured--defaultParam": {
+   "set": "ml-dsa-44",
+   "reach": "destructured",
+   "spelling": "defaultParam",
+   "nodeRuns": true,
+   "expected": {
+    "name": "ML-DSA-44",
+    "oid": "2.16.840.1.101.3.4.3.17",
+    "algorithmFamily": "ML-DSA",
+    "primitive": "signature",
+    "parameterSetIdentifier": "44",
+    "nistQuantumSecurityLevel": 2
+   }
+  },
+  "ml-dsa-44--renamed--concat": {
+   "set": "ml-dsa-44",
+   "reach": "renamed",
+   "spelling": "concat",
+   "nodeRuns": true,
+   "expected": {
+    "name": "ML-DSA-44",
+    "oid": "2.16.840.1.101.3.4.3.17",
+    "algorithmFamily": "ML-DSA",
+    "primitive": "signature",
+    "parameterSetIdentifier": "44",
+    "nistQuantumSecurityLevel": 2
+   }
+  },
+  "ml-dsa-44--promisified--upperCase": {
+   "set": "ml-dsa-44",
+   "reach": "promisified",
+   "spelling": "upperCase",
+   "nodeRuns": false,
+   "nodeError": "node:internal/crypto/keygen:328",
+   "expected": {
+    "name": "ML-DSA-44",
+    "oid": "2.16.840.1.101.3.4.3.17",
+    "algorithmFamily": "ML-DSA",
+    "primitive": "signature",
+    "parameterSetIdentifier": "44",
+    "nistQuantumSecurityLevel": 2
+   }
+  },
+  "ml-dsa-44--subtleGenerateKey--literal": {
+   "set": "ml-dsa-44",
+   "reach": "subtleGenerateKey",
+   "spelling": "literal",
+   "nodeRuns": true,
+   "nodeKeyType": "ML-DSA-44",
+   "expected": {
+    "name": "ML-DSA-44",
+    "oid": "2.16.840.1.101.3.4.3.17",
+    "algorithmFamily": "ML-DSA",
+    "primitive": "signature",
+    "parameterSetIdentifier": "44",
+    "nistQuantumSecurityLevel": 2
+   }
+  },
+  "ml-dsa-44--rawSeed--constLocal": {
+   "set": "ml-dsa-44",
+   "reach": "rawSeed",
+   "spelling": "constLocal",
+   "nodeRuns": true,
+   "nodeKeyType": "ml-dsa-44",
+   "expected": {
+    "name": "ML-DSA-44",
+    "oid": "2.16.840.1.101.3.4.3.17",
+    "algorithmFamily": "ML-DSA",
+    "primitive": "signature",
+    "parameterSetIdentifier": "44",
+    "nistQuantumSecurityLevel": 2
+   }
+  },
+  "ml-dsa-44--keyObjectFromPem--enumMember": {
+   "set": "ml-dsa-44",
+   "reach": "keyObjectFromPem",
+   "spelling": "enumMember",
+   "nodeRuns": true,
+   "nodeKeyType": "ml-dsa-44",
+   "expected": {
+    "name": "ML-DSA-44",
+    "oid": "2.16.840.1.101.3.4.3.17",
+    "algorithmFamily": "ML-DSA",
+    "primitive": "signature",
+    "parameterSetIdentifier": "44",
+    "nistQuantumSecurityLevel": 2
+   }
+  },
+  "ml-dsa-65--require--orDefault": {
+   "set": "ml-dsa-65",
+   "reach": "require",
+   "spelling": "orDefault",
+   "nodeRuns": true,
+   "expected": {
+    "name": "ML-DSA-65",
+    "oid": "2.16.840.1.101.3.4.3.18",
+    "algorithmFamily": "ML-DSA",
+    "primitive": "signature",
+    "parameterSetIdentifier": "65",
+    "nistQuantumSecurityLevel": 3
+   }
+  },
+  "ml-dsa-65--requireCrypto--nullishDefault": {
+   "set": "ml-dsa-65",
+   "reach": "requireCrypto",
+   "spelling": "nullishDefault",
+   "nodeRuns": true,
+   "expected": {
+    "name": "ML-DSA-65",
+    "oid": "2.16.840.1.101.3.4.3.18",
+    "algorithmFamily": "ML-DSA",
+    "primitive": "signature",
+    "parameterSetIdentifier": "65",
+    "nistQuantumSecurityLevel": 3
+   }
+  },
+  "ml-dsa-65--importDefault--ternary": {
+   "set": "ml-dsa-65",
+   "reach": "importDefault",
+   "spelling": "ternary",
+   "nodeRuns": true,
+   "expected": {
+    "name": "ML-DSA-65",
+    "oid": "2.16.840.1.101.3.4.3.18",
+    "algorithmFamily": "ML-DSA",
+    "primitive": "signature",
+    "parameterSetIdentifier": "65",
+    "nistQuantumSecurityLevel": 3
+   }
+  },
+  "ml-dsa-65--importNamed--defaultParam": {
+   "set": "ml-dsa-65",
+   "reach": "importNamed",
+   "spelling": "defaultParam",
+   "nodeRuns": true,
+   "expected": {
+    "name": "ML-DSA-65",
+    "oid": "2.16.840.1.101.3.4.3.18",
+    "algorithmFamily": "ML-DSA",
+    "primitive": "signature",
+    "parameterSetIdentifier": "65",
+    "nistQuantumSecurityLevel": 3
+   }
+  },
+  "ml-dsa-65--destructured--concat": {
+   "set": "ml-dsa-65",
+   "reach": "destructured",
+   "spelling": "concat",
+   "nodeRuns": true,
+   "expected": {
+    "name": "ML-DSA-65",
+    "oid": "2.16.840.1.101.3.4.3.18",
+    "algorithmFamily": "ML-DSA",
+    "primitive": "signature",
+    "parameterSetIdentifier": "65",
+    "nistQuantumSecurityLevel": 3
+   }
+  },
+  "ml-dsa-65--renamed--upperCase": {
+   "set": "ml-dsa-65",
+   "reach": "renamed",
+   "spelling": "upperCase",
+   "nodeRuns": false,
+   "nodeError": "node:internal/crypto/keygen:328",
+   "expected": {
+    "name": "ML-DSA-65",
+    "oid": "2.16.840.1.101.3.4.3.18",
+    "algorithmFamily": "ML-DSA",
+    "primitive": "signature",
+    "parameterSetIdentifier": "65",
+    "nistQuantumSecurityLevel": 3
+   }
+  },
+  "ml-dsa-65--promisified--literal": {
+   "set": "ml-dsa-65",
+   "reach": "promisified",
+   "spelling": "literal",
+   "nodeRuns": true,
+   "nodeKeyType": "ml-dsa-65",
+   "expected": {
+    "name": "ML-DSA-65",
+    "oid": "2.16.840.1.101.3.4.3.18",
+    "algorithmFamily": "ML-DSA",
+    "primitive": "signature",
+    "parameterSetIdentifier": "65",
+    "nistQuantumSecurityLevel": 3
+   }
+  },
+  "ml-dsa-65--subtleGenerateKey--constLocal": {
+   "set": "ml-dsa-65",
+   "reach": "subtleGenerateKey",
+   "spelling": "constLocal",
+   "nodeRuns": true,
+   "nodeKeyType": "ML-DSA-65",
+   "expected": {
+    "name": "ML-DSA-65",
+    "oid": "2.16.840.1.101.3.4.3.18",
+    "algorithmFamily": "ML-DSA",
+    "primitive": "signature",
+    "parameterSetIdentifier": "65",
+    "nistQuantumSecurityLevel": 3
+   }
+  },
+  "ml-dsa-65--rawSeed--enumMember": {
+   "set": "ml-dsa-65",
+   "reach": "rawSeed",
+   "spelling": "enumMember",
+   "nodeRuns": true,
+   "nodeKeyType": "ml-dsa-65",
+   "expected": {
+    "name": "ML-DSA-65",
+    "oid": "2.16.840.1.101.3.4.3.18",
+    "algorithmFamily": "ML-DSA",
+    "primitive": "signature",
+    "parameterSetIdentifier": "65",
+    "nistQuantumSecurityLevel": 3
+   }
+  },
+  "ml-dsa-65--keyObjectFromPem--templateNoSubst": {
+   "set": "ml-dsa-65",
+   "reach": "keyObjectFromPem",
+   "spelling": "templateNoSubst",
+   "nodeRuns": true,
+   "nodeKeyType": "ml-dsa-65",
+   "expected": {
+    "name": "ML-DSA-65",
+    "oid": "2.16.840.1.101.3.4.3.18",
+    "algorithmFamily": "ML-DSA",
+    "primitive": "signature",
+    "parameterSetIdentifier": "65",
+    "nistQuantumSecurityLevel": 3
+   }
+  },
+  "ml-dsa-87--require--nullishDefault": {
+   "set": "ml-dsa-87",
+   "reach": "require",
+   "spelling": "nullishDefault",
+   "nodeRuns": true,
+   "expected": {
+    "name": "ML-DSA-87",
+    "oid": "2.16.840.1.101.3.4.3.19",
+    "algorithmFamily": "ML-DSA",
+    "primitive": "signature",
+    "parameterSetIdentifier": "87",
+    "nistQuantumSecurityLevel": 5
+   }
+  },
+  "ml-dsa-87--requireCrypto--ternary": {
+   "set": "ml-dsa-87",
+   "reach": "requireCrypto",
+   "spelling": "ternary",
+   "nodeRuns": true,
+   "expected": {
+    "name": "ML-DSA-87",
+    "oid": "2.16.840.1.101.3.4.3.19",
+    "algorithmFamily": "ML-DSA",
+    "primitive": "signature",
+    "parameterSetIdentifier": "87",
+    "nistQuantumSecurityLevel": 5
+   }
+  },
+  "ml-dsa-87--importNamed--concat": {
+   "set": "ml-dsa-87",
+   "reach": "importNamed",
+   "spelling": "concat",
+   "nodeRuns": true,
+   "expected": {
+    "name": "ML-DSA-87",
+    "oid": "2.16.840.1.101.3.4.3.19",
+    "algorithmFamily": "ML-DSA",
+    "primitive": "signature",
+    "parameterSetIdentifier": "87",
+    "nistQuantumSecurityLevel": 5
+   }
+  },
+  "ml-dsa-87--destructured--upperCase": {
+   "set": "ml-dsa-87",
+   "reach": "destructured",
+   "spelling": "upperCase",
+   "nodeRuns": false,
+   "nodeError": "node:internal/crypto/keygen:328",
+   "expected": {
+    "name": "ML-DSA-87",
+    "oid": "2.16.840.1.101.3.4.3.19",
+    "algorithmFamily": "ML-DSA",
+    "primitive": "signature",
+    "parameterSetIdentifier": "87",
+    "nistQuantumSecurityLevel": 5
+   }
+  },
+  "ml-dsa-87--renamed--literal": {
+   "set": "ml-dsa-87",
+   "reach": "renamed",
+   "spelling": "literal",
+   "nodeRuns": true,
+   "expected": {
+    "name": "ML-DSA-87",
+    "oid": "2.16.840.1.101.3.4.3.19",
+    "algorithmFamily": "ML-DSA",
+    "primitive": "signature",
+    "parameterSetIdentifier": "87",
+    "nistQuantumSecurityLevel": 5
+   }
+  },
+  "ml-dsa-87--promisified--constLocal": {
+   "set": "ml-dsa-87",
+   "reach": "promisified",
+   "spelling": "constLocal",
+   "nodeRuns": true,
+   "nodeKeyType": "ml-dsa-87",
+   "expected": {
+    "name": "ML-DSA-87",
+    "oid": "2.16.840.1.101.3.4.3.19",
+    "algorithmFamily": "ML-DSA",
+    "primitive": "signature",
+    "parameterSetIdentifier": "87",
+    "nistQuantumSecurityLevel": 5
+   }
+  },
+  "ml-dsa-87--subtleGenerateKey--enumMember": {
+   "set": "ml-dsa-87",
+   "reach": "subtleGenerateKey",
+   "spelling": "enumMember",
+   "nodeRuns": true,
+   "nodeKeyType": "ML-DSA-87",
+   "expected": {
+    "name": "ML-DSA-87",
+    "oid": "2.16.840.1.101.3.4.3.19",
+    "algorithmFamily": "ML-DSA",
+    "primitive": "signature",
+    "parameterSetIdentifier": "87",
+    "nistQuantumSecurityLevel": 5
+   }
+  },
+  "ml-dsa-87--rawSeed--templateNoSubst": {
+   "set": "ml-dsa-87",
+   "reach": "rawSeed",
+   "spelling": "templateNoSubst",
+   "nodeRuns": true,
+   "nodeKeyType": "ml-dsa-87",
+   "expected": {
+    "name": "ML-DSA-87",
+    "oid": "2.16.840.1.101.3.4.3.19",
+    "algorithmFamily": "ML-DSA",
+    "primitive": "signature",
+    "parameterSetIdentifier": "87",
+    "nistQuantumSecurityLevel": 5
+   }
+  },
+  "ml-dsa-87--keyObjectFromPem--orDefault": {
+   "set": "ml-dsa-87",
+   "reach": "keyObjectFromPem",
+   "spelling": "orDefault",
+   "nodeRuns": true,
+   "nodeKeyType": "ml-dsa-87",
+   "expected": {
+    "name": "ML-DSA-87",
+    "oid": "2.16.840.1.101.3.4.3.19",
+    "algorithmFamily": "ML-DSA",
+    "primitive": "signature",
+    "parameterSetIdentifier": "87",
+    "nistQuantumSecurityLevel": 5
+   }
+  }
+ }
+}
