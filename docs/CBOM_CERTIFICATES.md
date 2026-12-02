@@ -153,10 +153,14 @@ parameter set), in every producer: `RSA-2048` and `RSA-3072` are separate
 components (`crypto/algorithm/RSA-2048@1.2.840.113549.1.1.1-2048`), as are
 `ECDSA-P256` and `ECDSA-P384`; the OID stays in `cryptoProperties.oid` and the
 parameter set is the `parameterSetIdentifier`, or the curve for EC keys
-(`ellipticCurve`). For a post-quantum algorithm the OID already names the
+(`ellipticCurve`). An id-ecPublicKey key is one component whether the code
+signs or agrees with it: the ref names the key
+(`crypto/algorithm/EC-P256@1.2.840.10045.2.1-P256`), and the name and
+`algorithmFamily` follow the use, `ECDH-P256` when key agreement is the only
+use seen and `ECDSA-P256` otherwise. For a post-quantum algorithm the OID already names the
 parameter set, so the ref carries none. A key whose size or curve the
 producer never saw keeps the family-level component (`RSA@1.2.840.113549.1.1.1`,
-`ECDSA@1.2.840.10045.2.1`), and the size is never guessed. Signature
+`EC@1.2.840.10045.2.1`), and the size is never guessed. Signature
 algorithms are one component per signature OID, named the way Go prints them
 (`SHA256-RSA`, `ECDSA-SHA256`), which is also what a JOSE `RS256` resolves to.
 RSASSA-PSS is one component whatever the key size, because its OID names both

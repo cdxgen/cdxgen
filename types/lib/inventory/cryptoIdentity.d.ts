@@ -115,6 +115,17 @@ export declare function algorithmComponentMetadata(oid: string): object | undefi
  */
 export declare function ecPublicKeyFamily(oid: string, cryptoFunctions?: string[]): string | undefined;
 /**
+ * Set the family, primitive and name of an id-ecPublicKey component from the
+ * operations recorded on it. The name follows the family (`ECDH-P384` for a
+ * key only used for agreement, `ECDSA-P384` otherwise); the bom-ref names the
+ * key (`EC-P384`) and does not change. Components with any other OID are
+ * left alone.
+ *
+ * @param {object} component cryptographic-asset component
+ * @returns {string|undefined} the family set, or undefined when none applies
+ */
+export declare function applyEcPublicKeyFamily(component: object): string | undefined;
+/**
  * One identity for an algorithm: the canonical name, its bom-ref, and every
  * algorithmProperties field the identity alone decides. The producer passes
  * what it saw; the identity never guesses a size or a curve it was not
