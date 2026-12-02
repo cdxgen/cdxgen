@@ -145,6 +145,44 @@ were wrong: every EC key was `ECDSA-P<bits>`, so a secp256k1 or SM2 key looked
 like NIST P-256 to a policy keyed on that name, and an RSA-PSS key was named
 `RSA-2048`. A BOM compared with one from an older cdxgen differs in those refs.
 
+### Algorithm component identity
+
+The key name and the algorithm component are two different things since the
+shared identity of issue 4930. An **algorithm component** is one per (OID,
+parameter set), in every producer: `RSA-2048` and `RSA-3072` are separate
+components (`crypto/algorithm/RSA-2048@1.2.840.113549.1.1.1-2048`), as are
+`ECDSA-P256` and `ECDSA-P384`; the OID stays in `cryptoProperties.oid` and the
+parameter set is the `parameterSetIdentifier`, or the curve for EC keys
+(`ellipticCurve`). For a post-quantum algorithm the OID already names the
+parameter set, so the ref carries none. A key whose size or curve the
+producer never saw keeps the family-level component (`RSA@1.2.840.113549.1.1.1`,
+`ECDSA@1.2.840.10045.2.1`), and the size is never guessed. Signature
+algorithms are one component per signature OID, named the way Go prints them
+(`SHA256-RSA`, `ECDSA-SHA256`), which is also what a JOSE `RS256` resolves to.
+RSASSA-PSS is one component whatever the key size, because its OID names both
+the key type and the scheme; the key component keeps `RSA-PSS-<bits>`.
+
+A BOM compared with one from an older cdxgen differs in algorithm refs for
+consumers that pin refs: the certificate path used to emit one component per
+OID (`crypto/algorithm/RSA@1.2.840.113549.1.1.1`) and the code path spelled
+the same algorithm `rsaEncryption@...-2048` or
+`sha256WithRSAEncryption@1.2.840.113549.1.1.11`. The old spellings no longer
+appear; references to them break.
+
+### Merging and reference integrity
+
+Wherever two sightings of one identity meet, the crypto assets are merged on
+purpose: the occurrences, properties and `cryptoFunctions` are the union, and
+a field two sightings state differently keeps the canonical value with the
+other recorded in a `cdx:crypto:divergence` property. A bom-ref that only
+differs in case is the same identity. Every reference to a ref that did not
+survive the merge is rewritten (`relatedCryptographicAssets`, `algorithmRef`,
+`signatureAlgorithmRef`, the protocol cipher suites, the dependency edges).
+Deep validation rejects a BOM whose crypto references do not resolve, and
+`contrib/check-cbom-invariants.mjs` checks the whole set of invariants over
+a BOM file.
+
+
 ## Q2: where is a key?
 
 ```bash
@@ -430,9 +468,28 @@ See `docs/BOM_AUDIT.md` for the fixed releases and the CLI/web split.
 ML-DSA (RFC 9881), SLH-DSA (RFC 9909) and ML-KEM (RFC 9935) keys and
 signatures are named from their OIDs — `ML-DSA-65`, `SLH-DSA-SHA2-128s`,
 `ML-KEM-768` — never from what the local toolchain happens to print for an
-algorithm it may not know. Unknown algorithms (composite ML-DSA,
-pre-standard OQS OIDs) keep their dotted OID as the name, and CBC-007 reports
-them.
+algorithm it may not know. The names, families, primitives, parameter sets
+and NIST quantum security categories come from one shared table,
+`data/crypto-pq-algorithms.json`, which every producer reads (issue 4930):
+a code call, a certificate, a key file, a traced handshake and a Go or
+Scala finding land on the same component. The table also records the Node,
+WebCrypto, OpenSSL, Java and .NET names, so `ml-dsa-65` in a call and
+`ML-DSA-65` on a certificate are one identity.
+
+The pre-hash forms are in the table too. An SPKI that carries HashSLH-DSA
+(RFC 9909 allows these keys in certificates) is inventoried like any other
+key. An SPKI that carries HashML-DSA gets the parse issue code
+`hash-ml-dsa-key-in-certificate`, because RFC 9881 section 8.3 forbids
+these keys in X.509 certificates; the certificate is still inventoried and
+the issue states the fact.
+
+Composite ML-DSA is named from RFC 10082 (`MLDSA65-RSA3072-PSS-SHA512` and
+the rest). No NIST quantum security category is assigned to a composite, so
+the component carries none. Pre-standard names (Kyber, Dilithium, SPHINCS+)
+and TLS hybrid group names (`X25519MLKEM768` and friends) resolve to no
+`algorithmFamily`: an algorithm the FIPS standards did not name carries no
+FIPS family, and a group name is not an algorithm. CBC-007 still reports
+unknown-algorithm keys by their dotted OID.
 
 ## Will this service offer a post-quantum key exchange?
 
