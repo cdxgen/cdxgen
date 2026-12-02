@@ -1,0 +1,62 @@
+lib/managers/binary.js
+  s_45346033a0f191::t_4585eeb32d7579 73,1945,1947,2635-2646,2648,2653-2655,2671-2679,2682,2711-2714,2719-2720,2723-2735,2738
+  s_45346033a0f191::t_d646928c2495fb 2715-2717
+types/lib/inventory/certificateEntries.d.ts
+  s_45346033a0f191::t_49a2ecf0cd3ae1 5-7,63-78
+types/lib/inventory/derWalk.d.ts
+  s_45346033a0f191::t_ade78030047b26 98-100
+  s_45346033a0f191::t_49a2ecf0cd3ae1 28-38,107-116
+  s_45346033a0f191::t_b250e77586ed0f 27
+types/lib/inventory/certificates.d.ts
+  s_45346033a0f191::t_49a2ecf0cd3ae1 93-95,226-237
+lib/cli/cryptoCertsNonconformant.poku.js
+  s_45346033a0f191::t_f25f9aadb51a2b 34-46,285,288
+  s_45346033a0f191::t_9b2704bd764926 342-432
+  s_45346033a0f191::t_d646928c2495fb 140-144,176-178,206-210,286-287,303-307
+  s_45346033a0f191::t_b2a41a172c0a0d 433
+docs/CBOM_CERTIFICATES.md
+  s_45346033a0f191::t_5c9ad65743b712 59-63,136
+  s_45346033a0f191::t_c4cd2a804811da 302-308
+  s_45346033a0f191::t_0bd71217d35d37 91,104,108-114,292-297
+  s_45346033a0f191::t_65f38f47ab5940 309
+lib/inventory/certificates.poku.js
+  s_45346033a0f191::t_6c23fd3ad403c7 1560-1656
+lib/managers/binaryRootfsCerts.poku.js
+  s_45346033a0f191::t_e3cceba4482406 32,38,49,220-340
+  s_45346033a0f191::t_f25f9aadb51a2b 19-31
+  s_45346033a0f191::t_d646928c2495fb 114-118,138-142,179-183,193-197
+  s_45346033a0f191::t_2878f70af02e7e 341
+lib/inventory/certificates.js
+  s_45346033a0f191::t_1c2864d576bbd5 2010-2078,2104
+  s_45346033a0f191::t_9ca8861908bc75 594,608-610
+  s_45346033a0f191::t_2dc1c63a64732e 595-602,716-722,1709-1718,1720-1725
+  s_45346033a0f191::t_af0218292569d8 2009
+types/lib/inventory/certificateEntries.d.ts.map
+  s_45346033a0f191::t_87445c79414446 1
+types/lib/inventory/certificateParse.d.ts.map
+  s_45346033a0f191::t_074af82d517514 1
+types/lib/inventory/certificates.d.ts.map
+  s_45346033a0f191::t_557a061e220885 1
+types/lib/inventory/derWalk.d.ts.map
+  s_45346033a0f191::t_3de90b04fa45eb 1
+types/lib/inventory/ecCurves.d.ts.map
+  s_45346033a0f191::t_afdf01466f380e 1
+types/lib/managers/binary.d.ts.map
+  s_45346033a0f191::t_30767a60d01a1d 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "40760a078ca09f066a5eae94d4a0bb4a63c236bd",
+  "prompts": {},
+  "sessions": {
+    "s_45346033a0f191": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "dbee6ec4-b15e-4ca4-8563-f4870a1a65af",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}

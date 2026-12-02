@@ -1,0 +1,62 @@
+types/lib/inventory/certificates.d.ts
+  s_9ad211f97b9495::t_89730749b4adce 17-20,98-117,120-133,135,247-272
+types/lib/inventory/derWalk.d.ts
+  s_9ad211f97b9495::t_4a7575e7302c15 94-100
+  s_9ad211f97b9495::t_89730749b4adce 1-93,101-106
+docs/CUSTOM_PROPERTIES.md
+  s_9ad211f97b9495::t_be91a35998863c 2587
+docs/BOM_AUDIT.md
+  s_9ad211f97b9495::t_15e42c4c3d5cc0 722-723,727-735
+  s_9ad211f97b9495::t_ec87723a9e003d 736
+types/lib/inventory/certificateEntries.d.ts
+  s_9ad211f97b9495::t_89730749b4adce 1-106
+types/lib/inventory/ecCurves.d.ts
+  s_9ad211f97b9495::t_89730749b4adce 1-15
+types/lib/inventory/certificateParse.d.ts
+  s_9ad211f97b9495::t_89730749b4adce 1-64
+lib/stages/postgen/auditBom.poku.js
+  s_9ad211f97b9495::t_f71ff2249726f7 7347-7353,7362-7364,7377
+  s_9ad211f97b9495::t_04d1e649750d3a 14
+  s_9ad211f97b9495::t_e8fabd9451c43a 18,7328-7346,7354-7361,7365-7376,7378-7412
+  s_9ad211f97b9495::t_a31c8b22ca32a4 7413-7414
+data/rules/cbom-security.yaml
+  s_9ad211f97b9495::t_f63e0660004a6e 455-457,460-473,475,479,482,484,487-511,514-519,521-527
+  s_9ad211f97b9495::t_8b44b6d3780c59 512-513,520
+  s_9ad211f97b9495::t_cf48342b27afa8 458-459,474,476-478,480-481,483,485-486
+docs/CBOM_CERTIFICATES.md
+  s_9ad211f97b9495::t_690e803f8df70a 45-81,104-118,131-137,234,246-254,264-285,306,448-460
+  s_9ad211f97b9495::t_b3ddc16cf7e65f 82-103,119-130,230-233,235,298-305,307
+  s_9ad211f97b9495::t_bcb981b61d1ed1 286
+types/lib/cli/managedBom.d.ts.map
+  s_9ad211f97b9495::t_9b719ca65e9bfd 1
+types/lib/inventory/certificateEntries.d.ts.map
+  s_9ad211f97b9495::t_f23065120f268b 1
+types/lib/inventory/certificateParse.d.ts.map
+  s_9ad211f97b9495::t_5ee1b70c574eac 1
+types/lib/inventory/certificates.d.ts.map
+  s_9ad211f97b9495::t_d8c76a9bc1f0f6 1
+types/lib/inventory/derWalk.d.ts.map
+  s_9ad211f97b9495::t_8107df7dd3a8a9 1
+types/lib/inventory/ecCurves.d.ts.map
+  s_9ad211f97b9495::t_b98f7106ded75f 1
+types/lib/inventory/rootfsCerts.d.ts.map
+  s_9ad211f97b9495::t_125211b3ac99e8 1
+types/lib/managers/binary.d.ts.map
+  s_9ad211f97b9495::t_7b59862ea447ee 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "9eb50721a870183ccde5534d62762e7bc25495fc",
+  "prompts": {},
+  "sessions": {
+    "s_9ad211f97b9495": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3a42d9df-7e2c-494e-9a5a-b06ff905ecc5",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}

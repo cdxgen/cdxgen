@@ -1,0 +1,283 @@
+test/data/cbom-nonconformant/plugin-reports/trustinspector-fix.json
+  s_45346033a0f191::t_6f068d61dfd630 1
+test/data/cbom-nonconformant/gen.mjs
+  s_45346033a0f191::t_511bc900fa5c60 190-202,227-232
+  s_45346033a0f191::t_6846f2d327feb9 141-164
+test/data/cbom-nonconformant/plugin-reports/trustinspector-main-188189ff.json
+  s_45346033a0f191::t_6f068d61dfd630 1
+lib/inventory/ecCurves.js
+  s_45346033a0f191::t_65ed814a8f0bc0 4-7,57-59
+lib/inventory/certificateFixtures.poku.js
+  s_45346033a0f191::t_30e0d6f41915bd 568-574,577,582,593-594,597
+  s_45346033a0f191::t_d646928c2495fb 498-499,517-518
+  s_45346033a0f191::t_37c5f0666212d7 24
+  s_45346033a0f191::t_4a4cdbeb23749c 32
+  s_45346033a0f191::t_f6a72de7319c46 185-215
+  s_45346033a0f191::t_404e6ed8171d1f 487-497,500-516,519-567,575-576,578-581,583-592,595-596,598-611
+test/data/cbom-nonconformant/README.md
+  s_45346033a0f191::t_44f1bc9ed1a485 15-16,43
+lib/inventory/certificateParse.js
+  s_45346033a0f191::t_b4f9713968e614 15,36-43,623-635,640-694,707-712,714,719,721-722
+  s_45346033a0f191::t_23ab076b834984 150
+  s_45346033a0f191::t_d646928c2495fb 636-639,715-718
+test/data/cbom-nonconformant/manifest.json
+  s_45346033a0f191::t_4c6591f9312e80 2-106
+lib/inventory/certificateEntries.js
+  s_45346033a0f191::t_fe699cbdc9c66c 24-51,56-58,69-70,84,88-100,103,105,108,112
+  s_45346033a0f191::t_6a6346a2c0bd1e 314-370,372-377,391-398,400-401
+lib/cli/cryptoCertsNonconformant.poku.js
+  s_45346033a0f191::t_44f1bc9ed1a485 31
+lib/inventory/certificateEntries.poku.js
+  s_45346033a0f191::t_5c9ad65743b712 406,489-512
+  s_45346033a0f191::t_d646928c2495fb 433-438,468-470
+  s_45346033a0f191::t_0385a45dbecc4a 431-432,439-467,471-488,566-567
+  s_45346033a0f191::t_b1596e29aa45a8 9,514-565
+  s_45346033a0f191::t_fe2c70c77c6b4c 513
+lib/inventory/derWalk.js
+  s_45346033a0f191::t_23ab076b834984 126-169
+  s_45346033a0f191::t_d646928c2495fb 526-528
+  s_45346033a0f191::t_f48cc7a7976076 269-273,297-305,343-344,351-352,360,363,367,371-387,389,397-398,411-415,417,470,494-503,510,520,533-546,549
+  s_45346033a0f191::t_ade78030047b26 441-443
+.gitattributes
+  s_45346033a0f191::t_1ab60e3969017b 15-19
+test/data/cbom-nonconformant/containers/bundle-pem.p7b
+  s_45346033a0f191::t_3160149e8eb22e 6-19,22-35
+test/data/cbom-nonconformant/containers/chain.pem
+  s_45346033a0f191::t_e352b61d522c47 5-18,23-37
+test/data/cbom-nonconformant/containers/corrupt-middle.pem
+  s_45346033a0f191::t_e7fb98466d7dc6 4-18,26-35
+test/data/cbom-nonconformant/containers/legacy-label-refused.pem
+  s_45346033a0f191::t_94260b3f007340 4-18
+test/data/cbom-nonconformant/containers/mixed-bundle.pem
+  s_45346033a0f191::t_caa2f2e7cd0e90 5-14,19-33,39-52,57-66,71-85
+test/data/cbom-nonconformant/containers/trusted-good.pem
+  s_45346033a0f191::t_8de90b08da7afa 6-20
+test/data/cbom-nonconformant/containers/trusted-refused.pem
+  s_45346033a0f191::t_1ebfcddac5a754 7-20
+test/data/cbom-nonconformant/single/ber-in-extension.crt
+  s_45346033a0f191::t_dd7dc2435475d9 1-18
+test/data/cbom-nonconformant/single/ber-in-name.crt
+  s_45346033a0f191::t_870b27f51fbae5 1-19
+test/data/cbom-nonconformant/single/ber-indefinite.crt
+  s_45346033a0f191::t_5545a0673ad250 5-18
+test/data/cbom-nonconformant/single/ber-long-length.crt
+  s_45346033a0f191::t_ef82437d253aab 5-18
+test/data/cbom-nonconformant/single/dsa-2048.crt
+  s_45346033a0f191::t_f988c3f9a427fe 2,4-29
+test/data/cbom-nonconformant/single/dsa-nonpositive-g.crt
+  s_45346033a0f191::t_f3750a80a9158f 1-25
+test/data/cbom-nonconformant/single/dsa-params-absent.crt
+  s_45346033a0f191::t_0c905780b8c094 1-18
+test/data/cbom-nonconformant/single/ec-brainpoolP256r1.crt
+  s_45346033a0f191::t_6ff38c47711bfa 5-14
+test/data/cbom-nonconformant/single/ec-brainpoolP384r1.crt
+  s_45346033a0f191::t_cd9370001f9da9 5-14
+test/data/cbom-nonconformant/single/ec-brainpoolP512r1.crt
+  s_45346033a0f191::t_572b7be6c7d7f2 5-15
+test/data/cbom-nonconformant/single/ec-compressed-point.crt
+  s_45346033a0f191::t_4631a03e883359 5-13
+test/data/cbom-nonconformant/single/ec-explicit-p256.crt
+  s_45346033a0f191::t_1edb8bb9ef0bc8 9-18
+test/data/cbom-nonconformant/single/ec-p192.crt
+  s_45346033a0f191::t_6325f024080951 4-13
+test/data/cbom-nonconformant/single/ec-p224.crt
+  s_45346033a0f191::t_b347c6accb89e5 4-13
+test/data/cbom-nonconformant/single/ec-p256.crt
+  s_45346033a0f191::t_b8d447db8858ff 4-13
+test/data/cbom-nonconformant/single/ec-point-off-curve.crt
+  s_45346033a0f191::t_351c469dc35f65 6-14
+test/data/cbom-nonconformant/single/ec-secp256k1.crt
+  s_45346033a0f191::t_ddfabc961fdd8b 4-13
+test/data/cbom-nonconformant/single/ec-sm2.crt
+  s_45346033a0f191::t_e6092eaf5e0117 4-13
+test/data/cbom-nonconformant/single/ec-unknown-curve-oid.crt
+  s_45346033a0f191::t_5636dd8b51749f 5-14
+test/data/cbom-nonconformant/single/ed25519-params.crt
+  s_45346033a0f191::t_86e2dc2742c43b 1-13
+test/data/cbom-nonconformant/single/ed25519-short.crt
+  s_45346033a0f191::t_c5ca39bbeeadca 1-13
+test/data/cbom-nonconformant/single/ed25519.crt
+  s_45346033a0f191::t_2fe798c0fa8bed 4-12
+test/data/cbom-nonconformant/single/ed448-params.crt
+  s_45346033a0f191::t_90f7b2d8abd248 1-14
+test/data/cbom-nonconformant/single/ed448.crt
+  s_45346033a0f191::t_58e44baff62e6f 4-13
+test/data/cbom-nonconformant/single/ext-aia-bad.crt
+  s_45346033a0f191::t_f2aded7e694612 5-17
+test/data/cbom-nonconformant/single/ext-basic-constraints-negative.crt
+  s_45346033a0f191::t_7265e1cf7e1ff3 5-17
+test/data/cbom-nonconformant/single/ext-critical-false-explicit.crt
+  s_45346033a0f191::t_ede08ef078eb2f 5-17
+test/data/cbom-nonconformant/single/ext-crldp-bad.crt
+  s_45346033a0f191::t_d01edd52973412 5-17
+test/data/cbom-nonconformant/single/ext-duplicate.crt
+  s_45346033a0f191::t_5806a2f94b44b5 5-17
+test/data/cbom-nonconformant/single/ext-eku-empty.crt
+  s_45346033a0f191::t_6238f52cf817b3 5-17
+test/data/cbom-nonconformant/single/ext-keyusage-bad-unused.crt
+  s_45346033a0f191::t_172840113eb4da 5-17
+test/data/cbom-nonconformant/single/ext-keyusage-empty.crt
+  s_45346033a0f191::t_b615e60bb1d1f2 5-17
+test/data/cbom-nonconformant/single/ext-name-constraints-bad.crt
+  s_45346033a0f191::t_7a3b443a777d64 5-17
+test/data/cbom-nonconformant/single/ext-not-sequence.crt
+  s_45346033a0f191::t_f29292c6101cf6 5-17
+test/data/cbom-nonconformant/single/ext-policy-oid-huge-arc.crt
+  s_45346033a0f191::t_863dee894fae0d 5-17
+test/data/cbom-nonconformant/single/ext-san-email-nonascii.crt
+  s_45346033a0f191::t_77fd2909522dce 5-17
+test/data/cbom-nonconformant/single/ext-san-empty-seq.crt
+  s_45346033a0f191::t_2a9736b3431d12 5-17
+test/data/cbom-nonconformant/single/ext-san-ip-5-bytes.crt
+  s_45346033a0f191::t_c36b5b680fd37c 5-17
+test/data/cbom-nonconformant/single/ext-san-uri-percent.crt
+  s_45346033a0f191::t_2020d321bb2285 5-17
+test/data/cbom-nonconformant/single/ext-san-uri-space.crt
+  s_45346033a0f191::t_ea37a472083c27 5-17
+test/data/cbom-nonconformant/single/ext-ski-not-octet.crt
+  s_45346033a0f191::t_e3c54a46be7330 5-17
+test/data/cbom-nonconformant/single/ext-unknown-critical.crt
+  s_45346033a0f191::t_fcb32531f6ea38 5-17
+test/data/cbom-nonconformant/single/generalized-before-2050.crt
+  s_45346033a0f191::t_4862ac18cc70f9 5-18
+test/data/cbom-nonconformant/single/generalized-fraction.crt
+  s_45346033a0f191::t_d7da5289126ff3 5-18
+test/data/cbom-nonconformant/single/good-rsa.crt
+  s_45346033a0f191::t_23568ba61c3a7b 4-18
+test/data/cbom-nonconformant/single/gost2012-256.crt
+  s_45346033a0f191::t_992ef68c0eea5a 6-14
+test/data/cbom-nonconformant/single/lab-ca.crt
+  s_45346033a0f191::t_42a231392825e8 4-17
+test/data/cbom-nonconformant/single/ml-dsa-65-short.crt
+  s_45346033a0f191::t_131c8e06fdea59 1-54
+test/data/cbom-nonconformant/single/ml-dsa-65.crt
+  s_45346033a0f191::t_a0bcc7a575a2b2 4-53
+test/data/cbom-nonconformant/single/ml-kem-768.crt
+  s_45346033a0f191::t_beb22a6cfd54ae 4-37
+test/data/cbom-nonconformant/single/name-bmp-noncharacter.crt
+  s_45346033a0f191::t_7b27c57ceaf650 1-18
+test/data/cbom-nonconformant/single/name-bmp-odd.crt
+  s_45346033a0f191::t_4e0e360138a0ae 4-17
+test/data/cbom-nonconformant/single/name-bmp-surrogate.crt
+  s_45346033a0f191::t_c12e1c394b2d42 1-18
+test/data/cbom-nonconformant/single/name-bmp-terminated.crt
+  s_45346033a0f191::t_d2c2e0bcb1b1c9 1-19
+test/data/cbom-nonconformant/single/name-dc-uid.crt
+  s_45346033a0f191::t_a688037ff9e89d 1-20
+test/data/cbom-nonconformant/single/name-empty-subject.crt
+  s_45346033a0f191::t_ca3dca695bdb32 4-9,11-16
+test/data/cbom-nonconformant/single/name-ia5-high.crt
+  s_45346033a0f191::t_c7c6cb4f843e07 5-18
+test/data/cbom-nonconformant/single/name-nonstring-values.crt
+  s_45346033a0f191::t_6a2f517950fa36 1-19
+test/data/cbom-nonconformant/single/name-printable-at.crt
+  s_45346033a0f191::t_624ced506e7e71 5-18
+test/data/cbom-nonconformant/single/name-printable-star-amp.crt
+  s_45346033a0f191::t_917a4a01b30f9c 1-19
+test/data/cbom-nonconformant/single/name-printable-underscore.crt
+  s_45346033a0f191::t_2e47d5e859cf93 5-18
+test/data/cbom-nonconformant/single/name-t61.crt
+  s_45346033a0f191::t_7d133a3e874651 4-18
+test/data/cbom-nonconformant/single/name-utf8-invalid.crt
+  s_45346033a0f191::t_3019a8505872fc 4-17
+test/data/cbom-nonconformant/single/name-utf8-nul.crt
+  s_45346033a0f191::t_d13cec3734e5db 1-19
+test/data/cbom-nonconformant/single/rsa-16384.crt
+  s_45346033a0f191::t_064a2c59994954 48,50-55
+test/data/cbom-nonconformant/single/rsa-512.crt
+  s_45346033a0f191::t_b3b2b3f50c2238 6,8-13
+test/data/cbom-nonconformant/single/rsa-bitstring-unused-bits.crt
+  s_45346033a0f191::t_c97c669826137d 5-18
+test/data/cbom-nonconformant/single/rsa-exp-1.crt
+  s_45346033a0f191::t_4b11054ef8da98 4-18
+test/data/cbom-nonconformant/single/rsa-exp-2p255plus1.crt
+  s_45346033a0f191::t_77f4b8a5ce386a 5-18
+test/data/cbom-nonconformant/single/rsa-exp-2p256plus1.crt
+  s_45346033a0f191::t_018822e41d7c86 5-18
+test/data/cbom-nonconformant/single/rsa-exp-2p31plus1.crt
+  s_45346033a0f191::t_1e1d10a5901c7e 5-18
+test/data/cbom-nonconformant/single/rsa-exp-2p64plus1.crt
+  s_45346033a0f191::t_3d4eecd515cf3c 5-18
+test/data/cbom-nonconformant/single/rsa-exp-3.crt
+  s_45346033a0f191::t_9bbc1c137de6ab 4-18
+test/data/cbom-nonconformant/single/rsa-exp-even.crt
+  s_45346033a0f191::t_9c57d6de9c5cfe 5-18
+test/data/cbom-nonconformant/single/rsa-exp-negative.crt
+  s_45346033a0f191::t_4225bec970ac9f 5-18
+test/data/cbom-nonconformant/single/rsa-exponent-nonminimal.crt
+  s_45346033a0f191::t_6c3df4201b3e64 1-19
+test/data/cbom-nonconformant/single/rsa-modulus-negative.crt
+  s_45346033a0f191::t_5aab19d7966da9 10-18
+test/data/cbom-nonconformant/single/rsa-modulus-nonminimal.crt
+  s_45346033a0f191::t_1032804477d5ae 1-19
+test/data/cbom-nonconformant/single/rsa-no-null.crt
+  s_45346033a0f191::t_7d8df0253d3544 4-18
+test/data/cbom-nonconformant/single/rsa-params-oid.crt
+  s_45346033a0f191::t_7c69f3fd69fc38 5-18
+test/data/cbom-nonconformant/single/rsa-pss-spki.crt
+  s_45346033a0f191::t_17037afbc68cfd 5-18
+test/data/cbom-nonconformant/single/rsa-trailing-in-bitstring.crt
+  s_45346033a0f191::t_6d7201bf25c206 5-18
+test/data/cbom-nonconformant/single/serial-21-octets.crt
+  s_45346033a0f191::t_1d619b4992bf82 5-18
+test/data/cbom-nonconformant/single/serial-40-octets.crt
+  s_45346033a0f191::t_1630e36fd63865 5-18
+test/data/cbom-nonconformant/single/serial-negative.crt
+  s_45346033a0f191::t_b01a073a783760 5-18
+test/data/cbom-nonconformant/single/serial-nonminimal.crt
+  s_45346033a0f191::t_b7593a8c7d201b 5-18
+test/data/cbom-nonconformant/single/serial-zero.crt
+  s_45346033a0f191::t_600723e7167f06 4-18
+test/data/cbom-nonconformant/single/sigalg-mismatch.crt
+  s_45346033a0f191::t_1c826bcf2fff62 5-18
+test/data/cbom-nonconformant/single/sigalg-no-null.crt
+  s_45346033a0f191::t_ff43ef6c316026 5-18
+test/data/cbom-nonconformant/single/sigalg-unknown.crt
+  s_45346033a0f191::t_699da3ea0973ae 5-18
+test/data/cbom-nonconformant/single/slh-dsa-sha2-128s.crt
+  s_45346033a0f191::t_43b8550be5a3f2 4-13
+test/data/cbom-nonconformant/single/trailing-data-in-der.crt
+  s_45346033a0f191::t_1d8d0dd4827ee2 5-18
+test/data/cbom-nonconformant/single/unique-ids.crt
+  s_45346033a0f191::t_8419c63745df0b 5-18
+test/data/cbom-nonconformant/single/unknown-key-oid.crt
+  s_45346033a0f191::t_a0da91134a77ea 5-13
+test/data/cbom-nonconformant/single/utctime-no-seconds.crt
+  s_45346033a0f191::t_0eb96a7bcfad40 5-18
+test/data/cbom-nonconformant/single/utctime-no-z.crt
+  s_45346033a0f191::t_cbba4510194770 5-18
+test/data/cbom-nonconformant/single/utctime-offset.crt
+  s_45346033a0f191::t_2a247d203e4269 5-18
+test/data/cbom-nonconformant/single/version-1-no-extensions.crt
+  s_45346033a0f191::t_57032252a1fee9 5-16
+test/data/cbom-nonconformant/single/version-1-with-extensions.crt
+  s_45346033a0f191::t_be576893e1f7d7 5-18
+test/data/cbom-nonconformant/single/version-2-explicit.crt
+  s_45346033a0f191::t_68d219a58b3d2f 5-16
+test/data/cbom-nonconformant/single/version-4.crt
+  s_45346033a0f191::t_db15fe86c8fdeb 4-18
+test/data/cbom-nonconformant/single/x25519-params.crt
+  s_45346033a0f191::t_a1c878403aa1d4 1-13
+test/data/cbom-nonconformant/single/x25519-short.crt
+  s_45346033a0f191::t_07c7853202cd9d 1-13
+test/data/cbom-nonconformant/single/x25519.crt
+  s_45346033a0f191::t_ad971ce4d17f82 4-12
+test/data/cbom-nonconformant/single/x448.crt
+  s_45346033a0f191::t_9adc67d85b589c 4-13
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "62f857a5d8a5e322a26d61ca771c3133c3e2404e",
+  "prompts": {},
+  "sessions": {
+    "s_45346033a0f191": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "dbee6ec4-b15e-4ca4-8563-f4870a1a65af",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
