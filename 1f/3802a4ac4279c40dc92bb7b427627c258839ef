@@ -1,0 +1,39 @@
+lib/ecosystems/rusi.poku.js
+  s_e01265992d6659::t_6a7f91d58eef65 308
+lib/inventory/tracedCrypto.js
+  s_e01265992d6659::t_a655f6fbe40e3a 180-181
+  s_e01265992d6659::t_38fdf115ec71a2 12,176-179,185,187,194-197
+lib/ecosystems/rusi.js
+  s_e01265992d6659::t_9fd436b53e8aa6 32,406-408,411-414,431
+lib/ecosystems/scalasem.poku.js
+  s_e01265992d6659::t_a655f6fbe40e3a 1497-1499
+  s_e01265992d6659::t_560fdce2587748 1479
+  s_e01265992d6659::t_6a7f91d58eef65 1472,1475-1476,1550-1551,1553,1603,1671
+  s_e01265992d6659::t_3808c5461a11b2 1486,1490,1493
+lib/ecosystems/scalasem.js
+  s_e01265992d6659::t_a82b769fdcf314 31,2825-2829,2832-2833
+lib/ecosystems/golem.js
+  s_e01265992d6659::t_c89815c371c327 45-46,475-477,481
+  s_e01265992d6659::t_a655f6fbe40e3a 44,482
+lib/inventory/tracedCrypto.poku.js
+  s_e01265992d6659::t_22b1835db74c56 89
+  s_e01265992d6659::t_320d10e4787a6c 53,143-144,992
+lib/ecosystems/kosi.js
+  s_e01265992d6659::t_a655f6fbe40e3a 25,1081-1088,1091-1092
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "1f3802a4ac4279c40dc92bb7b427627c258839ef",
+  "prompts": {},
+  "sessions": {
+    "s_e01265992d6659": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_cd5e3b1a-309c-453f-954b-13c5946d3e04",
+        "model": "GLM-5.3-Flash"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
