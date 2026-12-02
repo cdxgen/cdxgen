@@ -1930,7 +1930,10 @@ property is emitted that appears nowhere in this file.
 
 **`cdx:crypto:*`**
 
+- `cdx:crypto:divergence`
 - `cdx:crypto:k8sSecretName`
+- `cdx:crypto:nameSource`
+- `cdx:crypto:nameSourceDetail`
 - `cdx:crypto:padding`
 - `cdx:crypto:primitive`
 - `cdx:crypto:runtimeConfigurable`
