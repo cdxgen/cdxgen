@@ -1839,7 +1839,8 @@
      "nistQuantumSecurityLevel": 0
     },
     {
-     "name": "X25519",
+     "algorithmFamily": "ECDH",
+     "name": "x25519",
      "oid": "1.3.101.110",
      "primitive": "key-agree",
      "nistQuantumSecurityLevel": 0,

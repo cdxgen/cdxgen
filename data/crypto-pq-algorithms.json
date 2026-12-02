@@ -1,6 +1,6 @@
 {
   "lastUpdated": "2026-12-02",
-  "$comment": "Single source for post-quantum algorithm identity, shared by every cdxgen producer and vendored verbatim into cdxgen-plugins-bin/thirdparty/trustinspector/pqtable/ for trustinspector (see that directory's checksums.sha256 and the schema-drift test in lib/validator). Names follow data/cryptography-defs.json variant patterns: ML-KEM-(512|768|1024), ML-DSA-(44|65|87), SLH-DSA-(SHA2|SHAKE)-(128s|128f|192s|192f|256s|256f), and their Hash forms. Composite ML-DSA names are the RFC 10082 registrations. nodeType is the Node.js crypto key-type string, webCryptoName the WebCrypto algorithm name (Node 26 implements ML-DSA and ML-KEM, not SLH-DSA), openSslName the OpenSSL 3.5+ name, javaName the JCA algorithm name (Java 24+), dotNetName the .NET 10 API member.",
+  "$comment": "Single source for post-quantum algorithm identity, shared by every cdxgen producer and vendored verbatim into cdxgen-plugins-bin/thirdparty/trustinspector/pqtable/ for trustinspector (see that directory's checksums.sha256 and the schema-drift test in lib/validator). Names follow data/cryptography-defs.json variant patterns: ML-KEM-(512|768|1024), ML-DSA-(44|65|87), SLH-DSA-(SHA2|SHAKE)-(128s|128f|192s|192f|256s|256f), and their Hash forms. Composite ML-DSA names are the RFC 10073 registrations (X.509; RFC 10082 is the CMS companion and only repeats the OIDs). A composite row carries no parameterSet and no NIST category: a reader of parameterSetIdentifier alone would otherwise take the key for plain ML-DSA-44, ML-DSA-65 or ML-DSA-87, and NIST assigns no category to a combination. nodeType is the Node.js crypto key-type string, webCryptoName the WebCrypto algorithm name (Node 26 implements ML-DSA and ML-KEM, not SLH-DSA), openSslName the OpenSSL 3.5+ name, javaName the JCA algorithm name (Java 24+), dotNetName the .NET 10 API member.",
   "algorithms": [
     {
       "oid": "2.16.840.1.101.3.4.3.17",
@@ -424,144 +424,126 @@
       "name": "MLDSA44-RSA2048-PSS-SHA256",
       "kind": "composite",
       "primitive": "signature",
-      "parameterSet": "44",
-      "standard": "RFC 10082"
+      "standard": "RFC 10073"
     },
     {
       "oid": "1.3.6.1.5.5.7.6.38",
       "name": "MLDSA44-RSA2048-PKCS15-SHA256",
       "kind": "composite",
       "primitive": "signature",
-      "parameterSet": "44",
-      "standard": "RFC 10082"
+      "standard": "RFC 10073"
     },
     {
       "oid": "1.3.6.1.5.5.7.6.39",
       "name": "MLDSA44-Ed25519-SHA512",
       "kind": "composite",
       "primitive": "signature",
-      "parameterSet": "44",
-      "standard": "RFC 10082"
+      "standard": "RFC 10073"
     },
     {
       "oid": "1.3.6.1.5.5.7.6.40",
       "name": "MLDSA44-ECDSA-P256-SHA256",
       "kind": "composite",
       "primitive": "signature",
-      "parameterSet": "44",
-      "standard": "RFC 10082"
+      "standard": "RFC 10073"
     },
     {
       "oid": "1.3.6.1.5.5.7.6.41",
       "name": "MLDSA65-RSA3072-PSS-SHA512",
       "kind": "composite",
       "primitive": "signature",
-      "parameterSet": "65",
-      "standard": "RFC 10082"
+      "standard": "RFC 10073"
     },
     {
       "oid": "1.3.6.1.5.5.7.6.42",
       "name": "MLDSA65-RSA3072-PKCS15-SHA512",
       "kind": "composite",
       "primitive": "signature",
-      "parameterSet": "65",
-      "standard": "RFC 10082"
+      "standard": "RFC 10073"
     },
     {
       "oid": "1.3.6.1.5.5.7.6.43",
       "name": "MLDSA65-RSA4096-PSS-SHA512",
       "kind": "composite",
       "primitive": "signature",
-      "parameterSet": "65",
-      "standard": "RFC 10082"
+      "standard": "RFC 10073"
     },
     {
       "oid": "1.3.6.1.5.5.7.6.44",
       "name": "MLDSA65-RSA4096-PKCS15-SHA512",
       "kind": "composite",
       "primitive": "signature",
-      "parameterSet": "65",
-      "standard": "RFC 10082"
+      "standard": "RFC 10073"
     },
     {
       "oid": "1.3.6.1.5.5.7.6.45",
       "name": "MLDSA65-ECDSA-P256-SHA512",
       "kind": "composite",
       "primitive": "signature",
-      "parameterSet": "65",
-      "standard": "RFC 10082"
+      "standard": "RFC 10073"
     },
     {
       "oid": "1.3.6.1.5.5.7.6.46",
       "name": "MLDSA65-ECDSA-P384-SHA512",
       "kind": "composite",
       "primitive": "signature",
-      "parameterSet": "65",
-      "standard": "RFC 10082"
+      "standard": "RFC 10073"
     },
     {
       "oid": "1.3.6.1.5.5.7.6.47",
       "name": "MLDSA65-ECDSA-brainpoolP256r1-SHA512",
       "kind": "composite",
       "primitive": "signature",
-      "parameterSet": "65",
-      "standard": "RFC 10082"
+      "standard": "RFC 10073"
     },
     {
       "oid": "1.3.6.1.5.5.7.6.48",
       "name": "MLDSA65-Ed25519-SHA512",
       "kind": "composite",
       "primitive": "signature",
-      "parameterSet": "65",
-      "standard": "RFC 10082"
+      "standard": "RFC 10073"
     },
     {
       "oid": "1.3.6.1.5.5.7.6.49",
       "name": "MLDSA87-ECDSA-P384-SHA512",
       "kind": "composite",
       "primitive": "signature",
-      "parameterSet": "87",
-      "standard": "RFC 10082"
+      "standard": "RFC 10073"
     },
     {
       "oid": "1.3.6.1.5.5.7.6.50",
       "name": "MLDSA87-ECDSA-brainpoolP384r1-SHA512",
       "kind": "composite",
       "primitive": "signature",
-      "parameterSet": "87",
-      "standard": "RFC 10082"
+      "standard": "RFC 10073"
     },
     {
       "oid": "1.3.6.1.5.5.7.6.51",
       "name": "MLDSA87-Ed448-SHAKE256",
       "kind": "composite",
       "primitive": "signature",
-      "parameterSet": "87",
-      "standard": "RFC 10082"
+      "standard": "RFC 10073"
     },
     {
       "oid": "1.3.6.1.5.5.7.6.52",
       "name": "MLDSA87-RSA3072-PSS-SHA512",
       "kind": "composite",
       "primitive": "signature",
-      "parameterSet": "87",
-      "standard": "RFC 10082"
+      "standard": "RFC 10073"
     },
     {
       "oid": "1.3.6.1.5.5.7.6.53",
       "name": "MLDSA87-RSA4096-PSS-SHA512",
       "kind": "composite",
       "primitive": "signature",
-      "parameterSet": "87",
-      "standard": "RFC 10082"
+      "standard": "RFC 10073"
     },
     {
       "oid": "1.3.6.1.5.5.7.6.54",
       "name": "MLDSA87-ECDSA-P521-SHA512",
       "kind": "composite",
       "primitive": "signature",
-      "parameterSet": "87",
-      "standard": "RFC 10082"
+      "standard": "RFC 10073"
     }
   ]
 }
