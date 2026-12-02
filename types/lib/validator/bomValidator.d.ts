@@ -36,6 +36,28 @@ export declare const validatePurls: (bomJson: object) => boolean;
  */
 export declare const validateRefs: (bomJson: object) => boolean;
 /**
+ * Find every cryptographic reference that does not resolve inside the same
+ * BOM: the crypto fields of a component, the `crypto/`-prefixed dependency
+ * refs and the dependency edges of crypto components.
+ *
+ * @param {object} bomJson Bom json object
+ * @returns {{path: string, ref: string}[]} each unresolved reference with
+ *   the JSON path of the field that holds it
+ */
+export declare const findUnresolvedCryptoRefs: (bomJson: object) => {
+    path: string;
+    ref: string;
+}[];
+/**
+ * Validate that every cryptographic reference resolves inside the same BOM.
+ * A crypto asset without a bom-ref cannot be referenced at all; the invariant
+ * checker (contrib/check-cbom-invariants.mjs) rejects a generated one.
+ *
+ * @param {object} bomJson Bom json object
+ * @returns {boolean} true when every reference resolves
+ */
+export declare const validateCryptoRefIntegrity: (bomJson: object) => boolean;
+/**
  * Validate the component properties
  *
  * @param {object} bomJson Bom json object

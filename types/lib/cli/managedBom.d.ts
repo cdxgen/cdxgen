@@ -95,6 +95,16 @@ export declare function createRubyBom(path: string, options: Object): Promise<Ob
  */
 export declare function createCsharpBom(path: string, options: Object): Promise<Object | undefined>;
 /**
+ * A file's path relative to the scan root, with forward slashes. A path
+ * outside the root (a scan root that is a single file, say) falls back to the
+ * file name.
+ *
+ * @param {string} file absolute or root-relative path
+ * @param {string} scanRoot resolved scan root
+ * @returns {string} relative location
+ */
+export declare function scanRelativeLocation(file: string, scanRoot: string): string;
+/**
  * Function to create bom object for cryptographic certificate files
  *
  * @param {string} path to the project

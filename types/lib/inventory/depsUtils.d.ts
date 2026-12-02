@@ -78,13 +78,43 @@ export declare function appendUniqueProperty(properties: Object[], name: string,
  */
 export declare function mergeServices(services: Object[] | Object, newServices: Object[] | Object): Object[];
 /**
- * Trim duplicate components by retaining all the properties
+ * Take the bom-ref aliases trimComponents recorded since the last call, and
+ * forget them.
+ *
+ * @returns {Map<string, string>} dropped bom-ref to the bom-ref that was kept
+ */
+export declare function takeDroppedRefAliases(): Map<string, string>;
+/**
+ * Make every dependency entry name components of the BOM. A ref that no
+ * component carries is rewritten through the aliases when the alias target
+ * exists; entries that end up with the same ref are merged, and a dependsOn
+ * or provides list never holds a ref twice. Refs with no alias and no
+ * component are left as they are and counted, so the caller can report them.
+ *
+ * @param {object[]} components BOM components (nested components included)
+ * @param {object|undefined} parentComponent metadata component
+ * @param {object[]} dependencies dependency entries, changed in place
+ * @param {Map<string, string>} aliases dropped bom-ref to kept bom-ref
+ * @returns {{dependencies: object[], unresolved: number}} the repaired list
+ *   and how many refs still resolve to nothing
+ */
+export declare function reconcileDependencyRefs(components: object[], parentComponent: object | undefined, dependencies: object[], aliases: Map<string, string>): {
+    dependencies: object[];
+    unresolved: number;
+};
+/**
+ * Trim duplicate components by retaining all the properties. When two
+ * sightings of one component spell their bom-refs differently (case, or two
+ * ref schemes for the same identity), the first sighting's ref survives and
+ * every reference to the dropped ref, in the remaining components and in
+ * the dependency entries, is rewritten through an alias map.
  *
  * @param {Array} components Components
+ * @param {Array} [dependencies] Dependency entries, rewritten in place
  *
  * @returns {Array} Filtered components
  */
-export declare function trimComponents(components: any[]): any[];
+export declare function trimComponents(components: any[], dependencies?: any[]): any[];
 /**
  * Filter out invalid cryptographic-asset components from a component list.
  * Removes algorithm components without a valid cryptoProperties.oid and

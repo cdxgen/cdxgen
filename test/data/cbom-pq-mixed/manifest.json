@@ -1,0 +1,1856 @@
+{
+ "about": "Post-quantum mixed fixtures of issue 4930. Every parameter set of ML-KEM, ML-DSA and SLH-DSA appears as a source call, a same-set certificate, a different-set certificate of the same family and a standalone public key, combined into folders; classical controls pair code with certificate. The algorithms of each folder are what a scan must contain; they were written from the oracle runs recorded in `sets` and verified against the shared table.",
+ "generator": {
+  "node": "v26.13.1",
+  "openssl": "OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026)"
+ },
+ "sets": {
+  "ml-dsa-44": {
+   "name": "ML-DSA-44",
+   "oid": "2.16.840.1.101.3.4.3.17",
+   "algorithmFamily": "ML-DSA",
+   "primitive": "signature",
+   "parameterSet": "44",
+   "nistQuantumSecurityLevel": 2,
+   "nodeKeyType": "ml-dsa-44",
+   "openSslName": "ML-DSA-44"
+  },
+  "ml-dsa-65": {
+   "name": "ML-DSA-65",
+   "oid": "2.16.840.1.101.3.4.3.18",
+   "algorithmFamily": "ML-DSA",
+   "primitive": "signature",
+   "parameterSet": "65",
+   "nistQuantumSecurityLevel": 3,
+   "nodeKeyType": "ml-dsa-65",
+   "openSslName": "ML-DSA-65"
+  },
+  "ml-dsa-87": {
+   "name": "ML-DSA-87",
+   "oid": "2.16.840.1.101.3.4.3.19",
+   "algorithmFamily": "ML-DSA",
+   "primitive": "signature",
+   "parameterSet": "87",
+   "nistQuantumSecurityLevel": 5,
+   "nodeKeyType": "ml-dsa-87",
+   "openSslName": "ML-DSA-87"
+  },
+  "ml-kem-512": {
+   "name": "ML-KEM-512",
+   "oid": "2.16.840.1.101.3.4.4.1",
+   "algorithmFamily": "ML-KEM",
+   "primitive": "kem",
+   "parameterSet": "512",
+   "nistQuantumSecurityLevel": 1,
+   "nodeKeyType": "ml-kem-512",
+   "openSslName": "ML-KEM-512"
+  },
+  "ml-kem-768": {
+   "name": "ML-KEM-768",
+   "oid": "2.16.840.1.101.3.4.4.2",
+   "algorithmFamily": "ML-KEM",
+   "primitive": "kem",
+   "parameterSet": "768",
+   "nistQuantumSecurityLevel": 3,
+   "nodeKeyType": "ml-kem-768",
+   "openSslName": "ML-KEM-768"
+  },
+  "ml-kem-1024": {
+   "name": "ML-KEM-1024",
+   "oid": "2.16.840.1.101.3.4.4.3",
+   "algorithmFamily": "ML-KEM",
+   "primitive": "kem",
+   "parameterSet": "1024",
+   "nistQuantumSecurityLevel": 5,
+   "nodeKeyType": "ml-kem-1024",
+   "openSslName": "ML-KEM-1024"
+  },
+  "slh-dsa-sha2-128s": {
+   "name": "SLH-DSA-SHA2-128s",
+   "oid": "2.16.840.1.101.3.4.3.20",
+   "algorithmFamily": "SLH-DSA",
+   "primitive": "signature",
+   "parameterSet": "SHA2-128s",
+   "nistQuantumSecurityLevel": 1,
+   "nodeKeyType": "slh-dsa-sha2-128s",
+   "openSslName": "SLH-DSA-SHA2-128s"
+  },
+  "slh-dsa-sha2-128f": {
+   "name": "SLH-DSA-SHA2-128f",
+   "oid": "2.16.840.1.101.3.4.3.21",
+   "algorithmFamily": "SLH-DSA",
+   "primitive": "signature",
+   "parameterSet": "SHA2-128f",
+   "nistQuantumSecurityLevel": 1,
+   "nodeKeyType": "slh-dsa-sha2-128f",
+   "openSslName": "SLH-DSA-SHA2-128f"
+  },
+  "slh-dsa-sha2-192s": {
+   "name": "SLH-DSA-SHA2-192s",
+   "oid": "2.16.840.1.101.3.4.3.22",
+   "algorithmFamily": "SLH-DSA",
+   "primitive": "signature",
+   "parameterSet": "SHA2-192s",
+   "nistQuantumSecurityLevel": 3,
+   "nodeKeyType": "slh-dsa-sha2-192s",
+   "openSslName": "SLH-DSA-SHA2-192s"
+  },
+  "slh-dsa-sha2-192f": {
+   "name": "SLH-DSA-SHA2-192f",
+   "oid": "2.16.840.1.101.3.4.3.23",
+   "algorithmFamily": "SLH-DSA",
+   "primitive": "signature",
+   "parameterSet": "SHA2-192f",
+   "nistQuantumSecurityLevel": 3,
+   "nodeKeyType": "slh-dsa-sha2-192f",
+   "openSslName": "SLH-DSA-SHA2-192f"
+  },
+  "slh-dsa-sha2-256s": {
+   "name": "SLH-DSA-SHA2-256s",
+   "oid": "2.16.840.1.101.3.4.3.24",
+   "algorithmFamily": "SLH-DSA",
+   "primitive": "signature",
+   "parameterSet": "SHA2-256s",
+   "nistQuantumSecurityLevel": 5,
+   "nodeKeyType": "slh-dsa-sha2-256s",
+   "openSslName": "SLH-DSA-SHA2-256s"
+  },
+  "slh-dsa-sha2-256f": {
+   "name": "SLH-DSA-SHA2-256f",
+   "oid": "2.16.840.1.101.3.4.3.25",
+   "algorithmFamily": "SLH-DSA",
+   "primitive": "signature",
+   "parameterSet": "SHA2-256f",
+   "nistQuantumSecurityLevel": 5,
+   "nodeKeyType": "slh-dsa-sha2-256f",
+   "openSslName": "SLH-DSA-SHA2-256f"
+  },
+  "slh-dsa-shake-128s": {
+   "name": "SLH-DSA-SHAKE-128s",
+   "oid": "2.16.840.1.101.3.4.3.26",
+   "algorithmFamily": "SLH-DSA",
+   "primitive": "signature",
+   "parameterSet": "SHAKE-128s",
+   "nistQuantumSecurityLevel": 1,
+   "nodeKeyType": "slh-dsa-shake-128s",
+   "openSslName": "SLH-DSA-SHAKE-128s"
+  },
+  "slh-dsa-shake-128f": {
+   "name": "SLH-DSA-SHAKE-128f",
+   "oid": "2.16.840.1.101.3.4.3.27",
+   "algorithmFamily": "SLH-DSA",
+   "primitive": "signature",
+   "parameterSet": "SHAKE-128f",
+   "nistQuantumSecurityLevel": 1,
+   "nodeKeyType": "slh-dsa-shake-128f",
+   "openSslName": "SLH-DSA-SHAKE-128f"
+  },
+  "slh-dsa-shake-192s": {
+   "name": "SLH-DSA-SHAKE-192s",
+   "oid": "2.16.840.1.101.3.4.3.28",
+   "algorithmFamily": "SLH-DSA",
+   "primitive": "signature",
+   "parameterSet": "SHAKE-192s",
+   "nistQuantumSecurityLevel": 3,
+   "nodeKeyType": "slh-dsa-shake-192s",
+   "openSslName": "SLH-DSA-SHAKE-192s"
+  },
+  "slh-dsa-shake-192f": {
+   "name": "SLH-DSA-SHAKE-192f",
+   "oid": "2.16.840.1.101.3.4.3.29",
+   "algorithmFamily": "SLH-DSA",
+   "primitive": "signature",
+   "parameterSet": "SHAKE-192f",
+   "nistQuantumSecurityLevel": 3,
+   "nodeKeyType": "slh-dsa-shake-192f",
+   "openSslName": "SLH-DSA-SHAKE-192f"
+  },
+  "slh-dsa-shake-256s": {
+   "name": "SLH-DSA-SHAKE-256s",
+   "oid": "2.16.840.1.101.3.4.3.30",
+   "algorithmFamily": "SLH-DSA",
+   "primitive": "signature",
+   "parameterSet": "SHAKE-256s",
+   "nistQuantumSecurityLevel": 5,
+   "nodeKeyType": "slh-dsa-shake-256s",
+   "openSslName": "SLH-DSA-SHAKE-256s"
+  },
+  "slh-dsa-shake-256f": {
+   "name": "SLH-DSA-SHAKE-256f",
+   "oid": "2.16.840.1.101.3.4.3.31",
+   "algorithmFamily": "SLH-DSA",
+   "primitive": "signature",
+   "parameterSet": "SHAKE-256f",
+   "nistQuantumSecurityLevel": 5,
+   "nodeKeyType": "slh-dsa-shake-256f",
+   "openSslName": "SLH-DSA-SHAKE-256f"
+  }
+ },
+ "folders": {
+  "test/data/cbom-pq-mixed/ml-dsa/ml-dsa-44-code-only": {
+   "algorithms": [
+    {
+     "name": "ML-DSA-44",
+     "oid": "2.16.840.1.101.3.4.3.17",
+     "algorithmFamily": "ML-DSA",
+     "primitive": "signature",
+     "parameterSetIdentifier": "44",
+     "nistQuantumSecurityLevel": 2,
+     "cryptoFunctions": [
+      "keygen"
+     ]
+    }
+   ],
+   "certificates": 0,
+   "publicKeys": 2
+  },
+  "test/data/cbom-pq-mixed/ml-dsa/ml-dsa-44-everything": {
+   "algorithms": [
+    {
+     "name": "ML-DSA-44",
+     "oid": "2.16.840.1.101.3.4.3.17",
+     "algorithmFamily": "ML-DSA",
+     "primitive": "signature",
+     "parameterSetIdentifier": "44",
+     "nistQuantumSecurityLevel": 2,
+     "cryptoFunctions": [
+      "keygen"
+     ]
+    },
+    {
+     "name": "ML-DSA-65",
+     "oid": "2.16.840.1.101.3.4.3.18",
+     "algorithmFamily": "ML-DSA",
+     "primitive": "signature",
+     "parameterSetIdentifier": "65",
+     "nistQuantumSecurityLevel": 3
+    }
+   ],
+   "certificates": 2,
+   "publicKeys": 4
+  },
+  "test/data/cbom-pq-mixed/ml-dsa/ml-dsa-44-other-cert": {
+   "algorithms": [
+    {
+     "name": "ML-DSA-44",
+     "oid": "2.16.840.1.101.3.4.3.17",
+     "algorithmFamily": "ML-DSA",
+     "primitive": "signature",
+     "parameterSetIdentifier": "44",
+     "nistQuantumSecurityLevel": 2,
+     "cryptoFunctions": [
+      "keygen"
+     ]
+    },
+    {
+     "name": "ML-DSA-65",
+     "oid": "2.16.840.1.101.3.4.3.18",
+     "algorithmFamily": "ML-DSA",
+     "primitive": "signature",
+     "parameterSetIdentifier": "65",
+     "nistQuantumSecurityLevel": 3
+    }
+   ],
+   "certificates": 1,
+   "publicKeys": 3
+  },
+  "test/data/cbom-pq-mixed/ml-dsa/ml-dsa-44-same-cert": {
+   "algorithms": [
+    {
+     "name": "ML-DSA-44",
+     "oid": "2.16.840.1.101.3.4.3.17",
+     "algorithmFamily": "ML-DSA",
+     "primitive": "signature",
+     "parameterSetIdentifier": "44",
+     "nistQuantumSecurityLevel": 2,
+     "cryptoFunctions": [
+      "keygen"
+     ]
+    }
+   ],
+   "certificates": 1,
+   "publicKeys": 3
+  },
+  "test/data/cbom-pq-mixed/ml-dsa/ml-dsa-44-standalone-key": {
+   "algorithms": [
+    {
+     "name": "ML-DSA-44",
+     "oid": "2.16.840.1.101.3.4.3.17",
+     "algorithmFamily": "ML-DSA",
+     "primitive": "signature",
+     "parameterSetIdentifier": "44",
+     "nistQuantumSecurityLevel": 2,
+     "cryptoFunctions": [
+      "keygen"
+     ]
+    }
+   ],
+   "certificates": 0,
+   "publicKeys": 3
+  },
+  "test/data/cbom-pq-mixed/ml-dsa/ml-dsa-65-code-only": {
+   "algorithms": [
+    {
+     "name": "ML-DSA-65",
+     "oid": "2.16.840.1.101.3.4.3.18",
+     "algorithmFamily": "ML-DSA",
+     "primitive": "signature",
+     "parameterSetIdentifier": "65",
+     "nistQuantumSecurityLevel": 3,
+     "cryptoFunctions": [
+      "keygen"
+     ]
+    }
+   ],
+   "certificates": 0,
+   "publicKeys": 2
+  },
+  "test/data/cbom-pq-mixed/ml-dsa/ml-dsa-65-everything": {
+   "algorithms": [
+    {
+     "name": "ML-DSA-44",
+     "oid": "2.16.840.1.101.3.4.3.17",
+     "algorithmFamily": "ML-DSA",
+     "primitive": "signature",
+     "parameterSetIdentifier": "44",
+     "nistQuantumSecurityLevel": 2
+    },
+    {
+     "name": "ML-DSA-65",
+     "oid": "2.16.840.1.101.3.4.3.18",
+     "algorithmFamily": "ML-DSA",
+     "primitive": "signature",
+     "parameterSetIdentifier": "65",
+     "nistQuantumSecurityLevel": 3,
+     "cryptoFunctions": [
+      "keygen"
+     ]
+    }
+   ],
+   "certificates": 2,
+   "publicKeys": 4
+  },
+  "test/data/cbom-pq-mixed/ml-dsa/ml-dsa-65-other-cert": {
+   "algorithms": [
+    {
+     "name": "ML-DSA-44",
+     "oid": "2.16.840.1.101.3.4.3.17",
+     "algorithmFamily": "ML-DSA",
+     "primitive": "signature",
+     "parameterSetIdentifier": "44",
+     "nistQuantumSecurityLevel": 2
+    },
+    {
+     "name": "ML-DSA-65",
+     "oid": "2.16.840.1.101.3.4.3.18",
+     "algorithmFamily": "ML-DSA",
+     "primitive": "signature",
+     "parameterSetIdentifier": "65",
+     "nistQuantumSecurityLevel": 3,
+     "cryptoFunctions": [
+      "keygen"
+     ]
+    }
+   ],
+   "certificates": 1,
+   "publicKeys": 3
+  },
+  "test/data/cbom-pq-mixed/ml-dsa/ml-dsa-65-same-cert": {
+   "algorithms": [
+    {
+     "name": "ML-DSA-65",
+     "oid": "2.16.840.1.101.3.4.3.18",
+     "algorithmFamily": "ML-DSA",
+     "primitive": "signature",
+     "parameterSetIdentifier": "65",
+     "nistQuantumSecurityLevel": 3,
+     "cryptoFunctions": [
+      "keygen"
+     ]
+    }
+   ],
+   "certificates": 1,
+   "publicKeys": 3
+  },
+  "test/data/cbom-pq-mixed/ml-dsa/ml-dsa-65-standalone-key": {
+   "algorithms": [
+    {
+     "name": "ML-DSA-65",
+     "oid": "2.16.840.1.101.3.4.3.18",
+     "algorithmFamily": "ML-DSA",
+     "primitive": "signature",
+     "parameterSetIdentifier": "65",
+     "nistQuantumSecurityLevel": 3,
+     "cryptoFunctions": [
+      "keygen"
+     ]
+    }
+   ],
+   "certificates": 0,
+   "publicKeys": 3
+  },
+  "test/data/cbom-pq-mixed/ml-dsa/ml-dsa-87-code-only": {
+   "algorithms": [
+    {
+     "name": "ML-DSA-87",
+     "oid": "2.16.840.1.101.3.4.3.19",
+     "algorithmFamily": "ML-DSA",
+     "primitive": "signature",
+     "parameterSetIdentifier": "87",
+     "nistQuantumSecurityLevel": 5,
+     "cryptoFunctions": [
+      "keygen"
+     ]
+    }
+   ],
+   "certificates": 0,
+   "publicKeys": 2
+  },
+  "test/data/cbom-pq-mixed/ml-dsa/ml-dsa-87-everything": {
+   "algorithms": [
+    {
+     "name": "ML-DSA-44",
+     "oid": "2.16.840.1.101.3.4.3.17",
+     "algorithmFamily": "ML-DSA",
+     "primitive": "signature",
+     "parameterSetIdentifier": "44",
+     "nistQuantumSecurityLevel": 2
+    },
+    {
+     "name": "ML-DSA-87",
+     "oid": "2.16.840.1.101.3.4.3.19",
+     "algorithmFamily": "ML-DSA",
+     "primitive": "signature",
+     "parameterSetIdentifier": "87",
+     "nistQuantumSecurityLevel": 5,
+     "cryptoFunctions": [
+      "keygen"
+     ]
+    }
+   ],
+   "certificates": 2,
+   "publicKeys": 4
+  },
+  "test/data/cbom-pq-mixed/ml-dsa/ml-dsa-87-other-cert": {
+   "algorithms": [
+    {
+     "name": "ML-DSA-44",
+     "oid": "2.16.840.1.101.3.4.3.17",
+     "algorithmFamily": "ML-DSA",
+     "primitive": "signature",
+     "parameterSetIdentifier": "44",
+     "nistQuantumSecurityLevel": 2
+    },
+    {
+     "name": "ML-DSA-87",
+     "oid": "2.16.840.1.101.3.4.3.19",
+     "algorithmFamily": "ML-DSA",
+     "primitive": "signature",
+     "parameterSetIdentifier": "87",
+     "nistQuantumSecurityLevel": 5,
+     "cryptoFunctions": [
+      "keygen"
+     ]
+    }
+   ],
+   "certificates": 1,
+   "publicKeys": 3
+  },
+  "test/data/cbom-pq-mixed/ml-dsa/ml-dsa-87-same-cert": {
+   "algorithms": [
+    {
+     "name": "ML-DSA-87",
+     "oid": "2.16.840.1.101.3.4.3.19",
+     "algorithmFamily": "ML-DSA",
+     "primitive": "signature",
+     "parameterSetIdentifier": "87",
+     "nistQuantumSecurityLevel": 5,
+     "cryptoFunctions": [
+      "keygen"
+     ]
+    }
+   ],
+   "certificates": 1,
+   "publicKeys": 3
+  },
+  "test/data/cbom-pq-mixed/ml-dsa/ml-dsa-87-standalone-key": {
+   "algorithms": [
+    {
+     "name": "ML-DSA-87",
+     "oid": "2.16.840.1.101.3.4.3.19",
+     "algorithmFamily": "ML-DSA",
+     "primitive": "signature",
+     "parameterSetIdentifier": "87",
+     "nistQuantumSecurityLevel": 5,
+     "cryptoFunctions": [
+      "keygen"
+     ]
+    }
+   ],
+   "certificates": 0,
+   "publicKeys": 3
+  },
+  "test/data/cbom-pq-mixed/ml-kem/ml-kem-1024-code-only": {
+   "algorithms": [
+    {
+     "name": "ML-KEM-1024",
+     "oid": "2.16.840.1.101.3.4.4.3",
+     "algorithmFamily": "ML-KEM",
+     "primitive": "kem",
+     "parameterSetIdentifier": "1024",
+     "nistQuantumSecurityLevel": 5,
+     "cryptoFunctions": [
+      "keygen"
+     ]
+    }
+   ],
+   "certificates": 0,
+   "publicKeys": 2
+  },
+  "test/data/cbom-pq-mixed/ml-kem/ml-kem-1024-everything": {
+   "algorithms": [
+    {
+     "name": "ML-DSA-87",
+     "oid": "2.16.840.1.101.3.4.3.19",
+     "algorithmFamily": "ML-DSA",
+     "primitive": "signature",
+     "parameterSetIdentifier": "87",
+     "nistQuantumSecurityLevel": 5
+    },
+    {
+     "name": "ML-KEM-1024",
+     "oid": "2.16.840.1.101.3.4.4.3",
+     "algorithmFamily": "ML-KEM",
+     "primitive": "kem",
+     "parameterSetIdentifier": "1024",
+     "nistQuantumSecurityLevel": 5,
+     "cryptoFunctions": [
+      "keygen"
+     ]
+    },
+    {
+     "name": "ML-KEM-512",
+     "oid": "2.16.840.1.101.3.4.4.1",
+     "algorithmFamily": "ML-KEM",
+     "primitive": "kem",
+     "parameterSetIdentifier": "512",
+     "nistQuantumSecurityLevel": 1
+    }
+   ],
+   "certificates": 2,
+   "publicKeys": 4
+  },
+  "test/data/cbom-pq-mixed/ml-kem/ml-kem-1024-other-cert": {
+   "algorithms": [
+    {
+     "name": "ML-DSA-87",
+     "oid": "2.16.840.1.101.3.4.3.19",
+     "algorithmFamily": "ML-DSA",
+     "primitive": "signature",
+     "parameterSetIdentifier": "87",
+     "nistQuantumSecurityLevel": 5
+    },
+    {
+     "name": "ML-KEM-1024",
+     "oid": "2.16.840.1.101.3.4.4.3",
+     "algorithmFamily": "ML-KEM",
+     "primitive": "kem",
+     "parameterSetIdentifier": "1024",
+     "nistQuantumSecurityLevel": 5,
+     "cryptoFunctions": [
+      "keygen"
+     ]
+    },
+    {
+     "name": "ML-KEM-512",
+     "oid": "2.16.840.1.101.3.4.4.1",
+     "algorithmFamily": "ML-KEM",
+     "primitive": "kem",
+     "parameterSetIdentifier": "512",
+     "nistQuantumSecurityLevel": 1
+    }
+   ],
+   "certificates": 1,
+   "publicKeys": 3
+  },
+  "test/data/cbom-pq-mixed/ml-kem/ml-kem-1024-same-cert": {
+   "algorithms": [
+    {
+     "name": "ML-DSA-87",
+     "oid": "2.16.840.1.101.3.4.3.19",
+     "algorithmFamily": "ML-DSA",
+     "primitive": "signature",
+     "parameterSetIdentifier": "87",
+     "nistQuantumSecurityLevel": 5
+    },
+    {
+     "name": "ML-KEM-1024",
+     "oid": "2.16.840.1.101.3.4.4.3",
+     "algorithmFamily": "ML-KEM",
+     "primitive": "kem",
+     "parameterSetIdentifier": "1024",
+     "nistQuantumSecurityLevel": 5,
+     "cryptoFunctions": [
+      "keygen"
+     ]
+    }
+   ],
+   "certificates": 1,
+   "publicKeys": 3
+  },
+  "test/data/cbom-pq-mixed/ml-kem/ml-kem-1024-standalone-key": {
+   "algorithms": [
+    {
+     "name": "ML-KEM-1024",
+     "oid": "2.16.840.1.101.3.4.4.3",
+     "algorithmFamily": "ML-KEM",
+     "primitive": "kem",
+     "parameterSetIdentifier": "1024",
+     "nistQuantumSecurityLevel": 5,
+     "cryptoFunctions": [
+      "keygen"
+     ]
+    }
+   ],
+   "certificates": 0,
+   "publicKeys": 3
+  },
+  "test/data/cbom-pq-mixed/ml-kem/ml-kem-512-code-only": {
+   "algorithms": [
+    {
+     "name": "ML-KEM-512",
+     "oid": "2.16.840.1.101.3.4.4.1",
+     "algorithmFamily": "ML-KEM",
+     "primitive": "kem",
+     "parameterSetIdentifier": "512",
+     "nistQuantumSecurityLevel": 1,
+     "cryptoFunctions": [
+      "keygen"
+     ]
+    }
+   ],
+   "certificates": 0,
+   "publicKeys": 2
+  },
+  "test/data/cbom-pq-mixed/ml-kem/ml-kem-512-everything": {
+   "algorithms": [
+    {
+     "name": "ML-DSA-87",
+     "oid": "2.16.840.1.101.3.4.3.19",
+     "algorithmFamily": "ML-DSA",
+     "primitive": "signature",
+     "parameterSetIdentifier": "87",
+     "nistQuantumSecurityLevel": 5
+    },
+    {
+     "name": "ML-KEM-512",
+     "oid": "2.16.840.1.101.3.4.4.1",
+     "algorithmFamily": "ML-KEM",
+     "primitive": "kem",
+     "parameterSetIdentifier": "512",
+     "nistQuantumSecurityLevel": 1,
+     "cryptoFunctions": [
+      "keygen"
+     ]
+    },
+    {
+     "name": "ML-KEM-768",
+     "oid": "2.16.840.1.101.3.4.4.2",
+     "algorithmFamily": "ML-KEM",
+     "primitive": "kem",
+     "parameterSetIdentifier": "768",
+     "nistQuantumSecurityLevel": 3
+    }
+   ],
+   "certificates": 2,
+   "publicKeys": 4
+  },
+  "test/data/cbom-pq-mixed/ml-kem/ml-kem-512-other-cert": {
+   "algorithms": [
+    {
+     "name": "ML-DSA-87",
+     "oid": "2.16.840.1.101.3.4.3.19",
+     "algorithmFamily": "ML-DSA",
+     "primitive": "signature",
+     "parameterSetIdentifier": "87",
+     "nistQuantumSecurityLevel": 5
+    },
+    {
+     "name": "ML-KEM-512",
+     "oid": "2.16.840.1.101.3.4.4.1",
+     "algorithmFamily": "ML-KEM",
+     "primitive": "kem",
+     "parameterSetIdentifier": "512",
+     "nistQuantumSecurityLevel": 1,
+     "cryptoFunctions": [
+      "keygen"
+     ]
+    },
+    {
+     "name": "ML-KEM-768",
+     "oid": "2.16.840.1.101.3.4.4.2",
+     "algorithmFamily": "ML-KEM",
+     "primitive": "kem",
+     "parameterSetIdentifier": "768",
+     "nistQuantumSecurityLevel": 3
+    }
+   ],
+   "certificates": 1,
+   "publicKeys": 3
+  },
+  "test/data/cbom-pq-mixed/ml-kem/ml-kem-512-same-cert": {
+   "algorithms": [
+    {
+     "name": "ML-DSA-87",
+     "oid": "2.16.840.1.101.3.4.3.19",
+     "algorithmFamily": "ML-DSA",
+     "primitive": "signature",
+     "parameterSetIdentifier": "87",
+     "nistQuantumSecurityLevel": 5
+    },
+    {
+     "name": "ML-KEM-512",
+     "oid": "2.16.840.1.101.3.4.4.1",
+     "algorithmFamily": "ML-KEM",
+     "primitive": "kem",
+     "parameterSetIdentifier": "512",
+     "nistQuantumSecurityLevel": 1,
+     "cryptoFunctions": [
+      "keygen"
+     ]
+    }
+   ],
+   "certificates": 1,
+   "publicKeys": 3
+  },
+  "test/data/cbom-pq-mixed/ml-kem/ml-kem-512-standalone-key": {
+   "algorithms": [
+    {
+     "name": "ML-KEM-512",
+     "oid": "2.16.840.1.101.3.4.4.1",
+     "algorithmFamily": "ML-KEM",
+     "primitive": "kem",
+     "parameterSetIdentifier": "512",
+     "nistQuantumSecurityLevel": 1,
+     "cryptoFunctions": [
+      "keygen"
+     ]
+    }
+   ],
+   "certificates": 0,
+   "publicKeys": 3
+  },
+  "test/data/cbom-pq-mixed/ml-kem/ml-kem-768-code-only": {
+   "algorithms": [
+    {
+     "name": "ML-KEM-768",
+     "oid": "2.16.840.1.101.3.4.4.2",
+     "algorithmFamily": "ML-KEM",
+     "primitive": "kem",
+     "parameterSetIdentifier": "768",
+     "nistQuantumSecurityLevel": 3,
+     "cryptoFunctions": [
+      "keygen"
+     ]
+    }
+   ],
+   "certificates": 0,
+   "publicKeys": 2
+  },
+  "test/data/cbom-pq-mixed/ml-kem/ml-kem-768-everything": {
+   "algorithms": [
+    {
+     "name": "ML-DSA-87",
+     "oid": "2.16.840.1.101.3.4.3.19",
+     "algorithmFamily": "ML-DSA",
+     "primitive": "signature",
+     "parameterSetIdentifier": "87",
+     "nistQuantumSecurityLevel": 5
+    },
+    {
+     "name": "ML-KEM-512",
+     "oid": "2.16.840.1.101.3.4.4.1",
+     "algorithmFamily": "ML-KEM",
+     "primitive": "kem",
+     "parameterSetIdentifier": "512",
+     "nistQuantumSecurityLevel": 1
+    },
+    {
+     "name": "ML-KEM-768",
+     "oid": "2.16.840.1.101.3.4.4.2",
+     "algorithmFamily": "ML-KEM",
+     "primitive": "kem",
+     "parameterSetIdentifier": "768",
+     "nistQuantumSecurityLevel": 3,
+     "cryptoFunctions": [
+      "keygen"
+     ]
+    }
+   ],
+   "certificates": 2,
+   "publicKeys": 4
+  },
+  "test/data/cbom-pq-mixed/ml-kem/ml-kem-768-other-cert": {
+   "algorithms": [
+    {
+     "name": "ML-DSA-87",
+     "oid": "2.16.840.1.101.3.4.3.19",
+     "algorithmFamily": "ML-DSA",
+     "primitive": "signature",
+     "parameterSetIdentifier": "87",
+     "nistQuantumSecurityLevel": 5
+    },
+    {
+     "name": "ML-KEM-512",
+     "oid": "2.16.840.1.101.3.4.4.1",
+     "algorithmFamily": "ML-KEM",
+     "primitive": "kem",
+     "parameterSetIdentifier": "512",
+     "nistQuantumSecurityLevel": 1
+    },
+    {
+     "name": "ML-KEM-768",
+     "oid": "2.16.840.1.101.3.4.4.2",
+     "algorithmFamily": "ML-KEM",
+     "primitive": "kem",
+     "parameterSetIdentifier": "768",
+     "nistQuantumSecurityLevel": 3,
+     "cryptoFunctions": [
+      "keygen"
+     ]
+    }
+   ],
+   "certificates": 1,
+   "publicKeys": 3
+  },
+  "test/data/cbom-pq-mixed/ml-kem/ml-kem-768-same-cert": {
+   "algorithms": [
+    {
+     "name": "ML-DSA-87",
+     "oid": "2.16.840.1.101.3.4.3.19",
+     "algorithmFamily": "ML-DSA",
+     "primitive": "signature",
+     "parameterSetIdentifier": "87",
+     "nistQuantumSecurityLevel": 5
+    },
+    {
+     "name": "ML-KEM-768",
+     "oid": "2.16.840.1.101.3.4.4.2",
+     "algorithmFamily": "ML-KEM",
+     "primitive": "kem",
+     "parameterSetIdentifier": "768",
+     "nistQuantumSecurityLevel": 3,
+     "cryptoFunctions": [
+      "keygen"
+     ]
+    }
+   ],
+   "certificates": 1,
+   "publicKeys": 3
+  },
+  "test/data/cbom-pq-mixed/ml-kem/ml-kem-768-standalone-key": {
+   "algorithms": [
+    {
+     "name": "ML-KEM-768",
+     "oid": "2.16.840.1.101.3.4.4.2",
+     "algorithmFamily": "ML-KEM",
+     "primitive": "kem",
+     "parameterSetIdentifier": "768",
+     "nistQuantumSecurityLevel": 3,
+     "cryptoFunctions": [
+      "keygen"
+     ]
+    }
+   ],
+   "certificates": 0,
+   "publicKeys": 3
+  },
+  "test/data/cbom-pq-mixed/slh-dsa/slh-dsa-sha2-128f-code-only": {
+   "algorithms": [
+    {
+     "name": "SLH-DSA-SHA2-128f",
+     "oid": "2.16.840.1.101.3.4.3.21",
+     "algorithmFamily": "SLH-DSA",
+     "primitive": "signature",
+     "parameterSetIdentifier": "SHA2-128f",
+     "nistQuantumSecurityLevel": 1,
+     "cryptoFunctions": [
+      "keygen"
+     ]
+    }
+   ],
+   "certificates": 0,
+   "publicKeys": 2
+  },
+  "test/data/cbom-pq-mixed/slh-dsa/slh-dsa-sha2-128f-everything": {
+   "algorithms": [
+    {
+     "name": "SLH-DSA-SHA2-128f",
+     "oid": "2.16.840.1.101.3.4.3.21",
+     "algorithmFamily": "SLH-DSA",
+     "primitive": "signature",
+     "parameterSetIdentifier": "SHA2-128f",
+     "nistQuantumSecurityLevel": 1,
+     "cryptoFunctions": [
+      "keygen"
+     ]
+    }
+   ],
+   "certificates": 1,
+   "publicKeys": 3
+  },
+  "test/data/cbom-pq-mixed/slh-dsa/slh-dsa-sha2-128f-same-cert": {
+   "algorithms": [
+    {
+     "name": "SLH-DSA-SHA2-128f",
+     "oid": "2.16.840.1.101.3.4.3.21",
+     "algorithmFamily": "SLH-DSA",
+     "primitive": "signature",
+     "parameterSetIdentifier": "SHA2-128f",
+     "nistQuantumSecurityLevel": 1,
+     "cryptoFunctions": [
+      "keygen"
+     ]
+    }
+   ],
+   "certificates": 1,
+   "publicKeys": 3
+  },
+  "test/data/cbom-pq-mixed/slh-dsa/slh-dsa-sha2-128f-standalone-key": {
+   "algorithms": [
+    {
+     "name": "SLH-DSA-SHA2-128f",
+     "oid": "2.16.840.1.101.3.4.3.21",
+     "algorithmFamily": "SLH-DSA",
+     "primitive": "signature",
+     "parameterSetIdentifier": "SHA2-128f",
+     "nistQuantumSecurityLevel": 1,
+     "cryptoFunctions": [
+      "keygen"
+     ]
+    }
+   ],
+   "certificates": 0,
+   "publicKeys": 3
+  },
+  "test/data/cbom-pq-mixed/slh-dsa/slh-dsa-sha2-128s-code-only": {
+   "algorithms": [
+    {
+     "name": "SLH-DSA-SHA2-128s",
+     "oid": "2.16.840.1.101.3.4.3.20",
+     "algorithmFamily": "SLH-DSA",
+     "primitive": "signature",
+     "parameterSetIdentifier": "SHA2-128s",
+     "nistQuantumSecurityLevel": 1,
+     "cryptoFunctions": [
+      "keygen"
+     ]
+    }
+   ],
+   "certificates": 0,
+   "publicKeys": 2
+  },
+  "test/data/cbom-pq-mixed/slh-dsa/slh-dsa-sha2-128s-everything": {
+   "algorithms": [
+    {
+     "name": "SLH-DSA-SHA2-128s",
+     "oid": "2.16.840.1.101.3.4.3.20",
+     "algorithmFamily": "SLH-DSA",
+     "primitive": "signature",
+     "parameterSetIdentifier": "SHA2-128s",
+     "nistQuantumSecurityLevel": 1,
+     "cryptoFunctions": [
+      "keygen"
+     ]
+    }
+   ],
+   "certificates": 1,
+   "publicKeys": 3
+  },
+  "test/data/cbom-pq-mixed/slh-dsa/slh-dsa-sha2-128s-same-cert": {
+   "algorithms": [
+    {
+     "name": "SLH-DSA-SHA2-128s",
+     "oid": "2.16.840.1.101.3.4.3.20",
+     "algorithmFamily": "SLH-DSA",
+     "primitive": "signature",
+     "parameterSetIdentifier": "SHA2-128s",
+     "nistQuantumSecurityLevel": 1,
+     "cryptoFunctions": [
+      "keygen"
+     ]
+    }
+   ],
+   "certificates": 1,
+   "publicKeys": 3
+  },
+  "test/data/cbom-pq-mixed/slh-dsa/slh-dsa-sha2-128s-standalone-key": {
+   "algorithms": [
+    {
+     "name": "SLH-DSA-SHA2-128s",
+     "oid": "2.16.840.1.101.3.4.3.20",
+     "algorithmFamily": "SLH-DSA",
+     "primitive": "signature",
+     "parameterSetIdentifier": "SHA2-128s",
+     "nistQuantumSecurityLevel": 1,
+     "cryptoFunctions": [
+      "keygen"
+     ]
+    }
+   ],
+   "certificates": 0,
+   "publicKeys": 3
+  },
+  "test/data/cbom-pq-mixed/slh-dsa/slh-dsa-sha2-192f-code-only": {
+   "algorithms": [
+    {
+     "name": "SLH-DSA-SHA2-192f",
+     "oid": "2.16.840.1.101.3.4.3.23",
+     "algorithmFamily": "SLH-DSA",
+     "primitive": "signature",
+     "parameterSetIdentifier": "SHA2-192f",
+     "nistQuantumSecurityLevel": 3,
+     "cryptoFunctions": [
+      "keygen"
+     ]
+    }
+   ],
+   "certificates": 0,
+   "publicKeys": 2
+  },
+  "test/data/cbom-pq-mixed/slh-dsa/slh-dsa-sha2-192f-everything": {
+   "algorithms": [
+    {
+     "name": "SLH-DSA-SHA2-192f",
+     "oid": "2.16.840.1.101.3.4.3.23",
+     "algorithmFamily": "SLH-DSA",
+     "primitive": "signature",
+     "parameterSetIdentifier": "SHA2-192f",
+     "nistQuantumSecurityLevel": 3,
+     "cryptoFunctions": [
+      "keygen"
+     ]
+    }
+   ],
+   "certificates": 1,
+   "publicKeys": 3
+  },
+  "test/data/cbom-pq-mixed/slh-dsa/slh-dsa-sha2-192f-same-cert": {
+   "algorithms": [
+    {
+     "name": "SLH-DSA-SHA2-192f",
+     "oid": "2.16.840.1.101.3.4.3.23",
+     "algorithmFamily": "SLH-DSA",
+     "primitive": "signature",
+     "parameterSetIdentifier": "SHA2-192f",
+     "nistQuantumSecurityLevel": 3,
+     "cryptoFunctions": [
+      "keygen"
+     ]
+    }
+   ],
+   "certificates": 1,
+   "publicKeys": 3
+  },
+  "test/data/cbom-pq-mixed/slh-dsa/slh-dsa-sha2-192f-standalone-key": {
+   "algorithms": [
+    {
+     "name": "SLH-DSA-SHA2-192f",
+     "oid": "2.16.840.1.101.3.4.3.23",
+     "algorithmFamily": "SLH-DSA",
+     "primitive": "signature",
+     "parameterSetIdentifier": "SHA2-192f",
+     "nistQuantumSecurityLevel": 3,
+     "cryptoFunctions": [
+      "keygen"
+     ]
+    }
+   ],
+   "certificates": 0,
+   "publicKeys": 3
+  },
+  "test/data/cbom-pq-mixed/slh-dsa/slh-dsa-sha2-192s-code-only": {
+   "algorithms": [
+    {
+     "name": "SLH-DSA-SHA2-192s",
+     "oid": "2.16.840.1.101.3.4.3.22",
+     "algorithmFamily": "SLH-DSA",
+     "primitive": "signature",
+     "parameterSetIdentifier": "SHA2-192s",
+     "nistQuantumSecurityLevel": 3,
+     "cryptoFunctions": [
+      "keygen"
+     ]
+    }
+   ],
+   "certificates": 0,
+   "publicKeys": 2
+  },
+  "test/data/cbom-pq-mixed/slh-dsa/slh-dsa-sha2-192s-everything": {
+   "algorithms": [
+    {
+     "name": "SLH-DSA-SHA2-192s",
+     "oid": "2.16.840.1.101.3.4.3.22",
+     "algorithmFamily": "SLH-DSA",
+     "primitive": "signature",
+     "parameterSetIdentifier": "SHA2-192s",
+     "nistQuantumSecurityLevel": 3,
+     "cryptoFunctions": [
+      "keygen"
+     ]
+    }
+   ],
+   "certificates": 1,
+   "publicKeys": 3
+  },
+  "test/data/cbom-pq-mixed/slh-dsa/slh-dsa-sha2-192s-same-cert": {
+   "algorithms": [
+    {
+     "name": "SLH-DSA-SHA2-192s",
+     "oid": "2.16.840.1.101.3.4.3.22",
+     "algorithmFamily": "SLH-DSA",
+     "primitive": "signature",
+     "parameterSetIdentifier": "SHA2-192s",
+     "nistQuantumSecurityLevel": 3,
+     "cryptoFunctions": [
+      "keygen"
+     ]
+    }
+   ],
+   "certificates": 1,
+   "publicKeys": 3
+  },
+  "test/data/cbom-pq-mixed/slh-dsa/slh-dsa-sha2-192s-standalone-key": {
+   "algorithms": [
+    {
+     "name": "SLH-DSA-SHA2-192s",
+     "oid": "2.16.840.1.101.3.4.3.22",
+     "algorithmFamily": "SLH-DSA",
+     "primitive": "signature",
+     "parameterSetIdentifier": "SHA2-192s",
+     "nistQuantumSecurityLevel": 3,
+     "cryptoFunctions": [
+      "keygen"
+     ]
+    }
+   ],
+   "certificates": 0,
+   "publicKeys": 3
+  },
+  "test/data/cbom-pq-mixed/slh-dsa/slh-dsa-sha2-256f-code-only": {
+   "algorithms": [
+    {
+     "name": "SLH-DSA-SHA2-256f",
+     "oid": "2.16.840.1.101.3.4.3.25",
+     "algorithmFamily": "SLH-DSA",
+     "primitive": "signature",
+     "parameterSetIdentifier": "SHA2-256f",
+     "nistQuantumSecurityLevel": 5,
+     "cryptoFunctions": [
+      "keygen"
+     ]
+    }
+   ],
+   "certificates": 0,
+   "publicKeys": 2
+  },
+  "test/data/cbom-pq-mixed/slh-dsa/slh-dsa-sha2-256f-everything": {
+   "algorithms": [
+    {
+     "name": "SLH-DSA-SHA2-256f",
+     "oid": "2.16.840.1.101.3.4.3.25",
+     "algorithmFamily": "SLH-DSA",
+     "primitive": "signature",
+     "parameterSetIdentifier": "SHA2-256f",
+     "nistQuantumSecurityLevel": 5,
+     "cryptoFunctions": [
+      "keygen"
+     ]
+    }
+   ],
+   "certificates": 1,
+   "publicKeys": 3
+  },
+  "test/data/cbom-pq-mixed/slh-dsa/slh-dsa-sha2-256f-same-cert": {
+   "algorithms": [
+    {
+     "name": "SLH-DSA-SHA2-256f",
+     "oid": "2.16.840.1.101.3.4.3.25",
+     "algorithmFamily": "SLH-DSA",
+     "primitive": "signature",
+     "parameterSetIdentifier": "SHA2-256f",
+     "nistQuantumSecurityLevel": 5,
+     "cryptoFunctions": [
+      "keygen"
+     ]
+    }
+   ],
+   "certificates": 1,
+   "publicKeys": 3
+  },
+  "test/data/cbom-pq-mixed/slh-dsa/slh-dsa-sha2-256f-standalone-key": {
+   "algorithms": [
+    {
+     "name": "SLH-DSA-SHA2-256f",
+     "oid": "2.16.840.1.101.3.4.3.25",
+     "algorithmFamily": "SLH-DSA",
+     "primitive": "signature",
+     "parameterSetIdentifier": "SHA2-256f",
+     "nistQuantumSecurityLevel": 5,
+     "cryptoFunctions": [
+      "keygen"
+     ]
+    }
+   ],
+   "certificates": 0,
+   "publicKeys": 3
+  },
+  "test/data/cbom-pq-mixed/slh-dsa/slh-dsa-sha2-256s-code-only": {
+   "algorithms": [
+    {
+     "name": "SLH-DSA-SHA2-256s",
+     "oid": "2.16.840.1.101.3.4.3.24",
+     "algorithmFamily": "SLH-DSA",
+     "primitive": "signature",
+     "parameterSetIdentifier": "SHA2-256s",
+     "nistQuantumSecurityLevel": 5,
+     "cryptoFunctions": [
+      "keygen"
+     ]
+    }
+   ],
+   "certificates": 0,
+   "publicKeys": 2
+  },
+  "test/data/cbom-pq-mixed/slh-dsa/slh-dsa-sha2-256s-everything": {
+   "algorithms": [
+    {
+     "name": "SLH-DSA-SHA2-256s",
+     "oid": "2.16.840.1.101.3.4.3.24",
+     "algorithmFamily": "SLH-DSA",
+     "primitive": "signature",
+     "parameterSetIdentifier": "SHA2-256s",
+     "nistQuantumSecurityLevel": 5,
+     "cryptoFunctions": [
+      "keygen"
+     ]
+    }
+   ],
+   "certificates": 1,
+   "publicKeys": 3
+  },
+  "test/data/cbom-pq-mixed/slh-dsa/slh-dsa-sha2-256s-same-cert": {
+   "algorithms": [
+    {
+     "name": "SLH-DSA-SHA2-256s",
+     "oid": "2.16.840.1.101.3.4.3.24",
+     "algorithmFamily": "SLH-DSA",
+     "primitive": "signature",
+     "parameterSetIdentifier": "SHA2-256s",
+     "nistQuantumSecurityLevel": 5,
+     "cryptoFunctions": [
+      "keygen"
+     ]
+    }
+   ],
+   "certificates": 1,
+   "publicKeys": 3
+  },
+  "test/data/cbom-pq-mixed/slh-dsa/slh-dsa-sha2-256s-standalone-key": {
+   "algorithms": [
+    {
+     "name": "SLH-DSA-SHA2-256s",
+     "oid": "2.16.840.1.101.3.4.3.24",
+     "algorithmFamily": "SLH-DSA",
+     "primitive": "signature",
+     "parameterSetIdentifier": "SHA2-256s",
+     "nistQuantumSecurityLevel": 5,
+     "cryptoFunctions": [
+      "keygen"
+     ]
+    }
+   ],
+   "certificates": 0,
+   "publicKeys": 3
+  },
+  "test/data/cbom-pq-mixed/slh-dsa/slh-dsa-shake-128f-code-only": {
+   "algorithms": [
+    {
+     "name": "SLH-DSA-SHAKE-128f",
+     "oid": "2.16.840.1.101.3.4.3.27",
+     "algorithmFamily": "SLH-DSA",
+     "primitive": "signature",
+     "parameterSetIdentifier": "SHAKE-128f",
+     "nistQuantumSecurityLevel": 1,
+     "cryptoFunctions": [
+      "keygen"
+     ]
+    }
+   ],
+   "certificates": 0,
+   "publicKeys": 2
+  },
+  "test/data/cbom-pq-mixed/slh-dsa/slh-dsa-shake-128f-everything": {
+   "algorithms": [
+    {
+     "name": "SLH-DSA-SHAKE-128f",
+     "oid": "2.16.840.1.101.3.4.3.27",
+     "algorithmFamily": "SLH-DSA",
+     "primitive": "signature",
+     "parameterSetIdentifier": "SHAKE-128f",
+     "nistQuantumSecurityLevel": 1,
+     "cryptoFunctions": [
+      "keygen"
+     ]
+    }
+   ],
+   "certificates": 1,
+   "publicKeys": 3
+  },
+  "test/data/cbom-pq-mixed/slh-dsa/slh-dsa-shake-128f-same-cert": {
+   "algorithms": [
+    {
+     "name": "SLH-DSA-SHAKE-128f",
+     "oid": "2.16.840.1.101.3.4.3.27",
+     "algorithmFamily": "SLH-DSA",
+     "primitive": "signature",
+     "parameterSetIdentifier": "SHAKE-128f",
+     "nistQuantumSecurityLevel": 1,
+     "cryptoFunctions": [
+      "keygen"
+     ]
+    }
+   ],
+   "certificates": 1,
+   "publicKeys": 3
+  },
+  "test/data/cbom-pq-mixed/slh-dsa/slh-dsa-shake-128f-standalone-key": {
+   "algorithms": [
+    {
+     "name": "SLH-DSA-SHAKE-128f",
+     "oid": "2.16.840.1.101.3.4.3.27",
+     "algorithmFamily": "SLH-DSA",
+     "primitive": "signature",
+     "parameterSetIdentifier": "SHAKE-128f",
+     "nistQuantumSecurityLevel": 1,
+     "cryptoFunctions": [
+      "keygen"
+     ]
+    }
+   ],
+   "certificates": 0,
+   "publicKeys": 3
+  },
+  "test/data/cbom-pq-mixed/slh-dsa/slh-dsa-shake-128s-code-only": {
+   "algorithms": [
+    {
+     "name": "SLH-DSA-SHAKE-128s",
+     "oid": "2.16.840.1.101.3.4.3.26",
+     "algorithmFamily": "SLH-DSA",
+     "primitive": "signature",
+     "parameterSetIdentifier": "SHAKE-128s",
+     "nistQuantumSecurityLevel": 1,
+     "cryptoFunctions": [
+      "keygen"
+     ]
+    }
+   ],
+   "certificates": 0,
+   "publicKeys": 2
+  },
+  "test/data/cbom-pq-mixed/slh-dsa/slh-dsa-shake-128s-everything": {
+   "algorithms": [
+    {
+     "name": "SLH-DSA-SHAKE-128s",
+     "oid": "2.16.840.1.101.3.4.3.26",
+     "algorithmFamily": "SLH-DSA",
+     "primitive": "signature",
+     "parameterSetIdentifier": "SHAKE-128s",
+     "nistQuantumSecurityLevel": 1,
+     "cryptoFunctions": [
+      "keygen"
+     ]
+    }
+   ],
+   "certificates": 1,
+   "publicKeys": 3
+  },
+  "test/data/cbom-pq-mixed/slh-dsa/slh-dsa-shake-128s-same-cert": {
+   "algorithms": [
+    {
+     "name": "SLH-DSA-SHAKE-128s",
+     "oid": "2.16.840.1.101.3.4.3.26",
+     "algorithmFamily": "SLH-DSA",
+     "primitive": "signature",
+     "parameterSetIdentifier": "SHAKE-128s",
+     "nistQuantumSecurityLevel": 1,
+     "cryptoFunctions": [
+      "keygen"
+     ]
+    }
+   ],
+   "certificates": 1,
+   "publicKeys": 3
+  },
+  "test/data/cbom-pq-mixed/slh-dsa/slh-dsa-shake-128s-standalone-key": {
+   "algorithms": [
+    {
+     "name": "SLH-DSA-SHAKE-128s",
+     "oid": "2.16.840.1.101.3.4.3.26",
+     "algorithmFamily": "SLH-DSA",
+     "primitive": "signature",
+     "parameterSetIdentifier": "SHAKE-128s",
+     "nistQuantumSecurityLevel": 1,
+     "cryptoFunctions": [
+      "keygen"
+     ]
+    }
+   ],
+   "certificates": 0,
+   "publicKeys": 3
+  },
+  "test/data/cbom-pq-mixed/slh-dsa/slh-dsa-shake-192f-code-only": {
+   "algorithms": [
+    {
+     "name": "SLH-DSA-SHAKE-192f",
+     "oid": "2.16.840.1.101.3.4.3.29",
+     "algorithmFamily": "SLH-DSA",
+     "primitive": "signature",
+     "parameterSetIdentifier": "SHAKE-192f",
+     "nistQuantumSecurityLevel": 3,
+     "cryptoFunctions": [
+      "keygen"
+     ]
+    }
+   ],
+   "certificates": 0,
+   "publicKeys": 2
+  },
+  "test/data/cbom-pq-mixed/slh-dsa/slh-dsa-shake-192f-everything": {
+   "algorithms": [
+    {
+     "name": "SLH-DSA-SHAKE-192f",
+     "oid": "2.16.840.1.101.3.4.3.29",
+     "algorithmFamily": "SLH-DSA",
+     "primitive": "signature",
+     "parameterSetIdentifier": "SHAKE-192f",
+     "nistQuantumSecurityLevel": 3,
+     "cryptoFunctions": [
+      "keygen"
+     ]
+    }
+   ],
+   "certificates": 1,
+   "publicKeys": 3
+  },
+  "test/data/cbom-pq-mixed/slh-dsa/slh-dsa-shake-192f-same-cert": {
+   "algorithms": [
+    {
+     "name": "SLH-DSA-SHAKE-192f",
+     "oid": "2.16.840.1.101.3.4.3.29",
+     "algorithmFamily": "SLH-DSA",
+     "primitive": "signature",
+     "parameterSetIdentifier": "SHAKE-192f",
+     "nistQuantumSecurityLevel": 3,
+     "cryptoFunctions": [
+      "keygen"
+     ]
+    }
+   ],
+   "certificates": 1,
+   "publicKeys": 3
+  },
+  "test/data/cbom-pq-mixed/slh-dsa/slh-dsa-shake-192f-standalone-key": {
+   "algorithms": [
+    {
+     "name": "SLH-DSA-SHAKE-192f",
+     "oid": "2.16.840.1.101.3.4.3.29",
+     "algorithmFamily": "SLH-DSA",
+     "primitive": "signature",
+     "parameterSetIdentifier": "SHAKE-192f",
+     "nistQuantumSecurityLevel": 3,
+     "cryptoFunctions": [
+      "keygen"
+     ]
+    }
+   ],
+   "certificates": 0,
+   "publicKeys": 3
+  },
+  "test/data/cbom-pq-mixed/slh-dsa/slh-dsa-shake-192s-code-only": {
+   "algorithms": [
+    {
+     "name": "SLH-DSA-SHAKE-192s",
+     "oid": "2.16.840.1.101.3.4.3.28",
+     "algorithmFamily": "SLH-DSA",
+     "primitive": "signature",
+     "parameterSetIdentifier": "SHAKE-192s",
+     "nistQuantumSecurityLevel": 3,
+     "cryptoFunctions": [
+      "keygen"
+     ]
+    }
+   ],
+   "certificates": 0,
+   "publicKeys": 2
+  },
+  "test/data/cbom-pq-mixed/slh-dsa/slh-dsa-shake-192s-everything": {
+   "algorithms": [
+    {
+     "name": "SLH-DSA-SHAKE-192s",
+     "oid": "2.16.840.1.101.3.4.3.28",
+     "algorithmFamily": "SLH-DSA",
+     "primitive": "signature",
+     "parameterSetIdentifier": "SHAKE-192s",
+     "nistQuantumSecurityLevel": 3,
+     "cryptoFunctions": [
+      "keygen"
+     ]
+    }
+   ],
+   "certificates": 1,
+   "publicKeys": 3
+  },
+  "test/data/cbom-pq-mixed/slh-dsa/slh-dsa-shake-192s-same-cert": {
+   "algorithms": [
+    {
+     "name": "SLH-DSA-SHAKE-192s",
+     "oid": "2.16.840.1.101.3.4.3.28",
+     "algorithmFamily": "SLH-DSA",
+     "primitive": "signature",
+     "parameterSetIdentifier": "SHAKE-192s",
+     "nistQuantumSecurityLevel": 3,
+     "cryptoFunctions": [
+      "keygen"
+     ]
+    }
+   ],
+   "certificates": 1,
+   "publicKeys": 3
+  },
+  "test/data/cbom-pq-mixed/slh-dsa/slh-dsa-shake-192s-standalone-key": {
+   "algorithms": [
+    {
+     "name": "SLH-DSA-SHAKE-192s",
+     "oid": "2.16.840.1.101.3.4.3.28",
+     "algorithmFamily": "SLH-DSA",
+     "primitive": "signature",
+     "parameterSetIdentifier": "SHAKE-192s",
+     "nistQuantumSecurityLevel": 3,
+     "cryptoFunctions": [
+      "keygen"
+     ]
+    }
+   ],
+   "certificates": 0,
+   "publicKeys": 3
+  },
+  "test/data/cbom-pq-mixed/slh-dsa/slh-dsa-shake-256f-code-only": {
+   "algorithms": [
+    {
+     "name": "SLH-DSA-SHAKE-256f",
+     "oid": "2.16.840.1.101.3.4.3.31",
+     "algorithmFamily": "SLH-DSA",
+     "primitive": "signature",
+     "parameterSetIdentifier": "SHAKE-256f",
+     "nistQuantumSecurityLevel": 5,
+     "cryptoFunctions": [
+      "keygen"
+     ]
+    }
+   ],
+   "certificates": 0,
+   "publicKeys": 2
+  },
+  "test/data/cbom-pq-mixed/slh-dsa/slh-dsa-shake-256f-everything": {
+   "algorithms": [
+    {
+     "name": "SLH-DSA-SHAKE-256f",
+     "oid": "2.16.840.1.101.3.4.3.31",
+     "algorithmFamily": "SLH-DSA",
+     "primitive": "signature",
+     "parameterSetIdentifier": "SHAKE-256f",
+     "nistQuantumSecurityLevel": 5,
+     "cryptoFunctions": [
+      "keygen"
+     ]
+    }
+   ],
+   "certificates": 1,
+   "publicKeys": 3
+  },
+  "test/data/cbom-pq-mixed/slh-dsa/slh-dsa-shake-256f-same-cert": {
+   "algorithms": [
+    {
+     "name": "SLH-DSA-SHAKE-256f",
+     "oid": "2.16.840.1.101.3.4.3.31",
+     "algorithmFamily": "SLH-DSA",
+     "primitive": "signature",
+     "parameterSetIdentifier": "SHAKE-256f",
+     "nistQuantumSecurityLevel": 5,
+     "cryptoFunctions": [
+      "keygen"
+     ]
+    }
+   ],
+   "certificates": 1,
+   "publicKeys": 3
+  },
+  "test/data/cbom-pq-mixed/slh-dsa/slh-dsa-shake-256f-standalone-key": {
+   "algorithms": [
+    {
+     "name": "SLH-DSA-SHAKE-256f",
+     "oid": "2.16.840.1.101.3.4.3.31",
+     "algorithmFamily": "SLH-DSA",
+     "primitive": "signature",
+     "parameterSetIdentifier": "SHAKE-256f",
+     "nistQuantumSecurityLevel": 5,
+     "cryptoFunctions": [
+      "keygen"
+     ]
+    }
+   ],
+   "certificates": 0,
+   "publicKeys": 3
+  },
+  "test/data/cbom-pq-mixed/slh-dsa/slh-dsa-shake-256s-code-only": {
+   "algorithms": [
+    {
+     "name": "SLH-DSA-SHAKE-256s",
+     "oid": "2.16.840.1.101.3.4.3.30",
+     "algorithmFamily": "SLH-DSA",
+     "primitive": "signature",
+     "parameterSetIdentifier": "SHAKE-256s",
+     "nistQuantumSecurityLevel": 5,
+     "cryptoFunctions": [
+      "keygen"
+     ]
+    }
+   ],
+   "certificates": 0,
+   "publicKeys": 2
+  },
+  "test/data/cbom-pq-mixed/slh-dsa/slh-dsa-shake-256s-everything": {
+   "algorithms": [
+    {
+     "name": "SLH-DSA-SHAKE-256s",
+     "oid": "2.16.840.1.101.3.4.3.30",
+     "algorithmFamily": "SLH-DSA",
+     "primitive": "signature",
+     "parameterSetIdentifier": "SHAKE-256s",
+     "nistQuantumSecurityLevel": 5,
+     "cryptoFunctions": [
+      "keygen"
+     ]
+    }
+   ],
+   "certificates": 1,
+   "publicKeys": 3
+  },
+  "test/data/cbom-pq-mixed/slh-dsa/slh-dsa-shake-256s-same-cert": {
+   "algorithms": [
+    {
+     "name": "SLH-DSA-SHAKE-256s",
+     "oid": "2.16.840.1.101.3.4.3.30",
+     "algorithmFamily": "SLH-DSA",
+     "primitive": "signature",
+     "parameterSetIdentifier": "SHAKE-256s",
+     "nistQuantumSecurityLevel": 5,
+     "cryptoFunctions": [
+      "keygen"
+     ]
+    }
+   ],
+   "certificates": 1,
+   "publicKeys": 3
+  },
+  "test/data/cbom-pq-mixed/slh-dsa/slh-dsa-shake-256s-standalone-key": {
+   "algorithms": [
+    {
+     "name": "SLH-DSA-SHAKE-256s",
+     "oid": "2.16.840.1.101.3.4.3.30",
+     "algorithmFamily": "SLH-DSA",
+     "primitive": "signature",
+     "parameterSetIdentifier": "SHAKE-256s",
+     "nistQuantumSecurityLevel": 5,
+     "cryptoFunctions": [
+      "keygen"
+     ]
+    }
+   ],
+   "certificates": 0,
+   "publicKeys": 3
+  },
+  "test/data/cbom-pq-mixed/classical/ec-p256": {
+   "algorithms": [
+    {
+     "name": "ECDSA-P256",
+     "oid": "1.2.840.10045.2.1",
+     "algorithmFamily": "ECDSA",
+     "nistQuantumSecurityLevel": 0,
+     "cryptoFunctions": [
+      "keygen"
+     ]
+    },
+    {
+     "name": "ECDSA-SHA256",
+     "oid": "1.2.840.10045.4.3.2",
+     "algorithmFamily": "ECDSA",
+     "primitive": "signature",
+     "nistQuantumSecurityLevel": 0
+    }
+   ],
+   "certificates": 1,
+   "publicKeys": 3
+  },
+  "test/data/cbom-pq-mixed/classical/ec-p384-cert-only": {
+   "algorithms": [
+    {
+     "name": "ECDSA-P384",
+     "oid": "1.2.840.10045.2.1",
+     "algorithmFamily": "ECDSA",
+     "nistQuantumSecurityLevel": 0,
+     "cryptoFunctions": [
+      "keygen"
+     ]
+    },
+    {
+     "name": "ECDSA-SHA256",
+     "oid": "1.2.840.10045.4.3.2",
+     "algorithmFamily": "ECDSA",
+     "primitive": "signature",
+     "nistQuantumSecurityLevel": 0
+    }
+   ],
+   "certificates": 1,
+   "publicKeys": 3
+  },
+  "test/data/cbom-pq-mixed/classical/ec-p521-cert-only": {
+   "algorithms": [
+    {
+     "name": "ECDSA-P521",
+     "oid": "1.2.840.10045.2.1",
+     "algorithmFamily": "ECDSA",
+     "nistQuantumSecurityLevel": 0,
+     "cryptoFunctions": [
+      "keygen"
+     ]
+    },
+    {
+     "name": "ECDSA-SHA256",
+     "oid": "1.2.840.10045.4.3.2",
+     "algorithmFamily": "ECDSA",
+     "primitive": "signature",
+     "nistQuantumSecurityLevel": 0
+    }
+   ],
+   "certificates": 1,
+   "publicKeys": 3
+  },
+  "test/data/cbom-pq-mixed/classical/ed25519": {
+   "algorithms": [
+    {
+     "name": "Ed25519",
+     "oid": "1.3.101.112",
+     "algorithmFamily": "EdDSA",
+     "primitive": "signature",
+     "nistQuantumSecurityLevel": 0,
+     "cryptoFunctions": [
+      "keygen"
+     ]
+    }
+   ],
+   "certificates": 1,
+   "publicKeys": 3
+  },
+  "test/data/cbom-pq-mixed/classical/rsa-2048": {
+   "algorithms": [
+    {
+     "name": "RSA-2048",
+     "oid": "1.2.840.113549.1.1.1",
+     "parameterSetIdentifier": "2048",
+     "nistQuantumSecurityLevel": 0,
+     "cryptoFunctions": [
+      "keygen"
+     ]
+    },
+    {
+     "name": "SHA256-RSA",
+     "oid": "1.2.840.113549.1.1.11",
+     "algorithmFamily": "RSASSA-PKCS1",
+     "primitive": "signature",
+     "nistQuantumSecurityLevel": 0
+    }
+   ],
+   "certificates": 1,
+   "publicKeys": 3
+  },
+  "test/data/cbom-pq-mixed/classical/rsa-3072-cert-only": {
+   "algorithms": [
+    {
+     "name": "RSA-3072",
+     "oid": "1.2.840.113549.1.1.1",
+     "parameterSetIdentifier": "3072",
+     "nistQuantumSecurityLevel": 0,
+     "cryptoFunctions": [
+      "keygen"
+     ]
+    },
+    {
+     "name": "SHA256-RSA",
+     "oid": "1.2.840.113549.1.1.11",
+     "algorithmFamily": "RSASSA-PKCS1",
+     "primitive": "signature",
+     "nistQuantumSecurityLevel": 0
+    }
+   ],
+   "certificates": 1,
+   "publicKeys": 3
+  },
+  "test/data/cbom-pq-mixed/classical/rsa-4096-cert-only": {
+   "algorithms": [
+    {
+     "name": "RSA-4096",
+     "oid": "1.2.840.113549.1.1.1",
+     "parameterSetIdentifier": "4096",
+     "nistQuantumSecurityLevel": 0,
+     "cryptoFunctions": [
+      "keygen"
+     ]
+    },
+    {
+     "name": "SHA256-RSA",
+     "oid": "1.2.840.113549.1.1.11",
+     "algorithmFamily": "RSASSA-PKCS1",
+     "primitive": "signature",
+     "nistQuantumSecurityLevel": 0
+    }
+   ],
+   "certificates": 1,
+   "publicKeys": 3
+  },
+  "test/data/cbom-pq-mixed/classical/x25519": {
+   "algorithms": [
+    {
+     "name": "ECDSA-SHA256",
+     "oid": "1.2.840.10045.4.3.2",
+     "algorithmFamily": "ECDSA",
+     "primitive": "signature",
+     "nistQuantumSecurityLevel": 0
+    },
+    {
+     "algorithmFamily": "ECDH",
+     "name": "x25519",
+     "oid": "1.3.101.110",
+     "primitive": "key-agree",
+     "nistQuantumSecurityLevel": 0,
+     "cryptoFunctions": [
+      "keygen"
+     ]
+    }
+   ],
+   "certificates": 1,
+   "publicKeys": 3
+  }
+ }
+}

@@ -525,6 +525,32 @@
       "readable": $prop($, 'cdx:crypto:certificateReadable')
     }
 
+- id: CBC-010
+  name: "Certificate carries a HashML-DSA public key, which RFC 9881 forbids in X.509"
+  description: "The SubjectPublicKeyInfo algorithm is a HashML-DSA pre-hash key form. RFC 9881 section 8.3 states these keys MUST NOT appear in X.509 certificates or CRLs, so a strict PKI implementation will reject the certificate and the key needs re-issuing as a pure ML-DSA key (RFC 9881 names External Mu-ML-DSA the mechanism for signing large payloads without a pre-hash key form)."
+  severity: medium
+  category: cbom-compliance
+  dry-run-support: full
+  standards:
+    rfc:
+      - "RFC 9881 section 8.3"
+  condition: |
+    components[
+      cryptoProperties.assetType = 'certificate'
+      and $contains($safeStr($prop($, 'cdx:crypto:parseIssues')), 'hash-ml-dsa-key-in-certificate')
+    ]
+  location: |
+    {
+      "bomRef": $firstNonEmpty($."bom-ref", bom.serialNumber)
+    }
+  message: "Certificate '{{ name }}' carries a HashML-DSA public key, which RFC 9881 section 8.3 forbids in X.509 certificates"
+  mitigation: "Re-issue the certificate with a pure ML-DSA key (the id-ml-dsa-* OIDs of RFC 9881). For signatures over large payloads, RFC 9881 defines External Mu-ML-DSA instead of a pre-hash key form. A pure post-quantum key cannot be replaced by a classical one without losing its security level."
+  evidence: |
+    {
+      "parseIssues": $prop($, 'cdx:crypto:parseIssues'),
+      "keyAlgorithmOid": $prop($, 'cdx:crypto:publicKeyAlgorithmOid')
+    }
+
 # TLS key-exchange group configuration, read from nginx, Apache, openssl.cnf
 # and java.security (cdx:crypto:tls:configured* properties), and the
 # handshakes a traced run observed on the egress services

@@ -118,6 +118,7 @@ export declare const analyzeJsCryptoFile: (filePath: string) => {
 export declare const detectJsCryptoInventory: (src: any, deep?: boolean) => Promise<{
     algorithms: any[];
     libraries: any[];
+    tlsGroups?: any[] | undefined;
     keys?: {
         sites: never[];
         uses: never[];

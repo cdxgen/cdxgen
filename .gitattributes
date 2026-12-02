@@ -19,3 +19,9 @@ test/data/ide-extensions/**/*.vsix binary
 test/data/cbom-nonconformant/** -text
 test/data/cbom-rsa-grid/** -text
 test/data/cbom-public-keys/** -text
+
+# The CBOM fixtures of issue 4930 carry DER key blobs and certificates whose
+# bytes the tests hash and the Windows VM checkout must keep verbatim.
+test/data/cbom-pq-mixed/** -text
+test/data/cbom-pq-grid/** -text
+test/data/cbom-pq-tls-code/** -text

@@ -721,6 +721,7 @@ Rules that evaluate cryptographic assets in a CBOM for weak or deprecated algori
 | CBC-007 | low      | Key or signature algorithm known only by its dotted OID (composite or pre-standard)                              |
 | CBC-008 | medium   | RSA public exponent that FIPS 186-5 does not allow for signature keys: even, 2^16 or below, or 2^256 or above   |
 | CBC-009 | low      | Certificate with `cdx:crypto:parseIssues` or `cdx:crypto:certificateReadable=false`, which strict TLS stacks refuse |
+| CBC-010 | medium   | Certificate carries a HashML-DSA public key, which RFC 9881 section 8.3 forbids in X.509 |
 | CBS-007 | medium   | TLS group configuration in nginx, Apache, openssl.cnf or java.security that leaves out post-quantum key exchange |
 | CBS-008 | low      | Observed TLS client offered no post-quantum key exchange (a `dynamic-<host>-<port>` service with `cdx:crypto:tls:pqOutcome` of `not-offered`) |
 
@@ -733,6 +734,12 @@ certificate instead. CBC-009 fires on a certificate that a strict parser (Go,
 rustls and BoringSSL-based clients) refuses although OpenSSL reads it, and on an
 entry no reader could parse; see the states and codes in
 [CBOM_CERTIFICATES.md](CBOM_CERTIFICATES.md#certificate-states-and-parse-issues).
+
+CBC-010 fires on the certificate whose `cdx:crypto:parseIssues` carries
+`hash-ml-dsa-key-in-certificate`, the code both readers write for an SPKI
+whose algorithm is one of the HashML-DSA pre-hash key forms (RFC 9881
+section 8.3). It states the conformance fact only; it is not a judgment
+about the security level.
 
 CBC-005 and CBC-006 decide "classical" from the certificate's key and
 signature algorithm OIDs: the same set of OIDs whose algorithm components

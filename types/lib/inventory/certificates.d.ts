@@ -54,53 +54,14 @@ export declare function hasPemPublicKey(text: string): boolean;
  * @returns {object|undefined} parsed fields
  */
 export declare function parseCertificateDer(der: Buffer): object | undefined;
-/**
- * Name a key algorithm the way the BOM model requires: the post-quantum table
- * first, then classical names derived from the SPKI OID and key size, never
- * the platform's own name for an algorithm it may not know. Names agree with
- * trustinspector's (`RSA-2048`, `ECDSA-P256`, `Ed25519`, `ML-DSA-65`);
- * unknown algorithms keep their dotted OID.
- *
- * @param {object} context `{oid, curveOid, bits}` from the DER walk or report
- * @returns {string|undefined} key name such as `ML-DSA-65`, `RSA-2048`, `ECDSA-P256`
- */
-/**
- * The family name for a key algorithm component: like
- * {@link keyAlgorithmName} but without the key-size suffix, so every key
- * size sharing an OID (RSA-1024 and RSA-2048, ECDSA P-256 and P-384)
- * references the same single algorithm component. Post-quantum names are
- * already family names (`ML-DSA-65`).
- *
- * @param {string} oid SPKI algorithm OID
- * @returns {string|undefined} family name such as `RSA`, `ECDSA`, `ML-DSA-65`
- */
-export declare function keyAlgorithmFamilyName(oid: string): string | undefined;
-export declare function keyAlgorithmName(context: any): any;
-/**
- * Name a signature algorithm: the post-quantum table, then Go's classical
- * names, then the dotted OID. Never "0" or "unknown".
- *
- * @param {object} context `{oid}` or a trusted producer name
- * @returns {string|undefined} signature name such as `ML-DSA-65`, `SHA256-RSA`
- */
-export declare function signatureAlgorithmName(context: object): string | undefined;
-/**
- * Metadata for an algorithm component: primitive, parameter set and NIST
- * quantum security level from the post-quantum table; classical algorithms
- * carry level 0, which is a fact, not a policy.
- *
- * @param {string} oid dotted algorithm OID
- * @param {string} kind `"signature"` or `"kem"`/key use
- * @returns {object} `{primitive, parameterSetIdentifier, nistQuantumSecurityLevel}` when known
- */
-export declare function algorithmComponentMetadata(oid: string): object;
 export declare function commonNameFromDn(dn: any): string | undefined;
 /**
  * Normalise a trustinspector material (report-1 or report-2) into a
  * certificate record. Returns undefined for non-certificate kinds.
  *
  * @param {object} material trustinspector material
- * @param {object} [context] `{locationRoot}` to relativise container paths;
+ * @param {object} [context] `{locationRoot}` to relativise container paths,
+ *   or `{mapLocation}` to relativise a source-scan path to the scan root;
  *   `certificatesInFile` (a Map of path to the number of certificate
  *   materials in that file) decides whether file digests are kept
  * @returns {object|undefined} record
