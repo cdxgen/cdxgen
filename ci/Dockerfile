@@ -2,24 +2,22 @@ FROM ghcr.io/cdxgen/cdxgen-ruby-builder:master AS base
 
 ARG SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F
 ARG SWIFT_PLATFORM=ubi9
-ARG SWIFT_BRANCH=swift-6.4.0-release
-ARG SWIFT_VERSION=swift-6.4.0-RELEASE
+ARG SWIFT_BRANCH=swift-6.4.3-release
+ARG SWIFT_VERSION=swift-6.4.3-RELEASE
 ARG SWIFT_WEBROOT=https://download.swift.org
-ARG JAVA_VERSION=25.0.5.0+8-tem
-ARG SBT_VERSION=1.13.0
+ARG JAVA_VERSION=25.0.5.1+2-tem
+ARG SBT_VERSION=1.13.1
 # renovate: datasource=maven lookupName=org.apache.maven:maven
-ARG MAVEN_VERSION=3.10.0
+ARG MAVEN_VERSION=3.10.2
 # renovate: datasource=gradle-version depName=gradle
-# Pinned to 9.7.0, not the 9.8.x tracked by .versions/gradle_9: the sdkman
-# broker does not serve gradle 9.7.1+ yet (404 on the download redirect).
-ARG GRADLE_VERSION=9.7.0
+ARG GRADLE_VERSION=9.9.3
 # renovate: datasource=golang-version depName=golang
 ARG GO_VERSION=1.27.4
 # renovate: datasource=node-version depName=node
-ARG NODE_VERSION=26.12.1
-ARG RUBY_VERSION=4.0.7
+ARG NODE_VERSION=26.14.0
+ARG RUBY_VERSION=4.0.10
 ARG JAVA_TOOL_OPTIONS="-Dfile.encoding=UTF-8 -XX:+IgnoreUnrecognizedVMOptions -XX:-UseBASE64Intrinsics"
-ARG SCALA_VERSION=3.9.0
+ARG SCALA_VERSION=3.10.1
 # pecl.php.net no longer answers the release lookup `pecl install timezonedb`
 # relies on (rest/r/timezonedb/allreleases2.xml is a 404), so the release
 # tarball is pinned by checksum and installed from a local file.
@@ -94,7 +92,7 @@ RUN set -e; \
     && mkdir -p /opt/bin /opt/.nvm /tmp/cdxgen-temp \
     && cargo --version \
     && rustc --version \
-    && curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.8/install.sh | bash \
+    && curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.41.0/install.sh | bash \
     && source ${NVM_DIR}/nvm.sh \
     && nvm install ${NODE_VERSION} \
     && node --version \

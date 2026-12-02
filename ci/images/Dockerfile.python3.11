@@ -10,7 +10,7 @@ ARG GCC_VERSION=14
 ARG GITHUB_RAW_URL=https://raw.githubusercontent.com
 ARG GITHUB_URL=https://github.com
 # renovate: datasource=golang-version depName=golang
-ARG GO_VERSION=1.27.1
+ARG GO_VERSION=1.27.4
 ARG GOOGLE_URL=https://dl.google.com
 ARG JAVA_VERSION=25.0.5.1+2-tem
 ARG MAVEN_3
@@ -20,7 +20,7 @@ ARG NODE_VERSION=${NODE_26}
 ARG NODEJS_DIST_URL
 ARG NPM_REPO
 ARG NVM
-ARG NVM_VERSION=${NVM:-v0.40.8}
+ARG NVM_VERSION=${NVM:-v0.41.0}
 ARG PIP_CONFIG
 ARG SDKMAN_URL=https://api.sdkman.io/2
 ARG SUSE_REPO

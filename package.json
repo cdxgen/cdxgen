@@ -144,31 +144,31 @@
     "watch": "poku --watch"
   },
   "dependencies": {
-    "@babel/parser": "8.0.10",
-    "@babel/traverse": "8.0.10",
+    "@babel/parser": "8.1.3",
+    "@babel/traverse": "8.1.4",
     "@cdxgen/cdx-purl": "0.0.6",
     "@isaacs/string-locale-compare": "1.1.0",
     "@npmcli/fs": "6.0.0",
-    "@npmcli/map-workspaces": "6.0.0",
+    "@npmcli/map-workspaces": "6.0.1",
     "@npmcli/name-from-folder": "5.0.0",
-    "@npmcli/package-json": "8.0.0",
+    "@npmcli/package-json": "8.0.1",
     "common-ancestor-path": "2.0.0",
-    "edn-data": "1.2.2",
-    "glob": "14.0.4",
-    "node-stream-zip": "1.16.0",
+    "edn-data": "1.2.3",
+    "glob": "14.0.7",
+    "node-stream-zip": "1.17.0",
     "npm-package-arg": "14.0.0",
     "parse-conflict-json": "6.0.0",
     "semver": "7.8.6",
     "smol-toml": "1.9.1",
-    "tar": "7.5.22",
+    "tar": "7.5.24",
     "treeverse": "3.0.0",
-    "undici": "8.12.4",
+    "undici": "8.14.0",
     "walk-up-path": "4.0.0",
     "yaml": "2.9.1",
     "yargs": "18.2.0"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.6",
+    "@biomejs/biome": "2.6.9",
     "ajv": "8.20.0",
     "ajv-formats": "3.0.1",
     "esmock": "3.0.0",
@@ -177,8 +177,8 @@
     "typescript": "^7.0.2"
   },
   "optionalDependencies": {
-    "@appthreat/atom": "4.0.2",
-    "@appthreat/atom-parsetools": "2.0.0",
+    "@appthreat/atom": "4.0.5",
+    "@appthreat/atom-parsetools": "2.0.1",
     "@cdxgen/cdx-hbom": "0.8.0",
     "@cdxgen/cdx-proto": "2.3.1",
     "@cdxgen/cdxgen-plugins-bin": "4.4.0",
@@ -196,9 +196,9 @@
     "body-parser": "2.4.0",
     "compression": "1.8.2",
     "connect": "3.7.0",
-    "jsonata": "2.2.2"
+    "jsonata": "2.3.0"
   },
-  "packageManager": "pnpm@12.18.0+sha512.9d7882d5dc82147ecfc4e062aa34834e0ad0296710a1837a1115ae012127d36b7109e321ac1598a1dd0a65597681b1e99917e12ed0d749eae91187943363beb3",
+  "packageManager": "pnpm@12.25.1+sha512.a6c677d7034d3d79af136f33db33cd6d4133d73fa565a06bd64a8f096d2537dd87a08d68e18ff377771ff51c18e2ec31be03b44670eb19e241890eae3aed016a",
   "engines": {
     "node": ">=24",
     "pnpm": ">=12"
