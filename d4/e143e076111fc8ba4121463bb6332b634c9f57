@@ -1,0 +1,32 @@
+lib/stages/postgen/buildFailure.js
+  s_d981eca2e600d1::t_a88cbd654cc66c 1-4,6-61
+  s_d981eca2e600d1::t_bef9a5590236ba 5
+lib/stages/postgen/postgen.js
+  s_d981eca2e600d1::t_df3ffebcc7f0a3 720-722
+  s_d981eca2e600d1::t_c6acc91bc35ff3 63
+lib/stages/postgen/buildFailure.poku.js
+  s_d981eca2e600d1::t_05d633b60d8313 3-6
+  s_d981eca2e600d1::t_32e95e6735d4b1 2,7-8,12-24,47,68,75
+  s_d981eca2e600d1::t_3e8325a19e6094 1,9-11,25-46,48-67,69-74
+lib/ecosystems/gradleutils.js
+  s_d981eca2e600d1::t_198d3e5e4d82ba 745-747,757,773-780
+  s_d981eca2e600d1::t_3951c66a8a9bc3 1009
+  s_d981eca2e600d1::t_d531505dd86c68 900-903,919,937,961,977,994,1010-1024
+  s_d981eca2e600d1::t_5ba8d4dbb55bc5 781-782
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "d4e143e076111fc8ba4121463bb6332b634c9f57",
+  "prompts": {},
+  "sessions": {
+    "s_d981eca2e600d1": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_1165d9b3-d610-4fa0-ae96-a4c7fa82e1d6",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
