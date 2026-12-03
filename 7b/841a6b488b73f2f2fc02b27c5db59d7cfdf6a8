@@ -1,0 +1,59 @@
+types/lib/inventory/fetchBatch.d.ts
+  s_d981eca2e600d1::t_56de5bca0d4238 183-193
+  s_d981eca2e600d1::t_87d0d089faa375 182
+types/lib/ecosystems/pythonutils.d.ts
+  s_d981eca2e600d1::t_56de5bca0d4238 157
+types/lib/inventory/deps.d.ts
+  s_d981eca2e600d1::t_56de5bca0d4238 103-119
+  s_d981eca2e600d1::t_04db55d80f95df 102
+types/lib/ecosystems/gradleutils.d.ts
+  s_d981eca2e600d1::t_56de5bca0d4238 124-129
+  s_d981eca2e600d1::t_64f8b3900ef0ed 123
+types/lib/ecosystems/pep770.d.ts
+  s_d981eca2e600d1::t_56de5bca0d4238 11-15,21,29-33,37-64
+types/lib/stages/postgen/buildFailure.d.ts
+  s_d981eca2e600d1::t_56de5bca0d4238 1-16
+types/lib/managers/docker.d.ts
+  s_d981eca2e600d1::t_56de5bca0d4238 203-214
+  s_d981eca2e600d1::t_c953e542985d0b 202
+types/lib/cli/jsBom.d.ts.map
+  s_d981eca2e600d1::t_09e9cb5e9bbd28 1
+types/lib/cli/managedBom.d.ts.map
+  s_d981eca2e600d1::t_a4c2fe83e53ad2 1
+types/lib/ecosystems/ecosystems.d.ts.map
+  s_d981eca2e600d1::t_b80222bda84f71 1
+types/lib/ecosystems/gradleutils.d.ts.map
+  s_d981eca2e600d1::t_8f6b8a0846defa 1
+types/lib/ecosystems/pep770.d.ts.map
+  s_d981eca2e600d1::t_8f2b7cc0ce8864 1
+types/lib/inventory/deps.d.ts.map
+  s_d981eca2e600d1::t_527f8ad5e7c852 1
+types/lib/inventory/fetchBatch.d.ts.map
+  s_d981eca2e600d1::t_d8f705e23b108c 1
+types/lib/managers/docker.d.ts.map
+  s_d981eca2e600d1::t_73fc11a4da4640 1
+types/lib/stages/postgen/buildFailure.d.ts.map
+  s_d981eca2e600d1::t_6d055cdff47ffe 1
+types/lib/stages/postgen/postgen.d.ts.map
+  s_d981eca2e600d1::t_392f999792112c 1
+types/lib/stages/postgen/spdxConverter.d.ts.map
+  s_d981eca2e600d1::t_48ae4ddd764c0d 1
+types/lib/validator/bomValidator.d.ts.map
+  s_d981eca2e600d1::t_37cb54e9ce27b1 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "7b841a6b488b73f2f2fc02b27c5db59d7cfdf6a8",
+  "prompts": {},
+  "sessions": {
+    "s_d981eca2e600d1": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_1165d9b3-d610-4fa0-ae96-a4c7fa82e1d6",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
