@@ -270,6 +270,31 @@ function hasGolemProperties(component) {
   );
 }
 
+// The property prefix each memory-safety analyzer puts its finding evidence
+// under, so the unsafe-hotspot view reads a BOM any of the three tools
+// enriched.
+const MEMORY_SAFETY_PROPERTY_PREFIXES = [
+  "cdx:rusi:memorySafety:",
+  "cdx:golem:memorySafety:",
+  "cdx:kosi:memorySafety:",
+];
+
+function hasMemorySafetyProperties(component) {
+  return Boolean(
+    component?.properties?.some((property) =>
+      MEMORY_SAFETY_PROPERTY_PREFIXES.some((prefix) =>
+        property?.name?.startsWith(prefix),
+      ),
+    ),
+  );
+}
+
+function getMemorySafetyComponents(bom) {
+  return (bom?.components || []).filter((component) =>
+    hasMemorySafetyProperties(component),
+  );
+}
+
 function isLikelyGolemBom(bom) {
   return Boolean(
     hasGolemProperties(bom?.metadata?.component) ||
@@ -722,6 +747,11 @@ cdxgenRepl.defineCommand("create", {
       if (isLikelyGolemBom(sbom)) {
         console.log(
           "💭 Type .golemsummary, .golemhotspots, or .golemcoverage for Go Evinse/Golem pivots.",
+        );
+      }
+      if ((sbom?.components || []).some(hasMemorySafetyProperties)) {
+        console.log(
+          "💭 Type .unsafehotspots for the components that carry memory-safety findings.",
         );
       }
     } else {
@@ -1948,6 +1978,32 @@ cdxgenRepl.defineCommand("golemcoverage", {
       undefined,
       undefined,
       `Found ${coverageComponents.length} Go component(s) with Golem evidence coverage.`,
+    );
+    this.displayPrompt();
+  },
+});
+cdxgenRepl.defineCommand("unsafehotspots", {
+  help: "show components carrying rusi, golem, or kosi memory-safety findings",
+  action() {
+    const interactiveBom = getInteractiveBom();
+    if (!interactiveBom?.components) {
+      console.log("⚠ No BOM is loaded. Use .import command to import an SBOM");
+      this.displayPrompt();
+      return;
+    }
+    const unsafeComponents = getMemorySafetyComponents(interactiveBom);
+    if (!unsafeComponents.length) {
+      console.log(
+        "No memory-safety findings found. Generate an evidence BOM with evinse --rusi-memory-safety -l rust, evinse -l go, or evinse -l kotlin, and import the enriched output.",
+      );
+      this.displayPrompt();
+      return;
+    }
+    printTable(
+      { components: unsafeComponents, dependencies: [] },
+      undefined,
+      undefined,
+      `Found ${unsafeComponents.length} component(s) with memory-safety findings. The cdx:<tool>:memorySafety:ruleIds, :cwes, :findingCount and :maxConfidence properties say what fired and how sure the analyzer was; the messages live in the tool's own report and in the SARIF file a --memory-safety-sarif run writes.`,
     );
     this.displayPrompt();
   },
