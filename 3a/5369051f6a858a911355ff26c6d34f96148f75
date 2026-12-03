@@ -1,0 +1,22 @@
+types/lib/cli/managedBom.d.ts.map
+  h_6a4cc5cdf68def 1
+types/lib/ecosystems/ecosystems.d.ts.map
+  h_6a4cc5cdf68def 1
+types/lib/ecosystems/pep770.d.ts
+  h_6a4cc5cdf68def 49-57
+types/lib/ecosystems/pep770.d.ts.map
+  h_6a4cc5cdf68def 1
+types/lib/managers/docker.d.ts.map
+  h_6a4cc5cdf68def 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "3a5369051f6a858a911355ff26c6d34f96148f75",
+  "prompts": {},
+  "humans": {
+    "h_6a4cc5cdf68def": {
+      "author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
