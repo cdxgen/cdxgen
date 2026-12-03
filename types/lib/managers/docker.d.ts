@@ -200,6 +200,19 @@ export declare const exportImage: (fullImageName: any, options: any) => Promise<
  */
 export declare function imageGemDirs(env: string[] | undefined): string[];
 /**
+ * The python directories an image's environment names in PYTHONPATH and
+ * PYTHONUSERBASE. pip installs into directories outside a site-packages
+ * directory through both variables, `pip install --target` being the common
+ * layout for distroless images. The same rules as imageGemDirs apply, so an
+ * image can neither steer the scan outside its own root nor turn it into a
+ * scan of the whole tree.
+ *
+ * @param {string[]|undefined} env image config Env entries, `NAME=value`
+ * @returns {string[]} absolute in-image directories, deduplicated, at most
+ *   MAX_IMAGE_GEM_DIRS
+ */
+export declare function imagePythonDirs(env: string[] | undefined): string[];
+/**
  * Method to retrieve path list for system-level packages
  */
 export declare const getPkgPathList: (exportData: any, lastWorkingDir: any) => any[];

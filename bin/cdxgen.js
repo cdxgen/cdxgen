@@ -1263,6 +1263,10 @@ setDryRunMode(options.dryRun);
 setActivityContext(cliActivityContext);
 const outputPlan = createOutputPlan(options);
 const outputIsStdout = options.output === "-";
+// Set when the SPDX export failed its own validation. The CycloneDX outputs
+// are written before the run acts on it, so a refused export does not take
+// the valid BOM down with it.
+let spdxValidationFailed = false;
 for (const outputFile of Object.values(outputPlan.outputs)) {
   if (outputFile === "-") {
     continue;
@@ -2691,12 +2695,32 @@ const writeCycloneDxOutput = (jsonFile, bomJson, options) => {
         target: "spdx",
       });
       if (options.validate && !validateSpdx(bomNSData.spdxJson)) {
-        process.exit(1);
+        // The refusal is acted on after the outputs are written: a valid
+        // CycloneDX BOM must not be lost because its SPDX export failed.
+        spdxValidationFailed = true;
       }
     }
   }
+  // A refused SPDX export ends the run with status 1 once the CycloneDX
+  // outputs are written. A stream that asked for SPDX gets nothing rather
+  // than a document of a different format.
+  const exitOnRefusedSpdx = () => {
+    if (!spdxValidationFailed) {
+      return;
+    }
+    if (cleanup) {
+      cleanupSourceDir(srcDir);
+    }
+    process.exit(1);
+  };
+  const spdxPayloadRefused =
+    spdxValidationFailed && outputPlan.formats.has("spdx");
   if (outputIsStdout) {
-    if (!isDryRun && bomNSData.bomJson) {
+    if (spdxPayloadRefused) {
+      console.error(
+        "The SPDX export failed its validation, so nothing was written to stdout.",
+      );
+    } else if (!isDryRun && bomNSData.bomJson) {
       let payload;
       if (outputPlan.formats.has("spdx") && bomNSData.spdxJson) {
         payload = stringifyJson(bomNSData.spdxJson, options.jsonPretty);
@@ -2759,11 +2783,17 @@ const writeCycloneDxOutput = (jsonFile, bomJson, options) => {
       });
     }
     if (!isDryRun && outputPlan.outputs.spdx && bomNSData.spdxJson) {
-      safeWriteSync(
-        outputPlan.outputs.spdx,
-        stringifyJson(bomNSData.spdxJson, options.jsonPretty),
-      );
-      thoughtLog(`Let's save the SPDX file to "${outputPlan.outputs.spdx}".`);
+      if (spdxValidationFailed) {
+        console.error(
+          `The SPDX export failed its validation, so ${outputPlan.outputs.spdx} was not written.`,
+        );
+      } else {
+        safeWriteSync(
+          outputPlan.outputs.spdx,
+          stringifyJson(bomNSData.spdxJson, options.jsonPretty),
+        );
+        thoughtLog(`Let's save the SPDX file to "${outputPlan.outputs.spdx}".`);
+      }
     } else if (isDryRun && outputPlan.outputs.spdx) {
       recordActivity({
         kind: "write",
@@ -2773,7 +2803,11 @@ const writeCycloneDxOutput = (jsonFile, bomJson, options) => {
       });
     }
   } else if (!options.print) {
-    if (outputPlan.formats.has("spdx") && bomNSData?.spdxJson) {
+    if (spdxPayloadRefused) {
+      console.error(
+        "The SPDX export failed its validation, so it is not printed.",
+      );
+    } else if (outputPlan.formats.has("spdx") && bomNSData?.spdxJson) {
       console.log(stringifyJson(bomNSData.spdxJson, options.jsonPretty));
     } else if (bomNSData.bomJson) {
       const result = signForOutput(
@@ -2810,6 +2844,7 @@ const writeCycloneDxOutput = (jsonFile, bomJson, options) => {
       // are already written.
     }
   }
+  exitOnRefusedSpdx();
   // A --fail-on-error extractor failure on an introspected run was deferred
   // until the BOM and both reports existed; here it finally claims its
   // non-zero exit. It outranks the fidelity gate because a failed toolchain is

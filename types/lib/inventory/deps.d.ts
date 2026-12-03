@@ -100,6 +100,24 @@ export declare function parsePomProperties(pomProperties: string): Object;
  */
 export declare function getPomPropertiesFromMavenDir(mavenDir: string, jarName?: string): Object;
 /**
+ * Every Maven descriptor of an extracted jar that is not the jar's own.
+ *
+ * maven-shade-plugin keeps the `META-INF/maven/<group>/<artifact>/pom.properties`
+ * of every artifact folded into the archive, so an uber-JAR names the
+ * libraries bundled into it even when nothing else about them survives. A
+ * caller that already read the jar's own descriptor with
+ * {@link getPomPropertiesFromMavenDir} uses this to report the rest.
+ *
+ * @param {string} mavenDir Path to the extracted META-INF/maven directory
+ * @param {string} [jarName] File name of the jar the directory came from
+ * @returns {Array<{file: string, properties: Object}>} Descriptors with
+ *   complete coordinates, the jar's own left out
+ */
+export declare function getEmbeddedMavenDescriptors(mavenDir: string, jarName?: string): Array<{
+    file: string;
+    properties: Object;
+}>;
+/**
  * The licences a MANIFEST.MF `Bundle-License` value names. The value is a
  * comma-separated list; each item is an SPDX id, a licence name or a URL,
  * optionally followed by `;link=` and `;description=` attributes, and any

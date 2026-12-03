@@ -121,6 +121,13 @@ export declare function resetGradleFailureCauses(): void;
  */
 export declare function hasGradleInvocationFailure(): boolean;
 /**
+ * The cause recorded with the latest invocation failure of this run, in the
+ * wording the diagnosis produced.
+ *
+ * @returns {string} Human-readable cause.
+ */
+export declare function gradleInvocationFailureCauseText(): string;
+/**
  * Record why a gradle invocation failed. Every failure also records the
  * `jvm.gradle.invocation-failed` degradation so the reflection can rank the
  * repair; version-incompatibility causes additionally record a
