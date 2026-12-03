@@ -523,12 +523,12 @@ jobs:
         if: runner.os != 'Windows' && matrix.os != 'self-hosted-ubuntu'
       - name: repotests basic-ftp
         run: |
-          FETCH_LICENSE=false bin/cdxgen.js -t nodejs10 repotests/basic-ftp -o bomresults/basic-ftp.json --fail-on-error
+          FETCH_LICENSE=false bin/cdxgen.js -t js repotests/basic-ftp -o bomresults/basic-ftp.json --fail-on-error
           rm -rf repotests/basic-ftp || true
         shell: bash
       - name: repotests llama-node
         run: |
-          FETCH_LICENSE=false bin/cdxgen.js -t nodejs16 repotests/llama-node -o bomresults/llama-node.json --fail-on-error
+          FETCH_LICENSE=false bin/cdxgen.js -t js repotests/llama-node -o bomresults/llama-node.json --fail-on-error
           rm -rf repotests/llama-node || true
         shell: bash
       - name: repotests RSSHub
@@ -1794,8 +1794,8 @@ jobs:
           CDXGEN_TEMP_DIR: ${{ runner.temp }}/cdxgen-repotests
       - name: repotests react-app
         run: |
-          FETCH_LICENSE=false bin/cdxgen.js -t nodejs8 repotests/react-app -o bomresults/react-app.json --fail-on-error
-          FETCH_LICENSE=false bin/cdxgen.js -t nodejs8 repotests/react-app -o bomresults/react-app.spdx.json --format spdx --fail-on-error
+          FETCH_LICENSE=false bin/cdxgen.js -t js repotests/react-app -o bomresults/react-app.json --fail-on-error
+          FETCH_LICENSE=false bin/cdxgen.js -t js repotests/react-app -o bomresults/react-app.spdx.json --format spdx --fail-on-error
           node bin/evinse.js -i bomresults/react-app.json -o bomresults/react-app.evinse.json -l js --with-data-flow repotests/react-app
         shell: bash
       - name: repotests Reporting-Windows-Application
