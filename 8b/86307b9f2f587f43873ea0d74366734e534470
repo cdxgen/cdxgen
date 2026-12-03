@@ -1,0 +1,19 @@
+lib/ecosystems/pep770.poku.js
+  s_aed2f0bc5388a9::t_51eccddc25c2f3 319-321,323-355
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "8b86307b9f2f587f43873ea0d74366734e534470",
+  "prompts": {},
+  "sessions": {
+    "s_aed2f0bc5388a9": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_a10f7f18-7410-441a-a3d2-4d2dd3e68a60",
+        "model": "GLM-5.3-Flash"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
