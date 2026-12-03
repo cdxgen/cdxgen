@@ -1,0 +1,33 @@
+bin/evinse.js
+  s_ac19dcb21377e7::t_d71fa571a28b61 234-244
+lib/ecosystems/golem.js
+  s_ac19dcb21377e7::t_0f08141498891e 33-36,2124-2126,2130-2134,2206-2216
+lib/ecosystems/kosi.js
+  s_ac19dcb21377e7::t_a072f599352fd2 38-41,1527-1541,1586-1596
+lib/ecosystems/memorySafety.js
+  s_d65a4a0499ee0e::t_dcecb4282e51b0 1-524
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "d220ba6fe2650b097c4461fec3ce1543b15f691f",
+  "prompts": {},
+  "sessions": {
+    "s_ac19dcb21377e7": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_ebca1e6f-7b7d-4c78-a059-aef386c22eaf",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    },
+    "s_d65a4a0499ee0e": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_da29efb5-796b-4505-9f10-2a0d94a802c1",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
