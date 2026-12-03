@@ -1,0 +1,38 @@
+docs/ADVANCED.md
+  h_6a4cc5cdf68def 249
+lib/cli/bomAssembly.js
+  h_6a4cc5cdf68def 87-90,1326-1331,1333,1569-1575
+lib/cli/bomAssembly.poku.js
+  h_6a4cc5cdf68def 17,1593-1653
+lib/ecosystems/pep770.js
+  h_6a4cc5cdf68def 29,182
+lib/ecosystems/pep770.poku.js
+  h_6a4cc5cdf68def 15,567-582
+lib/inventory/embeddedSbom.js
+  h_6a4cc5cdf68def 5,100,109-110
+lib/inventory/embeddedSbom.poku.js
+  h_6a4cc5cdf68def 18,152-176
+lib/inventory/sbomDocument.js
+  h_6a4cc5cdf68def 580-631
+types/lib/cli/bomAssembly.d.ts.map
+  h_6a4cc5cdf68def 1
+types/lib/ecosystems/pep770.d.ts.map
+  h_6a4cc5cdf68def 1
+types/lib/inventory/embeddedSbom.d.ts.map
+  h_6a4cc5cdf68def 1
+types/lib/inventory/sbomDocument.d.ts
+  h_6a4cc5cdf68def 51-71
+types/lib/inventory/sbomDocument.d.ts.map
+  h_6a4cc5cdf68def 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "1e222806514a45d642a522e1b3f270f2801be74c",
+  "prompts": {},
+  "humans": {
+    "h_6a4cc5cdf68def": {
+      "author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
