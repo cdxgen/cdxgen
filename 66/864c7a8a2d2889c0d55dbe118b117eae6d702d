@@ -1,0 +1,23 @@
+lib/cli/jsBom.js
+  s_d981eca2e600d1::t_cb3a1bc24a7738 344-346
+  s_d981eca2e600d1::t_93767e8e6be969 348-351,1691-1694
+  s_d981eca2e600d1::t_4ae3892215752f 1689-1690
+lib/cli/jsBom.poku.js
+  s_d981eca2e600d1::t_d377603f471f67 126-196
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "66864c7a8a2d2889c0d55dbe118b117eae6d702d",
+  "prompts": {},
+  "sessions": {
+    "s_d981eca2e600d1": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_1165d9b3-d610-4fa0-ae96-a4c7fa82e1d6",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}

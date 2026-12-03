@@ -1,0 +1,18 @@
+lib/ecosystems/ecosystems.js
+  h_6a4cc5cdf68def 3966-3972,3975-3976,4291-4295
+lib/ecosystems/jarEmbeddedMetadata.poku.js
+  h_6a4cc5cdf68def 251-252,254-260
+lib/ecosystems/mavenSearchThrottle.poku.js
+  h_6a4cc5cdf68def 170-177
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "e635e408eeb7a5d70165cf6859772343fb107d4c",
+  "prompts": {},
+  "humans": {
+    "h_6a4cc5cdf68def": {
+      "author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}

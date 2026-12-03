@@ -1,0 +1,28 @@
+lib/validator/bomValidator.js
+  s_d981eca2e600d1::t_44e56d1e850416 449-452,454
+bin/cdxgen.js
+  s_d981eca2e600d1::t_ef8972e0b7d04c 2798-2802
+  s_d981eca2e600d1::t_1c329dc2b749cd 2732-2734
+  s_d981eca2e600d1::t_605f5e22fa4c36 2698-2700
+  s_d981eca2e600d1::t_3e6a7cb5bff63a 2707-2711
+  s_d981eca2e600d1::t_33a5de0e4cf52c 1266-1269
+  s_d981eca2e600d1::t_502f0f90bd0fc0 2775-2783,2785,2794-2795
+  s_d981eca2e600d1::t_e34e2e16d874be 2796,2825-2827
+  s_d981eca2e600d1::t_abe975d17894b2 2784
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "d4979eea6c1f5442715e0995b752d2ea1bf8df95",
+  "prompts": {},
+  "sessions": {
+    "s_d981eca2e600d1": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_1165d9b3-d610-4fa0-ae96-a4c7fa82e1d6",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}

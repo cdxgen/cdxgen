@@ -1,0 +1,28 @@
+lib/managers/docker.js
+  s_d981eca2e600d1::t_f61146be4526dd 1678-1686,1688,1700-1701
+  s_d981eca2e600d1::t_99d778ab548345 3
+  s_d981eca2e600d1::t_948cb7f7f305d0 1778
+  s_d981eca2e600d1::t_0b12cc6729f04e 1979-1981,2004,2008
+  s_d981eca2e600d1::t_1e2cf11d663357 14
+  s_d981eca2e600d1::t_219194b6e33d02 1702,1726-1777,1779-1796
+lib/managers/docker.poku.js
+  s_d981eca2e600d1::t_070ebf7e90cf4d 3633-3654,3656-3696,3698-3699,3703-3707,3713-3716,3718-3729
+  s_d981eca2e600d1::t_f00baa991f1ac7 3655,3712
+  s_d981eca2e600d1::t_e5c366e30ac99b 3697,3700-3702,3708-3711,3717
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "3147d798bcfbff277edff65a630ab596935255e6",
+  "prompts": {},
+  "sessions": {
+    "s_d981eca2e600d1": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_1165d9b3-d610-4fa0-ae96-a4c7fa82e1d6",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
