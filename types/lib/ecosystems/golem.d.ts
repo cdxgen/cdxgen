@@ -64,10 +64,13 @@ export declare function analyzeGolemProject(src: string, options?: object): obje
  *
  * @param {object} [golemReport={}] Parsed golem analysis report.
  * @param {Array<object>} [components=[]] Existing BOM components to match against.
+ * @param {Object} [options={}] Evidence options; `options.projectPurl` names
+ *   the component that receives the memory-safety findings of the project's
+ *   own code.
  * @returns {{componentPropertiesMap: Object<string, Array<object>>, cryptoComponents: Array<object>, cryptoGeneratePurls: Object<string, boolean>, dataFlowFrames: Object<string, Array>, metadataProperties: Array<object>, purlLocationMap: Object<string, Array>}}
  *   Projected evidence maps and crypto components.
  */
-export declare function collectGolemEvidence(golemReport?: object, components?: Array<object>): {
+export declare function collectGolemEvidence(golemReport?: object, components?: Array<object>, options?: Object): {
     componentPropertiesMap: Record<string, object[]>;
     cryptoComponents: Array<object>;
     cryptoGeneratePurls: Record<string, boolean>;

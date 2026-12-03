@@ -10,6 +10,10 @@ export declare const GOLEM_AUDIT_CATEGORIES: readonly string[];
 export declare const SCALA_AUDIT_CATEGORIES: readonly string[];
 /** Frozen list of Cargo (Rust) audit categories. */
 export declare const CARGO_AUDIT_CATEGORIES: readonly string[];
+/** Frozen list of Rusi Rust memory-safety audit categories. */
+export declare const RUSI_AUDIT_CATEGORIES: readonly string[];
+/** Frozen list of Kosi Kotlin memory-safety audit categories. */
+export declare const KOSI_AUDIT_CATEGORIES: readonly string[];
 /**
  * Frozen list of audit categories that never activate on their own. These
  * rule packs serve a specific feature (`--introspect` for build-fidelity) and
@@ -37,7 +41,9 @@ export declare const BOM_AUDIT_CATEGORY_ALIASES: Readonly<{
     "crypto-bom": string[];
     golem: string[];
     hbom: string[];
+    kosi: string[];
     rust: string[];
+    rusi: string[];
     scala: string[];
     host: string[];
 }>;

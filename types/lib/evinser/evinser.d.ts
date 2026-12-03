@@ -265,6 +265,36 @@ export declare function collectGoServices(golemReport: object | null | undefined
  * @param {Object} options Command line options
  */
 export declare function analyzeProject(dbObjMap: Object, options: Object): Promise<Object | {
+    purlLocationMap: Record<string, any[]>;
+    dataFlowFrames: Record<string, any[]>;
+    componentPropertiesMap: Record<string, object[]>;
+    metadataProperties: object[];
+    cryptoComponents: object[];
+    cryptoGeneratePurls: Record<string, boolean>;
+    memorySafety: {
+        golem: {
+            findings: Array<object>;
+            srcRoot: string | undefined;
+        } | undefined;
+        rusi?: undefined;
+        kosi?: undefined;
+    };
+    servicesMap: any;
+    userDefinedTypesMap: {};
+    purlSymbolMap: Record<string, Record<string, string>>;
+    workspaceComponent?: undefined;
+    atomFile?: undefined;
+    usagesSlicesFile?: undefined;
+    callsitesSlicesFile?: undefined;
+    dataFlowSlicesFile?: undefined;
+    reachablesSlicesFile?: undefined;
+    semanticsSlicesFile?: undefined;
+    clearedOccurrencePurls?: undefined;
+    tempDir?: undefined;
+    tempDirOwned?: undefined;
+    aiComponents?: undefined;
+    openapiSpecFile?: undefined;
+} | {
     purlLocationMap: Record<string, Set<any>>;
     servicesMap: any;
     dataFlowFrames: {};
@@ -272,6 +302,7 @@ export declare function analyzeProject(dbObjMap: Object, options: Object): Promi
     purlSymbolMap: Record<string, Record<string, string>>;
     componentPropertiesMap?: undefined;
     metadataProperties?: undefined;
+    memorySafety?: undefined;
     workspaceComponent?: undefined;
     atomFile?: undefined;
     usagesSlicesFile?: undefined;
@@ -293,6 +324,14 @@ export declare function analyzeProject(dbObjMap: Object, options: Object): Promi
     metadataProperties: any;
     cryptoComponents: any;
     cryptoGeneratePurls: any;
+    memorySafety: {
+        golem?: undefined;
+        rusi: {
+            findings: Array<object>;
+            srcRoot: string | undefined;
+        } | undefined;
+        kosi?: undefined;
+    };
     servicesMap: any;
     userDefinedTypesMap: {};
     purlSymbolMap: Record<string, Record<string, string>>;
@@ -309,12 +348,20 @@ export declare function analyzeProject(dbObjMap: Object, options: Object): Promi
     aiComponents?: undefined;
     openapiSpecFile?: undefined;
 } | {
-    purlLocationMap: {};
-    dataFlowFrames: {};
-    componentPropertiesMap: {};
-    metadataProperties: any[];
-    cryptoComponents: any[];
-    cryptoGeneratePurls: {};
+    purlLocationMap: any;
+    dataFlowFrames: any;
+    componentPropertiesMap: any;
+    metadataProperties: any;
+    cryptoComponents: any;
+    cryptoGeneratePurls: any;
+    memorySafety: {
+        golem?: undefined;
+        rusi?: undefined;
+        kosi: {
+            findings: Array<object>;
+            srcRoot: string | undefined;
+        } | undefined;
+    };
     servicesMap: any;
     userDefinedTypesMap: {};
     workspaceComponent: Object | undefined;
@@ -333,6 +380,7 @@ export declare function analyzeProject(dbObjMap: Object, options: Object): Promi
 } | {
     componentPropertiesMap?: undefined;
     metadataProperties?: undefined;
+    memorySafety?: undefined;
     workspaceComponent?: undefined;
     usagesSlicesFile: any;
     dataFlowSlicesFile: any;
@@ -355,6 +403,7 @@ export declare function analyzeProject(dbObjMap: Object, options: Object): Promi
 } | {
     componentPropertiesMap?: undefined;
     metadataProperties?: undefined;
+    memorySafety?: undefined;
     workspaceComponent?: undefined;
     atomFile: any;
     usagesSlicesFile: any;
