@@ -1,0 +1,46 @@
+docs/ADVANCED.md
+  h_6a4cc5cdf68def 249
+docs/PROJECT_TYPES.md
+  h_6a4cc5cdf68def 85
+lib/cli/bomAssembly.js
+  h_6a4cc5cdf68def 84,1468-1474,1577
+lib/cli/bomAssembly.poku.js
+  h_6a4cc5cdf68def 1618-1644
+lib/ecosystems/ecosystems.js
+  h_6a4cc5cdf68def 99,1682-1687
+lib/ecosystems/ecosystems.poku.js
+  h_6a4cc5cdf68def 8,91-112
+lib/ecosystems/pep770.js
+  h_6a4cc5cdf68def 24,167-202,219,532-536
+lib/ecosystems/pep770.poku.js
+  h_6a4cc5cdf68def 568-621,623-649
+lib/inventory/depsUtils.js
+  h_6a4cc5cdf68def 908-910,914,928-935
+lib/inventory/depsUtils.poku.js
+  h_6a4cc5cdf68def 475-499
+test/data/pep770-nopurl/lib/site-packages/bundler-1.0.0.dist-info/METADATA
+  h_6a4cc5cdf68def 1-3
+test/data/pep770-nopurl/lib/site-packages/bundler-1.0.0.dist-info/sboms/bundler.cdx.json
+  h_6a4cc5cdf68def 1-49
+types/lib/cli/bomAssembly.d.ts.map
+  h_6a4cc5cdf68def 1
+types/lib/ecosystems/ecosystems.d.ts.map
+  h_6a4cc5cdf68def 1
+types/lib/ecosystems/pep770.d.ts
+  h_6a4cc5cdf68def 56-60
+types/lib/ecosystems/pep770.d.ts.map
+  h_6a4cc5cdf68def 1
+types/lib/inventory/depsUtils.d.ts.map
+  h_6a4cc5cdf68def 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "22f95175486f0d033269dd543243b10a12a9669d",
+  "prompts": {},
+  "humans": {
+    "h_6a4cc5cdf68def": {
+      "author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
