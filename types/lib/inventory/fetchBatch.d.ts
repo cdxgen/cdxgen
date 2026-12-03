@@ -180,6 +180,18 @@ export declare function isCratesHost(host: string | null): boolean;
  */
 export declare function isSingleGateHost(host: string | null): boolean;
 /**
+ * Parse a server-supplied back-off, in milliseconds.
+ *
+ * `Retry-After` may be seconds or an HTTP-date; `X-RateLimit-Reset` /
+ * `RateLimit-Reset` is a Unix timestamp. Returns null when no recognised
+ * header is present, so the caller can fall back to exponential backoff.
+ * Ported from `client.rs::parse_retry_after`.
+ *
+ * @param {Object} response The `cdxgenAgent` response or HTTPError response.
+ * @returns {number|null} Delay in milliseconds, or null.
+ */
+export declare function parseRetryAfter(response: Object): number | null;
+/**
  * Record the run-level policy or connectivity condition carried by a caught
  * fetch error, if it names one. Shared by the batch retry loop and by the
  * serial enrichment paths that catch and swallow the same typed errors.
