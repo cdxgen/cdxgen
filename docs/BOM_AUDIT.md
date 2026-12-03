@@ -96,6 +96,8 @@ The categories that work best in dry-run mode are the formulation-centric ones:
 - `golem-compliance`
 - `scala-security`
 - `scala-compliance`
+- `rusi-security`
+- `kosi-security`
 - `hbom-security`
 - `hbom-performance`
 - `hbom-compliance`
@@ -351,6 +353,82 @@ Typical reviewer actions:
 - switch plaintext `http://` and `ws://` targets to encrypted transports, or a local socket for same-host peers
 - confirm admin-like routes are protected by middleware or a gateway, and require authentication where they are not
 - build the project before scanning when the diagnostics of a degraded run name missing class files or a missing classpath
+
+### `rusi-security`, `golem-security` (memory-safety packs), `kosi-security`: Memory-safety findings review
+
+Rules that evaluate the `cdx:<tool>:memorySafety:*` properties the evinse
+runs emit for the findings of the shared rusi/golem/kosi memory-safety
+contract. Run them after the enriched BOM exists. `rusi` is an alias for
+`rusi-security`, and `kosi` is an alias for `kosi-security`; the golem
+memory-safety rules join the existing `golem-security` category.
+
+```bash
+cdxgen -t rust --evidence -o bom.evinse.json --memory-safety-sarif memory-safety.sarif.json /absolute/path/to/crate
+cdx-audit --bom bom.evinse.json --direct-bom-audit --categories rusi
+```
+
+Each rule is one rule id of the shared contract, keyed on
+`cdx:<tool>:memorySafety:ruleIds`, and carries the severity the rule registry
+gives it. A rule fires only when the component's
+`cdx:<tool>:memorySafety:maxConfidence` is `high`: the analyzers raise a
+finding's confidence when its evidence is strong (rusi for a `pub` type
+parameter, golem's cgo rules that need no path sensitivity), so what reaches
+the audit is the subset worth a reviewer's time. The memory-safety analyses
+cover the project's runtime sources, so test-only code is not part of what
+the packs see. The per-finding messages stay out of the BOM on purpose; they
+are in the SARIF file a `--memory-safety-sarif` run writes next to it.
+
+Rusi Rust rules (`rusi-security`):
+
+| Rule               | Category       | Severity | Description                                                                     |
+| ------------------ | -------------- | -------- | -------------------------------------------------------------------------------- |
+| RUSI-MS-SEND-001   | rusi-security  | high     | Send or Sync implemented for a type parameter with no such bound                 |
+| RUSI-MS-TRUST-001  | rusi-security  | high     | Memory sized or indexed with the result of an untrusted method call              |
+| RUSI-MS-TRUST-002  | rusi-security  | medium   | One untrusted method called twice on one value, the second result bounding the first |
+| RUSI-MS-TRUST-003  | rusi-security  | medium   | Bytes from an untrusted call passed to an API that requires valid UTF-8          |
+| RUSI-MS-PANIC-001  | rusi-security  | high     | An invariant left broken across a call that may unwind                           |
+| RUSI-MS-PANIC-002  | rusi-security  | medium   | A Drop type filled from MaybeUninit fields while calling code that may unwind    |
+| RUSI-MS-PANIC-003  | rusi-security  | medium   | An invariant broken across a generic Allocator call that may unwind              |
+| RUSI-MS-SYS-001    | rusi-security  | medium   | Process-wide state written while only a read guard is held                       |
+| RUSI-MS-SYS-002    | rusi-security  | low      | A process exit reachable from a drop or thread-local destructor path             |
+| RUSI-MS-SYS-003    | rusi-security  | low      | A process-wide resource released on a path a spawned thread can reach            |
+
+Golem Go rules (`golem-security`, alongside the GOLEM-SEC rules above):
+
+| Rule               | Category       | Severity | Description                                                        |
+| ------------------ | -------------- | -------- | -------------------------------------------------------------------- |
+| GOLEM-MS-PTR-001   | golem-security | high     | A uintptr from unsafe.Pointer stored in memory and converted back   |
+| GOLEM-MS-PTR-002   | golem-security | medium   | An unsafe pointer offset no guard bounds by the object extent       |
+| GOLEM-MS-HDR-001   | golem-security | high     | A slice or string header built by hand instead of taken from a real value |
+| GOLEM-MS-SLICE-001 | golem-security | medium   | An unsafe.Slice length no guard bounds by its base extent           |
+| GOLEM-MS-STR-001   | golem-security | medium   | An unsafe string kept live while its bytes are written again        |
+| GOLEM-MS-CGO-001   | golem-security | low      | C memory lost on at least one path                                  |
+| GOLEM-MS-CGO-002   | golem-security | high     | C memory freed or used twice                                        |
+| GOLEM-MS-CGO-003   | golem-security | medium   | A Go pointer handed to C that reaches memory containing Go pointers |
+| GOLEM-MS-MMAP-001  | golem-security | high     | A mapping used or stored after Munmap                               |
+| GOLEM-MS-KEEP-001  | golem-security | low      | A finalizer-released field used through uintptr after the object's last use |
+| GOLEM-MS-REFL-001  | golem-security | medium   | A reflect raw address fed into pointer arithmetic or unsafe.Slice   |
+
+Kosi Kotlin rules (`kosi-security`):
+
+| Rule                 | Category      | Severity | Description                                                       |
+| -------------------- | ------------- | -------- | ------------------------------------------------------------------- |
+| KOSI-MS-JNI-001      | kosi-security | medium   | A buffer passed to a native method with a length that is not its size |
+| KOSI-MS-JNI-002      | kosi-security | medium   | Untrusted data passed into a native method argument                  |
+| KOSI-MS-UNSAFE-001   | kosi-security | medium   | An Unsafe read or write at an offset no guard bounds                 |
+| KOSI-MS-UNSAFE-002   | kosi-security | medium   | Native memory freed, reused or lost against its allocation lifecycle |
+| KOSI-MS-FFM-001      | kosi-security | medium   | A segment reinterpreted with an untrusted or unbounded size          |
+| KOSI-MS-FFM-002      | kosi-security | low      | A segment reinterpreted into an arena that outlives its owner        |
+| KOSI-MS-JNA-001      | kosi-security | medium   | A JNA Pointer used at an offset no guard bounds                      |
+| KOSI-MS-KN-001       | kosi-security | medium   | A memScoped or pinned allocation outliving its scope                 |
+| KOSI-MS-KN-002       | kosi-security | medium   | A StableRef used after dispose, or never disposed                    |
+| KOSI-MS-BUF-001      | kosi-security | low      | The raw address of a direct ByteBuffer taken and passed on           |
+
+Typical reviewer actions:
+
+- read the finding sites through `.occurrences` on the component, and open the SARIF file for the message, the fingerprint, and the evidence flow of each finding
+- treat a high-confidence finding in a released component as a defect to fix, and the rest of the pack's silence as absence of high-confidence evidence, not absence of risk
+- re-run evinse after the fix; a finding set that survives an unrelated edit is identifiable by the fingerprint, which leaves the line numbers out
 
 ### `asar-archive` — Electron ASAR release artifact review
 
