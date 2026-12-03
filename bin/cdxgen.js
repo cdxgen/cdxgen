@@ -2701,14 +2701,28 @@ const writeCycloneDxOutput = (jsonFile, bomJson, options) => {
       }
     }
   }
+  // A refused SPDX export ends the run with status 1 once the CycloneDX
+  // outputs are written. A stream that asked for SPDX gets nothing rather
+  // than a document of a different format.
+  const exitOnRefusedSpdx = () => {
+    if (!spdxValidationFailed) {
+      return;
+    }
+    if (cleanup) {
+      cleanupSourceDir(srcDir);
+    }
+    process.exit(1);
+  };
+  const spdxPayloadRefused =
+    spdxValidationFailed && outputPlan.formats.has("spdx");
   if (outputIsStdout) {
-    if (!isDryRun && bomNSData.bomJson) {
+    if (spdxPayloadRefused) {
+      console.error(
+        "The SPDX export failed its validation, so nothing was written to stdout.",
+      );
+    } else if (!isDryRun && bomNSData.bomJson) {
       let payload;
-      if (
-        outputPlan.formats.has("spdx") &&
-        bomNSData.spdxJson &&
-        !spdxValidationFailed
-      ) {
+      if (outputPlan.formats.has("spdx") && bomNSData.spdxJson) {
         payload = stringifyJson(bomNSData.spdxJson, options.jsonPretty);
       } else {
         const result = signForOutput(
@@ -2729,9 +2743,6 @@ const writeCycloneDxOutput = (jsonFile, bomJson, options) => {
         payload = result.jsonPayload;
       }
       process.stdout.write(payload);
-      if (spdxValidationFailed) {
-        process.exit(1);
-      }
     } else if (isDryRun) {
       recordActivity({
         kind: "write",
@@ -2791,15 +2802,12 @@ const writeCycloneDxOutput = (jsonFile, bomJson, options) => {
         target: outputPlan.outputs.spdx,
       });
     }
-    if (spdxValidationFailed) {
-      process.exit(1);
-    }
   } else if (!options.print) {
-    if (
-      outputPlan.formats.has("spdx") &&
-      bomNSData?.spdxJson &&
-      !spdxValidationFailed
-    ) {
+    if (spdxPayloadRefused) {
+      console.error(
+        "The SPDX export failed its validation, so it is not printed.",
+      );
+    } else if (outputPlan.formats.has("spdx") && bomNSData?.spdxJson) {
       console.log(stringifyJson(bomNSData.spdxJson, options.jsonPretty));
     } else if (bomNSData.bomJson) {
       const result = signForOutput(
@@ -2822,9 +2830,6 @@ const writeCycloneDxOutput = (jsonFile, bomJson, options) => {
       console.log("Unable to produce BOM for", sourcePathForLogs);
       console.log("Try running the command with -t <type> or -r argument");
     }
-    if (spdxValidationFailed) {
-      process.exit(1);
-    }
   }
   // The reflection consumed the ledger while producing its reports, so an
   // automatic sidecar can be released and removed. An explicitly configured
@@ -2839,6 +2844,7 @@ const writeCycloneDxOutput = (jsonFile, bomJson, options) => {
       // are already written.
     }
   }
+  exitOnRefusedSpdx();
   // A --fail-on-error extractor failure on an introspected run was deferred
   // until the BOM and both reports existed; here it finally claims its
   // non-zero exit. It outranks the fidelity gate because a failed toolchain is

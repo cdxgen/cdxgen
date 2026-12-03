@@ -266,6 +266,12 @@ SPDX mapping behavior includes:
 
 - document-level creation info and root element mapping
 - component mapping to SPDX packages/files
+- component `type` mapping to `software_primaryPurpose` (`operating-system`
+  becomes `operatingSystem`, `device-driver` becomes `deviceDriver`,
+  `machine-learning-model` becomes `model`); `cryptographic-asset` has no
+  SPDX purpose, and every element keeps its CycloneDX type as `componentType`
+  in the `cdxgen:cyclonedx` extension
+- an empty component list exports as a document with an empty `element` list
 - dependency mapping to SPDX relationships
 - retention of CycloneDX-specific data in `cdxgen:cyclonedx` extension fields
   when there is no direct SPDX 3.0.1 field
