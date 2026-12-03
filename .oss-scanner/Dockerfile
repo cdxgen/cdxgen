@@ -2,7 +2,7 @@
 # The scanner builds this file with the repository as the build context, then analyses the finished
 # image with no network, so everything cdxgen and its tests need is fetched here.
 # Node.js matches .nvmrc.
-FROM node:26.12.1-trixie@sha256:97fa0f1b59035c6072721a88d55be1371c7cb1cc942b521e1cc5c72ec87655f4
+FROM node:26.13.1-trixie@sha256:f8e5d4bb28fa55c74f1345166a082a10b7c68f22304350c1ce0d18358ae94996
 
 ENV DEBIAN_FRONTEND=noninteractive
 RUN apt-get update && apt-get install -y --no-install-recommends \

@@ -141,8 +141,10 @@ function Invoke-AtomSmokeTest {
   param([Parameter(Mandatory = $true)][string]$Output)
 
   $fixture = "test/data/evinse-cpp-repotest"
-  $smokeOut = ".${Output}-atom-smoke.json"
-  $controlOut = ".${Output}-atom-smoke-control.json"
+  $controlDir = Join-Path ([System.IO.Path]::GetTempPath()) ("cdxgen-atom-control-" + [System.Guid]::NewGuid().ToString("N"))
+  $smokeDir = Join-Path ([System.IO.Path]::GetTempPath()) ("cdxgen-atom-smoke-" + [System.Guid]::NewGuid().ToString("N"))
+  $controlOut = Join-Path $controlDir "${Output}-atom-smoke-control.json"
+  $smokeOut = Join-Path $smokeDir "${Output}-atom-smoke.json"
   $atomPkg = Resolve-AtomPlatformPackageName
   $kind = Get-AtomPayloadKindForPackage -PackageName $atomPkg
   if ($kind -eq "jar") {
@@ -154,7 +156,10 @@ function Invoke-AtomSmokeTest {
   }
   Write-Host "atom smoke test: .\$Output.exe against $fixture (provider=$atomPkg, kind=$kind)"
 
-  if (Test-Path $controlOut) { Remove-Item $controlOut -Force }
+  # Each run writes its BOM (and any atom/slice files placed beside the BOM by
+  # cbom/saasbom) into its own fresh temp directory so a previous binary's
+  # slices cannot leak into the next binary's disabled-atom negative control.
+  New-Item -ItemType Directory -Path $controlDir -Force | Out-Null
   $previousAtomCmd = $env:ATOM_CMD
   try {
     $env:ATOM_CMD = "cmd.exe /c exit 1"
@@ -164,7 +169,7 @@ function Invoke-AtomSmokeTest {
     else { $env:ATOM_CMD = $previousAtomCmd }
   }
   $controlCount = Get-BomComponentCount -Path $controlOut
-  if (Test-Path $controlOut) { Remove-Item $controlOut -Force }
+  if (Test-Path $controlDir) { Remove-Item $controlDir -Recurse -Force }
   if ($controlCount -ne 0) {
     throw "atom smoke test FAILED: the negative control produced $controlCount component(s) with atom disabled, so this fixture no longer proves atom ran."
   }
@@ -173,15 +178,16 @@ function Invoke-AtomSmokeTest {
   # binary's run left in the fixture; see build-standalone.sh.
   $astCache = Join-Path $fixture ".chen"
   if (Test-Path $astCache) { Remove-Item $astCache -Recurse -Force }
-  if (Test-Path $smokeOut) { Remove-Item $smokeOut -Force }
+  New-Item -ItemType Directory -Path $smokeDir -Force | Out-Null
   & ".\$Output.exe" -t c $fixture -o $smokeOut --fail-on-error
   $exitCode = $LASTEXITCODE
   if (Test-Path $astCache) { Remove-Item $astCache -Recurse -Force }
   if ($exitCode -ne 0) {
+    if (Test-Path $smokeDir) { Remove-Item $smokeDir -Recurse -Force }
     throw "atom smoke test FAILED: .$Output.exe exited with code $exitCode."
   }
   $smokeCount = Get-BomComponentCount -Path $smokeOut
-  if (Test-Path $smokeOut) { Remove-Item $smokeOut -Force }
+  if (Test-Path $smokeDir) { Remove-Item $smokeDir -Recurse -Force }
   if ($smokeCount -eq 0) {
     throw "atom smoke test FAILED: no components produced; the atom payload is missing or did not run."
   }

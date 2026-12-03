@@ -1,2 +1,2 @@
 # renovate: datasource=maven depName=org.apache.maven:maven
-3.10.0
+3.10.2
