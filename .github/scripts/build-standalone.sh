@@ -190,8 +190,7 @@ NODE
 
 run_atom_smoke_test() {
   local output="$1"
-  local smoke_out=".${output}-atom-smoke.json"
-  local control_out=".${output}-atom-smoke-control.json"
+  local control_dir smoke_dir control_out smoke_out
   local atom_pkg kind control_count smoke_count
   atom_pkg="$(resolve_atom_platform_package_name)"
   kind="$(atom_payload_kind_for_package "$atom_pkg")"
@@ -201,10 +200,14 @@ run_atom_smoke_test() {
   fi
   echo "atom smoke test: ./$output against $ATOM_SMOKE_FIXTURE (provider=$atom_pkg, kind=$kind)"
 
-  rm -f "$control_out"
+  # Each run writes its BOM (and any atom/slice files placed beside the BOM by
+  # cbom/saasbom) into its own fresh temp directory so a previous binary's
+  # slices cannot leak into the next binary's disabled-atom negative control.
+  control_dir="$(mktemp -d)"
+  control_out="$control_dir/${output}-atom-smoke-control.json"
   ATOM_CMD="$(command -v false)" "./$output" -t c "$ATOM_SMOKE_FIXTURE" -o "$control_out" >/dev/null 2>&1 || true
   control_count="$(count_bom_components "$control_out")"
-  rm -f "$control_out"
+  rm -rf "$control_dir"
   if [[ "$control_count" != "0" ]]; then
     echo "atom smoke test FAILED: the negative control produced $control_count component(s) with atom disabled, so this fixture no longer proves atom ran." >&2
     exit 1
@@ -214,15 +217,16 @@ run_atom_smoke_test() {
   # binary's run left in the fixture, so every binary is checked parsing the
   # sources itself rather than replaying another binary's cache.
   rm -rf "$ATOM_SMOKE_FIXTURE/.chen"
-  rm -f "$smoke_out"
+  smoke_dir="$(mktemp -d)"
+  smoke_out="$smoke_dir/${output}-atom-smoke.json"
   if ! "./$output" -t c "$ATOM_SMOKE_FIXTURE" -o "$smoke_out" --fail-on-error; then
     echo "atom smoke test FAILED: ./$output exited non-zero." >&2
-    rm -f "$smoke_out"
+    rm -rf "$smoke_dir"
     rm -rf "$ATOM_SMOKE_FIXTURE/.chen"
     exit 1
   fi
   smoke_count="$(count_bom_components "$smoke_out")"
-  rm -f "$smoke_out"
+  rm -rf "$smoke_dir"
   rm -rf "$ATOM_SMOKE_FIXTURE/.chen"
   if [[ "$smoke_count" == "0" ]]; then
     echo "atom smoke test FAILED: no components produced; the atom payload is missing or did not run." >&2

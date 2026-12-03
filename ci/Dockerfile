@@ -14,7 +14,7 @@ ARG GRADLE_VERSION=9.9.3
 # renovate: datasource=golang-version depName=golang
 ARG GO_VERSION=1.27.4
 # renovate: datasource=node-version depName=node
-ARG NODE_VERSION=26.14.0
+ARG NODE_VERSION=26.13.1
 ARG RUBY_VERSION=4.0.10
 ARG JAVA_TOOL_OPTIONS="-Dfile.encoding=UTF-8 -XX:+IgnoreUnrecognizedVMOptions -XX:-UseBASE64Intrinsics"
 ARG SCALA_VERSION=3.10.1
