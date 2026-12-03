@@ -60,6 +60,8 @@ evinse -i bom.json -o bom.evinse.json -l java --with-data-flow .
 | `--rusi-dataflow`                | `none` or `security`     | Rusi data-flow mode. Defaults to security with --with-data-flow, research profile, or --deep, and none otherwise.    |
 | `--rusi-patterns`                | off                      | Custom Rusi data-flow pattern JSON file.                                                                             |
 | `--rusi-deps`                    | off, on with `--profile research` | Analyze the resolved dependency crates, so calls into dependencies resolve into dependency evidence. The dependency package cache under the cdxgen cache directory then pays off on the next run; `--no-cache` and secure mode disable it for the run. |
+| `--rusi-memory-safety`           | off                      | Run rusi's memory-safety analysis for Rust projects, whose findings follow the shared rusi/golem/kosi contract. Needs a rusi that documents the memory-safety command; the compiler backend it drives makes the pass slower than the analyze run. |
+| `--memory-safety-sarif`          | off                      | Write the memory-safety findings of the run as one combined SARIF 2.1.0 document (one run per tool that produced findings) to this path. |
 | `--no-cache`                     | off                      | Run without on-disk caches, such as rusi's dependency package cache (sets `CDXGEN_NO_CACHE` for the run).           |
 | `--force`                        | off                      | Rebuild the evidence database                                                                                        |
 | `--install-deps`                 | on, off in secure mode   | Let evinse run the project's build tools (Maven, SwiftPM, rusi's cargo). Pass `--no-install-deps` for untrusted code |
@@ -192,6 +194,56 @@ and secure mode disable the cache for the run, and a rusi without
 `--no-cache` support gets `--deps` alone and no cache variables. The
 compiler backend (`--rusi-backend compiler`) keeps its per-crate outputs in
 the same cache directory, with or without `--rusi-deps`.
+
+### Memory-safety findings
+
+Rusi, golem and kosi each analyze the places where their memory-safe language
+opts out of it: `unsafe` and trait misuse in Rust, `unsafe.Pointer`, cgo and
+the reflect boundary in Go, and the JNI, `sun.misc.Unsafe`, Foreign Function
+and Memory API and Kotlin/Native seams in Kotlin. Their findings follow one
+shared contract, and evinse projects them onto the BOM the same way under each
+tool's prefix.
+
+- `evinse -l go` and `evinse -l kotlin` collect the findings their analyze
+  reports carry under `memorySafetyFindings`.
+- `evinse -l rust --rusi-memory-safety` additionally runs rusi's
+  memory-safety command, which drives the compiler backend, and reads the
+  findings it produces. A rusi without the command, or one whose compiler
+  backend cannot run for the toolchain, degrades to the evidence of the
+  analyze run alone.
+- Findings that name a purl attach to that component; findings in the
+  analyzed project's own code anchor on the project component.
+
+Per component carrying findings, the BOM gets
+`cdx:<tool>:memorySafety:ruleIds`, `cdx:<tool>:memorySafety:cwes`,
+`cdx:<tool>:memorySafety:findingCount` and
+`cdx:<tool>:memorySafety:maxConfidence`, plus `evidence.occurrences` for the
+finding sites and the sites of their evidence flows, without code snippets.
+The metadata component gets the run's total and one count per rule id. The
+finding messages never enter the BOM: they stay in the tools' own reports and
+in the SARIF document below. See
+[Memory-safety findings](CUSTOM_PROPERTIES.md#memory-safety-findings) in
+CUSTOM_PROPERTIES.md for the full property list.
+
+`--memory-safety-sarif <path>` writes the run's findings as one combined
+SARIF 2.1.0 document beside the enriched BOM, with one run per tool that
+produced findings. Each run lists only the rules that fired, maps critical
+and high severities to `error`, medium to `warning` and low to `note`, sets
+`partialFingerprints["memorySafetyFinding/v1"]` to the finding's stable
+fingerprint, and renders the evidence flow as `codeFlows`. `%SRCROOT%` names
+the directory the finding files are relative to. A run whose tools produced
+no findings still writes the document, with no runs in it.
+
+```shell
+cdxgen -t rust -o bom.json /absolute/path/to/crate
+evinse -i bom.json -o bom.evinse.json -l rust --rusi-memory-safety --memory-safety-sarif memory-safety.sarif.json /absolute/path/to/crate
+```
+
+After enrichment, import the BOM into `cdxi` and use `.unsafehotspots` to
+list the components that carry findings. For policy review, run
+`cdx-audit --bom bom.evinse.json --direct-bom-audit --categories rusi` (or
+`golem`, or `kosi`); the packs report high-confidence findings in runtime
+code.
 
 ### .NET evidence powered by dosai
 

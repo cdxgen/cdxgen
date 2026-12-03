@@ -231,6 +231,17 @@ const args = yargs(hideBin(process.argv))
     default: false,
     type: "boolean",
   })
+  .option("rusi-memory-safety", {
+    description:
+      "Run rusi's memory-safety analysis for Rust projects, whose findings follow the shared rusi/golem/kosi contract. Needs a rusi that documents the memory-safety command; the compiler backend it drives makes the pass slower than the analyze run.",
+    default: false,
+    type: "boolean",
+  })
+  .option("memory-safety-sarif", {
+    description:
+      "Write the memory-safety findings of the run as one combined SARIF 2.1.0 document (one run per tool that produced findings) to this path, alongside the enriched BOM.",
+    type: "string",
+  })
   .option("cache", {
     type: "boolean",
     default: true,
