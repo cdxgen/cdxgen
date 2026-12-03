@@ -1,0 +1,44 @@
+types/bin/repl.d.ts.map
+  h_0926447d100ad2 1
+types/lib/core/projectConfig.d.ts.map
+  h_0926447d100ad2 1
+types/lib/ecosystems/golem.d.ts
+  h_0926447d100ad2 67-69,73
+types/lib/ecosystems/golem.d.ts.map
+  h_0926447d100ad2 1
+types/lib/ecosystems/kosi.d.ts
+  h_0926447d100ad2 85-95
+types/lib/ecosystems/kosi.d.ts.map
+  h_0926447d100ad2 1
+types/lib/ecosystems/memorySafety.d.ts
+  h_0926447d100ad2 1-147
+types/lib/ecosystems/memorySafety.d.ts.map
+  h_0926447d100ad2 1
+types/lib/ecosystems/pythonutils.d.ts
+  h_0926447d100ad2 158
+types/lib/ecosystems/rusi.d.ts
+  h_0926447d100ad2 111-120,144-146,149
+types/lib/ecosystems/rusi.d.ts.map
+  h_0926447d100ad2 1
+types/lib/evinser/evinser.d.ts
+  h_0926447d100ad2 268-297,305,327-334,351-364,383,406
+types/lib/evinser/evinser.d.ts.map
+  h_0926447d100ad2 1
+types/lib/inventory/auditCategories.d.ts
+  h_0926447d100ad2 13-16,44,46
+types/lib/inventory/auditCategories.d.ts.map
+  h_0926447d100ad2 1
+types/lib/inventory/envcontext.d.ts.map
+  h_0926447d100ad2 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "a92c8637d9351b6e56da5f6571f9416d888eede1",
+  "prompts": {},
+  "humans": {
+    "h_0926447d100ad2": {
+      "author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
