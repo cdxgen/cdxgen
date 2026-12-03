@@ -1,0 +1,22 @@
+data/rules/golem.yaml
+  h_0926447d100ad2 1-261
+data/rules/kosi.yaml
+  h_0926447d100ad2 1-238
+data/rules/rusi-rust.yaml
+  h_0926447d100ad2 1-239
+docs/BOM_AUDIT.md
+  h_0926447d100ad2 99-100,357-432
+lib/inventory/auditCategories.js
+  h_0926447d100ad2 38-43,78,80
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "26dbdbc4fa7e99e501b6189a505c53dbd5b0916d",
+  "prompts": {},
+  "humans": {
+    "h_0926447d100ad2": {
+      "author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
