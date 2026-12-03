@@ -1,0 +1,33 @@
+lib/ecosystems/jarEmbeddedMetadata.poku.js
+  s_d981eca2e600d1::t_8b1d1e365f2a54 217-237,242-245,250-262
+  s_d981eca2e600d1::t_40db973c76a231 238-241,246-249
+  s_d981eca2e600d1::t_cf8bf48d344f32 94-95,115
+  s_d981eca2e600d1::t_ad72caedc05894 263-264
+lib/inventory/deps.js
+  s_d981eca2e600d1::t_40db973c76a231 749-751
+  s_d981eca2e600d1::t_f3b28c6d48e76f 719-748,752-761
+  s_d981eca2e600d1::t_2ffe0df30eb5c1 718
+lib/ecosystems/ecosystems.js
+  s_d981eca2e600d1::t_40db973c76a231 4227-4231
+  s_d981eca2e600d1::t_8023f61f2e527c 4212
+  s_d981eca2e600d1::t_818517fc93e4ac 52
+  s_d981eca2e600d1::t_6373e3a8765b56 4219-4225,4241,4272
+  s_d981eca2e600d1::t_6b2aaadf5e71f7 4226,4232-4240,4242-4271
+  s_d981eca2e600d1::t_2f2f96b65368f1 3698-3700
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "0f110bf22a314daba067087d82f709ebf12312b3",
+  "prompts": {},
+  "sessions": {
+    "s_d981eca2e600d1": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_1165d9b3-d610-4fa0-ae96-a4c7fa82e1d6",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
