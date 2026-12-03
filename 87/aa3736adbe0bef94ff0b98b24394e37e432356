@@ -1,0 +1,18 @@
+docs/CUSTOM_PROPERTIES.md
+  h_6a4cc5cdf68def 530,555,1031
+lib/stages/postgen/buildFailure.js
+  h_6a4cc5cdf68def 52
+lib/stages/postgen/buildFailure.poku.js
+  h_6a4cc5cdf68def 36
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "87aa3736adbe0bef94ff0b98b24394e37e432356",
+  "prompts": {},
+  "humans": {
+    "h_6a4cc5cdf68def": {
+      "author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
