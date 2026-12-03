@@ -1,0 +1,28 @@
+lib/ecosystems/mavenSearchThrottle.poku.js
+  s_d981eca2e600d1::t_6e6b0464d4ec2b 93,156
+  s_d981eca2e600d1::t_8e2ea7f766efe7 1-74,76,80-87,89-92,94-114,116-155,157-174,176-209
+  s_d981eca2e600d1::t_666ed1be055dfa 75
+  s_d981eca2e600d1::t_54f53c37e90b03 77-79,88
+  s_d981eca2e600d1::t_f09d5746728fce 115,175
+lib/ecosystems/ecosystems.js
+  s_d981eca2e600d1::t_2b49923f5ab770 72
+  s_d981eca2e600d1::t_ea5c1f7b6805e3 3960-3979
+lib/inventory/fetchBatch.js
+  s_d981eca2e600d1::t_c67cd25d43463d 1237
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "95c1b908d00fb5ff5c9564e1658b3908caa291a4",
+  "prompts": {},
+  "sessions": {
+    "s_d981eca2e600d1": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_1165d9b3-d610-4fa0-ae96-a4c7fa82e1d6",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
