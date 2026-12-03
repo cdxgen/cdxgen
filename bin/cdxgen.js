@@ -1263,6 +1263,10 @@ setDryRunMode(options.dryRun);
 setActivityContext(cliActivityContext);
 const outputPlan = createOutputPlan(options);
 const outputIsStdout = options.output === "-";
+// Set when the SPDX export failed its own validation. The CycloneDX outputs
+// are written before the run acts on it, so a refused export does not take
+// the valid BOM down with it.
+let spdxValidationFailed = false;
 for (const outputFile of Object.values(outputPlan.outputs)) {
   if (outputFile === "-") {
     continue;
@@ -2691,14 +2695,20 @@ const writeCycloneDxOutput = (jsonFile, bomJson, options) => {
         target: "spdx",
       });
       if (options.validate && !validateSpdx(bomNSData.spdxJson)) {
-        process.exit(1);
+        // The refusal is acted on after the outputs are written: a valid
+        // CycloneDX BOM must not be lost because its SPDX export failed.
+        spdxValidationFailed = true;
       }
     }
   }
   if (outputIsStdout) {
     if (!isDryRun && bomNSData.bomJson) {
       let payload;
-      if (outputPlan.formats.has("spdx") && bomNSData.spdxJson) {
+      if (
+        outputPlan.formats.has("spdx") &&
+        bomNSData.spdxJson &&
+        !spdxValidationFailed
+      ) {
         payload = stringifyJson(bomNSData.spdxJson, options.jsonPretty);
       } else {
         const result = signForOutput(
@@ -2719,6 +2729,9 @@ const writeCycloneDxOutput = (jsonFile, bomJson, options) => {
         payload = result.jsonPayload;
       }
       process.stdout.write(payload);
+      if (spdxValidationFailed) {
+        process.exit(1);
+      }
     } else if (isDryRun) {
       recordActivity({
         kind: "write",
@@ -2759,11 +2772,17 @@ const writeCycloneDxOutput = (jsonFile, bomJson, options) => {
       });
     }
     if (!isDryRun && outputPlan.outputs.spdx && bomNSData.spdxJson) {
-      safeWriteSync(
-        outputPlan.outputs.spdx,
-        stringifyJson(bomNSData.spdxJson, options.jsonPretty),
-      );
-      thoughtLog(`Let's save the SPDX file to "${outputPlan.outputs.spdx}".`);
+      if (spdxValidationFailed) {
+        console.error(
+          `The SPDX export failed its validation, so ${outputPlan.outputs.spdx} was not written.`,
+        );
+      } else {
+        safeWriteSync(
+          outputPlan.outputs.spdx,
+          stringifyJson(bomNSData.spdxJson, options.jsonPretty),
+        );
+        thoughtLog(`Let's save the SPDX file to "${outputPlan.outputs.spdx}".`);
+      }
     } else if (isDryRun && outputPlan.outputs.spdx) {
       recordActivity({
         kind: "write",
@@ -2772,8 +2791,15 @@ const writeCycloneDxOutput = (jsonFile, bomJson, options) => {
         target: outputPlan.outputs.spdx,
       });
     }
+    if (spdxValidationFailed) {
+      process.exit(1);
+    }
   } else if (!options.print) {
-    if (outputPlan.formats.has("spdx") && bomNSData?.spdxJson) {
+    if (
+      outputPlan.formats.has("spdx") &&
+      bomNSData?.spdxJson &&
+      !spdxValidationFailed
+    ) {
       console.log(stringifyJson(bomNSData.spdxJson, options.jsonPretty));
     } else if (bomNSData.bomJson) {
       const result = signForOutput(
@@ -2795,6 +2821,9 @@ const writeCycloneDxOutput = (jsonFile, bomJson, options) => {
     } else {
       console.log("Unable to produce BOM for", sourcePathForLogs);
       console.log("Try running the command with -t <type> or -r argument");
+    }
+    if (spdxValidationFailed) {
+      process.exit(1);
     }
   }
   // The reflection consumed the ledger while producing its reports, so an
