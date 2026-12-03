@@ -1,0 +1,481 @@
+test/data/cbom-pq-mixed/gen.sh
+  s_e01265992d6659::t_8390c76f57fee7 1-190
+test/data/cbom-pq-mixed/manifest.json
+  s_e01265992d6659::t_63e1dc1c44e654 190,207,232,257,274,291,308,333,358,375,392,409,434,459,476,493,510,543,576,601,618,635,668,701,726,743,760,793,826,851,868,885,902,919,936,953,970,987,1004,1021,1038,1055,1072,1089,1106,1123,1140,1157,1174,1191,1208,1225,1242,1259,1276,1293,1310,1327,1344,1361,1378,1395,1412,1429,1446,1463,1480,1497,1514,1531,1548,1565,1582,1599,1616,1633,1650,1667,1684,1706,1728,1750,1766,1788,1810,1832
+  s_e01265992d6659::t_f52e432879906a 1-189,191-206,208-231,233-256,258-273,275-290,292-307,309-332,334-357,359-374,376-391,393-408,410-433,435-458,460-475,477-492,494-509,511-542,544-575,577-600,602-617,619-634,636-667,669-700,702-725,727-742,744-759,761-792,794-825,827-850,852-867,869-884,886-901,903-918,920-935,937-952,954-969,971-986,988-1003,1005-1020,1022-1037,1039-1054,1056-1071,1073-1088,1090-1105,1107-1122,1124-1139,1141-1156,1158-1173,1175-1190,1192-1207,1209-1224,1226-1241,1243-1258,1260-1275,1277-1292,1294-1309,1311-1326,1328-1343,1345-1360,1362-1377,1379-1394,1396-1411,1413-1428,1430-1445,1447-1462,1464-1479,1481-1496,1498-1513,1515-1530,1532-1547,1549-1564,1566-1581,1583-1598,1600-1615,1617-1632,1634-1649,1651-1666,1668-1683,1685-1705,1707-1727,1729-1749,1751-1765,1767-1787,1789-1809,1811-1831,1833-1855
+lib/cli/cryptoPqMixed.poku.js
+  s_e01265992d6659::t_c3938ce7520c84 50
+  s_e01265992d6659::t_eca0e4e8872e75 1-21,40,43-49,51-80,82-122
+  s_e01265992d6659::t_7e3888dff88c6a 81
+  s_e01265992d6659::t_51222c184f6da0 22-39
+  s_e01265992d6659::t_b4542091abda8f 41-42
+.gitattributes
+  s_e01265992d6659::t_9ae29ad46c9734 22-27
+contrib/check-cbom-invariants.mjs
+  s_e01265992d6659::t_53d853d2e483c8 22,270-272
+test/data/cbom-pq-mixed/oracle.mjs
+  s_e01265992d6659::t_63e1dc1c44e654 150,164
+  s_e01265992d6659::t_339f49064a4752 1-149,151-163,165-207
+test/data/cbom-pq-mixed/README.md
+  s_e01265992d6659::t_49ffb42f510323 1-26
+test/data/cbom-pq-mixed/certs/ec-p256.crt
+  s_e01265992d6659::t_48fa124cd928c8 1-10
+test/data/cbom-pq-mixed/certs/ec-p384.crt
+  s_e01265992d6659::t_1e2e437ff0ff41 1-12
+test/data/cbom-pq-mixed/certs/ec-p521.crt
+  s_e01265992d6659::t_fb100f4eca743b 1-13
+test/data/cbom-pq-mixed/certs/ed25519.crt
+  s_e01265992d6659::t_608f5a9fc92032 1-9
+test/data/cbom-pq-mixed/certs/ml-dsa-44.crt
+  s_e01265992d6659::t_28981a463027dd 1-85
+test/data/cbom-pq-mixed/certs/ml-dsa-44.pub.pem
+  s_e01265992d6659::t_d802bc52c7b1b5 1-30
+test/data/cbom-pq-mixed/certs/ml-dsa-65.crt
+  s_e01265992d6659::t_55b6a9fe4c005f 1-117
+test/data/cbom-pq-mixed/certs/ml-dsa-65.pub.pem
+  s_e01265992d6659::t_7f161abbd5d5dd 1-44
+test/data/cbom-pq-mixed/certs/ml-dsa-87.crt
+  s_e01265992d6659::t_856f9f0c5e0fdf 1-158
+test/data/cbom-pq-mixed/certs/ml-dsa-87.pub.pem
+  s_e01265992d6659::t_58ee6da64dc171 1-57
+test/data/cbom-pq-mixed/certs/ml-kem-1024.crt
+  s_e01265992d6659::t_3e95976c397fcf 1-136
+test/data/cbom-pq-mixed/certs/ml-kem-1024.pub.pem
+  s_e01265992d6659::t_0d57c3d208c89c 1-36
+test/data/cbom-pq-mixed/certs/ml-kem-512.crt
+  s_e01265992d6659::t_590dd8c1813e9e 1-120
+test/data/cbom-pq-mixed/certs/ml-kem-512.pub.pem
+  s_e01265992d6659::t_c12054cd5f6e78 1-20
+test/data/cbom-pq-mixed/certs/ml-kem-768.crt
+  s_e01265992d6659::t_7d6289ceba0120 1-128
+test/data/cbom-pq-mixed/certs/ml-kem-768.pub.pem
+  s_e01265992d6659::t_b7090a82ad0ac7 1-28
+test/data/cbom-pq-mixed/certs/rsa-2048.crt
+  s_e01265992d6659::t_456451885a88cf 1-19
+test/data/cbom-pq-mixed/certs/rsa-3072.crt
+  s_e01265992d6659::t_cccb06ab444288 1-24
+test/data/cbom-pq-mixed/certs/rsa-4096.crt
+  s_e01265992d6659::t_a2c275ac08f418 1-29
+test/data/cbom-pq-mixed/certs/slh-dsa-sha2-128f.crt
+  s_e01265992d6659::t_be0311643b4812 1-365
+test/data/cbom-pq-mixed/certs/slh-dsa-sha2-128f.pub.pem
+  s_e01265992d6659::t_28ea8d278db7f3 1-4
+test/data/cbom-pq-mixed/certs/slh-dsa-sha2-128s.crt
+  s_e01265992d6659::t_2a1cdb7da177d5 1-172
+test/data/cbom-pq-mixed/certs/slh-dsa-sha2-128s.pub.pem
+  s_e01265992d6659::t_a5c109e76fd800 1-4
+test/data/cbom-pq-mixed/certs/slh-dsa-sha2-192f.crt
+  s_e01265992d6659::t_2fc5862caf0412 1-752
+test/data/cbom-pq-mixed/certs/slh-dsa-sha2-192f.pub.pem
+  s_e01265992d6659::t_7bc8edee57bc5e 1-4
+test/data/cbom-pq-mixed/certs/slh-dsa-sha2-192s.crt
+  s_e01265992d6659::t_eb6bfc986884f6 1-347
+test/data/cbom-pq-mixed/certs/slh-dsa-sha2-192s.pub.pem
+  s_e01265992d6659::t_8cf4c221ea4a60 1-4
+test/data/cbom-pq-mixed/certs/slh-dsa-sha2-256f.crt
+  s_e01265992d6659::t_4e8511ccd7d65d 1-1048
+test/data/cbom-pq-mixed/certs/slh-dsa-sha2-256f.pub.pem
+  s_e01265992d6659::t_7c7c3df9916765 1-4
+test/data/cbom-pq-mixed/certs/slh-dsa-sha2-256s.crt
+  s_e01265992d6659::t_5f41e6ea300878 1-630
+test/data/cbom-pq-mixed/certs/slh-dsa-sha2-256s.pub.pem
+  s_e01265992d6659::t_7d26e11875e44f 1-4
+test/data/cbom-pq-mixed/certs/slh-dsa-shake-128f.crt
+  s_e01265992d6659::t_ffa9464a54b7f6 1-365
+test/data/cbom-pq-mixed/certs/slh-dsa-shake-128f.pub.pem
+  s_e01265992d6659::t_1621eba427acb3 1-4
+test/data/cbom-pq-mixed/certs/slh-dsa-shake-128s.crt
+  s_e01265992d6659::t_160afdeca958fb 1-172
+test/data/cbom-pq-mixed/certs/slh-dsa-shake-128s.pub.pem
+  s_e01265992d6659::t_fee4e9af7692b0 1-4
+test/data/cbom-pq-mixed/certs/slh-dsa-shake-192f.crt
+  s_e01265992d6659::t_75acf813780f4a 1-752
+test/data/cbom-pq-mixed/certs/slh-dsa-shake-192f.pub.pem
+  s_e01265992d6659::t_15b4850e0af0fc 1-4
+test/data/cbom-pq-mixed/certs/slh-dsa-shake-192s.crt
+  s_e01265992d6659::t_5249345908b738 1-347
+test/data/cbom-pq-mixed/certs/slh-dsa-shake-192s.pub.pem
+  s_e01265992d6659::t_4e20a0e8c2df22 1-4
+test/data/cbom-pq-mixed/certs/slh-dsa-shake-256f.crt
+  s_e01265992d6659::t_d5c608c4c4cc1b 1-1048
+test/data/cbom-pq-mixed/certs/slh-dsa-shake-256f.pub.pem
+  s_e01265992d6659::t_d7a13793438640 1-4
+test/data/cbom-pq-mixed/certs/slh-dsa-shake-256s.crt
+  s_e01265992d6659::t_9eea4c0b919dc0 1-630
+test/data/cbom-pq-mixed/certs/slh-dsa-shake-256s.pub.pem
+  s_e01265992d6659::t_8ec1e63d3a2c44 1-4
+test/data/cbom-pq-mixed/certs/x25519.crt
+  s_e01265992d6659::t_837f8f75133f32 1-9
+test/data/cbom-pq-mixed/classical/ec-p256/ec-p256.crt
+  s_e01265992d6659::t_4f28f8783153c8 1-10
+test/data/cbom-pq-mixed/classical/ec-p256/keys.js
+  s_e01265992d6659::t_3dee7ad4422dec 1-2
+test/data/cbom-pq-mixed/classical/ec-p384-cert-only/ec-p384.crt
+  s_e01265992d6659::t_434708a131ed44 1-12
+test/data/cbom-pq-mixed/classical/ec-p384-cert-only/keys.js
+  s_e01265992d6659::t_53c784e92c66be 1-2
+test/data/cbom-pq-mixed/classical/ec-p521-cert-only/ec-p521.crt
+  s_e01265992d6659::t_4dd09478adb063 1-13
+test/data/cbom-pq-mixed/classical/ec-p521-cert-only/keys.js
+  s_e01265992d6659::t_8aed098cda2147 1-2
+test/data/cbom-pq-mixed/classical/ed25519/ed25519.crt
+  s_e01265992d6659::t_0f13aa71a51d9f 1-9
+test/data/cbom-pq-mixed/classical/ed25519/keys.js
+  s_e01265992d6659::t_0d2e485498780b 1-2
+test/data/cbom-pq-mixed/classical/rsa-2048/keys.js
+  s_e01265992d6659::t_be42080a63bac5 1-2
+test/data/cbom-pq-mixed/classical/rsa-2048/rsa-2048.crt
+  s_e01265992d6659::t_ca214673b5795a 1-19
+test/data/cbom-pq-mixed/classical/rsa-3072-cert-only/keys.js
+  s_e01265992d6659::t_af0aa258e4c173 1-2
+test/data/cbom-pq-mixed/classical/rsa-3072-cert-only/rsa-3072.crt
+  s_e01265992d6659::t_73eb3f79cda9a1 1-24
+test/data/cbom-pq-mixed/classical/rsa-4096-cert-only/keys.js
+  s_e01265992d6659::t_1b4087bb4b9327 1-2
+test/data/cbom-pq-mixed/classical/rsa-4096-cert-only/rsa-4096.crt
+  s_e01265992d6659::t_a21f392f13ad46 1-29
+test/data/cbom-pq-mixed/classical/x25519/keys.js
+  s_e01265992d6659::t_75d9192ad13aa1 1-2
+test/data/cbom-pq-mixed/classical/x25519/x25519.crt
+  s_e01265992d6659::t_bbcb0fa1670143 1-9
+test/data/cbom-pq-mixed/ml-dsa/ml-dsa-44-code-only/keys.js
+  s_e01265992d6659::t_706438e61eff5f 1-2
+test/data/cbom-pq-mixed/ml-dsa/ml-dsa-44-everything/keys.js
+  s_e01265992d6659::t_64d1302da8b633 1-2
+test/data/cbom-pq-mixed/ml-dsa/ml-dsa-44-everything/ml-dsa-44.crt
+  s_e01265992d6659::t_f6ef712c857999 1-85
+test/data/cbom-pq-mixed/ml-dsa/ml-dsa-44-everything/ml-dsa-44.pub.pem
+  s_e01265992d6659::t_745bf61264f752 1-30
+test/data/cbom-pq-mixed/ml-dsa/ml-dsa-44-everything/ml-dsa-65.crt
+  s_e01265992d6659::t_52c9d0e55486f0 1-117
+test/data/cbom-pq-mixed/ml-dsa/ml-dsa-44-other-cert/keys.js
+  s_e01265992d6659::t_b5073c6f3a15d9 1-2
+test/data/cbom-pq-mixed/ml-dsa/ml-dsa-44-other-cert/ml-dsa-65.crt
+  s_e01265992d6659::t_b86703835d3def 1-117
+test/data/cbom-pq-mixed/ml-dsa/ml-dsa-44-same-cert/keys.js
+  s_e01265992d6659::t_5fed5daf694ab0 1-2
+test/data/cbom-pq-mixed/ml-dsa/ml-dsa-44-same-cert/ml-dsa-44.crt
+  s_e01265992d6659::t_f9f4a1046bff8c 1-85
+test/data/cbom-pq-mixed/ml-dsa/ml-dsa-44-standalone-key/keys.js
+  s_e01265992d6659::t_9ed1bd0c974a39 1-2
+test/data/cbom-pq-mixed/ml-dsa/ml-dsa-44-standalone-key/ml-dsa-44.pub.pem
+  s_e01265992d6659::t_02834fc30badbb 1-30
+test/data/cbom-pq-mixed/ml-dsa/ml-dsa-65-code-only/keys.js
+  s_e01265992d6659::t_03ef3224dba9e0 1-2
+test/data/cbom-pq-mixed/ml-dsa/ml-dsa-65-everything/keys.js
+  s_e01265992d6659::t_f0c64abd69baa4 1-2
+test/data/cbom-pq-mixed/ml-dsa/ml-dsa-65-everything/ml-dsa-44.crt
+  s_e01265992d6659::t_104498c292d6cf 1-85
+test/data/cbom-pq-mixed/ml-dsa/ml-dsa-65-everything/ml-dsa-65.crt
+  s_e01265992d6659::t_691a243314885b 1-117
+test/data/cbom-pq-mixed/ml-dsa/ml-dsa-65-everything/ml-dsa-65.pub.pem
+  s_e01265992d6659::t_8db161191f894e 1-44
+test/data/cbom-pq-mixed/ml-dsa/ml-dsa-65-other-cert/keys.js
+  s_e01265992d6659::t_633b9f59cabbe4 1-2
+test/data/cbom-pq-mixed/ml-dsa/ml-dsa-65-other-cert/ml-dsa-44.crt
+  s_e01265992d6659::t_e936decfebaf08 1-85
+test/data/cbom-pq-mixed/ml-dsa/ml-dsa-65-same-cert/keys.js
+  s_e01265992d6659::t_175432d4acc9a3 1-2
+test/data/cbom-pq-mixed/ml-dsa/ml-dsa-65-same-cert/ml-dsa-65.crt
+  s_e01265992d6659::t_2fd4ed583569c0 1-117
+test/data/cbom-pq-mixed/ml-dsa/ml-dsa-65-standalone-key/keys.js
+  s_e01265992d6659::t_c8375f51a1d287 1-2
+test/data/cbom-pq-mixed/ml-dsa/ml-dsa-65-standalone-key/ml-dsa-65.pub.pem
+  s_e01265992d6659::t_7400cf82490c3d 1-44
+test/data/cbom-pq-mixed/ml-dsa/ml-dsa-87-code-only/keys.js
+  s_e01265992d6659::t_f6584561115599 1-2
+test/data/cbom-pq-mixed/ml-dsa/ml-dsa-87-everything/keys.js
+  s_e01265992d6659::t_9b6446f20abd56 1-2
+test/data/cbom-pq-mixed/ml-dsa/ml-dsa-87-everything/ml-dsa-44.crt
+  s_e01265992d6659::t_f9713cd06f6479 1-85
+test/data/cbom-pq-mixed/ml-dsa/ml-dsa-87-everything/ml-dsa-87.crt
+  s_e01265992d6659::t_72dbf547b41cee 1-158
+test/data/cbom-pq-mixed/ml-dsa/ml-dsa-87-everything/ml-dsa-87.pub.pem
+  s_e01265992d6659::t_29f125da9ee7a4 1-57
+test/data/cbom-pq-mixed/ml-dsa/ml-dsa-87-other-cert/keys.js
+  s_e01265992d6659::t_756016d05b94c6 1-2
+test/data/cbom-pq-mixed/ml-dsa/ml-dsa-87-other-cert/ml-dsa-44.crt
+  s_e01265992d6659::t_76bf38cbfe33a9 1-85
+test/data/cbom-pq-mixed/ml-dsa/ml-dsa-87-same-cert/keys.js
+  s_e01265992d6659::t_d67d0b7552c932 1-2
+test/data/cbom-pq-mixed/ml-dsa/ml-dsa-87-same-cert/ml-dsa-87.crt
+  s_e01265992d6659::t_f60513d37c74d9 1-158
+test/data/cbom-pq-mixed/ml-dsa/ml-dsa-87-standalone-key/keys.js
+  s_e01265992d6659::t_61c19fa15c9578 1-2
+test/data/cbom-pq-mixed/ml-dsa/ml-dsa-87-standalone-key/ml-dsa-87.pub.pem
+  s_e01265992d6659::t_a981169bab3114 1-57
+test/data/cbom-pq-mixed/ml-kem/ml-kem-1024-code-only/keys.js
+  s_e01265992d6659::t_4a684763c58900 1-2
+test/data/cbom-pq-mixed/ml-kem/ml-kem-1024-everything/keys.js
+  s_e01265992d6659::t_03218112485ed2 1-2
+test/data/cbom-pq-mixed/ml-kem/ml-kem-1024-everything/ml-kem-1024.crt
+  s_e01265992d6659::t_24054663c948d1 1-136
+test/data/cbom-pq-mixed/ml-kem/ml-kem-1024-everything/ml-kem-1024.pub.pem
+  s_e01265992d6659::t_285979bce08e55 1-36
+test/data/cbom-pq-mixed/ml-kem/ml-kem-1024-everything/ml-kem-512.crt
+  s_e01265992d6659::t_afaf1e160a8147 1-120
+test/data/cbom-pq-mixed/ml-kem/ml-kem-1024-other-cert/keys.js
+  s_e01265992d6659::t_0ba4066050f6c7 1-2
+test/data/cbom-pq-mixed/ml-kem/ml-kem-1024-other-cert/ml-kem-512.crt
+  s_e01265992d6659::t_47a3c6442149df 1-120
+test/data/cbom-pq-mixed/ml-kem/ml-kem-1024-same-cert/keys.js
+  s_e01265992d6659::t_187cc3ad313071 1-2
+test/data/cbom-pq-mixed/ml-kem/ml-kem-1024-same-cert/ml-kem-1024.crt
+  s_e01265992d6659::t_be2e45d6e84aff 1-136
+test/data/cbom-pq-mixed/ml-kem/ml-kem-1024-standalone-key/keys.js
+  s_e01265992d6659::t_fb65d110f13ebf 1-2
+test/data/cbom-pq-mixed/ml-kem/ml-kem-1024-standalone-key/ml-kem-1024.pub.pem
+  s_e01265992d6659::t_f2f0f6256d5f40 1-36
+test/data/cbom-pq-mixed/ml-kem/ml-kem-512-code-only/keys.js
+  s_e01265992d6659::t_bd146d65f93683 1-2
+test/data/cbom-pq-mixed/ml-kem/ml-kem-512-everything/keys.js
+  s_e01265992d6659::t_6bb487cb44fe55 1-2
+test/data/cbom-pq-mixed/ml-kem/ml-kem-512-everything/ml-kem-512.crt
+  s_e01265992d6659::t_6e8e6d0a23cc74 1-120
+test/data/cbom-pq-mixed/ml-kem/ml-kem-512-everything/ml-kem-512.pub.pem
+  s_e01265992d6659::t_fedeb388f5a771 1-20
+test/data/cbom-pq-mixed/ml-kem/ml-kem-512-everything/ml-kem-768.crt
+  s_e01265992d6659::t_6b92f256991080 1-128
+test/data/cbom-pq-mixed/ml-kem/ml-kem-512-other-cert/keys.js
+  s_e01265992d6659::t_a809503666f972 1-2
+test/data/cbom-pq-mixed/ml-kem/ml-kem-512-other-cert/ml-kem-768.crt
+  s_e01265992d6659::t_926d70fe4ed3cb 1-128
+test/data/cbom-pq-mixed/ml-kem/ml-kem-512-same-cert/keys.js
+  s_e01265992d6659::t_6490af8f5d18fb 1-2
+test/data/cbom-pq-mixed/ml-kem/ml-kem-512-same-cert/ml-kem-512.crt
+  s_e01265992d6659::t_0bc3f088daae98 1-120
+test/data/cbom-pq-mixed/ml-kem/ml-kem-512-standalone-key/keys.js
+  s_e01265992d6659::t_9fe7d668faef1f 1-2
+test/data/cbom-pq-mixed/ml-kem/ml-kem-512-standalone-key/ml-kem-512.pub.pem
+  s_e01265992d6659::t_407ef5300e04df 1-20
+test/data/cbom-pq-mixed/ml-kem/ml-kem-768-code-only/keys.js
+  s_e01265992d6659::t_1876b641aa1a94 1-2
+test/data/cbom-pq-mixed/ml-kem/ml-kem-768-everything/keys.js
+  s_e01265992d6659::t_c212d558032224 1-2
+test/data/cbom-pq-mixed/ml-kem/ml-kem-768-everything/ml-kem-512.crt
+  s_e01265992d6659::t_eca56f3d729d4d 1-120
+test/data/cbom-pq-mixed/ml-kem/ml-kem-768-everything/ml-kem-768.crt
+  s_e01265992d6659::t_32d6a3208620de 1-128
+test/data/cbom-pq-mixed/ml-kem/ml-kem-768-everything/ml-kem-768.pub.pem
+  s_e01265992d6659::t_2389be4abfcc49 1-28
+test/data/cbom-pq-mixed/ml-kem/ml-kem-768-other-cert/keys.js
+  s_e01265992d6659::t_15a6df9bb16bc9 1-2
+test/data/cbom-pq-mixed/ml-kem/ml-kem-768-other-cert/ml-kem-512.crt
+  s_e01265992d6659::t_c3a02aab9d0657 1-120
+test/data/cbom-pq-mixed/ml-kem/ml-kem-768-same-cert/keys.js
+  s_e01265992d6659::t_184ea9e1120cb5 1-2
+test/data/cbom-pq-mixed/ml-kem/ml-kem-768-same-cert/ml-kem-768.crt
+  s_e01265992d6659::t_2236782d998fd0 1-128
+test/data/cbom-pq-mixed/ml-kem/ml-kem-768-standalone-key/keys.js
+  s_e01265992d6659::t_593d137c36cf11 1-2
+test/data/cbom-pq-mixed/ml-kem/ml-kem-768-standalone-key/ml-kem-768.pub.pem
+  s_e01265992d6659::t_67e76f7d928c8b 1-28
+test/data/cbom-pq-mixed/slh-dsa/slh-dsa-sha2-128f-code-only/keys.js
+  s_e01265992d6659::t_86b122f9485aca 1-2
+test/data/cbom-pq-mixed/slh-dsa/slh-dsa-sha2-128f-everything/keys.js
+  s_e01265992d6659::t_7dd0e44922224a 1-2
+test/data/cbom-pq-mixed/slh-dsa/slh-dsa-sha2-128f-everything/slh-dsa-sha2-128f.crt
+  s_e01265992d6659::t_6906ab5680b1c8 1-365
+test/data/cbom-pq-mixed/slh-dsa/slh-dsa-sha2-128f-everything/slh-dsa-sha2-128f.pub.pem
+  s_e01265992d6659::t_74266a3304286c 1-4
+test/data/cbom-pq-mixed/slh-dsa/slh-dsa-sha2-128f-same-cert/keys.js
+  s_e01265992d6659::t_2314410f8a287e 1-2
+test/data/cbom-pq-mixed/slh-dsa/slh-dsa-sha2-128f-same-cert/slh-dsa-sha2-128f.crt
+  s_e01265992d6659::t_16745668fcfc09 1-365
+test/data/cbom-pq-mixed/slh-dsa/slh-dsa-sha2-128f-standalone-key/keys.js
+  s_e01265992d6659::t_57cc70c34c74c6 1-2
+test/data/cbom-pq-mixed/slh-dsa/slh-dsa-sha2-128f-standalone-key/slh-dsa-sha2-128f.pub.pem
+  s_e01265992d6659::t_06b909bbc36b54 1-4
+test/data/cbom-pq-mixed/slh-dsa/slh-dsa-sha2-128s-code-only/keys.js
+  s_e01265992d6659::t_ecf9feddc25d28 1-2
+test/data/cbom-pq-mixed/slh-dsa/slh-dsa-sha2-128s-everything/keys.js
+  s_e01265992d6659::t_823315ffd399c1 1-2
+test/data/cbom-pq-mixed/slh-dsa/slh-dsa-sha2-128s-everything/slh-dsa-sha2-128s.crt
+  s_e01265992d6659::t_6317f85a434e8e 1-172
+test/data/cbom-pq-mixed/slh-dsa/slh-dsa-sha2-128s-everything/slh-dsa-sha2-128s.pub.pem
+  s_e01265992d6659::t_c751008bcf93fc 1-4
+test/data/cbom-pq-mixed/slh-dsa/slh-dsa-sha2-128s-same-cert/keys.js
+  s_e01265992d6659::t_bc9d9cdad8c809 1-2
+test/data/cbom-pq-mixed/slh-dsa/slh-dsa-sha2-128s-same-cert/slh-dsa-sha2-128s.crt
+  s_e01265992d6659::t_8ae2511f4181ab 1-172
+test/data/cbom-pq-mixed/slh-dsa/slh-dsa-sha2-128s-standalone-key/keys.js
+  s_e01265992d6659::t_93750677b58aa5 1-2
+test/data/cbom-pq-mixed/slh-dsa/slh-dsa-sha2-128s-standalone-key/slh-dsa-sha2-128s.pub.pem
+  s_e01265992d6659::t_854337e4a33b86 1-4
+test/data/cbom-pq-mixed/slh-dsa/slh-dsa-sha2-192f-code-only/keys.js
+  s_e01265992d6659::t_ba90c4891289e9 1-2
+test/data/cbom-pq-mixed/slh-dsa/slh-dsa-sha2-192f-everything/keys.js
+  s_e01265992d6659::t_ca732bfed5463d 1-2
+test/data/cbom-pq-mixed/slh-dsa/slh-dsa-sha2-192f-everything/slh-dsa-sha2-192f.crt
+  s_e01265992d6659::t_b9d7d32e05894a 1-752
+test/data/cbom-pq-mixed/slh-dsa/slh-dsa-sha2-192f-everything/slh-dsa-sha2-192f.pub.pem
+  s_e01265992d6659::t_830cc17f421b9e 1-4
+test/data/cbom-pq-mixed/slh-dsa/slh-dsa-sha2-192f-same-cert/keys.js
+  s_e01265992d6659::t_10315596a953fa 1-2
+test/data/cbom-pq-mixed/slh-dsa/slh-dsa-sha2-192f-same-cert/slh-dsa-sha2-192f.crt
+  s_e01265992d6659::t_30722f0d353c16 1-752
+test/data/cbom-pq-mixed/slh-dsa/slh-dsa-sha2-192f-standalone-key/keys.js
+  s_e01265992d6659::t_ba6a9966361cf0 1-2
+test/data/cbom-pq-mixed/slh-dsa/slh-dsa-sha2-192f-standalone-key/slh-dsa-sha2-192f.pub.pem
+  s_e01265992d6659::t_d9297133d74227 1-4
+test/data/cbom-pq-mixed/slh-dsa/slh-dsa-sha2-192s-code-only/keys.js
+  s_e01265992d6659::t_19ac870081b50d 1-2
+test/data/cbom-pq-mixed/slh-dsa/slh-dsa-sha2-192s-everything/keys.js
+  s_e01265992d6659::t_8e56c0ca79fe02 1-2
+test/data/cbom-pq-mixed/slh-dsa/slh-dsa-sha2-192s-everything/slh-dsa-sha2-192s.crt
+  s_e01265992d6659::t_96a68ca9834922 1-347
+test/data/cbom-pq-mixed/slh-dsa/slh-dsa-sha2-192s-everything/slh-dsa-sha2-192s.pub.pem
+  s_e01265992d6659::t_a2d90985a41301 1-4
+test/data/cbom-pq-mixed/slh-dsa/slh-dsa-sha2-192s-same-cert/keys.js
+  s_e01265992d6659::t_49c9c53d696795 1-2
+test/data/cbom-pq-mixed/slh-dsa/slh-dsa-sha2-192s-same-cert/slh-dsa-sha2-192s.crt
+  s_e01265992d6659::t_70422319ab5895 1-347
+test/data/cbom-pq-mixed/slh-dsa/slh-dsa-sha2-192s-standalone-key/keys.js
+  s_e01265992d6659::t_168b4a09f908c5 1-2
+test/data/cbom-pq-mixed/slh-dsa/slh-dsa-sha2-192s-standalone-key/slh-dsa-sha2-192s.pub.pem
+  s_e01265992d6659::t_5a3f472ba52a14 1-4
+test/data/cbom-pq-mixed/slh-dsa/slh-dsa-sha2-256f-code-only/keys.js
+  s_e01265992d6659::t_6747fcf4114d29 1-2
+test/data/cbom-pq-mixed/slh-dsa/slh-dsa-sha2-256f-everything/keys.js
+  s_e01265992d6659::t_4607584e04eb82 1-2
+test/data/cbom-pq-mixed/slh-dsa/slh-dsa-sha2-256f-everything/slh-dsa-sha2-256f.crt
+  s_e01265992d6659::t_a6a35ced7fc623 1-1048
+test/data/cbom-pq-mixed/slh-dsa/slh-dsa-sha2-256f-everything/slh-dsa-sha2-256f.pub.pem
+  s_e01265992d6659::t_5465af47499b13 1-4
+test/data/cbom-pq-mixed/slh-dsa/slh-dsa-sha2-256f-same-cert/keys.js
+  s_e01265992d6659::t_a1d0b3b86dc919 1-2
+test/data/cbom-pq-mixed/slh-dsa/slh-dsa-sha2-256f-same-cert/slh-dsa-sha2-256f.crt
+  s_e01265992d6659::t_e57014f321dced 1-1048
+test/data/cbom-pq-mixed/slh-dsa/slh-dsa-sha2-256f-standalone-key/keys.js
+  s_e01265992d6659::t_8ca8d04af3351a 1-2
+test/data/cbom-pq-mixed/slh-dsa/slh-dsa-sha2-256f-standalone-key/slh-dsa-sha2-256f.pub.pem
+  s_e01265992d6659::t_489d7cd5aaf36a 1-4
+test/data/cbom-pq-mixed/slh-dsa/slh-dsa-sha2-256s-code-only/keys.js
+  s_e01265992d6659::t_6687392e78c14b 1-2
+test/data/cbom-pq-mixed/slh-dsa/slh-dsa-sha2-256s-everything/keys.js
+  s_e01265992d6659::t_3cbea48f7c56d8 1-2
+test/data/cbom-pq-mixed/slh-dsa/slh-dsa-sha2-256s-everything/slh-dsa-sha2-256s.crt
+  s_e01265992d6659::t_a4fc1aaacd0a07 1-630
+test/data/cbom-pq-mixed/slh-dsa/slh-dsa-sha2-256s-everything/slh-dsa-sha2-256s.pub.pem
+  s_e01265992d6659::t_8c0bad98583bb0 1-4
+test/data/cbom-pq-mixed/slh-dsa/slh-dsa-sha2-256s-same-cert/keys.js
+  s_e01265992d6659::t_8befeca2531469 1-2
+test/data/cbom-pq-mixed/slh-dsa/slh-dsa-sha2-256s-same-cert/slh-dsa-sha2-256s.crt
+  s_e01265992d6659::t_17fdf63ab81c24 1-630
+test/data/cbom-pq-mixed/slh-dsa/slh-dsa-sha2-256s-standalone-key/keys.js
+  s_e01265992d6659::t_95284815e980ab 1-2
+test/data/cbom-pq-mixed/slh-dsa/slh-dsa-sha2-256s-standalone-key/slh-dsa-sha2-256s.pub.pem
+  s_e01265992d6659::t_148ca4e8924c41 1-4
+test/data/cbom-pq-mixed/slh-dsa/slh-dsa-shake-128f-code-only/keys.js
+  s_e01265992d6659::t_74018d41db05df 1-2
+test/data/cbom-pq-mixed/slh-dsa/slh-dsa-shake-128f-everything/keys.js
+  s_e01265992d6659::t_d50c19e96d6fd2 1-2
+test/data/cbom-pq-mixed/slh-dsa/slh-dsa-shake-128f-everything/slh-dsa-shake-128f.crt
+  s_e01265992d6659::t_e2a17162f0da47 1-365
+test/data/cbom-pq-mixed/slh-dsa/slh-dsa-shake-128f-everything/slh-dsa-shake-128f.pub.pem
+  s_e01265992d6659::t_3bbfd5eda6832d 1-4
+test/data/cbom-pq-mixed/slh-dsa/slh-dsa-shake-128f-same-cert/keys.js
+  s_e01265992d6659::t_66c6ce141e8c22 1-2
+test/data/cbom-pq-mixed/slh-dsa/slh-dsa-shake-128f-same-cert/slh-dsa-shake-128f.crt
+  s_e01265992d6659::t_0e5ecff76b7edc 1-365
+test/data/cbom-pq-mixed/slh-dsa/slh-dsa-shake-128f-standalone-key/keys.js
+  s_e01265992d6659::t_3acd128c0520f9 1-2
+test/data/cbom-pq-mixed/slh-dsa/slh-dsa-shake-128f-standalone-key/slh-dsa-shake-128f.pub.pem
+  s_e01265992d6659::t_d7fcc7af4383e3 1-4
+test/data/cbom-pq-mixed/slh-dsa/slh-dsa-shake-128s-code-only/keys.js
+  s_e01265992d6659::t_8776d07697b504 1-2
+test/data/cbom-pq-mixed/slh-dsa/slh-dsa-shake-128s-everything/keys.js
+  s_e01265992d6659::t_4a2421a52c1ccf 1-2
+test/data/cbom-pq-mixed/slh-dsa/slh-dsa-shake-128s-everything/slh-dsa-shake-128s.crt
+  s_e01265992d6659::t_57e720f1bab7ec 1-172
+test/data/cbom-pq-mixed/slh-dsa/slh-dsa-shake-128s-everything/slh-dsa-shake-128s.pub.pem
+  s_e01265992d6659::t_b325a7b38cbfc0 1-4
+test/data/cbom-pq-mixed/slh-dsa/slh-dsa-shake-128s-same-cert/keys.js
+  s_e01265992d6659::t_6257294bf9bafd 1-2
+test/data/cbom-pq-mixed/slh-dsa/slh-dsa-shake-128s-same-cert/slh-dsa-shake-128s.crt
+  s_e01265992d6659::t_508124edb3f8a9 1-172
+test/data/cbom-pq-mixed/slh-dsa/slh-dsa-shake-128s-standalone-key/keys.js
+  s_e01265992d6659::t_898d7423070866 1-2
+test/data/cbom-pq-mixed/slh-dsa/slh-dsa-shake-128s-standalone-key/slh-dsa-shake-128s.pub.pem
+  s_e01265992d6659::t_47f28bdbb2cc22 1-4
+test/data/cbom-pq-mixed/slh-dsa/slh-dsa-shake-192f-code-only/keys.js
+  s_e01265992d6659::t_c8e42ac94563f3 1-2
+test/data/cbom-pq-mixed/slh-dsa/slh-dsa-shake-192f-everything/keys.js
+  s_e01265992d6659::t_73bb1214e1ec6a 1-2
+test/data/cbom-pq-mixed/slh-dsa/slh-dsa-shake-192f-everything/slh-dsa-shake-192f.crt
+  s_e01265992d6659::t_2018215939a85c 1-752
+test/data/cbom-pq-mixed/slh-dsa/slh-dsa-shake-192f-everything/slh-dsa-shake-192f.pub.pem
+  s_e01265992d6659::t_f3e3e5d7cbfcac 1-4
+test/data/cbom-pq-mixed/slh-dsa/slh-dsa-shake-192f-same-cert/keys.js
+  s_e01265992d6659::t_0a7b6ecb0a391b 1-2
+test/data/cbom-pq-mixed/slh-dsa/slh-dsa-shake-192f-same-cert/slh-dsa-shake-192f.crt
+  s_e01265992d6659::t_0a7b690a31094d 1-752
+test/data/cbom-pq-mixed/slh-dsa/slh-dsa-shake-192f-standalone-key/keys.js
+  s_e01265992d6659::t_23493ef6056342 1-2
+test/data/cbom-pq-mixed/slh-dsa/slh-dsa-shake-192f-standalone-key/slh-dsa-shake-192f.pub.pem
+  s_e01265992d6659::t_934b3d76bc9a48 1-4
+test/data/cbom-pq-mixed/slh-dsa/slh-dsa-shake-192s-code-only/keys.js
+  s_e01265992d6659::t_4f5bee35ff62b8 1-2
+test/data/cbom-pq-mixed/slh-dsa/slh-dsa-shake-192s-everything/keys.js
+  s_e01265992d6659::t_884ed1321d15fc 1-2
+test/data/cbom-pq-mixed/slh-dsa/slh-dsa-shake-192s-everything/slh-dsa-shake-192s.crt
+  s_e01265992d6659::t_172d88d5890c0b 1-347
+test/data/cbom-pq-mixed/slh-dsa/slh-dsa-shake-192s-everything/slh-dsa-shake-192s.pub.pem
+  s_e01265992d6659::t_e99d528fddf889 1-4
+test/data/cbom-pq-mixed/slh-dsa/slh-dsa-shake-192s-same-cert/keys.js
+  s_e01265992d6659::t_338e1f67bf2b2b 1-2
+test/data/cbom-pq-mixed/slh-dsa/slh-dsa-shake-192s-same-cert/slh-dsa-shake-192s.crt
+  s_e01265992d6659::t_3c292e9f73dcc3 1-347
+test/data/cbom-pq-mixed/slh-dsa/slh-dsa-shake-192s-standalone-key/keys.js
+  s_e01265992d6659::t_792fc4dd2c8854 1-2
+test/data/cbom-pq-mixed/slh-dsa/slh-dsa-shake-192s-standalone-key/slh-dsa-shake-192s.pub.pem
+  s_e01265992d6659::t_ee8e0ae7e3f715 1-4
+test/data/cbom-pq-mixed/slh-dsa/slh-dsa-shake-256f-code-only/keys.js
+  s_e01265992d6659::t_0b447e68e07b08 1-2
+test/data/cbom-pq-mixed/slh-dsa/slh-dsa-shake-256f-everything/keys.js
+  s_e01265992d6659::t_d8df6387e6c015 1-2
+test/data/cbom-pq-mixed/slh-dsa/slh-dsa-shake-256f-everything/slh-dsa-shake-256f.crt
+  s_e01265992d6659::t_89463a42352315 1-1048
+test/data/cbom-pq-mixed/slh-dsa/slh-dsa-shake-256f-everything/slh-dsa-shake-256f.pub.pem
+  s_e01265992d6659::t_3158d2455e6558 1-4
+test/data/cbom-pq-mixed/slh-dsa/slh-dsa-shake-256f-same-cert/keys.js
+  s_e01265992d6659::t_bbd7e67db65e55 1-2
+test/data/cbom-pq-mixed/slh-dsa/slh-dsa-shake-256f-same-cert/slh-dsa-shake-256f.crt
+  s_e01265992d6659::t_467461c4672627 1-1048
+test/data/cbom-pq-mixed/slh-dsa/slh-dsa-shake-256f-standalone-key/keys.js
+  s_e01265992d6659::t_32d27900673fb4 1-2
+test/data/cbom-pq-mixed/slh-dsa/slh-dsa-shake-256f-standalone-key/slh-dsa-shake-256f.pub.pem
+  s_e01265992d6659::t_dafc5c149f1acd 1-4
+test/data/cbom-pq-mixed/slh-dsa/slh-dsa-shake-256s-code-only/keys.js
+  s_e01265992d6659::t_95a2634c975981 1-2
+test/data/cbom-pq-mixed/slh-dsa/slh-dsa-shake-256s-everything/keys.js
+  s_e01265992d6659::t_d82f2b74b8fda0 1-2
+test/data/cbom-pq-mixed/slh-dsa/slh-dsa-shake-256s-everything/slh-dsa-shake-256s.crt
+  s_e01265992d6659::t_a6f5b9720512b0 1-630
+test/data/cbom-pq-mixed/slh-dsa/slh-dsa-shake-256s-everything/slh-dsa-shake-256s.pub.pem
+  s_e01265992d6659::t_d14acdd55f212b 1-4
+test/data/cbom-pq-mixed/slh-dsa/slh-dsa-shake-256s-same-cert/keys.js
+  s_e01265992d6659::t_d9623957e7f415 1-2
+test/data/cbom-pq-mixed/slh-dsa/slh-dsa-shake-256s-same-cert/slh-dsa-shake-256s.crt
+  s_e01265992d6659::t_7c1ebd683e947b 1-630
+test/data/cbom-pq-mixed/slh-dsa/slh-dsa-shake-256s-standalone-key/keys.js
+  s_e01265992d6659::t_e4c1f39941f879 1-2
+test/data/cbom-pq-mixed/slh-dsa/slh-dsa-shake-256s-standalone-key/slh-dsa-shake-256s.pub.pem
+  s_e01265992d6659::t_0a4fb1c578bac6 1-4
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "f5ca5ec6e9981de4aefb3a4c9d2a7db8b05db0e8",
+  "prompts": {},
+  "sessions": {
+    "s_e01265992d6659": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_cd5e3b1a-309c-453f-954b-13c5946d3e04",
+        "model": "GLM-5.3-Flash"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}

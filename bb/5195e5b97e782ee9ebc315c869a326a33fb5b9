@@ -1,0 +1,69 @@
+docs/CBOM_CERTIFICATES.md
+  s_d2e041ce80fafb::t_b31f9b03d53df0 33-34,172-220,535-542
+docs/CUSTOM_PROPERTIES.md
+  s_d2e041ce80fafb::t_0507ead59a4568 2590,2592
+types/lib/cli/bomAssembly.d.ts.map
+  s_d2e041ce80fafb::t_eeda495e513fc9 1
+types/lib/cli/managedBom.d.ts
+  s_d2e041ce80fafb::t_ae4f14e508adfa 97-106
+types/lib/cli/managedBom.d.ts.map
+  s_d2e041ce80fafb::t_5a27a8cd92aae7 1
+types/lib/ecosystems/golem.d.ts.map
+  s_d2e041ce80fafb::t_6629aedfccc013 1
+types/lib/ecosystems/rusi.d.ts.map
+  s_d2e041ce80fafb::t_cd8dbf0c97e3c8 1
+types/lib/inventory/analyzer.d.ts.map
+  s_d2e041ce80fafb::t_30795829037a1e 1
+types/lib/inventory/cbomutils.d.ts
+  s_d2e041ce80fafb::t_3afa8c55c3ac9c 8
+types/lib/inventory/cbomutils.d.ts.map
+  s_d2e041ce80fafb::t_5cfd9df281c337 1
+types/lib/inventory/certificates.d.ts
+  s_d2e041ce80fafb::t_30dc4a4b3e8445 63-64
+types/lib/inventory/certificates.d.ts.map
+  s_d2e041ce80fafb::t_2e13d59205170c 1
+types/lib/inventory/cryptoIdentity.d.ts
+  s_d2e041ce80fafb::t_955a0cf37efc3f 19,97-100,106-116
+types/lib/inventory/cryptoIdentity.d.ts.map
+  s_d2e041ce80fafb::t_ef189a09f555f1 1
+types/lib/inventory/cryptoMerge.d.ts.map
+  s_d2e041ce80fafb::t_a8aad362bde26a 1
+types/lib/inventory/cryptoRegistryNames.d.ts
+  s_d2e041ce80fafb::t_625c5e09df2a94 1-25
+types/lib/inventory/cryptoRegistryNames.d.ts.map
+  s_d2e041ce80fafb::t_98acb8e225a688 1
+types/lib/inventory/depsUtils.d.ts
+  s_d2e041ce80fafb::t_412f4ca7250d5a 80-104
+types/lib/inventory/depsUtils.d.ts.map
+  s_d2e041ce80fafb::t_cbbc82c4e108f3 1
+types/lib/inventory/tracedCrypto.d.ts.map
+  s_d2e041ce80fafb::t_65271bcce04919 1
+types/lib/validator/bomValidator.d.ts
+  s_d2e041ce80fafb::t_15197e6b2d2b5d 39-41,44-57
+types/lib/validator/bomValidator.d.ts.map
+  s_d2e041ce80fafb::t_0ef26851f6fd0b 1
+types/lib/validator/cbomInvariants.d.ts
+  s_d2e041ce80fafb::t_cda52b589e19b1 1-2
+types/lib/validator/cbomInvariants.d.ts.map
+  s_d2e041ce80fafb::t_b2d737a91d34ce 1
+types/lib/validator/index.d.ts
+  s_d2e041ce80fafb::t_b978369f838d77 63,92-95
+types/lib/validator/index.d.ts.map
+  s_d2e041ce80fafb::t_6659b252f9a5ef 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "bb5195e5b97e782ee9ebc315c869a326a33fb5b9",
+  "prompts": {},
+  "sessions": {
+    "s_d2e041ce80fafb": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5d809593-e6ca-4c74-89e8-26346f480cef",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}

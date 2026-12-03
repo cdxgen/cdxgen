@@ -1,0 +1,21 @@
+lib/inventory/cryptoIdentity.js
+  s_e01265992d6659::t_8200d96983372d 411-418
+lib/inventory/cryptoIdentity.poku.js
+  s_e01265992d6659::t_67f1ca3d1db95d 130-131
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "af243ae8f357be3e2630c9b65aeb42d5d67c1c8f",
+  "prompts": {},
+  "sessions": {
+    "s_e01265992d6659": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_cd5e3b1a-309c-453f-954b-13c5946d3e04",
+        "model": "GLM-5.3-Flash"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}

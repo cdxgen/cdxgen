@@ -1,0 +1,22 @@
+docs/CUSTOM_PROPERTIES.md
+  s_e01265992d6659::t_4a47512f6909d6 1947
+  s_e01265992d6659::t_69465b496cf291 2592-2594
+lib/cli/cryptoPqGrid.poku.js
+  s_e01265992d6659::t_43f36f08cb4750 32
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "0e68496eb6a310d60ff8a63989561649e2be3adf",
+  "prompts": {},
+  "sessions": {
+    "s_e01265992d6659": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_cd5e3b1a-309c-453f-954b-13c5946d3e04",
+        "model": "GLM-5.3-Flash"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}

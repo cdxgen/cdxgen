@@ -1,0 +1,25 @@
+lib/validator/bomValidator.js
+  s_e01265992d6659::t_6ee7069dabf8b7 1027-1031,1035
+docs/CUSTOM_PROPERTIES.md
+  s_e01265992d6659::t_7d2c5d943224c3 1933,1935-1936
+lib/inventory/certificateEntries.poku.js
+  s_e01265992d6659::t_6efdbf7e441572 412-413,415
+lib/stages/postgen/auditBom.poku.js
+  s_e01265992d6659::t_5eeb976884d997 7961-7965
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "b553e95afb34c4da6bb21503c8be65968adaec7c",
+  "prompts": {},
+  "sessions": {
+    "s_e01265992d6659": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_cd5e3b1a-309c-453f-954b-13c5946d3e04",
+        "model": "GLM-5.3-Flash"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}

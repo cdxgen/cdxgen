@@ -1,0 +1,40 @@
+.nvmrc
+  s_763551501d4087::t_e46d5a8661ed42 1
+lib/cli/jvmBomMirrorInjection.poku.js
+  s_763551501d4087::t_529454b1557b74 94
+  s_763551501d4087::t_71fa7f19742b8a 23
+ci/Dockerfile
+  s_763551501d4087::t_e18ff04ac7e304 17
+ci/Dockerfile-ppc64
+  s_763551501d4087::t_110e2d3886caf7 30
+lib/stages/pregen/pregen.poku.js
+  s_763551501d4087::t_c2122a527e22b3 240,428,570,613,679,724,861,901,1035,1094,1139,1157,1173,1340,1352,1364,1386,1411,1523,1591
+ci/images/debian/Dockerfile.node26
+  s_763551501d4087::t_1e816aa64a6695 2
+.oss-scanner/Dockerfile
+  s_763551501d4087::t_9248fcff11552c 5
+.github/scripts/build-standalone.sh
+  s_763551501d4087::t_93f20597d39f59 193,203-207,210,220-221,224,229
+.github/scripts/build-standalone.ps1
+  s_763551501d4087::t_d05450c2600bc3 144-147,159-162,172,181,186,190
+.versions/node_26
+  s_763551501d4087::t_097d55be7ba9d6 2
+ci/images/alpine/Dockerfile.node26
+  s_763551501d4087::t_964134f88f4004 2
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "3f8ff760c68cfc67542cb1c3a934470a8898e81b",
+  "prompts": {},
+  "sessions": {
+    "s_763551501d4087": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_b1a3c287-e278-42ab-9144-b3e3359eb509",
+        "model": "GLM-5.3-Flash"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}

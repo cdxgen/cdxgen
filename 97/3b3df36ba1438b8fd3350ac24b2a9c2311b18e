@@ -1,0 +1,65 @@
+types/lib/cli/bomAssembly.d.ts.map
+  s_e01265992d6659::t_fd731a36b885c0 1
+types/lib/cli/managedBom.d.ts.map
+  s_e01265992d6659::t_ae1e8d4268eb06 1
+types/lib/ecosystems/golem.d.ts.map
+  s_e01265992d6659::t_d5ad234549e602 1
+types/lib/ecosystems/kosi.d.ts.map
+  s_e01265992d6659::t_da9b56bec9013d 1
+types/lib/ecosystems/pythonutils.d.ts
+  s_e01265992d6659::t_eee28f558a26c8 159
+types/lib/ecosystems/rusi.d.ts.map
+  s_e01265992d6659::t_28e22ce40df1e5 1
+types/lib/ecosystems/scalasem.d.ts.map
+  s_e01265992d6659::t_481262ee106d7f 1
+types/lib/inventory/analyzer.d.ts
+  s_e01265992d6659::t_1fa24458980cdc 121
+types/lib/inventory/analyzer.d.ts.map
+  s_e01265992d6659::t_09166bbe7404f9 1
+types/lib/inventory/analyzerScope.d.ts.map
+  s_e01265992d6659::t_dc9fae2ff828ed 1
+types/lib/inventory/cbomutils.d.ts.map
+  s_e01265992d6659::t_ab03661318fdd9 1
+types/lib/inventory/certificates.d.ts.map
+  s_e01265992d6659::t_a416b393623c8a 1
+types/lib/inventory/cryptoAlgorithmFamily.d.ts.map
+  s_e01265992d6659::t_00a763249b026f 1
+types/lib/inventory/cryptoIdentity.d.ts
+  s_e01265992d6659::t_4f54850521f056 1-134
+types/lib/inventory/cryptoIdentity.d.ts.map
+  s_e01265992d6659::t_0fee1cf44bb1fe 1
+types/lib/inventory/cryptoMerge.d.ts
+  s_e01265992d6659::t_0670f9d90e8b5d 1-27
+types/lib/inventory/cryptoMerge.d.ts.map
+  s_e01265992d6659::t_932f9bc25baf3b 1
+types/lib/inventory/depsUtils.d.ts
+  s_e01265992d6659::t_69f820969dfd9e 81-85,88,92
+types/lib/inventory/depsUtils.d.ts.map
+  s_e01265992d6659::t_ca3e2f290cf096 1
+types/lib/inventory/tlsGroupConfig.d.ts
+  s_e01265992d6659::t_b6628dd7aca074 52
+types/lib/inventory/tlsGroupConfig.d.ts.map
+  s_e01265992d6659::t_613f9dff93c782 1
+types/lib/inventory/tracedCrypto.d.ts.map
+  s_e01265992d6659::t_8437e0468f6a2e 1
+types/lib/validator/bomValidator.d.ts
+  s_e01265992d6659::t_5529f3a803ecdb 38-46
+types/lib/validator/bomValidator.d.ts.map
+  s_e01265992d6659::t_e41e8b14accb96 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "973b3df36ba1438b8fd3350ac24b2a9c2311b18e",
+  "prompts": {},
+  "sessions": {
+    "s_e01265992d6659": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_cd5e3b1a-309c-453f-954b-13c5946d3e04",
+        "model": "GLM-5.3-Flash"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}

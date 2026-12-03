@@ -1,0 +1,37 @@
+pyproject.toml
+  s_763551501d4087::t_268ef604913b38 3
+deno.json
+  s_763551501d4087::t_83cec5376b7dfd 3
+agent-plugin/.claude-plugin/plugin.json
+  s_763551501d4087::t_225da3e68dec93 4
+agent-plugin/plugin.json
+  s_763551501d4087::t_225da3e68dec93 5
+README.md
+  s_763551501d4087::t_b238958b29d1c7 249
+  s_763551501d4087::t_6bc7f226cd9edf 221,235
+  s_763551501d4087::t_e3b0c7b9ef623f 274
+package.json
+  s_763551501d4087::t_d7b1c13e2b4871 3
+jsr.json
+  s_763551501d4087::t_c3713851d2ebff 3
+.cursor-plugin/marketplace.json
+  s_763551501d4087::t_225da3e68dec93 9,16
+agent-plugin/gemini-extension.json
+  s_763551501d4087::t_225da3e68dec93 3
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "d38ef853ea7a59b30ce1c3cceb4e22c7f2556727",
+  "prompts": {},
+  "sessions": {
+    "s_763551501d4087": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_b1a3c287-e278-42ab-9144-b3e3359eb509",
+        "model": "GLM-5.3-Flash"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}

@@ -1,0 +1,33 @@
+.github/workflows/repotests-quick.yml
+  s_d2e041ce80fafb::t_844022f056e308 238,240-248,428,433
+.github/workflows/repotests.yml
+  s_d2e041ce80fafb::t_5c1e65fe960b2c 2059,2062
+docs/CUSTOM_PROPERTIES.md
+  s_d2e041ce80fafb::t_8679a1b7737ce4 2590
+lib/inventory/cbomutils.poku.js
+  s_d2e041ce80fafb::t_911db630b13cd6 726
+lib/inventory/cryptoAssetFacts.poku.js
+  s_d2e041ce80fafb::t_d0f6c50fe1fee0 144
+lib/inventory/cryptoIdentity.js
+  s_d2e041ce80fafb::t_3290c2a709bc4c 667-690,693
+lib/inventory/cryptoIdentity.poku.js
+  s_d2e041ce80fafb::t_0d8ed0e2fa19ba 315-333
+test/repotests/cbom-js-smoke/expected/default.json
+  s_d2e041ce80fafb::t_c67cb0fd1b4508 30,89,148,205,210,284
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "2c7514d94da72ba7d509516cabfd18a90d1be1b3",
+  "prompts": {},
+  "sessions": {
+    "s_d2e041ce80fafb": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5d809593-e6ca-4c74-89e8-26346f480cef",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}

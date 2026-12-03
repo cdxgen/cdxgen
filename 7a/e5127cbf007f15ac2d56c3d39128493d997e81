@@ -1,0 +1,146 @@
+test/data/cbom-pq-tls-code/tls-cases/MLKEM1024-tls-connect/server.js
+  s_e01265992d6659::t_dc0d8d5503812b 1-2
+test/data/cbom-pq-tls-code/tls-cases/MLKEM768-default-curve/server.js
+  s_e01265992d6659::t_dc0d8d5503812b 1-2
+test/data/cbom-pq-tls-code/tls-cases/SecP256r1MLKEM768-http2-secureserver/server.js
+  s_e01265992d6659::t_dc0d8d5503812b 1-2
+test/data/cbom-pq-tls-code/tls-cases/SecP256r1MLKEM768-default-curve/server.js
+  s_e01265992d6659::t_dc0d8d5503812b 1-2
+lib/cli/cryptoPqTlsCode.poku.js
+  s_e01265992d6659::t_745d6c1bd16c1f 58-62
+  s_e01265992d6659::t_7a44d0de73dac2 1-57,63-94
+test/data/cbom-pq-tls-code/tls-cases/X25519MLKEM768-tls-createserver/server.js
+  s_e01265992d6659::t_d0accf1538acf2 1-2
+test/data/cbom-pq-tls-code/README.md
+  s_e01265992d6659::t_2f2467d0217221 1-16
+test/data/cbom-pq-tls-code/tls-cases/MLKEM512-default-curve/server.js
+  s_e01265992d6659::t_dc0d8d5503812b 1-2
+test/data/cbom-pq-tls-code/tls-cases/SecP256r1MLKEM768-tls-createserver/server.js
+  s_e01265992d6659::t_dc0d8d5503812b 1-2
+test/data/cbom-pq-tls-code/tls-cases/SecP384r1MLKEM1024-http2-secureserver/server.js
+  s_e01265992d6659::t_dc0d8d5503812b 1-2
+test/data/cbom-pq-tls-code/tls-cases/X25519MLKEM768-https-createserver/server.js
+  s_e01265992d6659::t_d0accf1538acf2 1-2
+test/data/cbom-pq-tls-code/tls-cases/SecP384r1MLKEM1024-tls-createserver/server.js
+  s_e01265992d6659::t_dc0d8d5503812b 1-2
+test/data/cbom-pq-tls-code/tls-cases/SecP256r1MLKEM768-colon-list/server.js
+  s_e01265992d6659::t_dc0d8d5503812b 1-2
+lib/inventory/cbomutils.js
+  s_e01265992d6659::t_98b0d64ad323ed 26,1452
+test/data/cbom-pq-tls-code/tls-cases/SecP256r1MLKEM768-http2-connect/server.js
+  s_e01265992d6659::t_dc0d8d5503812b 1-2
+test/data/cbom-pq-tls-code/tls-cases/control-classical-list/server.js
+  s_e01265992d6659::t_ca0e5191775c97 1-2
+test/data/cbom-pq-tls-code/tls-cases/MLKEM512-https-createserver/server.js
+  s_e01265992d6659::t_dc0d8d5503812b 1-2
+test/data/cbom-pq-tls-code/tls-cases/SecP256r1MLKEM768-tls-connect/server.js
+  s_e01265992d6659::t_dc0d8d5503812b 1-2
+test/data/cbom-pq-tls-code/tls-cases/MLKEM512-http2-connect/server.js
+  s_e01265992d6659::t_dc0d8d5503812b 1-2
+test/data/cbom-pq-tls-code/tls-cases/MLKEM512-https-agent/server.js
+  s_e01265992d6659::t_dc0d8d5503812b 1-2
+test/data/cbom-pq-tls-code/tls-cases/SecP384r1MLKEM1024-http2-connect/server.js
+  s_e01265992d6659::t_dc0d8d5503812b 1-2
+lib/inventory/tlsGroupConfig.js
+  s_e01265992d6659::t_98b0d64ad323ed 214
+test/data/cbom-pq-tls-code/tls-cases/MLKEM1024-tls-securecontext/server.js
+  s_e01265992d6659::t_dc0d8d5503812b 1-2
+test/data/cbom-pq-tls-code/tls-cases/MLKEM1024-https-createserver/server.js
+  s_e01265992d6659::t_dc0d8d5503812b 1-2
+test/data/cbom-pq-tls-code/tls-cases/X25519MLKEM768-tls-securecontext/server.js
+  s_e01265992d6659::t_d0accf1538acf2 1-2
+test/data/cbom-pq-tls-code/tls-cases/MLKEM1024-default-curve/server.js
+  s_e01265992d6659::t_dc0d8d5503812b 1-2
+test/data/cbom-pq-tls-code/gen.sh
+  s_e01265992d6659::t_ad352e7d2c9f38 1-18,20,23,26,29,32,35,38,41,44,47,49-64
+  s_e01265992d6659::t_95a40800886818 19,22,24-25,27-28,30-31,33-34,36-37,39-40,42-43,46
+  s_e01265992d6659::t_dc0d8d5503812b 45
+  s_e01265992d6659::t_2580a6ba60b3d4 48
+  s_e01265992d6659::t_d0accf1538acf2 21
+test/data/cbom-pq-tls-code/tls-cases/MLKEM768-https-createserver/server.js
+  s_e01265992d6659::t_dc0d8d5503812b 1-2
+test/data/cbom-pq-tls-code/tls-cases/control-auto/server.js
+  s_e01265992d6659::t_ca0e5191775c97 1-2
+test/data/cbom-pq-tls-code/tls-cases/SecP384r1MLKEM1024-tls-securecontext/server.js
+  s_e01265992d6659::t_dc0d8d5503812b 1-2
+test/data/cbom-pq-tls-code/tls-cases/X25519MLKEM768-default-curve/server.js
+  s_e01265992d6659::t_dc0d8d5503812b 1-2
+test/data/cbom-pq-tls-code/tls-cases/MLKEM512-tls-securecontext/server.js
+  s_e01265992d6659::t_dc0d8d5503812b 1-2
+test/data/cbom-pq-tls-code/tls-cases/SecP384r1MLKEM1024-tls-connect/server.js
+  s_e01265992d6659::t_dc0d8d5503812b 1-2
+test/data/cbom-pq-tls-code/tls-cases/control-env/server.js
+  s_e01265992d6659::t_ca0e5191775c97 1-2
+test/data/cbom-pq-tls-code/tls-cases/MLKEM768-tls-connect/server.js
+  s_e01265992d6659::t_dc0d8d5503812b 1-2
+test/data/cbom-pq-tls-code/tls-cases/SecP384r1MLKEM1024-https-createserver/server.js
+  s_e01265992d6659::t_dc0d8d5503812b 1-2
+test/data/cbom-pq-tls-code/tls-cases/SecP256r1MLKEM768-tls-securecontext/server.js
+  s_e01265992d6659::t_dc0d8d5503812b 1-2
+test/data/cbom-pq-tls-code/tls-cases/X25519MLKEM768-http2-connect/server.js
+  s_e01265992d6659::t_d0accf1538acf2 1-2
+test/data/cbom-pq-tls-code/tls-cases/MLKEM1024-tls-createserver/server.js
+  s_e01265992d6659::t_dc0d8d5503812b 1-2
+test/data/cbom-pq-tls-code/tls-cases/SecP256r1MLKEM768-https-agent/server.js
+  s_e01265992d6659::t_dc0d8d5503812b 1-2
+test/data/cbom-pq-tls-code/tls-cases/MLKEM1024-https-agent/server.js
+  s_e01265992d6659::t_dc0d8d5503812b 1-2
+test/data/cbom-pq-tls-code/tls-cases/MLKEM768-tls-securecontext/server.js
+  s_e01265992d6659::t_dc0d8d5503812b 1-2
+test/data/cbom-pq-tls-code/tls-cases/MLKEM1024-http2-connect/server.js
+  s_e01265992d6659::t_dc0d8d5503812b 1-2
+test/data/cbom-pq-tls-code/tls-cases/SecP384r1MLKEM1024-default-curve/server.js
+  s_e01265992d6659::t_dc0d8d5503812b 1-2
+test/data/cbom-pq-tls-code/tls-cases/X25519MLKEM768-tls-connect/server.js
+  s_e01265992d6659::t_d0accf1538acf2 1-2
+test/data/cbom-pq-tls-code/tls-cases/SecP384r1MLKEM1024-colon-list/server.js
+  s_e01265992d6659::t_dc0d8d5503812b 1-2
+test/data/cbom-pq-tls-code/tls-cases/MLKEM1024-colon-list/server.js
+  s_e01265992d6659::t_dc0d8d5503812b 1-2
+test/data/cbom-pq-tls-code/tls-cases/MLKEM512-tls-createserver/server.js
+  s_e01265992d6659::t_dc0d8d5503812b 1-2
+test/data/cbom-pq-tls-code/tls-cases/MLKEM512-http2-secureserver/server.js
+  s_e01265992d6659::t_dc0d8d5503812b 1-2
+test/data/cbom-pq-tls-code/tls-cases/MLKEM768-http2-connect/server.js
+  s_e01265992d6659::t_dc0d8d5503812b 1-2
+test/data/cbom-pq-tls-code/tls-cases/MLKEM768-http2-secureserver/server.js
+  s_e01265992d6659::t_dc0d8d5503812b 1-2
+test/data/cbom-pq-tls-code/tls-cases/MLKEM768-colon-list/server.js
+  s_e01265992d6659::t_dc0d8d5503812b 1-2
+test/data/cbom-pq-tls-code/tls-cases/MLKEM768-https-agent/server.js
+  s_e01265992d6659::t_dc0d8d5503812b 1-2
+test/data/cbom-pq-tls-code/tls-cases/SecP256r1MLKEM768-https-createserver/server.js
+  s_e01265992d6659::t_dc0d8d5503812b 1-2
+test/data/cbom-pq-tls-code/tls-cases/X25519MLKEM768-http2-secureserver/server.js
+  s_e01265992d6659::t_d0accf1538acf2 1-2
+test/data/cbom-pq-tls-code/tls-cases/MLKEM1024-http2-secureserver/server.js
+  s_e01265992d6659::t_dc0d8d5503812b 1-2
+test/data/cbom-pq-tls-code/tls-cases/SecP384r1MLKEM1024-https-agent/server.js
+  s_e01265992d6659::t_dc0d8d5503812b 1-2
+test/data/cbom-pq-tls-code/tls-cases/MLKEM512-tls-connect/server.js
+  s_e01265992d6659::t_dc0d8d5503812b 1-2
+test/data/cbom-pq-tls-code/tls-cases/MLKEM512-colon-list/server.js
+  s_e01265992d6659::t_dc0d8d5503812b 1-2
+test/data/cbom-pq-tls-code/tls-cases/MLKEM768-tls-createserver/server.js
+  s_e01265992d6659::t_dc0d8d5503812b 1-2
+test/data/cbom-pq-tls-code/tls-cases/X25519MLKEM768-https-agent/server.js
+  s_e01265992d6659::t_d0accf1538acf2 1-2
+test/data/cbom-pq-tls-code/tls-cases/X25519MLKEM768-colon-list/server.js
+  s_e01265992d6659::t_dc0d8d5503812b 1-2
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "7ae5127cbf007f15ac2d56c3d39128493d997e81",
+  "prompts": {},
+  "sessions": {
+    "s_e01265992d6659": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_cd5e3b1a-309c-453f-954b-13c5946d3e04",
+        "model": "GLM-5.3-Flash"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}

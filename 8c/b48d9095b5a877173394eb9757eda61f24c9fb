@@ -1,0 +1,37 @@
+docs/CBOM_CERTIFICATES.md
+  s_d2e041ce80fafb::t_ba224f7efae211 156-160,163
+lib/inventory/cbomutils.js
+  s_d2e041ce80fafb::t_9bad839075c22b 14,605,1478-1480,1879
+lib/inventory/cbomutils.poku.js
+  s_d2e041ce80fafb::t_0b44b3f06c2fc4 1744
+lib/inventory/cryptoIdentity.js
+  s_d2e041ce80fafb::t_48e878a34b12b5 343-377,393,414,457-460
+lib/inventory/cryptoIdentity.poku.js
+  s_d2e041ce80fafb::t_7b0ecb125de820 106,121
+lib/inventory/cryptoMerge.js
+  s_d2e041ce80fafb::t_6d80191671b712 18,183
+types/lib/inventory/cbomutils.d.ts.map
+  s_d2e041ce80fafb::t_5844d5ce2d6fea 1
+types/lib/inventory/cryptoIdentity.d.ts
+  s_d2e041ce80fafb::t_02cb276017d52a 117-127
+types/lib/inventory/cryptoIdentity.d.ts.map
+  s_d2e041ce80fafb::t_d35a95608d1620 1
+types/lib/inventory/cryptoMerge.d.ts.map
+  s_d2e041ce80fafb::t_35265b61cc236b 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "8cb48d9095b5a877173394eb9757eda61f24c9fb",
+  "prompts": {},
+  "sessions": {
+    "s_d2e041ce80fafb": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5d809593-e6ca-4c74-89e8-26346f480cef",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}

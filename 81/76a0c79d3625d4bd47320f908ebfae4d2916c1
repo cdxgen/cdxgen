@@ -1,0 +1,51 @@
+.github/workflows/image-build.yml
+  s_763551501d4087::t_e4e3ab36150104 684,730,776,830,885,927,989,1095
+.github/workflows/deno.yml
+  s_763551501d4087::t_e4e3ab36150104 66
+.github/workflows/copilot-setup-steps.yml
+  s_763551501d4087::t_e4e3ab36150104 31
+.github/workflows/bun.yml
+  s_763551501d4087::t_e4e3ab36150104 56
+.github/workflows/java-reachables-test.yml
+  s_763551501d4087::t_e4e3ab36150104 39,49
+.github/workflows/hbom-artifacts.yml
+  s_763551501d4087::t_e4e3ab36150104 30
+.github/workflows/lint.yml
+  s_763551501d4087::t_e4e3ab36150104 36,57
+.github/workflows/binary-builds.yml
+  s_763551501d4087::t_e4e3ab36150104 141,153,397
+.github/workflows/repotests-quick.yml
+  s_763551501d4087::t_e4e3ab36150104 65,95,571,618
+.github/workflows/codeql.yml
+  s_763551501d4087::t_e4e3ab36150104 44,60
+.github/workflows/nodejs.yml
+  s_763551501d4087::t_e4e3ab36150104 125,186,196,254,291,315,366,378,463
+.github/workflows/python-atom-tests.yml
+  s_763551501d4087::t_e4e3ab36150104 37,41,46
+.github/workflows/license-policy.yml
+  s_763551501d4087::t_e4e3ab36150104 32
+.github/workflows/npm-release.yml
+  s_763551501d4087::t_e4e3ab36150104 51,115,132,252,371,399,457,580,590,608,651,679,727,770,780,798,841,866,880,927,974,1017,1027,1045,1088
+.github/workflows/agent-plugin.yml
+  s_763551501d4087::t_e4e3ab36150104 31
+.github/workflows/dockertests.yml
+  s_763551501d4087::t_e4e3ab36150104 48,128,151,175,203,232
+.github/workflows/actions.lock
+  s_763551501d4087::t_c6efd7c7945861 8,11-12,15,24,29,32,36,41,46,51,57,61-62,67,71,75-76,80,83,91,93,97-99,105-106,111-114,118,122-123,127,132,151-153,156-158,161-163,166-168,223-225,228-230,263,265,268-270,283-285,288-290,296-298
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "8176a0c79d3625d4bd47320f908ebfae4d2916c1",
+  "prompts": {},
+  "sessions": {
+    "s_763551501d4087": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_b1a3c287-e278-42ab-9144-b3e3359eb509",
+        "model": "GLM-5.3-Flash"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}

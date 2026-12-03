@@ -1,0 +1,156 @@
+test/data/cbom-pq-grid/README.md
+  s_e01265992d6659::t_912ef315d95a1d 1-23
+lib/inventory/cbomutils.js
+  s_e01265992d6659::t_0e1b46a50e8f3d 31
+lib/cli/cryptoPqGrid.poku.js
+  s_e01265992d6659::t_e97afaa7048a5b 2-8,18-20,31-33,58-59,93-97,127-128,150
+  s_e01265992d6659::t_59a6aaecb11e08 1,9-17,21-30,34-57,60-71,77-81,89-92,98-106,108-126,129-149,151-155
+  s_e01265992d6659::t_55f034b3d2c12e 72-76,82-88
+  s_e01265992d6659::t_5348039bb59cdf 107
+lib/cli/cryptoPqTlsCode.poku.js
+  s_e01265992d6659::t_0e1b46a50e8f3d 2,69-72
+lib/inventory/analyzerScope.js
+  s_e01265992d6659::t_baba2eedb7c238 607-611,613-635
+  s_e01265992d6659::t_be9f6b481eb274 612
+lib/inventory/analyzer.js
+  s_e01265992d6659::t_fc925af3b58dc3 7412-7413
+  s_e01265992d6659::t_333381a5f8ba23 7422-7428,7432-7440
+  s_e01265992d6659::t_e97afaa7048a5b 7414-7417,7429-7431
+  s_e01265992d6659::t_f66aca940e1419 7325-7348
+test/data/cbom-pq-grid/manifest.json
+  s_e01265992d6659::t_4f50218ef25f97 1-859
+test/data/cbom-pq-grid/ml-dsa-44--destructured--defaultParam/call.js
+  s_e01265992d6659::t_463014ec25ecd0 1-7
+test/data/cbom-pq-grid/ml-dsa-44--importDefault--nullishDefault/call.mjs
+  s_e01265992d6659::t_88b60c756d6ed1 1-2
+test/data/cbom-pq-grid/ml-dsa-44--importNamed--ternary/call.mjs
+  s_e01265992d6659::t_7bfff792cace68 1-2
+test/data/cbom-pq-grid/ml-dsa-44--keyObjectFromPem--enumMember/call.js
+  s_e01265992d6659::t_a24b644ed2c382 1-7
+test/data/cbom-pq-grid/ml-dsa-44--promisified--upperCase/call.js
+  s_e01265992d6659::t_2e9ce7675a5f5d 1-3
+test/data/cbom-pq-grid/ml-dsa-44--rawSeed--constLocal/call.js
+  s_e01265992d6659::t_3fd7949c4b53e8 1-5
+test/data/cbom-pq-grid/ml-dsa-44--renamed--concat/call.js
+  s_e01265992d6659::t_e936c2d8e3ba54 1-2
+test/data/cbom-pq-grid/ml-dsa-44--require--templateNoSubst/call.js
+  s_e01265992d6659::t_e26942b5c7f238 1-2
+test/data/cbom-pq-grid/ml-dsa-44--requireCrypto--orDefault/call.js
+  s_e01265992d6659::t_6d72878991dce7 1-2
+test/data/cbom-pq-grid/ml-dsa-44--subtleGenerateKey--literal/call.js
+  s_e01265992d6659::t_affca5ff80e66f 1-2
+test/data/cbom-pq-grid/ml-dsa-65--destructured--concat/call.js
+  s_e01265992d6659::t_21e968a6f0a018 1-2
+test/data/cbom-pq-grid/ml-dsa-65--importDefault--ternary/call.mjs
+  s_e01265992d6659::t_1dc6fcd6003398 1-2
+test/data/cbom-pq-grid/ml-dsa-65--importNamed--defaultParam/call.mjs
+  s_e01265992d6659::t_b2e5b13095e888 1-7
+test/data/cbom-pq-grid/ml-dsa-65--keyObjectFromPem--templateNoSubst/call.js
+  s_e01265992d6659::t_b13ed277f1882e 1-6
+test/data/cbom-pq-grid/ml-dsa-65--promisified--literal/call.js
+  s_e01265992d6659::t_6fa01abfaa722c 1-3
+test/data/cbom-pq-grid/ml-dsa-65--rawSeed--enumMember/call.js
+  s_e01265992d6659::t_2959a11e8e2136 1-5
+test/data/cbom-pq-grid/ml-dsa-65--renamed--upperCase/call.js
+  s_e01265992d6659::t_5eaa5ccae309a8 1-2
+test/data/cbom-pq-grid/ml-dsa-65--require--orDefault/call.js
+  s_e01265992d6659::t_b1fd4615e04546 1-2
+test/data/cbom-pq-grid/ml-dsa-65--requireCrypto--nullishDefault/call.js
+  s_e01265992d6659::t_882a6aadc5a8d3 1-2
+test/data/cbom-pq-grid/ml-dsa-65--subtleGenerateKey--constLocal/call.js
+  s_e01265992d6659::t_216cd1c0d01ee9 1-3
+test/data/cbom-pq-grid/ml-dsa-87--destructured--upperCase/call.js
+  s_e01265992d6659::t_9538d5a47938a2 1-2
+test/data/cbom-pq-grid/ml-dsa-87--importNamed--concat/call.mjs
+  s_e01265992d6659::t_555867d675a4f0 1-2
+test/data/cbom-pq-grid/ml-dsa-87--keyObjectFromPem--orDefault/call.js
+  s_e01265992d6659::t_daa4e8753c2f2c 1-6
+test/data/cbom-pq-grid/ml-dsa-87--promisified--constLocal/call.js
+  s_e01265992d6659::t_0a1337e39d626f 1-4
+test/data/cbom-pq-grid/ml-dsa-87--rawSeed--templateNoSubst/call.js
+  s_e01265992d6659::t_15dc997e3c9edb 1-4
+test/data/cbom-pq-grid/ml-dsa-87--renamed--literal/call.js
+  s_e01265992d6659::t_4e2048fb0d1fb2 1-2
+test/data/cbom-pq-grid/ml-dsa-87--require--nullishDefault/call.js
+  s_e01265992d6659::t_04799f538fda65 1-2
+test/data/cbom-pq-grid/ml-dsa-87--requireCrypto--ternary/call.js
+  s_e01265992d6659::t_d2bbd3b43f8d21 1-2
+test/data/cbom-pq-grid/ml-dsa-87--subtleGenerateKey--enumMember/call.js
+  s_e01265992d6659::t_4b9b531ba15d3c 1-3
+test/data/cbom-pq-grid/ml-kem-1024--destructured--ternary/call.js
+  s_e01265992d6659::t_3c8a8843d8617e 1-2
+test/data/cbom-pq-grid/ml-kem-1024--importDefault--orDefault/call.mjs
+  s_e01265992d6659::t_965ccc751097dc 1-2
+test/data/cbom-pq-grid/ml-kem-1024--importNamed--nullishDefault/call.mjs
+  s_e01265992d6659::t_110232c5b8c362 1-2
+test/data/cbom-pq-grid/ml-kem-1024--keyObjectFromPem--constLocal/call.js
+  s_e01265992d6659::t_52e42e88b84bcb 1-7
+test/data/cbom-pq-grid/ml-kem-1024--promisified--concat/call.js
+  s_e01265992d6659::t_85325dae2f4df2 1-3
+test/data/cbom-pq-grid/ml-kem-1024--rawSeed--literal/call.js
+  s_e01265992d6659::t_7de185223e14fa 1-4
+test/data/cbom-pq-grid/ml-kem-1024--renamed--defaultParam/call.js
+  s_e01265992d6659::t_586abf8ced5342 1-7
+test/data/cbom-pq-grid/ml-kem-1024--require--enumMember/call.js
+  s_e01265992d6659::t_9ce402e1789097 1-3
+test/data/cbom-pq-grid/ml-kem-1024--requireCrypto--templateNoSubst/call.js
+  s_e01265992d6659::t_616bb3205811a6 1-2
+test/data/cbom-pq-grid/ml-kem-1024--subtleGenerateKey--upperCase/call.js
+  s_e01265992d6659::t_a2acb7945850c2 1-2
+test/data/cbom-pq-grid/ml-kem-512--destructured--orDefault/call.js
+  s_e01265992d6659::t_2ab5dfa7f4d346 1-2
+test/data/cbom-pq-grid/ml-kem-512--importDefault--enumMember/call.mjs
+  s_e01265992d6659::t_cc3a0ca59403cf 1-3
+test/data/cbom-pq-grid/ml-kem-512--importNamed--templateNoSubst/call.mjs
+  s_e01265992d6659::t_028868614fb66f 1-2
+test/data/cbom-pq-grid/ml-kem-512--keyObjectFromPem--upperCase/call.js
+  s_e01265992d6659::t_126b30af978bce 1-6
+test/data/cbom-pq-grid/ml-kem-512--promisified--ternary/call.js
+  s_e01265992d6659::t_4d70858bf8e18e 1-3
+test/data/cbom-pq-grid/ml-kem-512--rawSeed--concat/call.js
+  s_e01265992d6659::t_0d936419a12ee9 1-4
+test/data/cbom-pq-grid/ml-kem-512--renamed--nullishDefault/call.js
+  s_e01265992d6659::t_b04ce4e4963344 1-2
+test/data/cbom-pq-grid/ml-kem-512--require--literal/call.js
+  s_e01265992d6659::t_c4067ed462319c 1-2
+test/data/cbom-pq-grid/ml-kem-512--requireCrypto--constLocal/call.js
+  s_e01265992d6659::t_82396ef56286df 1-3
+test/data/cbom-pq-grid/ml-kem-512--subtleGenerateKey--defaultParam/call.js
+  s_e01265992d6659::t_67b292af27bea8 1-7
+test/data/cbom-pq-grid/ml-kem-768--destructured--nullishDefault/call.js
+  s_e01265992d6659::t_4f5468d2abce24 1-2
+test/data/cbom-pq-grid/ml-kem-768--importDefault--templateNoSubst/call.mjs
+  s_e01265992d6659::t_0a02be14e36f54 1-2
+test/data/cbom-pq-grid/ml-kem-768--importNamed--orDefault/call.mjs
+  s_e01265992d6659::t_345aa9848fd591 1-2
+test/data/cbom-pq-grid/ml-kem-768--keyObjectFromPem--literal/call.js
+  s_e01265992d6659::t_2798b68520bf79 1-6
+test/data/cbom-pq-grid/ml-kem-768--promisified--defaultParam/call.js
+  s_e01265992d6659::t_fd50de20b4c1cf 1-8
+test/data/cbom-pq-grid/ml-kem-768--rawSeed--upperCase/call.js
+  s_e01265992d6659::t_e8b882a5c0b3d9 1-4
+test/data/cbom-pq-grid/ml-kem-768--renamed--ternary/call.js
+  s_e01265992d6659::t_6e5d0d5e4ba882 1-2
+test/data/cbom-pq-grid/ml-kem-768--require--constLocal/call.js
+  s_e01265992d6659::t_fa8d302f625dfe 1-3
+test/data/cbom-pq-grid/ml-kem-768--requireCrypto--enumMember/call.js
+  s_e01265992d6659::t_dc28a301e8f25e 1-3
+test/data/cbom-pq-grid/ml-kem-768--subtleGenerateKey--concat/call.js
+  s_e01265992d6659::t_7ebeae447923ea 1-2
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "a6555f698ab80d02f6d515212ac707b891cb8ea6",
+  "prompts": {},
+  "sessions": {
+    "s_e01265992d6659": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_cd5e3b1a-309c-453f-954b-13c5946d3e04",
+        "model": "GLM-5.3-Flash"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
