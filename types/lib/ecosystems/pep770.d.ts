@@ -46,9 +46,15 @@ export declare function collectEmbeddedSboms({ metadataFiles, whlFiles, maxDocum
  * libraries travel with it.
  *
  * A group whose distribution the list does not hold has nowhere to go, and its
- * components are handed back to be emitted at the top level as before. When
- * the same distribution component occurs several times, every occurrence
- * carries the children.
+ * components are handed back to be emitted at the top level as before.
+ *
+ * A bom-ref must be unique across the whole document, nested components
+ * included. An embedded component is therefore nested once, under the first
+ * occurrence of the first distribution that declared it; when two wheels
+ * bundle the same library, the later copy is dropped and the dependency
+ * entries of both embedded documents point at the one that stays. A
+ * component the scan also found on its own is handed back with the orphans,
+ * so the dedupe of the whole list unions it with the inferred copy.
  *
  * @param {{distributionRef: (string|undefined), components: Object[]}[]} groups Groups from collectEmbeddedSboms
  * @param {Object[]} pkgList Components collected for the scan, searched for the distributions
