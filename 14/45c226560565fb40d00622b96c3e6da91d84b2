@@ -1,0 +1,16 @@
+lib/ecosystems/golem.poku.js
+  h_0926447d100ad2 2294-2297
+lib/ecosystems/memorySafety.poku.js
+  h_0926447d100ad2 3,313-323
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "1445c226560565fb40d00622b96c3e6da91d84b2",
+  "prompts": {},
+  "humans": {
+    "h_0926447d100ad2": {
+      "author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
