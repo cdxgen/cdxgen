@@ -53,8 +53,11 @@ export declare function collectEmbeddedSboms({ metadataFiles, whlFiles, maxDocum
  * occurrence of the first distribution that declared it; when two wheels
  * bundle the same library, the later copy is dropped and the dependency
  * entries of both embedded documents point at the one that stays. A
- * component the scan also found on its own is handed back with the orphans,
- * so the dedupe of the whole list unions it with the inferred copy.
+ * component the scan also found on its own, recognised by a bom-ref or purl
+ * equal to the one the scan gave it, is handed back with the orphans, so the
+ * dedupe of the whole list unions it with the inferred copy. One the document
+ * names only by name and version is not matched: the scan's copy is a PyPI
+ * package, and a name says nothing about which ecosystem the document meant.
  *
  * @param {{distributionRef: (string|undefined), components: Object[]}[]} groups Groups from collectEmbeddedSboms
  * @param {Object[]} pkgList Components collected for the scan, searched for the distributions

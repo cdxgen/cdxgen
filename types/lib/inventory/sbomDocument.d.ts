@@ -48,6 +48,27 @@ export declare function parseSbomDocument(text: string, { source, maxBytes }?: {
  */
 export declare function repairPurl(component: object): void;
 /**
+ * Record that components were stated by a third-party SBOM document.
+ *
+ * Such a component is a package of whatever ecosystem the document says it is
+ * in, not of the ecosystem being scanned. The assembly step derives a purl
+ * from the scanned ecosystem for a component that has none, so without this
+ * record a C library listed by a wheel's SBOM without a purl came out as
+ * `pkg:pypi/zlib`, a PyPI project that is not that library. Sub-components are
+ * recorded as well.
+ *
+ * @param {Object[]} components Components from a third-party document
+ * @returns {Object[]} The same array
+ */
+export declare function markSbomDocumentComponents(components: Object[]): Object[];
+/**
+ * Tell whether a component was stated by a third-party SBOM document.
+ *
+ * @param {Object} component Component or package-list entry
+ * @returns {boolean} True when the document that listed it is not cdxgen's own scan
+ */
+export declare function isSbomDocumentComponent(component: Object): boolean;
+/**
  * Attach provenance properties to every component of a parsed document. The
  * caller owns the property names so each provenance channel stays
  * distinguishable in the merged BOM.
