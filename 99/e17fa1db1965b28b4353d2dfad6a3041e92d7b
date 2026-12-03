@@ -1,0 +1,30 @@
+lib/cli/managedBom.js
+  s_d981eca2e600d1::t_51497c37aa1f67 103-106
+  s_d981eca2e600d1::t_4c633e4cedd138 738-744
+  s_d981eca2e600d1::t_f6fce684f2143d 1113-1119
+lib/ecosystems/pep770.poku.js
+  s_d981eca2e600d1::t_57cc5f12934fa7 246-271,273-289,294-322
+  s_d981eca2e600d1::t_2f2d7ef80980ed 15-19,272,290-293
+lib/ecosystems/pep770.js
+  s_d981eca2e600d1::t_bb257b3076e55a 205-206,208
+  s_d981eca2e600d1::t_8b9fcc09e18c1f 267-271,277,285
+  s_d981eca2e600d1::t_bb5a086eef1b1c 324,327-340
+  s_d981eca2e600d1::t_13ae23702dc161 466-519,521-553
+  s_d981eca2e600d1::t_ec1d17a00db789 520
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "99e17fa1db1965b28b4353d2dfad6a3041e92d7b",
+  "prompts": {},
+  "sessions": {
+    "s_d981eca2e600d1": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_1165d9b3-d610-4fa0-ae96-a4c7fa82e1d6",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
