@@ -205,6 +205,14 @@ These commands are most useful after importing a Cargo SBOM generated with `--in
 
 These commands are most useful after importing a BOM generated with `evinse -i bom.json -o bom.evinse.json -l go`. Pair them with `.occurrences`, `.callstack`, and `.auditfindings` for source evidence and BOM audit triage.
 
+### Memory-safety commands
+
+| Command            | Description                                                                                    |
+| ------------------ | ------------------------------------------------------------------------------------------------ |
+| `.unsafehotspots`  | Show components carrying rusi, golem, or kosi memory-safety findings                            |
+
+It reads the `cdx:<tool>:memorySafety:*` properties of a BOM generated with `evinse -l go`, `evinse -l kotlin`, or `evinse -l rust --rusi-memory-safety --memory-safety-sarif memory-safety.sarif.json`. The finding messages are not in the BOM; the SARIF file holds them beside it.
+
 ### Scala Evinse command
 
 | Command            | Description                                                                                  |

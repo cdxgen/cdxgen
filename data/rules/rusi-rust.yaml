@@ -1,0 +1,239 @@
+# Rusi Rust memory-safety rules
+# Categories: rusi-security
+# Evaluates the cdx:rusi:memorySafety:* properties cdxgen emits for the
+# findings of `rusi memory-safety` (evinse -l rust --rusi-memory-safety, or a
+# rusi analyze run that carried findings). One rule per shared-contract rule
+# id; the severity is the rule registry's default. A rule fires only on
+# components whose findings the analyzer raised to high confidence, and
+# memory-safety analysis covers the project's runtime sources, so test-only
+# code is not part of what these rules see.
+
+- id: RUSI-MS-SEND-001
+  name: "Unbounded Send or Sync implementation"
+  description: "The crate implements Send or Sync for a type parameter with no Send or Sync bound, so values of that type can cross threads while the guarantee their data needs was never checked"
+  severity: high
+  category: rusi-security
+  dry-run-support: full
+  condition: |
+    $append(components, metadata.component)[
+      $listContains($prop($, 'cdx:rusi:memorySafety:ruleIds'), 'RUSI-MS-SEND-001')
+      and $prop($, 'cdx:rusi:memorySafety:maxConfidence') = 'high'
+    ]
+  location: |
+    { "bomRef": $."bom-ref", "purl": purl }
+  message: "Rust component '{{ name }}' implements Send or Sync for a type parameter with no Send or Sync bound, which rusi raised to high confidence"
+  mitigation: "Add the Send or Sync bound the impl needs, or make the impl conditional on the parameter's own bounds. An unbounded impl lets a type that is not actually thread-safe cross a thread boundary, where a data race or a dropped invariant becomes possible"
+  evidence: |
+    {
+      "ruleIds": $prop($, 'cdx:rusi:memorySafety:ruleIds'),
+      "cwes": $prop($, 'cdx:rusi:memorySafety:cwes'),
+      "findingCount": $prop($, 'cdx:rusi:memorySafety:findingCount'),
+      "maxConfidence": $prop($, 'cdx:rusi:memorySafety:maxConfidence')
+    }
+
+- id: RUSI-MS-TRUST-001
+  name: "Untrusted trait value sizes or indexes memory"
+  description: "A memory size or index comes from the result of a method the code does not control, so an inconsistent trait implementation can break the bounds the access assumes"
+  severity: high
+  category: rusi-security
+  dry-run-support: full
+  condition: |
+    $append(components, metadata.component)[
+      $listContains($prop($, 'cdx:rusi:memorySafety:ruleIds'), 'RUSI-MS-TRUST-001')
+      and $prop($, 'cdx:rusi:memorySafety:maxConfidence') = 'high'
+    ]
+  location: |
+    { "bomRef": $."bom-ref", "purl": purl }
+  message: "Rust component '{{ name }}' sizes or indexes memory with the result of an untrusted method call rusi raised to high confidence"
+  mitigation: "Bound the value the trait method returned against the buffer's own extent before the index or length reaches the raw pointer call. A trait implementation that disagrees with the memory layout of the value turns the access into an out-of-bounds read or write"
+  evidence: |
+    {
+      "ruleIds": $prop($, 'cdx:rusi:memorySafety:ruleIds'),
+      "cwes": $prop($, 'cdx:rusi:memorySafety:cwes'),
+      "findingCount": $prop($, 'cdx:rusi:memorySafety:findingCount'),
+      "maxConfidence": $prop($, 'cdx:rusi:memorySafety:maxConfidence')
+    }
+
+- id: RUSI-MS-TRUST-002
+  name: "Inconsistent double call bounds a buffer"
+  description: "The code calls the same untrusted method twice on one value and lets the second result bound the first, so two implementations that disagree produce mismatched pointer and length"
+  severity: medium
+  category: rusi-security
+  dry-run-support: full
+  condition: |
+    $append(components, metadata.component)[
+      $listContains($prop($, 'cdx:rusi:memorySafety:ruleIds'), 'RUSI-MS-TRUST-002')
+      and $prop($, 'cdx:rusi:memorySafety:maxConfidence') = 'high'
+    ]
+  location: |
+    { "bomRef": $."bom-ref", "purl": purl }
+  message: "Rust component '{{ name }}' calls an untrusted method twice on one value and lets the second result bound the first, which rusi raised to high confidence"
+  mitigation: "Call the method once and reuse that one result for both the pointer and the length. Two calls leave the pair consistent only while every implementation returns the same value twice, which the type system does not promise"
+  evidence: |
+    {
+      "ruleIds": $prop($, 'cdx:rusi:memorySafety:ruleIds'),
+      "cwes": $prop($, 'cdx:rusi:memorySafety:cwes'),
+      "findingCount": $prop($, 'cdx:rusi:memorySafety:findingCount'),
+      "maxConfidence": $prop($, 'cdx:rusi:memorySafety:maxConfidence')
+    }
+
+- id: RUSI-MS-TRUST-003
+  name: "Unchecked UTF-8 from an untrusted call"
+  description: "Bytes produced by a method the code does not control reach an API that requires valid UTF-8, through from_utf8_unchecked or a similar unchecked conversion"
+  severity: medium
+  category: rusi-security
+  dry-run-support: full
+  condition: |
+    $append(components, metadata.component)[
+      $listContains($prop($, 'cdx:rusi:memorySafety:ruleIds'), 'RUSI-MS-TRUST-003')
+      and $prop($, 'cdx:rusi:memorySafety:maxConfidence') = 'high'
+    ]
+  location: |
+    { "bomRef": $."bom-ref", "purl": purl }
+  message: "Rust component '{{ name }}' passes bytes from an untrusted call to an API that requires valid UTF-8, which rusi raised to high confidence"
+  mitigation: "Validate the bytes with from_utf8 and handle the error, or keep the unchecked conversion for inputs whose encoding the crate itself produced. A str built from invalid bytes breaks every assumption string slicing and comparison rely on"
+  evidence: |
+    {
+      "ruleIds": $prop($, 'cdx:rusi:memorySafety:ruleIds'),
+      "cwes": $prop($, 'cdx:rusi:memorySafety:cwes'),
+      "findingCount": $prop($, 'cdx:rusi:memorySafety:findingCount'),
+      "maxConfidence": $prop($, 'cdx:rusi:memorySafety:maxConfidence')
+    }
+
+- id: RUSI-MS-PANIC-001
+  name: "Broken invariant across an unwinding call"
+  description: "The code leaves an invariant such as a Vec length broken across a call that may unwind, so a panic during that call runs a destructor on the broken value"
+  severity: high
+  category: rusi-security
+  dry-run-support: full
+  condition: |
+    $append(components, metadata.component)[
+      $listContains($prop($, 'cdx:rusi:memorySafety:ruleIds'), 'RUSI-MS-PANIC-001')
+      and $prop($, 'cdx:rusi:memorySafety:maxConfidence') = 'high'
+    ]
+  location: |
+    { "bomRef": $."bom-ref", "purl": purl }
+  message: "Rust component '{{ name }}' leaves an invariant broken across a call that may unwind, which rusi raised to high confidence"
+  mitigation: "Restore the invariant before the call that may unwind, or guard the call so a panic cannot reach the value with its invariant broken. A destructor that reads a set_len value past its initialized bytes reads freed or uninitialized memory"
+  evidence: |
+    {
+      "ruleIds": $prop($, 'cdx:rusi:memorySafety:ruleIds'),
+      "cwes": $prop($, 'cdx:rusi:memorySafety:cwes'),
+      "findingCount": $prop($, 'cdx:rusi:memorySafety:findingCount'),
+      "maxConfidence": $prop($, 'cdx:rusi:memorySafety:maxConfidence')
+    }
+
+- id: RUSI-MS-PANIC-002
+  name: "Uninitialized Drop type armed across an unwinding call"
+  description: "The code fills a type with a Drop implementation that reads MaybeUninit fields while calling code that may unwind, so a panic drops the value before its fields were initialized"
+  severity: medium
+  category: rusi-security
+  dry-run-support: full
+  condition: |
+    $append(components, metadata.component)[
+      $listContains($prop($, 'cdx:rusi:memorySafety:ruleIds'), 'RUSI-MS-PANIC-002')
+      and $prop($, 'cdx:rusi:memorySafety:maxConfidence') = 'high'
+    ]
+  location: |
+    { "bomRef": $."bom-ref", "purl": purl }
+  message: "Rust component '{{ name }}' fills a Drop type that reads MaybeUninit fields while calling code that may unwind, which rusi raised to high confidence"
+  mitigation: "Keep the value out of drop's reach until every field was initialized: fill through a guard that arms Drop last, or wrap the fields in MaybeUninit until the value is complete. Dropping an uninitialized field runs a destructor on memory that never held a value"
+  evidence: |
+    {
+      "ruleIds": $prop($, 'cdx:rusi:memorySafety:ruleIds'),
+      "cwes": $prop($, 'cdx:rusi:memorySafety:cwes'),
+      "findingCount": $prop($, 'cdx:rusi:memorySafety:findingCount'),
+      "maxConfidence": $prop($, 'cdx:rusi:memorySafety:maxConfidence')
+    }
+
+- id: RUSI-MS-PANIC-003
+  name: "Broken invariant across a generic allocator call"
+  description: "The code breaks an invariant such as a Vec length across a call through the generic Allocator trait that may unwind, and the allocator's own code can panic"
+  severity: medium
+  category: rusi-security
+  dry-run-support: full
+  condition: |
+    $append(components, metadata.component)[
+      $listContains($prop($, 'cdx:rusi:memorySafety:ruleIds'), 'RUSI-MS-PANIC-003')
+      and $prop($, 'cdx:rusi:memorySafety:maxConfidence') = 'high'
+    ]
+  location: |
+    { "bomRef": $."bom-ref", "purl": purl }
+  message: "Rust component '{{ name }}' breaks an invariant across a generic Allocator call that may unwind, which rusi raised to high confidence"
+  mitigation: "The rule watches a shape the analyzer rates low confidence by default, so a high-confidence finding means the unwind path is direct. Re-establish the invariant before the allocation call, or panic-free the path that touches the broken value"
+  evidence: |
+    {
+      "ruleIds": $prop($, 'cdx:rusi:memorySafety:ruleIds'),
+      "cwes": $prop($, 'cdx:rusi:memorySafety:cwes'),
+      "findingCount": $prop($, 'cdx:rusi:memorySafety:findingCount'),
+      "maxConfidence": $prop($, 'cdx:rusi:memorySafety:maxConfidence')
+    }
+
+- id: RUSI-MS-SYS-001
+  name: "Process-wide state written under a read lock"
+  description: "The code writes process-wide state such as environ while holding only a read guard, so a concurrent reader can observe a torn or half-applied update"
+  severity: medium
+  category: rusi-security
+  dry-run-support: full
+  condition: |
+    $append(components, metadata.component)[
+      $listContains($prop($, 'cdx:rusi:memorySafety:ruleIds'), 'RUSI-MS-SYS-001')
+      and $prop($, 'cdx:rusi:memorySafety:maxConfidence') = 'high'
+    ]
+  location: |
+    { "bomRef": $."bom-ref", "purl": purl }
+  message: "Rust component '{{ name }}' writes process-wide state while only a read guard is held, which rusi raised to high confidence"
+  mitigation: "Take a write lock for the update, or move the state behind a synchronization the readers take part in. The platform treats environ and similar process-wide tables as unsynchronized, so the guard the code holds does not protect them"
+  evidence: |
+    {
+      "ruleIds": $prop($, 'cdx:rusi:memorySafety:ruleIds'),
+      "cwes": $prop($, 'cdx:rusi:memorySafety:cwes'),
+      "findingCount": $prop($, 'cdx:rusi:memorySafety:findingCount'),
+      "maxConfidence": $prop($, 'cdx:rusi:memorySafety:maxConfidence')
+    }
+
+- id: RUSI-MS-SYS-002
+  name: "Process exit reachable from a destructor path"
+  description: "The code can reach a process exit call from a drop or thread-local destructor path, so an unwinding thread terminates the process while other threads hold locks or invariants"
+  severity: low
+  category: rusi-security
+  dry-run-support: full
+  condition: |
+    $append(components, metadata.component)[
+      $listContains($prop($, 'cdx:rusi:memorySafety:ruleIds'), 'RUSI-MS-SYS-002')
+      and $prop($, 'cdx:rusi:memorySafety:maxConfidence') = 'high'
+    ]
+  location: |
+    { "bomRef": $."bom-ref", "purl": purl }
+  message: "Rust component '{{ name }}' can reach a process exit call from a drop or thread-local destructor path, which rusi raised to high confidence"
+  mitigation: "The rule watches a shape the analyzer rates low confidence by default, so a high-confidence finding names a reachable path. Keep exit calls out of destructors: report the failure, park the thread, and let main decide the exit status"
+  evidence: |
+    {
+      "ruleIds": $prop($, 'cdx:rusi:memorySafety:ruleIds'),
+      "cwes": $prop($, 'cdx:rusi:memorySafety:cwes'),
+      "findingCount": $prop($, 'cdx:rusi:memorySafety:findingCount'),
+      "maxConfidence": $prop($, 'cdx:rusi:memorySafety:maxConfidence')
+    }
+
+- id: RUSI-MS-SYS-003
+  name: "Process-wide resource released across threads"
+  description: "The code releases a process-wide resource on a path a spawned thread can reach, so the resource can be freed on one thread while another still uses it"
+  severity: low
+  category: rusi-security
+  dry-run-support: full
+  condition: |
+    $append(components, metadata.component)[
+      $listContains($prop($, 'cdx:rusi:memorySafety:ruleIds'), 'RUSI-MS-SYS-003')
+      and $prop($, 'cdx:rusi:memorySafety:maxConfidence') = 'high'
+    ]
+  location: |
+    { "bomRef": $."bom-ref", "purl": purl }
+  message: "Rust component '{{ name }}' releases a process-wide resource on a path a spawned thread can reach, which rusi raised to high confidence"
+  mitigation: "The rule watches a shape the analyzer rates low confidence by default, so a high-confidence finding names a reachable path. Keep the resource's lifetime tied to one owner and release it from the thread that owns it"
+  evidence: |
+    {
+      "ruleIds": $prop($, 'cdx:rusi:memorySafety:ruleIds'),
+      "cwes": $prop($, 'cdx:rusi:memorySafety:cwes'),
+      "findingCount": $prop($, 'cdx:rusi:memorySafety:findingCount'),
+      "maxConfidence": $prop($, 'cdx:rusi:memorySafety:maxConfidence')
+    }

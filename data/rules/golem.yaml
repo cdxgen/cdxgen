@@ -1,0 +1,261 @@
+# Golem Go memory-safety rules
+# Categories: golem-security
+# Evaluates the cdx:golem:memorySafety:* properties cdxgen emits for the
+# memorySafetyFindings of a golem analyze report (evinse -l go). One rule per
+# shared-contract rule id; the severity is the rule registry's default. A rule
+# fires only on components whose findings golem raised to high confidence, and
+# the analysis covers the project's runtime sources, so test-only code is not
+# part of what these rules see.
+
+- id: GOLEM-MS-PTR-001
+  name: "uintptr round trip through memory"
+  description: "A uintptr converted from unsafe.Pointer is stored in memory and converted back, which the garbage collector may not see, so the object can move or be freed between the store and the load"
+  severity: high
+  category: golem-security
+  dry-run-support: full
+  condition: |
+    $append(components, metadata.component)[
+      $listContains($prop($, 'cdx:golem:memorySafety:ruleIds'), 'GOLEM-MS-PTR-001')
+      and $prop($, 'cdx:golem:memorySafety:maxConfidence') = 'high'
+    ]
+  location: |
+    { "bomRef": $."bom-ref", "purl": purl }
+  message: "Go component '{{ name }}' stores a uintptr from unsafe.Pointer in memory and converts it back, which golem raised to high confidence"
+  mitigation: "Keep the value as unsafe.Pointer across the gap, or keep a Go reference alive for the whole span with runtime.KeepAlive. A uintptr that rested in memory is invisible to the collector, and the converted-back pointer may name memory that moved"
+  evidence: |
+    {
+      "ruleIds": $prop($, 'cdx:golem:memorySafety:ruleIds'),
+      "cwes": $prop($, 'cdx:golem:memorySafety:cwes'),
+      "findingCount": $prop($, 'cdx:golem:memorySafety:findingCount'),
+      "maxConfidence": $prop($, 'cdx:golem:memorySafety:maxConfidence')
+    }
+
+- id: GOLEM-MS-PTR-002
+  name: "Unbounded pointer offset"
+  description: "A pointer is offset by an amount no guard bounds by the object extent, so the resulting address can leave the allocation"
+  severity: medium
+  category: golem-security
+  dry-run-support: full
+  condition: |
+    $append(components, metadata.component)[
+      $listContains($prop($, 'cdx:golem:memorySafety:ruleIds'), 'GOLEM-MS-PTR-002')
+      and $prop($, 'cdx:golem:memorySafety:maxConfidence') = 'high'
+    ]
+  location: |
+    { "bomRef": $."bom-ref", "purl": purl }
+  message: "Go component '{{ name }}' offsets an unsafe pointer by an amount no guard bounds, which golem raised to high confidence"
+  mitigation: "Bound the offset against the length the object was allocated with before the arithmetic runs, and reject the access when the bound does not hold"
+  evidence: |
+    {
+      "ruleIds": $prop($, 'cdx:golem:memorySafety:ruleIds'),
+      "cwes": $prop($, 'cdx:golem:memorySafety:cwes'),
+      "findingCount": $prop($, 'cdx:golem:memorySafety:findingCount'),
+      "maxConfidence": $prop($, 'cdx:golem:memorySafety:maxConfidence')
+    }
+
+- id: GOLEM-MS-HDR-001
+  name: "Reflect header constructed by hand"
+  description: "A slice or string header is built as a raw value instead of being taken from a real slice or string, so the length and capacity can name memory the backing pointer does not cover"
+  severity: high
+  category: golem-security
+  dry-run-support: full
+  condition: |
+    $append(components, metadata.component)[
+      $listContains($prop($, 'cdx:golem:memorySafety:ruleIds'), 'GOLEM-MS-HDR-001')
+      and $prop($, 'cdx:golem:memorySafety:maxConfidence') = 'high'
+    ]
+  location: |
+    { "bomRef": $."bom-ref", "purl": purl }
+  message: "Go component '{{ name }}' builds a slice or string header value instead of taking a pointer to a real one, which golem raised to high confidence"
+  mitigation: "Take the header from a real slice or string whose memory the runtime allocated. A hand-built header carries lengths and capacities nothing checks, and the runtime trusts them"
+  evidence: |
+    {
+      "ruleIds": $prop($, 'cdx:golem:memorySafety:ruleIds'),
+      "cwes": $prop($, 'cdx:golem:memorySafety:cwes'),
+      "findingCount": $prop($, 'cdx:golem:memorySafety:findingCount'),
+      "maxConfidence": $prop($, 'cdx:golem:memorySafety:maxConfidence')
+    }
+
+- id: GOLEM-MS-SLICE-001
+  name: "Unsafe slice with an unbounded length"
+  description: "unsafe.Slice is built with a length no guard bounds by the base pointer's extent, so the slice can reach past the allocation"
+  severity: medium
+  category: golem-security
+  dry-run-support: full
+  condition: |
+    $append(components, metadata.component)[
+      $listContains($prop($, 'cdx:golem:memorySafety:ruleIds'), 'GOLEM-MS-SLICE-001')
+      and $prop($, 'cdx:golem:memorySafety:maxConfidence') = 'high'
+    ]
+  location: |
+    { "bomRef": $."bom-ref", "purl": purl }
+  message: "Go component '{{ name }}' builds an unsafe.Slice with a length no guard bounds by its base extent, which golem raised to high confidence"
+  mitigation: "Bound the length against the size the base allocation carries before unsafe.Slice runs, and keep the base pointer non-nil for a non-zero length as the runtime requires"
+  evidence: |
+    {
+      "ruleIds": $prop($, 'cdx:golem:memorySafety:ruleIds'),
+      "cwes": $prop($, 'cdx:golem:memorySafety:cwes'),
+      "findingCount": $prop($, 'cdx:golem:memorySafety:findingCount'),
+      "maxConfidence": $prop($, 'cdx:golem:memorySafety:maxConfidence')
+    }
+
+- id: GOLEM-MS-STR-001
+  name: "Aliased string mutated through another reference"
+  description: "The string an unsafe call produced stays live while its bytes are written again, so an immutable Go value changes under the code that read it"
+  severity: medium
+  category: golem-security
+  dry-run-support: full
+  condition: |
+    $append(components, metadata.component)[
+      $listContains($prop($, 'cdx:golem:memorySafety:ruleIds'), 'GOLEM-MS-STR-001')
+      and $prop($, 'cdx:golem:memorySafety:maxConfidence') = 'high'
+    ]
+  location: |
+    { "bomRef": $."bom-ref", "purl": purl }
+  message: "Go component '{{ name }}' keeps an unsafe string live while its bytes are written again, which golem raised to high confidence"
+  mitigation: "Copy the bytes out before the buffer is reused, or keep the string's storage exclusively owned for as long as the string is reachable. A mutated string breaks map lookups, comparisons and interning"
+  evidence: |
+    {
+      "ruleIds": $prop($, 'cdx:golem:memorySafety:ruleIds'),
+      "cwes": $prop($, 'cdx:golem:memorySafety:cwes'),
+      "findingCount": $prop($, 'cdx:golem:memorySafety:findingCount'),
+      "maxConfidence": $prop($, 'cdx:golem:memorySafety:maxConfidence')
+    }
+
+- id: GOLEM-MS-CGO-001
+  name: "C memory lost on some paths"
+  description: "Memory a C call allocated is lost on at least one path, with no C free or Go runtime finalizer covering it"
+  severity: low
+  category: golem-security
+  dry-run-support: full
+  condition: |
+    $append(components, metadata.component)[
+      $listContains($prop($, 'cdx:golem:memorySafety:ruleIds'), 'GOLEM-MS-CGO-001')
+      and $prop($, 'cdx:golem:memorySafety:maxConfidence') = 'high'
+    ]
+  location: |
+    { "bomRef": $."bom-ref", "purl": purl }
+  message: "Go component '{{ name }}' loses C-allocated memory on at least one path, which golem raised to high confidence"
+  mitigation: "The rule watches a shape the analyzer rates low confidence by default, so a high-confidence finding names a direct leak. Free the allocation on every path, including the error returns, or hand its lifetime to a finalizer deliberately"
+  evidence: |
+    {
+      "ruleIds": $prop($, 'cdx:golem:memorySafety:ruleIds'),
+      "cwes": $prop($, 'cdx:golem:memorySafety:cwes'),
+      "findingCount": $prop($, 'cdx:golem:memorySafety:findingCount'),
+      "maxConfidence": $prop($, 'cdx:golem:memorySafety:maxConfidence')
+    }
+
+- id: GOLEM-MS-CGO-002
+  name: "C memory freed or used twice"
+  description: "Memory a C call returned is freed or used twice, so a second free or a use after the first frees memory another allocation may already own"
+  severity: high
+  category: golem-security
+  dry-run-support: full
+  condition: |
+    $append(components, metadata.component)[
+      $listContains($prop($, 'cdx:golem:memorySafety:ruleIds'), 'GOLEM-MS-CGO-002')
+      and $prop($, 'cdx:golem:memorySafety:maxConfidence') = 'high'
+    ]
+  location: |
+    { "bomRef": $."bom-ref", "purl": purl }
+  message: "Go component '{{ name }}' frees or uses C-allocated memory twice, which golem raised to high confidence"
+  mitigation: "Give the pointer one owner and one free, and drop or nil the Go reference that carried it once freed. Double frees corrupt the C allocator's own state, and the corruption surfaces in an unrelated allocation"
+  evidence: |
+    {
+      "ruleIds": $prop($, 'cdx:golem:memorySafety:ruleIds'),
+      "cwes": $prop($, 'cdx:golem:memorySafety:cwes'),
+      "findingCount": $prop($, 'cdx:golem:memorySafety:findingCount'),
+      "maxConfidence": $prop($, 'cdx:golem:memorySafety:maxConfidence')
+    }
+
+- id: GOLEM-MS-CGO-003
+  name: "Go pointer handed to C"
+  description: "C receives a Go pointer that reaches memory containing other Go pointers, which the Go runtime forbids and the collector does not see"
+  severity: medium
+  category: golem-security
+  dry-run-support: full
+  condition: |
+    $append(components, metadata.component)[
+      $listContains($prop($, 'cdx:golem:memorySafety:ruleIds'), 'GOLEM-MS-CGO-003')
+      and $prop($, 'cdx:golem:memorySafety:maxConfidence') = 'high'
+    ]
+  location: |
+    { "bomRef": $."bom-ref", "purl": purl }
+  message: "Go component '{{ name }}' hands C a Go pointer that reaches memory containing Go pointers, which golem raised to high confidence"
+  mitigation: "Pass C a copy of the data in memory C allocated, or pin the value with runtime.Pinner for the duration of the call. The cgo pointer-passing rules exist because the collector cannot see what C keeps"
+  evidence: |
+    {
+      "ruleIds": $prop($, 'cdx:golem:memorySafety:ruleIds'),
+      "cwes": $prop($, 'cdx:golem:memorySafety:cwes'),
+      "findingCount": $prop($, 'cdx:golem:memorySafety:findingCount'),
+      "maxConfidence": $prop($, 'cdx:golem:memorySafety:maxConfidence')
+    }
+
+- id: GOLEM-MS-MMAP-001
+  name: "Mapping used after unmap"
+  description: "The mapping a call returned is used or stored after Munmap runs, so a later access reads or writes memory the process no longer owns"
+  severity: high
+  category: golem-security
+  dry-run-support: full
+  condition: |
+    $append(components, metadata.component)[
+      $listContains($prop($, 'cdx:golem:memorySafety:ruleIds'), 'GOLEM-MS-MMAP-001')
+      and $prop($, 'cdx:golem:memorySafety:maxConfidence') = 'high'
+    ]
+  location: |
+    { "bomRef": $."bom-ref", "purl": purl }
+  message: "Go component '{{ name }}' uses or stores a mapping after Munmap, which golem raised to high confidence"
+  mitigation: "Drop every reference to the mapping before Munmap runs, and keep no derived slices or pointers past it. The address range can be handed back by a later mapping, and the stale reference then corrupts it silently"
+  evidence: |
+    {
+      "ruleIds": $prop($, 'cdx:golem:memorySafety:ruleIds'),
+      "cwes": $prop($, 'cdx:golem:memorySafety:cwes'),
+      "findingCount": $prop($, 'cdx:golem:memorySafety:findingCount'),
+      "maxConfidence": $prop($, 'cdx:golem:memorySafety:maxConfidence')
+    }
+
+- id: GOLEM-MS-KEEP-001
+  name: "Finalizer-released field used through uintptr"
+  description: "A field reached through uintptr is used after the object's last Go-visible use, so its finalizer can free it first"
+  severity: low
+  category: golem-security
+  dry-run-support: full
+  condition: |
+    $append(components, metadata.component)[
+      $listContains($prop($, 'cdx:golem:memorySafety:ruleIds'), 'GOLEM-MS-KEEP-001')
+      and $prop($, 'cdx:golem:memorySafety:maxConfidence') = 'high'
+    ]
+  location: |
+    { "bomRef": $."bom-ref", "purl": purl }
+  message: "Go component '{{ name }}' uses a finalizer-released field through uintptr after the object's last use, which golem raised to high confidence"
+  mitigation: "The rule watches a shape the analyzer rates low confidence by default, so a high-confidence finding names a direct gap. Keep the object reachable with runtime.KeepAlive until the last uintptr use, or drop the finalizer and free explicitly"
+  evidence: |
+    {
+      "ruleIds": $prop($, 'cdx:golem:memorySafety:ruleIds'),
+      "cwes": $prop($, 'cdx:golem:memorySafety:cwes'),
+      "findingCount": $prop($, 'cdx:golem:memorySafety:findingCount'),
+      "maxConfidence": $prop($, 'cdx:golem:memorySafety:maxConfidence')
+    }
+
+- id: GOLEM-MS-REFL-001
+  name: "Reflect pointer fed into arithmetic"
+  description: "The raw address reflect.Value.Pointer or UnsafeAddr produced is fed into pointer arithmetic or unsafe.Slice, where it behaves as a uintptr the collector ignores"
+  severity: medium
+  category: golem-security
+  dry-run-support: full
+  condition: |
+    $append(components, metadata.component)[
+      $listContains($prop($, 'cdx:golem:memorySafety:ruleIds'), 'GOLEM-MS-REFL-001')
+      and $prop($, 'cdx:golem:memorySafety:maxConfidence') = 'high'
+    ]
+  location: |
+    { "bomRef": $."bom-ref", "purl": purl }
+  message: "Go component '{{ name }}' feeds a reflect raw address into pointer arithmetic or unsafe.Slice, which golem raised to high confidence"
+  mitigation: "Convert back to unsafe.Pointer and use it in the same expression the reflect call appears in, keeping the underlying object reachable across the conversion. The uintptr a reflect call returns is not a pointer the collector keeps alive"
+  evidence: |
+    {
+      "ruleIds": $prop($, 'cdx:golem:memorySafety:ruleIds'),
+      "cwes": $prop($, 'cdx:golem:memorySafety:cwes'),
+      "findingCount": $prop($, 'cdx:golem:memorySafety:findingCount'),
+      "maxConfidence": $prop($, 'cdx:golem:memorySafety:maxConfidence')
+    }

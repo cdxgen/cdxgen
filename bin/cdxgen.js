@@ -573,6 +573,12 @@ const args = _yargs
     description: "Path for the openapi specification file (SaaSBOM).",
     hidden: true,
   })
+  .option("memory-safety-sarif", {
+    description:
+      "With --evidence, write the memory-safety findings of the run as one combined SARIF 2.1.0 document to this path.",
+    type: "string",
+    hidden: true,
+  })
   .option("spec-version", {
     description:
       "CycloneDX Specification version to use. Defaults to 1.7. Accepted generation targets: 1.6, 1.7, 2.0. (1.4 and 1.5 are rejected as generation targets; downgrade the serialized output if a legacy document is required.)",

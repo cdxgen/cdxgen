@@ -1,0 +1,238 @@
+# Kosi Kotlin native-boundary safety rules
+# Categories: kosi-security
+# Evaluates the cdx:kosi:memorySafety:* properties cdxgen emits for the
+# memorySafetyFindings of a kosi analyze report (evinse -l kotlin). One rule
+# per shared-contract rule id; the severity is the rule registry's default. A
+# rule fires only on components whose findings kosi raised to high confidence,
+# and the analysis covers the project's runtime sources, so test-only code is
+# not part of what these rules see.
+
+- id: KOSI-MS-JNI-001
+  name: "Native call with a mismatched buffer length"
+  description: "A buffer is passed to a native method with a length that is not the buffer's size, so the native side can read or write past what the JVM allocated"
+  severity: medium
+  category: kosi-security
+  dry-run-support: full
+  condition: |
+    $append(components, metadata.component)[
+      $listContains($prop($, 'cdx:kosi:memorySafety:ruleIds'), 'KOSI-MS-JNI-001')
+      and $prop($, 'cdx:kosi:memorySafety:maxConfidence') = 'high'
+    ]
+  location: |
+    { "bomRef": $."bom-ref", "purl": purl }
+  message: "Kotlin component '{{ name }}' passes a native method a buffer whose length argument is not the buffer's size, which kosi raised to high confidence"
+  mitigation: "Pass the buffer's own size, or a length the code proved against it, and never a value the caller supplied separately. The native side trusts the length argument completely"
+  evidence: |
+    {
+      "ruleIds": $prop($, 'cdx:kosi:memorySafety:ruleIds'),
+      "cwes": $prop($, 'cdx:kosi:memorySafety:cwes'),
+      "findingCount": $prop($, 'cdx:kosi:memorySafety:findingCount'),
+      "maxConfidence": $prop($, 'cdx:kosi:memorySafety:maxConfidence')
+    }
+
+- id: KOSI-MS-JNI-002
+  name: "Untrusted data passed into a native method"
+  description: "Data from an untrusted source reaches an argument of a native method, where the JVM's memory safety no longer applies to what the native code does with it"
+  severity: medium
+  category: kosi-security
+  dry-run-support: full
+  condition: |
+    $append(components, metadata.component)[
+      $listContains($prop($, 'cdx:kosi:memorySafety:ruleIds'), 'KOSI-MS-JNI-002')
+      and $prop($, 'cdx:kosi:memorySafety:maxConfidence') = 'high'
+    ]
+  location: |
+    { "bomRef": $."bom-ref", "purl": purl }
+  message: "Kotlin component '{{ name }}' passes untrusted data into a native method argument, which kosi raised to high confidence"
+  mitigation: "The rule watches a shape the analyzer rates low confidence by default, so a high-confidence finding names a direct flow. Validate or normalize the data on the managed side, and keep lengths and encodings out of the native arguments"
+  evidence: |
+    {
+      "ruleIds": $prop($, 'cdx:kosi:memorySafety:ruleIds'),
+      "cwes": $prop($, 'cdx:kosi:memorySafety:cwes'),
+      "findingCount": $prop($, 'cdx:kosi:memorySafety:findingCount'),
+      "maxConfidence": $prop($, 'cdx:kosi:memorySafety:maxConfidence')
+    }
+
+- id: KOSI-MS-UNSAFE-001
+  name: "Unbounded memory access through Unsafe"
+  description: "sun.misc.Unsafe reads or writes at an offset no guard bounds by an object or buffer extent, so the access can leave the allocation"
+  severity: medium
+  category: kosi-security
+  dry-run-support: full
+  condition: |
+    $append(components, metadata.component)[
+      $listContains($prop($, 'cdx:kosi:memorySafety:ruleIds'), 'KOSI-MS-UNSAFE-001')
+      and $prop($, 'cdx:kosi:memorySafety:maxConfidence') = 'high'
+    ]
+  location: |
+    { "bomRef": $."bom-ref", "purl": purl }
+  message: "Kotlin component '{{ name }}' reads or writes through Unsafe at an offset no guard bounds, which kosi raised to high confidence"
+  mitigation: "Check the offset against the extent the object or buffer reports before the Unsafe call, and prefer the bounded APIs (the Foreign Function and Memory API, or a ByteBuffer) where they exist"
+  evidence: |
+    {
+      "ruleIds": $prop($, 'cdx:kosi:memorySafety:ruleIds'),
+      "cwes": $prop($, 'cdx:kosi:memorySafety:cwes'),
+      "findingCount": $prop($, 'cdx:kosi:memorySafety:findingCount'),
+      "maxConfidence": $prop($, 'cdx:kosi:memorySafety:maxConfidence')
+    }
+
+- id: KOSI-MS-UNSAFE-002
+  name: "Native memory lifecycle broken"
+  description: "Memory allocated natively is freed, reused or lost against the discipline the allocation needs: a double free, a use after free, or an allocation no path frees"
+  severity: medium
+  category: kosi-security
+  dry-run-support: full
+  condition: |
+    $append(components, metadata.component)[
+      $listContains($prop($, 'cdx:kosi:memorySafety:ruleIds'), 'KOSI-MS-UNSAFE-002')
+      and $prop($, 'cdx:kosi:memorySafety:maxConfidence') = 'high'
+    ]
+  location: |
+    { "bomRef": $."bom-ref", "purl": purl }
+  message: "Kotlin component '{{ name }}' frees, reuses or loses native memory against the lifecycle its allocation needs, which kosi raised to high confidence"
+  mitigation: "Give the allocation one owner and one release, and let the confidence note the finding carries say which of the three shapes it is: a leak, a double free, or a use after free need different fixes but all start with one owner"
+  evidence: |
+    {
+      "ruleIds": $prop($, 'cdx:kosi:memorySafety:ruleIds'),
+      "cwes": $prop($, 'cdx:kosi:memorySafety:cwes'),
+      "findingCount": $prop($, 'cdx:kosi:memorySafety:findingCount'),
+      "maxConfidence": $prop($, 'cdx:kosi:memorySafety:maxConfidence')
+    }
+
+- id: KOSI-MS-FFM-001
+  name: "FFM segment reinterpreted with an unbounded size"
+  description: "A memory segment is reinterpreted with a size that is untrusted or unbounded, so the resulting segment claims bytes the allocator never reserved"
+  severity: medium
+  category: kosi-security
+  dry-run-support: full
+  condition: |
+    $append(components, metadata.component)[
+      $listContains($prop($, 'cdx:kosi:memorySafety:ruleIds'), 'KOSI-MS-FFM-001')
+      and $prop($, 'cdx:kosi:memorySafety:maxConfidence') = 'high'
+    ]
+  location: |
+    { "bomRef": $."bom-ref", "purl": purl }
+  message: "Kotlin component '{{ name }}' reinterprets a memory segment with a size that is untrusted or unbounded, which kosi raised to high confidence"
+  mitigation: "Bound the reinterpretation by the size the original segment was allocated with, and reject the request when the two disagree. The linker checks the access against the new size, not the old one"
+  evidence: |
+    {
+      "ruleIds": $prop($, 'cdx:kosi:memorySafety:ruleIds'),
+      "cwes": $prop($, 'cdx:kosi:memorySafety:cwes'),
+      "findingCount": $prop($, 'cdx:kosi:memorySafety:findingCount'),
+      "maxConfidence": $prop($, 'cdx:kosi:memorySafety:maxConfidence')
+    }
+
+- id: KOSI-MS-FFM-002
+  name: "Segment outlives its owner"
+  description: "A segment is reinterpreted into an arena that outlives the owner whose memory it wraps, so the arena hands out views of memory the owner already released"
+  severity: low
+  category: kosi-security
+  dry-run-support: full
+  condition: |
+    $append(components, metadata.component)[
+      $listContains($prop($, 'cdx:kosi:memorySafety:ruleIds'), 'KOSI-MS-FFM-002')
+      and $prop($, 'cdx:kosi:memorySafety:maxConfidence') = 'high'
+    ]
+  location: |
+    { "bomRef": $."bom-ref", "purl": purl }
+  message: "Kotlin component '{{ name }}' reinterprets a segment into an arena that outlives its owner, which kosi raised to high confidence"
+  mitigation: "The rule watches a shape the analyzer rates low confidence by default, so a high-confidence finding names a direct gap. Copy the bytes into the arena's own storage instead of wrapping the owner's, or close the arena before the owner is released"
+  evidence: |
+    {
+      "ruleIds": $prop($, 'cdx:kosi:memorySafety:ruleIds'),
+      "cwes": $prop($, 'cdx:kosi:memorySafety:cwes'),
+      "findingCount": $prop($, 'cdx:kosi:memorySafety:findingCount'),
+      "maxConfidence": $prop($, 'cdx:kosi:memorySafety:maxConfidence')
+    }
+
+- id: KOSI-MS-JNA-001
+  name: "JNA pointer used at an unbounded offset"
+  description: "A JNA Pointer is read or written at an offset no guard bounds by the known extent, so the access can leave the native allocation"
+  severity: medium
+  category: kosi-security
+  dry-run-support: full
+  condition: |
+    $append(components, metadata.component)[
+      $listContains($prop($, 'cdx:kosi:memorySafety:ruleIds'), 'KOSI-MS-JNA-001')
+      and $prop($, 'cdx:kosi:memorySafety:maxConfidence') = 'high'
+    ]
+  location: |
+    { "bomRef": $."bom-ref", "purl": purl }
+  message: "Kotlin component '{{ name }}' uses a JNA Pointer at an offset no guard bounds, which kosi raised to high confidence"
+  mitigation: "Check the offset against the extent the allocation was made with, and use a typed structure or getTypedMemory where JNA can carry the bound for you"
+  evidence: |
+    {
+      "ruleIds": $prop($, 'cdx:kosi:memorySafety:ruleIds'),
+      "cwes": $prop($, 'cdx:kosi:memorySafety:cwes'),
+      "findingCount": $prop($, 'cdx:kosi:memorySafety:findingCount'),
+      "maxConfidence": $prop($, 'cdx:kosi:memorySafety:maxConfidence')
+    }
+
+- id: KOSI-MS-KN-001
+  name: "Scoped allocation escapes its scope"
+  description: "A memScoped or pinned allocation outlives the scope it was allocated in, so the memory behind the escaped pointer is already freed when it is used"
+  severity: medium
+  category: kosi-security
+  dry-run-support: full
+  condition: |
+    $append(components, metadata.component)[
+      $listContains($prop($, 'cdx:kosi:memorySafety:ruleIds'), 'KOSI-MS-KN-001')
+      and $prop($, 'cdx:kosi:memorySafety:maxConfidence') = 'high'
+    ]
+  location: |
+    { "bomRef": $."bom-ref", "purl": purl }
+  message: "Kotlin component '{{ name }}' lets a scoped or pinned allocation outlive its scope, which kosi raised to high confidence"
+  mitigation: "Keep the pointer inside the scope that allocated it, or move the allocation to a lifetime that covers every use. Kotlin/Native frees scoped allocations when the scope ends, whatever pointers are still out"
+  evidence: |
+    {
+      "ruleIds": $prop($, 'cdx:kosi:memorySafety:ruleIds'),
+      "cwes": $prop($, 'cdx:kosi:memorySafety:cwes'),
+      "findingCount": $prop($, 'cdx:kosi:memorySafety:findingCount'),
+      "maxConfidence": $prop($, 'cdx:kosi:memorySafety:maxConfidence')
+    }
+
+- id: KOSI-MS-KN-002
+  name: "StableRef used after dispose or never disposed"
+  description: "A StableRef is used after dispose, or is never disposed, so either the referenced object is gone when the ref is used or its memory is never released"
+  severity: medium
+  category: kosi-security
+  dry-run-support: full
+  condition: |
+    $append(components, metadata.component)[
+      $listContains($prop($, 'cdx:kosi:memorySafety:ruleIds'), 'KOSI-MS-KN-002')
+      and $prop($, 'cdx:kosi:memorySafety:maxConfidence') = 'high'
+    ]
+  location: |
+    { "bomRef": $."bom-ref", "purl": purl }
+  message: "Kotlin component '{{ name }}' uses or leaks a StableRef after dispose, or never disposes it, which kosi raised to high confidence"
+  mitigation: "Pair every StableRef creation with one dispose on the same path, and null the holder once disposed. The leak shape matters for long-lived objects: a ref held per request holds the object graph it pins"
+  evidence: |
+    {
+      "ruleIds": $prop($, 'cdx:kosi:memorySafety:ruleIds'),
+      "cwes": $prop($, 'cdx:kosi:memorySafety:cwes'),
+      "findingCount": $prop($, 'cdx:kosi:memorySafety:findingCount'),
+      "maxConfidence": $prop($, 'cdx:kosi:memorySafety:maxConfidence')
+    }
+
+- id: KOSI-MS-BUF-001
+  name: "Direct buffer raw address passed on"
+  description: "The raw address a direct ByteBuffer's memory reports is taken and passed on, where nothing keeps the buffer pinned or checks the accesses against it"
+  severity: low
+  category: kosi-security
+  dry-run-support: full
+  condition: |
+    $append(components, metadata.component)[
+      $listContains($prop($, 'cdx:kosi:memorySafety:ruleIds'), 'KOSI-MS-BUF-001')
+      and $prop($, 'cdx:kosi:memorySafety:maxConfidence') = 'high'
+    ]
+  location: |
+    { "bomRef": $."bom-ref", "purl": purl }
+  message: "Kotlin component '{{ name }}' takes the raw address of a direct ByteBuffer and passes it on, which kosi raised to high confidence"
+  mitigation: "The rule watches a shape the analyzer rates low confidence by default, so a high-confidence finding names a direct flow. Keep the buffer reachable for as long as the raw address is in use, and copy rather than share when the native side stores it"
+  evidence: |
+    {
+      "ruleIds": $prop($, 'cdx:kosi:memorySafety:ruleIds'),
+      "cwes": $prop($, 'cdx:kosi:memorySafety:cwes'),
+      "findingCount": $prop($, 'cdx:kosi:memorySafety:findingCount'),
+      "maxConfidence": $prop($, 'cdx:kosi:memorySafety:maxConfidence')
+    }
