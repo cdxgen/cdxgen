@@ -2009,7 +2009,7 @@ cdxgenRepl.defineCommand("unsafehotspots", {
     const unsafeComponents = getMemorySafetyComponents(interactiveBom);
     if (!unsafeComponents.length) {
       console.log(
-        "No memory-safety findings found. Generate an evidence BOM with evinse --rusi-memory-safety -l rust, evinse -l go, or evinse -l kotlin, and import the enriched output.",
+        "No memory-safety findings found. Generate an evidence BOM with evinse --rusi-memory-safety -l rust, evinse --golem-memory-safety -l go, or evinse -l kotlin, and import the enriched output.",
       );
       this.displayPrompt();
       return;

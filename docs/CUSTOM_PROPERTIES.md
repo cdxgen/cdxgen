@@ -1316,8 +1316,9 @@ decides whether an empty result is a measurement or a silence.
 `cdx:<tool>:memorySafety:*` properties are emitted by evinse for the findings
 of the shared rusi/golem/kosi memory-safety contract: rusi fills them from
 `evinse -l rust --rusi-memory-safety` (or a rusi analyze report that carries
-`memory_safety_findings`), golem and kosi from their analyze reports when they
-carry `memorySafetyFindings`. The three tools report the same finding shape,
+`memory_safety_findings`), golem from `evinse -l go --golem-memory-safety` (or
+`--memory-safety-sarif`, which implies it), and kosi from its analyze report
+when it carries `memorySafetyFindings`. The three tools report the same finding shape,
 so the properties read the same under each prefix.
 
 Per component carrying findings, the properties say what fired and how sure

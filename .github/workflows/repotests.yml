@@ -2133,6 +2133,89 @@ jobs:
           GOPROXY: https://proxy.golang.org,direct
           GOTOOLCHAIN: auto
           GOWORK: off
+      - name: repotests go memory-safety fixture
+        run: |
+          GOLEM_CMD="$(node --input-type=module <<'EOF'
+          import { resolvePluginBinary } from "./lib/inventory/plugins.js";
+
+          const cmd = resolvePluginBinary("golem");
+          if (cmd) {
+            console.log(cmd);
+          }
+          EOF
+          )"
+          if [ -z "$GOLEM_CMD" ]; then
+            echo "Unable to resolve the bundled golem plugin binary" >&2
+            exit 1
+          fi
+          if ! "$GOLEM_CMD" analyze --help 2>&1 | grep -Eq -- '(^|[[:space:]])--?memory-safety([[:space:]]|$)'; then
+            echo "::notice::The bundled golem plugin does not document --memory-safety, so the Go memory-safety fixture was skipped"
+            exit 0
+          fi
+
+          FIXTURE_DIR="$RUNNER_TEMP/go-memsafe-fixture"
+          mkdir -p "$FIXTURE_DIR"
+          printf 'module example.com/memsafe\n\ngo 1.22\n' > "$FIXTURE_DIR/go.mod"
+          cat > "$FIXTURE_DIR/main.go" <<'GOEOF'
+          package main
+
+          import "unsafe"
+
+          // stored holds a uintptr that came from an unsafe.Pointer.
+          var stored uintptr
+
+          func store(p *byte) {
+          	stored = uintptr(unsafe.Pointer(p))
+          }
+
+          // A uintptr that sat in memory converted back is the defect the rule reports.
+          func load() {
+          	_ = *(*byte)(unsafe.Pointer(stored))
+          }
+
+          func main() {
+          	var b byte
+          	store(&b)
+          	load()
+          }
+          GOEOF
+
+          bin/cdxgen.js -t go "$FIXTURE_DIR" -o bomresults/bom-go-memsafe-fixture.json --fail-on-error
+          GOLEM_CMD="$GOLEM_CMD" node bin/evinse.js -i bomresults/bom-go-memsafe-fixture.json -o bomresults/bom-go-memsafe-fixture.evinse.json -l go --golem-memory-safety --memory-safety-sarif "$GITHUB_WORKSPACE/bomresults/go-memsafe-fixture.sarif.json" "$FIXTURE_DIR"
+          node --input-type=module <<'EOF'
+          import { readFileSync } from "node:fs";
+
+          const bom = JSON.parse(
+            readFileSync("bomresults/bom-go-memsafe-fixture.evinse.json", "utf-8"),
+          );
+          const ruleIds = [bom.metadata?.component, ...(bom.components || [])]
+            .filter(Boolean)
+            .flatMap((component) => component.properties || [])
+            .filter((property) => property.name === "cdx:golem:memorySafety:ruleIds")
+            .flatMap((property) => property.value.split(","));
+          if (!ruleIds.includes("GOLEM-MS-PTR-001")) {
+            throw new Error(
+              `Expected GOLEM-MS-PTR-001 in cdx:golem:memorySafety:ruleIds, found: ${ruleIds.join(",")}`,
+            );
+          }
+          const sarif = JSON.parse(
+            readFileSync("bomresults/go-memsafe-fixture.sarif.json", "utf-8"),
+          );
+          const sarifRuleIds = (sarif.runs || []).flatMap((run) =>
+            (run.results || []).map((result) => result.ruleId),
+          );
+          if (sarif.version !== "2.1.0" || !sarifRuleIds.includes("GOLEM-MS-PTR-001")) {
+            throw new Error(
+              `Expected GOLEM-MS-PTR-001 in the SARIF results, found: ${sarifRuleIds.join(",")}`,
+            );
+          }
+          console.log(JSON.stringify({ ruleIds, sarifResults: sarifRuleIds.length }));
+          EOF
+        shell: bash
+        env:
+          GOFLAGS: ""
+          GOTOOLCHAIN: auto
+          GOWORK: off
 
   rust-dataflow-fixture-hosted:
     runs-on: ubuntu-24.04
