@@ -1,0 +1,21 @@
+lib/managers/docker.poku.js
+  s_ac19dcb21377e7::t_5afcf67fd67ac2 20,29-30
+  s_ac19dcb21377e7::t_e9383d53ee025b 2955,2996,3036,3069,3107,3254,3285,3332,3595,3623,3659,3689,3894,3908,4156
+  s_ac19dcb21377e7::t_b3f1cf6a31dd99 21-28
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "5fd4e0e72bb1db853ee447967d56e20487e6d61a",
+  "prompts": {},
+  "sessions": {
+    "s_ac19dcb21377e7": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_ebca1e6f-7b7d-4c78-a059-aef386c22eaf",
+        "model": "GLM-5.3"
+      },
+      "human_author": null
+    }
+  }
+}
