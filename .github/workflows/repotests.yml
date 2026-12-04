@@ -2148,7 +2148,11 @@ jobs:
             echo "Unable to resolve the bundled golem plugin binary" >&2
             exit 1
           fi
-          if ! "$GOLEM_CMD" analyze --help 2>&1 | grep -Eq -- '(^|[[:space:]])--?memory-safety([[:space:]]|$)'; then
+          # Read the whole help text first: grep -q stops at the first match,
+          # and under pipefail the SIGPIPE golem then receives would read as
+          # a golem without the flag.
+          GOLEM_ANALYZE_HELP="$("$GOLEM_CMD" analyze --help 2>&1 || true)"
+          if ! grep -Eq -- '(^|[[:space:]])--?memory-safety([[:space:]]|$)' <<<"$GOLEM_ANALYZE_HELP"; then
             echo "::notice::The bundled golem plugin does not document --memory-safety, so the Go memory-safety fixture was skipped"
             exit 0
           fi
