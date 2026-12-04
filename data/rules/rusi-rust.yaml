@@ -15,7 +15,7 @@
   category: rusi-security
   dry-run-support: full
   condition: |
-    components[
+    $append(components, metadata.component)[
       $listContains($prop($, 'cdx:rusi:memorySafety:ruleIds'), 'RUSI-MS-SEND-001')
       and $prop($, 'cdx:rusi:memorySafety:maxConfidence') = 'high'
     ]
@@ -38,7 +38,7 @@
   category: rusi-security
   dry-run-support: full
   condition: |
-    components[
+    $append(components, metadata.component)[
       $listContains($prop($, 'cdx:rusi:memorySafety:ruleIds'), 'RUSI-MS-TRUST-001')
       and $prop($, 'cdx:rusi:memorySafety:maxConfidence') = 'high'
     ]
@@ -61,7 +61,7 @@
   category: rusi-security
   dry-run-support: full
   condition: |
-    components[
+    $append(components, metadata.component)[
       $listContains($prop($, 'cdx:rusi:memorySafety:ruleIds'), 'RUSI-MS-TRUST-002')
       and $prop($, 'cdx:rusi:memorySafety:maxConfidence') = 'high'
     ]
@@ -84,7 +84,7 @@
   category: rusi-security
   dry-run-support: full
   condition: |
-    components[
+    $append(components, metadata.component)[
       $listContains($prop($, 'cdx:rusi:memorySafety:ruleIds'), 'RUSI-MS-TRUST-003')
       and $prop($, 'cdx:rusi:memorySafety:maxConfidence') = 'high'
     ]
@@ -107,7 +107,7 @@
   category: rusi-security
   dry-run-support: full
   condition: |
-    components[
+    $append(components, metadata.component)[
       $listContains($prop($, 'cdx:rusi:memorySafety:ruleIds'), 'RUSI-MS-PANIC-001')
       and $prop($, 'cdx:rusi:memorySafety:maxConfidence') = 'high'
     ]
@@ -130,7 +130,7 @@
   category: rusi-security
   dry-run-support: full
   condition: |
-    components[
+    $append(components, metadata.component)[
       $listContains($prop($, 'cdx:rusi:memorySafety:ruleIds'), 'RUSI-MS-PANIC-002')
       and $prop($, 'cdx:rusi:memorySafety:maxConfidence') = 'high'
     ]
@@ -153,7 +153,7 @@
   category: rusi-security
   dry-run-support: full
   condition: |
-    components[
+    $append(components, metadata.component)[
       $listContains($prop($, 'cdx:rusi:memorySafety:ruleIds'), 'RUSI-MS-PANIC-003')
       and $prop($, 'cdx:rusi:memorySafety:maxConfidence') = 'high'
     ]
@@ -176,7 +176,7 @@
   category: rusi-security
   dry-run-support: full
   condition: |
-    components[
+    $append(components, metadata.component)[
       $listContains($prop($, 'cdx:rusi:memorySafety:ruleIds'), 'RUSI-MS-SYS-001')
       and $prop($, 'cdx:rusi:memorySafety:maxConfidence') = 'high'
     ]
@@ -199,7 +199,7 @@
   category: rusi-security
   dry-run-support: full
   condition: |
-    components[
+    $append(components, metadata.component)[
       $listContains($prop($, 'cdx:rusi:memorySafety:ruleIds'), 'RUSI-MS-SYS-002')
       and $prop($, 'cdx:rusi:memorySafety:maxConfidence') = 'high'
     ]
@@ -222,7 +222,7 @@
   category: rusi-security
   dry-run-support: full
   condition: |
-    components[
+    $append(components, metadata.component)[
       $listContains($prop($, 'cdx:rusi:memorySafety:ruleIds'), 'RUSI-MS-SYS-003')
       and $prop($, 'cdx:rusi:memorySafety:maxConfidence') = 'high'
     ]

@@ -14,7 +14,7 @@
   category: kosi-security
   dry-run-support: full
   condition: |
-    components[
+    $append(components, metadata.component)[
       $listContains($prop($, 'cdx:kosi:memorySafety:ruleIds'), 'KOSI-MS-JNI-001')
       and $prop($, 'cdx:kosi:memorySafety:maxConfidence') = 'high'
     ]
@@ -37,7 +37,7 @@
   category: kosi-security
   dry-run-support: full
   condition: |
-    components[
+    $append(components, metadata.component)[
       $listContains($prop($, 'cdx:kosi:memorySafety:ruleIds'), 'KOSI-MS-JNI-002')
       and $prop($, 'cdx:kosi:memorySafety:maxConfidence') = 'high'
     ]
@@ -60,7 +60,7 @@
   category: kosi-security
   dry-run-support: full
   condition: |
-    components[
+    $append(components, metadata.component)[
       $listContains($prop($, 'cdx:kosi:memorySafety:ruleIds'), 'KOSI-MS-UNSAFE-001')
       and $prop($, 'cdx:kosi:memorySafety:maxConfidence') = 'high'
     ]
@@ -83,7 +83,7 @@
   category: kosi-security
   dry-run-support: full
   condition: |
-    components[
+    $append(components, metadata.component)[
       $listContains($prop($, 'cdx:kosi:memorySafety:ruleIds'), 'KOSI-MS-UNSAFE-002')
       and $prop($, 'cdx:kosi:memorySafety:maxConfidence') = 'high'
     ]
@@ -106,7 +106,7 @@
   category: kosi-security
   dry-run-support: full
   condition: |
-    components[
+    $append(components, metadata.component)[
       $listContains($prop($, 'cdx:kosi:memorySafety:ruleIds'), 'KOSI-MS-FFM-001')
       and $prop($, 'cdx:kosi:memorySafety:maxConfidence') = 'high'
     ]
@@ -129,7 +129,7 @@
   category: kosi-security
   dry-run-support: full
   condition: |
-    components[
+    $append(components, metadata.component)[
       $listContains($prop($, 'cdx:kosi:memorySafety:ruleIds'), 'KOSI-MS-FFM-002')
       and $prop($, 'cdx:kosi:memorySafety:maxConfidence') = 'high'
     ]
@@ -152,7 +152,7 @@
   category: kosi-security
   dry-run-support: full
   condition: |
-    components[
+    $append(components, metadata.component)[
       $listContains($prop($, 'cdx:kosi:memorySafety:ruleIds'), 'KOSI-MS-JNA-001')
       and $prop($, 'cdx:kosi:memorySafety:maxConfidence') = 'high'
     ]
@@ -175,7 +175,7 @@
   category: kosi-security
   dry-run-support: full
   condition: |
-    components[
+    $append(components, metadata.component)[
       $listContains($prop($, 'cdx:kosi:memorySafety:ruleIds'), 'KOSI-MS-KN-001')
       and $prop($, 'cdx:kosi:memorySafety:maxConfidence') = 'high'
     ]
@@ -198,7 +198,7 @@
   category: kosi-security
   dry-run-support: full
   condition: |
-    components[
+    $append(components, metadata.component)[
       $listContains($prop($, 'cdx:kosi:memorySafety:ruleIds'), 'KOSI-MS-KN-002')
       and $prop($, 'cdx:kosi:memorySafety:maxConfidence') = 'high'
     ]
@@ -221,7 +221,7 @@
   category: kosi-security
   dry-run-support: full
   condition: |
-    components[
+    $append(components, metadata.component)[
       $listContains($prop($, 'cdx:kosi:memorySafety:ruleIds'), 'KOSI-MS-BUF-001')
       and $prop($, 'cdx:kosi:memorySafety:maxConfidence') = 'high'
     ]

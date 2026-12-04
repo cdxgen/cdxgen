@@ -363,7 +363,8 @@ contract. Run them after the enriched BOM exists. `rusi` is an alias for
 memory-safety rules join the existing `golem-security` category.
 
 ```bash
-cdxgen -t rust --evidence -o bom.evinse.json --memory-safety-sarif memory-safety.sarif.json /absolute/path/to/crate
+cdxgen -t rust -o bom.json /absolute/path/to/crate
+evinse -i bom.json -o bom.evinse.json -l rust --rusi-memory-safety --memory-safety-sarif memory-safety.sarif.json /absolute/path/to/crate
 cdx-audit --bom bom.evinse.json --direct-bom-audit --categories rusi
 ```
 

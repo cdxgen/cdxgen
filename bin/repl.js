@@ -290,9 +290,24 @@ function hasMemorySafetyProperties(component) {
 }
 
 function getMemorySafetyComponents(bom) {
-  return (bom?.components || []).filter((component) =>
-    hasMemorySafetyProperties(component),
-  );
+  const candidates = [bom?.metadata?.component, ...(bom?.components || [])];
+  const seen = new Set();
+  const out = [];
+  for (const component of candidates) {
+    if (!hasMemorySafetyProperties(component)) {
+      continue;
+    }
+    const key =
+      component["bom-ref"] ||
+      component.purl ||
+      `${component.name || ""}@${component.version || ""}`;
+    if (seen.has(key)) {
+      continue;
+    }
+    seen.add(key);
+    out.push(component);
+  }
+  return out;
 }
 
 function isLikelyGolemBom(bom) {
@@ -749,9 +764,9 @@ cdxgenRepl.defineCommand("create", {
           "💭 Type .golemsummary, .golemhotspots, or .golemcoverage for Go Evinse/Golem pivots.",
         );
       }
-      if ((sbom?.components || []).some(hasMemorySafetyProperties)) {
+      if (getMemorySafetyComponents(sbom).length) {
         console.log(
-          "💭 Type .unsafehotspots for the components that carry memory-safety findings.",
+          "Type .unsafehotspots for the components that carry memory-safety findings.",
         );
       }
     } else {
@@ -1986,8 +2001,8 @@ cdxgenRepl.defineCommand("unsafehotspots", {
   help: "show components carrying rusi, golem, or kosi memory-safety findings",
   action() {
     const interactiveBom = getInteractiveBom();
-    if (!interactiveBom?.components) {
-      console.log("⚠ No BOM is loaded. Use .import command to import an SBOM");
+    if (!interactiveBom?.components && !interactiveBom?.metadata?.component) {
+      console.log("No BOM is loaded. Use .import command to import an SBOM");
       this.displayPrompt();
       return;
     }
