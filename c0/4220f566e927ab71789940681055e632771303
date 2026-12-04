@@ -1,0 +1,33 @@
+.github/workflows/repotests.yml
+  s_ea2459c53cb017::t_7499c303b4b183 2136-2218
+bin/repl.js
+  s_ea2459c53cb017::t_66349d47217b45 2012
+docs/BOM_AUDIT.md
+  s_ea2459c53cb017::t_52b429c49724d5 371-374
+docs/CUSTOM_PROPERTIES.md
+  s_ea2459c53cb017::t_139550f56d89b9 1319-1321
+docs/REPL.md
+  s_ea2459c53cb017::t_67057238bc9a53 214
+lib/ecosystems/golem.js
+  s_ea2459c53cb017::t_55872cd234d0df 2021-2026
+lib/ecosystems/golem.poku.js
+  s_ea2459c53cb017::t_bae342914e2fde 2803-2830
+types/lib/ecosystems/golem.d.ts.map
+  s_ea2459c53cb017::t_5d6edd23a7d3c4 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "c04220f566e927ab71789940681055e632771303",
+  "prompts": {},
+  "sessions": {
+    "s_ea2459c53cb017": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "16d99ea5-9bc0-4d35-8340-5bfd5d65da4d",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
