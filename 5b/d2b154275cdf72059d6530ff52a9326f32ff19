@@ -1,0 +1,43 @@
+lib/ecosystems/golem.poku.js
+  s_6eedd2d378cc80::t_d38051b8acea9d 2823-2832,2836-2838
+  s_6eedd2d378cc80::t_de394893ffd248 26
+  s_6eedd2d378cc80::t_d70eed820c2e66 2662-2822,2833-2835,2839-2876
+bin/evinse.js
+  s_6eedd2d378cc80::t_09054e2a4c842b 248
+  s_6eedd2d378cc80::t_15045b6d96139a 196-201
+docs/EVINSE.md
+  s_6eedd2d378cc80::t_1fa82db13f5517 55
+  s_6eedd2d378cc80::t_1b8df9b9d7b351 65
+  s_6eedd2d378cc80::t_2a03101edeac47 248-254
+  s_6eedd2d378cc80::t_957bb7be564f59 171
+  s_6eedd2d378cc80::t_c09727ea7fef98 208-214
+docs/GO_EVINSE_GOLEM.md
+  s_6eedd2d378cc80::t_64e6eba5f63c70 85
+lib/ecosystems/golem.js
+  s_6eedd2d378cc80::t_f3efb1726d0489 1981-2023
+  s_6eedd2d378cc80::t_12cffe4e7f657a 2073-2088
+lib/evinser/evinser.js
+  s_6eedd2d378cc80::t_83b02eee594a91 337,339
+types/lib/ecosystems/golem.d.ts
+  s_6eedd2d378cc80::t_cd86a0b6b2fe37 34-44
+types/lib/ecosystems/golem.d.ts.map
+  s_6eedd2d378cc80::t_c8fbd2e5cb07c2 1
+types/lib/evinser/evinser.d.ts.map
+  s_6eedd2d378cc80::t_532a9f59320307 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "5bd2b154275cdf72059d6530ff52a9326f32ff19",
+  "prompts": {},
+  "sessions": {
+    "s_6eedd2d378cc80": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_dwf-dwfrun-75b6e98b-86ac-4014-bd40-c74bc43921d2-actor_1_1",
+        "model": "GLM-5.3-Flash"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
