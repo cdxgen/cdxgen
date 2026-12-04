@@ -193,6 +193,12 @@ const args = yargs(hideBin(process.argv))
     default: false,
     type: "boolean",
   })
+  .option("golem-memory-safety", {
+    description:
+      "Run golem's memory-safety inventory for Go projects, whose findings follow the shared rusi/golem/kosi contract. Needs a golem whose analyze help documents --memory-safety; an older one analyzes without the inventory. Implied by --memory-safety-sarif.",
+    default: false,
+    type: "boolean",
+  })
   .option("rusi-command", {
     description: "Use a specific rusi binary for Rust Evinse analysis.",
     default: readEnvironmentVariable("RUSI_CMD"),
@@ -239,7 +245,7 @@ const args = yargs(hideBin(process.argv))
   })
   .option("memory-safety-sarif", {
     description:
-      "Write the memory-safety findings of the run as one combined SARIF 2.1.0 document (one run per tool that produced findings) to this path, alongside the enriched BOM.",
+      "Write the memory-safety findings of the run as one combined SARIF 2.1.0 document (one run per tool that produced findings) to this path, alongside the enriched BOM. For Go it implies --golem-memory-safety.",
     type: "string",
   })
   .option("cache", {

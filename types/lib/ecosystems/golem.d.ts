@@ -32,6 +32,17 @@ export declare function readGolemJsonFile(jsonFile: string): object | undefined;
  */
 export declare function golemSpawnEnv(options?: object): object;
 /**
+ * Whether the installed golem's analyze run can carry the memory-safety
+ * inventory (`--memory-safety`), whose findings follow the shared
+ * rusi/golem/kosi contract. The answer comes from the analyze help text, so
+ * it follows the binary and not a version number, and it is remembered per
+ * executable like the other probes.
+ *
+ * @param {string} executable Path of the golem binary
+ * @returns {boolean} True when `analyze --help` documents `--memory-safety`
+ */
+export declare function golemSupportsMemorySafety(executable: string): boolean;
+/**
  * Invoke the golem analyzer binary over a source directory to produce a JSON report.
  *
  * Assembles the analyze invocation (callgraph mode, data-flow mode, patterns,

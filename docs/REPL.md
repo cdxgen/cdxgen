@@ -211,7 +211,7 @@ These commands are most useful after importing a BOM generated with `evinse -i b
 | ------------------ | ------------------------------------------------------------------------------------------------ |
 | `.unsafehotspots`  | Show components carrying rusi, golem, or kosi memory-safety findings                            |
 
-It reads the `cdx:<tool>:memorySafety:*` properties of a BOM generated with `evinse -l go`, `evinse -l kotlin`, or `evinse -l rust --rusi-memory-safety --memory-safety-sarif memory-safety.sarif.json`. The finding messages are not in the BOM; the SARIF file holds them beside it.
+It reads the `cdx:<tool>:memorySafety:*` properties of a BOM generated with `evinse -l go --golem-memory-safety`, `evinse -l kotlin`, or `evinse -l rust --rusi-memory-safety --memory-safety-sarif memory-safety.sarif.json`. The finding messages are not in the BOM; the SARIF file holds them beside it.
 
 ### Scala Evinse command
 

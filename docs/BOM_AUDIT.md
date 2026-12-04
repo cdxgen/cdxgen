@@ -368,6 +368,10 @@ evinse -i bom.json -o bom.evinse.json -l rust --rusi-memory-safety --memory-safe
 cdx-audit --bom bom.evinse.json --direct-bom-audit --categories rusi
 ```
 
+For Go, run `evinse -l go --golem-memory-safety` (or pass
+`--memory-safety-sarif`, which implies it) and audit with `--categories golem-security`;
+a plain `evinse -l go` run does not ask golem for these findings.
+
 Each rule is one rule id of the shared contract, keyed on
 `cdx:<tool>:memorySafety:ruleIds`, and carries the severity the rule registry
 gives it. A rule fires only when the component's

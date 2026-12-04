@@ -52,6 +52,7 @@ evinse -i bom.json -o bom.evinse.json -l java --with-data-flow .
 | `--golem-tags`                   | none                     | Comma-separated Go build tags                                                                                        |
 | `--golem-tests`                  | off                      | Include Go test variants in Golem analysis                                                                           |
 | `--golem-cgo`                    | off                      | Load Go packages with cgo enabled, which runs the host C compiler with flags taken from the analysed code            |
+| `--golem-memory-safety`          | off, on with `--memory-safety-sarif` | Run Golem's memory-safety inventory for Go projects, whose findings follow the shared rusi/golem/kosi contract. Needs a Golem whose `analyze` help documents `--memory-safety`; an older one analyzes without the inventory. |
 | `--rusi-command`                 | `RUSI_CMD`               | Use a specific `rusi` binary for Rust Evinse                                                                         |
 | `--rusi-mode`                    | `analyze`                | Rusi analysis mode. analyze or cryptos                                                                               |
 | `--rusi-backend`                 | `stable`                 | Rusi analysis backend. stable or compiler                                                                            |
@@ -61,7 +62,7 @@ evinse -i bom.json -o bom.evinse.json -l java --with-data-flow .
 | `--rusi-patterns`                | off                      | Custom Rusi data-flow pattern JSON file.                                                                             |
 | `--rusi-deps`                    | off, on with `--profile research` | Analyze the resolved dependency crates, so calls into dependencies resolve into dependency evidence. The dependency package cache under the cdxgen cache directory then pays off on the next run; `--no-cache` and secure mode disable it for the run. |
 | `--rusi-memory-safety`           | off                      | Run rusi's memory-safety analysis for Rust projects, whose findings follow the shared rusi/golem/kosi contract. Needs a rusi that documents the memory-safety command; the compiler backend it drives makes the pass slower than the analyze run. |
-| `--memory-safety-sarif`          | off                      | Write the memory-safety findings of the run as one combined SARIF 2.1.0 document (one run per tool that produced findings) to this path. |
+| `--memory-safety-sarif`          | off                      | Write the memory-safety findings of the run as one combined SARIF 2.1.0 document (one run per tool that produced findings) to this path. For Go it implies `--golem-memory-safety`. |
 | `--no-cache`                     | off                      | Run without on-disk caches, such as rusi's dependency package cache (sets `CDXGEN_NO_CACHE` for the run).           |
 | `--force`                        | off                      | Rebuild the evidence database                                                                                        |
 | `--install-deps`                 | on, off in secure mode   | Let evinse run the project's build tools (Maven, SwiftPM, rusi's cargo). Pass `--no-install-deps` for untrusted code |
@@ -167,7 +168,7 @@ The enriched BOM includes:
 - crypto properties and schema-valid `cryptographic-asset` components for algorithms, protocols, certificates, and related crypto material indicators
 - metadata-level `cdx:golem:*` properties such as tool version, call graph/data-flow modes, package/module/file counts, build directive counts, native artifact counts, performance counters, and Go toolchain directives
 
-Use `--golem-callgraph static` for routine CI when you do not need data-flow. Use `--deep` or `--with-data-flow` for Golem data-flow; cdxgen applies worker, scheduler, slice, trace, generated-file, and test-file safeguards automatically. Use `rta` or `vta` only when an investigation needs more precision and can tolerate more time and memory. Use `--golem-tests` when test-only dependencies are part of the review.
+Use `--golem-callgraph static` for routine CI when you do not need data-flow. Use `--deep` or `--with-data-flow` for Golem data-flow; cdxgen applies worker, scheduler, slice, trace, generated-file, and test-file safeguards automatically. Use `rta` or `vta` only when an investigation needs more precision and can tolerate more time and memory. Use `--golem-tests` when test-only dependencies are part of the review. Use `--golem-memory-safety` (implied by `--memory-safety-sarif`) when the `unsafe.Pointer`, cgo, and reflect seams of the project are part of the review; see [Memory-safety findings](#memory-safety-findings).
 
 After enrichment, import the BOM into `cdxi` and use `.golemsummary`, `.golemhotspots`, `.golemcoverage`, `.occurrences`, and `.callstack`. For focused policy review, run `cdx-audit --bom bom.evinse.json --direct-bom-audit --categories golem`.
 
@@ -204,8 +205,13 @@ and Memory API and Kotlin/Native seams in Kotlin. Their findings follow one
 shared contract, and evinse projects them onto the BOM the same way under each
 tool's prefix.
 
-- `evinse -l go` and `evinse -l kotlin` collect the findings their analyze
-  reports carry under `memorySafetyFindings`.
+- `evinse -l go` runs Golem's analyze with the memory-safety inventory when
+  `--golem-memory-safety` is set, or when `--memory-safety-sarif` names a
+  path, and reads the findings the report carries under
+  `memorySafetyFindings`. A Golem whose help does not document
+  `--memory-safety` analyzes without the inventory, and the run says so.
+  `evinse -l kotlin` collects the findings kosi's analyze reports carry under
+  `memorySafetyFindings`.
 - `evinse -l rust --rusi-memory-safety` additionally runs rusi's
   memory-safety command, which drives the compiler backend, and reads the
   findings it produces. A rusi without the command, or one whose compiler
@@ -237,6 +243,13 @@ no findings still writes the document, with no runs in it.
 ```shell
 cdxgen -t rust -o bom.json /absolute/path/to/crate
 evinse -i bom.json -o bom.evinse.json -l rust --rusi-memory-safety --memory-safety-sarif memory-safety.sarif.json /absolute/path/to/crate
+```
+
+For Go, the SARIF path alone turns the inventory on:
+
+```shell
+cdxgen -t go -o bom.json /absolute/path/to/go/project
+evinse -i bom.json -o bom.evinse.json -l go --memory-safety-sarif memory-safety.sarif.json /absolute/path/to/go/project
 ```
 
 After enrichment, import the BOM into `cdxi` and use `.unsafehotspots` to
