@@ -82,6 +82,7 @@ These options are accepted by `evinse` when `--language go` or `--language golan
 | `--golem-tags`                                   | none                          | Comma-separated Go build tags.                                                                                            |
 | `--golem-tests`                                  | `false`                       | Include Go test variants in package loading and evidence.                                                                 |
 | `--golem-cgo`                                    | `false`                       | Load Go packages with cgo enabled, which runs the host C compiler with flags taken from the analysed code.                |
+| `--golem-memory-safety`                          | `false`, on with `--memory-safety-sarif` | Run Golem's memory-safety inventory (`analyze --memory-safety`), whose findings follow the shared rusi/golem/kosi contract; see [Memory-safety findings](EVINSE.md#memory-safety-findings). A Golem whose `analyze` help does not document `--memory-safety` analyzes without the inventory. |
 
 Recommended defaults for CI are `--golem-callgraph static` for ordinary occurrence/call graph evidence and `--deep` or `--with-data-flow --golem-dataflow crypto` for bounded data-flow review. cdxgen automatically lowers the main call graph to `none` when data-flow is enabled unless you request another supported mode, because data-flow already performs its own SSA-backed pass.
 
