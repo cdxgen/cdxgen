@@ -1,0 +1,24 @@
+lib/evinser/evinser.poku.js
+  s_84fa862ceb0164::t_1532433a8c5bf7 48
+  s_84fa862ceb0164::t_d8d5603494d909 3028-3056
+docs/EVINSE.md
+  s_84fa862ceb0164::t_b86149eb8e5b74 65,236-238
+lib/evinser/evinser.js
+  s_84fa862ceb0164::t_e6328fe56cd31d 1444-1446,1452,1455
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "9f43d7805244d4487123be21e09c917455a9be0e",
+  "prompts": {},
+  "sessions": {
+    "s_84fa862ceb0164": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_0646c9d9-c5e2-4db1-b2b9-1b08b8d7f23d",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
