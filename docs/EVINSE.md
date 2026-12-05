@@ -62,7 +62,7 @@ evinse -i bom.json -o bom.evinse.json -l java --with-data-flow .
 | `--rusi-patterns`                | off                      | Custom Rusi data-flow pattern JSON file.                                                                             |
 | `--rusi-deps`                    | off, on with `--profile research` | Analyze the resolved dependency crates, so calls into dependencies resolve into dependency evidence. The dependency package cache under the cdxgen cache directory then pays off on the next run; `--no-cache` and secure mode disable it for the run. |
 | `--rusi-memory-safety`           | off                      | Run rusi's memory-safety analysis for Rust projects, whose findings follow the shared rusi/golem/kosi contract. Needs a rusi that documents the memory-safety command; the compiler backend it drives makes the pass slower than the analyze run. |
-| `--memory-safety-sarif`          | off                      | Write the memory-safety findings of the run as one combined SARIF 2.1.0 document (one run per tool that produced findings) to this path. For Go it implies `--golem-memory-safety`. |
+| `--memory-safety-sarif`          | off                      | Write the memory-safety findings of the run as one combined SARIF 2.1.0 document (one run per tool that produced findings) to this path. A relative path resolves against the working directory, like `-o`, not against the scanned project. For Go it implies `--golem-memory-safety`. |
 | `--no-cache`                     | off                      | Run without on-disk caches, such as rusi's dependency package cache (sets `CDXGEN_NO_CACHE` for the run).           |
 | `--force`                        | off                      | Rebuild the evidence database                                                                                        |
 | `--install-deps`                 | on, off in secure mode   | Let evinse run the project's build tools (Maven, SwiftPM, rusi's cargo). Pass `--no-install-deps` for untrusted code |
@@ -233,7 +233,9 @@ CUSTOM_PROPERTIES.md for the full property list.
 
 `--memory-safety-sarif <path>` writes the run's findings as one combined
 SARIF 2.1.0 document beside the enriched BOM, with one run per tool that
-produced findings. Each run lists only the rules that fired, maps critical
+produced findings. A relative path resolves against the working directory
+the same way `-o` does, so the document never lands inside the scanned
+project. Each run lists only the rules that fired, maps critical
 and high severities to `error`, medium to `warning` and low to `note`, sets
 `partialFingerprints["memorySafetyFinding/v1"]` to the finding's stable
 fingerprint, and renders the evidence flow as `codeFlows`. `%SRCROOT%` names
