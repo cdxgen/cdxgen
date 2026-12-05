@@ -259,6 +259,22 @@ export declare function mergeServiceDefinitions(target: Object, source: Object):
  */
 export declare function collectGoServices(golemReport: object | null | undefined, dirPath: string, options?: Object, servicesMap?: Object): Object;
 /**
+ * Writes the combined SARIF 2.1.0 document of a run's memory-safety findings
+ * when `--memory-safety-sarif` named a path. A run whose tools produced no
+ * findings still writes the document, with no runs in it, so a consumer of
+ * the file can rely on it existing. A relative path resolves against the
+ * working directory, like `-o` and the other outputs of the same command,
+ * never against the scanned project directory.
+ *
+ * @param {Object} options Command line options
+ * @param {Object<string, {findings: Array<object>, srcRoot: string}>|undefined} memorySafety
+ *   The findings artefacts of the analyzers that ran
+ */
+export declare function writeMemorySafetySarifFile(options: Object, memorySafety: Record<string, {
+    findings: Array<object>;
+    srcRoot: string;
+}> | undefined): void;
+/**
  * Function to analyze the project
  *
  * @param {Object} dbObjMap DB and model instances
