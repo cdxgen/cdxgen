@@ -1,0 +1,44 @@
+types/lib/evinser/evinser.d.ts.map
+  s_6eedd2d378cc80::t_532a9f59320307 1
+lib/evinser/evinser.poku.js
+  s_84fa862ceb0164::t_1532433a8c5bf7 48
+  s_84fa862ceb0164::t_d8d5603494d909 3028-3056
+types/lib/evinser/evinser.d.ts
+  s_ea2459c53cb017::t_75dc486e3e6e51 261-276
+lib/evinser/evinser.js
+  s_84fa862ceb0164::t_e6328fe56cd31d 1444-1446,1452,1455
+docs/EVINSE.md
+  s_84fa862ceb0164::t_b86149eb8e5b74 65,236-238
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "2e8ab83870c471dc94eb0183e7462ebb11013838",
+  "prompts": {},
+  "sessions": {
+    "s_6eedd2d378cc80": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_dwf-dwfrun-75b6e98b-86ac-4014-bd40-c74bc43921d2-actor_1_1",
+        "model": "GLM-5.3-Flash"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    },
+    "s_84fa862ceb0164": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_0646c9d9-c5e2-4db1-b2b9-1b08b8d7f23d",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    },
+    "s_ea2459c53cb017": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "16d99ea5-9bc0-4d35-8340-5bfd5d65da4d",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
