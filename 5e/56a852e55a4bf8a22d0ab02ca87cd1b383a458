@@ -1,0 +1,42 @@
+lib/stages/postgen/postgen.js
+  s_860b9c59f20da7::t_f92400ef0723bb 46
+  s_860b9c59f20da7::t_21ed8fa8fdfba4 672-674
+lib/inventory/cryptoAgility.poku.js
+  s_860b9c59f20da7::t_81dfb2e25cf34b 199-200,205
+  s_860b9c59f20da7::t_7e744d880387e8 1-8,10-17,25-107,121-165,167-198,201-204,206-208
+  s_860b9c59f20da7::t_f92400ef0723bb 9,18-24,108-120,166
+lib/inventory/cryptoAgility.js
+  s_860b9c59f20da7::t_80fce53dbbcdb3 1-19,26-99,106-107,111-114,116-226
+  s_860b9c59f20da7::t_b33e9651c4cdbe 20-25,100-105,108-110,115
+docs/CUSTOM_PROPERTIES.md
+  s_860b9c59f20da7::t_632f6eb5a2ce59 146,1585
+  s_860b9c59f20da7::t_7c8f76f25e8cfc 144-145,1587-1592
+lib/inventory/pqcMigration.js
+  s_860b9c59f20da7::t_21ed8fa8fdfba4 485-494
+lib/inventory/display.js
+  s_860b9c59f20da7::t_f92400ef0723bb 2259-2267,2286-2293,2327,2329
+  s_860b9c59f20da7::t_09c74bc956a678 2253-2258,2268-2285,2294-2326,2330-2332,2334-2335
+  s_860b9c59f20da7::t_317bc59a561ba9 2328,2333
+bin/repl.js
+  s_860b9c59f20da7::t_cbcc8f7140ae2b 1415-1419,1423-1426
+  s_860b9c59f20da7::t_f92400ef0723bb 42,1420-1422
+  s_860b9c59f20da7::t_15f1f5faf8f5f7 1427-1429
+data/crypto-agility-providers.json
+  s_860b9c59f20da7::t_ad1ca122473a04 1-50
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "5e56a852e55a4bf8a22d0ab02ca87cd1b383a458",
+  "prompts": {},
+  "sessions": {
+    "s_860b9c59f20da7": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_b96b72a1-33b9-44ac-a098-0a7e7390c8c0",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
