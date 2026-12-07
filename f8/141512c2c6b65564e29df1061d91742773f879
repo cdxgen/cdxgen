@@ -1,0 +1,40 @@
+lib/inventory/pqcMigration.js
+  s_860b9c59f20da7::t_91c1b36eb92307 483-484,494-496
+  s_860b9c59f20da7::t_ed5fff9c7e0809 419-468
+  s_860b9c59f20da7::t_686b0b997b2a76 504
+  s_1df86a3a4e3636::t_8de42972028d29 497-503
+lib/stages/postgen/postgen.js
+  s_860b9c59f20da7::t_7c40d03446f1a3 60
+  s_860b9c59f20da7::t_f86f0f7f027a79 657-660
+lib/inventory/pqcMigration.poku.js
+  s_860b9c59f20da7::t_f8c14e553d8922 1005-1007
+  s_860b9c59f20da7::t_8a38f1e8827527 979-981
+  s_860b9c59f20da7::t_2eb3b70e43d249 13
+  s_860b9c59f20da7::t_45fa46cb3c674d 957-978,982-1004,1008-1035
+docs/CUSTOM_PROPERTIES.md
+  s_860b9c59f20da7::t_2776f6f715e001 144
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "f8141512c2c6b65564e29df1061d91742773f879",
+  "prompts": {},
+  "sessions": {
+    "s_1df86a3a4e3636": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_71ddb3d9-866f-45ab-b4f4-06f2c3cea8c7",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    },
+    "s_860b9c59f20da7": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_b96b72a1-33b9-44ac-a098-0a7e7390c8c0",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
