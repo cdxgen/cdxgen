@@ -1,0 +1,42 @@
+lib/stages/postgen/auditBomPqc.poku.js
+  s_860b9c59f20da7::t_7e085ec7bbe89c 189,292
+  s_860b9c59f20da7::t_ae70090dc50274 57
+  s_860b9c59f20da7::t_ff8ef0fd0c937a 325-326,367
+  s_860b9c59f20da7::t_9ae00285a8325d 1-6,8-56,58-93,102-124,126-170,176-188,190-218,224-229,235-284,290-291,293-310,316-324,327-366,368-380,386-407,409-413,421-422
+  s_860b9c59f20da7::t_cc4674227e9199 7,408,414-420
+  s_860b9c59f20da7::t_009b9fb0c7495a 94-101,125,171-175,219-223,230-234,285-289,311-315,381-385
+docs/BOM_AUDIT.md
+  s_860b9c59f20da7::t_009b9fb0c7495a 86,933-950
+  s_860b9c59f20da7::t_2beb0e3bf64b7e 951
+data/rules/cbom-pqc.yaml
+  s_860b9c59f20da7::t_53265679e0a40b 1-30,32-61,64-90,92-119,122-153,158-272,274-282,284-289,291-336,338-349
+  s_860b9c59f20da7::t_b323eb7875125e 290
+  s_860b9c59f20da7::t_2b91be24c75eb8 31,62-63,91,120-121,154,273,283,337
+  s_860b9c59f20da7::t_5f62168795caa9 155-157
+lib/audit/index.js
+  s_860b9c59f20da7::t_6320c09b393e40 342
+  s_860b9c59f20da7::t_0917a382ae2678 2287
+lib/inventory/auditCategories.js
+  s_860b9c59f20da7::t_b538fea6020fbc 10-13,19-22,58-61
+lib/stages/postgen/auditBom.js
+  s_860b9c59f20da7::t_b538fea6020fbc 15,80-93,95
+bin/audit.js
+  s_860b9c59f20da7::t_146ba073bf0f2a 157-163
+  s_860b9c59f20da7::t_6320c09b393e40 242
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "6f17652ca58395a4f7615d139d475ab25ae6e141",
+  "prompts": {},
+  "sessions": {
+    "s_860b9c59f20da7": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_b96b72a1-33b9-44ac-a098-0a7e7390c8c0",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
