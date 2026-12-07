@@ -1,0 +1,24 @@
+lib/stages/postgen/auditBom.poku.js
+  s_860b9c59f20da7::t_34074d43abf518 9099,9105-9115,9117-9129,9131-9137,9139-9149,9151-9165,9168-9171,9174-9176,9182-9183
+  s_860b9c59f20da7::t_0b5e5c7d9cfc94 9130,9138,9150,9167
+  s_860b9c59f20da7::t_be4e045a28f58f 9166,9172-9173,9177-9181
+  s_860b9c59f20da7::t_17ecd663b16601 9100-9104,9116
+data/rules/cbom-security.yaml
+  s_860b9c59f20da7::t_3c6b7bc5c31e19 7,17-41,47,51-52
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "10a57872c3b2176ed598abe4cc56a7b15f5517d8",
+  "prompts": {},
+  "sessions": {
+    "s_860b9c59f20da7": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_b96b72a1-33b9-44ac-a098-0a7e7390c8c0",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
