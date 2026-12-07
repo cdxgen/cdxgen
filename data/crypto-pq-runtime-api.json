@@ -1,0 +1,65 @@
+{
+  "lastUpdated": "2026-12-07",
+  "$comment": "The post-quantum API a runtime offers and the first version that offers it (cdxgen/cdxgen#4958). lib/inventory/pqcMigration.js reads this file for the cdx:crypto:pqc:replacementApi and cdx:crypto:pqc:replacementMinRuntime properties when a quantum-vulnerable component's language is known; the algorithm identity itself and its names come from data/crypto-pq-algorithms.json. A runtime with no row for a family offers no replacement there, and no API property is written. Algorithm names are parameterised: the api strings use {set} for the parameter set of the component the property is written on (ml-kem-768, ml-dsa-87).",
+  "source": {
+    "document": "The runtime release notes and language specifications that deliver ML-KEM and ML-DSA",
+    "url": "https://go.dev/doc/go1.24"
+  },
+  "runtimes": {
+    "node": {
+      "ml-kem": {
+        "api": "generateKeyPairSync('ml-kem-{set}')",
+        "minVersion": "24.5.0",
+        "source": "Node.js v24.5.0 changelog: 'Upgrade to OpenSSL 3.5' and 'This release is distributed with OpenSSL 3.5.1' (https://raw.githubusercontent.com/nodejs/node/v24.5.0/doc/changelogs/CHANGELOG_V24.md); the bundled OpenSSL 3.5 provides ML-KEM key generation"
+      },
+      "ml-dsa": {
+        "api": "generateKeyPairSync('ml-dsa-{set}')",
+        "minVersion": "26.0.0",
+        "source": "data/crypto-pq-algorithms.json records Node.js 26 as the first release line that implements ML-DSA and ML-KEM"
+      }
+    },
+    "java": {
+      "ml-kem": {
+        "api": "KeyPairGenerator.getInstance(\"ML-KEM-{set}\")",
+        "minVersion": "24",
+        "source": "JEP 496 (JDK 24) delivers ML-KEM (https://openjdk.org/jeps/496)"
+      },
+      "ml-dsa": {
+        "api": "KeyPairGenerator.getInstance(\"ML-DSA-{set}\")",
+        "minVersion": "24",
+        "source": "JEP 497 (JDK 24) delivers ML-DSA (https://openjdk.org/jeps/497)"
+      }
+    },
+    "dotnet": {
+      "ml-kem": {
+        "api": "MLKem{set}",
+        "minVersion": "10",
+        "source": "data/crypto-pq-algorithms.json names the .NET 10 API members (MLKem512, MLKem768, MLKem1024) as the first .NET release carrying them"
+      },
+      "ml-dsa": {
+        "api": "MLDsa{set}",
+        "minVersion": "10",
+        "source": "data/crypto-pq-algorithms.json names the .NET 10 API members (MLDsa44, MLDsa65, MLDsa87) as the first .NET release carrying them"
+      }
+    },
+    "openssl": {
+      "ml-kem": {
+        "api": "EVP_PKEY ML-KEM-{set}",
+        "minVersion": "3.5.0",
+        "source": "OpenSSL 3.5.0 CHANGES adds ML-KEM (https://github.com/openssl/openssl/blob/openssl-3.5/CHANGES.md)"
+      },
+      "ml-dsa": {
+        "api": "EVP_PKEY ML-DSA-{set}",
+        "minVersion": "3.5.0",
+        "source": "OpenSSL 3.5.0 CHANGES adds ML-DSA (https://github.com/openssl/openssl/blob/openssl-3.5/CHANGES.md)"
+      }
+    },
+    "go": {
+      "ml-kem": {
+        "api": "crypto/mlkem MLKEM{set}",
+        "minVersion": "1.24.0",
+        "source": "Go 1.24 release notes add crypto/mlkem (https://go.dev/doc/go1.24)"
+      }
+    }
+  }
+}
