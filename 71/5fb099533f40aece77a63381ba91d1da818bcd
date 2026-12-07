@@ -1,0 +1,63 @@
+lib/stages/postgen/auditBom.poku.js
+  s_860b9c59f20da7::t_c1b1b4f079bc79 9178-9198
+  s_860b9c59f20da7::t_418e214035f6c3 9166-9177,9199-9208
+lib/inventory/cryptoAlgorithmFamily.js
+  s_860b9c59f20da7::t_c932ba71846d50 114-116,123
+  s_860b9c59f20da7::t_04705059c74e52 41-49
+  s_860b9c59f20da7::t_69416a941c82e9 217-222
+  s_860b9c59f20da7::t_19a888051eadba 792-806
+  s_860b9c59f20da7::t_85ae1a805be811 739-742,746-749
+  s_860b9c59f20da7::t_cdd2301d03ae18 214-216,223-256,265-327
+  s_860b9c59f20da7::t_4ca6fb8071b281 257-264
+docs/BOM_AUDIT.md
+  s_860b9c59f20da7::t_cf7e9ffe9c53bd 794,796
+lib/inventory/cryptoIdentity.js
+  s_860b9c59f20da7::t_9ff40835f60f33 666
+  s_860b9c59f20da7::t_dade5d9dfa354e 396,413-420,430-439,443-447
+  s_860b9c59f20da7::t_a7561f3e663f02 19-21
+  s_860b9c59f20da7::t_4ad70eede76519 487
+  s_860b9c59f20da7::t_197a195e2d670b 586-589
+  s_860b9c59f20da7::t_9053d59e72cc33 440-442
+  s_860b9c59f20da7::t_7f2c9377b667b0 448-449
+data/crypto-classical-strength.json
+  s_860b9c59f20da7::t_3e8ca78d78231c 1-51
+lib/ecosystems/golem.js
+  s_860b9c59f20da7::t_3432ccaa610756 49,498-501
+lib/inventory/cnsa.poku.js
+  s_860b9c59f20da7::t_071e4f9f58e8e2 63-65
+lib/inventory/cnsa.js
+  s_860b9c59f20da7::t_77564278be3911 43-48
+  s_860b9c59f20da7::t_1cf63754582f68 83-84,86
+data/rules/cbom-security.yaml
+  s_860b9c59f20da7::t_1fdf82bfd150fc 144,152-176
+  s_860b9c59f20da7::t_52bf72f8f94f01 177
+  s_860b9c59f20da7::t_d28d7b715e25f6 7,37
+lib/evinser/evinser.js
+  s_860b9c59f20da7::t_d70035beca8987 86,3990,3999-4004
+data/cnsa-algorithms.json
+  s_860b9c59f20da7::t_1cf63754582f68 3
+lib/inventory/cryptoIdentity.poku.js
+  s_860b9c59f20da7::t_75293cbfb46865 398-399
+  s_860b9c59f20da7::t_b6838904eba69e 9-11,423-508
+  s_860b9c59f20da7::t_c618f28cd04ea9 337-397,400-422,510-511
+  s_860b9c59f20da7::t_6d360aff6ecfee 509
+  s_860b9c59f20da7::t_4e6ae52ad73fae 8
+lib/inventory/certificates.js
+  s_860b9c59f20da7::t_f14b968491927a 1561-1563
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "715fb099533f40aece77a63381ba91d1da818bcd",
+  "prompts": {},
+  "sessions": {
+    "s_860b9c59f20da7": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_b96b72a1-33b9-44ac-a098-0a7e7390c8c0",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
