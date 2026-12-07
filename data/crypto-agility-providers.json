@@ -1,0 +1,50 @@
+{
+  "lastUpdated": "2026-12-07",
+  "$comment": "Whether a runtime's cryptographic provider can be swapped without code changes (cdxgen/cdxgen#4968). lib/inventory/cryptoAgility.js reads this file for the cdx:crypto:agility:providerPluggable property, keyed by the language componentLanguage() detects from the component's evidence. A runtime with no row gains no property: pluggability is never guessed.",
+  "source": {
+    "document": "The provider mechanisms each runtime documents (JCA reference, OpenSSL providers, rustls CryptoProvider, Go standard library, .NET CryptoConfig)",
+    "url": "https://docs.oracle.com/en/java/javase/24/security/java-cryptography-architecture-jca-reference-guide.html"
+  },
+  "runtimes": {
+    "node": {
+      "providerPluggable": false,
+      "mechanism": "none",
+      "source": "Node.js crypto documentation: the crypto module uses the OpenSSL that Node was built with; there is no provider registry an application can extend"
+    },
+    "java": {
+      "providerPluggable": true,
+      "mechanism": "java.security.Provider (JCA): Security.addProvider, security.provider entries in the java.security file, or the provider argument of getInstance",
+      "source": "Java Cryptography Architecture (JCA) Reference Guide"
+    },
+    "go": {
+      "providerPluggable": false,
+      "mechanism": "none",
+      "source": "The Go standard library fixes its crypto implementations; GODEBUG settings change defaults, not providers (https://go.dev/doc/crypto)"
+    },
+    "dotnet": {
+      "providerPluggable": true,
+      "mechanism": "System.Security.Cryptography.CryptoConfig: the algorithm-name to implementation mapping is configurable (machine.config), and .NET 10 adds a post-quantum provider switch",
+      "source": "Microsoft Learn: CryptoConfig class documentation"
+    },
+    "openssl": {
+      "providerPluggable": true,
+      "mechanism": "OpenSSL 3 providers: the providers section of openssl.cnf, OSSL_PROVIDER_load, and the -provider option",
+      "source": "OpenSSL 3 Provider specification (https://docs.openssl.org/3.5/man7/provider/)"
+    },
+    "rust": {
+      "providerPluggable": true,
+      "mechanism": "rustls CryptoProvider: the process crypto provider is chosen at install time (aws-lc-rs or ring)",
+      "source": "rustls documentation, the CryptoProvider guide (https://docs.rs/rustls/)"
+    },
+    "ruby": {
+      "providerPluggable": true,
+      "mechanism": "Ruby's OpenSSL binding uses the system OpenSSL library, whose providers openssl.cnf configures",
+      "source": "OpenSSL 3 Provider specification (https://docs.openssl.org/3.5/man7/provider/)"
+    },
+    "php": {
+      "providerPluggable": true,
+      "mechanism": "PHP's openssl extension uses the system OpenSSL library, whose providers openssl.cnf configures",
+      "source": "OpenSSL 3 Provider specification (https://docs.openssl.org/3.5/man7/provider/)"
+    }
+  }
+}

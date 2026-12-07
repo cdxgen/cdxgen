@@ -39,6 +39,7 @@ import {
   printFormulation,
   printOccurrences,
   printOSTable,
+  printPqcMigrationTable,
   printServices,
   printSummary,
   printTable,
@@ -1408,6 +1409,21 @@ cdxgenRepl.defineCommand("certs", {
         "⚠ No BOM is loaded. Use .import command to import an existing BOM",
       );
     }
+    this.displayPrompt();
+  },
+});
+cdxgenRepl.defineCommand("pqc", {
+  help: "print the post-quantum migration view: class, CNSA status, replacement and agility per algorithm, with the project agility summary",
+  action() {
+    const interactiveBom = getInteractiveBom();
+    if (!interactiveBom) {
+      console.log(
+        "⚠ No BOM is loaded. Use .import command to import an existing BOM",
+      );
+      this.displayPrompt();
+      return;
+    }
+    printPqcMigrationTable(interactiveBom);
     this.displayPrompt();
   },
 });
