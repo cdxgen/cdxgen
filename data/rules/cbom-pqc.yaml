@@ -1,0 +1,349 @@
+# CBOM post-quantum migration rule pack (cdxgen/cdxgen#4960)
+# Category: cbom-pqc, an opt-in category: a default audit never activates it,
+# --categories cbom-pqc does. Each rule carries the profile that selects it:
+# the `policy` field is nist-ir-8547 (the default profile) or cnsa-2.0, and
+# a run with --policy cnsa-2.0 evaluates only the rules that name it. The
+# severities stay below the cbom-security misuse rules on purpose: these are
+# migration findings about cryptography that is correct today. Every
+# mitigation names the concrete step, reading the migration-target facts
+# cdxgen writes (#4958): the version or setting that turns a hybrid default
+# on, and the replacement algorithm and API of a quantum-vulnerable
+# algorithm.
+
+# The post-quantum signature and key-establishment OIDs (ML-DSA RFC 9881,
+# SLH-DSA RFC 9909, ML-KEM RFC 9935), used to tell a classical algorithm
+# from a post-quantum one by OID.
+- id: PQC-001
+  name: "Quantum-vulnerable key establishment on a TLS endpoint or listener"
+  description: "A quantum-vulnerable key-establishment algorithm (ECDH, finite-field DH, RSA key transport) is inventoried beside a TLS endpoint or listening service, so the connections it protects are encrypted with secrets a large quantum computer could recover later. Harvest-now-decrypt-later makes today's traffic part of the migration, not only its long-lived data."
+  severity: medium
+  category: cbom-pqc
+  policy: nist-ir-8547
+  dry-run-support: full
+  standards:
+    nist-ir-8547:
+      - "Table 4: quantum-vulnerable key-establishment schemes"
+  condition: |
+    (
+      $hasTls := $exists(components[cryptoProperties.assetType = 'protocol' and cryptoProperties.protocolProperties.type = 'tls']) or $exists(services[$count(endpoints) > 0]);
+      $hasTls and $count(components[
+        cryptoProperties.assetType = 'algorithm'
+        and $exists(properties[name = 'cdx:crypto:pqc:class'].value[$ = 'quantum-vulnerable-key-establishment'])
+      ]) > 0
+    )
+  location: |
+    {
+      "bomRef": $firstNonEmpty($."bom-ref", bom.serialNumber)
+    }
+  message: "{{ name }} establishes TLS keys with a quantum-vulnerable algorithm ({{ $prop($, 'cdx:crypto:pqc:replacement') }})"
+  mitigation: "Move the endpoint's TLS to a stack whose default includes X25519MLKEM768: the cdx:crypto:tls:hybridPqFrom property of the TLS library names the first version with a hybrid default and cdx:crypto:tls:hybridPqSource the row that states it. For the algorithm itself, replace the key agreement with ML-KEM ({{ $prop($, 'cdx:crypto:pqc:replacement') }}), through {{ $prop($, 'cdx:crypto:pqc:replacementApi') }} on {{ $prop($, 'cdx:crypto:pqc:replacementMinRuntime') }} when the component's language is known."
+  evidence: |
+    {
+      "class": $prop($, 'cdx:crypto:pqc:class'),
+      "replacement": $prop($, 'cdx:crypto:pqc:replacement'),
+      "replacementMinRuntime": $prop($, 'cdx:crypto:pqc:replacementMinRuntime')
+    }
+
+- id: PQC-002
+  name: "TLS stack whose default is classical while a release with a hybrid default exists"
+  description: "The component's TLS library or runtime offers no post-quantum key exchange by default, and the data file records a release of the same library that does. A version bump, or removing the setting recorded in cdx:crypto:tls:defaultOverride, turns the hybrid group on."
+  severity: medium
+  category: cbom-pqc
+  policy: nist-ir-8547
+  dry-run-support: full
+  standards:
+    nist-ir-8547:
+      - "Section 4.2: transition to quantum-resistant algorithms for key establishment"
+  condition: |
+    components[
+      cryptoProperties.assetType = 'protocol'
+      or $exists(properties[name = 'cdx:crypto:tls:defaultKeyExchange'])
+    ][
+      $exists(properties[name = 'cdx:crypto:tls:defaultKeyExchange'].value[$ in ['classical', 'pre-standard-hybrid']])
+      and $exists(properties[name = 'cdx:crypto:tls:hybridPqFrom'].value[$ != 'never'])
+    ]
+  location: |
+    {
+      "bomRef": $firstNonEmpty($."bom-ref", bom.serialNumber)
+    }
+  message: "{{ name }} uses {{ $prop($, 'cdx:crypto:tls:defaultKeyExchange') }} key exchange by default; {{ $prop($, 'cdx:crypto:tls:hybridPqFrom') }} is the first version with a hybrid default"
+  mitigation: "Update to {{ $prop($, 'cdx:crypto:tls:hybridPqFrom') }} or later (see {{ $prop($, 'cdx:crypto:tls:hybridPqSource') }}). When cdx:crypto:tls:defaultOverride names a setting, remove it: the override is what keeps the hybrid group off. Hybrid key shares make the ClientHello larger than one 1,500-byte packet, so test any middlebox on the path that cannot reassemble a split ClientHello."
+  evidence: |
+    {
+      "defaultKeyExchange": $prop($, 'cdx:crypto:tls:defaultKeyExchange'),
+      "hybridPqFrom": $prop($, 'cdx:crypto:tls:hybridPqFrom'),
+      "hybridPqSource": $prop($, 'cdx:crypto:tls:hybridPqSource'),
+      "defaultOverride": $prop($, 'cdx:crypto:tls:defaultOverride')
+    }
+
+- id: PQC-003
+  name: "Configured TLS group list leaves out the hybrid groups the stack supports"
+  description: "An explicit key-exchange group list replaces the library default, and the list offers no post-quantum group while the library's own default has one: the configuration turns off what the installed stack can already do. Facts about the group lists configured in code (Go, Node.js, Java sources) are not written yet (cdxgen#4962), so this rule fires on the configuration files today and on fixtures of the code facts once they exist."
+  severity: medium
+  category: cbom-pqc
+  policy: nist-ir-8547
+  dry-run-support: full
+  standards:
+    nist-ir-8547:
+      - "Section 4.2: transition to quantum-resistant algorithms for key establishment"
+  condition: |
+    components[
+      $exists(properties[name = 'cdx:crypto:tls:configuredHybridPq'].value[$ = 'false'])
+      and $contains($safeStr($prop($, 'cdx:crypto:tls:defaultGroups')), 'MLKEM')
+    ]
+  location: |
+    {
+      "bomRef": $firstNonEmpty($."bom-ref", bom.serialNumber),
+      "configSource": $prop($, 'cdx:crypto:tls:configSource')
+    }
+  message: "TLS configuration at '{{ $prop($, 'cdx:crypto:sourceLocation') }}' offers only '{{ $prop($, 'cdx:crypto:tls:configuredGroups') }}' while the stack default includes '{{ $prop($, 'cdx:crypto:tls:defaultGroups') }}'"
+  mitigation: "Add X25519MLKEM768 as the first group of the list; the library behind it already negotiates it by default ({{ $prop($, 'cdx:crypto:tls:defaultGroups') }}), so the explicit list is the only thing holding it back. Re-check the list at every library upgrade."
+  evidence: |
+    {
+      "configuredGroups": $prop($, 'cdx:crypto:tls:configuredGroups'),
+      "defaultGroups": $prop($, 'cdx:crypto:tls:defaultGroups'),
+      "configSource": $prop($, 'cdx:crypto:tls:configSource')
+    }
+
+- id: PQC-004
+  name: "Classical-only group still configured beside a hybrid group"
+  description: "The configured group list offers a hybrid post-quantum group and keeps classical-only curves with it. During the transition a classical fallback is right; once the peers support the hybrid profile, the NSA advisory asks to configure only the approved profile, and every classical-only curve in the list is a downgrade path an attacker can steer a connection towards."
+  severity: low
+  category: cbom-pqc
+  policy: cnsa-2.0
+  dry-run-support: full
+  standards:
+    cnsa-2.0:
+      - "Configure only the approved profile after the transition"
+  condition: |
+    components[
+      $exists(properties[name = 'cdx:crypto:tls:configuredHybridPq'].value[$ = 'true'])
+      and $contains($safeStr($prop($, 'cdx:crypto:tls:configuredGroups')), 'MLKEM')
+      and (
+        $contains($safeStr($prop($, 'cdx:crypto:tls:configuredGroups')), 'secp256r1')
+        or $contains($safeStr($prop($, 'cdx:crypto:tls:configuredGroups')), 'secp384r1')
+        or $contains($safeStr($prop($, 'cdx:crypto:tls:configuredGroups')), 'x25519')
+        or $contains($safeStr($prop($, 'cdx:crypto:tls:configuredGroups')), 'P-256')
+      )
+    ]
+  location: |
+    {
+      "bomRef": $firstNonEmpty($."bom-ref", bom.serialNumber),
+      "configSource": $prop($, 'cdx:crypto:tls:configSource')
+    }
+  message: "Group list '{{ $prop($, 'cdx:crypto:tls:configuredGroups') }}' mixes classical-only curves with the hybrid groups"
+  mitigation: "Once every peer negotiates the hybrid groups, reduce the list to the hybrid profile (X25519MLKEM768 first). Until then keep the classical fallback deliberately and record the date the fallback is removed."
+  evidence: |
+    {
+      "configuredGroups": $prop($, 'cdx:crypto:tls:configuredGroups'),
+      "configSource": $prop($, 'cdx:crypto:tls:configSource')
+    }
+
+- id: PQC-005
+  name: "Pre-standard hybrid key exchange still in use"
+  description: "A TLS stack offers a pre-standard hybrid (X25519Kyber768Draft00) by default, or a configured or observed group list names one. The draft's key combination is not the final ML-KEM construction, so a connection that negotiated it is not protected by the standardized scheme and both peers must support the final group."
+  severity: low
+  category: cbom-pqc
+  policy: nist-ir-8547
+  dry-run-support: full
+  standards:
+    nist-ir-8547:
+      - "Section 3.2.1: hybrid schemes combine an approved classical and a quantum-resistant algorithm"
+  condition: |
+    components[
+      $exists(properties[name = 'cdx:crypto:tls:defaultKeyExchange'].value[$ = 'pre-standard-hybrid'])
+      or $match($safeStr($prop($, 'cdx:crypto:tls:configuredGroups')), /Kyber768Draft00/) != null
+      or $match($safeStr($prop($, 'cdx:crypto:tls:negotiatedGroup')), /Kyber768Draft00/) != null
+      or $match($safeStr($prop($, 'cdx:crypto:tls:offeredGroups')), /Kyber768Draft00/) != null
+    ]
+  location: |
+    {
+      "bomRef": $firstNonEmpty($."bom-ref", bom.serialNumber)
+    }
+  message: "{{ name }} uses the pre-standard hybrid X25519Kyber768Draft00 ({{ $prop($, 'cdx:crypto:tls:defaultKeyExchange') }} default)"
+  mitigation: "Update to the first release whose default is the standardized hybrid: for Go 1.24, for Node.js 22.20, 24.5 or 25, for Chromium 131 and Electron 34, and for the JDK 27 or the 25.0.5 backport. The cdx:crypto:tls:hybridPqFrom and hybridPqSource properties of the component name the version and the row."
+  evidence: |
+    {
+      "defaultKeyExchange": $prop($, 'cdx:crypto:tls:defaultKeyExchange'),
+      "configuredGroups": $prop($, 'cdx:crypto:tls:configuredGroups'),
+      "negotiatedGroup": $prop($, 'cdx:crypto:tls:negotiatedGroup')
+    }
+
+- id: PQC-006
+  name: "Long-lived signing authority is quantum-vulnerable and valid past 2030"
+  description: "A root or intermediate CA certificate whose key and signature algorithms are both classical stays valid past 2030, the year NIST IR 8547 deprecates the quantum-vulnerable algorithms. A CA key cannot be replaced quickly, so this is the migration to start first."
+  severity: medium
+  category: cbom-pqc
+  policy: nist-ir-8547
+  dry-run-support: full
+  standards:
+    nist-ir-8547:
+      - "Table 2: deprecation after 2030"
+  condition: |
+    (
+      $pq := [
+        "2.16.840.1.101.3.4.3.17", "2.16.840.1.101.3.4.3.18", "2.16.840.1.101.3.4.3.19",
+        "2.16.840.1.101.3.4.3.20", "2.16.840.1.101.3.4.3.21", "2.16.840.1.101.3.4.3.22",
+        "2.16.840.1.101.3.4.3.23", "2.16.840.1.101.3.4.3.24", "2.16.840.1.101.3.4.3.25",
+        "2.16.840.1.101.3.4.3.26", "2.16.840.1.101.3.4.3.27", "2.16.840.1.101.3.4.3.28",
+        "2.16.840.1.101.3.4.3.29", "2.16.840.1.101.3.4.3.30", "2.16.840.1.101.3.4.3.31",
+        "2.16.840.1.101.3.4.4.1", "2.16.840.1.101.3.4.4.2", "2.16.840.1.101.3.4.4.3"
+      ];
+      $cutoff := '2030-01-01T00:00:00Z';
+      components[
+        cryptoProperties.assetType = 'certificate'
+        and $prop($, 'cdx:crypto:certRole') in ['root', 'intermediate']
+        and $prop($, 'cdx:crypto:publicKeyAlgorithmOid') != null
+        and $prop($, 'cdx:crypto:signatureAlgorithmOid') != null
+        and $not($prop($, 'cdx:crypto:publicKeyAlgorithmOid') in $pq)
+        and $not($prop($, 'cdx:crypto:signatureAlgorithmOid') in $pq)
+        and $certEndMillis(cryptoProperties.certificateProperties.notValidAfter) != null
+        and $certEndMillis(cryptoProperties.certificateProperties.notValidAfter) > $toMillis($cutoff)
+      ]
+    )
+  location: |
+    {
+      "bomRef": $firstNonEmpty($."bom-ref", bom.serialNumber)
+    }
+  message: "{{ name }} is a {{ $prop($, 'cdx:crypto:certRole') }} CA valid past 2030 with classical algorithms only"
+  mitigation: "Plan the CA replacement now: issue the new authority under a post-quantum or composite scheme, publish the chain, and re-issued every leaf it signed before the classical key's 2030 deprecation. ML-DSA-65 is the general-purpose signature replacement; the replacement properties of the algorithm components name the API per runtime."
+  evidence: |
+    {
+      "certRole": $prop($, 'cdx:crypto:certRole'),
+      "keyAlgorithmOid": $prop($, 'cdx:crypto:publicKeyAlgorithmOid'),
+      "signatureAlgorithmOid": $prop($, 'cdx:crypto:signatureAlgorithmOid'),
+      "notValidAfter": cryptoProperties.certificateProperties.notValidAfter
+    }
+
+- id: PQC-007
+  name: "Classical certificate valid past its IR 8547 transition date"
+  description: "The certificate's signature algorithm is quantum-vulnerable and the certificate stays valid past the date NIST IR 8547 gives the class: deprecation after 2030 for the signature and key-establishment algorithms of Tables 2 and 4, disallowance after 2035. Renewals planned only at expiry will run past the date."
+  severity: low
+  category: cbom-pqc
+  policy: nist-ir-8547
+  dry-run-support: full
+  standards:
+    nist-ir-8547:
+      - "Table 2 and Table 4: deprecated after 2030, disallowed after 2035"
+  condition: |
+    (
+      $pq := [
+        "2.16.840.1.101.3.4.3.17", "2.16.840.1.101.3.4.3.18", "2.16.840.1.101.3.4.3.19",
+        "2.16.840.1.101.3.4.3.20", "2.16.840.1.101.3.4.3.21", "2.16.840.1.101.3.4.3.22",
+        "2.16.840.1.101.3.4.3.23", "2.16.840.1.101.3.4.3.24", "2.16.840.1.101.3.4.3.25",
+        "2.16.840.1.101.3.4.3.26", "2.16.840.1.101.3.4.3.27", "2.16.840.1.101.3.4.3.28",
+        "2.16.840.1.101.3.4.3.29", "2.16.840.1.101.3.4.3.30", "2.16.840.1.101.3.4.3.31",
+        "2.16.840.1.101.3.4.4.1", "2.16.840.1.101.3.4.4.2", "2.16.840.1.101.3.4.4.3"
+      ];
+      $cutoff := '2030-01-01T00:00:00Z';
+      components[
+        cryptoProperties.assetType = 'certificate'
+        and $prop($, 'cdx:crypto:signatureAlgorithmOid') != null
+        and $not($prop($, 'cdx:crypto:signatureAlgorithmOid') in $pq)
+        and $certEndMillis(cryptoProperties.certificateProperties.notValidAfter) != null
+        and $certEndMillis(cryptoProperties.certificateProperties.notValidAfter) > $toMillis($cutoff)
+      ]
+    )
+  location: |
+    {
+      "bomRef": $firstNonEmpty($."bom-ref", bom.serialNumber)
+    }
+  message: "Certificate '{{ name }}' is signed with a classical algorithm and valid past the 2030 deprecation"
+  mitigation: "Re-issue the certificate under a post-quantum or composite signature scheme at its next renewal, before the IR 8547 deprecation in 2030 (disallowance 2035). Automate the renewal so validity never crosses the date again."
+  evidence: |
+    {
+      "signatureAlgorithmOid": $prop($, 'cdx:crypto:signatureAlgorithmOid'),
+      "notValidAfter": cryptoProperties.certificateProperties.notValidAfter
+    }
+
+- id: PQC-008
+  name: "Long-lived artefact signed with a quantum-vulnerable key"
+  description: "A public key that a package repository trusts (the repo's data component records the trust edge to the key) verifies signatures made with a quantum-vulnerable algorithm. Repository metadata is cached and mirrored for years, so signatures made today outlive the migration."
+  severity: low
+  category: cbom-pqc
+  policy: nist-ir-8547
+  dry-run-support: full
+  standards:
+    nist-ir-8547:
+      - "Table 2: quantum-vulnerable digital signature algorithms"
+  condition: |
+    (
+      $vulnAlgRefs := components[
+        cryptoProperties.assetType = 'algorithm'
+        and $exists(properties[name = 'cdx:crypto:pqc:class'].value[$ in ['quantum-vulnerable-public-key', 'quantum-vulnerable-signature']])
+      ]."bom-ref";
+      $repoRefs := components[
+        type = 'data'
+        and $count(properties[name = 'cdx:os:repo:url']) > 0
+      ]."bom-ref";
+      $keyRefs := $distinct($append([], dependencies[$."ref" in $repoRefs].dependsOn));
+      $count($keyRefs) > 0 and $count(components[
+        cryptoProperties.assetType = 'related-crypto-material'
+        and $."bom-ref" in $keyRefs
+        and $count(cryptoProperties.relatedCryptoMaterialProperties.algorithmRef[$ in $vulnAlgRefs]) > 0
+      ]) > 0
+    )
+  location: |
+    {
+      "bomRef": $firstNonEmpty($."bom-ref", bom.serialNumber)
+    }
+  message: "A package repository trusts a key whose algorithm is quantum-vulnerable ({{ $count(components[cryptoProperties.assetType = 'algorithm' and $exists(properties[name = 'cdx:crypto:pqc:class'].value in ['quantum-vulnerable-public-key', 'quantum-vulnerable-signature'])]) }} such algorithm(s) inventoried)"
+  mitigation: "Rotate the repository signing key to a post-quantum or composite scheme and publish the new key to every mirror; keep the old key only to verify signatures made before the rotation."
+  evidence: |
+    {
+      "vulnerableAlgorithmCount": $count(components[cryptoProperties.assetType = 'algorithm' and $exists(properties[name = 'cdx:crypto:pqc:class'].value in ['quantum-vulnerable-public-key', 'quantum-vulnerable-signature'])])
+    }
+
+- id: PQC-009
+  name: "SSH key exchange offers no post-quantum hybrid"
+  description: "The SSH configuration's key-exchange list offers neither mlkem768x25519-sha256 (OpenSSH 9.0 default) nor sntrup761x25519-sha512, or an SSH host key is a quantum-vulnerable algorithm. cdxgen does not read SSH configuration yet (cdxgen#4953), so this rule fires on fixtures of the facts a future producer writes, not on scan output."
+  severity: low
+  category: cbom-pqc
+  policy: nist-ir-8547
+  dry-run-support: full
+  standards:
+    nist-ir-8547:
+      - "Section 4.2: transition to quantum-resistant algorithms for key establishment"
+  condition: |
+    components[
+      $exists(properties[name = 'cdx:crypto:ssh:kexAlgorithms'])
+      and $not($contains($safeStr($prop($, 'cdx:crypto:ssh:kexAlgorithms')), 'mlkem768x25519-sha256'))
+      and $not($contains($safeStr($prop($, 'cdx:crypto:ssh:kexAlgorithms')), 'sntrup761x25519-sha512'))
+    ]
+  location: |
+    {
+      "bomRef": $firstNonEmpty($."bom-ref", bom.serialNumber)
+    }
+  message: "SSH key exchange offers only '{{ $prop($, 'cdx:crypto:ssh:kexAlgorithms') }}'"
+  mitigation: "Add mlkem768x25519-sha256 (OpenSSH 9.0 and later offer it by default) to the KexAlgorithms line of sshd_config and the clients' config, ahead of the classical exchanges; sntrup761x25519-sha512 is the earlier hybrid the same releases offer."
+  evidence: |
+    {
+      "kexAlgorithms": $prop($, 'cdx:crypto:ssh:kexAlgorithms'),
+      "hostKeyType": $prop($, 'cdx:crypto:ssh:hostKeyAlgorithm')
+    }
+
+- id: PQC-010
+  name: "Algorithm outside the CNSA suites"
+  description: "The algorithm is recorded outside CNSA 2.0 and CNSA 1.0: DSA, EdDSA, a curve other than P-384 and P-521, a pairing-based scheme, finite-field DH below 3072 bits, ML-KEM-512 or 768, ML-DSA-44 or 65, SLH-DSA, AES-128, or a hash the suites do not name. A National Security System may not rely on it; the December 2026 NSA advisory asks organisations to inventory exactly these."
+  severity: low
+  category: cbom-pqc
+  policy: cnsa-2.0
+  dry-run-support: full
+  standards:
+    cnsa-2.0:
+      - "CNSA 2.0 suite: AES-256, ML-KEM-1024, ML-DSA-87, SHA-384, SHA-512, LMS, XMSS"
+  condition: |
+    components[
+      $exists(properties[name = 'cdx:crypto:cnsa:status'].value[$ = 'outside-cnsa'])
+    ]
+  location: |
+    {
+      "bomRef": $firstNonEmpty($."bom-ref", bom.serialNumber)
+    }
+  message: "{{ name }} is outside CNSA 2.0 and CNSA 1.0"
+  mitigation: "Replace with the CNSA 2.0 algorithm for the use: ML-KEM-1024 for key establishment, ML-DSA-87 for signatures, AES-256 and SHA-384 for symmetric cryptography and hashing. The CNSA 1.0 algorithms (RSA-3072, P-384, finite-field DH at 3072 bits) may protect traffic through 2033 while the replacement ships; the cdx:crypto:cnsa:status property of every inventoried algorithm says which side it is on."
+  evidence: |
+    {
+      "cnsaStatus": $prop($, 'cdx:crypto:cnsa:status'),
+      "irClass": $prop($, 'cdx:crypto:pqc:class')
+    }

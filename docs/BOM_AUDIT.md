@@ -83,6 +83,7 @@ The categories that work best in dry-run mode are the formulation-centric ones:
 - `cargo-compliance`
 - `cbom` (alias for `cbom-security,cbom-compliance`)
 - `cbom-compliance`
+- `cbom-pqc` (opt-in only; a default audit never activates it, `--bom-audit-categories cbom-pqc` does)
 - `cbom-security`
 - `go-security`
 - `php-security`
@@ -928,6 +929,25 @@ Rules that evaluate certificate assets in a CBOM for expiry and trust-validation
 | ------- | -------- | ----------------------------------------------------------------------------------- |
 | CBC-001 | high     | Certificate's `notValidAfter` is in the past (compared with `$now()` at audit time) |
 | CBC-002 | medium   | Certificate expires within 30 days                                                  |
+
+### `cbom-pqc` — post-quantum migration review (opt-in)
+
+The post-quantum migration pack reads the facts cdxgen writes about the transition (#4950 to #4959): the IR 8547 class and transition dates on each classified asset, the CNSA status, the TLS default key exchange and its migration target, the replacement algorithm and API, and the agility facts. It is an opt-in category, so a default audit cannot mix migration findings into the misuse findings; select it with `--bom-audit-categories cbom-pqc`. The `--policy` option of `cdx-audit` selects the profile: `nist-ir-8547` (the default) or `cnsa-2.0`. A rule of a pack applies only when its `policy` field names the active profile; rules of every other category are unaffected, and turning the pack on leaves the `cbom-security` findings of a scan unchanged.
+
+| Rule    | Severity | Profile      | Finds                                                                                                                                                 |
+| ------- | -------- | ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| PQC-001 | medium   | nist-ir-8547 | Quantum-vulnerable key establishment inventoried beside a TLS endpoint or listener                                                                     |
+| PQC-002 | medium   | nist-ir-8547 | A TLS stack whose default is classical while a release with a hybrid default exists; the finding names `hybridPqFrom` and the override setting to drop |
+| PQC-003 | medium   | nist-ir-8547 | A configured group list that leaves out the hybrid groups the stack supports                                                                          |
+| PQC-005 | low      | nist-ir-8547 | A pre-standard hybrid (X25519Kyber768Draft00) as a default, configured or observed group                                                              |
+| PQC-006 | medium   | nist-ir-8547 | A root or intermediate CA valid past 2030 with classical key and signature algorithms only                                                            |
+| PQC-007 | low      | nist-ir-8547 | A certificate signed with a classical algorithm and valid past the 2030 deprecation                                                                   |
+| PQC-008 | low      | nist-ir-8547 | A package repository trusting a key whose algorithm is quantum-vulnerable                                                                             |
+| PQC-004 | low      | cnsa-2.0     | A configured group list that mixes classical-only curves with the hybrid groups                                                                       |
+| PQC-009 | low      | nist-ir-8547 | SSH key exchange without mlkem768x25519-sha256 or sntrup761x25519-sha512                                                                              |
+| PQC-010 | low      | cnsa-2.0     | An algorithm recorded outside the CNSA suites (`cdx:crypto:cnsa:status=outside-cnsa`)                                                                 |
+
+Two rules read facts no producer writes yet, so they fire on fixtures of the facts and not on scan output: PQC-009 needs the SSH configuration reader (cdxgen#4953), and the code-level group lists PQC-003 also looks for are not written yet (cdxgen#4962); the nginx, Apache, openssl.cnf and java.security group lists PQC-003 reads exist today. Every rule has a passing and a failing fixture in `lib/stages/postgen/auditBomPqc.poku.js`.
 
 ## Writing custom rules
 

@@ -154,6 +154,13 @@ const args = yargs(hideBin(process.argv))
       "Skip rechecking critical/high findings against the default branch to detect issues already fixed upstream.",
     type: "boolean",
   })
+  .option("policy", {
+    default: "nist-ir-8547",
+    description:
+      "Post-quantum rule profile for the cbom-pqc category: nist-ir-8547 (default) or cnsa-2.0. The profile selects which pack rules apply; every other category is unaffected.",
+    type: "string",
+    choices: ["nist-ir-8547", "cnsa-2.0"],
+  })
   .option("license-policy", {
     description:
       "Path to a license compliance policy YAML file. Evaluates every component license in the BOM(s) and reports prohibited and warning-level violations as a separate table. Error-level (prohibited) violations cause a non-zero exit.",
@@ -232,6 +239,7 @@ function writeOrPrint(output, outputPath) {
       offline: args.offline === true,
       onProgress: progressTracker.onProgress,
       prioritizeDirectRuntime: args.prioritizeDirectRuntime,
+      policy: args.policy,
       privateNamespace: splitCliList(args.privateNamespace),
       report: args.report,
       reportsDir: args.reportsDir,
