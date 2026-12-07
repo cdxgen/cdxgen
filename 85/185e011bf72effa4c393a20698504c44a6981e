@@ -1,0 +1,44 @@
+lib/stages/postgen/postgen.js
+  s_860b9c59f20da7::t_2595b6493bd83d 45
+  s_860b9c59f20da7::t_40f15067143688 662-664
+lib/inventory/cnsa.js
+  s_860b9c59f20da7::t_9e3e189a5e2068 36,48,75,206,256
+  s_860b9c59f20da7::t_af1a42e6a0ee72 1-35,37-47,49-74,76,120-205,207-252,259-300,309-389
+  s_860b9c59f20da7::t_3d29cbde18215d 81-82,86-93,95-100
+  s_860b9c59f20da7::t_7f0c22f8382ecd 301-308
+  s_860b9c59f20da7::t_f005e12cea2a92 253-255,257-258
+  s_860b9c59f20da7::t_e051a34f38e3b1 77-80,83-85,94,101-119
+data/cnsa-algorithms.json
+  s_860b9c59f20da7::t_1cd61e69329c53 222-230
+  s_860b9c59f20da7::t_eaa254dfe145f5 144-153,165-168,180-183,234-238,244-248,435-440
+  s_860b9c59f20da7::t_4f32ebc20c304c 429-434
+  s_860b9c59f20da7::t_4ef462cc6e377a 68,73,78,83,87-88,93,98,102-133
+  s_860b9c59f20da7::t_124ca7c08f1f61 1-67,69-72,74-77,79-82,84-86,89-92,94-97,99-101,134-143,154-164,169-179,184-221,231-233,239-243,249-428,441-443
+lib/inventory/pqcMigration.js
+  s_860b9c59f20da7::t_65febd27607b17 60-70
+  s_860b9c59f20da7::t_58a06bc1771c7f 223-230,237-247
+lib/inventory/cnsa.poku.js
+  s_860b9c59f20da7::t_0003c2270f7510 105,124,194,202,210,218,226,235,288,331,366
+  s_860b9c59f20da7::t_2595b6493bd83d 256,309
+  s_860b9c59f20da7::t_b6ebca32fe054e 76-80
+  s_860b9c59f20da7::t_eaa254dfe145f5 90
+  s_860b9c59f20da7::t_d6a9de603b2097 1-75,81-89,91-104,106-123,125-193,195-201,203-209,211-217,219-225,227-234,236-255,257-287,289-308,310-330,332-365,367-380
+docs/CUSTOM_PROPERTIES.md
+  s_860b9c59f20da7::t_ea290cc2914950 144,1579
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "85185e011bf72effa4c393a20698504c44a6981e",
+  "prompts": {},
+  "sessions": {
+    "s_860b9c59f20da7": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_b96b72a1-33b9-44ac-a098-0a7e7390c8c0",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
