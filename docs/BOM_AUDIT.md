@@ -791,9 +791,9 @@ Rules that evaluate cryptographic assets in a CBOM for weak or deprecated algori
 
 | Rule    | Severity | Description                                                                                                      |
 | ------- | -------- | ---------------------------------------------------------------------------------------------------------------- |
-| CBS-001 | high     | Weak or deprecated cryptographic algorithm such as MD5, SHA-1, RC4, DES, or Blowfish                             |
+| CBS-001 | high     | Weak or deprecated cryptographic algorithm such as MD5, SHA-1, RC4, DES, or Blowfish, DSA (FIPS 186-5 no longer approves signature generation), or a composite signature with a weak digest (sha1WithRSAEncryption, md5WithRSAEncryption, dsa-with-sha1, ecdsa-with-SHA1) |
 | CBS-002 | high     | Algorithm uses ECB mode, or CBC without authenticated encryption                                                 |
-| CBS-003 | high     | Symmetric security level below 128 bits or RSA private key below 2048 bits                                       |
+| CBS-003 | high     | Symmetric security level below 128 bits, an asymmetric key algorithm below the 112 bits SP 800-57 still allows (an RSA or DSA key of 2048 bits or less at the lowest approved sizes), or an RSA private key below 2048 bits |
 | CBS-004 | critical | Outdated TLS or DTLS protocol version such as SSL, TLS 1.0, or TLS 1.1                                           |
 | CBS-005 | high     | RSA encryption run with `RSA_NO_PADDING` (`cdx:crypto:padding` of `raw` on an encrypting `rsaEncryption`)         |
 | CBS-006 | medium   | RSA encryption run with PKCS #1 v1.5 padding instead of OAEP (`cdx:crypto:padding` of `pkcs1v15` on an `rsaEncryption` whose primitive is `pke`) |

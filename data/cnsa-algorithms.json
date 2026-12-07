@@ -1,6 +1,6 @@
 {
   "lastUpdated": "2026-12-07",
-  "$comment": "CNSA 2.0 and CNSA 1.0 membership of the algorithms cdxgen inventories (cdxgen/cdxgen#4951). lib/inventory/cnsa.js resolves a component to one of the statuses below and writes cdx:crypto:cnsa:status; this file holds every fact and its source, and the module adds none of its own. Resolution order: algorithm rows by OID, then by compact name (lower-case letters and digits only), then parameter-set rows by family and set, then key-size threshold rows by OID, then curve rows, then family rows. An asset that matches no row carries no status: membership is never guessed. P-384 and P-521 are the curves the NSA advisory names as acceptable during the transition; DSA, EdDSA, FFDH below 3072 bits, ML-KEM-512 and 768, ML-DSA-44 and 65, AES-128 and every pairing-friendly curve are recorded outside-cnsa. A member of both suites (AES-256, SHA-384) records the stronger cnsa-2.0 status; its row note says the CNSA 1.0 suite names it too. Row sources name the document that states the fact; the CNSA 2.0 FAQ states the suite and the 2033 transition terms, the 2 December 2026 NSA advisory states the inventory actions and the acceptable transition curves.",
+  "$comment": "CNSA 2.0 and CNSA 1.0 membership of the algorithms cdxgen inventories (cdxgen/cdxgen#4951). lib/inventory/cnsa.js resolves a component to one of the statuses below and writes cdx:crypto:cnsa:status; this file holds every fact and its source, and the module adds none of its own. The prime lengths of named Diffie-Hellman groups come from data/crypto-classical-strength.json. Resolution order: algorithm rows by OID, then by compact name (lower-case letters and digits only), then parameter-set rows by family and set, then key-size threshold rows by OID, then curve rows, then family rows. An asset that matches no row carries no status: membership is never guessed. P-384 and P-521 are the curves the NSA advisory names as acceptable during the transition; DSA, EdDSA, FFDH below 3072 bits, ML-KEM-512 and 768, ML-DSA-44 and 65, AES-128 and every pairing-friendly curve are recorded outside-cnsa. A member of both suites (AES-256, SHA-384) records the stronger cnsa-2.0 status; its row note says the CNSA 1.0 suite names it too. Row sources name the document that states the fact; the CNSA 2.0 FAQ states the suite and the 2033 transition terms, the 2 December 2026 NSA advisory states the inventory actions and the acceptable transition curves.",
   "source": {
     "document": "CNSA 2.0 Cybersecurity FAQ (U/OO/148155-22, September 2022) and the NSA advisory 'Immediate Actions Push Toward PQC' (2 December 2026)",
     "url": "https://media.defense.gov/2022/Sep/07/2003071834/-1/-1/0/CNSA_2.0_FAQ.PDF",
@@ -218,15 +218,6 @@
       "$comment": "The status comes from the curve rows, not a size; this entry documents that an elliptic-curve asset is decided by its curve.",
       "source": "NSA advisory: P-384 and P-521 acceptable during the transition, every other curve outside"
     }
-  },
-  "namedGroups": {
-    "$comment": "MODP groups a component may name as its parameter set (the IKEv2 registry names modp14 to modp18); the RFC states each prime's length.",
-    "source": "RFC 3526, section 3 (the 1536-bit and larger MODP groups)",
-    "modp14": 2048,
-    "modp15": 3072,
-    "modp16": 4096,
-    "modp17": 6144,
-    "modp18": 8192
   },
   "curves": [
     {

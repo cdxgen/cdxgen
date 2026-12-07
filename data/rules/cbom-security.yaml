@@ -4,7 +4,7 @@
 
 - id: CBS-001
   name: "Weak/Deprecated Cryptographic Algorithm"
-  description: "Usage of weak or deprecated cryptographic algorithms such as MD5, SHA-1, RC4, DES, 3DES, or Blowfish exposes data to decryption or collision attacks. A composite signature whose digest is weak (sha1WithRSAEncryption, md5WithRSAEncryption, dsa-with-sha1, ecdsa-with-SHA1) is reported as well, whether the BOM names it by OID or only pairs the digest with a signature scheme in the name."
+  description: "Usage of weak or deprecated cryptographic algorithms such as MD5, SHA-1, RC4, DES, 3DES, or Blowfish exposes data to decryption or collision attacks. DSA is reported because FIPS 186-5 no longer approves it for signature generation. A composite signature whose digest is weak (sha1WithRSAEncryption, md5WithRSAEncryption, dsa-with-sha1, ecdsa-with-SHA1) is reported as well, whether the BOM names it by OID or only pairs the digest with a signature scheme in the name."
   severity: high
   category: cbom-security
   dry-run-support: full
@@ -34,6 +34,7 @@
           or $contains($lowercase($safeStr(cryptoProperties.algorithmProperties.algorithmFamily)), 'blowfish')
           or $contains($lowercase($safeStr(cryptoProperties.algorithmProperties.algorithmFamily)), 'md4')
           or $contains($lowercase($safeStr(cryptoProperties.algorithmProperties.algorithmFamily)), 'rc2')
+          or $lowercase($safeStr(cryptoProperties.algorithmProperties.algorithmFamily)) = 'dsa'
           or cryptoProperties.oid in $weakDigestSignatureOids
           or ($namesWeakDigest(name) and $namesSignature(name))
         )
@@ -140,7 +141,7 @@
 
 - id: CBS-003
   name: "Insufficient Classical Security Level or Key Size"
-  description: "Symmetric algorithms with security levels under 128 bits, or asymmetric algorithms (like RSA) with keys under 2048 bits, are vulnerable to brute-force attacks."
+  description: "Symmetric algorithms with security levels under 128 bits, or asymmetric algorithms (like RSA) whose classical security strength is under the 112 bits NIST still allows (a 2048-bit RSA modulus, the smallest approved today), are vulnerable to brute-force attacks."
   severity: high
   category: cbom-security
   dry-run-support: full
@@ -148,19 +149,32 @@
     nist-800-53:
       - "SC-13 Cryptographic Protection"
   condition: |
-    components[
-      (
-        cryptoProperties.assetType = 'algorithm'
-        and $number(cryptoProperties.algorithmProperties.classicalSecurityLevel) > 0
-        and $number(cryptoProperties.algorithmProperties.classicalSecurityLevel) < 128
-      )
-      or (
-        cryptoProperties.assetType = 'related-crypto-material'
-        and cryptoProperties.relatedCryptoMaterialProperties.type = 'private-key'
-        and $number(cryptoProperties.relatedCryptoMaterialProperties.size) > 0
-        and $number(cryptoProperties.relatedCryptoMaterialProperties.size) < 2048
-      )
-    ]
+    (
+      $asymmetric := function($c) {
+        $lowercase($safeStr($c.cryptoProperties.algorithmProperties.primitive)) in ['signature', 'key-agree', 'pke', 'kem']
+        or $lowercase($safeStr($c.cryptoProperties.algorithmProperties.algorithmFamily)) in ['dsa', 'ecdsa', 'ecdh', 'eddsa', 'ffdh', 'mqv', 'rsassa-pkcs1', 'rsassa-pss', 'rsaes-oaep', 'rsaes-pkcs1', 'ml-kem']
+        or $contains($lowercase($safeStr($c.name)), 'rsa')
+        or $contains($lowercase($safeStr($c.name)), 'ecdh')
+        or $contains($lowercase($safeStr($c.name)), 'ecdsa')
+        or $contains($lowercase($safeStr($c.name)), 'dsa')
+      };
+      components[
+        (
+          cryptoProperties.assetType = 'algorithm'
+          and $number(cryptoProperties.algorithmProperties.classicalSecurityLevel) > 0
+          and (
+            ($asymmetric($) and $number(cryptoProperties.algorithmProperties.classicalSecurityLevel) < 112)
+            or ($not($asymmetric($)) and $number(cryptoProperties.algorithmProperties.classicalSecurityLevel) < 128)
+          )
+        )
+        or (
+          cryptoProperties.assetType = 'related-crypto-material'
+          and cryptoProperties.relatedCryptoMaterialProperties.type = 'private-key'
+          and $number(cryptoProperties.relatedCryptoMaterialProperties.size) > 0
+          and $number(cryptoProperties.relatedCryptoMaterialProperties.size) < 2048
+        )
+      ]
+    )
   location: |
     {
       "bomRef": $firstNonEmpty($."bom-ref", bom.serialNumber)
