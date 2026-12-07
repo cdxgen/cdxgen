@@ -4,7 +4,7 @@
 
 - id: CBS-001
   name: "Weak/Deprecated Cryptographic Algorithm"
-  description: "Usage of weak or deprecated cryptographic algorithms such as MD5, SHA-1, RC4, DES, 3DES, or Blowfish exposes data to decryption or collision attacks."
+  description: "Usage of weak or deprecated cryptographic algorithms such as MD5, SHA-1, RC4, DES, 3DES, or Blowfish exposes data to decryption or collision attacks. A composite signature whose digest is weak (sha1WithRSAEncryption, md5WithRSAEncryption, dsa-with-sha1, ecdsa-with-SHA1) is reported as well, whether the BOM names it by OID or only pairs the digest with a signature scheme in the name."
   severity: high
   category: cbom-security
   dry-run-support: full
@@ -14,29 +14,42 @@
     iso-27001:
       - "A.8.24 Use of cryptography"
   condition: |
-    components[
-      cryptoProperties.assetType = 'algorithm'
-      and (
-        $contains($lowercase($safeStr(cryptoProperties.algorithmProperties.algorithmFamily)), 'md5')
-        or $contains($lowercase($safeStr(cryptoProperties.algorithmProperties.algorithmFamily)), 'sha-1')
-        or $contains($lowercase($safeStr(cryptoProperties.algorithmProperties.algorithmFamily)), 'sha1')
-        or $contains($lowercase($safeStr(cryptoProperties.algorithmProperties.algorithmFamily)), 'rc4')
-        or $contains($lowercase($safeStr(cryptoProperties.algorithmProperties.algorithmFamily)), 'des')
-        or $contains($lowercase($safeStr(cryptoProperties.algorithmProperties.algorithmFamily)), 'blowfish')
-        or $contains($lowercase($safeStr(cryptoProperties.algorithmProperties.algorithmFamily)), 'md4')
-        or $contains($lowercase($safeStr(cryptoProperties.algorithmProperties.algorithmFamily)), 'rc2')
-      )
-    ]
+    (
+      $weakDigestSignatureOids := [
+        "1.2.840.113549.1.1.2", "1.2.840.113549.1.1.3",
+        "1.2.840.113549.1.1.4", "1.2.840.113549.1.1.5",
+        "1.2.840.10040.4.3", "1.2.840.10045.4.1"
+      ];
+      $compact := function($text) { $replace($lowercase($safeStr($text)), /[^a-z0-9]/, "") };
+      $namesWeakDigest := function($text) { $match($compact($text), /md2|md4|md5|sha1/) != null };
+      $namesSignature := function($text) { $contains($compact($text), 'rsa') or $contains($compact($text), 'ecdsa') or $contains($compact($text), 'dsa') };
+      components[
+        cryptoProperties.assetType = 'algorithm'
+        and (
+          $contains($lowercase($safeStr(cryptoProperties.algorithmProperties.algorithmFamily)), 'md5')
+          or $contains($lowercase($safeStr(cryptoProperties.algorithmProperties.algorithmFamily)), 'sha-1')
+          or $contains($lowercase($safeStr(cryptoProperties.algorithmProperties.algorithmFamily)), 'sha1')
+          or $contains($lowercase($safeStr(cryptoProperties.algorithmProperties.algorithmFamily)), 'rc4')
+          or $contains($lowercase($safeStr(cryptoProperties.algorithmProperties.algorithmFamily)), 'des')
+          or $contains($lowercase($safeStr(cryptoProperties.algorithmProperties.algorithmFamily)), 'blowfish')
+          or $contains($lowercase($safeStr(cryptoProperties.algorithmProperties.algorithmFamily)), 'md4')
+          or $contains($lowercase($safeStr(cryptoProperties.algorithmProperties.algorithmFamily)), 'rc2')
+          or cryptoProperties.oid in $weakDigestSignatureOids
+          or ($namesWeakDigest(name) and $namesSignature(name))
+        )
+      ]
+    )
   location: |
     {
       "bomRef": $firstNonEmpty($."bom-ref", bom.serialNumber)
     }
   message: "Weak/Deprecated cryptographic algorithm family '{{ cryptoProperties.algorithmProperties.algorithmFamily }}' detected in component '{{ name }}'"
-  mitigation: "Migrate to secure alternatives like SHA-256, SHA-3, or AES-GCM."
+  mitigation: "Migrate to secure alternatives like SHA-256, SHA-3, or AES-GCM. Re-issue certificates signed with a weak-digest signature scheme under a SHA-256 or stronger signature algorithm."
   evidence: |
     {
       "algorithmFamily": cryptoProperties.algorithmProperties.algorithmFamily,
-      "primitive": cryptoProperties.algorithmProperties.primitive
+      "primitive": cryptoProperties.algorithmProperties.primitive,
+      "oid": cryptoProperties.oid
     }
 
 - id: CBS-002
