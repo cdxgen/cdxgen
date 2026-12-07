@@ -1,0 +1,43 @@
+lib/inventory/tlsKeyExchange.js
+  s_860b9c59f20da7::t_9f86598e8bd2c5 621-625
+  s_860b9c59f20da7::t_33bbfd45332044 587,592-606,608-620,626,633,643-645,721-735
+  s_860b9c59f20da7::t_42fbc1c5877860 563-564
+  s_860b9c59f20da7::t_d45c1b8c23dff5 379-382,385,394,403
+  s_860b9c59f20da7::t_e01fad3dba0ff7 607,627-632,634-642
+lib/inventory/pqcMigration.js
+  s_860b9c59f20da7::t_c7988128ce8a69 457-505,507-576,580-594
+  s_860b9c59f20da7::t_7c4a424c14eeee 60-63,65-67,69-70
+  s_860b9c59f20da7::t_9f86598e8bd2c5 64,68,506,577-579
+data/crypto-pq-runtime-api.json
+  s_860b9c59f20da7::t_301eeb419c04e6 11
+  s_860b9c59f20da7::t_b18ff9c5f2f87b 1-10,12-65
+lib/inventory/pqcMigration.poku.js
+  s_860b9c59f20da7::t_c846e3694c2a24 14
+  s_860b9c59f20da7::t_f2c5ab75296cbf 1037-1096,1101-1141
+  s_860b9c59f20da7::t_9f86598e8bd2c5 1097-1100
+lib/stages/postgen/postgen.js
+  s_860b9c59f20da7::t_4e7b24d8eb2129 61-64,665-667
+lib/inventory/tlsKeyExchange.poku.js
+  s_860b9c59f20da7::t_e01fad3dba0ff7 778,781,783
+  s_860b9c59f20da7::t_b535a62d8920a9 720-741,747-777,780,782,784-833,835-836
+  s_860b9c59f20da7::t_259a3a402de265 718-719,779,834,837-839
+  s_860b9c59f20da7::t_9f86598e8bd2c5 742-746
+docs/CUSTOM_PROPERTIES.md
+  s_860b9c59f20da7::t_87dd7ac38ad3f3 144-145,1582-1586
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "a57524a729380dfa60da27a54a857b2b93f8fed6",
+  "prompts": {},
+  "sessions": {
+    "s_860b9c59f20da7": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_b96b72a1-33b9-44ac-a098-0a7e7390c8c0",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
