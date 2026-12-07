@@ -1,5 +1,5 @@
 {
-  "$comment": "TLS key-exchange defaults for the libraries that bundle a TLS stack (cdxgen/cdxgen). Every entry cites the upstream release note, changelog, commit or source file that states the default; a version range is lower-bound inclusive and upper-bound exclusive, and null means current. lib/inventory/tlsKeyExchange.js matches a component to one entry and adds the cdx:crypto:tls:defaultKeyExchange, cdx:crypto:tls:defaultGroups and cdx:crypto:tls:defaultSource properties. Entries are matched in order, so the feature and provider entries come first where their condition applies. Go entries are chosen from the toolchain and the GODEBUG values in effect (the main module's go line, the go.mod godebug block, or a binary's DefaultGODEBUG line); the entries with an override field are the ones a setting of \"0\" selects. Groups use IANA registry names in the order the library offers them. Runtimes that use the operating system's TLS library (Python, .NET, Ruby, PHP) are deliberately absent: their answer is the system OpenSSL entry. docs/CUSTOM_PROPERTIES.md documents the properties.",
+  "$comment": "TLS key-exchange defaults for the libraries that bundle a TLS stack (cdxgen/cdxgen). Every entry cites the upstream release note, changelog, commit or source file that states the default; a version range is lower-bound inclusive and upper-bound exclusive, and null means current. lib/inventory/tlsKeyExchange.js matches a component to one entry and adds the cdx:crypto:tls:defaultKeyExchange, cdx:crypto:tls:defaultGroups and cdx:crypto:tls:defaultSource properties. Entries are matched in order, so the feature and provider entries come first where their condition applies. Go entries are chosen from the toolchain and the GODEBUG values in effect (the main module's go line, the go.mod godebug block, or a binary's DefaultGODEBUG line); the entries with an override field are the ones a setting of \"0\" selects. Groups use IANA registry names in the order the library offers them. Runtimes that use the operating system's TLS library (Python, .NET, Ruby, PHP, nginx, Apache, curl) are deliberately absent as native entries: their answer is inherited from the system OpenSSL entry of the same BOM, with cdx:crypto:tls:defaultSource naming the package. A Node.js build that an OS package carries (a distribution build linked to the system OpenSSL) inherits the same way; only a Node.js that bundles its own OpenSSL gets the node entries. Conscrypt, Windows Schannel and wolfSSL have no entry: no primary source states a hybrid default for them (the issue research itself marks Conscrypt unconfirmed, Schannel's default is off, and wolfSSL's groups are build-flag dependent). docs/CUSTOM_PROPERTIES.md documents the properties.",
   "$notes": [
     "OpenSSL default group lists include GOST groups in 3.0 to 3.4 and no longer in 3.5; the GOST groups have no IANA names and are left out of the lists here.",
     "Chromium enabled the post-quantum key agreement on desktop platforms in Chrome 124 and on Android and iOS in Chrome 132; the entries record the desktop defaults, which every Electron release follows.",
@@ -15,7 +15,12 @@
           "minVersion": "1.24.0",
           "maxVersion": null,
           "class": "classical",
-          "groups": ["x25519", "secp256r1", "secp384r1", "secp521r1"],
+          "groups": [
+            "x25519",
+            "secp256r1",
+            "secp384r1",
+            "secp521r1"
+          ],
           "override": "godebug:tlsmlkem=0",
           "source": "https://go.dev/doc/go1.24",
           "note": "The go.mod godebug block or //go:debug directive sets tlsmlkem=0. Go 1.24 release notes: 'GODEBUG setting tlsmlkem=0 reverts the default'; the reverted list is the non-hybrid remainder of crypto/tls defaults.go."
@@ -25,7 +30,12 @@
           "minVersion": "1.23.0",
           "maxVersion": "1.24.0",
           "class": "classical",
-          "groups": ["x25519", "secp256r1", "secp384r1", "secp521r1"],
+          "groups": [
+            "x25519",
+            "secp256r1",
+            "secp384r1",
+            "secp521r1"
+          ],
           "override": "godebug:tlskyber=0",
           "source": "https://go.dev/doc/go1.23",
           "note": "The go.mod godebug block or //go:debug directive sets tlskyber=0. Go 1.23 release notes: 'The default can be reverted by adding tlskyber=0 to the GODEBUG environment variable'. Go 1.24 removed X25519Kyber768Draft00 and the tlskyber setting."
@@ -35,7 +45,13 @@
           "minVersion": "1.26.0",
           "maxVersion": null,
           "class": "hybrid-pq",
-          "groups": ["X25519MLKEM768", "x25519", "secp256r1", "secp384r1", "secp521r1"],
+          "groups": [
+            "X25519MLKEM768",
+            "x25519",
+            "secp256r1",
+            "secp384r1",
+            "secp521r1"
+          ],
           "override": "godebug:tlssecpmlkem=0",
           "source": "https://go.dev/doc/go1.26",
           "note": "The go.mod godebug block sets tlssecpmlkem=0, which drops SecP256r1MLKEM768 and SecP384r1MLKEM1024 from the defaults and keeps X25519MLKEM768: the default is still hybrid post-quantum."
@@ -45,7 +61,15 @@
           "minVersion": "1.26.0",
           "maxVersion": null,
           "class": "hybrid-pq",
-          "groups": ["X25519MLKEM768", "SecP256r1MLKEM768", "SecP384r1MLKEM1024", "x25519", "secp256r1", "secp384r1", "secp521r1"],
+          "groups": [
+            "X25519MLKEM768",
+            "SecP256r1MLKEM768",
+            "SecP384r1MLKEM1024",
+            "x25519",
+            "secp256r1",
+            "secp384r1",
+            "secp521r1"
+          ],
           "source": "https://go.dev/doc/go1.26",
           "note": "Go 1.26 release notes: 'The hybrid SecP256r1MLKEM768 and SecP384r1MLKEM1024 post-quantum key exchanges are now enabled by default'; the order is crypto/tls defaults.go. Go 1.27 supports pure MLKEM1024 but does not enable it by default."
         },
@@ -54,7 +78,13 @@
           "minVersion": "1.24.0",
           "maxVersion": "1.26.0",
           "class": "hybrid-pq",
-          "groups": ["X25519MLKEM768", "x25519", "secp256r1", "secp384r1", "secp521r1"],
+          "groups": [
+            "X25519MLKEM768",
+            "x25519",
+            "secp256r1",
+            "secp384r1",
+            "secp521r1"
+          ],
           "source": "https://go.dev/doc/go1.24",
           "note": "Go 1.24 release notes: 'The new post-quantum X25519MLKEM768 key exchange mechanism is now supported and is enabled by default when Config.CurvePreferences is nil'; the order is crypto/tls defaults.go."
         },
@@ -63,7 +93,13 @@
           "minVersion": "1.23.0",
           "maxVersion": "1.24.0",
           "class": "pre-standard-hybrid",
-          "groups": ["X25519Kyber768Draft00", "x25519", "secp256r1", "secp384r1", "secp521r1"],
+          "groups": [
+            "X25519Kyber768Draft00",
+            "x25519",
+            "secp256r1",
+            "secp384r1",
+            "secp521r1"
+          ],
           "source": "https://go.dev/doc/go1.23",
           "note": "Go 1.23 release notes: 'The experimental post-quantum key exchange mechanism X25519Kyber768Draft00 is now enabled by default when Config.CurvePreferences is nil'."
         },
@@ -72,7 +108,12 @@
           "minVersion": null,
           "maxVersion": "1.23.0",
           "class": "classical",
-          "groups": ["x25519", "secp256r1", "secp384r1", "secp521r1"],
+          "groups": [
+            "x25519",
+            "secp256r1",
+            "secp384r1",
+            "secp521r1"
+          ],
           "source": "https://github.com/golang/go/blob/go1.23.0/src/crypto/tls/defaults.go",
           "note": "Before 1.23 no hybrid was offered; the list here is the one Go 1.23's tlskyber=0 fallback keeps, which is the pre-1.23 default."
         }
@@ -86,7 +127,19 @@
           "minVersion": "4.0.0",
           "maxVersion": null,
           "class": "hybrid-pq",
-          "groups": ["X25519MLKEM768", "SecP256r1MLKEM768", "curveSM2MLKEM768", "x25519", "secp256r1", "x448", "secp384r1", "secp521r1", "curveSM2", "ffdhe2048", "ffdhe3072"],
+          "groups": [
+            "X25519MLKEM768",
+            "SecP256r1MLKEM768",
+            "curveSM2MLKEM768",
+            "x25519",
+            "secp256r1",
+            "x448",
+            "secp384r1",
+            "secp521r1",
+            "curveSM2",
+            "ffdhe2048",
+            "ffdhe3072"
+          ],
           "source": "https://github.com/openssl/openssl/blob/openssl-4.1/CHANGES.md",
           "note": "OpenSSL 4.0.0 CHANGES: 'Updated the default group list to append SecP256r1MLKEM768 and curveSM2MLKEM768 to the first tuple in that order after X25519MLKEM768. Also inserted a penultimate tuple with curveSM2'; the order is the TLS_DEFAULT_GROUP_LIST of ssl/t1_lib.c, and the two default client key shares are still X25519MLKEM768 and X25519. The SM2 group names are spelled as OpenSSL spells them; 0x0029 is RFC 8998's curveSM2."
         },
@@ -95,7 +148,16 @@
           "minVersion": "3.5.0",
           "maxVersion": "4.0.0",
           "class": "hybrid-pq",
-          "groups": ["X25519MLKEM768", "x25519", "secp256r1", "x448", "secp384r1", "secp521r1", "ffdhe2048", "ffdhe3072"],
+          "groups": [
+            "X25519MLKEM768",
+            "x25519",
+            "secp256r1",
+            "x448",
+            "secp384r1",
+            "secp521r1",
+            "ffdhe2048",
+            "ffdhe3072"
+          ],
           "source": "https://github.com/openssl/openssl/blob/openssl-3.5/CHANGES.md",
           "note": "OpenSSL 3.5.0 CHANGES: 'The default TLS group list setting is now set to: ?*X25519MLKEM768 / ?*X25519:?secp256r1 / ?X448:?secp384r1:?secp521r1 / ?ffdhe2048:?ffdhe3072'; a TLS client sends key shares for X25519MLKEM768 and X25519."
         },
@@ -104,7 +166,18 @@
           "minVersion": "3.0.0",
           "maxVersion": "3.5.0",
           "class": "classical",
-          "groups": ["x25519", "secp256r1", "x448", "secp521r1", "secp384r1", "ffdhe2048", "ffdhe3072", "ffdhe4096", "ffdhe6144", "ffdhe8192"],
+          "groups": [
+            "x25519",
+            "secp256r1",
+            "x448",
+            "secp521r1",
+            "secp384r1",
+            "ffdhe2048",
+            "ffdhe3072",
+            "ffdhe4096",
+            "ffdhe6144",
+            "ffdhe8192"
+          ],
           "source": "https://github.com/openssl/openssl/blob/openssl-3.4/ssl/t1_lib.c",
           "note": "supported_groups_default in ssl/t1_lib.c is identical on the 3.0 to 3.4 branches and holds no post-quantum group; the TLS 1.3 GOST groups it also enables have no IANA names and are not listed."
         },
@@ -113,7 +186,12 @@
           "minVersion": "1.1.0",
           "maxVersion": "3.0.0",
           "class": "classical",
-          "groups": ["x25519", "secp256r1", "secp521r1", "secp384r1"],
+          "groups": [
+            "x25519",
+            "secp256r1",
+            "secp521r1",
+            "secp384r1"
+          ],
           "source": "https://github.com/openssl/openssl/blob/OpenSSL_1_1_1-stable/CHANGES",
           "note": "OpenSSL 1.1.0 CHANGES: 'Change the ECC default curve list to be this, in order: x25519, secp256r1, secp521r1, secp384r1'."
         },
@@ -136,7 +214,11 @@
           "minVersion": null,
           "maxVersion": null,
           "class": "classical",
-          "groups": ["x25519", "secp256r1", "secp384r1"],
+          "groups": [
+            "x25519",
+            "secp256r1",
+            "secp384r1"
+          ],
           "provider": "ring",
           "source": "https://github.com/rustls/rustls/blob/v/0.23.27/rustls/src/crypto/ring/mod.rs",
           "note": "The ring provider's DEFAULT_KX_GROUPS equals ALL_KX_GROUPS: X25519, SECP256R1, SECP384R1. X25519MLKEM768 does not exist in this provider at any rustls version."
@@ -146,7 +228,12 @@
           "minVersion": "0.23.27",
           "maxVersion": null,
           "class": "hybrid-pq",
-          "groups": ["X25519MLKEM768", "x25519", "secp256r1", "secp384r1"],
+          "groups": [
+            "X25519MLKEM768",
+            "x25519",
+            "secp256r1",
+            "secp384r1"
+          ],
           "provider": "aws-lc-rs",
           "featureUnlessAbsent": "prefer-post-quantum",
           "source": "https://github.com/rustls/rustls/releases/tag/v/0.23.27",
@@ -157,7 +244,12 @@
           "minVersion": "0.23.27",
           "maxVersion": null,
           "class": "hybrid-pq",
-          "groups": ["x25519", "secp256r1", "secp384r1", "X25519MLKEM768"],
+          "groups": [
+            "x25519",
+            "secp256r1",
+            "secp384r1",
+            "X25519MLKEM768"
+          ],
           "provider": "aws-lc-rs",
           "featureAbsent": "prefer-post-quantum",
           "source": "https://github.com/rustls/rustls/blob/v/0.23.27/rustls/src/crypto/aws_lc_rs/mod.rs",
@@ -168,7 +260,12 @@
           "minVersion": "0.23.22",
           "maxVersion": "0.23.27",
           "class": "hybrid-pq",
-          "groups": ["X25519MLKEM768", "x25519", "secp256r1", "secp384r1"],
+          "groups": [
+            "X25519MLKEM768",
+            "x25519",
+            "secp256r1",
+            "secp384r1"
+          ],
           "feature": "prefer-post-quantum",
           "source": "https://github.com/rustls/rustls/releases/tag/v/0.23.22",
           "note": "X25519MLKEM768 support (aws-lc-rs provider only) arrived in 0.23.22 at low priority, and 'A new crate feature prefer-post-quantum adjusts the aws-lc-rs provider's DEFAULT_KX_GROUPS order, so X25519MLKEM768 is the most preferred key exchange algorithm'."
@@ -178,7 +275,12 @@
           "minVersion": "0.23.22",
           "maxVersion": "0.23.27",
           "class": "hybrid-pq",
-          "groups": ["x25519", "secp256r1", "secp384r1", "X25519MLKEM768"],
+          "groups": [
+            "x25519",
+            "secp256r1",
+            "secp384r1",
+            "X25519MLKEM768"
+          ],
           "provider": "aws-lc-rs",
           "source": "https://github.com/rustls/rustls/releases/tag/v/0.23.22",
           "note": "With the aws-lc-rs provider and the crate's default features before 0.23.27 (prefer-post-quantum off), X25519MLKEM768 is 'supported by default, but offered at a low algorithm negotiation priority', last in DEFAULT_KX_GROUPS."
@@ -188,7 +290,11 @@
           "minVersion": null,
           "maxVersion": "0.23.22",
           "class": "classical",
-          "groups": ["x25519", "secp256r1", "secp384r1"],
+          "groups": [
+            "x25519",
+            "secp256r1",
+            "secp384r1"
+          ],
           "source": "https://github.com/rustls/rustls/releases/tag/v/0.23.22",
           "note": "Rustls 0.23.22 announced the first X25519MLKEM768 support; before it, every provider's default list was X25519, secp256r1, secp384r1 (the rustls-post-quantum crate of the time was not part of rustls)."
         }
@@ -202,7 +308,12 @@
           "minVersion": "131.0",
           "maxVersion": null,
           "class": "hybrid-pq",
-          "groups": ["X25519MLKEM768", "x25519", "secp256r1", "secp384r1"],
+          "groups": [
+            "X25519MLKEM768",
+            "x25519",
+            "secp256r1",
+            "secp384r1"
+          ],
           "source": "https://chromestatus.com/feature/5257822742249472",
           "note": "The PostQuantumKyber feature switched from Kyber to ML-KEM in commit 4beeb73c814b ('Enable ML-KEM by default', CL 5908098), on desktop in Chrome 131; kDefaultSSLSupportedGroups in net/ssl/ssl_config_service.cc holds the order."
         },
@@ -211,7 +322,12 @@
           "minVersion": "124.0",
           "maxVersion": "131.0",
           "class": "pre-standard-hybrid",
-          "groups": ["X25519Kyber768Draft00", "x25519", "secp256r1", "secp384r1"],
+          "groups": [
+            "X25519Kyber768Draft00",
+            "x25519",
+            "secp256r1",
+            "secp384r1"
+          ],
           "source": "https://chromestatus.com/feature/5257822742249472",
           "note": "'Chrome 124 enabled by default on all desktop platforms a new post-quantum secure TLS key encapsulation mechanism [X25519Kyber768]'; commit 8902cc757294 ('Enable PostQuantumKyber by default on desktop', CL 5366764) and net/socket/ssl_client_socket_impl.cc at 124 hold the order. Android and iOS followed in Chrome 132."
         },
@@ -220,7 +336,11 @@
           "minVersion": null,
           "maxVersion": "124.0",
           "class": "classical",
-          "groups": ["x25519", "secp256r1", "secp384r1"],
+          "groups": [
+            "x25519",
+            "secp256r1",
+            "secp384r1"
+          ],
           "source": "https://github.com/google/boringssl/blob/main/ssl/ssl_key_share.cc",
           "note": "Chromium's kDefaultSSLSupportedGroups is described as its preferred post-quantum group prepended to BoringSSL's kDefaultSupportedGroupIds, so before the prepending started with Chrome 124 the offer was BoringSSL's default: X25519, secp256r1, secp384r1."
         }
@@ -234,7 +354,12 @@
           "minVersion": "34.0",
           "maxVersion": null,
           "class": "hybrid-pq",
-          "groups": ["X25519MLKEM768", "x25519", "secp256r1", "secp384r1"],
+          "groups": [
+            "X25519MLKEM768",
+            "x25519",
+            "secp256r1",
+            "secp384r1"
+          ],
           "source": "https://releases.electronjs.org/schedule",
           "note": "Electron uses Chromium's network stack, so it offers what the Chromium major it pins offers: Electron 34.0.0 is the first stable release on Chromium 132, the first with ML-KEM on every platform (Electron skipped Chromium 131)."
         },
@@ -243,7 +368,12 @@
           "minVersion": "30.0",
           "maxVersion": "34.0",
           "class": "pre-standard-hybrid",
-          "groups": ["X25519Kyber768Draft00", "x25519", "secp256r1", "secp384r1"],
+          "groups": [
+            "X25519Kyber768Draft00",
+            "x25519",
+            "secp256r1",
+            "secp384r1"
+          ],
           "source": "https://releases.electronjs.org/schedule",
           "note": "Electron 30.0.0 is the first stable release on Chromium 124 and Electron 33.0.0 the last before the Chromium 132 jump (30/31/32/33 carry Chromium 124/126/128/130), so every release in this range offers the draft Kyber hybrid by default."
         },
@@ -252,7 +382,11 @@
           "minVersion": null,
           "maxVersion": "30.0",
           "class": "classical",
-          "groups": ["x25519", "secp256r1", "secp384r1"],
+          "groups": [
+            "x25519",
+            "secp256r1",
+            "secp384r1"
+          ],
           "source": "https://releases.electronjs.org/schedule",
           "note": "Electron releases before 30 carry Chromium 122 or older, which offered no hybrid group; see the chromium entries."
         }
@@ -266,7 +400,16 @@
           "minVersion": "26.0.0",
           "maxVersion": null,
           "class": "hybrid-pq",
-          "groups": ["X25519MLKEM768", "x25519", "secp256r1", "x448", "secp384r1", "secp521r1", "ffdhe2048", "ffdhe3072"],
+          "groups": [
+            "X25519MLKEM768",
+            "x25519",
+            "secp256r1",
+            "x448",
+            "secp384r1",
+            "secp521r1",
+            "ffdhe2048",
+            "ffdhe3072"
+          ],
           "source": "https://raw.githubusercontent.com/nodejs/node/v26.0.0/deps/openssl/openssl/VERSION.dat",
           "note": "Node.js bundles OpenSSL, so its default groups are the bundled OpenSSL's: the 26.x line ships OpenSSL 3.5.5 from v26.0.0 (3.5.9 from v26.13.0); OpenSSL 4.x first appears in the Node.js main branch and the 27.0.0 alphas, which no released line bundles."
         },
@@ -275,7 +418,16 @@
           "minVersion": "25.0.0",
           "maxVersion": "26.0.0",
           "class": "hybrid-pq",
-          "groups": ["X25519MLKEM768", "x25519", "secp256r1", "x448", "secp384r1", "secp521r1", "ffdhe2048", "ffdhe3072"],
+          "groups": [
+            "X25519MLKEM768",
+            "x25519",
+            "secp256r1",
+            "x448",
+            "secp384r1",
+            "secp521r1",
+            "ffdhe2048",
+            "ffdhe3072"
+          ],
           "source": "https://raw.githubusercontent.com/nodejs/node/v25.0.0/deps/openssl/openssl/VERSION.dat",
           "note": "The 25.x line shipped OpenSSL 3.5.4 from v25.0.0 (the line is end-of-life since 2026-06-01 but still appears in inventories)."
         },
@@ -284,7 +436,16 @@
           "minVersion": "24.5.0",
           "maxVersion": "25.0.0",
           "class": "hybrid-pq",
-          "groups": ["X25519MLKEM768", "x25519", "secp256r1", "x448", "secp384r1", "secp521r1", "ffdhe2048", "ffdhe3072"],
+          "groups": [
+            "X25519MLKEM768",
+            "x25519",
+            "secp256r1",
+            "x448",
+            "secp384r1",
+            "secp521r1",
+            "ffdhe2048",
+            "ffdhe3072"
+          ],
           "source": "https://raw.githubusercontent.com/nodejs/node/v24.5.0/doc/changelogs/CHANGELOG_V24.md",
           "note": "v24.5.0 changelog: 'Upgrade to OpenSSL 3.5 ... This release is distributed with OpenSSL 3.5.1'. Releases 24.0.0 to 24.4.1 bundled OpenSSL 3.0.16."
         },
@@ -293,7 +454,18 @@
           "minVersion": "23.0.0",
           "maxVersion": "24.5.0",
           "class": "classical",
-          "groups": ["x25519", "secp256r1", "x448", "secp521r1", "secp384r1", "ffdhe2048", "ffdhe3072", "ffdhe4096", "ffdhe6144", "ffdhe8192"],
+          "groups": [
+            "x25519",
+            "secp256r1",
+            "x448",
+            "secp521r1",
+            "secp384r1",
+            "ffdhe2048",
+            "ffdhe3072",
+            "ffdhe4096",
+            "ffdhe6144",
+            "ffdhe8192"
+          ],
           "source": "https://raw.githubusercontent.com/nodejs/node/v22.20.0/doc/changelogs/CHANGELOG_V22.md",
           "note": "The 23.x line and Node.js 24.0.0 to 24.4.1 bundled OpenSSL 3.0.x, whose defaults are classical; see the openssl@>=3.0.0,<3.5.0 entry."
         },
@@ -302,7 +474,16 @@
           "minVersion": "22.20.0",
           "maxVersion": "23.0.0",
           "class": "hybrid-pq",
-          "groups": ["X25519MLKEM768", "x25519", "secp256r1", "x448", "secp384r1", "secp521r1", "ffdhe2048", "ffdhe3072"],
+          "groups": [
+            "X25519MLKEM768",
+            "x25519",
+            "secp256r1",
+            "x448",
+            "secp384r1",
+            "secp521r1",
+            "ffdhe2048",
+            "ffdhe3072"
+          ],
           "source": "https://raw.githubusercontent.com/nodejs/node/v22.20.0/doc/changelogs/CHANGELOG_V22.md",
           "note": "v22.20.0 changelog: 'OpenSSL updated to 3.5.2 ... as the previously bundled OpenSSL 3.0.x goes out of support in September 2026'."
         },
@@ -311,7 +492,18 @@
           "minVersion": null,
           "maxVersion": "22.20.0",
           "class": "classical",
-          "groups": ["x25519", "secp256r1", "x448", "secp521r1", "secp384r1", "ffdhe2048", "ffdhe3072", "ffdhe4096", "ffdhe6144", "ffdhe8192"],
+          "groups": [
+            "x25519",
+            "secp256r1",
+            "x448",
+            "secp521r1",
+            "secp384r1",
+            "ffdhe2048",
+            "ffdhe3072",
+            "ffdhe4096",
+            "ffdhe6144",
+            "ffdhe8192"
+          ],
           "source": "https://raw.githubusercontent.com/nodejs/node/v22.20.0/doc/changelogs/CHANGELOG_V22.md",
           "note": "Node.js lines before the OpenSSL 3.5 upgrades (20.x to its end of life, 21.x, 22.0.0 to 22.19.0) bundled OpenSSL 3.0.x, whose defaults are classical; see the openssl@>=3.0.0,<3.5.0 entry."
         }
@@ -325,7 +517,17 @@
           "minVersion": "27.0.0",
           "maxVersion": null,
           "class": "hybrid-pq",
-          "groups": ["X25519MLKEM768", "x25519", "secp256r1", "secp384r1", "secp521r1", "x448", "ffdhe2048", "ffdhe3072", "ffdhe4096"],
+          "groups": [
+            "X25519MLKEM768",
+            "x25519",
+            "secp256r1",
+            "secp384r1",
+            "secp521r1",
+            "x448",
+            "ffdhe2048",
+            "ffdhe3072",
+            "ffdhe4096"
+          ],
           "source": "https://openjdk.org/jeps/527",
           "note": "JEP 527 (delivered, JDK 27): 'By default, the JDK's TLS 1.3 implementation will place the X25519MLKEM768 hybrid scheme at the front of that list' with the default list quoted in the entry; SecP256r1MLKEM768 and SecP384r1MLKEM1024 are not enabled by default."
         },
@@ -334,7 +536,17 @@
           "minVersion": "25.0.5",
           "maxVersion": "26.0.0",
           "class": "hybrid-pq",
-          "groups": ["X25519MLKEM768", "x25519", "secp256r1", "secp384r1", "secp521r1", "x448", "ffdhe2048", "ffdhe3072", "ffdhe4096"],
+          "groups": [
+            "X25519MLKEM768",
+            "x25519",
+            "secp256r1",
+            "secp384r1",
+            "secp521r1",
+            "x448",
+            "ffdhe2048",
+            "ffdhe3072",
+            "ffdhe4096"
+          ],
           "source": "https://bugs.openjdk.org/browse/JDK-8314323",
           "note": "JDK-8314323 (fix version 27) was backported to 25.0.5 by JDK-8387671, released 2026-10-20; sun/security/ssl/NamedGroup.java on the jdk25u branch lists X25519MLKEM768 first."
         },
@@ -348,6 +560,150 @@
           "note": "No generally available JDK before 27 (and before the 25.0.5 backport) enables a hybrid ML-KEM group in TLS: JEP 496 (JDK 24) delivered ML-KEM as a KEM and states adding it to TLS was not a goal. The default jdk.tls.namedGroups lives in sun/security/ssl/NamedGroup.java, not in java.security, and holds no ML-KEM entry there. JDK-8314323 and its pending backports (21.0.14, 17.0.22-oracle and others) are what will change those lines."
         }
       ]
+    },
+    "bctls": {
+      "match": "bctls",
+      "entries": [
+        {
+          "id": "bctls@>=1.87.0",
+          "minVersion": "1.87.0",
+          "maxVersion": null,
+          "class": "hybrid-pq",
+          "source": "https://github.com/bcgit/bc-java/blob/main/docs/releasenotes.md",
+          "note": "bc-java 1.87 release notes: 'BCJSSE now lists X25519MLKEM768 first among its default named groups, and a TLS 1.3 client sends a key share for it with one classical share in its first ClientHello.' The default list's remaining order is not stated by a primary source, so no group list is recorded.",
+          "groups": []
+        }
+      ]
+    },
+    "nss": {
+      "match": "nss",
+      "entries": [
+        {
+          "id": "nss@>=3.118.0",
+          "minVersion": "3.118.0",
+          "maxVersion": null,
+          "class": "hybrid-pq",
+          "source": "https://firefox-source-docs.mozilla.org/security/nss/releases/nss_3_118.html",
+          "note": "NSS 3.118 release notes (November 2025), Bug 1983313: 'Make mlkem768x25519 the default.' NSS spells the IANA X25519MLKEM768 group mlkem768x25519, first in the default list.",
+          "groups": []
+        },
+        {
+          "id": "nss@<3.118.0",
+          "minVersion": null,
+          "maxVersion": "3.118.0",
+          "class": "classical",
+          "source": "https://firefox-source-docs.mozilla.org/security/nss/releases/nss_3_118.html",
+          "note": "The 3.118 note records the change ('Make mlkem768x25519 the default'), so no release before 3.118 offered a hybrid group by default.",
+          "groups": []
+        }
+      ]
+    },
+    "libressl": {
+      "match": "libressl",
+      "entries": [
+        {
+          "id": "libressl@>=4.3.0",
+          "minVersion": "4.3.0",
+          "maxVersion": null,
+          "class": "hybrid-pq",
+          "source": "https://github.com/libressl/portable/blob/master/ChangeLog",
+          "note": "The LibreSSL ChangeLog records, for 4.3.0 (development release), 'Support for MLKEM768_X25519 keyshare in TLS', and for 4.4.0 (stable release), 'Use X25519MLKEM768 as the preferred group for TLSv1.3 connections in libtls'. A TLS 1.3 client offers the hybrid from 4.3.0 and prefers it from 4.4.0; the full default group list is not stated by a primary source, so no group list is recorded.",
+          "groups": []
+        },
+        {
+          "id": "libressl@<4.3.0",
+          "minVersion": null,
+          "maxVersion": "4.3.0",
+          "class": "classical",
+          "source": "https://github.com/libressl/portable/blob/master/ChangeLog",
+          "note": "The 4.3.0 entry is the first MLKEM768_X25519 support in TLS; before it the default groups are classical. LibreSSL 4.2.0 added the ML-KEM public API with no libssl hybrid (4.2.0 entry: 'Added a public API for ML-KEM ... support X25519MLKEM768 in libssl' names no default).",
+          "groups": []
+        }
+      ]
+    },
+    "envoy": {
+      "match": "envoy",
+      "entries": [
+        {
+          "id": "envoy@>=1.40.0",
+          "minVersion": "1.40.0",
+          "maxVersion": null,
+          "class": "hybrid-pq",
+          "source": "https://github.com/envoyproxy/envoy/releases/tag/v1.40.0",
+          "note": "Envoy 1.40.0 release notes (13 October 2026): 'X25519MLKEM768 hybrid key exchange is added to the default ECDH curves for upstream and downstream TLS, including FIPS builds', revertible with the envoy.reloadable_features.pqc_default_ecdh_curves runtime flag. The resulting order is not stated by the note, so no group list is recorded.",
+          "groups": []
+        },
+        {
+          "id": "envoy@<1.40.0",
+          "minVersion": null,
+          "maxVersion": "1.40.0",
+          "class": "classical",
+          "source": "https://github.com/envoyproxy/envoy/releases/tag/v1.40.0",
+          "note": "The 1.40.0 note records the addition to the defaults, so no earlier release offered a hybrid group by default.",
+          "groups": []
+        }
+      ]
+    },
+    "caddy": {
+      "match": "caddy",
+      "entries": [
+        {
+          "id": "caddy@>=2.10.0",
+          "minVersion": "2.10.0",
+          "maxVersion": null,
+          "class": "hybrid-pq",
+          "source": "https://github.com/caddyserver/caddy/releases/tag/v2.10.0",
+          "note": "Caddy 2.10.0 release notes: 'Caddy now supports the standardized x25519mlkem768 cryptographic group by default.' Caddy uses Go's crypto/tls, whose 1.24 default places X25519MLKEM768 first.",
+          "groups": []
+        },
+        {
+          "id": "caddy@<2.10.0",
+          "minVersion": null,
+          "maxVersion": "2.10.0",
+          "class": "classical",
+          "source": "https://github.com/caddyserver/caddy/releases/tag/v2.10.0",
+          "note": "The 2.10.0 note records the default, so earlier releases offered no hybrid group by default.",
+          "groups": []
+        }
+      ]
+    },
+    "apple": {
+      "match": "apple",
+      "entries": [
+        {
+          "id": "apple@>=26.0",
+          "minVersion": "26.0",
+          "maxVersion": null,
+          "class": "hybrid-pq",
+          "source": "https://support.apple.com/guide/security/",
+          "note": "Apple Platform Security, the quantum-secure cryptography page of the security configuration guide: TLS connections of the OS 26 releases (macOS 26, iOS 26, iPadOS 26, tvOS 26, watchOS 26, visionOS 26) offer X25519MLKEM768 by default in Network.framework and URLSession, and Secure Transport never offers it. The guide could not be fetched from the recording machine (HTTP 429), so the exact page URL and the fact are recorded as the issue research states them; the source cites the guide root.",
+          "groups": []
+        },
+        {
+          "id": "apple@<26.0",
+          "minVersion": null,
+          "maxVersion": "26.0",
+          "class": "classical",
+          "source": "https://support.apple.com/guide/security/",
+          "note": "Before the OS 26 releases, Apple's TLS offered no hybrid group; Secure Transport, the pre-26 TLS stack, never offered one. The guide could not be fetched from the recording machine (HTTP 429).",
+          "groups": []
+        }
+      ]
+    },
+    "haproxy": {
+      "match": "haproxy",
+      "entries": [
+        {
+          "id": "haproxy@classical",
+          "minVersion": null,
+          "maxVersion": null,
+          "class": "classical",
+          "source": "https://www.haproxy.com/blog/how-to-enable-post-quantum-cryptography-and-tls-termination-with-haproxy",
+          "note": "HAProxy's post-quantum curves (X25519MLKEM768, SecP256r1MLKEM768) are available only in AWS-LC builds (HAProxy Enterprise 3.2+ and Community 3.3+ as built by HAProxy), and even there they are not a default: the blog shows the explicit ssl-default-bind-curves and ssl-default-server-curves lines the configuration needs. No version makes a hybrid group the default, so the migration target of a matched component is never.",
+          "groups": []
+        }
+      ]
     }
-  }
+  },
+  "lastUpdated": "2026-12-07"
 }
