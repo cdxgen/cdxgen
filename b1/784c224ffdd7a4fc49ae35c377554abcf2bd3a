@@ -1,0 +1,23 @@
+lib/inventory/cbomutils.poku.js
+  s_3a9351ee0629ee::t_35e935323b3c81 2921-2966
+  s_3a9351ee0629ee::t_2cc6ebe6354b38 2918-2920
+lib/inventory/cbomutils.js
+  s_3a9351ee0629ee::t_ae6c6c30f977f2 1599-1609,1614
+  s_3a9351ee0629ee::t_f72b1a7fbbf1fd 1610-1613
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "b1784c224ffdd7a4fc49ae35c377554abcf2bd3a",
+  "prompts": {},
+  "sessions": {
+    "s_3a9351ee0629ee": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_9281b7f7-cbbb-49bb-80ea-728ce38495c6",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
