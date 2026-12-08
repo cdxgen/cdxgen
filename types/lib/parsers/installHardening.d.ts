@@ -220,6 +220,33 @@ export declare const INSTALL_TARGET_FILES: string[];
  */
 export declare function auditInstallTargetLinks(projectDir: string): Object[];
 /**
+ * Check the directories that workspace patterns can select for links that
+ * lead out of the workspace. npm 11.20.0 and pnpm 12.26.0 both follow a
+ * committed link such as `packages/evil -> /elsewhere` and write a
+ * `node_modules` into its target, so a pattern that is harmless as text still
+ * reaches outside through such a link.
+ *
+ * Each pattern is walked from the part before its first wildcard, as deep as
+ * the pattern can match (without limit for `**`), skipping `node_modules` and
+ * `.git`. A link anywhere on that walk whose target is a directory outside the
+ * workspace is a finding.
+ *
+ * @param {string} workspaceDir Directory the patterns are relative to
+ * @param {any[]} patterns Workspace patterns
+ * @param {string} file File that holds the patterns
+ * @returns {Object[]} Findings, each {file, key, value, reason}
+ */
+export declare function auditWorkspaceMemberLinks(workspaceDir: string, patterns: any[], file: string): Object[];
+/**
+ * Check the `workspaces` field of a package.json, which npm and Yarn install,
+ * for patterns and links that select directories outside the project.
+ *
+ * @param {string} projectDir Directory of the package.json
+ * @param {Object} [packageJson] Parsed package.json
+ * @returns {Object[]} Findings, each {file, key, value, reason}
+ */
+export declare function auditPackageJsonWorkspaces(projectDir: string, packageJson?: Object): Object[];
+/**
  * The `pnpm-workspace.yaml` that pnpm would use for a directory: the nearest
  * one in the directory or above it.
  *
