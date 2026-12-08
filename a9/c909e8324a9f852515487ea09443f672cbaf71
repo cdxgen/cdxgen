@@ -1,0 +1,24 @@
+lib/inventory/jcaAlgorithms.poku.js
+  s_3a9351ee0629ee::t_4cfd9b97e08b8a 1-44,46-48
+  s_3a9351ee0629ee::t_268e29c322a01b 45
+lib/ecosystems/kosi.poku.js
+  s_3a9351ee0629ee::t_11901e7e855d56 1665-1666,1668-1672
+lib/inventory/jcaAlgorithms.js
+  s_3a9351ee0629ee::t_99cb54ae6d9b87 172-181,183-207,209
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "a9c909e8324a9f852515487ea09443f672cbaf71",
+  "prompts": {},
+  "sessions": {
+    "s_3a9351ee0629ee": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_9281b7f7-cbbb-49bb-80ea-728ce38495c6",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
