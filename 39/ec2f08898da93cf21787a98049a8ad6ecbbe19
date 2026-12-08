@@ -1,0 +1,101 @@
+lib/inventory/analyzer.poku.js
+  s_3d6c949e7e1791::t_65287ebe19e86c 4787-4933
+types/lib/inventory/certificates.d.ts
+  s_3d6c949e7e1791::t_6dd3725bfa74cd 38-48,175,188-198
+  s_3d6c949e7e1791::t_8e98af7ec93836 37
+lib/inventory/certificates.js
+  s_3d6c949e7e1791::t_19b818f064c3cb 2450-2454
+  s_3d6c949e7e1791::t_d7eca1044e141f 16,237-239
+  s_3d6c949e7e1791::t_7300a345e2b04a 18
+  s_3d6c949e7e1791::t_75af1178a64a28 2389
+  s_3d6c949e7e1791::t_b373b4a8100307 203-236,240-269
+  s_3d6c949e7e1791::t_b1d864d393dbaf 1876-1880
+  s_3d6c949e7e1791::t_b90c0dc5a3e7c4 1657-1659
+  s_3d6c949e7e1791::t_960e5151be45ef 1721-1736
+lib/inventory/certificateEntries.poku.js
+  s_3d6c949e7e1791::t_b5e4574a49b984 52-62,69,75-76,83
+types/lib/inventory/certificateEntries.d.ts
+  s_3d6c949e7e1791::t_6dd3725bfa74cd 105-120
+  s_3d6c949e7e1791::t_e5286a71e422e8 104
+lib/inventory/certificateEntries.js
+  s_3d6c949e7e1791::t_235c28a5747570 477-478,483-487
+  s_3d6c949e7e1791::t_14c31a271dd56f 495-506
+  s_3d6c949e7e1791::t_a2be4c7eb7494e 546
+  s_3d6c949e7e1791::t_3289a487c6351c 475-476,479-482,488-490,494,507-545,547-567,570-577,580-591
+  s_3d6c949e7e1791::t_d7eca1044e141f 491-493,568-569,578-579
+lib/inventory/cryptoIdentity.poku.js
+  s_3d6c949e7e1791::t_e8c8f1e01ca810 448-473
+lib/inventory/rootfsCerts.js
+  s_3d6c949e7e1791::t_535adfff523ebe 512
+  s_3d6c949e7e1791::t_ff715a7fb39a74 346-351,356
+  s_3d6c949e7e1791::t_96b453fbff61a6 479,490-492,500-511
+  s_3d6c949e7e1791::t_c03eb76560b00f 21
+lib/cli/managedBom.js
+  s_3d6c949e7e1791::t_271f2f9556da83 149
+  s_3d6c949e7e1791::t_4baac1f24369ce 2951-2954
+  s_3d6c949e7e1791::t_132539e17c3a94 3006-3008,3010-3011
+  s_3d6c949e7e1791::t_d206a702746b71 3424-3425,3435,3444-3445
+  s_3d6c949e7e1791::t_7c215ef0e53eab 3065-3071,3074,3076-3080,3082-3083,3085,3098-3099
+  s_3d6c949e7e1791::t_446e4ed7c682d7 3081,3084,3086-3097
+  s_3d6c949e7e1791::t_71e794f30eb020 3446
+lib/inventory/analyzer.js
+  s_3d6c949e7e1791::t_6038770f23619d 5652-5676
+  s_3d6c949e7e1791::t_d7eca1044e141f 7524-7527,8444-8445,9320-9324,9335-9337
+  s_3d6c949e7e1791::t_b5fac367992122 8447
+  s_3d6c949e7e1791::t_daf1c15ac27273 4335-4336
+  s_3d6c949e7e1791::t_9ac2bd5c43bd69 9234-9295,9298-9319,9325-9334,9338-9348
+  s_3d6c949e7e1791::t_445dee06aa8637 8363-8374,8376,8379-8382,8390-8410,8421-8425,8428-8443,8446,8448-8494
+  s_3d6c949e7e1791::t_0b6add3d2f2361 9352,9354-9367,9369,9374-9376
+  s_3d6c949e7e1791::t_6b3e5bd94ed36d 5597-5601,5604
+  s_3d6c949e7e1791::t_f77bca577ea7ce 8282-8289,8299-8308
+  s_3d6c949e7e1791::t_08154dc7322c93 4623-4647
+  s_3d6c949e7e1791::t_e5433319365e77 7197-7217
+  s_3d6c949e7e1791::t_2eb380f164932b 7514-7523,7528-7552
+  s_3d6c949e7e1791::t_3d8e4d2fda6f52 9412-9467
+  s_3d6c949e7e1791::t_f2f6deba16d16c 8383-8388
+  s_3d6c949e7e1791::t_b59d736c9b5f7a 9161
+  s_3d6c949e7e1791::t_2b0f9f863c0dac 9296-9297
+  s_3d6c949e7e1791::t_6cab3709ca423f 4622
+lib/inventory/cryptoIdentity.js
+  s_3d6c949e7e1791::t_9eb5258033ceb7 664-666,670-681
+  s_3d6c949e7e1791::t_5007134dab2168 494-495
+docs/CUSTOM_PROPERTIES.md
+  s_3d6c949e7e1791::t_cad2d7cc6c4a4d 2659
+lib/inventory/certificates.poku.js
+  s_3d6c949e7e1791::t_6e22c805d9291b 21
+  s_3d6c949e7e1791::t_724dfa67fd2be9 1690,1718
+  s_3d6c949e7e1791::t_9a752c4c2ded84 1746-1756
+  s_3d6c949e7e1791::t_e82b2053c7b3c2 1702,1710
+  s_3d6c949e7e1791::t_9c071b50753b79 1
+  s_3d6c949e7e1791::t_3b0e2099af13db 1684-1689,1691-1701,1703-1709,1711-1717,1719-1745,1757-1760
+types/lib/inventory/analyzer.d.ts
+  s_3d6c949e7e1791::t_6dd3725bfa74cd 96-100,103
+types/lib/cli/managedBom.d.ts.map
+  s_3d6c949e7e1791::t_b9b5b5777e6e8e 1
+types/lib/inventory/analyzer.d.ts.map
+  s_3d6c949e7e1791::t_8a44f80c62ef53 1
+types/lib/inventory/certificateEntries.d.ts.map
+  s_3d6c949e7e1791::t_e36d35bafe00eb 1
+types/lib/inventory/certificates.d.ts.map
+  s_3d6c949e7e1791::t_4db0191f58465c 1
+types/lib/inventory/cryptoIdentity.d.ts.map
+  s_3d6c949e7e1791::t_1d44262a7537ec 1
+types/lib/inventory/rootfsCerts.d.ts.map
+  s_3d6c949e7e1791::t_dcfc862af08944 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "39ec2f08898da93cf21787a98049a8ad6ecbbe19",
+  "prompts": {},
+  "sessions": {
+    "s_3d6c949e7e1791": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_9bf120d6-7ec5-4c91-8388-7b0a82274d7e",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
