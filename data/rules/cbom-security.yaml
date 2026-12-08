@@ -379,13 +379,14 @@
       "subject": cryptoProperties.certificateProperties.subjectName
     }
 
-# Post-quantum OIDs (ML-DSA RFC 9881, SLH-DSA RFC 9909, ML-KEM RFC 9935) and
-# the classical-only cutoff. NIST IR 8547 (final, October 2026) Tables 2 and 4
-# disallow quantum-vulnerable signature and key-establishment algorithms after
-# 2035.
+# Post-quantum OIDs (ML-DSA RFC 9881, SLH-DSA RFC 9909, ML-KEM RFC 9935), the
+# composite signatures of RFC 10073 (a post-quantum and a classical algorithm
+# in one signature), and the classical-only cutoff. NIST IR 8547 (final,
+# October 2026) Tables 2 and 4 disallow quantum-vulnerable signature and
+# key-establishment algorithms after 2035.
 - id: CBC-005
   name: "Classical-only CA certificate valid past the post-quantum transition"
-  description: "A CA certificate whose key and signature algorithms are both classical stays valid beyond 2035-01-01, past the date after which NIST IR 8547 (final, October 2026, Tables 2 and 4) disallows quantum-vulnerable algorithms."
+  description: "A CA certificate whose key and signature algorithms are both classical, and neither is a composite of a post-quantum and a classical algorithm (RFC 10073), stays valid beyond 2035, after which NIST IR 8547 (final, October 2026, Tables 2 and 4) disallows quantum-vulnerable algorithms."
   severity: low
   category: cbom-security
   dry-run-support: full
@@ -399,7 +400,15 @@
         "2.16.840.1.101.3.4.3.29", "2.16.840.1.101.3.4.3.30", "2.16.840.1.101.3.4.3.31",
         "2.16.840.1.101.3.4.4.1", "2.16.840.1.101.3.4.4.2", "2.16.840.1.101.3.4.4.3"
       ];
-      $cutoff := '2035-01-01T00:00:00Z';
+      $composite := [
+        "1.3.6.1.5.5.7.6.37", "1.3.6.1.5.5.7.6.38", "1.3.6.1.5.5.7.6.39",
+        "1.3.6.1.5.5.7.6.40", "1.3.6.1.5.5.7.6.41", "1.3.6.1.5.5.7.6.42",
+        "1.3.6.1.5.5.7.6.43", "1.3.6.1.5.5.7.6.44", "1.3.6.1.5.5.7.6.45",
+        "1.3.6.1.5.5.7.6.46", "1.3.6.1.5.5.7.6.47", "1.3.6.1.5.5.7.6.48",
+        "1.3.6.1.5.5.7.6.49", "1.3.6.1.5.5.7.6.50", "1.3.6.1.5.5.7.6.51",
+        "1.3.6.1.5.5.7.6.52", "1.3.6.1.5.5.7.6.53", "1.3.6.1.5.5.7.6.54"
+      ];
+      $cutoff := '2036-01-01T00:00:00Z';
       components[
         cryptoProperties.assetType = 'certificate'
         and $prop($, 'cdx:crypto:certRole') in ['root', 'intermediate']
@@ -407,6 +416,8 @@
         and $prop($, 'cdx:crypto:signatureAlgorithmOid') != null
         and $not($prop($, 'cdx:crypto:publicKeyAlgorithmOid') in $pq)
         and $not($prop($, 'cdx:crypto:signatureAlgorithmOid') in $pq)
+        and $not($prop($, 'cdx:crypto:publicKeyAlgorithmOid') in $composite)
+        and $not($prop($, 'cdx:crypto:signatureAlgorithmOid') in $composite)
         and $certEndMillis(cryptoProperties.certificateProperties.notValidAfter) != null
         and $certEndMillis(cryptoProperties.certificateProperties.notValidAfter) > $toMillis($cutoff)
       ]
@@ -415,7 +426,7 @@
     {
       "bomRef": $firstNonEmpty($."bom-ref", bom.serialNumber)
     }
-  message: "CA certificate '{{ name }}' uses only classical algorithms but is valid past the 2035-01-01 cutoff"
+  message: "CA certificate '{{ name }}' uses only classical algorithms but is valid past 2035, after which NIST IR 8547 disallows quantum-vulnerable algorithms"
   mitigation: "Plan a migration to post-quantum algorithms before the classical-only validity window ends."
   evidence: |
     {
@@ -426,7 +437,7 @@
 
 - id: CBC-006
   name: "Post-quantum key certified with a classical signature"
-  description: "The certificate's public key is post-quantum but its signature algorithm is classical, so the authentication of that key is only as strong as the classical signature."
+  description: "The certificate's public key is post-quantum but its signature algorithm is classical (a composite of RFC 10073 is not classical: it authenticates with a post-quantum algorithm too), so the authentication of that key is only as strong as the classical signature."
   severity: medium
   category: cbom-security
   dry-run-support: full
@@ -440,11 +451,20 @@
         "2.16.840.1.101.3.4.3.29", "2.16.840.1.101.3.4.3.30", "2.16.840.1.101.3.4.3.31",
         "2.16.840.1.101.3.4.4.1", "2.16.840.1.101.3.4.4.2", "2.16.840.1.101.3.4.4.3"
       ];
+      $composite := [
+        "1.3.6.1.5.5.7.6.37", "1.3.6.1.5.5.7.6.38", "1.3.6.1.5.5.7.6.39",
+        "1.3.6.1.5.5.7.6.40", "1.3.6.1.5.5.7.6.41", "1.3.6.1.5.5.7.6.42",
+        "1.3.6.1.5.5.7.6.43", "1.3.6.1.5.5.7.6.44", "1.3.6.1.5.5.7.6.45",
+        "1.3.6.1.5.5.7.6.46", "1.3.6.1.5.5.7.6.47", "1.3.6.1.5.5.7.6.48",
+        "1.3.6.1.5.5.7.6.49", "1.3.6.1.5.5.7.6.50", "1.3.6.1.5.5.7.6.51",
+        "1.3.6.1.5.5.7.6.52", "1.3.6.1.5.5.7.6.53", "1.3.6.1.5.5.7.6.54"
+      ];
       components[
         cryptoProperties.assetType = 'certificate'
         and $prop($, 'cdx:crypto:publicKeyAlgorithmOid') in $pq
         and $prop($, 'cdx:crypto:signatureAlgorithmOid') != null
         and $not($prop($, 'cdx:crypto:signatureAlgorithmOid') in $pq)
+        and $not($prop($, 'cdx:crypto:signatureAlgorithmOid') in $composite)
       ]
     )
   location: |
@@ -480,7 +500,7 @@
     {
       "bomRef": $firstNonEmpty($."bom-ref", bom.serialNumber)
     }
-  message: "Certificate '{{ name }}' uses an algorithm named only by its OID '{{ $firstNonEmpty($prop($, 'cdx:crypto:signatureAlgorithm'), name) }}'"
+  message: "'{{ name }}' uses an algorithm named only by its OID '{{ $firstNonEmpty($prop($, 'cdx:crypto:signatureAlgorithm'), name) }}'"
   mitigation: "Identify the algorithm behind the OID and confirm it is an approved one for this use."
   evidence: |
     {

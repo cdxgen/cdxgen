@@ -20,6 +20,8 @@
 #   generated/secp256k1.crt prime256v1.crt prime256v1-ka.crt
 #       the issue 5016 curve set: a refused curve with usages, its P-256
 #       twin, and a P-256 key whose only usage is keyAgreement
+#   generated/composite-root.crt  self-signed root whose key and signature
+#       OIDs carry the RFC 10073 composite identifier (issue 4983)
 #   generated/network_security_config.xml   Android SPKI pin of intA
 #   report-2-rootfs.json report-2-certs.json   trustinspector report-2 fixtures
 #   report-1-rootfs.json                        trustinspector report-1 fixture
@@ -148,6 +150,109 @@ pq_root RSA "Legacy Test Root SHA-1" sha1-root rsa_keygen_bits:2048 -sha1
 "$openssl_bin" genpkey -algorithm EC -pkeyopt ec_paramgen_curve:prime256v1 -out prime256v1-ka.key
 "$openssl_bin" req -new -x509 -key prime256v1-ka.key -subj /CN=ka -days 365 \
   -addext keyUsage=critical,keyAgreement -addext extendedKeyUsage=serverAuth -out "$gen/prime256v1-ka.crt"
+
+# The self-signed composite root of issue 4983: an ML-DSA root whose key and
+# signature OIDs carry the RFC 10073 composite identifier
+# 1.3.6.1.5.5.7.6.46, which no signing tool issues. The composite OID is one
+# content byte shorter than ML-DSA-65's, so the patch replaces all three OID
+# TLVs (the tbs signature algorithm, the SPKI algorithm identifier and the
+# outer signature algorithm) and re-encodes the length of every element
+# that encloses one.
+"$openssl_bin" genpkey -algorithm ML-DSA-65 -out mldsa-root.key
+"$openssl_bin" req -new -x509 -key mldsa-root.key -subj /CN=composite-lab -days 900 \
+  -addext basicConstraints=critical,CA:TRUE -addext keyUsage=critical,keyCertSign,cRLSign \
+  -addext subjectKeyIdentifier=hash -addext authorityKeyIdentifier=keyid -out "$tmp/mldsa-pure.crt"
+python3 - "$tmp/mldsa-pure.crt" "$gen/composite-root.crt" <<'PYEOF'
+import base64, sys
+
+# Replace the ML-DSA-65 OID with the RFC 10073 composite OID
+# 1.3.6.1.5.5.7.6.46, which is one content byte shorter, and re-encode the
+# length of every element. Constructed elements are walked; the content of a
+# primitive element (a signature, a public key) is opaque.
+OLD = bytes.fromhex("0609608648016503040312")
+NEW = bytes.fromhex("06082b0601050507062e")
+
+def read_element(data, cursor):
+    tag = data[cursor]
+    second = data[cursor + 1]
+    if second < 0x80:
+        return tag, cursor + 2, cursor + 2 + second
+    if second == 0x81:
+        return tag, cursor + 3, cursor + 3 + data[cursor + 2]
+    if second == 0x82:
+        length = int.from_bytes(data[cursor + 2 : cursor + 4], "big")
+        return tag, cursor + 4, cursor + 4 + length
+    raise ValueError("unsupported DER length form")
+
+def rewrite(data):
+    if data[: len(OLD)] == OLD:
+        return NEW + rewrite(data[len(OLD) :])
+    if not data:
+        return data
+    tag, body, end = read_element(data, 0)
+    if not tag & 0x20:  # primitive: the content is opaque
+        return data[:end] + rewrite(data[end:])
+    out = bytearray()
+    cursor = body
+    while cursor < end:
+        _, inner_body, inner_end = read_element(data, cursor)
+        out += rewrite(data[cursor:inner_end])
+        cursor = inner_end
+    length = len(out)
+    if body == 2:
+        head = bytes([tag, length])
+    elif body == 3:
+        head = bytes([tag, 0x81, length])
+    else:
+        head = bytes([tag, 0x82]) + length.to_bytes(2, "big")
+    return head + out + rewrite(data[end:])
+
+pem = open(sys.argv[1]).read()
+der = base64.b64decode(
+    "".join(line for line in pem.splitlines() if not line.startswith("-----"))
+)
+patched = rewrite(der)
+b = base64.encodebytes(patched).decode().replace("\n", "")
+lines = [b[at : at + 64] for at in range(0, len(b), 64)]
+open(sys.argv[2], "w").write(
+    "-----BEGIN CERTIFICATE-----\n" + "\n".join(lines) + "\n-----END CERTIFICATE-----\n"
+)
+PYEOF'
+import base64, sys
+
+pem = open(sys.argv[1]).read()
+der = bytearray(
+    base64.b64decode("".join(line for line in pem.splitlines() if not line.startswith("-----")))
+)
+old = bytes([0x06, 0x09, 0x60, 0x86, 0x48, 0x01, 0x65, 0x03, 0x04, 0x03, 0x12])
+new = bytes([0x06, 0x08, 0x2B, 0x06, 0x01, 0x05, 0x05, 0x07, 0x06, 0x2E])
+offsets = []
+cursor = 0
+while True:
+    at = der.find(old, cursor)
+    if at < 0:
+        break
+    offsets.append(at)
+    cursor = at + 1
+out = bytearray(bytes(der).replace(old, new))
+for at in reversed(offsets):
+    out[at - 1] -= 1  # the AlgorithmIdentifier SEQUENCE wrapping the OID
+    wrapper = at - 2 - (0x0b + 2) - 4
+    if out[wrapper] == 0x30 and out[wrapper + 1] == 0x82:
+        length = int.from_bytes(out[wrapper + 2 : wrapper + 4], "big") - 1
+        out[wrapper + 2 : wrapper + 4] = length.to_bytes(2, "big")
+# The tbsCertificate holds two of the OIDs (its signature algorithm and the
+# one inside the SubjectPublicKeyInfo), the certificate holds all three.
+length = int.from_bytes(out[2:4], "big") - len(offsets)
+out[2:4] = length.to_bytes(2, "big")
+length = int.from_bytes(out[6:8], "big") - (len(offsets) - 1)
+out[6:8] = length.to_bytes(2, "big")
+b = base64.encodebytes(bytes(out)).decode().replace("\n", "")
+lines = [b[at : at + 64] for at in range(0, len(b), 64)]
+open(sys.argv[2], "w").write(
+    "-----BEGIN CERTIFICATE-----\n" + "\n".join(lines) + "\n-----END CERTIFICATE-----\n"
+)
+PYEOF
 
 # trustinspector JSON fixtures: run the real tool over a scratch rootfs that
 # holds the generated fixtures, so tests can exercise report-1 and report-2

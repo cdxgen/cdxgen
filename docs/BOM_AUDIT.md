@@ -801,7 +801,7 @@ Rules that evaluate cryptographic assets in a CBOM for weak or deprecated algori
 | CBS-006 | medium   | RSA encryption run with PKCS #1 v1.5 padding instead of OAEP (`cdx:crypto:padding` of `pkcs1v15` on an `rsaEncryption` whose primitive is `pke`) |
 | CBC-003 | high     | Certificate or key SPKI SHA-256 is one of the eight intermediates Go 1.27.3/1.26.10 distrust (CVE-2026-111943)   |
 | CBC-004 | high     | Certificate issued under a Go-distrusted key, by `issuerSpkiSha256` or `authorityKeyId` match                    |
-| CBC-005 | low      | Classical-only CA certificate valid past the 2035-01-01 post-quantum cutoff (NIST IR 8547 final, Tables 2 and 4) |
+| CBC-005 | low      | Classical-only CA certificate valid past 2035, the date after which NIST IR 8547 (final, Tables 2 and 4) disallows quantum-vulnerable algorithms; a composite of RFC 10073 is not classical |
 | CBC-006 | medium   | Post-quantum public key certified with a classical signature                                                     |
 | CBC-007 | low      | Key or signature algorithm known only by its dotted OID (composite or pre-standard)                              |
 | CBC-008 | medium   | RSA public exponent that FIPS 186-5 does not allow for signature keys: even, 2^16 or below, or 2^256 or above   |
@@ -828,7 +828,11 @@ about the security level.
 
 CBC-005 and CBC-006 decide "classical" from the certificate's key and
 signature algorithm OIDs: the same set of OIDs whose algorithm components
-carry `nistQuantumSecurityLevel: 0`. An algorithm with no known OID (reported
+carry `nistQuantumSecurityLevel: 0`. The composite signatures of RFC 10073
+(1.3.6.1.5.5.7.6.37 to .54) are their own category, not classical: CBC-005
+does not call a composite CA classical, and CBC-006 does not call a composite
+signature classical when the key it certifies is post-quantum (issue 4983).
+An algorithm with no known OID (reported
 by CBC-007) is not counted as classical by CBC-005.
 
 CBS-007 fires on the `protocol` component the cbom scan builds for a
