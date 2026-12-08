@@ -1,0 +1,55 @@
+bin/cdxgen.js
+  s_3d6c949e7e1791::t_d1c83ecdcc31d6 713-717
+  s_3d6c949e7e1791::t_ea0b3af89c19d4 712
+lib/inventory/analyzer.js
+  s_3d6c949e7e1791::t_db0a0460451b24 108,115
+  s_3d6c949e7e1791::t_5448fe7393c599 169,203-212,226,267
+  s_3d6c949e7e1791::t_b3a0b62185d0a3 9032-9038,9040,9048-9055,9057,9062-9069
+lib/cli/managedBom.js
+  s_3d6c949e7e1791::t_205bfc49589034 3279-3282
+  s_3d6c949e7e1791::t_f03c37cd36753b 3254-3257
+lib/core/projectConfig.js
+  s_3d6c949e7e1791::t_00ad6b027ab53f 76
+lib/cli/managedBom.poku.js
+  s_3d6c949e7e1791::t_f03c37cd36753b 2876-2878,2910-2912,2938-2940
+lib/inventory/cbomutils.js
+  s_3d6c949e7e1791::t_d50ba2fa84289a 33
+  s_3d6c949e7e1791::t_c8e157c5f9b6b5 1976-1995,1997,1999,2019-2022,2024-2031,2033-2034
+  s_3d6c949e7e1791::t_f03c37cd36753b 1608-1609,2006-2009,2023
+  s_3d6c949e7e1791::t_40a195195c1287 1996,1998,2000-2005,2010-2018
+  s_3d6c949e7e1791::t_63d142ee7a7571 1566-1607,1610-1633,1639
+types/lib/inventory/cbomutils.d.ts
+  s_3d6c949e7e1791::t_b26a184da97296 10-12,14-22,24-27
+lib/inventory/cbomutils.poku.js
+  s_3d6c949e7e1791::t_f03c37cd36753b 95,123-129,131-138,169,272,354,399,434,517,577,693,809,2741-2742,2765-2767,2772-2773
+  s_3d6c949e7e1791::t_ba202cc6f53d72 652,1428,1486,1516,1534,1566,1582-1583,1670,1740,1770,1785,1809,1845,1890
+  s_3d6c949e7e1791::t_d7fc3103fc80f1 1918
+  s_3d6c949e7e1791::t_2698ff436b1d6a 1964-1968
+  s_3d6c949e7e1791::t_92a6bd9e64ff6f 2706-2740,2743-2764,2768-2771,2774-2790
+types/lib/cli/managedBom.d.ts.map
+  s_3d6c949e7e1791::t_663e3fab2d1f85 1
+types/lib/core/projectConfig.d.ts.map
+  s_3d6c949e7e1791::t_47a7e4c62f6cac 1
+types/lib/inventory/analyzer.d.ts.map
+  s_3d6c949e7e1791::t_05f3ec010154cb 1
+types/lib/inventory/cbomutils.d.ts.map
+  s_3d6c949e7e1791::t_c53b8e8dadc889 1
+types/lib/inventory/dosai.d.ts.map
+  s_3d6c949e7e1791::t_4744f5c19382ad 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "e196242a69eeba0fbb981605ebe47fff43d180ff",
+  "prompts": {},
+  "sessions": {
+    "s_3d6c949e7e1791": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_9bf120d6-7ec5-4c91-8388-7b0a82274d7e",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
