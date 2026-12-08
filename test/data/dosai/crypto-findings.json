@@ -1,0 +1,616 @@
+{
+ "Metadata": {
+  "SchemaVersion": "5.1.0",
+  "AnalyzerVersion": "5.0.0.0",
+  "AnalyzerBuild": "5.0.0+0c35f375fbcf81cf4d221c043373e8eadcf098b8",
+  "Tool": "Dosai"
+ },
+ "Assets": [
+  {
+   "Id": "cas1",
+   "AssetType": "algorithm",
+   "Name": "MD5",
+   "Family": "hash",
+   "Strength": "weak",
+   "Location": {
+    "Path": "Program.cs",
+    "FileName": "Program.cs",
+    "LineNumber": 7,
+    "ColumnNumber": 25
+   },
+   "ReachableFromEntryPoint": true,
+   "EntryPointIds": [
+    "ep:Cli#::Program.Main():void"
+   ],
+   "DataFlowSliceIds": [],
+   "Properties": {
+    "source": "roslyn",
+    "dedupeKey": "MD5\u001fhash\u001fProgram.cs\u001f7"
+   }
+  },
+  {
+   "Id": "cas2",
+   "AssetType": "algorithm",
+   "Name": "AES",
+   "Family": "symmetric",
+   "Strength": "acceptable",
+   "Standard": "NIST",
+   "Location": {
+    "Path": "Program.cs",
+    "FileName": "Program.cs",
+    "LineNumber": 10,
+    "ColumnNumber": 25
+   },
+   "ReachableFromEntryPoint": true,
+   "EntryPointIds": [
+    "ep:Cli#::Program.Main():void"
+   ],
+   "DataFlowSliceIds": [],
+   "Properties": {
+    "source": "roslyn",
+    "dedupeKey": "AES\u001fsymmetric\u001fProgram.cs\u001f10"
+   }
+  },
+  {
+   "Id": "cas3",
+   "AssetType": "algorithm",
+   "Name": "RSA",
+   "Family": "asymmetric",
+   "Strength": "acceptable",
+   "Standard": "PKCS#1",
+   "Location": {
+    "Path": "Program.cs",
+    "FileName": "Program.cs",
+    "LineNumber": 15,
+    "ColumnNumber": 25
+   },
+   "ReachableFromEntryPoint": true,
+   "EntryPointIds": [
+    "ep:Cli#::Program.Main():void"
+   ],
+   "DataFlowSliceIds": [],
+   "Properties": {
+    "source": "roslyn",
+    "dedupeKey": "RSA\u001fasymmetric\u001fProgram.cs\u001f15"
+   }
+  },
+  {
+   "Id": "cas4",
+   "AssetType": "algorithm",
+   "Name": "RSA",
+   "Family": "asymmetric",
+   "Strength": "acceptable",
+   "Standard": "PKCS#1",
+   "Location": {
+    "Path": "Program.cs",
+    "FileName": "Program.cs",
+    "LineNumber": 16,
+    "ColumnNumber": 9
+   },
+   "ReachableFromEntryPoint": true,
+   "EntryPointIds": [
+    "ep:Cli#::Program.Main():void"
+   ],
+   "DataFlowSliceIds": [],
+   "Properties": {
+    "source": "roslyn",
+    "dedupeKey": "RSA\u001fasymmetric\u001fProgram.cs\u001f16"
+   }
+  },
+  {
+   "Id": "cas6",
+   "AssetType": "algorithm",
+   "Name": "SHA-1",
+   "Family": "hash",
+   "Strength": "weak",
+   "Location": {
+    "Path": "Program.cs",
+    "FileName": "Program.cs",
+    "LineNumber": 16,
+    "ColumnNumber": 53
+   },
+   "ReachableFromEntryPoint": false,
+   "EntryPointIds": [],
+   "DataFlowSliceIds": [],
+   "Properties": {
+    "source": "csharp",
+    "dedupeKey": "SHA-1\u001fhash\u001fProgram.cs\u001f16"
+   }
+  },
+  {
+   "Id": "cas5",
+   "AssetType": "algorithm",
+   "Name": "PBKDF2",
+   "Family": "kdf",
+   "Strength": "acceptable",
+   "Standard": "PKCS#5",
+   "Location": {
+    "Path": "Program.cs",
+    "FileName": "Program.cs",
+    "LineNumber": 20,
+    "ColumnNumber": 25
+   },
+   "ReachableFromEntryPoint": true,
+   "EntryPointIds": [
+    "ep:Cli#::Program.Main():void"
+   ],
+   "DataFlowSliceIds": [],
+   "Properties": {
+    "source": "roslyn",
+    "dedupeKey": "PBKDF2\u001fkdf\u001fProgram.cs\u001f20"
+   }
+  },
+  {
+   "Id": "cas7",
+   "AssetType": "algorithm",
+   "Name": "SHA-1",
+   "Family": "hash",
+   "Strength": "weak",
+   "Location": {
+    "Path": "Program.cs",
+    "FileName": "Program.cs",
+    "LineNumber": 20,
+    "ColumnNumber": 95
+   },
+   "ReachableFromEntryPoint": false,
+   "EntryPointIds": [],
+   "DataFlowSliceIds": [],
+   "Properties": {
+    "source": "csharp",
+    "dedupeKey": "SHA-1\u001fhash\u001fProgram.cs\u001f20"
+   }
+  }
+ ],
+ "Operations": [
+  {
+   "Id": "cop1",
+   "OperationType": "use",
+   "Algorithm": "MD5",
+   "Symbol": "System.Security.Cryptography.MD5.Create()",
+   "MethodId": "Program.Main():void",
+   "MethodName": "Main",
+   "ClassName": "Program",
+   "Namespace": "<global namespace>",
+   "Code": "MD5.Create()",
+   "Location": {
+    "Path": "Program.cs",
+    "FileName": "Program.cs",
+    "LineNumber": 7,
+    "ColumnNumber": 25
+   },
+   "ReachableFromEntryPoint": true,
+   "EntryPointIds": [
+    "ep:Cli#::Program.Main():void"
+   ],
+   "DataFlowSliceIds": [],
+   "Properties": {
+    "source": "roslyn",
+    "dedupeKey": "MD5\u001fuse\u001fProgram.cs\u001f7"
+   }
+  },
+  {
+   "Id": "cop2",
+   "OperationType": "encrypt/decrypt",
+   "Algorithm": "AES",
+   "Symbol": "System.Security.Cryptography.Aes.Create()",
+   "MethodId": "Program.Main():void",
+   "MethodName": "Main",
+   "ClassName": "Program",
+   "Namespace": "<global namespace>",
+   "Code": "Aes.Create()",
+   "Location": {
+    "Path": "Program.cs",
+    "FileName": "Program.cs",
+    "LineNumber": 10,
+    "ColumnNumber": 25
+   },
+   "ReachableFromEntryPoint": true,
+   "EntryPointIds": [
+    "ep:Cli#::Program.Main():void"
+   ],
+   "DataFlowSliceIds": [],
+   "Properties": {
+    "source": "roslyn",
+    "dedupeKey": "AES\u001fencrypt/decrypt\u001fProgram.cs\u001f10"
+   }
+  },
+  {
+   "Id": "cop3",
+   "OperationType": "sign/encrypt",
+   "Algorithm": "RSA",
+   "Symbol": "System.Security.Cryptography.RSA.Create(int)",
+   "MethodId": "Program.Main():void",
+   "MethodName": "Main",
+   "ClassName": "Program",
+   "Namespace": "<global namespace>",
+   "Code": "RSA.Create(1024)",
+   "Location": {
+    "Path": "Program.cs",
+    "FileName": "Program.cs",
+    "LineNumber": 15,
+    "ColumnNumber": 25
+   },
+   "ReachableFromEntryPoint": true,
+   "EntryPointIds": [
+    "ep:Cli#::Program.Main():void"
+   ],
+   "DataFlowSliceIds": [],
+   "Properties": {
+    "source": "roslyn",
+    "dedupeKey": "RSA\u001fsign/encrypt\u001fProgram.cs\u001f15"
+   }
+  },
+  {
+   "Id": "cop4",
+   "OperationType": "sign/encrypt",
+   "Algorithm": "RSA",
+   "Symbol": "System.Security.Cryptography.RSA.SignData(byte[],System.Security.Cryptography.HashAlgorithmName,System.Security.Cryptography.RSASignaturePadding)",
+   "MethodId": "Program.Main():void",
+   "MethodName": "Main",
+   "ClassName": "Program",
+   "Namespace": "<global namespace>",
+   "Code": "rsa.SignData(new byte[4], HashAlgorithmName.SHA1, RSASignaturePadding.Pkcs1)",
+   "Location": {
+    "Path": "Program.cs",
+    "FileName": "Program.cs",
+    "LineNumber": 16,
+    "ColumnNumber": 9
+   },
+   "ReachableFromEntryPoint": true,
+   "EntryPointIds": [
+    "ep:Cli#::Program.Main():void"
+   ],
+   "DataFlowSliceIds": [],
+   "Properties": {
+    "source": "roslyn",
+    "dedupeKey": "RSA\u001fsign/encrypt\u001fProgram.cs\u001f16"
+   }
+  },
+  {
+   "Id": "cop6",
+   "OperationType": "use",
+   "Algorithm": "SHA-1",
+   "Symbol": "SHA1",
+   "MethodName": "",
+   "ClassName": "",
+   "Namespace": "",
+   "Code": "rsa.SignData(new byte[4], HashAlgorithmName.SHA1, RSASignaturePadding.Pkcs1);",
+   "Location": {
+    "Path": "Program.cs",
+    "FileName": "Program.cs",
+    "LineNumber": 16,
+    "ColumnNumber": 53
+   },
+   "ReachableFromEntryPoint": false,
+   "EntryPointIds": [],
+   "DataFlowSliceIds": [],
+   "Properties": {
+    "source": "csharp",
+    "dedupeKey": "SHA-1\u001fuse\u001fProgram.cs\u001f16"
+   }
+  },
+  {
+   "Id": "cop5",
+   "OperationType": "key-derivation",
+   "Algorithm": "PBKDF2",
+   "Symbol": "System.Security.Cryptography.Rfc2898DeriveBytes..ctor(string,byte[],int,System.Security.Cryptography.HashAlgorithmName)",
+   "MethodId": "Program.Main():void",
+   "MethodName": "Main",
+   "ClassName": "Program",
+   "Namespace": "<global namespace>",
+   "Code": "new Rfc2898DeriveBytes(password, new byte[8], 1000, HashAlgorithmName.SHA1)",
+   "Location": {
+    "Path": "Program.cs",
+    "FileName": "Program.cs",
+    "LineNumber": 20,
+    "ColumnNumber": 25
+   },
+   "ReachableFromEntryPoint": true,
+   "EntryPointIds": [
+    "ep:Cli#::Program.Main():void"
+   ],
+   "DataFlowSliceIds": [],
+   "Properties": {
+    "source": "roslyn",
+    "dedupeKey": "PBKDF2\u001fkey-derivation\u001fProgram.cs\u001f20"
+   }
+  },
+  {
+   "Id": "cop7",
+   "OperationType": "use",
+   "Algorithm": "SHA-1",
+   "Symbol": "SHA1",
+   "MethodName": "",
+   "ClassName": "",
+   "Namespace": "",
+   "Code": "using var kdf = new Rfc2898DeriveBytes(password, new byte[8], 1000, HashAlgorithmName.SHA1);",
+   "Location": {
+    "Path": "Program.cs",
+    "FileName": "Program.cs",
+    "LineNumber": 20,
+    "ColumnNumber": 95
+   },
+   "ReachableFromEntryPoint": false,
+   "EntryPointIds": [],
+   "DataFlowSliceIds": [],
+   "Properties": {
+    "source": "csharp",
+    "dedupeKey": "SHA-1\u001fuse\u001fProgram.cs\u001f20"
+   }
+  }
+ ],
+ "Materials": [],
+ "Findings": [
+  {
+   "Id": "cf1",
+   "RuleId": "DOSAI-CRYPTO-WEAK-HASH-MD5",
+   "Severity": "High",
+   "Confidence": "High",
+   "Summary": "MD5 hashing was detected.",
+   "Recommendation": "Use SHA-256 or stronger for integrity, and password-specific hashing for passwords.",
+   "Cwe": "CWE-328",
+   "MethodId": "Program.Main():void",
+   "AssetIds": [
+    "cas1"
+   ],
+   "OperationIds": [
+    "cop1"
+   ],
+   "MaterialIds": [],
+   "Location": {
+    "Path": "Program.cs",
+    "FileName": "Program.cs",
+    "LineNumber": 7,
+    "ColumnNumber": 25
+   },
+   "ReachableFromEntryPoint": true,
+   "EntryPointIds": [
+    "ep:Cli#::Program.Main():void"
+   ],
+   "DataFlowSliceIds": [],
+   "SourceMaterialIds": [],
+   "SinkOperationIds": [
+    "cop1"
+   ],
+   "Properties": {
+    "dedupeKey": "DOSAI-CRYPTO-WEAK-HASH-MD5\u001fProgram.cs\u001f7",
+    "sinkOperationIds": "cop1"
+   }
+  },
+  {
+   "Id": "cf2",
+   "RuleId": "DOSAI-CRYPTO-ECB-MODE",
+   "Severity": "High",
+   "Confidence": "High",
+   "Summary": "ECB cipher mode is used.",
+   "Recommendation": "Use an authenticated mode such as AES-GCM, or CBC with random IV and authentication.",
+   "Cwe": "CWE-327",
+   "MethodId": "Program.Main():void",
+   "AssetIds": [],
+   "OperationIds": [],
+   "MaterialIds": [],
+   "Location": {
+    "Path": "Program.cs",
+    "FileName": "Program.cs",
+    "LineNumber": 11,
+    "ColumnNumber": 12
+   },
+   "ReachableFromEntryPoint": true,
+   "EntryPointIds": [
+    "ep:Cli#::Program.Main():void"
+   ],
+   "DataFlowSliceIds": [],
+   "SourceMaterialIds": [],
+   "SinkOperationIds": [],
+   "Properties": {
+    "dedupeKey": "DOSAI-CRYPTO-ECB-MODE\u001fProgram.cs\u001f11"
+   }
+  },
+  {
+   "Id": "cf3",
+   "RuleId": "DOSAI-CRYPTO-WEAK-KEY-SIZE",
+   "Severity": "High",
+   "Confidence": "High",
+   "Summary": "RSA key size 1024 bits is below 2048.",
+   "Recommendation": "Use RSA keys of at least 2048 bits (3072 for use beyond 2030), or ECDSA P-256 or stronger.",
+   "Cwe": "CWE-326",
+   "MethodId": "Program.Main():void",
+   "AssetIds": [],
+   "OperationIds": [],
+   "MaterialIds": [],
+   "Location": {
+    "Path": "Program.cs",
+    "FileName": "Program.cs",
+    "LineNumber": 15,
+    "ColumnNumber": 25
+   },
+   "ReachableFromEntryPoint": true,
+   "EntryPointIds": [
+    "ep:Cli#::Program.Main():void"
+   ],
+   "DataFlowSliceIds": [],
+   "SourceMaterialIds": [],
+   "SinkOperationIds": [
+    "cop3"
+   ],
+   "Properties": {
+    "dedupeKey": "DOSAI-CRYPTO-WEAK-KEY-SIZE\u001fProgram.cs\u001f15",
+    "sinkOperationIds": "cop3"
+   }
+  },
+  {
+   "Id": "cf7",
+   "RuleId": "DOSAI-CRYPTO-WEAK-HASH-SHA1",
+   "Severity": "Medium",
+   "Confidence": "High",
+   "Summary": "SHA-1 hashing was detected.",
+   "Recommendation": "Use SHA-256 or stronger, unless required only for legacy non-security identifiers.",
+   "Cwe": "CWE-328",
+   "AssetIds": [
+    "cas6"
+   ],
+   "OperationIds": [
+    "cop6"
+   ],
+   "MaterialIds": [],
+   "Location": {
+    "Path": "Program.cs",
+    "FileName": "Program.cs",
+    "LineNumber": 16,
+    "ColumnNumber": 53
+   },
+   "ReachableFromEntryPoint": false,
+   "EntryPointIds": [],
+   "DataFlowSliceIds": [],
+   "SourceMaterialIds": [],
+   "SinkOperationIds": [
+    "cop6",
+    "cop4"
+   ],
+   "Properties": {
+    "dedupeKey": "DOSAI-CRYPTO-WEAK-HASH-SHA1\u001fProgram.cs\u001f16",
+    "sinkOperationIds": "cop6,cop4"
+   }
+  },
+  {
+   "Id": "cf4",
+   "RuleId": "DOSAI-CRYPTO-LOW-PBKDF2-ITERATIONS",
+   "Severity": "Medium",
+   "Confidence": "High",
+   "Summary": "PBKDF2 iteration count 1000 is below the recommended baseline.",
+   "Recommendation": "Use at least 100,000 iterations, and prefer current platform guidance.",
+   "Cwe": "CWE-916",
+   "MethodId": "Program.Main():void",
+   "AssetIds": [],
+   "OperationIds": [],
+   "MaterialIds": [],
+   "Location": {
+    "Path": "Program.cs",
+    "FileName": "Program.cs",
+    "LineNumber": 20,
+    "ColumnNumber": 25
+   },
+   "ReachableFromEntryPoint": true,
+   "EntryPointIds": [
+    "ep:Cli#::Program.Main():void"
+   ],
+   "DataFlowSliceIds": [],
+   "SourceMaterialIds": [],
+   "SinkOperationIds": [
+    "cop5",
+    "cop7"
+   ],
+   "Properties": {
+    "dedupeKey": "DOSAI-CRYPTO-LOW-PBKDF2-ITERATIONS\u001fProgram.cs\u001f20",
+    "sinkOperationIds": "cop5,cop7"
+   }
+  },
+  {
+   "Id": "cf5",
+   "RuleId": "DOSAI-CRYPTO-WEAK-KDF-PRF",
+   "Severity": "Medium",
+   "Confidence": "High",
+   "Summary": "PBKDF2 uses HMAC-SHA1 as its pseudorandom function.",
+   "Recommendation": "Pass HashAlgorithmName.SHA256 or stronger to Rfc2898DeriveBytes.Pbkdf2.",
+   "Cwe": "CWE-916",
+   "MethodId": "Program.Main():void",
+   "AssetIds": [],
+   "OperationIds": [],
+   "MaterialIds": [],
+   "Location": {
+    "Path": "Program.cs",
+    "FileName": "Program.cs",
+    "LineNumber": 20,
+    "ColumnNumber": 25
+   },
+   "ReachableFromEntryPoint": true,
+   "EntryPointIds": [
+    "ep:Cli#::Program.Main():void"
+   ],
+   "DataFlowSliceIds": [],
+   "SourceMaterialIds": [],
+   "SinkOperationIds": [
+    "cop5",
+    "cop7"
+   ],
+   "Properties": {
+    "dedupeKey": "DOSAI-CRYPTO-WEAK-KDF-PRF\u001fProgram.cs\u001f20",
+    "sinkOperationIds": "cop5,cop7"
+   }
+  },
+  {
+   "Id": "cf6",
+   "RuleId": "DOSAI-CRYPTO-OBSOLETE-API",
+   "Severity": "Low",
+   "Confidence": "High",
+   "Summary": "The Rfc2898DeriveBytes constructors are obsolete. (diagnostic SYSLIB0060)",
+   "Recommendation": "Use the static Rfc2898DeriveBytes.Pbkdf2 method.",
+   "Cwe": "CWE-477",
+   "MethodId": "Program.Main():void",
+   "AssetIds": [],
+   "OperationIds": [],
+   "MaterialIds": [],
+   "Location": {
+    "Path": "Program.cs",
+    "FileName": "Program.cs",
+    "LineNumber": 20,
+    "ColumnNumber": 25
+   },
+   "ReachableFromEntryPoint": true,
+   "EntryPointIds": [
+    "ep:Cli#::Program.Main():void"
+   ],
+   "DataFlowSliceIds": [],
+   "SourceMaterialIds": [],
+   "SinkOperationIds": [
+    "cop5",
+    "cop7"
+   ],
+   "Properties": {
+    "dedupeKey": "DOSAI-CRYPTO-OBSOLETE-API\u001fProgram.cs\u001f20",
+    "diagnostic": "SYSLIB0060",
+    "sinkOperationIds": "cop5,cop7"
+   }
+  },
+  {
+   "Id": "cf8",
+   "RuleId": "DOSAI-CRYPTO-WEAK-HASH-SHA1",
+   "Severity": "Medium",
+   "Confidence": "High",
+   "Summary": "SHA-1 hashing was detected.",
+   "Recommendation": "Use SHA-256 or stronger, unless required only for legacy non-security identifiers.",
+   "Cwe": "CWE-328",
+   "AssetIds": [
+    "cas7"
+   ],
+   "OperationIds": [
+    "cop7"
+   ],
+   "MaterialIds": [],
+   "Location": {
+    "Path": "Program.cs",
+    "FileName": "Program.cs",
+    "LineNumber": 20,
+    "ColumnNumber": 95
+   },
+   "ReachableFromEntryPoint": false,
+   "EntryPointIds": [],
+   "DataFlowSliceIds": [],
+   "SourceMaterialIds": [],
+   "SinkOperationIds": [
+    "cop7",
+    "cop5"
+   ],
+   "Properties": {
+    "dedupeKey": "DOSAI-CRYPTO-WEAK-HASH-SHA1\u001fProgram.cs\u001f20",
+    "sinkOperationIds": "cop7,cop5"
+   }
+  }
+ ],
+ "CryptoDataFlows": {
+  "EntryPoints": [],
+  "Nodes": [],
+  "Edges": [],
+  "Slices": []
+ }
+}
