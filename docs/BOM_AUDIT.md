@@ -807,6 +807,9 @@ Rules that evaluate cryptographic assets in a CBOM for weak or deprecated algori
 | CBC-008 | medium   | RSA public exponent that FIPS 186-5 does not allow for signature keys: even, 2^16 or below, or 2^256 or above   |
 | CBC-009 | low      | Certificate with `cdx:crypto:parseIssues` or `cdx:crypto:certificateReadable=false`, which strict TLS stacks refuse |
 | CBC-010 | medium   | Certificate carries a HashML-DSA public key, which RFC 9881 section 8.3 forbids in X.509 |
+| CBC-011 | high     | CA certificate whose key is ECDSA P-256, which Chrome stops trusting on 15 March 2027 |
+| CBC-012 | low      | Host trust store holds a CA certificate whose key is ECDSA P-256                                        |
+| CBC-013 | high     | Certificate issued under an ECDSA P-256 CA key, matched by `issuerSpkiSha256` or `authorityKeyId`       |
 | CBS-007 | medium   | TLS group configuration in nginx, Apache, openssl.cnf or java.security that leaves out post-quantum key exchange |
 | CBS-008 | low      | Observed TLS client offered no post-quantum key exchange (a `dynamic-<host>-<port>` service with `cdx:crypto:tls:pqOutcome` of `not-offered`) |
 
@@ -825,6 +828,32 @@ CBC-010 fires on the certificate whose `cdx:crypto:parseIssues` carries
 whose algorithm is one of the HashML-DSA pre-hash key forms (RFC 9881
 section 8.3). It states the conformance fact only; it is not a judgment
 about the security level.
+
+CBC-011 and CBC-013 carry the CA-key distrust Chrome announced on
+3 December 2026: from 15 March 2027 it stops trusting certification
+authority keys that use ECDSA P-256, so a site whose certificate chains
+through such a CA gets a full-page interstitial
+([the announcement](https://blog.google/security/keeping-https-connections-safe-in-chrome/)).
+The key is recognised through its public-key component (ECDSA-P256, or the
+ECDH name when the key's only recorded use is agreement), reached from the
+certificate either through `relatedCryptographicAssets` or through
+`certificateProperties.subjectPublicKeyRef`, the shape safer-exec writes.
+CBC-013 matches the issuer the way CBC-004 matches the Go-distrusted keys:
+by `cdx:crypto:issuerSpkiSha256` or `cdx:crypto:unverifiedIssuerSpkiSha256`
+against the P-256 public-key components, and by `authorityKeyId` against a
+P-256 CA's `subjectKeyId`. A leaf whose own key is P-256 stays out: Chrome
+distrusts CA keys, not leaf keys.
+
+The engine's severity is static per rule, so the trust-store case the
+issue asks to keep quiet is its own rule id: CBC-011 reports a P-256 CA a
+server presents or a bundle ships at high severity, and CBC-012 reports
+one that sits in a host trust store at low. A certificate counts as in a
+trust store when `cdx:crypto:hostStore` is set or `cdx:crypto:trustDomain`
+is one of the named domains the trustinspector plugin derives from the
+path (ca-store, apt, rpm, apk); `generic` is what a plain directory scan
+writes and keeps the full severity, otherwise every scanned CA would read
+as trust material. For an observed chain, CBC-011's evidence names the
+servers under `presentedBy`, from the certificate's `tls://` occurrences.
 
 CBC-005 and CBC-006 decide "classical" from the certificate's key and
 signature algorithm OIDs: the same set of OIDs whose algorithm components

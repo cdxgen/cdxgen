@@ -608,6 +608,147 @@
       "keyAlgorithmOid": $prop($, 'cdx:crypto:publicKeyAlgorithmOid')
     }
 
+# Chrome announced on 3 December 2026 that from 15 March 2027 it will stop
+# trusting certification authority keys that use ECDSA P-256 (secp256r1).
+# https://blog.google/security/keeping-https-connections-safe-in-chrome/
+# The CA key is recognised through its public-key component (the ECDH name
+# when the key's only recorded use is agreement), reached from the
+# certificate either through relatedCryptographicAssets or through
+# subjectPublicKeyRef, the shape safer-exec writes. The P-256 leaf rule
+# matches the issuer the same way CBC-004 matches the Go-distrusted keys.
+# The trustinspector plugin derives cdx:crypto:trustDomain from the file
+# path and writes "generic" for a file outside the apt, rpm, apk and ca
+# trust directories, so only a named trust domain counts as a host trust
+# store here; a plain directory scan stays at full severity.
+- id: CBC-011
+  name: "CA certificate with an ECDSA P-256 key, which Chrome stops trusting on 15 March 2027"
+  description: "Chrome stops trusting certification authority keys that use ECDSA P-256 (secp256r1) on 15 March 2027, and a site whose certificate chains through such a CA gets a full-page interstitial from that date. A CA that sits in a host trust store is reported at low severity by CBC-012; this rule is for a CA a server presents or a bundle ships."
+  severity: high
+  category: cbom-security
+  dry-run-support: full
+  condition: |
+    (
+      $p256 := components[
+        cryptoProperties.assetType = 'related-crypto-material'
+        and name in ['ECDSA-P256', 'ECDH-P256']
+      ]."bom-ref";
+      components[
+        cryptoProperties.assetType = 'certificate'
+        and ($prop($, 'cdx:crypto:certRole') in ['root', 'intermediate'] or $prop($, 'cdx:crypto:isCA') = 'true')
+        and (
+          cryptoProperties.certificateProperties.subjectPublicKeyRef in $p256
+          or $exists(cryptoProperties.certificateProperties.relatedCryptographicAssets[type = 'publicKey' and ref in $p256])
+        )
+        and $prop($, 'cdx:crypto:hostStore') = null
+        and ($prop($, 'cdx:crypto:trustDomain') = null or $prop($, 'cdx:crypto:trustDomain') = 'generic')
+      ]
+    )
+  location: |
+    {
+      "bomRef": $firstNonEmpty($."bom-ref", bom.serialNumber)
+    }
+  message: "CA certificate '{{ name }}' has an ECDSA P-256 key, which Chrome stops trusting on 15 March 2027"
+  mitigation: "Replace the certificate with one issued by a CA whose key is not ECDSA P-256 (P-384 meets CNSA 1.0) before 15 March 2027, and remove the old one from every server chain and bundle that ships it. https://blog.google/security/keeping-https-connections-safe-in-chrome/"
+  evidence: |
+    {
+      "subject": cryptoProperties.certificateProperties.subjectName,
+      "presentedBy": $filter(evidence.occurrences.location, function($l) { $contains($l, 'tls://') }),
+      "hostStore": $prop($, 'cdx:crypto:hostStore'),
+      "trustDomain": $prop($, 'cdx:crypto:trustDomain')
+    }
+
+- id: CBC-012
+  name: "Host trust store holds a CA certificate with an ECDSA P-256 key"
+  description: "A host trust store (a named cdx:crypto:trustDomain such as ca-store, apt, rpm or apk, or a cdx:crypto:hostStore entry) contains a CA certificate whose key is ECDSA P-256 (secp256r1), which Chrome stops trusting on 15 March 2027. Shipping the root is not itself a mistake; the finding marks the trust that goes away, and the services that must not chain through it any more."
+  severity: low
+  category: cbom-security
+  dry-run-support: full
+  condition: |
+    (
+      $p256 := components[
+        cryptoProperties.assetType = 'related-crypto-material'
+        and name in ['ECDSA-P256', 'ECDH-P256']
+      ]."bom-ref";
+      components[
+        cryptoProperties.assetType = 'certificate'
+        and ($prop($, 'cdx:crypto:certRole') in ['root', 'intermediate'] or $prop($, 'cdx:crypto:isCA') = 'true')
+        and (
+          cryptoProperties.certificateProperties.subjectPublicKeyRef in $p256
+          or $exists(cryptoProperties.certificateProperties.relatedCryptographicAssets[type = 'publicKey' and ref in $p256])
+        )
+        and (
+          $prop($, 'cdx:crypto:hostStore') != null
+          or (
+            $prop($, 'cdx:crypto:trustDomain') != null
+            and $prop($, 'cdx:crypto:trustDomain') != 'generic'
+          )
+        )
+      ]
+    )
+  location: |
+    {
+      "bomRef": $firstNonEmpty($."bom-ref", bom.serialNumber)
+    }
+  message: "Host trust store CA certificate '{{ name }}' has an ECDSA P-256 key, which Chrome stops trusting on 15 March 2027"
+  mitigation: "The root can stay in the trust store until Chrome drops it on 15 March 2027, but nothing deployed should chain through it any more; re-issue the certificates that still validate through a P-256 CA. https://blog.google/security/keeping-https-connections-safe-in-chrome/"
+  evidence: |
+    {
+      "subject": cryptoProperties.certificateProperties.subjectName,
+      "presentedBy": $filter(evidence.occurrences.location, function($l) { $contains($l, 'tls://') }),
+      "hostStore": $prop($, 'cdx:crypto:hostStore'),
+      "trustDomain": $prop($, 'cdx:crypto:trustDomain')
+    }
+
+- id: CBC-013
+  name: "Certificate issued under an ECDSA P-256 CA key"
+  description: "The certificate chains to a CA whose key is ECDSA P-256 (secp256r1). Chrome stops trusting those CA keys on 15 March 2027, so the certificate stops validating in Chrome from that date even though its own key is fine; the CA keys are what Chrome distrusts, not leaf keys. The issuer is matched by the SHA-256 of its SubjectPublicKeyInfo and by its subjectKeyIdentifier, the way CBC-004 matches the Go-distrusted keys."
+  severity: high
+  category: cbom-security
+  dry-run-support: full
+  condition: |
+    (
+      $p256 := components[
+        cryptoProperties.assetType = 'related-crypto-material'
+        and name in ['ECDSA-P256', 'ECDH-P256']
+      ]."bom-ref";
+      $p256Spkis := components[
+        cryptoProperties.assetType = 'related-crypto-material'
+        and name in ['ECDSA-P256', 'ECDH-P256']
+      ].properties[name = 'cdx:crypto:spkiSha256'].value[$ != null].$lowercase($);
+      $p256Skis := components[
+        cryptoProperties.assetType = 'certificate'
+        and ($prop($, 'cdx:crypto:certRole') in ['root', 'intermediate'] or $prop($, 'cdx:crypto:isCA') = 'true')
+        and (
+          cryptoProperties.certificateProperties.subjectPublicKeyRef in $p256
+          or $exists(cryptoProperties.certificateProperties.relatedCryptographicAssets[type = 'publicKey' and ref in $p256])
+        )
+      ].properties[name = 'cdx:crypto:subjectKeyId'].value[$ != null].$lowercase($);
+      components[
+        cryptoProperties.assetType = 'certificate'
+        and $not($prop($, 'cdx:crypto:certRole') in ['root', 'intermediate'])
+        and $prop($, 'cdx:crypto:isCA') != 'true'
+        and (
+          $count(properties[name = 'cdx:crypto:issuerSpkiSha256' or name = 'cdx:crypto:unverifiedIssuerSpkiSha256'].value[$lowercase($) in $p256Spkis]) > 0
+          or (
+            $prop($, 'cdx:crypto:authorityKeyId') != null
+            and $lowercase($nullSafeProp($, 'cdx:crypto:authorityKeyId')) in $p256Skis
+          )
+        )
+      ]
+    )
+  location: |
+    {
+      "bomRef": $firstNonEmpty($."bom-ref", bom.serialNumber)
+    }
+  message: "Certificate '{{ name }}' was issued under an ECDSA P-256 CA key"
+  mitigation: "Re-issue the certificate from a CA whose key is not ECDSA P-256 (P-384 meets CNSA 1.0) before 15 March 2027 and redeploy the new chain. https://blog.google/security/keeping-https-connections-safe-in-chrome/"
+  evidence: |
+    {
+      "authorityKeyId": $prop($, 'cdx:crypto:authorityKeyId'),
+      "issuerSpkiSha256": properties[name = 'cdx:crypto:issuerSpkiSha256' or name = 'cdx:crypto:unverifiedIssuerSpkiSha256'].value,
+      "subject": cryptoProperties.certificateProperties.subjectName
+    }
+
 # TLS key-exchange group configuration, read from nginx, Apache, openssl.cnf
 # and java.security (cdx:crypto:tls:configured* properties), and the
 # handshakes a traced run observed on the egress services

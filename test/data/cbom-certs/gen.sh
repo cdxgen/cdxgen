@@ -22,6 +22,12 @@
 #       twin, and a P-256 key whose only usage is keyAgreement
 #   generated/composite-root.crt  self-signed root whose key and signature
 #       OIDs carry the RFC 10073 composite identifier (issue 4983)
+#   generated/p256-rootA.pem p256-intA.pem p256-leafA.pem
+#   generated/p256-rootB.pem p256-intB.pem p256-leafB.pem
+#   generated/p256-intC.pem p256-leafC.pem
+#       the issue 4977 chains: P-256 at every level, a P-256 intermediate
+#       under a P-384 root with an RSA leaf, and the P-384 control chain
+#       with a P-256 leaf
 #   generated/network_security_config.xml   Android SPKI pin of intA
 #   report-2-rootfs.json report-2-certs.json   trustinspector report-2 fixtures
 #   report-1-rootfs.json                        trustinspector report-1 fixture
@@ -217,42 +223,38 @@ lines = [b[at : at + 64] for at in range(0, len(b), 64)]
 open(sys.argv[2], "w").write(
     "-----BEGIN CERTIFICATE-----\n" + "\n".join(lines) + "\n-----END CERTIFICATE-----\n"
 )
-PYEOF'
-import base64, sys
-
-pem = open(sys.argv[1]).read()
-der = bytearray(
-    base64.b64decode("".join(line for line in pem.splitlines() if not line.startswith("-----")))
-)
-old = bytes([0x06, 0x09, 0x60, 0x86, 0x48, 0x01, 0x65, 0x03, 0x04, 0x03, 0x12])
-new = bytes([0x06, 0x08, 0x2B, 0x06, 0x01, 0x05, 0x05, 0x07, 0x06, 0x2E])
-offsets = []
-cursor = 0
-while True:
-    at = der.find(old, cursor)
-    if at < 0:
-        break
-    offsets.append(at)
-    cursor = at + 1
-out = bytearray(bytes(der).replace(old, new))
-for at in reversed(offsets):
-    out[at - 1] -= 1  # the AlgorithmIdentifier SEQUENCE wrapping the OID
-    wrapper = at - 2 - (0x0b + 2) - 4
-    if out[wrapper] == 0x30 and out[wrapper + 1] == 0x82:
-        length = int.from_bytes(out[wrapper + 2 : wrapper + 4], "big") - 1
-        out[wrapper + 2 : wrapper + 4] = length.to_bytes(2, "big")
-# The tbsCertificate holds two of the OIDs (its signature algorithm and the
-# one inside the SubjectPublicKeyInfo), the certificate holds all three.
-length = int.from_bytes(out[2:4], "big") - len(offsets)
-out[2:4] = length.to_bytes(2, "big")
-length = int.from_bytes(out[6:8], "big") - (len(offsets) - 1)
-out[6:8] = length.to_bytes(2, "big")
-b = base64.encodebytes(bytes(out)).decode().replace("\n", "")
-lines = [b[at : at + 64] for at in range(0, len(b), 64)]
-open(sys.argv[2], "w").write(
-    "-----BEGIN CERTIFICATE-----\n" + "\n".join(lines) + "\n-----END CERTIFICATE-----\n"
-)
 PYEOF
+
+# The three chains of issue 4977: chain A is P-256 at every level, chain B
+# puts a P-256 intermediate under a P-384 root and signs an RSA leaf, and
+# chain C is the control, with P-384 CAs and a P-256 leaf (Chrome distrusts
+# CA keys, not leaf keys). The CNs match the issue's reproducer.
+printf 'basicConstraints=critical,CA:true\nkeyUsage=critical,keyCertSign,cRLSign\nsubjectKeyIdentifier=hash\nauthorityKeyIdentifier=keyid\n' > p256-ca.ext
+p256_root() { # p256_root <file> <curve> <cn>
+  "$openssl_bin" genpkey -algorithm EC -pkeyopt ec_paramgen_curve:$2 -out $1.key
+  "$openssl_bin" req -x509 -new -key $1.key -subj "/CN=$3" -days 1825 \
+    -addext basicConstraints=critical,CA:TRUE -addext keyUsage=critical,keyCertSign,cRLSign -out "$gen/$1.pem"
+}
+p256_issue() { # p256_issue <file> <issuer-file> <days> <ext> <cn> <genpkey-args...>
+  n=$1 i=$2 d=$3 e=$4 cn=$5; shift 5
+  "$openssl_bin" genpkey "$@" -out $n.key
+  "$openssl_bin" req -new -key $n.key -subj "/CN=$cn" -out $n.csr
+  "$openssl_bin" x509 -req -in $n.csr -CA "$gen/$i.pem" -CAkey $i.key -days $d -extfile $e -out "$gen/$n.pem"
+}
+p256_int() { p256_issue $1 $3 1460 p256-ca.ext "$4" -algorithm EC -pkeyopt ec_paramgen_curve:$2; }
+p256_leaf() {
+  n=$1 i=$2 cn=$3; shift 3
+  printf 'basicConstraints=critical,CA:false\nkeyUsage=critical,digitalSignature\nextendedKeyUsage=serverAuth\nsubjectAltName=DNS:%s\nauthorityKeyIdentifier=keyid\n' $cn > $n.ext
+  p256_issue $n $i 90 $n.ext $cn "$@"
+}
+p256_root p256-rootA P-256 "Repro P-256 Root A"
+p256_int p256-intA P-256 p256-rootA "Repro P-256 Intermediate A"
+p256_leaf p256-leafA p256-intA shop.example.test -algorithm EC -pkeyopt ec_paramgen_curve:P-256
+p256_root p256-rootB P-384 "Repro P-384 Root B"
+p256_int p256-intB P-256 p256-rootB "Repro P-256 Intermediate B"
+p256_leaf p256-leafB p256-intB api.example.test -algorithm RSA -pkeyopt rsa_keygen_bits:2048
+p256_int p256-intC P-384 p256-rootB "Repro P-384 Intermediate C"
+p256_leaf p256-leafC p256-intC ok.example.test -algorithm EC -pkeyopt ec_paramgen_curve:P-256
 
 # trustinspector JSON fixtures: run the real tool over a scratch rootfs that
 # holds the generated fixtures, so tests can exercise report-1 and report-2
