@@ -95,9 +95,14 @@ through the helpers in `lib/inventory/dosai.js`:
   reads with `--sections` unless the scan will run evidence analysis (evinse
   reuses and persists the full report),
 - `createDosaiDataFlowSlice` runs `dosai dataflows`,
-- `createDosaiCryptoAnalysis` runs `dosai crypto` with
-  `--crypto-dataflows none` (cdxgen reads only the assets, operations, and
-  materials).
+- `createDosaiCryptoAnalysis` runs `dosai crypto`. An evidence run
+  (`--evidence`, or the `cbom` command, which turns evidence on) keeps the
+  data-flow graph and persists the report as `dosai-crypto.json` next to the
+  semantics slices, so cdx-audit and a reviewer can read the per-record
+  reachability (issue 4956). Any other crypto run passes
+  `--crypto-dataflows none` and keeps the report in its temporary
+  directory: cdxgen reads only the assets, operations, materials and
+  findings.
 
 The default invocation attaches occurrence evidence from the methods slice:
 
