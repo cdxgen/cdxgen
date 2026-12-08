@@ -1176,6 +1176,9 @@ The built-in BOM audit categories `golem-security`, `golem-performance`, and `go
 | `cdx:golem:crypto:strength`       | Conservative strength classification from Golem.                   |
 | `cdx:golem:crypto:symbol`         | Safe symbol name associated with the crypto asset.                 |
 | `cdx:golem:crypto:usageScope`     | Usage scope associated with the crypto asset.                      |
+| `cdx:golem:tls:minVersionSource`  | How the per-site `crypto/tls.Config` record's minimum version was read: `constant` (a named constant resolved), `literal` (a plain numeric literal) or `unknown` (a runtime expression; no version is recorded from it). `maxVersionSource`, `groupsSource` and `suitesSource` name the other three facts the same way. |
+
+On the same per-site TLS component the mapping writes `cdx:crypto:tls:configuredGroups` and `cdx:crypto:tls:configuredHybridPq`, documented with the configuration-file reader. The program-wide `tlsmlkem` and `tlssecpmlkem` GODEBUG settings a Go main module states travel as `cdx:godebug:tlsmlkem` and `cdx:godebug:tlssecpmlkem` on the metadata component, with `cdx:godebug:<name>:sources` listing the `path:line` places that state the setting.
 
 <a id="rusi-rust-evinse-evidence"></a>
 
