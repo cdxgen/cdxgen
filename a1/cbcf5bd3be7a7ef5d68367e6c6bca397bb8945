@@ -1,0 +1,40 @@
+lib/cli/index.js
+  s_3a9351ee0629ee::t_d10c6833cda823 1506
+  s_3a9351ee0629ee::t_92ae241dd32e1a 2623-2627,2650-2661
+  s_3a9351ee0629ee::t_f1f5e563178efb 2662
+lib/cli/managedBom.js
+  s_3a9351ee0629ee::t_32718a0d9c608b 3302-3305,3309
+  s_3a9351ee0629ee::t_eecda22ef495a0 2881
+  s_3a9351ee0629ee::t_fc8ad1346eb27b 2886-2888
+  s_3a9351ee0629ee::t_5fcb04ba50cf22 3324
+lib/inventory/cbomutils.js
+  s_3a9351ee0629ee::t_8bbb018daeeb06 2209
+  s_3a9351ee0629ee::t_ba1712a4733d4b 2333,2337,2343-2363,2365-2366
+  s_3a9351ee0629ee::t_2c664b774a49b6 2046-2089,2091-2100,2105-2106,2108-2115,2132-2167,2199
+test/data/dosai/crypto-findings.json
+  s_3a9351ee0629ee::t_4e023f1b29c6c0 1-616
+lib/cli/managedBom.poku.js
+  s_3a9351ee0629ee::t_29bac437ab643b 2895-2904,2906-2908
+  s_3a9351ee0629ee::t_56e296a25616ae 2871,2935
+lib/inventory/cbomutils.poku.js
+  s_3a9351ee0629ee::t_c5b389ccafb2c7 978,1077,1144,1209,1296,2646,2701
+  s_3a9351ee0629ee::t_ee3ac84360f0ad 1-7
+  s_3a9351ee0629ee::t_7b040b99800748 2774-2776,2783-2790
+  s_3a9351ee0629ee::t_870356a6011abc 2711-2773,2777-2782,2791-2863
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "a1cbcf5bd3be7a7ef5d68367e6c6bca397bb8945",
+  "prompts": {},
+  "sessions": {
+    "s_3a9351ee0629ee": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_9281b7f7-cbbb-49bb-80ea-728ce38495c6",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
