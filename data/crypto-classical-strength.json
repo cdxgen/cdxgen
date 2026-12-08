@@ -1,6 +1,6 @@
 {
   "lastUpdated": "2026-12-07",
-  "$comment": "Classical security strength of key-family algorithms, keyed by modulus length, curve size or named group (cdxgen/cdxgen#4961). lib/inventory/cryptoAlgorithmFamily.js reads this file and sets algorithmProperties.classicalSecurityLevel; lib/inventory/cryptoIdentity.js reads it for the identities it builds and lib/inventory/cnsa.js for its named-group sizes. Only the strengths the cited table states are recorded: an RSA-4096 key (between the 3072-bit and 7680-bit rows) carries no level, because no cited source states one.",
+  "$comment": "Classical security strength of key-family algorithms, keyed by modulus length, curve size or named group (cdxgen/cdxgen#4961). lib/inventory/cryptoAlgorithmFamily.js reads this file and sets algorithmProperties.classicalSecurityLevel; lib/inventory/cryptoIdentity.js reads it for the identities it builds and lib/inventory/cnsa.js for its named-group sizes. Each row is the smallest size that reaches its strength, so a size between two rows gets the strength of the largest row at or below it (an RSA-4096 key gets the 128 bits of the 3072-bit row). The first row of the table reads '<= 80', so a key below it (RSA-512, a 112-bit curve) gets 80 as an upper bound, the most the table allows it.",
   "source": {
     "document": "NIST SP 800-57 Part 1 Revision 5, Table 2: Comparable security strengths",
     "url": "https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final"
@@ -26,12 +26,13 @@
     }
   },
   "ec": {
-    "source": "SP 800-57 Part 1 Rev. 5 Table 2: elliptic curves of size 224, 256, 384 and 521 bits give 112, 128, 192 and 256 bits of security",
+    "source": "SP 800-57 Part 1 Rev. 5 Table 2: elliptic curves with f = 160-223, 224-255, 256-383, 384-511 and 512+ bits give <= 80, 112, 128, 192 and 256 bits of security; each key is the smallest f of its row",
     "curveBits": {
+      "160": 80,
       "224": 112,
       "256": 128,
       "384": 192,
-      "521": 256
+      "512": 256
     }
   },
   "namedGroups": {

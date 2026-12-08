@@ -23,7 +23,7 @@
           ],
           "override": "godebug:tlsmlkem=0",
           "source": "https://go.dev/doc/go1.24",
-          "note": "The go.mod godebug block or //go:debug directive sets tlsmlkem=0. Go 1.24 release notes: 'GODEBUG setting tlsmlkem=0 reverts the default'; the reverted list is the non-hybrid remainder of crypto/tls defaults.go."
+          "note": "The go.mod godebug block or //go:debug directive sets tlsmlkem=0. Go 1.24 release notes: 'GODEBUG setting tlsmlkem=0 reverts the default'; the reverted list is the non-hybrid remainder of crypto/tls defaults.go. From Go 1.27.5 P-384 and P-521 precede X25519 and P-256 in this list unless tlsdemote256ecc=0 (https://go.dev/doc/godebug); the class does not change."
         },
         {
           "id": "go@tlskyber-off",
@@ -54,12 +54,29 @@
           ],
           "override": "godebug:tlssecpmlkem=0",
           "source": "https://go.dev/doc/go1.26",
-          "note": "The go.mod godebug block sets tlssecpmlkem=0, which drops SecP256r1MLKEM768 and SecP384r1MLKEM1024 from the defaults and keeps X25519MLKEM768: the default is still hybrid post-quantum."
+          "note": "The go.mod godebug block sets tlssecpmlkem=0, which drops SecP256r1MLKEM768 and SecP384r1MLKEM1024 from the defaults and keeps X25519MLKEM768: the default is still hybrid post-quantum. From Go 1.27.5 P-384 and P-521 precede X25519 and P-256 in this list unless tlsdemote256ecc=0 (https://go.dev/doc/godebug); the class does not change."
         },
         {
-          "id": "go@>=1.26.0",
-          "minVersion": "1.26.0",
+          "id": "go@>=1.27.5",
+          "minVersion": "1.27.5",
           "maxVersion": null,
+          "class": "hybrid-pq",
+          "groups": [
+            "X25519MLKEM768",
+            "SecP256r1MLKEM768",
+            "SecP384r1MLKEM1024",
+            "secp384r1",
+            "secp521r1",
+            "x25519",
+            "secp256r1"
+          ],
+          "source": "https://go.dev/doc/godebug",
+          "note": "The GODEBUG history for Go 1.28: 'Go 1.28 moved P-384 and P-521 ahead of X25519 and P-256 in the TLS group preference order ... This change was backported to Go 1.27.5', and tlsdemote256ecc=0 restores the previous order. The order is curvePreferenceOrder in crypto/tls defaults.go on release-branch.go1.27. The change applies whatever go line the main module declares."
+        },
+        {
+          "id": "go@>=1.26.0,<1.27.5",
+          "minVersion": "1.26.0",
+          "maxVersion": "1.27.5",
           "class": "hybrid-pq",
           "groups": [
             "X25519MLKEM768",
@@ -70,8 +87,8 @@
             "secp384r1",
             "secp521r1"
           ],
-          "source": "https://go.dev/doc/go1.26",
-          "note": "Go 1.26 release notes: 'The hybrid SecP256r1MLKEM768 and SecP384r1MLKEM1024 post-quantum key exchanges are now enabled by default'; the order is crypto/tls defaults.go. Go 1.27 supports pure MLKEM1024 but does not enable it by default."
+          "source": "https://github.com/golang/go/blob/go1.26.0/src/crypto/tls/defaults.go",
+          "note": "Go 1.26 release notes (https://go.dev/doc/go1.26): 'The hybrid SecP256r1MLKEM768 and SecP384r1MLKEM1024 post-quantum key exchanges are now enabled by default'; the order is defaultCurvePreferences in crypto/tls defaults.go at go1.26.0, unchanged through go1.27.4. Go 1.27 supports pure MLKEM1024 but does not enable it by default."
         },
         {
           "id": "go@>=1.24.0,<1.26.0",
@@ -466,8 +483,8 @@
             "ffdhe6144",
             "ffdhe8192"
           ],
-          "source": "https://raw.githubusercontent.com/nodejs/node/v22.20.0/doc/changelogs/CHANGELOG_V22.md",
-          "note": "The 23.x line and Node.js 24.0.0 to 24.4.1 bundled OpenSSL 3.0.x, whose defaults are classical; see the openssl@>=3.0.0,<3.5.0 entry."
+          "source": "https://raw.githubusercontent.com/nodejs/node/v24.5.0/doc/changelogs/CHANGELOG_V24.md",
+          "note": "The Node.js 24.5.0 changelog records the upgrade from the bundled OpenSSL 3.0 to OpenSSL 3.5 ('This release is distributed with OpenSSL 3.5.1'), so the 23.x line and 24.0.0 to 24.4.1 bundled OpenSSL 3.0.x, whose defaults are classical; see the openssl@>=3.0.0,<3.5.0 entry."
         },
         {
           "id": "node@>=22.20.0,<23.0.0",
@@ -602,21 +619,21 @@
       "match": "libressl",
       "entries": [
         {
-          "id": "libressl@>=4.3.0",
-          "minVersion": "4.3.0",
+          "id": "libressl@>=4.4.0",
+          "minVersion": "4.4.0",
           "maxVersion": null,
           "class": "hybrid-pq",
           "source": "https://github.com/libressl/portable/blob/master/ChangeLog",
-          "note": "The LibreSSL ChangeLog records, for 4.3.0 (development release), 'Support for MLKEM768_X25519 keyshare in TLS', and for 4.4.0 (stable release), 'Use X25519MLKEM768 as the preferred group for TLSv1.3 connections in libtls'. A TLS 1.3 client offers the hybrid from 4.3.0 and prefers it from 4.4.0; the full default group list is not stated by a primary source, so no group list is recorded.",
+          "note": "The LibreSSL ChangeLog records for 4.4.0 (stable release): 'Use X25519MLKEM768 as the preferred group for TLSv1.3 connections in libtls'. 4.3.0, a development release, added 'Support for MLKEM768_X25519 keyshare in TLS' without saying it is offered by default, so the hybrid default is dated to 4.4.0. The entry follows libtls; the ChangeLog states no libssl default list, so no group list is recorded.",
           "groups": []
         },
         {
-          "id": "libressl@<4.3.0",
+          "id": "libressl@<4.4.0",
           "minVersion": null,
-          "maxVersion": "4.3.0",
+          "maxVersion": "4.4.0",
           "class": "classical",
           "source": "https://github.com/libressl/portable/blob/master/ChangeLog",
-          "note": "The 4.3.0 entry is the first MLKEM768_X25519 support in TLS; before it the default groups are classical. LibreSSL 4.2.0 added the ML-KEM public API with no libssl hybrid (4.2.0 entry: 'Added a public API for ML-KEM ... support X25519MLKEM768 in libssl' names no default).",
+          "note": "Before 4.4.0 no release states a hybrid default: 4.3.0 added hybrid support only, and 4.2.0 added the ML-KEM public API with no TLS hybrid.",
           "groups": []
         }
       ]
@@ -630,8 +647,12 @@
           "maxVersion": null,
           "class": "hybrid-pq",
           "source": "https://github.com/envoyproxy/envoy/releases/tag/v1.40.0",
-          "note": "Envoy 1.40.0 release notes (13 October 2026): 'X25519MLKEM768 hybrid key exchange is added to the default ECDH curves for upstream and downstream TLS, including FIPS builds', revertible with the envoy.reloadable_features.pqc_default_ecdh_curves runtime flag. The resulting order is not stated by the note, so no group list is recorded.",
-          "groups": []
+          "note": "Envoy 1.40.0 release notes (13 October 2026): 'X25519MLKEM768 hybrid key exchange is added to the default ECDH curves for upstream and downstream TLS, including FIPS builds', revertible with the envoy.reloadable_features.pqc_default_ecdh_curves runtime flag. The pull request that made the change (https://github.com/envoyproxy/envoy/pull/47225) states the non-FIPS default 'X25519MLKEM768:X25519:P-256', which is the group list recorded here.",
+          "groups": [
+            "X25519MLKEM768",
+            "x25519",
+            "secp256r1"
+          ]
         },
         {
           "id": "envoy@<1.40.0",
@@ -675,8 +696,8 @@
           "minVersion": "26.0",
           "maxVersion": null,
           "class": "hybrid-pq",
-          "source": "https://support.apple.com/guide/security/",
-          "note": "Apple Platform Security, the quantum-secure cryptography page of the security configuration guide: TLS connections of the OS 26 releases (macOS 26, iOS 26, iPadOS 26, tvOS 26, watchOS 26, visionOS 26) offer X25519MLKEM768 by default in Network.framework and URLSession, and Secure Transport never offers it. The guide could not be fetched from the recording machine (HTTP 429), so the exact page URL and the fact are recorded as the issue research states them; the source cites the guide root.",
+          "source": "https://support.apple.com/en-us/122756",
+          "note": "Apple, 'Prepare your network for quantum-secure encryption in TLS': 'In iOS 26, iPadOS 26, macOS Tahoe 26, and visionOS 26, TLS-protected connections will automatically advertise support for hybrid, quantum-secure key exchange in TLS 1.3', with X25519MLKEM768 in the supported_groups extension. The page names no tvOS or watchOS release, so those systems are not matched. The page states no full group order, so none is recorded.",
           "groups": []
         },
         {
@@ -684,8 +705,8 @@
           "minVersion": null,
           "maxVersion": "26.0",
           "class": "classical",
-          "source": "https://support.apple.com/guide/security/",
-          "note": "Before the OS 26 releases, Apple's TLS offered no hybrid group; Secure Transport, the pre-26 TLS stack, never offered one. The guide could not be fetched from the recording machine (HTTP 429).",
+          "source": "https://support.apple.com/en-us/122756",
+          "note": "The same page introduces the hybrid key exchange with the 26 releases, so earlier releases offer classical groups only.",
           "groups": []
         }
       ]
@@ -705,5 +726,5 @@
       ]
     }
   },
-  "lastUpdated": "2026-12-07"
+  "lastUpdated": "2026-12-08"
 }
