@@ -1,0 +1,28 @@
+lib/cli/cryptoNodeModulesCli.poku.js
+  s_3a9351ee0629ee::t_7bf322ce2708ff 1-44,46-139
+  s_3a9351ee0629ee::t_ab23f916258409 45
+bin/cdxgen.js
+  s_3a9351ee0629ee::t_47ec6f26bb7cdb 712,715
+lib/inventory/cbomutils.js
+  s_3a9351ee0629ee::t_72d5eb3ce3159f 1625,1628-1631,1642
+lib/core/projectConfig.js
+  s_3a9351ee0629ee::t_63726c1f632d1a 75
+lib/inventory/cbomutils.poku.js
+  s_3a9351ee0629ee::t_6306490f691f26 2769
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "7409485f3f016c9fc5e0597b0e43daab8a8d1fcf",
+  "prompts": {},
+  "sessions": {
+    "s_3a9351ee0629ee": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_9281b7f7-cbbb-49bb-80ea-728ce38495c6",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
