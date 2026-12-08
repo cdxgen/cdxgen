@@ -177,7 +177,7 @@ appear; references to them break.
 
 Component names follow the variant patterns of the CycloneDX cryptography
 registry (`data/cryptography-defs.json`), not the spelling of the OID table:
-`SHA-256`, `SHA-3-256`, `AES-256-GCM`, `HMAC-SHA-256`, `RSA-OAEP`,
+`SHA-256`, `SHA3-256`, `AES-256-GCM`, `HMAC-SHA-256`, `RSA-OAEP`,
 `ChaCha20-Poly1305`, `FFDH-2048`, `ECDH-P256` and `x25519` (the registry
 writes the Montgomery groups in lower case, as IANA does). A name no rule
 recognises keeps the OID table's spelling instead of a guessed one. The

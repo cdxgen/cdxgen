@@ -1,3 +1,5 @@
+declare const ALGORITHM_FAMILIES: Set<any>;
+export { ALGORITHM_FAMILIES as algorithmFamilies };
 /**
  * The classical security strength SP 800-57 Part 1 Rev. 5 Table 2 gives a
  * key size, or undefined for a size that is not a positive integer or a
@@ -76,6 +78,13 @@ export declare function statedKeySize(component: Object): {
  * @returns {string|undefined} A CycloneDX 1.7 primitive enum value, or undefined
  */
 export declare function resolveAlgorithmPrimitive(name: string, oid?: string): string | undefined;
+/**
+ * Every algorithm name the primitive tables know, sorted, so the drift test
+ * can check each name against the registry's family enum.
+ *
+ * @returns {string[]} The data/crypto-oid.json names of the primitive tables
+ */
+export declare function algorithmPrimitiveNames(): string[];
 /**
  * Resolve a detected algorithm name to a CycloneDX 1.7 `algorithmFamily` enum
  * value. Returns undefined when no rule matches, so the caller can leave the
