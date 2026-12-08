@@ -1,0 +1,191 @@
+{
+  "tool": {
+    "commit": "c15e630d9fa1de73f1b7e63823b65a8dbfe8cb81",
+    "description": "kosi \u2014 Kotlin Source Inspector (static analysis for cdxgen)",
+    "name": "kosi",
+    "version": "4.0.2"
+  },
+  "schemaVersion": "kosi/1",
+  "options": {
+    "backend": "resolved",
+    "dataflow": "crypto"
+  },
+  "crypto": {
+    "assets": [
+      {
+        "algorithm": "AES/GCM/NoPadding",
+        "algorithmFamily": "symmetric",
+        "curve": null,
+        "form": "literal",
+        "keySizeBits": null,
+        "mode": "GCM",
+        "operation": "Cipher",
+        "padding": "NoPadding",
+        "primitive": "block-cipher",
+        "resolution": "literal"
+      },
+      {
+        "algorithm": "ARCFOUR",
+        "algorithmFamily": null,
+        "curve": null,
+        "form": "literal",
+        "keySizeBits": null,
+        "mode": null,
+        "operation": "Cipher",
+        "padding": null,
+        "primitive": null,
+        "resolution": "literal"
+      },
+      {
+        "algorithm": "DESede/CBC/PKCS5Padding",
+        "algorithmFamily": "symmetric",
+        "curve": null,
+        "form": "literal",
+        "keySizeBits": null,
+        "mode": "CBC",
+        "operation": "Cipher",
+        "padding": "PKCS5Padding",
+        "primitive": "block-cipher",
+        "resolution": "literal"
+      },
+      {
+        "algorithm": "HmacSHA256",
+        "algorithmFamily": "mac",
+        "curve": null,
+        "form": "literal",
+        "keySizeBits": 256,
+        "mode": null,
+        "operation": "Mac",
+        "padding": null,
+        "primitive": "mac",
+        "resolution": "literal"
+      },
+      {
+        "algorithm": "PBKDF2WithHmacSHA256",
+        "algorithmFamily": "kdf",
+        "curve": null,
+        "form": "literal",
+        "keySizeBits": null,
+        "mode": null,
+        "operation": "SecretKeyFactory",
+        "padding": null,
+        "primitive": "kdf",
+        "resolution": "literal"
+      },
+      {
+        "algorithm": "RSA/ECB/OAEPWithSHA-256AndMGF1Padding",
+        "algorithmFamily": "asymmetric",
+        "curve": null,
+        "form": "literal",
+        "keySizeBits": null,
+        "mode": "ECB",
+        "operation": "Cipher",
+        "padding": "OAEPWithSHA-256AndMGF1Padding",
+        "primitive": "public-key",
+        "resolution": "literal"
+      },
+      {
+        "algorithm": "RSA/ECB/PKCS1Padding",
+        "algorithmFamily": "asymmetric",
+        "curve": null,
+        "form": "literal",
+        "keySizeBits": 2048,
+        "mode": "ECB",
+        "operation": "Cipher",
+        "padding": null,
+        "primitive": "public-key",
+        "resolution": "literal"
+      },
+      {
+        "algorithm": "SHA-512/256",
+        "algorithmFamily": null,
+        "curve": null,
+        "form": "literal",
+        "keySizeBits": null,
+        "mode": null,
+        "operation": "MessageDigest",
+        "padding": null,
+        "primitive": null,
+        "resolution": "literal"
+      },
+      {
+        "algorithm": "SHA256withECDSA",
+        "algorithmFamily": null,
+        "curve": null,
+        "form": "literal",
+        "keySizeBits": null,
+        "mode": null,
+        "operation": "Signature",
+        "padding": null,
+        "primitive": null,
+        "resolution": "literal"
+      },
+      {
+        "algorithm": "SHA256withRSA",
+        "algorithmFamily": "signature",
+        "curve": null,
+        "form": "literal",
+        "keySizeBits": null,
+        "mode": null,
+        "operation": "Signature",
+        "padding": null,
+        "primitive": "signature",
+        "resolution": "literal"
+      }
+    ],
+    "findings": [
+      {
+        "asset": "RSA/ECB/PKCS1Padding",
+        "code": "ecb-mode",
+        "filePath": "src/main/kotlin/demo/Names.kt",
+        "message": "ECB mode provides no semantic security; the same plaintext block always encrypts to the same ciphertext block",
+        "position": {
+          "column": 27,
+          "filename": "src/main/kotlin/demo/Names.kt",
+          "line": 27
+        },
+        "severity": "high"
+      },
+      {
+        "asset": "RSA/ECB/OAEPWithSHA-256AndMGF1Padding",
+        "code": "ecb-mode",
+        "filePath": "src/main/kotlin/demo/Names.kt",
+        "message": "ECB mode provides no semantic security; the same plaintext block always encrypts to the same ciphertext block",
+        "position": {
+          "column": 28,
+          "filename": "src/main/kotlin/demo/Names.kt",
+          "line": 28
+        },
+        "severity": "high"
+      },
+      {
+        "asset": "PBKDF2WithHmacSHA256",
+        "code": "low-iteration-pbkdf2",
+        "filePath": "src/main/kotlin/demo/Names.kt",
+        "message": "PBKDF2 runs 1000 iteration(s), below the shipped minimum 210000",
+        "position": {
+          "column": 16,
+          "filename": "src/main/kotlin/demo/Names.kt",
+          "line": 16
+        },
+        "severity": "medium"
+      },
+      {
+        "asset": "DESede/CBC/PKCS5Padding",
+        "code": "weak-cipher",
+        "filePath": "src/main/kotlin/demo/Names.kt",
+        "message": "DESede/CBC/PKCS5Padding is a deprecated cipher; prefer AES in an authenticated mode",
+        "position": {
+          "column": 11,
+          "filename": "src/main/kotlin/demo/Names.kt",
+          "line": 11
+        },
+        "severity": "high"
+      }
+    ],
+    "materials": [],
+    "operations": [],
+    "protocols": [],
+    "libraries": []
+  }
+}
