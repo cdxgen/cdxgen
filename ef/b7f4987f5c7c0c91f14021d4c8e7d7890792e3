@@ -1,0 +1,44 @@
+lib/inventory/dosai.js
+  s_3d6c949e7e1791::t_d3a5b6bafd55d8 1617,1626-1649
+  s_3d6c949e7e1791::t_152ad227e525a6 1408-1413
+  s_3d6c949e7e1791::t_f53a7d103dc1fc 4
+  s_3d6c949e7e1791::t_4a365504d4786e 16
+  s_3d6c949e7e1791::t_1c1edb056dd065 1650-1651
+docs/CUSTOM_PROPERTIES.md
+  s_3d6c949e7e1791::t_b3f1b7a505374d 1657-1660
+  s_3d6c949e7e1791::t_dde0493d6d760e 1615-1618
+.agents/skills/sbom-fidelity-loop/SKILL.md
+  s_3d6c949e7e1791::t_fa4ba61889e8c0 26
+lib/inventory/cbomutils.js
+  s_3d6c949e7e1791::t_6ce9b0d9924d55 1914-1980
+  s_3d6c949e7e1791::t_d71d9fd6f1b31b 1996-1998
+  s_3d6c949e7e1791::t_261da93a7c6991 831-835
+  s_3d6c949e7e1791::t_41ccf7b1bc66b5 2075-2077
+  s_3d6c949e7e1791::t_9e35d40ae22e15 2110,2112-2116
+lib/inventory/dosai.poku.js
+  s_3d6c949e7e1791::t_2c77c82d98d6a4 1711-1712,1716,1726-1741
+  s_3d6c949e7e1791::t_a17114f7b5e8f7 1713-1715,1717-1725
+agent-plugin/skills/sbom-fidelity-loop/SKILL.md
+  s_3d6c949e7e1791::t_13c83eca85cd6c 26
+data/remediations.json
+  s_3d6c949e7e1791::t_cbde12e4e3e982 976-999
+lib/inventory/cbomutils.poku.js
+  s_3d6c949e7e1791::t_a17114f7b5e8f7 2644-2651
+  s_3d6c949e7e1791::t_e55ae34b35038f 2569-2643,2652-2697
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "efb7f4987f5c7c0c91f14021d4c8e7d7890792e3",
+  "prompts": {},
+  "sessions": {
+    "s_3d6c949e7e1791": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_9bf120d6-7ec5-4c91-8388-7b0a82274d7e",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
