@@ -107,7 +107,13 @@
      "minVersionSource": "constant"
     }
    }
-  ]
+  ],
+  "properties": {
+   "godebug:tlsmlkem": "0",
+   "godebug:tlsmlkem:sources": "/home/scanner/tls-sites/go.mod:6",
+   "godebug:tlssecpmlkem": "0",
+   "godebug:tlssecpmlkem:sources": "/home/scanner/tls-sites/go.mod:7"
+  }
  },
  "stats": {
   "packageCount": 1,
