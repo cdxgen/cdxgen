@@ -1,0 +1,28 @@
+lib/ecosystems/golem.js
+  s_3a9351ee0629ee::t_c40fe5fa7b94e8 628,632-647,651
+  s_3a9351ee0629ee::t_3dc092c1fb4f45 1485
+test/data/golem-tls-sites/golem-report.json
+  s_3a9351ee0629ee::t_5ca4effe32f5f7 1-10,12-20,22-154
+  s_3a9351ee0629ee::t_87594c06eaa58f 11
+  s_3a9351ee0629ee::t_6095e84df14705 21
+lib/ecosystems/golem.poku.js
+  s_3a9351ee0629ee::t_60f0f6e858f7b9 14
+  s_3a9351ee0629ee::t_63b6f716691c9c 3100-3109,3116-3173
+  s_3a9351ee0629ee::t_ae8d6196b97b9c 3110-3115
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "f8ec590d6aebce0ce17fce955c908576c4a8f692",
+  "prompts": {},
+  "sessions": {
+    "s_3a9351ee0629ee": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_9281b7f7-cbbb-49bb-80ea-728ce38495c6",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
