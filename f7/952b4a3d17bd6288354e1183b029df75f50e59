@@ -1,0 +1,25 @@
+lib/inventory/dosai.poku.js
+  s_3a9351ee0629ee::t_a46f53ec4f035c 38
+  s_3a9351ee0629ee::t_27586ad5781133 2185-2240,2242-2264
+  s_3a9351ee0629ee::t_67782b005eca14 2241
+lib/inventory/dosai.js
+  s_3a9351ee0629ee::t_ff03feb7335db9 1630-1638
+  s_3a9351ee0629ee::t_1dce67eb848650 1661,1663
+  s_3a9351ee0629ee::t_630688fabaa4ed 1647-1652
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "f7952b4a3d17bd6288354e1183b029df75f50e59",
+  "prompts": {},
+  "sessions": {
+    "s_3a9351ee0629ee": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_9281b7f7-cbbb-49bb-80ea-728ce38495c6",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
