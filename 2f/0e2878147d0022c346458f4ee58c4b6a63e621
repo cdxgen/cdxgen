@@ -1,0 +1,80 @@
+lib/inventory/ecCurves.js
+  s_3d6c949e7e1791::t_2ed32ceb6c7f16 50-64,72-73
+  s_3d6c949e7e1791::t_ca9d0ef6c1f4a6 74
+lib/inventory/cryptoRegistryNames.js
+  s_3d6c949e7e1791::t_0cd1713f6f385f 122,124,126
+  s_3d6c949e7e1791::t_7b8bf580deccb4 17-20
+data/crypto-pq-algorithms.json
+  s_3d6c949e7e1791::t_d5ed1cee0cb3ae 3,427-428,435-436,443-444,451-452,459-460,467-468,475-476,483-484,491-492,499-500,507-508,515-516,523-524,531-532,539-540,547-548,555-556,563-564
+lib/inventory/cryptoIdentity.poku.js
+  s_3d6c949e7e1791::t_e740ccbc56525d 29
+lib/validator/schema-drift.poku.js
+  s_3d6c949e7e1791::t_bff55e5572344e 25
+lib/validator/generated/validate-1.7.mjs
+  s_3d6c949e7e1791::t_d006b48e83a8f7 7535,8307
+types/lib/inventory/cryptoAlgorithmFamily.d.ts
+  s_3d6c949e7e1791::t_56092e3693bee5 1-2,81-87
+data/cryptography-defs.json
+  s_3d6c949e7e1791::t_66ba29e3e6937c 3,19,38-53,98,117,140-154,204,250-292,336,341,357,386,390-394,405-408,414-415,421-480,488,492-501,505-514,531,550,565,571,574-575,580,631-634,700,744,754-777,786,796-811,851-1005,1010-1011,1014-1015,1020,1023-1024,1029-1030,1035,1038-1039,1042-1051,1056-1057,1060-1061,1064-1065,1109,1119-1149,1151-1254,1276,1378-1398,1424,1428,1454,1469,1478-1492,1512-1541,1552,1556,1842,1848-1863,1877,1896,1911,1926,1941,1956-1987,2020,2040,2055-2100,2384,2390,2396,2402,2408,2413-2414,2419-2420
+lib/inventory/cbomutils.poku.js
+  s_3d6c949e7e1791::t_82071c855b3764 1436,1537,2305
+docs/CBOM_CERTIFICATES.md
+  s_3d6c949e7e1791::t_fe66d4fc317f52 180
+lib/inventory/cryptoRegistryNames.poku.js
+  s_3d6c949e7e1791::t_fe66d4fc317f52 157
+data/cryptography-defs.schema.json
+  s_3d6c949e7e1791::t_66ba29e3e6937c 4,74-75,251,253,263,266-267,275,278,283-286,289,298,320-323,326-328,335,341-343
+lib/inventory/cryptoAlgorithmFamily.js
+  s_3d6c949e7e1791::t_ff5194b4902baa 236
+  s_3d6c949e7e1791::t_849db22fa8d494 77-80,86
+  s_3d6c949e7e1791::t_72fd935f9e96e1 112,185,215-223,239-242
+  s_3d6c949e7e1791::t_30d39cabd4740f 129-131
+  s_3d6c949e7e1791::t_70c98bae64b5df 212-214
+  s_3d6c949e7e1791::t_59d7ef433aa6c8 245-248
+  s_3d6c949e7e1791::t_b6344edc8e6d55 224-235,237-238,243-244
+  s_3d6c949e7e1791::t_080b67a0c49134 29,33
+  s_3d6c949e7e1791::t_a091cef5c58d61 175-184,186
+  s_3d6c949e7e1791::t_af6eb13b177451 95-106
+  s_3d6c949e7e1791::t_f3ddf7d5dd684e 850-858
+  s_3d6c949e7e1791::t_aca3db08c6cafb 30-32
+  s_3d6c949e7e1791::t_491ae1bcd6a0f7 109-111
+  s_3d6c949e7e1791::t_f33bd21dacc524 138-155
+  s_3d6c949e7e1791::t_b2041a4f5a05b8 849
+lib/ecosystems/scalasem.poku.js
+  s_3d6c949e7e1791::t_d20a8bea761295 1472
+lib/inventory/cnsa.poku.js
+  s_3d6c949e7e1791::t_21d0bee024f52a 249
+lib/validator/cbomInvariants.js
+  s_3d6c949e7e1791::t_0bcc2076c77ad2 56,63
+  s_3d6c949e7e1791::t_e3c0106b8d9ecb 60-62
+lib/inventory/cryptoAlgorithmFamily.poku.js
+  s_3d6c949e7e1791::t_12a0760be7d3ce 597-599,604-715,717-740
+  s_3d6c949e7e1791::t_72fd935f9e96e1 600-603,716
+  s_3d6c949e7e1791::t_d3a7a8adb0bc24 9-10
+types/lib/core/projectConfig.d.ts.map
+  s_3d6c949e7e1791::t_3adab1ab10861f 1
+types/lib/inventory/cryptoAlgorithmFamily.d.ts.map
+  s_3d6c949e7e1791::t_6768082126ab07 1
+types/lib/inventory/cryptoRegistryNames.d.ts.map
+  s_3d6c949e7e1791::t_f7d81017479964 1
+types/lib/inventory/ecCurves.d.ts.map
+  s_3d6c949e7e1791::t_a9be2d5bcfc7aa 1
+types/lib/validator/cbomInvariants.d.ts.map
+  s_3d6c949e7e1791::t_f49856cd8a6bce 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "2f0e2878147d0022c346458f4ee58c4b6a63e621",
+  "prompts": {},
+  "sessions": {
+    "s_3d6c949e7e1791": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_9bf120d6-7ec5-4c91-8388-7b0a82274d7e",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}

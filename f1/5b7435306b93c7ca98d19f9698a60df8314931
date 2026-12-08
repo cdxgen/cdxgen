@@ -1,0 +1,43 @@
+lib/inventory/jcaAlgorithms.js
+  s_3d6c949e7e1791::t_eb3b44e63ebcb8 138-141,143-147
+  s_3d6c949e7e1791::t_ac98acd620ba4b 154
+  s_3d6c949e7e1791::t_5e8aba099ca9b1 1-137,142,148-153,155-201
+types/lib/inventory/jcaAlgorithms.d.ts
+  s_3d6c949e7e1791::t_98569b7e3fc7f8 1-15
+docs/CUSTOM_PROPERTIES.md
+  s_3d6c949e7e1791::t_2debc463fda43e 1297-1303
+lib/ecosystems/kosi.poku.js
+  s_3d6c949e7e1791::t_959f78ff2fe65b 1573-1581,1588-1648,1653-1672,1678-1714
+  s_3d6c949e7e1791::t_601431ebc43de2 1582-1587,1649-1652,1673-1677
+lib/ecosystems/kosi.js
+  s_3d6c949e7e1791::t_dca1d0c1f9cb1d 1190-1198
+  s_3d6c949e7e1791::t_3695ac0153fd60 1209-1214,1220-1223
+  s_3d6c949e7e1791::t_9cf46d21e8e23e 1028-1060
+  s_3d6c949e7e1791::t_601431ebc43de2 19,29,1150-1154,1156-1158,1164-1166,1215-1219
+  s_3d6c949e7e1791::t_57aa13f3458643 26
+  s_3d6c949e7e1791::t_9a2e7e8bc71417 1120-1122,1124-1129,1131-1149,1155,1159-1160,1163,1170-1186,1225-1246
+types/lib/ecosystems/golem.d.ts.map
+  s_3d6c949e7e1791::t_f14f3d812d427d 1
+types/lib/ecosystems/kosi.d.ts.map
+  s_3d6c949e7e1791::t_e676bb70c899ee 1
+types/lib/inventory/cryptoIdentity.d.ts.map
+  s_3d6c949e7e1791::t_487ea793df3526 1
+types/lib/inventory/jcaAlgorithms.d.ts.map
+  s_3d6c949e7e1791::t_c431e9ff1d5606 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "f15b7435306b93c7ca98d19f9698a60df8314931",
+  "prompts": {},
+  "sessions": {
+    "s_3d6c949e7e1791": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_9bf120d6-7ec5-4c91-8388-7b0a82274d7e",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
