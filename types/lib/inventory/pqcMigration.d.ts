@@ -46,6 +46,14 @@
 /** Prefix of every risk refId this module derives. */
 export declare const PQC_RISK_REF_ID_PREFIX = "risk-pqc-";
 /**
+ * The key size of an RFC 7919 group name ("ffdhe2048"), as
+ * data/pqc-migration.json records it.
+ *
+ * @param {string} name Group or algorithm name
+ * @returns {number|undefined} The group's key size in bits
+ */
+export declare function namedGroupKeySize(name: string): number | undefined;
+/**
  * A name in lower case with only ASCII letters and digits kept, the form the
  * `names` tables of data/pqc-migration.json use.
  *
@@ -53,6 +61,25 @@ export declare const PQC_RISK_REF_ID_PREFIX = "risk-pqc-";
  * @returns {string} The compact name, empty for no name
  */
 export declare function compactAlgorithmName(name: string): string;
+/**
+ * The key size a name states: a trailing number ("RSA-2048") or an RFC 7919
+ * group ("ffdhe2048"), undefined otherwise.
+ *
+ * @param {string} name Algorithm or key name
+ * @returns {number|undefined} The key size in bits
+ */
+export declare function namedKeySize(name: string): number | undefined;
+/**
+ * The key size of an algorithm component for a key family, from the first of
+ * a trailing number in its name, its parameterSetIdentifier (a digest size
+ * is not a key size and does not pass) or its curve name that gives a
+ * plausible size for the family.
+ *
+ * @param {object} component A component with cryptoProperties
+ * @param {string} keyFamily rsa, ff or ec
+ * @returns {number|undefined} The key size in bits
+ */
+export declare function algorithmKeySize(component: object, keyFamily: string): number | undefined;
 /**
  * Classify one cryptographic-asset component. Algorithm assets get their
  * IR 8547 class; key assets are classified only when their size is below the
@@ -85,4 +112,44 @@ export declare function classifyPqcCryptoAsset(component: object, algorithmsByRe
  *   #/$defs/cyclonedx-risk-2.0/$defs/risk; empty when nothing is at risk
  */
 export declare function collectPqcRisks(internalBom: object): object[];
+/**
+ * The language a component's evidence names: the source location the
+ * analysers attach and the analyser's own source-type marker (node for the
+ * JavaScript sources, go for Go), or undefined when the evidence names
+ * neither.
+ *
+ * @param {object} component A component with evidence or properties
+ * @returns {string|undefined} node, go, or undefined
+ */
+export declare function componentLanguage(component: object): string | undefined;
+/**
+ * Write the migration target of every quantum-vulnerable asset: the
+ * replacement algorithm its IR 8547 class calls for, and, when the
+ * component's language is known, the replacement API and the first runtime
+ * version that provides it (cdxgen/cdxgen#4958). Runs once per BOM from
+ * postProcess, after applyPqcComponentProperties, and again when evinse
+ * writes the enriched BOM; a second run replaces the replacement properties
+ * it wrote the first time instead of adding them again. A component without
+ * the class property gains nothing.
+ *
+ * @param {Object} bomJson The BOM model postProcess works on
+ * @returns {Object} The same BOM with the replacement properties added
+ */
+export declare function applyPqcReplacementProperties(bomJson: Object): Object;
+/**
+ * Write the IR 8547 classification of every classified asset onto the asset
+ * itself, as the cdx:crypto:pqc:* properties the 2.0 risk entries carry
+ * (cdxgen/cdxgen#4950). Runs once per BOM from postProcess, so a CycloneDX
+ * 1.5 to 1.7 document says which IR 8547 table applies and when the
+ * algorithm is deprecated and disallowed, and an audit rule that reads
+ * `cdx:crypto:pqc:class` works on every spec version. Quantum-safe and
+ * unclassified assets gain nothing, matching the risks section.
+ *
+ * The properties repeat the risk entry's, so both outputs stay one fact set.
+ * A component that already carries `cdx:crypto:pqc:class` is left alone.
+ *
+ * @param {Object} bomJson The BOM model postProcess works on
+ * @returns {Object} The same BOM with the classification properties added
+ */
+export declare function applyPqcComponentProperties(bomJson: Object): Object;
 //# sourceMappingURL=pqcMigration.d.ts.map
