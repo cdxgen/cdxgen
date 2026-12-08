@@ -1,0 +1,309 @@
+/**
+ * Hardening for the package managers that cdxgen runs on a scanned project.
+ *
+ * The project is untrusted. A project file must never make an install write
+ * outside the project directory, and must never choose which version of the
+ * package manager runs. Arguments and environment variables that the operator
+ * gives to cdxgen (`NPM_INSTALL_ARGS`, `PNPM_INSTALL_ARGS`, the process
+ * environment) are trusted, except for the few settings below that cdxgen pins
+ * itself, which always win.
+ *
+ * What is pinned, and why:
+ *
+ * - npm `--install-strategy=hoisted`. With `install-strategy=linked` in a
+ *   project `.npmrc`, npm builds a directory name from the version of a
+ *   dependency without checking it, so a version such as `../../x` makes npm
+ *   write the package outside the project.
+ * - pnpm `enable-global-virtual-store=false`, as an environment variable and
+ *   as a `--config.` option. pnpm 12.0.0 up to 12.9.x does the same with a
+ *   version string when the global virtual store is on, and a project
+ *   `pnpm-workspace.yaml` can turn it on.
+ * - pnpm `manage-package-manager-versions=false`. Otherwise the
+ *   `packageManager` and `devEngines.packageManager` fields of the project
+ *   make pnpm download and run the version the project names, which defeats
+ *   any fix in the pnpm that cdxgen found on the PATH.
+ * - Yarn `YARN_IGNORE_PATH=1`, so that a `yarn-path` in the project does not
+ *   run a script of the project instead of Yarn.
+ * - Corepack stops honouring the `packageManager` field and stops writing it.
+ *
+ * Settings that move where an install writes (see PNPM_LOCATION_KEYS,
+ * NPM_LOCATION_KEYS and YARN_LOCATION_KEYS) cannot be pinned to one value,
+ * because a project may legitimately keep its store or cache inside itself.
+ * They are audited instead: a value that resolves outside the project is
+ * refused, as the dangerous `.npmrc` keys are.
+ */
+/**
+ * npm settings that name a directory npm writes to. A project `.npmrc` can set
+ * them, so they are accepted only inside the project.
+ *
+ * @type {Set<string>}
+ */
+export declare const NPM_LOCATION_KEYS: Set<string>;
+/**
+ * pnpm settings that name where an install writes. The names are compared
+ * after lower-casing and removing `-` and `_`, so `modulesDir`, `modules-dir`
+ * and `MODULES_DIR` are one key. pnpm 12 reads only the camelCase spelling from
+ * `pnpm-workspace.yaml`, and older pnpm reads the kebab-case spelling from
+ * `.npmrc`; both are covered.
+ *
+ * The machine-level settings (`stateDir`, `globalDir`, ...) are ignored by a
+ * project `pnpm-workspace.yaml` in pnpm 12.26, with a warning, but earlier
+ * versions may read them, so a value outside the project is refused too.
+ *
+ * @type {Set<string>}
+ */
+export declare const PNPM_LOCATION_KEYS: Set<string>;
+/**
+ * Yarn settings that name where an install writes, in the spelling of
+ * `.yarnrc` (Yarn 1) and of `.yarnrc.yml` (Yarn 2 and later), compared as
+ * PNPM_LOCATION_KEYS are.
+ *
+ * @type {Set<string>}
+ */
+export declare const YARN_LOCATION_KEYS: Set<string>;
+/**
+ * Environment variables for every pnpm that cdxgen starts. Both prefixes are
+ * set: pnpm 12 reads `pnpm_config_*`, pnpm 10 and earlier read `npm_config_*`.
+ * An environment variable outranks `pnpm-workspace.yaml` and `.npmrc`.
+ *
+ * @type {Object<string, string>}
+ */
+export declare const PNPM_HARDENING_ENV: Record<string, string>;
+/**
+ * Environment variables that keep Corepack and Yarn from running a version, or
+ * a script, that the project names.
+ *
+ * @type {Object<string, string>}
+ */
+export declare const TOOL_VERSION_ENV: Record<string, string>;
+/**
+ * The arguments for an install with the safety options added. A user argument
+ * that names one of the options is dropped, and the option is appended last,
+ * because for npm and pnpm the last occurrence wins.
+ *
+ * @param {string} pkgMgr npm, pnpm or yarn
+ * @param {string[]} args Install arguments, starting with the command
+ * @returns {string[]} New argument list
+ */
+export declare function hardenedInstallArgs(pkgMgr: string, args: string[]): string[];
+/**
+ * The same hardening for a command line kept as one string, such as the one
+ * passed to a shell.
+ *
+ * @param {string} pkgMgr npm, pnpm or yarn
+ * @param {string} argString Install arguments
+ * @returns {string} Arguments with the safety options last
+ */
+export declare function hardenedInstallArgString(pkgMgr: string, argString: string): string;
+/**
+ * The environment for a package manager that cdxgen starts on a scanned
+ * project.
+ *
+ * npm reads its options from `npm_config_*` variables above every `.npmrc`.
+ * `--git=git` is its default and is not exported to a nested npm, so a project
+ * `git=./evil.sh` would name the program npm runs as git. `node-options` would
+ * become the NODE_OPTIONS of every process npm starts. Both are pinned here;
+ * npm ignores an empty variable, hence the single space for `node-options`,
+ * which npm trims to an empty value.
+ *
+ * `rush` drives pnpm (and sometimes npm or Yarn), so it gets the pnpm and
+ * Yarn settings.
+ *
+ * @param {string} pkgMgr npm, pnpm, yarn or rush
+ * @param {Object} [options] Options
+ * @param {Object} [options.env] Environment to start from, defaulting to the
+ *   process environment
+ * @param {Object} [options.extraEnv] Replacements for the proxy and TLS
+ *   settings of a project .npmrc (see npmOperatorConfigEnv). They go before
+ *   the pinned settings.
+ * @param {string} [options.gitCommand] The git executable npm may run
+ * @returns {Object} Environment for the child process
+ */
+export declare function hardenedInstallEnv(pkgMgr: string, options?: {
+    env?: Object;
+    extraEnv?: Object;
+    gitCommand?: string;
+}): Object;
+/**
+ * Environment for an npm install of a project, with the proxy and TLS
+ * settings of the project .npmrc replaced by the operator's.
+ *
+ * The `.npmrc` check and the `--git` argument only reach the npm process
+ * cdxgen starts. For a git dependency that has a `prepare` (or install or
+ * build) script, npm runs a second `npm install` inside the clone,
+ * `--ignore-scripts` or not. That npm reads the `.npmrc` of the dependency's
+ * repository as its project config, and learns the options of the first npm
+ * only from `npm_config_*` variables, which npm exports for values that differ
+ * from its defaults. Environment config outranks every `.npmrc` and is
+ * inherited by each nested npm, so the settings in hardenedInstallEnv are
+ * pinned there.
+ *
+ * @param {string[]} operatorKeys Settings the project .npmrc names that the
+ *   operator's values replace (see npmOperatorConfigEnv)
+ * @param {Object} [options] Options
+ * @param {string} [options.gitCommand] The git executable npm may run
+ * @param {Object} [options.env] Environment to start from
+ * @returns {{env: Object, cleanup: function(): void}} The environment, and a
+ *   function that removes the temporary files made for it
+ */
+export declare function npmInstallEnvironment(operatorKeys: string[], options?: {
+    gitCommand?: string;
+    env?: Object;
+}): {
+    env: Object;
+    cleanup: Function;
+    (): void;
+};
+/**
+ * Stop before an install when a project file holds a setting that would make
+ * the package manager write outside the project, or run a program of the
+ * project. Throws rather than exits: in server mode this runs inside the
+ * server process, and one request must not stop it for every client. The CLI
+ * still ends with a non-zero status.
+ *
+ * @param {Object[]} findings From the audit functions, each {file, key, value, reason}
+ * @param {string} pkgMgr Package manager that would run
+ * @param {string} installCommand The install command that would run
+ */
+export declare function refuseDangerousConfiguration(findings: Object[], pkgMgr: string, installCommand: string): void;
+/**
+ * Say once that the package manager version named by the project is not used.
+ *
+ * @param {Object} [packageJson] Parsed package.json of the project
+ * @param {string} pkgMgr Package manager that will run
+ * @returns {boolean} true when the notice was printed
+ */
+export declare function noteIgnoredPackageManagerPin(packageJson?: Object, pkgMgr: string): boolean;
+/**
+ * Forget that the notice was printed, for tests.
+ */
+export declare function resetPackageManagerPinNotice(): void;
+/**
+ * Why a setting that names a directory would write outside the project, or
+ * undefined when it stays inside.
+ *
+ * `~`, `${NAME}` and an absolute path outside the project are refused because
+ * their target is chosen by the environment or by the machine. A relative path
+ * is resolved from the file that holds it, and a symlink in the project that
+ * leads out of it counts as leading out.
+ *
+ * @param {any} value Value of the setting
+ * @param {string} baseDir Directory that a relative value is taken from
+ * @param {string} rootDir Project directory that the value must stay in
+ * @returns {string|undefined} Reason, or undefined when the value is safe
+ */
+export declare function locationEscapeReason(value: any, baseDir: string, rootDir: string): string | undefined;
+/**
+ * Why a pnpm workspace `packages` pattern selects projects outside the
+ * workspace, or undefined. pnpm installs every selected project, which writes
+ * its `node_modules`, so `../sibling` reaches outside. A `..` after a wildcard
+ * cannot be resolved without listing the disk and is refused.
+ *
+ * @param {any} pattern A `packages` entry
+ * @returns {string|undefined} Reason, or undefined when the pattern stays inside
+ */
+export declare function workspacePatternEscapeReason(pattern: any): string | undefined;
+/**
+ * Files an install creates or rewrites in the project directory. A project can
+ * commit one of them as a symbolic link, and the install then writes through
+ * the link. npm 11.20.0 was verified to do so for `package-lock.json`.
+ *
+ * @type {string[]}
+ */
+export declare const INSTALL_TARGET_FILES: string[];
+/**
+ * Check that the files an install writes are not links that lead outside the
+ * project directory.
+ *
+ * @param {string} projectDir Directory of the package.json that is installed
+ * @returns {Object[]} Findings, each {file, key, value, reason}
+ */
+export declare function auditInstallTargetLinks(projectDir: string): Object[];
+/**
+ * Check the directories that workspace patterns can select for links that
+ * lead out of the workspace. npm 11.20.0 and pnpm 12.26.0 both follow a
+ * committed link such as `packages/evil -> /elsewhere` and write a
+ * `node_modules` into its target, so a pattern that is harmless as text still
+ * reaches outside through such a link.
+ *
+ * Each pattern is walked from the part before its first wildcard, as deep as
+ * the pattern can match (without limit for `**`), skipping `node_modules` and
+ * `.git`. A link anywhere on that walk whose target is a directory outside the
+ * workspace is a finding.
+ *
+ * @param {string} workspaceDir Directory the patterns are relative to
+ * @param {any[]} patterns Workspace patterns
+ * @param {string} file File that holds the patterns
+ * @returns {Object[]} Findings, each {file, key, value, reason}
+ */
+export declare function auditWorkspaceMemberLinks(workspaceDir: string, patterns: any[], file: string): Object[];
+/**
+ * Check the `workspaces` field of a package.json, which npm and Yarn install,
+ * for patterns and links that select directories outside the project.
+ *
+ * @param {string} projectDir Directory of the package.json
+ * @param {Object} [packageJson] Parsed package.json
+ * @returns {Object[]} Findings, each {file, key, value, reason}
+ */
+export declare function auditPackageJsonWorkspaces(projectDir: string, packageJson?: Object): Object[];
+/**
+ * The `pnpm-workspace.yaml` that pnpm would use for a directory: the nearest
+ * one in the directory or above it.
+ *
+ * @param {string} startDir Directory pnpm runs in
+ * @returns {string|undefined} Path of the file
+ */
+export declare function findPnpmWorkspaceFile(startDir: string): string | undefined;
+/**
+ * Check the pnpm settings of a project for any that would make an install
+ * write outside the project.
+ *
+ * The places pnpm reads, as verified on pnpm 12.26.0: `pnpm-workspace.yaml`
+ * (nearest one above the project too), the files its `include` map names with
+ * a `./` or `../` path (an included file with `'*'` may set any setting), and
+ * `packageConfigs`. Anchors and merge keys are resolved by the YAML parser as
+ * pnpm resolves them. pnpm refuses a duplicate key and so does the parser here.
+ * A config dependency cannot supply a path setting (pnpm rejects it), and its
+ * hooks do not run with `--ignore-pnpmfile`, so `configDependencies` is not
+ * a finding. The `pnpm` field of package.json is checked as well, because
+ * pnpm 10 and earlier read settings from it.
+ *
+ * @param {string} projectDir Directory of the package.json that is installed
+ * @param {Object} [packageJson] Parsed package.json of the project
+ * @returns {Object[]} Findings, each {file, key, value, reason}
+ */
+export declare function auditPnpmProjectConfig(projectDir: string, packageJson?: Object): Object[];
+/**
+ * Check the Yarn settings of a project for any that would make an install
+ * write outside the project. `.yarnrc` is verified against Yarn 1.22.22
+ * (`cache-folder` and `modules-folder` escaped). `.yarnrc.yml` uses the same
+ * check on the setting names of Yarn 2 and later, which is not verified here.
+ *
+ * @param {string} projectDir Directory of the package.json that is installed
+ * @returns {Object[]} Findings, each {file, key, value, reason}
+ */
+export declare function auditYarnProjectConfig(projectDir: string): Object[];
+/**
+ * Check the project `.npmrc` before an install and report what has to change.
+ *
+ * - A key on the npm blocklist, a proxy or TLS key under a registry or scope
+ *   prefix, and a location key whose value leaves the project are findings.
+ * - The plain proxy and TLS keys are not findings for npm, which gets the
+ *   operator's values instead; they are returned in `operatorKeys`.
+ * - For pnpm the pnpm location keys apply, as pnpm 10 and earlier read them
+ *   from `.npmrc`; pnpm 12 ignores them there. Yarn keeps its own settings in
+ *   `.yarnrc` (see auditYarnProjectConfig).
+ *
+ * @param {string} npmrcFile Path of the .npmrc
+ * @param {string} pkgMgr npm, pnpm or yarn
+ * @param {Object} [options] Options
+ * @param {Object} [options.parsed] The parsed file, when the caller has it
+ * @returns {{findings: Object[], operatorKeys: string[]}} What was found
+ */
+export declare function auditNpmrcFile(npmrcFile: string, pkgMgr: string, options?: {
+    parsed?: Object;
+}): {
+    findings: Object[];
+    operatorKeys: string[];
+};
+//# sourceMappingURL=installHardening.d.ts.map
