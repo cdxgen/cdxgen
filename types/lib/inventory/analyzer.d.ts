@@ -93,9 +93,14 @@ export declare const analyzeJsCapabilitiesFile: (filePath: string) => {
  * algorithm.
  *
  * @param {string} source JavaScript source code to analyze.
+ * @param {string} [contextDir] Directory relative specifiers resolve against,
+ *   the analyzed file's own directory. A `require` or import of a relative
+ *   `.json` file is read from here, so a setting a JSON file names is
+ *   resolved like a constant (issue 5015). No value of the file is recorded,
+ *   only the algorithm names the code reads from it.
  * @returns {{algorithms: Object[], libraries: string[], keys?: {sites: Object[], uses: Object[]}, keyExports?: Object[]}} Detected crypto algorithms, library names, and, for files with a crypto library or a `subtle` alias, the key sites and uses found.
  */
-export declare function analyzeJsCryptoSource(source: string): {
+export declare function analyzeJsCryptoSource(source: string, contextDir?: string): {
     algorithms: Object[];
     libraries: string[];
     keys?: {
