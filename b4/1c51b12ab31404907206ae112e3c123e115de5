@@ -1,0 +1,21 @@
+lib/inventory/cryptoAlgorithmFamily.js
+  s_3a9351ee0629ee::t_dd3cdf7af1b763 175-191
+lib/inventory/cryptoAlgorithmFamily.poku.js
+  s_3a9351ee0629ee::t_0376902488c9e0 56-81
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "b41c51b12ab31404907206ae112e3c123e115de5",
+  "prompts": {},
+  "sessions": {
+    "s_3a9351ee0629ee": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_9281b7f7-cbbb-49bb-80ea-728ce38495c6",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
