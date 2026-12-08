@@ -97,9 +97,8 @@ export declare function certRecordUnreadable(certSha256: string, context?: objec
  * refuses is still described; `parseIssues` lists why a strict parser
  * refuses it. Each Node getter is read on its own guard, because one
  * certificate Node cannot format (an empty subjectAltName, say) must not
- * stop the run. Fields the platform cannot provide (key usage bits) stay
- * unset and are documented as fallback limits. Never throws: bytes the walk
- * cannot read give an unreadable record.
+ * stop the run. Never throws: bytes the walk cannot read give an unreadable
+ * record.
  *
  * @param {Buffer} der certificate DER
  * @param {object} [context] `{location, sourceType, trailing, fileBase, index}`;

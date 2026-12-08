@@ -17,6 +17,9 @@
 #   generated/mlkem768-leaf.pem slhdsa-root.pem sha1-root.pem
 #       post-quantum set, mirroring safer-exec's testdata/pqc/gen.sh
 #   generated/tls-secret.yaml        kubernetes.io/tls secret (base64 bundle)
+#   generated/secp256k1.crt prime256v1.crt prime256v1-ka.crt
+#       the issue 5016 curve set: a refused curve with usages, its P-256
+#       twin, and a P-256 key whose only usage is keyAgreement
 #   generated/network_security_config.xml   Android SPKI pin of intA
 #   report-2-rootfs.json report-2-certs.json   trustinspector report-2 fixtures
 #   report-1-rootfs.json                        trustinspector report-1 fixture
@@ -132,6 +135,19 @@ pq_issue EC "pq.observe.test" ecdsa-leaf mldsa44-int leaf.ext ec_paramgen_curve:
   -set_serial "0x$("$openssl_bin" rand -hex 8)" -days 825 -extfile leaf.ext -out "$gen/mlkem768-leaf.pem"
 pq_root SLH-DSA-SHA2-128s "PQ Test Root SLH-DSA-SHA2-128s" slhdsa-root
 pq_root RSA "Legacy Test Root SHA-1" sha1-root rsa_keygen_bits:2048 -sha1
+
+# The secp256k1 curve certificates of issue 5016, with the issue's own
+# commands: a secp256k1 certificate whose key Go's crypto/x509 refuses, the
+# P-256 twin, and a P-256 certificate whose only key usage is keyAgreement.
+"$openssl_bin" genpkey -algorithm EC -pkeyopt ec_paramgen_curve:secp256k1 -out secp256k1.key
+"$openssl_bin" req -new -x509 -key secp256k1.key -subj /CN=lab -days 365 \
+  -addext keyUsage=critical,digitalSignature -addext extendedKeyUsage=codeSigning -out "$gen/secp256k1.crt"
+"$openssl_bin" genpkey -algorithm EC -pkeyopt ec_paramgen_curve:prime256v1 -out prime256v1.key
+"$openssl_bin" req -new -x509 -key prime256v1.key -subj /CN=lab2 -days 365 \
+  -addext keyUsage=critical,digitalSignature -addext extendedKeyUsage=codeSigning -out "$gen/prime256v1.crt"
+"$openssl_bin" genpkey -algorithm EC -pkeyopt ec_paramgen_curve:prime256v1 -out prime256v1-ka.key
+"$openssl_bin" req -new -x509 -key prime256v1-ka.key -subj /CN=ka -days 365 \
+  -addext keyUsage=critical,keyAgreement -addext extendedKeyUsage=serverAuth -out "$gen/prime256v1-ka.crt"
 
 # trustinspector JSON fixtures: run the real tool over a scratch rootfs that
 # holds the generated fixtures, so tests can exercise report-1 and report-2

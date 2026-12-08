@@ -369,7 +369,10 @@ PKCS#7 SignedData in DER and in PEM (`PKCS7`, `CMS`), every certificate of a DER
 file that holds several, and the trusted entries and private-key chains of JKS
 and JCEKS keystores. A DER private key (PKCS#1, SEC 1, PKCS#8, encrypted PKCS#8)
 is classified as a `private-key` from the tags of its outer elements, with the
-same format names as the PEM path. PKCS#12 stays unreadable to it
+same format names as the PEM path. The keyUsage and extendedKeyUsage of a
+certificate are read from the walk itself (RFC 5280 sections 4.2.1.3 and
+4.2.1.12), so a certificate a strict parser refuses, a secp256k1 key for
+instance, keeps them (issue 5016). PKCS#12 stays unreadable to it
 (`keystoreReadable=false`): the plugin reads those. Container scans of
 distributions that keep trust stores as `TRUSTED CERTIFICATE` files
 (`/var/lib/ca-certificates/openssl/*.pem` on openSUSE,
