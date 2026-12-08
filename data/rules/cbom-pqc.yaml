@@ -236,7 +236,7 @@
 
 - id: PQC-007
   name: "Classical certificate or key valid past its IR 8547 transition date"
-  description: "A certificate's signature algorithm, or a key's algorithm, is quantum-vulnerable and the certificate or key stays valid past the date NIST IR 8547 gives the class: deprecation after 2030 for the signature and key-establishment algorithms of Tables 2 and 4, disallowance after 2035. Renewals planned only at expiry will run past the date."
+  description: "A leaf certificate's signature algorithm, or a key's algorithm, is quantum-vulnerable and the certificate or key stays valid past the date NIST IR 8547 gives the class: deprecation after 2030 for the signature and key-establishment algorithms of Tables 2 and 4, disallowance after 2035. Renewals planned only at expiry will run past the date. Root and intermediate CA certificates are reported by PQC-006 instead."
   severity: low
   category: cbom-pqc
   policy: nist-ir-8547
@@ -264,6 +264,7 @@
       components[
         (
           cryptoProperties.assetType = 'certificate'
+          and $not($prop($, 'cdx:crypto:certRole') in ['root', 'intermediate'])
           and $prop($, 'cdx:crypto:signatureAlgorithmOid') != null
           and $not($prop($, 'cdx:crypto:signatureAlgorithmOid') in $pq)
           and $certEndMillis(cryptoProperties.certificateProperties.notValidAfter) != null
@@ -361,7 +362,7 @@
 
 - id: PQC-010
   name: "Algorithm outside the CNSA suites"
-  description: "The algorithm is recorded outside CNSA 2.0 and CNSA 1.0: DSA, EdDSA, a curve other than P-384 and P-521, a pairing-based scheme, finite-field DH below 3072 bits, ML-KEM-512 or 768, ML-DSA-44 or 65, SLH-DSA, AES-128, or a hash the suites do not name. A National Security System may not rely on it; the December 2026 NSA advisory asks organisations to inventory exactly these."
+  description: "The algorithm is recorded outside CNSA 2.0 and CNSA 1.0: DSA, EdDSA, a curve other than P-384 and P-521, a pairing-based scheme, finite-field DH below 3072 bits, ML-KEM-512 or 768, ML-DSA-44 or 65, SLH-DSA, AES-128, ChaCha20, or a hash the suites do not name. A National Security System may not rely on it; the December 2026 NSA advisory asks organisations to inventory exactly these."
   severity: low
   category: cbom-pqc
   policy: cnsa-2.0

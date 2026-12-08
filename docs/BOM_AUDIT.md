@@ -943,7 +943,7 @@ The post-quantum migration pack reads the facts cdxgen writes about the transiti
 | PQC-004 | low      | cnsa-2.0     | A configured group list that keeps classical-only groups beside the hybrid groups                                                                       |
 | PQC-005 | low      | nist-ir-8547 | A pre-standard hybrid (X25519Kyber768Draft00) as a default, configured or observed group                                                                |
 | PQC-006 | medium   | nist-ir-8547 | A root, intermediate or code-signing certificate valid past 2030 with classical key and signature algorithms only                                       |
-| PQC-007 | low      | nist-ir-8547 | A certificate or key with a classical algorithm valid past the 2030 deprecation                                                                         |
+| PQC-007 | low      | nist-ir-8547 | A leaf certificate or key with a classical algorithm valid past the 2030 deprecation                                                                    |
 | PQC-008 | low      | nist-ir-8547 | A package repository signing key whose algorithm is quantum-vulnerable                                                                                  |
 | PQC-009 | low      | nist-ir-8547 | SSH key exchange without mlkem768x25519-sha256 or sntrup761x25519-sha512, or a classical SSH host key                                                   |
 | PQC-010 | low      | cnsa-2.0     | An algorithm recorded outside the CNSA suites (`cdx:crypto:cnsa:status=outside-cnsa`)                                                                   |

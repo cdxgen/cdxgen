@@ -313,6 +313,11 @@
       "family": "Twofish",
       "status": "outside-cnsa",
       "source": "The CNSA suites require AES-256; Twofish is in neither"
+    },
+    {
+      "family": "ChaCha20",
+      "status": "outside-cnsa",
+      "source": "The CNSA suites require AES-256; ChaCha20 (and ChaCha20-Poly1305) is in neither"
     }
   ],
   "names": [
