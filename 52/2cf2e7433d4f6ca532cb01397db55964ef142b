@@ -1,0 +1,30 @@
+docs/LESSON26.md
+  s_3a9351ee0629ee::t_ef570bf238a6f4 98-105
+docs/CUSTOM_PROPERTIES.md
+  s_3a9351ee0629ee::t_5cf0a4e449e097 1658-1660
+lib/inventory/dosai.poku.js
+  s_3a9351ee0629ee::t_c975dd704d5d4a 1741-1749
+  s_3a9351ee0629ee::t_c32b2ba804d474 2250,2257-2259,2268
+lib/inventory/dosai.js
+  s_3a9351ee0629ee::t_f4479ef46ea289 1424-1429
+  s_3a9351ee0629ee::t_8a621ca5cdcb02 760-775
+  s_3a9351ee0629ee::t_5aabbedfe244fc 1644-1647
+  s_3a9351ee0629ee::t_1db3e476e460ee 1657
+  s_3a9351ee0629ee::t_15f7f911edbed5 759
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "522cf2e7433d4f6ca532cb01397db55964ef142b",
+  "prompts": {},
+  "sessions": {
+    "s_3a9351ee0629ee": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_9281b7f7-cbbb-49bb-80ea-728ce38495c6",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
