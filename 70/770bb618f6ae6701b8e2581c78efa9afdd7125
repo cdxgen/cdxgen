@@ -1,0 +1,58 @@
+lib/inventory/cryptoIdentity.js
+  s_3d6c949e7e1791::t_bc51b500845fec 395-397,400,408
+test/data/cbom-certs/generated/prime256v1-ka.crt
+  s_3d6c949e7e1791::t_79c90d05a50b58 1-10
+test/data/cbom-certs/generated/prime256v1.crt
+  s_3d6c949e7e1791::t_79c90d05a50b58 1-10
+types/lib/inventory/certificates.d.ts
+  s_3d6c949e7e1791::t_e9a1aa170ed342 100-101
+test/data/cbom-certs/generated/secp256k1.crt
+  s_3d6c949e7e1791::t_79c90d05a50b58 1-10
+lib/inventory/certificateParse.js
+  s_3d6c949e7e1791::t_08e1403705bbf3 935
+  s_3d6c949e7e1791::t_8b08daf43eeef7 923-934,936-957,962-992
+lib/inventory/certificates.poku.js
+  s_3d6c949e7e1791::t_d1bee766160b1d 1775-1781,1785-1798,1801
+  s_3d6c949e7e1791::t_af528414bd5c08 22
+  s_3d6c949e7e1791::t_63b6e6029198f9 1762-1774,1782-1784,1799-1800,1802-1888
+types/lib/inventory/cryptoIdentity.d.ts
+  s_3d6c949e7e1791::t_e9a1aa170ed342 125-127,130
+docs/CBOM_CERTIFICATES.md
+  s_3d6c949e7e1791::t_a9e8aab54db948 372-375
+lib/inventory/certificates.js
+  s_3d6c949e7e1791::t_1d59352c645c1b 1834,2022-2026,2028-2034
+  s_3d6c949e7e1791::t_2b8c3daf8f259f 366-373,376,378-379,381
+  s_3d6c949e7e1791::t_cf1faa2e2c8a90 374-375,377,380,382-385
+  s_3d6c949e7e1791::t_76d92eece0a22f 1974
+  s_3d6c949e7e1791::t_6409aed5679f5c 1811-1815,1824-1826,1830-1833
+  s_3d6c949e7e1791::t_f105d4f649e396 32
+  s_3d6c949e7e1791::t_382cfa25cd4081 386,1558-1561,1563-1575
+  s_3d6c949e7e1791::t_bad7d65c047c15 746-747
+  s_3d6c949e7e1791::t_79d8ff7cb5a253 794-800
+  s_3d6c949e7e1791::t_e2eeb191aff613 1906-1913,1919
+  s_3d6c949e7e1791::t_ff5efa18d41d35 387
+test/data/cbom-certs/gen.sh
+  s_3d6c949e7e1791::t_0dd0e3b311d990 20-22,139-151
+types/lib/inventory/certificateParse.d.ts.map
+  s_3d6c949e7e1791::t_533d21e2ad1b02 1
+types/lib/inventory/certificates.d.ts.map
+  s_3d6c949e7e1791::t_48dc0b670b4df9 1
+types/lib/inventory/cryptoIdentity.d.ts.map
+  s_3d6c949e7e1791::t_864ed3d934f7be 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "70770bb618f6ae6701b8e2581c78efa9afdd7125",
+  "prompts": {},
+  "sessions": {
+    "s_3d6c949e7e1791": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_9bf120d6-7ec5-4c91-8388-7b0a82274d7e",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
