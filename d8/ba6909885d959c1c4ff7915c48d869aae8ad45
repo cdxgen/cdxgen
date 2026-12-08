@@ -1,0 +1,44 @@
+docs/BOM_AUDIT.md
+  s_3d6c949e7e1791::t_8a2c9ce711dd4a 804,831-835
+lib/stages/postgen/auditBom.poku.js
+  s_3d6c949e7e1791::t_71d7f751fc1da5 7306-7317,7338-7366,7368,7371-7377,7379-7381,7388-7390,7392
+  s_3d6c949e7e1791::t_d5f246846f4a5b 7244
+  s_3d6c949e7e1791::t_ab305593434721 6982-6983
+  s_3d6c949e7e1791::t_83a103cb3959ee 7367,7369-7370,7378,7382-7387,7391
+lib/inventory/signatureVerify.js
+  s_3d6c949e7e1791::t_51c746952900d3 282-285
+  s_3d6c949e7e1791::t_1f47aa40e81631 84-98
+test/data/cbom-certs/generated/composite-root.crt
+  s_3d6c949e7e1791::t_11fa3aac98eac1 1-118
+lib/inventory/certificates.poku.js
+  s_3d6c949e7e1791::t_24800ee81eab96 1889-1919
+test/data/cbom-certs/gen.sh
+  s_3d6c949e7e1791::t_681fc81e29fc2f 168-222
+  s_3d6c949e7e1791::t_725669bf3829ad 23-24,154-155,161-167,223,227-236,238,240-243,247,249-251,255
+  s_3d6c949e7e1791::t_11fa3aac98eac1 156-160,224-226,237,239,244-246,248,252-254
+  s_3d6c949e7e1791::t_ef0c3cbd4f26be 256
+lib/inventory/signatureVerify.poku.js
+  s_3d6c949e7e1791::t_e26568b323ed6d 170-194
+data/rules/cbom-security.yaml
+  s_3d6c949e7e1791::t_27923001fd3dbe 440,454-461,467
+  s_3d6c949e7e1791::t_185db56d4b62bd 382-386,389,403-411,419-420,429
+  s_3d6c949e7e1791::t_60650648c7e50c 503
+types/lib/inventory/signatureVerify.d.ts.map
+  s_3d6c949e7e1791::t_60bf6366809fe7 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "d8ba6909885d959c1c4ff7915c48d869aae8ad45",
+  "prompts": {},
+  "sessions": {
+    "s_3d6c949e7e1791": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_9bf120d6-7ec5-4c91-8388-7b0a82274d7e",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
