@@ -1,0 +1,27 @@
+lib/parsers/installHardening.js
+  s_b9096217aff879::t_54a54ba16e9367 1-411,413,415-416,418,424-425
+  s_b9096217aff879::t_ff061aad69c892 412,414,417,419-423,426-540,542,544-545,547,553-554
+  s_b9096217aff879::t_79e4f8225c284a 541,543,546,548-552,555-724,726,728-729,731,737-738
+  s_b9096217aff879::t_d5389bca08ef9e 725,727,730,732-736,739-908
+lib/parsers/installHardening.poku.js
+  s_b9096217aff879::t_a38ca598a49112 1-680
+  s_b9096217aff879::t_f2d52e3f89c59d 713-754
+  s_b9096217aff879::t_aee5bf6e57c27d 681-712
+  s_b9096217aff879::t_3ba1870b104bc7 755-798
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "2dd3a69018c546c38b6ddde65cada15e6fc2a8f3",
+  "prompts": {},
+  "sessions": {
+    "s_b9096217aff879": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "48ded808-cbc6-5cf7-824c-80bc45f2c50c",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
