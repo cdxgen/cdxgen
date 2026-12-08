@@ -1299,7 +1299,8 @@ decides whether an empty result is a measurement or a silence.
 | `cdx:kosi:crypto:form`            | How the algorithm was expressed at the call site, such as a literal.      |
 | `cdx:kosi:crypto:resolution`      | How the algorithm name was resolved (constant fold, literal, unresolved). |
 | `cdx:kosi:crypto:function`        | Function name associated with related cryptographic material.             |
-| `cdx:kosi:crypto:finding`         | The misuse rule code kosi reported for the algorithm (`ecb-mode`, `weak-alg`), kept on the entry the finding names. |
+| `cdx:kosi:crypto:finding`         | The misuse rule code kosi reported for the algorithm (`ecb-mode`, `weak-alg`), kept on the entry the finding names; a finding whose asset produced no component is kept here on the metadata component. |
+| `cdx:kosi:crypto:findingAsset`    | The asset name of a finding kept on the metadata component, `unknown` when the finding named none. |
 | `cdx:kosi:crypto:findingSeverity` | The severity kosi gave that finding (`high`, `medium`, `low`).            |
 
 ##### Kosi service and endpoint inventory

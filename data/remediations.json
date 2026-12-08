@@ -1898,5 +1898,53 @@
       ]
     },
     "docs": "https://cyclonedx.github.io/cdxgen/#/PROJECT_TYPES?id=java"
+  },
+  "kosi.crypto.asset-unresolved": {
+    "ecosystem": "java",
+    "kind": "evidence.degraded",
+    "impact": "none",
+    "title": "A kosi asset named no algorithm the identity table resolves, so it contributes no component to the CBOM",
+    "targetTier": "resolved",
+    "actions": [
+      {
+        "kind": "config",
+        "detail": "Check whether the name is a JCA name cdxgen should resolve; if it is, file an issue with the name and the kosi version."
+      },
+      {
+        "kind": "rerun"
+      }
+    ],
+    "verify": {
+      "rules": [],
+      "expectTier": "resolved",
+      "eventsCleared": [
+        "kosi.crypto.asset-unresolved"
+      ]
+    },
+    "docs": "https://cyclonedx.github.io/cdxgen/#/EVINSE"
+  },
+  "kosi.crypto.finding-orphaned": {
+    "ecosystem": "java",
+    "kind": "evidence.degraded",
+    "impact": "none",
+    "title": "A kosi finding named an asset that produced no component; the finding is stated on the metadata component",
+    "targetTier": "resolved",
+    "actions": [
+      {
+        "kind": "config",
+        "detail": "Read the cdx:kosi:crypto:finding and cdx:kosi:crypto:findingAsset properties on the metadata component; the finding itself is never dropped."
+      },
+      {
+        "kind": "rerun"
+      }
+    ],
+    "verify": {
+      "rules": [],
+      "expectTier": "resolved",
+      "eventsCleared": [
+        "kosi.crypto.finding-orphaned"
+      ]
+    },
+    "docs": "https://cyclonedx.github.io/cdxgen/#/EVINSE"
   }
 }
