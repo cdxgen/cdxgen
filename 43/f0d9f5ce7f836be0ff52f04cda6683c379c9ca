@@ -1,0 +1,26 @@
+lib/ecosystems/kosi.poku.js
+  s_3a9351ee0629ee::t_0216e37ce61875 1584-1591,1598-1690
+  s_3a9351ee0629ee::t_d7dfb853f364b0 12
+  s_3a9351ee0629ee::t_5739bc718a84b3 1592-1597
+  s_3a9351ee0629ee::t_e826847eb9cb28 20-21
+test/data/kosi/jca-names.kosi.json
+  s_3a9351ee0629ee::t_0acfffaf7a6306 1-191
+lib/ecosystems/kosi.js
+  s_3a9351ee0629ee::t_7ab63d1da245a2 1134-1138
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "43f0d9f5ce7f836be0ff52f04cda6683c379c9ca",
+  "prompts": {},
+  "sessions": {
+    "s_3a9351ee0629ee": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_9281b7f7-cbbb-49bb-80ea-728ce38495c6",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
