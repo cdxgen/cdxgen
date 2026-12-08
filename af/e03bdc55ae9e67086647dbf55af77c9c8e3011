@@ -1,0 +1,35 @@
+lib/inventory/cnsa.js
+  s_7318da1b9edd46::t_82ee6b69ce376a 129-131,134,141-142,144
+  s_7318da1b9edd46::t_ec8bdac5fb9b9c 132-133,137-140
+lib/inventory/cnsa.poku.js
+  s_7318da1b9edd46::t_82ee6b69ce376a 382-392
+  s_7318da1b9edd46::t_ec8bdac5fb9b9c 393
+  s_7318da1b9edd46::t_2ae09ab510ada0 394-402
+data/rules/cbom-pqc.yaml
+  s_7318da1b9edd46::t_5535985d036cd4 239,267
+  s_7318da1b9edd46::t_c4197d23c65359 365
+data/cnsa-algorithms.json
+  s_7318da1b9edd46::t_7c36c6e2607084 316-320
+docs/CUSTOM_PROPERTIES.md
+  s_7318da1b9edd46::t_c4197d23c65359 148
+lib/stages/postgen/auditBomPqc.poku.js
+  s_7318da1b9edd46::t_5535985d036cd4 555-562
+docs/BOM_AUDIT.md
+  s_7318da1b9edd46::t_5535985d036cd4 946
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "afe03bdc55ae9e67086647dbf55af77c9c8e3011",
+  "prompts": {},
+  "sessions": {
+    "s_7318da1b9edd46": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ec4cd02e-10f8-411b-a4d1-40ff6af5049b",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}

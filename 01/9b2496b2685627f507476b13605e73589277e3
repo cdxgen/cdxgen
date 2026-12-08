@@ -1,0 +1,80 @@
+lib/inventory/cryptoAlgorithmFamily.js
+  s_7318da1b9edd46::t_7de1f930ebf910 225-240,242-255,265-314,329-332,338-341,355-357,373,375,378-385,835-836,886,893-895
+  s_7318da1b9edd46::t_74a1da2b15ae69 879-885
+  s_7318da1b9edd46::t_31196dcdd0424c 371-372
+lib/inventory/cryptoAgility.js
+  s_7318da1b9edd46::t_4025fd01b0608d 19-24,58-76,79-84,87-92,94,98-102,105-106,109-124,127,129-131,135-160,174-186,192,200-204,207-210,238,240,244-270,273-276
+  s_7318da1b9edd46::t_31196dcdd0424c 93
+lib/inventory/cryptoIdentity.poku.js
+  s_7318da1b9edd46::t_5f30453fe2b022 355-356,360-366,398-412
+lib/inventory/pqcMigration.js
+  s_7318da1b9edd46::t_a94f4d70c15c95 567-570,601-609,614-618
+  s_7318da1b9edd46::t_bfc96dca462728 619
+data/crypto-agility-providers.json
+  s_7318da1b9edd46::t_560d0137ad0d61 2,10-12,17,22,26-27,37
+lib/inventory/cnsa.poku.js
+  s_7318da1b9edd46::t_b29838d0652ea7 320-322,326-328
+  s_7318da1b9edd46::t_31196dcdd0424c 372-374
+  s_7318da1b9edd46::t_de3724161a3b95 281-319,323-325,329-371,375-389
+lib/inventory/cryptoIdentity.js
+  s_7318da1b9edd46::t_0182fbee1cb0e0 20
+  s_7318da1b9edd46::t_7de1f930ebf910 415-416,434
+data/crypto-classical-strength.json
+  s_7318da1b9edd46::t_87ff2082b48f53 3,29,31,35
+data/cnsa-algorithms.json
+  s_7318da1b9edd46::t_909e28da700c9f 2,5-6,118,123,128,133,243,265
+  s_7318da1b9edd46::t_12052255dbd7d8 228-229,239-240
+  s_7318da1b9edd46::t_6477375b7305fb 232
+lib/inventory/tlsKeyExchange.js
+  s_7318da1b9edd46::t_f6ccf91bf040ff 440-451,453-454,456,478-481,484
+  s_7318da1b9edd46::t_aa4c3b34bcb20b 109-111
+  s_7318da1b9edd46::t_67b015e25cfeb6 154-157,356-359,395-398
+  s_7318da1b9edd46::t_cad2d65f10aa9b 28-29,41-42,47-52,1145,1147-1149
+  s_7318da1b9edd46::t_5a5bf1213d53f8 67-68,79,81-83,128-134,136-142,399-400,590,596-650,1013-1016,1018-1021,1025,1036-1044,1048-1051,1061-1130,1161-1162,1174-1176,1178-1186
+  s_7318da1b9edd46::t_fa539ef3095bcf 1131
+lib/inventory/tlsKeyExchange.poku.js
+  s_7318da1b9edd46::t_417bdb539479b3 1023,1029-1033,1037-1065,1070-1122,1126-1169,1171-1311
+  s_7318da1b9edd46::t_b82fb19b347bd5 99-100,106-108,912,915-918,1170
+  s_7318da1b9edd46::t_67b015e25cfeb6 158-190,200
+lib/inventory/cryptoAlgorithmFamily.poku.js
+  s_7318da1b9edd46::t_5822088fc9694a 588
+  s_7318da1b9edd46::t_5f30453fe2b022 7,10-12,461-587,589-593
+  s_7318da1b9edd46::t_a7f6757809e081 594
+lib/inventory/cryptoAgility.poku.js
+  s_7318da1b9edd46::t_924b4b5a4f2da8 149-152,158-159,162,169-172,174-190,192-193,196,199-215,222-259
+  s_7318da1b9edd46::t_b82fb19b347bd5 128-129
+  s_7318da1b9edd46::t_c5d61761715dbe 72,76,80
+  s_7318da1b9edd46::t_31196dcdd0424c 216-221
+data/crypto-pq-runtime-api.json
+  s_7318da1b9edd46::t_560d0137ad0d61 2,5-6,12-13,17-18,35,37,40,42,59,61-66
+docs/CUSTOM_PROPERTIES.md
+  s_7318da1b9edd46::t_aa4c3b34bcb20b 144,147
+  s_7318da1b9edd46::t_865c2de3e27bf1 2655
+  s_7318da1b9edd46::t_36002d5e20442c 145-146,1593-1596
+  s_7318da1b9edd46::t_f0a951b2584e5b 148
+lib/inventory/pqcMigration.poku.js
+  s_7318da1b9edd46::t_b82fb19b347bd5 1067,1081,1084,1088
+  s_7318da1b9edd46::t_a94f4d70c15c95 1112-1138
+  s_7318da1b9edd46::t_59d5a057641040 1139-1141
+data/tls-key-exchange-defaults.json
+  s_7318da1b9edd46::t_560d0137ad0d61 26,57,60-61,64-80,90-91,486-487,622-623,627,631,633,636,650-655,699-700,708-709,729
+lib/inventory/cnsa.js
+  s_7318da1b9edd46::t_31196dcdd0424c 183-186
+  s_7318da1b9edd46::t_9409b3376b34bb 33,101-104,106,145-182,187-192,223-273,275-276,280-282,340-346,350-353
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "019b2496b2685627f507476b13605e73589277e3",
+  "prompts": {},
+  "sessions": {
+    "s_7318da1b9edd46": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ec4cd02e-10f8-411b-a4d1-40ff6af5049b",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
