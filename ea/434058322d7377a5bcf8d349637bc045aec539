@@ -1,0 +1,44 @@
+lib/parsers/installHardening.poku.js
+  s_b9096217aff879::t_110d9e15337f6a 18,20,341-343,803-933
+docs/THREAT_MODEL.md
+  s_b9096217aff879::t_0e4321ddcffe46 94
+lib/cli/jsBom.js
+  s_b9096217aff879::t_39e00db726136a 117,716-720
+  s_b9096217aff879::t_6c477d8030cd98 721-724
+lib/stages/pregen/pregen.js
+  s_b9096217aff879::t_39e00db726136a 1576-1591
+  s_b9096217aff879::t_2ce3905baffe9b 91,1549-1560
+  s_b9096217aff879::t_6e7c7871c9a057 1561-1563
+types/lib/parsers/installHardening.d.ts
+  s_b9096217aff879::t_91c665412ce2a9 222-248
+lib/parsers/installHardening.js
+  s_b9096217aff879::t_60f6d9e2c4b856 898-904
+  s_b9096217aff879::t_2bc380f92ae7d0 600
+  s_b9096217aff879::t_2cfd87b03c1b73 538-542
+  s_b9096217aff879::t_0448538ee777b3 666-725,728,732-737,742-774,779-817
+  s_b9096217aff879::t_2985def514b9e5 726-727,729-731,738-741,775-778
+  s_b9096217aff879::t_8a24cefe8907c3 982-1001
+  s_b9096217aff879::t_b45cab4fd481c6 4,20
+types/lib/cli/jsBom.d.ts.map
+  s_b9096217aff879::t_4044bdd009906f 1
+types/lib/parsers/installHardening.d.ts.map
+  s_b9096217aff879::t_ffe62544ab4109 1
+types/lib/stages/pregen/pregen.d.ts.map
+  s_b9096217aff879::t_928317dff2f75b 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "ea434058322d7377a5bcf8d349637bc045aec539",
+  "prompts": {},
+  "sessions": {
+    "s_b9096217aff879": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "48ded808-cbc6-5cf7-824c-80bc45f2c50c",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}

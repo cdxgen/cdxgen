@@ -1,0 +1,21 @@
+docs/ENV.md
+  s_b9096217aff879::t_cdb01b5794e48e 233-234
+docs/THREAT_MODEL.md
+  s_b9096217aff879::t_1ae219e6f09406 93-94
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "e2f6fb084c3e2f2e3d84773cf1a776282fd8593c",
+  "prompts": {},
+  "sessions": {
+    "s_b9096217aff879": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "48ded808-cbc6-5cf7-824c-80bc45f2c50c",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
