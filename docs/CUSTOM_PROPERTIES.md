@@ -1612,6 +1612,10 @@ These properties are enum values and short explanatory sentences produced by dos
 - `cdx:dosai:crypto:reachableFromEntryPoint`
 - `cdx:dosai:crypto:entryPointCount`
 - `cdx:dosai:crypto:dataFlowSliceIds`
+- `cdx:dosai:crypto:finding`
+- `cdx:dosai:crypto:findingSeverity`
+- `cdx:dosai:crypto:findingCwe`
+- `cdx:dosai:crypto:keySizeBits`
 - `cdx:service:kind`
 - `cdx:service:direction`
 - `cdx:service:framework`
@@ -1650,6 +1654,10 @@ These properties are enum values and short explanatory sentences produced by dos
 | `cdx:dosai:crypto:reachableFromEntryPoint` | component | boolean string | `"true"`, `"false"`                                  | For every dosai asset/operation/material                                                             | Separates actively reachable crypto from dead code                  | Warning / triage |
 | `cdx:dosai:crypto:entryPointCount`         | component | number string  | `1`, `5`                                             | When dosai reports one or more entry-point IDs                                                       | Higher counts indicate broader reachability surface                 | Warning / triage |
 | `cdx:dosai:crypto:dataFlowSliceIds`        | component | list string    | `dfs1,dfs2`                                          | When dosai reports data-flow slice IDs for an asset or material                                      | Enables correlation with dosai data-flow slice output for triage    | Context only     |
+| `cdx:dosai:crypto:finding`                 | component | string         | `DOSAI-CRYPTO-ECB-MODE`                              | When a dosai crypto finding names the asset or operation the entry was built from                    | Carries the misuse rule code onto the entry it is about             | Warning / triage |
+| `cdx:dosai:crypto:findingSeverity`         | component | string         | `High`                                               | With a finding on the entry                                                                          | Ranks the finding without re-reading the report                     | Context only     |
+| `cdx:dosai:crypto:findingCwe`              | component | string         | `CWE-327`                                            | With a finding on the entry                                                                          | Maps the finding to its CWE                                          | Context only     |
+| `cdx:dosai:crypto:keySizeBits`             | component | string         | `1024`                                               | When a DOSAI-CRYPTO-WEAK-KEY-SIZE finding states the size its summary carries                        | The key size dosai measured, on the entry it measured                | Context only     |
 | `cdx:service:kind`                         | service   | string         | `http`, `grpc`, `mcp`                                | When dosai classifies a detected service                                                             | Separates HTTP surface from RPC, messaging, and AI egress           | Context only     |
 | `cdx:service:direction`                    | service   | string         | `inbound`, `outbound`, `bidirectional`               | When dosai classifies a detected service                                                             | Distinguishes hosted attack surface from third-party egress         | Warning / triage |
 | `cdx:service:framework`                    | service   | string         | `aspnetcore-mvc`, `grpc`, `mcp`                      | When dosai attributes a service to a framework provider                                              | Attributes each service to the framework that exposes it            | Context only     |
