@@ -4,7 +4,10 @@
     "OpenSSL default group lists include GOST groups in 3.0 to 3.4 and no longer in 3.5; the GOST groups have no IANA names and are left out of the lists here.",
     "Chromium enabled the post-quantum key agreement on desktop platforms in Chrome 124 and on Android and iOS in Chrome 132; the entries record the desktop defaults, which every Electron release follows.",
     "Node.js builds can link a different OpenSSL at build time; the entries record the OpenSSL the release line bundles, which is what a package scan sees.",
-    "Plain BoringSSL (not through Chromium) has no releases to version, so it has no entry: its consumers are covered where they are versioned."
+    "Plain BoringSSL (not through Chromium) has no releases to version, so it has no entry: its consumers are covered where they are versioned.",
+    "Standalone Conscrypt has no entry until a primary source states its default groups.",
+    "Windows Schannel is part of the operating system rather than a package a scan versions, so it has no entry.",
+    "wolfSSL has no entry: its default key share depends on configure options chosen when the library is built, which a package scan cannot see."
   ],
   "libraries": {
     "go": {
