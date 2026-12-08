@@ -1,0 +1,52 @@
+{
+  "lastUpdated": "2026-12-07",
+  "$comment": "Classical security strength of key-family algorithms, keyed by modulus length, curve size or named group (cdxgen/cdxgen#4961). lib/inventory/cryptoAlgorithmFamily.js reads this file and sets algorithmProperties.classicalSecurityLevel; lib/inventory/cryptoIdentity.js reads it for the identities it builds and lib/inventory/cnsa.js for its named-group sizes. Each row is the smallest size that reaches its strength, so a size between two rows gets the strength of the largest row at or below it (an RSA-4096 key gets the 128 bits of the 3072-bit row). The first row of the table reads '<= 80', so a key below it (RSA-512, a 112-bit curve) gets 80 as an upper bound, the most the table allows it.",
+  "source": {
+    "document": "NIST SP 800-57 Part 1 Revision 5, Table 2: Comparable security strengths",
+    "url": "https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final"
+  },
+  "rsa": {
+    "source": "SP 800-57 Part 1 Rev. 5 Table 2: RSA modulus 1024, 2048, 3072, 7680 and 15360 bits give 80, 112, 128, 192 and 256 bits of security",
+    "modulusBits": {
+      "1024": 80,
+      "2048": 112,
+      "3072": 128,
+      "7680": 192,
+      "15360": 256
+    }
+  },
+  "ff": {
+    "source": "SP 800-57 Part 1 Rev. 5 Table 2: finite-field cryptography with L = 1024, 2048, 3072, 7680 and 15360 gives 80, 112, 128, 192 and 256 bits of security (DSA uses the same L rows)",
+    "modulusBits": {
+      "1024": 80,
+      "2048": 112,
+      "3072": 128,
+      "7680": 192,
+      "15360": 256
+    }
+  },
+  "ec": {
+    "source": "SP 800-57 Part 1 Rev. 5 Table 2: elliptic curves with f = 160-223, 224-255, 256-383, 384-511 and 512+ bits give <= 80, 112, 128, 192 and 256 bits of security; each key is the smallest f of its row",
+    "curveBits": {
+      "160": 80,
+      "224": 112,
+      "256": 128,
+      "384": 192,
+      "512": 256
+    }
+  },
+  "namedGroups": {
+    "$comment": "Group names a component may state as its parameter set, with the prime length each RFC assigns.",
+    "source": "RFC 7919 appendix A (ffdhe groups) and RFC 3526 section 3 (MODP groups)",
+    "ffdhe2048": 2048,
+    "ffdhe3072": 3072,
+    "ffdhe4096": 4096,
+    "ffdhe6144": 6144,
+    "ffdhe8192": 8192,
+    "modp14": 2048,
+    "modp15": 3072,
+    "modp16": 4096,
+    "modp17": 6144,
+    "modp18": 8192
+  }
+}

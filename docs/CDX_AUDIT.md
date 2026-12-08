@@ -204,6 +204,7 @@ CDXGEN_THINK_MODE=true cdx-audit --bom bom.json --max-targets 10
 | `--report-file`, `-o`         | Write the final report to a file instead of stdout                                                   |
 | `--categories`                | Comma-separated categories for predictive child-SBOM analysis or direct BOM audit                    |
 | `--min-severity`              | Minimum target severity (predictive) or finding severity (direct BOM audit) to render                |
+| `--policy`                    | Post-quantum rule profile for the `cbom-pqc` category: `nist-ir-8547` (default) or `cnsa-2.0`        |
 | `--fail-severity`             | Exit with code `3` when any target or direct BOM finding reaches this severity                       |
 | `--max-targets`               | Safety limit for the number of unique purls analyzed                                                 |
 | `--scope`                     | Target selection scope: `all` or `required`                                                          |

@@ -1,7 +1,13 @@
 /** Frozen list of hardware-bill-of-materials (HBOM) audit categories. */
 export declare const HBOM_AUDIT_CATEGORIES: readonly string[];
-/** Frozen list of cryptographic-bill-of-materials (CBOM) audit categories. */
+/** Frozen list of cryptographic-bill-of-materials (CBOM) audit categories.
+ * The post-quantum migration pack (cbom-pqc) is not in this list: it is an
+ * opt-in category, so a default audit cannot mix migration findings into
+ * the misuse findings (cdxgen/cdxgen#4960). */
 export declare const CBOM_AUDIT_CATEGORIES: readonly string[];
+/** The profiles that select the cbom-pqc rules, and the default one. */
+export declare const BOM_AUDIT_POLICIES: readonly string[];
+export declare const DEFAULT_BOM_AUDIT_POLICY = "nist-ir-8547";
 /** Frozen list of host-topology audit categories. */
 export declare const HOST_TOPOLOGY_AUDIT_CATEGORIES: readonly string[];
 /** Frozen list of Golem (Go Evinse) audit categories. */

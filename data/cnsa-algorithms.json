@@ -1,0 +1,441 @@
+{
+  "lastUpdated": "2026-12-08",
+  "$comment": "CNSA 2.0 and CNSA 1.0 membership of the algorithms cdxgen inventories (cdxgen/cdxgen#4951). lib/inventory/cnsa.js resolves a component to one of the statuses below and writes cdx:crypto:cnsa:status; this file holds every fact and its source, and the module adds none of its own. The prime lengths of named Diffie-Hellman groups come from data/crypto-classical-strength.json. Resolution order: algorithm rows by OID, then by compact name (lower-case letters and digits only), then parameter-set rows by family and set, then key-size threshold rows by OID, then curve rows, then family rows. An asset that matches no row carries no status: membership is never guessed. P-384 and P-521 are the curves the NSA advisory names as acceptable during the transition; DSA, EdDSA, FFDH below 3072 bits, ML-KEM-512 and 768, ML-DSA-44 and 65, AES-128 and every pairing-friendly curve are recorded outside-cnsa. A member of both suites (AES-256, SHA-384) records the stronger cnsa-2.0 status; its row note says the CNSA 1.0 suite names it too. Row sources name the document that states the fact; the CNSA 2.0 FAQ states the suite and the 2033 transition terms, the 2 December 2026 NSA advisory states the inventory actions and the acceptable transition curves.",
+  "source": {
+    "document": "CNSA 2.0 Cybersecurity Advisory FAQ (U/OO/194427-22, PP-24-4014, December 2024 version), which names ML-KEM-1024 and ML-DSA-87, and the NSA advisory 'Immediate Actions Push Toward PQC' (2 December 2026)",
+    "url": "https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSA_CNSA_2.0_FAQ_.PDF",
+    "advisoryUrl": "https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF"
+  },
+  "algorithms": [
+    {
+      "oid": "2.16.840.1.101.3.4.4.3",
+      "status": "cnsa-2.0",
+      "source": "CNSA 2.0 FAQ: the CNSA 2.0 suite names ML-KEM-1024 (FIPS 203) for key establishment"
+    },
+    {
+      "oid": "2.16.840.1.101.3.4.3.19",
+      "status": "cnsa-2.0",
+      "source": "CNSA 2.0 FAQ: the CNSA 2.0 suite names ML-DSA-87 (FIPS 204) for digital signatures"
+    },
+    {
+      "oid": "1.2.840.113549.1.1.1",
+      "threshold": "rsa",
+      "source": "CNSA 2.0 FAQ, transition section: RSA with a 3072-bit or larger modulus may protect NSS through 2033; smaller moduli are in neither suite"
+    },
+    {
+      "oid": "2.5.8.1.1",
+      "threshold": "rsa",
+      "source": "The X.500 rsa OID is the family-level RSA key; the same 3072-bit transition term applies (CNSA 2.0 FAQ)"
+    },
+    {
+      "oid": "1.2.840.113549.1.3.1",
+      "threshold": "ff",
+      "source": "CNSA 2.0 FAQ, transition section: finite-field key establishment with a 3072-bit or larger prime may protect NSS through 2033; smaller primes are in neither suite"
+    },
+    {
+      "oid": "1.3.132.1.12",
+      "threshold": "ec-curve",
+      "source": "The X9.63 ECDH OID is elliptic-curve key establishment; the curve decides (NSA advisory: P-384 and P-521 acceptable during the transition, every other curve outside)"
+    },
+    {
+      "oid": "1.2.840.10045.2.1",
+      "threshold": "ec-curve",
+      "source": "The id-ecPublicKey OID is an elliptic-curve key; the curve decides (NSA advisory: P-384 and P-521 acceptable during the transition, every other curve outside)"
+    },
+    {
+      "oid": "1.3.101.112",
+      "status": "outside-cnsa",
+      "source": "NSA advisory: EdDSA (Ed25519 and Ed448) falls outside CNSA 2.0 and CNSA 1.0"
+    },
+    {
+      "oid": "1.3.101.113",
+      "status": "outside-cnsa",
+      "source": "NSA advisory: EdDSA (Ed25519 and Ed448) falls outside CNSA 2.0 and CNSA 1.0"
+    },
+    {
+      "oid": "1.3.101.110",
+      "status": "outside-cnsa",
+      "source": "X25519 is elliptic-curve key establishment on Curve25519; the suites name no curve other than P-384 and P-521 (NSA advisory)"
+    },
+    {
+      "oid": "1.3.101.111",
+      "status": "outside-cnsa",
+      "source": "X448 is elliptic-curve key establishment on Curve448; the suites name no curve other than P-384 and P-521 (NSA advisory)"
+    },
+    {
+      "oid": "2.16.840.1.101.3.4.1.2",
+      "status": "outside-cnsa",
+      "source": "aes128-CBC: the CNSA suites require AES-256; AES-128 is in neither (CNSA 2.0 FAQ suite list)"
+    },
+    {
+      "oid": "2.16.840.1.101.3.4.1.22",
+      "status": "outside-cnsa",
+      "source": "aes192-CBC: the CNSA suites require AES-256; AES-192 is in neither (CNSA 2.0 FAQ suite list)"
+    },
+    {
+      "oid": "2.16.840.1.101.3.4.1.42",
+      "status": "cnsa-2.0",
+      "source": "aes256-CBC: CNSA 2.0 FAQ names AES-256 in the CNSA 2.0 suite"
+    },
+    {
+      "oid": "2.16.840.1.101.3.4.1.45",
+      "status": "cnsa-2.0",
+      "source": "aes256-wrap: CNSA 2.0 FAQ names AES-256 in the CNSA 2.0 suite"
+    },
+    {
+      "oid": "2.16.840.1.101.3.4.2.2",
+      "status": "cnsa-2.0",
+      "source": "sha-384: CNSA 2.0 FAQ names SHA-384 in the CNSA 2.0 suite. The CNSA 1.0 suite names it too; the stronger cnsa-2.0 status is recorded"
+    },
+    {
+      "oid": "2.16.840.1.101.3.4.2.1",
+      "status": "outside-cnsa",
+      "source": "sha-256: CNSA 2.0 FAQ names SHA-384 and SHA-512; SHA-256 is in neither suite"
+    },
+    {
+      "oid": "2.16.840.1.101.3.4.2.3",
+      "status": "cnsa-2.0",
+      "source": "sha-512: CNSA 2.0 FAQ names SHA-512 in the CNSA 2.0 suite"
+    },
+    {
+      "oid": "2.16.840.1.101.3.4.2.4",
+      "status": "outside-cnsa",
+      "source": "sha-224: CNSA 2.0 FAQ names SHA-384 and SHA-512; SHA-224 is in neither suite"
+    },
+    {
+      "oid": "2.16.840.1.101.3.4.2.5",
+      "status": "outside-cnsa",
+      "source": "sha-512/224 has 112 bits of collision strength and is not one of the hashes CNSA 2.0 names (CNSA 2.0 FAQ suite list)"
+    },
+    {
+      "oid": "2.16.840.1.101.3.4.2.6",
+      "status": "outside-cnsa",
+      "source": "sha-512/256 is not one of the hashes CNSA 2.0 names (CNSA 2.0 FAQ suite list)"
+    },
+    {
+      "oid": "2.16.840.1.101.3.4.2.7",
+      "status": "outside-cnsa",
+      "source": "sha3-224: the CNSA suites name SHA-384 and SHA-512; SHA-3 is not a CNSA algorithm for general use (the FAQ allows SHA3-384 and SHA3-512 only inside hardware, for functions such as boot-up integrity checks)"
+    },
+    {
+      "oid": "2.16.840.1.101.3.4.2.8",
+      "status": "outside-cnsa",
+      "source": "sha3-256: the CNSA suites name SHA-384 and SHA-512; SHA-3 is not a CNSA algorithm for general use (the FAQ allows SHA3-384 and SHA3-512 only inside hardware, for functions such as boot-up integrity checks)"
+    },
+    {
+      "oid": "2.16.840.1.101.3.4.2.9",
+      "status": "outside-cnsa",
+      "source": "sha3-384: the CNSA suites name SHA-384 and SHA-512; SHA-3 is not a CNSA algorithm for general use (the FAQ allows SHA3-384 and SHA3-512 only inside hardware, for functions such as boot-up integrity checks)"
+    },
+    {
+      "oid": "2.16.840.1.101.3.4.2.10",
+      "status": "outside-cnsa",
+      "source": "sha3-512: the CNSA suites name SHA-384 and SHA-512; SHA-3 is not a CNSA algorithm for general use (the FAQ allows SHA3-384 and SHA3-512 only inside hardware, for functions such as boot-up integrity checks)"
+    },
+    {
+      "oid": "1.3.6.1.4.1.11591.15.1",
+      "status": "outside-cnsa",
+      "source": "Curve25519 is not one of the curves the NSA advisory names as acceptable during the transition"
+    },
+    {
+      "oid": "1.3.6.1.4.1.11591.15.2",
+      "status": "outside-cnsa",
+      "source": "Curve448 is not one of the curves the NSA advisory names as acceptable during the transition"
+    },
+    {
+      "oid": "1.2.840.10040.4.1",
+      "status": "outside-cnsa",
+      "source": "NSA advisory: DSA falls outside CNSA 2.0 and CNSA 1.0; FIPS 186-5 no longer approves DSA for signature generation"
+    },
+    {
+      "oid": "1.2.840.10040.4.3",
+      "status": "outside-cnsa",
+      "source": "dsa-with-sha1: the advisory lists DSA outside both suites, whatever digest signs with it"
+    }
+  ],
+  "parameterSets": [
+    {
+      "family": "ML-KEM",
+      "parameterSet": "1024",
+      "status": "cnsa-2.0",
+      "source": "CNSA 2.0 FAQ: the CNSA 2.0 suite names ML-KEM-1024"
+    },
+    {
+      "family": "ML-KEM",
+      "parameterSet": [
+        "512",
+        "768"
+      ],
+      "status": "outside-cnsa",
+      "source": "CNSA 2.0 FAQ: the CNSA 2.0 suite names ML-KEM-1024 only; ML-KEM-512 and ML-KEM-768 are in neither suite"
+    },
+    {
+      "family": "ML-DSA",
+      "parameterSet": "87",
+      "status": "cnsa-2.0",
+      "source": "CNSA 2.0 FAQ: the CNSA 2.0 suite names ML-DSA-87"
+    },
+    {
+      "family": "ML-DSA",
+      "parameterSet": [
+        "44",
+        "65"
+      ],
+      "status": "outside-cnsa",
+      "source": "CNSA 2.0 FAQ: the CNSA 2.0 suite names ML-DSA-87 only; ML-DSA-44 and ML-DSA-65 are in neither suite"
+    },
+    {
+      "family": "SLH-DSA",
+      "status": "outside-cnsa",
+      "source": "The CNSA 2.0 suite names LMS and XMSS for firmware signing and ML-DSA-87 for general signing; SLH-DSA is in neither suite"
+    },
+    {
+      "family": "LMS",
+      "status": "cnsa-2.0",
+      "source": "CNSA 2.0 FAQ: the CNSA 2.0 suite names LMS for firmware and software signing"
+    },
+    {
+      "family": "XMSS",
+      "status": "cnsa-2.0",
+      "source": "CNSA 2.0 FAQ: the CNSA 2.0 suite names XMSS for firmware and software signing"
+    }
+  ],
+  "thresholds": {
+    "$comment": "Key-size thresholds per key family. The size of a component comes from the name, the parameterSetIdentifier or the key's own size field, through namedKeySize() and algorithmKeySize() of lib/inventory/pqcMigration.js.",
+    "rsa": {
+      "minKeySize": 3072,
+      "status": "cnsa-1.0",
+      "belowStatus": "outside-cnsa",
+      "source": "CNSA 2.0 FAQ, transition section: RSA at 3072 bits or more may protect NSS through 2033; smaller moduli are in neither suite"
+    },
+    "ff": {
+      "minKeySize": 3072,
+      "status": "cnsa-1.0",
+      "belowStatus": "outside-cnsa",
+      "source": "CNSA 2.0 FAQ, transition section: finite-field key establishment at a 3072-bit prime or more may protect NSS through 2033; smaller primes are in neither suite"
+    },
+    "ec-curve": {
+      "$comment": "The status comes from the curve rows, not a size; this entry documents that an elliptic-curve asset is decided by its curve.",
+      "source": "NSA advisory: P-384 and P-521 acceptable during the transition, every other curve outside"
+    }
+  },
+  "curves": [
+    {
+      "curve": "nist/P-384",
+      "aliases": [
+        "p384",
+        "secp384r1",
+        "nistp384",
+        "1.3.132.0.34"
+      ],
+      "status": "cnsa-1.0",
+      "source": "CNSA 2.0 FAQ and NSA advisory: P-384 may protect NSS through 2033, then CNSA 2.0 takes over; RFC 5480 section 2.1.1.1 names its OID secp384r1 1.3.132.0.34"
+    },
+    {
+      "curve": "nist/P-521",
+      "aliases": [
+        "p521",
+        "secp521r1",
+        "nistp521",
+        "1.3.132.0.35"
+      ],
+      "status": "cnsa-1.0",
+      "source": "NSA advisory of 2 December 2026: P-521 is named alongside P-384 as a curve not to flag during the transition. CNSSP-15 (CNSA 1.0) itself names P-384 only, so cnsa-1.0 here means allowed through the transition, not a CNSA 1.0 suite member; RFC 5480 section 2.1.1.1 names its OID secp521r1 1.3.132.0.35"
+    }
+  ],
+  "families": [
+    {
+      "family": "EdDSA",
+      "status": "outside-cnsa",
+      "source": "NSA advisory: EdDSA (Ed25519 and Ed448) falls outside CNSA 2.0 and CNSA 1.0"
+    },
+    {
+      "family": "DSA",
+      "status": "outside-cnsa",
+      "source": "NSA advisory: DSA falls outside CNSA 2.0 and CNSA 1.0; FIPS 186-5 no longer approves DSA for signature generation"
+    },
+    {
+      "family": "BLS",
+      "status": "outside-cnsa",
+      "source": "NSA advisory: pairing-based schemes fall outside CNSA 2.0 and CNSA 1.0; the BLS families are pairing-friendly curves"
+    },
+    {
+      "family": "SHA-3",
+      "status": "outside-cnsa",
+      "source": "CNSA 2.0 FAQ: the suites name SHA-384 and SHA-512; SHA-3 is not a CNSA algorithm for general use (the FAQ allows SHA3-384 and SHA3-512 only inside hardware, for functions such as boot-up integrity checks)"
+    },
+    {
+      "family": "SHA-1",
+      "status": "outside-cnsa",
+      "source": "CNSA 2.0 FAQ: the suites name SHA-384 and SHA-512; SHA-1 is deprecated (NIST IR 8547 Table 8) and in neither suite"
+    },
+    {
+      "family": "MD5",
+      "status": "outside-cnsa",
+      "source": "The CNSA suites name SHA-384 and SHA-512 as their hash functions; MD5 is in neither"
+    },
+    {
+      "family": "MD2",
+      "status": "outside-cnsa",
+      "source": "The CNSA suites name SHA-384 and SHA-512 as their hash functions; MD2 is in neither"
+    },
+    {
+      "family": "MD4",
+      "status": "outside-cnsa",
+      "source": "The CNSA suites name SHA-384 and SHA-512 as their hash functions; MD4 is in neither"
+    },
+    {
+      "family": "RIPEMD",
+      "status": "outside-cnsa",
+      "source": "The CNSA suites name SHA-384 and SHA-512 as their hash functions; RIPEMD is in neither"
+    },
+    {
+      "family": "3DES",
+      "status": "outside-cnsa",
+      "source": "The CNSA suites require AES-256; 3DES is in neither"
+    },
+    {
+      "family": "DES",
+      "status": "outside-cnsa",
+      "source": "The CNSA suites require AES-256; DES is in neither"
+    },
+    {
+      "family": "RC4",
+      "status": "outside-cnsa",
+      "source": "The CNSA suites require AES-256; RC4 is in neither"
+    },
+    {
+      "family": "Blowfish",
+      "status": "outside-cnsa",
+      "source": "The CNSA suites require AES-256; Blowfish is in neither"
+    },
+    {
+      "family": "Twofish",
+      "status": "outside-cnsa",
+      "source": "The CNSA suites require AES-256; Twofish is in neither"
+    },
+    {
+      "family": "ChaCha20",
+      "status": "outside-cnsa",
+      "source": "The CNSA suites require AES-256; ChaCha20 (and ChaCha20-Poly1305) is in neither"
+    }
+  ],
+  "names": [
+    {
+      "name": "aes256",
+      "prefix": true,
+      "status": "cnsa-2.0",
+      "source": "CNSA 2.0 FAQ: the CNSA 2.0 suite names AES-256"
+    },
+    {
+      "name": "aes128",
+      "prefix": true,
+      "status": "outside-cnsa",
+      "source": "The CNSA suites require AES-256; AES-128 is in neither (CNSA 2.0 FAQ suite list)"
+    },
+    {
+      "name": "aes192",
+      "prefix": true,
+      "status": "outside-cnsa",
+      "source": "The CNSA suites require AES-256; AES-192 is in neither (CNSA 2.0 FAQ suite list)"
+    },
+    {
+      "name": "sha384",
+      "status": "cnsa-2.0",
+      "source": "CNSA 2.0 FAQ: the CNSA 2.0 suite names SHA-384. The CNSA 1.0 suite names it too; the stronger cnsa-2.0 status is recorded"
+    },
+    {
+      "name": "sha512",
+      "status": "cnsa-2.0",
+      "source": "CNSA 2.0 FAQ: the CNSA 2.0 suite names SHA-512. SHA-512/224 and SHA-512/256 are different algorithms and do not match this row"
+    },
+    {
+      "name": "sha512224",
+      "status": "outside-cnsa",
+      "source": "CNSA 2.0 FAQ: the suites name SHA-384 and SHA-512 only; the 112-bit SHA-512/224 is in neither"
+    },
+    {
+      "name": "sha512256",
+      "status": "outside-cnsa",
+      "source": "CNSA 2.0 FAQ: the suites name SHA-384 and SHA-512 only; SHA-512/256 is in neither"
+    },
+    {
+      "name": "sha256",
+      "status": "outside-cnsa",
+      "source": "CNSA 2.0 FAQ: the CNSA 2.0 suite names SHA-384 and SHA-512; SHA-256 is in neither suite"
+    },
+    {
+      "name": "sha224",
+      "status": "outside-cnsa",
+      "source": "CNSA 2.0 FAQ: the CNSA 2.0 suite names SHA-384 and SHA-512; SHA-224 is in neither suite"
+    },
+    {
+      "name": "sha1",
+      "status": "outside-cnsa",
+      "source": "CNSA 2.0 FAQ: the suites name SHA-384 and SHA-512; SHA-1 is deprecated and in neither suite"
+    },
+    {
+      "name": "md5",
+      "status": "outside-cnsa",
+      "source": "The CNSA suites name SHA-384 and SHA-512 as their hash functions; MD5 is in neither"
+    },
+    {
+      "name": "mlkem1024",
+      "status": "cnsa-2.0",
+      "source": "CNSA 2.0 FAQ: the CNSA 2.0 suite names ML-KEM-1024"
+    },
+    {
+      "name": "mlkem768",
+      "status": "outside-cnsa",
+      "source": "CNSA 2.0 FAQ: the CNSA 2.0 suite names ML-KEM-1024 only; ML-KEM-768 is in neither suite"
+    },
+    {
+      "name": "mlkem512",
+      "status": "outside-cnsa",
+      "source": "CNSA 2.0 FAQ: the CNSA 2.0 suite names ML-KEM-1024 only; ML-KEM-512 is in neither suite"
+    },
+    {
+      "name": "mldsa87",
+      "status": "cnsa-2.0",
+      "source": "CNSA 2.0 FAQ: the CNSA 2.0 suite names ML-DSA-87"
+    },
+    {
+      "name": "mldsa65",
+      "status": "outside-cnsa",
+      "source": "CNSA 2.0 FAQ: the CNSA 2.0 suite names ML-DSA-87 only; ML-DSA-65 is in neither suite"
+    },
+    {
+      "name": "mldsa44",
+      "status": "outside-cnsa",
+      "source": "CNSA 2.0 FAQ: the CNSA 2.0 suite names ML-DSA-87 only; ML-DSA-44 is in neither suite"
+    },
+    {
+      "name": "lms",
+      "status": "cnsa-2.0",
+      "source": "CNSA 2.0 FAQ: the CNSA 2.0 suite names LMS for firmware and software signing"
+    },
+    {
+      "name": "hsslms",
+      "status": "cnsa-2.0",
+      "source": "CNSA 2.0 FAQ: the CNSA 2.0 suite names LMS; hssLmsHashSig is the LMS hash-signature OID (RFC 8554)"
+    },
+    {
+      "name": "xmss",
+      "prefix": true,
+      "status": "cnsa-2.0",
+      "source": "CNSA 2.0 FAQ: the CNSA 2.0 suite names XMSS for firmware and software signing"
+    },
+    {
+      "name": "slhdsa",
+      "prefix": true,
+      "status": "outside-cnsa",
+      "source": "The CNSA 2.0 suite names LMS and XMSS for firmware signing and ML-DSA-87 for general signing; SLH-DSA is in neither suite"
+    },
+    {
+      "name": "dsa",
+      "prefix": true,
+      "status": "outside-cnsa",
+      "source": "NSA advisory: DSA falls outside CNSA 2.0 and CNSA 1.0; a parameter set after the name (DSA-1024) does not change it"
+    }
+  ]
+}

@@ -25,7 +25,8 @@
  *   binary the DefaultGODEBUG line the linker recorded, travel as
  *   cdx:go:godebug. Dependency modules decide nothing.
  * - OpenSSL: an OS package called openssl, libssl3, libssl3t64, libssl1.1,
- *   libssl1.0.0, libcrypto3 or openssl-libs (the upstream version inside the
+ *   libssl1.0.0, libcrypto3, openssl-libs or the SUSE libopenssl3 and
+ *   libopenssl1_1 (the upstream version inside the
  *   distro version string decides: backports do not change the default
  *   groups), or a traced crypto library with the cdx:dynamic:cryptoLibrary
  *   property naming OpenSSL.
@@ -37,12 +38,18 @@
  *   google-chrome, google-chrome-stable or google-chrome-beta. Electron:
  *   pkg:npm/electron, whose version is the Electron release.
  * - Node.js: the runtime component the container scan builds (name node,
- *   pkg:generic/node, cdx:node:buildVersion) or a nodejs OS package.
+ *   pkg:generic/node, cdx:node:buildVersion) or a NodeSource nodejs OS
+ *   package, both of which bundle OpenSSL.
  * - JDK: the platform component named java, or an OS package or process row
  *   carrying cdx:java:version or cdx:java:runtimeVersion.
  *
  * Runtimes that use the operating system's TLS library (Python, .NET, Ruby,
- * PHP) are deliberately absent: their answer is the system OpenSSL entry.
+ * PHP, including versioned package names such as python3.12 or php8.2-cli)
+ * are deliberately absent: they inherit the entry of the system OpenSSL or
+ * LibreSSL package (a deb, rpm or apk component). The package the runtime
+ * depends on in the BOM dependency graph decides; without that link the
+ * system packages decide only when they all give the same default. A
+ * distribution nodejs package inherits only through the dependency graph.
  */
 /**
  * The leading numeric segments of a version string, so comparisons ignore a

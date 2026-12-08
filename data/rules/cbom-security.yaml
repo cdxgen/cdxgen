@@ -4,7 +4,7 @@
 
 - id: CBS-001
   name: "Weak/Deprecated Cryptographic Algorithm"
-  description: "Usage of weak or deprecated cryptographic algorithms such as MD5, SHA-1, RC4, DES, 3DES, or Blowfish exposes data to decryption or collision attacks."
+  description: "Usage of weak or deprecated cryptographic algorithms such as MD5, SHA-1, RC4, DES, 3DES, or Blowfish exposes data to decryption or collision attacks. DSA is reported because FIPS 186-5 no longer approves it for signature generation. A composite signature whose digest is weak (sha1WithRSAEncryption, md5WithRSAEncryption, dsa-with-sha1, ecdsa-with-SHA1) is reported as well, whether the BOM names it by OID or only pairs the digest with a signature scheme in the name."
   severity: high
   category: cbom-security
   dry-run-support: full
@@ -14,29 +14,47 @@
     iso-27001:
       - "A.8.24 Use of cryptography"
   condition: |
-    components[
-      cryptoProperties.assetType = 'algorithm'
-      and (
-        $contains($lowercase($safeStr(cryptoProperties.algorithmProperties.algorithmFamily)), 'md5')
-        or $contains($lowercase($safeStr(cryptoProperties.algorithmProperties.algorithmFamily)), 'sha-1')
-        or $contains($lowercase($safeStr(cryptoProperties.algorithmProperties.algorithmFamily)), 'sha1')
-        or $contains($lowercase($safeStr(cryptoProperties.algorithmProperties.algorithmFamily)), 'rc4')
-        or $contains($lowercase($safeStr(cryptoProperties.algorithmProperties.algorithmFamily)), 'des')
-        or $contains($lowercase($safeStr(cryptoProperties.algorithmProperties.algorithmFamily)), 'blowfish')
-        or $contains($lowercase($safeStr(cryptoProperties.algorithmProperties.algorithmFamily)), 'md4')
-        or $contains($lowercase($safeStr(cryptoProperties.algorithmProperties.algorithmFamily)), 'rc2')
-      )
-    ]
+    (
+      $weakDigestSignatureOids := [
+        "1.2.840.113549.1.1.2", "1.2.840.113549.1.1.3",
+        "1.2.840.113549.1.1.4", "1.2.840.113549.1.1.5",
+        "1.2.840.10040.4.3", "1.2.840.10045.4.1",
+        "1.3.14.3.2.27", "1.3.14.3.2.29"
+      ];
+      $compact := function($text) { $replace($lowercase($safeStr($text)), /[^a-z0-9]/, "") };
+      $namesWeakDigest := function($text) { $match($compact($text), /md2|md4|md5|sha1/) != null };
+      $namesSignature := function($text) {
+        ($contains($compact($text), 'rsa') or $contains($compact($text), 'dsa'))
+        and $not($contains($compact($text), 'oaep'))
+      };
+      components[
+        cryptoProperties.assetType = 'algorithm'
+        and (
+          $contains($lowercase($safeStr(cryptoProperties.algorithmProperties.algorithmFamily)), 'md5')
+          or $contains($lowercase($safeStr(cryptoProperties.algorithmProperties.algorithmFamily)), 'sha-1')
+          or $contains($lowercase($safeStr(cryptoProperties.algorithmProperties.algorithmFamily)), 'sha1')
+          or $contains($lowercase($safeStr(cryptoProperties.algorithmProperties.algorithmFamily)), 'rc4')
+          or $contains($lowercase($safeStr(cryptoProperties.algorithmProperties.algorithmFamily)), 'des')
+          or $contains($lowercase($safeStr(cryptoProperties.algorithmProperties.algorithmFamily)), 'blowfish')
+          or $contains($lowercase($safeStr(cryptoProperties.algorithmProperties.algorithmFamily)), 'md4')
+          or $contains($lowercase($safeStr(cryptoProperties.algorithmProperties.algorithmFamily)), 'rc2')
+          or $lowercase($safeStr(cryptoProperties.algorithmProperties.algorithmFamily)) = 'dsa'
+          or cryptoProperties.oid in $weakDigestSignatureOids
+          or ($namesWeakDigest(name) and $namesSignature(name))
+        )
+      ]
+    )
   location: |
     {
       "bomRef": $firstNonEmpty($."bom-ref", bom.serialNumber)
     }
-  message: "Weak/Deprecated cryptographic algorithm family '{{ cryptoProperties.algorithmProperties.algorithmFamily }}' detected in component '{{ name }}'"
-  mitigation: "Migrate to secure alternatives like SHA-256, SHA-3, or AES-GCM."
+  message: "Weak/Deprecated cryptographic algorithm '{{ $firstNonEmpty(cryptoProperties.algorithmProperties.algorithmFamily, name) }}' detected in component '{{ name }}'"
+  mitigation: "Migrate to secure alternatives like SHA-256, SHA-3, or AES-GCM. Re-issue certificates signed with a weak-digest signature scheme under a SHA-256 or stronger signature algorithm."
   evidence: |
     {
       "algorithmFamily": cryptoProperties.algorithmProperties.algorithmFamily,
-      "primitive": cryptoProperties.algorithmProperties.primitive
+      "primitive": cryptoProperties.algorithmProperties.primitive,
+      "oid": cryptoProperties.oid
     }
 
 - id: CBS-002
@@ -127,7 +145,7 @@
 
 - id: CBS-003
   name: "Insufficient Classical Security Level or Key Size"
-  description: "Symmetric algorithms with security levels under 128 bits, or asymmetric algorithms (like RSA) with keys under 2048 bits, are vulnerable to brute-force attacks."
+  description: "Symmetric algorithms with security levels under 128 bits, or asymmetric algorithms (like RSA) whose classical security strength is under the 112 bits NIST still allows (a 2048-bit RSA modulus, the smallest approved today), are vulnerable to brute-force attacks."
   severity: high
   category: cbom-security
   dry-run-support: full
@@ -135,19 +153,38 @@
     nist-800-53:
       - "SC-13 Cryptographic Protection"
   condition: |
-    components[
-      (
-        cryptoProperties.assetType = 'algorithm'
-        and $number(cryptoProperties.algorithmProperties.classicalSecurityLevel) > 0
-        and $number(cryptoProperties.algorithmProperties.classicalSecurityLevel) < 128
-      )
-      or (
-        cryptoProperties.assetType = 'related-crypto-material'
-        and cryptoProperties.relatedCryptoMaterialProperties.type = 'private-key'
-        and $number(cryptoProperties.relatedCryptoMaterialProperties.size) > 0
-        and $number(cryptoProperties.relatedCryptoMaterialProperties.size) < 2048
-      )
-    ]
+    (
+      $asymmetricPrimitives := ['signature', 'key-agree', 'pke', 'kem'];
+      $asymmetricFamilies := ['dsa', 'ecdsa', 'ecdh', 'eddsa', 'ffdh', 'mqv', 'rsassa-pkcs1', 'rsassa-pss', 'rsaes-oaep', 'rsaes-pkcs1', 'ml-kem'];
+      $asymmetric := function($c) {
+        (
+          $primitive := $lowercase($safeStr($c.cryptoProperties.algorithmProperties.primitive));
+          $family := $lowercase($safeStr($c.cryptoProperties.algorithmProperties.algorithmFamily));
+          $name := $lowercase($safeStr($c.name));
+          $primitive != '' and $primitive != 'unknown' and $primitive != 'other'
+            ? $primitive in $asymmetricPrimitives
+            : $family != ''
+              ? $family in $asymmetricFamilies
+              : $match($name, /^(rsa|dsa|ecdsa|ecdh|dh|ffdh|ed25519|ed448|x25519|x448)([-_ ]|$)/) != null
+        )
+      };
+      components[
+        (
+          cryptoProperties.assetType = 'algorithm'
+          and $number(cryptoProperties.algorithmProperties.classicalSecurityLevel) > 0
+          and (
+            ($asymmetric($) and $number(cryptoProperties.algorithmProperties.classicalSecurityLevel) < 112)
+            or ($not($asymmetric($)) and $number(cryptoProperties.algorithmProperties.classicalSecurityLevel) < 128)
+          )
+        )
+        or (
+          cryptoProperties.assetType = 'related-crypto-material'
+          and cryptoProperties.relatedCryptoMaterialProperties.type = 'private-key'
+          and $number(cryptoProperties.relatedCryptoMaterialProperties.size) > 0
+          and $number(cryptoProperties.relatedCryptoMaterialProperties.size) < 2048
+        )
+      ]
+    )
   location: |
     {
       "bomRef": $firstNonEmpty($."bom-ref", bom.serialNumber)

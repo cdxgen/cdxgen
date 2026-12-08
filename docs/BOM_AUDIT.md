@@ -83,6 +83,7 @@ The categories that work best in dry-run mode are the formulation-centric ones:
 - `cargo-compliance`
 - `cbom` (alias for `cbom-security,cbom-compliance`)
 - `cbom-compliance`
+- `cbom-pqc` (opt-in only; a default audit never activates it, `--bom-audit-categories cbom-pqc` or `cdx-audit --categories cbom-pqc` does)
 - `cbom-security`
 - `go-security`
 - `php-security`
@@ -160,6 +161,7 @@ The audit runs as a post-processing step after BOM generation:
 | `--bom-audit-rules-dir`       | string  | —       | Directory containing additional YAML rule files (merged with built-in rules). Only the command line or `CDXGEN_BOM_AUDIT_RULES_DIR` may set it; a config file in the scanned tree is ignored with a warning                                                                                            |
 | `--bom-audit-categories`      | string  | all     | Comma-separated list of rule categories to enable. Unknown categories are rejected, and aliases such as `ai-inventory` and `hbom` expand to their built-in category sets. |
 | `--bom-audit-min-severity`    | string  | `low`   | Minimum severity to report: `low`, `medium`, `high`                                                                                                                       |
+| `--bom-audit-policy`          | string  | `nist-ir-8547` | Post-quantum rule profile for the `cbom-pqc` category: `nist-ir-8547` or `cnsa-2.0`. A pack rule applies only under the profile its `policy` field names; every other category is unaffected |
 | `--bom-audit-fail-severity`   | string  | `high`  | Severity level at or above which findings cause secure mode failure (e.g., `medium` fails on medium, high, and critical)                                                  |
 | `--bom-audit-scope`           | string  | `all`   | Predictive dependency audit target scope: `all` or `required`                                                                                                             |
 | `--bom-audit-max-targets`     | number  | auto    | Predictive dependency audit cap. By default cdxgen prioritizes direct runtime and required targets first and expands to at least 50 targets                               |
@@ -791,9 +793,9 @@ Rules that evaluate cryptographic assets in a CBOM for weak or deprecated algori
 
 | Rule    | Severity | Description                                                                                                      |
 | ------- | -------- | ---------------------------------------------------------------------------------------------------------------- |
-| CBS-001 | high     | Weak or deprecated cryptographic algorithm such as MD5, SHA-1, RC4, DES, or Blowfish                             |
+| CBS-001 | high     | Weak or deprecated cryptographic algorithm such as MD5, SHA-1, RC4, DES, or Blowfish, DSA (FIPS 186-5 no longer approves signature generation), or a composite signature with a weak digest (sha1WithRSAEncryption, md5WithRSAEncryption, dsa-with-sha1, ecdsa-with-SHA1) |
 | CBS-002 | high     | Algorithm uses ECB mode, or CBC without authenticated encryption                                                 |
-| CBS-003 | high     | Symmetric security level below 128 bits or RSA private key below 2048 bits                                       |
+| CBS-003 | high     | Symmetric security level below 128 bits, an asymmetric key algorithm below the 112 bits SP 800-57 still allows (an RSA or DSA key of 2048 bits or less at the lowest approved sizes), or an RSA private key below 2048 bits |
 | CBS-004 | critical | Outdated TLS or DTLS protocol version such as SSL, TLS 1.0, or TLS 1.1                                           |
 | CBS-005 | high     | RSA encryption run with `RSA_NO_PADDING` (`cdx:crypto:padding` of `raw` on an encrypting `rsaEncryption`)         |
 | CBS-006 | medium   | RSA encryption run with PKCS #1 v1.5 padding instead of OAEP (`cdx:crypto:padding` of `pkcs1v15` on an `rsaEncryption` whose primitive is `pke`) |
@@ -928,6 +930,25 @@ Rules that evaluate certificate assets in a CBOM for expiry and trust-validation
 | ------- | -------- | ----------------------------------------------------------------------------------- |
 | CBC-001 | high     | Certificate's `notValidAfter` is in the past (compared with `$now()` at audit time) |
 | CBC-002 | medium   | Certificate expires within 30 days                                                  |
+
+### `cbom-pqc` — post-quantum migration review (opt-in)
+
+The post-quantum migration pack reads the facts cdxgen writes about the transition (#4950 to #4959): the IR 8547 class and transition dates on each classified asset, the CNSA status, the TLS default key exchange and its migration target, the replacement algorithm and API, and the agility facts. It is an opt-in category, so a default audit cannot mix migration findings into the misuse findings; select it with `--bom-audit-categories cbom-pqc` in cdxgen or `--categories cbom-pqc` in `cdx-audit`. The `--bom-audit-policy` option of cdxgen and the `--policy` option of `cdx-audit` select the profile: `nist-ir-8547` (the default) or `cnsa-2.0`. A rule of a pack applies only when its `policy` field names the active profile; rules of every other category are unaffected, and turning the pack on leaves the `cbom-security` findings of a scan unchanged.
+
+| Rule    | Severity | Profile      | Finds                                                                                                                                                   |
+| ------- | -------- | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| PQC-001 | medium   | nist-ir-8547 | A quantum-vulnerable key-establishment algorithm in a project that configures or serves TLS, one finding per algorithm                                  |
+| PQC-002 | medium   | nist-ir-8547 | A TLS stack whose default is classical while a release with a hybrid default exists; the finding names `hybridPqFrom` and the override setting to drop  |
+| PQC-003 | medium   | nist-ir-8547 | A configured group list (nginx, Apache, openssl.cnf, java.security, Node.js code) that leaves out the hybrid groups its TLS stack negotiates by default |
+| PQC-004 | low      | cnsa-2.0     | A configured group list that keeps classical-only groups beside the hybrid groups                                                                       |
+| PQC-005 | low      | nist-ir-8547 | A pre-standard hybrid (X25519Kyber768Draft00) as a default, configured or observed group                                                                |
+| PQC-006 | medium   | nist-ir-8547 | A root, intermediate or code-signing certificate valid past 2030 with classical key and signature algorithms only                                       |
+| PQC-007 | low      | nist-ir-8547 | A leaf certificate or key with a classical algorithm valid past the 2030 deprecation                                                                    |
+| PQC-008 | low      | nist-ir-8547 | A package repository signing key whose algorithm is quantum-vulnerable                                                                                  |
+| PQC-009 | low      | nist-ir-8547 | SSH key exchange without mlkem768x25519-sha256 or sntrup761x25519-sha512, or a classical SSH host key                                                   |
+| PQC-010 | low      | cnsa-2.0     | An algorithm recorded outside the CNSA suites (`cdx:crypto:cnsa:status=outside-cnsa`)                                                                   |
+
+PQC-003 joins a configured group list to the TLS stack the BOM records for it: an OpenSSL or LibreSSL package for nginx, Apache and openssl.cnf lists, a JDK for java.security and a Node.js runtime for group lists set in code, whose `cdx:crypto:tls:defaultKeyExchange` is `hybrid-pq`. A list whose stack the BOM does not record gives no finding. PQC-009 reads SSH configuration facts that no producer writes yet (cdxgen#4953), so it fires on fixtures of those facts and not on scan output. Every rule has a passing and a failing fixture in `lib/stages/postgen/auditBomPqc.poku.js`.
 
 ## Writing custom rules
 
