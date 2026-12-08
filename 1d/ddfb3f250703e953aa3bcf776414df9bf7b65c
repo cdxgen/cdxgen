@@ -1,0 +1,32 @@
+docs/CUSTOM_PROPERTIES.md
+  s_3d6c949e7e1791::t_ff9f2ce6755810 1179-1181
+lib/ecosystems/golem.js
+  s_3d6c949e7e1791::t_939d2a89d26d28 51
+  s_3d6c949e7e1791::t_1ec26a37650a1c 579-627,630-631,649-650,655-656,659-681
+  s_3d6c949e7e1791::t_505b5c8947f84e 1445-1452,1458
+  s_3d6c949e7e1791::t_617e19aa5a9568 477-485,492-506,516-519
+  s_3d6c949e7e1791::t_2a1bc11b0a93c5 657-658
+  s_3d6c949e7e1791::t_71870c6e90cc35 1453-1457
+lib/ecosystems/golem.poku.js
+  s_3d6c949e7e1791::t_afb9700be2c76b 2905-2944,2946-2973,2978-3007,3010-3099
+  s_3d6c949e7e1791::t_71870c6e90cc35 2945,2974-2977,3008-3009
+docs/GO_EVINSE_GOLEM.md
+  s_3d6c949e7e1791::t_c1de061d89c8ab 151
+  s_3d6c949e7e1791::t_b4c1a3e4d71a07 145-146
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "1dddfb3f250703e953aa3bcf776414df9bf7b65c",
+  "prompts": {},
+  "sessions": {
+    "s_3d6c949e7e1791": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_9bf120d6-7ec5-4c91-8388-7b0a82274d7e",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
