@@ -1,0 +1,46 @@
+lib/stages/postgen/auditBom.poku.js
+  s_7318da1b9edd46::t_d073132fdbb342 9149-9176
+  s_7318da1b9edd46::t_6001ba8903d698 9227-9264
+data/rules/cbom-security.yaml
+  s_7318da1b9edd46::t_880dbaeaac53ba 21-22,26-29,51,157-158,160-169
+bin/cdxgen.js
+  s_7318da1b9edd46::t_6c84c8e979abc6 835-842
+lib/stages/postgen/auditBom.js
+  s_7318da1b9edd46::t_e8a279c4e746ea 15,83-84,87,89-93
+lib/stages/postgen/auditBomPqc.poku.js
+  s_7318da1b9edd46::t_c2bd5695a6bca2 5-6,101-105,153,184,328-343,362-363,367,398-403,405-406,412-619
+  s_7318da1b9edd46::t_04a7d9252123bd 620
+docs/CDX_AUDIT.md
+  s_7318da1b9edd46::t_c2bf4d3b8502eb 207
+lib/audit/index.js
+  s_7318da1b9edd46::t_cbef5ee7f52b95 2063
+docs/BOM_AUDIT.md
+  s_7318da1b9edd46::t_c2bf4d3b8502eb 86,936
+  s_7318da1b9edd46::t_efb126227d3ba3 951
+  s_7318da1b9edd46::t_5146560709ee86 938-949
+  s_7318da1b9edd46::t_6c84c8e979abc6 164
+  s_7318da1b9edd46::t_95ccac25afb404 937,950
+data/rules/cbom-pqc.yaml
+  s_7318da1b9edd46::t_df4b84ba9d5e36 176-177,187,208-214,227-228
+  s_7318da1b9edd46::t_3e3f22e63d2b49 14-15,24-25,27-28,33-34,39,45,55-57,63-64,75,83-85,87-104,110-111,116-117,122,131-141,147
+  s_7318da1b9edd46::t_c3346cc9d72cda 238-239,247-252,265-277,284-285,289,302-304,306-318,323,327-328,333,343-348,354
+  s_7318da1b9edd46::t_1928955fa2019d 355
+lib/stages/postgen/ruleEngine.js
+  s_7318da1b9edd46::t_340dcfad8478cc 992-997
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "4982a87ba66f86011b80793003f813396671bc59",
+  "prompts": {},
+  "sessions": {
+    "s_7318da1b9edd46": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ec4cd02e-10f8-411b-a4d1-40ff6af5049b",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
