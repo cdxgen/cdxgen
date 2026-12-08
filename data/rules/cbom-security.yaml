@@ -18,11 +18,15 @@
       $weakDigestSignatureOids := [
         "1.2.840.113549.1.1.2", "1.2.840.113549.1.1.3",
         "1.2.840.113549.1.1.4", "1.2.840.113549.1.1.5",
-        "1.2.840.10040.4.3", "1.2.840.10045.4.1"
+        "1.2.840.10040.4.3", "1.2.840.10045.4.1",
+        "1.3.14.3.2.27", "1.3.14.3.2.29"
       ];
       $compact := function($text) { $replace($lowercase($safeStr($text)), /[^a-z0-9]/, "") };
       $namesWeakDigest := function($text) { $match($compact($text), /md2|md4|md5|sha1/) != null };
-      $namesSignature := function($text) { $contains($compact($text), 'rsa') or $contains($compact($text), 'ecdsa') or $contains($compact($text), 'dsa') };
+      $namesSignature := function($text) {
+        ($contains($compact($text), 'rsa') or $contains($compact($text), 'dsa'))
+        and $not($contains($compact($text), 'oaep'))
+      };
       components[
         cryptoProperties.assetType = 'algorithm'
         and (
@@ -44,7 +48,7 @@
     {
       "bomRef": $firstNonEmpty($."bom-ref", bom.serialNumber)
     }
-  message: "Weak/Deprecated cryptographic algorithm family '{{ cryptoProperties.algorithmProperties.algorithmFamily }}' detected in component '{{ name }}'"
+  message: "Weak/Deprecated cryptographic algorithm '{{ $firstNonEmpty(cryptoProperties.algorithmProperties.algorithmFamily, name) }}' detected in component '{{ name }}'"
   mitigation: "Migrate to secure alternatives like SHA-256, SHA-3, or AES-GCM. Re-issue certificates signed with a weak-digest signature scheme under a SHA-256 or stronger signature algorithm."
   evidence: |
     {
@@ -150,13 +154,19 @@
       - "SC-13 Cryptographic Protection"
   condition: |
     (
+      $asymmetricPrimitives := ['signature', 'key-agree', 'pke', 'kem'];
+      $asymmetricFamilies := ['dsa', 'ecdsa', 'ecdh', 'eddsa', 'ffdh', 'mqv', 'rsassa-pkcs1', 'rsassa-pss', 'rsaes-oaep', 'rsaes-pkcs1', 'ml-kem'];
       $asymmetric := function($c) {
-        $lowercase($safeStr($c.cryptoProperties.algorithmProperties.primitive)) in ['signature', 'key-agree', 'pke', 'kem']
-        or $lowercase($safeStr($c.cryptoProperties.algorithmProperties.algorithmFamily)) in ['dsa', 'ecdsa', 'ecdh', 'eddsa', 'ffdh', 'mqv', 'rsassa-pkcs1', 'rsassa-pss', 'rsaes-oaep', 'rsaes-pkcs1', 'ml-kem']
-        or $contains($lowercase($safeStr($c.name)), 'rsa')
-        or $contains($lowercase($safeStr($c.name)), 'ecdh')
-        or $contains($lowercase($safeStr($c.name)), 'ecdsa')
-        or $contains($lowercase($safeStr($c.name)), 'dsa')
+        (
+          $primitive := $lowercase($safeStr($c.cryptoProperties.algorithmProperties.primitive));
+          $family := $lowercase($safeStr($c.cryptoProperties.algorithmProperties.algorithmFamily));
+          $name := $lowercase($safeStr($c.name));
+          $primitive != '' and $primitive != 'unknown' and $primitive != 'other'
+            ? $primitive in $asymmetricPrimitives
+            : $family != ''
+              ? $family in $asymmetricFamilies
+              : $match($name, /^(rsa|dsa|ecdsa|ecdh|dh|ffdh|ed25519|ed448|x25519|x448)([-_ ]|$)/) != null
+        )
       };
       components[
         (

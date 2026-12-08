@@ -832,6 +832,14 @@ const args = _yargs
     default: "low",
     hidden: true,
   })
+  .option("bom-audit-policy", {
+    description:
+      "Post-quantum rule profile for the cbom-pqc category: nist-ir-8547 (default) or cnsa-2.0",
+    type: "string",
+    choices: ["nist-ir-8547", "cnsa-2.0"],
+    default: "nist-ir-8547",
+    hidden: true,
+  })
   .option("bom-audit-fail-severity", {
     description: "Severity threshold for secure mode failure (default: high)",
     type: "string",
