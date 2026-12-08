@@ -1,6 +1,6 @@
 {
   "lastUpdated": "2026-12-08",
-  "$comment": "Single source for post-quantum algorithm identity, shared by every cdxgen producer and vendored verbatim into cdxgen-plugins-bin/thirdparty/trustinspector/pqtable/ for trustinspector (see that directory's checksums.sha256 and the schema-drift test in lib/validator). Names follow data/cryptography-defs.json variant patterns: ML-KEM-(512|768|1024), ML-DSA-(44|65|87), SLH-DSA-(SHA2|SHAKE)-(128s|128f|192s|192f|256s|256f), and their Hash forms. Composite ML-DSA names are the RFC 10073 registrations (X.509; RFC 10082 is the CMS companion and only repeats the OIDs). A composite row carries no parameterSet and no NIST category: a reader of parameterSetIdentifier alone would otherwise take the key for plain ML-DSA-44, ML-DSA-65 or ML-DSA-87, and NIST assigns no category to a combination. Composite rows carry the Composite-ML-DSA family the CycloneDX registry gives the RFC 10073 combinations (2026-02-24 registry). The stateful hash-based rows (HSS-LMS, XMSS, XMSSMT) carry the scheme OID, which names the scheme and not the parameter set: the set travels in the public key and the signature. Their parameterSets map carries every set NIST SP 800-208 approves with its own NIST category: SP 800-208 sections 6.1 and 6.2 require an RBG of at least 8n bits of security strength for the n-byte elements, so the 256-bit-output sets (SHA-256 and SHAKE256/256, n=32) reach category 5 and the 192-bit-output sets (SHA-256/192 and SHAKE256/192, n=24) reach category 3, the mapping FIPS 205 states for the SLH-DSA rows above. The row-level category is the lowest one an approved set reaches. SP 800-208 does not approve the RFC 8391 SHA-512, SHAKE128 and SHAKE256 parameter sets, so they are not listed.",
+  "$comment": "Single source for post-quantum algorithm identity, shared by every cdxgen producer and vendored verbatim into cdxgen-plugins-bin/thirdparty/trustinspector/pqtable/ for trustinspector (see that directory's checksums.sha256 and the drift guard in lib/inventory/cryptoIdentity.poku.js). Names follow data/cryptography-defs.json variant patterns: ML-KEM-(512|768|1024), ML-DSA-(44|65|87), SLH-DSA-(SHA2|SHAKE)-(128s|128f|192s|192f|256s|256f), and their Hash forms. Composite ML-DSA names are the RFC 10073 registrations (X.509; RFC 10082 is the CMS companion and only repeats the OIDs). A composite row carries no parameterSet and no NIST category: a reader of parameterSetIdentifier alone would otherwise take the key for plain ML-DSA-44, ML-DSA-65 or ML-DSA-87, and NIST assigns no category to a combination. Composite rows carry the Composite-ML-DSA family the CycloneDX registry gives the RFC 10073 combinations (2026-02-24 registry). The stateful hash-based rows (HSS-LMS, XMSS, XMSSMT) carry the scheme OID, which names the scheme and not the parameter set: the set travels in the public key and the signature, so every set NIST SP 800-208 approves is a key of the parameterSets map, the LM-OTS sets of SP 800-208 section 4 included. SP 800-208 assigns no NIST PQC category to these schemes, so no row and no set carries nistQuantumSecurityLevel. What SP 800-208 does state about a set is kept: its hash function, its output size n in bytes, its tree height (and layers for XMSSMT), the Winternitz parameter of an LM-OTS set, and the security strength in bits the publication targets for it: section 1 approves only 192- or 256-bit outputs and section 3 ties that length to the targeted security strength of the scheme, so an n=32 (256-bit output) set reads securityStrengthBits 256 and an n=24 (192-bit output) set reads 192. Sections 6.1 and 6.2 require key generation to use an RBG of at least 8n bits of security strength; that is a requirement on the RBG, not a category of the scheme, so it is not modelled here. SP 800-208 does not approve the RFC 8391 SHA-512, SHAKE128 and SHAKE256 parameter sets, so they are not listed.",
   "algorithms": [
     {
       "oid": "2.16.840.1.101.3.4.3.17",
@@ -569,68 +569,223 @@
       "kind": "pq",
       "family": "LMS",
       "primitive": "signature",
-      "nistQuantumSecurityLevel": 3,
       "standard": "RFC 8554; RFC 9708 (the X.509 algorithm identifier); NIST SP 800-208 sections 4.1 to 4.5",
       "parameterSets": {
-        "LMS_SHA256_M32_H5": {
-          "nistQuantumSecurityLevel": 5
+        "LMOTS_SHA256_N24_W1": {
+          "hashFunction": "SHA-256/192",
+          "outputBytes": 24,
+          "winternitzParameter": 1,
+          "securityStrengthBits": 192
         },
-        "LMS_SHAKE_M32_H5": {
-          "nistQuantumSecurityLevel": 5
+        "LMOTS_SHA256_N24_W2": {
+          "hashFunction": "SHA-256/192",
+          "outputBytes": 24,
+          "winternitzParameter": 2,
+          "securityStrengthBits": 192
         },
-        "LMS_SHA256_M24_H5": {
-          "nistQuantumSecurityLevel": 3
+        "LMOTS_SHA256_N24_W4": {
+          "hashFunction": "SHA-256/192",
+          "outputBytes": 24,
+          "winternitzParameter": 4,
+          "securityStrengthBits": 192
         },
-        "LMS_SHAKE_M24_H5": {
-          "nistQuantumSecurityLevel": 3
+        "LMOTS_SHA256_N24_W8": {
+          "hashFunction": "SHA-256/192",
+          "outputBytes": 24,
+          "winternitzParameter": 8,
+          "securityStrengthBits": 192
         },
-        "LMS_SHA256_M32_H10": {
-          "nistQuantumSecurityLevel": 5
+        "LMOTS_SHA256_N32_W1": {
+          "hashFunction": "SHA-256",
+          "outputBytes": 32,
+          "winternitzParameter": 1,
+          "securityStrengthBits": 256
         },
-        "LMS_SHAKE_M32_H10": {
-          "nistQuantumSecurityLevel": 5
+        "LMOTS_SHA256_N32_W2": {
+          "hashFunction": "SHA-256",
+          "outputBytes": 32,
+          "winternitzParameter": 2,
+          "securityStrengthBits": 256
+        },
+        "LMOTS_SHA256_N32_W4": {
+          "hashFunction": "SHA-256",
+          "outputBytes": 32,
+          "winternitzParameter": 4,
+          "securityStrengthBits": 256
+        },
+        "LMOTS_SHA256_N32_W8": {
+          "hashFunction": "SHA-256",
+          "outputBytes": 32,
+          "winternitzParameter": 8,
+          "securityStrengthBits": 256
+        },
+        "LMOTS_SHAKE_N24_W1": {
+          "hashFunction": "SHAKE256/192",
+          "outputBytes": 24,
+          "winternitzParameter": 1,
+          "securityStrengthBits": 192
+        },
+        "LMOTS_SHAKE_N24_W2": {
+          "hashFunction": "SHAKE256/192",
+          "outputBytes": 24,
+          "winternitzParameter": 2,
+          "securityStrengthBits": 192
+        },
+        "LMOTS_SHAKE_N24_W4": {
+          "hashFunction": "SHAKE256/192",
+          "outputBytes": 24,
+          "winternitzParameter": 4,
+          "securityStrengthBits": 192
+        },
+        "LMOTS_SHAKE_N24_W8": {
+          "hashFunction": "SHAKE256/192",
+          "outputBytes": 24,
+          "winternitzParameter": 8,
+          "securityStrengthBits": 192
+        },
+        "LMOTS_SHAKE_N32_W1": {
+          "hashFunction": "SHAKE256/256",
+          "outputBytes": 32,
+          "winternitzParameter": 1,
+          "securityStrengthBits": 256
+        },
+        "LMOTS_SHAKE_N32_W2": {
+          "hashFunction": "SHAKE256/256",
+          "outputBytes": 32,
+          "winternitzParameter": 2,
+          "securityStrengthBits": 256
+        },
+        "LMOTS_SHAKE_N32_W4": {
+          "hashFunction": "SHAKE256/256",
+          "outputBytes": 32,
+          "winternitzParameter": 4,
+          "securityStrengthBits": 256
+        },
+        "LMOTS_SHAKE_N32_W8": {
+          "hashFunction": "SHAKE256/256",
+          "outputBytes": 32,
+          "winternitzParameter": 8,
+          "securityStrengthBits": 256
         },
         "LMS_SHA256_M24_H10": {
-          "nistQuantumSecurityLevel": 3
-        },
-        "LMS_SHAKE_M24_H10": {
-          "nistQuantumSecurityLevel": 3
-        },
-        "LMS_SHA256_M32_H15": {
-          "nistQuantumSecurityLevel": 5
-        },
-        "LMS_SHAKE_M32_H15": {
-          "nistQuantumSecurityLevel": 5
+          "hashFunction": "SHA-256/192",
+          "outputBytes": 24,
+          "treeHeight": 10,
+          "securityStrengthBits": 192
         },
         "LMS_SHA256_M24_H15": {
-          "nistQuantumSecurityLevel": 3
-        },
-        "LMS_SHAKE_M24_H15": {
-          "nistQuantumSecurityLevel": 3
-        },
-        "LMS_SHA256_M32_H20": {
-          "nistQuantumSecurityLevel": 5
-        },
-        "LMS_SHAKE_M32_H20": {
-          "nistQuantumSecurityLevel": 5
+          "hashFunction": "SHA-256/192",
+          "outputBytes": 24,
+          "treeHeight": 15,
+          "securityStrengthBits": 192
         },
         "LMS_SHA256_M24_H20": {
-          "nistQuantumSecurityLevel": 3
-        },
-        "LMS_SHAKE_M24_H20": {
-          "nistQuantumSecurityLevel": 3
-        },
-        "LMS_SHA256_M32_H25": {
-          "nistQuantumSecurityLevel": 5
-        },
-        "LMS_SHAKE_M32_H25": {
-          "nistQuantumSecurityLevel": 5
+          "hashFunction": "SHA-256/192",
+          "outputBytes": 24,
+          "treeHeight": 20,
+          "securityStrengthBits": 192
         },
         "LMS_SHA256_M24_H25": {
-          "nistQuantumSecurityLevel": 3
+          "hashFunction": "SHA-256/192",
+          "outputBytes": 24,
+          "treeHeight": 25,
+          "securityStrengthBits": 192
+        },
+        "LMS_SHA256_M24_H5": {
+          "hashFunction": "SHA-256/192",
+          "outputBytes": 24,
+          "treeHeight": 5,
+          "securityStrengthBits": 192
+        },
+        "LMS_SHA256_M32_H10": {
+          "hashFunction": "SHA-256",
+          "outputBytes": 32,
+          "treeHeight": 10,
+          "securityStrengthBits": 256
+        },
+        "LMS_SHA256_M32_H15": {
+          "hashFunction": "SHA-256",
+          "outputBytes": 32,
+          "treeHeight": 15,
+          "securityStrengthBits": 256
+        },
+        "LMS_SHA256_M32_H20": {
+          "hashFunction": "SHA-256",
+          "outputBytes": 32,
+          "treeHeight": 20,
+          "securityStrengthBits": 256
+        },
+        "LMS_SHA256_M32_H25": {
+          "hashFunction": "SHA-256",
+          "outputBytes": 32,
+          "treeHeight": 25,
+          "securityStrengthBits": 256
+        },
+        "LMS_SHA256_M32_H5": {
+          "hashFunction": "SHA-256",
+          "outputBytes": 32,
+          "treeHeight": 5,
+          "securityStrengthBits": 256
+        },
+        "LMS_SHAKE_M24_H10": {
+          "hashFunction": "SHAKE256/192",
+          "outputBytes": 24,
+          "treeHeight": 10,
+          "securityStrengthBits": 192
+        },
+        "LMS_SHAKE_M24_H15": {
+          "hashFunction": "SHAKE256/192",
+          "outputBytes": 24,
+          "treeHeight": 15,
+          "securityStrengthBits": 192
+        },
+        "LMS_SHAKE_M24_H20": {
+          "hashFunction": "SHAKE256/192",
+          "outputBytes": 24,
+          "treeHeight": 20,
+          "securityStrengthBits": 192
         },
         "LMS_SHAKE_M24_H25": {
-          "nistQuantumSecurityLevel": 3
+          "hashFunction": "SHAKE256/192",
+          "outputBytes": 24,
+          "treeHeight": 25,
+          "securityStrengthBits": 192
+        },
+        "LMS_SHAKE_M24_H5": {
+          "hashFunction": "SHAKE256/192",
+          "outputBytes": 24,
+          "treeHeight": 5,
+          "securityStrengthBits": 192
+        },
+        "LMS_SHAKE_M32_H10": {
+          "hashFunction": "SHAKE256/256",
+          "outputBytes": 32,
+          "treeHeight": 10,
+          "securityStrengthBits": 256
+        },
+        "LMS_SHAKE_M32_H15": {
+          "hashFunction": "SHAKE256/256",
+          "outputBytes": 32,
+          "treeHeight": 15,
+          "securityStrengthBits": 256
+        },
+        "LMS_SHAKE_M32_H20": {
+          "hashFunction": "SHAKE256/256",
+          "outputBytes": 32,
+          "treeHeight": 20,
+          "securityStrengthBits": 256
+        },
+        "LMS_SHAKE_M32_H25": {
+          "hashFunction": "SHAKE256/256",
+          "outputBytes": 32,
+          "treeHeight": 25,
+          "securityStrengthBits": 256
+        },
+        "LMS_SHAKE_M32_H5": {
+          "hashFunction": "SHAKE256/256",
+          "outputBytes": 32,
+          "treeHeight": 5,
+          "securityStrengthBits": 256
         }
       }
     },
@@ -640,44 +795,79 @@
       "kind": "pq",
       "family": "XMSS",
       "primitive": "signature",
-      "nistQuantumSecurityLevel": 3,
       "standard": "RFC 8391; RFC 9802 (the X.509 algorithm identifier); NIST SP 800-208 section 5",
       "parameterSets": {
-        "XMSS-SHA2_10_256": {
-          "nistQuantumSecurityLevel": 5
-        },
-        "XMSS-SHAKE256_10_256": {
-          "nistQuantumSecurityLevel": 5
-        },
         "XMSS-SHA2_10_192": {
-          "nistQuantumSecurityLevel": 3
+          "hashFunction": "SHA-256/192",
+          "outputBytes": 24,
+          "treeHeight": 10,
+          "securityStrengthBits": 192
         },
-        "XMSS-SHAKE256_10_192": {
-          "nistQuantumSecurityLevel": 3
-        },
-        "XMSS-SHA2_16_256": {
-          "nistQuantumSecurityLevel": 5
-        },
-        "XMSS-SHAKE256_16_256": {
-          "nistQuantumSecurityLevel": 5
+        "XMSS-SHA2_10_256": {
+          "hashFunction": "SHA-256",
+          "outputBytes": 32,
+          "treeHeight": 10,
+          "securityStrengthBits": 256
         },
         "XMSS-SHA2_16_192": {
-          "nistQuantumSecurityLevel": 3
+          "hashFunction": "SHA-256/192",
+          "outputBytes": 24,
+          "treeHeight": 16,
+          "securityStrengthBits": 192
         },
-        "XMSS-SHAKE256_16_192": {
-          "nistQuantumSecurityLevel": 3
-        },
-        "XMSS-SHA2_20_256": {
-          "nistQuantumSecurityLevel": 5
-        },
-        "XMSS-SHAKE256_20_256": {
-          "nistQuantumSecurityLevel": 5
+        "XMSS-SHA2_16_256": {
+          "hashFunction": "SHA-256",
+          "outputBytes": 32,
+          "treeHeight": 16,
+          "securityStrengthBits": 256
         },
         "XMSS-SHA2_20_192": {
-          "nistQuantumSecurityLevel": 3
+          "hashFunction": "SHA-256/192",
+          "outputBytes": 24,
+          "treeHeight": 20,
+          "securityStrengthBits": 192
+        },
+        "XMSS-SHA2_20_256": {
+          "hashFunction": "SHA-256",
+          "outputBytes": 32,
+          "treeHeight": 20,
+          "securityStrengthBits": 256
+        },
+        "XMSS-SHAKE256_10_192": {
+          "hashFunction": "SHAKE256/192",
+          "outputBytes": 24,
+          "treeHeight": 10,
+          "securityStrengthBits": 192
+        },
+        "XMSS-SHAKE256_10_256": {
+          "hashFunction": "SHAKE256/256",
+          "outputBytes": 32,
+          "treeHeight": 10,
+          "securityStrengthBits": 256
+        },
+        "XMSS-SHAKE256_16_192": {
+          "hashFunction": "SHAKE256/192",
+          "outputBytes": 24,
+          "treeHeight": 16,
+          "securityStrengthBits": 192
+        },
+        "XMSS-SHAKE256_16_256": {
+          "hashFunction": "SHAKE256/256",
+          "outputBytes": 32,
+          "treeHeight": 16,
+          "securityStrengthBits": 256
         },
         "XMSS-SHAKE256_20_192": {
-          "nistQuantumSecurityLevel": 3
+          "hashFunction": "SHAKE256/192",
+          "outputBytes": 24,
+          "treeHeight": 20,
+          "securityStrengthBits": 192
+        },
+        "XMSS-SHAKE256_20_256": {
+          "hashFunction": "SHAKE256/256",
+          "outputBytes": 32,
+          "treeHeight": 20,
+          "securityStrengthBits": 256
         }
       }
     },
@@ -687,104 +877,231 @@
       "kind": "pq",
       "family": "XMSS",
       "primitive": "signature",
-      "nistQuantumSecurityLevel": 3,
       "standard": "RFC 8391; RFC 9802 (the X.509 algorithm identifier); NIST SP 800-208 section 5",
       "parameterSets": {
-        "XMSSMT-SHA2_20/2_256": {
-          "nistQuantumSecurityLevel": 5
-        },
-        "XMSSMT-SHAKE256_20/2_256": {
-          "nistQuantumSecurityLevel": 5
-        },
         "XMSSMT-SHA2_20/2_192": {
-          "nistQuantumSecurityLevel": 3
+          "hashFunction": "SHA-256/192",
+          "outputBytes": 24,
+          "treeHeight": 20,
+          "treeLayers": 2,
+          "securityStrengthBits": 192
         },
-        "XMSSMT-SHAKE256_20/2_192": {
-          "nistQuantumSecurityLevel": 3
-        },
-        "XMSSMT-SHA2_20/4_256": {
-          "nistQuantumSecurityLevel": 5
-        },
-        "XMSSMT-SHAKE256_20/4_256": {
-          "nistQuantumSecurityLevel": 5
+        "XMSSMT-SHA2_20/2_256": {
+          "hashFunction": "SHA-256",
+          "outputBytes": 32,
+          "treeHeight": 20,
+          "treeLayers": 2,
+          "securityStrengthBits": 256
         },
         "XMSSMT-SHA2_20/4_192": {
-          "nistQuantumSecurityLevel": 3
+          "hashFunction": "SHA-256/192",
+          "outputBytes": 24,
+          "treeHeight": 20,
+          "treeLayers": 4,
+          "securityStrengthBits": 192
         },
-        "XMSSMT-SHAKE256_20/4_192": {
-          "nistQuantumSecurityLevel": 3
-        },
-        "XMSSMT-SHA2_40/2_256": {
-          "nistQuantumSecurityLevel": 5
-        },
-        "XMSSMT-SHAKE256_40/2_256": {
-          "nistQuantumSecurityLevel": 5
+        "XMSSMT-SHA2_20/4_256": {
+          "hashFunction": "SHA-256",
+          "outputBytes": 32,
+          "treeHeight": 20,
+          "treeLayers": 4,
+          "securityStrengthBits": 256
         },
         "XMSSMT-SHA2_40/2_192": {
-          "nistQuantumSecurityLevel": 3
+          "hashFunction": "SHA-256/192",
+          "outputBytes": 24,
+          "treeHeight": 40,
+          "treeLayers": 2,
+          "securityStrengthBits": 192
         },
-        "XMSSMT-SHAKE256_40/2_192": {
-          "nistQuantumSecurityLevel": 3
-        },
-        "XMSSMT-SHA2_40/4_256": {
-          "nistQuantumSecurityLevel": 5
-        },
-        "XMSSMT-SHAKE256_40/4_256": {
-          "nistQuantumSecurityLevel": 5
+        "XMSSMT-SHA2_40/2_256": {
+          "hashFunction": "SHA-256",
+          "outputBytes": 32,
+          "treeHeight": 40,
+          "treeLayers": 2,
+          "securityStrengthBits": 256
         },
         "XMSSMT-SHA2_40/4_192": {
-          "nistQuantumSecurityLevel": 3
+          "hashFunction": "SHA-256/192",
+          "outputBytes": 24,
+          "treeHeight": 40,
+          "treeLayers": 4,
+          "securityStrengthBits": 192
         },
-        "XMSSMT-SHAKE256_40/4_192": {
-          "nistQuantumSecurityLevel": 3
-        },
-        "XMSSMT-SHA2_40/8_256": {
-          "nistQuantumSecurityLevel": 5
-        },
-        "XMSSMT-SHAKE256_40/8_256": {
-          "nistQuantumSecurityLevel": 5
+        "XMSSMT-SHA2_40/4_256": {
+          "hashFunction": "SHA-256",
+          "outputBytes": 32,
+          "treeHeight": 40,
+          "treeLayers": 4,
+          "securityStrengthBits": 256
         },
         "XMSSMT-SHA2_40/8_192": {
-          "nistQuantumSecurityLevel": 3
+          "hashFunction": "SHA-256/192",
+          "outputBytes": 24,
+          "treeHeight": 40,
+          "treeLayers": 8,
+          "securityStrengthBits": 192
         },
-        "XMSSMT-SHAKE256_40/8_192": {
-          "nistQuantumSecurityLevel": 3
-        },
-        "XMSSMT-SHA2_60/3_256": {
-          "nistQuantumSecurityLevel": 5
-        },
-        "XMSSMT-SHAKE256_60/3_256": {
-          "nistQuantumSecurityLevel": 5
-        },
-        "XMSSMT-SHA2_60/3_192": {
-          "nistQuantumSecurityLevel": 3
-        },
-        "XMSSMT-SHAKE256_60/3_192": {
-          "nistQuantumSecurityLevel": 3
-        },
-        "XMSSMT-SHA2_60/6_256": {
-          "nistQuantumSecurityLevel": 5
-        },
-        "XMSSMT-SHAKE256_60/6_256": {
-          "nistQuantumSecurityLevel": 5
-        },
-        "XMSSMT-SHA2_60/6_192": {
-          "nistQuantumSecurityLevel": 3
-        },
-        "XMSSMT-SHAKE256_60/6_192": {
-          "nistQuantumSecurityLevel": 3
-        },
-        "XMSSMT-SHA2_60/12_256": {
-          "nistQuantumSecurityLevel": 5
-        },
-        "XMSSMT-SHAKE256_60/12_256": {
-          "nistQuantumSecurityLevel": 5
+        "XMSSMT-SHA2_40/8_256": {
+          "hashFunction": "SHA-256",
+          "outputBytes": 32,
+          "treeHeight": 40,
+          "treeLayers": 8,
+          "securityStrengthBits": 256
         },
         "XMSSMT-SHA2_60/12_192": {
-          "nistQuantumSecurityLevel": 3
+          "hashFunction": "SHA-256/192",
+          "outputBytes": 24,
+          "treeHeight": 60,
+          "treeLayers": 12,
+          "securityStrengthBits": 192
+        },
+        "XMSSMT-SHA2_60/12_256": {
+          "hashFunction": "SHA-256",
+          "outputBytes": 32,
+          "treeHeight": 60,
+          "treeLayers": 12,
+          "securityStrengthBits": 256
+        },
+        "XMSSMT-SHA2_60/3_192": {
+          "hashFunction": "SHA-256/192",
+          "outputBytes": 24,
+          "treeHeight": 60,
+          "treeLayers": 3,
+          "securityStrengthBits": 192
+        },
+        "XMSSMT-SHA2_60/3_256": {
+          "hashFunction": "SHA-256",
+          "outputBytes": 32,
+          "treeHeight": 60,
+          "treeLayers": 3,
+          "securityStrengthBits": 256
+        },
+        "XMSSMT-SHA2_60/6_192": {
+          "hashFunction": "SHA-256/192",
+          "outputBytes": 24,
+          "treeHeight": 60,
+          "treeLayers": 6,
+          "securityStrengthBits": 192
+        },
+        "XMSSMT-SHA2_60/6_256": {
+          "hashFunction": "SHA-256",
+          "outputBytes": 32,
+          "treeHeight": 60,
+          "treeLayers": 6,
+          "securityStrengthBits": 256
+        },
+        "XMSSMT-SHAKE256_20/2_192": {
+          "hashFunction": "SHAKE256/192",
+          "outputBytes": 24,
+          "treeHeight": 20,
+          "treeLayers": 2,
+          "securityStrengthBits": 192
+        },
+        "XMSSMT-SHAKE256_20/2_256": {
+          "hashFunction": "SHAKE256/256",
+          "outputBytes": 32,
+          "treeHeight": 20,
+          "treeLayers": 2,
+          "securityStrengthBits": 256
+        },
+        "XMSSMT-SHAKE256_20/4_192": {
+          "hashFunction": "SHAKE256/192",
+          "outputBytes": 24,
+          "treeHeight": 20,
+          "treeLayers": 4,
+          "securityStrengthBits": 192
+        },
+        "XMSSMT-SHAKE256_20/4_256": {
+          "hashFunction": "SHAKE256/256",
+          "outputBytes": 32,
+          "treeHeight": 20,
+          "treeLayers": 4,
+          "securityStrengthBits": 256
+        },
+        "XMSSMT-SHAKE256_40/2_192": {
+          "hashFunction": "SHAKE256/192",
+          "outputBytes": 24,
+          "treeHeight": 40,
+          "treeLayers": 2,
+          "securityStrengthBits": 192
+        },
+        "XMSSMT-SHAKE256_40/2_256": {
+          "hashFunction": "SHAKE256/256",
+          "outputBytes": 32,
+          "treeHeight": 40,
+          "treeLayers": 2,
+          "securityStrengthBits": 256
+        },
+        "XMSSMT-SHAKE256_40/4_192": {
+          "hashFunction": "SHAKE256/192",
+          "outputBytes": 24,
+          "treeHeight": 40,
+          "treeLayers": 4,
+          "securityStrengthBits": 192
+        },
+        "XMSSMT-SHAKE256_40/4_256": {
+          "hashFunction": "SHAKE256/256",
+          "outputBytes": 32,
+          "treeHeight": 40,
+          "treeLayers": 4,
+          "securityStrengthBits": 256
+        },
+        "XMSSMT-SHAKE256_40/8_192": {
+          "hashFunction": "SHAKE256/192",
+          "outputBytes": 24,
+          "treeHeight": 40,
+          "treeLayers": 8,
+          "securityStrengthBits": 192
+        },
+        "XMSSMT-SHAKE256_40/8_256": {
+          "hashFunction": "SHAKE256/256",
+          "outputBytes": 32,
+          "treeHeight": 40,
+          "treeLayers": 8,
+          "securityStrengthBits": 256
         },
         "XMSSMT-SHAKE256_60/12_192": {
-          "nistQuantumSecurityLevel": 3
+          "hashFunction": "SHAKE256/192",
+          "outputBytes": 24,
+          "treeHeight": 60,
+          "treeLayers": 12,
+          "securityStrengthBits": 192
+        },
+        "XMSSMT-SHAKE256_60/12_256": {
+          "hashFunction": "SHAKE256/256",
+          "outputBytes": 32,
+          "treeHeight": 60,
+          "treeLayers": 12,
+          "securityStrengthBits": 256
+        },
+        "XMSSMT-SHAKE256_60/3_192": {
+          "hashFunction": "SHAKE256/192",
+          "outputBytes": 24,
+          "treeHeight": 60,
+          "treeLayers": 3,
+          "securityStrengthBits": 192
+        },
+        "XMSSMT-SHAKE256_60/3_256": {
+          "hashFunction": "SHAKE256/256",
+          "outputBytes": 32,
+          "treeHeight": 60,
+          "treeLayers": 3,
+          "securityStrengthBits": 256
+        },
+        "XMSSMT-SHAKE256_60/6_192": {
+          "hashFunction": "SHAKE256/192",
+          "outputBytes": 24,
+          "treeHeight": 60,
+          "treeLayers": 6,
+          "securityStrengthBits": 192
+        },
+        "XMSSMT-SHAKE256_60/6_256": {
+          "hashFunction": "SHAKE256/256",
+          "outputBytes": 32,
+          "treeHeight": 60,
+          "treeLayers": 6,
+          "securityStrengthBits": 256
         }
       }
     }
