@@ -173,9 +173,10 @@ pq_root RSA "Legacy Test Root SHA-1" sha1-root rsa_keygen_bits:2048 -sha1
 # content byte shorter than ML-DSA-65's, so the patch replaces all three OID
 # TLVs (the tbs signature algorithm, the SPKI algorithm identifier and the
 # outer signature algorithm) and re-encodes the length of every element
-# that encloses one.
+# that encloses one. The root carries the same 7305-day validity as the
+# other fixtures, so the expiry rules stay quiet for twenty years.
 "$openssl_bin" genpkey -algorithm ML-DSA-65 -out mldsa-root.key
-"$openssl_bin" req -new -x509 -key mldsa-root.key -subj /CN=composite-lab -days 900 \
+"$openssl_bin" req -new -x509 -key mldsa-root.key -subj /CN=composite-lab -days 7305 \
   -addext basicConstraints=critical,CA:TRUE -addext keyUsage=critical,keyCertSign,cRLSign \
   -addext subjectKeyIdentifier=hash -addext authorityKeyIdentifier=keyid -out "$tmp/mldsa-pure.crt"
 python3 - "$tmp/mldsa-pure.crt" "$gen/composite-root.crt" <<'PYEOF'
