@@ -1,7 +1,11 @@
 data/rules/cbom-security.yaml
   h_6a4cc5cdf68def 586-589,592-609,612,621,623-640,655-672,692,701,703-720,735-751
+  s_c3a8a9b4e25d76::t_17c72c4d9ef9d0 692,701,703-720,735-751
+  s_c3a8a9b4e25d76::t_0e78c53c9d93f5 601-609
+  s_c3a8a9b4e25d76::t_3e681aed427f47 612,621,623-640,655-672
 docs/BOM_AUDIT.md
   h_6a4cc5cdf68def 852-887
+  s_c3a8a9b4e25d76::t_5a736ef9350823 873-887
 docs/CBOM_CERTIFICATES.md
   h_6a4cc5cdf68def 437-449
 docs/CUSTOM_PROPERTIES.md
@@ -18,6 +22,8 @@ lib/inventory/rootfsCerts.poku.js
   h_6a4cc5cdf68def 17-21,43-169
 lib/stages/postgen/auditBom.poku.js
   h_6a4cc5cdf68def 1-8,10,16,7902-8465
+  s_c3a8a9b4e25d76::t_7d852c3716d3c7 7902-8117,8121-8147,8151-8239,8243-8271
+  s_c3a8a9b4e25d76::t_647f338950dc4e 8118-8120,8148-8150,8240-8242
 types/lib/cli/managedBom.d.ts.map
   h_6a4cc5cdf68def 1
 types/lib/inventory/rootfsCerts.d.ts
@@ -33,6 +39,16 @@ types/lib/inventory/rootfsCerts.d.ts.map
   "humans": {
     "h_6a4cc5cdf68def": {
       "author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  },
+  "sessions": {
+    "s_c3a8a9b4e25d76": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_2d84a169-d07b-4980-a6f3-e81ec939ae19",
+        "model": "GLM-5.3-Flash"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
     }
   }
 }
