@@ -309,7 +309,7 @@
     "algorithmFamiliesEnum": {
       "title": "Algorithm Families",
       "description": "An enum for the algorithm families.",
-      "$comment": "Six families are local additions: Composite-ML-DSA, BIKE, Classic-McEliece, Falcon, FrodoKEM and HQC. The registry of 2026-02-24 and the 1.7 cryptography defs list them all, the upstream 2.0 schema does not yet, and cdxgen writes them: Composite-ML-DSA for the RFC 10073 signatures and the other five for the round-4 key-establishment families it detects. Without them the 2.0 renderer would drop the families and the 2.0 validator would reject the BOM.",
+      "$comment": "Six families are local additions: Composite-ML-DSA, BIKE, Classic-McEliece, Falcon, FrodoKEM and HQC. The registry of 2026-02-24 and the 1.7 cryptography defs list them all, the upstream 2.0 schema does not yet, and cdxgen writes them: Composite-ML-DSA for the RFC 10073 signatures, BIKE, Classic-McEliece, FrodoKEM and HQC for the round-4 key-establishment families it detects, and Falcon for a signature family. Without them the 2.0 renderer would drop the families and the 2.0 validator would reject the BOM.",
       "enum": [
         "3DES",
         "3GPP-XOR",
