@@ -1,0 +1,28 @@
+bin/repl.js
+  h_6a4cc5cdf68def 314-336,1980-1986
+docs/BOM_AUDIT.md
+  h_6a4cc5cdf68def 910-913
+docs/CBOM_CERTIFICATES.md
+  h_6a4cc5cdf68def 761-765
+docs/LESSON14.md
+  h_6a4cc5cdf68def 102
+lib/ecosystems/golem.js
+  h_6a4cc5cdf68def 1606-1610,1620
+lib/ecosystems/golem.poku.js
+  h_6a4cc5cdf68def 22,3405-3447
+types/bin/repl.d.ts.map
+  h_6a4cc5cdf68def 1
+types/lib/ecosystems/golem.d.ts.map
+  h_6a4cc5cdf68def 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "b1056df6ba90d83d92d5272cfb80586b377f1c90",
+  "prompts": {},
+  "humans": {
+    "h_6a4cc5cdf68def": {
+      "author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
