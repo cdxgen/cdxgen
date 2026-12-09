@@ -1,0 +1,27 @@
+lib/inventory/dosai.poku.js
+  s_80b22676240481::t_19d9ddbf28401a 2220-2225,2235-2252,2258,2263-2266
+lib/core/fs.js
+  s_80b22676240481::t_26972f061d0b23 240-243
+  s_80b22676240481::t_a6ba2ffdfba147 283-284,288
+lib/core/fs.poku.js
+  s_80b22676240481::t_07bfbe9e1c8109 844
+  s_80b22676240481::t_4f4eefb546f1be 801-843
+types/lib/core/fs.d.ts.map
+  s_80b22676240481::t_085e59349231cb 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "fc30ac46c094c9052aecdf664fc761c8102b7b43",
+  "prompts": {},
+  "sessions": {
+    "s_80b22676240481": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_9280eea4-e33d-4fa3-adaa-c22b35aaf24a",
+        "model": "GLM-5.3-Flash"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
