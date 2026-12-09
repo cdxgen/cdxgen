@@ -1,7 +1,9 @@
 lib/inventory/signatureVerify.js
   s_ae8a472151ba68::t_cff3d3a90c77b7 267-273
+  s_f3b78323dad7f9::t_72f3826a49d741 267-273
 lib/inventory/signatureVerify.poku.js
   s_ae8a472151ba68::t_ad714f44a07b2f 169-201,204,209-212,214-217,220,222,229-236,239-240,251-262,266-283
+  s_f3b78323dad7f9::t_37fe0a3c270faa 169-201,204,209-212,214-217,220,222,229-236,239-240,251-262,266-283
 types/lib/inventory/signatureVerify.d.ts.map
   s_ae8a472151ba68::t_4936826f355eb5 1
 ---
@@ -16,6 +18,14 @@ types/lib/inventory/signatureVerify.d.ts.map
         "tool": "opencode",
         "id": "sess_093dccfd-a6ac-4853-aa69-59f35294e6ee",
         "model": "GLM-5.4"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    },
+    "s_f3b78323dad7f9": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_9e460fd9-e0b2-47f1-a865-26885e9e1d3c",
+        "model": "GLM-5.3-Flash"
       },
       "human_author": "Team AppThreat <cloud@appthreat.com>"
     }
