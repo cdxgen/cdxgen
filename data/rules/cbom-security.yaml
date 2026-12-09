@@ -585,7 +585,10 @@
 # The trustinspector plugin derives cdx:crypto:trustDomain from the file
 # path and writes "generic" for a file outside the apt, rpm, apk and ca
 # trust directories, so only a named trust domain counts as a host trust
-# store here; a plain directory scan stays at full severity.
+# store here; a plain directory scan stays at full severity. A scan
+# without the plugin has no trustDomain fact, but its reader marks the
+# host CA directories with cdx:crypto:sourceType ca-store, which CBC-012
+# treats the same way.
 - id: CBC-011
   name: "CA certificate with an ECDSA P-256 key, which Chrome stops trusting on 15 March 2027"
   description: "Chrome stops trusting certification authority keys that use ECDSA P-256 (secp256r1) on 15 March 2027, and a site whose certificate chains through such a CA gets a full-page interstitial from that date. A CA that sits in a host trust store is reported at low severity by CBC-012; this rule is for a CA a server presents or a bundle ships."
@@ -607,6 +610,7 @@
         )
         and $prop($, 'cdx:crypto:hostStore') = null
         and ($prop($, 'cdx:crypto:trustDomain') = null or $prop($, 'cdx:crypto:trustDomain') = 'generic')
+        and $not($exists(properties[name = 'cdx:crypto:sourceType'].value[$ = 'ca-store']))
       ]
     )
   location: |
@@ -625,7 +629,7 @@
 
 - id: CBC-012
   name: "Host trust store holds a CA certificate with an ECDSA P-256 key"
-  description: "A host trust store (a named cdx:crypto:trustDomain such as ca-store, apt, rpm or apk, or a cdx:crypto:hostStore entry) contains a CA certificate whose key is ECDSA P-256 (secp256r1), which Chrome stops trusting on 15 March 2027. Shipping the root is not itself a mistake; the finding marks the trust that goes away, and the services that must not chain through it any more."
+  description: "A host trust store (a named cdx:crypto:trustDomain such as ca-store, apt, rpm or apk, a cdx:crypto:hostStore entry, or a certificate whose cdx:crypto:sourceType is ca-store, which is how a bundle from the host CA directories reports when the scan runs without the plugin) contains a CA certificate whose key is ECDSA P-256 (secp256r1), which Chrome stops trusting on 15 March 2027. Shipping the root is not itself a mistake; the finding marks the trust that goes away, and the services that must not chain through it any more."
   severity: low
   category: cbom-security
   dry-run-support: full
@@ -648,6 +652,7 @@
             $prop($, 'cdx:crypto:trustDomain') != null
             and $prop($, 'cdx:crypto:trustDomain') != 'generic'
           )
+          or $exists(properties[name = 'cdx:crypto:sourceType'].value[$ = 'ca-store'])
         )
       ]
     )

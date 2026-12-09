@@ -852,7 +852,10 @@ trust store when `cdx:crypto:hostStore` is set or `cdx:crypto:trustDomain`
 is one of the named domains the trustinspector plugin derives from the
 path (ca-store, apt, rpm, apk); `generic` is what a plain directory scan
 writes and keeps the full severity, otherwise every scanned CA would read
-as trust material. For an observed chain, CBC-011's evidence names the
+as trust material. A scan without the plugin has no `trustDomain` fact,
+so the certificates its reader took from the host CA directories count
+through `cdx:crypto:sourceType` `ca-store` instead, the fact the Node
+reader writes for those directories. For an observed chain, CBC-011's evidence names the
 servers under `presentedBy`, from the certificate's `tls://` occurrences.
 
 CBC-005 and CBC-006 decide "classical" from the certificate's key and
