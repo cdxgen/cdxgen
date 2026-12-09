@@ -1,7 +1,10 @@
 lib/ecosystems/kosi.js
   h_6a4cc5cdf68def 1321-1329
+  s_8e31a817b25744::t_d090769ed1bfde 1321-1326,1328-1329
+  s_8e31a817b25744::t_87cd3de32aae35 1327
 lib/ecosystems/kosi.poku.js
   h_6a4cc5cdf68def 2098-2165
+  s_8e31a817b25744::t_f3e10f1a09da05 2098-2165
 types/lib/ecosystems/kosi.d.ts.map
   h_6a4cc5cdf68def 1
 ---
@@ -13,6 +16,16 @@ types/lib/ecosystems/kosi.d.ts.map
   "humans": {
     "h_6a4cc5cdf68def": {
       "author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  },
+  "sessions": {
+    "s_8e31a817b25744": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_87724b7a-5afd-49ec-b672-a2e305b60dd9",
+        "model": "GLM-5.3-Flash"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
     }
   }
 }
