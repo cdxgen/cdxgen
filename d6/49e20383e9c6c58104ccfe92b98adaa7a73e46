@@ -1,0 +1,18 @@
+lib/inventory/analyzer.js
+  h_6a4cc5cdf68def 4962-4964,5348-5394
+lib/inventory/analyzer.poku.js
+  h_6a4cc5cdf68def 6428-6604
+types/lib/inventory/analyzer.d.ts.map
+  h_6a4cc5cdf68def 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "d649e20383e9c6c58104ccfe92b98adaa7a73e46",
+  "prompts": {},
+  "humans": {
+    "h_6a4cc5cdf68def": {
+      "author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
