@@ -1,0 +1,33 @@
+data/rules/cbom-security.yaml
+  s_ae8a472151ba68::t_8bafd892e39cab 586-589,592-609,612,621,623-640,655-672,692,701,703-720,735-751
+docs/BOM_AUDIT.md
+  s_ae8a472151ba68::t_62a991ab0dd953 852-887
+lib/cli/cryptoCaStoreRootfs.poku.js
+  s_ae8a472151ba68::t_8585cc47bab9d1 25,32,87-110,199-293
+lib/cli/cryptoCertsPlugin.poku.js
+  s_ae8a472151ba68::t_c372c25e45c823 3,12,18-21,51-53,79,317-492
+lib/cli/managedBom.js
+  s_ae8a472151ba68::t_141a68002129c2 180-184,2957-2961,3342-3402,3405-3410,3413-3419
+lib/inventory/rootfsCerts.js
+  s_ae8a472151ba68::t_7cabd991fb1c83 54-175
+lib/inventory/rootfsCerts.poku.js
+  s_ae8a472151ba68::t_44eb9a4328bcf3 17-21,43-169
+lib/stages/postgen/auditBom.poku.js
+  s_ae8a472151ba68::t_8c9d233c2fb4aa 1-8,10,16,7902-8465
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "8f16a7829288e0ca5b7e7446a0defe81a9f852ae",
+  "prompts": {},
+  "sessions": {
+    "s_ae8a472151ba68": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_093dccfd-a6ac-4853-aa69-59f35294e6ee",
+        "model": "GLM-5.4"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
