@@ -1,5 +1,19 @@
 lib/inventory/certificates.poku.js
   s_8dc554c5e60073::t_7665426a0fc229 2437-2589
+  s_f42285e447523f::t_3b7d451824ee6e 2437-2438,2440-2449,2453-2512,2515-2556,2558-2579,2581-2589
+  s_f42285e447523f::t_1fcb9e12ca8af4 2450-2452,2557,2580
+  s_f42285e447523f::t_9c46f8846aed5c 2513-2514
+lib/inventory/certificateEntries.js
+  s_f42285e447523f::t_b480cb7edd8b46 12
+  s_f42285e447523f::t_d9d25f201d3a51 166
+types/lib/inventory/certificateParse.d.ts
+  s_f42285e447523f::t_1fcb9e12ca8af4 78-93
+lib/inventory/certificateParse.js
+  s_f42285e447523f::t_f26552276b4f1d 1015-1020,1026-1028,1031-1034
+types/lib/inventory/certificateEntries.d.ts.map
+  s_f42285e447523f::t_d6f3450d806fa2 1
+types/lib/inventory/certificateParse.d.ts.map
+  s_f42285e447523f::t_f86e61a8338a33 1
 ---
 {
   "schema_version": "authorship/3.0.0",
@@ -11,6 +25,14 @@ lib/inventory/certificates.poku.js
       "agent_id": {
         "tool": "opencode",
         "id": "sess_3f18a106-d0a5-46a3-aedf-976cbf55e766",
+        "model": "GLM-5.3-Flash"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    },
+    "s_f42285e447523f": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_98943400-cf4f-4fba-9af3-30df15ef5d28",
         "model": "GLM-5.3-Flash"
       },
       "human_author": "Team AppThreat <cloud@appthreat.com>"
