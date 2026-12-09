@@ -1,0 +1,18 @@
+lib/inventory/certificateParse.js
+  h_6a4cc5cdf68def 486-487,490,499-502,506-509,544-545,547,552-557,559,586-591,593,925-931
+lib/inventory/certificates.poku.js
+  h_6a4cc5cdf68def 7-11,1810-1812,1817-1824,1911-2432
+types/lib/inventory/certificateParse.d.ts.map
+  h_6a4cc5cdf68def 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "759015b919bec5408745b27060b2a6ed48f47f69",
+  "prompts": {},
+  "humans": {
+    "h_6a4cc5cdf68def": {
+      "author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
