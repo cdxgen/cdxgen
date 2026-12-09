@@ -184,7 +184,7 @@
 
 - id: PQC-006
   name: "Long-lived signing authority is quantum-vulnerable and valid past 2030"
-  description: "A root or intermediate CA certificate, or a code-signing certificate (extended key usage codeSigning), whose key and signature algorithms are both classical stays valid past 2030, the year NIST IR 8547 deprecates the quantum-vulnerable algorithms. A CA or code-signing key cannot be replaced quickly, and what it signs is verified for years, so this is the migration to start first."
+  description: "A root or intermediate CA certificate, or a code-signing certificate (extended key usage codeSigning), whose key and signature algorithms are both classical stays valid past 2030, the year NIST IR 8547 deprecates the quantum-vulnerable algorithms. An RFC 10073 composite signature authenticates with a post-quantum algorithm too, so it is not classical. A CA or code-signing key cannot be replaced quickly, and what it signs is verified for years, so this is the migration to start first."
   severity: medium
   category: cbom-pqc
   policy: nist-ir-8547
@@ -194,14 +194,6 @@
       - "Table 2: deprecation after 2030"
   condition: |
     (
-      $pq := [
-        "2.16.840.1.101.3.4.3.17", "2.16.840.1.101.3.4.3.18", "2.16.840.1.101.3.4.3.19",
-        "2.16.840.1.101.3.4.3.20", "2.16.840.1.101.3.4.3.21", "2.16.840.1.101.3.4.3.22",
-        "2.16.840.1.101.3.4.3.23", "2.16.840.1.101.3.4.3.24", "2.16.840.1.101.3.4.3.25",
-        "2.16.840.1.101.3.4.3.26", "2.16.840.1.101.3.4.3.27", "2.16.840.1.101.3.4.3.28",
-        "2.16.840.1.101.3.4.3.29", "2.16.840.1.101.3.4.3.30", "2.16.840.1.101.3.4.3.31",
-        "2.16.840.1.101.3.4.4.1", "2.16.840.1.101.3.4.4.2", "2.16.840.1.101.3.4.4.3"
-      ];
       $cutoff := '2030-01-01T00:00:00Z';
       components[
         cryptoProperties.assetType = 'certificate'
@@ -214,8 +206,10 @@
         )
         and $prop($, 'cdx:crypto:publicKeyAlgorithmOid') != null
         and $prop($, 'cdx:crypto:signatureAlgorithmOid') != null
-        and $not($prop($, 'cdx:crypto:publicKeyAlgorithmOid') in $pq)
-        and $not($prop($, 'cdx:crypto:signatureAlgorithmOid') in $pq)
+        and $not($pqTransitionOid($prop($, 'cdx:crypto:publicKeyAlgorithmOid')))
+        and $not($pqTransitionOid($prop($, 'cdx:crypto:signatureAlgorithmOid')))
+        and $not($compositeSignatureOid($prop($, 'cdx:crypto:publicKeyAlgorithmOid')))
+        and $not($compositeSignatureOid($prop($, 'cdx:crypto:signatureAlgorithmOid')))
         and $certEndMillis(cryptoProperties.certificateProperties.notValidAfter) != null
         and $certEndMillis(cryptoProperties.certificateProperties.notValidAfter) > $toMillis($cutoff)
       ]
@@ -236,7 +230,7 @@
 
 - id: PQC-007
   name: "Classical certificate or key valid past its IR 8547 transition date"
-  description: "A leaf certificate's signature algorithm, or a key's algorithm, is quantum-vulnerable and the certificate or key stays valid past the date NIST IR 8547 gives the class: deprecation after 2030 for the signature and key-establishment algorithms of Tables 2 and 4, disallowance after 2035. Renewals planned only at expiry will run past the date. Root and intermediate CA certificates are reported by PQC-006 instead."
+  description: "A leaf certificate's signature algorithm, or a key's algorithm, is quantum-vulnerable and the certificate or key stays valid past the date NIST IR 8547 gives the class: deprecation after 2030 for the signature and key-establishment algorithms of Tables 2 and 4, disallowance after 2035. An RFC 10073 composite signature authenticates with a post-quantum algorithm too, so it is not classical. Renewals planned only at expiry will run past the date. Root and intermediate CA certificates are reported by PQC-006 instead."
   severity: low
   category: cbom-pqc
   policy: nist-ir-8547
@@ -252,21 +246,14 @@
       ]."bom-ref"
   condition: |
     (
-      $pq := [
-        "2.16.840.1.101.3.4.3.17", "2.16.840.1.101.3.4.3.18", "2.16.840.1.101.3.4.3.19",
-        "2.16.840.1.101.3.4.3.20", "2.16.840.1.101.3.4.3.21", "2.16.840.1.101.3.4.3.22",
-        "2.16.840.1.101.3.4.3.23", "2.16.840.1.101.3.4.3.24", "2.16.840.1.101.3.4.3.25",
-        "2.16.840.1.101.3.4.3.26", "2.16.840.1.101.3.4.3.27", "2.16.840.1.101.3.4.3.28",
-        "2.16.840.1.101.3.4.3.29", "2.16.840.1.101.3.4.3.30", "2.16.840.1.101.3.4.3.31",
-        "2.16.840.1.101.3.4.4.1", "2.16.840.1.101.3.4.4.2", "2.16.840.1.101.3.4.4.3"
-      ];
       $cutoff := '2030-01-01T00:00:00Z';
       components[
         (
           cryptoProperties.assetType = 'certificate'
           and $not($prop($, 'cdx:crypto:certRole') in ['root', 'intermediate'])
           and $prop($, 'cdx:crypto:signatureAlgorithmOid') != null
-          and $not($prop($, 'cdx:crypto:signatureAlgorithmOid') in $pq)
+          and $not($pqTransitionOid($prop($, 'cdx:crypto:signatureAlgorithmOid')))
+          and $not($compositeSignatureOid($prop($, 'cdx:crypto:signatureAlgorithmOid')))
           and $certEndMillis(cryptoProperties.certificateProperties.notValidAfter) != null
           and $certEndMillis(cryptoProperties.certificateProperties.notValidAfter) > $toMillis($cutoff)
         )
