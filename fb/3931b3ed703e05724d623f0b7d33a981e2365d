@@ -1,0 +1,24 @@
+docs/CUSTOM_PROPERTIES.md
+  s_e241844cc50fe4::t_583bbf715d4d3f 1181
+lib/ecosystems/golem.poku.js
+  s_e241844cc50fe4::t_14cf481fb89737 3134-3144,3146-3159,3161-3214
+  s_e241844cc50fe4::t_f0a1d0d3df03d7 3145,3160
+lib/ecosystems/golem.js
+  s_e241844cc50fe4::t_aacbd31a738428 1577-1581,1589
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "fb3931b3ed703e05724d623f0b7d33a981e2365d",
+  "prompts": {},
+  "sessions": {
+    "s_e241844cc50fe4": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_e5efa8d7-b208-4d80-adc5-d3f2c09b7064",
+        "model": "GLM-5.3-Flash"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
