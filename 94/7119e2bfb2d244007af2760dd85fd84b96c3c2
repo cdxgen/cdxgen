@@ -1,0 +1,22 @@
+lib/inventory/certificates.poku.js
+  s_3a9351ee0629ee::t_f32b86153b2197 1890-1962,1971-1973
+  s_3a9351ee0629ee::t_d49a151bfcb94e 1963-1970
+lib/inventory/certificates.js
+  s_3a9351ee0629ee::t_cdb536998cbdc9 367-369,374-375,1816-1819,1824,1826,1828-1835,1837-1838,2033-2044
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "947119e2bfb2d244007af2760dd85fd84b96c3c2",
+  "prompts": {},
+  "sessions": {
+    "s_3a9351ee0629ee": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_9281b7f7-cbbb-49bb-80ea-728ce38495c6",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
