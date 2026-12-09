@@ -1,15 +1,5 @@
 lib/cli/nativeBom.poku.js
   s_3781c3f344b04d::t_414f93748c1cd2 332-334,337,360-362,367,373,396,401,407,410,432-483,485
-lib/cli/nativeBom.js
-  s_66163b2a8f1ca6::t_027c58a79bdeae 148-150,261-270,279-281,289,344-393,397,897-901,950,977
-test/data/go-declared-toolchain/go-list-deps.txt
-  s_66163b2a8f1ca6::t_937637e1e2a76b 1-29
-test/data/go-declared-toolchain/go-mod-graph.txt
-  s_66163b2a8f1ca6::t_dbe7ef4feeb376 1-3
-test/data/go-declared-toolchain/go.mod
-  s_66163b2a8f1ca6::t_a724d170283811 1-5
-test/data/go-declared-toolchain/main.go
-  s_66163b2a8f1ca6::t_93bd4ee56cf51c 1-3
 ---
 {
   "schema_version": "authorship/3.0.0",
@@ -22,14 +12,6 @@ test/data/go-declared-toolchain/main.go
         "tool": "claude",
         "id": "2cc07e91-8e83-4373-8801-1c1894559e47",
         "model": "claude-opus-5-5"
-      },
-      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
-    },
-    "s_66163b2a8f1ca6": {
-      "agent_id": {
-        "tool": "opencode",
-        "id": "sess_0daf1ec6-335f-4c0d-a7a2-0f009627c75e",
-        "model": "GLM-5.4"
       },
       "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
     }
