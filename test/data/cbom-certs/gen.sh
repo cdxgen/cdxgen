@@ -35,6 +35,12 @@
 # Private keys are generated in a temporary directory that is deleted on
 # exit; nothing secret is ever written into the repository.
 #
+# Every run generates fresh key material, so a regenerated certificate
+# never matches a committed one byte for byte. The tests that pin a digest
+# (an SPKI SHA-256, a certificate hash) read the committed fixtures.
+# Regenerate when the shape of the set changes, and commit the new
+# fixtures in full.
+#
 # Needs openssl >= 3.5 (ML-DSA/SLH-DSA/ML-KEM) and keytool. Set
 # TRUSTINSPECTOR_R1 / TRUSTINSPECTOR_R2 to rebuilt trustinspector binaries to
 # refresh the JSON fixtures; without them the certificate fixtures are still
