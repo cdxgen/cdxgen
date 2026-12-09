@@ -186,6 +186,15 @@ Two rules matter for correctness:
   package, so cdxgen suppresses the purl on every `cryptographic-asset`
   component regardless of how it was detected.
 
+An evidence run keeps the raw dosai report as `dosai-crypto.json` in the
+directory of the semantics slices file, so the per-record reachability,
+data flows and findings survive the scan for cdx-audit, dep-scan and a
+reviewer to read. A relative `--semantics-slices-file` anchors at the
+scanned project directory, not at the directory the run started in. A
+run that asked only for the crypto assets (`--include-crypto` without
+`--evidence`) leaves no report behind: it reads the assets, not the
+dossier.
+
 The crypto pass is enabled by `--include-crypto` or the `research` profile.
 The `cbom` alias is the one-shot form, which sets `includeCrypto`,
 `evidence`, `deep`, and `specVersion: 1.7` together:
