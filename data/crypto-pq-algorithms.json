@@ -569,7 +569,7 @@
       "kind": "pq",
       "family": "LMS",
       "primitive": "signature",
-      "standard": "RFC 8554; RFC 9708 (the X.509 algorithm identifier); NIST SP 800-208 sections 4.1 to 4.5",
+      "standard": "RFC 8554; RFC 9708 (the X.509 algorithm identifier); NIST SP 800-208 sections 4.1 to 4.4",
       "parameterSets": {
         "LMOTS_SHA256_N24_W1": {
           "hashFunction": "SHA-256/192",
@@ -1109,7 +1109,8 @@
           "securityStrengthBits": 256
         }
       },
-      "$comment": "No primary source registers XMSSMT as an algorithm name: BouncyCastle generates XMSSMT keys through the XMSS generator and names only its parameter sets (XMSSMTParameterSpec), and OpenSSL implements neither XMSS nor XMSSMT, so both alias fields stay absent."
+      "javaName": "XMSSMT",
+      "$comment": "javaName is BouncyCastle's JCA name XMSSMT, registered with the XMSSMT OIDs as aliases (bc-java, prov/src/main/java/org/bouncycastle/pqc/jcajce/provider/XMSS.java). OpenSSL implements no XMSSMT keytype, so openSslName stays absent."
     }
   ]
 }

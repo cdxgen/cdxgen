@@ -248,11 +248,11 @@ in the signature, so a detected set name (`XMSS-SHA2_10_256`,
 `oid|set`, so two sets of one scheme stay two components while a
 sighting that names no set keeps the scheme-level component. The
 toolchain names the rows record are only those a primary source
-registers: BouncyCastle registers the JCA names `LMS` and `XMSS`,
-OpenSSL 3.6 documents the `LMS` keytype (signature verification only);
-`XMSSMT` is named by no primary source, so its alias fields stay
-absent, as the `$comment` of each row in `data/crypto-pq-algorithms.json`
-records.
+registers: BouncyCastle registers the JCA names `LMS`, `XMSS` and
+`XMSSMT` (bc-java, prov `LMS.java` and `XMSS.java`), and OpenSSL 3.6
+documents the `LMS` keytype (signature verification only); `XMSSMT` has
+no OpenSSL keytype, so its `openSslName` stays absent, as the `$comment`
+of each row in `data/crypto-pq-algorithms.json` records.
 
 A composite ML-DSA signature (RFC 10073:
 `ML-DSA-65-ECDSA-secp384r1-SHA-512` and its siblings) resolves to the
