@@ -1,7 +1,11 @@
 lib/inventory/cbomutils.js
   h_6a4cc5cdf68def 2127-2130,2173-2176
+  s_5d93c832ee56e3::t_8261ebbb51b764 2127-2130
+  s_5d93c832ee56e3::t_697787afdd606a 2173-2176
 lib/inventory/cbomutils.poku.js
   h_6a4cc5cdf68def 2800-2888
+  s_5d93c832ee56e3::t_40ff03b046f327 2800-2837,2839-2888
+  s_5d93c832ee56e3::t_384c3c1586b943 2838
 types/lib/inventory/cbomutils.d.ts.map
   h_6a4cc5cdf68def 1
 ---
@@ -13,6 +17,16 @@ types/lib/inventory/cbomutils.d.ts.map
   "humans": {
     "h_6a4cc5cdf68def": {
       "author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  },
+  "sessions": {
+    "s_5d93c832ee56e3": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_8fb12fee-5d5a-490d-beb7-28e05314c7b1",
+        "model": "GLM-5.3-Flash"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
     }
   }
 }
