@@ -10,5 +10,15 @@ docs/ENV.md
     "h_6a4cc5cdf68def": {
       "author": "Team AppThreat <cloud@appthreat.com>"
     }
+  },
+  "sessions": {
+    "s_56c32fad5b3431": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_6507924e-2b5d-4b42-91ad-9c551121e559",
+        "model": "GLM-5.3-Flash"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
   }
 }
