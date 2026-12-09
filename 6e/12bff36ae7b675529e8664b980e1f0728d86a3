@@ -1,0 +1,23 @@
+types/lib/cli/managedBom.d.ts.map
+  s_8dc554c5e60073::t_3b929f52db8f7c 1
+types/lib/inventory/rootfsCerts.d.ts
+  s_8dc554c5e60073::t_2d7f6942540772 7-50
+types/lib/inventory/rootfsCerts.d.ts.map
+  s_8dc554c5e60073::t_39d20797028f93 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "6e12bff36ae7b675529e8664b980e1f0728d86a3",
+  "prompts": {},
+  "sessions": {
+    "s_8dc554c5e60073": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_3f18a106-d0a5-46a3-aedf-976cbf55e766",
+        "model": "GLM-5.3-Flash"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
