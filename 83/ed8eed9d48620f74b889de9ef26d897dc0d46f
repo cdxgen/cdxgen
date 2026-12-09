@@ -1,0 +1,21 @@
+docs/ADVANCED.md
+  s_66163b2a8f1ca6::t_7bea263fc02e7c 353
+lib/stages/postgen/introspection/rules.poku.js
+  s_66163b2a8f1ca6::t_571fed2f387e4c 363-393
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "83ed8eed9d48620f74b889de9ef26d897dc0d46f",
+  "prompts": {},
+  "sessions": {
+    "s_66163b2a8f1ca6": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_0daf1ec6-335f-4c0d-a7a2-0f009627c75e",
+        "model": "GLM-5.4"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
