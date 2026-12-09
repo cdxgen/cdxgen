@@ -1,7 +1,11 @@
 lib/inventory/cbomutils.js
   s_ae8a472151ba68::t_1f1fb5ea53b6d3 2127-2130,2173-2176
+  s_5d93c832ee56e3::t_8261ebbb51b764 2127-2130
+  s_5d93c832ee56e3::t_697787afdd606a 2173-2176
 lib/inventory/cbomutils.poku.js
   s_ae8a472151ba68::t_5fcfdd6c222b5d 2800-2888
+  s_5d93c832ee56e3::t_40ff03b046f327 2800-2837,2839-2888
+  s_5d93c832ee56e3::t_384c3c1586b943 2838
 types/lib/inventory/cbomutils.d.ts.map
   s_ae8a472151ba68::t_0bb07871e8d54f 1
 ---
@@ -11,6 +15,14 @@ types/lib/inventory/cbomutils.d.ts.map
   "base_commit_sha": "ee2d8487667f51eb0839e86c0ea2fb49615d17a4",
   "prompts": {},
   "sessions": {
+    "s_5d93c832ee56e3": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_8fb12fee-5d5a-490d-beb7-28e05314c7b1",
+        "model": "GLM-5.3-Flash"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    },
     "s_ae8a472151ba68": {
       "agent_id": {
         "tool": "opencode",
