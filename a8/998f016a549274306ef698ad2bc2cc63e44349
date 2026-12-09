@@ -1,5 +1,26 @@
 lib/inventory/certificates.poku.js
   s_8dc554c5e60073::t_bd36c9bb561c42 7-11,1810-1812,1817-1824,1911-2436
+  s_599473c4ceab56::t_bd0b9344eeeb12 7-11
+  s_599473c4ceab56::t_c3d80f125284bf 1961
+  s_599473c4ceab56::t_e6c7aede8644c6 1981,2063,2111,2127-2134,2147,2164,2187-2193
+  s_599473c4ceab56::t_f53ff4232cf39b 2109-2110,2112-2117,2119-2126,2135-2138
+  s_599473c4ceab56::t_2d224759ded249 1911-1960,1962-1980,1982-2062,2064-2067,2070-2108,2118,2139-2146,2148-2163,2165-2186,2194-2199
+  s_f42285e447523f::t_4fd4b60cca9b98 2200-2240,2245-2337,2341-2360,2363-2381,2386-2420,2425-2436
+  s_f42285e447523f::t_f71c694f1ce4c3 1810-1812,1817-1824
+  s_f42285e447523f::t_12a06aab8e7b61 2241-2244,2338-2340,2382-2385,2421-2424
+lib/inventory/certificateParse.js
+  s_599473c4ceab56::t_60e2dbc3eb5914 925-928,930-931
+  s_599473c4ceab56::t_d905b2814eac69 506-509
+  s_599473c4ceab56::t_d608214f966c4b 552-557,559
+  s_f42285e447523f::t_4e92b17286f417 486-488,490,499-502
+  s_f42285e447523f::t_313316ba94a094 929
+  s_f42285e447523f::t_e653f745ea6ab0 544-545,547
+  s_f42285e447523f::t_7db68cfd966cc5 586-591,593
+  s_f42285e447523f::t_edd96542141a53 558
+types/lib/inventory/certificateParse.d.ts.map
+  s_f42285e447523f::t_15b4d9af4078da 1
+types/lib/inventory/certificates.d.ts.map
+  s_f42285e447523f::t_1d4fd0f5a4aeeb 1
 ---
 {
   "schema_version": "authorship/3.0.0",
@@ -7,10 +28,26 @@ lib/inventory/certificates.poku.js
   "base_commit_sha": "a8998f016a549274306ef698ad2bc2cc63e44349",
   "prompts": {},
   "sessions": {
+    "s_599473c4ceab56": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_611fd1e1-0daf-4876-a942-3813681d1189",
+        "model": "GLM-5.3-Flash"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    },
     "s_8dc554c5e60073": {
       "agent_id": {
         "tool": "opencode",
         "id": "sess_3f18a106-d0a5-46a3-aedf-976cbf55e766",
+        "model": "GLM-5.3-Flash"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    },
+    "s_f42285e447523f": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_98943400-cf4f-4fba-9af3-30df15ef5d28",
         "model": "GLM-5.3-Flash"
       },
       "human_author": "Team AppThreat <cloud@appthreat.com>"
