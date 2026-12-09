@@ -7,6 +7,14 @@ docs/ENV.md
   "base_commit_sha": "8d71f576a16ab06917dee51eac1d09919b06ee4e",
   "prompts": {},
   "sessions": {
+    "s_56c32fad5b3431": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_6507924e-2b5d-4b42-91ad-9c551121e559",
+        "model": "GLM-5.3-Flash"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    },
     "s_ae8a472151ba68": {
       "agent_id": {
         "tool": "opencode",
