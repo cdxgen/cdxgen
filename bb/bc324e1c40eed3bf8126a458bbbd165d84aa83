@@ -1,0 +1,19 @@
+types/lib/inventory/certificates.d.ts.map
+  s_ae8a472151ba68::t_9389554a8c7539 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "bbbc324e1c40eed3bf8126a458bbbd165d84aa83",
+  "prompts": {},
+  "sessions": {
+    "s_ae8a472151ba68": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_093dccfd-a6ac-4853-aa69-59f35294e6ee",
+        "model": "GLM-5.4"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
