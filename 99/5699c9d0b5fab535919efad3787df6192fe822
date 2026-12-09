@@ -1,5 +1,6 @@
 docs/CBOM_CERTIFICATES.md
   h_6a4cc5cdf68def 333-341
+  s_dd590df7129a19::t_75ca36b431bc6e 333-341
 ---
 {
   "schema_version": "authorship/3.0.0",
@@ -9,6 +10,16 @@ docs/CBOM_CERTIFICATES.md
   "humans": {
     "h_6a4cc5cdf68def": {
       "author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  },
+  "sessions": {
+    "s_dd590df7129a19": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_737ade5d-2dc4-474d-81c9-aa5661e84d52",
+        "model": "GLM-5.3-Flash"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
     }
   }
 }
