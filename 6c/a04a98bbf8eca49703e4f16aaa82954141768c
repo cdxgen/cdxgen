@@ -1,0 +1,47 @@
+docs/CBOM_CERTIFICATES.md
+  s_ead55026ee7363::t_ce554fc36309e7 337-341
+lib/inventory/cbomutils.js
+  s_b4367951a1cb68::t_ee22d80d5f3326 230-235,734,1407
+lib/inventory/cbomutils.poku.js
+  s_b4367951a1cb68::t_d084e23e5e8b6a 3013-3059
+types/lib/inventory/cbomutils.d.ts.map
+  s_b4367951a1cb68::t_94aed50a4c0e17 1
+types/lib/inventory/inventoryStats.d.ts
+  s_cab52400cadaea::t_99b0b2be21f617 27
+types/lib/inventory/inventoryStats.d.ts.map
+  s_cab52400cadaea::t_a010eb0ec2cc17 1
+types/lib/inventory/pqcMigration.d.ts.map
+  s_cab52400cadaea::t_148f76dc5a8276 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "6ca04a98bbf8eca49703e4f16aaa82954141768c",
+  "prompts": {},
+  "sessions": {
+    "s_b4367951a1cb68": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_dwf-dwfrun-7a0049f0-f4f1-44c9-836b-78fa222125ab-actor_5_7",
+        "model": "GLM-5.3-Flash"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    },
+    "s_cab52400cadaea": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_67fb19ff-2a13-4e8e-830e-f7f477c2240a",
+        "model": "GLM-5.3-Flash"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    },
+    "s_ead55026ee7363": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_dwf-dwfrun-7a0049f0-f4f1-44c9-836b-78fa222125ab-actor_5_3",
+        "model": "GLM-5.3-Flash"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
