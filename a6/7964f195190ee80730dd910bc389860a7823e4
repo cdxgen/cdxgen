@@ -1,0 +1,18 @@
+lib/inventory/jcaAlgorithms.js
+  h_6a4cc5cdf68def 46-50,64-67,186-196,198-200,208-213,223-226
+lib/inventory/jcaAlgorithms.poku.js
+  h_6a4cc5cdf68def 7,22-87
+types/lib/inventory/jcaAlgorithms.d.ts.map
+  h_6a4cc5cdf68def 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "a67964f195190ee80730dd910bc389860a7823e4",
+  "prompts": {},
+  "humans": {
+    "h_6a4cc5cdf68def": {
+      "author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
