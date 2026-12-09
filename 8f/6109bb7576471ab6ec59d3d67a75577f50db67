@@ -1,0 +1,14 @@
+docs/CBOM_CERTIFICATES.md
+  h_6a4cc5cdf68def 333-341
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "8f6109bb7576471ab6ec59d3d67a75577f50db67",
+  "prompts": {},
+  "humans": {
+    "h_6a4cc5cdf68def": {
+      "author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
