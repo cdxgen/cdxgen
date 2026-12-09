@@ -1,0 +1,33 @@
+docs/CUSTOM_PROPERTIES.md
+  s_3a9351ee0629ee::t_795b6736ddcaa6 1297-1303
+  s_3a9351ee0629ee::t_5cfe8b2762b434 1312
+lib/ecosystems/kosi.js
+  s_3a9351ee0629ee::t_ec4b12c240d405 1032-1035,1044-1045,1052-1072,1080-1081,1091-1117,1257-1260,1281,1286-1292,1398-1402,1423-1429
+  s_3a9351ee0629ee::t_795b6736ddcaa6 1199-1201,1304-1305
+  s_3a9351ee0629ee::t_8020ec1ed42818 1083
+  s_3a9351ee0629ee::t_41837e1e0fd1ba 1197-1198,1430
+lib/ecosystems/kosi.poku.js
+  s_3a9351ee0629ee::t_63bac859236fd9 2099
+  s_3a9351ee0629ee::t_119cda0e97f51a 1962-2045,2055-2097,2100-2101
+  s_3a9351ee0629ee::t_f283c13c9b73cb 2046-2054
+  s_3a9351ee0629ee::t_795b6736ddcaa6 13,22-24,1622-1625,1649-1652,1658-1661,1766-1769,2098
+  s_3a9351ee0629ee::t_5d6abeaf981ef6 2102
+lib/inventory/jcaAlgorithms.js
+  s_3a9351ee0629ee::t_2c37fb848f64cd 184-188,191
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "d57ba6950b8651f780e22d52e40262980cceb85a",
+  "prompts": {},
+  "sessions": {
+    "s_3a9351ee0629ee": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_9281b7f7-cbbb-49bb-80ea-728ce38495c6",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
