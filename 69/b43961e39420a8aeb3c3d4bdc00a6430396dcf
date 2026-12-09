@@ -1,0 +1,35 @@
+docs/CUSTOM_PROPERTIES.md
+  s_3a9351ee0629ee::t_ca664c979280b1 1669
+lib/inventory/dosai.js
+  s_3a9351ee0629ee::t_1148bd6f0fec1a 1633,1656,1660-1662,1664
+lib/inventory/cbomutils.js
+  s_3a9351ee0629ee::t_2f5cd83e666f9e 2050-2060
+  s_3a9351ee0629ee::t_ca664c979280b1 2093,2162
+  s_3a9351ee0629ee::t_22d8442d886c7a 2204-2211
+  s_3a9351ee0629ee::t_0b692b5989c188 2374
+lib/inventory/dosai.poku.js
+  s_3a9351ee0629ee::t_ca664c979280b1 2206-2209
+  s_3a9351ee0629ee::t_7d9a44c5c62043 2219-2249
+lib/inventory/cbomutils.poku.js
+  s_3a9351ee0629ee::t_5dd8dc85410c01 2839
+  s_3a9351ee0629ee::t_7d9a44c5c62043 2667-2671,2861-2868
+  s_3a9351ee0629ee::t_ca664c979280b1 2725-2728,2743
+docs/LESSON26.md
+  s_3a9351ee0629ee::t_ca664c979280b1 189-197
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "69b43961e39420a8aeb3c3d4bdc00a6430396dcf",
+  "prompts": {},
+  "sessions": {
+    "s_3a9351ee0629ee": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_9281b7f7-cbbb-49bb-80ea-728ce38495c6",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
