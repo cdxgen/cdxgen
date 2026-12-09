@@ -1,19 +1,7 @@
-data/rules/build-fidelity.yaml
-  s_66163b2a8f1ca6::t_ee5fb8e48a6f8f 115-118,128
 ---
 {
   "schema_version": "authorship/3.0.0",
   "git_ai_version": "1.7.5",
   "base_commit_sha": "e164b7497d4cab42bde9d2bbba2d98a44d999c4d",
-  "prompts": {},
-  "sessions": {
-    "s_66163b2a8f1ca6": {
-      "agent_id": {
-        "tool": "opencode",
-        "id": "sess_0daf1ec6-335f-4c0d-a7a2-0f009627c75e",
-        "model": "GLM-5.4"
-      },
-      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
-    }
-  }
+  "prompts": {}
 }
