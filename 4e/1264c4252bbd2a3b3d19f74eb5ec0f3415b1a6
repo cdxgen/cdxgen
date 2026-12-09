@@ -1,9 +1,16 @@
 data/crypto-pq-algorithms.json
   s_ae8a472151ba68::t_f1e8f9327ce4dd 572,1112-1113
+  s_538d14935fa97d::t_9ea4e5a6f3cb65 572
+  s_538d14935fa97d::t_89257ec7836fa3 1112-1113
 docs/CBOM_CERTIFICATES.md
   s_ae8a472151ba68::t_544fa651b1d66b 251-255
+  s_538d14935fa97d::t_2b3b34fce99ac9 251-255
 lib/inventory/cryptoIdentity.poku.js
   s_ae8a472151ba68::t_b42ec98e94fb56 30,666-668,689,691,770-785
+  s_538d14935fa97d::t_92cdb32b7b35d5 666-668,689,691
+  s_538d14935fa97d::t_57059900e77be8 770-781,783-785
+  s_538d14935fa97d::t_b027a539b41094 30
+  s_538d14935fa97d::t_b665b2b797ef74 782
 ---
 {
   "schema_version": "authorship/3.0.0",
@@ -11,6 +18,14 @@ lib/inventory/cryptoIdentity.poku.js
   "base_commit_sha": "4e1264c4252bbd2a3b3d19f74eb5ec0f3415b1a6",
   "prompts": {},
   "sessions": {
+    "s_538d14935fa97d": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_793beb0e-5c44-4184-837c-45e79492857f",
+        "model": "GLM-5.3-Flash"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    },
     "s_ae8a472151ba68": {
       "agent_id": {
         "tool": "opencode",
