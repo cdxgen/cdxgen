@@ -1,0 +1,21 @@
+lib/inventory/signatureVerify.js
+  s_f3b78323dad7f9::t_72f3826a49d741 267-273
+lib/inventory/signatureVerify.poku.js
+  s_f3b78323dad7f9::t_37fe0a3c270faa 169-201,204,209-212,214-217,220,222,229-236,239-240,251-262,266-283
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "2a9b5f6ed15c8c5ad63ec260b9f6afc7f1602774",
+  "prompts": {},
+  "sessions": {
+    "s_f3b78323dad7f9": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_9e460fd9-e0b2-47f1-a865-26885e9e1d3c",
+        "model": "GLM-5.3-Flash"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
