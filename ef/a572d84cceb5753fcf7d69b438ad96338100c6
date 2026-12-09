@@ -1,0 +1,27 @@
+lib/inventory/jcaAlgorithms.poku.js
+  s_3a9351ee0629ee::t_3a1a0774cf4856 39-44
+lib/inventory/analyzerScope.js
+  s_3a9351ee0629ee::t_3a1a0774cf4856 628-629
+lib/validator/cbomInvariants.poku.js
+  s_3a9351ee0629ee::t_3a1a0774cf4856 68-69
+lib/cli/cryptoNodeModulesCli.poku.js
+  s_3a9351ee0629ee::t_3a1a0774cf4856 11-17,48,91-95,133-137
+lib/cli/managedBom.poku.js
+  s_3a9351ee0629ee::t_3a1a0774cf4856 2871-2873,2937-2939
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "efa572d84cceb5753fcf7d69b438ad96338100c6",
+  "prompts": {},
+  "sessions": {
+    "s_3a9351ee0629ee": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_9281b7f7-cbbb-49bb-80ea-728ce38495c6",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
