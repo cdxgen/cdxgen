@@ -1,9 +1,20 @@
 lib/inventory/certificateParse.js
   s_04b0fc7b61e757::t_d65987577deb23 486-487,490,499-502,506-509,544-545,547,552-557,559,586-591,593,925-931
+  s_f42285e447523f::t_4e92b17286f417 486-488,490,499-502
+  s_f42285e447523f::t_313316ba94a094 929
+  s_f42285e447523f::t_e653f745ea6ab0 544-545,547
+  s_f42285e447523f::t_7db68cfd966cc5 586-591,593
+  s_f42285e447523f::t_edd96542141a53 558
 lib/inventory/certificates.poku.js
   s_04b0fc7b61e757::t_dc94962ed71534 7-11,1810-1812,1817-1824,1911-2432
+  s_f42285e447523f::t_4fd4b60cca9b98 2200-2205,2207-2235,2242-2334,2338-2344,2347-2356,2359-2377,2382-2416,2421-2432
+  s_f42285e447523f::t_f71c694f1ce4c3 1810-1812,1817-1824
+  s_f42285e447523f::t_12a06aab8e7b61 2238-2241,2335-2337,2378-2381,2417-2420
 types/lib/inventory/certificateParse.d.ts.map
   s_04b0fc7b61e757::t_4fa9de80828c9c 1
+  s_f42285e447523f::t_15b4d9af4078da 1
+types/lib/inventory/certificates.d.ts.map
+  s_f42285e447523f::t_1d4fd0f5a4aeeb 1
 ---
 {
   "schema_version": "authorship/3.0.0",
@@ -15,6 +26,14 @@ types/lib/inventory/certificateParse.d.ts.map
       "agent_id": {
         "tool": "opencode",
         "id": "sess_09317ba4-cf09-4393-902c-f437dc6814e9",
+        "model": "GLM-5.3-Flash"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    },
+    "s_f42285e447523f": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_98943400-cf4f-4fba-9af3-30df15ef5d28",
         "model": "GLM-5.3-Flash"
       },
       "human_author": "Team AppThreat <cloud@appthreat.com>"
