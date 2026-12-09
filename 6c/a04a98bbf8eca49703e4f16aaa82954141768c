@@ -1,17 +1,32 @@
 docs/CBOM_CERTIFICATES.md
   s_ead55026ee7363::t_ce554fc36309e7 337-341
+  s_dd590df7129a19::t_8bd60b5179d25c 337-341
 lib/inventory/cbomutils.js
   s_b4367951a1cb68::t_ee22d80d5f3326 230-235,734,1407
+  s_dd590df7129a19::t_becbb57904fea0 230-235,734,1407
 lib/inventory/cbomutils.poku.js
   s_b4367951a1cb68::t_d084e23e5e8b6a 3013-3059
+  s_dd590df7129a19::t_d604b2e35b94c3 3013-3059
 types/lib/inventory/cbomutils.d.ts.map
   s_b4367951a1cb68::t_94aed50a4c0e17 1
+  s_dd590df7129a19::t_ed6804d67a298d 1
 types/lib/inventory/inventoryStats.d.ts
   s_cab52400cadaea::t_99b0b2be21f617 27
+  s_dd590df7129a19::t_76da47ae5dd3a3 27
 types/lib/inventory/inventoryStats.d.ts.map
   s_cab52400cadaea::t_a010eb0ec2cc17 1
+  s_dd590df7129a19::t_62a18a7d7f8cb8 1
 types/lib/inventory/pqcMigration.d.ts.map
   s_cab52400cadaea::t_148f76dc5a8276 1
+  s_dd590df7129a19::t_fe7a0fc8a390d3 1
+lib/inventory/pqcMigration.js
+  s_dd590df7129a19::t_becbb57904fea0 498-503
+lib/inventory/inventoryStats.js
+  s_dd590df7129a19::t_becbb57904fea0 72,78-84
+lib/inventory/inventoryStats.poku.js
+  s_dd590df7129a19::t_d604b2e35b94c3 40-44,79-81
+docs/CUSTOM_PROPERTIES.md
+  s_dd590df7129a19::t_becbb57904fea0 2666
 ---
 {
   "schema_version": "authorship/3.0.0",
@@ -31,6 +46,14 @@ types/lib/inventory/pqcMigration.d.ts.map
       "agent_id": {
         "tool": "opencode",
         "id": "sess_67fb19ff-2a13-4e8e-830e-f7f477c2240a",
+        "model": "GLM-5.3-Flash"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    },
+    "s_dd590df7129a19": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_737ade5d-2dc4-474d-81c9-aa5661e84d52",
         "model": "GLM-5.3-Flash"
       },
       "human_author": "Team AppThreat <cloud@appthreat.com>"
