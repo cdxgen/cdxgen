@@ -1,0 +1,56 @@
+docs/LESSON26.md
+  s_5d93c832ee56e3::t_8318b2695882a0 193-203
+lib/inventory/dosai.js
+  s_5d93c832ee56e3::t_5f8282dc9b4a45 1642-1657,1672-1674,1677-1680,1682-1686
+  s_5d93c832ee56e3::t_5cd6feca38ef4a 1633
+  s_5d93c832ee56e3::t_515afe14e7f6e2 1908
+lib/core/fs.js
+  s_5d93c832ee56e3::t_19723384369570 237-241,245,258,266,270,276-313,318,331
+  s_5d93c832ee56e3::t_80d49e499b62f2 344-347,359-366
+  s_5d93c832ee56e3::t_384c3c1586b943 271-275
+lib/core/fs.poku.js
+  s_5d93c832ee56e3::t_fcafbc343aa4d1 751-768,773-798
+  s_5d93c832ee56e3::t_c5c47c3131ff92 9
+  s_5d93c832ee56e3::t_14bdee0599c810 769-772
+  s_b36aaaf023bc18::t_5277c3bee7022b 799-800
+lib/inventory/dosai.poku.js
+  s_5d93c832ee56e3::t_81f2c69f01c77e 2220-2224,2237,2239-2245,2247-2254,2256,2258-2260
+  s_5d93c832ee56e3::t_477bfd63c3dd07 2234-2236,2246
+  s_5d93c832ee56e3::t_ad2133cf1a7b46 8
+types/lib/core/fs.d.ts
+  s_5d93c832ee56e3::t_09ce15055d28a3 23-26
+types/lib/core/fs.d.ts.map
+  s_5d93c832ee56e3::t_f24d715582afe6 1
+types/lib/evinser/evinser.d.ts
+  s_5d93c832ee56e3::t_e319f49f972340 403
+types/lib/inventory/cbomutils.d.ts.map
+  s_5d93c832ee56e3::t_7b1245e5d00d9d 1
+types/lib/inventory/dosai.d.ts
+  s_5d93c832ee56e3::t_4472a127f39cc1 321,357
+types/lib/inventory/dosai.d.ts.map
+  s_5d93c832ee56e3::t_0d32adc084eb94 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "0df29930bee822ac767fa1bc372a3a145cb32c59",
+  "prompts": {},
+  "sessions": {
+    "s_5d93c832ee56e3": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_8fb12fee-5d5a-490d-beb7-28e05314c7b1",
+        "model": "GLM-5.3-Flash"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    },
+    "s_b36aaaf023bc18": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_dwf-dwfrun-7a0049f0-f4f1-44c9-836b-78fa222125ab-actor_4_3",
+        "model": "GLM-5.3-Flash"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
