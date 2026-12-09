@@ -1,0 +1,31 @@
+data/rules/cbom-security.yaml
+  s_d17aaa335d1bf9::t_c6bd49187635ff 601-610,613,623-632,635-655,660-661,664-685,705,715-724,727-747,752-753,763-776
+docs/BOM_AUDIT.md
+  s_ae8a472151ba68::t_1f5dc301b68e28 873,876-887
+lib/stages/postgen/auditBom.poku.js
+  s_d17aaa335d1bf9::t_72ccc4de1d9a71 7902-8289
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "44352f5add1abdb1debb639922c12c9426582ffe",
+  "prompts": {},
+  "sessions": {
+    "s_ae8a472151ba68": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_093dccfd-a6ac-4853-aa69-59f35294e6ee",
+        "model": "GLM-5.4"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    },
+    "s_d17aaa335d1bf9": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_dwf-dwfrun-7a0049f0-f4f1-44c9-836b-78fa222125ab-actor_6_8",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
