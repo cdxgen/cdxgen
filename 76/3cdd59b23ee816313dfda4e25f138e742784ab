@@ -1,0 +1,16 @@
+lib/inventory/goToolchain.js
+  h_0926447d100ad2 20,114-115,217-221,223-226
+lib/inventory/goToolchain.poku.js
+  h_0926447d100ad2 14-15,207-223
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "763cdd59b23ee816313dfda4e25f138e742784ab",
+  "prompts": {},
+  "humans": {
+    "h_0926447d100ad2": {
+      "author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
