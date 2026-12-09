@@ -584,7 +584,7 @@ first.
 | `CBC-001`/`CBC-002` | a certificate expired, or expires within 30 days. A date-only `notValidAfter` (`2026-01-31`) is valid through the end of that day in UTC; values that do not parse are skipped  |
 | `CBC-003`           | a certificate or key's SPKI SHA-256 is one of the eight Go-distrusted hashes                                                                                                    |
 | `CBC-004`           | a certificate was issued under a Go-distrusted key (`issuerSpkiSha256` or `authorityKeyId` match)                                                                               |
-| `CBC-005`           | a CA certificate whose key and signature are both classical stays valid past 2035-01-01 (NIST IR 8547 final, Tables 2 and 4)                                                    |
+| `CBC-005`           | a CA certificate whose key and signature are both classical stays valid past 2035 (a `notValidAfter` of 2036-01-01T00:00:00Z or later; NIST IR 8547 final, Tables 2 and 4)       |
 | `CBC-006`           | a post-quantum key certified with a classical signature                                                                                                                         |
 | `CBC-007`           | an algorithm named only by its dotted OID (composite or pre-standard)                                                                                                           |
 | `CBC-008`           | an RSA public exponent FIPS 186-5 does not allow for signature keys: even, 2^16 or below, or 2^256 or above (it reads `cdx:crypto:rsaPublicExponent`)                           |

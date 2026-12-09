@@ -386,7 +386,7 @@
 # key-establishment algorithms after 2035.
 - id: CBC-005
   name: "Classical-only CA certificate valid past the post-quantum transition"
-  description: "A CA certificate whose key and signature algorithms are both classical, and neither is a composite of a post-quantum and a classical algorithm (RFC 10073), stays valid beyond 2035, after which NIST IR 8547 (final, October 2026, Tables 2 and 4) disallows quantum-vulnerable algorithms."
+  description: "A CA certificate whose key and signature algorithms are both classical, and neither is a composite of a post-quantum and a classical algorithm (RFC 10073), stays valid past 2035 (its notValidAfter is 2036-01-01T00:00:00Z or later), after which NIST IR 8547 (final, October 2026, Tables 2 and 4) disallows quantum-vulnerable algorithms."
   severity: low
   category: cbom-security
   dry-run-support: full
@@ -403,7 +403,7 @@
         and $not($compositeSignatureOid($prop($, 'cdx:crypto:publicKeyAlgorithmOid')))
         and $not($compositeSignatureOid($prop($, 'cdx:crypto:signatureAlgorithmOid')))
         and $certEndMillis(cryptoProperties.certificateProperties.notValidAfter) != null
-        and $certEndMillis(cryptoProperties.certificateProperties.notValidAfter) > $toMillis($cutoff)
+        and $certEndMillis(cryptoProperties.certificateProperties.notValidAfter) >= $toMillis($cutoff)
       ]
     )
   location: |
