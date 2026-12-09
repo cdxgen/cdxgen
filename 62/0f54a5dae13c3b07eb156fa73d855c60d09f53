@@ -1,0 +1,63 @@
+docs/CUSTOM_PROPERTIES.md
+  s_887635ff2c7d8c::t_f3213185236afd 2675
+  s_887635ff2c7d8c::t_f70d8ba1987f74 344
+docs/CBOM_CERTIFICATES.md
+  s_887635ff2c7d8c::t_d01781ca075b77 446-453
+lib/cli/cryptoCaStoreRootfs.poku.js
+  s_887635ff2c7d8c::t_961a11c7b15d47 199-220,224-225,227-250
+  s_887635ff2c7d8c::t_cdbed2e27562ca 25,32
+  s_887635ff2c7d8c::t_f8804f5abb9f9a 87-110
+  s_887635ff2c7d8c::t_45456973344df4 221-223,226
+lib/stages/postgen/auditBom.poku.js
+  s_887635ff2c7d8c::t_c13dc69a4c93a7 1-8
+  s_887635ff2c7d8c::t_a4348ac1580b8b 7901-7978
+  s_887635ff2c7d8c::t_f713c34a037290 10
+lib/inventory/rootfsCerts.js
+  s_887635ff2c7d8c::t_764805153cf7ac 54-88
+lib/cli/managedBom.js
+  s_887635ff2c7d8c::t_615a9c3673aaa5 3354-3357
+  s_887635ff2c7d8c::t_8b9c608d1e5968 2953-2957
+  s_887635ff2c7d8c::t_0a15cc5c53f39b 3382,3386
+  s_887635ff2c7d8c::t_f92243abbbc2db 3383-3385
+  s_887635ff2c7d8c::t_ab7afe106eb48c 180
+  s_887635ff2c7d8c::t_15df759a9e7ad4 3338-3353,3358-3379
+types/lib/inventory/rootfsCerts.d.ts
+  s_887635ff2c7d8c::t_5322167f86457c 8-21
+  s_887635ff2c7d8c::t_dd947b3152ebc3 7
+data/rules/cbom-security.yaml
+  s_887635ff2c7d8c::t_09efc374f87313 646
+  s_887635ff2c7d8c::t_30928fd94fb04c 591-595
+  s_887635ff2c7d8c::t_f6a7b8290116d4 598
+lib/inventory/rootfsCerts.poku.js
+  s_887635ff2c7d8c::t_615a9c3673aaa5 17-20,69-73
+  s_887635ff2c7d8c::t_a76c90dc4d1b80 42-68,74-84
+lib/cli/cryptoCertsPlugin.poku.js
+  s_887635ff2c7d8c::t_9e8539dd135f27 411-415,419,432-437
+  s_887635ff2c7d8c::t_b5143de6ce8155 3,12,18-21
+  s_887635ff2c7d8c::t_365ece43a4e256 51-53,79
+  s_887635ff2c7d8c::t_d94c1d472d0263 333-336,345-347,369-373
+  s_887635ff2c7d8c::t_1be448ed0e7224 317-332,337-343,348-368,374-410,416-418,420-431,438-440
+  s_887635ff2c7d8c::t_6042f0d0b47431 344
+docs/BOM_AUDIT.md
+  s_887635ff2c7d8c::t_42c9bdaff64a86 858-863
+types/lib/cli/managedBom.d.ts.map
+  s_887635ff2c7d8c::t_a947994ae41c14 1
+types/lib/inventory/rootfsCerts.d.ts.map
+  s_887635ff2c7d8c::t_a48df190fa981e 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "620f54a5dae13c3b07eb156fa73d855c60d09f53",
+  "prompts": {},
+  "sessions": {
+    "s_887635ff2c7d8c": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_729ec406-ea63-4398-9976-ede04e915707",
+        "model": "GLM-5.3-Flash"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
