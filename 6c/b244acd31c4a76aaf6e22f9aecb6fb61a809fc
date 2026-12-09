@@ -1,7 +1,16 @@
 lib/inventory/analyzer.js
   s_ae8a472151ba68::t_0d96275fd80382 167-180,190-194,201-207,237,271-287,301-302
+  s_56c32fad5b3431::t_09c6628e8bdd75 237
+  s_56c32fad5b3431::t_089f9e21c47360 271-287,301-302
+  s_56c32fad5b3431::t_7392cf08783b93 190-192,201-203
+  s_56c32fad5b3431::t_c361a4ed637c39 167-180,193-194,204-207
 lib/inventory/analyzer.poku.js
   s_ae8a472151ba68::t_8cde1a0829441e 6,1484-1661
+  s_56c32fad5b3431::t_5a76d3175e83b7 1631
+  s_56c32fad5b3431::t_ddb37be201c3b0 6
+  s_56c32fad5b3431::t_99875ebb377f87 1499-1502
+  s_56c32fad5b3431::t_c484aa00e28a7a 1484-1498,1503-1574,1582-1598,1605-1630,1632-1661
+  s_56c32fad5b3431::t_3b42e52cc9e644 1575-1581
 types/lib/inventory/analyzer.d.ts.map
   s_ae8a472151ba68::t_48702c6918c5c2 1
 ---
@@ -11,6 +20,14 @@ types/lib/inventory/analyzer.d.ts.map
   "base_commit_sha": "6cb244acd31c4a76aaf6e22f9aecb6fb61a809fc",
   "prompts": {},
   "sessions": {
+    "s_56c32fad5b3431": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_6507924e-2b5d-4b42-91ad-9c551121e559",
+        "model": "GLM-5.3-Flash"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    },
     "s_ae8a472151ba68": {
       "agent_id": {
         "tool": "opencode",
