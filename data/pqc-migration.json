@@ -20,8 +20,7 @@
     "SHA-2",
     "SHA-3",
     "HMAC",
-    "HKDF",
-    "KMAC"
+    "HKDF"
   ],
   "minimumKeySizes": {
     "$comment": "Smallest key size per key family with the 112 bits of classical security strength that IR 8547 Table 2 (ECDSA, RSA) and Table 4 (finite-field and elliptic-curve DH and MQV, RSA) list as the approved parameters. Key sizes for 112 bits: SP 800-57 Part 1 Rev. 5 Table 2 (RSA k = 2048, FFC L = 2048, ECC f = 224).",

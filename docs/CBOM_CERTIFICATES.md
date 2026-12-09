@@ -186,6 +186,41 @@ signature algorithms keep the names Go prints (`SHA256-RSA`,
 to the EC public key with the curve set, and the X.500 `rsa` algorithm
 (`2.5.8.1.1`) resolves to the RSA key.
 
+### The vendored cryptography defs
+
+The three vendored files do not agree with each other, because upstream
+does not agree with itself, and the commit that refreshed them overstated
+the agreement, so the verified state is recorded here. The 1.7
+cryptography defs (`data/cryptography-defs.schema.json`, whose
+`algorithmFamiliesEnum` is the set the family resolver writes) list 99
+families. The registry (`data/cryptography-defs.json`) names 104 distinct
+families for its algorithms. The five registry families the 1.7 enum
+lacks are ANSI-KDF, SSH-KDF, TLS-PRF, SP800-56C and RSA-X931; the 2.0
+cryptography defs do list them. A name whose only family is one of the
+five resolves to no family at all, because a family the 1.7 schema would
+reject is worse than none; SSH-KDF would otherwise match the HKDF rule
+through its HKDF substring.
+
+The pinned 2.0 cryptography defs
+(`data/cyclonedx-2.0-cryptography-defs.schema.json`, the enum both the
+2.0 renderer and the 2.0 validator read) had the reverse gap: they
+carried the five and lacked Composite-ML-DSA, BIKE, Classic-McEliece,
+Falcon, FrodoKEM and HQC, all of which cdxgen writes. Those six are
+added locally with a `$comment` in the file; without them the 2.0
+renderer would drop the family of every composite signature and every
+round-4 KEM it detected, and the 2.0 validator would reject the BOM.
+
+The registry folded KMAC into SHA-3 (CycloneDX/specification#824), so
+`quantumSafeFamilies` in `data/pqc-migration.json` no longer lists KMAC
+and a bare KMAC name resolves through the SHA-3 rules. SHA-3 names
+follow the registry spelling without the family hyphen, so HMAC over
+SHA-3 writes `HMAC-SHA3-256`, not `HMAC-SHA-3-256`. A signature name
+that pairs a ShangMi digest with a ShangMi scheme (`SM3withSM2`) takes
+the family of the scheme, SM2, the way `sha256WithRSAEncryption` takes
+RSA. The drift test at the end of
+`lib/inventory/cryptoAlgorithmFamily.poku.js` fails when the resolver's
+rules or the migration tables name a family that either enum lacks.
+
 ### Quantum security levels
 
 `nistQuantumSecurityLevel` follows NIST's post-quantum call for proposals
