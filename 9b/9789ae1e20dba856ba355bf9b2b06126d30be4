@@ -1,0 +1,60 @@
+test/data/cbom-certs/generated/p256-rootA.pem
+  s_3a9351ee0629ee::t_252c6ab9df8533 2-10
+test/data/cbom-certs/generated/p256-chainA.pem
+  s_3a9351ee0629ee::t_252c6ab9df8533 1-23
+test/data/cbom-certs/generated/p256-intC.pem
+  s_3a9351ee0629ee::t_252c6ab9df8533 2-12
+docs/BOM_AUDIT.md
+  s_3a9351ee0629ee::t_7b514baee15440 858-867
+test/data/cbom-certs/generated/p256-chainC.pem
+  s_3a9351ee0629ee::t_252c6ab9df8533 1-25
+test/data/cbom-certs/generated/p256-leafA.pem
+  s_3a9351ee0629ee::t_252c6ab9df8533 2-6,9-11
+test/data/cbom-certs/generated/p256-intB.pem
+  s_3a9351ee0629ee::t_252c6ab9df8533 2-6,8-11
+data/rules/cbom-security.yaml
+  s_3a9351ee0629ee::t_4e0a41ac9e778c 630,732
+  s_3a9351ee0629ee::t_c5b6e7bc2a33ea 594,598-603,619-623,642,646-651,673-674
+lib/stages/postgen/auditBom.poku.js
+  s_3a9351ee0629ee::t_cf37d2b0cf4c81 7714-7717
+  s_3a9351ee0629ee::t_1731bc139b5f1d 7794-7797,7814-7819,7836-7841,7874-7879
+  s_3a9351ee0629ee::t_4e4a2e7365c267 7900
+  s_3a9351ee0629ee::t_b17aca051bb560 7775-7793,7798-7813,7820-7835,7842-7873,7880-7899,7901-7977
+test/data/cbom-certs/generated/p256-intA.pem
+  s_3a9351ee0629ee::t_252c6ab9df8533 2-6,8-10
+lib/inventory/tracedCrypto.poku.js
+  s_3a9351ee0629ee::t_c4fa5886e700b5 1173-1181,1183-1186,1188-1214,1222,1225,1250-1251,1260-1261,1285-1286,1295-1296,1311-1315,1320-1431
+  s_3a9351ee0629ee::t_ed319b36600aa6 2,5,7,1182,1187,1215-1221,1226-1234,1239-1249,1252-1259,1262-1284,1287-1294,1297-1310
+  s_3a9351ee0629ee::t_d496977185fb9e 1223-1224,1235-1238
+  s_3a9351ee0629ee::t_027a94c71cf596 1316-1319
+test/data/cbom-certs/generated/p256-leafB.pem
+  s_3a9351ee0629ee::t_252c6ab9df8533 2-11,13-15
+test/data/cbom-certs/generated/p256-leafC.pem
+  s_3a9351ee0629ee::t_252c6ab9df8533 2-6,8-11
+lib/cli/cryptoCaStoreRootfs.poku.js
+  s_3a9351ee0629ee::t_1731bc139b5f1d 13-19
+  s_3a9351ee0629ee::t_27df3b5f2b5b7a 5-10,21,29-30,34-36,40-44,72-84,87-92,103-104,112-113,123-170
+  s_3a9351ee0629ee::t_3bf07e1363d88b 171
+test/data/cbom-certs/generated/p256-chainB.pem
+  s_3a9351ee0629ee::t_252c6ab9df8533 1-28
+test/data/cbom-certs/gen.sh
+  s_3a9351ee0629ee::t_7e977e7b3370d2 28,31-34,245,254,258,268-270
+test/data/cbom-certs/generated/p256-rootB.pem
+  s_3a9351ee0629ee::t_252c6ab9df8533 2-11
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "9b9789ae1e20dba856ba355bf9b2b06126d30be4",
+  "prompts": {},
+  "sessions": {
+    "s_3a9351ee0629ee": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_9281b7f7-cbbb-49bb-80ea-728ce38495c6",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
