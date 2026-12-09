@@ -281,6 +281,15 @@ keeps the path inside the image. TLS group settings are one `protocol`
 component per setting site (`crypto/protocol/tls-config/js:<file>:<line>:<col>`),
 with the groups in the order the code wrote them.
 
+The JavaScript and TypeScript scan reads the project's own files. The
+`--include-crypto-node-modules` option adds the installed libraries: the
+walk enters `node_modules` and pnpm's `node_modules/.pnpm` store, follows
+pnpm's top-level links when their target stays inside the scanned
+directory, and attributes what it finds to the purl of the package that
+owns the file, which the dependencies carry as a `provides` row. `--deep`
+widens the walk inside the project and never enters the installed
+libraries; see [ADVANCED.md](ADVANCED.md).
+
 ### Merging and reference integrity
 
 Wherever two sightings of one identity meet, the crypto assets are merged on
