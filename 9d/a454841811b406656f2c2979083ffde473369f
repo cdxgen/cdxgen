@@ -1,0 +1,19 @@
+docs/ENV.md
+  s_56c32fad5b3431::t_0c6f953cca2138 22
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "9da454841811b406656f2c2979083ffde473369f",
+  "prompts": {},
+  "sessions": {
+    "s_56c32fad5b3431": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_6507924e-2b5d-4b42-91ad-9c551121e559",
+        "model": "GLM-5.3-Flash"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
