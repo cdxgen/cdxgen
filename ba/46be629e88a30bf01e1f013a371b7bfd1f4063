@@ -1,0 +1,35 @@
+lib/inventory/certificateParse.js
+  s_5a4286ef4727d6::t_9707d090d9b744 1015-1020,1026-1028,1031-1034
+lib/inventory/certificates.poku.js
+  s_5a4286ef4727d6::t_997e57ff262b87 2433-2585
+types/lib/inventory/certificateEntries.d.ts.map
+  s_ae8a472151ba68::t_143d0132ea147b 1
+types/lib/inventory/certificateParse.d.ts
+  s_ae8a472151ba68::t_87278c2cdb9663 78-93
+types/lib/inventory/certificateParse.d.ts.map
+  s_ae8a472151ba68::t_2a8f9c53364fa2 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "ba46be629e88a30bf01e1f013a371b7bfd1f4063",
+  "prompts": {},
+  "sessions": {
+    "s_5a4286ef4727d6": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_dwf-dwfrun-7a0049f0-f4f1-44c9-836b-78fa222125ab-actor_5_9",
+        "model": "GLM-5.3-Flash"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    },
+    "s_ae8a472151ba68": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_093dccfd-a6ac-4853-aa69-59f35294e6ee",
+        "model": "GLM-5.4"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
