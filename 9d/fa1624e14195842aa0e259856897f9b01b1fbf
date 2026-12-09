@@ -1,0 +1,23 @@
+lib/inventory/analyzer.js
+  s_7cda1e58c614a2::t_f78bb8c193c9f4 35,4958-4959,4968-4976,4979,4986,5019-5078,5387-5390,5404-5405,5407-5409,5411,5413-5429,5488-5493,5505-5555,5583-5610,5957,5974,7104-7120,8835,9225,9269,9392,10707
+lib/inventory/analyzer.poku.js
+  s_7cda1e58c614a2::t_91492ad3f796eb 5292-5717
+lib/inventory/analyzerScope.js
+  s_7cda1e58c614a2::t_2a45adeb55a4e2 399-400,410,444,455,464,473,488,497,560-565,570-576,584,601-616,624,648,693,723,732,761,783,792
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "9dfa1624e14195842aa0e259856897f9b01b1fbf",
+  "prompts": {},
+  "sessions": {
+    "s_7cda1e58c614a2": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_dwf-dwfrun-7a0049f0-f4f1-44c9-836b-78fa222125ab-actor_6_5",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
