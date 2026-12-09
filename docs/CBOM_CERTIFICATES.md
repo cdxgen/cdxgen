@@ -335,6 +335,11 @@ call, or from a JWK file, links its algorithm the same way, through
 `relatedCryptoMaterialProperties.algorithmRef`, and joins the shared
 algorithm component with an occurrence.
 
+A component from a JWK file names where it came from the way the source
+analysis does, with `cdx:crypto:sourceType=jwk-file` and the file and
+line in `cdx:crypto:sourceLocation`; a JWK file is a file the scan read,
+not source the parser read, so the value carries no `js-ast:` prefix.
+
 ## Q2: where is a key?
 
 ```bash
