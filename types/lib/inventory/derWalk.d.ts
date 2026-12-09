@@ -65,20 +65,6 @@ export declare function readOID(der: Buffer, start: number, end: number): string
  */
 export declare function readStrictOID(der: Buffer, start: number, end: number): string | undefined;
 /**
- * Decode OBJECT IDENTIFIER content octets the way the certificate policies
- * decoder of the strict reference reads them (newOIDFromDER of
- * crypto/x509): the content is not empty, the last subidentifier is
- * complete, and no subidentifier starts with 0x80. There is no bound on
- * how many digits a subidentifier carries or on its value, so the arcs are
- * read as BigInt.
- *
- * @param {Buffer} der input buffer
- * @param {number} start content start
- * @param {number} end content end
- * @returns {string|undefined} dotted OID
- */
-export declare function readUnboundedOID(der: Buffer, start: number, end: number): string | undefined;
-/**
  * The OID of an OBJECT IDENTIFIER TLV, or of the first element of an
  * AlgorithmIdentifier-like SEQUENCE.
  *
