@@ -1946,5 +1946,29 @@
       ]
     },
     "docs": "https://cyclonedx.github.io/cdxgen/#/EVINSE"
+  },
+  "golem.crypto.algorithm-unresolved": {
+    "ecosystem": "go",
+    "kind": "evidence.degraded",
+    "impact": "none",
+    "title": "A golem asset named no algorithm the identity tables resolve, so it contributes no component to the CBOM",
+    "targetTier": "resolved",
+    "actions": [
+      {
+        "kind": "config",
+        "detail": "Check whether the name is a Go name cdxgen should resolve; if it is, file an issue with the name and the golem version."
+      },
+      {
+        "kind": "rerun"
+      }
+    ],
+    "verify": {
+      "rules": [],
+      "expectTier": "resolved",
+      "eventsCleared": [
+        "golem.crypto.algorithm-unresolved"
+      ]
+    },
+    "docs": "https://cyclonedx.github.io/cdxgen/#/EVINSE"
   }
 }

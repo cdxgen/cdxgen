@@ -875,7 +875,11 @@ post-quantum key exchange off even after the TLS library behind it is
 upgraded to one whose default includes X25519MLKEM768. Files whose setting
 means "the library default" (`ssl_ecdh_curve auto`, an absent property), a
 commented-out setting, and openssl.cnf sections nothing refers to are not
-read and cannot fire the rule.
+read and cannot fire the rule. A `crypto/tls.Config` site the golem
+analyzer saw carries the same facts (`cdx:crypto:sourceLocation`,
+`cdx:crypto:tls:configSource` of `golem`, the group list, and both
+resolved versions), so the rule reads a golem site the way it reads a
+configuration file.
 
 CBS-008 is the client side: a traced run watched the TLS client of that
 egress service offer only classical groups, so no server could have selected
