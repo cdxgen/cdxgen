@@ -1,0 +1,18 @@
+lib/inventory/certificates.js
+  h_6a4cc5cdf68def 1562-1576,1580,1927-1934,1940
+lib/inventory/certificates.poku.js
+  h_6a4cc5cdf68def 2108-2308
+types/lib/inventory/certificates.d.ts.map
+  h_6a4cc5cdf68def 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "e01a69783c2586fa8eaba6538e3f95c280de3a9a",
+  "prompts": {},
+  "humans": {
+    "h_6a4cc5cdf68def": {
+      "author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
