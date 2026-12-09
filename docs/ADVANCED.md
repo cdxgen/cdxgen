@@ -226,6 +226,22 @@ For example, `--spec-version 1.5 --component-type cryptographic-asset` is reject
 
 The dedicated `cbom` command does not accept `--component-type`; use `cdxgen --include-crypto` instead when you need normal SBOM generation plus component-type filtering.
 
+### Library internals of the JavaScript and TypeScript crypto scan
+
+The JavaScript and TypeScript crypto scan reads the project's own files.
+`--include-crypto-node-modules` (environment `CDXGEN_INCLUDE_CRYPTO_NODE_MODULES`) adds the
+installed libraries: the walk enters `node_modules`, including pnpm's store
+in `node_modules/.pnpm`, follows pnpm's top-level links into it, and
+attributes every crypto use it finds to the purl of the package that owns
+the file, so the BOM reads "leftpad provides SHA-512" instead of "the
+application uses SHA-512". The walk follows a link only when its target
+resolves inside the scanned directory, and each real file is analysed
+once, so a package reached through both its link and the store is one
+analysis at the stable path. `--deep` widens the walk to nested
+directories of the project and never into the installed libraries; the
+generic `--include-node-modules-dir` option keeps controlling dependency
+discovery for every ecosystem and is unchanged by this one.
+
 ### Traffic Light Protocol classification
 
 Use `--tlp-classification` to record a [Traffic Light Protocol (TLP)](https://www.first.org/tlp/) classification under `metadata.distributionConstraints.tlp`. This field is defined by CycloneDX 1.7 and above; cdxgen omits it when downgrading to 1.6 or earlier so the generated document stays schema-valid.

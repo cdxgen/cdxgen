@@ -17,12 +17,33 @@
 #   generated/mlkem768-leaf.pem slhdsa-root.pem sha1-root.pem
 #       post-quantum set, mirroring safer-exec's testdata/pqc/gen.sh
 #   generated/tls-secret.yaml        kubernetes.io/tls secret (base64 bundle)
+#   generated/secp256k1.crt prime256v1.crt prime256v1-ka.crt
+#       the issue 5016 curve set: a refused curve with usages, its P-256
+#       twin, and a P-256 key whose only usage is keyAgreement
+#   generated/composite-root.crt  self-signed root whose key and signature
+#       OIDs carry the RFC 10073 composite identifier (issue 4983)
+#   generated/p256-rootA.pem p256-intA.pem p256-leafA.pem
+#   generated/p256-rootB.pem p256-intB.pem p256-leafB.pem
+#   generated/p256-intC.pem p256-leafC.pem
+#   generated/p256-chainA.pem p256-chainB.pem p256-chainC.pem
+#       the issue 4977 chains: P-256 at every level, a P-256 intermediate
+#       under a P-384 root with an RSA leaf, and the P-384 control chain
+#       with a P-256 leaf; each chain file holds the leaf and its
+#       intermediates the way a server presents them, without the root.
+#       These fixtures carry 7305-day validity so the expiry rules stay
+#       quiet for at least ten years.
 #   generated/network_security_config.xml   Android SPKI pin of intA
 #   report-2-rootfs.json report-2-certs.json   trustinspector report-2 fixtures
 #   report-1-rootfs.json                        trustinspector report-1 fixture
 #
 # Private keys are generated in a temporary directory that is deleted on
 # exit; nothing secret is ever written into the repository.
+#
+# Every run generates fresh key material, so a regenerated certificate
+# never matches a committed one byte for byte. The tests that pin a digest
+# (an SPKI SHA-256, a certificate hash) read the committed fixtures.
+# Regenerate when the shape of the set changes, and commit the new
+# fixtures in full.
 #
 # Needs openssl >= 3.5 (ML-DSA/SLH-DSA/ML-KEM) and keytool. Set
 # TRUSTINSPECTOR_R1 / TRUSTINSPECTOR_R2 to rebuilt trustinspector binaries to
@@ -132,6 +153,122 @@ pq_issue EC "pq.observe.test" ecdsa-leaf mldsa44-int leaf.ext ec_paramgen_curve:
   -set_serial "0x$("$openssl_bin" rand -hex 8)" -days 825 -extfile leaf.ext -out "$gen/mlkem768-leaf.pem"
 pq_root SLH-DSA-SHA2-128s "PQ Test Root SLH-DSA-SHA2-128s" slhdsa-root
 pq_root RSA "Legacy Test Root SHA-1" sha1-root rsa_keygen_bits:2048 -sha1
+
+# The secp256k1 curve certificates of issue 5016, with the issue's own
+# commands: a secp256k1 certificate whose key Go's crypto/x509 refuses, the
+# P-256 twin, and a P-256 certificate whose only key usage is keyAgreement.
+"$openssl_bin" genpkey -algorithm EC -pkeyopt ec_paramgen_curve:secp256k1 -out secp256k1.key
+"$openssl_bin" req -new -x509 -key secp256k1.key -subj /CN=lab -days 7305 \
+  -addext keyUsage=critical,digitalSignature -addext extendedKeyUsage=codeSigning -out "$gen/secp256k1.crt"
+"$openssl_bin" genpkey -algorithm EC -pkeyopt ec_paramgen_curve:prime256v1 -out prime256v1.key
+"$openssl_bin" req -new -x509 -key prime256v1.key -subj /CN=lab2 -days 7305 \
+  -addext keyUsage=critical,digitalSignature -addext extendedKeyUsage=codeSigning -out "$gen/prime256v1.crt"
+"$openssl_bin" genpkey -algorithm EC -pkeyopt ec_paramgen_curve:prime256v1 -out prime256v1-ka.key
+"$openssl_bin" req -new -x509 -key prime256v1-ka.key -subj /CN=ka -days 7305 \
+  -addext keyUsage=critical,keyAgreement -addext extendedKeyUsage=serverAuth -out "$gen/prime256v1-ka.crt"
+
+# The self-signed composite root of issue 4983: an ML-DSA root whose key and
+# signature OIDs carry the RFC 10073 composite identifier
+# 1.3.6.1.5.5.7.6.46, which no signing tool issues. The composite OID is one
+# content byte shorter than ML-DSA-65's, so the patch replaces all three OID
+# TLVs (the tbs signature algorithm, the SPKI algorithm identifier and the
+# outer signature algorithm) and re-encodes the length of every element
+# that encloses one. The root carries the same 7305-day validity as the
+# other fixtures, so the expiry rules stay quiet for twenty years.
+"$openssl_bin" genpkey -algorithm ML-DSA-65 -out mldsa-root.key
+"$openssl_bin" req -new -x509 -key mldsa-root.key -subj /CN=composite-lab -days 7305 \
+  -addext basicConstraints=critical,CA:TRUE -addext keyUsage=critical,keyCertSign,cRLSign \
+  -addext subjectKeyIdentifier=hash -addext authorityKeyIdentifier=keyid -out "$tmp/mldsa-pure.crt"
+python3 - "$tmp/mldsa-pure.crt" "$gen/composite-root.crt" <<'PYEOF'
+import base64, sys
+
+# Replace the ML-DSA-65 OID with the RFC 10073 composite OID
+# 1.3.6.1.5.5.7.6.46, which is one content byte shorter, and re-encode the
+# length of every element. Constructed elements are walked; the content of a
+# primitive element (a signature, a public key) is opaque.
+OLD = bytes.fromhex("0609608648016503040312")
+NEW = bytes.fromhex("06082b0601050507062e")
+
+def read_element(data, cursor):
+    tag = data[cursor]
+    second = data[cursor + 1]
+    if second < 0x80:
+        return tag, cursor + 2, cursor + 2 + second
+    if second == 0x81:
+        return tag, cursor + 3, cursor + 3 + data[cursor + 2]
+    if second == 0x82:
+        length = int.from_bytes(data[cursor + 2 : cursor + 4], "big")
+        return tag, cursor + 4, cursor + 4 + length
+    raise ValueError("unsupported DER length form")
+
+def rewrite(data):
+    if data[: len(OLD)] == OLD:
+        return NEW + rewrite(data[len(OLD) :])
+    if not data:
+        return data
+    tag, body, end = read_element(data, 0)
+    if not tag & 0x20:  # primitive: the content is opaque
+        return data[:end] + rewrite(data[end:])
+    out = bytearray()
+    cursor = body
+    while cursor < end:
+        _, inner_body, inner_end = read_element(data, cursor)
+        out += rewrite(data[cursor:inner_end])
+        cursor = inner_end
+    length = len(out)
+    if body == 2:
+        head = bytes([tag, length])
+    elif body == 3:
+        head = bytes([tag, 0x81, length])
+    else:
+        head = bytes([tag, 0x82]) + length.to_bytes(2, "big")
+    return head + out + rewrite(data[end:])
+
+pem = open(sys.argv[1]).read()
+der = base64.b64decode(
+    "".join(line for line in pem.splitlines() if not line.startswith("-----"))
+)
+patched = rewrite(der)
+b = base64.encodebytes(patched).decode().replace("\n", "")
+lines = [b[at : at + 64] for at in range(0, len(b), 64)]
+open(sys.argv[2], "w").write(
+    "-----BEGIN CERTIFICATE-----\n" + "\n".join(lines) + "\n-----END CERTIFICATE-----\n"
+)
+PYEOF
+
+# The three chains of issue 4977: chain A is P-256 at every level, chain B
+# puts a P-256 intermediate under a P-384 root and signs an RSA leaf, and
+# chain C is the control, with P-384 CAs and a P-256 leaf (Chrome distrusts
+# CA keys, not leaf keys). The CNs match the issue's reproducer.
+printf 'basicConstraints=critical,CA:true\nkeyUsage=critical,keyCertSign,cRLSign\nsubjectKeyIdentifier=hash\nauthorityKeyIdentifier=keyid\n' > p256-ca.ext
+p256_root() { # p256_root <file> <curve> <cn>
+  "$openssl_bin" genpkey -algorithm EC -pkeyopt ec_paramgen_curve:$2 -out $1.key
+  "$openssl_bin" req -x509 -new -key $1.key -subj "/CN=$3" -days 7305 \
+    -addext basicConstraints=critical,CA:TRUE -addext keyUsage=critical,keyCertSign,cRLSign -out "$gen/$1.pem"
+}
+p256_issue() { # p256_issue <file> <issuer-file> <days> <ext> <cn> <genpkey-args...>
+  n=$1 i=$2 d=$3 e=$4 cn=$5; shift 5
+  "$openssl_bin" genpkey "$@" -out $n.key
+  "$openssl_bin" req -new -key $n.key -subj "/CN=$cn" -out $n.csr
+  "$openssl_bin" x509 -req -in $n.csr -CA "$gen/$i.pem" -CAkey $i.key -days $d -extfile $e -out "$gen/$n.pem"
+}
+p256_int() { p256_issue $1 $3 7305 p256-ca.ext "$4" -algorithm EC -pkeyopt ec_paramgen_curve:$2; }
+p256_leaf() {
+  n=$1 i=$2 cn=$3; shift 3
+  printf 'basicConstraints=critical,CA:false\nkeyUsage=critical,digitalSignature\nextendedKeyUsage=serverAuth\nsubjectAltName=DNS:%s\nauthorityKeyIdentifier=keyid\n' $cn > $n.ext
+  p256_issue $n $i 7305 $n.ext $cn "$@"
+}
+p256_root p256-rootA P-256 "Repro P-256 Root A"
+p256_int p256-intA P-256 p256-rootA "Repro P-256 Intermediate A"
+p256_leaf p256-leafA p256-intA shop.example.test -algorithm EC -pkeyopt ec_paramgen_curve:P-256
+p256_root p256-rootB P-384 "Repro P-384 Root B"
+p256_int p256-intB P-256 p256-rootB "Repro P-256 Intermediate B"
+p256_leaf p256-leafB p256-intB api.example.test -algorithm RSA -pkeyopt rsa_keygen_bits:2048
+p256_int p256-intC P-384 p256-rootB "Repro P-384 Intermediate C"
+p256_leaf p256-leafC p256-intC ok.example.test -algorithm EC -pkeyopt ec_paramgen_curve:P-256
+cat "$gen/p256-leafA.pem" "$gen/p256-intA.pem" > "$gen/p256-chainA.pem"
+cat "$gen/p256-leafB.pem" "$gen/p256-intB.pem" > "$gen/p256-chainB.pem"
+cat "$gen/p256-leafC.pem" "$gen/p256-intC.pem" > "$gen/p256-chainC.pem"
 
 # trustinspector JSON fixtures: run the real tool over a scratch rootfs that
 # holds the generated fixtures, so tests can exercise report-1 and report-2

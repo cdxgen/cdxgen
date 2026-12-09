@@ -480,6 +480,8 @@ Options:
                                   types and the cbom command; --no-include-formulation turns it off.
                                                                                               [boolean] [default: false]
       --include-crypto            Include crypto libraries as components.                     [boolean] [default: false]
+      --include-crypto-node-modules  Scan the crypto use of the installed libraries under
+                                  node_modules and attribute it to each library's purl.       [boolean]
       --license-policy            Path to a license compliance policy YAML file.                                 [string]
       --license-ref               Synthesize custom LicenseRef IDs for unresolved licenses.   [boolean] [default: false]
       --metadata-property         Custom property to add to the BOM metadata, as name=value. Repeat the flag for several

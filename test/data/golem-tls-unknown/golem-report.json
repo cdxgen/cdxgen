@@ -1,0 +1,124 @@
+{
+ "schemaVersion": null,
+ "tool": {
+  "name": "golem",
+  "version": "dev",
+  "description": "Go Library Evidence Mapper: semantic Go source evidence and call graph analyzer"
+ },
+ "rootModules": [
+  {
+   "path": "example.com/runtimecurve",
+   "dir": "<PROJECT>",
+   "goMod": "go.mod",
+   "goVersion": "1.24",
+   "main": true,
+   "purl": "pkg:golang/example.com/runtimecurve"
+  }
+ ],
+ "modules": [
+  {
+   "path": "example.com/runtimecurve",
+   "dir": "<PROJECT>",
+   "goMod": "go.mod",
+   "goVersion": "1.24",
+   "main": true,
+   "purl": "pkg:golang/example.com/runtimecurve"
+  }
+ ],
+ "crypto": {
+  "protocols": [
+   {
+    "id": "crypto-protocol|tls|",
+    "name": "TLS",
+    "type": "tls",
+    "packagePath": "example.com/runtimecurve",
+    "symbol": "crypto/tls.CurveID",
+    "usageScope": "runtime",
+    "range": {
+     "start": {
+      "filename": "main.go",
+      "offset": 77,
+      "line": 8,
+      "column": 31
+     },
+     "end": {
+      "filename": "main.go",
+      "offset": 88,
+      "line": 8,
+      "column": 42
+     }
+    }
+   },
+   {
+    "id": "crypto-protocol|tls|config|main.go|16|10",
+    "name": "TLS",
+    "type": "tls",
+    "packagePath": "example.com/runtimecurve",
+    "symbol": "crypto/tls.Config",
+    "usageScope": "runtime",
+    "range": {
+     "start": {
+      "filename": "main.go",
+      "offset": 250,
+      "line": 16,
+      "column": 10
+     },
+     "end": {
+      "filename": "main.go",
+      "offset": 340,
+      "line": 19,
+      "column": 3
+     }
+    },
+    "properties": {
+     "curvePreferences": "unknown",
+     "curvePreferencesSource": "unknown",
+     "minVersion": "1.2",
+     "minVersionSource": "constant"
+    }
+   }
+  ]
+ },
+ "stats": {
+  "packageCount": 1,
+  "moduleCount": 1,
+  "fileCount": 1,
+  "generatedFileCount": 0,
+  "importCount": 2,
+  "declarationCount": 3,
+  "usageCount": 1,
+  "runtimeUsageCount": 1,
+  "testUsageCount": 0,
+  "benchmarkUsageCount": 0,
+  "fuzzUsageCount": 0,
+  "exampleUsageCount": 0,
+  "buildDirectiveCount": 0,
+  "nativeArtifactCount": 0,
+  "nativeBoundaryCount": 0,
+  "buildShapeDeltaCount": 0,
+  "apiEndpointCount": 0,
+  "externalUrlCount": 0,
+  "serviceCount": 0,
+  "securitySignalCount": 7,
+  "goModReplaceCount": 0,
+  "goModExcludeCount": 0,
+  "vendorModuleCount": 0,
+  "workspaceModuleCount": 0,
+  "privateModuleHintCount": 0,
+  "licenseFileModuleCount": 0,
+  "cryptoLibraryCount": 1,
+  "cryptoAssetCount": 0,
+  "cryptoOperationCount": 7,
+  "cryptoMaterialCount": 0,
+  "cryptoProtocolCount": 2,
+  "cryptoFindingCount": 0,
+  "dataFlowSourceCount": 0,
+  "dataFlowSinkCount": 0,
+  "dataFlowSliceCount": 0,
+  "cgoPackageCount": 0,
+  "cgoDirectiveCount": 0,
+  "cgoRiskyFlagCount": 0,
+  "cgoUnloadedPackageCount": 0,
+  "diagnosticCount": 0
+ }
+}

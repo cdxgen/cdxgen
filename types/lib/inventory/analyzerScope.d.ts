@@ -79,9 +79,11 @@ export declare const deriveStaticNarrowingsFromCondition: (astNode: object, bran
  * @param {(node: object) => (string|undefined)} getLiteralStringValue Function to extract a literal string from an AST node.
  * @param {(node: object) => (string|undefined)} getMemberExpressionPropertyName Function to extract the property name from a member-expression node.
  * @param {number} [depth=0] Current recursion depth (capped internally).
+ * @param {((memberNode: object) => boolean)|undefined} [memberReadGuard=undefined] Guard that refuses an unsound member read.
+ * @param {((name: string) => boolean)|undefined} [bindingNameFollowable=undefined] When given, a literal position follows a bare identifier only for a name it accepts.
  * @returns {*} The resolved value, or undefined when it cannot be determined.
  */
-export declare const resolveStaticValue: (astNode: object, staticValueByName: Map<string, any>, getLiteralStringValue: (node: object) => (string | undefined), getMemberExpressionPropertyName: (node: object) => (string | undefined), depth?: number) => any;
+export declare const resolveStaticValue: (astNode: object, staticValueByName: Map<string, any>, getLiteralStringValue: (node: object) => (string | undefined), getMemberExpressionPropertyName: (node: object) => (string | undefined), depth?: number, memberReadGuard?: ((memberNode: object) => boolean) | undefined, bindingNameFollowable?: ((name: string) => boolean) | undefined) => any;
 /**
  * Derive narrowed identifier-to-value bindings from a switch-case node by
  * inspecting the switch discriminant and fall-through case chain.
@@ -93,7 +95,7 @@ export declare const resolveStaticValue: (astNode: object, staticValueByName: Ma
  * @param {(node: object) => (string|undefined)} getMemberExpressionPropertyName Function to extract the property name from a member-expression node.
  * @returns {Map<string, *>|undefined} Map of discriminant identifier name to narrowed value, or undefined.
  */
-export declare const deriveStaticNarrowingsFromSwitchCase: (switchCaseNode: object, switchStatementNode: object, staticValueByName: Map<string, any>, getLiteralStringValue: (node: object) => (string | undefined), getMemberExpressionPropertyName: (node: object) => (string | undefined)) => Map<string, any> | undefined;
+export declare const deriveStaticNarrowingsFromSwitchCase: (switchCaseNode: object, switchStatementNode: object, staticValueByName: Map<string, any>, getLiteralStringValue: (node: object) => (string | undefined), getMemberExpressionPropertyName: (node: object) => (string | undefined), memberReadGuard?: undefined) => Map<string, any> | undefined;
 /**
  * Name-to-value lookup that layers the narrowings of one Babel path over the
  * shared map of known static values. Reads fall through to the shared map, so
@@ -136,6 +138,6 @@ declare class ScopedStaticValues {
  * @param {(node: object) => (string|undefined)} getMemberExpressionPropertyName Function to extract the property name from a member-expression node.
  * @returns {ScopedStaticValues} Scoped name-to-value lookup including ancestor narrowings.
  */
-export declare const getScopedStaticValueByName: (path: object, staticValueByName: Map<string, any>, getLiteralStringValue: (node: object) => (string | undefined), getMemberExpressionPropertyName: (node: object) => (string | undefined)) => ScopedStaticValues;
+export declare const getScopedStaticValueByName: (path: object, staticValueByName: Map<string, any>, getLiteralStringValue: (node: object) => (string | undefined), getMemberExpressionPropertyName: (node: object) => (string | undefined), memberReadGuard?: undefined) => ScopedStaticValues;
 export {};
 //# sourceMappingURL=analyzerScope.d.ts.map

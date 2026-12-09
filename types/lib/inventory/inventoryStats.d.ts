@@ -24,7 +24,7 @@ export declare function getUnpackagedSharedLibraryComponents(components?: Object
  * Filter components down to source-derived (js-ast) cryptographic-asset components.
  *
  * @param {Object[]} [components=[]] CycloneDX components
- * @returns {Object[]} Crypto assets whose `cdx:crypto:sourceType` starts with `js-ast:`
+ * @returns {Object[]} Crypto assets whose `cdx:crypto:sourceType` starts with `js-ast:`, or names the JWK files the scan read (`jwk-file`)
  */
 export declare function getSourceDerivedCryptoComponents(components?: Object[]): Object[];
 /**

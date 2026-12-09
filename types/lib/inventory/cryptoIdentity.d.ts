@@ -122,9 +122,12 @@ export declare function ecPublicKeyFamily(oid: string, cryptoFunctions?: string[
  * left alone.
  *
  * @param {object} component cryptographic-asset component
+ * @param {string[]} [operations] the operations to read instead of the
+ *   component's own cryptoFunctions, for a producer whose use fact is a
+ *   certificate's keyUsage rather than a recorded operation
  * @returns {string|undefined} the family set, or undefined when none applies
  */
-export declare function applyEcPublicKeyFamily(component: object): string | undefined;
+export declare function applyEcPublicKeyFamily(component: object, operations?: string[]): string | undefined;
 /**
  * One identity for an algorithm: the canonical name, its bom-ref, and every
  * algorithmProperties field the identity alone decides. The producer passes

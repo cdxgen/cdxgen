@@ -973,6 +973,30 @@
     },
     "docs": "https://cyclonedx.github.io/cdxgen/#/EVINSE"
   },
+  "dosai.crypto.persist-failed": {
+    "ecosystem": "csharp",
+    "kind": "evidence.degraded",
+    "impact": "none",
+    "title": "The dosai crypto report could not be kept next to the semantics slices; the SBOM evidence is unaffected",
+    "targetTier": "resolved",
+    "actions": [
+      {
+        "kind": "config",
+        "detail": "Check that the directory of the --semantics-slices-file path is writable and has room for the crypto report."
+      },
+      {
+        "kind": "rerun"
+      }
+    ],
+    "verify": {
+      "rules": [],
+      "expectTier": "resolved",
+      "eventsCleared": [
+        "dosai.crypto.persist-failed"
+      ]
+    },
+    "docs": "https://cyclonedx.github.io/cdxgen/#/EVINSE"
+  },
   "dosai.semantics.trimmed-report": {
     "ecosystem": "csharp",
     "kind": "evidence.degraded",
@@ -1874,5 +1898,101 @@
       ]
     },
     "docs": "https://cyclonedx.github.io/cdxgen/#/PROJECT_TYPES?id=java"
+  },
+  "kosi.crypto.asset-unresolved": {
+    "ecosystem": "java",
+    "kind": "evidence.degraded",
+    "impact": "none",
+    "title": "A kosi asset named no algorithm the identity table resolves, so it contributes no component to the CBOM",
+    "targetTier": "resolved",
+    "actions": [
+      {
+        "kind": "config",
+        "detail": "Check whether the name is a JCA name cdxgen should resolve; if it is, file an issue with the name and the kosi version."
+      },
+      {
+        "kind": "rerun"
+      }
+    ],
+    "verify": {
+      "rules": [],
+      "expectTier": "resolved",
+      "eventsCleared": [
+        "kosi.crypto.asset-unresolved"
+      ]
+    },
+    "docs": "https://cyclonedx.github.io/cdxgen/#/EVINSE"
+  },
+  "kosi.crypto.finding-orphaned": {
+    "ecosystem": "java",
+    "kind": "evidence.degraded",
+    "impact": "none",
+    "title": "A kosi finding named an asset that produced no component; the finding is stated on the metadata component",
+    "targetTier": "resolved",
+    "actions": [
+      {
+        "kind": "config",
+        "detail": "Read the cdx:kosi:crypto:finding and cdx:kosi:crypto:findingAsset properties on the metadata component; the finding itself is never dropped."
+      },
+      {
+        "kind": "rerun"
+      }
+    ],
+    "verify": {
+      "rules": [],
+      "expectTier": "resolved",
+      "eventsCleared": [
+        "kosi.crypto.finding-orphaned"
+      ]
+    },
+    "docs": "https://cyclonedx.github.io/cdxgen/#/EVINSE"
+  },
+  "golem.crypto.algorithm-unresolved": {
+    "ecosystem": "go",
+    "kind": "evidence.degraded",
+    "impact": "none",
+    "title": "A golem asset named no algorithm the identity tables resolve, so it contributes no component to the CBOM",
+    "targetTier": "resolved",
+    "actions": [
+      {
+        "kind": "config",
+        "detail": "Check whether the name is a Go name cdxgen should resolve; if it is, file an issue with the name and the golem version."
+      },
+      {
+        "kind": "rerun"
+      }
+    ],
+    "verify": {
+      "rules": [],
+      "expectTier": "resolved",
+      "eventsCleared": [
+        "golem.crypto.algorithm-unresolved"
+      ]
+    },
+    "docs": "https://cyclonedx.github.io/cdxgen/#/EVINSE"
+  },
+  "crypto.identity.set-unrecognized": {
+    "ecosystem": "generic",
+    "kind": "evidence.degraded",
+    "impact": "none",
+    "title": "A detected name stated a parameter set of a stateful scheme the identity table does not list, so it contributes no component to the CBOM",
+    "targetTier": "resolved",
+    "actions": [
+      {
+        "kind": "config",
+        "detail": "Check whether the name is a parameter set RFC 8554 or SP 800-208 approves; if it is, file an issue with the name."
+      },
+      {
+        "kind": "rerun"
+      }
+    ],
+    "verify": {
+      "rules": [],
+      "expectTier": "resolved",
+      "eventsCleared": [
+        "crypto.identity.set-unrecognized"
+      ]
+    },
+    "docs": "https://cyclonedx.github.io/cdxgen/#/EVINSE"
   }
 }

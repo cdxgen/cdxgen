@@ -1,0 +1,160 @@
+{
+ "schemaVersion": null,
+ "tool": {
+  "name": "golem",
+  "version": "dev",
+  "description": "Go Library Evidence Mapper: semantic Go source evidence and call graph analyzer"
+ },
+ "rootModules": [
+  {
+   "path": "example.com/tls_sites",
+   "dir": "<PROJECT>",
+   "goMod": "go.mod",
+   "goVersion": "1.24",
+   "main": true,
+   "purl": "pkg:golang/example.com/tls_sites"
+  }
+ ],
+ "modules": [
+  {
+   "path": "example.com/tls_sites",
+   "dir": "<PROJECT>",
+   "goMod": "go.mod",
+   "goVersion": "1.24",
+   "main": true,
+   "purl": "pkg:golang/example.com/tls_sites"
+  }
+ ],
+ "crypto": {
+  "protocols": [
+   {
+    "id": "crypto-protocol|tls|",
+    "name": "TLS",
+    "type": "tls",
+    "packagePath": "example.com/tls_sites",
+    "symbol": "crypto/tls.Config",
+    "usageScope": "runtime",
+    "range": {
+     "start": {
+      "filename": "main.go",
+      "offset": 100,
+      "line": 10,
+      "column": 10
+     },
+     "end": {
+      "filename": "main.go",
+      "offset": 110,
+      "line": 10,
+      "column": 20
+     }
+    }
+   },
+   {
+    "id": "crypto-protocol|tls|config|main.go|10|10",
+    "name": "TLS",
+    "type": "tls",
+    "packagePath": "example.com/tls_sites",
+    "symbol": "crypto/tls.Config",
+    "usageScope": "runtime",
+    "range": {
+     "start": {
+      "filename": "main.go",
+      "offset": 100,
+      "line": 10,
+      "column": 10
+     },
+     "end": {
+      "filename": "main.go",
+      "offset": 295,
+      "line": 14,
+      "column": 3
+     }
+    },
+    "properties": {
+     "cipherSuites": "TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA256",
+     "cipherSuitesSource": "constant",
+     "curvePreferences": "secp256r1,x25519",
+     "curvePreferencesSource": "constant",
+     "minVersion": "1.0",
+     "minVersionSource": "constant"
+    }
+   },
+   {
+    "id": "crypto-protocol|tls|config|main.go|19|10",
+    "name": "TLS",
+    "type": "tls",
+    "packagePath": "example.com/tls_sites",
+    "symbol": "crypto/tls.Config",
+    "usageScope": "runtime",
+    "range": {
+     "start": {
+      "filename": "main.go",
+      "offset": 384,
+      "line": 19,
+      "column": 10
+     },
+     "end": {
+      "filename": "main.go",
+      "offset": 491,
+      "line": 22,
+      "column": 3
+     }
+    },
+    "properties": {
+     "curvePreferences": "X25519MLKEM768",
+     "curvePreferencesSource": "constant",
+     "minVersion": "1.3",
+     "minVersionSource": "constant"
+    }
+   }
+  ],
+  "properties": {
+   "godebug:tlsmlkem": "0",
+   "godebug:tlsmlkem:sources": "/home/scanner/tls-sites/go.mod:6",
+   "godebug:tlssecpmlkem": "0",
+   "godebug:tlssecpmlkem:sources": "/home/scanner/tls-sites/go.mod:7"
+  }
+ },
+ "stats": {
+  "packageCount": 1,
+  "moduleCount": 1,
+  "fileCount": 1,
+  "generatedFileCount": 0,
+  "importCount": 3,
+  "declarationCount": 3,
+  "usageCount": 0,
+  "runtimeUsageCount": 0,
+  "testUsageCount": 0,
+  "benchmarkUsageCount": 0,
+  "fuzzUsageCount": 0,
+  "exampleUsageCount": 0,
+  "buildDirectiveCount": 0,
+  "nativeArtifactCount": 0,
+  "nativeBoundaryCount": 0,
+  "buildShapeDeltaCount": 0,
+  "apiEndpointCount": 0,
+  "externalUrlCount": 0,
+  "serviceCount": 0,
+  "securitySignalCount": 12,
+  "goModReplaceCount": 0,
+  "goModExcludeCount": 0,
+  "vendorModuleCount": 0,
+  "workspaceModuleCount": 0,
+  "privateModuleHintCount": 0,
+  "licenseFileModuleCount": 0,
+  "cryptoLibraryCount": 1,
+  "cryptoAssetCount": 0,
+  "cryptoOperationCount": 12,
+  "cryptoMaterialCount": 0,
+  "cryptoProtocolCount": 3,
+  "cryptoFindingCount": 1,
+  "dataFlowSourceCount": 0,
+  "dataFlowSinkCount": 0,
+  "dataFlowSliceCount": 0,
+  "cgoPackageCount": 0,
+  "cgoDirectiveCount": 0,
+  "cgoRiskyFlagCount": 0,
+  "cgoUnloadedPackageCount": 0,
+  "diagnosticCount": 0
+ }
+}

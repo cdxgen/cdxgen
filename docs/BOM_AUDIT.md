@@ -801,12 +801,15 @@ Rules that evaluate cryptographic assets in a CBOM for weak or deprecated algori
 | CBS-006 | medium   | RSA encryption run with PKCS #1 v1.5 padding instead of OAEP (`cdx:crypto:padding` of `pkcs1v15` on an `rsaEncryption` whose primitive is `pke`) |
 | CBC-003 | high     | Certificate or key SPKI SHA-256 is one of the eight intermediates Go 1.27.3/1.26.10 distrust (CVE-2026-111943)   |
 | CBC-004 | high     | Certificate issued under a Go-distrusted key, by `issuerSpkiSha256` or `authorityKeyId` match                    |
-| CBC-005 | low      | Classical-only CA certificate valid past the 2035-01-01 post-quantum cutoff (NIST IR 8547 final, Tables 2 and 4) |
+| CBC-005 | low      | Classical-only CA certificate valid past 2035, the date after which NIST IR 8547 (final, Tables 2 and 4) disallows quantum-vulnerable algorithms; a composite of RFC 10073 is not classical |
 | CBC-006 | medium   | Post-quantum public key certified with a classical signature                                                     |
 | CBC-007 | low      | Key or signature algorithm known only by its dotted OID (composite or pre-standard)                              |
 | CBC-008 | medium   | RSA public exponent that FIPS 186-5 does not allow for signature keys: even, 2^16 or below, or 2^256 or above   |
 | CBC-009 | low      | Certificate with `cdx:crypto:parseIssues` or `cdx:crypto:certificateReadable=false`, which strict TLS stacks refuse |
 | CBC-010 | medium   | Certificate carries a HashML-DSA public key, which RFC 9881 section 8.3 forbids in X.509 |
+| CBC-011 | high     | CA certificate whose key is ECDSA P-256, which Chrome stops trusting on 15 March 2027 |
+| CBC-012 | low      | Host trust store holds a CA certificate whose key is ECDSA P-256                                        |
+| CBC-013 | high     | Certificate issued under an ECDSA P-256 CA key, matched by `issuerSpkiSha256` or `authorityKeyId`       |
 | CBS-007 | medium   | TLS group configuration in nginx, Apache, openssl.cnf or java.security that leaves out post-quantum key exchange |
 | CBS-008 | low      | Observed TLS client offered no post-quantum key exchange (a `dynamic-<host>-<port>` service with `cdx:crypto:tls:pqOutcome` of `not-offered`) |
 
@@ -826,9 +829,70 @@ whose algorithm is one of the HashML-DSA pre-hash key forms (RFC 9881
 section 8.3). It states the conformance fact only; it is not a judgment
 about the security level.
 
+CBC-011 and CBC-013 carry the CA-key distrust Chrome announced on
+3 December 2026: from 15 March 2027 it stops trusting certification
+authority keys that use ECDSA P-256, so a site whose certificate chains
+through such a CA gets a full-page interstitial
+([the announcement](https://blog.google/security/keeping-https-connections-safe-in-chrome/)).
+The key is recognised through its public-key component (ECDSA-P256, or the
+ECDH name when the key's only recorded use is agreement), reached from the
+certificate either through `relatedCryptographicAssets` or through
+`certificateProperties.subjectPublicKeyRef`, the shape safer-exec writes.
+CBC-013 matches the issuer the way CBC-004 matches the Go-distrusted keys:
+by `cdx:crypto:issuerSpkiSha256` or `cdx:crypto:unverifiedIssuerSpkiSha256`
+against the P-256 public-key components, and by `authorityKeyId` against a
+P-256 CA's `subjectKeyId`. A leaf whose own key is P-256 stays out: Chrome
+distrusts CA keys, not leaf keys.
+
+The engine's severity is static per rule, so the trust-store case the
+issue asks to keep quiet is its own rule id: CBC-011 reports a P-256 CA a
+server presents or a bundle ships at high severity, and CBC-012 reports
+one that sits in a host trust store at low. A certificate counts as in a
+trust store when `cdx:crypto:hostStore` is set or `cdx:crypto:trustDomain`
+is one of the named domains (ca-store, apt, rpm, apk); `generic` is what
+a plain directory scan writes and keeps the full severity, otherwise
+every scanned CA would read as trust material. A scan without the plugin
+has no `trustDomain` fact, so the certificates its reader took from the
+host CA directories count through `cdx:crypto:sourceType` `ca-store`
+instead, the fact the Node reader writes for those directories.
+
+Each of the four domains names a system location of the coverage table in
+`lib/inventory/rootfsCerts.js` (the rows of trustinspector's rootfs mode):
+ca-store the CA store directories update-ca-trust(8) and
+update-ca-certificates(8) maintain, and apt, rpm and apk the
+repository-keyring locations `etc/apt/trusted.gpg.d`, `usr/share/keyrings`,
+`etc/pki/rpm-gpg`, `usr/share/distribution-gpg-keys` and `etc/apk/keys`.
+The plugin derives the domains from the file path, so cdxgen keeps a
+value only where one of the material's paths lies in that domain's
+location, and writes `generic` for one the scanned tree does not confirm;
+both readers therefore name a system location, never a project directory.
+A project's own `deploy/ca-certificates` or `deploy/keyrings` directory
+is a plain directory scan, keeps the full severity, and is never read as
+trust-store shipping.
+
+Three facts move a CA certificate back to the deployed severity of
+CBC-011, wherever the trust facts put it, because path-only trust-store
+detection cannot tell shipping from deployment: a `tls://` occurrence,
+which is a server observed presenting the certificate; a non-CA
+certificate of the BOM that names the CA as its issuer, by
+`authorityKeyId` against its `subjectKeyId` or by an issuer SPKI hash
+against the CA key's SPKI hash, wherever the two files sit; or a
+ca-store file that holds a leaf naming no issuer, which is a chain such
+as `fullchain.pem` a server was configured with. A leaf that names
+another certificate of the BOM does not vouch for a CA of its file that
+the leaf did not name, so a root whose intermediate and leaf are
+deployed elsewhere keeps the low severity of CBC-012. CBC-012 stays
+quiet for a CA with deployed evidence, and CBC-011's message names the
+presenting servers (`and was presented by tls://host:port`); its
+evidence carries the same list under `presentedBy`.
+
 CBC-005 and CBC-006 decide "classical" from the certificate's key and
 signature algorithm OIDs: the same set of OIDs whose algorithm components
-carry `nistQuantumSecurityLevel: 0`. An algorithm with no known OID (reported
+carry `nistQuantumSecurityLevel: 0`. The composite signatures of RFC 10073
+(1.3.6.1.5.5.7.6.37 to .54) are their own category, not classical: CBC-005
+does not call a composite CA classical, and CBC-006 does not call a composite
+signature classical when the key it certifies is post-quantum (issue 4983).
+An algorithm with no known OID (reported
 by CBC-007) is not counted as classical by CBC-005.
 
 CBS-007 fires on the `protocol` component the cbom scan builds for a
@@ -839,7 +903,14 @@ post-quantum key exchange off even after the TLS library behind it is
 upgraded to one whose default includes X25519MLKEM768. Files whose setting
 means "the library default" (`ssl_ecdh_curve auto`, an absent property), a
 commented-out setting, and openssl.cnf sections nothing refers to are not
-read and cannot fire the rule.
+read and cannot fire the rule. A `crypto/tls.Config` site the golem
+analyzer saw carries the same facts (`cdx:crypto:sourceLocation`,
+`cdx:crypto:tls:configSource` of `golem`, the group list, and both
+resolved versions), so the rule reads a golem site the way it reads a
+configuration file. A finding on a golem site appears when the saved BOM
+is audited afterwards (`cdx-audit --bom <file>`), because the audit inside
+the generation (`cdxgen --bom-audit`) runs before the evidence step
+attaches golem components.
 
 CBS-008 is the client side: a traced run watched the TLS client of that
 egress service offer only classical groups, so no server could have selected
@@ -939,7 +1010,7 @@ The post-quantum migration pack reads the facts cdxgen writes about the transiti
 | ------- | -------- | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | PQC-001 | medium   | nist-ir-8547 | A quantum-vulnerable key-establishment algorithm in a project that configures or serves TLS, one finding per algorithm                                  |
 | PQC-002 | medium   | nist-ir-8547 | A TLS stack whose default is classical while a release with a hybrid default exists; the finding names `hybridPqFrom` and the override setting to drop  |
-| PQC-003 | medium   | nist-ir-8547 | A configured group list (nginx, Apache, openssl.cnf, java.security, Node.js code) that leaves out the hybrid groups its TLS stack negotiates by default |
+| PQC-003 | medium   | nist-ir-8547 | A configured group list (nginx, Apache, openssl.cnf, java.security, Node.js code, golem crypto/tls sites) that leaves out the hybrid groups its TLS stack negotiates by default |
 | PQC-004 | low      | cnsa-2.0     | A configured group list that keeps classical-only groups beside the hybrid groups                                                                       |
 | PQC-005 | low      | nist-ir-8547 | A pre-standard hybrid (X25519Kyber768Draft00) as a default, configured or observed group                                                                |
 | PQC-006 | medium   | nist-ir-8547 | A root, intermediate or code-signing certificate valid past 2030 with classical key and signature algorithms only                                       |
@@ -948,7 +1019,7 @@ The post-quantum migration pack reads the facts cdxgen writes about the transiti
 | PQC-009 | low      | nist-ir-8547 | SSH key exchange without mlkem768x25519-sha256 or sntrup761x25519-sha512, or a classical SSH host key                                                   |
 | PQC-010 | low      | cnsa-2.0     | An algorithm recorded outside the CNSA suites (`cdx:crypto:cnsa:status=outside-cnsa`)                                                                   |
 
-PQC-003 joins a configured group list to the TLS stack the BOM records for it: an OpenSSL or LibreSSL package for nginx, Apache and openssl.cnf lists, a JDK for java.security and a Node.js runtime for group lists set in code, whose `cdx:crypto:tls:defaultKeyExchange` is `hybrid-pq`. A list whose stack the BOM does not record gives no finding. PQC-009 reads SSH configuration facts that no producer writes yet (cdxgen#4953), so it fires on fixtures of those facts and not on scan output. Every rule has a passing and a failing fixture in `lib/stages/postgen/auditBomPqc.poku.js`.
+PQC-003 joins a configured group list to the TLS stack the BOM records for it: an OpenSSL or LibreSSL package for nginx, Apache and openssl.cnf lists, a JDK for java.security, a Node.js runtime for group lists set in code, and the Go stack the TLS default table wrote for the program (a `cdx:crypto:tls:defaultSource` of `go@...`) for a `crypto/tls.Config` site the golem analyzer saw, whose `cdx:crypto:tls:defaultKeyExchange` is `hybrid-pq`. The Go stack is read from the metadata component a source scan records the program with as well as from the components, because a source scan puts those facts on the metadata component and only a container scan puts them on the binary's component. A golem site stays quiet when the program states `cdx:go:godebug:tlsmlkem=0`, which a source scan and golem record on the metadata component, because the stack then negotiates no hybrid group by default and the explicit classical list is no downgrade. A list whose stack the BOM does not record gives no finding. A finding on a golem site appears when the saved BOM is audited afterwards (`cdx-audit --bom <file>`), because the audit inside the generation (`cdxgen --bom-audit`) runs before the evidence step attaches golem components. PQC-009 reads SSH configuration facts that no producer writes yet (cdxgen#4953), so it fires on fixtures of those facts and not on scan output. Every rule has a passing and a failing fixture in `lib/stages/postgen/auditBomPqc.poku.js`.
 
 ## Writing custom rules
 

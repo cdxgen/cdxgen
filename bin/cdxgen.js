@@ -709,6 +709,11 @@ const args = _yargs
     default: false,
     description: "Include crypto libraries as components.",
   })
+  .option("include-crypto-node-modules", {
+    type: "boolean",
+    description:
+      "Scan the JavaScript library internals under node_modules in the crypto source analysis, attributing what it finds to the package that owns it. Off by default: the source crypto scan reads the project's own files. (Env: CDXGEN_INCLUDE_CRYPTO_NODE_MODULES)",
+  })
   .option("experimental-mcp-pinning", {
     type: "boolean",
     default: false,

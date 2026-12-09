@@ -28,32 +28,70 @@ export declare function readChildren(der: Buffer, parent: object): {
  * Whether an element, or any element inside it, uses a BER-only length form
  * (a non-minimal long form or an indefinite length). Go's parser reads DER
  * only, at every depth, so this is what makes a certificate `non-der-encoding`.
- * Primitive content is not descended into, so a DER structure wrapped in an
- * OCTET STRING (an extension value) is not looked at.
+ * Primitive content is not descended into, except the extension values named
+ * in `extensionValues`, one `{start, end}` span of extnValue content each:
+ * their DER is what the reference reads inside an extension, so a BER length
+ * there refuses the certificate the way one anywhere else does. The other
+ * primitive OCTET STRINGs and BIT STRINGs of a certificate (a public key, a
+ * signature) stay undescended, since they hold no DER the reference reads.
  *
  * @param {Buffer} der input buffer
  * @param {object} element TLV from readTLV
+ * @param {object[]} [extensionValues] extnValue content spans to descend into
  * @returns {boolean} true when any visited element is BER-encoded
  */
-export declare function containsBER(der: Buffer, element: object): boolean;
+export declare function containsBER(der: Buffer, element: object, extensionValues?: object[]): boolean;
 /**
- * Decode OBJECT IDENTIFIER content octets (X.690 section 8.19).
+ * Decode OBJECT IDENTIFIER content octets (X.690 section 8.19). Content
+ * longer than `maxBytes` is not decoded. The subidentifier values are
+ * joined near-linearly, so even an uncapped read stays close to linear in
+ * the content; the cap keeps the dotted name the readers without a
+ * reference that reads an OID of any length render bounded.
+ *
+ * @param {Buffer} der input buffer
+ * @param {number} start content start
+ * @param {number} end content end
+ * @param {number} [maxBytes] longest content decoded, MAX_OID_BYTES by
+ *   default; a caller the reference reads OIDs of any length for passes
+ *   Infinity
+ * @returns {string|undefined} dotted OID
+ */
+export declare function readOID(der: Buffer, start: number, end: number, maxBytes?: number): string | undefined;
+/**
+ * Decode OBJECT IDENTIFIER content octets the way the strict reference
+ * reads them (ReadASN1ObjectIdentifier with readBase128Int, the vendored
+ * cryptobyte): the content is not empty, a subidentifier is at most five
+ * base-128 digits, its value stays under 1<<24 before the last shift so it
+ * is at most 2^31-1, its first octet is not 0x80, and the last
+ * subidentifier is complete.
  *
  * @param {Buffer} der input buffer
  * @param {number} start content start
  * @param {number} end content end
  * @returns {string|undefined} dotted OID
  */
-export declare function readOID(der: Buffer, start: number, end: number): string | undefined;
+export declare function readStrictOID(der: Buffer, start: number, end: number): string | undefined;
 /**
  * The OID of an OBJECT IDENTIFIER TLV, or of the first element of an
  * AlgorithmIdentifier-like SEQUENCE.
  *
  * @param {Buffer} der input buffer
  * @param {object} tlv OID TLV, or a SEQUENCE whose first element is one
+ * @param {number} [maxBytes] longest OID content decoded, passed to
+ *   {@link readOID}
  * @returns {string|undefined} dotted OID
  */
-export declare function oidOf(der: Buffer, tlv: object): string | undefined;
+export declare function oidOf(der: Buffer, tlv: object, maxBytes?: number): string | undefined;
+/**
+ * The OID of an OBJECT IDENTIFIER TLV, or of the first element of an
+ * AlgorithmIdentifier-like SEQUENCE, decoded the way the strict reference
+ * decodes it ({@link readStrictOID}).
+ *
+ * @param {Buffer} der input buffer
+ * @param {object} tlv OID TLV, or a SEQUENCE whose first element is one
+ * @returns {string|undefined} dotted OID
+ */
+export declare function strictOidOf(der: Buffer, tlv: object): string | undefined;
 /**
  * Value of an INTEGER's content octets (two's complement).
  *

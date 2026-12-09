@@ -99,7 +99,7 @@ Useful commands:
 .inspect <component name or purl fragment>
 ```
 
-Use `.golemsummary` first. It shows the Golem tool version, call graph and data-flow modes, package and file counts, generated/native build surface counts, security signal categories, crypto/data-flow counters, and the number of components with Golem evidence.
+Use `.golemsummary` first. It shows the Golem tool version, call graph and data-flow modes, package and file counts, generated/native build surface counts, security signal categories, crypto/data-flow counters, the crypto/tls GODEBUG settings the program states and the TLS configuration sites golem saw, and the number of components with Golem evidence.
 
 Use `.golemhotspots` next. It focuses on components with security signals, local replacement flags, private module candidates, or vendored module evidence.
 

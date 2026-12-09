@@ -35,6 +35,18 @@ export declare function splitPemBlocks(text: string): {
 export declare function pemCertificateDerBlocks(text: string): Buffer[];
 export declare function privateKeyPemFormat(text: any): "DSA" | "EC" | "ENCRYPTED-PKCS8" | "OPENSSH" | "PKCS8" | "RSA" | undefined;
 /**
+ * The canonical identity a private-key classification names: the same
+ * identity the public key and the certificate of the same key carry, so a
+ * PEM private key links to one algorithm component with them (issue 5015).
+ *
+ * @param {object} classificationOrMaterial a result of
+ *   {@link classifyCryptoFile} with `kind: "private-key"`, or the material
+ *   a producer passes to the private-key component builder
+ * @returns {object|undefined} The identity, or undefined when the facts
+ *   name no known algorithm
+ */
+export declare function privateKeyFileIdentity(classificationOrMaterial: object): object | undefined;
+/**
  * A PEM public key (RFC 7468 PUBLIC KEY label) also classifies a matched
  * file as key material rather than a certificate.
  *
@@ -85,9 +97,8 @@ export declare function certRecordUnreadable(certSha256: string, context?: objec
  * refuses is still described; `parseIssues` lists why a strict parser
  * refuses it. Each Node getter is read on its own guard, because one
  * certificate Node cannot format (an empty subjectAltName, say) must not
- * stop the run. Fields the platform cannot provide (key usage bits) stay
- * unset and are documented as fallback limits. Never throws: bytes the walk
- * cannot read give an unreadable record.
+ * stop the run. Never throws: bytes the walk cannot read give an unreadable
+ * record.
  *
  * @param {Buffer} der certificate DER
  * @param {object} [context] `{location, sourceType, trailing, fileBase, index}`;
@@ -160,6 +171,7 @@ export declare class CertificateCollector {
     locationsBySha: Map<any, any>;
     pins: any[];
     publicKeys: any[];
+    privateKeyIdentities: any[];
     constructor();
     addRecord(record: any): void;
     addRecords(records: any): void;
@@ -172,6 +184,17 @@ export declare class CertificateCollector {
      * @param {object} keyRecord one record from publicKeyRecordsFromEntries
      */
     addPublicKey(keyRecord: object): void;
+    /**
+     * Add the algorithm identity of a private-key file (see
+     * {@link privateKeyFileIdentity}). It becomes the same algorithm component
+     * the key's certificate and public key name, so a private key links to the
+     * algorithm it holds even when no public half of the key was read
+     * (issue 5015).
+     *
+     * @param {object} identity a canonicalAlgorithm identity
+     * @param {string} location the file the key was read from
+     */
+    addPrivateKeyIdentity(identity: object, location: string): void;
     addPin({ spkiSha256, location }: {
         location: any;
         spkiSha256: any;

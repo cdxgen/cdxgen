@@ -1,0 +1,85 @@
+{
+  "tool": {
+    "commit": "c15e630d9fa1de73f1b7e63823b65a8dbfe8cb81",
+    "description": "kosi \u2014 Kotlin Source Inspector (static analysis for cdxgen)",
+    "name": "kosi",
+    "version": "4.0.2"
+  },
+  "schemaVersion": "kosi/1",
+  "options": {
+    "backend": "resolved",
+    "dataflow": "crypto"
+  },
+  "crypto": {
+    "assets": [
+      {
+        "algorithm": "AES/ECB/PKCS5Padding",
+        "algorithmFamily": "symmetric",
+        "curve": null,
+        "form": "literal",
+        "keySizeBits": null,
+        "mode": "ECB",
+        "operation": "Cipher",
+        "padding": "PKCS5Padding",
+        "primitive": "block-cipher",
+        "resolution": "literal"
+      },
+      {
+        "algorithm": "AES/GCM/NoPadding",
+        "algorithmFamily": "symmetric",
+        "curve": null,
+        "form": "literal",
+        "keySizeBits": null,
+        "mode": "GCM",
+        "operation": "Cipher",
+        "padding": "NoPadding",
+        "primitive": "block-cipher",
+        "resolution": "literal"
+      },
+      {
+        "algorithm": "TLSv1.1",
+        "algorithmFamily": "tls",
+        "curve": null,
+        "form": "literal",
+        "keySizeBits": null,
+        "mode": null,
+        "operation": "SSLContext",
+        "padding": null,
+        "primitive": "protocol",
+        "resolution": "literal"
+      }
+    ],
+    "findings": [
+      {
+        "asset": "AES/ECB/PKCS5Padding",
+        "code": "ecb-mode",
+        "filePath": "src/main/kotlin/demo/Tls.kt",
+        "message": "ECB mode provides no semantic security; the same plaintext block always encrypts to the same ciphertext block",
+        "position": {
+          "column": 11,
+          "filename": "src/main/kotlin/demo/Tls.kt",
+          "line": 11
+        },
+        "severity": "high"
+      },
+      {
+        "asset": "TLSv1.1",
+        "code": "insecure-tls-version",
+        "filePath": "src/main/kotlin/demo/Tls.kt",
+        "message": "TLSv1.1 is a deprecated TLS protocol version",
+        "position": {
+          "column": 6,
+          "filename": "src/main/kotlin/demo/Tls.kt",
+          "line": 7
+        },
+        "severity": "high"
+      }
+    ],
+    "materials": [],
+    "operations": [],
+    "protocols": [
+      "TLSv1.1"
+    ],
+    "libraries": []
+  }
+}

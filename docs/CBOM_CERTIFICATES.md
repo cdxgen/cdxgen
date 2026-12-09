@@ -96,12 +96,13 @@ with credentials, for one).
 | `invalid-name-string`          | a subject or issuer value is not valid for its string type                                                    |
 | `duplicate-extension:<oid>`    | the extension appears twice                                                                                   |
 | `invalid-extension:<oid>`      | the extension with that OID does not parse                                                                    |
+| `malformed-extension-critical` | the criticality BOOLEAN of an extension entry is not one octet of 0x00 or 0xff                                 |
 | `malformed-serial`             | the serial number is not a minimal INTEGER                                                                    |
 | `invalid-version`              | the version is not v1, v2 or v3                                                                               |
 | `malformed-validity`           | a validity time is not in a format RFC 5280 allows                                                            |
 | `signature-algorithm-mismatch` | the inner and outer signature algorithm identifiers differ                                                    |
 | `trailing-data`                | bytes follow the certificate inside one PEM block                                                             |
-| `non-der-encoding`             | BER lengths (a non-minimal length, an indefinite length) at any depth, a Name or an extension included         |
+| `non-der-encoding`             | BER lengths (a non-minimal length, an indefinite length) at any depth, a Name or the value of a modelled extension included; a public key, a signature or an unknown extension's value is not read |
 | `malformed-encoding`           | unreadable (see above)                                                                                        |
 | `rejected`                     | refused for a reason not in this table                                                                        |
 
@@ -177,7 +178,7 @@ appear; references to them break.
 
 Component names follow the variant patterns of the CycloneDX cryptography
 registry (`data/cryptography-defs.json`), not the spelling of the OID table:
-`SHA-256`, `SHA-3-256`, `AES-256-GCM`, `HMAC-SHA-256`, `RSA-OAEP`,
+`SHA-256`, `SHA3-256`, `AES-256-GCM`, `HMAC-SHA-256`, `RSA-OAEP`,
 `ChaCha20-Poly1305`, `FFDH-2048`, `ECDH-P256` and `x25519` (the registry
 writes the Montgomery groups in lower case, as IANA does). A name no rule
 recognises keeps the OID table's spelling instead of a guessed one. The
@@ -185,6 +186,41 @@ signature algorithms keep the names Go prints (`SHA256-RSA`,
 `ECDSA-SHA256`). A bare curve OID found on its own (`prime256v1`) resolves
 to the EC public key with the curve set, and the X.500 `rsa` algorithm
 (`2.5.8.1.1`) resolves to the RSA key.
+
+### The vendored cryptography defs
+
+The three vendored files do not agree with each other, because upstream
+does not agree with itself, and the commit that refreshed them overstated
+the agreement, so the verified state is recorded here. The 1.7
+cryptography defs (`data/cryptography-defs.schema.json`, whose
+`algorithmFamiliesEnum` is the set the family resolver writes) list 99
+families. The registry (`data/cryptography-defs.json`) names 104 distinct
+families for its algorithms. The five registry families the 1.7 enum
+lacks are ANSI-KDF, SSH-KDF, TLS-PRF, SP800-56C and RSA-X931; the 2.0
+cryptography defs do list them. A name whose only family is one of the
+five resolves to no family at all, because a family the 1.7 schema would
+reject is worse than none; SSH-KDF would otherwise match the HKDF rule
+through its HKDF substring.
+
+The pinned 2.0 cryptography defs
+(`data/cyclonedx-2.0-cryptography-defs.schema.json`, the enum both the
+2.0 renderer and the 2.0 validator read) had the reverse gap: they
+carried the five and lacked Composite-ML-DSA, BIKE, Classic-McEliece,
+Falcon, FrodoKEM and HQC, all of which cdxgen writes. Those six are
+added locally with a `$comment` in the file; without them the 2.0
+renderer would drop the family of every composite signature and every
+round-4 KEM it detected, and the 2.0 validator would reject the BOM.
+
+The registry folded KMAC into SHA-3 (CycloneDX/specification#824), so
+`quantumSafeFamilies` in `data/pqc-migration.json` no longer lists KMAC
+and a bare KMAC name resolves through the SHA-3 rules. SHA-3 names
+follow the registry spelling without the family hyphen, so HMAC over
+SHA-3 writes `HMAC-SHA3-256`, not `HMAC-SHA-3-256`. A signature name
+that pairs a ShangMi digest with a ShangMi scheme (`SM3withSM2`) takes
+the family of the scheme, SM2, the way `sha256WithRSAEncryption` takes
+RSA. The drift test at the end of
+`lib/inventory/cryptoAlgorithmFamily.poku.js` fails when the resolver's
+rules or the migration tables name a family that either enum lacks.
 
 ### Quantum security levels
 
@@ -201,6 +237,30 @@ pair them with a digest) and for the primitives already broken classically
 (MD2, MD4, MD5, SHA-1, DES, 3DES, RC2 and RC4). An algorithm cdxgen does not
 recognise has no level: the field is left out, never defaulted to 0.
 
+### Stateful hash-based signatures and composite names
+
+HSS-LMS, XMSS and XMSSMT (NIST SP 800-208) carry no NIST category: the
+publication defines none, so neither the scheme rows nor any of their 80
+approved parameter sets, the sixteen LM-OTS sets included, state a
+level. The OID of such a signature names the scheme and the set travels
+in the signature, so a detected set name (`XMSS-SHA2_10_256`,
+`LMOTS_SHA256_N32_W8`) refines the identity: the set goes into
+`parameterSetIdentifier` and the bom-ref, and the identity is keyed
+`oid|set`, so two sets of one scheme stay two components while a
+sighting that names no set keeps the scheme-level component. The
+toolchain names the rows record are only those a primary source
+registers: BouncyCastle registers the JCA names `LMS`, `XMSS` and
+`XMSSMT` (bc-java, prov `LMS.java` and `XMSS.java`), and OpenSSL 3.6
+documents the `LMS` keytype (signature verification only); `XMSSMT` has
+no OpenSSL keytype, so its `openSslName` stays absent, as the `$comment`
+of each row in `data/crypto-pq-algorithms.json` records.
+
+A composite ML-DSA signature (RFC 10073:
+`ML-DSA-65-ECDSA-secp384r1-SHA-512` and its siblings) resolves to the
+`Composite-ML-DSA` family, never plain ML-DSA, and carries no parameter
+set and no NIST category: a combination is not one of the categories
+NIST assigns.
+
 ### Which family an EC key belongs to
 
 `id-ecPublicKey` names the key, not its use. The family is ECDH when the
@@ -209,6 +269,16 @@ only operation seen on the key is key agreement (`createECDH`, or
 resolves to the `id-ecDH` OID and the name `ECDH-<curve>`. When a key found
 by one scan is later seen to agree keys, the family and the `key-agree`
 primitive change but the name stays that of the OID.
+
+The public-key component's bom-ref follows the name, so an EC key whose
+every sighting states key agreement reads
+`crypto/public-key/ECDH-<curve>@spki-sha256:<digest>` in a cdxgen BOM.
+safer-exec, which observes the key on the wire and knows no keyUsage
+facts, keeps the table name in the same ref shape
+(`crypto/public-key/ECDSA-<curve>@spki-sha256:<digest>`): the two tools
+deliberately name one key differently, and a consumer that matches key
+components across the two BOMs matches on the `spki-sha256` digest, not
+on the ref.
 
 ### Occurrences and locations
 
@@ -221,6 +291,15 @@ and named by a certificate lists both. A scan of a mounted root filesystem
 keeps the path inside the image. TLS group settings are one `protocol`
 component per setting site (`crypto/protocol/tls-config/js:<file>:<line>:<col>`),
 with the groups in the order the code wrote them.
+
+The JavaScript and TypeScript scan reads the project's own files. The
+`--include-crypto-node-modules` option adds the installed libraries: the
+walk enters `node_modules` and pnpm's `node_modules/.pnpm` store, follows
+pnpm's top-level links when their target stays inside the scanned
+directory, and attributes what it finds to the purl of the package that
+owns the file, which the dependencies carry as a `provides` row. `--deep`
+widens the walk inside the project and never enters the installed
+libraries; see [ADVANCED.md](ADVANCED.md).
 
 ### Merging and reference integrity
 
@@ -235,6 +314,36 @@ Deep validation rejects a BOM whose crypto references do not resolve, and
 `contrib/check-cbom-invariants.mjs` checks the whole set of invariants over
 a BOM file.
 
+
+### JWK key files
+
+A file of JWK key material, as `.json`, `.jwk` or `.jwks` (RFC 7517), is
+read the way a key site is: `kty` and `crv` name the key, `use` and `alg`
+decide the family of an EC key the way a call site would (`ES*` or
+`use: "sig"` reads ECDSA, `ECDH-ES` or `use: "enc"` reads ECDH, and a key
+whose file states neither stays in the generic EC family), and an `oct`
+key states its length in bytes alone. No value of the file is ever
+recorded. The keys of a JWKS stay separate components: a key that shares
+its line with others carries its index in the bom-ref. The reads are
+bounded: the manifest and lock files a JavaScript tree carries are
+skipped by name, the files read share a total byte budget, and a
+settings or module path a scanned file references reads nothing once it
+resolves, through a link included, outside the scanned tree.
+
+Every key joins the shared algorithm component with an occurrence. Where
+the link itself is written depends on how the key was read: a key from a
+PEM file, a certificate or a standalone key file of the system walk links
+through `relatedCryptoMaterialProperties.algorithmRef`, while a key a
+key-making call makes, or a JWK file holds, links through
+`relatedCryptoMaterialProperties.relatedCryptographicAssets`, the
+generation algorithm first, then the algorithms of the operations the
+half flows into, then the other half of a pair. A CycloneDX 1.6 BOM folds
+that list into `algorithmRef`, which carries the first algorithm link.
+
+A component from a JWK file names where it came from the way the source
+analysis does, with `cdx:crypto:sourceType=jwk-file` and the file and
+line in `cdx:crypto:sourceLocation`; a JWK file is a file the scan read,
+not source the parser read, so the value carries no `js-ast:` prefix.
 
 ## Q2: where is a key?
 
@@ -335,6 +444,19 @@ or with cdxi: `.certs` lists every certificate with its occurrence count;
 | Rootfs fallback (`lib/inventory/rootfsCerts.js`) | the same locations as the plugin, plus Kubernetes secrets and Android pins                                                      | Runs for `-t rootfs` and container scans when no plugin is available, or when the plugin's report lacks the `certificate-parse-issues` feature; it then adds only the certificates the plugin did not report, so nothing is counted twice. Symlinks are skipped, only regular files are opened, files over 16 MiB are skipped, and a walk stops at 20,000 files, 500,000 entries or depth 12. Does not read `etc/ca-certificates.conf` (`ca-deselected`) or GPG keyrings |
 | Observed TLS (tracebom)                          | chains a server presented                                                                                                       | see Q3                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
 
+A certificate read from a CA store carries
+`cdx:crypto:sourceType=ca-store` (or `cdx:crypto:trustDomain=ca-store`
+from the plugin). ca-store means a system CA store location, the
+directories update-ca-trust(8) and update-ca-certificates(8) maintain, the
+same locations the rootfs producer covers; a project's own
+`deploy/ca-certificates` directory is not one and keeps the plain
+`generic` source type. The plugin's `apt`, `rpm` and `apk` trust domains
+likewise name only the repository-keyring locations of that coverage
+table (`etc/apt/trusted.gpg.d`, `usr/share/keyrings`, `etc/pki/rpm-gpg`,
+`usr/share/distribution-gpg-keys`, `etc/apk/keys`), never a project
+directory, and cdxgen writes `generic` for any of the four values the
+scanned tree does not confirm.
+
 **Container layers.** Whiteouts are applied while the layers are extracted:
 `.wh.<name>` removes `<name>` and `.wh..wh..opq` empties a directory, both for
 content from earlier layers only. A CA removed in a later layer is therefore
@@ -369,7 +491,10 @@ PKCS#7 SignedData in DER and in PEM (`PKCS7`, `CMS`), every certificate of a DER
 file that holds several, and the trusted entries and private-key chains of JKS
 and JCEKS keystores. A DER private key (PKCS#1, SEC 1, PKCS#8, encrypted PKCS#8)
 is classified as a `private-key` from the tags of its outer elements, with the
-same format names as the PEM path. PKCS#12 stays unreadable to it
+same format names as the PEM path. The keyUsage and extendedKeyUsage of a
+certificate are read from the walk itself (RFC 5280 sections 4.2.1.3 and
+4.2.1.12), so a certificate a strict parser refuses, a secp256k1 key for
+instance, keeps them (issue 5016). PKCS#12 stays unreadable to it
 (`keystoreReadable=false`): the plugin reads those. Container scans of
 distributions that keep trust stores as `TRUSTED CERTIFICATE` files
 (`/var/lib/ca-certificates/openssl/*.pem` on openSUSE,
@@ -483,7 +608,7 @@ first.
 | `CBC-001`/`CBC-002` | a certificate expired, or expires within 30 days. A date-only `notValidAfter` (`2026-01-31`) is valid through the end of that day in UTC; values that do not parse are skipped  |
 | `CBC-003`           | a certificate or key's SPKI SHA-256 is one of the eight Go-distrusted hashes                                                                                                    |
 | `CBC-004`           | a certificate was issued under a Go-distrusted key (`issuerSpkiSha256` or `authorityKeyId` match)                                                                               |
-| `CBC-005`           | a CA certificate whose key and signature are both classical stays valid past 2035-01-01 (NIST IR 8547 final, Tables 2 and 4)                                                    |
+| `CBC-005`           | a CA certificate whose key and signature are both classical stays valid past 2035 (a `notValidAfter` of 2036-01-01T00:00:00Z or later; NIST IR 8547 final, Tables 2 and 4)       |
 | `CBC-006`           | a post-quantum key certified with a classical signature                                                                                                                         |
 | `CBC-007`           | an algorithm named only by its dotted OID (composite or pre-standard)                                                                                                           |
 | `CBC-008`           | an RSA public exponent FIPS 186-5 does not allow for signature keys: even, 2^16 or below, or 2^256 or above (it reads `cdx:crypto:rsaPublicExponent`)                           |
@@ -633,11 +758,14 @@ hybrid would otherwise be invisible beyond its curve.
 
 What cdxgen does not read: application code that picks groups at runtime
 (Go `tls.Config.CurvePreferences`, Node.js `tls.connect`'s `ecdhCurve`, Java
-`SSLParameters.setNamedGroups`), environment variables, and cipher suites or
-protocol versions beyond what was already recorded. The static claim and the
-observed facts are produced independently, which is what makes agreement
-between them meaningful: a Go 1.24 component says `hybrid-pq`, and a traced
-run of a Go 1.24 client says `pqOutcome` `negotiated`, for the same reason.
+`SSLParameters.setNamedGroups`) when the list is computed rather than
+written out, environment variables, and cipher suites or protocol versions
+beyond what was already recorded. A site whose list golem reads as
+constants or literals is recorded as `cdx:crypto:tls:configuredGroups`,
+and the audit reads it. The static claim and the observed facts are
+produced independently, which is what makes agreement between them
+meaningful: a Go 1.24 component says `hybrid-pq`, and a traced run of a
+Go 1.24 client says `pqOutcome` `negotiated`, for the same reason.
 
 One deployment note belongs with every change in this area: a hybrid key
 share makes the ClientHello larger than one 1,500-byte packet, and middleboxes that cannot reassemble a

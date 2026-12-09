@@ -400,7 +400,7 @@ export declare function analyzeProject(dbObjMap: Object, options: Object): Promi
     workspaceComponent?: undefined;
     usagesSlicesFile: any;
     dataFlowSlicesFile: any;
-    semanticsSlicesFile: any;
+    semanticsSlicesFile: string | undefined;
     purlLocationMap: Record<string, Set<any>>;
     servicesMap: any;
     dataFlowFrames: {};

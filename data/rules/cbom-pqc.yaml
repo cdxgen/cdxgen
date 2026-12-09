@@ -72,7 +72,7 @@
 
 - id: PQC-003
   name: "Configured TLS group list leaves out the hybrid groups the stack supports"
-  description: "An explicit key-exchange group list (nginx, Apache, openssl.cnf, java.security, or a Node.js TLS option in code) replaces the library default and offers no post-quantum group, while the TLS stack the BOM records for that configuration negotiates a hybrid group by default: the configuration turns off what the installed stack can already do. The stack is the component's own cdx:crypto:tls:defaultGroups when it carries them, otherwise an OpenSSL or LibreSSL package for the server and openssl.cnf lists, a JDK for java.security and a Node.js runtime for code settings, whose cdx:crypto:tls:defaultKeyExchange is hybrid-pq. A list whose stack the BOM does not record gives no finding."
+  description: "An explicit key-exchange group list (nginx, Apache, openssl.cnf, java.security, a Node.js TLS option in code, or a crypto/tls.Config site the golem analyzer saw) replaces the library default and offers no post-quantum group, while the TLS stack the BOM records for that configuration negotiates a hybrid group by default: the configuration turns off what the installed stack can already do. The stack is the component's own cdx:crypto:tls:defaultGroups when it carries them, otherwise an OpenSSL or LibreSSL package for the server and openssl.cnf lists, a JDK for java.security, a Node.js runtime for code settings, and the Go stack the TLS default table wrote for the program (a cdx:crypto:tls:defaultSource of go@..., on the metadata component a source scan records the program with or on the binary's component a container scan records), whose cdx:crypto:tls:defaultKeyExchange is hybrid-pq. A golem site stays quiet when the program states cdx:go:godebug:tlsmlkem=0 (a source scan and golem record it on the metadata component): the stack then negotiates no hybrid group by default and the explicit classical list is no downgrade. A list whose stack the BOM does not record gives no finding."
   severity: medium
   category: cbom-pqc
   policy: nist-ir-8547
@@ -83,10 +83,20 @@
   variables:
     hybridStacks: |
       components[$prop($, 'cdx:crypto:tls:defaultKeyExchange') = 'hybrid-pq']
+    goStacks: |
+      $append(
+        $hybridStacks[$contains($safeStr($prop($, 'cdx:crypto:tls:defaultSource')), /^go@/)],
+        (
+          $mc := metadata.component;
+          ($exists($mc)
+            and $prop($mc, 'cdx:crypto:tls:defaultKeyExchange') = 'hybrid-pq'
+            and $contains($safeStr($prop($mc, 'cdx:crypto:tls:defaultSource')), /^go@/)
+          ) ? [$mc] : [])
+      )
   condition: |
     (
       $stackWords := function($source) {
-        $source = 'js-ast' ? ['node'] : $source = 'java-security' ? ['jdk', 'openjdk', 'java'] : ['openssl', 'libssl', 'libressl']
+        $source = 'js-ast' ? ['node'] : $source = 'java-security' ? ['jdk', 'openjdk', 'java'] : $source = 'golem' ? [] : ['openssl', 'libssl', 'libressl']
       };
       $stacksFor := function($source) {
         $hybridStacks[(
@@ -94,11 +104,20 @@
           $count($filter($stackWords($source), function($w) { $contains($text, $w) })) > 0
         )]
       };
+      $goProgramKeepsHybridOff := (
+        $count(components[$prop($, 'cdx:go:godebug:tlsmlkem') = '0']) > 0
+        or ($exists(metadata.component) and $prop(metadata.component, 'cdx:go:godebug:tlsmlkem') = '0')
+      );
       components[
         $prop($, 'cdx:crypto:tls:configuredHybridPq') = 'false'
         and (
           $contains($safeStr($prop($, 'cdx:crypto:tls:defaultGroups')), 'MLKEM')
           or $count($stacksFor($prop($, 'cdx:crypto:tls:configSource'))) > 0
+          or (
+            $prop($, 'cdx:crypto:tls:configSource') = 'golem'
+            and $not($goProgramKeepsHybridOff)
+            and $count($goStacks) > 0
+          )
         )
       ]
     )
@@ -184,7 +203,7 @@
 
 - id: PQC-006
   name: "Long-lived signing authority is quantum-vulnerable and valid past 2030"
-  description: "A root or intermediate CA certificate, or a code-signing certificate (extended key usage codeSigning), whose key and signature algorithms are both classical stays valid past 2030, the year NIST IR 8547 deprecates the quantum-vulnerable algorithms. A CA or code-signing key cannot be replaced quickly, and what it signs is verified for years, so this is the migration to start first."
+  description: "A root or intermediate CA certificate, or a code-signing certificate (extended key usage codeSigning), whose key and signature algorithms are both classical stays valid past 2030 (its notValidAfter is 2031-01-01T00:00:00Z or later, the same after-YEAR reading the IR 8547 dates get), the year NIST IR 8547 deprecates the quantum-vulnerable algorithms. An RFC 10073 composite signature authenticates with a post-quantum algorithm too, so it is not classical. A CA or code-signing key cannot be replaced quickly, and what it signs is verified for years, so this is the migration to start first."
   severity: medium
   category: cbom-pqc
   policy: nist-ir-8547
@@ -194,15 +213,7 @@
       - "Table 2: deprecation after 2030"
   condition: |
     (
-      $pq := [
-        "2.16.840.1.101.3.4.3.17", "2.16.840.1.101.3.4.3.18", "2.16.840.1.101.3.4.3.19",
-        "2.16.840.1.101.3.4.3.20", "2.16.840.1.101.3.4.3.21", "2.16.840.1.101.3.4.3.22",
-        "2.16.840.1.101.3.4.3.23", "2.16.840.1.101.3.4.3.24", "2.16.840.1.101.3.4.3.25",
-        "2.16.840.1.101.3.4.3.26", "2.16.840.1.101.3.4.3.27", "2.16.840.1.101.3.4.3.28",
-        "2.16.840.1.101.3.4.3.29", "2.16.840.1.101.3.4.3.30", "2.16.840.1.101.3.4.3.31",
-        "2.16.840.1.101.3.4.4.1", "2.16.840.1.101.3.4.4.2", "2.16.840.1.101.3.4.4.3"
-      ];
-      $cutoff := '2030-01-01T00:00:00Z';
+      $cutoff := '2031-01-01T00:00:00Z';
       components[
         cryptoProperties.assetType = 'certificate'
         and (
@@ -214,10 +225,12 @@
         )
         and $prop($, 'cdx:crypto:publicKeyAlgorithmOid') != null
         and $prop($, 'cdx:crypto:signatureAlgorithmOid') != null
-        and $not($prop($, 'cdx:crypto:publicKeyAlgorithmOid') in $pq)
-        and $not($prop($, 'cdx:crypto:signatureAlgorithmOid') in $pq)
+        and $not($pqTransitionOid($prop($, 'cdx:crypto:publicKeyAlgorithmOid')))
+        and $not($pqTransitionOid($prop($, 'cdx:crypto:signatureAlgorithmOid')))
+        and $not($compositeSignatureOid($prop($, 'cdx:crypto:publicKeyAlgorithmOid')))
+        and $not($compositeSignatureOid($prop($, 'cdx:crypto:signatureAlgorithmOid')))
         and $certEndMillis(cryptoProperties.certificateProperties.notValidAfter) != null
-        and $certEndMillis(cryptoProperties.certificateProperties.notValidAfter) > $toMillis($cutoff)
+        and $certEndMillis(cryptoProperties.certificateProperties.notValidAfter) >= $toMillis($cutoff)
       ]
     )
   location: |
@@ -236,7 +249,7 @@
 
 - id: PQC-007
   name: "Classical certificate or key valid past its IR 8547 transition date"
-  description: "A leaf certificate's signature algorithm, or a key's algorithm, is quantum-vulnerable and the certificate or key stays valid past the date NIST IR 8547 gives the class: deprecation after 2030 for the signature and key-establishment algorithms of Tables 2 and 4, disallowance after 2035. Renewals planned only at expiry will run past the date. Root and intermediate CA certificates are reported by PQC-006 instead."
+  description: "A leaf certificate's signature algorithm, or a key's algorithm, is quantum-vulnerable and the certificate or key stays valid past the date NIST IR 8547 gives the class (an end of 2031-01-01T00:00:00Z or later is past 2030, the same after-YEAR reading the IR dates get): deprecation after 2030 for the signature and key-establishment algorithms of Tables 2 and 4, disallowance after 2035. An RFC 10073 composite signature authenticates with a post-quantum algorithm too, so it is not classical. Renewals planned only at expiry will run past the date. Root and intermediate CA certificates are reported by PQC-006 instead."
   severity: low
   category: cbom-pqc
   policy: nist-ir-8547
@@ -252,29 +265,22 @@
       ]."bom-ref"
   condition: |
     (
-      $pq := [
-        "2.16.840.1.101.3.4.3.17", "2.16.840.1.101.3.4.3.18", "2.16.840.1.101.3.4.3.19",
-        "2.16.840.1.101.3.4.3.20", "2.16.840.1.101.3.4.3.21", "2.16.840.1.101.3.4.3.22",
-        "2.16.840.1.101.3.4.3.23", "2.16.840.1.101.3.4.3.24", "2.16.840.1.101.3.4.3.25",
-        "2.16.840.1.101.3.4.3.26", "2.16.840.1.101.3.4.3.27", "2.16.840.1.101.3.4.3.28",
-        "2.16.840.1.101.3.4.3.29", "2.16.840.1.101.3.4.3.30", "2.16.840.1.101.3.4.3.31",
-        "2.16.840.1.101.3.4.4.1", "2.16.840.1.101.3.4.4.2", "2.16.840.1.101.3.4.4.3"
-      ];
-      $cutoff := '2030-01-01T00:00:00Z';
+      $cutoff := '2031-01-01T00:00:00Z';
       components[
         (
           cryptoProperties.assetType = 'certificate'
           and $not($prop($, 'cdx:crypto:certRole') in ['root', 'intermediate'])
           and $prop($, 'cdx:crypto:signatureAlgorithmOid') != null
-          and $not($prop($, 'cdx:crypto:signatureAlgorithmOid') in $pq)
+          and $not($pqTransitionOid($prop($, 'cdx:crypto:signatureAlgorithmOid')))
+          and $not($compositeSignatureOid($prop($, 'cdx:crypto:signatureAlgorithmOid')))
           and $certEndMillis(cryptoProperties.certificateProperties.notValidAfter) != null
-          and $certEndMillis(cryptoProperties.certificateProperties.notValidAfter) > $toMillis($cutoff)
+          and $certEndMillis(cryptoProperties.certificateProperties.notValidAfter) >= $toMillis($cutoff)
         )
         or (
           cryptoProperties.assetType = 'related-crypto-material'
           and cryptoProperties.relatedCryptoMaterialProperties.algorithmRef in $vulnerableAlgorithmRefs
           and $certEndMillis(cryptoProperties.relatedCryptoMaterialProperties.expirationDate) != null
-          and $certEndMillis(cryptoProperties.relatedCryptoMaterialProperties.expirationDate) > $toMillis($cutoff)
+          and $certEndMillis(cryptoProperties.relatedCryptoMaterialProperties.expirationDate) >= $toMillis($cutoff)
         )
       ]
     )

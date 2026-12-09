@@ -7,21 +7,27 @@
 export declare function collectOSCryptoLibs(options: Object, executeOsQueryFn: any): any[];
 export declare function isRuntimeRejectedSpelling(name: any, source: any): boolean;
 /**
- * Build cryptographic-asset components by running source-level JS crypto
- * detection over the given directory. The primitive of every algorithm comes
- * from what the algorithm identity alone decides, whatever order the files
- * that use it sort in; only when the identity decides nothing does the
- * agreement of all its usages decide, and an algorithm nobody's usages pin
- * down carries no primitive rather than `unknown`.
+ * Build cryptographic-asset components from the JavaScript and TypeScript
+ * source scan, through the shared algorithm-identity and usage-merging
+ * helpers.
  *
- * @param {string} src Path to the source directory to scan.
- * @param {object} [options] Collection options forwarded to the detector and evidence normalizer.
- * @param {boolean} [options.deep] When true, perform a deep scan including nested directories.
- * @returns {Promise<Object[]>} Sorted array of cryptographic-asset component objects.
+ * The scan reads the project's own files. Library internals are scanned
+ * only when the caller turns `includeCryptoNodeModules` on, and the crypto
+ * uses found there are attributed to the package that owns them: the
+ * returned `dependencies` give every affected npm purl a `provides` row
+ * naming the crypto components (issue 4963). The option is crypto-specific
+ * on purpose: the generic `includeNodeModulesDir` option controls
+ * dependency discovery for every ecosystem, and a crypto scan must never
+ * change that.
+ *
+ * @param {string} src Path to the source directory used for evidence attribution.
+ * @param {object} [options] Collection options forwarded to the analyzer and evidence normalizer.
+ * @returns {Promise<{components: Object[], dependencies: Object[]}>} Sorted crypto components and the library attribution rows.
  */
-export declare function collectSourceCryptoComponents(src: string, options?: {
-    deep?: boolean;
-}): Promise<Object[]>;
+export declare function collectSourceCryptoComponents(src: string, options?: object): Promise<{
+    components: Object[];
+    dependencies: Object[];
+}>;
 /**
  * Build cryptographic-asset components from dosai crypto analysis output,
  * mapping detected algorithms, operations, and key materials into CycloneDX
@@ -29,9 +35,12 @@ export declare function collectSourceCryptoComponents(src: string, options?: {
  *
  * @param {string} src Path to the source directory used for evidence attribution.
  * @param {object} [options] Collection options forwarded to the analyzer and evidence normalizer.
- * @returns {Promise<Object[]>} Sorted array of cryptographic-asset component objects (empty when dosai produces no output).
+ * @returns {Promise<{components: Object[], metadataProperties: Object[]}>} Sorted crypto components, and the findings that matched no entry as properties for the project component.
  */
-export declare function collectDosaiCryptoComponents(src: string, options?: object): Promise<Object[]>;
+export declare function collectDosaiCryptoComponents(src: string, options?: object): Promise<{
+    components: Object[];
+    metadataProperties: Object[];
+}>;
 /**
  * Find crypto algorithm in the given code snippet
  *

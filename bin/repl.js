@@ -311,6 +311,29 @@ function getMemorySafetyComponents(bom) {
   return out;
 }
 
+// The crypto/tls GODEBUG settings the program states, which decide whether
+// its TLS stack negotiates a hybrid group by default (audit rules CBS-007
+// and PQC-003 read golem TLS sites beside them): the comma-joined
+// cdx:go:godebug summary the Go binary and go.mod writers put on the root
+// component, or the per-setting values a golem report adds beside it.
+function goTlsGodebugSettings(component) {
+  const summary = getPropertyValue(component, "cdx:go:godebug");
+  if (summary) {
+    return summary;
+  }
+  const settings = (component?.properties || [])
+    .filter(
+      (property) =>
+        property?.name?.startsWith("cdx:go:godebug:") &&
+        !property.name.endsWith(":sources"),
+    )
+    .map(
+      (property) =>
+        `${property.name.slice("cdx:go:godebug:".length)}=${property.value}`,
+    );
+  return settings.length ? settings.join(",") : undefined;
+}
+
 function isLikelyGolemBom(bom) {
   return Boolean(
     hasGolemProperties(bom?.metadata?.component) ||
@@ -1953,6 +1976,13 @@ cdxgenRepl.defineCommand("golemsummary", {
       [
         "Toolchain directive",
         getPropertyValue(rootComponent, "cdx:golem:toolchainDirective"),
+      ],
+      ["TLS GODEBUG settings", goTlsGodebugSettings(rootComponent)],
+      [
+        "TLS configuration sites",
+        (interactiveBom.components || []).filter((component) =>
+          getPropertyValue(component, "cdx:crypto:tls:configSource"),
+        ).length || undefined,
       ],
       ["Components with Golem properties", golemComponents.length],
       ["Components with evidence coverage", coverageComponents.length],
