@@ -1294,6 +1294,13 @@ decides whether an empty result is a measurement or a silence.
 
 ##### Kosi crypto-asset inventory
 
+The transformation a kosi asset names maps onto the schema enums: modes the
+1.6 and 1.7 `mode` enum does not list (`XTS`, `PCBC`) travel as `other`, a
+mode travels only for a family a block-cipher mode qualifies (the `ECB` of
+`RSA/ECB/OAEPWithSHA-256AndMGF1Padding` is grammar, not a fact about the
+key), and kosi's `keySizeBits` states the algorithm's default rather than
+an observed key, so it decides nothing.
+
 | Property                          | Meaning                                                                   |
 | --------------------------------- | ------------------------------------------------------------------------- |
 | `cdx:kosi:crypto:form`            | How the algorithm was expressed at the call site, such as a literal.      |
@@ -1302,6 +1309,7 @@ decides whether an empty result is a measurement or a silence.
 | `cdx:kosi:crypto:finding`         | The misuse rule code kosi reported for the algorithm (`ecb-mode`, `weak-alg`), kept on the entry the finding names; a finding whose asset produced no component is kept here on the metadata component. |
 | `cdx:kosi:crypto:findingAsset`    | The asset name of a finding kept on the metadata component, `unknown` when the finding named none. |
 | `cdx:kosi:crypto:findingSeverity` | The severity kosi gave that finding (`high`, `medium`, `low`).            |
+| `cdx:kosi:crypto:findingDetail`   | The finding whole: `code\|severity\|cwe` (the CWE empty when kosi states none), so the three cannot be re-paired wrongly after the separate lists deduplicate. |
 
 ##### Kosi service and endpoint inventory
 
