@@ -1,0 +1,19 @@
+docs/ENV.md
+  s_7cda1e58c614a2::t_091a5cb13d8a17 22
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "d756ad330097308164c4374d1c643dd1aa02e30d",
+  "prompts": {},
+  "sessions": {
+    "s_7cda1e58c614a2": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_dwf-dwfrun-7a0049f0-f4f1-44c9-836b-78fa222125ab-actor_6_5",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
