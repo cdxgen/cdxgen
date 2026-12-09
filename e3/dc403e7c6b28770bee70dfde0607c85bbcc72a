@@ -1,0 +1,23 @@
+lib/cli/cryptoNodeModulesCli.poku.js
+  s_b7d8ff6c240efa::t_f6439cef8165bf 228
+  s_b7d8ff6c240efa::t_82c2926a7091da 169-227,229-242
+  s_b7d8ff6c240efa::t_80a3665a12a113 39-49,54-61
+lib/cli/index.js
+  s_b7d8ff6c240efa::t_382f9605dfb53c 2645-2649,2652-2653
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "e3dc403e7c6b28770bee70dfde0607c85bbcc72a",
+  "prompts": {},
+  "sessions": {
+    "s_b7d8ff6c240efa": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_0ccf2a88-3adc-474c-8466-017a0c1fa5a2",
+        "model": "GLM-5.3-Flash"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
