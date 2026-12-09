@@ -1,0 +1,35 @@
+lib/inventory/analyzer.js
+  s_10561a1339084b::t_ac9d12dc383ed1 5225,10116
+  s_10561a1339084b::t_960af7a53fbd9e 5244-5245,5247-5248,5250-5251
+  s_10561a1339084b::t_26a392f9df13c1 10096-10115,10117-10192,10196
+  s_10561a1339084b::t_7d3d05c9715232 5504-5507
+  s_10561a1339084b::t_784fa68e99a4c4 5194-5224,5226-5243,5246,5249,5252-5289
+  s_10561a1339084b::t_ca6c3800593c19 9335-9350,9360-9368,9371-9406,9425-9427
+  s_ae8a472151ba68::t_29217e0136f4d5 5193
+lib/inventory/analyzer.poku.js
+  s_10561a1339084b::t_ac9d12dc383ed1 5470-5658
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "b758c21ac57c4bf70d10059a5207414a723df896",
+  "prompts": {},
+  "sessions": {
+    "s_10561a1339084b": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_43c73342-1674-427e-b7ca-5e790acbb43f",
+        "model": "GLM-5.3-Flash"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    },
+    "s_ae8a472151ba68": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_093dccfd-a6ac-4853-aa69-59f35294e6ee",
+        "model": "GLM-5.4"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
