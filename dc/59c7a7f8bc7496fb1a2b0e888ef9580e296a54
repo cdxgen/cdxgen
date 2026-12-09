@@ -1,0 +1,23 @@
+data/crypto-pq-algorithms.json
+  s_ae8a472151ba68::t_c000d63442fa48 572,1112-1113
+docs/CBOM_CERTIFICATES.md
+  s_ae8a472151ba68::t_3a49bfb2d2dd6f 251-255
+lib/inventory/cryptoIdentity.poku.js
+  s_ae8a472151ba68::t_759971f7dc024d 30,666-668,689,691,770-785
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "dc59c7a7f8bc7496fb1a2b0e888ef9580e296a54",
+  "prompts": {},
+  "sessions": {
+    "s_ae8a472151ba68": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_093dccfd-a6ac-4853-aa69-59f35294e6ee",
+        "model": "GLM-5.4"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
