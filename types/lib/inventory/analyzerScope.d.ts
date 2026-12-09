@@ -79,9 +79,11 @@ export declare const deriveStaticNarrowingsFromCondition: (astNode: object, bran
  * @param {(node: object) => (string|undefined)} getLiteralStringValue Function to extract a literal string from an AST node.
  * @param {(node: object) => (string|undefined)} getMemberExpressionPropertyName Function to extract the property name from a member-expression node.
  * @param {number} [depth=0] Current recursion depth (capped internally).
+ * @param {((memberNode: object) => boolean)|undefined} [memberReadGuard=undefined] Guard that refuses an unsound member read.
+ * @param {((name: string) => boolean)|undefined} [bindingNameFollowable=undefined] When given, a literal position follows a bare identifier only for a name it accepts.
  * @returns {*} The resolved value, or undefined when it cannot be determined.
  */
-export declare const resolveStaticValue: (astNode: object, staticValueByName: Map<string, any>, getLiteralStringValue: (node: object) => (string | undefined), getMemberExpressionPropertyName: (node: object) => (string | undefined), depth?: number, memberReadGuard?: undefined) => any;
+export declare const resolveStaticValue: (astNode: object, staticValueByName: Map<string, any>, getLiteralStringValue: (node: object) => (string | undefined), getMemberExpressionPropertyName: (node: object) => (string | undefined), depth?: number, memberReadGuard?: ((memberNode: object) => boolean) | undefined, bindingNameFollowable?: ((name: string) => boolean) | undefined) => any;
 /**
  * Derive narrowed identifier-to-value bindings from a switch-case node by
  * inspecting the switch discriminant and fall-through case chain.
