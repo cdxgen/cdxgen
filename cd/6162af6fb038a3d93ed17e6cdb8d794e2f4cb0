@@ -1,0 +1,20 @@
+data/rules/cbom-security.yaml
+  s_8f662a11bf8c3f::t_9b0a2ca9fce633 603
+  s_8f662a11bf8c3f::t_5034258c8fc490 651
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "cd6162af6fb038a3d93ed17e6cdb8d794e2f4cb0",
+  "prompts": {},
+  "sessions": {
+    "s_8f662a11bf8c3f": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_b6f22b31-125e-4d23-94e6-6405e187459e",
+        "model": "GLM-5.3-Flash"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
