@@ -1,0 +1,21 @@
+.agents/skills/sbom-fidelity-loop/SKILL.md
+  s_3a9351ee0629ee::t_3f5328430bc963 26
+agent-plugin/skills/sbom-fidelity-loop/SKILL.md
+  s_3a9351ee0629ee::t_3f5328430bc963 26
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "06add3cd1c3e7ff07a0bfbc980009ffeea2f21f3",
+  "prompts": {},
+  "sessions": {
+    "s_3a9351ee0629ee": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_9281b7f7-cbbb-49bb-80ea-728ce38495c6",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
