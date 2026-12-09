@@ -1,15 +1,22 @@
 bin/repl.js
   s_ae8a472151ba68::t_403251c5841ebf 314-336,1980-1986
+  s_e241844cc50fe4::t_96a8e53b0cf282 314-336
+  s_e241844cc50fe4::t_21bc5da5a3496a 1980-1986
 docs/BOM_AUDIT.md
   s_ae8a472151ba68::t_d23a4a465f0c1c 910-913
+  s_e241844cc50fe4::t_da9d657375ccf1 910-913
 docs/CBOM_CERTIFICATES.md
   s_ae8a472151ba68::t_4f3a6f3f6267b2 761-765
 docs/LESSON14.md
   s_ae8a472151ba68::t_4742ffcde76753 102
+  s_e241844cc50fe4::t_c7fe9ae936b065 102
 lib/ecosystems/golem.js
   s_ae8a472151ba68::t_b3f016e9f7178c 1606-1610,1620
+  s_e241844cc50fe4::t_e1bad213045b2b 1606-1610,1620
 lib/ecosystems/golem.poku.js
   s_ae8a472151ba68::t_9a3148f78cf563 22,3405-3447
+  s_e241844cc50fe4::t_0f2a8032f094af 3405-3447
+  s_e241844cc50fe4::t_97a4e5710906cb 22
 types/bin/repl.d.ts.map
   s_ae8a472151ba68::t_b28889b0397bcc 1
 types/lib/ecosystems/golem.d.ts.map
@@ -26,6 +33,14 @@ types/lib/ecosystems/golem.d.ts.map
         "tool": "opencode",
         "id": "sess_093dccfd-a6ac-4853-aa69-59f35294e6ee",
         "model": "GLM-5.4"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    },
+    "s_e241844cc50fe4": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_e5efa8d7-b208-4d80-adc5-d3f2c09b7064",
+        "model": "GLM-5.3-Flash"
       },
       "human_author": "Team AppThreat <cloud@appthreat.com>"
     }
