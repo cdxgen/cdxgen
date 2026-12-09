@@ -42,14 +42,21 @@ export declare function readChildren(der: Buffer, parent: object): {
  */
 export declare function containsBER(der: Buffer, element: object, extensionValues?: object[]): boolean;
 /**
- * Decode OBJECT IDENTIFIER content octets (X.690 section 8.19).
+ * Decode OBJECT IDENTIFIER content octets (X.690 section 8.19). Content
+ * longer than `maxBytes` is not decoded. The subidentifier values are
+ * joined near-linearly, so even an uncapped read stays close to linear in
+ * the content; the cap keeps the dotted name the readers without a
+ * reference that reads an OID of any length render bounded.
  *
  * @param {Buffer} der input buffer
  * @param {number} start content start
  * @param {number} end content end
+ * @param {number} [maxBytes] longest content decoded, MAX_OID_BYTES by
+ *   default; a caller the reference reads OIDs of any length for passes
+ *   Infinity
  * @returns {string|undefined} dotted OID
  */
-export declare function readOID(der: Buffer, start: number, end: number): string | undefined;
+export declare function readOID(der: Buffer, start: number, end: number, maxBytes?: number): string | undefined;
 /**
  * Decode OBJECT IDENTIFIER content octets the way the strict reference
  * reads them (ReadASN1ObjectIdentifier with readBase128Int, the vendored
@@ -70,9 +77,11 @@ export declare function readStrictOID(der: Buffer, start: number, end: number): 
  *
  * @param {Buffer} der input buffer
  * @param {object} tlv OID TLV, or a SEQUENCE whose first element is one
+ * @param {number} [maxBytes] longest OID content decoded, passed to
+ *   {@link readOID}
  * @returns {string|undefined} dotted OID
  */
-export declare function oidOf(der: Buffer, tlv: object): string | undefined;
+export declare function oidOf(der: Buffer, tlv: object, maxBytes?: number): string | undefined;
 /**
  * The OID of an OBJECT IDENTIFIER TLV, or of the first element of an
  * AlgorithmIdentifier-like SEQUENCE, decoded the way the strict reference
