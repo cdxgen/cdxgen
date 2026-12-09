@@ -1,0 +1,29 @@
+.agents/skills/sbom-fidelity-loop/SKILL.md
+  s_ae8a472151ba68::t_02d132eba13c3a 26
+agent-plugin/skills/sbom-fidelity-loop/SKILL.md
+  s_ae8a472151ba68::t_3173fc123e192b 26
+data/remediations.json
+  s_ae8a472151ba68::t_5979704ec81b95 1973-1996
+lib/inventory/cryptoIdentity.js
+  s_ae8a472151ba68::t_4f237690ca25ce 17-18,20,107-187,670-674,686-694
+lib/inventory/cryptoIdentity.poku.js
+  s_ae8a472151ba68::t_fafae652d2bb79 7,9,788-983
+types/lib/inventory/cryptoIdentity.d.ts.map
+  s_ae8a472151ba68::t_ae9b1c483d4dab 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "00cf6ff40927a682055b4f78522d192fa7cc4c51",
+  "prompts": {},
+  "sessions": {
+    "s_ae8a472151ba68": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_093dccfd-a6ac-4853-aa69-59f35294e6ee",
+        "model": "GLM-5.4"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
