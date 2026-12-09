@@ -1,0 +1,16 @@
+docs/CUSTOM_PROPERTIES.md
+  h_0926447d100ad2 529
+docs/PROJECT_TYPES.md
+  h_0926447d100ad2 104
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "22caecbd110f0a28f5e65a94f7674d1c0ceee5b4",
+  "prompts": {},
+  "humans": {
+    "h_0926447d100ad2": {
+      "author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
