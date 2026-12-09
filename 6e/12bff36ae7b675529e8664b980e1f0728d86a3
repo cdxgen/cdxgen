@@ -2,8 +2,17 @@ types/lib/cli/managedBom.d.ts.map
   s_8dc554c5e60073::t_3b929f52db8f7c 1
 types/lib/inventory/rootfsCerts.d.ts
   s_8dc554c5e60073::t_2d7f6942540772 7-50
+  s_07ff17433b5831::t_113f0dbf141674 22-27,35-43
 types/lib/inventory/rootfsCerts.d.ts.map
   s_8dc554c5e60073::t_39d20797028f93 1
+  s_07ff17433b5831::t_aab9401c82579b 1
+lib/inventory/rootfsCerts.js
+  s_07ff17433b5831::t_5a2bd514d15d54 129-134,144-148,157-165
+  s_07ff17433b5831::t_994937aec5e4c0 72-73,77-79,94-102
+  s_ae8a472151ba68::t_1278bcb8595412 103-104
+lib/inventory/rootfsCerts.poku.js
+  s_07ff17433b5831::t_d195d865931e2a 151-163
+  s_07ff17433b5831::t_01063c64e342e6 57-63
 ---
 {
   "schema_version": "authorship/3.0.0",
@@ -11,11 +20,27 @@ types/lib/inventory/rootfsCerts.d.ts.map
   "base_commit_sha": "6e12bff36ae7b675529e8664b980e1f0728d86a3",
   "prompts": {},
   "sessions": {
+    "s_07ff17433b5831": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_35b0e15a-14b3-49d8-a705-b92ba66eef79",
+        "model": "GLM-5.3-Flash"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    },
     "s_8dc554c5e60073": {
       "agent_id": {
         "tool": "opencode",
         "id": "sess_3f18a106-d0a5-46a3-aedf-976cbf55e766",
         "model": "GLM-5.3-Flash"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    },
+    "s_ae8a472151ba68": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_093dccfd-a6ac-4853-aa69-59f35294e6ee",
+        "model": "GLM-5.4"
       },
       "human_author": "Team AppThreat <cloud@appthreat.com>"
     }
