@@ -6,8 +6,12 @@ data/remediations.json
   s_ae8a472151ba68::t_33127c55352635 1973-1996
 lib/inventory/cryptoIdentity.js
   s_ae8a472151ba68::t_efccb5fd40795d 17-18,20,107-187,670-674,686-694
+  s_60d39908563c3c::t_ce34fd7ec60ee0 686-694
+  s_60d39908563c3c::t_0900afb6d44a51 149-152,154,159-162,171,176
 lib/inventory/cryptoIdentity.poku.js
   s_ae8a472151ba68::t_27cdb47e9bd637 7,9,788-983
+  s_60d39908563c3c::t_c7527f3fb5888f 881-968,973-982
+  s_60d39908563c3c::t_a5ae91532cd5b7 969-972
 types/lib/inventory/cryptoIdentity.d.ts.map
   s_ae8a472151ba68::t_26070064b7ef10 1
 ---
@@ -17,6 +21,14 @@ types/lib/inventory/cryptoIdentity.d.ts.map
   "base_commit_sha": "9b9c3d1eadcb02cb5c246f2ac8ce921d3f525dd5",
   "prompts": {},
   "sessions": {
+    "s_60d39908563c3c": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_0c49b6a9-598c-48b2-8af4-e51629d5552d",
+        "model": "GLM-5.3-Flash"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    },
     "s_ae8a472151ba68": {
       "agent_id": {
         "tool": "opencode",
