@@ -96,12 +96,13 @@ with credentials, for one).
 | `invalid-name-string`          | a subject or issuer value is not valid for its string type                                                    |
 | `duplicate-extension:<oid>`    | the extension appears twice                                                                                   |
 | `invalid-extension:<oid>`      | the extension with that OID does not parse                                                                    |
+| `malformed-extension-critical` | the criticality BOOLEAN of an extension entry is not one octet of 0x00 or 0xff                                 |
 | `malformed-serial`             | the serial number is not a minimal INTEGER                                                                    |
 | `invalid-version`              | the version is not v1, v2 or v3                                                                               |
 | `malformed-validity`           | a validity time is not in a format RFC 5280 allows                                                            |
 | `signature-algorithm-mismatch` | the inner and outer signature algorithm identifiers differ                                                    |
 | `trailing-data`                | bytes follow the certificate inside one PEM block                                                             |
-| `non-der-encoding`             | BER lengths (a non-minimal length, an indefinite length) at any depth, a Name or an extension included         |
+| `non-der-encoding`             | BER lengths (a non-minimal length, an indefinite length) at any depth, a Name or the value of a modelled extension included; a public key, a signature or an unknown extension's value is not read |
 | `malformed-encoding`           | unreadable (see above)                                                                                        |
 | `rejected`                     | refused for a reason not in this table                                                                        |
 

@@ -34,8 +34,11 @@ export declare function readCertTime(der: Buffer, tlv: object, strict?: boolean)
  * List the extensions of a walked certificate.
  *
  * @param {object} walk result of {@link walkCertificate}
- * @returns {{list: object[], ok: boolean}} `{oid, critical, start, end}` per
- *   extension (start and end bound the extnValue content)
+ * @returns {{list: object[], ok: boolean}} `{oid, critical,
+ *   criticalMalformed, start, end}` per extension (start and end bound the
+ *   extnValue content; criticalMalformed is true when the criticality
+ *   BOOLEAN is not one content octet of 0x00 or 0xff, which the reference
+ *   refuses as "x509: malformed extension critical field")
  */
 export declare function readExtensions(walk: object): {
     list: object[];
