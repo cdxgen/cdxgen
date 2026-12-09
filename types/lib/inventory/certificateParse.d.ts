@@ -75,4 +75,20 @@ export declare function strictIssues(walk: object, { trailing }?: object): strin
  * @returns {object} fields
  */
 export declare function readCertificateFields(walk: object): object;
+export declare const EXT_KEY_USAGE_NAMES: {
+    "2.5.29.37.0": string;
+    "1.3.6.1.5.5.7.3.1": string;
+    "1.3.6.1.5.5.7.3.2": string;
+    "1.3.6.1.5.5.7.3.3": string;
+    "1.3.6.1.5.5.7.3.4": string;
+    "1.3.6.1.5.5.7.3.5": string;
+    "1.3.6.1.5.5.7.3.6": string;
+    "1.3.6.1.5.5.7.3.7": string;
+    "1.3.6.1.5.5.7.3.8": string;
+    "1.3.6.1.5.5.7.3.9": string;
+    "1.3.6.1.4.1.311.10.3.3": string;
+    "2.16.840.1.113730.4.1": string;
+    "1.3.6.1.4.1.311.2.1.22": string;
+    "1.3.6.1.4.1.311.61.1.1": string;
+};
 //# sourceMappingURL=certificateParse.d.ts.map
