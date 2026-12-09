@@ -1,0 +1,27 @@
+lib/ecosystems/kosi.poku.js
+  s_8e31a817b25744::t_b4eb884d50cc63 1884-1934,1953-1956,1961-1964
+  s_8e31a817b25744::t_f82a5ec84f8e9d 1957-1960
+  s_8e31a817b25744::t_101e94825ccabc 1677-1681,1687-1691,1695-1696
+  s_8e31a817b25744::t_b0f5f894813666 1935-1952
+  s_8e31a817b25744::t_64c894d8bf7a87 1692-1694
+  s_8e31a817b25744::t_80dec8cb85ec93 1965-1966
+lib/ecosystems/kosi.js
+  s_8e31a817b25744::t_11b1a048f57998 1118-1134
+  s_8e31a817b25744::t_cedb5cfdda0d24 1298-1308,1315
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "2ef5ce062c6859aefde123492168bbd1a37f9182",
+  "prompts": {},
+  "sessions": {
+    "s_8e31a817b25744": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_87724b7a-5afd-49ec-b672-a2e305b60dd9",
+        "model": "GLM-5.3-Flash"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
