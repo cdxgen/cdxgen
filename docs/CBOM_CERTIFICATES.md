@@ -269,6 +269,16 @@ resolves to the `id-ecDH` OID and the name `ECDH-<curve>`. When a key found
 by one scan is later seen to agree keys, the family and the `key-agree`
 primitive change but the name stays that of the OID.
 
+The public-key component's bom-ref follows the name, so an EC key whose
+every sighting states key agreement reads
+`crypto/public-key/ECDH-<curve>@spki-sha256:<digest>` in a cdxgen BOM.
+safer-exec, which observes the key on the wire and knows no keyUsage
+facts, keeps the table name in the same ref shape
+(`crypto/public-key/ECDSA-<curve>@spki-sha256:<digest>`): the two tools
+deliberately name one key differently, and a consumer that matches key
+components across the two BOMs matches on the `spki-sha256` digest, not
+on the ref.
+
 ### Occurrences and locations
 
 Every algorithm component written from source carries

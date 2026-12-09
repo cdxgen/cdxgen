@@ -154,13 +154,13 @@ pq_root RSA "Legacy Test Root SHA-1" sha1-root rsa_keygen_bits:2048 -sha1
 # commands: a secp256k1 certificate whose key Go's crypto/x509 refuses, the
 # P-256 twin, and a P-256 certificate whose only key usage is keyAgreement.
 "$openssl_bin" genpkey -algorithm EC -pkeyopt ec_paramgen_curve:secp256k1 -out secp256k1.key
-"$openssl_bin" req -new -x509 -key secp256k1.key -subj /CN=lab -days 365 \
+"$openssl_bin" req -new -x509 -key secp256k1.key -subj /CN=lab -days 7305 \
   -addext keyUsage=critical,digitalSignature -addext extendedKeyUsage=codeSigning -out "$gen/secp256k1.crt"
 "$openssl_bin" genpkey -algorithm EC -pkeyopt ec_paramgen_curve:prime256v1 -out prime256v1.key
-"$openssl_bin" req -new -x509 -key prime256v1.key -subj /CN=lab2 -days 365 \
+"$openssl_bin" req -new -x509 -key prime256v1.key -subj /CN=lab2 -days 7305 \
   -addext keyUsage=critical,digitalSignature -addext extendedKeyUsage=codeSigning -out "$gen/prime256v1.crt"
 "$openssl_bin" genpkey -algorithm EC -pkeyopt ec_paramgen_curve:prime256v1 -out prime256v1-ka.key
-"$openssl_bin" req -new -x509 -key prime256v1-ka.key -subj /CN=ka -days 365 \
+"$openssl_bin" req -new -x509 -key prime256v1-ka.key -subj /CN=ka -days 7305 \
   -addext keyUsage=critical,keyAgreement -addext extendedKeyUsage=serverAuth -out "$gen/prime256v1-ka.crt"
 
 # The self-signed composite root of issue 4983: an ML-DSA root whose key and
