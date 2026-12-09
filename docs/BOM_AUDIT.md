@@ -907,7 +907,10 @@ read and cannot fire the rule. A `crypto/tls.Config` site the golem
 analyzer saw carries the same facts (`cdx:crypto:sourceLocation`,
 `cdx:crypto:tls:configSource` of `golem`, the group list, and both
 resolved versions), so the rule reads a golem site the way it reads a
-configuration file.
+configuration file. A finding on a golem site appears when the saved BOM
+is audited afterwards (`cdx-audit --bom <file>`), because the audit inside
+the generation (`cdxgen --bom-audit`) runs before the evidence step
+attaches golem components.
 
 CBS-008 is the client side: a traced run watched the TLS client of that
 egress service offer only classical groups, so no server could have selected

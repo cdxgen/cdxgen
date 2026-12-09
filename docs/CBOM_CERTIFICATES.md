@@ -758,11 +758,14 @@ hybrid would otherwise be invisible beyond its curve.
 
 What cdxgen does not read: application code that picks groups at runtime
 (Go `tls.Config.CurvePreferences`, Node.js `tls.connect`'s `ecdhCurve`, Java
-`SSLParameters.setNamedGroups`), environment variables, and cipher suites or
-protocol versions beyond what was already recorded. The static claim and the
-observed facts are produced independently, which is what makes agreement
-between them meaningful: a Go 1.24 component says `hybrid-pq`, and a traced
-run of a Go 1.24 client says `pqOutcome` `negotiated`, for the same reason.
+`SSLParameters.setNamedGroups`) when the list is computed rather than
+written out, environment variables, and cipher suites or protocol versions
+beyond what was already recorded. A site whose list golem reads as
+constants or literals is recorded as `cdx:crypto:tls:configuredGroups`,
+and the audit reads it. The static claim and the observed facts are
+produced independently, which is what makes agreement between them
+meaningful: a Go 1.24 component says `hybrid-pq`, and a traced run of a
+Go 1.24 client says `pqOutcome` `negotiated`, for the same reason.
 
 One deployment note belongs with every change in this area: a hybrid key
 share makes the ClientHello larger than one 1,500-byte packet, and middleboxes that cannot reassemble a
