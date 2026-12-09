@@ -1,0 +1,27 @@
+lib/inventory/certificateParse.js
+  s_ae8a472151ba68::t_4f44926b4828ea 1015-1020,1026-1028,1031-1034
+lib/inventory/certificates.poku.js
+  s_ae8a472151ba68::t_8c33b45d8625a0 2433-2585
+types/lib/inventory/certificateEntries.d.ts.map
+  s_ae8a472151ba68::t_1023c23332c896 1
+types/lib/inventory/certificateParse.d.ts
+  s_ae8a472151ba68::t_1614e26fbfd75f 78-93
+types/lib/inventory/certificateParse.d.ts.map
+  s_ae8a472151ba68::t_78e94bf1a55e4f 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "29eb47de95d0058c1b07b535bf4edac949aeb176",
+  "prompts": {},
+  "sessions": {
+    "s_ae8a472151ba68": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_093dccfd-a6ac-4853-aa69-59f35294e6ee",
+        "model": "GLM-5.4"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
