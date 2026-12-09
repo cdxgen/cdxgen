@@ -1,0 +1,61 @@
+types/lib/inventory/analyzer.d.ts
+  s_033697e4c01a26::t_6c59980ef920cd 103,119
+types/lib/inventory/cryptoAlgorithmFamily.d.ts
+  s_033697e4c01a26::t_6c59980ef920cd 3-4
+types/lib/inventory/cbomutils.d.ts
+  s_033697e4c01a26::t_6c59980ef920cd 15,18-21,38,40-43
+types/lib/inventory/dosai.d.ts
+  s_033697e4c01a26::t_6c59980ef920cd 105-118,313-321
+types/lib/inventory/certificateEntries.d.ts
+  s_033697e4c01a26::t_6c59980ef920cd 106-107,109
+types/lib/cli/index.d.ts.map
+  s_033697e4c01a26::t_840e58fb97b74e 1
+types/lib/cli/managedBom.d.ts.map
+  s_033697e4c01a26::t_12685ca2dd0e56 1
+types/lib/core/projectConfig.d.ts.map
+  s_033697e4c01a26::t_4d28aa369a039e 1
+types/lib/ecosystems/golem.d.ts.map
+  s_033697e4c01a26::t_5409be1bcdcd38 1
+types/lib/ecosystems/kosi.d.ts.map
+  s_033697e4c01a26::t_4c8f602a4a8473 1
+types/lib/inventory/analyzer.d.ts.map
+  s_033697e4c01a26::t_580efc413cb11a 1
+types/lib/inventory/analyzerScope.d.ts.map
+  s_033697e4c01a26::t_48a2890103089a 1
+types/lib/inventory/cbomutils.d.ts.map
+  s_033697e4c01a26::t_6ce894d0bd730b 1
+types/lib/inventory/certificateEntries.d.ts.map
+  s_033697e4c01a26::t_5fc5b0b90a4248 1
+types/lib/inventory/certificateParse.d.ts.map
+  s_033697e4c01a26::t_9f6f52c6ba52d9 1
+types/lib/inventory/certificates.d.ts.map
+  s_033697e4c01a26::t_f1de18202115f9 1
+types/lib/inventory/cryptoAlgorithmFamily.d.ts.map
+  s_033697e4c01a26::t_c1a220a0768098 1
+types/lib/inventory/dosai.d.ts.map
+  s_033697e4c01a26::t_0f5b31464d193c 1
+types/lib/inventory/jcaAlgorithms.d.ts.map
+  s_033697e4c01a26::t_29eee86c12e5c5 1
+types/lib/inventory/signatureVerify.d.ts.map
+  s_033697e4c01a26::t_704e2953d249d8 1
+types/lib/stages/postgen/ruleEngine.d.ts.map
+  s_033697e4c01a26::t_61538e9c400fe1 1
+types/lib/validator/cbomInvariants.d.ts.map
+  s_033697e4c01a26::t_b339595a19e9d1 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "e8e5e3d7a10eb9333a9dd4bdfcacc9785b412183",
+  "prompts": {},
+  "sessions": {
+    "s_033697e4c01a26": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_6d6c31f5-127d-4d5b-88a9-64e2a7df1d75",
+        "model": "GLM-5.3-Flash"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
