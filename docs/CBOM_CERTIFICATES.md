@@ -330,10 +330,15 @@ skipped by name, the files read share a total byte budget, and a
 settings or module path a scanned file references reads nothing once it
 resolves, through a link included, outside the scanned tree.
 
-Every key component, whether it comes from a PEM file, from a key-making
-call, or from a JWK file, links its algorithm the same way, through
-`relatedCryptoMaterialProperties.algorithmRef`, and joins the shared
-algorithm component with an occurrence.
+Every key joins the shared algorithm component with an occurrence. Where
+the link itself is written depends on how the key was read: a key from a
+PEM file, a certificate or a standalone key file of the system walk links
+through `relatedCryptoMaterialProperties.algorithmRef`, while a key a
+key-making call makes, or a JWK file holds, links through
+`relatedCryptoMaterialProperties.relatedCryptographicAssets`, the
+generation algorithm first, then the algorithms of the operations the
+half flows into, then the other half of a pair. A CycloneDX 1.6 BOM folds
+that list into `algorithmRef`, which carries the first algorithm link.
 
 A component from a JWK file names where it came from the way the source
 analysis does, with `cdx:crypto:sourceType=jwk-file` and the file and
