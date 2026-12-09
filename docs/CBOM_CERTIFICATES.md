@@ -304,6 +304,26 @@ Deep validation rejects a BOM whose crypto references do not resolve, and
 a BOM file.
 
 
+### JWK key files
+
+A file of JWK key material, as `.json`, `.jwk` or `.jwks` (RFC 7517), is
+read the way a key site is: `kty` and `crv` name the key, `use` and `alg`
+decide the family of an EC key the way a call site would (`ES*` or
+`use: "sig"` reads ECDSA, `ECDH-ES` or `use: "enc"` reads ECDH, and a key
+whose file states neither stays in the generic EC family), and an `oct`
+key states its length in bytes alone. No value of the file is ever
+recorded. The keys of a JWKS stay separate components: a key that shares
+its line with others carries its index in the bom-ref. The reads are
+bounded: the manifest and lock files a JavaScript tree carries are
+skipped by name, the files read share a total byte budget, and a
+settings or module path a scanned file references reads nothing once it
+resolves, through a link included, outside the scanned tree.
+
+Every key component, whether it comes from a PEM file, from a key-making
+call, or from a JWK file, links its algorithm the same way, through
+`relatedCryptoMaterialProperties.algorithmRef`, and joins the shared
+algorithm component with an occurrence.
+
 ## Q2: where is a key?
 
 ```bash
