@@ -1,7 +1,9 @@
 lib/cli/cryptoNodeModulesCli.poku.js
   s_ae8a472151ba68::t_6782f04797ec8f 152-287
+  h_6a4cc5cdf68def 152-156,160-287
 lib/cli/index.js
   s_ae8a472151ba68::t_5a9817a499abc6 2645,2649-2657
+  h_6a4cc5cdf68def 2645,2649-2657
 types/lib/cli/index.d.ts.map
   s_ae8a472151ba68::t_44926bcf320711 1
 ---
@@ -10,6 +12,11 @@ types/lib/cli/index.d.ts.map
   "git_ai_version": "1.7.5",
   "base_commit_sha": "12ecd5c36ec7bad7cfc62cdea2385a46ec85b85a",
   "prompts": {},
+  "humans": {
+    "h_6a4cc5cdf68def": {
+      "author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  },
   "sessions": {
     "s_ae8a472151ba68": {
       "agent_id": {
