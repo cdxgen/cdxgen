@@ -1,0 +1,23 @@
+lib/inventory/certificateParse.js
+  s_ae8a472151ba68::t_817b6e158b57e9 30-34,108,141,216,1125
+lib/inventory/certificates.poku.js
+  s_ae8a472151ba68::t_d52b83d53b2d23 4057-4133
+lib/inventory/derWalk.js
+  s_ae8a472151ba68::t_ed04299f8d37e0 202-206,211-213,216-217,296-297,300,305,310
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "6046a13d85dd7cd5ce0ac90ffae95b5f15223d10",
+  "prompts": {},
+  "sessions": {
+    "s_ae8a472151ba68": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_093dccfd-a6ac-4853-aa69-59f35294e6ee",
+        "model": "unknown"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
