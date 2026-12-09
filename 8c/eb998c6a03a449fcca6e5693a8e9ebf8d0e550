@@ -1,7 +1,19 @@
 lib/inventory/analyzer.js
   s_ae8a472151ba68::t_5850f95f3638d9 5399-5495,5710-5713,6443-6451,9690-9705,9715-9729,9732-9772,9791-9793,10462-10565,10569,10598-10601,10604,10617,10633
+  s_dd590df7129a19::t_7ecc4b66d1e3d5 9716,9718-9723
+  s_dd590df7129a19::t_c97a0381f2b2c1 10598,10600-10601,10604,10617,10633
+  s_dd590df7129a19::t_e4bc92e1e7193a 9744-9745,9747-9748,9764-9766
+  s_dd590df7129a19::t_406de427db8ea7 6443-6447,6449-6451
+  s_dd590df7129a19::t_668e6a667c401d 5400-5495,5710-5713,9690-9705,9715,9724-9729,9732-9743,9749-9763,9767-9772,9791-9793,10462-10528,10534-10543,10547-10550,10552-10565,10569
+  s_dd590df7129a19::t_d88277fb9a8d9d 10530-10533,10544-10546,10551
+  s_cab52400cadaea::t_7c48a7ca266f59 6448,9717,9746,10529,10599
+  s_026eb26da21e82::t_79545956b22881 5399
 lib/inventory/analyzer.poku.js
   s_ae8a472151ba68::t_d2f1819d3669e6 5292-5444
+  s_cab52400cadaea::t_7c48a7ca266f59 5371
+  s_dd590df7129a19::t_e49c08d1028087 5292-5370,5372-5444
+types/lib/inventory/analyzer.d.ts.map
+  s_cab52400cadaea::t_1d49ae9faf59fd 1
 ---
 {
   "schema_version": "authorship/3.0.0",
@@ -9,11 +21,35 @@ lib/inventory/analyzer.poku.js
   "base_commit_sha": "8ceb998c6a03a449fcca6e5693a8e9ebf8d0e550",
   "prompts": {},
   "sessions": {
+    "s_026eb26da21e82": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_2ff36e36-bc5c-4371-8f4f-22ad0a5d126a",
+        "model": "GLM-5.3-Flash"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    },
     "s_ae8a472151ba68": {
       "agent_id": {
         "tool": "opencode",
         "id": "sess_093dccfd-a6ac-4853-aa69-59f35294e6ee",
         "model": "GLM-5.4"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    },
+    "s_cab52400cadaea": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_67fb19ff-2a13-4e8e-830e-f7f477c2240a",
+        "model": "GLM-5.3-Flash"
+      },
+      "human_author": null
+    },
+    "s_dd590df7129a19": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_737ade5d-2dc4-474d-81c9-aa5661e84d52",
+        "model": "GLM-5.3-Flash"
       },
       "human_author": "Team AppThreat <cloud@appthreat.com>"
     }
