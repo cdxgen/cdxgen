@@ -1,0 +1,23 @@
+lib/inventory/certificateParse.js
+  s_04b0fc7b61e757::t_d65987577deb23 486-487,490,499-502,506-509,544-545,547,552-557,559,586-591,593,925-931
+lib/inventory/certificates.poku.js
+  s_04b0fc7b61e757::t_dc94962ed71534 7-11,1810-1812,1817-1824,1911-2432
+types/lib/inventory/certificateParse.d.ts.map
+  s_04b0fc7b61e757::t_4fa9de80828c9c 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "22f73cf81891a981422b00acf4dd6e85eb814ddf",
+  "prompts": {},
+  "sessions": {
+    "s_04b0fc7b61e757": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_09317ba4-cf09-4393-902c-f437dc6814e9",
+        "model": "GLM-5.3-Flash"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
