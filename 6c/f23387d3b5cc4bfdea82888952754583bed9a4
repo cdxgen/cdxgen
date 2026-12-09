@@ -1,0 +1,32 @@
+lib/inventory/cryptoIdentity.js
+  s_3a9351ee0629ee::t_603283d7d90bd2 608-614
+lib/inventory/cryptoIdentity.poku.js
+  s_3a9351ee0629ee::t_127bfc4e0eb36e 30
+  s_3a9351ee0629ee::t_3aed3c1e4b2874 18
+  s_3a9351ee0629ee::t_15fb5576c62f65 674-677,681
+  s_3a9351ee0629ee::t_064b1aef5c418c 641-673,678-680,682-699
+lib/inventory/cryptoAlgorithmFamily.poku.js
+  s_3a9351ee0629ee::t_47bcd328f7f501 20
+  s_3a9351ee0629ee::t_0eb401f14cad11 780-819
+data/crypto-pq-algorithms.json
+  s_3a9351ee0629ee::t_1c3122d86a9c81 790-793,875-876,1111-1112
+  s_3a9351ee0629ee::t_575b50ded558af 877
+docs/CBOM_CERTIFICATES.md
+  s_3a9351ee0629ee::t_78f3d11cc5dfce 239-262
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "6cf23387d3b5cc4bfdea82888952754583bed9a4",
+  "prompts": {},
+  "sessions": {
+    "s_3a9351ee0629ee": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_9281b7f7-cbbb-49bb-80ea-728ce38495c6",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
