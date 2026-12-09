@@ -1,0 +1,18 @@
+lib/ecosystems/kosi.js
+  h_6a4cc5cdf68def 1321-1329
+lib/ecosystems/kosi.poku.js
+  h_6a4cc5cdf68def 2098-2165
+types/lib/ecosystems/kosi.d.ts.map
+  h_6a4cc5cdf68def 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "1b52dca612a7e6ecd7dc1d962888c4b1e58b5f58",
+  "prompts": {},
+  "humans": {
+    "h_6a4cc5cdf68def": {
+      "author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
