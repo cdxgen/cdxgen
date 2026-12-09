@@ -434,6 +434,19 @@ or with cdxi: `.certs` lists every certificate with its occurrence count;
 | Rootfs fallback (`lib/inventory/rootfsCerts.js`) | the same locations as the plugin, plus Kubernetes secrets and Android pins                                                      | Runs for `-t rootfs` and container scans when no plugin is available, or when the plugin's report lacks the `certificate-parse-issues` feature; it then adds only the certificates the plugin did not report, so nothing is counted twice. Symlinks are skipped, only regular files are opened, files over 16 MiB are skipped, and a walk stops at 20,000 files, 500,000 entries or depth 12. Does not read `etc/ca-certificates.conf` (`ca-deselected`) or GPG keyrings |
 | Observed TLS (tracebom)                          | chains a server presented                                                                                                       | see Q3                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
 
+A certificate read from a CA store carries
+`cdx:crypto:sourceType=ca-store` (or `cdx:crypto:trustDomain=ca-store`
+from the plugin). ca-store means a system CA store location, the
+directories update-ca-trust(8) and update-ca-certificates(8) maintain, the
+same locations the rootfs producer covers; a project's own
+`deploy/ca-certificates` directory is not one and keeps the plain
+`generic` source type. The plugin's `apt`, `rpm` and `apk` trust domains
+likewise name only the repository-keyring locations of that coverage
+table (`etc/apt/trusted.gpg.d`, `usr/share/keyrings`, `etc/pki/rpm-gpg`,
+`usr/share/distribution-gpg-keys`, `etc/apk/keys`), never a project
+directory, and cdxgen writes `generic` for any of the four values the
+scanned tree does not confirm.
+
 **Container layers.** Whiteouts are applied while the layers are extracted:
 `.wh.<name>` removes `<name>` and `.wh..wh..opq` empties a directory, both for
 content from earlier layers only. A CA removed in a later layer is therefore

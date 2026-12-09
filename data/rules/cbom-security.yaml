@@ -583,15 +583,33 @@
 # subjectPublicKeyRef, the shape safer-exec writes. The P-256 leaf rule
 # matches the issuer the same way CBC-004 matches the Go-distrusted keys.
 # The trustinspector plugin derives cdx:crypto:trustDomain from the file
-# path and writes "generic" for a file outside the apt, rpm, apk and ca
-# trust directories, so only a named trust domain counts as a host trust
-# store here; a plain directory scan stays at full severity. A scan
+# path, so cdxgen confirms every named domain against the scanned tree
+# before the value reaches the record and writes generic for one no path
+# confirms; only a trust domain the tree confirms counts as a host trust
+# store here, and a plain directory scan stays at full severity. A scan
 # without the plugin has no trustDomain fact, but its reader marks the
 # host CA directories with cdx:crypto:sourceType ca-store, which CBC-012
-# treats the same way.
+# treats the same way. Each domain names a system location of the coverage
+# table in lib/inventory/rootfsCerts.js: ca-store the directories
+# update-ca-trust(8) and update-ca-certificates(8) maintain, and apt, rpm
+# and apk the repository-keyring rows of the same table with the domains
+# the plugin's deriveTrustDomain gives them today (etc/apt/trusted.gpg.d
+# and usr/share/keyrings, etc/pki/rpm-gpg and
+# usr/share/distribution-gpg-keys, etc/apk/keys). A project's own
+# deploy/ca-certificates or deploy/keyrings directory is a plain
+# directory scan and never counts as a trust store.
+# The two rules read one definition of deployed evidence, written in the
+# variables of each: a tls:// occurrence that shows a server presenting
+# the CA, a non-CA certificate of the BOM that names it as issuer (an
+# authorityKeyId against its subjectKeyId, or an issuer SPKI hash against
+# the key's SPKI hash), or a file of its own that holds a leaf naming no
+# issuer (leafStoreLocations; a leaf that names another certificate of the
+# BOM does not count for a CA of its file that the leaf did not name).
+# CBC-011 reads deployed or not in a store, CBC-012 reads not deployed and
+# in a store, so a P-256 CA gets exactly one of the two findings.
 - id: CBC-011
   name: "CA certificate with an ECDSA P-256 key, which Chrome stops trusting on 15 March 2027"
-  description: "Chrome stops trusting certification authority keys that use ECDSA P-256 (secp256r1) on 15 March 2027, and a site whose certificate chains through such a CA gets a full-page interstitial from that date. A CA that sits in a host trust store is reported at low severity by CBC-012; this rule is for a CA a server presents or a bundle ships. A ca-store file still counts as deployed, and keeps this severity, when a tls:// occurrence shows a server presenting the certificate, or when the file it came from holds a leaf: that is a chain such as fullchain.pem a server was configured with, not trust-store shipping."
+  description: "Chrome stops trusting certification authority keys that use ECDSA P-256 (secp256r1) on 15 March 2027, and a site whose certificate chains through such a CA gets a full-page interstitial from that date. A CA that sits in a host trust store is reported at low severity by CBC-012; this rule is for a CA a server presents or a bundle ships. A CA counts as deployed, and keeps this severity wherever the trust facts put it, when a tls:// occurrence shows a server presenting the certificate, when a non-CA certificate of the BOM names it as issuer (by authorityKeyId against its subjectKeyId, or by an issuer SPKI hash against the key's SPKI hash, wherever the two files sit), or when the file it came from holds a leaf that names no issuer: that is a chain such as fullchain.pem a server was configured with, not trust-store shipping. A leaf that names another certificate of the BOM does not vouch for a CA of its file that the leaf did not name. ca-store itself is only written for a system CA store location, the directories update-ca-trust(8) and update-ca-certificates(8) maintain, and a trust domain is kept only for such a system location, the repository keyring directories of the same coverage table for apt, rpm and apk; a project directory whose name contains ca-certificates or keyrings is not one."
   severity: high
   category: cbom-security
   dry-run-support: full
@@ -600,7 +618,26 @@
       $distinct(components[
         cryptoProperties.assetType = 'certificate'
         and $prop($, 'cdx:crypto:certRole') = 'leaf'
+        and $count(properties[name = 'cdx:crypto:authorityKeyId' or name = 'cdx:crypto:issuerSpkiSha256' or name = 'cdx:crypto:unverifiedIssuerSpkiSha256'].value[$ != null]) = 0
       ].evidence.occurrences.location)
+    leafSkis: |
+      $distinct(components[
+        cryptoProperties.assetType = 'certificate'
+        and $not($prop($, 'cdx:crypto:certRole') in ['root', 'intermediate'])
+        and $prop($, 'cdx:crypto:isCA') != 'true'
+      ].properties[name = 'cdx:crypto:authorityKeyId'].value[$ != null].$lowercase($))
+    leafIssuerSpkis: |
+      $distinct(components[
+        cryptoProperties.assetType = 'certificate'
+        and $not($prop($, 'cdx:crypto:certRole') in ['root', 'intermediate'])
+        and $prop($, 'cdx:crypto:isCA') != 'true'
+      ].properties[name = 'cdx:crypto:issuerSpkiSha256' or name = 'cdx:crypto:unverifiedIssuerSpkiSha256'].value[$ != null].$lowercase($))
+    issuedKeyRefs: |
+      $distinct(components[
+        cryptoProperties.assetType = 'related-crypto-material'
+        and name in ['ECDSA-P256', 'ECDH-P256']
+        and $count(properties[name = 'cdx:crypto:spkiSha256'].value[$ != null].$lowercase($)[$ in $leafIssuerSpkis]) > 0
+      ]."bom-ref")
   condition: |
     (
       $p256 := components[
@@ -614,12 +651,25 @@
           cryptoProperties.certificateProperties.subjectPublicKeyRef in $p256
           or $exists(cryptoProperties.certificateProperties.relatedCryptographicAssets[type = 'publicKey' and ref in $p256])
         )
-        and $prop($, 'cdx:crypto:hostStore') = null
-        and ($prop($, 'cdx:crypto:trustDomain') = null or $prop($, 'cdx:crypto:trustDomain') = 'generic')
         and (
-          $not($exists(properties[name = 'cdx:crypto:sourceType'].value[$ = 'ca-store']))
-          or $exists(evidence.occurrences.location[$contains($, 'tls://')])
-          or $count(evidence.occurrences.location[$ in $leafStoreLocations]) > 0
+          (
+            $exists(evidence.occurrences.location[$contains($, 'tls://')])
+            or $count(evidence.occurrences.location[$ in $leafStoreLocations]) > 0
+            or (
+              $prop($, 'cdx:crypto:subjectKeyId') != null
+              and $lowercase($nullSafeProp($, 'cdx:crypto:subjectKeyId')) in $leafSkis
+            )
+            or cryptoProperties.certificateProperties.subjectPublicKeyRef in $issuedKeyRefs
+            or $exists(cryptoProperties.certificateProperties.relatedCryptographicAssets[type = 'publicKey' and ref in $issuedKeyRefs])
+          )
+          or $not(
+            $prop($, 'cdx:crypto:hostStore') != null
+            or (
+              $prop($, 'cdx:crypto:trustDomain') != null
+              and $prop($, 'cdx:crypto:trustDomain') != 'generic'
+            )
+            or $exists(properties[name = 'cdx:crypto:sourceType'].value[$ = 'ca-store'])
+          )
         )
       ]
     )
@@ -639,7 +689,7 @@
 
 - id: CBC-012
   name: "Host trust store holds a CA certificate with an ECDSA P-256 key"
-  description: "A host trust store (a named cdx:crypto:trustDomain such as ca-store, apt, rpm or apk, a cdx:crypto:hostStore entry, or a certificate whose cdx:crypto:sourceType is ca-store, which is how a bundle from the host CA directories reports when the scan runs without the plugin) contains a CA certificate whose key is ECDSA P-256 (secp256r1), which Chrome stops trusting on 15 March 2027. Shipping the root is not itself a mistake; the finding marks the trust that goes away, and the services that must not chain through it any more. A certificate a tls:// occurrence shows a server presenting, or one whose ca-store file holds a leaf (a deployed chain such as fullchain.pem), is what the path-only detection cannot tell from shipping, so CBC-011 reports it at high severity and this rule stays quiet."
+  description: "A host trust store (a named cdx:crypto:trustDomain such as ca-store, apt, rpm or apk, a cdx:crypto:hostStore entry, or a certificate whose cdx:crypto:sourceType is ca-store, which is how a bundle from the system CA store locations reports when the scan runs without the plugin) contains a CA certificate whose key is ECDSA P-256 (secp256r1), which Chrome stops trusting on 15 March 2027. Each of the named trust domains means a system location, the CA store directories update-ca-trust(8) and update-ca-certificates(8) maintain for ca-store and the repository keyring directories of the same coverage table for apt, rpm and apk, and never a project directory. Shipping the root is not itself a mistake; the finding marks the trust that goes away, and the services that must not chain through it any more. A CA with deployed evidence is what the path-only detection cannot tell from shipping, so CBC-011 reports it at high severity and this rule stays quiet: a tls:// occurrence showing a server presenting the certificate, a non-CA certificate of the BOM naming it as issuer wherever the two files sit, or the file it came from holding a leaf that names no issuer (a deployed chain such as fullchain.pem). A root whose intermediate and leaf are deployed elsewhere keeps the low severity of this rule."
   severity: low
   category: cbom-security
   dry-run-support: full
@@ -648,7 +698,26 @@
       $distinct(components[
         cryptoProperties.assetType = 'certificate'
         and $prop($, 'cdx:crypto:certRole') = 'leaf'
+        and $count(properties[name = 'cdx:crypto:authorityKeyId' or name = 'cdx:crypto:issuerSpkiSha256' or name = 'cdx:crypto:unverifiedIssuerSpkiSha256'].value[$ != null]) = 0
       ].evidence.occurrences.location)
+    leafSkis: |
+      $distinct(components[
+        cryptoProperties.assetType = 'certificate'
+        and $not($prop($, 'cdx:crypto:certRole') in ['root', 'intermediate'])
+        and $prop($, 'cdx:crypto:isCA') != 'true'
+      ].properties[name = 'cdx:crypto:authorityKeyId'].value[$ != null].$lowercase($))
+    leafIssuerSpkis: |
+      $distinct(components[
+        cryptoProperties.assetType = 'certificate'
+        and $not($prop($, 'cdx:crypto:certRole') in ['root', 'intermediate'])
+        and $prop($, 'cdx:crypto:isCA') != 'true'
+      ].properties[name = 'cdx:crypto:issuerSpkiSha256' or name = 'cdx:crypto:unverifiedIssuerSpkiSha256'].value[$ != null].$lowercase($))
+    issuedKeyRefs: |
+      $distinct(components[
+        cryptoProperties.assetType = 'related-crypto-material'
+        and name in ['ECDSA-P256', 'ECDH-P256']
+        and $count(properties[name = 'cdx:crypto:spkiSha256'].value[$ != null].$lowercase($)[$ in $leafIssuerSpkis]) > 0
+      ]."bom-ref")
   condition: |
     (
       $p256 := components[
@@ -663,15 +732,25 @@
           or $exists(cryptoProperties.certificateProperties.relatedCryptographicAssets[type = 'publicKey' and ref in $p256])
         )
         and (
-          $prop($, 'cdx:crypto:hostStore') != null
-          or (
-            $prop($, 'cdx:crypto:trustDomain') != null
-            and $prop($, 'cdx:crypto:trustDomain') != 'generic'
+          $not(
+            $exists(evidence.occurrences.location[$contains($, 'tls://')])
+            or $count(evidence.occurrences.location[$ in $leafStoreLocations]) > 0
+            or (
+              $prop($, 'cdx:crypto:subjectKeyId') != null
+              and $lowercase($nullSafeProp($, 'cdx:crypto:subjectKeyId')) in $leafSkis
+            )
+            or cryptoProperties.certificateProperties.subjectPublicKeyRef in $issuedKeyRefs
+            or $exists(cryptoProperties.certificateProperties.relatedCryptographicAssets[type = 'publicKey' and ref in $issuedKeyRefs])
           )
-          or $exists(properties[name = 'cdx:crypto:sourceType'].value[$ = 'ca-store'])
+          and (
+            $prop($, 'cdx:crypto:hostStore') != null
+            or (
+              $prop($, 'cdx:crypto:trustDomain') != null
+              and $prop($, 'cdx:crypto:trustDomain') != 'generic'
+            )
+            or $exists(properties[name = 'cdx:crypto:sourceType'].value[$ = 'ca-store'])
+          )
         )
-        and $count(evidence.occurrences.location[$ in $leafStoreLocations]) = 0
-        and $not($exists(evidence.occurrences.location[$contains($, 'tls://')]))
       ]
     )
   location: |

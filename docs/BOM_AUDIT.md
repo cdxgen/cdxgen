@@ -849,22 +849,42 @@ issue asks to keep quiet is its own rule id: CBC-011 reports a P-256 CA a
 server presents or a bundle ships at high severity, and CBC-012 reports
 one that sits in a host trust store at low. A certificate counts as in a
 trust store when `cdx:crypto:hostStore` is set or `cdx:crypto:trustDomain`
-is one of the named domains the trustinspector plugin derives from the
-path (ca-store, apt, rpm, apk); `generic` is what a plain directory scan
-writes and keeps the full severity, otherwise every scanned CA would read
-as trust material. A scan without the plugin has no `trustDomain` fact,
-so the certificates its reader took from the host CA directories count
-through `cdx:crypto:sourceType` `ca-store` instead, the fact the Node
-reader writes for those directories.
+is one of the named domains (ca-store, apt, rpm, apk); `generic` is what
+a plain directory scan writes and keeps the full severity, otherwise
+every scanned CA would read as trust material. A scan without the plugin
+has no `trustDomain` fact, so the certificates its reader took from the
+host CA directories count through `cdx:crypto:sourceType` `ca-store`
+instead, the fact the Node reader writes for those directories.
 
-Two facts move a ca-store certificate back to the deployed severity of
-CBC-011, because path-only trust-store detection cannot tell shipping
-from deployment: a `tls://` occurrence, which is a server observed
-presenting the certificate, or a ca-store file that holds a leaf, which
-is a chain such as `fullchain.pem` a server was configured with. CBC-012
-stays quiet for such a certificate, and CBC-011's message names the
-presenting servers (`and was presented by tls://host:port`); its evidence
-carries the same list under `presentedBy`.
+Each of the four domains names a system location of the coverage table in
+`lib/inventory/rootfsCerts.js` (the rows of trustinspector's rootfs mode):
+ca-store the CA store directories update-ca-trust(8) and
+update-ca-certificates(8) maintain, and apt, rpm and apk the
+repository-keyring locations `etc/apt/trusted.gpg.d`, `usr/share/keyrings`,
+`etc/pki/rpm-gpg`, `usr/share/distribution-gpg-keys` and `etc/apk/keys`.
+The plugin derives the domains from the file path, so cdxgen keeps a
+value only where one of the material's paths lies in that domain's
+location, and writes `generic` for one the scanned tree does not confirm;
+both readers therefore name a system location, never a project directory.
+A project's own `deploy/ca-certificates` or `deploy/keyrings` directory
+is a plain directory scan, keeps the full severity, and is never read as
+trust-store shipping.
+
+Three facts move a CA certificate back to the deployed severity of
+CBC-011, wherever the trust facts put it, because path-only trust-store
+detection cannot tell shipping from deployment: a `tls://` occurrence,
+which is a server observed presenting the certificate; a non-CA
+certificate of the BOM that names the CA as its issuer, by
+`authorityKeyId` against its `subjectKeyId` or by an issuer SPKI hash
+against the CA key's SPKI hash, wherever the two files sit; or a
+ca-store file that holds a leaf naming no issuer, which is a chain such
+as `fullchain.pem` a server was configured with. A leaf that names
+another certificate of the BOM does not vouch for a CA of its file that
+the leaf did not name, so a root whose intermediate and leaf are
+deployed elsewhere keeps the low severity of CBC-012. CBC-012 stays
+quiet for a CA with deployed evidence, and CBC-011's message names the
+presenting servers (`and was presented by tls://host:port`); its
+evidence carries the same list under `presentedBy`.
 
 CBC-005 and CBC-006 decide "classical" from the certificate's key and
 signature algorithm OIDs: the same set of OIDs whose algorithm components
