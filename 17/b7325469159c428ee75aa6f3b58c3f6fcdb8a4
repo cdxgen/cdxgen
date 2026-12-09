@@ -1,0 +1,26 @@
+data/rules/cbom-security.yaml
+  s_3a9351ee0629ee::t_92914c4b9846a1 632,655
+  s_3a9351ee0629ee::t_adbf0a03d2e649 588-591,613
+lib/cli/cryptoCaStoreRootfs.poku.js
+  s_3a9351ee0629ee::t_7073dff7356d14 1-9,11-36,41-74,78-107
+  s_3a9351ee0629ee::t_8c43442ee852e1 10,37-40
+  s_3a9351ee0629ee::t_e8fb1ca3b54e2e 75-77
+docs/BOM_AUDIT.md
+  s_3a9351ee0629ee::t_ea1c609c4d65c8 855-858
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "17b7325469159c428ee75aa6f3b58c3f6fcdb8a4",
+  "prompts": {},
+  "sessions": {
+    "s_3a9351ee0629ee": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_9281b7f7-cbbb-49bb-80ea-728ce38495c6",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
