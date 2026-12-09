@@ -1,0 +1,24 @@
+.agents/skills/sbom-fidelity-loop/SKILL.md
+  h_6a4cc5cdf68def 26
+agent-plugin/skills/sbom-fidelity-loop/SKILL.md
+  h_6a4cc5cdf68def 26
+data/remediations.json
+  h_6a4cc5cdf68def 1973-1996
+lib/inventory/cryptoIdentity.js
+  h_6a4cc5cdf68def 17-18,20,107-187,670-674,686-694
+lib/inventory/cryptoIdentity.poku.js
+  h_6a4cc5cdf68def 7,9,788-983
+types/lib/inventory/cryptoIdentity.d.ts.map
+  h_6a4cc5cdf68def 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "2f95c1aacdd1dd1da17e54e5e76c4e5dd9c9906c",
+  "prompts": {},
+  "humans": {
+    "h_6a4cc5cdf68def": {
+      "author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
