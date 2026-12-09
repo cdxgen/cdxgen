@@ -1,7 +1,22 @@
 lib/inventory/analyzer.js
   s_ae8a472151ba68::t_c94e31caabf2a6 4740-5343,5583,5590,5598-5599,6580-6585,8299,8660,8703,8825,10097
+  s_cab52400cadaea::t_3a70f2f31feadd 4973-5064,5067-5069
+  s_cab52400cadaea::t_774fb0c9a38085 5111,5123-5126
+  s_cab52400cadaea::t_14daf00fe94e98 5236-5246,5254-5260
+  s_cab52400cadaea::t_081dc36d510d4f 5194-5195,5203-5206,5210-5213,5217,5220
+  s_cab52400cadaea::t_5157646a9ae7ec 5107
+  s_cab52400cadaea::t_305cdc02289c0e 4786-4791,4802-4809
+  s_cab52400cadaea::t_80cd9d79eecbc6 4742-4744
+  s_cab52400cadaea::t_b88bd174170797 5142-5172
+  s_cab52400cadaea::t_6a6f6b53b8eb8f 5196-5199
+  s_cab52400cadaea::t_673b5598668450 4824-4826,4835-4840
+  s_cab52400cadaea::t_782db60b984b02 4847
+  s_cab52400cadaea::t_8bafee874266ce 4887-4898,4906-4908
+  s_cab52400cadaea::t_0a7258bc32e57d 4827
+  s_ead55026ee7363::t_092958f455b9dc 4909
 lib/inventory/analyzer.poku.js
   s_ae8a472151ba68::t_b196a011fdd8ff 5172-5694
+  s_cab52400cadaea::t_d17e34a33c542d 5292-5694
 ---
 {
   "schema_version": "authorship/3.0.0",
@@ -14,6 +29,22 @@ lib/inventory/analyzer.poku.js
         "tool": "opencode",
         "id": "sess_093dccfd-a6ac-4853-aa69-59f35294e6ee",
         "model": "GLM-5.4"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    },
+    "s_cab52400cadaea": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_67fb19ff-2a13-4e8e-830e-f7f477c2240a",
+        "model": "GLM-5.3-Flash"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    },
+    "s_ead55026ee7363": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_dwf-dwfrun-7a0049f0-f4f1-44c9-836b-78fa222125ab-actor_5_3",
+        "model": "GLM-5.3-Flash"
       },
       "human_author": "Team AppThreat <cloud@appthreat.com>"
     }
