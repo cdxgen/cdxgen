@@ -1,0 +1,33 @@
+bin/repl.js
+  s_ae8a472151ba68::t_403251c5841ebf 314-336,1980-1986
+docs/BOM_AUDIT.md
+  s_ae8a472151ba68::t_d23a4a465f0c1c 910-913
+docs/CBOM_CERTIFICATES.md
+  s_ae8a472151ba68::t_4f3a6f3f6267b2 761-765
+docs/LESSON14.md
+  s_ae8a472151ba68::t_4742ffcde76753 102
+lib/ecosystems/golem.js
+  s_ae8a472151ba68::t_b3f016e9f7178c 1606-1610,1620
+lib/ecosystems/golem.poku.js
+  s_ae8a472151ba68::t_9a3148f78cf563 22,3405-3447
+types/bin/repl.d.ts.map
+  s_ae8a472151ba68::t_b28889b0397bcc 1
+types/lib/ecosystems/golem.d.ts.map
+  s_ae8a472151ba68::t_5a8ea25a9edf57 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "33f4058048293804be61366dcf2a1a60043aeb7b",
+  "prompts": {},
+  "sessions": {
+    "s_ae8a472151ba68": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_093dccfd-a6ac-4853-aa69-59f35294e6ee",
+        "model": "GLM-5.4"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
