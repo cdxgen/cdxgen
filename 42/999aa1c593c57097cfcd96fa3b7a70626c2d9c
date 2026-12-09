@@ -1,0 +1,39 @@
+data/rules/cbom-security.yaml
+  s_ae8a472151ba68::t_a10605e050c21f 586-589,592-609,612,621,623-640,655-672,692,701,703-720,735-751
+docs/BOM_AUDIT.md
+  s_ae8a472151ba68::t_91a24ff8355e36 852-887
+lib/cli/cryptoCaStoreRootfs.poku.js
+  s_ae8a472151ba68::t_0129f39dadb7b3 25,32,87-110,199-293
+lib/cli/cryptoCertsPlugin.poku.js
+  s_ae8a472151ba68::t_dec3eb0e73159c 3,12,18-21,51-53,79,317-492
+lib/cli/managedBom.js
+  s_ae8a472151ba68::t_4ae6fdf90bc68b 180-184,2957-2961,3342-3402,3405-3410,3413-3419
+lib/inventory/rootfsCerts.js
+  s_ae8a472151ba68::t_573cd567019169 54-175
+lib/inventory/rootfsCerts.poku.js
+  s_ae8a472151ba68::t_d01cbd59268409 17-21,43-169
+lib/stages/postgen/auditBom.poku.js
+  s_ae8a472151ba68::t_311733a4dc700c 1-8,10,16,7902-8465
+types/lib/cli/managedBom.d.ts.map
+  s_ae8a472151ba68::t_ae3f171a7546e6 1
+types/lib/inventory/rootfsCerts.d.ts
+  s_ae8a472151ba68::t_bc80b467ade3fb 7-50
+types/lib/inventory/rootfsCerts.d.ts.map
+  s_ae8a472151ba68::t_6848278635cc41 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "42999aa1c593c57097cfcd96fa3b7a70626c2d9c",
+  "prompts": {},
+  "sessions": {
+    "s_ae8a472151ba68": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_093dccfd-a6ac-4853-aa69-59f35294e6ee",
+        "model": "GLM-5.4"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
