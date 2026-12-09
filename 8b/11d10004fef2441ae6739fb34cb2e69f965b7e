@@ -1,0 +1,21 @@
+types/bin/repl.d.ts.map
+  s_ae8a472151ba68::t_f12a0217287ab4 1
+types/lib/ecosystems/golem.d.ts.map
+  s_ae8a472151ba68::t_bc5b74ee0dd25a 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "8b11d10004fef2441ae6739fb34cb2e69f965b7e",
+  "prompts": {},
+  "sessions": {
+    "s_ae8a472151ba68": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_093dccfd-a6ac-4853-aa69-59f35294e6ee",
+        "model": "unknown"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
