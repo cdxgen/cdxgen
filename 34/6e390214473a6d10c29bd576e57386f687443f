@@ -1,0 +1,19 @@
+lib/inventory/certificates.poku.js
+  s_8dc554c5e60073::t_3ab5a16b322a2b 2590-2646
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "346e390214473a6d10c29bd576e57386f687443f",
+  "prompts": {},
+  "sessions": {
+    "s_8dc554c5e60073": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_3f18a106-d0a5-46a3-aedf-976cbf55e766",
+        "model": "GLM-5.3-Flash"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
