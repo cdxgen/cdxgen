@@ -1,5 +1,35 @@
 lib/inventory/analyzerScope.js
   s_cab52400cadaea::t_00a18e0f7ccb95 407,440,450,458,466,480,488,563,586,609,611-616,653,682,690,718,739,747,849,880-881,921-922,1035,1083
+  s_dd590df7129a19::t_ba11c0fb542a14 407,440,450,458,466,480,488,563,586,609,611-616,653,682,690,718,739,747,849,880-881,921-922,1035,1083
+  s_10561a1339084b::t_b31343b6df4d44 440,450,458,466,480,488,563,586,609,653,682,690,718,739,747
+  s_10561a1339084b::t_b8caa4721fd9c4 407
+  s_10561a1339084b::t_9325fd91b8ee61 849
+  s_10561a1339084b::t_87ebc4dce0666b 1083
+  s_10561a1339084b::t_c2be500f45a35c 880-881
+  s_10561a1339084b::t_23ab9192eab4bf 921-922
+  s_10561a1339084b::t_bd9e962f8f09cf 611-616
+  s_10561a1339084b::t_b67953ac63bf5a 1035
+lib/inventory/analyzer.poku.js
+  s_dd590df7129a19::t_ed3f0ef0e7de70 5172-5291
+  s_10561a1339084b::t_3a577651d2b9bc 5172-5283,5285-5288,5290-5291
+  s_10561a1339084b::t_7437fa200d3fe8 5284,5289
+lib/inventory/analyzer.js
+  s_dd590df7129a19::t_106f251e18479c 4784-4797
+  s_dd590df7129a19::t_ba11c0fb542a14 4740-4783,4798-5150,5390,5397,5405-5406,6387-6392,8106,8467,8510,8632,9904
+  s_10561a1339084b::t_e870a55c774fc3 4919-4937,4970-4975,4980-4989,4991-4992,5022-5027,5040-5044,5055-5059,5065-5067,5075-5077,5079,5081,5083,5085,5087,5091
+  s_10561a1339084b::t_4ac1464760c591 4809-4812,4815-4817,4819-4833,4836,4839-4843,4845-4850,4852-4856,4858-4862
+  s_10561a1339084b::t_4b8fdba6338fcd 5390,5397,5405-5406
+  s_10561a1339084b::t_fddf616203b04b 4740-4783,4798-4808,4813-4814,4818,4834-4835,4837-4838,4844,4851,4857,4863-4881,4883-4918,4938-4969,4976-4979,4990,4993-5021,5028-5039,5045-5054,5060-5064,5068-5074,5078,5080,5084,5086,5088-5090,5092-5112,5114-5130,5132-5150
+  s_10561a1339084b::t_ebea1c2eebfdfa 4882,5113
+  s_10561a1339084b::t_c2be500f45a35c 5082,5131
+  s_10561a1339084b::t_0088474b1d4466 6387-6392
+  s_10561a1339084b::t_6948edd8de4b2f 8106,8467,8510,8632,9904
+types/lib/inventory/analyzerScope.d.ts
+  s_dd590df7129a19::t_cf0ee3960a01bf 84,96,139
+types/lib/inventory/analyzer.d.ts.map
+  s_dd590df7129a19::t_adb2b3b8916588 1
+types/lib/inventory/analyzerScope.d.ts.map
+  s_dd590df7129a19::t_5cb99e0bcfe7a6 1
 ---
 {
   "schema_version": "authorship/3.0.0",
@@ -7,10 +37,26 @@ lib/inventory/analyzerScope.js
   "base_commit_sha": "a3e2acdd6fa457361481b462ce461104634234d6",
   "prompts": {},
   "sessions": {
+    "s_10561a1339084b": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_43c73342-1674-427e-b7ca-5e790acbb43f",
+        "model": "GLM-5.3-Flash"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    },
     "s_cab52400cadaea": {
       "agent_id": {
         "tool": "opencode",
         "id": "sess_67fb19ff-2a13-4e8e-830e-f7f477c2240a",
+        "model": "GLM-5.3-Flash"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    },
+    "s_dd590df7129a19": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_737ade5d-2dc4-474d-81c9-aa5661e84d52",
         "model": "GLM-5.3-Flash"
       },
       "human_author": "Team AppThreat <cloud@appthreat.com>"
