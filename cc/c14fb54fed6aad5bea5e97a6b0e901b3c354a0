@@ -1,0 +1,21 @@
+test/data/cbom-certs/gen.sh
+  s_ae8a472151ba68::t_9dd4c52605e7e8 176-177,179
+test/data/cbom-certs/generated/composite-root.crt
+  s_ae8a472151ba68::t_afbe45d49c4dca 2-117
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "ccc14fb54fed6aad5bea5e97a6b0e901b3c354a0",
+  "prompts": {},
+  "sessions": {
+    "s_ae8a472151ba68": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_093dccfd-a6ac-4853-aa69-59f35294e6ee",
+        "model": "GLM-5.4"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
