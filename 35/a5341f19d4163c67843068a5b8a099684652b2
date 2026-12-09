@@ -1,0 +1,18 @@
+lib/inventory/signatureVerify.js
+  h_6a4cc5cdf68def 267-273
+lib/inventory/signatureVerify.poku.js
+  h_6a4cc5cdf68def 169-201,204,209-212,214-217,220,222,229-236,239-240,251-262,266-283
+types/lib/inventory/signatureVerify.d.ts.map
+  h_6a4cc5cdf68def 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "35a5341f19d4163c67843068a5b8a099684652b2",
+  "prompts": {},
+  "humans": {
+    "h_6a4cc5cdf68def": {
+      "author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
