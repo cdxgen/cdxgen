@@ -787,7 +787,10 @@
           "treeHeight": 5,
           "securityStrengthBits": 256
         }
-      }
+      },
+      "javaName": "LMS",
+      "openSslName": "LMS",
+      "$comment": "The alias fields name what a primary source registers. BouncyCastle registers the JCA name LMS with the id-alg-hss-lms-hashsig OID as an alias (bc-java, prov/src/main/java/org/bouncycastle/pqc/jcajce/provider/LMS.java); OpenSSL 3.6 documents the LMS keytype by that name (man7/EVP_PKEY-LMS, signature verification only, disabled unless built with enable-lms)."
     },
     {
       "oid": "1.3.6.1.5.5.7.6.34",
@@ -869,7 +872,9 @@
           "treeHeight": 20,
           "securityStrengthBits": 256
         }
-      }
+      },
+      "javaName": "XMSS",
+      "$comment": "javaName is BouncyCastle's JCA name XMSS, registered with the XMSS OIDs as aliases (bc-java, prov/src/main/java/org/bouncycastle/pqc/jcajce/provider/XMSS.java). OpenSSL implements no XMSS keytype, so openSslName stays absent."
     },
     {
       "oid": "1.3.6.1.5.5.7.6.35",
@@ -1103,7 +1108,8 @@
           "treeLayers": 6,
           "securityStrengthBits": 256
         }
-      }
+      },
+      "$comment": "No primary source registers XMSSMT as an algorithm name: BouncyCastle generates XMSSMT keys through the XMSS generator and names only its parameter sets (XMSSMTParameterSpec), and OpenSSL implements neither XMSS nor XMSSMT, so both alias fields stay absent."
     }
   ]
 }

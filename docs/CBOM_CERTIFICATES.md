@@ -236,6 +236,30 @@ pair them with a digest) and for the primitives already broken classically
 (MD2, MD4, MD5, SHA-1, DES, 3DES, RC2 and RC4). An algorithm cdxgen does not
 recognise has no level: the field is left out, never defaulted to 0.
 
+### Stateful hash-based signatures and composite names
+
+HSS-LMS, XMSS and XMSSMT (NIST SP 800-208) carry no NIST category: the
+publication defines none, so neither the scheme rows nor any of their 80
+approved parameter sets, the sixteen LM-OTS sets included, state a
+level. The OID of such a signature names the scheme and the set travels
+in the signature, so a detected set name (`XMSS-SHA2_10_256`,
+`LMOTS_SHA256_N32_W8`) refines the identity: the set goes into
+`parameterSetIdentifier` and the bom-ref, and the identity is keyed
+`oid|set`, so two sets of one scheme stay two components while a
+sighting that names no set keeps the scheme-level component. The
+toolchain names the rows record are only those a primary source
+registers: BouncyCastle registers the JCA names `LMS` and `XMSS`,
+OpenSSL 3.6 documents the `LMS` keytype (signature verification only);
+`XMSSMT` is named by no primary source, so its alias fields stay
+absent, as the `$comment` of each row in `data/crypto-pq-algorithms.json`
+records.
+
+A composite ML-DSA signature (RFC 10073:
+`ML-DSA-65-ECDSA-secp384r1-SHA-512` and its siblings) resolves to the
+`Composite-ML-DSA` family, never plain ML-DSA, and carries no parameter
+set and no NIST category: a combination is not one of the categories
+NIST assigns.
+
 ### Which family an EC key belongs to
 
 `id-ecPublicKey` names the key, not its use. The family is ECDH when the
