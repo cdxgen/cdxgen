@@ -1,0 +1,19 @@
+lib/inventory/derWalk.js
+  s_b4367951a1cb68::t_70878ac4b3e3e4 218-307,332-356
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "0fdf3ae477e270ad18707beb09c07fd91a91ab43",
+  "prompts": {},
+  "sessions": {
+    "s_b4367951a1cb68": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_dwf-dwfrun-7a0049f0-f4f1-44c9-836b-78fa222125ab-actor_5_7",
+        "model": "GLM-5.3-Flash"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
