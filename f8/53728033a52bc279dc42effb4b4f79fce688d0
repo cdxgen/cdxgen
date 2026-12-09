@@ -1,0 +1,25 @@
+data/rules/cbom-pqc.yaml
+  s_ae8a472151ba68::t_65fe7ed0dffddb 75,86-95,99,107-110,116-120
+docs/BOM_AUDIT.md
+  s_ae8a472151ba68::t_e860131042511f 1010,1019
+docs/CUSTOM_PROPERTIES.md
+  s_ae8a472151ba68::t_4142ea0f6a6a2a 1181
+lib/stages/postgen/auditBomPqc.poku.js
+  s_ae8a472151ba68::t_d346c7e7e6269d 1,6,512-801
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "f853728033a52bc279dc42effb4b4f79fce688d0",
+  "prompts": {},
+  "sessions": {
+    "s_ae8a472151ba68": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_093dccfd-a6ac-4853-aa69-59f35294e6ee",
+        "model": "GLM-5.4"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
