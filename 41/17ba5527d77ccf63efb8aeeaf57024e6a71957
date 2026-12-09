@@ -1,5 +1,26 @@
 docs/CBOM_CERTIFICATES.md
   s_548f234918e448::t_f757e998d2d279 337-341
+  s_dd590df7129a19::t_8bd60b5179d25c 337-341
+lib/inventory/cbomutils.js
+  s_dd590df7129a19::t_becbb57904fea0 230-235,734,1407
+lib/inventory/cbomutils.poku.js
+  s_dd590df7129a19::t_d604b2e35b94c3 3013-3059
+lib/inventory/pqcMigration.js
+  s_dd590df7129a19::t_becbb57904fea0 498-503
+lib/inventory/inventoryStats.js
+  s_dd590df7129a19::t_becbb57904fea0 72,78-84
+types/lib/inventory/inventoryStats.d.ts
+  s_dd590df7129a19::t_76da47ae5dd3a3 27
+lib/inventory/inventoryStats.poku.js
+  s_dd590df7129a19::t_d604b2e35b94c3 40-44,79-81
+docs/CUSTOM_PROPERTIES.md
+  s_dd590df7129a19::t_becbb57904fea0 2666
+types/lib/inventory/cbomutils.d.ts.map
+  s_dd590df7129a19::t_ed6804d67a298d 1
+types/lib/inventory/inventoryStats.d.ts.map
+  s_dd590df7129a19::t_62a18a7d7f8cb8 1
+types/lib/inventory/pqcMigration.d.ts.map
+  s_dd590df7129a19::t_fe7a0fc8a390d3 1
 ---
 {
   "schema_version": "authorship/3.0.0",
@@ -11,6 +32,14 @@ docs/CBOM_CERTIFICATES.md
       "agent_id": {
         "tool": "opencode",
         "id": "sess_11d54db5-2fcd-47c4-8fad-df0388ffd681",
+        "model": "GLM-5.3-Flash"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    },
+    "s_dd590df7129a19": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_737ade5d-2dc4-474d-81c9-aa5661e84d52",
         "model": "GLM-5.3-Flash"
       },
       "human_author": "Team AppThreat <cloud@appthreat.com>"
