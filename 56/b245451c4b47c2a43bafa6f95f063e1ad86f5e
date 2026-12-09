@@ -1,0 +1,32 @@
+docs/CBOM_CERTIFICATES.md
+  s_f5bb4e361f2030::t_565f797120acdd 99
+types/lib/inventory/certificateParse.d.ts
+  s_f5bb4e361f2030::t_86587d31d31252 37-41
+lib/inventory/certificateParse.js
+  s_f5bb4e361f2030::t_cd1e9f7b8c9528 715-721,727-736,738-761
+  s_f5bb4e361f2030::t_719ba580a0df60 642-645,650-656
+  s_f5bb4e361f2030::t_4c9a76ec40c366 388-392,414,416-421,433
+  s_f5bb4e361f2030::t_780dc3e1dc645d 1003-1006,1009-1011
+lib/inventory/certificates.poku.js
+  s_f5bb4e361f2030::t_87f251b82ce71e 3695
+  s_f5bb4e361f2030::t_c93a72ae2e5017 3663,3677-3679,3686-3688,3699,3705,3720-3725,3743-3747,3760-3762,3767-3770,3775-3777
+  s_f5bb4e361f2030::t_38d04ddd1fdee1 3641-3662,3664-3676,3680-3685,3689-3694,3696-3698,3700-3704,3706-3719,3726-3742,3748-3759,3763-3766,3771-3774,3778-3780
+types/lib/inventory/certificateParse.d.ts.map
+  s_f5bb4e361f2030::t_9da514e2135de6 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "56b245451c4b47c2a43bafa6f95f063e1ad86f5e",
+  "prompts": {},
+  "sessions": {
+    "s_f5bb4e361f2030": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_e02b9085-1fa1-42cd-83ca-9722b5e18176",
+        "model": "GLM-5.3-Flash"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
