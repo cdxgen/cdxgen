@@ -591,10 +591,16 @@
 # treats the same way.
 - id: CBC-011
   name: "CA certificate with an ECDSA P-256 key, which Chrome stops trusting on 15 March 2027"
-  description: "Chrome stops trusting certification authority keys that use ECDSA P-256 (secp256r1) on 15 March 2027, and a site whose certificate chains through such a CA gets a full-page interstitial from that date. A CA that sits in a host trust store is reported at low severity by CBC-012; this rule is for a CA a server presents or a bundle ships."
+  description: "Chrome stops trusting certification authority keys that use ECDSA P-256 (secp256r1) on 15 March 2027, and a site whose certificate chains through such a CA gets a full-page interstitial from that date. A CA that sits in a host trust store is reported at low severity by CBC-012; this rule is for a CA a server presents or a bundle ships. A ca-store file still counts as deployed, and keeps this severity, when a tls:// occurrence shows a server presenting the certificate, or when the file it came from holds a leaf: that is a chain such as fullchain.pem a server was configured with, not trust-store shipping."
   severity: high
   category: cbom-security
   dry-run-support: full
+  variables:
+    leafStoreLocations: |
+      $distinct(components[
+        cryptoProperties.assetType = 'certificate'
+        and $prop($, 'cdx:crypto:certRole') = 'leaf'
+      ].evidence.occurrences.location)
   condition: |
     (
       $p256 := components[
@@ -610,14 +616,18 @@
         )
         and $prop($, 'cdx:crypto:hostStore') = null
         and ($prop($, 'cdx:crypto:trustDomain') = null or $prop($, 'cdx:crypto:trustDomain') = 'generic')
-        and $not($exists(properties[name = 'cdx:crypto:sourceType'].value[$ = 'ca-store']))
+        and (
+          $not($exists(properties[name = 'cdx:crypto:sourceType'].value[$ = 'ca-store']))
+          or $exists(evidence.occurrences.location[$contains($, 'tls://')])
+          or $count(evidence.occurrences.location[$ in $leafStoreLocations]) > 0
+        )
       ]
     )
   location: |
     {
       "bomRef": $firstNonEmpty($."bom-ref", bom.serialNumber)
     }
-  message: "CA certificate '{{ name }}' has an ECDSA P-256 key, which Chrome stops trusting on 15 March 2027"
+  message: "CA certificate '{{ name }}' has an ECDSA P-256 key, which Chrome stops trusting on 15 March 2027{{ ( $presentedBy := evidence.occurrences.location[$contains($, 'tls://')]; $exists($presentedBy) ? ' and was presented by ' & $join($presentedBy, ', ') : '' ) }}"
   mitigation: "Replace the certificate with one issued by a CA whose key is not ECDSA P-256 (P-384 meets CNSA 1.0) before 15 March 2027, and remove the old one from every server chain and bundle that ships it. https://blog.google/security/keeping-https-connections-safe-in-chrome/"
   evidence: |
     {
@@ -629,10 +639,16 @@
 
 - id: CBC-012
   name: "Host trust store holds a CA certificate with an ECDSA P-256 key"
-  description: "A host trust store (a named cdx:crypto:trustDomain such as ca-store, apt, rpm or apk, a cdx:crypto:hostStore entry, or a certificate whose cdx:crypto:sourceType is ca-store, which is how a bundle from the host CA directories reports when the scan runs without the plugin) contains a CA certificate whose key is ECDSA P-256 (secp256r1), which Chrome stops trusting on 15 March 2027. Shipping the root is not itself a mistake; the finding marks the trust that goes away, and the services that must not chain through it any more."
+  description: "A host trust store (a named cdx:crypto:trustDomain such as ca-store, apt, rpm or apk, a cdx:crypto:hostStore entry, or a certificate whose cdx:crypto:sourceType is ca-store, which is how a bundle from the host CA directories reports when the scan runs without the plugin) contains a CA certificate whose key is ECDSA P-256 (secp256r1), which Chrome stops trusting on 15 March 2027. Shipping the root is not itself a mistake; the finding marks the trust that goes away, and the services that must not chain through it any more. A certificate a tls:// occurrence shows a server presenting, or one whose ca-store file holds a leaf (a deployed chain such as fullchain.pem), is what the path-only detection cannot tell from shipping, so CBC-011 reports it at high severity and this rule stays quiet."
   severity: low
   category: cbom-security
   dry-run-support: full
+  variables:
+    leafStoreLocations: |
+      $distinct(components[
+        cryptoProperties.assetType = 'certificate'
+        and $prop($, 'cdx:crypto:certRole') = 'leaf'
+      ].evidence.occurrences.location)
   condition: |
     (
       $p256 := components[
@@ -654,6 +670,8 @@
           )
           or $exists(properties[name = 'cdx:crypto:sourceType'].value[$ = 'ca-store'])
         )
+        and $count(evidence.occurrences.location[$ in $leafStoreLocations]) = 0
+        and $not($exists(evidence.occurrences.location[$contains($, 'tls://')]))
       ]
     )
   location: |
@@ -711,7 +729,7 @@
     {
       "bomRef": $firstNonEmpty($."bom-ref", bom.serialNumber)
     }
-  message: "Certificate '{{ name }}' was issued under an ECDSA P-256 CA key"
+  message: "Certificate '{{ name }}' was issued under an ECDSA P-256 CA key{{ ( $presentedBy := evidence.occurrences.location[$contains($, 'tls://')]; $exists($presentedBy) ? ' and was presented by ' & $join($presentedBy, ', ') : '' ) }}"
   mitigation: "Re-issue the certificate from a CA whose key is not ECDSA P-256 (P-384 meets CNSA 1.0) before 15 March 2027 and redeploy the new chain. https://blog.google/security/keeping-https-connections-safe-in-chrome/"
   evidence: |
     {

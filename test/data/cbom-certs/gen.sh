@@ -25,9 +25,13 @@
 #   generated/p256-rootA.pem p256-intA.pem p256-leafA.pem
 #   generated/p256-rootB.pem p256-intB.pem p256-leafB.pem
 #   generated/p256-intC.pem p256-leafC.pem
+#   generated/p256-chainA.pem p256-chainB.pem p256-chainC.pem
 #       the issue 4977 chains: P-256 at every level, a P-256 intermediate
 #       under a P-384 root with an RSA leaf, and the P-384 control chain
-#       with a P-256 leaf
+#       with a P-256 leaf; each chain file holds the leaf and its
+#       intermediates the way a server presents them, without the root.
+#       These fixtures carry 7305-day validity so the expiry rules stay
+#       quiet for at least ten years.
 #   generated/network_security_config.xml   Android SPKI pin of intA
 #   report-2-rootfs.json report-2-certs.json   trustinspector report-2 fixtures
 #   report-1-rootfs.json                        trustinspector report-1 fixture
@@ -238,7 +242,7 @@ PYEOF
 printf 'basicConstraints=critical,CA:true\nkeyUsage=critical,keyCertSign,cRLSign\nsubjectKeyIdentifier=hash\nauthorityKeyIdentifier=keyid\n' > p256-ca.ext
 p256_root() { # p256_root <file> <curve> <cn>
   "$openssl_bin" genpkey -algorithm EC -pkeyopt ec_paramgen_curve:$2 -out $1.key
-  "$openssl_bin" req -x509 -new -key $1.key -subj "/CN=$3" -days 1825 \
+  "$openssl_bin" req -x509 -new -key $1.key -subj "/CN=$3" -days 7305 \
     -addext basicConstraints=critical,CA:TRUE -addext keyUsage=critical,keyCertSign,cRLSign -out "$gen/$1.pem"
 }
 p256_issue() { # p256_issue <file> <issuer-file> <days> <ext> <cn> <genpkey-args...>
@@ -247,11 +251,11 @@ p256_issue() { # p256_issue <file> <issuer-file> <days> <ext> <cn> <genpkey-args
   "$openssl_bin" req -new -key $n.key -subj "/CN=$cn" -out $n.csr
   "$openssl_bin" x509 -req -in $n.csr -CA "$gen/$i.pem" -CAkey $i.key -days $d -extfile $e -out "$gen/$n.pem"
 }
-p256_int() { p256_issue $1 $3 1460 p256-ca.ext "$4" -algorithm EC -pkeyopt ec_paramgen_curve:$2; }
+p256_int() { p256_issue $1 $3 7305 p256-ca.ext "$4" -algorithm EC -pkeyopt ec_paramgen_curve:$2; }
 p256_leaf() {
   n=$1 i=$2 cn=$3; shift 3
   printf 'basicConstraints=critical,CA:false\nkeyUsage=critical,digitalSignature\nextendedKeyUsage=serverAuth\nsubjectAltName=DNS:%s\nauthorityKeyIdentifier=keyid\n' $cn > $n.ext
-  p256_issue $n $i 90 $n.ext $cn "$@"
+  p256_issue $n $i 7305 $n.ext $cn "$@"
 }
 p256_root p256-rootA P-256 "Repro P-256 Root A"
 p256_int p256-intA P-256 p256-rootA "Repro P-256 Intermediate A"
@@ -261,6 +265,9 @@ p256_int p256-intB P-256 p256-rootB "Repro P-256 Intermediate B"
 p256_leaf p256-leafB p256-intB api.example.test -algorithm RSA -pkeyopt rsa_keygen_bits:2048
 p256_int p256-intC P-384 p256-rootB "Repro P-384 Intermediate C"
 p256_leaf p256-leafC p256-intC ok.example.test -algorithm EC -pkeyopt ec_paramgen_curve:P-256
+cat "$gen/p256-leafA.pem" "$gen/p256-intA.pem" > "$gen/p256-chainA.pem"
+cat "$gen/p256-leafB.pem" "$gen/p256-intB.pem" > "$gen/p256-chainB.pem"
+cat "$gen/p256-leafC.pem" "$gen/p256-intC.pem" > "$gen/p256-chainC.pem"
 
 # trustinspector JSON fixtures: run the real tool over a scratch rootfs that
 # holds the generated fixtures, so tests can exercise report-1 and report-2

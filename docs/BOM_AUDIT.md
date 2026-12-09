@@ -855,8 +855,16 @@ writes and keeps the full severity, otherwise every scanned CA would read
 as trust material. A scan without the plugin has no `trustDomain` fact,
 so the certificates its reader took from the host CA directories count
 through `cdx:crypto:sourceType` `ca-store` instead, the fact the Node
-reader writes for those directories. For an observed chain, CBC-011's evidence names the
-servers under `presentedBy`, from the certificate's `tls://` occurrences.
+reader writes for those directories.
+
+Two facts move a ca-store certificate back to the deployed severity of
+CBC-011, because path-only trust-store detection cannot tell shipping
+from deployment: a `tls://` occurrence, which is a server observed
+presenting the certificate, or a ca-store file that holds a leaf, which
+is a chain such as `fullchain.pem` a server was configured with. CBC-012
+stays quiet for such a certificate, and CBC-011's message names the
+presenting servers (`and was presented by tls://host:port`); its evidence
+carries the same list under `presentedBy`.
 
 CBC-005 and CBC-006 decide "classical" from the certificate's key and
 signature algorithm OIDs: the same set of OIDs whose algorithm components
