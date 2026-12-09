@@ -1,0 +1,20 @@
+docs/CUSTOM_PROPERTIES.md
+  h_6a4cc5cdf68def 1181
+lib/ecosystems/golem.js
+  h_6a4cc5cdf68def 1577-1581,1589
+lib/ecosystems/golem.poku.js
+  h_6a4cc5cdf68def 3134-3214
+types/lib/ecosystems/golem.d.ts.map
+  h_6a4cc5cdf68def 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "be4b6dfd5ab06d89e0d8a7a919507a4708e76ed9",
+  "prompts": {},
+  "humans": {
+    "h_6a4cc5cdf68def": {
+      "author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
