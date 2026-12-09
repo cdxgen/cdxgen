@@ -1,0 +1,32 @@
+docs/LESSON26.md
+  h_6a4cc5cdf68def 193-203
+lib/core/fs.js
+  h_6a4cc5cdf68def 237-244,248,261,269,273-325,330,343,356-359,371-378
+lib/core/fs.poku.js
+  h_6a4cc5cdf68def 9,751-952
+lib/inventory/dosai.js
+  h_6a4cc5cdf68def 1633,1642-1657,1672-1674,1677-1680,1682-1686,1908
+lib/inventory/dosai.poku.js
+  h_6a4cc5cdf68def 8,2220-2225,2232-2253,2255-2266,2269-2271
+types/lib/core/fs.d.ts
+  h_6a4cc5cdf68def 23-26
+types/lib/core/fs.d.ts.map
+  h_6a4cc5cdf68def 1
+types/lib/evinser/evinser.d.ts
+  h_6a4cc5cdf68def 403
+types/lib/inventory/dosai.d.ts
+  h_6a4cc5cdf68def 321,357
+types/lib/inventory/dosai.d.ts.map
+  h_6a4cc5cdf68def 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "f97aa6be11b9725b91537d42f28e0b681c6d6ead",
+  "prompts": {},
+  "humans": {
+    "h_6a4cc5cdf68def": {
+      "author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
