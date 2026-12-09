@@ -112,7 +112,10 @@
   description: >-
     Components of a package type that always has a purl are emitted without
     one, which indicates the scanner guessed at them from the filesystem
-    instead of reading a manifest.
+    instead of reading a manifest. The Go standard library component is
+    exempt: cdx-purl builds no purl for it, its purl-less identity is
+    deliberate, and a source BOM carries it exactly when a manifest or a
+    declared toolchain was read.
   severity: medium
   category: build-fidelity
   dry-run-support: full
@@ -122,7 +125,7 @@
     (
       $comps := $exists(components) ? components : [];
       $total := $count($comps);
-      $missing := $count($comps[$not($exists(purl)) and $not($arrayContains(['cryptographic-asset', 'file', 'data'], type))]);
+      $missing := $count($comps[$not($exists(purl)) and $not($arrayContains(['cryptographic-asset', 'file', 'data'], type)) and $not($exists(name) and name = 'stdlib')]);
       $notContainer := $not($arrayContains(['container', 'operating-system', 'device'], $string(metadata.component.type)));
       $notContainer and $count($comps[purl][$arrayContains(['maven', 'npm', 'pypi', 'golang', 'cargo', 'gem', 'nuget', 'composer', 'pub', 'helm', 'clojars'], $substringBefore($substringAfter(purl, 'pkg:'), '/'))]) > 0 and $total > 0 and $missing / $total > 0.1
         ? { "total": $total, "missingPurlCount": $missing, "missingPurlPercent": $round(100 * $missing / $total, 1) }

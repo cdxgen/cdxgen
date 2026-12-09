@@ -350,7 +350,7 @@ Key facts about the pack:
 | -------------- | ----------------------------------------------------------------------------------- | ----------- |
 | `BF-GEN-001`   | More than half of the components appear nowhere in `dependencies[]`                 | `manifest`  |
 | `BF-GEN-002`   | More than 20% of components have no version                                         | `heuristic` |
-| `BF-GEN-003`   | More than 10% of package components have no purl                                    | `heuristic` |
+| `BF-GEN-003`   | More than 10% of package components have no purl, except the Go stdlib              | `heuristic` |
 | `BF-GEN-004`   | No component carries a hash or identity evidence in npm/cargo scans                 | `heuristic` |
 | `BF-GEN-005`   | `metadata.lifecycles` claims `post-build` but no component has evidence             | `manifest`  |
 | `BF-GEN-006`   | A supported ecosystem's BOM has zero components (typed parent purl)                 | `absent`    |
