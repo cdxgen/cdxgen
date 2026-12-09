@@ -12,10 +12,13 @@ export declare function isRuntimeRejectedSpelling(name: any, source: any): boole
  * helpers.
  *
  * The scan reads the project's own files. Library internals are scanned
- * only when the caller turns `includeNodeModulesDir` on, and the crypto
+ * only when the caller turns `includeCryptoNodeModules` on, and the crypto
  * uses found there are attributed to the package that owns them: the
  * returned `dependencies` give every affected npm purl a `provides` row
- * naming the crypto components (issue 4963).
+ * naming the crypto components (issue 4963). The option is crypto-specific
+ * on purpose: the generic `includeNodeModulesDir` option controls
+ * dependency discovery for every ecosystem, and a crypto scan must never
+ * change that.
  *
  * @param {string} src Path to the source directory used for evidence attribution.
  * @param {object} [options] Collection options forwarded to the analyzer and evidence normalizer.
@@ -32,9 +35,12 @@ export declare function collectSourceCryptoComponents(src: string, options?: obj
  *
  * @param {string} src Path to the source directory used for evidence attribution.
  * @param {object} [options] Collection options forwarded to the analyzer and evidence normalizer.
- * @returns {Promise<Object[]>} Sorted array of cryptographic-asset component objects (empty when dosai produces no output).
+ * @returns {Promise<{components: Object[], metadataProperties: Object[]}>} Sorted crypto components, and the findings that matched no entry as properties for the project component.
  */
-export declare function collectDosaiCryptoComponents(src: string, options?: object): Promise<Object[]>;
+export declare function collectDosaiCryptoComponents(src: string, options?: object): Promise<{
+    components: Object[];
+    metadataProperties: Object[];
+}>;
 /**
  * Find crypto algorithm in the given code snippet
  *

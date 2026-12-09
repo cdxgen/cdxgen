@@ -103,9 +103,10 @@ export declare function sniffDerContainer(der: Buffer): string | undefined;
 export declare function derPrivateKeyFormat(der: Buffer): string | undefined;
 /**
  * The algorithm facts a DER private key names, read without decoding the
- * key: the AlgorithmIdentifier of a PKCS#8 PrivateKeyInfo (RFC 5952), the
+ * key: the AlgorithmIdentifier of a PKCS#8 PrivateKeyInfo (RFC 5208, in
+ * the one-shot form RFC 5958 gives), the
  * [0] parameters of an RFC 5915 SEC1 EC key, or the shape of a PKCS#1 RSA
- * (RFC 8017) or DSA key. An encrypted container (RFC 5952
+ * (RFC 8017) or DSA key. An encrypted container (RFC 5958
  * EncryptedPrivateKeyInfo) names the encryption of the file, not the key,
  * and is not walked here. No key value is ever read.
  *

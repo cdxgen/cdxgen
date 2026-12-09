@@ -1,5 +1,7 @@
 declare const ALGORITHM_FAMILIES: Set<any>;
 export { ALGORITHM_FAMILIES as algorithmFamilies };
+declare const FAMILY_RULES: (string | ((c: any) => any))[][];
+export { FAMILY_RULES as familyRules };
 /**
  * The classical security strength SP 800-57 Part 1 Rev. 5 Table 2 gives a
  * key size, or undefined for a size that is not a positive integer or a

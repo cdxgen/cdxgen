@@ -103,6 +103,20 @@ export declare function dosaiMethodsSectionsArgument(): string;
  */
 export declare function runsEvidenceAnalysis(options: Object): boolean;
 /**
+ * Whether the crypto analysis keeps its data-flow graph and a durable copy
+ * of its report.
+ *
+ * Only an evidence run does. This is `options.evidence` on purpose, not
+ * {@link runsEvidenceAnalysis}: the cbom command turns evidence on, so its
+ * crypto report is kept next to the semantics slices with the flows, while
+ * `--include-crypto` alone asked for the assets, not the dossier, and
+ * reads neither (issue 4956).
+ *
+ * @param {Object} options Scan options after profile expansion
+ * @returns {boolean} True when the scan runs the evidence analysis
+ */
+export declare function runsCryptoEvidenceAnalysis(options: Object): boolean;
+/**
  * The top-level sections a dosai methods report left out, empty for a full
  * report. dosai v4 reports have no `OmittedSections`, so they count as full.
  *
@@ -296,6 +310,15 @@ export declare function createDosaiCryptoAnalysis(src: string, outputFile: strin
  * @returns {Object|undefined} Parsed crypto analysis JSON, or undefined when the analysis fails
  */
 export declare function analyzeDosaiCrypto(src: string, options?: Object): Object | undefined;
+/**
+ * Keep the crypto report of an evidence run next to the semantics slices.
+ * Exported for tests.
+ *
+ * @param {string} outputFile Path of the report dosai wrote in its temporary directory.
+ * @param {Object} options Run options; the report persists only when `semanticsSlicesFile` names a durable location.
+ * @returns {string|undefined} The durable path when the report was written there.
+ */
+export declare function persistDosaiCryptoReport(outputFile: string, options: Object, src: any): string | undefined;
 /**
  * The tool component naming the dosai behind a methods report.
  *
