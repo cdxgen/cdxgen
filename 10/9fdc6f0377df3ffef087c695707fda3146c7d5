@@ -1,0 +1,40 @@
+lib/inventory/inventoryStats.poku.js
+  s_10561a1339084b::t_1119cc7306947f 40-44,79-81
+lib/inventory/cbomutils.js
+  s_10561a1339084b::t_496b5ff0b65303 230-235
+  s_10561a1339084b::t_e2eb4b432f16d6 734
+  s_10561a1339084b::t_ad87c37bc86f74 1407
+docs/CBOM_CERTIFICATES.md
+  s_10561a1339084b::t_1c87315e297586 332-340
+  s_10561a1339084b::t_1b404c1901d738 342-345
+  s_10561a1339084b::t_8f1d89e11221b5 341
+lib/inventory/pqcMigration.js
+  s_10561a1339084b::t_f2eab48c037e56 498-503
+lib/inventory/analyzer.js
+  s_10561a1339084b::t_1d040e0eeb739b 8410-8431
+  s_10561a1339084b::t_a9f3fd53df24cd 4784-4791,4795-4797
+  s_10561a1339084b::t_34db4d6d886e26 4792-4794
+lib/inventory/cbomutils.poku.js
+  s_10561a1339084b::t_6a342bb886ef87 3013-3059
+docs/CUSTOM_PROPERTIES.md
+  s_10561a1339084b::t_524fbfbcb74f7b 2666
+lib/inventory/inventoryStats.js
+  s_10561a1339084b::t_0a69b1c73d8d7b 78-84
+  s_10561a1339084b::t_c799285f714a7e 72
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "109fdc6f0377df3ffef087c695707fda3146c7d5",
+  "prompts": {},
+  "sessions": {
+    "s_10561a1339084b": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_43c73342-1674-427e-b7ca-5e790acbb43f",
+        "model": "GLM-5.3-Flash"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
