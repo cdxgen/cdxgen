@@ -1,9 +1,18 @@
 lib/inventory/analyzer.js
   s_ae8a472151ba68::t_2e358e8282cd51 5165-5261,5476-5479,6209-6217,9447-9462,9472-9486,9489-9529,9548-9550,10219-10322,10326,10355-10358,10361,10374,10390
+  s_dd590df7129a19::t_d88277fb9a8d9d 10286-10290,10301-10303,10308
+  s_dd590df7129a19::t_c97a0381f2b2c1 10355-10358,10361,10374,10390
+  s_dd590df7129a19::t_7ecc4b66d1e3d5 9473-9480
+  s_dd590df7129a19::t_668e6a667c401d 5166-5261,5476-5479,9447-9462,9472,9481-9486,9489-9500,9506-9520,9524-9529,9548-9550,10219-10285,10291-10300,10304-10307,10309-10322,10326
+  s_dd590df7129a19::t_e4bc92e1e7193a 9501-9505,9521-9523
+  s_dd590df7129a19::t_406de427db8ea7 6209-6217
+  s_026eb26da21e82::t_79545956b22881 5165
 lib/inventory/analyzer.poku.js
   s_ae8a472151ba68::t_7c3ff4e87f36b1 5292-5444
+  s_dd590df7129a19::t_e49c08d1028087 5292-5444
 types/lib/inventory/analyzer.d.ts.map
   s_ae8a472151ba68::t_ebbe746c8c26dc 1
+  s_dd590df7129a19::t_0637d6c1c3bb7e 1
 ---
 {
   "schema_version": "authorship/3.0.0",
@@ -11,11 +20,27 @@ types/lib/inventory/analyzer.d.ts.map
   "base_commit_sha": "f37293527afc13e9af9e8d32dffb34a7741cfcfc",
   "prompts": {},
   "sessions": {
+    "s_026eb26da21e82": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_2ff36e36-bc5c-4371-8f4f-22ad0a5d126a",
+        "model": "GLM-5.3-Flash"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    },
     "s_ae8a472151ba68": {
       "agent_id": {
         "tool": "opencode",
         "id": "sess_093dccfd-a6ac-4853-aa69-59f35294e6ee",
         "model": "GLM-5.4"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    },
+    "s_dd590df7129a19": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_737ade5d-2dc4-474d-81c9-aa5661e84d52",
+        "model": "GLM-5.3-Flash"
       },
       "human_author": "Team AppThreat <cloud@appthreat.com>"
     }
