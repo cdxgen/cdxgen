@@ -1,0 +1,19 @@
+docs/CBOM_CERTIFICATES.md
+  s_548f234918e448::t_f757e998d2d279 337-341
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "4117ba5527d77ccf63efb8aeeaf57024e6a71957",
+  "prompts": {},
+  "sessions": {
+    "s_548f234918e448": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_11d54db5-2fcd-47c4-8fad-df0388ffd681",
+        "model": "GLM-5.3-Flash"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
