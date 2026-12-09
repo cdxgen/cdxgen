@@ -1,0 +1,23 @@
+lib/inventory/cryptoIdentity.poku.js
+  s_60d39908563c3c::t_c7527f3fb5888f 881-968,973-982
+  s_60d39908563c3c::t_a5ae91532cd5b7 969-972
+lib/inventory/cryptoIdentity.js
+  s_60d39908563c3c::t_ce34fd7ec60ee0 686-694
+  s_60d39908563c3c::t_0900afb6d44a51 149-152,154,159-162,171,176
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "340db8c6fa5d5a159120c2eaef258513c76818f9",
+  "prompts": {},
+  "sessions": {
+    "s_60d39908563c3c": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_0c49b6a9-598c-48b2-8af4-e51629d5552d",
+        "model": "GLM-5.3-Flash"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
