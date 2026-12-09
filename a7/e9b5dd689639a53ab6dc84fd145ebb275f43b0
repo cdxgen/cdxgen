@@ -1,0 +1,28 @@
+lib/inventory/certificates.poku.js
+  s_599473c4ceab56::t_bd0b9344eeeb12 7-11
+  s_599473c4ceab56::t_c3d80f125284bf 1951
+  s_599473c4ceab56::t_e6c7aede8644c6 1971,2053,2102,2118-2125,2138,2155,2178-2184
+  s_599473c4ceab56::t_f53ff4232cf39b 2100-2101,2103-2108,2110-2117,2126-2129
+  s_599473c4ceab56::t_2d224759ded249 1901-1950,1952-1970,1972-2052,2054-2099,2109,2130-2137,2139-2154,2156-2177,2185-2190
+lib/inventory/certificateParse.js
+  s_599473c4ceab56::t_60e2dbc3eb5914 911-920
+  s_599473c4ceab56::t_d905b2814eac69 500-503
+  s_599473c4ceab56::t_cf66b0b5f8d0c8 486,488
+  s_599473c4ceab56::t_d608214f966c4b 544-551
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "a7e9b5dd689639a53ab6dc84fd145ebb275f43b0",
+  "prompts": {},
+  "sessions": {
+    "s_599473c4ceab56": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_611fd1e1-0daf-4876-a942-3813681d1189",
+        "model": "GLM-5.3-Flash"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
