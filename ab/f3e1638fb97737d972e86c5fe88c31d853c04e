@@ -1,25 +1,36 @@
 docs/CBOM_CERTIFICATES.md
   h_6a4cc5cdf68def 338-342
+  s_dd590df7129a19::t_8bd60b5179d25c 338-342
 docs/CUSTOM_PROPERTIES.md
   h_6a4cc5cdf68def 2666
+  s_dd590df7129a19::t_becbb57904fea0 2666
 lib/inventory/cbomutils.js
   h_6a4cc5cdf68def 230-235,734,1407
+  s_dd590df7129a19::t_becbb57904fea0 230-235,734,1407
 lib/inventory/cbomutils.poku.js
   h_6a4cc5cdf68def 3013-3059
+  s_dd590df7129a19::t_d604b2e35b94c3 3013-3059
 lib/inventory/inventoryStats.js
   h_6a4cc5cdf68def 72,78-84
+  s_dd590df7129a19::t_becbb57904fea0 72,78-84
 lib/inventory/inventoryStats.poku.js
   h_6a4cc5cdf68def 40-44,79-81
+  s_dd590df7129a19::t_d604b2e35b94c3 40-44,79-81
 lib/inventory/pqcMigration.js
   h_6a4cc5cdf68def 498-503
+  s_dd590df7129a19::t_becbb57904fea0 498-503
 types/lib/inventory/cbomutils.d.ts.map
   h_6a4cc5cdf68def 1
+  s_dd590df7129a19::t_ed6804d67a298d 1
 types/lib/inventory/inventoryStats.d.ts
   h_6a4cc5cdf68def 27
+  s_dd590df7129a19::t_76da47ae5dd3a3 27
 types/lib/inventory/inventoryStats.d.ts.map
   h_6a4cc5cdf68def 1
+  s_dd590df7129a19::t_62a18a7d7f8cb8 1
 types/lib/inventory/pqcMigration.d.ts.map
   h_6a4cc5cdf68def 1
+  s_dd590df7129a19::t_fe7a0fc8a390d3 1
 ---
 {
   "schema_version": "authorship/3.0.0",
@@ -29,6 +40,16 @@ types/lib/inventory/pqcMigration.d.ts.map
   "humans": {
     "h_6a4cc5cdf68def": {
       "author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  },
+  "sessions": {
+    "s_dd590df7129a19": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_737ade5d-2dc4-474d-81c9-aa5661e84d52",
+        "model": "GLM-5.3-Flash"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
     }
   }
 }
