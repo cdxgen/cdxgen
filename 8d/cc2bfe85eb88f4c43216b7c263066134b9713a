@@ -1,0 +1,23 @@
+lib/ecosystems/kosi.js
+  s_ae8a472151ba68::t_2092c1e514c54b 1321-1329
+lib/ecosystems/kosi.poku.js
+  s_ae8a472151ba68::t_ca5b7d0a910396 2098-2165
+types/lib/ecosystems/kosi.d.ts.map
+  s_ae8a472151ba68::t_670bf9a985afac 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "8dcc2bfe85eb88f4c43216b7c263066134b9713a",
+  "prompts": {},
+  "sessions": {
+    "s_ae8a472151ba68": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_093dccfd-a6ac-4853-aa69-59f35294e6ee",
+        "model": "GLM-5.4"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
