@@ -1,0 +1,19 @@
+lib/inventory/analyzerScope.js
+  s_cab52400cadaea::t_00a18e0f7ccb95 407,440,450,458,466,480,488,563,586,609,611-616,653,682,690,718,739,747,849,880-881,921-922,1035,1083
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "a3e2acdd6fa457361481b462ce461104634234d6",
+  "prompts": {},
+  "sessions": {
+    "s_cab52400cadaea": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_67fb19ff-2a13-4e8e-830e-f7f477c2240a",
+        "model": "GLM-5.3-Flash"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
