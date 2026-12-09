@@ -1,0 +1,18 @@
+data/crypto-pq-algorithms.json
+  h_6a4cc5cdf68def 572,1112-1113
+docs/CBOM_CERTIFICATES.md
+  h_6a4cc5cdf68def 251-255
+lib/inventory/cryptoIdentity.poku.js
+  h_6a4cc5cdf68def 30,666-668,689,691,770-785
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "ad0eec147427b8f3fad68ecf85f827b546c97444",
+  "prompts": {},
+  "humans": {
+    "h_6a4cc5cdf68def": {
+      "author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
