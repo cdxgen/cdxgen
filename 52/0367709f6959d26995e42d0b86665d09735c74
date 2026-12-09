@@ -1,0 +1,38 @@
+data/rules/cbom-security.yaml
+  h_6a4cc5cdf68def 586-589,592-600,603,651
+docs/BOM_AUDIT.md
+  h_6a4cc5cdf68def 852-871
+docs/CBOM_CERTIFICATES.md
+  h_6a4cc5cdf68def 436-448
+docs/CUSTOM_PROPERTIES.md
+  h_6a4cc5cdf68def 344,2675
+lib/cli/cryptoCaStoreRootfs.poku.js
+  h_6a4cc5cdf68def 25,32,87-110,199-293
+lib/cli/cryptoCertsPlugin.poku.js
+  h_6a4cc5cdf68def 3,12,18-21,51-53,79,317-492
+lib/cli/managedBom.js
+  h_6a4cc5cdf68def 180-184,2957-2961,3342-3402,3405-3410,3413-3419
+lib/inventory/rootfsCerts.js
+  h_6a4cc5cdf68def 54-175
+lib/inventory/rootfsCerts.poku.js
+  h_6a4cc5cdf68def 17-21,43-169
+lib/stages/postgen/auditBom.poku.js
+  h_6a4cc5cdf68def 1-8,10,16,7902-8095
+types/lib/cli/managedBom.d.ts.map
+  h_6a4cc5cdf68def 1
+types/lib/inventory/rootfsCerts.d.ts
+  h_6a4cc5cdf68def 7-50
+types/lib/inventory/rootfsCerts.d.ts.map
+  h_6a4cc5cdf68def 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "520367709f6959d26995e42d0b86665d09735c74",
+  "prompts": {},
+  "humans": {
+    "h_6a4cc5cdf68def": {
+      "author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
