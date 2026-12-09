@@ -190,10 +190,17 @@ An evidence run keeps the raw dosai report as `dosai-crypto.json` in the
 directory of the semantics slices file, so the per-record reachability,
 data flows and findings survive the scan for cdx-audit, dep-scan and a
 reviewer to read. A relative `--semantics-slices-file` anchors at the
-scanned project directory, not at the directory the run started in. A
-run that asked only for the crypto assets (`--include-crypto` without
-`--evidence`) leaves no report behind: it reads the assets, not the
-dossier.
+directory the run started in, the same anchor golem, rusi and scalasem
+give the option, so the report and the slices it describes sit in one
+directory whatever directory the run started in. A run that asked only
+for the crypto assets (`--include-crypto` without `--evidence`) leaves
+no report behind: it reads the assets, not the dossier. The kept report
+is dosai's native crypto output: the assets, operations, materials and
+findings of the run with their data-flow slices, `Metadata.InputFullPath`
+naming the absolute path of the input dosai was given, and the source
+text of each detected use, which carries any literal the source holds,
+inline secrets included. Treat the file as confidential to the same
+degree as the scanned source tree.
 
 The crypto pass is enabled by `--include-crypto` or the `research` profile.
 The `cbom` alias is the one-shot form, which sets `includeCrypto`,

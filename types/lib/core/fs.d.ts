@@ -20,8 +20,10 @@ export declare function safeIsExecutableSync(filePath: string): boolean;
  * activity and returns undefined when blocked.
  *
  * The last component of the path is never followed when it is a symbolic
- * link: the link is replaced with a regular file. The standard streams and
- * descriptor paths, such as /dev/stdout, are written through as given.
+ * link: the link is replaced with a regular file. A regular file with other
+ * names pointing at it is replaced by a fresh file renamed over the name,
+ * so the other links keep their bytes. The standard streams and descriptor
+ * paths, such as /dev/stdout, are written through as given.
  *
  * @param {string} filePath File path to write.
  * @param {string|Buffer} data Data to write.

@@ -318,7 +318,7 @@ export declare function analyzeDosaiCrypto(src: string, options?: Object): Objec
  * @param {Object} options Run options; the report persists only when `semanticsSlicesFile` names a durable location.
  * @returns {string|undefined} The durable path when the report was written there.
  */
-export declare function persistDosaiCryptoReport(outputFile: string, options: Object, src: any): string | undefined;
+export declare function persistDosaiCryptoReport(outputFile: string, options: Object): string | undefined;
 /**
  * The tool component naming the dosai behind a methods report.
  *
@@ -354,7 +354,7 @@ export declare function dosaiToolComponents(reportFile: string, report?: Object,
  * dotnet), so the path is free to carry the combined dosai report. Returns the
  * resolved durable path when something was persisted, otherwise undefined.
  */
-export declare function persistDosaiSemanticsReport(options: any, methodsSlice: any, dataFlowSlice: any): any;
+export declare function persistDosaiSemanticsReport(options: any, methodsSlice: any, dataFlowSlice: any): string | undefined;
 /**
  * Build a purl alias map for a list of components.
  *
