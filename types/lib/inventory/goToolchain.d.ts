@@ -29,6 +29,67 @@ export declare const GO_VERSION_FILE_NAME = "VERSION";
  *   undefined when the text names no released Go toolchain
  */
 export declare function parseGoVersionOutput(text: string): string | undefined;
+export declare const GO_WORK_FILE_NAME = "go.work";
+export declare const GO_WORK_FILE_MAX_BYTES: number;
+/**
+ * The released version a `toolchain` directive names. The value is spelled
+ * with the `go` prefix, as `go env GOVERSION` spells a toolchain, so the same
+ * release reader answers: `go1.22.1` becomes `1.22.1`, `go1.28rc1` becomes
+ * `1.28rc1`, and the suffix of a rebuilt toolchain is stripped, so
+ * `go1.21.3-mycorp` becomes `1.21.3`.
+ *
+ * @param {string|undefined} toolchainDirective value of the `toolchain` line
+ *   as written, `default` included
+ * @returns {string|undefined} the version without the `go` prefix, or
+ *   undefined for `default` and for anything that names no released version
+ */
+export declare function goToolchainDirectiveVersion(toolchainDirective: string | undefined): string | undefined;
+/**
+ * The toolchain a `go` directive stands for. The `go` line names the language
+ * version a module requires, and Go reads it as a toolchain: since Go 1.21 a
+ * two-part `go 1.N` resolves to the toolchain `go1.N.0`, while before 1.21
+ * the release itself is named `1.N`, so `go 1.20` stands for `go1.20`. An
+ * explicit patch names the release as it is, and a pre-release names the
+ * toolchain released under that spelling (`go1.22rc1`).
+ *
+ * @param {string|undefined} goDirective value of the `go` line as written
+ * @returns {string|undefined} the toolchain version without the `go` prefix,
+ *   or undefined for `default` and for anything that names no version
+ */
+export declare function goDirectiveToolchainVersion(goDirective: string | undefined): string | undefined;
+/**
+ * The toolchain a module's directives declare, for versioning the source
+ * BOM's standard library. The `toolchain` line is a suggestion Go resolves
+ * first, so it wins over the `go` line, which is only a minimum.
+ *
+ * @param {{go: (string|undefined), toolchain: (string|undefined)}|undefined}
+ *   directives the shape parseGoModDirectives returns
+ * @returns {{version: string, source: string}|undefined} the declared
+ *   version without the `go` prefix and where it came from,
+ *   `toolchain-directive` or `go-directive`, or undefined when neither line
+ *   names a version
+ */
+export declare function declaredGoToolchain(directives: {
+    go: (string | undefined);
+    toolchain: (string | undefined);
+} | undefined): {
+    version: string;
+    source: string;
+} | undefined;
+/**
+ * Find the go.work file that applies to a module: the first one in the
+ * module's directory and then in each parent directory, up to and including
+ * the directory the scan started from. The go command keeps this search up to
+ * the root of the file system, but a scan must not read outside the directory
+ * it scans, so the search stops there; that is also where it stops when the
+ * scan directory is neither the module directory nor one of its ancestors.
+ *
+ * @param {string} moduleDir directory of the module's go.mod
+ * @param {string|undefined} scanDir directory the scan started from
+ * @returns {string|undefined} absolute path of the go.work file, or undefined
+ *   when there is none within the scanned tree
+ */
+export declare function findGoWorkFile(moduleDir: string, scanDir: string | undefined): string | undefined;
 /**
  * The CPE that lets a downstream scanner match a Go toolchain version. NVD
  * names the product golang:go and keeps a pre-release in the update field,

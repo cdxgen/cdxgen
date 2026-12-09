@@ -2,6 +2,14 @@
   "bomFormat": "CycloneDX",
   "components": [
     {
+      "bom-ref": "library:stdlib:v1.21.0",
+      "cpe": "cpe:2.3:a:golang:go:1.21.0:*:*:*:*:*:*:*",
+      "group": "",
+      "name": "stdlib",
+      "type": "library",
+      "version": "v1.21.0"
+    },
+    {
       "bom-ref": "pkg:golang/github.com/stretchr/testify@v1.8.4",
       "evidence": {
         "identity": [
@@ -66,7 +74,12 @@
   ],
   "dependencies": [
     {
+      "dependsOn": [],
+      "ref": "library:stdlib:v1.21.0"
+    },
+    {
       "dependsOn": [
+        "library:stdlib:v1.21.0",
         "pkg:golang/github.com/stretchr/testify@v1.8.4",
         "pkg:golang/golang.org/x/text@v0.14.0"
       ],
@@ -90,6 +103,10 @@
         {
           "name": "cdx:go:goDirective",
           "value": "1.21"
+        },
+        {
+          "name": "cdx:go:stdlibVersionSource",
+          "value": "go-directive"
         }
       ],
       "purl": "pkg:golang/cdxgen-test/gosmoke",
