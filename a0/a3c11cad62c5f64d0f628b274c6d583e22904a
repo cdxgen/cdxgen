@@ -1,5 +1,10 @@
 types/lib/ecosystems/kosi.d.ts.map
   s_ae8a472151ba68::t_f54b6835143a9b 1
+lib/ecosystems/kosi.js
+  s_8e31a817b25744::t_d090769ed1bfde 1321-1326,1328-1329
+  s_8e31a817b25744::t_87cd3de32aae35 1327
+lib/ecosystems/kosi.poku.js
+  s_8e31a817b25744::t_f3e10f1a09da05 2098-2165
 ---
 {
   "schema_version": "authorship/3.0.0",
@@ -7,6 +12,14 @@ types/lib/ecosystems/kosi.d.ts.map
   "base_commit_sha": "a0a3c11cad62c5f64d0f628b274c6d583e22904a",
   "prompts": {},
   "sessions": {
+    "s_8e31a817b25744": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_87724b7a-5afd-49ec-b672-a2e305b60dd9",
+        "model": "GLM-5.3-Flash"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    },
     "s_ae8a472151ba68": {
       "agent_id": {
         "tool": "opencode",
