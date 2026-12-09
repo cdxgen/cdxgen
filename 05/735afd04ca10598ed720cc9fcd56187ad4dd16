@@ -1,7 +1,9 @@
 test/data/cbom-certs/gen.sh
   s_ae8a472151ba68::t_9c12b94482d62f 176-177,179
+  s_f3b78323dad7f9::t_c487eb79906ca4 176-177,179
 test/data/cbom-certs/generated/composite-root.crt
   s_ae8a472151ba68::t_f8725a8b07ab57 2-117
+  s_f3b78323dad7f9::t_8ad699b28dd5e1 2-117
 ---
 {
   "schema_version": "authorship/3.0.0",
@@ -14,6 +16,14 @@ test/data/cbom-certs/generated/composite-root.crt
         "tool": "opencode",
         "id": "sess_093dccfd-a6ac-4853-aa69-59f35294e6ee",
         "model": "GLM-5.4"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    },
+    "s_f3b78323dad7f9": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_9e460fd9-e0b2-47f1-a865-26885e9e1d3c",
+        "model": "GLM-5.3-Flash"
       },
       "human_author": "Team AppThreat <cloud@appthreat.com>"
     }
