@@ -1,0 +1,16 @@
+types/lib/cli/nativeBom.d.ts.map
+  h_0926447d100ad2 1
+types/lib/inventory/goToolchain.d.ts.map
+  h_0926447d100ad2 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "d231568cbb9708d92966b5ab7a81f2790a2dc025",
+  "prompts": {},
+  "humans": {
+    "h_0926447d100ad2": {
+      "author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}

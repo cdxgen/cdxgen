@@ -1,0 +1,14 @@
+lib/cli/nativeBom.poku.js
+  h_0926447d100ad2 547-807
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "9b7eeedadf013d1886876e572bedaedfda5dbfd4",
+  "prompts": {},
+  "humans": {
+    "h_0926447d100ad2": {
+      "author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}

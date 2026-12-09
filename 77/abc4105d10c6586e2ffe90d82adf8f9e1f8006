@@ -1,0 +1,14 @@
+test/repotests/go-smoke/expected/default.json
+  h_0926447d100ad2 4-11,76-79,82,106-109
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "77abc4105d10c6586e2ffe90d82adf8f9e1f8006",
+  "prompts": {},
+  "humans": {
+    "h_0926447d100ad2": {
+      "author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
