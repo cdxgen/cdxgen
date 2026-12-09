@@ -1,0 +1,25 @@
+lib/ecosystems/golem.js
+  s_ae8a472151ba68::t_54b5643c9efe41 1608-1610
+lib/inventory/jcaAlgorithms.js
+  s_ae8a472151ba68::t_dc65282f0d13bf 46-50,64-67,186-196,198-200,208-213,223-226
+lib/inventory/jcaAlgorithms.poku.js
+  s_ae8a472151ba68::t_21dd9b716783ce 7,22-87
+types/lib/inventory/jcaAlgorithms.d.ts.map
+  s_ae8a472151ba68::t_fa05bc94c70ac6 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "e29e908322668b11f582ddd4b0e0193b418ce189",
+  "prompts": {},
+  "sessions": {
+    "s_ae8a472151ba68": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_093dccfd-a6ac-4853-aa69-59f35294e6ee",
+        "model": "GLM-5.4"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
