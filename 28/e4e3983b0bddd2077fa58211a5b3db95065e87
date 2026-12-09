@@ -1,0 +1,19 @@
+types/lib/inventory/jcaAlgorithms.d.ts.map
+  s_ae8a472151ba68::t_1b4e79ae600477 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "28e4e3983b0bddd2077fa58211a5b3db95065e87",
+  "prompts": {},
+  "sessions": {
+    "s_ae8a472151ba68": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_093dccfd-a6ac-4853-aa69-59f35294e6ee",
+        "model": "unknown"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
