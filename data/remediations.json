@@ -1970,5 +1970,29 @@
       ]
     },
     "docs": "https://cyclonedx.github.io/cdxgen/#/EVINSE"
+  },
+  "crypto.identity.set-unrecognized": {
+    "ecosystem": "generic",
+    "kind": "evidence.degraded",
+    "impact": "none",
+    "title": "A detected name stated a parameter set of a stateful scheme the identity table does not list, so it contributes no component to the CBOM",
+    "targetTier": "resolved",
+    "actions": [
+      {
+        "kind": "config",
+        "detail": "Check whether the name is a parameter set RFC 8554 or SP 800-208 approves; if it is, file an issue with the name."
+      },
+      {
+        "kind": "rerun"
+      }
+    ],
+    "verify": {
+      "rules": [],
+      "expectTier": "resolved",
+      "eventsCleared": [
+        "crypto.identity.set-unrecognized"
+      ]
+    },
+    "docs": "https://cyclonedx.github.io/cdxgen/#/EVINSE"
   }
 }
