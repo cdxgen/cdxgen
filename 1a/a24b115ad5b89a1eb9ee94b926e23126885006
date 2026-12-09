@@ -1,0 +1,23 @@
+types/lib/inventory/analyzer.d.ts.map
+  s_ae8a472151ba68::t_2f988fdbcb673c 1
+types/lib/inventory/analyzerScope.d.ts
+  s_ae8a472151ba68::t_69686410541817 82-83,86
+types/lib/inventory/analyzerScope.d.ts.map
+  s_ae8a472151ba68::t_b9b6fd1f272732 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "1aa24b115ad5b89a1eb9ee94b926e23126885006",
+  "prompts": {},
+  "sessions": {
+    "s_ae8a472151ba68": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_093dccfd-a6ac-4853-aa69-59f35294e6ee",
+        "model": "unknown"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
