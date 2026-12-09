@@ -1,0 +1,23 @@
+lib/inventory/jcaAlgorithms.js
+  s_ae8a472151ba68::t_aca405302f9ce6 46-50,64-67,186-196,198-200,208-213,223-226
+lib/inventory/jcaAlgorithms.poku.js
+  s_ae8a472151ba68::t_684eb49e8ac9f2 7,22-87
+types/lib/inventory/jcaAlgorithms.d.ts.map
+  s_ae8a472151ba68::t_4d149ed5595611 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "e991ef9e57bac906a79b04c99ab721244b862e7e",
+  "prompts": {},
+  "sessions": {
+    "s_ae8a472151ba68": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_093dccfd-a6ac-4853-aa69-59f35294e6ee",
+        "model": "GLM-5.4"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
