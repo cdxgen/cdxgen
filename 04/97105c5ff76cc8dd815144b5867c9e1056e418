@@ -1,7 +1,13 @@
 lib/inventory/certificateParse.js
   s_5a4286ef4727d6::t_b0ad7c1ad8908a 526-544,691-698,709-717,720-721
+  s_d17aaa335d1bf9::t_5d46e77448723c 526-544,691-698,709-717,720-721
 lib/inventory/certificates.poku.js
   s_5a4286ef4727d6::t_862978a79afd3e 3800-3814,3900-3969
+  s_d17aaa335d1bf9::t_c16eaa2b2d2b6a 3800-3814,3900-3943,3948-3969
+lib/inventory/derWalk.js
+  s_d17aaa335d1bf9::t_627018189a7a70 8-12,183-200,215,218,222-223,225
+types/lib/inventory/certificateParse.d.ts.map
+  s_d17aaa335d1bf9::t_4f72c71a421e43 1
 ---
 {
   "schema_version": "authorship/3.0.0",
@@ -14,6 +20,14 @@ lib/inventory/certificates.poku.js
         "tool": "opencode",
         "id": "sess_dwf-dwfrun-7a0049f0-f4f1-44c9-836b-78fa222125ab-actor_5_9",
         "model": "GLM-5.3-Flash"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    },
+    "s_d17aaa335d1bf9": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_dwf-dwfrun-7a0049f0-f4f1-44c9-836b-78fa222125ab-actor_6_8",
+        "model": "GLM-5.3"
       },
       "human_author": "Team AppThreat <cloud@appthreat.com>"
     }
