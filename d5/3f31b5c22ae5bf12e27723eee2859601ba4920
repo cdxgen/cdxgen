@@ -1,0 +1,63 @@
+docs/CUSTOM_PROPERTIES.md
+  s_8f662a11bf8c3f::t_37a849684b2c9f 2675
+  s_8f662a11bf8c3f::t_bdbe0a20c1ce95 344
+lib/cli/cryptoCertsPlugin.poku.js
+  s_8f662a11bf8c3f::t_21f0ad1b524eb1 443-491
+  s_8f662a11bf8c3f::t_f5c63e77bc0ffd 333-336,363-364,387-388
+  s_d258bafc2d8108::t_d6735cfbcfdebb 389
+lib/inventory/rootfsCerts.js
+  s_8f662a11bf8c3f::t_ca04256b48fc12 54-93,95-99,102-103,105-106,109-131,133-135,137-157
+lib/cli/cryptoCaStoreRootfs.poku.js
+  s_8f662a11bf8c3f::t_dcdfc9109d0d0b 223,228-272
+  s_d258bafc2d8108::t_9edb631d322476 273
+lib/inventory/rootfsCerts.poku.js
+  s_8f662a11bf8c3f::t_33ac7aa10f54a0 86-115,121-149
+  s_8f662a11bf8c3f::t_56649f94506100 20
+  s_8f662a11bf8c3f::t_e4323720c76558 116-120
+lib/stages/postgen/auditBom.poku.js
+  s_8f662a11bf8c3f::t_79968e2398d78d 16
+  s_8f662a11bf8c3f::t_b6491b9c68e08a 7980-8007,8011-8027,8029-8030,8033-8034,8046-8095
+  s_8f662a11bf8c3f::t_b4b40d23ec5261 8008-8010,8028,8031-8032,8035-8045
+lib/cli/managedBom.js
+  s_8f662a11bf8c3f::t_cc29e37cb632a0 180-184
+  s_8f662a11bf8c3f::t_43f83ded2f953a 3408-3409
+  s_8f662a11bf8c3f::t_18b91c025bb10d 2957-2958,2961
+  s_8f662a11bf8c3f::t_730b3c597f5f48 3342-3346,3350-3360,3370-3375,3377-3380,3383-3386,3393-3395
+  s_8f662a11bf8c3f::t_a0e1c7f62b00f6 3413-3419
+docs/CBOM_CERTIFICATES.md
+  s_8f662a11bf8c3f::t_626121fc1d89f2 442-447
+docs/BOM_AUDIT.md
+  s_8f662a11bf8c3f::t_451b3933796582 852-871
+data/rules/cbom-security.yaml
+  s_8f662a11bf8c3f::t_8261649fc1e229 586-589,592-600
+types/lib/inventory/rootfsCerts.d.ts
+  s_8f662a11bf8c3f::t_b6bebe3ccc858a 7-32,36-43
+types/lib/cli/managedBom.d.ts.map
+  s_8f662a11bf8c3f::t_ec369a5bb6cd84 1
+types/lib/inventory/rootfsCerts.d.ts.map
+  s_8f662a11bf8c3f::t_8ec2f4d8eecff0 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "d53f31b5c22ae5bf12e27723eee2859601ba4920",
+  "prompts": {},
+  "sessions": {
+    "s_8f662a11bf8c3f": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_b6f22b31-125e-4d23-94e6-6405e187459e",
+        "model": "GLM-5.3-Flash"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    },
+    "s_d258bafc2d8108": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_e9ae71d2-15a7-4735-9354-6ed6782c1ae5",
+        "model": "GLM-5.3-Flash"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
