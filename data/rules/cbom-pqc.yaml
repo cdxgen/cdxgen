@@ -72,7 +72,7 @@
 
 - id: PQC-003
   name: "Configured TLS group list leaves out the hybrid groups the stack supports"
-  description: "An explicit key-exchange group list (nginx, Apache, openssl.cnf, java.security, or a Node.js TLS option in code) replaces the library default and offers no post-quantum group, while the TLS stack the BOM records for that configuration negotiates a hybrid group by default: the configuration turns off what the installed stack can already do. The stack is the component's own cdx:crypto:tls:defaultGroups when it carries them, otherwise an OpenSSL or LibreSSL package for the server and openssl.cnf lists, a JDK for java.security and a Node.js runtime for code settings, whose cdx:crypto:tls:defaultKeyExchange is hybrid-pq. A list whose stack the BOM does not record gives no finding."
+  description: "An explicit key-exchange group list (nginx, Apache, openssl.cnf, java.security, a Node.js TLS option in code, or a crypto/tls.Config site the golem analyzer saw) replaces the library default and offers no post-quantum group, while the TLS stack the BOM records for that configuration negotiates a hybrid group by default: the configuration turns off what the installed stack can already do. The stack is the component's own cdx:crypto:tls:defaultGroups when it carries them, otherwise an OpenSSL or LibreSSL package for the server and openssl.cnf lists, a JDK for java.security, a Node.js runtime for code settings, and the Go stack the TLS default table wrote for the program (a cdx:crypto:tls:defaultSource of go@..., on the metadata component a source scan records the program with or on the binary's component a container scan records), whose cdx:crypto:tls:defaultKeyExchange is hybrid-pq. A golem site stays quiet when the program states cdx:go:godebug:tlsmlkem=0 (a source scan and golem record it on the metadata component): the stack then negotiates no hybrid group by default and the explicit classical list is no downgrade. A list whose stack the BOM does not record gives no finding."
   severity: medium
   category: cbom-pqc
   policy: nist-ir-8547
@@ -83,10 +83,20 @@
   variables:
     hybridStacks: |
       components[$prop($, 'cdx:crypto:tls:defaultKeyExchange') = 'hybrid-pq']
+    goStacks: |
+      $append(
+        $hybridStacks[$contains($safeStr($prop($, 'cdx:crypto:tls:defaultSource')), /^go@/)],
+        (
+          $mc := metadata.component;
+          ($exists($mc)
+            and $prop($mc, 'cdx:crypto:tls:defaultKeyExchange') = 'hybrid-pq'
+            and $contains($safeStr($prop($mc, 'cdx:crypto:tls:defaultSource')), /^go@/)
+          ) ? [$mc] : [])
+      )
   condition: |
     (
       $stackWords := function($source) {
-        $source = 'js-ast' ? ['node'] : $source = 'java-security' ? ['jdk', 'openjdk', 'java'] : ['openssl', 'libssl', 'libressl']
+        $source = 'js-ast' ? ['node'] : $source = 'java-security' ? ['jdk', 'openjdk', 'java'] : $source = 'golem' ? [] : ['openssl', 'libssl', 'libressl']
       };
       $stacksFor := function($source) {
         $hybridStacks[(
@@ -94,11 +104,20 @@
           $count($filter($stackWords($source), function($w) { $contains($text, $w) })) > 0
         )]
       };
+      $goProgramKeepsHybridOff := (
+        $count(components[$prop($, 'cdx:go:godebug:tlsmlkem') = '0']) > 0
+        or ($exists(metadata.component) and $prop(metadata.component, 'cdx:go:godebug:tlsmlkem') = '0')
+      );
       components[
         $prop($, 'cdx:crypto:tls:configuredHybridPq') = 'false'
         and (
           $contains($safeStr($prop($, 'cdx:crypto:tls:defaultGroups')), 'MLKEM')
           or $count($stacksFor($prop($, 'cdx:crypto:tls:configSource'))) > 0
+          or (
+            $prop($, 'cdx:crypto:tls:configSource') = 'golem'
+            and $not($goProgramKeepsHybridOff)
+            and $count($goStacks) > 0
+          )
         )
       ]
     )
