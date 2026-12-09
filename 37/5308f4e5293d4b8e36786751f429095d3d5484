@@ -4,6 +4,7 @@ lib/inventory/certificates.poku.js
   s_ae8a472151ba68::t_8b3a424f8851a7 1813-1822,1824,1838-1842,1847,1854,1857,3087-4005
 lib/inventory/derWalk.js
   s_ae8a472151ba68::t_5356a1c94fbea4 135-140,144,147,149-151,156-160,218-307,332-356
+  s_b4367951a1cb68::t_70878ac4b3e3e4 218-307,332-356
 ---
 {
   "schema_version": "authorship/3.0.0",
@@ -16,6 +17,14 @@ lib/inventory/derWalk.js
         "tool": "opencode",
         "id": "sess_093dccfd-a6ac-4853-aa69-59f35294e6ee",
         "model": "GLM-5.4"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    },
+    "s_b4367951a1cb68": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_dwf-dwfrun-7a0049f0-f4f1-44c9-836b-78fa222125ab-actor_5_7",
+        "model": "GLM-5.3-Flash"
       },
       "human_author": "Team AppThreat <cloud@appthreat.com>"
     }
