@@ -1,0 +1,44 @@
+data/cyclonedx-2.0-cryptography-defs.schema.json
+  s_3a9351ee0629ee::t_7493ddd9063f91 312
+  s_3a9351ee0629ee::t_2b1680ddefb137 323,336-337,345,348,355
+data/pqc-migration.json
+  s_3a9351ee0629ee::t_dd4a24bfc62371 23
+lib/inventory/cryptoRegistryNames.js
+  s_3a9351ee0629ee::t_de3f1a1c38cf8b 41
+lib/inventory/cbomutils.poku.js
+  s_3a9351ee0629ee::t_2187b3c14fd9ca 1447,1502
+lib/inventory/cryptoAlgorithmFamily.js
+  s_3a9351ee0629ee::t_d7e9d1adbfc2aa 34-47
+  s_3a9351ee0629ee::t_ca13f8f2807983 195
+  s_3a9351ee0629ee::t_d72e496ab32f3f 213-217
+  s_3a9351ee0629ee::t_098745950d0ff4 252-255
+  s_3a9351ee0629ee::t_5a9d14f2949c9e 278-281
+  s_3a9351ee0629ee::t_000e55f3274976 915-917
+lib/inventory/cryptoAlgorithmFamily.poku.js
+  s_3a9351ee0629ee::t_ca13f8f2807983 807
+  s_3a9351ee0629ee::t_e4b138abfc3350 15
+  s_3a9351ee0629ee::t_34b68a56cbe73d 642-644
+  s_3a9351ee0629ee::t_bcf58e8b5f23e6 657-658
+  s_3a9351ee0629ee::t_9350bd0fe4101b 717-738
+  s_3a9351ee0629ee::t_d4fe3e77367750 794-806,808-825
+docs/CBOM_CERTIFICATES.md
+  s_3a9351ee0629ee::t_81e7e70cfdc4ae 189-223
+types/lib/core/projectConfig.d.ts.map
+  s_3a9351ee0629ee::t_d7a1bed860250d 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "dad04f44284ee4cd0c326dee8b119e60b837a425",
+  "prompts": {},
+  "sessions": {
+    "s_3a9351ee0629ee": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_9281b7f7-cbbb-49bb-80ea-728ce38495c6",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
