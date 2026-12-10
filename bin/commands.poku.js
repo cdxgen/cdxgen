@@ -125,6 +125,128 @@ describe("bin commands over a CycloneDX document", () => {
     }
   });
 
+  it("cdx-validate writes a whole json report to a pipe, even to a slow reader", async () => {
+    // The report of BOM_FIXTURE is about 150 KB, more than a pipe holds. A
+    // process.exit right after the write used to cut it at the pipe's
+    // capacity.
+    const viaFile = join(workDir, "validate-pipe.json");
+    const written = await run([
+      binFor("validate"),
+      "-i",
+      BOM_FIXTURE,
+      "-r",
+      "json",
+      "-o",
+      viaFile,
+    ]);
+    assert.ok([0, 3].includes(written.status), written.stderr);
+    const expected = readFileSync(viaFile, "utf-8");
+    assert.ok(expected.length > 128 * 1024, `${expected.length} bytes`);
+    const piped = await new Promise((resolve) => {
+      const stdout = [];
+      const stderr = [];
+      const child = spawn(
+        process.argv0,
+        [binFor("validate"), "-i", BOM_FIXTURE, "-r", "json"],
+        { cwd: process.cwd(), stdio: ["ignore", "pipe", "pipe"] },
+      );
+      // Read stdout only after the child has filled the pipe, so the rest of
+      // the report waits on the reader.
+      setTimeout(
+        () => child.stdout.on("data", (chunk) => stdout.push(chunk)),
+        750,
+      );
+      child.stderr.on("data", (chunk) => stderr.push(chunk));
+      child.on("close", (status) =>
+        resolve({
+          status,
+          stdout: Buffer.concat(stdout).toString("utf-8"),
+          stderr: Buffer.concat(stderr).toString("utf-8"),
+        }),
+      );
+    });
+    assert.strictEqual(piped.status, written.status);
+    // stdout ends the report with a newline; the file does not.
+    assert.strictEqual(piped.stdout, `${expected}\n`);
+    assert.strictEqual(JSON.parse(piped.stdout).schemaValid, true);
+  });
+
+  it("cdx-validate reports a document that is not quite a CycloneDX BOM, and exits 1", async () => {
+    // The specification's own invalid-bomformat example.
+    const wrongFormat = join(workDir, "wrong-spec-format.json");
+    writeFileSync(
+      wrongFormat,
+      JSON.stringify({
+        $schema: "https://cyclonedx.org/schema/2.0/cyclonedx-2.0.schema.json",
+        specFormat: "AnotherFormat",
+        specVersion: "2.0",
+      }),
+    );
+    const runOn = (file) =>
+      run([
+        binFor("validate"),
+        "-i",
+        file,
+        "-r",
+        "json",
+        "--benchmark",
+        "none",
+      ]);
+    const format = await runOn(wrongFormat);
+    assert.strictEqual(format.status, 1, format.stderr);
+    assert.strictEqual(JSON.parse(format.stdout).schemaValid, false);
+    assert.ok(
+      format.stderr.includes(
+        'Its specFormat is "AnotherFormat", not "CycloneDX".',
+      ),
+    );
+    assert.ok(
+      format.stderr.includes("/specFormat"),
+      "the schema error names the member",
+    );
+    // A version that does not parse is not a CycloneDX version at all. One
+    // that parses but is not supported, such as "3", fails the schema check
+    // like any other invalid document.
+    const wrongVersion = join(workDir, "wrong-spec-version.json");
+    writeFileSync(
+      wrongVersion,
+      JSON.stringify({ bomFormat: "CycloneDX", specVersion: "three" }),
+    );
+    const version = await runOn(wrongVersion);
+    assert.strictEqual(version.status, 1, version.stderr);
+    assert.strictEqual(JSON.parse(version.stdout).schemaValid, false);
+    assert.ok(
+      version.stderr.includes(
+        'It names specVersion "three", which this release does not validate.',
+      ),
+    );
+  });
+
+  it("cdx-validate refuses a document of another kind without a report", async () => {
+    const notABom = join(workDir, "not-a-bom.json");
+    writeFileSync(notABom, JSON.stringify({ name: "inventory", items: [] }));
+    const spdx = join(workDir, "spdx.jsonld");
+    writeFileSync(
+      spdx,
+      JSON.stringify({
+        "@context": "https://spdx.org/rdf/3.0.1/spdx-context.jsonld",
+        "@graph": [{ type: "SpdxDocument", name: "example" }],
+      }),
+    );
+    for (const file of [notABom, spdx]) {
+      const { status, stdout, stderr } = await run([
+        binFor("validate"),
+        "-i",
+        file,
+        "-r",
+        "json",
+      ]);
+      assert.strictEqual(status, 1, file);
+      assert.strictEqual(stdout, "", file);
+      assert.ok(stderr.includes("expects a CycloneDX"), file);
+    }
+  });
+
   it("cdx-validate leaves document values out of the schema errors", async () => {
     const scriptLine =
       'curl -H "Authorization: Bearer 0123456789abcdef" https://user:hunter2@example.com';

@@ -10,6 +10,10 @@
  *   2 — schema validation failed (in --strict mode).
  *   3 — compliance findings at or above --fail-severity.
  *   4 — signature verification was requested and failed.
+ *
+ * A document that is not a CycloneDX BOM exits 1. When it carries a format
+ * identifier or a spec version, the report is still written, since its
+ * schema check names the member that is wrong.
  */
 
 import fs from "node:fs";
@@ -32,6 +36,7 @@ import { displayValue } from "../lib/helpers/bomSigner.js";
 import {
   getNonCycloneDxErrorMessage,
   isCycloneDxBom,
+  isSpdxJsonLd,
 } from "../lib/inventory/bomUtils.js";
 import {
   formatReadLossNotice,
@@ -265,6 +270,49 @@ function isLocalProtoBomInput(input) {
   return isProtoBomPath(input);
 }
 
+/**
+ * True for a JSON object that is not a CycloneDX BOM but reads as an attempt
+ * at one: it is no other known format, and it has a format identifier or a
+ * spec version. The specification's own invalid-bomformat example is such a
+ * document.
+ */
+function readsAsCycloneDx(bomJson) {
+  if (!bomJson || typeof bomJson !== "object" || isSpdxJsonLd(bomJson)) {
+    return false;
+  }
+  return (
+    bomJson.specFormat !== undefined ||
+    bomJson.bomFormat !== undefined ||
+    bomJson.specVersion !== undefined
+  );
+}
+
+/**
+ * What keeps a document readsAsCycloneDx accepted from being a CycloneDX
+ * BOM: its format identifier, or the spec version it names.
+ *
+ * @param {object} bomJson Document as given
+ * @returns {string} The second sentence of the refusal
+ */
+function cycloneDxDefect(bomJson) {
+  const formatKey =
+    bomJson.specFormat !== undefined
+      ? "specFormat"
+      : bomJson.bomFormat !== undefined
+        ? "bomFormat"
+        : undefined;
+  if (formatKey === undefined) {
+    return " It has no specFormat or bomFormat member.";
+  }
+  if (bomJson[formatKey] !== "CycloneDX") {
+    return ` Its ${formatKey} is ${JSON.stringify(bomJson[formatKey])}, not "CycloneDX".`;
+  }
+  if (bomJson.specVersion === undefined) {
+    return " It names no specVersion.";
+  }
+  return ` It names specVersion ${JSON.stringify(bomJson.specVersion)}, which this release does not validate.`;
+}
+
 const keyGiven = args.publicKey !== undefined || args.secretKey !== undefined;
 const requireSignature = args.requireSignature ?? keyGiven;
 if (requireSignature && !keyGiven) {
@@ -289,7 +337,8 @@ const publicKeyStr = loadKeyFile(args.publicKey, "Public key", "utf8");
 const secretKey = loadKeyFile(args.secretKey, "Shared secret");
 const verificationRequested = keyGiven;
 const inputIsLocalProtoBom = isLocalProtoBomInput(args.input);
-if (!isCycloneDxBom(bomJson)) {
+const isBom = isCycloneDxBom(bomJson);
+if (!isBom && !readsAsCycloneDx(bomJson)) {
   console.error(
     escapeControlCharacters(
       getNonCycloneDxErrorMessage(bomJson, "cdx-validate"),
@@ -359,6 +408,11 @@ for (const { path: refPath, ref } of report.cryptoRefErrors || []) {
     ),
   );
 }
+// Content the deep checks accept with a warning, such as a cryptographic
+// asset without an oid. Reported, never a reason to exit non-zero.
+for (const message of report.deepWarnings || []) {
+  console.error(escapeControlCharacters(`cdx-validate: warning: ${message}`));
+}
 // The deep checks and compliance rules read the 1.x-shaped model of a 2.0
 // input; the losses name the parts of the input they never saw. stderr,
 // because stdout may carry the json or sarif report.
@@ -375,14 +429,28 @@ const { shouldFail: fail, reason } = shouldFail(report, {
   requireSignature,
 });
 
-if (report.signatureVerified === false && verificationRequested) {
+// The checks below claim the exit code in this order of precedence.
+let exitStatus;
+if (!isBom) {
+  console.error(
+    escapeControlCharacters(
+      `${getNonCycloneDxErrorMessage(bomJson, "cdx-validate")}${cycloneDxDefect(bomJson)}`,
+    ),
+  );
+  exitStatus = 1;
+}
+if (
+  exitStatus === undefined &&
+  report.signatureVerified === false &&
+  verificationRequested
+) {
   console.error(
     escapeControlCharacters(
       `cdx-validate: signature verification failed — ${report.signatureDetails?.error || "no matching key"}.`,
     ),
   );
   if (requireSignature) {
-    process.exit(4);
+    exitStatus = 4;
   }
 }
 const unverifiedEntries = (report.signatureEntries || []).filter(
@@ -394,14 +462,16 @@ if (report.signatureVerified && unverifiedEntries.length) {
   );
 }
 
-if (args.strict && report.schemaValid === false) {
+if (exitStatus === undefined && args.strict && report.schemaValid === false) {
   console.error("cdx-validate: schema validation failed.");
-  process.exit(2);
+  exitStatus = 2;
 }
 
-if (fail) {
+if (exitStatus === undefined && fail) {
   console.error(escapeControlCharacters(`cdx-validate: ${reason}`));
-  process.exit(3);
+  exitStatus = 3;
 }
 
-process.exit(0);
+// exitCode instead of process.exit lets a report written to a pipe drain
+// before the process ends, as bin/audit.js does.
+process.exitCode = exitStatus ?? 0;

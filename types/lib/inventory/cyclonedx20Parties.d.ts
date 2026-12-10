@@ -35,8 +35,8 @@ export declare function toCommonContact(contact: any, stats: any): {
 /**
  * Convert a 1.x organizationalEntity to the 2.0 common organizationalEntity
  * (#/$defs/cyclonedx-common-2.0/$defs/organizationalEntity), used by
- * metadata.supplier, metadata.manufacturer and annotator.organization. It
- * keeps `url` strings and `contact`, and renames `bom-ref` to `refId`.
+ * metadata.manufacturer and annotator.organization. It keeps `url` strings
+ * and `contact`, and renames `bom-ref` to `refId`.
  */
 export declare function toCommonEntity(entity: any, stats: any): {
     refId: any;

@@ -9,6 +9,10 @@
  *   2 — schema validation failed (in --strict mode).
  *   3 — compliance findings at or above --fail-severity.
  *   4 — signature verification was requested and failed.
+ *
+ * A document that is not a CycloneDX BOM exits 1. When it carries a format
+ * identifier or a spec version, the report is still written, since its
+ * schema check names the member that is wrong.
  */
 export {};
 //# sourceMappingURL=validate.d.ts.map
