@@ -1,0 +1,53 @@
+lib/inventory/cyclonedx20Read.poku.js
+  s_b22ef018102e62::t_7bfdb230309a34 96
+docs/CDX_VALIDATE.md
+  s_b22ef018102e62::t_0d86edd16f7c9d 247
+  s_b22ef018102e62::t_413c1ae6ffe2d0 37-44
+  s_b22ef018102e62::t_643b2c9febb09d 136
+  s_b22ef018102e62::t_fa071a01c6d66f 370-373
+lib/validator/complianceRules.js
+  s_b22ef018102e62::t_c66b39252cb1e0 1401-1404,1407,1410,1429,1431-1435,1448
+lib/validator/reporters.poku.js
+  s_b22ef018102e62::t_6fbbe68d449695 106-113
+lib/validator/index.poku.js
+  s_b22ef018102e62::t_d63e39ad64d5b7 408-410
+  s_b22ef018102e62::t_026e00af9fed85 367-368
+  s_b22ef018102e62::t_4c8f41c7de6cbe 362-366,369-376,378-407,411-412
+  s_b22ef018102e62::t_da6c417350d33b 377
+lib/validator/bomValidator.js
+  s_b22ef018102e62::t_ec068e21f3c4c8 679-684,686-688,690,693-698,706-708,716,722-723,729-730
+lib/validator/complianceRules.poku.js
+  s_b22ef018102e62::t_08e750a26ad8d7 375-400
+lib/validator/reporters/json.js
+  s_b22ef018102e62::t_5d178eb707de63 18-19
+lib/validator/bomValidator.poku.js
+  s_b22ef018102e62::t_1704481b547cda 8
+  s_b22ef018102e62::t_88dcb5a4a7cac8 440-443,457-460,484-487,491-493
+  s_b22ef018102e62::t_50f953f882e895 416-439,444-456,461-483,488-490,494-499
+  s_b22ef018102e62::t_d8a3cecae560bd 500-501
+lib/validator/index.js
+  s_b22ef018102e62::t_105ef90ac6a713 228
+  s_b22ef018102e62::t_388e4e5fd42b32 128,135-136
+  s_b22ef018102e62::t_caae26496b796a 311-313
+  s_b22ef018102e62::t_3a4fa505653635 171-177
+  s_b22ef018102e62::t_88dcb5a4a7cac8 244-250
+  s_b22ef018102e62::t_586008bcdbec8b 153
+test/data/cyclonedx-2.0-read/deep-check-exceptions.json
+  s_b22ef018102e62::t_8510f828fed610 3
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "4a25d2ccd8eb157eae000ded3adff5448172fac9",
+  "prompts": {},
+  "sessions": {
+    "s_b22ef018102e62": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_be906e46-a540-454e-adab-3de95e067ac5",
+        "model": "GLM-5.4"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
