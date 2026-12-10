@@ -1,0 +1,43 @@
+lib/inventory/cyclonedx20Common.js
+  s_b22ef018102e62::t_8fa605761d29f9 74-76
+lib/inventory/cyclonedx20.poku.js
+  s_b22ef018102e62::t_7bfdb230309a34 1345,1366
+  s_b22ef018102e62::t_84748a91e52fb4 2066-2069,2084,2091,2096-2108,2113,2116-2118,2121-2140,2146-2169,2175-2179,2181-2183,2185-2187,2190-2193,2198-2202
+  s_b22ef018102e62::t_88dcb5a4a7cac8 2111-2112,2141-2145,2170-2174,2194-2197
+  s_b22ef018102e62::t_9b63eafac5b130 2109-2110
+  s_b22ef018102e62::t_633c93e1698223 2188-2189
+  s_b22ef018102e62::t_8bed45dea0582a 1976
+  s_b22ef018102e62::t_62068415da42f0 2180,2184
+  s_b22ef018102e62::t_bfae38176bc5e9 2114-2115,2119-2120
+  s_b22ef018102e62::t_a239b14fded2bf 2070-2083,2086-2090,2092-2093
+  s_b22ef018102e62::t_61f83d8820facf 2524-2526,2534,2545,2547
+  s_b22ef018102e62::t_1a4b14c14de4f3 39
+lib/inventory/cyclonedx20Render.js
+  s_b22ef018102e62::t_21078e39121d60 183,195-233,235-250
+  s_b22ef018102e62::t_440ebb535b2631 234,251-275
+  s_b22ef018102e62::t_70f0f2da430ff9 7-8
+  s_b22ef018102e62::t_e5ec17fb2d4c6f 358-360,369-380
+  s_b22ef018102e62::t_c57a2fe43b8122 141-142
+  s_b22ef018102e62::t_3c857e91c7556a 69-71,80-85,104-106,109
+  s_b22ef018102e62::t_da9759f8551b4a 29-32
+  s_b22ef018102e62::t_52347241a95f7a 28
+  s_b22ef018102e62::t_d2c984389dc5ca 276
+lib/inventory/cyclonedx20Parties.js
+  s_b22ef018102e62::t_ab7db6a7495541 217-218
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "68dfdb2a31ae559af0c1c25045735ba24cc8929f",
+  "prompts": {},
+  "sessions": {
+    "s_b22ef018102e62": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_be906e46-a540-454e-adab-3de95e067ac5",
+        "model": "GLM-5.4"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
