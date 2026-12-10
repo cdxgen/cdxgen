@@ -1,0 +1,33 @@
+bin/validate.js
+  s_b22ef018102e62::t_67656ae7291d8c 340-341
+  s_b22ef018102e62::t_4bab01d9a79eb6 13-16
+  s_b22ef018102e62::t_d2e142977098d0 39
+  s_b22ef018102e62::t_57d484b4bcbb07 432-441,453,465,467,470,472,475-477
+  s_b22ef018102e62::t_88dcb5a4a7cac8 414,442-446
+  s_b22ef018102e62::t_86394252533a19 411-413,415
+  s_b22ef018102e62::t_37ea7d1692d5c6 273-315
+bin/commands.poku.js
+  s_b22ef018102e62::t_88dcb5a4a7cac8 186-194,199-201,203-206
+  s_b22ef018102e62::t_5c5f91fd0fadf4 146,153-154,156,161-165
+  s_b22ef018102e62::t_01755fe1215f33 169-170
+  s_b22ef018102e62::t_28c4fce01f2c94 168
+  s_b22ef018102e62::t_be6b3fe1a362dc 207-209,213,220
+  s_b22ef018102e62::t_3f4c6d6276b2ee 128-141,143-145,147-152,155,157-160,166-167,171-185,195-198,202,210-212,214-219,221-249
+  s_b22ef018102e62::t_4d76992200ac98 142
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "b6bedd62d80fa5abfc1f263b37552a14d66e1017",
+  "prompts": {},
+  "sessions": {
+    "s_b22ef018102e62": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_be906e46-a540-454e-adab-3de95e067ac5",
+        "model": "GLM-5.4"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
