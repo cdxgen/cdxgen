@@ -801,8 +801,8 @@ Rules that evaluate cryptographic assets in a CBOM for weak or deprecated algori
 | CBS-006 | medium   | RSA encryption run with PKCS #1 v1.5 padding instead of OAEP (`cdx:crypto:padding` of `pkcs1v15` on an `rsaEncryption` whose primitive is `pke`) |
 | CBC-003 | high     | Certificate or key SPKI SHA-256 is one of the eight intermediates Go 1.27.3/1.26.10 distrust (CVE-2026-111943)   |
 | CBC-004 | high     | Certificate issued under a Go-distrusted key, by `issuerSpkiSha256` or `authorityKeyId` match                    |
-| CBC-005 | low      | Classical-only CA certificate valid past 2035, the date after which NIST IR 8547 (final, Tables 2 and 4) disallows quantum-vulnerable algorithms; a composite of RFC 10073 is not classical |
-| CBC-006 | medium   | Post-quantum public key certified with a classical signature                                                     |
+| CBC-005 | low      | Classical-only CA certificate valid past 2035, the date after which NIST IR 8547 (final, Tables 2 and 4) disallows quantum-vulnerable algorithms; quantum-resistant means a row of the shared post-quantum algorithm table, so the RFC 10073 composites and the stateful hash-based signatures are not classical either |
+| CBC-006 | medium   | Post-quantum public key certified with a classical signature (a composite, stateful or pre-hash key counts as post-quantum)  |
 | CBC-007 | low      | Key or signature algorithm known only by its dotted OID (composite or pre-standard)                              |
 | CBC-008 | medium   | RSA public exponent that FIPS 186-5 does not allow for signature keys: even, 2^16 or below, or 2^256 or above   |
 | CBC-009 | low      | Certificate with `cdx:crypto:parseIssues` or `cdx:crypto:certificateReadable=false`, which strict TLS stacks refuse |
@@ -886,14 +886,21 @@ quiet for a CA with deployed evidence, and CBC-011's message names the
 presenting servers (`and was presented by tls://host:port`); its
 evidence carries the same list under `presentedBy`.
 
-CBC-005 and CBC-006 decide "classical" from the certificate's key and
-signature algorithm OIDs: the same set of OIDs whose algorithm components
-carry `nistQuantumSecurityLevel: 0`. The composite signatures of RFC 10073
-(1.3.6.1.5.5.7.6.37 to .54) are their own category, not classical: CBC-005
-does not call a composite CA classical, and CBC-006 does not call a composite
-signature classical when the key it certifies is post-quantum (issue 4983).
-An algorithm with no known OID (reported
-by CBC-007) is not counted as classical by CBC-005.
+CBC-005, CBC-006, PQC-006 and PQC-007 decide "classical" from the
+certificate's key and signature algorithm OIDs through the shared
+post-quantum algorithm table (`data/crypto-pq-algorithms.json`): every row
+of the table is quantum-resistant, and only an OID outside it is
+classical. The table covers the FIPS 203/204/205 sets and their pre-hash
+forms, the RFC 10073 composites (1.3.6.1.5.5.7.6.37 to .54), and the
+stateful hash-based signatures HSS/LMS, XMSS and XMSS^MT, which NIST IR
+8547 (final, October 2026, Table 3) lists as the post-quantum signature
+algorithms beside ML-DSA and SLH-DSA; the paragraph after the table covers
+the pre-hash forms. So CBC-005 does not call a composite, stateful or
+pre-hash CA classical, and CBC-006 does not call a composite, stateful or
+pre-hash signature classical when the key it certifies is post-quantum
+(issue 4983, issue 5040). An algorithm whose OID is outside the table,
+such as SM2 (reported by CBC-007), still counts as classical for these
+rules.
 
 CBS-007 fires on the `protocol` component the cbom scan builds for a
 configuration file that names key-exchange groups explicitly
@@ -1013,8 +1020,8 @@ The post-quantum migration pack reads the facts cdxgen writes about the transiti
 | PQC-003 | medium   | nist-ir-8547 | A configured group list (nginx, Apache, openssl.cnf, java.security, Node.js code, golem crypto/tls sites) that leaves out the hybrid groups its TLS stack negotiates by default |
 | PQC-004 | low      | cnsa-2.0     | A configured group list that keeps classical-only groups beside the hybrid groups                                                                       |
 | PQC-005 | low      | nist-ir-8547 | A pre-standard hybrid (X25519Kyber768Draft00) as a default, configured or observed group                                                                |
-| PQC-006 | medium   | nist-ir-8547 | A root, intermediate or code-signing certificate valid past 2030 with classical key and signature algorithms only                                       |
-| PQC-007 | low      | nist-ir-8547 | A leaf certificate or key with a classical algorithm valid past the 2030 deprecation                                                                    |
+| PQC-006 | medium   | nist-ir-8547 | A root, intermediate or code-signing certificate valid past 2030 with classical key and signature algorithms only (quantum-resistant means a row of the shared post-quantum algorithm table, so the composites and the stateful hash-based signatures are not classical) |
+| PQC-007 | low      | nist-ir-8547 | A leaf certificate or key with a classical algorithm valid past the 2030 deprecation (a composite, stateful or pre-hash algorithm is not classical)                                                     |
 | PQC-008 | low      | nist-ir-8547 | A package repository signing key whose algorithm is quantum-vulnerable                                                                                  |
 | PQC-009 | low      | nist-ir-8547 | SSH key exchange without mlkem768x25519-sha256 or sntrup761x25519-sha512, or a classical SSH host key                                                   |
 | PQC-010 | low      | cnsa-2.0     | An algorithm recorded outside the CNSA suites (`cdx:crypto:cnsa:status=outside-cnsa`)                                                                   |

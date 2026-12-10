@@ -379,14 +379,17 @@
       "subject": cryptoProperties.certificateProperties.subjectName
     }
 
-# Post-quantum OIDs (ML-DSA RFC 9881, SLH-DSA RFC 9909, ML-KEM RFC 9935), the
-# composite signatures of RFC 10073 (a post-quantum and a classical algorithm
-# in one signature), and the classical-only cutoff. NIST IR 8547 (final,
-# October 2026) Tables 2 and 4 disallow quantum-vulnerable signature and
-# key-establishment algorithms after 2035.
+# The classical-only cutoff and the quantum-resistant classification. An
+# algorithm is quantum-resistant when its OID is a row of the shared
+# post-quantum algorithm table (data/crypto-pq-algorithms.json): the FIPS
+# 203/204/205 sets and their pre-hash forms, the RFC 10073 composites, and
+# the stateful hash-based signatures of IR 8547 Table 3 (HSS/LMS RFC 9708,
+# XMSS and XMSS^MT RFC 9802). NIST IR 8547 (final, October 2026) Tables 2
+# and 4 disallow quantum-vulnerable signature and key-establishment
+# algorithms after 2035.
 - id: CBC-005
   name: "Classical-only CA certificate valid past the post-quantum transition"
-  description: "A CA certificate whose key and signature algorithms are both classical, and neither is a composite of a post-quantum and a classical algorithm (RFC 10073), stays valid past 2035 (its notValidAfter is 2036-01-01T00:00:00Z or later), after which NIST IR 8547 (final, October 2026, Tables 2 and 4) disallows quantum-vulnerable algorithms."
+  description: "A CA certificate whose key and signature algorithms are both classical, and neither is a row of the shared post-quantum algorithm table (the FIPS 203/204/205 sets and their pre-hash forms, the RFC 10073 composites, and the stateful hash-based signatures HSS/LMS, XMSS and XMSS^MT), stays valid past 2035 (its notValidAfter is 2036-01-01T00:00:00Z or later), after which NIST IR 8547 (final, October 2026, Tables 2 and 4) disallows quantum-vulnerable algorithms."
   severity: low
   category: cbom-security
   dry-run-support: full
@@ -398,10 +401,8 @@
         and $prop($, 'cdx:crypto:certRole') in ['root', 'intermediate']
         and $prop($, 'cdx:crypto:publicKeyAlgorithmOid') != null
         and $prop($, 'cdx:crypto:signatureAlgorithmOid') != null
-        and $not($pqTransitionOid($prop($, 'cdx:crypto:publicKeyAlgorithmOid')))
-        and $not($pqTransitionOid($prop($, 'cdx:crypto:signatureAlgorithmOid')))
-        and $not($compositeSignatureOid($prop($, 'cdx:crypto:publicKeyAlgorithmOid')))
-        and $not($compositeSignatureOid($prop($, 'cdx:crypto:signatureAlgorithmOid')))
+        and $not($quantumResistantOid($prop($, 'cdx:crypto:publicKeyAlgorithmOid')))
+        and $not($quantumResistantOid($prop($, 'cdx:crypto:signatureAlgorithmOid')))
         and $certEndMillis(cryptoProperties.certificateProperties.notValidAfter) != null
         and $certEndMillis(cryptoProperties.certificateProperties.notValidAfter) >= $toMillis($cutoff)
       ]
@@ -421,17 +422,16 @@
 
 - id: CBC-006
   name: "Post-quantum key certified with a classical signature"
-  description: "The certificate's public key is post-quantum but its signature algorithm is classical (a composite of RFC 10073 is not classical: it authenticates with a post-quantum algorithm too), so the authentication of that key is only as strong as the classical signature."
+  description: "The certificate's public key is a row of the shared post-quantum algorithm table (the FIPS 203/204/205 sets and their pre-hash forms, the RFC 10073 composites, and the stateful hash-based signatures HSS/LMS, XMSS and XMSS^MT) but its signature algorithm is classical, so the authentication of that key is only as strong as the classical signature."
   severity: medium
   category: cbom-security
   dry-run-support: full
   condition: |
     components[
       cryptoProperties.assetType = 'certificate'
-      and $pqTransitionOid($prop($, 'cdx:crypto:publicKeyAlgorithmOid'))
+      and $quantumResistantOid($prop($, 'cdx:crypto:publicKeyAlgorithmOid'))
       and $prop($, 'cdx:crypto:signatureAlgorithmOid') != null
-      and $not($pqTransitionOid($prop($, 'cdx:crypto:signatureAlgorithmOid')))
-      and $not($compositeSignatureOid($prop($, 'cdx:crypto:signatureAlgorithmOid')))
+      and $not($quantumResistantOid($prop($, 'cdx:crypto:signatureAlgorithmOid')))
     ]
   location: |
     {

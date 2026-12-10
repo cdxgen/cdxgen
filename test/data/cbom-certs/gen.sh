@@ -32,9 +32,25 @@
 #       intermediates the way a server presents them, without the root.
 #       These fixtures carry 7305-day validity so the expiry rules stay
 #       quiet for at least ten years.
+#   generated/hss-lms-root.pem xmss-root.pem xmssmt-root.pem
+#   generated/hashslhdsa-root.pem hashmldsa65-root.pem ecdsa-p384-root.pem
+#   generated/hss-lms-mldsa65-leaf.pem xmss-mldsa65-leaf.pem
+#   generated/xmssmt-mldsa65-leaf.pem hashslhdsa-mldsa65-leaf.pem
+#   generated/hashmldsa65-mldsa65-leaf.pem ecdsa-p384-mldsa65-leaf.pem
+#   generated/lms-lms-leaf.pem xmss-xmss-leaf.pem xmssmt-xmssmt-leaf.pem
+#       the issue 5040 set: self-signed roots keyed and signed with the
+#       stateful hash-based signatures (HSS/LMS, XMSS, XMSS^MT) and the
+#       pre-hash forms (HashSLH-DSA, HashML-DSA), an ECDSA P-384 control
+#       root, an ML-DSA-65 leaf under each root, and a leaf keyed and
+#       signed with the root's own scheme for the three stateful schemes.
+#       Roots are notBefore 2026-12-10, notAfter 2040-06-30; leaves notAfter
+#       2032-12-31. OpenSSL issues none of these algorithms, so the
+#       Bouncy Castle generator issues them (see below).
 #   generated/network_security_config.xml   Android SPKI pin of intA
 #   report-2-rootfs.json report-2-certs.json   trustinspector report-2 fixtures
 #   report-1-rootfs.json                        trustinspector report-1 fixture
+#   report-stateful-certs.json                  trustinspector report over the
+#       issue 5040 certificates
 #
 # Private keys are generated in a temporary directory that is deleted on
 # exit; nothing secret is ever written into the repository.
@@ -45,9 +61,11 @@
 # Regenerate when the shape of the set changes, and commit the new
 # fixtures in full.
 #
-# Needs openssl >= 3.5 (ML-DSA/SLH-DSA/ML-KEM) and keytool. Set
-# TRUSTINSPECTOR_R1 / TRUSTINSPECTOR_R2 to rebuilt trustinspector binaries to
-# refresh the JSON fixtures; without them the certificate fixtures are still
+# Needs openssl >= 3.5 (ML-DSA/SLH-DSA/ML-KEM), keytool, and a JDK (javac
+# and java) with the Bouncy Castle jdk18on jars for the issue 5040
+# certificates. Set TRUSTINSPECTOR_R1 / TRUSTINSPECTOR_R2 /
+# TRUSTINSPECTOR_STATEFUL to rebuilt trustinspector binaries to refresh the
+# JSON fixtures; without them the certificate fixtures are still
 # regenerated and the JSON capture step prints a notice.
 set -euo pipefail
 out=$(cd "$(dirname "$0")" && pwd)
@@ -270,6 +288,36 @@ cat "$gen/p256-leafA.pem" "$gen/p256-intA.pem" > "$gen/p256-chainA.pem"
 cat "$gen/p256-leafB.pem" "$gen/p256-intB.pem" > "$gen/p256-chainB.pem"
 cat "$gen/p256-leafC.pem" "$gen/p256-intC.pem" > "$gen/p256-chainC.pem"
 
+# The issue 5040 certificates: the stateful hash-based signatures HSS/LMS,
+# XMSS and XMSS^MT and the pre-hash forms HashSLH-DSA and HashML-DSA, which
+# no OpenSSL release signs. GenStatefulPqCerts.java issues them with
+# Bouncy Castle through the JCA (LMS, ML-DSA, SLH-DSA and their pre-hash
+# forms) and the lightweight XMSS API, laying the XMSS and XMSS^MT public
+# keys out the way RFC 9802 section 5 requires. It verifies every signature
+# with the issuer's public key parsed back from the SubjectPublicKeyInfo
+# encoding, and checks that each stateful signature carries the next
+# unused one-time index, before writing the file. The jars are read from
+# $BC_VERSION in the local Maven repository, or from the BC_CP classpath;
+# see the README.
+BC_VERSION=${BC_VERSION:-1.85}
+if [ -z "${BC_CP:-}" ]; then
+  bc_jar() { printf '%s\n' "$HOME/.m2/repository/org/bouncycastle/$1-jdk18on/$BC_VERSION/$1-jdk18on-$BC_VERSION.jar"; }
+  BC_CP="$(bc_jar bcprov):$(bc_jar bcpkix):$(bc_jar bcutil)"
+fi
+bc_jars_readable() {
+  local IFS=: jar
+  for jar in $BC_CP; do [ -r "$jar" ] || return 1; done
+  return 0
+}
+if command -v javac >/dev/null 2>&1 && command -v java >/dev/null 2>&1 && bc_jars_readable; then
+  mkdir -p "$tmp/classes"
+  javac -cp "$BC_CP" -d "$tmp/classes" "$out/GenStatefulPqCerts.java"
+  java -cp "$BC_CP:$tmp/classes" GenStatefulPqCerts "$gen"
+else
+  echo "javac or the Bouncy Castle $BC_VERSION jars not found: keeping the committed issue 5040 certificates" >&2
+  echo "fetch the jars with: mvn org.apache.maven.plugins:maven-dependency-plugin:3.9.0:get -Dartifact=org.bouncycastle:<bcprov|bcpkix|bcutil>-jdk18on:$BC_VERSION" >&2
+fi
+
 # trustinspector JSON fixtures: run the real tool over a scratch rootfs that
 # holds the generated fixtures, so tests can exercise report-1 and report-2
 # inputs without a binary.
@@ -291,6 +339,32 @@ if [ -n "${TRUSTINSPECTOR_R1:-}" ] && [ -x "$TRUSTINSPECTOR_R1" ]; then
   "$TRUSTINSPECTOR_R1" rootfs "$scratch" > "$out/report-1-rootfs.json"
 else
   echo "TRUSTINSPECTOR_R1 not set: keeping the committed report-1 fixture" >&2
+fi
+
+# The issue 5040 capture: the certs mode over the fifteen stateful and
+# pre-hash certificates, so tests can exercise the trustinspector records of
+# these schemes without a binary. The report is only valid for the
+# certificates committed beside it.
+if [ -n "${TRUSTINSPECTOR_STATEFUL:-}" ] && [ -x "$TRUSTINSPECTOR_STATEFUL" ]; then
+  stateful_scratch="$tmp/stateful-rootfs"
+  mkdir -p "$stateful_scratch/etc/ssl/certs"
+  cp "$gen/hss-lms-root.pem" "$gen/xmss-root.pem" "$gen/xmssmt-root.pem" \
+     "$gen/hashslhdsa-root.pem" "$gen/hashmldsa65-root.pem" "$gen/ecdsa-p384-root.pem" \
+     "$gen/hss-lms-mldsa65-leaf.pem" "$gen/xmss-mldsa65-leaf.pem" "$gen/xmssmt-mldsa65-leaf.pem" \
+     "$gen/hashslhdsa-mldsa65-leaf.pem" "$gen/hashmldsa65-mldsa65-leaf.pem" \
+     "$gen/ecdsa-p384-mldsa65-leaf.pem" "$gen/lms-lms-leaf.pem" "$gen/xmss-xmss-leaf.pem" \
+     "$gen/xmssmt-xmssmt-leaf.pem" "$stateful_scratch/etc/ssl/certs/"
+  (
+    cd "$stateful_scratch/etc/ssl/certs"
+    "$TRUSTINSPECTOR_STATEFUL" certs --root "$stateful_scratch" \
+      hss-lms-root.pem xmss-root.pem xmssmt-root.pem hashslhdsa-root.pem \
+      hashmldsa65-root.pem ecdsa-p384-root.pem hss-lms-mldsa65-leaf.pem \
+      xmss-mldsa65-leaf.pem xmssmt-mldsa65-leaf.pem hashslhdsa-mldsa65-leaf.pem \
+      hashmldsa65-mldsa65-leaf.pem ecdsa-p384-mldsa65-leaf.pem lms-lms-leaf.pem \
+      xmss-xmss-leaf.pem xmssmt-xmssmt-leaf.pem > "$out/report-stateful-certs.json"
+  )
+else
+  echo "TRUSTINSPECTOR_STATEFUL not set: keeping the committed report-stateful fixture" >&2
 fi
 
 echo "wrote $gen"

@@ -661,6 +661,20 @@ key. An SPKI that carries HashML-DSA gets the parse issue code
 these keys in X.509 certificates; the certificate is still inventoried and
 the issue states the fact.
 
+The stateful hash-based signatures have rows in the same table: HSS/LMS
+(RFC 8554, with the X.509 algorithm identifier 1.2.840.113549.1.9.16.3.17
+of RFC 9708), XMSS and XMSS^MT (RFC 8391, with 1.3.6.1.5.5.7.6.34 and .35
+of RFC 9802). A certificate keyed or signed with one of them is inventoried
+like any other, and the audit rules CBC-005, CBC-006, PQC-006 and PQC-007
+read the scheme as quantum-resistant through the same table (issue 5040).
+`test/data/cbom-certs/generated` carries real
+certificates for these schemes and the pre-hash forms, issued by the
+Bouncy Castle generator `GenStatefulPqCerts.java` that
+`test/data/cbom-certs/gen.sh` drives (OpenSSL issues none of these
+algorithms), and `test/data/cbom-certs/report-stateful-certs.json` is the
+trustinspector 4.5.0 capture over them; the fixture README records the
+provenance.
+
 Composite ML-DSA is named from RFC 10073, the X.509 specification (RFC
 10082, its CMS companion, repeats the OIDs): `MLDSA65-RSA3072-PSS-SHA512` and
 the rest. No NIST quantum security category is assigned to a combination, so
