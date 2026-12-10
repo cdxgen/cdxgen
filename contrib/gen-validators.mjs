@@ -24,19 +24,22 @@
  *
  * The 2.0 schemas under data/ come from the CycloneDX specification draft
  * pinned for epic cdxgen/cdxgen#4589: repository CycloneDX/specification,
- * branch 2.0-dev, commit ea8c3605829d1da13339a0790b6da73548e42a6b, files
- * schema/2.0/cyclonedx-2.0-bundled.schema.json,
- * schema/behavior-taxonomy.schema.json and schema/cryptography-defs.schema.json
- * (copied verbatim; the last one is stored as
- * data/cyclonedx-2.0-cryptography-defs.schema.json so that the 1.7 validator
- * keeps reading the 1.7-era data/cryptography-defs.schema.json). The bundled
- * schema's relative refs resolve to
+ * branch 2.0-dev, commit 589d4c57add9bd3428b9574343c7c33813702827, files
+ * schema/2.0/cyclonedx-2.0-bundled.schema.json and
+ * schema/behavior-taxonomy.schema.json (both copied verbatim). The 2.0
+ * cryptography definitions are stored as
+ * data/cyclonedx-2.0-cryptography-defs.schema.json, so that the 1.7 validator
+ * keeps reading the 1.7-era data/cryptography-defs.schema.json; that file is
+ * upstream's schema/cryptography-defs.schema.json of the previous pin with six
+ * algorithm families added locally, which its $comment on algorithmFamiliesEnum
+ * records, so it is not refreshed with the two files above unless upstream
+ * changes it. The bundled schema's relative refs resolve to
  * https://cyclonedx.org/schema/behavior-taxonomy.schema.json,
  * https://cyclonedx.org/schema/cryptography-defs.schema.json and
  * https://cyclonedx.org/schema/spdx.schema.json, which is why those are
  * registered under exactly those ids in both this generator and
  * compileSchemaValidator in lib/validator/bomValidator.js. When CycloneDX 2.0
- * is ratified, refresh all three files from the release tag, update the commit
+ * is ratified, refresh the files from the release tag, update the commit
  * named here and re-run this script.
  *
  * Usage:
