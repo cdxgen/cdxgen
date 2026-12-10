@@ -1,0 +1,43 @@
+types/bin/validate.d.ts
+  s_b22ef018102e62::t_f504abefcb2270 12-15
+types/lib/inventory/cyclonedx20Parties.d.ts
+  s_b22ef018102e62::t_f504abefcb2270 38-39
+types/lib/validator/bomValidator.d.ts
+  s_b22ef018102e62::t_f504abefcb2270 29-34,36-38,40-42
+types/lib/validator/index.d.ts
+  s_b22ef018102e62::t_f504abefcb2270 62,89
+types/lib/inventory/cyclonedx20Tables.d.ts
+  s_b22ef018102e62::t_f504abefcb2270 7
+types/lib/inventory/cyclonedx20.d.ts
+  s_b22ef018102e62::t_f504abefcb2270 28
+types/bin/validate.d.ts.map
+  s_b22ef018102e62::t_75a34aa20c75f7 1
+types/lib/inventory/cyclonedx20Common.d.ts.map
+  s_b22ef018102e62::t_8161d6cac3ba22 1
+types/lib/inventory/cyclonedx20Render.d.ts.map
+  s_b22ef018102e62::t_20df5c59dbfd18 1
+types/lib/validator/bomValidator.d.ts.map
+  s_b22ef018102e62::t_8b2435b6e222ff 1
+types/lib/validator/complianceRules.d.ts.map
+  s_b22ef018102e62::t_7a613a20e4c792 1
+types/lib/validator/index.d.ts.map
+  s_b22ef018102e62::t_df3cae900dc26d 1
+types/lib/validator/reporters/json.d.ts.map
+  s_b22ef018102e62::t_acfc4e831a6c8e 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "1a4e7236a9266c1c00a3c4a7570c5fbd661e792b",
+  "prompts": {},
+  "sessions": {
+    "s_b22ef018102e62": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_be906e46-a540-454e-adab-3de95e067ac5",
+        "model": "GLM-5.4"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
