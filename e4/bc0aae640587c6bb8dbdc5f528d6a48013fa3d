@@ -1,0 +1,94 @@
+docs/BOM_AUDIT.md
+  s_46769154fa98c3::t_8815abc0ede0a5 1023-1024
+  s_46769154fa98c3::t_4c8150f7a4b75f 804-805
+  s_46769154fa98c3::t_63bc145c24450a 889-903
+data/rules/cbom-security.yaml
+  s_46769154fa98c3::t_3fa2cf026b0327 425,432,434
+  s_46769154fa98c3::t_0acc4803b798a8 382-389,392
+  s_46769154fa98c3::t_47e6c1af21f92f 404-405
+docs/CBOM_CERTIFICATES.md
+  s_46769154fa98c3::t_6f30cae01fc06b 664-677
+test/data/cbom-certs/README.md
+  s_46769154fa98c3::t_0f8ca2ce726aa9 3,9,15-16,21-53,63-67
+lib/stages/postgen/auditBomPqc.poku.js
+  s_46769154fa98c3::t_30dad64a06cb8c 2,9-13
+  s_46769154fa98c3::t_01e04624ffe7a7 931-934
+  s_46769154fa98c3::t_0c6ee87b273831 1429,1462,1479,1483-1484,1496
+  s_46769154fa98c3::t_879f10b9b69fee 1026-1034,1036-1037
+  s_46769154fa98c3::t_a208be2b6d3f36 1093,1101-1102,1106-1108
+  s_46769154fa98c3::t_900195e81088e6 1464-1476,1497
+  s_46769154fa98c3::t_7bac68a2cff2e5 1004-1025,1035,1038-1092,1094-1100,1103-1105,1109-1165
+  s_46769154fa98c3::t_1ff3411fe0358a 1245-1267,1284-1305,1330-1344,1377-1408,1410-1428,1430-1461,1463,1477-1478,1485-1495,1498-1527,1535-1557
+  s_46769154fa98c3::t_cdd9569bfdf8a8 1268-1283,1306-1329,1345-1376,1409,1480-1482,1528-1534
+test/data/cbom-certs/GenStatefulPqCerts.java
+  s_46769154fa98c3::t_4c0c4a93c60140 1-70,72-384
+  s_46769154fa98c3::t_15cd33d736072c 71
+data/rules/cbom-pqc.yaml
+  s_46769154fa98c3::t_4c20a938a95630 272
+  s_46769154fa98c3::t_e93247dae29ebd 206
+  s_46769154fa98c3::t_c2004f132bc3cb 250
+  s_46769154fa98c3::t_173a51c507c0b6 228-229
+types/lib/inventory/cryptoIdentity.d.ts
+  s_46769154fa98c3::t_b70d3c0ca30286 19-23
+lib/inventory/cryptoIdentity.js
+  s_46769154fa98c3::t_e8d8b2ea9e3c90 220-224
+lib/stages/postgen/ruleEngine.js
+  s_46769154fa98c3::t_8321b95d1b1440 15
+  s_46769154fa98c3::t_ceb8bd0afb9315 536-546
+test/data/cbom-certs/gen.sh
+  s_46769154fa98c3::t_c5886ebd50268c 338-363
+  s_46769154fa98c3::t_06bc5d7938a1af 35-48,52-53,64-68
+  s_46769154fa98c3::t_4e66d8868ec67a 291-314
+test/data/cbom-certs/generated/ecdsa-p384-mldsa65-leaf.pem
+  s_46769154fa98c3::t_c3ca7914114a54 1-52
+test/data/cbom-certs/generated/ecdsa-p384-root.pem
+  s_46769154fa98c3::t_e5b0bb4015fdbc 1-13
+test/data/cbom-certs/generated/hashmldsa65-mldsa65-leaf.pem
+  s_46769154fa98c3::t_6a49cd09958875 1-119
+test/data/cbom-certs/generated/hashmldsa65-root.pem
+  s_46769154fa98c3::t_c32af1aa725a68 1-118
+test/data/cbom-certs/generated/hashslhdsa-mldsa65-leaf.pem
+  s_46769154fa98c3::t_aacc731d1dcea7 1-214
+test/data/cbom-certs/generated/hashslhdsa-root.pem
+  s_46769154fa98c3::t_bc4afdaeeb7abb 1-173
+test/data/cbom-certs/generated/hss-lms-mldsa65-leaf.pem
+  s_46769154fa98c3::t_5331481995c31f 1-77
+test/data/cbom-certs/generated/hss-lms-root.pem
+  s_46769154fa98c3::t_2a51be8fddb4fc 1-37
+test/data/cbom-certs/generated/lms-lms-leaf.pem
+  s_46769154fa98c3::t_fade6d9436affb 1-38
+test/data/cbom-certs/generated/xmss-mldsa65-leaf.pem
+  s_46769154fa98c3::t_c3ba1668be5ce5 1-102
+test/data/cbom-certs/generated/xmss-root.pem
+  s_46769154fa98c3::t_ae3bd76c5696ec 1-62
+test/data/cbom-certs/generated/xmss-xmss-leaf.pem
+  s_46769154fa98c3::t_0f29a1311dedb9 1-63
+test/data/cbom-certs/generated/xmssmt-mldsa65-leaf.pem
+  s_46769154fa98c3::t_599fae3078e211 1-153
+test/data/cbom-certs/generated/xmssmt-root.pem
+  s_46769154fa98c3::t_f750e72f0e4650 1-113
+test/data/cbom-certs/generated/xmssmt-xmssmt-leaf.pem
+  s_46769154fa98c3::t_94aa908a978162 1-114
+test/data/cbom-certs/report-stateful-certs.json
+  s_46769154fa98c3::t_265cf37dc974e4 1
+types/lib/inventory/cryptoIdentity.d.ts.map
+  s_46769154fa98c3::t_9c43effd5cf86a 1
+types/lib/stages/postgen/ruleEngine.d.ts.map
+  s_46769154fa98c3::t_2949f01646cadc 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "e4bc0aae640587c6bb8dbdc5f528d6a48013fa3d",
+  "prompts": {},
+  "sessions": {
+    "s_46769154fa98c3": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_9510f3f2-dca0-43b6-84e3-e0a63b744fc2",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
