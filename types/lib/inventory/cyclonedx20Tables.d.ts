@@ -4,7 +4,7 @@
  * lists that say which 1.x members each converter carries. Every value is
  * quoted from the pinned draft schema
  * (data/cyclonedx-2.0-bundled.schema.json, CycloneDX/specification 2.0-dev at
- * ea8c3605829d1da13339a0790b6da73548e42a6b).
+ * 589d4c57add9bd3428b9574343c7c33813702827).
  */
 /**
  * Internal key that carries 2.0-only sections (risks, blueprints, threats,

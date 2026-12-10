@@ -26,9 +26,20 @@ export declare const validateMetadata: (bomJson: object) => boolean;
 /**
  * Validate the format of all purls
  *
+ * A cryptographic asset needs neither `cryptoProperties.oid` nor
+ * `cryptoProperties.algorithmProperties`: the specification requires only
+ * `assetType`, and its own examples declare an algorithm by family and a
+ * certificate without them. Both are warnings here, since cdxgen's output
+ * always sets them.
+ *
  * @param {object} bomJson Bom json object
+ * @param {{ warnings?: string[] }} [options] `warnings`, when given, receives
+ *   the cryptographic-asset warnings, so a caller can report them without the
+ *   debug log.
  */
-export declare const validatePurls: (bomJson: object) => boolean;
+export declare const validatePurls: (bomJson: object, { warnings }?: {
+    warnings?: string[];
+}) => boolean;
 /**
  * Validate the refs in dependencies block
  *
