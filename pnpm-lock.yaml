@@ -295,38 +295,38 @@ importers:
         specifier: 2.3.1
         version: 2.3.1
       '@cdxgen/cdxgen-plugins-bin':
-        specifier: 4.4.0
-        version: 4.4.0
+        specifier: 4.5.0
+        version: 4.5.0
       '@cdxgen/cdxgen-plugins-bin-darwin-amd64':
-        specifier: 4.4.0
-        version: 4.4.0
+        specifier: 4.5.0
+        version: 4.5.0
       '@cdxgen/cdxgen-plugins-bin-darwin-arm64':
-        specifier: 4.4.0
-        version: 4.4.0
+        specifier: 4.5.0
+        version: 4.5.0
       '@cdxgen/cdxgen-plugins-bin-linux-amd64':
-        specifier: 4.4.0
-        version: 4.4.0
+        specifier: 4.5.0
+        version: 4.5.0
       '@cdxgen/cdxgen-plugins-bin-linux-arm':
-        specifier: 4.4.0
-        version: 4.4.0
+        specifier: 4.5.0
+        version: 4.5.0
       '@cdxgen/cdxgen-plugins-bin-linux-arm64':
-        specifier: 4.4.0
-        version: 4.4.0
+        specifier: 4.5.0
+        version: 4.5.0
       '@cdxgen/cdxgen-plugins-bin-linux-ppc64':
-        specifier: 4.4.0
-        version: 4.4.0
+        specifier: 4.5.0
+        version: 4.5.0
       '@cdxgen/cdxgen-plugins-bin-linuxmusl-amd64':
-        specifier: 4.4.0
-        version: 4.4.0
+        specifier: 4.5.0
+        version: 4.5.0
       '@cdxgen/cdxgen-plugins-bin-linuxmusl-arm64':
-        specifier: 4.4.0
-        version: 4.4.0
+        specifier: 4.5.0
+        version: 4.5.0
       '@cdxgen/cdxgen-plugins-bin-windows-amd64':
-        specifier: 4.4.0
-        version: 4.4.0
+        specifier: 4.5.0
+        version: 4.5.0
       '@cdxgen/cdxgen-plugins-bin-windows-arm64':
-        specifier: 4.4.0
-        version: 4.4.0
+        specifier: 4.5.0
+        version: 4.5.0
       '@cdxgen/safer-exec':
         specifier: 1.3.0
         version: 1.3.0
@@ -558,64 +558,64 @@ packages:
     resolution: {integrity: sha512-aAjX8L5v28l02FUMTbwlNgq+WDSOFbsdsBtBfglXMPFQAkERwjdbJN3dAFZ3/E17i0XFZyowGtd6UdOqjfVjjQ==, tarball: https://registry.npmjs.org/@cdxgen/cdx-purl/-/cdx-purl-0.0.6.tgz}
     engines: {bun: '>=1.0.0', deno: '>=1.40.0', node: '>=20'}
 
-  '@cdxgen/cdxgen-plugins-bin-darwin-amd64@4.4.0':
-    resolution: {integrity: sha512-QTAdeD6u5HWh+feovHxzXbsMoIr2BinwARwzMuaH1tVvgcUfvN9zuznZ10Cye8l2673NJNt3O4q0r9N8X0raSQ==, tarball: https://registry.npmjs.org/@cdxgen/cdxgen-plugins-bin-darwin-amd64/-/cdxgen-plugins-bin-darwin-amd64-4.4.0.tgz}
+  '@cdxgen/cdxgen-plugins-bin-darwin-amd64@4.5.0':
+    resolution: {integrity: sha512-RO6P/q9TWzCP6W1P3mURydXrhha8E8SW9xzYXEph2UEf35ynKOxSeBVfXVhtr/ZfSUhawv4fq5hEMDgjy02OUg==, tarball: https://registry.npmjs.org/@cdxgen/cdxgen-plugins-bin-darwin-amd64/-/cdxgen-plugins-bin-darwin-amd64-4.5.0.tgz}
     cpu: [x64]
     os: [darwin]
 
-  '@cdxgen/cdxgen-plugins-bin-darwin-arm64@4.4.0':
-    resolution: {integrity: sha512-WeQcK8bg6lgjOOYX901/0bftuHkRQkTr+3Q/YenIu2jvoDadzVwuo4ztGXR1DSyWe3Yc0MvHOIsaT5r7ZDtSRg==, tarball: https://registry.npmjs.org/@cdxgen/cdxgen-plugins-bin-darwin-arm64/-/cdxgen-plugins-bin-darwin-arm64-4.4.0.tgz}
+  '@cdxgen/cdxgen-plugins-bin-darwin-arm64@4.5.0':
+    resolution: {integrity: sha512-Lb/+CWoYHkWECdtHx1Coos8t9umEQ7tq6a+oQ0S5yC/h/+NMIPPZBqRfUXG+FY86aP4tC83VjdT1ykckRN8/nw==, tarball: https://registry.npmjs.org/@cdxgen/cdxgen-plugins-bin-darwin-arm64/-/cdxgen-plugins-bin-darwin-arm64-4.5.0.tgz}
     cpu: [arm64]
     os: [darwin]
 
-  '@cdxgen/cdxgen-plugins-bin-linux-amd64@4.4.0':
-    resolution: {integrity: sha512-J1HcL8hABR54QD/kMx/DUIGQNpcEntFtc8set87cMnwc6yz0JyoHTVYZS71wkvu7usMHG4LSIc8yFiY7r5LbWA==, tarball: https://registry.npmjs.org/@cdxgen/cdxgen-plugins-bin-linux-amd64/-/cdxgen-plugins-bin-linux-amd64-4.4.0.tgz}
+  '@cdxgen/cdxgen-plugins-bin-linux-amd64@4.5.0':
+    resolution: {integrity: sha512-lDUM2rrgP9mQ9UZF4M47Aob+iE1c2GpDJ0gICEdL+P2x2mMSVfAZUlEQ6/SI9rofrbdoN5CMBR0/Qir0nZMIIQ==, tarball: https://registry.npmjs.org/@cdxgen/cdxgen-plugins-bin-linux-amd64/-/cdxgen-plugins-bin-linux-amd64-4.5.0.tgz}
     cpu: [x64]
     os: [linux]
     libc: glibc
 
-  '@cdxgen/cdxgen-plugins-bin-linux-arm64@4.4.0':
-    resolution: {integrity: sha512-6rPqT6QSXDs27Ev4Z0UGbi8SPs2zTGXL9icXzQerWSrsIjkE5iwe1956r4l/LCofj+hSLY5ns9hZh6z/EHQ6jQ==, tarball: https://registry.npmjs.org/@cdxgen/cdxgen-plugins-bin-linux-arm64/-/cdxgen-plugins-bin-linux-arm64-4.4.0.tgz}
+  '@cdxgen/cdxgen-plugins-bin-linux-arm64@4.5.0':
+    resolution: {integrity: sha512-QrY9Ft+ssTDexz+bPmj+xplBimPPmOepy2oVdAW4A3qLJlRmmAcWqFqp/0/rbFoiVohO1BSn/3MhZ3grT7YACg==, tarball: https://registry.npmjs.org/@cdxgen/cdxgen-plugins-bin-linux-arm64/-/cdxgen-plugins-bin-linux-arm64-4.5.0.tgz}
     cpu: [arm64]
     os: [linux]
     libc: glibc
 
-  '@cdxgen/cdxgen-plugins-bin-linux-arm@4.4.0':
-    resolution: {integrity: sha512-K7PjZ8ymofAY/IkcYPsilxN4uxXa0jhLQ7m0gMskQQdxhznOZslEM1tXIR/eQ60Yy7t4cxCjc69BCiPi1a+McA==, tarball: https://registry.npmjs.org/@cdxgen/cdxgen-plugins-bin-linux-arm/-/cdxgen-plugins-bin-linux-arm-4.4.0.tgz}
+  '@cdxgen/cdxgen-plugins-bin-linux-arm@4.5.0':
+    resolution: {integrity: sha512-m/GhiPsqAALJ82qp8QTUpXrVwR5uIiUcyppDJlgBUjtHiPHzQtY10eApgeVwhKP7nM3M0R1IfNojVO7m5/rSog==, tarball: https://registry.npmjs.org/@cdxgen/cdxgen-plugins-bin-linux-arm/-/cdxgen-plugins-bin-linux-arm-4.5.0.tgz}
     cpu: [arm]
     os: [linux]
     libc: glibc
 
-  '@cdxgen/cdxgen-plugins-bin-linux-ppc64@4.4.0':
-    resolution: {integrity: sha512-8W7SgSXU9n2UB06jDlARU5GS+ndJtQsW+ERvI8YmW8E5PYF0qDZMw2Nr5aH7wBRgWbLpuMXOmQ4ZwO29tS0G/g==, tarball: https://registry.npmjs.org/@cdxgen/cdxgen-plugins-bin-linux-ppc64/-/cdxgen-plugins-bin-linux-ppc64-4.4.0.tgz}
+  '@cdxgen/cdxgen-plugins-bin-linux-ppc64@4.5.0':
+    resolution: {integrity: sha512-FIwgG8uc9eUGprr3ixVxMaiiuTmwQl6yGROKv3F5en0vVLMYXSbhZSrT5jTZhtbeXCFpS1yiZuOmDtuIehykNA==, tarball: https://registry.npmjs.org/@cdxgen/cdxgen-plugins-bin-linux-ppc64/-/cdxgen-plugins-bin-linux-ppc64-4.5.0.tgz}
     cpu: [ppc64]
     os: [linux]
     libc: glibc
 
-  '@cdxgen/cdxgen-plugins-bin-linuxmusl-amd64@4.4.0':
-    resolution: {integrity: sha512-KNFFqS0rEzHsdofDYomHVc/BEKCAxlyAXwRaQv7zdOhG8pJBlPbPJ+dHgGl5KR0QJplgssfuo1CVkfDAdTxi8w==, tarball: https://registry.npmjs.org/@cdxgen/cdxgen-plugins-bin-linuxmusl-amd64/-/cdxgen-plugins-bin-linuxmusl-amd64-4.4.0.tgz}
+  '@cdxgen/cdxgen-plugins-bin-linuxmusl-amd64@4.5.0':
+    resolution: {integrity: sha512-PMYiY6+qdMUdxUbScUoZlONp6fWeM2K0ZggzYHSGdOmABR5RoEy8IcoFymLM9O7jJloo2+AF8xLliXAVy3U2SQ==, tarball: https://registry.npmjs.org/@cdxgen/cdxgen-plugins-bin-linuxmusl-amd64/-/cdxgen-plugins-bin-linuxmusl-amd64-4.5.0.tgz}
     cpu: [x64]
     os: [linux]
     libc: musl
 
-  '@cdxgen/cdxgen-plugins-bin-linuxmusl-arm64@4.4.0':
-    resolution: {integrity: sha512-5AR0hanL2H9b+9E9+PCZiSZHfuYWjtXiRbOWmYHIcdAaopIH2G3ueke8qXlcdI4sDt/IUgxdO8q0OBUuFMCcHg==, tarball: https://registry.npmjs.org/@cdxgen/cdxgen-plugins-bin-linuxmusl-arm64/-/cdxgen-plugins-bin-linuxmusl-arm64-4.4.0.tgz}
+  '@cdxgen/cdxgen-plugins-bin-linuxmusl-arm64@4.5.0':
+    resolution: {integrity: sha512-bSP5eubg4VoYwHyOMUPhD58ANha3DoTz9ZIWyN0vF/asaEc5T3G2Ie07YGEy0avHyZV+1aGtW6IB82ot2V8+kg==, tarball: https://registry.npmjs.org/@cdxgen/cdxgen-plugins-bin-linuxmusl-arm64/-/cdxgen-plugins-bin-linuxmusl-arm64-4.5.0.tgz}
     cpu: [arm64]
     os: [linux]
     libc: musl
 
-  '@cdxgen/cdxgen-plugins-bin-windows-amd64@4.4.0':
-    resolution: {integrity: sha512-VI7jQZ7WPjBkDZVoV2nzSyDa7F6nF32+2rot+sPglBu/B5/Dl6PvHDnciSdpY8zRpakq7e9QBuRo8ECBn6xPRg==, tarball: https://registry.npmjs.org/@cdxgen/cdxgen-plugins-bin-windows-amd64/-/cdxgen-plugins-bin-windows-amd64-4.4.0.tgz}
+  '@cdxgen/cdxgen-plugins-bin-windows-amd64@4.5.0':
+    resolution: {integrity: sha512-arm1+GknQQqfqpyyhPFNRVwQzVWzXaQwMSlFKrKlV5kGd7DThp2/JldhXBYBo+B+2fLuep+rLoclkvMhSQ+iPw==, tarball: https://registry.npmjs.org/@cdxgen/cdxgen-plugins-bin-windows-amd64/-/cdxgen-plugins-bin-windows-amd64-4.5.0.tgz}
     cpu: [x64]
     os: [win32]
 
-  '@cdxgen/cdxgen-plugins-bin-windows-arm64@4.4.0':
-    resolution: {integrity: sha512-LjrXZy6QOp/I+BZIYMfEiHL1Ox1nxQwVRJz/HKy6kwR45e7hsx12q1bKK6gqW1EVawPHcOJ+SPyAFtQgoIzmKg==, tarball: https://registry.npmjs.org/@cdxgen/cdxgen-plugins-bin-windows-arm64/-/cdxgen-plugins-bin-windows-arm64-4.4.0.tgz}
+  '@cdxgen/cdxgen-plugins-bin-windows-arm64@4.5.0':
+    resolution: {integrity: sha512-VMrLXeY07thVPeLAFVyrMWd32w9XzIAVdNWuw0jl481tVV+ce/Y3R7C+kFQtqwmvi5q7o7RoFmGQHFNn8fsYzw==, tarball: https://registry.npmjs.org/@cdxgen/cdxgen-plugins-bin-windows-arm64/-/cdxgen-plugins-bin-windows-arm64-4.5.0.tgz}
     cpu: [arm64]
     os: [win32]
 
-  '@cdxgen/cdxgen-plugins-bin@4.4.0':
-    resolution: {integrity: sha512-smbRsprI/VMEqWz7XYfy7ZhABquOfgc4Jo5BJsdEmxOOZ20aK8iU4g+bnDYokhQzx+2auDA1Rjw+BPySE/6Nvg==, tarball: https://registry.npmjs.org/@cdxgen/cdxgen-plugins-bin/-/cdxgen-plugins-bin-4.4.0.tgz}
+  '@cdxgen/cdxgen-plugins-bin@4.5.0':
+    resolution: {integrity: sha512-Ffn7+ghMMBTdWyTH6LN+vKRqzW6teuH5CxfOTyMI6XhxByGmoyHQY/BvpSmTniAOEBHf1BqmjTyehFANLHNgNw==, tarball: https://registry.npmjs.org/@cdxgen/cdxgen-plugins-bin/-/cdxgen-plugins-bin-4.5.0.tgz}
 
   '@cdxgen/safer-exec-darwin-amd64@1.3.0':
     resolution: {integrity: sha512-g0Ur2WFpiLbJJH+MFh5qq2DKxN+oYD62lXcRDLGMyhAnkNjk8XgCT8BxgI1gqkis1NpnU5Xsju052UWAQmtaiQ==, tarball: https://registry.npmjs.org/@cdxgen/safer-exec-darwin-amd64/-/safer-exec-darwin-amd64-1.3.0.tgz}
@@ -1583,37 +1583,37 @@ snapshots:
 
   '@cdxgen/cdx-purl@0.0.6': {}
 
-  '@cdxgen/cdxgen-plugins-bin-darwin-amd64@4.4.0':
+  '@cdxgen/cdxgen-plugins-bin-darwin-amd64@4.5.0':
     optional: true
 
-  '@cdxgen/cdxgen-plugins-bin-darwin-arm64@4.4.0':
+  '@cdxgen/cdxgen-plugins-bin-darwin-arm64@4.5.0':
     optional: true
 
-  '@cdxgen/cdxgen-plugins-bin-linux-amd64@4.4.0':
+  '@cdxgen/cdxgen-plugins-bin-linux-amd64@4.5.0':
     optional: true
 
-  '@cdxgen/cdxgen-plugins-bin-linux-arm64@4.4.0':
+  '@cdxgen/cdxgen-plugins-bin-linux-arm64@4.5.0':
     optional: true
 
-  '@cdxgen/cdxgen-plugins-bin-linux-arm@4.4.0':
+  '@cdxgen/cdxgen-plugins-bin-linux-arm@4.5.0':
     optional: true
 
-  '@cdxgen/cdxgen-plugins-bin-linux-ppc64@4.4.0':
+  '@cdxgen/cdxgen-plugins-bin-linux-ppc64@4.5.0':
     optional: true
 
-  '@cdxgen/cdxgen-plugins-bin-linuxmusl-amd64@4.4.0':
+  '@cdxgen/cdxgen-plugins-bin-linuxmusl-amd64@4.5.0':
     optional: true
 
-  '@cdxgen/cdxgen-plugins-bin-linuxmusl-arm64@4.4.0':
+  '@cdxgen/cdxgen-plugins-bin-linuxmusl-arm64@4.5.0':
     optional: true
 
-  '@cdxgen/cdxgen-plugins-bin-windows-amd64@4.4.0':
+  '@cdxgen/cdxgen-plugins-bin-windows-amd64@4.5.0':
     optional: true
 
-  '@cdxgen/cdxgen-plugins-bin-windows-arm64@4.4.0':
+  '@cdxgen/cdxgen-plugins-bin-windows-arm64@4.5.0':
     optional: true
 
-  '@cdxgen/cdxgen-plugins-bin@4.4.0':
+  '@cdxgen/cdxgen-plugins-bin@4.5.0':
     optional: true
 
   '@cdxgen/safer-exec-darwin-amd64@1.3.0':
