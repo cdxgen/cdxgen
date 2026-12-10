@@ -1,0 +1,26 @@
+package.json
+  s_46769154fa98c3::t_470169cd0b94bc 184-194
+deno.json
+  s_46769154fa98c3::t_a39579d838971d 104
+lib/ecosystems/rusi.poku.js
+  s_46769154fa98c3::t_e1d7fa71962a42 34-39
+  s_46769154fa98c3::t_ecea8850f7f706 1075-1083,1085-1086
+pnpm-lock.yaml
+  s_46769154fa98c3::t_d5f233c44ae4a9 298-299,301-302,304-305,307-308,310-311,313-314,316-317,319-320,322-323,325-326,328-329,561-562,566-567,571-572,577-578,583-584,589-590,595-596,601-602,607-608,612-613,617-618,1586,1589,1592,1595,1598,1601,1604,1607,1610,1613,1616
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "e81a1b1d8f2a1f9491043602a26f587af22cccee",
+  "prompts": {},
+  "sessions": {
+    "s_46769154fa98c3": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_9510f3f2-dca0-43b6-84e3-e0a63b744fc2",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
