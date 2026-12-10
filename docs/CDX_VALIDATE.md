@@ -34,6 +34,14 @@ all, so every listed pointer resolves in the document. `readLossCount` in the
 `json` report, the count on stderr and `validateBomAdvanced()` cover every
 loss.
 
+A cryptographic asset needs neither `cryptoProperties.oid` nor
+`cryptoProperties.algorithmProperties`: the specification requires only
+`assetType`, and its examples declare an algorithm by family and a certificate
+without them. The deep checks accept such an asset with a warning. It never
+changes an exit code. `validateBomAdvanced()` returns the messages as
+`deepWarnings`, the `json` report lists them under `deepWarnings`, and
+`cdx-validate` prints each one on stderr.
+
 It is distributed as:
 
 - an npm entry point (`cdx-validate` — installed alongside `cdxgen`)
@@ -125,6 +133,7 @@ A stable, documented JSON schema:
   "readLosses": [],
   "readLossCount": 0,
   "validationErrors": [],
+  "deepWarnings": [],
   "summary": { "total": 95, "pass": 28, "fail": 2, "manual": 65, "errors": 1 },
   "benchmarks": [ { "id": "scvs-l2", "name": "OWASP SCVS Level 2", "pass": 15, "fail": 1, "manual": 46, "scorePct": 94, "controls": [ … ] } ],
   "findings": [
@@ -235,7 +244,7 @@ Eight controls extracted from CRA Annex I and the ENISA SBOM guidance:
 
 | Id            | Check                                                               |
 | ------------- | ------------------------------------------------------------------- |
-| `CRA-MIN-001` | `metadata.supplier.name` (or `manufacturer.name`) is declared.      |
+| `CRA-MIN-001` | `metadata.supplier.name` (or `manufacturer.name`) is declared, or the supplier of `metadata.component`, which is the only form a 2.0 document has. |
 | `CRA-MIN-002` | Manufacturer has a contact (email / phone / URL).                   |
 | `CRA-MIN-003` | BOM has a `serialNumber` of shape `urn:uuid:<uuid>`.                |
 | `CRA-MIN-004` | BOM has a non-empty `dependencies[]` covering ≥ 75 % of components. |
@@ -358,8 +367,10 @@ that the rules cite every one of those elements, and
 [AI_BOM.md](AI_BOM.md) maps all fifty elements onto a cdxgen AI-BOM. Every
 `cisa-ai` rule, the system rules included, passes with a note on a BOM
 without model or dataset components. cdxgen does not populate the system
-producer that `CISA-AI-002` reads; add it to `metadata.supplier` after
-generation, for example by post-processing the BOM before signing it.
+producer that `CISA-AI-002` reads; add it after generation, for example by
+post-processing the BOM before signing it: to `metadata.supplier` in a 1.x
+document, and in a 2.0 document to the manufacturer or supplier party of the
+inventory subject, since 2.0 has no `metadata.supplier`.
 
 | Id            | CISA/G7 element(s)                                                                                 | CycloneDX field read                                                                                                               |
 | ------------- | -------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
