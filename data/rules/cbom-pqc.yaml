@@ -247,7 +247,7 @@
 
 - id: PQC-007
   name: "Classical certificate or key valid past its IR 8547 transition date"
-  description: "A leaf certificate's signature algorithm, or a key's algorithm, is quantum-vulnerable and the certificate or key stays valid past the date NIST IR 8547 gives the class (an end of 2031-01-01T00:00:00Z or later is past 2030, the same after-YEAR reading the IR dates get): deprecation after 2030 for the signature and key-establishment algorithms of Tables 2 and 4, disallowance after 2035. Quantum-resistant means a row of the shared post-quantum algorithm table: the FIPS 203/204/205 sets and their pre-hash forms, the RFC 10073 composites, and the stateful hash-based signatures HSS/LMS, XMSS and XMSS^MT. Renewals planned only at expiry will run past the date. Root and intermediate CA certificates are reported by PQC-006 instead."
+  description: "A leaf certificate's signature algorithm or public key, or the algorithm of a key, is quantum-vulnerable and the certificate or key stays valid past the date NIST IR 8547 gives the class (an end of 2031-01-01T00:00:00Z or later is past 2030, the same after-YEAR reading the IR dates get): deprecation after 2030 for the signature and key-establishment algorithms of Tables 2 and 4, disallowance after 2035. Quantum-resistant means a row of the shared post-quantum algorithm table: the FIPS 203/204/205 sets and their pre-hash forms, the RFC 10073 composites, and the stateful hash-based signatures HSS/LMS, XMSS and XMSS^MT. Renewals planned only at expiry will run past the date. Root and intermediate CA certificates are reported by PQC-006 instead."
   severity: low
   category: cbom-pqc
   policy: nist-ir-8547
@@ -268,8 +268,16 @@
         (
           cryptoProperties.assetType = 'certificate'
           and $not($prop($, 'cdx:crypto:certRole') in ['root', 'intermediate'])
-          and $prop($, 'cdx:crypto:signatureAlgorithmOid') != null
-          and $not($quantumResistantOid($prop($, 'cdx:crypto:signatureAlgorithmOid')))
+          and (
+            (
+              $prop($, 'cdx:crypto:signatureAlgorithmOid') != null
+              and $not($quantumResistantOid($prop($, 'cdx:crypto:signatureAlgorithmOid')))
+            )
+            or (
+              $prop($, 'cdx:crypto:publicKeyAlgorithmOid') != null
+              and $not($quantumResistantOid($prop($, 'cdx:crypto:publicKeyAlgorithmOid')))
+            )
+          )
           and $certEndMillis(cryptoProperties.certificateProperties.notValidAfter) != null
           and $certEndMillis(cryptoProperties.certificateProperties.notValidAfter) >= $toMillis($cutoff)
         )
@@ -290,6 +298,7 @@
   evidence: |
     {
       "signatureAlgorithmOid": $prop($, 'cdx:crypto:signatureAlgorithmOid'),
+      "publicKeyAlgorithmOid": $prop($, 'cdx:crypto:publicKeyAlgorithmOid'),
       "notValidAfter": $firstNonEmpty(cryptoProperties.certificateProperties.notValidAfter, cryptoProperties.relatedCryptoMaterialProperties.expirationDate)
     }
 

@@ -899,8 +899,10 @@ the pre-hash forms. So CBC-005 does not call a composite, stateful or
 pre-hash CA classical, and CBC-006 does not call a composite, stateful or
 pre-hash signature classical when the key it certifies is post-quantum
 (issue 4983, issue 5040). An algorithm whose OID is outside the table,
-such as SM2 (reported by CBC-007), still counts as classical for these
-rules.
+such as SM2 (reported by CBC-007), counts as classical for these rules.
+PQC-007 reads the key OID of a leaf certificate as well, so a classical
+key certified with a quantum-resistant signature is reported when the
+certificate stays valid past 2030.
 
 CBS-007 fires on the `protocol` component the cbom scan builds for a
 configuration file that names key-exchange groups explicitly
