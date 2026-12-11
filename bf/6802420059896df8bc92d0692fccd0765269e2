@@ -1,0 +1,55 @@
+.github/workflows/repotests.yml
+  s_f87d5d60e9095a::t_78e709097c62c7 46-47,1429-1465
+docs/CUSTOM_PROPERTIES.md
+  s_f87d5d60e9095a::t_8116d54c7b1fe6 523-524,917-918
+lib/cli/managedBom.js
+  s_f87d5d60e9095a::t_67098fb86fc33a 98,101,127,581-584,1063-1125,1900,1925-1927,1945,1960-1984
+lib/cli/managedBom.poku.js
+  s_f87d5d60e9095a::t_cf7c896cd10287 3140-3301,3827-3933
+lib/ecosystems/barrel.poku.js
+  s_f87d5d60e9095a::t_8b62ebeab86c09 5,230,235,286
+lib/ecosystems/parsers-python.js
+  s_f87d5d60e9095a::t_f2b58ce1daff96 738-1156
+lib/ecosystems/parsers-python.poku.js
+  s_f87d5d60e9095a::t_52a2f3697e262a 11,25,30,3005-3278
+lib/ecosystems/rubyutils.js
+  s_f87d5d60e9095a::t_4a66b9050b4fee 2196-2362
+lib/ecosystems/rubyutils.poku.js
+  s_f87d5d60e9095a::t_475994fce5d15b 12,30,2655-2785
+lib/ecosystems/utils.js
+  s_f87d5d60e9095a::t_f5d0ecbdec42b4 299,304,528,533
+test/data/gemspec-manifest-only/acme-gem.gemspec
+  s_f87d5d60e9095a::t_5567c5710e144c 1-13
+test/data/pyproject-manifest-only/pyproject.toml
+  s_f87d5d60e9095a::t_bde789e80893c0 1-13
+types/lib/cli/managedBom.d.ts.map
+  s_f87d5d60e9095a::t_9b56e3ad90587c 1
+types/lib/ecosystems/parsers-python.d.ts
+  s_f87d5d60e9095a::t_8cb1b6bdb6e6a8 35-88
+types/lib/ecosystems/parsers-python.d.ts.map
+  s_f87d5d60e9095a::t_43d7aad8020f2f 1
+types/lib/ecosystems/rubyutils.d.ts
+  s_f87d5d60e9095a::t_a54a3dbc228879 241-268
+types/lib/ecosystems/rubyutils.d.ts.map
+  s_f87d5d60e9095a::t_be27741a2545eb 1
+types/lib/ecosystems/utils.d.ts
+  s_f87d5d60e9095a::t_da866a981ca58d 37,40
+types/lib/ecosystems/utils.d.ts.map
+  s_f87d5d60e9095a::t_46466c7d5cf04d 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "bf6802420059896df8bc92d0692fccd0765269e2",
+  "prompts": {},
+  "sessions": {
+    "s_f87d5d60e9095a": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_ded9909d-476e-4814-83b4-acfd3acd6dcf",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
