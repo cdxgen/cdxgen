@@ -93,7 +93,7 @@
     "node-stream-zip": "npm:node-stream-zip@1.17.0",
     "@cdxgen/cdx-purl": "npm:@cdxgen/cdx-purl@0.0.6",
     "semver": "npm:semver@7.8.6",
-    "tar": "npm:tar@7.5.24",
+    "tar": "npm:tar@8.1.5",
     "yargs": "npm:yargs@18.2.0",
     "body-parser": "npm:body-parser@2.4.0",
     "compression": "npm:compression@1.8.2",
