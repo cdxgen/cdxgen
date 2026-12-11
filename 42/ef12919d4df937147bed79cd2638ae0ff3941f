@@ -1,0 +1,50 @@
+.github/workflows/repotests.yml
+  h_6a4cc5cdf68def 1396-1417
+README.md
+  h_6a4cc5cdf68def 743-761
+bin/cdxgen.js
+  h_6a4cc5cdf68def 347-352,2025-2038,2071-2080,2082-2091,2093-2122,2318,2435,2445,2552,2721,2785,2811,2840,2896,2947,2962,3010,3024,3120,3166
+docs/ADVANCED.md
+  h_6a4cc5cdf68def 510,512-522
+docs/CLI.md
+  h_6a4cc5cdf68def 211,406-408
+docs/CUSTOM_PROPERTIES.md
+  h_6a4cc5cdf68def 1022-1024,1596-1598
+lib/cli/cliOptions.poku.js
+  h_6a4cc5cdf68def 1121-1133
+lib/core/projectConfig.js
+  h_6a4cc5cdf68def 114
+lib/inventory/purlArtifacts.js
+  h_6a4cc5cdf68def 1-908
+lib/inventory/purlArtifacts.poku.js
+  h_6a4cc5cdf68def 1-414
+lib/inventory/source.js
+  h_6a4cc5cdf68def 1864,2020,2156
+lib/server/server.js
+  h_6a4cc5cdf68def 103,726,734-736,738-751,753-758,760,762-773,775-809,871-875,1095-1097
+lib/server/server.poku.js
+  h_6a4cc5cdf68def 121-132
+types/lib/core/projectConfig.d.ts.map
+  h_6a4cc5cdf68def 1
+types/lib/inventory/purlArtifacts.d.ts
+  h_6a4cc5cdf68def 1-145
+types/lib/inventory/purlArtifacts.d.ts.map
+  h_6a4cc5cdf68def 1
+types/lib/inventory/source.d.ts
+  h_6a4cc5cdf68def 1,263-276,288-304,322-331
+types/lib/inventory/source.d.ts.map
+  h_6a4cc5cdf68def 1
+types/lib/server/server.d.ts.map
+  h_6a4cc5cdf68def 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "42ef12919d4df937147bed79cd2638ae0ff3941f",
+  "prompts": {},
+  "humans": {
+    "h_6a4cc5cdf68def": {
+      "author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
