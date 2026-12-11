@@ -1,0 +1,26 @@
+lib/inventory/purlArtifacts.js
+  h_6a4cc5cdf68def 9-17,31,45,48,52,99-101,103-110,112-116,118-164,170,172-177,184,193,346-350,377-383,387,391,405,426-430,455-459,498-513,517-521,523,542-546,560-575,579-582,585,589,591-595,636-711,930-938,945-947,954-956,995,997-1000,1007-1011
+lib/inventory/purlArtifacts.poku.js
+  h_6a4cc5cdf68def 391-484
+lib/server/server.js
+  h_6a4cc5cdf68def 312-324
+lib/server/server.poku.js
+  h_6a4cc5cdf68def 483-500
+types/lib/inventory/purlArtifacts.d.ts
+  h_6a4cc5cdf68def 9-17,128-136,143-145,152-154
+types/lib/inventory/purlArtifacts.d.ts.map
+  h_6a4cc5cdf68def 1
+types/lib/server/server.d.ts.map
+  h_6a4cc5cdf68def 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "2cabae876ba81e6211f7acf083f53edf9b56d35a",
+  "prompts": {},
+  "humans": {
+    "h_6a4cc5cdf68def": {
+      "author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
