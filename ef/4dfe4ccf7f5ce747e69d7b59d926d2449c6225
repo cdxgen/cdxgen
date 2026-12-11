@@ -1,0 +1,40 @@
+bin/cdxgen.js
+  h_6a4cc5cdf68def 85,154,2497-2506
+docs/CUSTOM_PROPERTIES.md
+  h_6a4cc5cdf68def 729,938,2063-2066
+lib/evinser/evinseOptions.poku.js
+  h_6a4cc5cdf68def 663-834
+lib/evinser/evinser.js
+  h_6a4cc5cdf68def 8-14,17,79,97,103-108,128,141-144,219-222,224-232,234-240,245-270,278-280,282-284,305,307,318-323,340-344,346,353-393,395,411-417,1046-1049,1092,1594-1630,1639-1644,1650-1660,1674-1676,2068-2070,2111-2113,2282-2284,2323,3678,3710,3910-3914,5161-5359
+lib/evinser/evinser.poku.js
+  h_6a4cc5cdf68def 23,3018,3027-3066,3097-3125
+lib/inventory/atomUtils.js
+  h_6a4cc5cdf68def 28,63-68,76-151
+lib/inventory/atomUtils.poku.js
+  h_6a4cc5cdf68def 21,24,27-28,35,1744-1849
+lib/server/server.js
+  h_6a4cc5cdf68def 31,39-43,959-988
+lib/server/server.poku.js
+  h_6a4cc5cdf68def 2138-2276
+types/lib/evinser/evinser.d.ts
+  h_6a4cc5cdf68def 14-15,17-35,38,44-46,48-50,294-299,336,360,391,422,446,470,802-826
+types/lib/evinser/evinser.d.ts.map
+  h_6a4cc5cdf68def 1
+types/lib/inventory/atomUtils.d.ts
+  h_6a4cc5cdf68def 1-23
+types/lib/inventory/atomUtils.d.ts.map
+  h_6a4cc5cdf68def 1
+types/lib/server/server.d.ts.map
+  h_6a4cc5cdf68def 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "ef4dfe4ccf7f5ce747e69d7b59d926d2449c6225",
+  "prompts": {},
+  "humans": {
+    "h_6a4cc5cdf68def": {
+      "author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
