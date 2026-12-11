@@ -341,10 +341,11 @@ else
   echo "TRUSTINSPECTOR_R1 not set: keeping the committed report-1 fixture" >&2
 fi
 
-# The issue 5040 capture: the certs mode over the fifteen stateful and
+# The issue 5040 capture: the certs mode over the eighteen stateful and
 # pre-hash certificates, so tests can exercise the trustinspector records of
 # these schemes without a binary. The report is only valid for the
-# certificates committed beside it.
+# certificates committed beside it. The issue 5043 certificates (sm2,
+# sm3rsa) ride along.
 if [ -n "${TRUSTINSPECTOR_STATEFUL:-}" ] && [ -x "$TRUSTINSPECTOR_STATEFUL" ]; then
   stateful_scratch="$tmp/stateful-rootfs"
   mkdir -p "$stateful_scratch/etc/ssl/certs"
@@ -353,7 +354,8 @@ if [ -n "${TRUSTINSPECTOR_STATEFUL:-}" ] && [ -x "$TRUSTINSPECTOR_STATEFUL" ]; t
      "$gen/hss-lms-mldsa65-leaf.pem" "$gen/xmss-mldsa65-leaf.pem" "$gen/xmssmt-mldsa65-leaf.pem" \
      "$gen/hashslhdsa-mldsa65-leaf.pem" "$gen/hashmldsa65-mldsa65-leaf.pem" \
      "$gen/ecdsa-p384-mldsa65-leaf.pem" "$gen/lms-lms-leaf.pem" "$gen/xmss-xmss-leaf.pem" \
-     "$gen/xmssmt-xmssmt-leaf.pem" "$stateful_scratch/etc/ssl/certs/"
+     "$gen/xmssmt-xmssmt-leaf.pem" "$gen/sm2-root.pem" "$gen/sm2-leaf.pem" \
+     "$gen/sm3rsa-root.pem" "$stateful_scratch/etc/ssl/certs/"
   (
     cd "$stateful_scratch/etc/ssl/certs"
     "$TRUSTINSPECTOR_STATEFUL" certs --root "$stateful_scratch" \
@@ -361,7 +363,8 @@ if [ -n "${TRUSTINSPECTOR_STATEFUL:-}" ] && [ -x "$TRUSTINSPECTOR_STATEFUL" ]; t
       hashmldsa65-root.pem ecdsa-p384-root.pem hss-lms-mldsa65-leaf.pem \
       xmss-mldsa65-leaf.pem xmssmt-mldsa65-leaf.pem hashslhdsa-mldsa65-leaf.pem \
       hashmldsa65-mldsa65-leaf.pem ecdsa-p384-mldsa65-leaf.pem lms-lms-leaf.pem \
-      xmss-xmss-leaf.pem xmssmt-xmssmt-leaf.pem > "$out/report-stateful-certs.json"
+      xmss-xmss-leaf.pem xmssmt-xmssmt-leaf.pem sm2-root.pem sm2-leaf.pem \
+      sm3rsa-root.pem > "$out/report-stateful-certs.json"
   )
 else
   echo "TRUSTINSPECTOR_STATEFUL not set: keeping the committed report-stateful fixture" >&2

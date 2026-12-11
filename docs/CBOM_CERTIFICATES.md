@@ -572,13 +572,17 @@ algorithms the runtime's `X509Certificate` supports or on whether it parsed the
 certificate at all: parsed and lenient certificates link alike. The signature
 algorithm OID selects the digest and padding (PKCS #1 v1.5 with MD5, SHA-1,
 SHA-2 and SHA-3; RSASSA-PSS with its parameters; ECDSA with SHA-1, SHA-2 and
-SHA-3; Ed25519; Ed448; DSA). Only a signature the runtime cannot check lands in
+SHA-3; Ed25519; Ed448; DSA; the pure ML-DSA and SLH-DSA signatures of RFC 9881
+and RFC 9909). Only a signature the runtime cannot check lands in
 `cdx:crypto:unverifiedIssuerSpkiSha256`. Before a runtime's answer is trusted,
 a signature made once with Node.js is verified for the same key family and
 digest; a runtime that fails it (Bun returns false for a valid RSA signature
 with SHA-3) gives "cannot check" instead of "not signed". A key that costs
 milliseconds per check is left unchecked: an RSA key with an exponent above
 2^64 or a modulus above 16,384 bits, and a DSA key with a p above 3,072 bits.
+The stateful signatures (HSS/LMS, XMSS, XMSS^MT), the pre-hash forms and SM2
+stay unchecked here: Node has no verifier for the first two, and it imports an
+SM2 key from DER as an opaque key whose verify always returns false.
 The self-signed checks made while records are read and the issuer checks share
 one budget of 5,000 checks per scan. Over `test/data/cbom-nonconformant`,
 Node, Deno and Bun link the same certificates to the same issuers as the
@@ -674,6 +678,26 @@ Bouncy Castle generator `GenStatefulPqCerts.java` that
 algorithms), and `test/data/cbom-certs/report-stateful-certs.json` is the
 trustinspector 4.5.0 capture over them; the fixture README records the
 provenance.
+
+### Signature verification
+
+The plugin verifies the certificate signatures Go's `crypto/x509` cannot: pure
+SLH-DSA and HashSLH-DSA through CIRCL, HSS/LMS (RFC 8554 with the SP 800-208
+and RFC 9858 parameter sets), XMSS and XMSS^MT (RFC 8391 with the SP 800-208
+type codes), and SM2withSM3 and SM3withRSA through `emmansun/gmsm`. HashML-DSA
+stays unchecked, because RFC 9881 section 8.3 forbids it in certificates. A
+signature that fails one of these checks is a checked failure, except SM2: the
+certificate does not state the signer's distinguishing ID, so a failure under
+the default ID reads as cannot-check. A certificate whose signature verifies
+links to its issuer, so a stateful chain is verified end to end. The committed
+fixtures were issued by Bouncy Castle, which checked each signature as it
+signed.
+
+Both producers read the stateful parameter set from the key body, not the OID:
+the LMS type code of an HSS/LMS key and the type code of an XMSS or XMSS^MT key
+name the set (`LMS_SHA256_M32_H5`, `XMSS-SHA2_10_256`,
+`XMSSMT-SHA2_20/2_256`), which lands in `cdx:crypto:parameterSet`, spelled as
+the `parameterSets` keys of `data/crypto-pq-algorithms.json`.
 
 Composite ML-DSA is named from RFC 10073, the X.509 specification (RFC
 10082, its CMS companion, repeats the OIDs): `MLDSA65-RSA3072-PSS-SHA512` and

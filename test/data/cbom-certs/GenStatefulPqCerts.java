@@ -1,20 +1,20 @@
 // Generates the stateful hash-based and pre-hash certificate fixtures for
-// issue 5040 with Bouncy Castle, because OpenSSL issues none of these
-// algorithms. Private keys are held in memory only and are never written.
-// A certificate is written only after its signature verifies with the
-// issuer's public key parsed back from the SubjectPublicKeyInfo encoding
-// that the certificate carries.
+// issue 5040, and the GM/T ones for issue 5043, with Bouncy Castle,
+// because OpenSSL issues none of these algorithms. Private keys are held
+// in memory only and are never written. A certificate is written only
+// after its signature verifies with the issuer's public key parsed back
+// from the SubjectPublicKeyInfo encoding that the certificate carries.
 //
 // Issued certificates:
 //   Self-signed roots, notBefore 2026-12-10, notAfter 2040-06-30:
-//     hss-lms-root xmss-root xmssmt-root hashslhdsa-root hashmldsa65-root
-//     ecdsa-p384-root (the classical control)
+//     hss-lms-root xmss-root xmssmt-root hashslhdsa-root hashmlddsa65-root
+//     sm2-root sm3rsa-root ecdsa-p384-root (the classical control)
 //   ML-DSA-65 leaves under each root, notAfter 2032-12-31:
-//     hss-lms-mldsa65-leaf xmss-mldsa65-leaf xmssmt-mldsa65-leaf
-//     hashslhdsa-mldsa65-leaf hashmldsa65-mldsa65-leaf
-//     ecdsa-p384-mldsa65-leaf (the control leaf)
+//     hss-lms-mlddsa65-leaf xmss-mlddsa65-leaf xmssmt-mlddsa65-leaf
+//     hashslhdsa-mlddsa65-leaf hashmlddsa65-mlddsa65-leaf
+//     ecdsa-p384-mlddsa65-leaf (the control leaf)
 //   Leaves keyed and signed with one scheme, notAfter 2032-12-31:
-//     lms-lms-leaf xmss-xmss-leaf xmssmt-xmssmt-leaf
+//     lms-lms-leaf xmss-xmss-leaf xmssmt-xmssmt-leaf sm2-leaf
 //
 // Usage: java -cp <bcprov-jdk18on:bcpkix-jdk18on:bcutil-jdk18on>:<classes> GenStatefulPqCerts <output-dir>
 //
@@ -41,6 +41,7 @@ import java.security.SecureRandom;
 import java.security.Security;
 import java.security.spec.AlgorithmParameterSpec;
 import java.security.spec.ECGenParameterSpec;
+import java.security.spec.RSAKeyGenParameterSpec;
 import java.security.spec.X509EncodedKeySpec;
 import java.util.Arrays;
 import java.util.Date;
@@ -49,6 +50,7 @@ import java.util.Map;
 
 import org.bouncycastle.asn1.ASN1ObjectIdentifier;
 import org.bouncycastle.asn1.DERBitString;
+import org.bouncycastle.asn1.pkcs.PrivateKeyInfo;
 import org.bouncycastle.asn1.x500.X500Name;
 import org.bouncycastle.asn1.x509.AlgorithmIdentifier;
 import org.bouncycastle.asn1.x509.AuthorityKeyIdentifier;
@@ -86,6 +88,11 @@ import org.bouncycastle.pqc.crypto.xmss.XMSSMTSigner;
 import org.bouncycastle.pqc.crypto.xmss.XMSSParameters;
 import org.bouncycastle.pqc.crypto.xmss.XMSSPublicKeyParameters;
 import org.bouncycastle.pqc.crypto.xmss.XMSSSigner;
+import org.bouncycastle.asn1.gm.GMObjectIdentifiers;
+import org.bouncycastle.crypto.digests.SM3Digest;
+import org.bouncycastle.crypto.signers.RSADigestSigner;
+import org.bouncycastle.crypto.util.PrivateKeyFactory;
+import org.bouncycastle.crypto.util.PublicKeyFactory;
 import org.bouncycastle.pqc.jcajce.spec.LMSHSSKeyGenParameterSpec;
 import org.bouncycastle.pqc.jcajce.spec.LMSKeyGenParameterSpec;
 import org.bouncycastle.util.encoders.Base64;
@@ -117,6 +124,9 @@ public class GenStatefulPqCerts {
     // The parameter set of the lightweight public key built back from it.
     XMSSParameters xmssParams;
     XMSSMTParameters xmssmtParams;
+    // A plain lightweight signer maker for algorithms no JCA provider
+    // registers (SM3-with-RSA), whose signatures the same maker verifies.
+    java.util.function.Function<AsymmetricKeyParameter, org.bouncycastle.crypto.Signer> lightSigner;
     // Where a stateful signature states the one-time index it used, and in
     // how many octets: after the HSS Nspk word for LMS (RFC 8554 section
     // 6.2), first for XMSS and XMSS^MT (RFC 8391 sections 4.1.8 and 4.2.3;
@@ -129,6 +139,9 @@ public class GenStatefulPqCerts {
     int signatures;
 
     ContentSigner signer() throws Exception {
+      if (lightSigner != null) {
+        return plainSigner(sigAlg, lightPriv, lightSigner);
+      }
       if (jcaSign != null) {
         return new JcaContentSignerBuilder(jcaSign).setProvider("BC").build(jcaPriv);
       }
@@ -161,6 +174,10 @@ public class GenStatefulPqCerts {
     // it. The encoding is parsed back into a key, so a layout no verifier
     // can read fails the generator instead of the consumers of the fixture.
     ContentVerifierProvider verifier(SubjectPublicKeyInfo encoded) throws Exception {
+      if (lightSigner != null) {
+        AsymmetricKeyParameter parsed = PublicKeyFactory.createKey(encoded);
+        return plainVerifier(parsed, encoded, lightSigner);
+      }
       if (jcaKeyAlg != null) {
         PublicKey parsed = KeyFactory.getInstance(jcaKeyAlg, "BC")
             .generatePublic(new X509EncodedKeySpec(encoded.getEncoded("DER")));
@@ -222,6 +239,79 @@ public class GenStatefulPqCerts {
   }
 
   static final Map<String, Key> KEYS = new LinkedHashMap<>();
+
+  // ContentSigner and ContentVerifierProvider over a plain lightweight
+  // Signer, for algorithms no JCA provider registers. The verifier parses
+  // no encoding back: the caller built the key parameter itself.
+  static ContentSigner plainSigner(
+      AlgorithmIdentifier alg,
+      AsymmetricKeyParameter key,
+      java.util.function.Function<AsymmetricKeyParameter, org.bouncycastle.crypto.Signer> maker) {
+    return new ContentSigner() {
+      final ByteArrayOutputStream buf = new ByteArrayOutputStream();
+
+      public AlgorithmIdentifier getAlgorithmIdentifier() {
+        return alg;
+      }
+
+      public OutputStream getOutputStream() {
+        return buf;
+      }
+
+      public byte[] getSignature() {
+        org.bouncycastle.crypto.Signer s = maker.apply(key);
+        s.init(true, key);
+        byte[] data = buf.toByteArray();
+        s.update(data, 0, data.length);
+        try {
+          return s.generateSignature();
+        } catch (org.bouncycastle.crypto.CryptoException e) {
+          throw new IllegalStateException(e);
+        }
+      }
+    };
+  }
+
+  static ContentVerifierProvider plainVerifier(
+      AsymmetricKeyParameter pub,
+      SubjectPublicKeyInfo spki,
+      java.util.function.Function<AsymmetricKeyParameter, org.bouncycastle.crypto.Signer> maker) {
+    return new ContentVerifierProvider() {
+      public boolean hasAssociatedCertificate() {
+        return false;
+      }
+
+      public X509CertificateHolder getAssociatedCertificate() {
+        return null;
+      }
+
+      public ContentVerifier get(SubjectPublicKeyInfo key) {
+        return new ContentVerifier() {
+          final ByteArrayOutputStream buf = new ByteArrayOutputStream();
+
+          public AlgorithmIdentifier getAlgorithmIdentifier() {
+            return new AlgorithmIdentifier(key.getAlgorithm().getAlgorithm());
+          }
+
+          public OutputStream getOutputStream() {
+            return buf;
+          }
+
+          public boolean verify(byte[] signature) {
+            org.bouncycastle.crypto.Signer s = maker.apply(pub);
+            s.init(false, pub);
+            byte[] data = buf.toByteArray();
+            s.update(data, 0, data.length);
+            return s.verifySignature(signature);
+          }
+        };
+      }
+
+      public ContentVerifier get(AlgorithmIdentifier alg) {
+        return get(new SubjectPublicKeyInfo(alg, spki.getPublicKeyData()));
+      }
+    };
+  }
 
   static Key jca(String gen, AlgorithmParameterSpec spec, String sign) throws Exception {
     KeyPairGenerator kpg = KeyPairGenerator.getInstance(gen, "BC");
@@ -322,6 +412,30 @@ public class GenStatefulPqCerts {
       case "HASH-SLH-DSA":
         k = jca("HASH-SLH-DSA", SLHDSAParameterSpec.slh_dsa_sha2_128s_with_sha256, "HASH-SLH-DSA");
         break;
+      case "SM2":
+        // GB/T 32918: an sm2p256v1 key signed under the default
+        // distinguishing ID. SM3withSM2 is BC's JCA spelling; the
+        // AlgorithmIdentifier carries sm2sign-with-sm3
+        // (1.2.156.10197.1.501).
+        k = jca("EC", new ECGenParameterSpec("sm2p256v1"), "SM3withSM2");
+        break;
+      case "SM3-RSA": {
+        // GM/T 0006: SM3withRSA over an RSA-2048 key. No JCA provider
+        // registers the name, so the key comes from the JCA factory and
+        // the signature from RSADigestSigner with the SM3 OID
+        // (1.2.156.10197.1.401).
+        KeyPairGenerator kpg = KeyPairGenerator.getInstance("RSA", "BC");
+        kpg.initialize(new RSAKeyGenParameterSpec(2048, RSAKeyGenParameterSpec.F4), RND);
+        KeyPair kp = kpg.generateKeyPair();
+        k = new Key();
+        k.jcaPriv = kp.getPrivate();
+        k.lightPriv = PrivateKeyFactory.createKey(
+            PrivateKeyInfo.getInstance(k.jcaPriv.getEncoded()));
+        k.spki = SubjectPublicKeyInfo.getInstance(kp.getPublic().getEncoded());
+        k.sigAlg = new AlgorithmIdentifier(new ASN1ObjectIdentifier("1.2.156.10197.1.504"));
+        k.lightSigner = keyParam -> new RSADigestSigner(new SM3Digest(), GMObjectIdentifiers.sm3);
+        break;
+      }
       case "EC-P384":
         k = jca("EC", new ECGenParameterSpec("secp384r1"), "SHA384WITHECDSA");
         break;
@@ -415,6 +529,8 @@ public class GenStatefulPqCerts {
       {"xmssmt-root", "XMSSMT"},
       {"hashslhdsa-root", "HASH-SLH-DSA"},
       {"hashmldsa65-root", "HASH-ML-DSA"},
+      {"sm2-root", "SM2"},
+      {"sm3rsa-root", "SM3-RSA"},
       {"ecdsa-p384-root", "EC-P384"},
     };
     Map<String, Key> issued = new LinkedHashMap<>();
@@ -439,6 +555,7 @@ public class GenStatefulPqCerts {
       {"hss-lms-root", "LMS", "lms-lms-leaf"},
       {"xmss-root", "XMSS", "xmss-xmss-leaf"},
       {"xmssmt-root", "XMSSMT", "xmssmt-xmssmt-leaf"},
+      {"sm2-root", "SM2", "sm2-leaf"},
     };
     for (String[] l : leaves) {
       Key issuer = issued.get(l[0]);
