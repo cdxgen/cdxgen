@@ -1,0 +1,31 @@
+lib/managers/docker.js
+  s_803b5491920623::t_75ca0b055c6459 1900-1904,1980,2026,2534
+lib/managers/untrustedLayers.poku.js
+  s_803b5491920623::t_e953349673b140 122-135
+types/lib/managers/docker.d.ts.map
+  s_4103536ba0bfe0::t_e95c77b4012ccd 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "e5e9c350f447a17e9e33eeb4055671b6f829d86f",
+  "prompts": {},
+  "sessions": {
+    "s_4103536ba0bfe0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5042ca09-950d-4459-9876-d8af3a8c84cf",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    },
+    "s_803b5491920623": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f55a615c-2f88-48d1-bd36-c2c3bb746e7c",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
