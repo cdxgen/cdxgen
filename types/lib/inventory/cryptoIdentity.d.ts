@@ -59,6 +59,8 @@ declare const SIGNATURE_NAMES_BY_OID: {
     "1.2.840.10045.4.3.4": string;
     "1.2.840.10040.4.3": string;
     "2.16.840.1.101.3.4.3.2": string;
+    "1.2.156.10197.1.501": string;
+    "1.2.156.10197.1.504": string;
 };
 export { KEY_NAMES_BY_OID, SIGNATURE_NAMES_BY_OID };
 /**
@@ -84,6 +86,18 @@ export declare function buildAlgorithmBomRef(name: string, oid: string, paramete
  * @returns {string|undefined} key name such as `ML-DSA-65`, `RSA-2048`, `ECDSA-P256`
  */
 export declare function keyAlgorithmName(context: object): string | undefined;
+/**
+ * The short key-type name the certificate's algorithm property carries, the
+ * same spellings the trustinspector binary reports for the same key: the
+ * classical families by their common name, the SM2 curve by its own, the
+ * post-quantum table name for a PQ OID, and the dotted OID when nothing
+ * else names the key. Unlike keyAlgorithmName this
+ * carries no size, so both producers write one value per key type.
+ *
+ * @param {object} context `{oid, curveOid}` from the DER walk or the report
+ * @returns {string|undefined} key type such as `RSA`, `ECDSA`, `SM2`, `ML-DSA-65`
+ */
+export declare function publicKeyType(context: object): string | undefined;
 /**
  * Name a signature algorithm: the post-quantum table first (an ML-DSA
  * certificate signs with the key's algorithm), then Go's classical names,

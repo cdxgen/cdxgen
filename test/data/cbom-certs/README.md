@@ -50,12 +50,16 @@ done
 
 The committed certificates (`hss-lms-root.pem`, `xmss-root.pem`,
 `xmssmt-root.pem`, `hashslhdsa-root.pem`, `hashmldsa65-root.pem`,
-`ecdsa-p384-root.pem` as the classical control, the six
-`*-mldsa65-leaf.pem` leaves under them, and the three same-scheme leaves
-`lms-lms-leaf.pem`, `xmss-xmss-leaf.pem`, `xmssmt-xmssmt-leaf.pem`) were
+`sm2-root.pem`, `sm3rsa-root.pem`, `ecdsa-p384-root.pem` as the classical
+control, the six `*-mldsa65-leaf.pem` leaves under them, and the three
+same-scheme leaves `lms-lms-leaf.pem`, `xmss-xmss-leaf.pem`,
+`xmssmt-xmssmt-leaf.pem`, plus the SM2 leaf `sm2-leaf.pem`) were
 issued with bcprov-jdk18on, bcpkix-jdk18on and bcutil-jdk18on 1.85 on
-Temurin 27 on macOS ARM64. Roots are notBefore 2026-12-10, notAfter
-2040-06-30; leaves notAfter 2032-12-31.
+Temurin 27 on macOS ARM64. The SM2 keys are `sm2p256v1` EC keys; the
+SM2 certificates are signed with the BC JCA `SM3withSM2` and the
+SM3-with-RSA root with the lightweight `RSADigestSigner` over SM3,
+since BC registers no JCA name for it. Roots are notBefore 2026-12-10,
+notAfter 2040-06-30; leaves notAfter 2032-12-31.
 
 Provenance of the committed JSON:
 
@@ -66,11 +70,12 @@ Provenance of the committed JSON:
 - `report-1-rootfs.json`: the pre-change trustinspector (schema
   `trustinspector/report-1`), built from commit `bc4d5b27`, over the same
   rootfs.
-- `report-stateful-certs.json`: the `certs` mode of the released
-  cdxgen-plugins-bin 4.5.0 trustinspector
-  (`@cdxgen/cdxgen-plugins-bin-darwin-arm64@4.5.0`, schema
-  `trustinspector/report-2`, toolVersion 4.5.0) over the fifteen issue 5040
-  certificates in a scratch rootfs.
+- `report-stateful-certs.json`: the `certs` mode of a trustinspector built
+  from this branch of cdxgen-plugins-bin (schema
+  `trustinspector/report-2`, toolVersion 4.5.0) over the eighteen issue
+  5040 certificates in a scratch rootfs; it is the capture that carries
+  the signature verdicts and the stateful key parameter sets the
+  certificate tests assert on.
 
 The generated certificates are re-created with fresh keys and serials on
 every run, so tests must compute the expected hashes from the committed
