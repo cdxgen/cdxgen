@@ -1,0 +1,36 @@
+data/crypto-pq-algorithms.json
+  s_ed6acae0291bae::t_2f66d8237b9296 2-3,578-579,585-586,592-593,599-600,606-607,613-614,620-621,627-628,634-635,641-642,648-649,655-656,662-663,669-670,676-677,683-684,690-691,697-698,704-705,711-712,718-719,725-726,732-733,739-740,746-747,753-754,760-761,767-768,774-775,781-782,788-789,795-796,802-803,809-810,816-817,823-824,843-844,850-851,857-858,864-865,871-872,878-879,885-886,892-893,899-900,906-907,913-914,920-921,940-941,948-949,956-957,964-965,972-973,980-981,988-989,996-997,1004-1005,1012-1013,1020-1021,1028-1029,1036-1037,1044-1045,1052-1053,1060-1061,1068-1069,1076-1077,1084-1085,1092-1093,1100-1101,1108-1109,1116-1117,1124-1125,1132-1133,1140-1141,1148-1149,1156-1157,1164-1165,1172-1173,1180-1181,1188-1189
+lib/inventory/cnsa.poku.js
+  s_ed6acae0291bae::t_968cddc632bd46 536-543
+  s_ed6acae0291bae::t_06fbd47aa579cc 513-535,544-555
+lib/validator/cbomInvariants.js
+  s_ed6acae0291bae::t_0a14568ebc0faf 280-295,298
+lib/validator/cbomInvariants.poku.js
+  s_ed6acae0291bae::t_02eb07bca7ea36 3-6
+  s_ed6acae0291bae::t_412e541556f870 41
+  s_ed6acae0291bae::t_31fa0361ee60bf 88,105-127,136
+lib/inventory/cryptoAlgorithmFamily.poku.js
+  s_ed6acae0291bae::t_adce4f4a872eb7 811-815,818-819
+lib/inventory/cnsa.js
+  s_ed6acae0291bae::t_a925b12ca6a932 222-234
+  s_ed6acae0291bae::t_4acc30bc4fd1bf 370-372
+data/pqc-migration.json
+  s_ed6acae0291bae::t_9558b97e9d23f3 65-66
+  s_ed6acae0291bae::t_39d320f3ce6eee 41,46-47
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "d89e8cb2c29929cc1faa258e06a9a768aee974fe",
+  "prompts": {},
+  "sessions": {
+    "s_ed6acae0291bae": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_6d5a7f7b-b7bd-46c9-ad26-d619b428eb12",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}

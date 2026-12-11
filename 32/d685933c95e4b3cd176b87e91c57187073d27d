@@ -1,0 +1,38 @@
+lib/inventory/signatureVerify.js
+  s_ed6acae0291bae::t_90d87550ccfb13 324-356,358-360
+  s_ed6acae0291bae::t_2e3491361d4f04 267-268,273-278,290-294,357,370,372,382-383,385-391
+  s_ed6acae0291bae::t_77c77e400de230 7-10,32-38,85-100,103-128
+  s_ed6acae0291bae::t_968cddc632bd46 202-205
+  s_ed6acae0291bae::t_ef1efdaaff12e9 129
+  s_ed6acae0291bae::t_a62fb351b23db4 295
+lib/inventory/signatureVerify.poku.js
+  s_ed6acae0291bae::t_13762da9bd2074 396-397
+  s_ed6acae0291bae::t_383b7d1ee1920c 288-300,302-395,398-447
+  s_ed6acae0291bae::t_19bca2a5935185 301
+lib/inventory/signatureProbeVectors.js
+  s_ed6acae0291bae::t_d71afe3384beac 25
+  s_ed6acae0291bae::t_ee6716db6fbf1c 2,12-15,24,26,93,95-98
+  s_ed6acae0291bae::t_c1f8a61fc20019 90-92
+  s_ed6acae0291bae::t_968cddc632bd46 94
+  s_ed6acae0291bae::t_43a48b296dd4fc 3-11,22-23
+docs/CBOM_CERTIFICATES.md
+  s_ed6acae0291bae::t_f6c8e25e8bd954 575-590
+  s_ed6acae0291bae::t_3afd69dbab2f93 687-716
+  s_ed6acae0291bae::t_3c32c74ded8a33 717
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "32d685933c95e4b3cd176b87e91c57187073d27d",
+  "prompts": {},
+  "sessions": {
+    "s_ed6acae0291bae": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_6d5a7f7b-b7bd-46c9-ad26-d619b428eb12",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}

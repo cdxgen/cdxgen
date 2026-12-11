@@ -1,0 +1,97 @@
+test/data/cbom-certs/GenStatefulPqCerts.java
+  s_ed6acae0291bae::t_1e2d2f3021a868 532-533
+  s_ed6acae0291bae::t_5449fb330f354a 426
+  s_ed6acae0291bae::t_8bf72adc7272a6 142-144
+  s_ed6acae0291bae::t_544155fae3ce95 247-249,262-263
+  s_ed6acae0291bae::t_d026751d89c44f 127-129
+  s_ed6acae0291bae::t_9a6d3fe650ed4d 243-246,250-261,264-275,279-300,302-310,312-314
+  s_ed6acae0291bae::t_09e02282fa1b0b 558
+  s_ed6acae0291bae::t_aa243e8b627334 2-6,10-11,13-15,17,44
+  s_ed6acae0291bae::t_cce679ffaf2576 416-425,427-435,438
+  s_ed6acae0291bae::t_e54b4123c895b5 179
+  s_ed6acae0291bae::t_31f21b4ca2ef06 53,91-95
+  s_ed6acae0291bae::t_d495e4e6ad101f 177-178,180
+  s_ed6acae0291bae::t_f7658b5e98082b 415,437
+  s_ed6acae0291bae::t_b26d9ab7c4e6cf 276-278,301,311
+  s_ed6acae0291bae::t_8f443e6572575b 315
+  s_ed6acae0291bae::t_ecbdf152e38ef8 436
+test/data/cbom-certs/README.md
+  s_ed6acae0291bae::t_0ef9f0f23fcbfa 53-56,58-62,73-78
+lib/inventory/certificateParse.js
+  s_ed6acae0291bae::t_bafe54e4a1be87 60-66,196-242,251-265,267-277,284-286,330-344
+  s_ed6acae0291bae::t_968cddc632bd46 243-250,278-283
+  s_ed6acae0291bae::t_fbbef506a1c3f3 266
+test/data/cbom-certs/generated/sm2-root.pem
+  s_ed6acae0291bae::t_703fb9d7b7f884 1-11
+test/data/cbom-certs/gen.sh
+  s_ed6acae0291bae::t_b2bfe311dd1b74 366-367
+  s_ed6acae0291bae::t_e2ea9f87152014 344
+  s_ed6acae0291bae::t_703fb9d7b7f884 347-348,357-358
+test/data/cbom-certs/generated/sm2-leaf.pem
+  s_ed6acae0291bae::t_703fb9d7b7f884 1-12
+lib/stages/postgen/auditBomPqc.poku.js
+  s_ed6acae0291bae::t_64b947d5872f16 1400,1496-1501
+  s_ed6acae0291bae::t_9477a6184be5be 1716
+  s_ed6acae0291bae::t_f999e4ae18748e 1240
+  s_ed6acae0291bae::t_fc9e6a234ca6e0 1253
+  s_ed6acae0291bae::t_570fd181a9aff9 1401-1415,1503
+  s_ed6acae0291bae::t_647067f8d79dbd 1610-1612
+  s_ed6acae0291bae::t_3829618d7931c8 1207,1216,1219,1222-1226
+  s_ed6acae0291bae::t_19042fc4a8e5b7 1208-1213,1217-1218,1220
+  s_ed6acae0291bae::t_1d2fd5937b89b9 1656-1682
+  s_ed6acae0291bae::t_98f756fa179c5e 1700-1702,1712,1715,1718-1733
+  s_ed6acae0291bae::t_0512c3c9948375 1502
+  s_ed6acae0291bae::t_0404968899cc0e 1683
+lib/inventory/cryptoRegistryNames.js
+  s_ed6acae0291bae::t_9a8e3bedad7fc0 67-74
+  s_ed6acae0291bae::t_e551ae671706c7 61-62,75-76
+  s_ed6acae0291bae::t_b15a5988e6100d 116-118,120
+lib/inventory/cryptoIdentity.poku.js
+  s_ed6acae0291bae::t_f5be85e7fb8e34 626-629
+  s_ed6acae0291bae::t_0f6740d0b099bc 478-488,493-531
+  s_ed6acae0291bae::t_8b1dbd83d02599 649-651,662,665-668,673,682,691-692
+  s_ed6acae0291bae::t_eef4931fcd065d 489-492
+  s_ed6acae0291bae::t_dd1d01a402cdff 33
+  s_ed6acae0291bae::t_43f9acf6c1e183 804-813,816-821
+  s_ed6acae0291bae::t_0460e77376e4c5 21
+docs/CUSTOM_PROPERTIES.md
+  s_ed6acae0291bae::t_6e094564232a9c 2669
+lib/inventory/cryptoRegistryNames.poku.js
+  s_ed6acae0291bae::t_6e38212f2e1a0a 138-146
+test/data/cbom-certs/report-stateful-certs.json
+  s_ed6acae0291bae::t_1aef96b1dd4ca7 1
+lib/inventory/certificates.js
+  s_ed6acae0291bae::t_f47a77616c27ab 36,819,874-882,1057,1148
+  s_ed6acae0291bae::t_562d2d6671aff8 363-365
+  s_ed6acae0291bae::t_6a2cfe27d38e63 1480,1637-1639
+  s_ed6acae0291bae::t_e6b60852c3b0ce 2659-2661
+  s_ed6acae0291bae::t_a94790f646b54a 595
+  s_ed6acae0291bae::t_3b39bc59b380ac 1931-1934
+  s_ed6acae0291bae::t_5be4fd82e3b089 498
+  s_ed6acae0291bae::t_54ac9592539430 1478-1479
+  s_ed6acae0291bae::t_c5047a07d8670f 1935
+test/data/cbom-certs/generated/sm3rsa-root.pem
+  s_ed6acae0291bae::t_703fb9d7b7f884 1-19
+lib/inventory/cryptoIdentity.js
+  s_ed6acae0291bae::t_a485d5643a739c 416-443
+  s_ed6acae0291bae::t_1b47d1ccc85cd1 261-264,285-286
+  s_ed6acae0291bae::t_8f9147eb8871cc 265-270
+  s_ed6acae0291bae::t_8610be09095770 413-415
+  s_ed6acae0291bae::t_f8c48eaef073c9 444
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "b9d9362c3e5030df796de334772c7f59256843f8",
+  "prompts": {},
+  "sessions": {
+    "s_ed6acae0291bae": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_6d5a7f7b-b7bd-46c9-ad26-d619b428eb12",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}

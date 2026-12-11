@@ -1,0 +1,166 @@
+docs/CBOM_CERTIFICATES.md
+  s_ed6acae0291bae::t_3afd69dbab2f93 682-690
+  s_ed6acae0291bae::t_f6c8e25e8bd954 575-576
+  s_ed6acae0291bae::t_3c32c74ded8a33 691
+  s_803b5491920623::t_3749e85cd8fc86 583-585,692-701
+test/data/cbom-certs/generated/sm2-leaf.pem
+  s_ed6acae0291bae::t_703fb9d7b7f884 1-12
+lib/inventory/signatureVerify.js
+  s_ed6acae0291bae::t_77c77e400de230 7-9
+  s_803b5491920623::t_dc6e660388ce70 78-81,268,275-277
+docs/CUSTOM_PROPERTIES.md
+  s_ed6acae0291bae::t_6e094564232a9c 2669
+  s_803b5491920623::t_c38acf94331a75 2668
+test/data/cbom-certs/generated/sm2-root.pem
+  s_ed6acae0291bae::t_703fb9d7b7f884 1-11
+test/data/cbom-certs/report-stateful-certs.json
+  s_ed6acae0291bae::t_1aef96b1dd4ca7 1
+test/data/cbom-certs/README.md
+  s_ed6acae0291bae::t_0ef9f0f23fcbfa 53-56,58-62,73-78
+lib/inventory/cryptoRegistryNames.js
+  s_ed6acae0291bae::t_9a8e3bedad7fc0 67-71
+  s_ed6acae0291bae::t_b15a5988e6100d 113
+  s_ed6acae0291bae::t_e551ae671706c7 61-62
+  s_803b5491920623::t_7e9350a8d41246 111-112,115
+lib/validator/cbomInvariants.js
+  s_ed6acae0291bae::t_0a14568ebc0faf 280-295,298
+lib/inventory/cryptoIdentity.js
+  s_ed6acae0291bae::t_f8c48eaef073c9 437
+  s_ed6acae0291bae::t_1b47d1ccc85cd1 261-263,278-279
+  s_ed6acae0291bae::t_8610be09095770 406-408
+  s_ed6acae0291bae::t_a485d5643a739c 409-436
+test/data/cbom-certs/gen.sh
+  s_ed6acae0291bae::t_e2ea9f87152014 344
+  s_ed6acae0291bae::t_703fb9d7b7f884 347-348,357-358
+  s_ed6acae0291bae::t_b2bfe311dd1b74 366-367
+lib/inventory/cnsa.js
+  s_ed6acae0291bae::t_a925b12ca6a932 222-226
+  s_803b5491920623::t_81b4a95c3f992e 361-363
+lib/inventory/cryptoRegistryNames.poku.js
+  s_ed6acae0291bae::t_6e38212f2e1a0a 138-146
+test/data/cbom-certs/generated/sm3rsa-root.pem
+  s_ed6acae0291bae::t_703fb9d7b7f884 1-19
+test/data/cbom-certs/GenStatefulPqCerts.java
+  s_ed6acae0291bae::t_d495e4e6ad101f 177-178,180
+  s_ed6acae0291bae::t_544155fae3ce95 247-249,262-263
+  s_ed6acae0291bae::t_b26d9ab7c4e6cf 276-278,301,311
+  s_ed6acae0291bae::t_ecbdf152e38ef8 436
+  s_ed6acae0291bae::t_31f21b4ca2ef06 53,91-95
+  s_ed6acae0291bae::t_8f443e6572575b 315
+  s_ed6acae0291bae::t_8bf72adc7272a6 142-144
+  s_ed6acae0291bae::t_09e02282fa1b0b 558
+  s_ed6acae0291bae::t_1e2d2f3021a868 532-533
+  s_ed6acae0291bae::t_aa243e8b627334 2-6,10-11,13-15,17,44
+  s_ed6acae0291bae::t_e54b4123c895b5 179
+  s_ed6acae0291bae::t_5449fb330f354a 426
+  s_ed6acae0291bae::t_9a6d3fe650ed4d 243-246,250-261,264-275,279-300,302-310,312-314
+  s_ed6acae0291bae::t_f7658b5e98082b 415,437
+  s_ed6acae0291bae::t_d026751d89c44f 127-129
+  s_ed6acae0291bae::t_cce679ffaf2576 416-425,427-435,438
+data/pqc-migration.json
+  s_ed6acae0291bae::t_9558b97e9d23f3 65-66
+  s_ed6acae0291bae::t_39d320f3ce6eee 41,46-47
+data/crypto-pq-algorithms.json
+  s_ed6acae0291bae::t_2f66d8237b9296 2-3,578-579,585-586,592-593,599-600,606-607,613-614,620-621,627-628,634-635,641-642,648-649,655-656,662-663,669-670,676-677,683-684,690-691,697-698,704-705,711-712,718-719,725-726,732-733,739-740,746-747,753-754,760-761,767-768,774-775,781-782,788-789,795-796,802-803,809-810,816-817,823-824,843-844,850-851,857-858,864-865,871-872,878-879,885-886,892-893,899-900,906-907,913-914,920-921,940-941,948-949,956-957,964-965,972-973,980-981,988-989,996-997,1004-1005,1012-1013,1020-1021,1028-1029,1036-1037,1044-1045,1052-1053,1060-1061,1068-1069,1076-1077,1084-1085,1092-1093,1100-1101,1108-1109,1116-1117,1124-1125,1132-1133,1140-1141,1148-1149,1156-1157,1164-1165,1172-1173,1180-1181,1188-1189
+lib/inventory/cnsa.poku.js
+  s_ed6acae0291bae::t_06fbd47aa579cc 513-535,544-555
+  s_ed6acae0291bae::t_968cddc632bd46 536-543
+lib/inventory/cryptoAlgorithmFamily.poku.js
+  s_ed6acae0291bae::t_adce4f4a872eb7 811-815,818-819
+lib/inventory/certificates.js
+  s_ed6acae0291bae::t_54ac9592539430 1485-1486
+  s_ed6acae0291bae::t_5be4fd82e3b089 498
+  s_ed6acae0291bae::t_a94790f646b54a 595
+  s_ed6acae0291bae::t_562d2d6671aff8 363-365
+  s_ed6acae0291bae::t_c5047a07d8670f 1941
+  s_ed6acae0291bae::t_f47a77616c27ab 36,873-875
+  s_ed6acae0291bae::t_e6b60852c3b0ce 1182,2666
+  s_ed6acae0291bae::t_3b39bc59b380ac 1938-1940
+  s_ed6acae0291bae::t_6a2cfe27d38e63 1487,1507-1508,1644-1646
+  s_803b5491920623::t_35f1bc89e723a3 1173-1181,1183-1188,1942,2667-2668
+lib/inventory/certificateParse.js
+  s_ed6acae0291bae::t_bafe54e4a1be87 60-65,195-242,251-265,267-277,326-337
+  s_ed6acae0291bae::t_968cddc632bd46 243-250,278-279
+  s_ed6acae0291bae::t_fbbef506a1c3f3 266
+  s_803b5491920623::t_22507bd156a647 323-325
+lib/stages/postgen/auditBomPqc.poku.js
+  s_ed6acae0291bae::t_0512c3c9948375 1502
+  s_ed6acae0291bae::t_f999e4ae18748e 1240
+  s_ed6acae0291bae::t_9477a6184be5be 1708
+  s_ed6acae0291bae::t_3829618d7931c8 1207,1216,1219,1222-1226
+  s_ed6acae0291bae::t_98f756fa179c5e 1692-1694,1704,1707,1710-1725
+  s_ed6acae0291bae::t_570fd181a9aff9 1401-1415,1503
+  s_ed6acae0291bae::t_647067f8d79dbd 1602-1604
+  s_ed6acae0291bae::t_0404968899cc0e 1675
+  s_ed6acae0291bae::t_19042fc4a8e5b7 1208-1213,1217-1218,1220
+  s_ed6acae0291bae::t_1d2fd5937b89b9 1634,1648-1674
+  s_ed6acae0291bae::t_64b947d5872f16 1400,1496-1501
+  s_ed6acae0291bae::t_fc9e6a234ca6e0 1253
+  s_803b5491920623::t_a69aea305fdf6e 1598-1600
+lib/inventory/signatureVerify.poku.js
+  s_ed6acae0291bae::t_19bca2a5935185 301
+  s_ed6acae0291bae::t_13762da9bd2074 345-346
+  s_ed6acae0291bae::t_383b7d1ee1920c 288-300,302-344,347-383
+lib/inventory/cryptoIdentity.poku.js
+  s_ed6acae0291bae::t_43f9acf6c1e183 804-813,816-821
+  s_ed6acae0291bae::t_0f6740d0b099bc 478-488,493-531
+  s_ed6acae0291bae::t_dd1d01a402cdff 33
+  s_ed6acae0291bae::t_8b1dbd83d02599 649-651,662,665-668,673,682,691-692
+  s_ed6acae0291bae::t_eef4931fcd065d 489-492
+  s_ed6acae0291bae::t_0460e77376e4c5 21
+  s_ed6acae0291bae::t_f5be85e7fb8e34 626-629
+lib/validator/cbomInvariants.poku.js
+  s_ed6acae0291bae::t_31fa0361ee60bf 88,105-127,136
+  s_ed6acae0291bae::t_412e541556f870 41
+  s_ed6acae0291bae::t_02eb07bca7ea36 3-6
+lib/inventory/certificates.poku.js
+  s_803b5491920623::t_93eacc5fefb425 4168-4217
+types/lib/inventory/certificateParse.d.ts.map
+  s_5b798f0310b7ec::t_a10b76c7cae4d6 1
+types/lib/inventory/certificates.d.ts.map
+  s_5b798f0310b7ec::t_62e1e6a9a41733 1
+types/lib/inventory/cnsa.d.ts.map
+  s_5b798f0310b7ec::t_511c818a370213 1
+types/lib/inventory/cryptoIdentity.d.ts
+  s_5b798f0310b7ec::t_d41696bc98ee5a 62-63,89-100
+types/lib/inventory/cryptoIdentity.d.ts.map
+  s_5b798f0310b7ec::t_4de3bf794952c8 1
+types/lib/inventory/cryptoRegistryNames.d.ts.map
+  s_5b798f0310b7ec::t_57ae8b2b4bb3f2 1
+types/lib/inventory/signatureVerify.d.ts.map
+  s_5b798f0310b7ec::t_55913df7bc5887 1
+types/lib/validator/cbomInvariants.d.ts.map
+  s_5b798f0310b7ec::t_6c37681e3fba7c 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "ca0418847c1524d32f0741f8b8a984fcd68bb162",
+  "prompts": {},
+  "sessions": {
+    "s_5b798f0310b7ec": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-a955824bb9f19b8cb",
+        "model": "unknown"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    },
+    "s_803b5491920623": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f55a615c-2f88-48d1-bd36-c2c3bb746e7c",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    },
+    "s_ed6acae0291bae": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_6d5a7f7b-b7bd-46c9-ad26-d619b428eb12",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
