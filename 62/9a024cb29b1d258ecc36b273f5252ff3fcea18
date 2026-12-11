@@ -1,0 +1,41 @@
+deno.json
+  s_803b5491920623::t_1d32f6e8fef84b 96
+lib/ecosystems/cargoCache.js
+  s_803b5491920623::t_b4785bc0a87add 6,251-252,322-334,337-340
+lib/ecosystems/cargoCacheSafety.poku.js
+  s_803b5491920623::t_d88be55d2f9024 174-175,218
+lib/ecosystems/cargoCratePax.poku.js
+  s_803b5491920623::t_4a15a35aff7a3e 16-18,25-26,34,38,44,53-68
+lib/ecosystems/zigResolver.js
+  s_803b5491920623::t_4ef18814ae364d 203-213
+lib/managers/docker.js
+  s_803b5491920623::t_5834c250dfe2de 307,1942-1943,1946-1948,1951-1986,2018-2019,2023,2026,2030,2046-2047,2062,2070,2075,2077,2079,2091,2522-2526,2533-2535,2905,2907-2908,2914,2916
+lib/managers/docker.poku.js
+  s_803b5491920623::t_ef1676a4d6d632 2935,2976,3016,3049,3087,3234,3265,3312,3575,3603,3639,3669,3874,3888,4103-4113,4116-4118,4144
+package.json
+  s_803b5491920623::t_5b4e2f8f57fa8d 163
+pnpm-lock.yaml
+  s_803b5491920623::t_0e16045d25c51b 245-246,1305-1307,2282
+types/lib/ecosystems/cargoCache.d.ts.map
+  s_803b5491920623::t_96091a654d5bfd 1
+types/lib/ecosystems/zigResolver.d.ts.map
+  s_803b5491920623::t_94015d3054ae61 1
+types/lib/managers/docker.d.ts.map
+  s_803b5491920623::t_fd67492579b2b5 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "629a024cb29b1d258ecc36b273f5252ff3fcea18",
+  "prompts": {},
+  "sessions": {
+    "s_803b5491920623": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f55a615c-2f88-48d1-bd36-c2c3bb746e7c",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
