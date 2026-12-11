@@ -247,7 +247,7 @@ export declare function resolveCargoVendoredLibraryVersion({ crateDir, links, li
  *
  * @param {Map<string, object>} packageInfo Per-package facts from {@link parseCargoMetadataResolve}
  * @param {Map<string, Array<object>>} edges Dependency edges keyed by component key
- * @param {Map<string, object>} rollup Effective kinds, used to skip crates no build reaches
+ * @param {Map<string, object>} rollup Effective kinds, used to skip crates no build reaches and build-only or dev-only crates
  * @returns {{components: object[], dependencies: object[]}} Native library components and their edges
  */
 export declare function buildCargoNativeLibraryComponents(packageInfo: Map<string, object>, edges: Map<string, Array<object>>, rollup: Map<string, object>): {
