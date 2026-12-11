@@ -1,0 +1,84 @@
+.github/workflows/repotests.yml
+  h_6a4cc5cdf68def 1396-1402
+.gitignore
+  h_6a4cc5cdf68def 224-228
+data/jose-algorithms.json
+  h_6a4cc5cdf68def 1-322
+docs/CUSTOM_PROPERTIES.md
+  h_6a4cc5cdf68def 150,1619-1620
+lib/cli/managedBom.js
+  h_6a4cc5cdf68def 3307,3312-3328
+lib/inventory/analyzer.js
+  h_6a4cc5cdf68def 32,4456-4476,5858-5864,5872-5877,5905-5907,5922-5929,6039,6057,7187-7190,7208-7294,9010,9042-9044,9393-9428,9440,9446-9448,9488,9515-9517,9615,10931
+lib/inventory/analyzer.poku.js
+  h_6a4cc5cdf68def 18,31,7212-7426
+lib/inventory/analyzerScope.js
+  h_6a4cc5cdf68def 386-721,737,748,760-792,816,828,838,848,864,874,952-953,963,992-995,999-1025,1034,1059,1105,1136,1146,1158-1182,1201,1224,1234
+lib/inventory/cbomutils.js
+  h_6a4cc5cdf68def 42-61,397-405,913-917,925,927-929,977-1014,1016-1018,1020,1022,1043-1045,1047-1050,1055-1056,1061,1639,2041-2043
+lib/inventory/cbomutils.poku.js
+  h_6a4cc5cdf68def 1561,1568-1579
+test/data/cbom-js-jose/dist/webapi/index.js
+  h_6a4cc5cdf68def 1-72
+test/data/cbom-js-jose/dist/webapi/jwk/embedded.js
+  h_6a4cc5cdf68def 1-30
+test/data/cbom-js-jose/dist/webapi/jwk/thumbprint.js
+  h_6a4cc5cdf68def 1-62
+test/data/cbom-js-jose/dist/webapi/key/export.js
+  h_6a4cc5cdf68def 1-35
+test/data/cbom-js-jose/dist/webapi/key/generate_key_pair.js
+  h_6a4cc5cdf68def 1-35
+test/data/cbom-js-jose/dist/webapi/key/generate_secret.js
+  h_6a4cc5cdf68def 1-36
+test/data/cbom-js-jose/dist/webapi/key/import.js
+  h_6a4cc5cdf68def 1-76
+test/data/cbom-js-jose/dist/webapi/lib/asn1.js
+  h_6a4cc5cdf68def 1-138
+test/data/cbom-js-jose/dist/webapi/lib/buffer_utils.js
+  h_6a4cc5cdf68def 1-74
+test/data/cbom-js-jose/dist/webapi/lib/content_encryption.js
+  h_6a4cc5cdf68def 1-90
+test/data/cbom-js-jose/dist/webapi/lib/jwe_algorithms.js
+  h_6a4cc5cdf68def 1-117
+test/data/cbom-js-jose/dist/webapi/lib/jwe_decrypt.js
+  h_6a4cc5cdf68def 1-190
+test/data/cbom-js-jose/dist/webapi/lib/jwe_encrypt.js
+  h_6a4cc5cdf68def 1-75
+test/data/cbom-js-jose/dist/webapi/lib/jws_algorithms.js
+  h_6a4cc5cdf68def 1-77
+test/data/cbom-js-jose/dist/webapi/lib/jws_sign.js
+  h_6a4cc5cdf68def 1-46
+test/data/cbom-js-jose/dist/webapi/lib/jws_verify.js
+  h_6a4cc5cdf68def 1-89
+test/data/cbom-js-jose/dist/webapi/lib/key.js
+  h_6a4cc5cdf68def 1-157
+test/data/cbom-js-jose/dist/webapi/lib/key_algorithm.js
+  h_6a4cc5cdf68def 1-15
+test/data/cbom-js-jose/dist/webapi/lib/key_descriptor.js
+  h_6a4cc5cdf68def 1-9
+test/data/cbom-js-jose/dist/webapi/lib/key_management.js
+  h_6a4cc5cdf68def 1-195
+types/lib/cli/managedBom.d.ts.map
+  h_6a4cc5cdf68def 1
+types/lib/inventory/analyzer.d.ts.map
+  h_6a4cc5cdf68def 1
+types/lib/inventory/analyzerScope.d.ts
+  h_6a4cc5cdf68def 69-85,101,104-110
+types/lib/inventory/analyzerScope.d.ts.map
+  h_6a4cc5cdf68def 1
+types/lib/inventory/cbomutils.d.ts
+  h_6a4cc5cdf68def 25,30
+types/lib/inventory/cbomutils.d.ts.map
+  h_6a4cc5cdf68def 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "6ce97ea52f9ad5ba55f9a3cff558a3099e2898fa",
+  "prompts": {},
+  "humans": {
+    "h_6a4cc5cdf68def": {
+      "author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
