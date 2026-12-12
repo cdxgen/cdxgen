@@ -1,0 +1,29 @@
+lib/cli/cryptoKeyMaterial.poku.js
+  s_d131b0e96348d3::t_95b2d5a006d03d 171-212
+lib/cli/managedBom.js
+  s_d131b0e96348d3::t_b45eb0312f6c74 153-154,3203-3205,3275-3289,3537-3543
+lib/inventory/certificates.js
+  s_d131b0e96348d3::t_d95572de1db80e 46,967-1063,2310-2311,2313
+lib/inventory/keyMaterial.poku.js
+  s_d131b0e96348d3::t_120c970e5f8cd9 25,318-371
+lib/inventory/rootfsCerts.js
+  s_d131b0e96348d3::t_2c2af3fe42bc1e 21-22,78,388,537-555,636
+lib/managers/binaryRootfsCerts.poku.js
+  s_d131b0e96348d3::t_be8bf4a8138057 12,76,100-159
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "99bbe01760f215539420e0d53b6e3e71463fc1dc",
+  "prompts": {},
+  "sessions": {
+    "s_d131b0e96348d3": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_e7a9b3b7-c043-4d77-970a-62f28e43eaee",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
