@@ -1,0 +1,51 @@
+.github/workflows/repotests.yml
+  s_f87d5d60e9095a::t_4439a31e89e131 48-50,1412-1433
+lib/cli/bomAssembly.js
+  s_f87d5d60e9095a::t_3ab860d34104a8 2266-2295
+lib/cli/bomAssembly.poku.js
+  s_f87d5d60e9095a::t_9ef1d1748c00c1 29,1195-1230
+lib/cli/index.js
+  s_f87d5d60e9095a::t_91d80bd358604f 86-89,138,1610-1615,1657-1658,1693-1705,1882-1893
+lib/cli/index.poku.js
+  s_f87d5d60e9095a::t_96288f174f7f83 1123-1151
+lib/cli/multiXBomSteps.poku.js
+  s_f87d5d60e9095a::t_c36988897c1787 213-268,364-458
+lib/evinser/evinseOptions.poku.js
+  s_f87d5d60e9095a::t_a2389e5c923357 208-235
+lib/inventory/parentSelection.js
+  s_f87d5d60e9095a::t_65eef5d987007d 147-167
+lib/inventory/parentSelection.poku.js
+  s_f87d5d60e9095a::t_1de6e5b73c446a 7-11,105-149
+test/data/cargo-manifest-only/Cargo.toml
+  s_f87d5d60e9095a::t_94b095298f1cbf 1-9
+test/data/composer-manifest-only/composer.json
+  s_f87d5d60e9095a::t_56e2dd11b8f3e7 1-10
+test/data/pom-manifest-only/pom.xml
+  s_f87d5d60e9095a::t_4897d156f92184 1-20
+types/lib/cli/bomAssembly.d.ts
+  s_f87d5d60e9095a::t_8d07f0c850782a 347-363
+types/lib/cli/bomAssembly.d.ts.map
+  s_f87d5d60e9095a::t_4fc581cfa0573f 1
+types/lib/cli/index.d.ts.map
+  s_f87d5d60e9095a::t_d7de8e8dbbf0f6 1
+types/lib/inventory/parentSelection.d.ts
+  s_f87d5d60e9095a::t_bdd63cc47458d9 34-47
+types/lib/inventory/parentSelection.d.ts.map
+  s_f87d5d60e9095a::t_73a5d1244f6c90 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "7308ba17cbd30aa2156ffdc99d5ab26b6a71ca67",
+  "prompts": {},
+  "sessions": {
+    "s_f87d5d60e9095a": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_ded9909d-476e-4814-83b4-acfd3acd6dcf",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
