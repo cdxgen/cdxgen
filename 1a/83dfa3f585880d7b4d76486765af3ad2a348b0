@@ -1,0 +1,29 @@
+bin/cdxgen.js
+  s_d131b0e96348d3::t_70626544f3040c 146,2042-2054,2208-2210,2262-2280
+lib/inventory/source.poku.js
+  s_d131b0e96348d3::t_e3c46840d2ec10 2041-2135
+lib/server/server.js
+  s_d131b0e96348d3::t_2fe5715399ff93 56,753-773,867-869,928-955
+types/lib/inventory/source.d.ts
+  s_d131b0e96348d3::t_ca8e72416abc81 123-144
+types/lib/inventory/source.d.ts.map
+  s_d131b0e96348d3::t_bdf6df3b19f37c 1
+types/lib/server/server.d.ts.map
+  s_d131b0e96348d3::t_71193a5f22d2a7 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "1a83dfa3f585880d7b4d76486765af3ad2a348b0",
+  "prompts": {},
+  "sessions": {
+    "s_d131b0e96348d3": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_e7a9b3b7-c043-4d77-970a-62f28e43eaee",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
