@@ -1,0 +1,20 @@
+.github/workflows/repotests.yml
+  h_6a4cc5cdf68def 1487-1519
+README.md
+  h_6a4cc5cdf68def 479-480,489,749
+docs/ADVANCED.md
+  h_6a4cc5cdf68def 525,529,536-539,545-546,551-564
+docs/CLI.md
+  h_6a4cc5cdf68def 211
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "b3eb459264465e71388459c23ea00ad68d0c37cd",
+  "prompts": {},
+  "humans": {
+    "h_6a4cc5cdf68def": {
+      "author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
