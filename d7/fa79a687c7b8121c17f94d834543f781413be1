@@ -1,0 +1,24 @@
+data/crypto-pq-key-sizes.json
+  h_6a4cc5cdf68def 1-38
+docs/CUSTOM_PROPERTIES.md
+  h_6a4cc5cdf68def 2693
+lib/inventory/certificates.js
+  h_6a4cc5cdf68def 9-10,13,216-226,231-242,263-268
+lib/inventory/keyMaterial.poku.js
+  h_6a4cc5cdf68def 235-240
+types/lib/inventory/certificates.d.ts
+  h_6a4cc5cdf68def 40-51
+types/lib/inventory/certificates.d.ts.map
+  h_6a4cc5cdf68def 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "d7fa79a687c7b8121c17f94d834543f781413be1",
+  "prompts": {},
+  "humans": {
+    "h_6a4cc5cdf68def": {
+      "author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
