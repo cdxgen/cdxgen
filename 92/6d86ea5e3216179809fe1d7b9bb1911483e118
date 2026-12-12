@@ -1,0 +1,40 @@
+lib/cli/bomAssembly.js
+  h_6a4cc5cdf68def 70,2299-2329
+lib/cli/cryptoProvidesLinking.poku.js
+  h_6a4cc5cdf68def 1-140
+lib/cli/index.js
+  h_6a4cc5cdf68def 2644-2673,2676
+lib/cli/managedBom.js
+  h_6a4cc5cdf68def 27,135-138,143,2971-3011,3485-3486,3488-3492,3497-3500
+lib/inventory/cbomutils.js
+  h_6a4cc5cdf68def 1672-1696
+test/data/cbom-node-modules-material/keys/own-key.pem
+  h_6a4cc5cdf68def 1-9
+test/data/cbom-node-modules-material/package.json
+  h_6a4cc5cdf68def 1-6
+test/data/cbom-node-modules-material/spec/ec-brainpoolP256r1.spki.pem
+  h_6a4cc5cdf68def 1-4
+types/lib/cli/bomAssembly.d.ts.map
+  h_6a4cc5cdf68def 1
+types/lib/cli/cliOptions.d.ts.map
+  h_6a4cc5cdf68def 1
+types/lib/cli/index.d.ts.map
+  h_6a4cc5cdf68def 1
+types/lib/cli/managedBom.d.ts.map
+  h_6a4cc5cdf68def 1
+types/lib/inventory/cbomutils.d.ts
+  h_6a4cc5cdf68def 1-11,20-33
+types/lib/inventory/cbomutils.d.ts.map
+  h_6a4cc5cdf68def 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "926d86ea5e3216179809fe1d7b9bb1911483e118",
+  "prompts": {},
+  "humans": {
+    "h_6a4cc5cdf68def": {
+      "author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
