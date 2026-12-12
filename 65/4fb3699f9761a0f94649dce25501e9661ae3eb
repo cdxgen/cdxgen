@@ -1,0 +1,58 @@
+lib/cli/index.js
+  s_f87d5d60e9095a::t_c2c2e5a60f0550 86-89,138,1610-1615,1657-1658,1693-1705,1882-1892
+  s_f87d5d60e9095a::t_d80cc0c4f0c8ee 1893
+test/data/composer-manifest-only/composer.json
+  s_f87d5d60e9095a::t_c2c2e5a60f0550 1-10
+lib/cli/multiXBomSteps.poku.js
+  s_f87d5d60e9095a::t_c2c2e5a60f0550 213-268,364-457
+  s_f87d5d60e9095a::t_9f7fb2196e0351 458
+.github/workflows/repotests.yml
+  s_f87d5d60e9095a::t_c2c2e5a60f0550 48-50,1412-1433
+lib/evinser/evinseOptions.poku.js
+  s_f87d5d60e9095a::t_c2c2e5a60f0550 210-235
+  s_f87d5d60e9095a::t_bbcf8114114a68 208-209
+lib/inventory/parentSelection.poku.js
+  s_f87d5d60e9095a::t_c2c2e5a60f0550 7-11,105-148
+  s_f87d5d60e9095a::t_53d8772cfad9cb 149
+types/lib/cli/bomAssembly.d.ts
+  s_f87d5d60e9095a::t_c2c2e5a60f0550 348-363
+  s_f87d5d60e9095a::t_1d5bfdc7593e53 347
+lib/inventory/parentSelection.js
+  s_f87d5d60e9095a::t_c2c2e5a60f0550 147-167
+types/lib/inventory/parentSelection.d.ts
+  s_f87d5d60e9095a::t_c2c2e5a60f0550 34-47
+lib/cli/bomAssembly.poku.js
+  s_f87d5d60e9095a::t_c2c2e5a60f0550 29,1195-1228
+  s_f87d5d60e9095a::t_d2328aa09da799 1229-1230
+test/data/cargo-manifest-only/Cargo.toml
+  s_f87d5d60e9095a::t_c2c2e5a60f0550 1-9
+lib/cli/index.poku.js
+  s_f87d5d60e9095a::t_c2c2e5a60f0550 1123-1151
+test/data/pom-manifest-only/pom.xml
+  s_f87d5d60e9095a::t_c2c2e5a60f0550 1-20
+lib/cli/bomAssembly.js
+  s_f87d5d60e9095a::t_c2c2e5a60f0550 2267-2295
+  s_f87d5d60e9095a::t_7a8ec7c3023744 2266
+types/lib/cli/bomAssembly.d.ts.map
+  s_f87d5d60e9095a::t_a42486eadbe90e 1
+types/lib/cli/index.d.ts.map
+  s_f87d5d60e9095a::t_85bb8476938cc2 1
+types/lib/inventory/parentSelection.d.ts.map
+  s_f87d5d60e9095a::t_cc6ba715af3f60 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "654fb3699f9761a0f94649dce25501e9661ae3eb",
+  "prompts": {},
+  "sessions": {
+    "s_f87d5d60e9095a": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_ded9909d-476e-4814-83b4-acfd3acd6dcf",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
