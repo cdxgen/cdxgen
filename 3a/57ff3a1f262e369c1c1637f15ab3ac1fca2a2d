@@ -1,0 +1,18 @@
+lib/evinser/evinser.js
+  h_6a4cc5cdf68def 88-91,105-109,3902-3904,3908-3909,3928-3960
+lib/evinser/evinser.poku.js
+  h_6a4cc5cdf68def 23,2390-2498
+types/lib/evinser/evinser.d.ts.map
+  h_6a4cc5cdf68def 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "3a57ff3a1f262e369c1c1637f15ab3ac1fca2a2d",
+  "prompts": {},
+  "humans": {
+    "h_6a4cc5cdf68def": {
+      "author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
