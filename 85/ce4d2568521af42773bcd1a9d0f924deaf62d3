@@ -1,0 +1,24 @@
+bin/cdxgen.js
+  h_6a4cc5cdf68def 2214,2222,2226
+lib/inventory/source.js
+  h_6a4cc5cdf68def 20,87,1684-1698,1700-1706,1709-1710,1712,1726,1728-1732,1748,1757-1759,1762-1764,1774-2125
+lib/inventory/source.poku.js
+  h_6a4cc5cdf68def 1633-1995
+lib/server/server.js
+  h_6a4cc5cdf68def 868,878,882
+types/lib/inventory/source.d.ts
+  h_6a4cc5cdf68def 272-281
+types/lib/inventory/source.d.ts.map
+  h_6a4cc5cdf68def 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "85ce4d2568521af42773bcd1a9d0f924deaf62d3",
+  "prompts": {},
+  "humans": {
+    "h_6a4cc5cdf68def": {
+      "author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
