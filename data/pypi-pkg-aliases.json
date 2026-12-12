@@ -834,6 +834,7 @@
   "opensearchsdk": "ali-opensearch",
   "openssl": "pyopenssl",
   "opentelemetry": "opentelemetry-api",
+  "oqs": "liboqs-python",
   "oslo-i18n": "oslo.i18n",
   "oslo-serialization": "oslo.serialization",
   "oslo-utils": "oslo.utils",
