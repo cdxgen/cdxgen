@@ -160,7 +160,7 @@
     "parse-conflict-json": "6.0.0",
     "semver": "7.8.6",
     "smol-toml": "1.9.1",
-    "tar": "7.5.24",
+    "tar": "8.1.5",
     "treeverse": "3.0.0",
     "undici": "8.14.0",
     "walk-up-path": "4.0.0",
