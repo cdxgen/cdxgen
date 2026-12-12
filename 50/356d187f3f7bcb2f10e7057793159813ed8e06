@@ -1,0 +1,22 @@
+lib/core/fs.js
+  h_6a4cc5cdf68def 134-153
+lib/inventory/source.js
+  h_6a4cc5cdf68def 26,2347,2351
+types/lib/core/fs.d.ts
+  h_6a4cc5cdf68def 9-18
+types/lib/core/fs.d.ts.map
+  h_6a4cc5cdf68def 1
+types/lib/inventory/source.d.ts.map
+  h_6a4cc5cdf68def 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "50356d187f3f7bcb2f10e7057793159813ed8e06",
+  "prompts": {},
+  "humans": {
+    "h_6a4cc5cdf68def": {
+      "author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
