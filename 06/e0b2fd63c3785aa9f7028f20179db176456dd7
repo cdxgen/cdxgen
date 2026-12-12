@@ -1,0 +1,19 @@
+docs/CUSTOM_PROPERTIES.md
+  s_f87d5d60e9095a::t_bf67c44820e65a 1035-1037,1612-1614
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "06e0b2fd63c3785aa9f7028f20179db176456dd7",
+  "prompts": {},
+  "sessions": {
+    "s_f87d5d60e9095a": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_ded9909d-476e-4814-83b4-acfd3acd6dcf",
+        "model": "unknown"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
