@@ -1,0 +1,196 @@
+.github/workflows/repotests.yml
+  h_6a4cc5cdf68def 46-47,1429-1486
+README.md
+  h_6a4cc5cdf68def 743-761
+bin/cdxgen.js
+  h_6a4cc5cdf68def 85,154,340-345,2018-2031,2064-2073,2075-2084,2086-2115,2311,2428,2438,2545,2551-2560,2580,2644,2670,2699,2755,2806,2821,2869,2883,2979,3025
+data/crypto-pq-algorithms.json
+  h_6a4cc5cdf68def 2-3,578-579,585-586,592-593,599-600,606-607,613-614,620-621,627-628,634-635,641-642,648-649,655-656,662-663,669-670,676-677,683-684,690-691,697-698,704-705,711-712,718-719,725-726,732-733,739-740,746-747,753-754,760-761,767-768,774-775,781-782,788-789,795-796,802-803,809-810,816-817,823-824,843-844,850-851,857-858,864-865,871-872,878-879,885-886,892-893,899-900,906-907,913-914,920-921,940-941,948-949,956-957,964-965,972-973,980-981,988-989,996-997,1004-1005,1012-1013,1020-1021,1028-1029,1036-1037,1044-1045,1052-1053,1060-1061,1068-1069,1076-1077,1084-1085,1092-1093,1100-1101,1108-1109,1116-1117,1124-1125,1132-1133,1140-1141,1148-1149,1156-1157,1164-1165,1172-1173,1180-1181,1188-1189
+data/pqc-migration.json
+  h_6a4cc5cdf68def 41,46-47,65-66
+deno.json
+  h_6a4cc5cdf68def 96
+docs/ADVANCED.md
+  h_6a4cc5cdf68def 510,512-522
+docs/CBOM_CERTIFICATES.md
+  h_6a4cc5cdf68def 575-576,583-585,682-701
+docs/CLI.md
+  h_6a4cc5cdf68def 211,406-408
+docs/CUSTOM_PROPERTIES.md
+  h_6a4cc5cdf68def 525-526,734,920-921,948,1034-1036,1608-1610,2081-2084,2692-2693
+lib/cli/cliOptions.poku.js
+  h_6a4cc5cdf68def 1121-1133
+lib/cli/managedBom.js
+  h_6a4cc5cdf68def 99,102,128,587-590,1069-1131,1906,1931-1933,1951,1966-1990
+lib/cli/managedBom.poku.js
+  h_6a4cc5cdf68def 3140-3301,3827-3933
+lib/core/projectConfig.js
+  h_6a4cc5cdf68def 114
+lib/ecosystems/barrel.poku.js
+  h_6a4cc5cdf68def 5,230,235,286
+lib/ecosystems/cargoCache.js
+  h_6a4cc5cdf68def 6,251-252,322-334,337-340
+lib/ecosystems/cargoCacheSafety.poku.js
+  h_6a4cc5cdf68def 174-175,218
+lib/ecosystems/cargoCratePax.poku.js
+  h_6a4cc5cdf68def 1-72
+lib/ecosystems/parsers-python.js
+  h_6a4cc5cdf68def 738-1156
+lib/ecosystems/parsers-python.poku.js
+  h_6a4cc5cdf68def 11,25,30,3005-3278
+lib/ecosystems/rubyutils.js
+  h_6a4cc5cdf68def 2196-2362
+lib/ecosystems/rubyutils.poku.js
+  h_6a4cc5cdf68def 12,30,2655-2785
+lib/ecosystems/utils.js
+  h_6a4cc5cdf68def 299,304,528,533
+lib/ecosystems/zigResolver.js
+  h_6a4cc5cdf68def 203-213
+lib/evinser/evinseOptions.poku.js
+  h_6a4cc5cdf68def 2,96,98,108,115,119,121,128,664-959
+lib/evinser/evinser.js
+  h_6a4cc5cdf68def 8-14,17,79,81,97,103-108,128,141-144,219-238,240-242,246-278,286-288,290-292,313,315,326-331,348-352,354,361-401,403,419-425,1044,1054-1059,1061,1102,1604-1672,1681-1686,1692-1702,1716-1722,2112,2115-2117,2119,2151,2160-2162,2164,2174,2331,2334-2336,2338,2376-2381,3736,3768,3968-3986,5233-5431
+lib/evinser/evinser.poku.js
+  h_6a4cc5cdf68def 20,24,3019,3028-3072,3103-3131
+lib/inventory/atomUtils.js
+  h_6a4cc5cdf68def 28,63-70,78-153,1692-1711,1721,1771,1801,1881-1884
+lib/inventory/atomUtils.poku.js
+  h_6a4cc5cdf68def 21,24,27-28,35,1744-1851
+lib/inventory/certificateParse.js
+  h_6a4cc5cdf68def 60-65,195-279,323-337
+lib/inventory/certificates.js
+  h_6a4cc5cdf68def 36,363-365,498,595,873-875,1173-1188,1485-1487,1507-1508,1644-1646,1938-1942,2666-2668
+lib/inventory/certificates.poku.js
+  h_6a4cc5cdf68def 4168-4217
+lib/inventory/cnsa.js
+  h_6a4cc5cdf68def 222-226,361-363
+lib/inventory/cnsa.poku.js
+  h_6a4cc5cdf68def 513-555
+lib/inventory/cryptoAlgorithmFamily.poku.js
+  h_6a4cc5cdf68def 811-815,818-819
+lib/inventory/cryptoIdentity.js
+  h_6a4cc5cdf68def 261-263,278-279,406-437
+lib/inventory/cryptoIdentity.poku.js
+  h_6a4cc5cdf68def 21,33,478-531,626-629,649-651,662,665-668,673,682,691-692,804-813,816-821
+lib/inventory/cryptoRegistryNames.js
+  h_6a4cc5cdf68def 61-62,67-71,111-113,115
+lib/inventory/cryptoRegistryNames.poku.js
+  h_6a4cc5cdf68def 138-146
+lib/inventory/purlArtifacts.js
+  h_6a4cc5cdf68def 1-1135
+lib/inventory/purlArtifacts.poku.js
+  h_6a4cc5cdf68def 1-508
+lib/inventory/signatureVerify.js
+  h_6a4cc5cdf68def 7-9,78-81,268,275-277
+lib/inventory/signatureVerify.poku.js
+  h_6a4cc5cdf68def 288-383
+lib/inventory/source.js
+  h_6a4cc5cdf68def 1864,2020,2156
+lib/managers/docker.js
+  h_6a4cc5cdf68def 307,1900-1903,1947-1948,1951-1953,1956-1992,2024-2026,2030,2033,2037,2053-2054,2069,2077,2082,2084,2086,2098,2529-2534,2541-2543,2913,2915-2916,2922,2924
+lib/managers/docker.poku.js
+  h_6a4cc5cdf68def 2935,2976,3016,3049,3087,3234,3265,3312,3575,3603,3639,3669,3874,3888,4103-4113,4116-4118,4144
+lib/managers/untrustedLayers.poku.js
+  h_6a4cc5cdf68def 1-187
+lib/server/server.js
+  h_6a4cc5cdf68def 31,39-43,108,317-329,744,752-754,756-769,771-776,778,780-791,793-827,889-893,1021-1050,1143-1145
+lib/server/server.poku.js
+  h_6a4cc5cdf68def 121-132,483-500,2168-2312
+lib/stages/postgen/auditBomPqc.poku.js
+  h_6a4cc5cdf68def 1207-1213,1216-1220,1222-1226,1240,1253,1400-1415,1496-1503,1598-1600,1602-1604,1634,1648-1675,1692-1694,1704,1707-1708,1710-1725
+lib/validator/cbomInvariants.js
+  h_6a4cc5cdf68def 280-295,298
+lib/validator/cbomInvariants.poku.js
+  h_6a4cc5cdf68def 3-6,41,88,105-127,136
+package.json
+  h_6a4cc5cdf68def 163
+pnpm-lock.yaml
+  h_6a4cc5cdf68def 245-246,1305-1307,2282
+test/data/cbom-certs/GenStatefulPqCerts.java
+  h_6a4cc5cdf68def 2-6,10-11,13-15,17,44,53,91-95,127-129,142-144,177-180,243-315,415-438,532-533,558
+test/data/cbom-certs/README.md
+  h_6a4cc5cdf68def 53-56,58-62,73-78
+test/data/cbom-certs/gen.sh
+  h_6a4cc5cdf68def 344,347-348,357-358,366-367
+test/data/cbom-certs/generated/sm2-leaf.pem
+  h_6a4cc5cdf68def 1-12
+test/data/cbom-certs/generated/sm2-root.pem
+  h_6a4cc5cdf68def 1-11
+test/data/cbom-certs/generated/sm3rsa-root.pem
+  h_6a4cc5cdf68def 1-19
+test/data/cbom-certs/report-stateful-certs.json
+  h_6a4cc5cdf68def 1
+test/data/gemspec-manifest-only/acme-gem.gemspec
+  h_6a4cc5cdf68def 1-13
+test/data/pyproject-manifest-only/pyproject.toml
+  h_6a4cc5cdf68def 1-13
+test/helpers/rawTar.js
+  h_6a4cc5cdf68def 1-97
+types/lib/cli/managedBom.d.ts.map
+  h_6a4cc5cdf68def 1
+types/lib/core/projectConfig.d.ts.map
+  h_6a4cc5cdf68def 1
+types/lib/ecosystems/cargoCache.d.ts.map
+  h_6a4cc5cdf68def 1
+types/lib/ecosystems/parsers-python.d.ts
+  h_6a4cc5cdf68def 35-88
+types/lib/ecosystems/parsers-python.d.ts.map
+  h_6a4cc5cdf68def 1
+types/lib/ecosystems/rubyutils.d.ts
+  h_6a4cc5cdf68def 241-268
+types/lib/ecosystems/rubyutils.d.ts.map
+  h_6a4cc5cdf68def 1
+types/lib/ecosystems/utils.d.ts
+  h_6a4cc5cdf68def 37,40
+types/lib/ecosystems/utils.d.ts.map
+  h_6a4cc5cdf68def 1
+types/lib/ecosystems/zigResolver.d.ts.map
+  h_6a4cc5cdf68def 1
+types/lib/evinser/evinser.d.ts
+  h_6a4cc5cdf68def 14-37,40,46-48,50-52,296-303,340,364,395,426,450,474,806-830
+types/lib/evinser/evinser.d.ts.map
+  h_6a4cc5cdf68def 1
+types/lib/inventory/atomUtils.d.ts
+  h_6a4cc5cdf68def 1-23,421-440
+types/lib/inventory/atomUtils.d.ts.map
+  h_6a4cc5cdf68def 1
+types/lib/inventory/certificateParse.d.ts.map
+  h_6a4cc5cdf68def 1
+types/lib/inventory/certificates.d.ts.map
+  h_6a4cc5cdf68def 1
+types/lib/inventory/cnsa.d.ts.map
+  h_6a4cc5cdf68def 1
+types/lib/inventory/cryptoIdentity.d.ts
+  h_6a4cc5cdf68def 62-63,89-100
+types/lib/inventory/cryptoIdentity.d.ts.map
+  h_6a4cc5cdf68def 1
+types/lib/inventory/cryptoRegistryNames.d.ts.map
+  h_6a4cc5cdf68def 1
+types/lib/inventory/purlArtifacts.d.ts
+  h_6a4cc5cdf68def 1-157
+types/lib/inventory/purlArtifacts.d.ts.map
+  h_6a4cc5cdf68def 1
+types/lib/inventory/signatureVerify.d.ts.map
+  h_6a4cc5cdf68def 1
+types/lib/inventory/source.d.ts
+  h_6a4cc5cdf68def 1,263-276,288-304,322-331
+types/lib/inventory/source.d.ts.map
+  h_6a4cc5cdf68def 1
+types/lib/managers/docker.d.ts.map
+  h_6a4cc5cdf68def 1
+types/lib/server/server.d.ts.map
+  h_6a4cc5cdf68def 1
+types/lib/validator/cbomInvariants.d.ts.map
+  h_6a4cc5cdf68def 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "be17f9f472dc3cdf9d9cb5d910bf4c1c08378425",
+  "prompts": {},
+  "humans": {
+    "h_6a4cc5cdf68def": {
+      "author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
