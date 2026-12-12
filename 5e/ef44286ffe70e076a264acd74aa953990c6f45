@@ -1,0 +1,24 @@
+.github/workflows/repotests.yml
+  h_6a4cc5cdf68def 1502-1504
+README.md
+  h_6a4cc5cdf68def 489
+docs/ADVANCED.md
+  h_6a4cc5cdf68def 529
+lib/inventory/source.js
+  h_6a4cc5cdf68def 3324
+lib/inventory/source.poku.js
+  h_6a4cc5cdf68def 633-635,679,721,764
+types/lib/inventory/source.d.ts.map
+  h_6a4cc5cdf68def 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "5eef44286ffe70e076a264acd74aa953990c6f45",
+  "prompts": {},
+  "humans": {
+    "h_6a4cc5cdf68def": {
+      "author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
