@@ -1,0 +1,21 @@
+bin/cdxgenSecure.poku.js
+  s_8ba7bd229bc3bd::t_98189467a4ab21 121-128
+lib/inventory/fetchRate.poku.js
+  s_8ba7bd229bc3bd::t_d9ca4b88ea9e9f 232-233,235-243,245-246
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "cf1566274c2678281f8448465cef22b7dfd2e7be",
+  "prompts": {},
+  "sessions": {
+    "s_8ba7bd229bc3bd": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2d881988-2be8-48f7-aa26-c081148ed533",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
