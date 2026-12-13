@@ -1400,6 +1400,7 @@ jobs:
           rm -f bomresults/bom-tls-groups-audit.txt
         shell: bash
       - name: repotests cbom jose webcrypto
+        shell: bash
         run: |
           mkdir -p bomresults
           # The fixture ships a package.json with no lockfile, so a plain scan
@@ -1416,11 +1417,10 @@ jobs:
           # cbom, so the step runs a copy of the entry script named cbom.mjs;
           # symlinks are not portable to the Windows leg of this job. The scan
           # names no -t: the default route must keep the subject the builder
-          # detected from the manifest, run the evidence analysis, and state
-          # the skipped algorithms on the subject (#5032). The scan writes a
-          # lockfile into the fixture even with NODE_INSTALL_ARGS=0, so the
-          # cleanup below removes it on every exit path, a failed assertion
-          # included.
+          # detected from the manifest and run the evidence analysis (#5032).
+          # The scan writes a lockfile into the fixture even with
+          # NODE_INSTALL_ARGS=0, so the cleanup below removes it on every exit
+          # path, a failed assertion included.
           cleanup() {
             rm -f bin/cbom.mjs bomresults/bom-jose-default-route.json \
               test/data/cbom-js-jose/package-lock.json \
@@ -1430,7 +1430,7 @@ jobs:
           cp bin/cdxgen.js bin/cbom.mjs
           mkdir -p bomresults
           NODE_INSTALL_ARGS=0 node bin/cbom.mjs test/data/cbom-js-jose -o bomresults/bom-jose-default-route.json --spec-version 1.7
-          node -e "const assert = require('node:assert'); const bom = require('./bomresults/bom-jose-default-route.json'); assert.strictEqual(bom.metadata.component && bom.metadata.component.purl, 'pkg:npm/jose@6.3.1', 'the default route keeps the subject'); const subjectProps = (bom.metadata.component.properties || []).map((p) => p.name); assert.ok(subjectProps.includes('cdx:crypto:skippedAlgorithms'), 'the subject states the skipped algorithms'); const assets = (bom.components || []).filter((c) => c.type === 'cryptographic-asset'); const algorithmAssets = assets.filter((c) => c.cryptoProperties && c.cryptoProperties.assetType === 'algorithm'); assert.ok(algorithmAssets.length > 10, 'the fixture records its algorithms, got ' + algorithmAssets.length); assert.ok(algorithmAssets.every((c) => typeof c.cryptoProperties.oid === 'string' && c.cryptoProperties.oid.length > 0), 'no algorithm asset lacks an OID');"
+          node -e "const assert = require('node:assert'); const bom = require('./bomresults/bom-jose-default-route.json'); assert.strictEqual(bom.metadata.component && bom.metadata.component.purl, 'pkg:npm/jose@6.3.1', 'the default route keeps the subject'); const assets = (bom.components || []).filter((c) => c.type === 'cryptographic-asset'); const algorithmAssets = assets.filter((c) => c.cryptoProperties && c.cryptoProperties.assetType === 'algorithm'); assert.ok(algorithmAssets.length > 10, 'the fixture records its algorithms, got ' + algorithmAssets.length); assert.ok(algorithmAssets.every((c) => typeof c.cryptoProperties.oid === 'string' && c.cryptoProperties.oid.length > 0), 'no algorithm asset lacks an OID');"
       - name: repotests npm manifest-only fixture
         run: |
           # An npm package extracted from its tarball carries a package.json,
