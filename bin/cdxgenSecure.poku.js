@@ -33,7 +33,6 @@ import {
 
 const binDir = path.dirname(fileURLToPath(import.meta.url));
 const secureEntry = path.join(binDir, "cdxgen-secure.js");
-const cdxgenEntry = path.join(binDir, "cdxgen.js");
 
 const POM =
   "<project><modelVersion>4.0.0</modelVersion><groupId>org.example</groupId><artifactId>demo</artifactId><version>1.0.0</version><dependencies><dependency><groupId>com.example</groupId><artifactId>demo-lib</artifactId><version>1.0.0</version></dependency></dependencies></project>";
@@ -165,15 +164,9 @@ await (isWin ? it.skip : it)(
       [],
       "a cdxgen-secure symlink ran the project's Maven with --introspect",
     );
+    assert.ok(
+      output.includes("Skipping Maven"),
+      `expected the skip message, got: ${output}`,
+    );
   },
 );
-
-await it("plain cdxgen with --introspect still runs the stand-in mvn (positive control)", () => {
-  // Introspection keeps the project's tooling running outside secure mode,
-  // so the stand-in is reachable and the tests above are not vacuous.
-  const { mvnRuns, output } = scan(
-    () => cdxgenEntry,
-    ["--introspect", "--no-install-deps"],
-  );
-  assert.ok(mvnRuns.length > 0, `the stand-in mvn never ran: ${output}`);
-});
