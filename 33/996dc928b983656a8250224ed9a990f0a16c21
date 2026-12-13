@@ -1,0 +1,29 @@
+lib/cli/cryptoProvidesLinking.poku.js
+  s_803b5491920623::t_af7cb533dd4cb2 7-10,103-138
+lib/cli/managedBom.js
+  s_a2d7ee18d9f36f::t_448fa9dd9ffea8 3035-3037,3043,3045-3058,3072,3077,3080,3092,3126,3716
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "33996dc928b983656a8250224ed9a990f0a16c21",
+  "prompts": {},
+  "sessions": {
+    "s_803b5491920623": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f55a615c-2f88-48d1-bd36-c2c3bb746e7c",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    },
+    "s_a2d7ee18d9f36f": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_647d8c03-7a8a-4ceb-a4f7-461feeac8528",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
