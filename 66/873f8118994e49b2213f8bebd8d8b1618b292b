@@ -1,0 +1,28 @@
+bin/audit.js
+  h_6a4cc5cdf68def 66
+bin/repl.js
+  h_6a4cc5cdf68def 59,1454-1502
+data/rules/cbom-security.yaml
+  h_6a4cc5cdf68def 988-1014
+lib/audit/reporters.js
+  h_6a4cc5cdf68def 832-885,887-889
+lib/inventory/display.js
+  h_6a4cc5cdf68def 24,2269-2284
+lib/inventory/pqcView.js
+  h_6a4cc5cdf68def 1-303
+lib/inventory/pqcView.poku.js
+  h_6a4cc5cdf68def 1-195
+lib/stages/postgen/auditBom.poku.js
+  h_6a4cc5cdf68def 8830-8855
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "66873f8118994e49b2213f8bebd8d8b1618b292b",
+  "prompts": {},
+  "humans": {
+    "h_6a4cc5cdf68def": {
+      "author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
