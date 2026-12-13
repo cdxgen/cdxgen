@@ -1,0 +1,21 @@
+lib/core/httpClient.js
+  s_803b5491920623::t_8b0733fca58ae5 35-37,398-431,441-444,447,449,451-454,477-479,1019
+lib/core/httpClient.poku.js
+  s_803b5491920623::t_b71c31747fe12c 107-124,837-871
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "7738360fd14d334164717e7c6cda9e0646ecdea9",
+  "prompts": {},
+  "sessions": {
+    "s_803b5491920623": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f55a615c-2f88-48d1-bd36-c2c3bb746e7c",
+        "model": "unknown"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
