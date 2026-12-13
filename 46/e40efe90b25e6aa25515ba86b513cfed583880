@@ -1,0 +1,23 @@
+bin/cdxgen.js
+  s_803b5491920623::t_e42edc554329a5 29,1374-1378
+lib/cli/cliOptions.js
+  s_803b5491920623::t_aa6db79291cb06 44-64,307,862-866,1162
+lib/cli/cryptoCbomCommandGate.poku.js
+  s_803b5491920623::t_cc40a49c8cfabc 2-5,9-12,80-105
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "46e40efe90b25e6aa25515ba86b513cfed583880",
+  "prompts": {},
+  "sessions": {
+    "s_803b5491920623": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f55a615c-2f88-48d1-bd36-c2c3bb746e7c",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
