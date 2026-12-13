@@ -1,0 +1,19 @@
+lib/evinser/evinser.js
+  s_803b5491920623::t_5fd7a83978da38 5343-5366
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "1058d93455942c46f28d944751616c689b046bbf",
+  "prompts": {},
+  "sessions": {
+    "s_803b5491920623": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f55a615c-2f88-48d1-bd36-c2c3bb746e7c",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
