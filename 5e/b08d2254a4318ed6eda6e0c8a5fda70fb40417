@@ -1,0 +1,42 @@
+lib/cli/cryptoKeyMaterial.poku.js
+  h_6a4cc5cdf68def 241-309
+lib/cli/managedBom.js
+  h_6a4cc5cdf68def 3385-3391,3402-3406,3409-3413,3419,3427
+lib/inventory/certificates.js
+  h_6a4cc5cdf68def 2693,2695-2709
+lib/inventory/keyMaterial.js
+  h_6a4cc5cdf68def 198-306,352-355
+lib/inventory/keyMaterial.poku.js
+  h_6a4cc5cdf68def 86-90,92,94
+lib/inventory/rootfsCerts.js
+  h_6a4cc5cdf68def 533-537,542-552,554,594-598,600-602,608,611
+lib/stages/postgen/auditBomPqc.poku.js
+  h_6a4cc5cdf68def 1542,1592,1650-1653,1656-1657,1665,1670,1675,1678-1712
+test/data/cbom-certs/README.md
+  h_6a4cc5cdf68def 74-82
+test/data/cbom-certs/report-stateful-certs.json
+  h_6a4cc5cdf68def 1
+test/data/cbom-key-bundles/README.md
+  h_6a4cc5cdf68def 1-26
+test/data/cbom-key-bundles/deploy/badcert-then-priv.pem
+  h_6a4cc5cdf68def 1-31
+test/data/cbom-key-bundles/deploy/control-pkcs8.pem
+  h_6a4cc5cdf68def 1-28
+test/data/cbom-key-bundles/deploy/priv-then-badcert.pem
+  h_6a4cc5cdf68def 1-31
+test/data/cbom-key-bundles/deploy/priv-then-validcert.pem
+  h_6a4cc5cdf68def 1-46
+test/data/cbom-key-bundles/deploy/spki.pem
+  h_6a4cc5cdf68def 1-9
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "5eb08d2254a4318ed6eda6e0c8a5fda70fb40417",
+  "prompts": {},
+  "humans": {
+    "h_6a4cc5cdf68def": {
+      "author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
