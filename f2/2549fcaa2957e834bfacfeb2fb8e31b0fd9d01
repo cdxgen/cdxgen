@@ -1,0 +1,40 @@
+data/infra-tls-policies.json
+  h_6a4cc5cdf68def 1-49
+docs/CUSTOM_PROPERTIES.md
+  h_6a4cc5cdf68def 2718
+lib/cli/managedBom.js
+  h_6a4cc5cdf68def 194,211,3692-3759
+lib/inventory/infraCryptoConfig.js
+  h_6a4cc5cdf68def 1-841
+lib/inventory/infraCryptoConfig.poku.js
+  h_6a4cc5cdf68def 1-168
+lib/inventory/sigstore.js
+  h_6a4cc5cdf68def 1-248
+lib/inventory/sigstore.poku.js
+  h_6a4cc5cdf68def 1-108
+lib/stages/postgen/postgen.js
+  h_6a4cc5cdf68def 67-68,676-678
+test/data/cbom-infra/client.ovpn
+  h_6a4cc5cdf68def 1-7
+test/data/cbom-infra/haproxy.cfg
+  h_6a4cc5cdf68def 1-3
+test/data/cbom-infra/k8s.yaml
+  h_6a4cc5cdf68def 1-25
+test/data/cbom-infra/main.tf
+  h_6a4cc5cdf68def 1-25
+test/data/cbom-infra/wireguard/wg0.conf
+  h_6a4cc5cdf68def 1-8
+test/data/cbom-sigstore/bundle.sigstore.json
+  h_6a4cc5cdf68def 1-27
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "f22549fcaa2957e834bfacfeb2fb8e31b0fd9d01",
+  "prompts": {},
+  "humans": {
+    "h_6a4cc5cdf68def": {
+      "author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
