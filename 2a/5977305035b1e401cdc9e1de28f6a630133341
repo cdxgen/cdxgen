@@ -1,0 +1,29 @@
+lib/cli/managedBom.js
+  s_803b5491920623::t_213492b8d922af 3106,3109,3171,3193,3222,3401,3411,3449,3646,3654,3680,3713,3736,3883,3961,4049
+lib/inventory/cbomutils.js
+  s_803b5491920623::t_1b34b9a38268ab 1713
+lib/inventory/certificateEntries.js
+  s_803b5491920623::t_c30d9a09725395 433
+lib/inventory/certificates.js
+  s_803b5491920623::t_ecf07dc1509407 141,240,924,1044,1995,2301,2747,2757
+lib/inventory/plugins.js
+  s_803b5491920623::t_d4944d94a1e57b 483
+lib/managers/binary.js
+  s_803b5491920623::t_93323cdeef62a0 1964,2025,2138-2139,2305,2484,2557,2575,2629,2681
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "2a5977305035b1e401cdc9e1de28f6a630133341",
+  "prompts": {},
+  "sessions": {
+    "s_803b5491920623": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f55a615c-2f88-48d1-bd36-c2c3bb746e7c",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
