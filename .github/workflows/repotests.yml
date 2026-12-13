@@ -42,6 +42,12 @@ on:
       - 'test/data/maven-optional-repotest/**'
       - 'test/data/mcp-repotest/**'
       - 'test/data/npm-hidden-lockfile-repotest/**'
+      - 'test/data/npm-manifest-only/**'
+      - 'test/data/pyproject-manifest-only/**'
+      - 'test/data/gemspec-manifest-only/**'
+      - 'test/data/composer-manifest-only/**'
+      - 'test/data/cargo-manifest-only/**'
+      - 'test/data/pom-manifest-only/**'
       - 'test/data/pixi-workspace-repotest/**'
       - 'test/data/type-only-repotest/**'
       - 'test/data/unused-runtime-dep-repotest/**'
@@ -1392,6 +1398,168 @@ jobs:
           grep -q "CBS-007" bomresults/bom-tls-groups-audit.txt
           grep -q "TLS group configuration at" bomresults/bom-tls-groups-audit.txt
           rm -f bomresults/bom-tls-groups-audit.txt
+        shell: bash
+      - name: repotests cbom jose webcrypto
+        shell: bash
+        run: |
+          mkdir -p bomresults
+          # The fixture ships a package.json with no lockfile, so a plain scan
+          # would run npm install in it just to write one; the CBOM here reads
+          # the committed sources, so the install is skipped and the runner's
+          # checkout stays clean.
+          NODE_INSTALL_ARGS=0 node bin/cdxgen.js -t js test/data/cbom-js-jose -o bomresults/bom-jose-cbom.json --spec-version 1.7 --include-crypto
+          node -e "const assert = require('node:assert'); const bom = require('./bomresults/bom-jose-cbom.json'); const assets = (bom.components||[]).filter((c) => c.type === 'cryptographic-asset'); const oids = new Set(assets.map((c) => c.cryptoProperties && c.cryptoProperties.oid)); const expected = { '2.16.840.1.101.3.4.1.46': 'AES-256-GCM', '2.16.840.1.101.3.4.1.5': 'AES-128 key wrap', '2.16.840.1.101.3.4.1.2': 'AES-128-CBC', '1.2.840.113549.2.9': 'HMAC-SHA-256', '1.2.840.113549.2.11': 'HMAC-SHA-512', '1.2.840.113549.1.5.12': 'PBKDF2', '1.2.840.113549.1.1.7': 'RSA-OAEP', '1.3.132.1.12': 'ECDH', '1.3.101.110': 'X25519', '1.3.101.112': 'Ed25519', '1.2.840.10045.2.1': 'ECDSA over P-256', '2.16.840.1.101.3.4.3.18': 'ML-DSA-65' }; for (const [oid, label] of Object.entries(expected)) { assert.ok(oids.has(oid), 'expected the jose fixture to record ' + label + ' (' + oid + ')'); } const algorithmAssets = assets.filter((c) => c.cryptoProperties && c.cryptoProperties.assetType === 'algorithm'); assert.ok(algorithmAssets.length > 10, 'the fixture records its algorithms, got ' + algorithmAssets.length); assert.ok(algorithmAssets.every((c) => typeof c.cryptoProperties.oid === 'string' && c.cryptoProperties.oid.length > 0), 'every algorithm asset carries an OID');"
+          rm -f bomresults/bom-jose-cbom.json
+      - name: repotests cbom jose default route
+        shell: bash
+        run: |
+          # The cbom command turns on when the invoked script name contains
+          # cbom, so the step runs a copy of the entry script named cbom.mjs;
+          # symlinks are not portable to the Windows leg of this job. The scan
+          # names no -t: the default route must keep the subject the builder
+          # detected from the manifest and run the evidence analysis (#5032).
+          # The scan writes a lockfile into the fixture even with
+          # NODE_INSTALL_ARGS=0, so the cleanup below removes it on every exit
+          # path, a failed assertion included.
+          cleanup() {
+            rm -f bin/cbom.mjs bomresults/bom-jose-default-route.json \
+              test/data/cbom-js-jose/package-lock.json \
+              test/data/cbom-js-jose/.package-lock.json
+          }
+          trap cleanup EXIT
+          cp bin/cdxgen.js bin/cbom.mjs
+          mkdir -p bomresults
+          NODE_INSTALL_ARGS=0 node bin/cbom.mjs test/data/cbom-js-jose -o bomresults/bom-jose-default-route.json --spec-version 1.7
+          node -e "const assert = require('node:assert'); const bom = require('./bomresults/bom-jose-default-route.json'); assert.strictEqual(bom.metadata.component && bom.metadata.component.purl, 'pkg:npm/jose@6.3.1', 'the default route keeps the subject'); const assets = (bom.components || []).filter((c) => c.type === 'cryptographic-asset'); const algorithmAssets = assets.filter((c) => c.cryptoProperties && c.cryptoProperties.assetType === 'algorithm'); assert.ok(algorithmAssets.length > 10, 'the fixture records its algorithms, got ' + algorithmAssets.length); assert.ok(algorithmAssets.every((c) => typeof c.cryptoProperties.oid === 'string' && c.cryptoProperties.oid.length > 0), 'no algorithm asset lacks an OID');"
+      - name: repotests npm manifest-only fixture
+        run: |
+          # An npm package extracted from its tarball carries a package.json,
+          # no lockfile and no node_modules. cdxgen names the package as the
+          # subject and reports the declared dependencies as external
+          # components with the ranges the manifest declares (#5032).
+          mkdir -p "$RUNNER_TEMP/npm-manifest-only" bomresults
+          npm pack --silent --pack-destination "$RUNNER_TEMP" test/data/npm-manifest-only
+          tar -xzf "$RUNNER_TEMP/acme-manifest-only-app-2.1.0.tgz" -C "$RUNNER_TEMP/npm-manifest-only"
+          bin/cdxgen.js -t npm --no-install-deps --spec-version 1.7 "$RUNNER_TEMP/npm-manifest-only/package" -o bomresults/bom-npm-manifest-only.json --fail-on-error
+          jq -e '.metadata.component.purl == "pkg:npm/%40acme/manifest-only-app@2.1.0"' bomresults/bom-npm-manifest-only.json
+          jq -e 'any(.components[]; .name == "lodash" and .scope == "required" and .isExternal == true and .versionRange == "vers:npm/>=4.17.21|<5.0.0" and any((.properties // [])[]; .name == "cdx:npm:declaredVersionRange" and .value == "^4.17.21"))' bomresults/bom-npm-manifest-only.json
+          jq -e 'any(.components[]; .name == "chalk" and .versionRange == "vers:npm/>=5.3.0|<6.0.0" and any((.properties // [])[]; .name == "cdx:npm:declaredVersionRange" and .value == "npm:chalk@^5.3.0"))' bomresults/bom-npm-manifest-only.json
+          jq -e 'any(.components[]; .name == "git-dep" and .isExternal == true and (.versionRange // null) == null and any((.properties // [])[]; .name == "cdx:npm:isRegistryDependency" and .value == "false"))' bomresults/bom-npm-manifest-only.json
+          jq -e 'any(.components[]; .name == "workspace-member" and (.isExternal // null) == null and (.versionRange // null) == null and any((.properties // [])[]; .name == "cdx:npm:declaredVersionRange" and .value == "workspace:*"))' bomresults/bom-npm-manifest-only.json
+          jq -e 'any(.components[]; .name == "typescript" and .scope == "optional")' bomresults/bom-npm-manifest-only.json
+          jq -e 'all(.components[]?; ((.version // null) == null) or ((.versionRange // null) == null))' bomresults/bom-npm-manifest-only.json
+          jq -e '"pkg:npm/@types/node pkg:npm/chalk pkg:npm/fsevents pkg:npm/git-dep pkg:npm/lodash pkg:npm/react pkg:npm/typescript pkg:npm/workspace-member" as $expected | any(.dependencies[]; .ref == "pkg:npm/@acme/manifest-only-app@2.1.0" and ((.dependsOn | sort | join(" ")) == $expected))' bomresults/bom-npm-manifest-only.json
+          rm -rf "$RUNNER_TEMP/npm-manifest-only" "$RUNNER_TEMP"/acme-manifest-only-app-*.tgz
+        shell: bash
+      - name: repotests pyproject manifest-only fixture
+        run: |
+          # A python project whose only manifest is a pyproject.toml carries no
+          # lockfile, no requirements file and no install. cdxgen names the
+          # project as the subject and reports the declared requirements as
+          # external components with the requirement strings the manifest
+          # declares (#5032).
+          mkdir -p "$RUNNER_TEMP/pyproject-manifest-only" bomresults
+          tar -czf "$RUNNER_TEMP/pyproject-manifest-only.tgz" -C test/data pyproject-manifest-only
+          tar -xzf "$RUNNER_TEMP/pyproject-manifest-only.tgz" -C "$RUNNER_TEMP/pyproject-manifest-only"
+          bin/cdxgen.js -t python --no-install-deps --spec-version 1.7 "$RUNNER_TEMP/pyproject-manifest-only/pyproject-manifest-only" -o bomresults/bom-pyproject-manifest-only.json --fail-on-error
+          jq -e '.metadata.component.purl == "pkg:pypi/acme-manifest-only-app@1.4.2"' bomresults/bom-pyproject-manifest-only.json
+          jq -e 'any(.components[]; .name == "requests" and .scope == "required" and .isExternal == true and (.version // null) == null and any((.properties // [])[]; .name == "cdx:pypi:declaredVersionRange" and .value == "requests>=2.0"))' bomresults/bom-pyproject-manifest-only.json
+          jq -e 'any(.components[]; .name == "requests" and any((.properties // [])[]; .name == "cdx:pypi:declaredVersionRange" and .value == "requests[security]>=2.0; python_version<'"'"'3.11'"'"'"))' bomresults/bom-pyproject-manifest-only.json
+          jq -e 'any(.components[]; .name == "flask" and .scope == "required")' bomresults/bom-pyproject-manifest-only.json
+          jq -e 'any(.components[]; .name == "pytest" and .scope == "optional" and any((.properties // [])[]; .name == "cdx:pypi:declaredVersionRange" and .value == "pytest>=7.0,<9.0"))' bomresults/bom-pyproject-manifest-only.json
+          jq -e '"pkg:pypi/flask pkg:pypi/pytest pkg:pypi/requests" as $expected | any(.dependencies[]; .ref == "pkg:pypi/acme-manifest-only-app@1.4.2" and ((.dependsOn | sort | join(" ")) == $expected))' bomresults/bom-pyproject-manifest-only.json
+          rm -rf "$RUNNER_TEMP/pyproject-manifest-only" "$RUNNER_TEMP/pyproject-manifest-only.tgz"
+        shell: bash
+      - name: repotests gemspec manifest-only fixture
+        run: |
+          # A ruby project whose only manifest is its gemspec carries no
+          # Gemfile.lock and no install. cdxgen names the gem as the subject
+          # and reports the gems the gemspec declares as external components
+          # with the constraints it declares (#5032).
+          mkdir -p "$RUNNER_TEMP/gemspec-manifest-only" bomresults
+          tar -czf "$RUNNER_TEMP/gemspec-manifest-only.tgz" -C test/data gemspec-manifest-only
+          tar -xzf "$RUNNER_TEMP/gemspec-manifest-only.tgz" -C "$RUNNER_TEMP/gemspec-manifest-only"
+          bin/cdxgen.js -t ruby --no-install-deps --spec-version 1.7 "$RUNNER_TEMP/gemspec-manifest-only/gemspec-manifest-only" -o bomresults/bom-gemspec-manifest-only.json --fail-on-error
+          jq -e '.metadata.component.purl == "pkg:gem/acme-gem@0.9.5"' bomresults/bom-gemspec-manifest-only.json
+          jq -e 'any(.components[]; .name == "rack" and .scope == "required" and .isExternal == true and (.version // null) == null and .versionRange == "vers:gem/>=3.0|<4" and any((.properties // [])[]; .name == "cdx:gem:declaredVersionRange" and .value == "~> 3.0"))' bomresults/bom-gemspec-manifest-only.json
+          jq -e 'any(.components[]; .name == "puma" and .scope == "required" and .versionRange == "vers:gem/>=5.0|<7.0")' bomresults/bom-gemspec-manifest-only.json
+          jq -e 'any(.components[]; .name == "rspec" and .scope == "optional" and .versionRange == "vers:gem/>=3.12|<4")' bomresults/bom-gemspec-manifest-only.json
+          jq -e 'all(.components[]?; ((.version // null) == null) or ((.versionRange // null) == null))' bomresults/bom-gemspec-manifest-only.json
+          jq -e '"pkg:gem/puma pkg:gem/rack pkg:gem/rspec pkg:generic/ruby" as $expected | any(.dependencies[]; .ref == "pkg:gem/acme-gem@0.9.5" and ((.dependsOn | sort | join(" ")) == $expected))' bomresults/bom-gemspec-manifest-only.json
+          rm -rf "$RUNNER_TEMP/gemspec-manifest-only" "$RUNNER_TEMP/gemspec-manifest-only.tgz"
+      - name: repotests purl artifact mode
+        run: |
+          mkdir -p bomresults
+          # Artifact mode (the default for a purl source) scans the release the
+          # registry publishes. The npm tarball brings no repository dev
+          # dependencies, and the verified digests sit on metadata.component.
+          node bin/cdxgen.js --include-crypto 'pkg:npm/jose@6.3.1' -o bomresults/bom-jose-artifact.json
+          curl -sf 'https://registry.npmjs.org/jose/6.3.1' -o bomresults/jose-packument.json
+          node -e "const assert = require('node:assert'); const bom = require('./bomresults/bom-jose-artifact.json'); const packument = require('./bomresults/jose-packument.json'); const mc = bom.metadata.component; assert.strictEqual(mc.purl, 'pkg:npm/jose@6.3.1', 'metadata.component keeps the input purl'); assert.strictEqual(mc.name, 'jose'); assert.strictEqual(mc.version, '6.3.1'); const integrity = packument.dist.integrity; const expectedSha512 = Buffer.from(integrity.slice('sha512-'.length), 'base64').toString('hex'); const sha512 = (mc.hashes||[]).find((h) => h.alg === 'SHA-512'); assert.ok(sha512, 'metadata.component carries a SHA-512 hash'); assert.strictEqual(sha512.content, expectedSha512, 'hashes[] holds the tarball SHA-512 from dist.integrity'); assert.ok((mc.properties||[]).some((p) => p.name === 'cdx:purl:artifactFile' && p.value === 'jose-6.3.1.tgz')); const npmPackages = (bom.components||[]).filter((c) => (c.purl || '').startsWith('pkg:npm/')); assert.deepStrictEqual(npmPackages.map((c) => c.purl), [], 'the published tarball has no dependencies, and the repository lockfile brings its dev packages'); assert.ok((bom.components||[]).some((c) => c.type === 'cryptographic-asset'), 'at least one cryptographic-asset component exists');"
+          # The crypto the package's own files use is linked to the subject with
+          # provides, so a consumer that finds the package by purl also finds its
+          # crypto (#5032).
+          node -e "const assert = require('node:assert'); const bom = require('./bomresults/bom-jose-artifact.json'); const mc = bom.metadata.component; const cryptoRefs = new Set((bom.components || []).filter((c) => c.type === 'cryptographic-asset').map((c) => c['bom-ref'])); const row = (bom.dependencies || []).find((d) => d.ref === (mc['bom-ref'] || mc.purl)); assert.ok(cryptoRefs.size > 0, 'the artifact records crypto assets'); assert.ok(row && Array.isArray(row.provides), 'the subject has a dependency row carrying provides'); const linked = new Set(row.provides); for (const ref of cryptoRefs) assert.ok(linked.has(ref), 'crypto asset not linked to the subject: ' + ref); const known = new Set((bom.components || []).map((c) => c['bom-ref'])); for (const ref of linked) assert.ok(known.has(ref), 'provides names a component that does not exist: ' + ref);"
+          rm -f bomresults/jose-packument.json
+          # A purl without a version stands for the latest stable version the
+          # registry names, and metadata.component carries that version.
+          node bin/cdxgen.js 'pkg:npm/lodash' -o bomresults/bom-lodash-latest.json
+          curl -sf 'https://registry.npmjs.org/lodash/latest' -o bomresults/lodash-latest.json
+          node -e "const assert = require('node:assert'); const bom = require('./bomresults/bom-lodash-latest.json'); const latest = require('./bomresults/lodash-latest.json'); const mc = bom.metadata.component; assert.strictEqual(mc.version, latest.version, 'metadata.component has the latest version'); assert.strictEqual(mc.purl, 'pkg:npm/lodash@' + latest.version); assert.ok((mc.hashes||[]).some((h) => h.alg === 'SHA-512'), 'the tarball digest is on metadata.component');"
+          rm -f bomresults/lodash-latest.json
+          # Artifact mode reads the PyPI JSON API and prefers the sdist.
+          node bin/cdxgen.js --include-crypto 'pkg:pypi/pyjwt@2.10.1' -o bomresults/bom-pyjwt-artifact.json
+          curl -sf 'https://pypi.org/pypi/pyjwt/2.10.1/json' -o bomresults/pyjwt-release.json
+          node -e "const assert = require('node:assert'); const bom = require('./bomresults/bom-pyjwt-artifact.json'); const release = require('./bomresults/pyjwt-release.json'); const mc = bom.metadata.component; assert.strictEqual(mc.purl, 'pkg:pypi/pyjwt@2.10.1', 'metadata.component keeps the input purl'); const sdist = release.urls.find((f) => f.packagetype === 'sdist'); assert.ok(sdist, 'the release publishes an sdist'); const sha256 = (mc.hashes||[]).find((h) => h.alg === 'SHA-256'); assert.ok(sha256, 'metadata.component carries a SHA-256 hash'); assert.strictEqual(sha256.content, sdist.digests.sha256, 'hashes[] holds the sdist SHA-256 from the PyPI JSON API');"
+          rm -f bomresults/pyjwt-release.json
+          # A maven purl scans the published jar instead of falling back to the
+          # repository's default branch and its temporary clone directory name.
+          node bin/cdxgen.js 'pkg:maven/org.bouncycastle/bcprov-jdk18on@1.80' -o bomresults/bom-bcprov-artifact.json
+          curl -sf 'https://repo1.maven.org/maven2/org/bouncycastle/bcprov-jdk18on/1.80/bcprov-jdk18on-1.80.jar.sha256' -o bomresults/bcprov-jar.sha256
+          node -e "const assert = require('node:assert'); const fs = require('node:fs'); const bom = require('./bomresults/bom-bcprov-artifact.json'); const mc = bom.metadata.component; assert.strictEqual(mc.purl, 'pkg:maven/org.bouncycastle/bcprov-jdk18on@1.80', 'metadata.component keeps the input purl'); assert.strictEqual(mc.name, 'bcprov-jdk18on', 'metadata.component is not named after the temp directory'); assert.strictEqual(mc.group, 'org.bouncycastle'); assert.strictEqual(mc.version, '1.80'); const sha256 = (mc.hashes||[]).find((h) => h.alg === 'SHA-256'); assert.ok(sha256, 'metadata.component carries a SHA-256 hash'); const expectedSha256 = fs.readFileSync('./bomresults/bcprov-jar.sha256', 'utf-8').trim().split(/\s+/)[0].toLowerCase(); assert.strictEqual(sha256.content, expectedSha256, 'hashes[] holds the jar SHA-256 from the repository sibling');"
+          rm -f bomresults/bcprov-jar.sha256
+        shell: bash
+      - name: repotests purl repo mode
+        run: |
+          mkdir -p bomresults
+          # Repository mode resolves pkg:pypi/pyjwt from the Homepage alias of
+          # project_urls, the only key PyJWT publishes there, and the input
+          # purl stays on metadata.component with the checkout recorded
+          # beside it.
+          node bin/cdxgen.js 'pkg:pypi/pyjwt@2.10.1' --purl-source repo --no-install-deps -o bomresults/bom-pyjwt-repo.json
+          node -e "const assert = require('node:assert'); const mc = require('./bomresults/bom-pyjwt-repo.json').metadata.component; assert.strictEqual(mc.purl, 'pkg:pypi/pyjwt@2.10.1', 'metadata.component keeps the input purl'); assert.strictEqual(mc.name, 'pyjwt'); assert.ok((mc.properties || []).some((p) => p.name === 'cdx:purl:repository' && p.value === 'https://github.com/jpadilla/pyjwt'), 'cdx:purl:repository records the Homepage resolution');"
+          # The Bouncy Castle repository tags 1.80 as r1rv80, and the clone is
+          # narrowed to the prov module whose publishing block names the
+          # coordinates of the purl. The temporary clone of a narrowed scan
+          # is the run's to remove, so nothing under the temp root outlives
+          # it.
+          bcjava_before=$(node -e "console.log(require('node:fs').readdirSync(require('node:os').tmpdir()).filter((e) => e.startsWith('bc-java')).length)")
+          node bin/cdxgen.js 'pkg:maven/org.bouncycastle/bcprov-jdk18on@1.80' --purl-source repo --no-install-deps -o bomresults/bom-bcprov-repo.json
+          bcjava_after=$(node -e "console.log(require('node:fs').readdirSync(require('node:os').tmpdir()).filter((e) => e.startsWith('bc-java')).length)")
+          test "$bcjava_before" = "$bcjava_after"
+          node -e "const assert = require('node:assert'); const mc = require('./bomresults/bom-bcprov-repo.json').metadata.component; assert.strictEqual(mc.purl, 'pkg:maven/org.bouncycastle/bcprov-jdk18on@1.80', 'metadata.component is not named after the temp clone'); assert.strictEqual(mc.version, '1.80'); const byName = (name) => (mc.properties || []).find((p) => p.name === name); assert.strictEqual(byName('cdx:purl:ref')?.value, 'r1rv80', 'the r<major>rv<minor> tag rule matched'); assert.strictEqual(byName('cdx:purl:directory')?.value, 'prov', 'the clone was narrowed to the prov module'); assert.strictEqual(byName('cdx:purl:repository')?.value, 'https://github.com/bcgit/bc-java');"
+          # A golang module purl resolves through the go-import meta tag of
+          # the vanity host, which names the module's canonical repository,
+          # which is the repository the scan records and clones.
+          node bin/cdxgen.js 'pkg:golang/golang.org/x/crypto@v0.31.0' --purl-source repo -t go --no-install-deps -o bomresults/bom-xcrypto-repo.json
+          node -e "const assert = require('node:assert'); const mc = require('./bomresults/bom-xcrypto-repo.json').metadata.component; assert.strictEqual(mc.purl, 'pkg:golang/golang.org/x/crypto@v0.31.0', 'metadata.component keeps the input purl'); assert.ok((mc.properties || []).some((p) => p.name === 'cdx:purl:repository' && p.value === 'https://go.googlesource.com/crypto'), 'cdx:purl:repository records the canonical repository');"
+          # A plain git URL, and a tree URL that names a ref and a
+          # subdirectory. The subdirectory scan describes the module the URL
+          # names, not the temporary clone directory.
+          node bin/cdxgen.js https://github.com/panva/jose.git -t js --no-install-deps -o bomresults/bom-jose-repo.json
+          node -e "const assert = require('node:assert'); const mc = require('./bomresults/bom-jose-repo.json').metadata.component; assert.strictEqual(mc.name, 'jose');"
+          tools_before=$(node -e "console.log(require('node:fs').readdirSync(require('node:os').tmpdir()).filter((e) => e.startsWith('tools')).length)")
+          node bin/cdxgen.js 'https://github.com/golang/tools/tree/v0.28.0/gopls' -t go --no-install-deps -o bomresults/bom-gopls-tree.json
+          tools_after=$(node -e "console.log(require('node:fs').readdirSync(require('node:os').tmpdir()).filter((e) => e.startsWith('tools')).length)")
+          test "$tools_before" = "$tools_after"
+          node -e "const assert = require('node:assert'); const mc = require('./bomresults/bom-gopls-tree.json').metadata.component; assert.strictEqual(mc.name, 'golang.org/x/tools/gopls', 'the tree URL scan describes the module in the subdirectory');"
+          # The evidence artefacts of a temporary clone belong to the run, not
+          # to the output directory: only the BOM named with -o survives, and
+          # it still carries the evidence.
+          mkdir -p bomresults/evidence-scratch
+          node bin/cdxgen.js https://github.com/panva/jose.git -t js --evidence --no-install-deps -o bomresults/evidence-scratch/bom.json
+          node -e "const assert = require('node:assert'); const fs = require('node:fs'); const left = fs.readdirSync('./bomresults/evidence-scratch').sort(); assert.deepStrictEqual(left, ['bom.json'], 'a temporary clone leaves nothing but the BOM: ' + left.join(', ')); const bom = require('./bomresults/evidence-scratch/bom.json'); assert.ok((bom.components || []).some((c) => c.evidence), 'the BOM at -o still carries the evidence');"
+          rm -rf bomresults/evidence-scratch
         shell: bash
       - name: repotests 1.7
         run: |

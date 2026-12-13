@@ -71,7 +71,11 @@
       cryptoProperties.assetType = 'algorithm'
       and (
         cryptoProperties.algorithmProperties.mode = 'ecb'
-        or (cryptoProperties.algorithmProperties.mode = 'cbc' and cryptoProperties.algorithmProperties.primitive != 'ae')
+        or (
+          cryptoProperties.algorithmProperties.mode = 'cbc'
+          and cryptoProperties.algorithmProperties.primitive != 'ae'
+          and $not($exists(properties[name = 'cdx:crypto:composite']))
+        )
       )
     ]
   location: |

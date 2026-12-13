@@ -1,3 +1,25 @@
+export declare const ATOM_JS_LANGUAGES: Set<string>;
+/**
+ * The atom language an alias project type analyses as.
+ *
+ * Every alias group of `PROJECT_TYPE_ALIASES` whose evidence step ends at
+ * atom maps to one canonical name, so `-t npm`, `-t gradle` and `-t pypi`
+ * reach atom as `js`, `java` and `python` instead of the raw project type
+ * atom has no frontend for. The `c` group keeps the C and C++ spellings
+ * apart, and the Scala aliases keep their name because the scalasem path
+ * serves them.
+ *
+ * A type this function leaves undefined either belongs to an analyzer with
+ * its own runner (kosi for Kotlin, dosai for .NET, golem for Go, rusi for
+ * Rust, sourcekitten for Swift) or names no language at all (the universal
+ * and container aliases, the index and cache scans). Callers that route the
+ * evidence step consult those analyzers before this mapping, and drop the
+ * types that map to nothing instead of handing them to atom.
+ *
+ * @param {string} projectType A cdxgen project type, an alias or a language name
+ * @returns {string|undefined} The atom language, or `undefined` for a type atom does not analyse
+ */
+export declare function atomLanguageForProjectType(projectType: string): string | undefined;
 /**
  * Platform-specific @appthreat/atom-* native package names that carry the
  * bundled native `atom` binary.
@@ -395,6 +417,26 @@ export declare function atomRunTimedOut(result: Object): boolean;
  * @returns {boolean} `true` if atom executed successfully and the language is supported; `false` otherwise
  */
 export declare function executeAtom(src: string, args: string[], extra_env?: Object): boolean;
+/**
+ * Execute the atom tool and report whether it ran and how it finished, so a
+ * caller can tell a run that was refused before it started from one that ran
+ * and failed.
+ *
+ * Same spawn and diagnostics as {@link executeAtom}.
+ *
+ * @param {string} src Path to the source directory or file to analyse
+ * @param {string[]} args Arguments to pass to the atom command
+ * @param {Object} extra_env Additional environment variables to merge into the process environment
+ * @returns {{ran: boolean, ok: boolean}} `ran` is true when atom was started,
+ *   so its exit status means something; `ok` is true when it finished with
+ *   exit 0, was not stopped by the timeout, and supported the language. A run
+ *   refused before it started (an unsafe Ruby path, a link at an output path)
+ *   reports `{ ran: false, ok: false }`.
+ */
+export declare function executeAtomDetailed(src: string, args: string[], extra_env?: Object): {
+    ran: boolean;
+    ok: boolean;
+};
 /**
  * The numbered chunks atom wrote beside a reachables slices file.
  *

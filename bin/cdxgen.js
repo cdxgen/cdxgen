@@ -26,6 +26,7 @@ import {
   dropConfigAuditOverrides,
   dropConfigFileServerUrl,
   findInTreeSlicesFiles,
+  isCbomCommandName,
   isUserProvided,
   markConfigFileTeaTargets,
   validateSpecVersion,
@@ -82,6 +83,7 @@ import {
   setDryRunMode,
   shouldRunPredictiveBomAudit,
 } from "../lib/ecosystems/utils.js";
+import { runEvidenceAnalysisPhase } from "../lib/evinser/evinser.js";
 import {
   generateSigningKeyPair,
   signBom,
@@ -114,18 +116,13 @@ import {
 import {
   displaySelfThreatModel,
   printActivitySummary,
-  printCallStack,
   printDependencyTree,
   printEnvironmentAuditFindings,
   printFormulation,
-  printOccurrences,
-  printReachables,
-  printServices,
   printSponsorBanner,
   printSummary,
   printTable,
 } from "../lib/inventory/display.js";
-import { runsEvidenceAnalysis } from "../lib/inventory/dosai.js";
 import {
   ensureNoMixedHbomProjectTypes,
   ensureSupportedHbomSpecVersion,
@@ -135,6 +132,7 @@ import {
 import { resolvePluginBinary } from "../lib/inventory/plugins.js";
 import { importProtobomModule } from "../lib/inventory/protobomLoader.js";
 import {
+  buildPurlSourceParentComponent,
   cleanupSourceDir,
   findGitRefForPurlVersion,
   getSourceBaseName,
@@ -146,6 +144,7 @@ import {
   maybePurlSource,
   maybeRemotePath,
   PURL_REGISTRY_LOOKUP_WARNING,
+  parseGitTreeUrl,
   resolveGitUrlFromPurl,
   resolvePurlSourceDirectory,
   sanitizeRemoteUrlForLogs,
@@ -155,10 +154,7 @@ import {
 } from "../lib/inventory/source.js";
 import { executeOsQuery } from "../lib/managers/binary.js";
 import { getBomWithOras } from "../lib/managers/oci.js";
-import {
-  applyEvidenceBasedFilter,
-  postProcess,
-} from "../lib/stages/postgen/postgen.js";
+import { postProcess } from "../lib/stages/postgen/postgen.js";
 import { convertCycloneDxToSpdx } from "../lib/stages/postgen/spdxConverter.js";
 import { auditEnvironment } from "../lib/stages/pregen/envAudit.js";
 import { prepareEnv } from "../lib/stages/pregen/pregen.js";
@@ -343,6 +339,12 @@ const args = _yargs
   .option("git-branch", {
     description: "Git branch to clone when the source is a git URL or purl",
     type: "string",
+  })
+  .option("purl-source", {
+    description:
+      "How a purl source is scanned: artifact downloads, verifies and extracts the release the registry publishes for the purl's version (default); repo clones the repository the registry points at",
+    choices: ["artifact", "repo"],
+    default: "artifact",
   })
   .option("server-url", {
     description: "Dependency track url. Eg: https://deptrack.cyclonedx.io",
@@ -1369,8 +1371,11 @@ if (!options.projectType) {
   );
 }
 // Handle dedicated cbom and saasbom commands
-if (["cbom", "saasbom"].includes(invokedCommandName)) {
-  if (invokedCommandName.includes("cbom")) {
+if (
+  isCbomCommandName(invokedCommandName) ||
+  invokedCommandName.includes("saasbom")
+) {
+  if (isCbomCommandName(invokedCommandName)) {
     thoughtLog(
       "Ok, the user wants to generate Cryptographic Bill-of-Materials (CBOM).",
     );
@@ -2016,6 +2021,25 @@ const writeCycloneDxOutput = (jsonFile, bomJson, options) => {
   }
   let sourcePath = filePath;
   let purlResolution;
+  // The verified artifact a purl source is scanned from, when artifact mode
+  // resolved one. Its cleanup removes the temporary download and extraction
+  // directories the scan reads from.
+  let purlArtifact;
+  let cleanup = false;
+  // The root a temporary clone was checked out to, captured before the
+  // narrowing or the tree URL handling moves the scan into a directory
+  // inside it. Every exit path cleans this root, never the directory that
+  // was scanned, so a narrowed scan leaves nothing behind.
+  let scanCleanupDir;
+  // A clone is removed by cleanupSourceDir; an artifact scan removes its whole
+  // temporary root, the downloaded file included. Both are removed wherever
+  // this run stops.
+  const cleanupScanSource = (dir) => {
+    cleanupSourceDir(dir);
+    if (purlArtifact) {
+      purlArtifact.cleanup();
+    }
+  };
   // Direct HuggingFace interpretation of the source path is opt-in: bare
   // `owner/repo`-shaped values are ordinary relative paths (eg: repotests/
   // sveltejs-realworld) unless an AI inventory type such as `-t ai` is
@@ -2024,6 +2048,19 @@ const writeCycloneDxOutput = (jsonFile, bomJson, options) => {
   const directHuggingFaceSource = normalizeHuggingFaceReference(sourcePath, {
     explicitOnly: getExactAiInventoryType(options) !== "ai",
   });
+  // A forge tree URL names a repository, a ref and a subdirectory; the
+  // repository is cloned and the scan runs inside the subdirectory.
+  // --git-branch keeps priority over a ref spelled in the URL.
+  const gitTreeSource = directHuggingFaceSource
+    ? undefined
+    : parseGitTreeUrl(sourcePath, { gitBranch: options.gitBranch });
+  if (gitTreeSource?.error) {
+    console.error(gitTreeSource.error.error, gitTreeSource.error.details);
+    process.exit(1);
+  }
+  if (gitTreeSource?.repoUrl) {
+    sourcePath = gitTreeSource.repoUrl;
+  }
   if (isDryRun && directHuggingFaceSource) {
     recordActivity({
       kind: "read",
@@ -2048,24 +2085,39 @@ const writeCycloneDxOutput = (jsonFile, bomJson, options) => {
     return;
   }
   if (maybePurlSource(sourcePath) && !directHuggingFaceSource) {
-    const purlValidationError = validatePurlSource(sourcePath);
-    if (purlValidationError) {
-      console.error(purlValidationError.error, purlValidationError.details);
-      process.exit(1);
-    }
-    purlResolution = await resolveGitUrlFromPurl(sourcePath, {
-      fetchPomXmlAsJson,
-    });
-    if (!purlResolution?.repoUrl) {
-      console.error(
-        "Unable to resolve the provided package URL to a repository URL.",
-      );
-      process.exit(1);
-    }
-    console.warn(
-      `${PURL_REGISTRY_LOOKUP_WARNING} Registry: ${sanitizeRemoteUrlForLogs(purlResolution.registry)}, purl type: ${purlResolution.type}, resolved URL: ${sanitizeRemoteUrlForLogs(purlResolution.repoUrl)}`,
+    const { prepareArtifactScan } = await import(
+      "../lib/inventory/purlArtifacts.js"
     );
-    sourcePath = purlResolution.repoUrl;
+    try {
+      purlArtifact = await prepareArtifactScan(sourcePath, options);
+    } catch (err) {
+      console.error(err instanceof Error ? err.message : err);
+      process.exit(1);
+    }
+    if (purlArtifact) {
+      sourcePath = purlArtifact.dirPath;
+      scanCleanupDir = sourcePath;
+      cleanup = true;
+    } else {
+      const purlValidationError = validatePurlSource(sourcePath);
+      if (purlValidationError) {
+        console.error(purlValidationError.error, purlValidationError.details);
+        process.exit(1);
+      }
+      purlResolution = await resolveGitUrlFromPurl(sourcePath, {
+        fetchPomXmlAsJson,
+      });
+      if (!purlResolution?.repoUrl) {
+        console.error(
+          "Unable to resolve the provided package URL to a repository URL.",
+        );
+        process.exit(1);
+      }
+      console.warn(
+        `${PURL_REGISTRY_LOOKUP_WARNING} Registry: ${sanitizeRemoteUrlForLogs(purlResolution.registry)}, purl type: ${purlResolution.type}, resolved URL: ${sanitizeRemoteUrlForLogs(purlResolution.repoUrl)}`,
+      );
+      sourcePath = purlResolution.repoUrl;
+    }
   }
   if (
     maybeRemotePath(sourcePath) &&
@@ -2141,8 +2193,10 @@ const writeCycloneDxOutput = (jsonFile, bomJson, options) => {
       scanTarget = existing.length > 1 ? existing : undefined;
     }
   }
-  let cleanup = false;
   let gitRef = options.gitBranch;
+  if (!gitRef && gitTreeSource?.ref) {
+    gitRef = gitTreeSource.ref;
+  }
   if (maybeRemotePath(sourcePath) && !directHuggingFaceSource) {
     if (isDryRun) {
       recordActivity({
@@ -2164,25 +2218,66 @@ const writeCycloneDxOutput = (jsonFile, bomJson, options) => {
       }
     }
     srcDir = gitClone(sourcePath, gitRef);
-    if (purlResolution?.type === "npm") {
+    scanCleanupDir = srcDir;
+    if (purlResolution) {
       const cloneRootDir = srcDir;
+      let purlSourceRelativeDir;
       const purlSourceDir = resolvePurlSourceDirectory(srcDir, purlResolution);
       if (purlSourceDir) {
         if (purlSourceDir !== cloneRootDir) {
           const relativeDir = relative(cloneRootDir, purlSourceDir);
           if (relativeDir.startsWith("..") || isAbsolute(relativeDir)) {
             console.warn(
-              `Ignoring detected npm package directory outside clone root: ${purlSourceDir}`,
+              `Ignoring detected package directory outside clone root: ${purlSourceDir}`,
             );
           } else {
             console.warn(
-              `Using npm package directory '${purlSourceDir}' for purl '${purlResolution.namespace ? `${purlResolution.namespace}/` : ""}${purlResolution.name}'.`,
+              `Using package directory '${purlSourceDir}' for purl '${purlResolution.namespace ? `${purlResolution.namespace}/` : ""}${purlResolution.name}'.`,
             );
             srcDir = purlSourceDir;
+            purlSourceRelativeDir = relativeDir;
           }
         }
       }
+      // The BOM describes the package the purl names, whatever the clone's
+      // manifests say, and records the repository, ref and directory the
+      // scan was checked out from. The name of the temporary clone
+      // directory must never become a component name. A purl without a
+      // version keeps the detected identity, which knows the version the
+      // repository published.
+      const purlParentComponent = buildPurlSourceParentComponent(filePath, {
+        repoUrl: purlResolution.repoUrl,
+        ref: gitRef,
+        directory: purlSourceRelativeDir,
+      });
+      if (purlParentComponent) {
+        options.parentComponent = purlParentComponent;
+      }
     }
+    if (gitTreeSource?.subdirectory) {
+      const treeSubDir = join(srcDir, ...gitTreeSource.subdirectory.split("/"));
+      const relativeDir = relative(resolve(srcDir), resolve(treeSubDir));
+      if (
+        relativeDir.startsWith("..") ||
+        isAbsolute(relativeDir) ||
+        !safeExistsSync(treeSubDir)
+      ) {
+        console.error(
+          `The subdirectory '${gitTreeSource.subdirectory}' of the cloned repository does not exist.`,
+        );
+        cleanupSourceDir(scanCleanupDir);
+        process.exit(1);
+      }
+      console.warn(
+        `Using the subdirectory '${gitTreeSource.subdirectory}' of the cloned repository${gitRef ? ` at ref ${gitRef}` : ""}.`,
+      );
+      srcDir = treeSubDir;
+    }
+    // The scan directory is a temporary clone the run removes, so
+    // downstream phases keep their own artefacts out of it and out of the
+    // operator's output directory (see the evidence phase's owned
+    // directory).
+    options.scanPathIsTemporary = true;
     cleanup = true;
   }
   setActivityContext({ sourcePath: srcDir });
@@ -2261,7 +2356,7 @@ const writeCycloneDxOutput = (jsonFile, bomJson, options) => {
       `cdxgen failed to generate a BOM: ${bomNSData.exportFailure}.`,
     );
     if (cleanup) {
-      cleanupSourceDir(srcDir);
+      cleanupScanSource(scanCleanupDir);
     }
     process.exit(1);
   }
@@ -2378,7 +2473,7 @@ const writeCycloneDxOutput = (jsonFile, bomJson, options) => {
         "Fix or remove these files, or run without secure mode to proceed.",
       );
       if (cleanup) {
-        cleanupSourceDir(srcDir);
+        cleanupScanSource(scanCleanupDir);
       }
       process.exit(1);
     }
@@ -2388,7 +2483,7 @@ const writeCycloneDxOutput = (jsonFile, bomJson, options) => {
         "Review findings above or adjust --bom-audit-fail-severity to proceed.",
       );
       if (cleanup) {
-        cleanupSourceDir(srcDir);
+        cleanupScanSource(scanCleanupDir);
       }
       process.exit(1);
     }
@@ -2495,156 +2590,22 @@ const writeCycloneDxOutput = (jsonFile, bomJson, options) => {
           "Review findings above or adjust --bom-audit-fail-severity to proceed.",
         );
         if (cleanup) {
-          cleanupSourceDir(srcDir);
+          cleanupScanSource(scanCleanupDir);
         }
         process.exit(1);
       }
     }
   }
-  let internalCycloneDxInputPath = outputPlan.outputs.cyclonedx;
-  if (runsEvidenceAnalysis(options) && bomNSData?.bomJson) {
-    if (!internalCycloneDxInputPath) {
-      internalCycloneDxInputPath = join(
-        getTmpDir(),
-        `cdxgen-${Date.now()}-${basename(srcDir)}.cdx.json`,
-      );
-    }
-    if (isDryRun) {
-      recordActivity({
-        kind: "write",
-        reason:
-          "Dry run mode skips evidence input materialization because it writes a temporary BOM file.",
-        status: "blocked",
-        target: internalCycloneDxInputPath,
-      });
-    } else {
-      // Evinse reads and writes the 1.x shape, so the temp input is the
-      // internal model, not the rendered 2.0 document.
-      safeWriteSync(
-        internalCycloneDxInputPath,
-        stringifyJson(getInternalBom(bomNSData), options.jsonPretty),
-      );
-    }
-  }
-  // Evidence generation
-  // The same helper decides in createCsharpBom whether the dosai methods
-  // report may be trimmed: --include-crypto alone runs evinse too, so testing
-  // options.evidence alone here would trim a report this scan needs full.
-  if (runsEvidenceAnalysis(options)) {
-    if (isDryRun) {
-      recordActivity({
-        kind: "write",
-        reason:
-          "Dry run mode skips evidence and crypto enrichment because those flows require temp files and additional processing.",
-        status: "blocked",
-        target: options.evinseOutput || options.output || "evinse",
-      });
-    } else {
-      // Set the evinse output file to be the same as output file
-      if (!options.evinseOutput) {
-        options.evinseOutput = options.output;
-      }
-      // The evidence step works on the directory that was scanned. For a git
-      // URL or purl source that is the clone, not the command-line argument,
-      // which names no directory and can carry credentials.
-      setActivityContext({
-        projectType: "evinse",
-        sourcePath: srcDir,
-      });
-      const evinserModule = await import("../lib/evinser/evinser.js");
-      // A container or manifest type such as universal names no language an
-      // analyzer reads, so the BOM decides the language as it does when no
-      // type was given.
-      let evidenceProjectType = evinserModule.evidenceProjectTypes(
-        options.projectType,
-      );
-      if (!evidenceProjectType) {
-        const evidenceLanguage = evinserModule.defaultEvidenceLanguage(
-          srcDir,
-          getInternalBom(bomNSData),
-          options,
-        );
-        if (evidenceLanguage) {
-          evidenceProjectType = [evidenceLanguage];
-        }
-      }
-      if (!evidenceProjectType) {
-        console.log(
-          "Skipping the evidence analysis since the BOM lists no package in a language it supports. Pass -t to choose the language.",
-        );
-        if (bomNSData) {
-          // The filter mutates the 1.x model; the rendered 2.0 document is
-          // refreshed below, once, after this last mutation.
-          const filteredBom = applyEvidenceBasedFilter(
-            getInternalBom(bomNSData),
-            options,
-          );
-          if (bomNSData.internalBomJson) {
-            bomNSData.internalBomJson = filteredBom;
-          } else {
-            bomNSData.bomJson = filteredBom;
-          }
-        }
-      } else {
-        const evinseOptions = evinserModule.buildEvinseOptions(
-          { ...options, projectType: evidenceProjectType },
-          { ...args, _: [srcDir] },
-          internalCycloneDxInputPath || options.output,
-        );
-        // The analysis reads the in-memory 1.x model. At 2.0 that model is
-        // labelled 2.0 but is not a 2.0 document, so it is handed over
-        // directly instead of being read back from the temporary file.
-        if (bomNSData?.internalBomJson) {
-          evinseOptions.inputBomJson = bomNSData.internalBomJson;
-        }
-        try {
-          const dbObjMap = await evinserModule.prepareDB(evinseOptions);
-          if (dbObjMap) {
-            const sliceArtefacts = await evinserModule.analyzeProject(
-              dbObjMap,
-              evinseOptions,
-            );
-            const evinseJson = await evinserModule.createEvinseFile(
-              sliceArtefacts,
-              { ...evinseOptions, returnInternalModel: true },
-            );
-            // The scope filter is deferred until here so the analyzers get to
-            // prove that an optional dependency is actually used. At 2.0
-            // createEvinseFile runs postProcess again and would return the
-            // rendered 2.0 document; `returnInternalModel` asks for the 1.x
-            // model instead, which becomes the internal model and is
-            // re-rendered below.
-            const evinseInternalBom = evinseJson;
-            if (bomNSData.internalBomJson) {
-              bomNSData.internalBomJson = applyEvidenceBasedFilter(
-                evinseInternalBom,
-                options,
-              );
-            } else {
-              bomNSData.bomJson = applyEvidenceBasedFilter(
-                evinseInternalBom,
-                options,
-              );
-            }
-            if (options.print && evinseInternalBom) {
-              printOccurrences(evinseInternalBom);
-              printCallStack(evinseInternalBom);
-              printReachables(sliceArtefacts);
-              printServices(evinseInternalBom);
-            }
-          }
-        } catch (err) {
-          // A rusi/golem analysis failure under --fail-on-error on an
-          // introspected run defers its exit so the BOM and the reports are
-          // still written; the run continues here without the reachability
-          // evidence, exactly as the deferral contract describes.
-          if (!isDeferredFailOnError(err)) {
-            throw err;
-          }
-        }
-      }
-    }
-  }
+  // Evidence generation runs in lib/evinser/evinser.js so the server and the
+  // CLI execute the same phase over the same BOM data.
+  await runEvidenceAnalysisPhase(
+    bomNSData,
+    options,
+    args,
+    srcDir,
+    outputPlan.outputs.cyclonedx,
+  );
+
   // The last post-postProcess mutation is done; at 2.0 the rendered document
   // is refreshed from the internal model once, before validation, signing
   // and writing. At 1.x this is a no-op.
@@ -2664,7 +2625,7 @@ const writeCycloneDxOutput = (jsonFile, bomJson, options) => {
         target: validationTarget,
       });
       if (cleanup) {
-        cleanupSourceDir(srcDir);
+        cleanupScanSource(scanCleanupDir);
       }
       process.exit(1);
     } else {
@@ -2728,7 +2689,7 @@ const writeCycloneDxOutput = (jsonFile, bomJson, options) => {
       return;
     }
     if (cleanup) {
-      cleanupSourceDir(srcDir);
+      cleanupScanSource(scanCleanupDir);
     }
     process.exit(1);
   };
@@ -2754,7 +2715,7 @@ const writeCycloneDxOutput = (jsonFile, bomJson, options) => {
         if (result.signingError) {
           reportSigningFailure(result.signingError, "stdout");
           if (cleanup) {
-            cleanupSourceDir(srcDir);
+            cleanupScanSource(scanCleanupDir);
           }
           process.exit(1);
         }
@@ -2783,7 +2744,7 @@ const writeCycloneDxOutput = (jsonFile, bomJson, options) => {
       if (result.signingError) {
         reportSigningFailure(result.signingError, outputPlan.outputs.cyclonedx);
         if (cleanup) {
-          cleanupSourceDir(srcDir);
+          cleanupScanSource(scanCleanupDir);
         }
         process.exit(1);
       }
@@ -2839,7 +2800,7 @@ const writeCycloneDxOutput = (jsonFile, bomJson, options) => {
       if (result.signingError) {
         reportSigningFailure(result.signingError, "stdout");
         if (cleanup) {
-          cleanupSourceDir(srcDir);
+          cleanupScanSource(scanCleanupDir);
         }
         process.exit(1);
       }
@@ -2890,7 +2851,7 @@ const writeCycloneDxOutput = (jsonFile, bomJson, options) => {
         : "fail-on-error: no BOM was produced, so there is no verdict to report; exiting 1.",
     );
     if (cleanup) {
-      cleanupSourceDir(srcDir);
+      cleanupScanSource(scanCleanupDir);
     }
     process.exit(wroteBom ? INTROSPECTION_FAILURE_EXIT_CODE : 1);
   }
@@ -2905,7 +2866,7 @@ const writeCycloneDxOutput = (jsonFile, bomJson, options) => {
       `Build introspection: score ${bomNSData.introspectionGate.score} is below the --introspect-fail-below threshold ${bomNSData.introspectionGate.threshold}.`,
     );
     if (cleanup) {
-      cleanupSourceDir(srcDir);
+      cleanupScanSource(scanCleanupDir);
     }
     process.exit(INTROSPECTION_GATE_EXIT_CODE);
   }
@@ -2953,7 +2914,7 @@ const writeCycloneDxOutput = (jsonFile, bomJson, options) => {
       });
       console.error(DEPENDENCY_TRACK_CDX20_ERROR);
       if (cleanup) {
-        cleanupSourceDir(srcDir);
+        cleanupScanSource(scanCleanupDir);
       }
       process.exit(1);
     } else {
@@ -2967,7 +2928,7 @@ const writeCycloneDxOutput = (jsonFile, bomJson, options) => {
       } catch (err) {
         console.log(err);
         if (cleanup) {
-          cleanupSourceDir(srcDir);
+          cleanupScanSource(scanCleanupDir);
         }
         process.exit(1);
       }
@@ -3063,7 +3024,7 @@ const writeCycloneDxOutput = (jsonFile, bomJson, options) => {
       } catch (error) {
         console.error(error.message);
         if (cleanup) {
-          cleanupSourceDir(srcDir);
+          cleanupScanSource(scanCleanupDir);
         }
         process.exit(1);
       }
@@ -3109,6 +3070,6 @@ const writeCycloneDxOutput = (jsonFile, bomJson, options) => {
     }
   }
   if (cleanup) {
-    cleanupSourceDir(srcDir);
+    cleanupScanSource(scanCleanupDir);
   }
 })();

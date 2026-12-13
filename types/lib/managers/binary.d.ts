@@ -125,6 +125,29 @@ export declare function parseOrganizationalContact(value: string): {
     name: string;
     email?: string;
 } | undefined;
+export declare function parseAptRepositorySources(basePath: any): {
+    name: any;
+    path: any;
+    repoType: string;
+    release: any;
+    url: any;
+    description: any;
+    enabled: boolean;
+    keyReferences: any[];
+    properties: any[];
+}[];
+export declare function parseYumRepositorySources(basePath: any): any[];
+export declare function createRepositorySourceComponent(entry: any): {
+    "bom-ref": string;
+    purl: any;
+    name: any;
+    type: string;
+    version: any;
+    description: string;
+    properties: any[];
+};
+export declare function uniqueRepositoryEntries(entries: any): any[];
+export declare function normalizeLocalRepositoryReference(value: any): string | undefined;
 /**
  * Merge package-owned services that share a bom-ref into one service whose
  * properties are the union of theirs, first occurrence first.

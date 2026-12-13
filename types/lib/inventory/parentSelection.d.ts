@@ -31,4 +31,20 @@ export declare function manifestDepth(root: string, purlType: string, options?: 
  * @returns {Object[]} The candidates, reordered
  */
 export declare function orderParentCandidates(candidates: Object[], roots: string[], options?: Object): Object[];
+/**
+ * Whether a parent candidate a builder detected stands on its own even when
+ * the builder resolved no packages: its purl names an ecosystem that keeps a
+ * manifest directly in the scan root. A manifest further down, such as
+ * docs/requirements.txt or tools/Gemfile, does not make the scanned directory
+ * a project of that ecosystem. The python, ruby, C#, C/C++ and jar builders
+ * answer with a project named after the directory when they find nothing, so
+ * the manifest, not the candidate itself, decides whether the scan really
+ * detected a project.
+ *
+ * @param {string} root Scan root
+ * @param {Object} component Parent candidate with a purl
+ * @param {Object} options CLI options (exclusions)
+ * @returns {boolean} True when the ecosystem has a manifest in the root
+ */
+export declare function parentHasManifest(root: string, component: Object, options?: Object): boolean;
 //# sourceMappingURL=parentSelection.d.ts.map

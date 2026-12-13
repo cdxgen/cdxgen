@@ -85,6 +85,22 @@ export declare function encodeForPurl(s: string): string;
  */
 export declare function tryBuildPurl(parts: object): string | null;
 /**
+ * The purl a remote-source subject carries: the input purl's coordinates,
+ * rebuilt through the registered rules. Identity qualifiers (`classifier`,
+ * `type`, `arch`, `distro` and the like) are kept. A qualifier that carries a
+ * URL (`vcs_url`, `repository_url`, `download_url`) survives only when it
+ * names a remote http(s) location without credentials, because a purl
+ * supplied as a scan source can carry a local locator (`git+file:///...`)
+ * that names the operator's machine, or a URL with userinfo, and copying it
+ * verbatim would put a host path or a secret in the BOM and can fail purl
+ * validation.
+ *
+ * @param {object} purlObj Parsed purl parts, as `parsePurlSourceInput` returns
+ * @returns {string|null} Canonical purl string for the subject, or null when
+ * the coordinates cannot form a valid purl
+ */
+export declare function remoteSourceSubjectPurl(purlObj: object): string | null;
+/**
  * Build a canonical npm purl from a package name and version.
  *
  * Prefer this over hand-assembling `pkg:npm/...` strings. Manual assembly has

@@ -67,6 +67,28 @@ export declare const getStaticObjectProperty: (objectValue: object | any[], prop
  */
 export declare const deriveStaticNarrowingsFromCondition: (astNode: object, branchTaken: boolean, getLiteralStringValue: (node: object) => (string | undefined)) => Map<string, any> | undefined;
 /**
+ * Collect the same-module helpers whose returned value a call site can read
+ * conservatively: functions whose parameters are plain identifiers and whose
+ * body binds nothing but plain constants before its return statements. The
+ * helper map holds the parameter names, those constants and the return
+ * expressions, so a call with constant arguments resolves the returns with
+ * the arguments and the body's own constants bound.
+ *
+ * @param {object} programNode The Program node of the file
+ * @returns {Map<string, {parameters: {name: string, defaultNode?: object}[], locals: {name: string, initNode: object}[], returns: object[]}>} Helper bodies by name
+ */
+export declare const collectStaticHelperBodies: (programNode: object) => Map<string, {
+    parameters: {
+        name: string;
+        defaultNode?: object;
+    }[];
+    locals: {
+        name: string;
+        initNode: object;
+    }[];
+    returns: object[];
+}>;
+/**
  * Best-effort static resolution of an AST node to a concrete value.
  *
  * Resolves literals, identifiers (via the provided name→value map),
@@ -81,9 +103,15 @@ export declare const deriveStaticNarrowingsFromCondition: (astNode: object, bran
  * @param {number} [depth=0] Current recursion depth (capped internally).
  * @param {((memberNode: object) => boolean)|undefined} [memberReadGuard=undefined] Guard that refuses an unsound member read.
  * @param {((name: string) => boolean)|undefined} [bindingNameFollowable=undefined] When given, a literal position follows a bare identifier only for a name it accepts.
+ * @param {{has: function(string): boolean, get: function(string): object}|undefined} [staticHelperReturns=undefined] Lookup of the same-module helper bodies whose returns a call with constant arguments resolves; `has` answers only for a name that means the helper at the call.
  * @returns {*} The resolved value, or undefined when it cannot be determined.
  */
-export declare const resolveStaticValue: (astNode: object, staticValueByName: Map<string, any>, getLiteralStringValue: (node: object) => (string | undefined), getMemberExpressionPropertyName: (node: object) => (string | undefined), depth?: number, memberReadGuard?: ((memberNode: object) => boolean) | undefined, bindingNameFollowable?: ((name: string) => boolean) | undefined) => any;
+export declare const resolveStaticValue: (astNode: object, staticValueByName: Map<string, any>, getLiteralStringValue: (node: object) => (string | undefined), getMemberExpressionPropertyName: (node: object) => (string | undefined), depth?: number, memberReadGuard?: ((memberNode: object) => boolean) | undefined, bindingNameFollowable?: ((name: string) => boolean) | undefined, staticHelperReturns?: {
+    has: Function;
+    (string: any): boolean;
+    get: Function;
+    (string: any): object;
+} | undefined) => any;
 /**
  * Derive narrowed identifier-to-value bindings from a switch-case node by
  * inspecting the switch discriminant and fall-through case chain.

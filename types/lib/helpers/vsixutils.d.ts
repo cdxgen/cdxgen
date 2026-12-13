@@ -143,18 +143,6 @@ export declare function findIdeProductInfo(ide: {
  */
 export declare function parseVsixManifest(manifestData: string): Object | undefined;
 /**
- * Parse npm-style dependency maps from a VS Code extension's package.json
- * and create CycloneDX component objects with versionRange attributes.
- *
- * @param {Object} pkg Parsed package.json object
- * @param {string} extensionPurl The purl of the parent extension (for dependency tree)
- * @returns {{ components: Object[], dependencies: Object[] }} CycloneDX components and dependency tree
- */
-export declare function parseExtensionDependencies(pkg: Object, extensionPurl: string): {
-    components: Object[];
-    dependencies: Object[];
-};
-/**
  * Parse a VS Code extension's `package.json` and extract metadata
  * including deep capability and permission information.
  *

@@ -17,7 +17,9 @@
  *   (`"json"` | `"buffer"` | `"text"`), `throwHttpErrors`, `followRedirect`,
  *   `timeout` (number of milliseconds or a `got`-style phase object), `retry`
  *   (accepted for API compatibility; no automatic retries are performed),
- *   `https.rejectUnauthorized` and `context`.
+ *   `https.rejectUnauthorized`, `context` and `maxBytes` (a streaming cap on
+ *   the body: a response that sends more fails with the code
+ *   `ERR_RESPONSE_BODY_TOO_LARGE`, whether or not it declared a length).
  * - `beforeRequest`, `afterResponse` and `beforeError` hooks with the same
  *   calling conventions cdxgen uses today. These hooks continue to power
  *   cdxgen's dry-run enforcement, host allow-listing, network-activity

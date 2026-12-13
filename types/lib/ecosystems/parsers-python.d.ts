@@ -33,6 +33,60 @@ export declare function addComponentProperty(component: object, name: string, va
  */
 export declare function parsePyProjectTomlFile(tomlFile: string): Object;
 /**
+ * Parse the declared dependencies of a pyproject.toml manifest and build one
+ * declared-dependency component per entry, together with the dependency-graph
+ * entry that lists them against the component that declares them.
+ *
+ * Read are the PEP 621 `[project] dependencies` (required scope) and
+ * `[project.optional-dependencies]` groups (optional scope), and the Poetry
+ * `[tool.poetry.dependencies]` table (required, optional when the entry sets
+ * `optional = true`) with its `[tool.poetry.group.<name>.dependencies]`
+ * tables, whose scope follows the sibling group table's `optional` flag:
+ * required by default, optional when the group sets `optional = true`, with
+ * an entry-level `optional = true` still winning. The entries describe what
+ * the manifest declares, never what is installed, so no version is resolved;
+ * see addDeclaredPypiComponent for how the declared range is recorded.
+ *
+ * @param {string} pyProjectFile Path to the pyproject.toml file
+ * @param {string} parentBomRef Bom-ref of the component that declares the
+ *   dependencies; when set, the returned dependency graph lists the entries
+ *   against it
+ * @returns {{components: Object[], dependencies: Object[]}} Declared
+ *   dependency components and the dependency-graph entry for the parent;
+ *   empty lists when the manifest does not parse
+ */
+export declare function parsePyProjectManifestDependencies(pyProjectFile: string, parentBomRef: string): {
+    components: Object[];
+    dependencies: Object[];
+};
+/**
+ * Parse the declared dependencies of a setup.cfg manifest and build one
+ * declared-dependency component per entry, together with the dependency-graph
+ * entry that lists them against the component that declares them.
+ *
+ * Read are the `[options] install_requires` entries (required scope) and the
+ * `[options.extras_require]` groups (optional scope), one requirement per
+ * line. The entries describe what the manifest declares, never what is
+ * installed, so no version is resolved; see addDeclaredPypiComponent for how
+ * the declared range is recorded. The project identity the `[metadata]`
+ * section declares is returned alongside, so a project whose only manifest is
+ * the setup.cfg file can name its subject the way a pyproject.toml does.
+ *
+ * @param {string} setupCfgFile Path to the setup.cfg file
+ * @param {string} parentBomRef Bom-ref of the component that declares the
+ *   dependencies; when set, the returned dependency graph lists the entries
+ *   against it
+ * @returns {{components: Object[], dependencies: Object[], name: (string|undefined), version: (string|undefined)}}
+ *   Declared dependency components, the dependency-graph entry for the
+ *   parent, and the identity the metadata section declares
+ */
+export declare function parseSetupCfgManifestDependencies(setupCfgFile: string, parentBomRef: string): {
+    components: Object[];
+    dependencies: Object[];
+    name: (string | undefined);
+    version: (string | undefined);
+};
+/**
  * Derive a file name for a file entry of a python lock file.
  *
  *  - poetry.lock `[metadata.files]` entries carry a `file` key.

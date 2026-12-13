@@ -208,7 +208,7 @@ For source-based scans, the primary positional input accepted by `cdxgen` can be
 - a git URL such as `https://github.com/org/repo.git`
 - a package URL (purl) such as `pkg:npm/lodash@4.17.21`
 
-When given a git URL, cdxgen clones the repository first. When given a purl, cdxgen resolves the purl to source repository metadata, clones the resolved source, and then performs the normal scan.
+When given a git URL, cdxgen clones the repository first. A forge tree URL that names a ref and subdirectory (`https://github.com/<owner>/<repo>/tree/<ref>/<subdir>`, GitLab's `/-/tree/<ref>/<subdir>`, Bitbucket's `/src/<ref>/<subdir>`) is cloned at that ref and scanned inside the subdirectory; `--git-branch` keeps priority over the ref in the URL. When given a purl, cdxgen by default downloads the artifact the registry publishes for the purl's exact version, verifies its integrity hash against the one the registry documents, and scans the extracted contents. Pass `--purl-source repo` to keep the previous behavior of resolving the purl to source repository metadata, cloning the resolved source, and performing the normal scan; the scan then keeps the input purl on `metadata.component` and records the resolved repository, ref and package directory in the `cdx:purl:repository`, `cdx:purl:ref` and `cdx:purl:directory` properties. Purl types that are already source references (`github`, `bitbucket`, `generic`) keep the repository behavior in both modes. See the [CBOM section of the README](../README.md#generate-cryptography-bill-of-materials-cbom) for the properties and hashes an artifact scan records, and [ADVANCED.md](./ADVANCED.md) for the purl types each mode supports and where the evidence artefacts of a temporary scan go.
 
 Quick cache-catalog examples:
 
@@ -403,6 +403,9 @@ Options:
                                   the lookup in the project root and its build directories (those of the CMake presets,
                                   build*/, out/, builddir/, cmake-build-*/), which is skipped in secure mode.   [string]
       --git-branch                Git branch to clone when the source is a git URL or purl                      [string]
+      --purl-source               How a purl source is scanned: artifact downloads, verifies and extracts the
+                                  release the registry publishes for the purl's version (default); repo clones
+                                  the repository the registry points at          [choices: "artifact", "repo"] [default: "artifact"]
       --server-url                Dependency track url. Eg: https://deptrack.cyclonedx.io                       [string]
       --skip-dt-tls-check         Skip TLS certificate check when calling Dependency-Track.   [boolean] [default: false]
       --api-key                   Dependency track api key                                                      [string]
@@ -573,11 +576,12 @@ cdxgen -t python -o bom.json "pkg:pypi/requests@2.32.3"
 cdxgen -t java -o bom.json "pkg:maven/org.apache.logging.log4j/log4j-core@2.24.3"
 ```
 
-For purl inputs, cdxgen resolves registry metadata to locate a repository URL, clones the source to a temporary directory, and runs the normal SBOM + post-processing pipeline.
+For purl inputs of the types `npm`, `pypi`, `maven`, `cargo`, `gem`, `composer` and `pub`, cdxgen downloads the artifact the registry publishes, checks it against the registry's digest, extracts it to a temporary directory, and runs the normal SBOM + post-processing pipeline on it. A purl without a version stands for the latest stable release the registry names. With `--purl-source repo`, and always for the types below that are source references, cdxgen resolves registry metadata to locate a repository URL and clones the source instead.
 
 Supported purl source types:
 
-- `npm`, `pypi`, `gem`, `cargo`, `pub`, `maven` (version required), `composer` (registry metadata lookup)
+- `npm`, `pypi`, `gem`, `cargo`, `pub`, `maven` (version required for a repository scan), `composer` (artifact download, or registry metadata lookup with `--purl-source repo`)
+- `golang` (repository scan only: the module host's go-import tag, the module proxy or the structural host mapping)
 - `github`, `bitbucket` (direct repository mapping)
 - `generic` (requires `vcs_url` or `download_url` qualifier)
 

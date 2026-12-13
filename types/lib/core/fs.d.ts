@@ -7,6 +7,16 @@ import { Buffer } from "node:buffer";
  */
 export declare function safeExistsSync(filePath: string): any;
 /**
+ * Permission-aware stat of a path. Answers undefined instead of throwing
+ * when the path is absent, unreadable, or blocked by secure mode, so a
+ * caller that only wants to know whether a path is a directory gets a
+ * safe answer.
+ *
+ * @param {String} filePath File path
+ * @returns {import("node:fs").Stats|undefined} The stat of the path, or undefined
+ */
+export declare function safeStatSync(filePath: string): import("node:fs").Stats | undefined;
+/**
  * Permission-aware check for whether a path exists and carries the executable
  * bit for the current user. Answers false instead of throwing when the path
  * is absent, unreadable, or blocked by secure mode.

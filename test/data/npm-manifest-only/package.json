@@ -1,0 +1,22 @@
+{
+  "name": "@acme/manifest-only-app",
+  "version": "2.1.0",
+  "description": "Manifest-only npm fixture: a package.json with no lockfile and no node_modules, scanned with --no-install-deps.",
+  "license": "Apache-2.0",
+  "dependencies": {
+    "lodash": "^4.17.21",
+    "@types/node": "^20.14.0",
+    "chalk-alias": "npm:chalk@^5.3.0",
+    "git-dep": "git+https://github.com/acme/git-dep.git",
+    "workspace-member": "workspace:*"
+  },
+  "devDependencies": {
+    "typescript": "~5.4.0"
+  },
+  "peerDependencies": {
+    "react": ">=17.0.0"
+  },
+  "optionalDependencies": {
+    "fsevents": "^2.3.3"
+  }
+}

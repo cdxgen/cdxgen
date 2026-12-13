@@ -1,0 +1,10 @@
+{
+    "name": "acme/composer-manifest-only",
+    "description": "Manifest-only composer fixture: a composer.json with no composer.lock and no vendor tree, scanned with --no-install-deps.",
+    "type": "library",
+    "license": "MIT",
+    "require": {
+        "php": ">=8.1",
+        "psr/log": "^3.0"
+    }
+}

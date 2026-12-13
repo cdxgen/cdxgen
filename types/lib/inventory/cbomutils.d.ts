@@ -1,4 +1,15 @@
 /**
+ * Whether a scanned file lives under a test directory or is named the way the
+ * existing test-file patterns match, so the crypto asset only that file uses
+ * can carry the test scope. The path is scan-relative with forward slashes,
+ * the form every source-analysis location already uses, so the same decision
+ * holds on Windows and POSIX.
+ *
+ * @param {string} relativePath Scan-relative file path
+ * @returns {boolean} True when the path names a test file
+ */
+export declare function isTestScopePath(relativePath: string): boolean;
+/**
  * Method to collect crypto and ssl libraries from the OS.
  *
  * @param {Object} options
@@ -6,6 +17,20 @@
  */
 export declare function collectOSCryptoLibs(options: Object, executeOsQueryFn: any): any[];
 export declare function isRuntimeRejectedSpelling(name: any, source: any): boolean;
+/**
+ * The npm purl of the installed library that owns a scanned file, when the
+ * file sits inside a node_modules tree of the scan root and a package.json
+ * names that library. Undefined for the project's own files and for a
+ * library without a readable package.json: a guessed purl is worse than
+ * none, and only a confident mapping may attribute crypto to a dependency
+ *.
+ *
+ * @param {string} src Scan root the relative path is taken from
+ * @param {string} relativeFile Scan-relative file path with forward slashes
+ * @param {Map<string, string|undefined>} [purlCache] Cache shared by the callers of one scan
+ * @returns {string|undefined} Decoded npm purl of the owning package
+ */
+export declare function nodeModulesPurlForFile(src: string, relativeFile: string, purlCache?: Map<string, string | undefined>): string | undefined;
 /**
  * Build cryptographic-asset components from the JavaScript and TypeScript
  * source scan, through the shared algorithm-identity and usage-merging
@@ -22,11 +47,12 @@ export declare function isRuntimeRejectedSpelling(name: any, source: any): boole
  *
  * @param {string} src Path to the source directory used for evidence attribution.
  * @param {object} [options] Collection options forwarded to the analyzer and evidence normalizer.
- * @returns {Promise<{components: Object[], dependencies: Object[]}>} Sorted crypto components and the library attribution rows.
+ * @returns {Promise<{components: Object[], dependencies: Object[], skippedAlgorithms: string[]}>} Sorted crypto components, the library attribution rows, and the distinct detected algorithm names no OID maps.
  */
 export declare function collectSourceCryptoComponents(src: string, options?: object): Promise<{
     components: Object[];
     dependencies: Object[];
+    skippedAlgorithms: string[];
 }>;
 /**
  * Build cryptographic-asset components from dosai crypto analysis output,

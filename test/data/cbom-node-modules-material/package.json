@@ -1,0 +1,6 @@
+{
+  "name": "material-fixture",
+  "version": "1.0.0",
+  "description": "Public key material under node_modules and the project's own keys directory, for the crypto library attribution",
+  "license": "MIT"
+}

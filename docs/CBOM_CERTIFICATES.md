@@ -40,7 +40,12 @@ the algorithm, a self-issued certificate still counts and carries
 
 Private keys are classified from their PEM header only and never decoded.
 Keystore passwords are never tried beyond the JDK defaults, and unreadable
-keystores appear as `cdx:crypto:keystoreReadable=false`/`partial`.
+keystores appear as `cdx:crypto:keystoreReadable=false`/`partial`. The one
+exception is the list in `CDXGEN_KEYSTORE_PASSWORDS`, which the `trustinspector`
+helper from cdxgen-plugins-bin 4.6.0 or later tries on keystores it could not
+otherwise open (earlier helpers ignore it). The variable is part of the
+environment of every child process cdxgen starts, so set it only for runs
+that scan material those passwords belong to.
 
 ## Certificate states and parse issues
 
@@ -148,8 +153,8 @@ like NIST P-256 to a policy keyed on that name, and an RSA-PSS key was named
 
 ### Algorithm component identity
 
-The key name and the algorithm component are two different things since the
-shared identity of issue 4930. An **algorithm component** is one per (OID,
+The key name and the algorithm component are two different things, through the
+identity every producer shares. An **algorithm component** is one per (OID,
 parameter set), in every producer: `RSA-2048` and `RSA-3072` are separate
 components (`crypto/algorithm/RSA-2048@1.2.840.113549.1.1.1-2048`), as are
 `ECDSA-P256` and `ECDSA-P384`; the OID stays in `cryptoProperties.oid` and the
@@ -300,6 +305,22 @@ directory, and attributes what it finds to the purl of the package that
 owns the file, which the dependencies carry as a `provides` row. `--deep`
 widens the walk inside the project and never enters the installed
 libraries; see [ADVANCED.md](ADVANCED.md).
+
+The crypto found in the subject's own files is linked the same way: the
+`dependencies` entry of the subject (the `metadata.component`) lists the
+crypto assets it provides. On CycloneDX versions below 1.6, where the
+`provides` field does not exist, no row is built. When the same crypto
+material occurs both in the subject's tree and under an installed
+library, one asset lists the occurrences of both and is linked to the
+library alone, so an asset has one owner.
+
+The subject provides every cryptographic asset of the BOM that no other
+dependency row provides, whichever route built the BOM (a single project
+type, a multi-type scan or the evidence phase), and an unset spec version
+counts as the default version. For a container image or root filesystem
+the subject is the image, so its row lists every cryptographic asset
+the scan reports that no installed library provides, the trust-store
+certificates among them.
 
 ### Merging and reference integrity
 
@@ -473,8 +494,14 @@ store holds no private key, `true` means every certificate was read and the
 store holds private-key entries (their number is `cdx:crypto:privateKeyEntries`,
 and the keys themselves are skipped by length and never read), `partial` means
 some certificates were read, and `false` means none were. A private-key entry's
-certificate chain is read like any other certificate. Passwords and keystore
-contents are never written to the BOM.
+certificate chain is read like any other certificate. A rootfs scan and a
+directory scan describe a store the same way: both link it to the certificates
+the helper lists for it. Which private-key entry holds which certificate
+(`cdx:crypto:privateKeyEntry`) comes from the Node reader for a JKS or JCEKS
+store and from the trustinspector helper for a PKCS#12 store; a helper that
+does not report the pairing (cdxgen-plugins-bin 4.5.0 and older) leaves a
+PKCS#12 store with `cdx:crypto:privateKeyEntries` only, in both kinds of scan.
+Passwords and keystore contents are never written to the BOM.
 
 **Kubernetes secrets.** `kubernetes.io/tls` secrets are read from `data`
 (base64) and `stringData` (plain PEM); `stringData` wins when both define a
@@ -494,7 +521,7 @@ is classified as a `private-key` from the tags of its outer elements, with the
 same format names as the PEM path. The keyUsage and extendedKeyUsage of a
 certificate are read from the walk itself (RFC 5280 sections 4.2.1.3 and
 4.2.1.12), so a certificate a strict parser refuses, a secp256k1 key for
-instance, keeps them (issue 5016). PKCS#12 stays unreadable to it
+instance, keeps them. PKCS#12 stays unreadable to it
 (`keystoreReadable=false`): the plugin reads those. Container scans of
 distributions that keep trust stores as `TRUSTED CERTIFICATE` files
 (`/var/lib/ca-certificates/openssl/*.pem` on openSUSE,
@@ -652,7 +679,7 @@ signatures are named from their OIDs — `ML-DSA-65`, `SLH-DSA-SHA2-128s`,
 `ML-KEM-768` — never from what the local toolchain happens to print for an
 algorithm it may not know. The names, families, primitives, parameter sets
 and NIST quantum security categories come from one shared table,
-`data/crypto-pq-algorithms.json`, which every producer reads (issue 4930):
+`data/crypto-pq-algorithms.json`, which every producer reads:
 a code call, a certificate, a key file, a traced handshake and a Go or
 Scala finding land on the same component. The table also records the Node,
 WebCrypto, OpenSSL, Java and .NET names, so `ml-dsa-65` in a call and
@@ -670,7 +697,7 @@ The stateful hash-based signatures have rows in the same table: HSS/LMS
 of RFC 9708), XMSS and XMSS^MT (RFC 8391, with 1.3.6.1.5.5.7.6.34 and .35
 of RFC 9802). A certificate keyed or signed with one of them is inventoried
 like any other, and the audit rules CBC-005, CBC-006, PQC-006 and PQC-007
-read the scheme as quantum-resistant through the same table (issue 5040).
+read the scheme as quantum-resistant through the same table.
 `test/data/cbom-certs/generated` carries real
 certificates for these schemes and the pre-hash forms, issued by the
 Bouncy Castle generator `GenStatefulPqCerts.java` that

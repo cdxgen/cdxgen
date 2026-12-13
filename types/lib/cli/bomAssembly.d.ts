@@ -345,6 +345,23 @@ export declare function formatAiInventorySummaryLine(label: string, count: numbe
  */
 export declare function emitAiInventorySummary(aiInventory: object, discoveryPath: string): void;
 /**
+ * Split the crypto scan's project-level properties off a metadata property
+ * list. The skipped-algorithm counts and the dosai findings that matched no
+ * crypto entry describe the project the subject names, so when a subject
+ * exists they belong on it, beside the crypto evidence the single-type route
+ * places there in attachCryptoAssets, and not on the document metadata. The
+ * properties other generators hand over, such as the composer platform
+ * summary, have no subject of their own and stay on the document.
+ *
+ * @param {Object[]} [metadataProperties] Document metadata properties
+ * @returns {{subjectProperties: Object[], documentProperties: Object[]}} The
+ *   crypto-scoped properties, and the rest for the metadata block
+ */
+export declare function splitCryptoSubjectProperties(metadataProperties?: Object[]): {
+    subjectProperties: Object[];
+    documentProperties: Object[];
+};
+/**
  * Dedupe components
  *
  * @param {Object} options Options

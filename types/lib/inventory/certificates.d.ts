@@ -1,3 +1,5 @@
+import { splitPemBlocks } from "./pemBlocks.js";
+export { splitPemBlocks };
 /**
  * A budget of signature checks, shared by the self-signed checks made while
  * records are built and by {@link linkFallbackIssuers}, so one collection
@@ -12,18 +14,6 @@ export declare function toLowerHex(value: any): any;
 export declare function normalizeSerialHex(value: any): string | undefined;
 export declare function serialDecimalToHex(value: any): string | undefined;
 /**
- * Split PEM text into labelled blocks without decoding them. Only the label
- * line and the matching END line matter; the caller decides which labels to
- * parse. Bounded by block count and total decoded size.
- *
- * @param {string} text file contents
- * @returns {{label: string, body: string}[]} blocks in file order
- */
-export declare function splitPemBlocks(text: string): {
-    label: string;
-    body: string;
-}[];
-/**
  * Decode the certificates of a PEM bundle (RFC 7468) into DER buffers: the
  * `CERTIFICATE`, `X509 CERTIFICATE` and `TRUSTED CERTIFICATE` blocks and the
  * certificates of PKCS#7 blocks. A block whose base64 is invalid is not
@@ -33,11 +23,32 @@ export declare function splitPemBlocks(text: string): {
  * @returns {Buffer[]} DER buffers in file order
  */
 export declare function pemCertificateDerBlocks(text: string): Buffer[];
-export declare function privateKeyPemFormat(text: any): "DSA" | "EC" | "ENCRYPTED-PKCS8" | "OPENSSH" | "PKCS8" | "RSA" | undefined;
+export declare function privateKeyPemFormat(text: any): "ENCRYPTED-PKCS8" | "OpenSSH" | "PKCS1" | "PKCS8" | "SEC1" | undefined;
+/**
+ * The `size` a private-key component states, or undefined when the
+ * classification names no algorithm with a size: a key the walk could not
+ * read states none, and is never given one. The modulus of an RSA or DSA
+ * key and the curve of an EC key come from the DER or container walk
+ * (keyBits), Ed25519 is 256 and Ed448 is 456 (RFC 8032), and a
+ * post-quantum key gets the length of its public key encoding in bits
+ * (FIPS 204 Table 2, FIPS 203 Table 3, FIPS 205 section 9.1). CycloneDX
+ * defines the size of a key as its length, "which correlates to its
+ * cryptographic strength" (cyclonedx.org/use-cases/cryptographic-key), and
+ * trustinspector states the same number for the same key: both read the
+ * platform Size() of the key and multiply by eight. The security strength
+ * of a post-quantum key stays where the identity keeps it
+ * (nistQuantumSecurityLevel on the algorithm component); it never travels
+ * as the size.
+ *
+ * @param {object} classification a {@link classifyCryptoFile} result with
+ *   `kind: "private-key"`
+ * @returns {number|undefined} size in bits
+ */
+export declare function privateKeyMaterialSize(classification: object): number | undefined;
 /**
  * The canonical identity a private-key classification names: the same
  * identity the public key and the certificate of the same key carry, so a
- * PEM private key links to one algorithm component with them (issue 5015).
+ * PEM private key links to one algorithm component with them.
  *
  * @param {object} classificationOrMaterial a result of
  *   {@link classifyCryptoFile} with `kind: "private-key"`, or the material
@@ -107,6 +118,31 @@ export declare function certRecordUnreadable(certSha256: string, context?: objec
  */
 export declare function certRecordFromDer(der: Buffer, context?: object): object;
 /**
+ * Build the component of an OpenPGP key: an armoured or binary public key
+ * whose packets the shared reader names. The key id names the component and
+ * its fingerprint keys the bom-ref, so the binary and the armoured copy of
+ * one key are one component with every path it was read from; a key the
+ * packets of which cannot be read stays a component keyed on the digest of
+ * its file.
+ *
+ * @param {Buffer} bytes file contents
+ * @param {object} [context] `{location, sourceType, trustDomain}`
+ * @returns {object} component
+ */
+export declare function openPgpKeyComponent(bytes: Buffer, context?: object): object;
+/**
+ * The format name a private-key component states: the report label mapped
+ * onto the shared vocabulary, or the label itself when it already is one.
+ *
+ * @param {string|undefined} format a format label from a report or a reader
+ * @returns {string|undefined} the vocabulary name
+ */
+export declare function privateKeyFormatName(format: string | undefined): string | undefined;
+export declare function privateKeyContainerProperties(material: any): {
+    name: any;
+    value: string;
+}[];
+/**
  * Build the records of the entries a file or container holds (see
  * {@link classifyCryptoFile}): one record per entry, in file order. An entry
  * the structural walk could not read becomes an unreadable record named
@@ -124,7 +160,7 @@ export declare function toWellFormedText(value: any): string | undefined;
  * handshake, as safer-exec's crypto result relays it (leaf first). The entry
  * carries no DER: identity is the two SHA-256 digests, and the server's
  * ordering is untrusted input, so the record carries no issuer edges and no
- * SKI/AKI. Fields safer-exec already classified per PLAN section 2.5
+ * SKI/AKI. Fields safer-exec already classified
  * (selfSigned, keyName, signatureAlgorithm) are taken as given; `role` is
  * re-derived from them with the same rule as the DER path.
  *
@@ -153,7 +189,7 @@ export declare function linkFallbackIssuers(records: object[], budget?: {
 /**
  * Relativise a host path against a scan root so producers agree on
  * locations: `/tmp/x/rootfs/etc/ssl` with root `/tmp/x/rootfs` becomes
- * `/etc/ssl` (PLAN section 4.4, G18).
+ * `/etc/ssl`.
  *
  * @param {string} location host or already-relative path
  * @param {string} [root] scan root to strip
@@ -188,13 +224,22 @@ export declare class CertificateCollector {
      * Add the algorithm identity of a private-key file (see
      * {@link privateKeyFileIdentity}). It becomes the same algorithm component
      * the key's certificate and public key name, so a private key links to the
-     * algorithm it holds even when no public half of the key was read
-     * (issue 5015).
+     * algorithm it holds even when no public half of the key was read.
      *
      * @param {object} identity a canonicalAlgorithm identity
      * @param {string} location the file the key was read from
      */
     addPrivateKeyIdentity(identity: object, location: string): void;
+    /**
+     * Add the algorithm identity a key file names, whatever kind of key it
+     * holds: a private key (addPrivateKeyIdentity) or a public key such as an
+     * OpenPGP one, whose algorithmRef must resolve to the component this
+     * collector builds.
+     *
+     * @param {object} identity a canonicalAlgorithm identity
+     * @param {string} location the file the key was read from
+     */
+    addAlgorithmIdentity(identity: object, location: string): void;
     addPin({ spkiSha256, location }: {
         location: any;
         spkiSha256: any;
@@ -294,8 +339,12 @@ export declare function keystoreReadability(classification: object): {
 };
 /**
  * The properties a keystore component carries besides `internal:SrcFile`.
+ * Each private-key entry is described by the SHA-256 of the certificate it is
+ * paired with (by alias in a JKS, by localKeyId in a PKCS#12), and a
+ * secret-key entry through its count, algorithm and size.
  *
- * @param {object} material `{sourceType, state, privateKeyEntries}`; an
+ * @param {object} material `{sourceType, state, privateKeyEntries,
+ *   secretKeyEntries, secretKeyAlgorithm, secretKeySize, keyPairings}`; an
  *   undefined `state` means the keystore was read completely
  * @returns {{name: string, value: string}[]} properties
  */

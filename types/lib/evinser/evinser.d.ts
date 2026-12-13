@@ -11,26 +11,45 @@
  */
 export declare function mergeAnalyzerMetadataProperties(component: Object, metadataProperties?: Object[]): void;
 /**
- * The project types of a run that an evidence analyzer can read. The
- * `universal` type and its container and manifest aliases (dockerfile,
- * kubernetes, tekton and the like) describe the files a scan looks at, not a
- * language, so atom has no frontend for them.
+ * The project types of a run that an evidence analyzer can read, as the
+ * language each one analyses in.
  *
- * @param {string[]|undefined} projectType Project types of the run
- * @returns {string[]|undefined} The types left once those are removed, or
+ * The `universal` type and its container and manifest aliases (dockerfile,
+ * kubernetes, tekton and the like) and the `os` group (os, macos, windows and
+ * the like, which macos also carries in the swift group) describe the host or
+ * the files a scan looks at, not a project language, so no analyzer reads
+ * them and they are dropped. A type a dedicated analyzer serves (golem for
+ * Go, rusi for Rust, kosi for Kotlin, dosai for .NET, the swift semantics
+ * path) is kept as it is, because those analyzers dispatch on the alias
+ * spellings and never hand them to atom.
+ * Every other alias maps to the canonical atom language through
+ * {@link atomLanguageForProjectType}, so `-t npm` analyses as `js` and
+ * `-t gradle` as `java` instead of asking atom for a frontend it does not
+ * have, and a type that maps to nothing (the index and cache scans, the
+ * ecosystems no evidence analyzer reads) is dropped for the same reason.
+ *
+ * A comma-joined entry such as the `["npm,python"]` the CLI builds from
+ * `-t npm,python` is split first, the way the project-type checks elsewhere
+ * read a comma-joined list.
+ *
+ * @param {string|string[]|undefined} projectType Project types of the run, as
+ * the CLI delivers them: an array, possibly with comma-joined entries
+ * @returns {string[]|undefined} The languages left once those are removed, or
  * `undefined` when none is left, so the BOM decides the language
  */
-export declare function evidenceProjectTypes(projectType: string[] | undefined): string[] | undefined;
+export declare function evidenceProjectTypes(projectType: string | string[] | undefined): string[] | undefined;
 /**
  * The evidence language of a `cdxgen --evidence` run that names no project
  * type.
  *
  * A directory with a Scala build takes the scalasem path. Otherwise the
- * generated BOM decides: Java when it lists Maven packages, as before, and
+ * generated BOM decides: the subject component counts one vote like every
+ * dependency does, so a package with no lockfile and no dependencies still
+ * names its language, Java when the BOM lists Maven packages, as before, and
  * else the language most of its packages belong to. A BOM with no package in
- * a language the evidence step analyses falls back to the Maven, Gradle or
- * Python build manifest at the project root, and without one gives no
- * language, so no analyzer runs over sources it cannot read.
+ * a language the evidence step analyses falls back to the build manifest at
+ * the project root, and without one gives no language, so no analyzer runs
+ * over sources it cannot read.
  *
  * @param {string} dirPath Project directory
  * @param {Object} [bomJson] The BOM generated for the directory
@@ -310,6 +329,7 @@ export declare function analyzeProject(dbObjMap: Object, options: Object): Promi
     tempDirOwned?: undefined;
     aiComponents?: undefined;
     openapiSpecFile?: undefined;
+    atomFailures?: undefined;
 } | {
     purlLocationMap: Record<string, Set<any>>;
     servicesMap: any;
@@ -333,6 +353,7 @@ export declare function analyzeProject(dbObjMap: Object, options: Object): Promi
     aiComponents?: undefined;
     cryptoGeneratePurls?: undefined;
     openapiSpecFile?: undefined;
+    atomFailures?: undefined;
 } | {
     purlLocationMap: any;
     dataFlowFrames: any;
@@ -363,6 +384,7 @@ export declare function analyzeProject(dbObjMap: Object, options: Object): Promi
     tempDirOwned?: undefined;
     aiComponents?: undefined;
     openapiSpecFile?: undefined;
+    atomFailures?: undefined;
 } | {
     purlLocationMap: any;
     dataFlowFrames: any;
@@ -393,6 +415,7 @@ export declare function analyzeProject(dbObjMap: Object, options: Object): Promi
     tempDirOwned?: undefined;
     aiComponents?: undefined;
     openapiSpecFile?: undefined;
+    atomFailures?: undefined;
 } | {
     componentPropertiesMap?: undefined;
     metadataProperties?: undefined;
@@ -416,6 +439,7 @@ export declare function analyzeProject(dbObjMap: Object, options: Object): Promi
     reachablesSlicesFile?: undefined;
     clearedOccurrencePurls?: undefined;
     openapiSpecFile?: undefined;
+    atomFailures?: undefined;
 } | {
     componentPropertiesMap?: undefined;
     metadataProperties?: undefined;
@@ -439,6 +463,7 @@ export declare function analyzeProject(dbObjMap: Object, options: Object): Promi
     aiComponents: any;
     cryptoGeneratePurls: {};
     openapiSpecFile: any;
+    atomFailures: any;
 }>;
 /**
  * Attribute the include slices of a C/C++ usages report to the BOM
@@ -770,4 +795,48 @@ export declare function attributeJsCallsites(callsitesSlice: Object, purlImports
  * @returns {Promise<Object>} Counts of the records attributed by each rule
  */
 export declare function attributeCallsites(callsitesSlice: Object, language: string, components: Object[], purlImportsMap: Object, purlLocationMap: Object, purlSymbolMap: Object, dbObjMap: Object, dirPath: string, options?: Object): Promise<Object>;
+/**
+ * Point the slice file options of a temporary scan at a directory the run
+ * owns.
+ *
+ * A scan of a temporary clone or an extracted artifact deletes that
+ * directory when the run ends, so slices written next to the output file
+ * (the atom file among them, at about 10 MB the heaviest) would survive
+ * the tree they describe or be written into a directory the operator
+ * never asked to see filled. The options the operator did not name are
+ * redirected into the owned directory; the ones named explicitly, such as
+ * --usages-slices-file, are honored where the operator put them.
+ *
+ * Does nothing unless the caller marked the scan directory as temporary
+ * with options.scanPathIsTemporary and created an owned directory.
+ *
+ * @param {Object} options CLI or request options, mutated in place
+ * @param {string|undefined} evidenceDirOwned Directory the run owns under the temp root
+ * @returns {string[]} The option names the call redirected
+ */
+export declare function redirectEvidenceOutputForTemporaryScan(options: Object, evidenceDirOwned: string | undefined): string[];
+/**
+ * The evidence phase of a BOM run: slice the scanned sources with atom and
+ * the dedicated analyzers, and fold the collected evidence back into the BOM.
+ *
+ * The CLI and the server run this same phase, so a request with
+ * `includeCrypto` or the research profile answers with the crypto evidence
+ * the CLI produces, and a failed atom run is reported the same way in both.
+ * The phase runs after `postProcess` and mutates `bomNSData` in place:
+ * `internalBomJson` when the BOM carries one, else `bomJson`.
+ *
+ * A caller that has no output file of its own (the server) gets one in a
+ * request-scoped directory of the cdxgen temp root, because
+ * `createEvinseFile` writes the enriched BOM to a path even when the response
+ * is built in memory, and the slice artefacts are named after the language
+ * beside it.
+ *
+ * @param {Object} bomNSData BOM data returned by `createBom`
+ * @param {Object} options CLI or request options with `evidence` or `includeCrypto` on
+ * @param {Object} args Parsed arguments; only `args._` is read and replaced with `[srcDir]`
+ * @param {string} srcDir Directory the evidence analysis works on
+ * @param {string} [cycloneDxInputPath] Path the internal BOM model may be written to; a temp path is used when absent
+ * @returns {Promise<Object>} The same `bomNSData`, with the evidence folded in
+ */
+export declare function runEvidenceAnalysisPhase(bomNSData: Object, options: Object, args: Object, srcDir: string, cycloneDxInputPath?: string): Promise<Object>;
 //# sourceMappingURL=evinser.d.ts.map

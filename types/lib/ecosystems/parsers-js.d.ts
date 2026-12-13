@@ -43,6 +43,50 @@ export declare function parsePkgJson(pkgJsonFile: string, simple?: boolean, secu
     scanRoot?: string;
 }): Promise<Array<object>>;
 /**
+ * Parse the npm-style dependency maps of a package.json manifest
+ * (`dependencies`, `optionalDependencies`, `peerDependencies` and
+ * `devDependencies`) and build one declared-dependency package object per
+ * entry, together with the dependency-graph entry that lists them against the
+ * component that declares them.
+ *
+ * The entries describe what the manifest declares, never what is installed:
+ * no version is resolved. A CycloneDX 1.7 document marks them
+ * `isExternal: true` and carries their range in `versionRange`, which the
+ * schema allows only on an external component and never next to a version
+ * (data/bom-1.7.schema.json: "May only be used if `.isExternal` is set to
+ * `true`. Must be used exclusively, either 'version' or 'versionRange', but
+ * not both."). The declared range also travels in the
+ * `cdx:npm:declaredVersionRange` property, so it survives on older
+ * specification versions where `versionRange` does not exist.
+ *
+ * Specifier handling:
+ * - an `npm:` alias names its real package, so the object is for that name;
+ * - `workspace:` specifiers name a member of the same checkout, so they get
+ *   neither the external mark nor a converted range;
+ * - git, GitHub, tarball and `file:`/`link:` specifiers carry no range; their
+ *   cleaned URL (credentials, query string and userinfo removed) is kept in
+ *   the property and the object is marked `cdx:npm:isRegistryDependency=false`
+ *   the way the lockfile parsers mark such components;
+ * - every other specifier is a registry range, converted with `toVersRange`
+ *   and recorded as declared.
+ *
+ * An entry whose name cannot form a valid purl is dropped rather than emitted
+ * with an invalid one.
+ *
+ * @param {Object} pkg Parsed package.json object
+ * @param {string} parentPurl Purl of the component that declares the
+ *   dependencies; when set, the returned dependency graph lists the entries
+ *   against it
+ * @param {Object} [options] Reader options; `requiredOnly` reads only the
+ *   `dependencies` map, so no dev, peer or optional component is emitted
+ * @returns {{ components: Object[], dependencies: Object[] }} Declared
+ *   dependency package objects and the dependency-graph entry for the parent
+ */
+export declare function parseNpmManifestDependencies(pkg: Object, parentPurl: string, options?: Object): {
+    components: Object[];
+    dependencies: Object[];
+};
+/**
  * parsePkgJson() in simple mode, once per file and run, for readers that only
  * look up a manifest's name, version or descriptive fields. Lock entries and
  * importers of a scanned tree can name one manifest many times. The returned
