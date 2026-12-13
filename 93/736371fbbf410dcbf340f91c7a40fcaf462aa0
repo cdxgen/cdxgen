@@ -1,0 +1,19 @@
+lib/managers/binary.js
+  s_f87d5d60e9095a::t_b9695f90c1b1ec 2648-2649,2651
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "93736371fbbf410dcbf340f91c7a40fcaf462aa0",
+  "prompts": {},
+  "sessions": {
+    "s_f87d5d60e9095a": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_ded9909d-476e-4814-83b4-acfd3acd6dcf",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}

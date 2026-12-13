@@ -1,0 +1,21 @@
+lib/cli/index.js
+  s_d131b0e96348d3::t_b972887a32bb68 138,1882-1893
+lib/cli/multiXBomSteps.poku.js
+  s_d131b0e96348d3::t_a4d7d4bff2b3cc 364-458
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "d84c570f5b29978d8004639cfb2296bdd28a3649",
+  "prompts": {},
+  "sessions": {
+    "s_d131b0e96348d3": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_e7a9b3b7-c043-4d77-970a-62f28e43eaee",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}

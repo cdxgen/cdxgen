@@ -1,0 +1,36 @@
+lib/inventory/purlArtifacts.js
+  s_f87d5d60e9095a::t_888add962dfe3b 54
+  s_f87d5d60e9095a::t_e180ff41df681e 925-927,933-935
+lib/inventory/source.js
+  s_f87d5d60e9095a::t_e180ff41df681e 42-45,1802-1809,1815-1816
+  s_f87d5d60e9095a::t_b7fe2c3830c3f8 41
+lib/inventory/purl.js
+  s_f87d5d60e9095a::t_e180ff41df681e 6
+  s_f87d5d60e9095a::t_6465ea942a44c1 152-181
+  s_f87d5d60e9095a::t_3324eb8ca74a49 151,182-183
+types/lib/inventory/purl.d.ts
+  s_f87d5d60e9095a::t_6bd964492e6541 88-99
+  s_f87d5d60e9095a::t_6058d5461185a0 87
+types/lib/inventory/purl.d.ts.map
+  s_f87d5d60e9095a::t_372a27cbb51e20 1
+types/lib/inventory/purlArtifacts.d.ts.map
+  s_f87d5d60e9095a::t_f6d5c6edb552ef 1
+types/lib/inventory/source.d.ts.map
+  s_f87d5d60e9095a::t_74042d3c5db1e1 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "63300d89e7b797f3f58187d9f0f0c6bb1b07faba",
+  "prompts": {},
+  "sessions": {
+    "s_f87d5d60e9095a": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_ded9909d-476e-4814-83b4-acfd3acd6dcf",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}

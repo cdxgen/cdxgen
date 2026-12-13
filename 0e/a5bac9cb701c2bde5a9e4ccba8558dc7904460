@@ -1,0 +1,86 @@
+test/data/cbom-key-material/r/home/u/.ssh/id_ed25519.pub
+  s_f87d5d60e9095a::t_03d46b3a18f800 1
+test/data/cbom-key-material/r/app/.ssh/deploy.key
+  s_f87d5d60e9095a::t_03d46b3a18f800 3-38
+  s_f87d5d60e9095a::t_fa1bfff3df7751 1-2,39
+test/data/cbom-key-material/r/deploy/ed448.pem
+  s_f87d5d60e9095a::t_03d46b3a18f800 2-3
+  s_f87d5d60e9095a::t_cac710ab53124c 1,4
+test/data/cbom-key-material/r/deploy/mlkem768.pem
+  s_f87d5d60e9095a::t_03d46b3a18f800 2-54
+  s_f87d5d60e9095a::t_9498664a36c6c4 1,55
+test/data/cbom-key-material/r/etc/ssh/ssh_host_rsa_key.pub
+  s_f87d5d60e9095a::t_03d46b3a18f800 1
+test/data/cbom-key-material/README.md
+  s_f87d5d60e9095a::t_9ea5bf0d9124d1 1-53
+test/data/cbom-key-material/r/deploy/legacy_rsa
+  s_f87d5d60e9095a::t_03d46b3a18f800 2-26
+  s_f87d5d60e9095a::t_134198f16621f6 1,27
+test/data/cbom-key-material/r/etc/ssh/ssh_host_rsa_key
+  s_f87d5d60e9095a::t_03d46b3a18f800 3-26
+  s_f87d5d60e9095a::t_ef50a3a1eb82b0 1-2,27-28
+test/data/cbom-key-material/r/etc/ssh/ssh_host_ecdsa_key
+  s_f87d5d60e9095a::t_03d46b3a18f800 3-10
+  s_f87d5d60e9095a::t_b00738d84a9be5 1-2,11
+test/data/cbom-key-material/r/home/u/.ssh/id_ed25519
+  s_f87d5d60e9095a::t_03d46b3a18f800 3-6
+  s_f87d5d60e9095a::t_a5276beab3e662 1-2,7-8
+test/data/cbom-key-material/r/etc/apt/trusted.gpg.d/probe.asc
+  s_f87d5d60e9095a::t_03d46b3a18f800 1-24
+test/data/cbom-key-material/r/etc/ssh/ssh_host_ecdsa_key.pub
+  s_f87d5d60e9095a::t_03d46b3a18f800 1
+test/data/cbom-key-material/r/deploy/ec-sec1.pem
+  s_f87d5d60e9095a::t_03d46b3a18f800 2-5
+  s_f87d5d60e9095a::t_b728ae57ae503f 1,6
+test/data/cbom-key-material/r/home/u/.ssh/id_enc_ed25519
+  s_f87d5d60e9095a::t_03d46b3a18f800 2-7
+  s_f87d5d60e9095a::t_196d962237e8b7 1,8
+test/data/cbom-key-material/r/deploy/ec-pkcs8.pem
+  s_f87d5d60e9095a::t_03d46b3a18f800 2-4
+  s_f87d5d60e9095a::t_d34737d91ea6dc 1,5
+test/data/cbom-key-material/r/deploy/enc-pkcs8.key
+  s_f87d5d60e9095a::t_03d46b3a18f800 2-29
+  s_f87d5d60e9095a::t_419362a33e92dd 1,30
+test/data/cbom-key-material/r/deploy/server.key
+  s_f87d5d60e9095a::t_03d46b3a18f800 2-27
+  s_f87d5d60e9095a::t_e39a40af188d80 1,28
+test/data/cbom-key-material/r/etc/pki/rpm-gpg/RPM-GPG-KEY-probe
+  s_f87d5d60e9095a::t_03d46b3a18f800 1-24
+test/data/cbom-key-material/gen-fixture.sh
+  s_f87d5d60e9095a::t_03d46b3a18f800 32-39
+  s_f87d5d60e9095a::t_dcfb82b3c9f338 1-31,40-43
+test/data/cbom-key-material/r/deploy/mldsa65.pem
+  s_f87d5d60e9095a::t_03d46b3a18f800 2-87
+  s_f87d5d60e9095a::t_5e9344875bb888 1,88
+test/data/cbom-key-material/r/etc/apk/keys/probe-1.rsa.pub
+  s_f87d5d60e9095a::t_03d46b3a18f800 2-8
+  s_f87d5d60e9095a::t_f00a8307163c42 1,9
+test/data/cbom-js-jose/LICENSE
+  s_f87d5d60e9095a::t_a5047ede32cff8 1-21
+test/data/cbom-js-jose/README.md
+  s_f87d5d60e9095a::t_50147d0536d308 1-28
+test/data/cbom-js-jose/package.json
+  s_f87d5d60e9095a::t_69cb49e8b70a01 1-134
+test/data/cbom-key-material/r/etc/apt/sources.list.d/probe.list
+  s_f87d5d60e9095a::t_7f5453a8156076 1
+test/data/cbom-key-material/r/etc/os-release
+  s_f87d5d60e9095a::t_16102cfa83e4e5 1-2
+test/data/cbom-key-material/r/etc/yum.repos.d/probe.repo
+  s_f87d5d60e9095a::t_9363175e46dbd2 1-5
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "0ea5bac9cb701c2bde5a9e4ccba8558dc7904460",
+  "prompts": {},
+  "sessions": {
+    "s_f87d5d60e9095a": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_ded9909d-476e-4814-83b4-acfd3acd6dcf",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}

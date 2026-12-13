@@ -1,0 +1,28 @@
+.github/workflows/repotests.yml
+  h_6a4cc5cdf68def 1399-1402
+lib/inventory/analyzer.js
+  h_6a4cc5cdf68def 5859,5920-5922,5926-5929,7231-7238,7240-7249,7257,7262-7270,7294
+lib/inventory/analyzer.poku.js
+  h_6a4cc5cdf68def 7280-7281,7329,7331,7421-7523
+lib/inventory/analyzerScope.js
+  h_6a4cc5cdf68def 497-521,525-528,531,542-546,596-658,695,725,740-741,743-775,800-801,816-820,1072,1112-1115
+test/data/cbom-js-jose/README.md
+  h_6a4cc5cdf68def 24-31
+types/lib/inventory/analyzer.d.ts.map
+  h_6a4cc5cdf68def 1
+types/lib/inventory/analyzerScope.d.ts
+  h_6a4cc5cdf68def 72-75,78,85-88
+types/lib/inventory/analyzerScope.d.ts.map
+  h_6a4cc5cdf68def 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "b16917445aca48a30735103adff066d2b14a4780",
+  "prompts": {},
+  "humans": {
+    "h_6a4cc5cdf68def": {
+      "author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}

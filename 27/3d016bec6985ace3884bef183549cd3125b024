@@ -1,0 +1,55 @@
+.github/workflows/repotests.yml
+  h_6a4cc5cdf68def 1465-1485
+README.md
+  s_f87d5d60e9095a::t_17dd3bbb023414 743-761
+bin/cdxgen.js
+  s_f87d5d60e9095a::t_798f3fae3c538c 340-345,2018-2031,2064-2073,2075-2084,2086-2115,2311,2428,2438,2545,2580,2644,2670,2699,2755,2806,2821,2869,2883,2979,3025
+docs/ADVANCED.md
+  s_f87d5d60e9095a::t_ffd1cbdeb85ae1 510,512-522
+docs/CLI.md
+  s_f87d5d60e9095a::t_f6a34b7015594c 211,406-408
+docs/CUSTOM_PROPERTIES.md
+  s_f87d5d60e9095a::t_422557425e2176 1032-1034,1606-1608
+lib/cli/cliOptions.poku.js
+  s_f87d5d60e9095a::t_cb48931071efd3 1121-1133
+lib/core/projectConfig.js
+  s_f87d5d60e9095a::t_2d1155c821fa0b 114
+lib/inventory/purlArtifacts.js
+  s_f87d5d60e9095a::t_e589af8a4a5dde 1-1135
+lib/inventory/purlArtifacts.poku.js
+  s_f87d5d60e9095a::t_f3604e0e39cdff 1-508
+lib/inventory/source.js
+  s_f87d5d60e9095a::t_40da16ec6a5731 1864,2020,2156
+lib/server/server.js
+  s_f87d5d60e9095a::t_884666c6aa4435 108,317-329,744,752-754,756-769,771-776,778,780-791,793-827,889-893,1143-1145
+lib/server/server.poku.js
+  s_f87d5d60e9095a::t_805d6a097f506a 121-132,483-500
+types/lib/core/projectConfig.d.ts.map
+  s_f87d5d60e9095a::t_363766d02b4473 1
+types/lib/inventory/purlArtifacts.d.ts
+  s_f87d5d60e9095a::t_c6404f64cb5abb 1-157
+types/lib/inventory/purlArtifacts.d.ts.map
+  s_f87d5d60e9095a::t_54a38cee0b3e9c 1
+types/lib/inventory/source.d.ts
+  s_f87d5d60e9095a::t_aa0d86fc0574a4 1,263-276,288-304,322-331
+types/lib/inventory/source.d.ts.map
+  s_f87d5d60e9095a::t_a71fe457cbb9fd 1
+types/lib/server/server.d.ts.map
+  s_f87d5d60e9095a::t_b0b116f6c30e10 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "273d016bec6985ace3884bef183549cd3125b024",
+  "prompts": {},
+  "sessions": {
+    "s_f87d5d60e9095a": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_ded9909d-476e-4814-83b4-acfd3acd6dcf",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}

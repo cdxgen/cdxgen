@@ -1,0 +1,16 @@
+lib/cli/cliOptions.js
+  h_6a4cc5cdf68def 855-866
+lib/cli/cryptoCbomCommandGate.poku.js
+  h_6a4cc5cdf68def 1-81
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "3631e4e0f93093d453385c052ea0713b50a6e89f",
+  "prompts": {},
+  "humans": {
+    "h_6a4cc5cdf68def": {
+      "author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}

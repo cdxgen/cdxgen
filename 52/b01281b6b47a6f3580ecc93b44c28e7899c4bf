@@ -1,0 +1,18 @@
+lib/inventory/source.js
+  h_6a4cc5cdf68def 1926,1928,1984,2167,2180,2183-2197,2200-2208,2210,2212-2255,2258-2279,2282,2319,2322,2334
+lib/inventory/source.poku.js
+  h_6a4cc5cdf68def 1798-1876
+types/lib/inventory/source.d.ts.map
+  h_6a4cc5cdf68def 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "52b01281b6b47a6f3580ecc93b44c28e7899c4bf",
+  "prompts": {},
+  "humans": {
+    "h_6a4cc5cdf68def": {
+      "author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}

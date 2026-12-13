@@ -1,0 +1,19 @@
+test/repotests/cbom-js-smoke/expected/default.json
+  s_f87d5d60e9095a::t_c012b0253bbb26 372-385,388-397
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "dfd6de223cde88c2935fa64db568d5b82ec75605",
+  "prompts": {},
+  "sessions": {
+    "s_f87d5d60e9095a": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_ded9909d-476e-4814-83b4-acfd3acd6dcf",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}

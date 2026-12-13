@@ -1,0 +1,91 @@
+.github/workflows/repotests.yml
+  s_f87d5d60e9095a::t_6661575bba2abf 1397-1406
+.gitignore
+  s_f87d5d60e9095a::t_24d4028cd1b516 224-228
+data/jose-algorithms.json
+  s_f87d5d60e9095a::t_7ec46ceb52415f 1-322
+docs/CUSTOM_PROPERTIES.md
+  s_f87d5d60e9095a::t_9bde26fe23ad20 150,1624-1625
+lib/cli/managedBom.js
+  s_f87d5d60e9095a::t_10514a467cb810 3341,3346-3362
+lib/inventory/analyzer.js
+  s_f87d5d60e9095a::t_3f541afef34e0a 32,4456-4476,5858-5860,5868-5873,5901-5903,5918-5930,6040,6058,7188-7191,7209-7297,9013,9045-9047,9396-9431,9443,9488,9515-9517,9615,10931
+lib/inventory/analyzer.poku.js
+  s_f87d5d60e9095a::t_c8b740983bb7c8 18,31,7212-7524
+lib/inventory/analyzerScope.js
+  s_f87d5d60e9095a::t_6461d9d8a53829 386-840,856,867,879-911,935,947,957,967,983,993,1071-1072,1082,1111-1115,1119-1145,1154,1179,1225,1256,1266,1278-1302,1321,1344,1354
+lib/inventory/cbomutils.js
+  s_f87d5d60e9095a::t_4c66e65ed8ff48 42-61,397-405,913-917,925,927-929,977-1014,1016-1018,1020,1022,1043-1045,1047-1050,1055-1056,1061,1639,2041-2043
+lib/inventory/cbomutils.poku.js
+  s_f87d5d60e9095a::t_73d7109dadfc85 1561,1568-1579
+test/data/cbom-js-jose/README.md
+  s_f87d5d60e9095a::t_fd678d101b305e 24-31
+test/data/cbom-js-jose/dist/webapi/index.js
+  s_f87d5d60e9095a::t_b4e8e6bae37027 1-72
+test/data/cbom-js-jose/dist/webapi/jwk/embedded.js
+  s_f87d5d60e9095a::t_71488d3080b6e7 1-30
+test/data/cbom-js-jose/dist/webapi/jwk/thumbprint.js
+  s_f87d5d60e9095a::t_61b1a7fe8005ee 1-62
+test/data/cbom-js-jose/dist/webapi/key/export.js
+  s_f87d5d60e9095a::t_956b402fc4d0b3 1-35
+test/data/cbom-js-jose/dist/webapi/key/generate_key_pair.js
+  s_f87d5d60e9095a::t_e078bff6c1ba12 1-35
+test/data/cbom-js-jose/dist/webapi/key/generate_secret.js
+  s_f87d5d60e9095a::t_2638aed3226ece 1-36
+test/data/cbom-js-jose/dist/webapi/key/import.js
+  s_f87d5d60e9095a::t_060a2cfc23fafb 1-76
+test/data/cbom-js-jose/dist/webapi/lib/asn1.js
+  s_f87d5d60e9095a::t_62c7ed51b20ed1 1-138
+test/data/cbom-js-jose/dist/webapi/lib/buffer_utils.js
+  s_f87d5d60e9095a::t_643261153b6f34 1-74
+test/data/cbom-js-jose/dist/webapi/lib/content_encryption.js
+  s_f87d5d60e9095a::t_ca1b2f0ecc7874 1-90
+test/data/cbom-js-jose/dist/webapi/lib/jwe_algorithms.js
+  s_f87d5d60e9095a::t_29f6dd0cb27d2d 1-117
+test/data/cbom-js-jose/dist/webapi/lib/jwe_decrypt.js
+  s_f87d5d60e9095a::t_e27991321dc12d 1-190
+test/data/cbom-js-jose/dist/webapi/lib/jwe_encrypt.js
+  s_f87d5d60e9095a::t_5a44df90a9e9ef 1-75
+test/data/cbom-js-jose/dist/webapi/lib/jws_algorithms.js
+  s_f87d5d60e9095a::t_41c09382ab7b23 1-77
+test/data/cbom-js-jose/dist/webapi/lib/jws_sign.js
+  s_f87d5d60e9095a::t_5a77282c47182d 1-46
+test/data/cbom-js-jose/dist/webapi/lib/jws_verify.js
+  s_f87d5d60e9095a::t_1374af0cfba94e 1-89
+test/data/cbom-js-jose/dist/webapi/lib/key.js
+  s_f87d5d60e9095a::t_7b4949599d94c2 1-157
+test/data/cbom-js-jose/dist/webapi/lib/key_algorithm.js
+  s_f87d5d60e9095a::t_a3e6a388496aac 1-15
+test/data/cbom-js-jose/dist/webapi/lib/key_descriptor.js
+  s_f87d5d60e9095a::t_27ab66be3609a9 1-9
+test/data/cbom-js-jose/dist/webapi/lib/key_management.js
+  s_f87d5d60e9095a::t_0d8c53fe933c80 1-195
+types/lib/cli/managedBom.d.ts.map
+  s_f87d5d60e9095a::t_4b48fc068c2a6d 1
+types/lib/inventory/analyzer.d.ts.map
+  s_f87d5d60e9095a::t_b12944129bc401 1
+types/lib/inventory/analyzerScope.d.ts
+  s_f87d5d60e9095a::t_ca7b7ded25426b 69-90,106,109-115
+types/lib/inventory/analyzerScope.d.ts.map
+  s_f87d5d60e9095a::t_c7b72acf90e4ea 1
+types/lib/inventory/cbomutils.d.ts
+  s_f87d5d60e9095a::t_9f7f83d97152db 25,30
+types/lib/inventory/cbomutils.d.ts.map
+  s_f87d5d60e9095a::t_154d78c4f9255e 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "d4917cbb9440e3971d5e68a6d31905d6bc3270d7",
+  "prompts": {},
+  "sessions": {
+    "s_f87d5d60e9095a": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_ded9909d-476e-4814-83b4-acfd3acd6dcf",
+        "model": "GLM-5.3"
+      },
+      "human_author": null
+    }
+  }
+}

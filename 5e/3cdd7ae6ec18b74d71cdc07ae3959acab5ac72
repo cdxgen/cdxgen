@@ -1,0 +1,16 @@
+lib/inventory/source.js
+  h_6a4cc5cdf68def 891-902
+lib/inventory/source.poku.js
+  h_6a4cc5cdf68def 2121
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "5e3cdd7ae6ec18b74d71cdc07ae3959acab5ac72",
+  "prompts": {},
+  "humans": {
+    "h_6a4cc5cdf68def": {
+      "author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}

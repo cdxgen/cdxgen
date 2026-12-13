@@ -1,0 +1,56 @@
+types/lib/inventory/source.d.ts
+  s_f87d5d60e9095a::t_868c9da974a27e 1,263-276,288-304,322-331
+lib/server/server.js
+  s_f87d5d60e9095a::t_868c9da974a27e 108,317-329,744,752-754,756-769,771-776,778,780-791,793-827,889-893,1143-1145
+types/lib/inventory/purlArtifacts.d.ts
+  s_f87d5d60e9095a::t_868c9da974a27e 1-157
+docs/CLI.md
+  s_f87d5d60e9095a::t_868c9da974a27e 211,406-408
+lib/inventory/purlArtifacts.js
+  s_f87d5d60e9095a::t_868c9da974a27e 1-1135
+lib/inventory/source.js
+  s_f87d5d60e9095a::t_868c9da974a27e 1864,2020,2156
+README.md
+  s_f87d5d60e9095a::t_868c9da974a27e 743-761
+.github/workflows/repotests.yml
+  s_f87d5d60e9095a::t_868c9da974a27e 1465-1485
+docs/CUSTOM_PROPERTIES.md
+  s_f87d5d60e9095a::t_868c9da974a27e 1032-1034,1606-1608
+lib/inventory/purlArtifacts.poku.js
+  s_f87d5d60e9095a::t_868c9da974a27e 1-508
+lib/core/projectConfig.js
+  s_f87d5d60e9095a::t_868c9da974a27e 114
+lib/cli/cliOptions.poku.js
+  s_f87d5d60e9095a::t_868c9da974a27e 1121-1133
+lib/server/server.poku.js
+  s_f87d5d60e9095a::t_868c9da974a27e 121-132,483-499
+  s_f87d5d60e9095a::t_10276510fd1411 500
+bin/cdxgen.js
+  s_f87d5d60e9095a::t_868c9da974a27e 340-345,2018-2031,2064-2073,2075-2084,2086-2115,2311,2428,2438,2545,2580,2644,2670,2699,2755,2806,2821,2869,2883,2979,3025
+docs/ADVANCED.md
+  s_f87d5d60e9095a::t_868c9da974a27e 510,512-522
+types/lib/core/projectConfig.d.ts.map
+  s_f87d5d60e9095a::t_8143a2b8c4ebf5 1
+types/lib/inventory/purlArtifacts.d.ts.map
+  s_f87d5d60e9095a::t_0a63f1c63de476 1
+types/lib/inventory/source.d.ts.map
+  s_f87d5d60e9095a::t_2e516c3916d971 1
+types/lib/server/server.d.ts.map
+  s_f87d5d60e9095a::t_e0b060ab3a557b 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "87590c70613822544c3d8677d77c05ef5b167f97",
+  "prompts": {},
+  "sessions": {
+    "s_f87d5d60e9095a": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_ded9909d-476e-4814-83b4-acfd3acd6dcf",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}

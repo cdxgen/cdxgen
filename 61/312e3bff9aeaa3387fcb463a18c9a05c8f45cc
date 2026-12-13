@@ -1,0 +1,19 @@
+lib/cli/cryptoKeyMaterial.poku.js
+  s_d131b0e96348d3::t_388ea54be1d9ea 9,283-335
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "61312e3bff9aeaa3387fcb463a18c9a05c8f45cc",
+  "prompts": {},
+  "sessions": {
+    "s_d131b0e96348d3": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_e7a9b3b7-c043-4d77-970a-62f28e43eaee",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}

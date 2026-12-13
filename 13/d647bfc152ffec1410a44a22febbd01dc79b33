@@ -1,0 +1,16 @@
+lib/inventory/keyMaterial.js
+  h_6a4cc5cdf68def 156-159,173-185,560-571,576-582
+lib/inventory/keyMaterial.poku.js
+  h_6a4cc5cdf68def 83-119,258-278
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "13d647bfc152ffec1410a44a22febbd01dc79b33",
+  "prompts": {},
+  "humans": {
+    "h_6a4cc5cdf68def": {
+      "author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}

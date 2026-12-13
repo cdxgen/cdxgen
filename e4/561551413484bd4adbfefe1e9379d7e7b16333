@@ -1,0 +1,18 @@
+.github/workflows/repotests.yml
+  h_6a4cc5cdf68def 1498-1501,1503-1504,1515,1517-1518
+bin/cdxgen.js
+  h_6a4cc5cdf68def 2025-2029,2121,2243,2290,2381,2498,2508,2615,2650,2714,2740,2769,2825,2876,2891,2939,2953,3049,3095
+lib/inventory/source.purlRepo.poku.js
+  h_6a4cc5cdf68def 6,189-194,211-218
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "e4561551413484bd4adbfefe1e9379d7e7b16333",
+  "prompts": {},
+  "humans": {
+    "h_6a4cc5cdf68def": {
+      "author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}

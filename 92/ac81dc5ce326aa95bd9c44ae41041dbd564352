@@ -1,0 +1,24 @@
+lib/cli/cryptoKeyMaterial.poku.js
+  h_6a4cc5cdf68def 283-314
+lib/cli/managedBom.js
+  h_6a4cc5cdf68def 161,192,3289-3299,3514-3519
+lib/inventory/certificates.js
+  h_6a4cc5cdf68def 1044,2024-2036
+lib/inventory/rootfsCerts.js
+  h_6a4cc5cdf68def 29,35,543-556
+lib/managers/binary.js
+  h_6a4cc5cdf68def 2201-2206
+lib/managers/binaryRootfsCerts.poku.js
+  h_6a4cc5cdf68def 101,132-152,176-188
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "92ac81dc5ce326aa95bd9c44ae41041dbd564352",
+  "prompts": {},
+  "humans": {
+    "h_6a4cc5cdf68def": {
+      "author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}

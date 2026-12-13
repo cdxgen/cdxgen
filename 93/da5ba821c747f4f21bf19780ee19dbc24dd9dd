@@ -1,0 +1,95 @@
+test/data/cbom-js-jose/dist/webapi/lib/content_encryption.js
+  s_f87d5d60e9095a::t_82e7c669c017f8 1-90
+test/data/cbom-js-jose/dist/webapi/lib/jwe_encrypt.js
+  s_f87d5d60e9095a::t_82e7c669c017f8 1-75
+test/data/cbom-js-jose/dist/webapi/lib/key_descriptor.js
+  s_f87d5d60e9095a::t_82e7c669c017f8 1-9
+test/data/cbom-js-jose/dist/webapi/lib/jwe_decrypt.js
+  s_f87d5d60e9095a::t_82e7c669c017f8 1-190
+.gitignore
+  s_f87d5d60e9095a::t_82e7c669c017f8 224-228
+test/data/cbom-js-jose/dist/webapi/key/export.js
+  s_f87d5d60e9095a::t_82e7c669c017f8 1-35
+lib/cli/managedBom.js
+  s_f87d5d60e9095a::t_82e7c669c017f8 3341,3346-3361
+  s_f87d5d60e9095a::t_369e359be8ddcb 3362
+test/data/cbom-js-jose/dist/webapi/lib/jws_sign.js
+  s_f87d5d60e9095a::t_82e7c669c017f8 1-46
+test/data/cbom-js-jose/README.md
+  s_f87d5d60e9095a::t_82e7c669c017f8 24-31
+test/data/cbom-js-jose/dist/webapi/key/generate_secret.js
+  s_f87d5d60e9095a::t_82e7c669c017f8 1-36
+test/data/cbom-js-jose/dist/webapi/key/import.js
+  s_f87d5d60e9095a::t_82e7c669c017f8 1-76
+test/data/cbom-js-jose/dist/webapi/jwk/embedded.js
+  s_f87d5d60e9095a::t_82e7c669c017f8 1-30
+lib/inventory/analyzerScope.js
+  s_f87d5d60e9095a::t_82e7c669c017f8 386-840,856,867,879-911,935,947,957,967,983,993,1071-1072,1082,1111-1115,1119-1145,1154,1179,1225,1256,1266,1278-1302,1321,1344,1354
+data/jose-algorithms.json
+  s_f87d5d60e9095a::t_82e7c669c017f8 1-322
+types/lib/inventory/analyzerScope.d.ts
+  s_f87d5d60e9095a::t_82e7c669c017f8 70-90,106,109-115
+  s_f87d5d60e9095a::t_09fa7e4045c4cb 69
+test/data/cbom-js-jose/dist/webapi/lib/jws_algorithms.js
+  s_f87d5d60e9095a::t_82e7c669c017f8 1-77
+docs/CUSTOM_PROPERTIES.md
+  s_f87d5d60e9095a::t_82e7c669c017f8 150,1624-1625
+test/data/cbom-js-jose/dist/webapi/lib/jws_verify.js
+  s_f87d5d60e9095a::t_82e7c669c017f8 1-89
+test/data/cbom-js-jose/dist/webapi/lib/key.js
+  s_f87d5d60e9095a::t_82e7c669c017f8 1-157
+test/data/cbom-js-jose/dist/webapi/index.js
+  s_f87d5d60e9095a::t_82e7c669c017f8 1-72
+test/data/cbom-js-jose/dist/webapi/lib/key_algorithm.js
+  s_f87d5d60e9095a::t_82e7c669c017f8 1-15
+.github/workflows/repotests.yml
+  s_f87d5d60e9095a::t_82e7c669c017f8 1397
+  s_f87d5d60e9095a::t_4a0c789ec0e8d1 1398-1406
+lib/inventory/analyzer.js
+  s_f87d5d60e9095a::t_82e7c669c017f8 32,4456-4476,5858-5860,5868-5873,5901-5903,5918-5930,6040,6058,7188-7191,7209-7297,9013,9045-9047,9396-9431,9443,9488,9515-9517,9615,10931
+test/data/cbom-js-jose/dist/webapi/lib/buffer_utils.js
+  s_f87d5d60e9095a::t_82e7c669c017f8 1-74
+test/data/cbom-js-jose/dist/webapi/lib/jwe_algorithms.js
+  s_f87d5d60e9095a::t_82e7c669c017f8 1-117
+test/data/cbom-js-jose/dist/webapi/lib/key_management.js
+  s_f87d5d60e9095a::t_82e7c669c017f8 1-195
+types/lib/inventory/cbomutils.d.ts
+  s_f87d5d60e9095a::t_82e7c669c017f8 25,30
+test/data/cbom-js-jose/dist/webapi/jwk/thumbprint.js
+  s_f87d5d60e9095a::t_82e7c669c017f8 1-62
+lib/inventory/cbomutils.poku.js
+  s_f87d5d60e9095a::t_82e7c669c017f8 1561,1568-1579
+lib/inventory/analyzer.poku.js
+  s_f87d5d60e9095a::t_82e7c669c017f8 18,31,7212-7523
+  s_f87d5d60e9095a::t_c7c8539157d915 7524
+lib/inventory/cbomutils.js
+  s_f87d5d60e9095a::t_82e7c669c017f8 42-61,397-405,913-917,925,927-929,977-1014,1016-1018,1020,1022,1043-1045,1047-1050,1055-1056,1061,1639,2041-2043
+test/data/cbom-js-jose/dist/webapi/key/generate_key_pair.js
+  s_f87d5d60e9095a::t_82e7c669c017f8 1-35
+test/data/cbom-js-jose/dist/webapi/lib/asn1.js
+  s_f87d5d60e9095a::t_82e7c669c017f8 1-138
+types/lib/cli/managedBom.d.ts.map
+  s_f87d5d60e9095a::t_6635970132f3da 1
+types/lib/inventory/analyzer.d.ts.map
+  s_f87d5d60e9095a::t_3dd32ef5d1cb75 1
+types/lib/inventory/analyzerScope.d.ts.map
+  s_f87d5d60e9095a::t_0c1d94b81a4b52 1
+types/lib/inventory/cbomutils.d.ts.map
+  s_f87d5d60e9095a::t_58f34e2a6af709 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "93da5ba821c747f4f21bf19780ee19dbc24dd9dd",
+  "prompts": {},
+  "sessions": {
+    "s_f87d5d60e9095a": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_ded9909d-476e-4814-83b4-acfd3acd6dcf",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
