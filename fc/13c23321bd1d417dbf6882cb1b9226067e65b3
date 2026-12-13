@@ -1,0 +1,95 @@
+types/lib/inventory/certificateParse.d.ts
+  s_a2d7ee18d9f36f::t_a554f341a927de 22-32
+types/lib/inventory/certificateParse.d.ts.map
+  s_a2d7ee18d9f36f::t_87297532761e86 1
+types/lib/inventory/keyMaterial.d.ts
+  s_a2d7ee18d9f36f::t_7e8cbcab6f0cf9 9-14,20-30,58-64,68,71
+types/lib/inventory/keyMaterial.d.ts.map
+  s_a2d7ee18d9f36f::t_0bfbbe4c6a4bc1 1
+types/lib/inventory/source.d.ts
+  s_a2d7ee18d9f36f::t_18f8fbab6c6753 138-141,354,357-359
+types/lib/inventory/source.d.ts.map
+  s_a2d7ee18d9f36f::t_99b9b50315c999 1
+types/lib/managers/binary.d.ts.map
+  s_a2d7ee18d9f36f::t_f268a631e2754e 1
+types/lib/cli/bomAssembly.d.ts.map
+  s_803b5491920623::t_b90ebc37c14a2f 1
+types/lib/cli/cliOptions.d.ts
+  s_803b5491920623::t_86631d0fc933cf 14-23
+types/lib/cli/cliOptions.d.ts.map
+  s_803b5491920623::t_fa55ca4f68b94d 1
+types/lib/cli/index.d.ts.map
+  s_803b5491920623::t_9f94fdcba4fb05 1
+types/lib/cli/managedBom.d.ts.map
+  s_803b5491920623::t_af4ab81c35d83a 1
+types/lib/core/httpClient.d.ts
+  s_803b5491920623::t_ff5ff2c21e8b74 20-22
+types/lib/core/httpClient.d.ts.map
+  s_803b5491920623::t_96016f5a8c98d3 1
+types/lib/ecosystems/pythonutils.d.ts
+  s_803b5491920623::t_159063b920d4fc 158
+types/lib/evinser/evinser.d.ts.map
+  s_803b5491920623::t_f9bfae2527f141 1
+types/lib/inventory/analyzer.d.ts.map
+  s_803b5491920623::t_82290598b6228f 1
+types/lib/inventory/analyzerScope.d.ts
+  s_803b5491920623::t_0da5f3044ef4d4 75,106,109-114
+types/lib/inventory/analyzerScope.d.ts.map
+  s_803b5491920623::t_db0793901ccfd0 1
+types/lib/inventory/cbomutils.d.ts
+  s_803b5491920623::t_df84366b67ba0d 26
+types/lib/inventory/cbomutils.d.ts.map
+  s_803b5491920623::t_32cc3e1dddfde2 1
+types/lib/inventory/certificateEntries.d.ts
+  s_803b5491920623::t_04987746134056 101,126-139
+types/lib/inventory/certificateEntries.d.ts.map
+  s_803b5491920623::t_8ed7f9be0591aa 1
+types/lib/inventory/certificates.d.ts
+  s_803b5491920623::t_3a0b5aa830a28c 1-2,126,133-140,238,343-344
+types/lib/inventory/certificates.d.ts.map
+  s_803b5491920623::t_a47f2854f4b0b2 1
+types/lib/inventory/depsUtils.d.ts
+  s_803b5491920623::t_a002e7b1978ac0 144-169
+types/lib/inventory/depsUtils.d.ts.map
+  s_803b5491920623::t_52de047f4d3773 1
+types/lib/inventory/pemBlocks.d.ts
+  s_803b5491920623::t_506c5a043b5e9a 1-13
+types/lib/inventory/pemBlocks.d.ts.map
+  s_803b5491920623::t_aa791a2cb5aa30 1
+types/lib/inventory/plugins.d.ts
+  s_803b5491920623::t_91621dd2f5f8f0 64
+types/lib/inventory/purlArtifacts.d.ts
+  s_803b5491920623::t_7230ebdafdf630 5-22,33,72-73,77-82,87-88,90,108-110,112,116,123-130,145-146,149-171
+types/lib/inventory/purlArtifacts.d.ts.map
+  s_803b5491920623::t_e0d6d4a2214b2d 1
+types/lib/inventory/rootfsCerts.d.ts
+  s_803b5491920623::t_b92193122be6e7 57,76-79
+types/lib/inventory/rootfsCerts.d.ts.map
+  s_803b5491920623::t_00c614343190ce 1
+types/lib/server/server.d.ts.map
+  s_803b5491920623::t_3b3bfc1ec3419c 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "fc13c23321bd1d417dbf6882cb1b9226067e65b3",
+  "prompts": {},
+  "sessions": {
+    "s_803b5491920623": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f55a615c-2f88-48d1-bd36-c2c3bb746e7c",
+        "model": "unknown"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    },
+    "s_a2d7ee18d9f36f": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_647d8c03-7a8a-4ceb-a4f7-461feeac8528",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
