@@ -49,6 +49,18 @@ export declare function systemTrustDomainForPath(filePath: string): string | und
  */
 export declare function isSystemCaStorePath(filePath: string): boolean;
 /**
+ * The sourceType a crypto file found at a path carries: `ca-store` for the
+ * system CA store rows, `language-bundle` for the certifi and botocore
+ * bundles, `server-config` and `java-truststore` for the server and JDK
+ * locations, and `generic` for everything else. Both producers that walk a
+ * tree name their files with this function, so a file found in a source
+ * scan and in an image carries one label.
+ *
+ * @param {string} filePath path of the file
+ * @returns {string} the sourceType
+ */
+export declare function deriveCryptoSourceType(filePath: string): string;
+/**
  * Pure-JS inventory of the certificate locations trustinspector's rootfs
  * mode covers, plus Kubernetes TLS secrets and Android pins. Used when the
  * plugin is not available. Produces components through the shared
@@ -61,8 +73,10 @@ export declare function isSystemCaStorePath(filePath: string): boolean;
  *
  * @param {string} rootDir extracted root filesystem
  * @param {object} [limits] overrides for ROOTFS_CERT_LIMITS (tests);
- *   `publicKeysOnly: true` reads only the ssh public key locations, for a
- *   caller whose other producer already lists the certificates
+ *   `publicKeysOnly: true` skips the certificate locations and the
+ *   certificates the content sweep finds, and keeps the ssh locations and
+ *   the private keys, OpenSSH containers, OpenPGP keys and keystores of the
+ *   sweep, for a caller whose other producer already lists the certificates
  * @returns {{components: object[], dependencies: object[], warnings: string[]}}
  */
 export declare function collectRootfsCertificates(rootDir: string, limits?: object): {

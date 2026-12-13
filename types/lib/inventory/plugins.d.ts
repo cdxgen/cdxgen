@@ -55,4 +55,15 @@ export declare function setPluginsPathEnv(pluginRuntime?: ReturnType<typeof reso
  * @returns {string|undefined} Resolved binary path or configured override.
  */
 export declare function resolvePluginBinary(toolName: string, pluginRuntime?: ReturnType<typeof resolveCdxgenPlugins>): string | undefined;
+/**
+ * The spawn environment of a trustinspector child: the parent environment
+ * with CDXGEN_KEYSTORE_PASSWORDS added when the run configures keystore
+ * passwords, so a keystore the plugin could not open otherwise can be
+ * read. The value travels in the environment only, never on the command
+ * line and never in a log line; undefined leaves the child inheriting the
+ * parent environment as before.
+ *
+ * @returns {object|undefined} the env option for the spawn, or undefined
+ */
+export declare function trustInspectorSpawnEnv(): object | undefined;
 //# sourceMappingURL=plugins.d.ts.map

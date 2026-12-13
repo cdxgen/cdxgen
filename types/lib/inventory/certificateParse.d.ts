@@ -1,3 +1,4 @@
+export declare const MAX_CERT_DER_BYTES: number;
 /**
  * Walk one certificate. Accepts BER lengths and indefinite-length
  * encodings. A DER private key, a PKCS container or any other SEQUENCE that
@@ -19,6 +20,17 @@ export declare function walkCertificate(buffer: Buffer, offset?: number, end?: n
  *   rsaPublicExponent, damaged, ...}`
  */
 export declare function readPublicKeyInfo(walk: object): object;
+/**
+ * Format an instant as an RFC 3339 UTC date-time without a fraction. A
+ * string is parsed as a date, a Date is used as it is.
+ *
+ * @param {Date|string|undefined} date instant to format
+ * @returns {string|undefined} `YYYY-MM-DDTHH:MM:SSZ`, or undefined for a
+ *   missing or invalid date and for a year outside 0000-9999 (RFC 3339
+ *   allows a four-digit year only; toISOString prints expanded years as
+ *   +YYYYYY/-YYYYYY, which no schema date-time accepts)
+ */
+export declare function rfc3339DateTime(date: Date | string | undefined): string | undefined;
 /**
  * Read a validity time as RFC 3339 UTC. With `strict` the format must be one
  * Go's parser accepts; without it a missing zone, missing seconds and a

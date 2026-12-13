@@ -202,6 +202,33 @@ export declare function parseFlakeLock(flakeLockFile: string): Object;
  */
 export declare function parseComposerJson(composerJsonFile: string): Object;
 /**
+ * Parse the `require` and `require-dev` maps of a composer.json manifest and
+ * build one declared-dependency package object per entry, together with the
+ * dependency-graph entry that lists them against the component that declares
+ * them.
+ *
+ * The entries describe what the manifest declares, never what is installed:
+ * Composer constraints are not versions, so none is invented. The constraint
+ * as the manifest wrote it travels in the `cdx:composer:declaredVersionRange`
+ * property, and a CycloneDX 1.7 document additionally marks the entries
+ * `isExternal: true`, since a dependency the install step provides is not
+ * part of the assembled product. Platform requirements (`php`, `ext-*`,
+ * `lib-*`, `hhvm`) are constraints on the runtime, never Composer packages,
+ * and are skipped the way the composer.lock parser skips them.
+ *
+ * @param {string} composerJsonFile Path to the composer.json file
+ * @param {string} parentBomRef Bom-ref of the component that declares the
+ *   dependencies; when set, the returned dependency graph lists the entries
+ *   against it
+ * @returns {{ components: Object[], dependencies: Object[] }} Declared
+ *   dependency package objects and the dependency-graph entry for the parent;
+ *   empty lists when the manifest does not parse
+ */
+export declare function parseComposerManifestDependencies(composerJsonFile: string, parentBomRef: string): {
+    components: Object[];
+    dependencies: Object[];
+};
+/**
  * Parse composer lock file
  *
  * @param {string} pkgLockFile composer.lock file

@@ -10,6 +10,17 @@
  * rules".
  *
  */
+import { SLICES_FILE_DEFAULTS, SLICES_FILE_OPTIONS } from "../inventory/sliceFileOptions.js";
+/**
+ * Whether a binary name is the cbom command: `cbom` itself, or `cbom`
+ * followed by `-`, `_` or `.` and a suffix (`cbom-cli`, `cbom.js`), compared
+ * without regard to case. A name that merely contains the word (`cbomb`,
+ * `my-cbom-lint`) is another program.
+ *
+ * @param {string|undefined} commandName Name the binary was invoked under
+ * @returns {boolean} True for the cbom command and its aliases
+ */
+export declare function isCbomCommandName(commandName: string | undefined): boolean;
 /**
  * Validate the `--spec-version` value against the v13 spec floor (1.6).
  *
@@ -157,17 +168,10 @@ export declare function dropConfigFileServerUrl(options: object, context?: {
 /**
  * The options naming a slices file that atom, dosai and the other analyzers
  * write, and that a later step of the same run, or of a later run, reads back
- * as the project's evidence.
+ * as the project's evidence. Re-exported from lib/inventory/
+ * sliceFileOptions.js, where the evidence phase reads the same names.
  */
-export declare const SLICES_FILE_OPTIONS: string[];
-/**
- * Yargs defaults of the slice file options that carry one. A value equal to
- * its default need not have been passed by the operator, so only the other
- * values are named when the arguments of a container or OS scan are ignored.
- *
- * @type {Object<string, string>}
- */
-export declare const SLICES_FILE_DEFAULTS: Record<string, string>;
+export { SLICES_FILE_DEFAULTS, SLICES_FILE_OPTIONS };
 /**
  * Find the slices files that already exist inside the scanned directory. A
  * run writes its slices files during generation, so one that exists before

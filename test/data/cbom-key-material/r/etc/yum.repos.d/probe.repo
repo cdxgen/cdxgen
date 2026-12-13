@@ -1,0 +1,5 @@
+[probe]
+name=probe
+baseurl=https://repo.example.invalid/
+gpgcheck=1
+gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-probe

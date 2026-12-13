@@ -141,4 +141,30 @@ export declare function isPartialTree(dependencies: any[], componentsCount?: num
  * @returns {Array} Updated list
  */
 export declare function recomputeScope(pkgList: any[], dependencies: any[]): any[];
+/**
+ * Whether a CycloneDX spec version can carry `provides` on a dependency.
+ * CycloneDX 1.6 introduced the field, and an unset version is the default
+ * spec version.
+ *
+ * @param {number|undefined} specVersion Spec version of the BOM being built
+ * @returns {boolean} True when `provides` is allowed
+ */
+export declare function specVersionAllowsProvides(specVersion: number | undefined): boolean;
+/**
+ * The dependency row that makes the subject of a scan provide every
+ * cryptographic asset no other dependency row provides: the crypto found in
+ * the subject's own tree, as opposed to the crypto attributed to an
+ * installed library. For a container or rootfs subject this includes the
+ * trust-store certificates and every other asset the image scan lists.
+ *
+ * @param {string|undefined} subjectRef bom-ref of the metadata component
+ * @param {Object[]} components Every component of the BOM
+ * @param {Object[][]} dependencyLists Dependency rows whose `provides` already claim assets
+ * @param {number|undefined} specVersion Spec version of the BOM being built
+ * @returns {{ref: string, provides: string[]}|undefined} The row, or undefined when there is nothing to provide
+ */
+export declare function subjectCryptoProvidesRow(subjectRef: string | undefined, components: Object[], dependencyLists: Object[][], specVersion: number | undefined): {
+    ref: string;
+    provides: string[];
+} | undefined;
 //# sourceMappingURL=depsUtils.d.ts.map

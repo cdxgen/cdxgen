@@ -369,9 +369,32 @@
       "type": "cryptographic-asset"
     }
   ],
-  "dependencies": [],
+  "dependencies": [
+    {
+      "dependsOn": [],
+      "provides": [
+        "crypto/algorithm/AES-256-GCM@2.16.840.1.101.3.4.1.46",
+        "crypto/algorithm/HMAC-SHA-256@1.2.840.113549.2.9",
+        "crypto/algorithm/PBKDF2@1.2.840.113549.1.5.12",
+        "crypto/algorithm/SHA-256@2.16.840.1.101.3.4.2.1",
+        "crypto/algorithm/SHA-512@2.16.840.1.101.3.4.2.3",
+        "crypto/related-crypto-material/secret-key/js:src/crypto.js:4:9"
+      ],
+      "ref": "pkg:npm/cbom-js-smoke@1.0.0"
+    }
+  ],
   "metadata": {
     "authors": [],
+    "component": {
+      "bom-ref": "pkg:npm/cbom-js-smoke@1.0.0",
+      "description": "Golden SBOM smoke fixture for CBOM source crypto extraction (JS AST analyzer)",
+      "group": "",
+      "name": "cbom-js-smoke",
+      "properties": [],
+      "purl": "pkg:npm/cbom-js-smoke@1.0.0",
+      "type": "application",
+      "version": "1.0.0"
+    },
     "lifecycles": [
       {
         "phase": "pre-build"

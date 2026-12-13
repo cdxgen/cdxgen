@@ -239,6 +239,34 @@ export declare function parseGemspecData(gemspecData: string, gemspecFile: strin
     textOnly?: boolean;
 }): Promise<any[]>;
 /**
+ * Parse the dependencies a gemspec declares with `add_runtime_dependency`,
+ * `add_dependency` and `add_development_dependency`, and build one
+ * declared-dependency component per gem, together with the dependency-graph
+ * entry that lists them against the component that declares them.
+ *
+ * The entries describe what the gemspec declares, never what is installed: no
+ * version is resolved. Both call styles are read, the bare
+ * `spec.add_dependency "rack", "~> 3.0"` and the parenthesised
+ * `spec.add_dependency("rack", "~> 3.0")`. The constraint as the gemspec
+ * declares it travels in the `cdx:gem:declaredVersionRange` property, with
+ * the pessimistic operator kept as written, and the bounds are additionally
+ * converted to a `vers:gem` range with rubyRequirementToVers for the
+ * CycloneDX 1.7 `versionRange` field. A declaration whose name is an
+ * interpolated or unreadable expression is skipped, since only a plain
+ * string literal names a gem.
+ *
+ * @param {string} gemspecData Contents of the gemspec file
+ * @param {string} parentBomRef Bom-ref of the gem the gemspec describes; when
+ *   set, the returned dependency graph lists the entries against it
+ * @returns {{components: Object[], dependencies: Object[]}} Declared
+ *   dependency components and the dependency-graph entry for the parent;
+ *   empty lists when the gemspec does not parse
+ */
+export declare function parseGemspecDeclaredDependencies(gemspecData: string, parentBomRef: string): {
+    components: Object[];
+    dependencies: Object[];
+};
+/**
  * Method to parse Gemfile.lock
  *
  * Besides the components and the dependency tree, the result lists as

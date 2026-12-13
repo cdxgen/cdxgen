@@ -1,0 +1,9 @@
+[package]
+name = "acme-cargo-manifest-only"
+version = "0.3.1"
+description = "Manifest-only cargo fixture: a Cargo.toml with no Cargo.lock and no target tree, scanned with --no-install-deps."
+edition = "2021"
+license = "Apache-2.0"
+
+[dependencies]
+serde = "1.0"

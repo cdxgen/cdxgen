@@ -1,0 +1,1 @@
+deb [signed-by=/usr/share/keyrings/probe-ed-archive-keyring.gpg] https://repo.example.invalid/ stable main

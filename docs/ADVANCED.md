@@ -507,29 +507,69 @@ everywhere except legacy Windows consoles, which are detected by the absence of
 
 ## Purl source resolution
 
-cdxgen can accept a package URL (`pkg:*`) as the input path and automatically resolve it to a cloneable repository URL.
+cdxgen can accept a package URL (`pkg:*`) as the input path. By default the scan runs in artifact mode: it downloads the artifact the registry publishes for the purl's version, verifies its integrity hash against the one the registry documents, and scans the extracted contents. A purl without a version stands for the latest stable version the registry names (the `latest` dist-tag, PyPI's `info.version`, the crate's `max_stable_version`, the newest stable Packagist version, RubyGems' and pub.dev's latest, and the `release` of `maven-metadata.xml`), and `metadata.component` carries that version. The input purl stays on `metadata.component`, the verified digests land in its `hashes[]`, and the `cdx:purl:registry`, `cdx:purl:artifactFile` and `cdx:purl:artifactSha256` properties record the download. Pass `--purl-source repo` to resolve the purl to a cloneable repository URL and scan that instead. Purl types that are already source references (`github`, `bitbucket`, `generic`) keep the repository behavior in both modes.
 
-Supported purl types for automatic git URL detection:
+Supported purl types for artifact mode, with the archive each registry publishes:
+
+- `pkg:npm/...` (tarball from the version document's `dist.tarball`, verified against `dist.integrity`)
+- `pkg:pypi/...` (source distribution from the PyPI JSON API, falling back to a wheel when the release has none; `digests.sha256`)
+- `pkg:maven/...` (jar from the repository layout against the resolved repository base, plus the `-sources` jar when the repository publishes one; sibling `.sha256` or `.sha1` checksum files)
+- `pkg:cargo/...` (crate from crates.io; the version's checksum)
+- `pkg:gem/...` (gem from RubyGems; the `sha256` the versions API publishes)
+- `pkg:composer/...` (dist archive from Packagist; verified when the dist carries a `shasum`)
+- `pkg:pub/...` (archive from pub.dev; `archive_sha256`)
+
+Artifact mode is strict about what it accepts and what it writes:
+
+- A digest field the registry publishes must be a digest of the right length; a malformed one refuses the artifact instead of leaving it unverified. A registry that publishes no hash at all leaves the artifact unverified, which the run states.
+- The download is capped while it streams, whether or not the server declares a length. The cap is 50 MiB, and `CDXGEN_PURL_ARTIFACT_MAX_BYTES` changes it.
+- Unless `CDXGEN_ALLOWED_HOSTS` is set, the download must come from the registry host or from the content host of the purl type: `registry.npmjs.org` for npm, `files.pythonhosted.org` for PyPI, `repo1.maven.org` and `repo.maven.apache.org` for maven, `static.crates.io` for cargo, `rubygems.org` for gem, `api.github.com` and `codeload.github.com` for composer, and `pub.dev` and `storage.googleapis.com` for pub. A registry document that names another host is refused, and the message names the setting that allows it.
+- A tar archive is extracted with regular files and directories only. Symbolic links, hard links, devices and FIFOs are dropped, owners and permission bits are not applied, and the entry count and the declared size are bounded (the size by `CDXGEN_UNZIP_MAX_BYTES` and `CDXGEN_UNZIP_MAX_RATIO`).
+- The `-sources` jar of a maven artifact is extracted only when the repository publishes a `.sha256` or `.sha1` file for it and the download matches; otherwise it is skipped.
+- Maven coordinates must be plain path segments, and a maven purl with a `classifier` or `repository_url` qualifier, or a `type` other than `jar`, is refused with a pointer to `--purl-source repo`.
+
+Supported purl types for repository resolution with `--purl-source repo`:
 
 - `pkg:npm/...` (registry metadata lookup)
-- `pkg:pypi/...` (registry metadata lookup)
+- `pkg:pypi/...` (registry metadata lookup; the repository is read from the `project_urls` map, with `Source`, `Repository`, `Source Code`, `Code`, `Homepage` and `GitHub` spellings read case-insensitively and a URL on a known forge preferred)
 - `pkg:gem/...` (registry metadata lookup)
 - `pkg:cargo/...` (registry metadata lookup)
 - `pkg:pub/...` (registry metadata lookup)
+- `pkg:golang/...` (the module host's `?go-get=1` go-import meta tag, the module proxy's `.info` `Origin` record, or the structural `<host>/<org>/<repo>` mapping for github.com and bitbucket.org modules; the proxy is the first `https://` entry of `GOPROXY`, defaulting to proxy.golang.org; the repository recorded is the canonical one the meta tag or proxy names)
 - `pkg:github/...` (direct repository mapping)
 - `pkg:bitbucket/...` (direct repository mapping)
 - `pkg:maven/...` (POM `scm` metadata lookup; version required)
 - `pkg:composer/...` (Packagist metadata lookup)
 - `pkg:generic/...` (requires `vcs_url` or `download_url` qualifier)
 
+Any other type, such as `nuget`, `hex`, `cocoapods`, `swift`, `conan` or `gitlab`, is refused by both modes with a message that names the modes that can read it.
+
+A repository-mode scan keeps the input purl on `metadata.component`, whatever the clone's manifests say, and records the checkout on the same component: the `cdx:purl:repository`, `cdx:purl:ref` and `cdx:purl:directory` properties (documented in [CUSTOM_PROPERTIES.md](./CUSTOM_PROPERTIES.md)) carry the resolved repository URL without credentials, the git ref that was checked out, and the package directory inside a multi-module clone. The clone of a maven purl is narrowed to the module whose pom.xml or Gradle publishing block declares the purl's coordinates, a PyPI purl to the directory whose manifest names the project, a Cargo purl to the workspace member, and a golang module to its subdirectory. The git ref for the purl's version is matched against the repository's tags in the shapes projects publish: the version and its `v` prefix, `<name>-<version>`, `<name>_<version>`, `release-<version>`, `rel/<version>`, the npm name forms, a golang module's `<subdirectory>/v<version>`, and, for a maven version of exactly `<major>.<minor>`, the `r<major>rv<minor>` form Bouncy Castle publishes (1.80 is tagged r1rv80). Without a match the repository's default branch is scanned, and the run says so.
+
 Examples:
 
 ```shell
 cdxgen -t js -o bom.json "pkg:npm/lodash@4.17.21"
 cdxgen -t js -o bom.json "pkg:generic/example@1.0.0?vcs_url=git+https://github.com/cdxgen/cdxgen.git"
+cdxgen -t java -o bom.json --purl-source repo "pkg:maven/org.bouncycastle/bcprov-jdk18on@1.80"
+cdxgen -t go -o bom.json --purl-source repo "pkg:golang/golang.org/x/crypto@v0.31.0"
 ```
 
 Unsupported or malformed purl source types fail fast with explicit validation errors in both CLI and server mode.
+
+## Git URL sources with a ref and subdirectory
+
+A forge tree URL names more than a repository, and cdxgen reads the parts:
+
+- `https://github.com/<owner>/<repo>/tree/<ref>/<subdir>`
+- `https://gitlab.com/<group>/<repo>/-/tree/<ref>/<subdir>`
+- `https://bitbucket.org/<owner>/<repo>/src/<ref>/<subdir>`
+
+The repository is cloned at the ref and the scan runs inside the subdirectory, which must exist in the clone. `--git-branch` keeps priority over a ref spelled in the URL. A query string or fragment on the URL is ignored. The ref is read as one path segment, since the URL alone cannot say where a ref that contains slashes (`feature/x`) ends and the subdirectory begins; name such a ref in full with `--git-branch`. A ref that is not a safe git ref name, or a subdirectory that would leave the clone (traversal segments, backslashes, percent escapes, Windows drive forms, dangerous Unicode), fails the run before anything is cloned.
+
+## Evidence artefacts of a temporary scan
+
+With `--evidence` or `--include-crypto`, the atom file, the slice files and the enriched evinse output are written beside the output file. When the scan target is a temporary clone or an extracted artifact, the run keeps those artefacts in a directory of its own under the cdxgen temp root and removes it when the run ends, so only the BOM named with `-o` survives; the enriched BOM is still written to `-o`. Slice files named explicitly (`--usages-slices-file` and its siblings) are written where the operator named them.
 
 ## Configuration files
 

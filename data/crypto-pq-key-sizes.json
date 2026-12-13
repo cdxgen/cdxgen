@@ -1,0 +1,38 @@
+{
+  "lastUpdated": "2026-12-12",
+  "$comment": "Public key encoding length of the post-quantum parameter sets, in bytes, keyed by the parameterSets values of data/crypto-pq-algorithms.json (the HashML-DSA and HashSLH-DSA rows name their underlying set and share its row). lib/inventory/certificates.js reads this file for relatedCryptoMaterialProperties.size of a private-key component, as bits = bytes * 8. This is the length of the public key encoding, not the security strength: the strength travels on the algorithm components as nistQuantumSecurityLevel, and CycloneDX defines size as the key length which correlates to cryptographic strength, so a rule of the form 'flag keys under 2048 bits' needs the encoding length a key can be compared by. trustinspector derives the same numbers by multiplying the platform Size() of the key by 8 (thirdparty/trustinspector/main.go certificateKeyStrength), and the OpenPGP path uses PublicKeySize() * 8 the same way, so both tools state one convention.",
+  "source": {
+    "mlDsa": {
+      "document": "FIPS 204 (with RFC 9881), Table 2, rho plus the encoded polynomial vectors: pk = 32 + 4k*10/8 octets for ML-DSA-44, 32 + 6k*10/8 for ML-DSA-65, 32 + 8k*10/8 for ML-DSA-87",
+      "verifiedIn": "Go crypto/mldsa, constants MLDSA44PublicKeySize 1312, MLDSA65PublicKeySize 1952, MLDSA87PublicKeySize 2592"
+    },
+    "mlKem": {
+      "document": "FIPS 203 (with RFC 9935), Table 3, encapsulation key ek: k*384 + 32 octets (ML-KEM-512 800, ML-KEM-768 1184, ML-KEM-1024 1568)",
+      "verifiedIn": "Go crypto/mlkem, EncapsulationKeySize768 1184 and EncapsulationKeySize1024 1568; the 512 row follows the same k*384 + 32 formula the constants encode"
+    },
+    "slhDsa": {
+      "document": "FIPS 205 (with RFC 9906/RFC 9901), section 9.1, pk = SK.seed || PK.seed = 2n octets: 32 for the n=16 sets (128s, 128f), 48 for the n=24 sets (192s, 192f), 64 for the n=32 sets (256s, 256f)",
+      "verifiedIn": "ProtonMail go-crypto openpgp/packet/public_key.go BitLength multiplies the circl slhdsa PublicKeySize (2n) by 8"
+    }
+  },
+  "publicKeySizes": {
+    "44": 1312,
+    "65": 1952,
+    "87": 2592,
+    "512": 800,
+    "768": 1184,
+    "1024": 1568,
+    "SHA2-128s": 32,
+    "SHA2-128f": 32,
+    "SHA2-192s": 48,
+    "SHA2-192f": 48,
+    "SHA2-256s": 64,
+    "SHA2-256f": 64,
+    "SHAKE-128s": 32,
+    "SHAKE-128f": 32,
+    "SHAKE-192s": 48,
+    "SHAKE-192f": 48,
+    "SHAKE-256s": 64,
+    "SHAKE-256f": 64
+  }
+}

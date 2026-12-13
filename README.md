@@ -476,6 +476,8 @@ To generate an SBOM directly from a git URL:
 cdxgen -t java -o bom.json --git-branch main https://github.com/HooliCorp/java-sec-code.git
 ```
 
+A forge tree URL that names a ref and subdirectory is cloned at that ref and scanned inside the subdirectory, so `https://github.com/owner/repo/tree/v1.2.0/src/app` scans `src/app` at the v1.2.0 tag. GitLab's `/-/tree/<ref>/<subdir>` and Bitbucket's `/src/<ref>/<subdir>` forms are read the same way, and `--git-branch` keeps priority over a ref spelled in the URL.
+
 This works anywhere cdxgen expects its primary source input, so a git URL can be used in place of `.` or any other local path.
 
 To generate an SBOM from a package URL (purl), cdxgen resolves registry metadata to a repository URL, clones it, and scans it:
@@ -484,7 +486,7 @@ To generate an SBOM from a package URL (purl), cdxgen resolves registry metadata
 cdxgen -t js -o bom.json "pkg:npm/lodash@4.17.21"
 ```
 
-Supported purl source types: `npm`, `pypi`, `gem`, `cargo`, `pub`, `github`, `bitbucket`, `maven` (version required), `composer`, and `generic` (with `vcs_url` or `download_url` qualifier).
+Supported purl source types: `npm`, `pypi`, `gem`, `cargo`, `pub`, `golang` (resolved through the module host's go-import meta tag, the module proxy named by `GOPROXY`, or the structural github.com and bitbucket.org mapping; the repository recorded is the canonical one the meta tag or proxy names), `github`, `bitbucket`, `maven` (version required), `composer`, and `generic` (with `vcs_url` or `download_url` qualifier). Any other type, such as `nuget`, `hex`, `cocoapods`, `swift`, `conan` or `gitlab`, is refused by both modes.
 
 > **Warning:** Repository URLs resolved from registries may be inaccurate or malicious. Review resolved sources before trusting generated output.
 
@@ -739,6 +741,25 @@ cdxgen --include-crypto -o bom.json /absolute/path/to/js-project
 ```
 
 When reviewing the result in `cdxi`, use `.cryptos` for the full cryptographic asset view or `.sourcecryptos` to narrow the list to source-derived algorithm components only.
+
+### Scanning a purl in artifact mode
+
+A purl passed as the scan source is scanned in artifact mode by default. cdxgen downloads the artifact the registry publishes for the purl's exact version, digests the bytes locally, and compares the digest with the hash the registry documents. A mismatch aborts the scan, so a BOM is never produced from a tampered artifact. The verified archive is extracted into a temporary directory and scanned there, so an npm package scan sees the published tarball instead of the repository, without its development files, and a maven package scan describes the jar itself instead of falling back to the repository's default branch. Artifact lookups reuse the `NPM_URL`, `PYPI_URL`, `RUBYGEMS_V1_URL`, `RUBYGEMS_V2_URL`, `RUST_CRATES_URL`, `PUB_DEV_URL`, `PACKAGIST_URL`, `MAVEN_CENTRAL_URL` and `MAVEN_CENTRAL_MIRROR` overrides the registry lookups already honor.
+
+Artifact mode reads purls of the types `npm`, `pypi`, `maven`, `cargo`, `gem`, `composer` and `pub`. `pkg:maven/org.bouncycastle/bcprov-jdk18on@1.80` scans the published jar, and a purl without a version stands for the latest stable release the registry names. Purl types that are already source references (`github`, `bitbucket`, `generic`) and `golang` are scanned from a repository, and `--purl-source repo` resolves the purl to a repository and clones it for every type that has one. A repository-mode scan keeps the input purl on `metadata.component` as well, and records the resolved repository, the git ref that was checked out and the package directory inside a multi-module clone in the `cdx:purl:repository`, `cdx:purl:ref` and `cdx:purl:directory` properties (documented in [CUSTOM_PROPERTIES.md](./docs/CUSTOM_PROPERTIES.md)).
+
+The generated BOM keeps the input purl as `metadata.component`, whatever manifests the artifact carries, and records the download on it: the `cdx:purl:registry`, `cdx:purl:artifactFile` and `cdx:purl:artifactSha256` properties (documented in [CUSTOM_PROPERTIES.md](./docs/CUSTOM_PROPERTIES.md)) name the registry, the release file and its SHA-256, and the verified digests, hex-encoded, sit in `hashes[]` of the same component. The temporary directories are removed after the scan. A `CDXGEN_ALLOWED_PATHS` allow-list must include the temporary directory for command line artifact scans when it is configured; the server scans the extracted directory the way it scans a clone.
+
+```shell
+# Scan the published PyJWT release (default artifact mode)
+cbom 'pkg:pypi/pyjwt@2.10.1'
+
+# Scan the published Bouncy Castle jar instead of cloning its repository
+cbom 'pkg:maven/org.bouncycastle/bcprov-jdk18on@1.80'
+
+# Restore the previous repository-cloning behavior
+cbom 'pkg:maven/org.bouncycastle/bcprov-jdk18on@1.80' --purl-source repo
+```
 
 ## Generating SaaSBOM and component evidences
 

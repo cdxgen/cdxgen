@@ -1,3 +1,4 @@
+import { Purl } from "@cdxgen/cdx-purl";
 /** Warning emitted for repository URLs resolved from untrusted package registry metadata. */
 export declare const PURL_REGISTRY_LOOKUP_WARNING = "Resolved repository URL from package registry metadata. This source can be inaccurate or malicious; review before trusting results.";
 /** Purl types supported for source repository resolution. */
@@ -120,6 +121,31 @@ export declare function maybePurlSource(filePath: string): boolean;
  */
 export declare function maybeRemotePath(filePath: string): boolean;
 /**
+ * Parse a forge tree URL into a repository URL, a ref and a subdirectory.
+ *
+ * `https://github.com/<owner>/<repo>/tree/<ref>/<subdir>`,
+ * `https://gitlab.com/<group>/<repo>/-/tree/<ref>/<subdir>` and
+ * `https://bitbucket.org/<owner>/<repo>/src/<ref>/<subdir>` are accepted.
+ * The parsing walks the URL's segments with the string helpers, never a
+ * regex over the whole address: the marker that names the ref is the
+ * first one after the owner and repository segments, the ref is the next
+ * segment, and every segment after the ref is the subdirectory.
+ *
+ * The ref must pass {@link isSafeGitRefName}, and the subdirectory must
+ * stay inside the clone: no `..` or `.` segment, no backslash, no
+ * percent escape (a traversal spelled `%2e%2e` decodes nowhere), no
+ * Windows drive form, and no dangerous Unicode. `--git-branch` keeps
+ * priority over a ref spelled in the URL. A query string or fragment on the
+ * URL is ignored. The ref is one path segment, because the URL alone cannot
+ * say where a ref that contains slashes ends and the subdirectory begins;
+ * for such a ref, `--git-branch` names it in full.
+ *
+ * @param {string} sourcePath Source the caller was given
+ * @param {Object} [options={}] Caller options with `gitBranch`
+ * @returns {Object|undefined} `{ repoUrl, ref, subdirectory }` for a tree URL, `{ error: {status, error, details} }` for one that names an unsafe ref or subdirectory, and undefined for any other source, which the caller treats as before
+ */
+export declare function parseGitTreeUrl(sourcePath: string, options?: Object): Object | undefined;
+/**
  * Validates a given Git URL/Path against dangerous protocols and allowed hosts.
  *
  * @param {string} filePath The Git URL or local path
@@ -235,6 +261,45 @@ export declare function getSourceLabel(source: string): string;
  */
 export declare function getSourceBaseName(source: string): string;
 /**
+ * The git refs a package version may be tagged as, best candidate first.
+ *
+ * Projects tag their releases in every shape: the bare version, its `v`
+ * prefixed form, the package name joined with the version, a `release` or
+ * `rel` prefix, and for a maven project that numbers its tags after the
+ * major and minor version alone, the `r<major>rv<minor>` form Bouncy
+ * Castle publishes (version 1.80 is tagged r1rv80). A golang module inside
+ * another repository tags its modules under their subdirectory, as
+ * `subdir/v<version>`. Candidates that would not survive
+ * {@link isSafeGitRefName}, and duplicates, are dropped.
+ *
+ * @param {Object|undefined} purlResolution purl resolution metadata with the type, version, namespace and name, and the golang `subdirectory` when one was resolved
+ * @returns {string[]} Reference candidates, best first
+ */
+export declare function gitRefCandidatesForPurlVersion(purlResolution: Object | undefined): string[];
+/**
+ * Build the metadata.component a repository-mode purl source describes.
+ *
+ * The identity comes from the purl, never from the manifests the clone
+ * happens to carry or from the name of the temporary directory it was
+ * cloned into: a scan of a repository the purl resolved to must keep
+ * describing the package the user named. Where the scan was checked out
+ * is recorded in the `cdx:purl:repository`, `cdx:purl:ref` and
+ * `cdx:purl:directory` properties: the repository URL sanitized of its
+ * credentials, query string and fragment, the git ref the clone checked
+ * out, and the directory of the package inside the clone with the
+ * separators of every platform.
+ *
+ * A purl without a version answers undefined, so the scan keeps the
+ * identity its manifests describe: the version a versionless purl names
+ * is the one the repository published, which only the manifests know,
+ * and a component with a null version would fail the schema.
+ *
+ * @param {string} purlString The purl as supplied
+ * @param {Object} [resolution={}] Resolved checkout details with `repoUrl`, `ref` and `directory`
+ * @returns {Object|undefined} Component for `options.parentComponent`, or undefined when the purl carries no version or no usable identity
+ */
+export declare function buildPurlSourceParentComponent(purlString: string, resolution?: Object): Object | undefined;
+/**
  * Find a matching git ref for a package version.
  *
  * @param {string} repoUrl Repository URL
@@ -252,7 +317,25 @@ export declare function findGitRefForPurlVersion(repoUrl: string, purlResolution
  */
 export declare function findGitRefForPurlVersionAsync(repoUrl: string, purlResolution: Object | undefined): Promise<string | undefined>;
 /**
- * Find the best source directory for purl-based npm monorepo scans.
+ * Read the text of one tag's content in a block of XML, without parsing the
+ * document. The first occurrence wins.
+ *
+ * @param {string} block Text to read from
+ * @param {string} tag Tag name without brackets
+ * @returns {string|undefined} trimmed tag content
+ */
+export declare function xmlTagText(block: string, tag: string): string | undefined;
+/**
+ * Find the best source directory for purl-based monorepo scans.
+ *
+ * Beyond npm's package.json walk, the narrowing reads the manifests of
+ * the other repository-mode ecosystems: a Maven module is the directory
+ * whose pom.xml declares the purl's groupId and artifactId, or whose
+ * Gradle subproject publishes those coordinates; a PyPI project is the
+ * directory whose pyproject.toml or setup.cfg names it; a Rust crate is
+ * the workspace member whose package name matches. A golang module is
+ * narrowed to the subdirectory its resolution reported, which must exist
+ * inside the clone.
  *
  * @param {string} srcDir cloned source directory
  * @param {Object|undefined} purlResolution purl resolution metadata
@@ -260,16 +343,50 @@ export declare function findGitRefForPurlVersionAsync(repoUrl: string, purlResol
  */
 export declare function resolvePurlSourceDirectory(srcDir: string, purlResolution: Object | undefined): string | undefined;
 /**
+ * Read a purl supplied as a scan source.
+ *
+ * People type purls the way their package manager prints versions and URLs:
+ * `pkg:cargo/wasi@0.11.0+wasi-snapshot-preview1` or
+ * `pkg:npm/foo?vcs_url=git+https://...`. cdx-purl requires those `+` to be
+ * escaped, so a purl that does not parse strictly is split on its separators
+ * and rebuilt with every component escaped once. The rebuilt purl is then
+ * parsed strictly, so validation always inspects cdx-purl's reading of it.
+ *
+ * @param {string} purlString Package URL as supplied
+ * @returns {Purl|undefined} Parsed purl, or undefined when none can be recovered
+ */
+export declare function parsePurlSourceInput(purlString: string): Purl | undefined;
+/**
  * Validate package URL source input and return an error object when invalid.
  *
  * @param {string} purlString package URL string
+ * @param {{allowMissingVersion?: boolean}} [options] `allowMissingVersion` accepts a maven purl without a version, which artifact mode resolves from the repository's metadata
  * @returns {{status:number,error:string,details:string}|null} validation error or null
  */
-export declare function validatePurlSource(purlString: string): {
+export declare function validatePurlSource(purlString: string, options?: {
+    allowMissingVersion?: boolean;
+}): {
     status: number;
     error: string;
     details: string;
 } | null;
+/**
+ * The registry document `resolveGitUrlFromPurl` reads for a purl.
+ *
+ * Extracted so the batch round and the resolution switch cannot drift apart: a
+ * prefetch that spelled a URL even slightly differently would fetch documents
+ * nobody reads and leave the switch making its own serial request. Types that
+ * need no network (`github`, `bitbucket`, `generic`) and `maven`, whose POM is
+ * fetched through an injected helper with its own prefetch, return undefined.
+ *
+ * @param {Object} purlObj Parsed purl.
+ * @returns {{registry: string, url: string, accept?: string}|undefined}
+ */
+export declare function registryLookupForPurl(purlObj: Object): {
+    registry: string;
+    url: string;
+    accept?: string;
+} | undefined;
 /**
  * Discard prefetched registry documents. Tests only.
  */
@@ -288,6 +405,16 @@ export declare function resetGitUrlSourcePrefetch(): void;
  */
 export declare function prefetchGitUrlSources(purlStrings: Array<string>): Promise<void>;
 /**
+ * Read a registry document, from the batch round when it ran.
+ *
+ * @param {{url: string, accept?: string}} lookup
+ * @returns {Promise<Object>} A response-shaped object with a `body`.
+ */
+export declare function fetchRegistryDocument(lookup: {
+    url: string;
+    accept?: string;
+}): Promise<Object>;
+/**
  * Resolve source repository details for a package from its purl.
  *
  * Queries the package registry (or constructs the URL directly for VCS-hosted
@@ -296,7 +423,7 @@ export declare function prefetchGitUrlSources(purlStrings: Array<string>): Promi
  *
  * @param {string} purlString Package URL string
  * @param {Object} [helpers={}] Injected registry helpers (e.g. `fetchPomXmlAsJson` required for maven)
- * @returns {Promise<{type: string, registry: string, repoUrl: string, version: string, namespace: string, name: string}|undefined>} Resolved source details, or `undefined` when no remote repository URL could be resolved
+ * @returns {Promise<{type: string, registry: string, repoUrl: string, version: string, namespace: string, name: string, subdirectory?: string}|undefined>} Resolved source details, or `undefined` when no remote repository URL could be resolved. A golang module that lives inside another repository also carries the `subdirectory` of the module inside it
  */
 export declare function resolveGitUrlFromPurl(purlString: string, helpers?: Object): Promise<{
     type: string;
@@ -305,6 +432,7 @@ export declare function resolveGitUrlFromPurl(purlString: string, helpers?: Obje
     version: string;
     namespace: string;
     name: string;
+    subdirectory?: string;
 } | undefined>;
 /**
  * Clean up cloned source directories.

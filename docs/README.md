@@ -156,7 +156,7 @@ Generate from a package URL (purl):
 cdxgen -t js -o bom.json "pkg:npm/lodash@4.17.21"
 ```
 
-Supported purl source types: `npm`, `pypi`, `gem`, `cargo`, `pub`, `github`, `bitbucket`, `maven` (version required), `composer`, and `generic` (with `vcs_url` or `download_url` qualifier).
+Purl types read in artifact mode, the default: `npm`, `pypi`, `maven`, `cargo`, `gem`, `composer` and `pub`. A purl without a version stands for the latest stable release the registry names. Purl types read from a repository, which `--purl-source repo` selects for every type that has a repository: `golang`, `github`, `bitbucket`, and `generic` (with a `vcs_url` or `download_url` qualifier), besides the registry types above (`maven` needs a version there).
 
 > **Warning:** For purl inputs, cdxgen resolves repository metadata from registries. This information can be inaccurate or malicious, so review resolved sources before trusting output.
 

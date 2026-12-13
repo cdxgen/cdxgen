@@ -1,3 +1,5 @@
+export declare const OID_SIGNED_DATA = "1.2.840.113549.1.7.2";
+export declare const OID_PKCS7_DATA = "1.2.840.113549.1.7.1";
 /**
  * Find PEM blocks anywhere in a text, the way trustinspector does: a BEGIN
  * marker, the END marker with the same label, and no other BEGIN in
@@ -92,13 +94,15 @@ export declare function derEntries(bytes: Buffer): object[] | undefined;
 export declare function sniffDerContainer(der: Buffer): string | undefined;
 /**
  * Name a DER private key from the tags of its outer elements, never from
- * its contents: PKCS#1 RSAPrivateKey (nine INTEGERs), DSA (six INTEGERs),
- * SEC 1 ECPrivateKey (INTEGER, OCTET STRING), PKCS#8 (INTEGER, SEQUENCE,
- * OCTET STRING) and EncryptedPrivateKeyInfo (SEQUENCE, OCTET STRING). The
- * format names are the ones the PEM path uses.
+ * its contents: PKCS#1 RSAPrivateKey (nine INTEGERs), the DSA variant (six
+ * INTEGERs, the same OpenSSL traditional shape), SEC 1 ECPrivateKey
+ * (INTEGER, OCTET STRING), PKCS#8 (INTEGER, SEQUENCE, OCTET STRING) and
+ * EncryptedPrivateKeyInfo (SEQUENCE, OCTET STRING). The names are the one
+ * format vocabulary of the private-key producers: a format,
+ * never an algorithm, so a DER PKCS#8 key is never called RSA.
  *
  * @param {Buffer} der file contents
- * @returns {string|undefined} `RSA`, `DSA`, `EC`, `PKCS8`, `ENCRYPTED-PKCS8`
+ * @returns {string|undefined} `PKCS1`, `SEC1`, `PKCS8`, `ENCRYPTED-PKCS8`
  */
 export declare function derPrivateKeyFormat(der: Buffer): string | undefined;
 /**
@@ -120,20 +124,39 @@ export declare function derPrivateKeyAlgorithm(der: Buffer): {
     keyBits?: number;
 } | undefined;
 /**
+ * Name the Java keystore format a file starts like. The first two octets
+ * name the format; `complete` is true when all four octets of the magic are
+ * present, which is what a reader needs to frame the store, while a head
+ * that stops after two octets still names the format.
+ *
+ * @param {Buffer} bytes first bytes of a file
+ * @returns {{format: string, complete: boolean}|undefined} the format, or
+ *   undefined when no keystore magic starts the bytes
+ */
+export declare function javaKeystoreMagic(bytes: Buffer): {
+    format: string;
+    complete: boolean;
+} | undefined;
+/**
  * List the certificates of a JKS or JCEKS keystore: trusted-certificate
- * entries and the certificate chain of every private-key entry. Aliases and
- * the integrity digest are not read, and key bytes are skipped by length.
+ * entries and the certificate chain of every private-key entry. Each
+ * private-key entry is paired with its certificate through the alias both
+ * carry (the alias is stored in the clear); the encrypted key bytes are
+ * skipped by length and never read. The integrity digest is not read.
  *
  * @param {Buffer} bytes file contents
- * @returns {{format: string, entries: object[], privateKeyEntries: number, complete: boolean}|undefined}
+ * @returns {{format: string, entries: object[], privateKeyEntries: number, secretKeyEntries: number, keyPairings: object[], complete: boolean}|undefined}
  *   undefined when the bytes carry neither magic; `complete` is false when
  *   the walk stopped early (truncation, a JCEKS secret-key entry) or an entry
- *   is unreadable
+ *   is unreadable; `keyPairings` pairs a private-key entry's alias with the
+ *   SHA-256 of the first certificate of its chain, when a chain was read
  */
 export declare function readJavaKeystore(bytes: Buffer): {
     format: string;
     entries: object[];
     privateKeyEntries: number;
+    secretKeyEntries: number;
+    keyPairings: object[];
     complete: boolean;
 } | undefined;
 //# sourceMappingURL=certificateEntries.d.ts.map

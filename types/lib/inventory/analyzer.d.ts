@@ -84,6 +84,7 @@ export declare const analyzeJsCapabilitiesFile: (filePath: string) => {
     hasEval: boolean;
     indicatorMap: Record<string, string[]>;
 } | undefined;
+export declare const JOSE_COMPOSITE_LABELS: Set<string>;
 /**
  * AST-scan JavaScript source for cryptographic algorithm and library usage,
  * detecting calls to Node.js `crypto`, WebCrypto, JWT/JOSE libraries, and

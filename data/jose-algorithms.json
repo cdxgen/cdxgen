@@ -1,0 +1,265 @@
+{
+  "$comment": "Maps the JOSE algorithm labels of RFC 7518, RFC 8037 and the IANA JOSE registries, plus the labels the jose library accepts, to the algorithm names of data/crypto-oid.json. A label carries every algorithm its use performs: the table name and OID of the label itself, the elliptic curve of an EC label, and the companion algorithms a composite name adds (the digest of an RSASSA-PSS label, the AES key wrap of an ECDH-ES+A128KW encryption, the PBKDF2, its HMAC PRF and the key wrap of a PBES2 label, the HMAC a CBC-HS composite authenticates with). A composite label is marked `composite`. The operation is the CycloneDX cryptoFunctions value the label's own use performs. Consumers keep the mapping here rather than in code so the labels, their sizes and their companions read as one table.",
+  "lastUpdated": "2026-12-11T00:00:00Z",
+  "algorithms": {
+    "HS256": {
+      "table": "hmacWithSHA256"
+    },
+    "HS384": {
+      "table": "hmacWithSHA384"
+    },
+    "HS512": {
+      "table": "hmacWithSHA512"
+    },
+    "RS256": {
+      "table": "sha256WithRSAEncryption"
+    },
+    "RS384": {
+      "table": "sha384WithRSAEncryption"
+    },
+    "RS512": {
+      "table": "sha512WithRSAEncryption"
+    },
+    "PS256": {
+      "table": "rsassa-pss",
+      "companions": [
+        {
+          "table": "sha-256",
+          "role": "hash"
+        }
+      ]
+    },
+    "PS384": {
+      "table": "rsassa-pss",
+      "companions": [
+        {
+          "table": "sha-384",
+          "role": "hash"
+        }
+      ]
+    },
+    "PS512": {
+      "table": "rsassa-pss",
+      "companions": [
+        {
+          "table": "sha-512",
+          "role": "hash"
+        }
+      ]
+    },
+    "ES256": {
+      "table": "ecdsaWithSHA256",
+      "ellipticCurve": "P-256"
+    },
+    "ES384": {
+      "table": "ecdsaWithSHA384",
+      "ellipticCurve": "P-384"
+    },
+    "ES512": {
+      "table": "ecdsaWithSHA512",
+      "ellipticCurve": "P-521"
+    },
+    "ES256K": {
+      "table": "ecdsaWithSHA256",
+      "ellipticCurve": "secp256k1"
+    },
+    "EdDSA": {
+      "table": "ed25519"
+    },
+    "Ed25519": {
+      "table": "ed25519"
+    },
+    "ML-DSA-44": {
+      "table": "ml-dsa-44"
+    },
+    "ML-DSA-65": {
+      "table": "ml-dsa-65"
+    },
+    "ML-DSA-87": {
+      "table": "ml-dsa-87"
+    },
+    "RSA1_5": {
+      "table": "rsaEncryption",
+      "operation": "encrypt"
+    },
+    "RSA-OAEP": {
+      "table": "id-RSAES-OAEP",
+      "operation": "encrypt",
+      "companions": [
+        {
+          "table": "sha-1",
+          "role": "hash"
+        }
+      ]
+    },
+    "RSA-OAEP-256": {
+      "table": "id-RSAES-OAEP",
+      "operation": "encrypt",
+      "companions": [
+        {
+          "table": "sha-256",
+          "role": "hash"
+        }
+      ]
+    },
+    "RSA-OAEP-384": {
+      "table": "id-RSAES-OAEP",
+      "operation": "encrypt",
+      "companions": [
+        {
+          "table": "sha-384",
+          "role": "hash"
+        }
+      ]
+    },
+    "RSA-OAEP-512": {
+      "table": "id-RSAES-OAEP",
+      "operation": "encrypt",
+      "companions": [
+        {
+          "table": "sha-512",
+          "role": "hash"
+        }
+      ]
+    },
+    "A128KW": {
+      "table": "aes128-wrap",
+      "operation": "encrypt"
+    },
+    "A192KW": {
+      "table": "aes192-wrap",
+      "operation": "encrypt"
+    },
+    "A256KW": {
+      "table": "aes256-wrap",
+      "operation": "encrypt"
+    },
+    "A128GCMKW": {
+      "table": "aes128-GCM",
+      "operation": "encrypt"
+    },
+    "A192GCMKW": {
+      "table": "aes192-GCM",
+      "operation": "encrypt"
+    },
+    "A256GCMKW": {
+      "table": "aes256-GCM",
+      "operation": "encrypt"
+    },
+    "A128GCM": {
+      "table": "aes128-GCM",
+      "operation": "encrypt"
+    },
+    "A192GCM": {
+      "table": "aes192-GCM",
+      "operation": "encrypt"
+    },
+    "A256GCM": {
+      "table": "aes256-GCM",
+      "operation": "encrypt"
+    },
+    "A128CBC-HS256": {
+      "composite": true,
+      "table": "aes128-CBC",
+      "operation": "encrypt",
+      "companions": [
+        {
+          "table": "hmacWithSHA256"
+        }
+      ]
+    },
+    "A192CBC-HS384": {
+      "composite": true,
+      "table": "aes192-CBC",
+      "operation": "encrypt",
+      "companions": [
+        {
+          "table": "hmacWithSHA384"
+        }
+      ]
+    },
+    "A256CBC-HS512": {
+      "composite": true,
+      "table": "aes256-CBC",
+      "operation": "encrypt",
+      "companions": [
+        {
+          "table": "hmacWithSHA512"
+        }
+      ]
+    },
+    "ECDH-ES": {
+      "table": "id-ecDH",
+      "operation": "keyderive"
+    },
+    "ECDH-ES+A128KW": {
+      "table": "id-ecDH",
+      "operation": "keyderive",
+      "companions": [
+        {
+          "table": "aes128-wrap",
+          "operation": "encrypt"
+        }
+      ]
+    },
+    "ECDH-ES+A192KW": {
+      "table": "id-ecDH",
+      "operation": "keyderive",
+      "companions": [
+        {
+          "table": "aes192-wrap",
+          "operation": "encrypt"
+        }
+      ]
+    },
+    "ECDH-ES+A256KW": {
+      "table": "id-ecDH",
+      "operation": "keyderive",
+      "companions": [
+        {
+          "table": "aes256-wrap",
+          "operation": "encrypt"
+        }
+      ]
+    },
+    "PBES2-HS256+A128KW": {
+      "table": "PBKDF2",
+      "operation": "keyderive",
+      "companions": [
+        {
+          "table": "hmacWithSHA256"
+        },
+        {
+          "table": "aes128-wrap",
+          "operation": "encrypt"
+        }
+      ]
+    },
+    "PBES2-HS384+A192KW": {
+      "table": "PBKDF2",
+      "operation": "keyderive",
+      "companions": [
+        {
+          "table": "hmacWithSHA384"
+        },
+        {
+          "table": "aes192-wrap",
+          "operation": "encrypt"
+        }
+      ]
+    },
+    "PBES2-HS512+A256KW": {
+      "table": "PBKDF2",
+      "operation": "keyderive",
+      "companions": [
+        {
+          "table": "hmacWithSHA512"
+        },
+        {
+          "table": "aes256-wrap",
+          "operation": "encrypt"
+        }
+      ]
+    }
+  }
+}
