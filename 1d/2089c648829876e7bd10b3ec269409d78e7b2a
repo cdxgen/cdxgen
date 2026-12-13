@@ -1,0 +1,22 @@
+lib/helpers/versutils.js
+  s_803b5491920623::t_a9e0d25260fb6b 17-67,89-98,115,124,129-141
+lib/helpers/versutils.poku.js
+  s_803b5491920623::t_22ea0c83ad515c 265,313-344
+  s_803b5491920623::t_3e4d895061ec1d 120,159-162
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "1d2089c648829876e7bd10b3ec269409d78e7b2a",
+  "prompts": {},
+  "sessions": {
+    "s_803b5491920623": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f55a615c-2f88-48d1-bd36-c2c3bb746e7c",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
