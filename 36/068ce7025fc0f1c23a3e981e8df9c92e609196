@@ -1,0 +1,31 @@
+types/lib/cli/managedBom.d.ts.map
+  s_f87d5d60e9095a::t_f684c20a99f303 1
+types/lib/inventory/certificates.d.ts
+  s_f87d5d60e9095a::t_ac8c2e03379013 236-245
+types/lib/inventory/certificates.d.ts.map
+  s_f87d5d60e9095a::t_de532bdd6b3e35 1
+types/lib/inventory/keyMaterial.d.ts
+  s_f87d5d60e9095a::t_87c1eaac236088 1-8,25
+types/lib/inventory/keyMaterial.d.ts.map
+  s_f87d5d60e9095a::t_9cb29b4072359f 1
+types/lib/inventory/rootfsCerts.d.ts.map
+  s_f87d5d60e9095a::t_80e47884c41136 1
+types/lib/managers/binary.d.ts.map
+  s_f87d5d60e9095a::t_7072b5346e6398 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "36068ce7025fc0f1c23a3e981e8df9c92e609196",
+  "prompts": {},
+  "sessions": {
+    "s_f87d5d60e9095a": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_ded9909d-476e-4814-83b4-acfd3acd6dcf",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
