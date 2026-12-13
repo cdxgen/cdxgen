@@ -1,0 +1,18 @@
+lib/evinser/evinser.js
+  h_6a4cc5cdf68def 4410
+lib/inventory/cbomutils.js
+  h_6a4cc5cdf68def 33,2818-2825,2836-2842,2887-2941,3220-3240,3244
+lib/inventory/cbomutils.poku.js
+  h_6a4cc5cdf68def 1440-1449
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "30a08cac4cafe1a773daa5035184a3738d5eb1ce",
+  "prompts": {},
+  "humans": {
+    "h_6a4cc5cdf68def": {
+      "author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
