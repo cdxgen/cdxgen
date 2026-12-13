@@ -1,0 +1,75 @@
+data/crypto-pq-key-sizes.json
+  s_f87d5d60e9095a::t_d93997050f862d 1-38
+docs/CUSTOM_PROPERTIES.md
+  s_f87d5d60e9095a::t_0edcdc0d687337 2700-2702
+docs/ENV.md
+  s_f87d5d60e9095a::t_f9aa77391df23f 167
+lib/cli/cryptoKeyMaterial.poku.js
+  s_f87d5d60e9095a::t_d6d0f9f2d2cd41 1-786
+lib/cli/managedBom.js
+  s_f87d5d60e9095a::t_f4535584cc8acd 159-161,163,167,193-203,206,220-227,3157-3163,3178-3183,3190,3199-3202,3206-3208,3211-3219,3244,3286-3289,3298,3321-3330,3337-3343,3389-3395,3399-3424,3437-3445,3459-3460,3478,3630-3668,3723-3753,3761-3767,3848,3859,3872-3898,3900-3903,3908,3917-3920,3933,3950-3974,4039-4041,4047
+lib/inventory/certificateEntries.js
+  s_f87d5d60e9095a::t_d72314c5b7fb3c 19-23,429-434,437,446,449,452,613-619,650-653,656,659-660,672-679,706,714,716-718,720-725,729
+lib/inventory/certificateEntries.poku.js
+  s_f87d5d60e9095a::t_3b1ad72a5565ab 47-48,54-55,72-90,92-93,97-105
+lib/inventory/certificates.js
+  s_f87d5d60e9095a::t_6387f7165bafe4 9-10,13,38,43-50,181-182,200-204,210-266,268-273,280-282,288-298,977-1093,2024-2036,2333-2336,2760,2779-2780,2784-2802,2823-2825,2938-2958,2961-2963,2965-2966,2982-3004
+lib/inventory/certificates.poku.js
+  s_f87d5d60e9095a::t_8eb25a21e7a251 1698,1763
+lib/inventory/keyMaterial.js
+  s_f87d5d60e9095a::t_d81b38db4b18b6 1-945
+lib/inventory/keyMaterial.poku.js
+  s_f87d5d60e9095a::t_e0d7292e7994c4 1-503
+lib/inventory/plugins.js
+  s_f87d5d60e9095a::t_3eb57ee2761539 476-495
+lib/inventory/rootfsCerts.js
+  s_f87d5d60e9095a::t_e7f2a4097942e4 21-23,25,29-36,80,189-230,390,453-456,497-506,516-520,539-570,583,593-594,640-643,646-670,736-745,755-761,771-777,790
+lib/managers/binary.js
+  s_f87d5d60e9095a::t_69c182d7e63b51 72,75-76,79,100,135,1959-1965,2023-2026,2032-2038,2053,2125-2126,2136-2219,2265-2267,2289,2303-2306,2309-2310,2480-2498,2513-2522,2553,2555-2567,2574-2576,2590-2592,2607-2704,2992,3132,3218,3252,3341
+lib/managers/binaryRootfsCerts.poku.js
+  s_f87d5d60e9095a::t_a76c4682d0ccba 12,76,100-190,441-691
+types/lib/cli/managedBom.d.ts.map
+  s_f87d5d60e9095a::t_a870de0f9cb263 1
+types/lib/ecosystems/pythonutils.d.ts
+  s_f87d5d60e9095a::t_56620afa51c247 158
+types/lib/inventory/certificateEntries.d.ts
+  s_f87d5d60e9095a::t_7f029ebd3ecd4f 1-2,97-102,105,128-131,134,137-138,144-145
+types/lib/inventory/certificateEntries.d.ts.map
+  s_f87d5d60e9095a::t_3fa8cfbbaeb1a5 1
+types/lib/inventory/certificates.d.ts
+  s_f87d5d60e9095a::t_69e3b93421bdb8 36-57,130-146,236-245,345-347,349-350
+types/lib/inventory/certificates.d.ts.map
+  s_f87d5d60e9095a::t_1b51d161922e39 1
+types/lib/inventory/keyMaterial.d.ts
+  s_f87d5d60e9095a::t_720165aa09c64a 1-94
+types/lib/inventory/keyMaterial.d.ts.map
+  s_f87d5d60e9095a::t_f63e2d68a15c3c 1
+types/lib/inventory/plugins.d.ts
+  s_f87d5d60e9095a::t_26c523a4673cf4 58-68
+types/lib/inventory/plugins.d.ts.map
+  s_f87d5d60e9095a::t_8493d59e986d80 1
+types/lib/inventory/rootfsCerts.d.ts
+  s_f87d5d60e9095a::t_0ee322cfee94a9 51-62
+types/lib/inventory/rootfsCerts.d.ts.map
+  s_f87d5d60e9095a::t_ad5a7b3fb7280e 1
+types/lib/managers/binary.d.ts
+  s_f87d5d60e9095a::t_fb87631a485344 128-150
+types/lib/managers/binary.d.ts.map
+  s_f87d5d60e9095a::t_e7a64b554e6d6a 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "d572178a77be861e832e64c045752e5729072111",
+  "prompts": {},
+  "sessions": {
+    "s_f87d5d60e9095a": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_ded9909d-476e-4814-83b4-acfd3acd6dcf",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
