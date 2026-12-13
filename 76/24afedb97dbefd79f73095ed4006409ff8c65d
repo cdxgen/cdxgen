@@ -1,0 +1,29 @@
+lib/cli/jsBom.poku.js
+  s_803b5491920623::t_a6b9d2be40e056 2517
+lib/cli/managedBom.js
+  s_803b5491920623::t_0fb41347db7fad 1090,1684,1989
+lib/cli/managedBom.poku.js
+  s_803b5491920623::t_845a655a119393 3140,3827,4412
+lib/cli/nativeBom.js
+  s_803b5491920623::t_edd35e87a1eb42 1594
+lib/cli/nativeBom.poku.js
+  s_803b5491920623::t_465aa8578dae1c 2799
+lib/stages/postgen/introspection/e2e.poku.js
+  s_803b5491920623::t_640407dc52339f 239
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "7624afedb97dbefd79f73095ed4006409ff8c65d",
+  "prompts": {},
+  "sessions": {
+    "s_803b5491920623": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f55a615c-2f88-48d1-bd36-c2c3bb746e7c",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
