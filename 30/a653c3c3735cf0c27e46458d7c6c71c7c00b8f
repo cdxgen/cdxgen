@@ -1,0 +1,77 @@
+.github/workflows/repotests.yml
+  s_f87d5d60e9095a::t_8e6d6a343b834d 1516-1557
+README.md
+  s_f87d5d60e9095a::t_4b9bd3a92705fb 479-480,489,749
+bin/cdxgen.js
+  s_f87d5d60e9095a::t_e5a163eed4e5dc 134,146,2025-2029,2047-2059,2116-2121,2219-2221,2243-2244,2246,2253,2257,2260,2264-2296,2298-2302,2381,2498,2508,2615,2650,2714,2740,2769,2825,2876,2891,2939,2953,3049,3095
+docs/ADVANCED.md
+  s_f87d5d60e9095a::t_1d5727da3f4161 525,529,536-539,545-546,551-564
+docs/CLI.md
+  s_f87d5d60e9095a::t_60de1ebd8a6e7e 211
+docs/CUSTOM_PROPERTIES.md
+  s_f87d5d60e9095a::t_a7c29e37115d60 1038-1040,1615-1617
+docs/ENV.md
+  s_f87d5d60e9095a::t_51d060a9e1b472 180
+lib/cli/cliOptions.js
+  s_f87d5d60e9095a::t_ed9a45dc9409cd 31-34,400-401,403
+lib/core/fs.js
+  s_f87d5d60e9095a::t_18d5e0beca2c39 134-153
+lib/evinser/evinseOptions.poku.js
+  s_f87d5d60e9095a::t_f0db6ab903b21d 94-147
+lib/evinser/evinser.js
+  s_f87d5d60e9095a::t_1a58189a8a530a 146-150,5329-5366,5375-5379,5382-5384,5418-5446,5448-5462,5466-5467,5470-5479,5482,5484-5504,5506-5533,5535-5541,5546-5549
+lib/inventory/purlArtifacts.js
+  s_f87d5d60e9095a::t_5d295a6902d9ed 58,70-85,572,994
+lib/inventory/purlArtifacts.poku.js
+  s_f87d5d60e9095a::t_24938982334937 360-361,367-383
+lib/inventory/sliceFileOptions.js
+  s_f87d5d60e9095a::t_8e9afa7b352ed4 1-74
+lib/inventory/source.js
+  s_f87d5d60e9095a::t_9d36f0d00ac8c4 20,26,67,88,821-978,1705-1828,1853-1854,1901-1915,1917-1923,1926-1927,1929,1943,1945-1949,1965,1974-1976,1978-2170,2172-2414,2418-2422,2425-2445,2548-2823,2923,2963-2964,3009-3017,3221,3236-3238,3287,3318-3359,3467,3508-3517
+lib/inventory/source.poku.js
+  s_f87d5d60e9095a::t_9ce05147ba8753 323-471,574-602,605-608,610-612,614,629-639,643-653,656-658,660,676,679-680,682-683,687-695,718,721-722,725-738,748,760-761,764-768,771-779,781,785,797-798,801-803,806-811,813,828-830,832-834,837-838,840-842,844,860,863-865,868-873,875,890-897,900-931,933-975,977-985,987-992,996-1004,1020-1046,1048-1065,1067-2225
+lib/inventory/source.purlRepo.poku.js
+  s_f87d5d60e9095a::t_0f26c326746296 1-259
+lib/server/server.js
+  s_f87d5d60e9095a::t_b125da40b36c0b 44,46,57,742-762,803-806,860-862,887,889,898,902,905,908-949,951-954
+types/lib/cli/cliOptions.d.ts
+  s_f87d5d60e9095a::t_a65a943c862fbf 13,161-162,164
+types/lib/cli/cliOptions.d.ts.map
+  s_f87d5d60e9095a::t_97a03ecd817340 1
+types/lib/core/fs.d.ts
+  s_f87d5d60e9095a::t_4e0eabcfec7c89 9-18
+types/lib/core/fs.d.ts.map
+  s_f87d5d60e9095a::t_504a425ac66dea 1
+types/lib/evinser/evinser.d.ts
+  s_f87d5d60e9095a::t_aabf9a1b1dee09 830-850
+types/lib/evinser/evinser.d.ts.map
+  s_f87d5d60e9095a::t_ccb074b6ce1106 1
+types/lib/inventory/purlArtifacts.d.ts.map
+  s_f87d5d60e9095a::t_3ae1a2a6ab8d6a 1
+types/lib/inventory/sliceFileOptions.d.ts
+  s_f87d5d60e9095a::t_c481db6fabd875 1-39
+types/lib/inventory/sliceFileOptions.d.ts.map
+  s_f87d5d60e9095a::t_5e56552903e9af 1
+types/lib/inventory/source.d.ts
+  s_f87d5d60e9095a::t_c467875486b2a1 123-144,260-298,317-326,411,420
+types/lib/inventory/source.d.ts.map
+  s_f87d5d60e9095a::t_b91c7896a99c5d 1
+types/lib/server/server.d.ts.map
+  s_f87d5d60e9095a::t_39da55a5ae9500 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "30a653c3c3735cf0c27e46458d7c6c71c7c00b8f",
+  "prompts": {},
+  "sessions": {
+    "s_f87d5d60e9095a": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_ded9909d-476e-4814-83b4-acfd3acd6dcf",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
