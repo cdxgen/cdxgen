@@ -1,0 +1,30 @@
+docs/CUSTOM_PROPERTIES.md
+  h_6a4cc5cdf68def 2719
+lib/inventory/cbomutils.js
+  h_6a4cc5cdf68def 687-711
+lib/inventory/certificates.js
+  h_6a4cc5cdf68def 45,2412-2417,2420
+lib/inventory/cryptoMerge.js
+  h_6a4cc5cdf68def 101-151,156,159
+lib/inventory/tlsGroupConfig.js
+  h_6a4cc5cdf68def 1127-1132
+lib/inventory/tlsGroupConfig.poku.js
+  h_6a4cc5cdf68def 663-681
+lib/stages/postgen/specVersionCompat.js
+  h_6a4cc5cdf68def 671-686
+lib/stages/postgen/specVersionCompat.poku.js
+  h_6a4cc5cdf68def 179-222
+test/repotests/cbom-js-smoke/expected/default.json
+  h_6a4cc5cdf68def 37,96,155,217,223,291
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "c66e9e71cc5b4d2a0610dbd0c0f4f95af6127c77",
+  "prompts": {},
+  "humans": {
+    "h_6a4cc5cdf68def": {
+      "author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
