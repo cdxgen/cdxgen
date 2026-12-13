@@ -1,0 +1,16 @@
+lib/ecosystems/pythonutils.js
+  h_6a4cc5cdf68def 53,841-867
+lib/ecosystems/pythonutils.poku.js
+  h_6a4cc5cdf68def 1500-1543
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "a3de401a77c44fcab478ea62311570a2a46195c6",
+  "prompts": {},
+  "humans": {
+    "h_6a4cc5cdf68def": {
+      "author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
