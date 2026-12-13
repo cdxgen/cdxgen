@@ -1,0 +1,22 @@
+data/rules/cbom-pqc.yaml
+  h_6a4cc5cdf68def 28,264,322,391
+docs/CUSTOM_PROPERTIES.md
+  h_6a4cc5cdf68def 150
+lib/audit/index.js
+  h_6a4cc5cdf68def 33,43,429-444,457
+lib/audit/index.poku.js
+  h_6a4cc5cdf68def 542,3843-3963
+lib/inventory/pqcMigration.js
+  h_6a4cc5cdf68def 52,673-743
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "8a68d31018931481ce3c0222a690c791b3b091f9",
+  "prompts": {},
+  "humans": {
+    "h_6a4cc5cdf68def": {
+      "author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
