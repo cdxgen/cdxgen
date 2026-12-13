@@ -1,0 +1,70 @@
+types/lib/audit/index.d.ts.map
+  h_6a4cc5cdf68def 1
+types/lib/audit/reporters.d.ts.map
+  h_6a4cc5cdf68def 1
+types/lib/cli/managedBom.d.ts.map
+  h_6a4cc5cdf68def 1
+types/lib/ecosystems/pythonutils.d.ts.map
+  h_6a4cc5cdf68def 1
+types/lib/evinser/evinser.d.ts
+  h_6a4cc5cdf68def 665-667
+types/lib/evinser/evinser.d.ts.map
+  h_6a4cc5cdf68def 1
+types/lib/inventory/analyzer.d.ts.map
+  h_6a4cc5cdf68def 1
+types/lib/inventory/cbomutils.d.ts.map
+  h_6a4cc5cdf68def 1
+types/lib/inventory/certificates.d.ts.map
+  h_6a4cc5cdf68def 1
+types/lib/inventory/cnsa.d.ts.map
+  h_6a4cc5cdf68def 1
+types/lib/inventory/cryptoMerge.d.ts
+  h_6a4cc5cdf68def 1-10
+types/lib/inventory/cryptoMerge.d.ts.map
+  h_6a4cc5cdf68def 1
+types/lib/inventory/infraCryptoConfig.d.ts.map
+  h_6a4cc5cdf68def 1
+types/lib/inventory/keyMaterial.d.ts.map
+  h_6a4cc5cdf68def 1
+types/lib/inventory/plugins.d.ts
+  h_6a4cc5cdf68def 57-67
+types/lib/inventory/plugins.d.ts.map
+  h_6a4cc5cdf68def 1
+types/lib/inventory/pqcMigration.d.ts.map
+  h_6a4cc5cdf68def 1
+types/lib/inventory/pqcView.d.ts.map
+  h_6a4cc5cdf68def 1
+types/lib/inventory/serviceTransport.d.ts.map
+  h_6a4cc5cdf68def 1
+types/lib/inventory/sigstore.d.ts
+  h_6a4cc5cdf68def 2,8-9
+types/lib/inventory/sigstore.d.ts.map
+  h_6a4cc5cdf68def 1
+types/lib/inventory/sshDefaults.d.ts.map
+  h_6a4cc5cdf68def 1
+types/lib/inventory/swiftCrypto.d.ts.map
+  h_6a4cc5cdf68def 1
+types/lib/inventory/tlsGroupConfig.d.ts.map
+  h_6a4cc5cdf68def 1
+types/lib/inventory/tlsKeyExchange.d.ts.map
+  h_6a4cc5cdf68def 1
+types/lib/inventory/transportConfig.d.ts.map
+  h_6a4cc5cdf68def 1
+types/lib/managers/binary.d.ts.map
+  h_6a4cc5cdf68def 1
+types/lib/stages/postgen/specVersionCompat.d.ts.map
+  h_6a4cc5cdf68def 1
+types/lib/validator/complianceRules.d.ts.map
+  h_6a4cc5cdf68def 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "54607cf8cde5207a64fb214651cd9d4011dbc879",
+  "prompts": {},
+  "humans": {
+    "h_6a4cc5cdf68def": {
+      "author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
