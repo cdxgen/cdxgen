@@ -1,0 +1,31 @@
+data/rules/cbom-security.yaml
+  s_803b5491920623::t_49ae26c5893175 74-78
+docs/BOM_AUDIT.md
+  s_803b5491920623::t_c30d0456b5c48e 797
+docs/CUSTOM_PROPERTIES.md
+  s_803b5491920623::t_6588dea2e0cfe2 150,152,351,1647
+lib/inventory/cbomSourceTreeHygiene.poku.js
+  s_803b5491920623::t_07cd84a04023d4 121-168
+lib/inventory/cbomutils.js
+  s_803b5491920623::t_3a565b259ee81a 45,593-623,1053,1062-1063,1069,1080,1481,1608,1713,1754-1766,1772,1774-1782,1785-1786,1788,1797-1798,1822-1824,2058,2119-2120,2132-2146,2284-2285
+lib/inventory/cbomutils.poku.js
+  s_803b5491920623::t_78eaa54598c054 1572-1576
+lib/stages/postgen/auditBom.poku.js
+  s_803b5491920623::t_4b50ccaf7a74d2 6662-6696
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "e83754db5c8ad0ec72ae649700f8de3a0782b7d5",
+  "prompts": {},
+  "sessions": {
+    "s_803b5491920623": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f55a615c-2f88-48d1-bd36-c2c3bb746e7c",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
