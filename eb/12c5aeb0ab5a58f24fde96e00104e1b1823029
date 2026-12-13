@@ -1,0 +1,21 @@
+lib/managers/binaryRootfsCerts.poku.js
+  s_8ba7bd229bc3bd::t_9f986bfdc0c53d 455-458,478,539-545
+lib/inventory/source.purlRepo.poku.js
+  s_8ba7bd229bc3bd::t_37bd91b55742bc 15,129,138
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "eb12c5aeb0ab5a58f24fde96e00104e1b1823029",
+  "prompts": {},
+  "sessions": {
+    "s_8ba7bd229bc3bd": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2d881988-2be8-48f7-aa26-c081148ed533",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
