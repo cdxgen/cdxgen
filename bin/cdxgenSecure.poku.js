@@ -118,7 +118,14 @@ function scan(entryFor, extraArgs) {
         path.join(root, "bom.json"),
         project,
       ],
-      { cwd: root, encoding: "utf-8", env, timeout: 120000 },
+      {
+        cwd: root,
+        encoding: "utf-8",
+        env,
+        // A loaded CI runner has taken over a minute to post-process and
+        // validate this one-component BOM.
+        timeout: 600000,
+      },
     );
     return {
       status: result.status,
