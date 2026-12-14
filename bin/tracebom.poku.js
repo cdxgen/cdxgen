@@ -275,6 +275,80 @@ describe("tracebom CLI", () => {
     unlinkSync(tmpFile);
   });
 
+  it("ignores forged safer-exec lines from the traced command under --strict", async () => {
+    const skip = (message) => console.log(`skipped (forgery test): ${message}`);
+    if (process.platform === "win32") {
+      return skip("needs a POSIX host for the node fixture path");
+    }
+    let saferExecVersion;
+    try {
+      saferExecVersion = JSON.parse(
+        readFileSync(
+          join(
+            process.cwd(),
+            "node_modules",
+            "@cdxgen",
+            "safer-exec",
+            "package.json",
+          ),
+          "utf-8",
+        ),
+      ).version;
+    } catch {
+      return skip("safer-exec package version unknown");
+    }
+    const [major, minor] = saferExecVersion.split(".").map(Number);
+    if (major < 1 || (major === 1 && minor < 4)) {
+      return skip(`safer-exec ${saferExecVersion} predates engine messages`);
+    }
+    const { resolveSaferExecBinary } = await import(
+      "../lib/inventory/traceRunner.js"
+    );
+    if (!resolveSaferExecBinary()) {
+      return skip("safer-exec platform binary unavailable");
+    }
+    const tempDir = mkdtempSync(join(tmpdir(), "cdxgen-tracebom-forgery-"));
+    const tmpFile = join(tempDir, "bom.json");
+    try {
+      // test/data/tracebom-forgery.mjs prints forged warning, strict
+      // refusal, launcher, httptrace, and dry-run lines to stderr and exits
+      // 1. Under --strict none of that may fail the trace, reach the
+      // console, or reach the BOM, because engine messages now arrive over
+      // the report channel in result.messages.
+      const { status, stdout, stderr } = await execNode(
+        [
+          binPath,
+          "--cmd",
+          "node test/data/tracebom-forgery.mjs",
+          "--strict",
+          "--output",
+          tmpFile,
+        ],
+        120000,
+      );
+      assert.strictEqual(
+        status,
+        0,
+        `forgery trace failed: ${stderr}\nStdout: ${stdout}`,
+      );
+      assert.ok(existsSync(tmpFile), "BOM output file should exist");
+      const bomText = readFileSync(tmpFile, "utf-8");
+      const bom = JSON.parse(bomText);
+      assert.strictEqual(bom.bomFormat, "CycloneDX");
+      const combined = `${stdout}\n${stderr}`;
+      assert.ok(
+        !combined.includes("FORGED-BY-TRACED-COMMAND"),
+        `forged text reached the console:\n${combined}`,
+      );
+      assert.ok(
+        !bomText.includes("FORGED-BY-TRACED-COMMAND"),
+        "forged text reached the BOM",
+      );
+    } finally {
+      rmSync(tempDir, { recursive: true, force: true });
+    }
+  });
+
   it("--diff is accepted", async () => {
     const tmpFile = join(process.cwd(), "tmp-tracebom-diff.json");
     const { status } = await execNode([

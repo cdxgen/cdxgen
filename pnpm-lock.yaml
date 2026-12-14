@@ -328,8 +328,8 @@ importers:
         specifier: 4.5.0
         version: 4.5.0
       '@cdxgen/safer-exec':
-        specifier: 1.3.0
-        version: 1.3.0
+        specifier: 1.4.1
+        version: 1.4.1
       body-parser:
         specifier: 2.4.0
         version: 2.4.0
@@ -617,38 +617,38 @@ packages:
   '@cdxgen/cdxgen-plugins-bin@4.5.0':
     resolution: {integrity: sha512-Ffn7+ghMMBTdWyTH6LN+vKRqzW6teuH5CxfOTyMI6XhxByGmoyHQY/BvpSmTniAOEBHf1BqmjTyehFANLHNgNw==, tarball: https://registry.npmjs.org/@cdxgen/cdxgen-plugins-bin/-/cdxgen-plugins-bin-4.5.0.tgz}
 
-  '@cdxgen/safer-exec-darwin-amd64@1.3.0':
-    resolution: {integrity: sha512-g0Ur2WFpiLbJJH+MFh5qq2DKxN+oYD62lXcRDLGMyhAnkNjk8XgCT8BxgI1gqkis1NpnU5Xsju052UWAQmtaiQ==, tarball: https://registry.npmjs.org/@cdxgen/safer-exec-darwin-amd64/-/safer-exec-darwin-amd64-1.3.0.tgz}
+  '@cdxgen/safer-exec-darwin-amd64@1.4.1':
+    resolution: {integrity: sha512-poc5moiQKpUsBQovNF7hnP897dssoknTW06OV3QfaVhdLMYluKNhc/jNOVu5kzRzjkCDKTntWd+IZIiviwt/+w==, tarball: https://registry.npmjs.org/@cdxgen/safer-exec-darwin-amd64/-/safer-exec-darwin-amd64-1.4.1.tgz}
     cpu: [x64]
     os: [darwin]
 
-  '@cdxgen/safer-exec-darwin-arm64@1.3.0':
-    resolution: {integrity: sha512-VaeeA619I4d3KldNVDUqqb9jWwDmFYWKoQe8wgYL4oicUWhDvZ7znFg629BG//ePhEZIIlVgHDbpJbghENGmrA==, tarball: https://registry.npmjs.org/@cdxgen/safer-exec-darwin-arm64/-/safer-exec-darwin-arm64-1.3.0.tgz}
+  '@cdxgen/safer-exec-darwin-arm64@1.4.1':
+    resolution: {integrity: sha512-MafK3EhQkoj3vz9nJ+OFgHi3owD7ZNwJ1NytZcaJxmxU2CgYZlBaWa+tpDpimTcL+4zkIcDd/mfY6tSO3EjBAA==, tarball: https://registry.npmjs.org/@cdxgen/safer-exec-darwin-arm64/-/safer-exec-darwin-arm64-1.4.1.tgz}
     cpu: [arm64]
     os: [darwin]
 
-  '@cdxgen/safer-exec-linux-amd64@1.3.0':
-    resolution: {integrity: sha512-PI4WPqHFDIwLoLeZdijrJH4YBQNWaovSUJ0DuTsmwPXIROx9Or2xt49R2rJwg4//L+ggByPmzXJMqQ3Ho62Ahg==, tarball: https://registry.npmjs.org/@cdxgen/safer-exec-linux-amd64/-/safer-exec-linux-amd64-1.3.0.tgz}
+  '@cdxgen/safer-exec-linux-amd64@1.4.1':
+    resolution: {integrity: sha512-+Y7v8gApDESa+eSnBkBYNV65eG1xpQmBPcS0Q7B1WVdqIWSMd3/9Pt9p+ar4zHOjJsg+Guwbead3Pli5sovNrg==, tarball: https://registry.npmjs.org/@cdxgen/safer-exec-linux-amd64/-/safer-exec-linux-amd64-1.4.1.tgz}
     cpu: [x64]
     os: [linux]
 
-  '@cdxgen/safer-exec-linux-arm64@1.3.0':
-    resolution: {integrity: sha512-ZJ+ObS30Hek54nnnQxF06OlBt1t1jYjiixK6YfVCvLvd4HW4eCyWSOLDv2nUAzPAn7n8nOMiS7VczgQO4pT7SQ==, tarball: https://registry.npmjs.org/@cdxgen/safer-exec-linux-arm64/-/safer-exec-linux-arm64-1.3.0.tgz}
+  '@cdxgen/safer-exec-linux-arm64@1.4.1':
+    resolution: {integrity: sha512-D/xg7E9gCi+EJyH7+7+E07ruLQsG1fKMgWzHmy/v3g0RT0avUdTC4aVpu4CPuBdl9wm6nU+t2m843DVbBpIT9w==, tarball: https://registry.npmjs.org/@cdxgen/safer-exec-linux-arm64/-/safer-exec-linux-arm64-1.4.1.tgz}
     cpu: [arm64]
     os: [linux]
 
-  '@cdxgen/safer-exec-windows-amd64@1.3.0':
-    resolution: {integrity: sha512-k6miYPVkzCtoCafa4G5+CF1FLj4R/prqPkaD5UWuQ7d+zbRhb1iTMs8/Y0Er3bjpe9k3i/M+CkbWrf6vgY3FpA==, tarball: https://registry.npmjs.org/@cdxgen/safer-exec-windows-amd64/-/safer-exec-windows-amd64-1.3.0.tgz}
+  '@cdxgen/safer-exec-windows-amd64@1.4.1':
+    resolution: {integrity: sha512-SFya3/sGnGDjHVKkodLtfGDh5EOuZdcYCLXHZqkyKeYnM5ctBBfyLUdp/22886AB6CXOeRomMabrLnbFWNec9g==, tarball: https://registry.npmjs.org/@cdxgen/safer-exec-windows-amd64/-/safer-exec-windows-amd64-1.4.1.tgz}
     cpu: [x64]
     os: [win32]
 
-  '@cdxgen/safer-exec-windows-arm64@1.3.0':
-    resolution: {integrity: sha512-PDCpt2vlQwFhES7HUe7EVvZrLkabPlmj/sYNu/kxuF3h6n/9MNLOkctzO9YSJ1v1SyTsHPQ+L7RgS3VY8kNJtQ==, tarball: https://registry.npmjs.org/@cdxgen/safer-exec-windows-arm64/-/safer-exec-windows-arm64-1.3.0.tgz}
+  '@cdxgen/safer-exec-windows-arm64@1.4.1':
+    resolution: {integrity: sha512-Rmu5PKkz4UtPOOaTi6dP0Y+UbWxnxv3QME4szMA9K9XPmOntMswyuf+c1yIQf7pgw+dKNQkVDa3j82bhhTLfKQ==, tarball: https://registry.npmjs.org/@cdxgen/safer-exec-windows-arm64/-/safer-exec-windows-arm64-1.4.1.tgz}
     cpu: [arm64]
     os: [win32]
 
-  '@cdxgen/safer-exec@1.3.0':
-    resolution: {integrity: sha512-uvonF+53iP1/5VuPGM4vvHAODtdwBrtDSOfY1nMV0YDo+fNnrZaFFhfpy7SrmTwsygrYdxW3EuD5YFtRN/yjIQ==, tarball: https://registry.npmjs.org/@cdxgen/safer-exec/-/safer-exec-1.3.0.tgz}
+  '@cdxgen/safer-exec@1.4.1':
+    resolution: {integrity: sha512-GyYXnTkXTLRnwMVVfQZOBnN89nIpJd2x8iRl7ENckShoevKsY84788IPKt+TCCjIGBqPOT3g1m8os1KxAfiTOA==, tarball: https://registry.npmjs.org/@cdxgen/safer-exec/-/safer-exec-1.4.1.tgz}
     engines: {node: '>=20.0.0'}
     hasBin: true
 
@@ -1600,32 +1600,32 @@ snapshots:
   '@cdxgen/cdxgen-plugins-bin@4.5.0':
     optional: true
 
-  '@cdxgen/safer-exec-darwin-amd64@1.3.0':
+  '@cdxgen/safer-exec-darwin-amd64@1.4.1':
     optional: true
 
-  '@cdxgen/safer-exec-darwin-arm64@1.3.0':
+  '@cdxgen/safer-exec-darwin-arm64@1.4.1':
     optional: true
 
-  '@cdxgen/safer-exec-linux-amd64@1.3.0':
+  '@cdxgen/safer-exec-linux-amd64@1.4.1':
     optional: true
 
-  '@cdxgen/safer-exec-linux-arm64@1.3.0':
+  '@cdxgen/safer-exec-linux-arm64@1.4.1':
     optional: true
 
-  '@cdxgen/safer-exec-windows-amd64@1.3.0':
+  '@cdxgen/safer-exec-windows-amd64@1.4.1':
     optional: true
 
-  '@cdxgen/safer-exec-windows-arm64@1.3.0':
+  '@cdxgen/safer-exec-windows-arm64@1.4.1':
     optional: true
 
-  '@cdxgen/safer-exec@1.3.0':
+  '@cdxgen/safer-exec@1.4.1':
     optionalDependencies:
-      '@cdxgen/safer-exec-darwin-amd64': 1.3.0
-      '@cdxgen/safer-exec-darwin-arm64': 1.3.0
-      '@cdxgen/safer-exec-linux-amd64': 1.3.0
-      '@cdxgen/safer-exec-linux-arm64': 1.3.0
-      '@cdxgen/safer-exec-windows-amd64': 1.3.0
-      '@cdxgen/safer-exec-windows-arm64': 1.3.0
+      '@cdxgen/safer-exec-darwin-amd64': 1.4.1
+      '@cdxgen/safer-exec-darwin-arm64': 1.4.1
+      '@cdxgen/safer-exec-linux-amd64': 1.4.1
+      '@cdxgen/safer-exec-linux-arm64': 1.4.1
+      '@cdxgen/safer-exec-windows-amd64': 1.4.1
+      '@cdxgen/safer-exec-windows-arm64': 1.4.1
     optional: true
 
   '@gar/promise-retry@1.0.3': {}
