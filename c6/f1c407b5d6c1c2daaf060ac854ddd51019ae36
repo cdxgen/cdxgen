@@ -1,0 +1,16 @@
+lib/ecosystems/parsers-misc.js
+  h_0926447d100ad2 986-994,1144-1146,1314-1318,1371-1372,1376-1382,1389-1393,1408-1413
+lib/ecosystems/parsers-misc.poku.js
+  h_0926447d100ad2 2523-2551
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "c6f1c407b5d6c1c2daaf060ac854ddd51019ae36",
+  "prompts": {},
+  "humans": {
+    "h_0926447d100ad2": {
+      "author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
