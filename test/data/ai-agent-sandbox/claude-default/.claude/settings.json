@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "defaultMode": "default",
+    "allow": ["Bash(npm test)"],
+    "ask": [],
+    "deny": []
+  },
+  "sandbox": {
+    "enabled": true
+  }
+}

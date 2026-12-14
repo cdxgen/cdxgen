@@ -95,6 +95,9 @@ The analysis is intentionally conservative. cdxgen prefers literal, explainable 
 - `cdx:mcp:configFormat`
 - `cdx:mcp:configKey`
 - `cdx:mcp:command`
+- `cdx:mcp:args`
+- `cdx:mcp:argsTruncated`
+- `cdx:mcp:containerFlags`
 - `cdx:mcp:packageRefs`
 - `cdx:mcp:authPosture`
 - `cdx:mcp:trustProfile`
@@ -107,6 +110,8 @@ The analysis is intentionally conservative. cdxgen prefers literal, explainable 
 - `cdx:mcp:security:tokenPassthroughRisk`
 - `cdx:mcp:reviewNeeded`
 - `cdx:mcp:auth:*`
+
+`cdx:mcp:args` holds the launch tokens from the `args` list, from an array form `command`, or from a string `command` after the executable, with credential values replaced by `[redacted]` token by token and a cap of 32 tokens and 1024 characters. Environment references such as `${HOME}` are kept, while `${VAR:-default}` is reduced to `${VAR}` because the default text can hold a secret. `cdx:mcp:argsTruncated` is set when a cap cuts the list short, and `cdx:mcp:containerFlags` holds the sorted container launch flags from the allowlist in `docs/CUSTOM_PROPERTIES.md` for docker, podman, or nerdctl launches that contain a `run` or `create` token. A shell string command is tokenised on whitespace with quoted segments kept together where possible, so whitespace inside a token still collapses and an absolute executable path with spaces can shift the first token. Config entries also still pass the existing explicit MCP gate before any service is created, so a docker entry whose image token carries no MCP classified package reference, no non-stdio transport, and no `mcp` marker can be dropped without an args record. Agent file facts use `cdx:agent:sandboxMode`, `cdx:agent:permissionBypass`, and `cdx:agent:permissionMode`, as described in `docs/CUSTOM_PROPERTIES.md`.
 
 ### MCP primitive components
 

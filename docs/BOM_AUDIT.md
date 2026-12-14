@@ -487,6 +487,11 @@ Rules that evaluate MCP server inventory emitted from JavaScript/TypeScript sour
 | MCP-006 | high     | MCP configuration suggests confused-deputy risk                         |
 | MCP-007 | high     | MCP configuration forwards or passes through bearer-like credentials    |
 | MCP-008 | medium   | Build/post-build SBOM includes an MCP configuration file                |
+| MCP-009 | medium   | MCP configuration relies on deprecated protocol features                |
+| MCP-010 | low      | MCP bundle declares secret configuration fields                         |
+| MCP-011 | medium   | MCP bundle ships precompiled platform binaries                          |
+| MCP-012 | critical | MCP server launches a privileged container or mounts a runtime socket |
+| MCP-013 | high     | MCP server launches with host namespace sharing                         |
 
 ### `ai-agent` — AI agent instruction and MCP governance
 
@@ -501,6 +506,8 @@ Rules that evaluate AI agent instruction files, skill files, and inferred MCP su
 | AGT-005 | medium   | AI agent instructions reference non-official MCP wrappers or packages          |
 | AGT-006 | critical | AI agent instruction or skill file contains inline credential patterns         |
 | AGT-007 | medium   | Build/post-build SBOM includes an AI instruction or skill file                 |
+| AGT-008 | critical | AI agent configuration disables sandboxing                                     |
+| AGT-009 | high     | AI agent configuration bypasses permission prompts                             |
 
 ### `ai-inventory` — Umbrella alias for AI inventory review
 

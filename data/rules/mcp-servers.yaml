@@ -507,3 +507,109 @@
       "serverType": $prop($, 'cdx:mcpb:serverType'),
       "platformBinaryCount": $prop($, 'cdx:mcpb:platformBinaryCount')
     }
+
+- id: MCP-012
+  name: "MCP server launches a privileged container or mounts a runtime socket"
+  description: "MCP servers launched through a container runtime with the privileged flag, a host runtime socket mount, or the SYS_ADMIN capability can escape the container boundary and control the host runtime."
+  severity: critical
+  category: mcp-server
+  dry-run-support: full
+  attack:
+    tactics: [TA0004]
+    techniques: [T1611]
+  standards:
+    owasp-ai-top-10:
+      - "LLM07: Insecure Plugin Design"
+      - "LLM08: Excessive Agency"
+      - "LLM06:2025 Excessive Agency"
+    owasp-agentic-top-10-2026:
+      - "Tool Misuse & Exploitation"
+      - "Identity & Privilege Abuse"
+    eu-ai-act:
+      - "Human oversight"
+      - "Accuracy, robustness and cybersecurity"
+    eu-cra:
+      - "Protection against unauthorized access"
+      - "Secure by default configuration"
+    nist-ai-rmf:
+      - "Govern"
+      - "Manage"
+    nist-ssdf:
+      - "Review and harden configured AI control surfaces"
+  condition: |
+    $auditServices($)[
+      $prop($, 'cdx:mcp:inventorySource') = 'config-file'
+      and $prop($, 'cdx:mcp:containerFlags') != ''
+      and (
+        $contains($nullSafeProp($, 'cdx:mcp:containerFlags'), 'privileged')
+        or $contains($nullSafeProp($, 'cdx:mcp:containerFlags'), 'volume-socket')
+        or $contains($nullSafeProp($, 'cdx:mcp:containerFlags'), 'cap-add-sys-admin')
+      )
+    ]
+  location: |
+    {
+      "bomRef": $."bom-ref",
+      "file": $prop($, 'internal:SrcFile')
+    }
+  message: "MCP config entry '{{ name }}' launches with privileged container flags"
+  mitigation: "Remove the privileged flag, host runtime socket mounts, and the SYS_ADMIN capability from the launch arguments, and run the server with scoped arguments and mounts instead."
+  evidence: |
+    {
+      "command": $prop($, 'cdx:mcp:command'),
+      "containerFlags": $prop($, 'cdx:mcp:containerFlags'),
+      "configFormat": $prop($, 'cdx:mcp:configFormat'),
+      "configKey": $prop($, 'cdx:mcp:configKey')
+    }
+
+- id: MCP-013
+  name: "MCP server launches with host namespace sharing"
+  description: "MCP servers launched through a container runtime with host network, pid, or ipc namespace sharing lose isolation from other processes and services on the host."
+  severity: high
+  category: mcp-server
+  dry-run-support: full
+  attack:
+    tactics: [TA0004]
+    techniques: [T1611]
+  standards:
+    owasp-ai-top-10:
+      - "LLM07: Insecure Plugin Design"
+      - "LLM08: Excessive Agency"
+      - "LLM06:2025 Excessive Agency"
+    owasp-agentic-top-10-2026:
+      - "Tool Misuse & Exploitation"
+      - "Identity & Privilege Abuse"
+    eu-ai-act:
+      - "Human oversight"
+      - "Accuracy, robustness and cybersecurity"
+    eu-cra:
+      - "Protection against unauthorized access"
+      - "Secure by default configuration"
+    nist-ai-rmf:
+      - "Govern"
+      - "Manage"
+    nist-ssdf:
+      - "Review and harden configured AI control surfaces"
+  condition: |
+    $auditServices($)[
+      $prop($, 'cdx:mcp:inventorySource') = 'config-file'
+      and $prop($, 'cdx:mcp:containerFlags') != ''
+      and (
+        $contains($nullSafeProp($, 'cdx:mcp:containerFlags'), 'network-host')
+        or $contains($nullSafeProp($, 'cdx:mcp:containerFlags'), 'pid-host')
+        or $contains($nullSafeProp($, 'cdx:mcp:containerFlags'), 'ipc-host')
+      )
+    ]
+  location: |
+    {
+      "bomRef": $."bom-ref",
+      "file": $prop($, 'internal:SrcFile')
+    }
+  message: "MCP config entry '{{ name }}' shares host namespaces with the container"
+  mitigation: "Remove host network, pid, and ipc sharing from the launch arguments and give the server its own namespaces."
+  evidence: |
+    {
+      "command": $prop($, 'cdx:mcp:command'),
+      "containerFlags": $prop($, 'cdx:mcp:containerFlags'),
+      "configFormat": $prop($, 'cdx:mcp:configFormat'),
+      "configKey": $prop($, 'cdx:mcp:configKey')
+    }

@@ -178,6 +178,11 @@ These are the highest-leverage keys for first-pass policy authoring.
 | `cdx:mcp:authPosture`                            | Normalizes bearer/OAuth/protected-resource/no-auth posture                                          | Hard deny        |
 | `cdx:mcp:trustProfile`                           | Summarizes official-vs-networked-vs-authenticated trust stance                                      | Warning / triage |
 | `cdx:mcp:credentialExposure`                     | Flags inline secrets in MCP configs or discovered service metadata                                  | Hard deny        |
+| `cdx:mcp:args`                                   | Space joined launch arguments with credential values redacted token by token                        | Warning / triage |
+| `cdx:mcp:containerFlags`                         | Allowlisted privileged container launch flags such as `privileged` and `volume-socket`              | Hard deny        |
+| `cdx:agent:sandboxMode`                          | Codex sandbox mode, or Claude sandbox `enabled` or `disabled` state                                 | Hard deny        |
+| `cdx:agent:permissionBypass`                     | True only when an agent file bypasses permission prompts                                            | Hard deny        |
+| `cdx:agent:permissionMode`                       | Claude Code default permission mode from project settings                                             | Warning / triage |
 | `cdx:mcp:security:confusedDeputyRisk`            | Highlights DCR + static-client authorization risk in MCP config                                     | Hard deny        |
 | `cdx:mcp:security:tokenPassthroughRisk`          | Flags config-driven bearer/access-token forwarding                                                  | Hard deny        |
 | `cdx:agent:hasPublicMcpEndpoint`                 | Flags public MCP endpoints referenced in agent instructions                                         | Hard deny        |
@@ -1954,12 +1959,14 @@ property is emitted that appears nowhere in this file.
 - `cdx:agent:mode`
 - `cdx:agent:model`
 - `cdx:agent:permission`
-- `cdx:agent:permissionAllowRuleCount`
+- `cdx:agent:permissionAllowRuleCount` (for Claude settings, the length of `permissions.allow`; rule patterns are never copied, and `permissionAllowsAll` is also true when that list holds `*` or `Bash(*)`)
 - `cdx:agent:permissionAllowsAll`
 - `cdx:agent:permissionAskRuleCount`
+- `cdx:agent:permissionBypass` (`true` only: Claude `bypassPermissions`, Codex `approval_policy` set to `never` or a granular table with every key false, or OpenCode allow-all at file, agent, or markdown agent level. Claude `bypassPermissions` and `auto` in a committed project settings file do not take effect in current Claude Code, so the fact records file intent for review rather than proof of an effective bypass)
 - `cdx:agent:permissionCapabilities`
 - `cdx:agent:permissionDenyRuleCount`
 - `cdx:agent:permissionEvaluateRuleCount`
+- `cdx:agent:permissionMode` (Claude Code `defaultMode`, allowlisted to `default`, `manual`, `acceptEdits`, `plan`, `auto`, `dontAsk`, or `bypassPermissions`)
 - `cdx:agent:permissionPolicyPresets`
 - `cdx:agent:permissionRuleCount`
 - `cdx:agent:permissionUnknownPolicyPresetCount`
@@ -1968,6 +1975,7 @@ property is emitted that appears nowhere in this file.
 - `cdx:agent:providerNames`
 - `cdx:agent:providerOverride`
 - `cdx:agent:role`
+- `cdx:agent:sandboxMode` (Codex `sandbox_mode` verbatim from `read-only`, `workspace-write`, or `danger-full-access`, a built-in Codex permission profile name mapped to that legacy value, or Claude `sandbox.enabled` as `enabled` or `disabled`; unknown values are dropped)
 - `cdx:agent:toolCount`
 - `cdx:agent:tools`
 - `cdx:agent:upgradeRevision`
@@ -2529,6 +2537,8 @@ annotation text exactly the way `cdx:audit:*` findings are:
 - `cdx:mcp:auth:requiresOAuth`
 - `cdx:mcp:auth:supportsDCR`
 - `cdx:mcp:authMode`
+- `cdx:mcp:args` (space joined launch tokens with credential values replaced by `[redacted]`; environment references are kept except that `${VAR:-default}` is reduced to `${VAR}`, URL tokens lose userinfo, query, and credential path segments, and the value stops at 32 tokens or 1024 characters)
+- `cdx:mcp:argsTruncated` (`true` when the `cdx:mcp:args` caps cut the token list short)
 - `cdx:mcp:catalogSource`
 - `cdx:mcp:command`
 - `cdx:mcp:composition`
@@ -2537,6 +2547,7 @@ annotation text exactly the way `cdx:audit:*` findings are:
 - `cdx:mcp:configuredEndpoints`
 - `cdx:mcp:configuredServiceCount`
 - `cdx:mcp:configuredServiceNames`
+- `cdx:mcp:containerFlags` (sorted allowlist for docker, podman, or nerdctl launches that contain a `run` or `create` token: `privileged`, `network-host`, `pid-host`, `ipc-host`, `volume-socket`, `volume-host-root`, `cap-add`, `cap-add-sys-admin`, `cap-add-all`, `device`, or `security-opt-unconfined`)
 - `cdx:mcp:credentialExposedServiceCount`
 - `cdx:mcp:credentialExposureFieldCount`
 - `cdx:mcp:credentialIndicatorCount`

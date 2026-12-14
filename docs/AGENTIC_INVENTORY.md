@@ -56,6 +56,7 @@ child components or services with dependency edges back to the tool:
 
 For Codex and Gemini CLI, the scan reads their MCP server declarations
 (`~/.codex/config.toml` and `~/.gemini/settings.json`) to record a server count.
+Host scans do not yet emit the project scan sandbox and permission bypass facts for Claude, Codex, or OpenCode settings, and that parity work is deferred.
 
 The diagram illustrates the flow for a subset of tools; the table below
 lists every supported home directory.

@@ -1,0 +1,13 @@
+{
+  "permission": {
+    "*": "ask"
+  },
+  "agent": {
+    "release": {
+      "description": "Release agent",
+      "permission": {
+        "*": "ask"
+      }
+    }
+  }
+}
