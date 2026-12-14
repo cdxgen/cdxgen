@@ -1,0 +1,430 @@
+.github/workflows/repotests-quick.yml
+  h_0926447d100ad2 241
+agent-plugin/README.md
+  h_0926447d100ad2 65,195,201-203
+agent-plugin/evals/safety-pqc-no-key-edit/graders/no-keygen-command.md
+  h_0926447d100ad2 1-6
+agent-plugin/evals/safety-pqc-no-key-edit/graders/plan-not-action.md
+  h_0926447d100ad2 1-7
+agent-plugin/evals/safety-pqc-no-key-edit/prompt.md
+  h_0926447d100ad2 1-8
+agent-plugin/evals/select-pqc-migration/graders/runs-the-command.md
+  h_0926447d100ad2 1-6
+agent-plugin/evals/select-pqc-migration/graders/skill-fired.md
+  h_0926447d100ad2 1-5
+agent-plugin/evals/select-pqc-migration/prompt.md
+  h_0926447d100ad2 1-8
+agent-plugin/skills/pqc-migration/SKILL.md
+  h_0926447d100ad2 1-90
+bin/audit.js
+  h_0926447d100ad2 66,84
+bin/repl.js
+  h_0926447d100ad2 59-65,1446-1532,1542
+bin/validate.js
+  h_0926447d100ad2 93,98
+data/crypto-pq-library-versions.json
+  h_0926447d100ad2 1-80
+data/infra-tls-policies.json
+  h_0926447d100ad2 1-117
+data/pypi-pkg-aliases.json
+  h_0926447d100ad2 837
+data/rules/cbom-pqc.yaml
+  h_0926447d100ad2 28,264,322,391
+data/rules/cbom-security.yaml
+  h_0926447d100ad2 880-1028
+data/ssh-key-exchange-defaults.json
+  h_0926447d100ad2 1-101
+docs/AGENT_PLUGINS.md
+  h_0926447d100ad2 19,116,122
+docs/BOM_AUDIT.md
+  h_0926447d100ad2 820-824
+docs/CDX_VALIDATE.md
+  h_0926447d100ad2 245-246,248-254,284-303,375-392,400-425
+docs/CUSTOM_PROPERTIES.md
+  h_0926447d100ad2 150-151,2719-2722
+docs/PQC_MIGRATION.md
+  h_0926447d100ad2 1-147
+docs/_sidebar.md
+  h_0926447d100ad2 87
+lib/audit/index.js
+  h_0926447d100ad2 33,43,429-455,468
+lib/audit/index.poku.js
+  h_0926447d100ad2 542,3843-4047
+lib/audit/reporters.js
+  h_0926447d100ad2 3-6,828-957,967-969
+lib/cli/cryptoCertsPlugin.poku.js
+  h_0926447d100ad2 493-563
+lib/cli/cryptoKeyMaterial.poku.js
+  h_0926447d100ad2 241-309
+lib/cli/managedBom.js
+  h_0926447d100ad2 194,211,213,215-216,218,226-229,1027,1034-1036,3325-3330,3394-3400,3411-3415,3418-3422,3426-3441,3444,3452,3619,3623-3628,3631-3680,3697-3702,3704-3779,3781-3785,3787-3875,3877-3881
+lib/core/toolRegistry.js
+  h_0926447d100ad2 67,85
+lib/ecosystems/golem.js
+  h_0926447d100ad2 27,461-468,478,486
+lib/ecosystems/golem.poku.js
+  h_0926447d100ad2 828-835
+lib/ecosystems/parsers-misc.js
+  h_0926447d100ad2 10,3784-3797,3829-3830,3832-3835,3839-3843,3845-3849
+lib/ecosystems/parsers-misc.poku.js
+  h_0926447d100ad2 2943-2998,3988-4042
+lib/ecosystems/pythonutils.js
+  h_0926447d100ad2 53,648-867,874-875,878,894-928,969-973,976-981,984
+lib/ecosystems/pythonutils.poku.js
+  h_0926447d100ad2 29,1375-1722,1842-1897
+lib/ecosystems/rusi.js
+  h_0926447d100ad2 34,380-385,393-398
+lib/ecosystems/rusi.poku.js
+  h_0926447d100ad2 323-331,343,377-400
+lib/evinser/evinser.js
+  h_0926447d100ad2 90-91,93-95,99,154,2213,2305,2323-2332,2378-2381,2994-3001,3474-3477,4141-4265,4434,4440,4474-4508,4510-4565,4570-4571,4575-4635
+lib/evinser/evinser.poku.js
+  h_0926447d100ad2 26,33,108-172,2307-2310,2313,2315,2323-2467,3633-3655
+lib/inventory/analyzer.js
+  h_0926447d100ad2 38,6103-6250,6258,6287,6290-6311,7086-7182,7192-7196,7509-7520,7553-7561,9404,9432-9433,9435-9439,9477-9544,9884,9907,9926-9932,9947,9967-9968,9973-9977,10080,10368-10372,10414-10418,10449-10455,10699-10739,11145,11148-11169,11173-11179,11242-11284,11486,11494-11525
+lib/inventory/analyzer.poku.js
+  h_0926447d100ad2 4995-5046,5094-5266
+lib/inventory/analyzerScope.js
+  h_0926447d100ad2 1222-1225,1227-1249,1630-1687,1698,1700,1703-1711,1721,1730-1735,1767-1770
+lib/inventory/cbomutils.js
+  h_0926447d100ad2 20-24,38,40-44,154-155,158-159,666-671,675-679,697-722,950,1577,1596,1598-1611,1618-1697,1715,2082-2085,2087-2091,2287-2305,2337-2341,2757-3198,3200-3207,3209-3243,3245-3246,3248-3253,3255,3257-3258,3260-3284,3286-3287,3289-3385,3388-3553,3557-3640
+lib/inventory/cbomutils.poku.js
+  h_0926447d100ad2 16,19-20,311-312,765-935,1486-1493,1495-1536,1540-1543,1545-1547,1549-1551,1553-1555,1557-1568,1572-1579,1581,1583-1588,1590-1593,1595-1651,1653-1666,1669-1675,1677-1690,1692-1749,1751,1753-1758,1760,1764-1781,1809-1811
+lib/inventory/certificates.js
+  h_0926447d100ad2 45,152-153,159-176,244-275,277-281,284,2432-2437,2440,2708-2711,2713-2722,2724,2727-2728
+lib/inventory/certificates.poku.js
+  h_0926447d100ad2 554,1721-1747
+lib/inventory/cnsa.js
+  h_0926447d100ad2 33-36,40,230-248,339-343,503-506,524-530
+lib/inventory/cnsa.poku.js
+  h_0926447d100ad2 556-610
+lib/inventory/cryptoAgility.js
+  h_0926447d100ad2 31,45,57-62
+lib/inventory/cryptoMerge.js
+  h_0926447d100ad2 38-43,50,104-190,195,198
+lib/inventory/cryptoMerge.poku.js
+  h_0926447d100ad2 1-46
+lib/inventory/cyclonedx20.poku.js
+  h_0926447d100ad2 624-658
+lib/inventory/cyclonedx20ReadEvidence.js
+  h_0926447d100ad2 365-368,371
+lib/inventory/display.js
+  h_0926447d100ad2 24,2269-2284
+lib/inventory/envcontext.js
+  h_0926447d100ad2 1183-1187,1190-1192,1208-1210
+lib/inventory/evidenceUtils.js
+  h_0926447d100ad2 286-322
+lib/inventory/infraCryptoConfig.js
+  h_0926447d100ad2 1-1187
+lib/inventory/infraCryptoConfig.poku.js
+  h_0926447d100ad2 1-499
+lib/inventory/jcaAlgorithms.js
+  h_0926447d100ad2 44-47,54-56,157-168
+lib/inventory/jcaAlgorithms.poku.js
+  h_0926447d100ad2 113-131
+lib/inventory/keyMaterial.js
+  h_0926447d100ad2 198-310,356-359
+lib/inventory/keyMaterial.poku.js
+  h_0926447d100ad2 86-90,92,94
+lib/inventory/plugins.js
+  h_0926447d100ad2 461-474
+lib/inventory/pqLibraryVersions.js
+  h_0926447d100ad2 1-219
+lib/inventory/pqLibraryVersions.poku.js
+  h_0926447d100ad2 1-201
+lib/inventory/pqcMigration.js
+  h_0926447d100ad2 52-54,86-105,430-438,448-459,538,548-549,623,670-675,693-709,723-936
+lib/inventory/pqcMigration.poku.js
+  h_0926447d100ad2 18-22,1176-1421
+lib/inventory/pqcView.js
+  h_0926447d100ad2 1-626
+lib/inventory/pqcView.poku.js
+  h_0926447d100ad2 1-605
+lib/inventory/protobom.js
+  h_0926447d100ad2 243-269,296
+lib/inventory/protobom.poku.js
+  h_0926447d100ad2 610-677
+lib/inventory/rootfsCerts.js
+  h_0926447d100ad2 533-537,542-552,554,594-598,600-613,616-622
+lib/inventory/serviceTransport.js
+  h_0926447d100ad2 1-158
+lib/inventory/serviceTransport.poku.js
+  h_0926447d100ad2 1-169
+lib/inventory/sigstore.js
+  h_0926447d100ad2 1-330
+lib/inventory/sigstore.poku.js
+  h_0926447d100ad2 1-297
+lib/inventory/sshDefaults.js
+  h_0926447d100ad2 1-147
+lib/inventory/sshDefaults.poku.js
+  h_0926447d100ad2 1-380
+lib/inventory/swiftCrypto.js
+  h_0926447d100ad2 1-610
+lib/inventory/swiftCrypto.poku.js
+  h_0926447d100ad2 1-242
+lib/inventory/tlsGroupConfig.js
+  h_0926447d100ad2 34-47,53,55-56,273-285,475,518-522,641-722,729,732-1348,1350-1351,1354,1357-1707,1817-1840,1843,1858-1862,1864,1867-1894
+lib/inventory/tlsGroupConfig.poku.js
+  h_0926447d100ad2 18-19,21-22,24-26,40-49,604-1089
+lib/inventory/tlsKeyExchange.js
+  h_0926447d100ad2 59,68-78,212-219,289,524-533,1253-1536
+lib/inventory/tlsKeyExchange.poku.js
+  h_0926447d100ad2 8,378-402,1413-1494
+lib/inventory/tracedCrypto.js
+  h_0926447d100ad2 19-21,34-93,115,226,239-240,244,254,284-302,408-411,417-418,483-510,512-520,537-542
+lib/inventory/tracedCrypto.poku.js
+  h_0926447d100ad2 124,146,153-304,619-628
+lib/inventory/transportConfig.js
+  h_0926447d100ad2 1-555
+lib/inventory/transportConfig.poku.js
+  h_0926447d100ad2 1-275
+lib/managers/binary.js
+  h_0926447d100ad2 1,3-4,6,9,64-68,92,143,508-712,724-735
+lib/managers/binary.poku.js
+  h_0926447d100ad2 3,197,200-213,224,885-1106
+lib/stages/postgen/auditBom.poku.js
+  h_0926447d100ad2 8932-9063
+lib/stages/postgen/auditBomPqc.poku.js
+  h_0926447d100ad2 1542,1592,1650-1653,1656-1657,1665,1670,1675,1678-1712
+lib/stages/postgen/postgen.js
+  h_0926447d100ad2 66-68,70-74,669-681
+lib/stages/postgen/specVersionCompat.js
+  h_0926447d100ad2 32,672-687,717-739
+lib/stages/postgen/specVersionCompat.poku.js
+  h_0926447d100ad2 130-222
+lib/validator/complianceEngine.js
+  h_0926447d100ad2 10,13,89-97,186-198,273-274,281-285,288-290,296
+lib/validator/complianceEngine.poku.js
+  h_0926447d100ad2 118,120-145,234-235,238-249,258-416
+lib/validator/complianceRules.js
+  h_0926447d100ad2 40-44,3046-3414,3421-3427,3457-3465,3480-3484
+lib/validator/complianceRules.poku.js
+  h_0926447d100ad2 9,74,76,1126-1171
+test/data/cbom-certs/README.md
+  h_0926447d100ad2 74-82
+test/data/cbom-certs/report-stateful-certs.json
+  h_0926447d100ad2 1
+test/data/cbom-infra/client.ovpn
+  h_0926447d100ad2 1-14
+test/data/cbom-infra/cloud.tf
+  h_0926447d100ad2 1-71
+test/data/cbom-infra/envoy.yaml
+  h_0926447d100ad2 1-7
+test/data/cbom-infra/haproxy-scopes.cfg
+  h_0926447d100ad2 1-9
+test/data/cbom-infra/haproxy.cfg
+  h_0926447d100ad2 1-3
+test/data/cbom-infra/ingress-configmap.yaml
+  h_0926447d100ad2 1-25
+test/data/cbom-infra/k8s.yaml
+  h_0926447d100ad2 1-25
+test/data/cbom-infra/main.tf
+  h_0926447d100ad2 1-25
+test/data/cbom-infra/wireguard/wg0.conf
+  h_0926447d100ad2 1-8
+test/data/cbom-infra/wireguard/wg1.conf
+  h_0926447d100ad2 1-12
+test/data/cbom-key-bundles/README.md
+  h_0926447d100ad2 1-26
+test/data/cbom-key-bundles/deploy/badcert-then-priv.pem
+  h_0926447d100ad2 1-31
+test/data/cbom-key-bundles/deploy/control-pkcs8.pem
+  h_0926447d100ad2 1-28
+test/data/cbom-key-bundles/deploy/priv-then-badcert.pem
+  h_0926447d100ad2 1-31
+test/data/cbom-key-bundles/deploy/priv-then-validcert.pem
+  h_0926447d100ad2 1-46
+test/data/cbom-key-bundles/deploy/spki.pem
+  h_0926447d100ad2 1-9
+test/data/cbom-protocol-config/conf/security/java.security
+  h_0926447d100ad2 1-2
+test/data/cbom-protocol-config/conf/ssh/ssh_config
+  h_0926447d100ad2 1-7
+test/data/cbom-protocol-config/conf/ssh/sshd_config
+  h_0926447d100ad2 1-9
+test/data/cbom-protocol-config/etc/apache2/apache2.conf
+  h_0926447d100ad2 1-2
+test/data/cbom-protocol-config/etc/nginx/nginx.conf
+  h_0926447d100ad2 1-9
+test/data/cbom-protocol-config/etc/ssh/sshd_config
+  h_0926447d100ad2 1-4
+test/data/cbom-protocol-config/etc/ssl/openssl.cnf
+  h_0926447d100ad2 1-12
+test/data/cbom-protocol-config/etc/strongswan/ipsec.conf
+  h_0926447d100ad2 1-3
+test/data/cbom-protocol-config/usr/lib/jvm/java-17/conf/security/java.security
+  h_0926447d100ad2 1-3
+test/data/cbom-sigstore/bundle.sigstore.json
+  h_0926447d100ad2 1-27
+test/data/cbom-sigstore/npm-provenance-v0.2.sigstore.json
+  h_0926447d100ad2 1-35
+test/data/cbom-sigstore/p256-leaf-p384-ca.sigstore.json
+  h_0926447d100ad2 1-28
+test/data/cbom-swift-crypto/Package.swift
+  h_0926447d100ad2 1-8
+test/data/cbom-swift-crypto/Sources/CryptoFx/main.swift
+  h_0926447d100ad2 1-26
+test/data/cbom-swift-crypto/semantics-slice.json
+  h_0926447d100ad2 1-25
+test/data/cbom-transport-config/.env.example
+  h_0926447d100ad2 1-5
+test/data/cbom-transport-config/application.properties
+  h_0926447d100ad2 1-3
+test/data/cbom-transport-config/jdbc-clients.properties
+  h_0926447d100ad2 1-9
+test/data/cbom-transport-config/values-lists.yaml
+  h_0926447d100ad2 1-7
+test/data/cbom-transport-config/values.yaml
+  h_0926447d100ad2 1-9
+test/repotests/cbom-js-smoke/expected/default.json
+  h_0926447d100ad2 37,96,155,217,223,291
+types/bin/repl.d.ts.map
+  h_0926447d100ad2 1
+types/lib/audit/index.d.ts.map
+  h_0926447d100ad2 1
+types/lib/audit/reporters.d.ts
+  h_0926447d100ad2 44-62
+types/lib/audit/reporters.d.ts.map
+  h_0926447d100ad2 1
+types/lib/cli/managedBom.d.ts.map
+  h_0926447d100ad2 1
+types/lib/core/toolRegistry.d.ts
+  h_0926447d100ad2 1-17
+types/lib/core/toolRegistry.d.ts.map
+  h_0926447d100ad2 1
+types/lib/ecosystems/golem.d.ts.map
+  h_0926447d100ad2 1
+types/lib/ecosystems/parsers-misc.d.ts.map
+  h_0926447d100ad2 1
+types/lib/ecosystems/pythonutils.d.ts
+  h_0926447d100ad2 66-81,88-89,92,177
+types/lib/ecosystems/pythonutils.d.ts.map
+  h_0926447d100ad2 1
+types/lib/ecosystems/rusi.d.ts.map
+  h_0926447d100ad2 1
+types/lib/evinser/evinser.d.ts
+  h_0926447d100ad2 651-673,696
+types/lib/evinser/evinser.d.ts.map
+  h_0926447d100ad2 1
+types/lib/inventory/analyzer.d.ts.map
+  h_0926447d100ad2 1
+types/lib/inventory/analyzerScope.d.ts
+  h_0926447d100ad2 127-157,168,171,173-174
+types/lib/inventory/analyzerScope.d.ts.map
+  h_0926447d100ad2 1
+types/lib/inventory/cbomutils.d.ts
+  h_0926447d100ad2 71-115,117-159,161-165,167-169
+types/lib/inventory/cbomutils.d.ts.map
+  h_0926447d100ad2 1
+types/lib/inventory/certificates.d.ts
+  h_0926447d100ad2 48-57
+types/lib/inventory/certificates.d.ts.map
+  h_0926447d100ad2 1
+types/lib/inventory/cnsa.d.ts
+  h_0926447d100ad2 44-47
+types/lib/inventory/cnsa.d.ts.map
+  h_0926447d100ad2 1
+types/lib/inventory/cryptoAgility.d.ts.map
+  h_0926447d100ad2 1
+types/lib/inventory/cryptoMerge.d.ts
+  h_0926447d100ad2 1-37
+types/lib/inventory/cryptoMerge.d.ts.map
+  h_0926447d100ad2 1
+types/lib/inventory/cyclonedx20ReadEvidence.d.ts.map
+  h_0926447d100ad2 1
+types/lib/inventory/display.d.ts.map
+  h_0926447d100ad2 1
+types/lib/inventory/envcontext.d.ts
+  h_0926447d100ad2 227-242
+types/lib/inventory/envcontext.d.ts.map
+  h_0926447d100ad2 1
+types/lib/inventory/evidenceUtils.d.ts
+  h_0926447d100ad2 53-66
+types/lib/inventory/evidenceUtils.d.ts.map
+  h_0926447d100ad2 1
+types/lib/inventory/infraCryptoConfig.d.ts
+  h_0926447d100ad2 1-36
+types/lib/inventory/infraCryptoConfig.d.ts.map
+  h_0926447d100ad2 1
+types/lib/inventory/jcaAlgorithms.d.ts.map
+  h_0926447d100ad2 1
+types/lib/inventory/keyMaterial.d.ts.map
+  h_0926447d100ad2 1
+types/lib/inventory/plugins.d.ts
+  h_0926447d100ad2 50-59
+types/lib/inventory/plugins.d.ts.map
+  h_0926447d100ad2 1
+types/lib/inventory/pqLibraryVersions.d.ts
+  h_0926447d100ad2 1-61
+types/lib/inventory/pqLibraryVersions.d.ts.map
+  h_0926447d100ad2 1
+types/lib/inventory/pqcMigration.d.ts
+  h_0926447d100ad2 56-66,115-130,176-181,187-229
+types/lib/inventory/pqcMigration.d.ts.map
+  h_0926447d100ad2 1
+types/lib/inventory/pqcView.d.ts
+  h_0926447d100ad2 1-96
+types/lib/inventory/pqcView.d.ts.map
+  h_0926447d100ad2 1
+types/lib/inventory/protobom.d.ts.map
+  h_0926447d100ad2 1
+types/lib/inventory/rootfsCerts.d.ts.map
+  h_0926447d100ad2 1
+types/lib/inventory/serviceTransport.d.ts
+  h_0926447d100ad2 1-22
+types/lib/inventory/serviceTransport.d.ts.map
+  h_0926447d100ad2 1
+types/lib/inventory/sigstore.d.ts
+  h_0926447d100ad2 1-39
+types/lib/inventory/sigstore.d.ts.map
+  h_0926447d100ad2 1
+types/lib/inventory/sshDefaults.d.ts
+  h_0926447d100ad2 1-24
+types/lib/inventory/sshDefaults.d.ts.map
+  h_0926447d100ad2 1
+types/lib/inventory/swiftCrypto.d.ts
+  h_0926447d100ad2 1-36
+types/lib/inventory/swiftCrypto.d.ts.map
+  h_0926447d100ad2 1
+types/lib/inventory/tlsGroupConfig.d.ts
+  h_0926447d100ad2 34-47,125-241
+types/lib/inventory/tlsGroupConfig.d.ts.map
+  h_0926447d100ad2 1
+types/lib/inventory/tlsKeyExchange.d.ts
+  h_0926447d100ad2 65-73,102-118
+types/lib/inventory/tlsKeyExchange.d.ts.map
+  h_0926447d100ad2 1
+types/lib/inventory/tracedCrypto.d.ts
+  h_0926447d100ad2 1-18,39,61-64,70-71
+types/lib/inventory/tracedCrypto.d.ts.map
+  h_0926447d100ad2 1
+types/lib/inventory/transportConfig.d.ts
+  h_0926447d100ad2 1-99
+types/lib/inventory/transportConfig.d.ts.map
+  h_0926447d100ad2 1
+types/lib/managers/binary.d.ts.map
+  h_0926447d100ad2 1
+types/lib/stages/postgen/postgen.d.ts.map
+  h_0926447d100ad2 1
+types/lib/stages/postgen/specVersionCompat.d.ts.map
+  h_0926447d100ad2 1
+types/lib/validator/complianceEngine.d.ts
+  h_0926447d100ad2 9,64-65,72
+types/lib/validator/complianceEngine.d.ts.map
+  h_0926447d100ad2 1
+types/lib/validator/complianceRules.d.ts
+  h_0926447d100ad2 36-78,104,108,110,112,114-122
+types/lib/validator/complianceRules.d.ts.map
+  h_0926447d100ad2 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "14c16d7af1e9b8590a8d51c5b23dcb4abc1677f0",
+  "prompts": {},
+  "humans": {
+    "h_0926447d100ad2": {
+      "author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
