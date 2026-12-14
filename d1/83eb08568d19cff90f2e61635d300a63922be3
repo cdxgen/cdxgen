@@ -1,0 +1,14 @@
+test/data/cyclonedx-2.0-read/deep-check-exceptions.json
+  h_0926447d100ad2 3
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "d183eb08568d19cff90f2e61635d300a63922be3",
+  "prompts": {},
+  "humans": {
+    "h_0926447d100ad2": {
+      "author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
