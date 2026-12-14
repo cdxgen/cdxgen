@@ -1,0 +1,26 @@
+lib/evinser/evinser.poku.js
+  s_2768273afadbe1::t_7e42e006ee43d1 2452-2457,3633-3653
+  s_2768273afadbe1::t_2fece0a38882e6 3654-3655
+lib/evinser/evinser.js
+  s_2768273afadbe1::t_d034a4ce224b99 4616-4617,4619
+types/lib/evinser/evinser.d.ts.map
+  s_2768273afadbe1::t_923949a98cda24 1
+types/lib/validator/complianceRules.d.ts.map
+  s_2768273afadbe1::t_26c595ef7d3799 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "50ca0bd40fad3dfd3e3ebdb34d12cf16d76240a0",
+  "prompts": {},
+  "sessions": {
+    "s_2768273afadbe1": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3b183d6a-5759-4abf-9178-14d1ec90af16",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
