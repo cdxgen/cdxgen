@@ -1,0 +1,22 @@
+lib/inventory/goToolchain.poku.js
+  h_0926447d100ad2 307-309,322
+lib/cli/nativeBom.poku.js
+  h_0926447d100ad2 478-480
+lib/inventory/goToolchain.js
+  h_0926447d100ad2 270-276,322
+types/lib/inventory/goToolchain.d.ts.map
+  h_0926447d100ad2 1
+test/repotests/go-smoke/expected/default.json
+  h_0926447d100ad2 8-14
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "5aea071bc62084f38530d611dd97548244bc3d24",
+  "prompts": {},
+  "humans": {
+    "h_0926447d100ad2": {
+      "author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
