@@ -8,5 +8,5 @@ const completion = await client.chat.completions.create({
 });
 const classifier = await pipeline(
   "sentiment-analysis",
-  "distilbert/distilbert-base-uncased-finetuned-sst-2-english",
+  "Xenova/distilbert-base-uncased-finetuned-sst-2-english",
 );
