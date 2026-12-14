@@ -1,0 +1,18 @@
+lib/ecosystems/parsers-misc.js
+  h_0926447d100ad2 1408,3259
+lib/ecosystems/parsers-misc.poku.js
+  h_0926447d100ad2 1667,1846,2107,2119-2122,2227,2246-2249,2651,2679,2705
+lib/managers/docker.poku.js
+  h_0926447d100ad2 3040
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "8a292cd7ab49a152d587b7d36a9201360a01673a",
+  "prompts": {},
+  "humans": {
+    "h_0926447d100ad2": {
+      "author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
