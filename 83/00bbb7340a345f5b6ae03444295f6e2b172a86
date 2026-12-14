@@ -1,0 +1,28 @@
+docs/CUSTOM_PROPERTIES.md
+  h_0926447d100ad2 2202
+lib/managers/binary.poku.js
+  h_0926447d100ad2 2238-2258
+lib/managers/docker.js
+  h_0926447d100ad2 2662,2667-2669,2701-2716,2721,2731-2743,2781-2783,2790-2793,2796-2816,2819,2835-2836,2852-2865,2878-2879,2889,2893-2898,2905,3056-3061,3065,3074-3076,3100-3102,3106,3115-3117,3202,3284-3286,3385-3388,3393
+lib/managers/docker.poku.js
+  h_0926447d100ad2 2995-3073,3169-3227
+test/data/oci-config-capabilities/generate-fixtures.py
+  h_0926447d100ad2 68-164,219-220
+types/lib/cli/bomAssembly.d.ts.map
+  h_0926447d100ad2 1
+types/lib/managers/docker.d.ts
+  h_0926447d100ad2 188-193,197,212-214,218
+types/lib/managers/docker.d.ts.map
+  h_0926447d100ad2 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "8300bbb7340a345f5b6ae03444295f6e2b172a86",
+  "prompts": {},
+  "humans": {
+    "h_0926447d100ad2": {
+      "author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
