@@ -1,0 +1,16 @@
+lib/core/deferredExit.poku.js
+  h_0926447d100ad2 45-57
+lib/stages/postgen/introspection/e2e.poku.js
+  h_0926447d100ad2 298-310,447-460
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "2f0771a448ea1dcdf909e2f2b2594f680365fb5c",
+  "prompts": {},
+  "humans": {
+    "h_0926447d100ad2": {
+      "author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
