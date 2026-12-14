@@ -1,0 +1,36 @@
+docs/CUSTOM_PROPERTIES.md
+  h_0926447d100ad2 150
+lib/audit/index.poku.js
+  h_0926447d100ad2 3990-4023
+lib/inventory/pqcMigration.js
+  h_0926447d100ad2 814-825,861-866
+lib/inventory/pqcMigration.poku.js
+  h_0926447d100ad2 1241-1307
+lib/inventory/pqcView.js
+  h_0926447d100ad2 174-179,529-531
+lib/inventory/pqcView.poku.js
+  h_0926447d100ad2 73-107
+test/data/cbom-hybrid-no-provides.json
+  h_0926447d100ad2 1-100
+test/data/cbom-hybrid-provides.json
+  h_0926447d100ad2 1-106
+test/data/cbom-hybrid-tls-direct.json
+  h_0926447d100ad2 1-101
+types/lib/inventory/pqcMigration.d.ts
+  h_0926447d100ad2 216-227
+types/lib/inventory/pqcMigration.d.ts.map
+  h_0926447d100ad2 1
+types/lib/inventory/pqcView.d.ts.map
+  h_0926447d100ad2 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "5fb33d2ad0c2b6efbff76ebc25fe226dd6c36db5",
+  "prompts": {},
+  "humans": {
+    "h_0926447d100ad2": {
+      "author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
