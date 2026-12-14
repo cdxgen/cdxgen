@@ -10,7 +10,7 @@ cdxgen can already emit AI-related evidence in standard CycloneDX documents, inc
 
 - AI inference services discovered from source or config
 - model components and local model artifacts, including GGUF, safetensors, ONNX, and
-  PyTorch pickle (`.bin`/`.pt`/`.pth`/`.ckpt`) checkpoints
+  pickle checkpoints (`.pkl`/`.pickle`/`.joblib`/`.pth`/`.pt`/`.ckpt`, plus corroborated `.bin`)
 - agent frameworks and SDKs such as LangChain/LangGraph, LlamaIndex, the Vercel AI SDK,
   the Claude Agent SDK, Google ADK, Pydantic AI, AWS Strands, Agno, the Microsoft Agent
   Framework, Semantic Kernel, smolagents, DSPy, and CrewAI
@@ -283,7 +283,7 @@ As with GGUF, cdxgen intentionally avoids copying raw high-entropy or reviewer-h
 ### Security
 
 - remote AI endpoints using insecure HTTP transport
-- model artifacts that load via unsafe pickle deserialization (`.bin`/`.pt`/`.pth`/`.ckpt`)
+- model artifacts that load via unsafe pickle deserialization, and source files calling `pickle.load`, `torch.load` without `weights_only=True`, `joblib.load` or `numpy.load(..., allow_pickle=True)`
 
 ### Performance
 
@@ -299,8 +299,7 @@ format-appropriate metadata without loading tensors or executing model code:
   pedigree). See the GGUF section below.
 - **safetensors** — reads and validates the JSON header: the tensors must tile the byte buffer without holes or overlaps, each byte range must match its dtype and shape, and the file size must equal the header plus the buffer. A scalar tensor counts as one element. The file component gets `cdx:safetensors:*` properties (tensor count, dtypes, parameter count, the `__metadata__.format` token and a count of metadata keys, never their values). A quantization method is derived when present. A `<stem>.safetensors.index.json` is compared with the shards on disk, and the model records `cdx:safetensors:missingShardCount` and `cdx:safetensors:unexpectedShardCount`.
 - **ONNX** — the protobuf header is read by offset (without loading the graph) and must be a plausible `ModelProto`: known fields use their schema wire types, `ir_version` is between 1 and 64, and an `opset_import` or a `graph` is present. The file component records the exporter, its version, the IR version, the domain and the operator sets as `cdx:onnx:*` properties (the default operator set is labelled `ai.onnx`), plus the number of `metadata_props` and the names of a few allowlisted keys, never their values. Exports named with a transformers.js or Optimum data-type suffix (`_quantized`, `_fp16`, `_int8`, `_uint8`, `_q4`, `_q4f16`, `_bnb4`) record it as `cdx:ai:artifactVariant`. External data files beside the model (`<name>.onnx_data`, `<name>.onnx.data`, `<name>.onnx.data_N`) become file components that the ONNX file depends on. The graph is not walked, so an external-data `location` that has no matching sibling file is not reported.
-- **PyTorch pickle** (`.bin`/`.pt`/`.pth`/`.ckpt`) — inventoried and flagged with
-  `cdx:ai:unsafeDeserialization=true` because loading a pickle checkpoint executes code.
+- **Pickle checkpoints** — `.pkl`, `.pickle` and `.joblib` files (`python-pickle`) and `.pt`, `.ckpt`, corroborated `.bin` and magic-checked `.pth` files (`pytorch-pickle`) are inventoried and flagged with `cdx:ai:unsafeDeserialization=true` on both the model and the file component, with a SHA-256 of the file, because loading a pickle checkpoint executes code. The clear extensions are flagged by extension alone, with no name or size gate; `.pth` needs pickle or zip magic bytes so path-configuration shims are not flagged, and the generic `.bin` extension keeps a model-like name and minimum-size corroboration. Unsafe loads in source code (`pickle.load`/`loads`, `joblib.load`, `torch.load` without a literal `weights_only=True`, and `numpy.load` with `allow_pickle=True`) flag the source file component the same way, recording the call as `cdx:ai:unsafeDeserializationUse` and each load's file and line as an occurrence.
 
 ### Models and artifact files
 

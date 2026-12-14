@@ -269,7 +269,7 @@
 
 - id: AIS-003
   name: "Model artifact uses unsafe pickle deserialization"
-  description: "PyTorch pickle model artifacts (.bin/.pt/.pth/.ckpt) execute arbitrary code when loaded, so an untrusted or unverified artifact can run attacker-controlled code in the loading process."
+  description: "Pickle model artifacts (.pkl/.pickle/.joblib/.pth/.pt/.ckpt and corroborated .bin) and unsafe loads in source execute arbitrary code when loaded, so an untrusted or unverified artifact can run attacker-controlled code in the loading process."
   severity: high
   category: ai-security
   dry-run-support: full
@@ -295,7 +295,7 @@
       - "Verify provenance of model artifacts before loading"
   condition: |
     components[
-      type = 'machine-learning-model'
+      (type = 'machine-learning-model' or type = 'file')
       and $prop($, 'cdx:ai:unsafeDeserialization') = 'true'
     ]
   location: |

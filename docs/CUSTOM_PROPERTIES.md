@@ -223,7 +223,8 @@ These are the highest-leverage keys for first-pass policy authoring.
 | `cdx:mcpb:injectsSecretEnv`                      | Flags bundles that inject secret configuration values as environment variables                      | Hard deny        |
 | `cdx:mcpb:platformBinaryCount`                   | Number of precompiled per-platform binaries a bundle ships                                          | Warning / triage |
 | `cdx:ai:quantizationMethod`                      | Non-GGUF quantization method (gptq/awq/exl2/bitsandbytes) distinct from the container format        | Warning / triage |
-| `cdx:ai:unsafeDeserialization`                   | Flags pickle-based model artifacts (.bin/.pt/.pth/.ckpt) that execute code on load                  | Hard deny        |
+| `cdx:ai:unsafeDeserialization`                   | Flags pickle-based model artifacts and source files with unsafe loads that execute code on load      | Hard deny        |
+| `cdx:ai:unsafeDeserializationUse`                | The unsafe load call found in a flagged source file (`pickle.load`, `pickle.loads`, `joblib.load`, `torch.load`, `numpy.load(allow_pickle=True)`); the file and line are recorded as occurrences | Hard deny        |
 | `cdx:safetensors:tensorCount`                    | Number of tensors declared in a safetensors header                                                  | Informational    |
 | `cdx:safetensors:dtypes`                         | Distinct tensor dtype names (up to 32) declared in a safetensors header                             | Informational    |
 | `cdx:safetensors:parameterCount` | Parameter count of one safetensors file, from its tensor shapes (artifact file component) | Informational    |

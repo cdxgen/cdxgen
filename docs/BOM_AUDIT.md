@@ -530,6 +530,9 @@ This is the recommended category for AI-heavy repositories because it combines p
 | Rule    | Severity | Description                                              |
 | ------- | -------- | -------------------------------------------------------- |
 | AIS-001 | high     | AI inference service uses insecure remote HTTP transport |
+| AIS-002 | high     | Model appears unlocked or abliterated                    |
+| AIS-003 | high     | Model artifact or source file uses unsafe pickle deserialization |
+| AIS-004 | low      | ONNX model artifact file lacks exporter provenance       |
 
 ### `ai-performance` — Local-model capacity and sizing review
 
