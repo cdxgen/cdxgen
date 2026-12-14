@@ -1,0 +1,18 @@
+lib/cli/aibomDefects.poku.js
+  h_0926447d100ad2 58-83,192-230
+lib/inventory/aiCollector.js
+  h_0926447d100ad2 1981-1992
+lib/inventory/depsUtils.js
+  h_0926447d100ad2 862-885,962-963,966-972
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "6dcc86345336a5ce3cdae796a4ede82351d0307b",
+  "prompts": {},
+  "humans": {
+    "h_0926447d100ad2": {
+      "author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
