@@ -1,0 +1,30 @@
+lib/core/propertySanitizer.js
+  h_0926447d100ad2 963-965,1299-1386
+lib/core/propertySanitizer.poku.js
+  h_0926447d100ad2 192-215
+lib/inventory/mcpConfigParser.js
+  h_0926447d100ad2 4,6,395-927,1161-1167,1193-1205
+lib/inventory/mcpConfigParser.poku.js
+  h_0926447d100ad2 1-4,9-10,552-764
+lib/stages/postgen/postgen.js
+  h_0926447d100ad2 234
+test/data/ai-agent-sandbox/privileged/.mcp.json
+  h_0926447d100ad2 1-26
+test/data/ai-agent-sandbox/scoped-docker/.mcp.json
+  h_0926447d100ad2 1-20
+test/data/ai-agent-sandbox/secret-args/mcp.json
+  h_0926447d100ad2 1-28
+test/data/ai-agent-sandbox/shell-docker/.mcp.json
+  h_0926447d100ad2 1-7
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "a8e01254d7e33547562d5313579e4bfda38eed85",
+  "prompts": {},
+  "humans": {
+    "h_0926447d100ad2": {
+      "author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
