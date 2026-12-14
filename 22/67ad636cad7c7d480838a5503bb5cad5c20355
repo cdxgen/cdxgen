@@ -1,0 +1,19 @@
+lib/inventory/transportConfig.poku.js
+  s_2768273afadbe1::t_e879a76a79d758 194-209,216-219
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "2267ad636cad7c7d480838a5503bb5cad5c20355",
+  "prompts": {},
+  "sessions": {
+    "s_2768273afadbe1": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3b183d6a-5759-4abf-9178-14d1ec90af16",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
