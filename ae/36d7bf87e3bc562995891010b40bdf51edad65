@@ -1,0 +1,14 @@
+contrib/check-jsr-size.js
+  h_0926447d100ad2 33-37
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "ae36d7bf87e3bc562995891010b40bdf51edad65",
+  "prompts": {},
+  "humans": {
+    "h_0926447d100ad2": {
+      "author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
