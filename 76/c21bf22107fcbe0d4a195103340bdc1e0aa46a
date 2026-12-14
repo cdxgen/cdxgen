@@ -1,0 +1,18 @@
+lib/inventory/traceRunner.js
+  h_0926447d100ad2 441-455
+lib/inventory/traceRunner.poku.js
+  h_0926447d100ad2 274-312
+types/lib/inventory/traceRunner.d.ts.map
+  h_0926447d100ad2 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "76c21bf22107fcbe0d4a195103340bdc1e0aa46a",
+  "prompts": {},
+  "humans": {
+    "h_0926447d100ad2": {
+      "author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
