@@ -1,0 +1,20 @@
+lib/stages/postgen/annotator.poku.js
+  h_0926447d100ad2 697-738
+lib/stages/postgen/annotator.js
+  h_0926447d100ad2 127-136,146-151
+lib/inventory/pqcMigration.poku.js
+  h_0926447d100ad2 1241-1284
+lib/inventory/pqcMigration.js
+  h_0926447d100ad2 868-873
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "b55a7de4e21f3a83c957513dfc2fab90e0ceac1f",
+  "prompts": {},
+  "humans": {
+    "h_0926447d100ad2": {
+      "author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
