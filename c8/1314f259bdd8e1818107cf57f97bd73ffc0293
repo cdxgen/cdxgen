@@ -1,0 +1,16 @@
+lib/inventory/communityAiConfigParser.js
+  h_0926447d100ad2 236-248,250-254,719-725,760,1339-1345
+lib/inventory/communityAiConfigParser.poku.js
+  h_0926447d100ad2 355-475
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "c81314f259bdd8e1818107cf57f97bd73ffc0293",
+  "prompts": {},
+  "humans": {
+    "h_0926447d100ad2": {
+      "author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
