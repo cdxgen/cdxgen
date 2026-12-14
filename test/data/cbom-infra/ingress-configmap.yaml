@@ -1,0 +1,25 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: ingress-nginx-controller
+  namespace: ingress-nginx
+data:
+  ssl-protocols: "TLSv1 TLSv1.2"
+  ssl-ciphers: "HIGH:!aNULL:!MD5"
+  ssl-ecdh-curve: "X25519MLKEM768:X25519"
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: ec-default
+spec:
+  secretName: ec-default
+  privateKey:
+    algorithm: ECDSA
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: unrelated
+data:
+  ssl-ciphers-note: "AES128-SHA"

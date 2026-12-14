@@ -1,0 +1,25 @@
+{
+  "projectPath": "",
+  "fileIndexes": {
+    "Sources/CryptoFx/main.swift": {
+      "obfuscatedSymbols": {
+        "Insecure": "s:9CryptoKit8InsecureO",
+        "MD5": "s:9CryptoKit8InsecureO3MD5V",
+        "P256": "s:9CryptoKit4P256O",
+        "KeyAgreement": "s:9CryptoKit4P256O12KeyAgreementO",
+        "CCCrypt(_:algorithm:options:key:keyLength:iv:input:inputLength:output:outputLength:)": "c:@F@CCCrypt",
+        "kCCAlgorithmDES": "c:@Ea@kCCAlgorithmAES128@kCCAlgorithmDES",
+        "kCCOptionPKCS7Padding": "c:@Ea@kCCOptionECB@kCCOptionPKCS7Padding"
+      },
+      "symbolLocations": {
+        "Insecure": [6],
+        "MD5": [6],
+        "P256": [11, 12],
+        "KeyAgreement": [11, 12],
+        "CCCrypt(_:algorithm:options:key:keyLength:iv:input:inputLength:output:outputLength:)": [19],
+        "kCCAlgorithmDES": [19],
+        "kCCOptionPKCS7Padding": [19]
+      }
+    }
+  }
+}

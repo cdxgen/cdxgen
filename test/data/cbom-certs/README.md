@@ -71,11 +71,15 @@ Provenance of the committed JSON:
   `trustinspector/report-1`), built from commit `bc4d5b27`, over the same
   rootfs.
 - `report-stateful-certs.json`: the `certs` mode of a trustinspector built
-  from this branch of cdxgen-plugins-bin (schema
-  `trustinspector/report-2`, toolVersion 4.5.0) over the eighteen issue
-  5040 certificates in a scratch rootfs; it is the capture that carries
-  the signature verdicts and the stateful key parameter sets the
-  certificate tests assert on.
+  from cdxgen-plugins-bin `main` @ `a62dc65b` (schema
+  `trustinspector/report-2`, toolVersion 4.6.0.dev, #5047) over the
+  eighteen committed issue 5040 certificates in a scratch rootfs; it is
+  the capture that carries the signature verdicts and the stateful key
+  parameter sets the certificate tests assert on. The HashML-DSA root
+  reports `selfSignedUnverified` and its leaf `issuersUnverified` by
+  design (RFC 9881 section 8.3 forbids HashML-DSA in certificates); every
+  other root verifies. Recapture without regenerating certificates by
+  running the `certs` command of gen.sh lines 349-368 over `generated/`.
 
 The generated certificates are re-created with fresh keys and serials on
 every run, so tests must compute the expected hashes from the committed

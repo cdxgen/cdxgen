@@ -46,6 +46,16 @@ export declare function privateKeyPemFormat(text: any): "ENCRYPTED-PKCS8" | "Ope
  */
 export declare function privateKeyMaterialSize(classification: object): number | undefined;
 /**
+ * Every private key of a PEM text, in file order: the container format and
+ * the algorithm facts each block states (algorithm OID, curve, size,
+ * encryption header). A bundle may carry several keys, and each is its own
+ * fact. No key bytes are returned.
+ *
+ * @param {string} pemText PEM text
+ * @returns {object[]} One `{format, ...facts}` per private-key block
+ */
+export declare function pemPrivateKeys(pemText: string): object[];
+/**
  * The canonical identity a private-key classification names: the same
  * identity the public key and the certificate of the same key carry, so a
  * PEM private key links to one algorithm component with them.

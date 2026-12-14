@@ -48,6 +48,16 @@ export declare function getDefaultPluginRuntime(): ReturnType<typeof resolveCdxg
  */
 export declare function setPluginsPathEnv(pluginRuntime?: ReturnType<typeof resolveCdxgenPlugins>): ReturnType<typeof resolveCdxgenPlugins>;
 /**
+ * The environment override command configured for a plugin tool, or
+ * undefined when the bundled binary is the one that runs. Lets callers
+ * tell an override (whose identity must be proven from the executed file)
+ * from the bundled default without duplicating the name table.
+ *
+ * @param {string} toolName Tool identifier.
+ * @returns {string|undefined} Configured override command
+ */
+export declare function pluginEnvCommand(toolName: string): string | undefined;
+/**
  * Resolve a known plugin binary path, honoring explicit environment overrides.
  *
  * @param {string} toolName Tool identifier.

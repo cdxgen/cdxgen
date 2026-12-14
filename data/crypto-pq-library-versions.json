@@ -1,0 +1,80 @@
+{
+  "$comment": "First version of each crypto library whose published packages offer a post-quantum API (#5008). A row states the implementation, the first version carrying the API, the release that proves it, and the package coordinates it matches: purl type, the namespaces it accepts (the Maven group; an empty string for a purl without one) and the package names, with the package that replaces a discontinued one (successors). A library with no row claims nothing. Bouncy Castle Java 1.79 is the first release with the FIPS-named ML-KEM, ML-DSA (including pre-hash) and SLH-DSA in the provider and lightweight API (https://www.bouncycastle.org/resources/latest-nist-pqc-standards-and-more-bouncy-castle-java-1-79/); bcprov-jdk15on stopped at 1.70, so a project on it moves to bcprov-jdk18on 1.79 or later. pyca/cryptography 47.0.0 added the ML-KEM and ML-DSA modules for builds against AWS-LC or BoringSSL only, and 48.0.0 is the first release whose PyPI wheels (built with OpenSSL 3.5 or later) expose them (https://cryptography.io/en/latest/changelog/). Go 1.24 added crypto/mlkem and the default X25519MLKEM768 TLS key exchange (https://go.dev/doc/go1.24); its standard library appears as pkg:golang/stdlib, and the toolchain as pkg:golang/go or pkg:generic/go.",
+  "libraries": [
+    {
+      "id": "bcprov@1.79",
+      "packages": [
+        {
+          "purlType": "maven",
+          "names": [
+            "bcprov-jdk18on",
+            "bcprov-jdk15on",
+            "bcprov-jdk15to18"
+          ],
+          "namespaces": [
+            "org.bouncycastle"
+          ],
+          "successors": {
+            "bcprov-jdk15on": "bcprov-jdk18on"
+          }
+        }
+      ],
+      "firstPqVersion": "1.79",
+      "algorithms": [
+        "ML-KEM",
+        "ML-DSA",
+        "SLH-DSA"
+      ],
+      "source": "https://www.bouncycastle.org/resources/latest-nist-pqc-standards-and-more-bouncy-castle-java-1-79/"
+    },
+    {
+      "id": "cryptography@48.0.0",
+      "packages": [
+        {
+          "purlType": "pypi",
+          "names": [
+            "cryptography"
+          ],
+          "namespaces": [
+            ""
+          ]
+        }
+      ],
+      "firstPqVersion": "48.0.0",
+      "algorithms": [
+        "ML-KEM",
+        "ML-DSA"
+      ],
+      "source": "https://cryptography.io/en/latest/changelog/"
+    },
+    {
+      "id": "go@1.24",
+      "packages": [
+        {
+          "purlType": "golang",
+          "names": [
+            "stdlib",
+            "go"
+          ],
+          "namespaces": [
+            ""
+          ]
+        },
+        {
+          "purlType": "generic",
+          "names": [
+            "go"
+          ],
+          "namespaces": [
+            ""
+          ]
+        }
+      ],
+      "firstPqVersion": "1.24",
+      "algorithms": [
+        "ML-KEM"
+      ],
+      "source": "https://go.dev/doc/go1.24"
+    }
+  ]
+}

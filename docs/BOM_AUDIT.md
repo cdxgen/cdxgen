@@ -812,6 +812,11 @@ Rules that evaluate cryptographic assets in a CBOM for weak or deprecated algori
 | CBC-013 | high     | Certificate issued under an ECDSA P-256 CA key, matched by `issuerSpkiSha256` or `authorityKeyId`       |
 | CBS-007 | medium   | TLS group configuration in nginx, Apache, openssl.cnf or java.security that leaves out post-quantum key exchange |
 | CBS-008 | low      | Observed TLS client offered no post-quantum key exchange (a `dynamic-<host>-<port>` service with `cdx:crypto:tls:pqOutcome` of `not-offered`) |
+| CBS-009 | high     | TLS cipher suite list with static RSA key exchange (`TLS_RSA_WITH_*`, or an OpenSSL name with no ECDHE/DHE part such as `AES128-SHA`), which has no forward secrecy |
+| CBS-010 | medium   | `java.security` `jdk.tls.disabledAlgorithms` list that leaves out SSLv3, TLSv1, TLSv1.1, RC4, DES, 3DES or MD5; an explicit list replaces the JDK default |
+| CBS-011 | high     | OpenSSH KexAlgorithms, Ciphers, MACs or HostKeyAlgorithms that name a 1024-bit or SHA-1 MODP group, a CBC cipher, an MD5 or SHA-1 MAC, or an `ssh-dss` host key |
+| CBS-012 | high     | strongSwan or libreswan IKE or ESP proposal naming 3DES, MD5, SHA-1 or a 1024-bit MODP group |
+| CBS-013 | critical | Certificate with a test or sample platform-key marker ("DO NOT TRUST", "DO NOT SHIP", "Test PK", "Test Platform Key"; the PKfail class, CVE-2024-8105) in a firmware context: the BOM holds a `firmware` component, or the certificate carries a Secure Boot or UEFI variable-store property |
 
 CBC-008 reads `cdx:crypto:rsaPublicExponent` on public-key components (FIPS
 186-5 section 5.1 item (e) and appendix A.1.1: the exponent is odd and

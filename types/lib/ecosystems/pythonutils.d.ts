@@ -64,14 +64,32 @@ export declare function isFirstPartyModule(src: string, name: string, listedDirs
  */
 export declare function hasPythonSources(src: string, options?: Object): boolean;
 /**
+ * Map the top-level import names that installed distributions provide to the
+ * names of those distributions.
+ *
+ * The module a program imports need not share the name of the distribution
+ * that installs it: `import oqs` comes from `liboqs-python`, while `oqs` on
+ * PyPI is an unrelated project. When an environment holds the installed
+ * distributions, their `top_level.txt`, or the paths their `RECORD` lists,
+ * say exactly which distribution provides which module. A module that more
+ * than one installed distribution provides is left out, since the files do
+ * not say which one the program uses.
+ *
+ * @param {string[]} baseDirs Virtual environments, prefixes or project directories
+ * @returns {Map<string, string>} Distribution name keyed by lower-case module name
+ */
+export declare function mapInstalledPyModules(baseDirs: string[]): Map<string, string>;
+/**
  * Method to find python modules by parsing the imports and then checking with PyPI to obtain the latest version
  *
  * @param {string} src directory
  * @param {Array} epkgList Existing package list
  * @param {Object} options CLI options
+ * @param {string[]} [installDirs] Virtual environments whose installed
+ *   distributions name the distribution behind an imported module
  * @returns List of packages
  */
-export declare function getPyModules(src: string, epkgList: any[], options: Object): Promise<{
+export declare function getPyModules(src: string, epkgList: any[], options: Object, installDirs?: string[]): Promise<{
     allImports: {};
     pkgList: any;
     dependenciesList: {
@@ -154,9 +172,9 @@ export declare function pipRequirementForComponent(apkg: Object, basePath: strin
  */
 export declare function resolvePipArgPaths(args: string[], baseDir: string): string[];
 export declare function getPipTreeForPackages(basePath: any, pkgList: any, tempVenvDir: any, parentComponent: any, getTreeWithPluginFn: any): {
-    failedPkgList?: undefined;
     rootList?: undefined;
     dependenciesList?: undefined;
+    failedPkgList?: undefined;
 } | {
     failedPkgList: any[];
     rootList: {

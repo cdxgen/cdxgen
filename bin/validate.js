@@ -90,12 +90,12 @@ const args = _yargs
     alias: "b",
     type: "string",
     description:
-      "Comma-separated list of compliance benchmark aliases to include in the scorecards (scvs, scvs-l1, scvs-l2, scvs-l3, cra, cisa, cisa-ai). Defaults to all.",
+      "Comma-separated list of compliance benchmark aliases to include in the scorecards (scvs, scvs-l1, scvs-l2, scvs-l3, cra, cisa, cisa-ai, cbom-completeness). Defaults to all; cbom-completeness is scored by default only for a BOM with cryptographic assets.",
   })
   .option("categories", {
     type: "string",
     description:
-      "Comma-separated list of compliance rule categories to evaluate (compliance-scvs, compliance-cra, compliance-cisa, compliance-cisa-ai). Defaults to all.",
+      "Comma-separated list of compliance rule categories to evaluate (compliance-scvs, compliance-cra, compliance-cisa, compliance-cisa-ai, cbom-completeness). Defaults to all; the cbom-completeness rules run by default only on a BOM with cryptographic assets.",
   })
   .option("min-severity", {
     type: "string",

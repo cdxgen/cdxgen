@@ -54,6 +54,17 @@ export declare const PQC_RISK_REF_ID_PREFIX = "risk-pqc-";
  */
 export declare function namedGroupKeySize(name: string): number | undefined;
 /**
+ * Whether an algorithm asset is post-quantum or otherwise quantum-safe by
+ * design: a post-quantum OID (FIPS 203/204/205, a composite, LMS or XMSS),
+ * or a family data/pqc-migration.json lists as quantum-safe (ML-KEM,
+ * ML-DSA, SLH-DSA, AES, SHA-2, ...), read from algorithmFamily or resolved
+ * from the name. Such an asset carries no IR 8547 class.
+ *
+ * @param {Object} component An algorithm component
+ * @returns {boolean} true for a quantum-safe algorithm
+ */
+export declare function isQuantumSafeAlgorithm(component: Object): boolean;
+/**
  * A name in lower case with only ASCII letters and digits kept, the form the
  * `names` tables of data/pqc-migration.json use.
  *
@@ -102,6 +113,22 @@ export declare function classifyPqcCryptoAsset(component: object, algorithmsByRe
     minimumKeySize?: number;
 } | undefined;
 /**
+ * Every component of a components array and of the `components` nested in
+ * them, depth first, parents before their children.
+ *
+ * @param {Object[]} components A components array; anything else is empty
+ * @param {Object[]} [into] The array to append to
+ * @returns {Object[]} The flattened components
+ */
+export declare function flattenComponents(components: Object[], into?: Object[]): Object[];
+/**
+ * The cryptographic-asset components of a BOM, nested ones included.
+ *
+ * @param {Object} bomJson A BOM
+ * @returns {Object[]} The cryptographic-asset components
+ */
+export declare function cryptoAssetComponents(bomJson: Object): Object[];
+/**
  * Build the risks.risks[] entries for the quantum-vulnerable and weak
  * cryptographic assets of a 1.x-shaped internal BOM: one per asset with a
  * bom-ref (an asset without one could not be referenced from `affects`), in
@@ -146,10 +173,58 @@ export declare function applyPqcReplacementProperties(bomJson: Object): Object;
  * unclassified assets gain nothing, matching the risks section.
  *
  * The properties repeat the risk entry's, so both outputs stay one fact set.
- * A component that already carries `cdx:crypto:pqc:class` is left alone.
+ * Classification properties a component already carries (the class, its
+ * dates, source and transition, and the hybrid-constituent mark) are
+ * removed and computed again, so a foreign BOM cannot hand-write its own
+ * exemption and a second run gives the same result as the first. The
+ * hybrid-constituent marks are then written by
+ * applyHybridConstituentProperties.
  *
  * @param {Object} bomJson The BOM model postProcess works on
  * @returns {Object} The same BOM with the classification properties added
  */
 export declare function applyPqcComponentProperties(bomJson: Object): Object;
+/**
+ * The bom-refs a cryptographic asset names in its cryptoProperties: the
+ * algorithms of its cipher suites, its algorithmRef and other `*Ref`
+ * fields, and its relatedCryptographicAssets entries.
+ *
+ * @param {Object} component A component
+ * @returns {string[]} The referenced bom-refs, in document order
+ */
+export declare function cryptoReferences(component: Object): string[];
+/**
+ * Whether a component is a hybrid combiner: an algorithm whose primitive is
+ * `combiner`, or one named after a hybrid TLS group (X25519MLKEM768,
+ * SecP256r1MLKEM768, SecP384r1MLKEM1024) that a foreign BOM described with
+ * another primitive.
+ *
+ * @param {Object} component A component
+ * @returns {boolean} true for a combiner
+ */
+export declare function isHybridCombiner(component: Object): boolean;
+/**
+ * Marks the classical half of a hybrid combiner (#5051): a
+ * quantum-vulnerable key-establishment algorithm whose every use in the BOM
+ * is as a half of a combiner with a post-quantum partner (the x25519 of an
+ * X25519MLKEM768 combiner a TLS protocol then depends on) gains
+ * `cdx:crypto:pqc:hybridConstituent=<partner OID or name>`. IR 8547 section
+ * 3.2.1 approves a composite scheme with one approved input, so that half is
+ * not a quantum-vulnerable key establishment on its own; the migration rules
+ * read the mark and stay silent on it.
+ *
+ * A use is any reference to the algorithm's bom-ref: a `dependsOn` or
+ * `provides` entry of the dependency graph, a cipher suite's algorithms, an
+ * `algorithmRef` or other `*Ref` field, and a relatedCryptographicAssets
+ * entry. One reference from anything but a qualifying combiner (a TLS 1.2
+ * protocol that depends on x25519 directly) leaves the algorithm unmarked,
+ * so it keeps its findings. A combiner's halves are its `dependsOn` row;
+ * a combiner named after a hybrid TLS group with no row of its own takes
+ * the halves its group name states, matched by name.
+ *
+ * @param {Object} bomJson The BOM model
+ * @param {Map<string, Object>} [byRef] bom-ref to component, rebuilt when omitted
+ * @returns {Object} The same BOM
+ */
+export declare function applyHybridConstituentProperties(bomJson: Object, byRef?: Map<string, Object>): Object;
 //# sourceMappingURL=pqcMigration.d.ts.map

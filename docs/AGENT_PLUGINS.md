@@ -16,7 +16,7 @@ A client marked "not yet tested" should load the plugin according to its own doc
 | Cursor              | Not yet tested                                                                                                                 |
 | Gemini CLI          | Not yet tested                                                                                                                 |
 | Kiro                | Not yet tested                                                                                                                 |
-| opencode            | Lists all 14 skills when its `skills` setting points at the skills folder (opencode 1.19.0). Skill invocation is not yet tested. |
+| opencode            | Lists all 15 skills when its `skills` setting points at the skills folder (opencode 1.19.0). Skill invocation is not yet tested. |
 
 ## Claude Code
 
@@ -113,13 +113,13 @@ opencode does not look inside plugin folders. It reads skills from `.opencode/sk
 }
 ```
 
-`opencode debug skill` then lists all 14 skills. Update by pulling the checkout. opencode loads skills on demand through its skill tool, so describe the task or ask for the skill by name. The skills link to `../../reference/safety.md`, so keep the `reference/` folder beside `skills/`. The hooks, the `bom-reviewer` agent and `userConfig` do not apply.
+`opencode debug skill` then lists all 15 skills. Update by pulling the checkout. opencode loads skills on demand through its skill tool, so describe the task or ask for the skill by name. The skills link to `../../reference/safety.md`, so keep the `reference/` folder beside `skills/`. The hooks, the `bom-reviewer` agent and `userConfig` do not apply.
 
 ## Differences between clients
 
 | Part of the plugin            | Claude Code | Other clients                                              |
 | ----------------------------- | ----------- | ---------------------------------------------------------- |
-| 14 skills                     | yes         | yes                                                        |
+| 15 skills                     | yes         | yes                                                        |
 | `reference/safety.md`         | yes         | yes, as a file the skills link to                          |
 | `bom-signing` and `dependency-track-upload` only on request | yes, through `disable-model-invocation` | not known; a client that ignores the setting may let the agent choose them itself |
 | `bom-reviewer` agent          | yes         | no                                                         |

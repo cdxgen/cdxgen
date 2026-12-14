@@ -57,6 +57,13 @@ import {
   getUnpackagedSharedLibraryComponents,
 } from "../lib/inventory/inventoryStats.js";
 import {
+  cbomCsv,
+  classifyBomForPqcView,
+  diffCboms,
+  PQC_MIGRATION_ACTIONS,
+  pqcMigrationGroups,
+} from "../lib/inventory/pqcView.js";
+import {
   importProtobomModule,
   isProtoBomPath,
 } from "../lib/inventory/protobomLoader.js";
@@ -1436,7 +1443,93 @@ cdxgenRepl.defineCommand("certs", {
   },
 });
 cdxgenRepl.defineCommand("pqc", {
-  help: "print the post-quantum migration view: class, CNSA status, replacement and agility per algorithm, with the project agility summary",
+  help: `print the post-quantum migration view: the six advisory actions, then class, CNSA status, replacement and agility per algorithm. .pqc <action> lists every item of one action (${PQC_MIGRATION_ACTIONS.map((action) => action.id).join(", ")})`,
+  action(actionId) {
+    const interactiveBom = getInteractiveBom();
+    if (!interactiveBom) {
+      console.log(
+        "⚠ No BOM is loaded. Use .import command to import an existing BOM",
+      );
+      this.displayPrompt();
+      return;
+    }
+    // A BOM another tool wrote carries no classification: classify a copy
+    // on read, as a direct cdx-audit does.
+    const classifiedBom = classifyBomForPqcView(interactiveBom);
+    const wanted = `${actionId || ""}`.trim().toLowerCase();
+    if (!wanted) {
+      printPqcMigrationTable(classifiedBom);
+      this.displayPrompt();
+      return;
+    }
+    const group = pqcMigrationGroups(classifiedBom).find(
+      (entry) => entry.id === wanted,
+    );
+    if (!group) {
+      console.log(
+        `Unknown action '${wanted}'. Use one of: ${PQC_MIGRATION_ACTIONS.map((action) => action.id).join(", ")}`,
+      );
+      this.displayPrompt();
+      return;
+    }
+    console.log(`${group.title}: ${group.items.length} item(s)`);
+    console.log(`  ${group.detail}`);
+    for (const entry of group.items) {
+      console.log(
+        `  - ${entry.name || entry.ref} (${entry.note}) - ${entry.step}`,
+      );
+    }
+    if (group.notAssessed) {
+      console.log(`  not assessed: ${group.notAssessed}`);
+    }
+    this.displayPrompt();
+  },
+});
+cdxgenRepl.defineCommand("pqcdiff", {
+  help: "compare the loaded CBOM with another CBOM file (.pqcdiff <old-bom.json>): crypto assets added, removed or changed since",
+  action(otherPath) {
+    const interactiveBom = getInteractiveBom();
+    if (!interactiveBom || !otherPath) {
+      console.log(
+        "Usage: .pqcdiff <old-bom.json> (with a CBOM loaded via .import)",
+      );
+      this.displayPrompt();
+      return;
+    }
+    try {
+      const otherBom = JSON.parse(readFileSync(otherPath, "utf-8"));
+      // Both sides are classified on read, so a foreign BOM that carries
+      // no classification does not show every asset as changed.
+      const diff = diffCboms(
+        classifyBomForPqcView(toCycloneDxLikeBom(otherBom)),
+        classifyBomForPqcView(interactiveBom),
+      );
+      console.log(
+        `Added: ${diff.added.length}, removed: ${diff.removed.length}, changed: ${diff.changed.length}`,
+      );
+      for (const asset of diff.added) {
+        console.log(`  + ${asset.name || asset["bom-ref"]}`);
+      }
+      for (const asset of diff.removed) {
+        console.log(`  - ${asset.name || asset["bom-ref"]}`);
+      }
+      for (const entry of diff.changed) {
+        const facts = entry.changes
+          .map(
+            (change) =>
+              `${change.fact} ${change.before ?? "(none)"} -> ${change.after ?? "(none)"}`,
+          )
+          .join("; ");
+        console.log(`  ~ ${entry.name || entry.ref}: ${facts}`);
+      }
+    } catch (error) {
+      console.log(`Could not read ${otherPath}: ${error.message}`);
+    }
+    this.displayPrompt();
+  },
+});
+cdxgenRepl.defineCommand("cryptocsv", {
+  help: "print the crypto inventory as CSV (one row per algorithm use) for the loaded BOM",
   action() {
     const interactiveBom = getInteractiveBom();
     if (!interactiveBom) {
@@ -1446,7 +1539,7 @@ cdxgenRepl.defineCommand("pqc", {
       this.displayPrompt();
       return;
     }
-    printPqcMigrationTable(interactiveBom);
+    console.log(cbomCsv(interactiveBom));
     this.displayPrompt();
   },
 });

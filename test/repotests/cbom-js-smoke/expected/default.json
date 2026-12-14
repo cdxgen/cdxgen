@@ -34,7 +34,7 @@
         ],
         "occurrences": [
           {
-            "additionalContext": "primitive=ae",
+            "additionalContext": "nameSource=literal; primitive=ae; cryptoFunction=encrypt",
             "line": 16,
             "location": "src/crypto.js",
             "symbol": "node:crypto.createCipheriv"
@@ -93,7 +93,7 @@
         ],
         "occurrences": [
           {
-            "additionalContext": "primitive=mac",
+            "additionalContext": "nameSource=literal; primitive=mac; cryptoFunction=tag",
             "line": 4,
             "location": "src/crypto.js",
             "symbol": "node:crypto.createHmac"
@@ -152,7 +152,7 @@
         ],
         "occurrences": [
           {
-            "additionalContext": "primitive=kdf",
+            "additionalContext": "primitive=kdf; cryptoFunction=keyderive",
             "line": 12,
             "location": "src/crypto.js",
             "symbol": "node:crypto.pbkdf2Sync"
@@ -214,13 +214,13 @@
         ],
         "occurrences": [
           {
-            "additionalContext": "primitive=hash",
+            "additionalContext": "nameSource=literal; primitive=hash",
             "line": 4,
             "location": "src/crypto.js",
             "symbol": "node:crypto.createHmac:hash"
           },
           {
-            "additionalContext": "primitive=hash",
+            "additionalContext": "nameSource=literal; primitive=hash",
             "line": 12,
             "location": "src/crypto.js",
             "symbol": "node:crypto.pbkdf2Sync:hash"
@@ -288,7 +288,7 @@
         ],
         "occurrences": [
           {
-            "additionalContext": "primitive=hash",
+            "additionalContext": "nameSource=literal; primitive=hash; cryptoFunction=digest",
             "line": 8,
             "location": "src/crypto.js",
             "symbol": "node:crypto.createHash"

@@ -1,4 +1,21 @@
 /**
+ * Strip a trailing Windows executable suffix from a binary name.
+ *
+ * @param {string} name Binary name
+ * @returns {string} Name without a trailing `.exe`, `.bat`, or `.cmd`
+ */
+export declare function trimWindowsSuffix(name: string): string;
+/**
+ * Name a tool the way the registry keys it: the basename without a Windows
+ * executable suffix, and without the `-cdxgen-<os>-<arch>` suffix of a
+ * bundled cdxgen-plugins-bin helper, so `trivy-cdxgen-linux-amd64` is `trivy`
+ * on every platform and matches its plugin manifest entry.
+ *
+ * @param {string} name Tool name as invoked (a bare name or a path)
+ * @returns {string} Tool name
+ */
+export declare function toolNameOf(name: string): string;
+/**
  * Record an external tool cdxgen executed. The first version seen wins unless
  * it was unknown, so an enriched probe never overwrites a concrete version
  * with `undefined` and a later concrete version fills an earlier gap.

@@ -225,6 +225,22 @@ export declare function collectSwiftInfo(dir: string): {
     version: string;
 } | undefined;
 /**
+ * The real path of the executable a command name runs, looked up on PATH as
+ * the shell would, or undefined when it cannot be found.
+ *
+ * @param {string} command command name or path
+ * @param {Object} [options] Lookup options
+ * @param {boolean} [options.wholeName] Take the command as one file name,
+ *   for a path that may hold spaces, instead of its first word
+ * @param {boolean} [options.executable] Skip, like the shell does, a file
+ *   the current user may not execute (POSIX only)
+ * @returns {string|undefined}
+ */
+export declare function resolveExecutable(command: string, options?: {
+    wholeName?: boolean;
+    executable?: boolean;
+}): string | undefined;
+/**
  * Whether a Ruby executable is one the operating system or a package manager
  * that patches it owns. Distros backport fixes under the old upstream version,
  * so its version must not be matched against upstream advisories by CPE.

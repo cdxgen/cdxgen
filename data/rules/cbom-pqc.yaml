@@ -25,6 +25,7 @@
     ? components[
         cryptoProperties.assetType = 'algorithm'
         and $prop($, 'cdx:crypto:pqc:class') = 'quantum-vulnerable-key-establishment'
+        and $not($exists(properties[name = 'cdx:crypto:pqc:hybridConstituent'].value))
       ]
   location: |
     {
@@ -260,6 +261,7 @@
       components[
         cryptoProperties.assetType = 'algorithm'
         and $prop($, 'cdx:crypto:pqc:class') in ['quantum-vulnerable-public-key', 'quantum-vulnerable-signature', 'quantum-vulnerable-key-establishment']
+        and $not($exists(properties[name = 'cdx:crypto:pqc:hybridConstituent'].value))
       ]."bom-ref"
   condition: |
     (
@@ -317,6 +319,7 @@
       components[
         cryptoProperties.assetType = 'algorithm'
         and $prop($, 'cdx:crypto:pqc:class') in ['quantum-vulnerable-public-key', 'quantum-vulnerable-signature']
+        and $not($exists(properties[name = 'cdx:crypto:pqc:hybridConstituent'].value))
       ]."bom-ref"
     repositoryKeyRefs: |
       (
@@ -385,6 +388,7 @@
   condition: |
     components[
       $exists(properties[name = 'cdx:crypto:cnsa:status'].value[$ = 'outside-cnsa'])
+      and $not($prop($, 'cdx:crypto:pqc:hybridConstituent') = '2.16.840.1.101.3.4.4.3')
     ]
   location: |
     {

@@ -1,0 +1,9 @@
+kafka:
+  security:
+    protocol: PLAINTEXT
+database:
+  sslmode: require
+redis:
+  url: rediss://cache.internal:6379/0
+tls:
+  minVersion: TLSv1.2
