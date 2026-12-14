@@ -1,0 +1,36 @@
+types/lib/ecosystems/parsers-misc.d.ts.map
+  h_0926447d100ad2 1
+lib/ecosystems/parsers-misc.poku.js
+  h_0926447d100ad2 1762-1764,1774-1777,1980-1982,2095-2110
+test/data/helm-same-name-chart-a/values.yaml
+  h_0926447d100ad2 1
+docs/CUSTOM_PROPERTIES.md
+  h_0926447d100ad2 2854,2857,2859
+test/data/helm-same-name-chart-b/values.yaml
+  h_0926447d100ad2 1
+test/data/helm-same-name-chart-b/Chart.yaml
+  h_0926447d100ad2 1-5
+test/data/compose-windows-volume.yml
+  h_0926447d100ad2 1-6
+test/data/helm-same-name-chart-a/Chart.yaml
+  h_0926447d100ad2 1-5
+types/lib/cli/managedBom.d.ts.map
+  h_0926447d100ad2 1
+lib/cli/managedBom.js
+  h_0926447d100ad2 1440-1443,1447,1451-1457,1460,1466-1471,1485,1498,1517-1518,1598-1607,1659-1675
+lib/cli/workloadBom.poku.js
+  h_0926447d100ad2 216,224-226,340-444
+lib/ecosystems/parsers-misc.js
+  h_0926447d100ad2 2879-2883,2885,2887-2888
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "ddfbae243859c07d48d95683ea13cd5b1a01a51e",
+  "prompts": {},
+  "humans": {
+    "h_0926447d100ad2": {
+      "author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
