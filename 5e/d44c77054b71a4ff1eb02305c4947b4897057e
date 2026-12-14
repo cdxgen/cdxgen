@@ -1,0 +1,24 @@
+data/rules/ai-bom.yaml
+  h_0926447d100ad2 219,254
+data/rules/mcp-servers.yaml
+  h_0926447d100ad2 496
+docs/BOM_AUDIT.md
+  h_0926447d100ad2 541-542
+lib/stages/postgen/auditBom.poku.js
+  h_0926447d100ad2 260-262,304-310,320-379,1630-1693
+lib/stages/postgen/ruleEngine.js
+  h_0926447d100ad2 596-599,702-726
+lib/stages/postgen/ruleEngine.poku.js
+  h_0926447d100ad2 6-10,191-205
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "5ed44c77054b71a4ff1eb02305c4947b4897057e",
+  "prompts": {},
+  "humans": {
+    "h_0926447d100ad2": {
+      "author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
