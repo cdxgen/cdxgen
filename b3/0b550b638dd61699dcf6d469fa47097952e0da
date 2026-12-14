@@ -1,0 +1,24 @@
+lib/validator/bomValidator.js
+  h_0926447d100ad2 856-898,909-914,918-953,956-960,1045-1058,1092,1098
+lib/validator/bomValidator.poku.js
+  h_0926447d100ad2 774-1029
+test/data/cyclonedx-2.0-read/deep-check-exceptions.json
+  h_0926447d100ad2 3-4
+types/lib/cli/index.d.ts.map
+  h_0926447d100ad2 1
+types/lib/validator/bomValidator.d.ts
+  h_0926447d100ad2 53-66
+types/lib/validator/bomValidator.d.ts.map
+  h_0926447d100ad2 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "b30b550b638dd61699dcf6d469fa47097952e0da",
+  "prompts": {},
+  "humans": {
+    "h_0926447d100ad2": {
+      "author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
