@@ -1,0 +1,16 @@
+data/cnsa-algorithms.json
+  h_0926447d100ad2 6
+lib/inventory/cnsa.poku.js
+  h_0926447d100ad2 39-48
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "b0e975579fa84c4960bc0adee1d30584c4cb9024",
+  "prompts": {},
+  "humans": {
+    "h_0926447d100ad2": {
+      "author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
