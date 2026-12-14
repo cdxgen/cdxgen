@@ -1,0 +1,24 @@
+docs/CUSTOM_PROPERTIES.md
+  h_0926447d100ad2 2837,2852,2854,2857
+lib/ecosystems/parsers-misc.js
+  h_0926447d100ad2 1898-1899,2045-2079,2487,2502-2504,2650-2651,2653-2659,2688-2694,2715-2721,2806,2809-2815
+lib/ecosystems/parsers-misc.poku.js
+  h_0926447d100ad2 1708-1710,1761-1823
+test/data/workload-podtemplate.yaml
+  h_0926447d100ad2 1-13
+test/data/workload-socket-mounts.yaml
+  h_0926447d100ad2 1-40
+test/data/workload-templated-security.yaml
+  h_0926447d100ad2 1-13
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "c4fabdcaf57b5b2c3adcb008ed94f7a9c309daa8",
+  "prompts": {},
+  "humans": {
+    "h_0926447d100ad2": {
+      "author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}

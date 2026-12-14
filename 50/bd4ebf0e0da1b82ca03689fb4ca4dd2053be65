@@ -1,0 +1,24 @@
+test/data/workload-gpu-dra-nvidia.yaml
+  h_0926447d100ad2 1-42
+test/data/workload-gpu-sharing-arbitrary.yaml
+  h_0926447d100ad2 1-28
+test/data/workload-gpu-dra-wrong-ns.yaml
+  h_0926447d100ad2 1-36
+docs/CUSTOM_PROPERTIES.md
+  h_0926447d100ad2 2861-2862
+lib/ecosystems/parsers-misc.js
+  h_0926447d100ad2 2009-2045,2304,2346,2358,2365,2384-2386,2401-2414,2972-2974,3166
+lib/ecosystems/parsers-misc.poku.js
+  h_0926447d100ad2 1927-1954,1977-2021
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "50bd4ebf0e0da1b82ca03689fb4ca4dd2053be65",
+  "prompts": {},
+  "humans": {
+    "h_0926447d100ad2": {
+      "author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
