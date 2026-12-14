@@ -1,0 +1,54 @@
+data/rules/ai-agent-governance.yaml
+  h_0926447d100ad2 323-414
+data/rules/mcp-servers.yaml
+  h_0926447d100ad2 510-615
+docs/AGENTIC_INVENTORY.md
+  h_0926447d100ad2 59
+docs/AI_BOM.md
+  h_0926447d100ad2 61-62
+docs/BOM_AUDIT.md
+  h_0926447d100ad2 490-494,509-510
+docs/CUSTOM_PROPERTIES.md
+  h_0926447d100ad2 179-183,1960,1963,1967,1976,2482-2483,2492
+docs/MCP.md
+  h_0926447d100ad2 98-100,114-115
+lib/core/propertySanitizer.poku.js
+  h_0926447d100ad2 1
+lib/inventory/communityAiConfigParser.js
+  h_0926447d100ad2 51-54,222-252,378-380,740-759,1251-1337,1346-1360,1389-1395,2102-2105
+lib/inventory/communityAiConfigParser.poku.js
+  h_0926447d100ad2 1-7,10,18-19,24-35,166-399
+lib/inventory/mcpConfigParser.js
+  h_0926447d100ad2 1314-1380,1387,1446-1459,1510-1513,1529,1534-1541
+lib/inventory/mcpConfigParser.poku.js
+  h_0926447d100ad2 1,766-895
+lib/stages/postgen/auditBom.poku.js
+  h_0926447d100ad2 2553-2737
+test/data/ai-agent-sandbox/claude-bypass/.claude/settings.json
+  h_0926447d100ad2 1-11
+test/data/ai-agent-sandbox/claude-default/.claude/settings.json
+  h_0926447d100ad2 1-11
+test/data/ai-agent-sandbox/claude-jsonc/.claude/settings.local.json
+  h_0926447d100ad2 1-10
+test/data/ai-agent-sandbox/codex-danger/.codex/config.toml
+  h_0926447d100ad2 1-2
+test/data/ai-agent-sandbox/codex-workspace-write/.codex/config.toml
+  h_0926447d100ad2 1-2
+test/data/ai-agent-sandbox/opencode-allow/.opencode/agents/release.md
+  h_0926447d100ad2 1-7
+test/data/ai-agent-sandbox/opencode-allow/opencode.json
+  h_0926447d100ad2 1-23
+test/data/ai-agent-sandbox/opencode-ask/opencode.json
+  h_0926447d100ad2 1-13
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "9b12f92ff455005b7b4dced0e56e7e5e7fd40163",
+  "prompts": {},
+  "humans": {
+    "h_0926447d100ad2": {
+      "author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
