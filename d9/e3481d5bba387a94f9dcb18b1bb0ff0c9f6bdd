@@ -1,0 +1,14 @@
+lib/ecosystems/parsers-python.poku.js
+  h_0926447d100ad2 2368-2372,2374
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "d9e3481d5bba387a94f9dcb18b1bb0ff0c9f6bdd",
+  "prompts": {},
+  "humans": {
+    "h_0926447d100ad2": {
+      "author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
