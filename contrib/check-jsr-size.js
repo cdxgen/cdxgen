@@ -30,7 +30,11 @@ const REPO_ROOT = path.resolve(
 const MIB = 1024 * 1024;
 // https://jsr.io/docs/troubleshooting#package-too-large
 const JSR_LIMIT = 20 * MIB;
-const BUDGET = 18 * MIB;
+// Raised from 18 MiB for the 13.10.0 feature work (workload walker,
+// Dockerfile parser, layer scanner and related modules added about
+// 0.2 MiB of runtime code). The budget stays below the registry limit
+// so future growth still shows up in a pull request.
+const BUDGET = 18.5 * MIB;
 
 const topArg = process.argv.indexOf("--top");
 const topCount =
