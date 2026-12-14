@@ -1,0 +1,16 @@
+lib/inventory/mcpConfigParser.js
+  h_0926447d100ad2 347-378,399,890
+lib/inventory/mcpConfigParser.poku.js
+  h_0926447d100ad2 850-873
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "b2575151f5747206fd6f90715d57e1c2546a84da",
+  "prompts": {},
+  "humans": {
+    "h_0926447d100ad2": {
+      "author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
