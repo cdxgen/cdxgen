@@ -1,3 +1,13 @@
+# Build arguments used by FROM instructions are declared before the first
+# FROM, which is where Docker makes them available to FROM lines.
+ARG BASE_IMAGE=docker.io/hello-world@sha256:1234567890abcdef
+ARG BASE_IMAGE_LATEST=docker.io/hello-world:latest@sha256:1234567890abcdef
+ARG IMAGE_REGISTRY=docker.io
+ARG IMAGE_NAME=hello-world
+ARG IMAGE_TAG="latest"
+ARG IMAGE_PATH=$IMAGE_NAME:$IMAGE_TAG
+ARG BASE_IMAGE_WITHOUT_DEFAULT
+
 # image statement
 FROM hello-world
 
@@ -17,22 +27,15 @@ FROM hello-world:latest@sha256:1234567890abcdef
 FROM HELLO as WORLD
 
 # image statement with base image name from build arg
-ARG BASE_IMAGE=docker.io/hello-world@sha256:1234567890abcdef
 FROM $BASE_IMAGE
 
 # image statement with base image name from build arg with curly braces
-ARG BASE_IMAGE=docker.io/hello-world:latest@sha256:1234567890abcdef
-FROM ${BASE_IMAGE}
+FROM ${BASE_IMAGE_LATEST}
 
 # image statement with multiple build args
-ARG IMAGE_REGISTRY=docker.io
-ARG IMAGE_NAME=hello-world
-ARG IMAGE_TAG="latest"
-ARG IMAGE_PATH=$IMAGE_NAME:$IMAGE_TAG
 FROM $IMAGE_REGISTRY/$IMAGE_PATH
 
 # image statement with base image name from build arg without default
-ARG BASE_IMAGE_WITHOUT_DEFAULT
 FROM $BASE_IMAGE_WITHOUT_DEFAULT
 
 # Commented out image statement

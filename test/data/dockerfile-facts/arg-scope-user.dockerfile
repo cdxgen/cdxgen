@@ -1,0 +1,3 @@
+ARG APP_USER=appuser
+FROM alpine:3.20
+USER $APP_USER

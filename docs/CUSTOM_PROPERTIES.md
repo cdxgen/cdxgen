@@ -2082,7 +2082,14 @@ property means the fact was not observed in the final stage. In particular,
 and inherits none, and it is never synthesised as `root` from absence. An
 unresolved `USER` reference, such as `USER $UID` with no matching build
 argument, is reported as `unknown` so that absence and unresolved stay
-distinct. `cdx:dockerfile:insecureRun` is `true` when a final stage `RUN`
+distinct. Build argument expansion follows the scope Docker applies: a
+`FROM` line expands only arguments declared before the first `FROM`, and
+instructions inside a stage expand that stage's `ENV` values and `ARG`
+values, including a global argument only when the stage redeclares it with
+a bare `ARG` instruction. A global argument that a stage does not redeclare
+is therefore reported as unresolved rather than copied into the stage, and
+an argument set inside one stage does not change a later `FROM` line.
+`cdx:dockerfile:insecureRun` is `true` when a final stage `RUN`
 used `--security=insecure`. `cdx:dockerfile:mountTypes` lists the `type`
 values of final stage `RUN --mount` flags. `cdx:dockerfile:networkModes`
 and `cdx:dockerfile:devices` list the values of the `--network` and
