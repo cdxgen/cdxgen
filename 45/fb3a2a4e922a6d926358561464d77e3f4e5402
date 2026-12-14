@@ -1,0 +1,14 @@
+lib/core/fs.js
+  h_0926447d100ad2 1381-1386
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "45fb3a2a4e922a6d926358561464d77e3f4e5402",
+  "prompts": {},
+  "humans": {
+    "h_0926447d100ad2": {
+      "author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
