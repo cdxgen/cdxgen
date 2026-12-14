@@ -1,5 +1,4 @@
 {
   "$comment": "Upstream valid 2.0 documents whose 1.7 conversion is schema-valid but fails cdxgen's deep checks (validateMetadata, validatePurls, validateRefs, validateProps) for content the source document itself has. Read by cyclonedx20Read.poku.js and cyclonedx20Readers.poku.js; change an entry only with a reason.",
-  "valid-bom-2.0.json": "the document's own maven purls carry a packaging qualifier validatePurls rejects",
-  "valid-inventory-multi-product-shared-2.0.json": "the converted output lists the shared product under a grouping parent and at top level with the same bom-ref and no purl field, so the duplicate bom-ref check reports it"
+  "valid-bom-2.0.json": "the document's own maven purls carry a packaging qualifier validatePurls rejects"
 }
