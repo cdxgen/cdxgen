@@ -1,0 +1,33 @@
+lib/inventory/aiSourceMask.js
+  s_7318da1b9edd46::t_14bef622c01078 1-311
+lib/cli/aibomAttribution.poku.js
+  s_7318da1b9edd46::t_0b922751d2d1cd 1-186
+lib/inventory/aiCollector.js
+  s_7318da1b9edd46::t_9ce02a630ea886 4,66,132-186,2108,2135,2973-2979,2983,2986,2988,2991,2995,3020,3023-3024,3038,3054-3055,3065,3067,3111,3162-3166,3170-3176,3187-3188,3190,3195,3201-3208,3225-3229,3244-3245,3251,3255-3263,3300-3302,3304-3307,3316-3318,3324,3330-3333,3342-3343,3578-3587,3598,3601,3617,3660,3710,3747
+lib/inventory/aiCollector.poku.js
+  s_7318da1b9edd46::t_1effe0e1caca63 1659-1660,1680-1682
+test/data/aibom-attribution/comments/app.py
+  s_7318da1b9edd46::t_996aa8b07ccfb3 1-9
+test/data/aibom-attribution/comments/app.ts
+  s_7318da1b9edd46::t_b17edf56d296ed 1-6
+test/data/aibom-attribution/unsafe-loads/src/app.py
+  s_7318da1b9edd46::t_bad3fb58ea7743 1-26
+test/data/aibom-attribution/unsafe-loads/src/noimport.py
+  s_7318da1b9edd46::t_3f443dde6d933f 1-11
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "de1761ac2e8efaca7ebcde3fedbc315668023837",
+  "prompts": {},
+  "sessions": {
+    "s_7318da1b9edd46": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ec4cd02e-10f8-411b-a4d1-40ff6af5049b",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
