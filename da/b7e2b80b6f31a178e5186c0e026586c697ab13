@@ -1,0 +1,28 @@
+docs/CUSTOM_PROPERTIES.md
+  h_0926447d100ad2 1965,1978
+docs/MCP.md
+  h_0926447d100ad2 114-118
+lib/core/propertySanitizer.js
+  h_0926447d100ad2 994,1114,1312-1371,1389-1391,1418-1420,1426-1429,1446-1454
+lib/core/propertySanitizer.poku.js
+  h_0926447d100ad2 215-243
+lib/inventory/mcpConfigParser.js
+  h_0926447d100ad2 62,238-242,249-251,420-423,447-503,560-593,595-600,602-609,611-624,626,635-637,639-649,655-656,659-668,670,696,768,793-797,836-837,874,880-884,967-1110,1117-1120,1123-1127,1129-1131,1133-1138,1142,1157,1166,1175,1185,1200,1206,1210-1213,1215-1218,1220-1221,1231-1233,1472-1475,1633-1637,1654-1699,1701-1736,1744
+lib/inventory/mcpConfigParser.poku.js
+  h_0926447d100ad2 766-974,1006-1058,1105-1164
+lib/stages/postgen/postgen.js
+  h_0926447d100ad2 313-379,394-397,399
+lib/stages/postgen/postgen.poku.js
+  h_0926447d100ad2 1645-1699
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "dab7e2b80b6f31a178e5186c0e026586c697ab13",
+  "prompts": {},
+  "humans": {
+    "h_0926447d100ad2": {
+      "author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
