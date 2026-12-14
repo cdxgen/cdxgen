@@ -108,7 +108,7 @@
       type = 'device'
       and (
         $hasProp($$, 'cdx:hbom:evidence:commandCount') = false
-        or $number($firstNonEmpty($prop($$, 'cdx:hbom:evidence:commandCount'), '0')) = 0
+        or $safeNumber($firstNonEmpty($prop($$, 'cdx:hbom:evidence:commandCount'), '0')) = 0
         or $hasProp($$, 'cdx:hbom:evidence:command') = false
       )
     ]
@@ -196,7 +196,7 @@
   condition: |
     metadata.component[
       type = 'device'
-      and $number($firstNonEmpty($prop($$, 'cdx:hbom:analysis:missingCommandCount'), '0')) > 0
+      and $safeNumber($firstNonEmpty($prop($$, 'cdx:hbom:analysis:missingCommandCount'), '0')) > 0
     ]
   location: |
     {
@@ -225,7 +225,7 @@
   condition: |
     metadata.component[
       type = 'device'
-      and $number($firstNonEmpty($prop($$, 'cdx:hbom:analysis:permissionDeniedCount'), '0')) > 0
+      and $safeNumber($firstNonEmpty($prop($$, 'cdx:hbom:analysis:permissionDeniedCount'), '0')) > 0
     ]
   location: |
     {

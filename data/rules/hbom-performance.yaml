@@ -13,8 +13,8 @@
       $prop($, 'cdx:hbom:hardwareClass') = 'storage-volume'
       and $hasProp($, 'cdx:hbom:capacityBytes')
       and $hasProp($, 'cdx:hbom:freeBytes')
-      and $number($prop($, 'cdx:hbom:capacityBytes')) > 0
-      and ($number($prop($, 'cdx:hbom:freeBytes')) / $number($prop($, 'cdx:hbom:capacityBytes'))) < 0.15
+      and $safeNumber($prop($, 'cdx:hbom:capacityBytes')) > 0
+      and ($safeNumber($prop($, 'cdx:hbom:freeBytes')) / $safeNumber($prop($, 'cdx:hbom:capacityBytes'))) < 0.15
     ]
   location: |
     {
@@ -56,7 +56,7 @@
         )
         or (
           $hasProp($, 'cdx:hbom:wearPercentageUsed')
-          and $number($prop($, 'cdx:hbom:wearPercentageUsed')) >= 80
+          and $safeNumber($prop($, 'cdx:hbom:wearPercentageUsed')) >= 80
         )
       )
     ]
@@ -89,7 +89,7 @@
         or $prop($, 'cdx:hbom:hardwareClass') = 'sensor'
       )
       and $hasProp($, 'cdx:hbom:temperatureCelsius')
-      and $number($prop($, 'cdx:hbom:temperatureCelsius')) >= 85
+      and $safeNumber($prop($, 'cdx:hbom:temperatureCelsius')) >= 85
     ]
   location: |
     {
@@ -117,7 +117,7 @@
       and (
         (
           $hasProp($, 'cdx:hbom:maximumCapacity')
-          and $number($substringBefore($prop($, 'cdx:hbom:maximumCapacity'), '%')) < 80
+          and $safeNumber($substringBefore($prop($, 'cdx:hbom:maximumCapacity'), '%')) < 80
         )
         or (
           $hasProp($, 'cdx:hbom:health')
@@ -125,7 +125,7 @@
         )
         or (
           $hasProp($, 'cdx:hbom:cycleCount')
-          and $number($prop($, 'cdx:hbom:cycleCount')) >= 1000
+          and $safeNumber($prop($, 'cdx:hbom:cycleCount')) >= 1000
         )
       )
     ]
@@ -160,8 +160,8 @@
         $lowercase($safeStr($prop($, 'cdx:hbom:duplex'))) = 'half'
         or (
           $hasProp($, 'cdx:hbom:speedMbps')
-          and $number($prop($, 'cdx:hbom:speedMbps')) > 0
-          and $number($prop($, 'cdx:hbom:speedMbps')) < 1000
+          and $safeNumber($prop($, 'cdx:hbom:speedMbps')) > 0
+          and $safeNumber($prop($, 'cdx:hbom:speedMbps')) < 1000
         )
       )
     ]
@@ -191,9 +191,9 @@
       $prop($, 'cdx:hbom:hardwareClass') = 'memory'
       and $hasProp($, 'cdx:hbom:sizeBytes')
       and $hasProp($, 'cdx:hbom:memoryOnlineSize')
-      and $number($prop($, 'cdx:hbom:sizeBytes')) > 0
+      and $safeNumber($prop($, 'cdx:hbom:sizeBytes')) > 0
       and $parseSizeBytes($prop($, 'cdx:hbom:memoryOnlineSize')) != null
-      and ($parseSizeBytes($prop($, 'cdx:hbom:memoryOnlineSize')) / $number($prop($, 'cdx:hbom:sizeBytes'))) < 0.9
+      and ($parseSizeBytes($prop($, 'cdx:hbom:memoryOnlineSize')) / $safeNumber($prop($, 'cdx:hbom:sizeBytes'))) < 0.9
     ]
   location: |
     {
@@ -221,20 +221,20 @@
       and (
         (
           $hasProp($, 'cdx:hbom:designCapacityPercent')
-          and $number($prop($, 'cdx:hbom:designCapacityPercent')) > 0
-          and $number($prop($, 'cdx:hbom:designCapacityPercent')) < 80
+          and $safeNumber($prop($, 'cdx:hbom:designCapacityPercent')) > 0
+          and $safeNumber($prop($, 'cdx:hbom:designCapacityPercent')) < 80
         )
         or (
           $hasProp($, 'cdx:hbom:energyFull')
           and $hasProp($, 'cdx:hbom:energyFullDesign')
-          and $number($prop($, 'cdx:hbom:energyFullDesign')) > 0
-          and ($number($prop($, 'cdx:hbom:energyFull')) / $number($prop($, 'cdx:hbom:energyFullDesign'))) < 0.8
+          and $safeNumber($prop($, 'cdx:hbom:energyFullDesign')) > 0
+          and ($safeNumber($prop($, 'cdx:hbom:energyFull')) / $safeNumber($prop($, 'cdx:hbom:energyFullDesign'))) < 0.8
         )
         or (
           $hasProp($, 'cdx:hbom:chargeFull')
           and $hasProp($, 'cdx:hbom:chargeFullDesign')
-          and $number($prop($, 'cdx:hbom:chargeFullDesign')) > 0
-          and ($number($prop($, 'cdx:hbom:chargeFull')) / $number($prop($, 'cdx:hbom:chargeFullDesign'))) < 0.8
+          and $safeNumber($prop($, 'cdx:hbom:chargeFullDesign')) > 0
+          and ($safeNumber($prop($, 'cdx:hbom:chargeFull')) / $safeNumber($prop($, 'cdx:hbom:chargeFullDesign'))) < 0.8
         )
       )
     ]
@@ -265,7 +265,7 @@
       $prop($, 'cdx:hbom:hardwareClass') = 'usb-device'
       and $hasProp($, 'cdx:hbom:currentRequired')
       and $hasProp($, 'cdx:hbom:currentAvailable')
-      and $number($prop($, 'cdx:hbom:currentRequired')) > $number($prop($, 'cdx:hbom:currentAvailable'))
+      and $safeNumber($prop($, 'cdx:hbom:currentRequired')) > $safeNumber($prop($, 'cdx:hbom:currentAvailable'))
     ]
   location: |
     {
@@ -295,8 +295,8 @@
         or $hasProp($, 'cdx:hbom:signalQuality')
       )
       and $hasProp($, 'cdx:hbom:signalQuality')
-      and $number($prop($, 'cdx:hbom:signalQuality')) >= 0
-      and $number($prop($, 'cdx:hbom:signalQuality')) < 25
+      and $safeNumber($prop($, 'cdx:hbom:signalQuality')) >= 0
+      and $safeNumber($prop($, 'cdx:hbom:signalQuality')) < 25
     ]
   location: |
     {

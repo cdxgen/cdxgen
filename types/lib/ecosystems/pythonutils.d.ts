@@ -173,8 +173,8 @@ export declare function pipRequirementForComponent(apkg: Object, basePath: strin
 export declare function resolvePipArgPaths(args: string[], baseDir: string): string[];
 export declare function getPipTreeForPackages(basePath: any, pkgList: any, tempVenvDir: any, parentComponent: any, getTreeWithPluginFn: any): {
     rootList?: undefined;
-    dependenciesList?: undefined;
     failedPkgList?: undefined;
+    dependenciesList?: undefined;
 } | {
     failedPkgList: any[];
     rootList: {

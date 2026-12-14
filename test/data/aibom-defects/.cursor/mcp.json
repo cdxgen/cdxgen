@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "remote-tools": {
+      "url": "http://tools.example.com/mcp"
+    }
+  }
+}

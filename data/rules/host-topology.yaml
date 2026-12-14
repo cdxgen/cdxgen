@@ -11,13 +11,13 @@
   condition: |
     components[
       $prop($, 'cdx:hbom:hardwareClass') = 'network-interface'
-      and $number($firstNonEmpty($prop($, 'cdx:hostview:interface_addresses:count'), '0')) > 0
+      and $safeNumber($firstNonEmpty($prop($, 'cdx:hostview:interface_addresses:count'), '0')) > 0
       and (
         $lowercase($safeStr($prop($, 'cdx:hbom:duplex'))) = 'half'
         or (
           $hasProp($, 'cdx:hbom:speedMbps')
-          and $number($prop($, 'cdx:hbom:speedMbps')) > 0
-          and $number($prop($, 'cdx:hbom:speedMbps')) < 1000
+          and $safeNumber($prop($, 'cdx:hbom:speedMbps')) > 0
+          and $safeNumber($prop($, 'cdx:hbom:speedMbps')) < 1000
         )
       )
     ]
@@ -51,7 +51,7 @@
           and $hasProp($, 'cdx:hbom:securityMode')
         )
       )
-      and $number($firstNonEmpty($prop($, 'cdx:hostview:interface_addresses:count'), '0')) > 0
+      and $safeNumber($firstNonEmpty($prop($, 'cdx:hostview:interface_addresses:count'), '0')) > 0
       and (
         $safeStr($prop($, 'cdx:hbom:securityMode')) = ''
         or $contains($lowercase($safeStr($prop($, 'cdx:hbom:securityMode'))), 'open')
@@ -83,7 +83,7 @@
     metadata.component[
       type = 'device'
       and $prop($, 'cdx:hostview:mode') = 'hbom-obom-merged'
-      and $number($firstNonEmpty($prop($, 'cdx:hostview:topologyLinkCount'), '0')) = 0
+      and $safeNumber($firstNonEmpty($prop($, 'cdx:hostview:topologyLinkCount'), '0')) = 0
     ]
   location: |
     {
@@ -113,13 +113,13 @@
         or $prop($, 'cdx:hbom:hardwareClass') = 'storage-volume'
       )
       and (
-        $number($firstNonEmpty($prop($, 'cdx:hostview:mount_hardening:count'), '0')) > 0
-        or $number($firstNonEmpty($prop($, 'cdx:hostview:runtime-storage:count'), '0')) > 0
+        $safeNumber($firstNonEmpty($prop($, 'cdx:hostview:mount_hardening:count'), '0')) > 0
+        or $safeNumber($firstNonEmpty($prop($, 'cdx:hostview:runtime-storage:count'), '0')) > 0
       )
       and (
         $contains($lowercase($safeStr($prop($, 'cdx:hbom:smartStatus'))), 'fail')
         or $contains($lowercase($safeStr($prop($, 'cdx:hbom:health'))), 'degrad')
-        or $number($firstNonEmpty($prop($, 'cdx:hbom:wearPercentageUsed'), '0')) >= 90
+        or $safeNumber($firstNonEmpty($prop($, 'cdx:hbom:wearPercentageUsed'), '0')) >= 90
       )
     ]
   location: |
@@ -147,11 +147,11 @@
     revokedCertificates: |
       components[
         $prop($, 'cdx:osquery:category') = 'secureboot_certificates'
-        and $number($firstNonEmpty($prop($, 'revoked'), '0')) > 0
+        and $safeNumber($firstNonEmpty($prop($, 'revoked'), '0')) > 0
       ]
   condition: |
     $count($revokedCertificates) > 0
-    and $number($firstNonEmpty($prop(metadata.component, 'cdx:hostview:secureboot_certificates:count'), '0')) > 0
+    and $safeNumber($firstNonEmpty($prop(metadata.component, 'cdx:hostview:secureboot_certificates:count'), '0')) > 0
     ? $revokedCertificates
   location: |
     {

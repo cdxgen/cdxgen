@@ -493,7 +493,7 @@
   condition: |
     components[
       $prop($, 'cdx:file:kind') = 'mcp-bundle'
-      and $number($nullSafeProp($, 'cdx:mcpb:platformBinaryCount')) > 0
+      and $safeNumber($nullSafeProp($, 'cdx:mcpb:platformBinaryCount')) > 0
     ]
   location: |
     {

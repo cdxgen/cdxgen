@@ -40,7 +40,7 @@
   condition: |
     components[
       $prop($, 'cdx:golem:cryptoDataFlow') = 'true'
-      or $number($firstNonEmpty($prop($, 'cdx:golem:cryptoDataFlowCount'), '0')) > 0
+      or $safeNumber($firstNonEmpty($prop($, 'cdx:golem:cryptoDataFlowCount'), '0')) > 0
     ]
   location: |
     { "bomRef": $."bom-ref", "purl": purl }
@@ -105,7 +105,7 @@
   dry-run-support: full
   condition: |
     metadata.component[
-      $number($firstNonEmpty($prop($, 'cdx:golem:nativeArtifactCount'), '0')) > 0
+      $safeNumber($firstNonEmpty($prop($, 'cdx:golem:nativeArtifactCount'), '0')) > 0
     ]
   location: |
     { "bomRef": $."bom-ref", "component": name }
@@ -125,9 +125,9 @@
   dry-run-support: full
   condition: |
     metadata.component[
-      $number($firstNonEmpty($prop($, 'cdx:golem:goGenerateCount'), '0')) > 0
-      or $number($firstNonEmpty($prop($, 'cdx:golem:goEmbedCount'), '0')) > 0
-      or $number($firstNonEmpty($prop($, 'cdx:golem:generatedFileCount'), '0')) > 0
+      $safeNumber($firstNonEmpty($prop($, 'cdx:golem:goGenerateCount'), '0')) > 0
+      or $safeNumber($firstNonEmpty($prop($, 'cdx:golem:goEmbedCount'), '0')) > 0
+      or $safeNumber($firstNonEmpty($prop($, 'cdx:golem:generatedFileCount'), '0')) > 0
     ]
   location: |
     { "bomRef": $."bom-ref", "component": name }
@@ -151,7 +151,7 @@
     metadata.component[
       $prop($, 'cdx:golem:dataFlowTruncated') = 'true'
       or $prop($, 'cdx:golem:dataFlowTruncationReasons') != null
-      or $number($firstNonEmpty($prop($, 'cdx:golem:dataFlowSanitizedSliceCount'), '0')) > 0
+      or $safeNumber($firstNonEmpty($prop($, 'cdx:golem:dataFlowSanitizedSliceCount'), '0')) > 0
     ]
   location: |
     { "bomRef": $."bom-ref", "component": name }
@@ -195,7 +195,7 @@
   condition: |
     components[
       $prop($, 'cdx:golem:vendored') = 'true'
-      and $number($firstNonEmpty($prop($, 'cdx:golem:licenseFileCount'), '0')) = 0
+      and $safeNumber($firstNonEmpty($prop($, 'cdx:golem:licenseFileCount'), '0')) = 0
     ]
   location: |
     { "bomRef": $."bom-ref", "purl": purl }
@@ -216,7 +216,7 @@
   dry-run-support: full
   condition: |
     metadata.component[
-      $number($firstNonEmpty($prop($, 'cdx:golem:goModExcludeCount'), '0')) > 0
+      $safeNumber($firstNonEmpty($prop($, 'cdx:golem:goModExcludeCount'), '0')) > 0
     ]
   location: |
     { "bomRef": $."bom-ref", "component": name }
@@ -319,12 +319,12 @@
       components[
         $listContains($prop($, 'cdx:golem:cgo:riskCategories'), 'refused-by-go1.27.4')
         or $listContains($prop($, 'cdx:golem:cgo:riskCategories'), 'cgo-directive-in-source')
-        or $number($firstNonEmpty($prop($, 'cdx:golem:cgo:sysoInvalidCount'), '0')) > 0
+        or $safeNumber($firstNonEmpty($prop($, 'cdx:golem:cgo:sysoInvalidCount'), '0')) > 0
       ],
       metadata.component[
         $listContains($prop($, 'cdx:golem:cgo:riskCategories'), 'refused-by-go1.27.4')
         or $listContains($prop($, 'cdx:golem:cgo:riskCategories'), 'cgo-directive-in-source')
-        or $number($firstNonEmpty($prop($, 'cdx:golem:cgo:sysoInvalidCount'), '0')) > 0
+        or $safeNumber($firstNonEmpty($prop($, 'cdx:golem:cgo:sysoInvalidCount'), '0')) > 0
       ]
     )
   location: |
@@ -374,7 +374,7 @@
   condition: |
     metadata.component[
       $prop($, 'cdx:golem:cgoMode') = 'disabled'
-      and $number($firstNonEmpty($prop($, 'cdx:golem:cgoUnloadedPackageCount'), '0')) > 0
+      and $safeNumber($firstNonEmpty($prop($, 'cdx:golem:cgoUnloadedPackageCount'), '0')) > 0
     ]
   location: |
     { "bomRef": $."bom-ref", "component": name }

@@ -216,7 +216,7 @@
         $contains($nullSafeProp($, 'cdx:ai:runtime'), 'ollama')
         or $contains($nullSafeProp($, 'cdx:ai:runtime'), 'llama.cpp')
       )
-      and $number($nullSafeProp($, 'cdx:ai:contextWindow')) >= 131072
+      and $safeNumber($nullSafeProp($, 'cdx:ai:contextWindow')) >= 131072
     ]
   location: |
     {
@@ -251,7 +251,7 @@
         $prop($, 'cdx:ai:source') = 'local-artifact'
         or $prop($, 'cdx:ai:source') = 'local-config'
       )
-      and $number($nullSafeProp($, 'cdx:ai:parameterCount')) >= 7000000000
+      and $safeNumber($nullSafeProp($, 'cdx:ai:parameterCount')) >= 7000000000
       and $nullSafeProp($, 'cdx:ai:quantization') = ''
     ]
   location: |
@@ -269,7 +269,7 @@
 
 - id: AIS-003
   name: "Model artifact uses unsafe pickle deserialization"
-  description: "PyTorch pickle model artifacts (.bin/.pt/.pth/.ckpt) execute arbitrary code when loaded, so an untrusted or unverified artifact can run attacker-controlled code in the loading process."
+  description: "Pickle model artifacts (.pkl/.pickle/.joblib/.pth/.pt/.ckpt and corroborated .bin) and unsafe loads in source execute arbitrary code when loaded, so an untrusted or unverified artifact can run attacker-controlled code in the loading process."
   severity: high
   category: ai-security
   dry-run-support: full
@@ -293,10 +293,31 @@
       - "Manage"
     nist-ssdf:
       - "Verify provenance of model artifacts before loading"
+  # A pickle artifact is described twice: by a file component that carries the
+  # path and the hash, and by the model component made from it, which depends
+  # on the file. Both carry the unsafe-deserialization flag. The finding is
+  # reported on the file, the one that names the artifact on disk. A flagged
+  # model is reported only when no flagged file stands behind it. Files that
+  # have no model, such as a source file with an unsafe load, are reported too.
+  variables:
+    modelRefsWithFlaggedFile: |
+      (
+        $files := components[
+          type = 'file'
+          and $prop($, 'cdx:ai:unsafeDeserialization') = 'true'
+        ]."bom-ref";
+        dependencies[$exists(dependsOn) and dependsOn[$ in $files]].ref
+      )
   condition: |
     components[
-      type = 'machine-learning-model'
-      and $prop($, 'cdx:ai:unsafeDeserialization') = 'true'
+      $prop($, 'cdx:ai:unsafeDeserialization') = 'true'
+      and (
+        type = 'file'
+        or (
+          type = 'machine-learning-model'
+          and $not($."bom-ref" in $modelRefsWithFlaggedFile)
+        )
+      )
     ]
   location: |
     {

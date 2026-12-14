@@ -25,3 +25,7 @@ test/data/cbom-public-keys/** -text
 test/data/cbom-pq-mixed/** -text
 test/data/cbom-pq-grid/** -text
 test/data/cbom-pq-tls-code/** -text
+
+# The AI BOM defect fixtures carry binary model files whose bytes the tests
+# read as GGUF, safetensors and pickle headers on every platform.
+test/data/aibom-defects/** -text

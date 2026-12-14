@@ -519,7 +519,7 @@
     components[
       $prop($, 'cdx:osquery:category') = 'secureboot_certificates'
       and $safeStr($prop($, 'not_valid_after')) != ''
-      and $number($prop($, 'not_valid_after')) <= ($floor($millis() / 1000) + 2592000)
+      and $safeNumber($prop($, 'not_valid_after')) <= ($floor($millis() / 1000) + 2592000)
     ]
   location: |
     {

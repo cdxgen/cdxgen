@@ -530,6 +530,9 @@ This is the recommended category for AI-heavy repositories because it combines p
 | Rule    | Severity | Description                                              |
 | ------- | -------- | -------------------------------------------------------- |
 | AIS-001 | high     | AI inference service uses insecure remote HTTP transport |
+| AIS-002 | high     | Model appears unlocked or abliterated                    |
+| AIS-003 | high     | Model artifact or source file uses unsafe pickle deserialization. One finding per artifact: reported on the file component, and on a model only when no flagged file stands behind it |
+| AIS-004 | low      | ONNX model artifact file lacks exporter provenance       |
 
 ### `ai-performance` — Local-model capacity and sizing review
 
@@ -537,6 +540,10 @@ This is the recommended category for AI-heavy repositories because it combines p
 | ------- | -------- | ----------------------------------------------------- |
 | AIP-001 | medium   | Local AI model advertises a very large context window |
 | AIP-002 | medium   | Large local AI model lacks quantization metadata      |
+
+Both rules read their numeric property through the `$safeNumber` helper, so a model without `cdx:ai:contextWindow` or `cdx:ai:parameterCount`, or with a non-numeric value, simply does not match instead of stopping the rule for the rest of the BOM.
+
+Every rule that reads a number from a property or from `cryptoProperties` (for instance CBS-003, HBP-009 and the GOLEM-SEC counters) uses `$safeNumber` the same way, so an empty value or text such as `n/a` makes the rule skip that component. `auditBom.poku.js` evaluates every loaded rule against a BOM in which each property any rule reads holds an empty, non-numeric, zero or numeric value, and fails on any evaluation error.
 
 ### `ai-oversight`
 

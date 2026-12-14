@@ -160,7 +160,7 @@
         },
         {
           "name": "cdx:ai:deployment",
-          "value": "implicit"
+          "value": "local"
         },
         {
           "name": "cdx:ai:kind",
@@ -196,7 +196,7 @@
         },
         {
           "name": "cdx:ai:transportSecurity",
-          "value": "unknown"
+          "value": "local-only"
         }
       ],
       "provider": {
@@ -205,7 +205,9 @@
       "tags": [
         "ai"
       ],
-      "version": "observed"
+      "trustZone": "local",
+      "version": "observed",
+      "x-trust-boundary": false
     }
   ],
   "specVersion": "1.7",
