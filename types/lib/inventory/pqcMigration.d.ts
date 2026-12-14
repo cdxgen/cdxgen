@@ -213,14 +213,18 @@ export declare function isHybridCombiner(component: Object): boolean;
  * not a quantum-vulnerable key establishment on its own; the migration rules
  * read the mark and stay silent on it.
  *
- * A use is any reference to the algorithm's bom-ref: a `dependsOn` or
- * `provides` entry of the dependency graph, a cipher suite's algorithms, an
- * `algorithmRef` or other `*Ref` field, and a relatedCryptographicAssets
- * entry. One reference from anything but a qualifying combiner (a TLS 1.2
- * protocol that depends on x25519 directly) leaves the algorithm unmarked,
- * so it keeps its findings. A combiner's halves are its `dependsOn` row;
- * a combiner named after a hybrid TLS group with no row of its own takes
- * the halves its group name states, matched by name.
+ * A use is a `dependsOn` entry of the dependency graph, a cipher suite's
+ * algorithms, an `algorithmRef` or other `*Ref` field, and a
+ * relatedCryptographicAssets entry. A `provides` entry is not a use:
+ * CycloneDX 1.7 states that a component which implements another component
+ * does not imply that the implementation is in use, so a library that
+ * provides x25519, or that provides the combiner, does not by that edge
+ * alone count as using either one (#5057). One use from anything but a
+ * qualifying combiner (a TLS 1.2 protocol that depends on x25519 directly)
+ * leaves the algorithm unmarked, so it keeps its findings. A combiner's
+ * halves are its `dependsOn` row; a combiner named after a hybrid TLS
+ * group with no row of its own takes the halves its group name states,
+ * matched by name.
  *
  * @param {Object} bomJson The BOM model
  * @param {Map<string, Object>} [byRef] bom-ref to component, rebuilt when omitted

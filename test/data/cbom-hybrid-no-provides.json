@@ -1,0 +1,100 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "serialNumber": "urn:uuid:3f1c6f2e-7a9b-4c1d-9e2f-0a1b2c3d4e5f",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-14T00:00:00Z",
+    "component": {
+      "type": "application",
+      "bom-ref": "app",
+      "name": "minimal hybrid TLS example"
+    }
+  },
+  "components": [
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40noble/curves@2.4.0",
+      "name": "@noble/curves",
+      "version": "2.4.0",
+      "purl": "pkg:npm/%40noble/curves@2.4.0"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40noble/post-quantum@0.7.1",
+      "name": "@noble/post-quantum",
+      "version": "0.7.1",
+      "purl": "pkg:npm/%40noble/post-quantum@0.7.1"
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm/X25519MLKEM768",
+      "name": "X25519MLKEM768",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "combiner"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm/ML-KEM-768",
+      "name": "ML-KEM-768",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem",
+          "parameterSetIdentifier": "768",
+          "nistQuantumSecurityLevel": 3
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm/x25519",
+      "name": "x25519",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-agree",
+          "curve": "x25519"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "protocol/tls-1.3",
+      "name": "TLS 1.3",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.3"
+        }
+      }
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "algorithm/X25519MLKEM768",
+      "dependsOn": [
+        "algorithm/ML-KEM-768",
+        "algorithm/x25519"
+      ]
+    },
+    {
+      "ref": "protocol/tls-1.3",
+      "dependsOn": [
+        "algorithm/X25519MLKEM768"
+      ]
+    },
+    {
+      "ref": "pkg:npm/%40noble/post-quantum@0.7.1",
+      "provides": [
+        "algorithm/ML-KEM-768",
+        "algorithm/X25519MLKEM768"
+      ]
+    }
+  ]
+}
