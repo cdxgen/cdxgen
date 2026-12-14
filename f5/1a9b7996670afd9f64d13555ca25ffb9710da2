@@ -1,0 +1,14 @@
+lib/cli/managedBom.js
+  h_0926447d100ad2 1438-1459,1490,1506,1519,1587
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "f51a9b7996670afd9f64d13555ca25ffb9710da2",
+  "prompts": {},
+  "humans": {
+    "h_0926447d100ad2": {
+      "author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
