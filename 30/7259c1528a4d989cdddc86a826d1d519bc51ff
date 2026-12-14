@@ -1,0 +1,18 @@
+lib/cli/index.js
+  h_0926447d100ad2 505-508,512-513,516-517,522-525,559-560,725-727,737-761,844-848,853,866-891,894-900,902,915
+lib/cli/index.poku.js
+  h_0926447d100ad2 26,2733-2876
+lib/cli/workloadBom.poku.js
+  h_0926447d100ad2 170-236
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "307259c1528a4d989cdddc86a826d1d519bc51ff",
+  "prompts": {},
+  "humans": {
+    "h_0926447d100ad2": {
+      "author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
