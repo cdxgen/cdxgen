@@ -1,0 +1,70 @@
+docs/CUSTOM_PROPERTIES.md
+  h_0926447d100ad2 157-158,2801-2849
+docs/PROJECT_TYPES.md
+  h_0926447d100ad2 90
+lib/cli/index.js
+  h_0926447d100ad2 21,47,51,504-526,551-552,616-633,635,641,645-650,700-701,707-710,770,778-781,812-815,823-849
+lib/cli/managedBom.js
+  h_0926447d100ad2 25,41,43,80,85,242,1411-1557,1561-1566,1589-1623,1627-1722
+lib/cli/workloadBom.poku.js
+  h_0926447d100ad2 1-356
+lib/core/yaml.js
+  h_0926447d100ad2 41-42
+lib/ecosystems/parsers-misc.js
+  h_0926447d100ad2 44-50,1610-3099,3104-3105,3113-3124,3126-3132,3135-3137,3139,3142-3160,3162,3165-3173,3175-3184,3186-3217,3221-3227
+lib/ecosystems/parsers-misc.poku.js
+  h_0926447d100ad2 23,1600-2005
+test/data/compose-workload.yml
+  h_0926447d100ad2 1-57
+test/data/helm-library-chart/Chart.yaml
+  h_0926447d100ad2 1-5
+test/data/helm-library-chart/values.yaml
+  h_0926447d100ad2 1-3
+test/data/helm-workload-chart/Chart.yaml
+  h_0926447d100ad2 1-6
+test/data/helm-workload-chart/templates/deployment.yaml
+  h_0926447d100ad2 1-13
+test/data/helm-workload-chart/values.yaml
+  h_0926447d100ad2 1-5
+test/data/helm-workload-rendered.yaml
+  h_0926447d100ad2 1-27
+test/data/workload-adversarial.yaml
+  h_0926447d100ad2 1-35
+test/data/workload-gpu-dra.yaml
+  h_0926447d100ad2 1-48
+test/data/workload-gpu-resources.yaml
+  h_0926447d100ad2 1-42
+test/data/workload-gpu-sharing.yaml
+  h_0926447d100ad2 1-61
+test/data/workload-kinds.yaml
+  h_0926447d100ad2 1-66
+test/data/workload-no-gpu.yaml
+  h_0926447d100ad2 1-24
+test/data/workload-pss-baseline.yaml
+  h_0926447d100ad2 1-58
+test/data/workload-pss-compliant.yaml
+  h_0926447d100ad2 1-40
+test/data/workload-pss-restricted.yaml
+  h_0926447d100ad2 1-43
+types/lib/cli/managedBom.d.ts
+  h_0926447d100ad2 68-73
+types/lib/cli/managedBom.d.ts.map
+  h_0926447d100ad2 1
+types/lib/core/yaml.d.ts
+  h_0926447d100ad2 33
+types/lib/core/yaml.d.ts.map
+  h_0926447d100ad2 1
+types/lib/ecosystems/parsers-misc.d.ts
+  h_0926447d100ad2 64-86,91-92
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "b442e40da0d651f2e3bdbade9fca4a3ca501923d",
+  "prompts": {},
+  "humans": {
+    "h_0926447d100ad2": {
+      "author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
