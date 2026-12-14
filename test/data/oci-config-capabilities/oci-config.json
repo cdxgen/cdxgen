@@ -1,0 +1,23 @@
+{
+  "architecture": "amd64",
+  "os": "linux",
+  "config": {
+    "User": "1000",
+    "ExposedPorts": {
+      "9000/udp": {},
+      "8080/tcp": {}
+    },
+    "Entrypoint": ["/bin/sh", "-c", "entrypoint-secret-token"],
+    "Cmd": ["serve"],
+    "Volumes": {
+      "/logs": {},
+      "/data": {}
+    },
+    "Labels": {
+      "org.opencontainers.image.version": "1.2.3",
+      "org.opencontainers.image.title": "Demo Image",
+      "com.example.token": "label-secret-token"
+    },
+    "Env": ["PATH=/usr/bin"]
+  }
+}

@@ -2034,6 +2034,20 @@ property is emitted that appears nowhere in this file.
 - `cdx:container:unpackagedExecutableCount`
 - `cdx:container:unpackagedSharedLibraryCount`
 
+**`cdx:image:*`**
+
+- `cdx:image:runsAsRoot`: the string `true` when an image config is present and its `User` is absent or empty, or names root or user 0, so the image process runs as root by default. The transcribed `oci:image:config:User` value is left as the config stated it.
+
+**`oci:image:config:*`**
+
+- `oci:image:config:User`: the `User` value of the image config, transcribed as stated. The property is omitted when the config states no user, and `cdx:image:runsAsRoot` carries that case instead.
+- `oci:image:config:ExposedPorts`: the sorted, comma-joined exposed port keys of the image config, such as `8080/tcp,9000/udp`.
+- `oci:image:config:Entrypoint`: the basename of the first entrypoint element followed by `=` and the count of the remaining elements, such as `sh=2`. Entrypoint arguments are never copied, since they routinely carry credentials.
+- `oci:image:config:Volumes`: the sorted, comma-joined volume keys of the image config.
+- `oci:image:config:Label:<name>`: the value of one label whose name starts with `org.opencontainers.image.`. The value is shortened to 128 characters with control characters removed. Labels with any other name contribute only their names to the next property.
+- `oci:image:labelNames`: the sorted, comma-joined names of the image labels outside the standard OpenContainers set. Their values are never emitted, since arbitrary labels routinely carry build secrets.
+- `oci:image:config:present`: the string `false` when an image was scanned without an image config, so the absence of the config properties above reads as not collectable rather than as a stated value.
+
 **`cdx:crewai:*`**
 
 - `cdx:crewai:assignedAgent`
@@ -2154,6 +2168,9 @@ installing the `libcap2-bin` package is not a grant.
 - `cdx:file:hiddenUnicodeInComments`
 - `cdx:file:hiddenUnicodeLineNumbers`
 - `cdx:file:kind`
+- `cdx:file:capabilitiesPermitted`: the sorted, comma-joined Linux capability names in the permitted set of the file, read from the `security.capability` extended attribute recorded in the image layer. Names use the short form without a prefix, such as `SYS_ADMIN`.
+- `cdx:file:capabilitiesInheritable`: the sorted, comma-joined Linux capability names in the inheritable set of the file, read from the same layer record.
+- `cdx:file:capabilitiesEffective`: the sorted, comma-joined Linux capability names in the effective set of the file. The property is omitted when the record carries no effective flag. A layer in zstd format contributes no capability facts, so absence of these properties does not mean that a file has no capabilities.
 
 **`cdx:flatpak:*`**
 
