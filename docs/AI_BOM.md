@@ -65,7 +65,7 @@ services found in it, including LangGraph graph services, carry the same
 relative path in `internal:SrcFile`, so two scans of the same commit in
 different directories produce the same references.
 
-For Hugging Face model repositories, cdxgen uses Hugging Face Package-URL `pkg:huggingface/<namespace>/<name>@<revision>` identifiers when a compliant model repository reference is available.
+For Hugging Face model repositories, cdxgen uses Hugging Face Package-URL `pkg:huggingface/<namespace>/<name>@<revision>` identifiers when a compliant model repository reference is available. Other `machine-learning-model` components get a `pkg:generic/<provider>/<name>` purl, whatever other project types the scan combines, because a model is not a package of the scanned ecosystem and an ecosystem purl would send it to the wrong registry lookup.
 
 When model cards reference Hugging Face datasets, cdxgen also keeps those dataset links stable by emitting reusable dataset component references with explicit Hugging Face purls alongside inline dataset summaries where appropriate.
 
