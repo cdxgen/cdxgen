@@ -1,0 +1,16 @@
+lib/inventory/mcpDiscovery.js
+  h_0926447d100ad2 1-2,42-44,52-54,73-83
+lib/inventory/mcpDiscovery.poku.js
+  h_0926447d100ad2 1-2,31-53
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "e14862edcb0f76c2fe5f1a379f3a1e34e5573ea7",
+  "prompts": {},
+  "humans": {
+    "h_0926447d100ad2": {
+      "author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
