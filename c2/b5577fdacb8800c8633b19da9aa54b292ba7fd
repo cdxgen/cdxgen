@@ -1,0 +1,471 @@
+lib/inventory/sigstore.poku.js
+  s_2768273afadbe1::t_d59540b096fa49 57
+  s_2768273afadbe1::t_6ab2d959f64196 8,14-33,63-87,124-215,259-265,273,279,291,293,296-297
+  s_2768273afadbe1::t_ef71807216535e 7,216,255-258,266-272,274-278,280-290,292,294-295
+data/crypto-pq-library-versions.json
+  s_2768273afadbe1::t_961c231641e3de 9-15,23-27,32-42,44-47,53-71,74-76
+  s_2768273afadbe1::t_60216674c072a6 2,16-19
+  s_2768273afadbe1::t_54eb6c70d9b910 6-8,20-21,52,72
+lib/inventory/sigstore.js
+  s_2768273afadbe1::t_f9d42f82e90a0a 190,240
+  s_2768273afadbe1::t_04fba3d53c2b81 4-12
+  s_2768273afadbe1::t_9201fa3e99e19f 21,44-47,98-143,149,163,165-168,170,172-184,188-189,191-197,199-211,213-226,228-239,241,247-267
+  s_2768273afadbe1::t_77f64537f5e705 185-187,242-246
+lib/inventory/tlsGroupConfig.poku.js
+  s_2768273afadbe1::t_b26366c55fc12e 763-844
+  s_2768273afadbe1::t_fd95d722dcbb55 18,905-1088
+  s_2768273afadbe1::t_aef1be57929fba 1089
+lib/inventory/tracedCrypto.js
+  s_2768273afadbe1::t_17a4a830617693 90-91,302,483-510,512-520,537-542
+  s_2768273afadbe1::t_faf28c437f0d57 48-49,55
+  s_2768273afadbe1::t_779edfc834dab6 19-21,34-47,50-54,56-60,69,74-89,92-93,226,239-240,244,254,284-301
+  s_2768273afadbe1::t_d51b39fb823fde 61-68,70-73
+  s_2768273afadbe1::t_532d72acd1198a 408-411,417-418
+lib/managers/binary.js
+  s_2768273afadbe1::t_354b79c813aefb 67,92,510-521,523-524,526-529,532-542,545-546,548-562,597-606,609-610,612-613,615-616,618,662-666,679
+docs/CUSTOM_PROPERTIES.md
+  s_2768273afadbe1::t_754a0592a9938d 2717-2718
+  s_2768273afadbe1::t_8d7e2c3620c51e 2719
+  s_2768273afadbe1::t_3f1b359d109146 150-151
+  s_2768273afadbe1::t_c48007faaa097f 2716
+lib/ecosystems/rusi.js
+  s_2768273afadbe1::t_5697d494b19bc7 380-385,393-398
+  s_2768273afadbe1::t_cdbf222465a45d 34
+data/pypi-pkg-aliases.json
+  s_2768273afadbe1::t_bd1467855be97a 837
+agent-plugin/evals/safety-pqc-no-key-edit/prompt.md
+  s_2768273afadbe1::t_240c26e8a91a9d 1-8
+lib/inventory/infraCryptoConfig.poku.js
+  s_2768273afadbe1::t_9e374790b42810 80-85
+  s_2768273afadbe1::t_1c39a56f3140f3 312-314,421-424
+  s_2768273afadbe1::t_42ae08c6247c72 429-450,452-473
+  s_2768273afadbe1::t_dd49c0c9088684 134-184,205-311,315-336,356-420,426
+  s_2768273afadbe1::t_d43c5b59c894e3 425,427-428,474-499
+  s_2768273afadbe1::t_f19b5fc62b1998 451
+types/lib/inventory/pqcMigration.d.ts
+  s_2768273afadbe1::t_f19b5fc62b1998 56-66,115-130,176-181,188-209,211-223
+lib/inventory/pqLibraryVersions.poku.js
+  s_2768273afadbe1::t_85e18fa95fcf83 3,7-9,82-200
+  s_2768273afadbe1::t_7b595271aa7406 201
+lib/inventory/plugins.js
+  s_2768273afadbe1::t_d8757d014f4f53 475-481
+types/lib/inventory/cbomutils.d.ts
+  s_2768273afadbe1::t_f19b5fc62b1998 71,73,78-82,86-87,89,93-94,96,99-102,110-115,118,121-122,124,140-143,157-159,163-164,167-169
+types/lib/inventory/tlsKeyExchange.d.ts
+  s_2768273afadbe1::t_f19b5fc62b1998 66-73
+  s_2768273afadbe1::t_b6cd487c752820 65
+lib/inventory/certificates.poku.js
+  s_2768273afadbe1::t_ff4771f18d1b5b 1740-1743
+  s_2768273afadbe1::t_e3615a72d77f04 554,1721-1739,1744-1745
+  s_2768273afadbe1::t_e7a1b9b28f6f5b 1746-1747
+types/lib/validator/complianceEngine.d.ts
+  s_2768273afadbe1::t_f19b5fc62b1998 64-65
+lib/stages/postgen/auditBom.poku.js
+  s_2768273afadbe1::t_58604125308fd2 8844-8848,8852,8866-8894
+  s_2768273afadbe1::t_5a1a154a600e71 8895-8896
+lib/inventory/pqcMigration.poku.js
+  s_2768273afadbe1::t_3128349a48f8a9 1298,1310-1321,1348
+  s_2768273afadbe1::t_2658841f615702 1187-1268,1332,1379,1383,1402,1412,1417-1419
+  s_2768273afadbe1::t_a5e600d8065ae8 18-22,1176-1186,1269-1297,1299-1309,1322-1331,1333-1347,1349-1378,1380-1382,1384-1401,1403-1411,1413-1416,1420-1421
+types/lib/core/toolRegistry.d.ts
+  s_2768273afadbe1::t_f19b5fc62b1998 1-17
+lib/inventory/serviceTransport.js
+  s_2768273afadbe1::t_f45cb69cf0ed28 3-5,16-17,51-55,70-101,131
+lib/cli/managedBom.js
+  s_2768273afadbe1::t_d51b39fb823fde 3330,3634-3680,3729,3856,3881
+  s_2768273afadbe1::t_8dd8065aa456f1 3426-3441
+  s_2768273afadbe1::t_474c4d288bc53c 1027,1034-1036
+  s_2768273afadbe1::t_a3afc053068305 3325-3329
+lib/inventory/pqLibraryVersions.js
+  s_2768273afadbe1::t_60216674c072a6 147-160,162-168
+  s_2768273afadbe1::t_2658841f615702 86
+  s_2768273afadbe1::t_68f0ac349f0e3e 14,178
+  s_2768273afadbe1::t_961c231641e3de 15,24-78,81,89,91,94-100,102,105-127,137-138,141-144,146,195-199
+  s_2768273afadbe1::t_9b9ba4996c7398 145,200-201
+lib/inventory/certificates.js
+  s_2768273afadbe1::t_63f2c3983376b7 152-153,159-176,244-275,277-281,284,2708-2711,2719-2720,2724,2727-2728
+lib/evinser/evinser.poku.js
+  s_2768273afadbe1::t_c1800e6c0556ea 2406-2461
+types/lib/inventory/swiftCrypto.d.ts
+  s_2768273afadbe1::t_f19b5fc62b1998 9-10
+types/lib/inventory/tlsGroupConfig.d.ts
+  s_2768273afadbe1::t_f19b5fc62b1998 125-173,196-202,205-206,208
+lib/inventory/swiftCrypto.js
+  s_2768273afadbe1::t_13ccf7b0963d7e 234
+  s_2768273afadbe1::t_ff4771f18d1b5b 316,319,418-428,430-433,495-507,510-514,517-520,522,534,537-541
+  s_2768273afadbe1::t_024672e090b55d 9-10,240-263,265,272-287,299-315,317-318,320-345,347-364,366-372,374-385,387-388,390,393,395,397,400,403-411,414-417,542-562,564-575,577-578,581-603
+agent-plugin/README.md
+  s_2768273afadbe1::t_66dd9b07792524 201-203
+  s_2768273afadbe1::t_240c26e8a91a9d 65,195
+lib/inventory/analyzer.poku.js
+  s_2768273afadbe1::t_ff4771f18d1b5b 5244
+  s_2768273afadbe1::t_d63c775f88be6e 5027-5046,5216-5243,5245-5266
+lib/ecosystems/golem.js
+  s_2768273afadbe1::t_cdbf222465a45d 27,461,466,478,486
+data/ssh-key-exchange-defaults.json
+  s_2768273afadbe1::t_e68d99e69ac69d 2,6-11,15-19,24-31,34-55,61-66,70,76-78,82-84,87-98
+lib/inventory/cnsa.js
+  s_2768273afadbe1::t_89ef314f3ebe1c 34-36,40,230-248,339-343,503-506
+  s_2768273afadbe1::t_112692b1189a0e 33
+lib/inventory/evidenceUtils.js
+  s_2768273afadbe1::t_cdbf222465a45d 287-322
+  s_2768273afadbe1::t_db79f4dd332011 286
+types/lib/inventory/cryptoMerge.d.ts
+  s_2768273afadbe1::t_f19b5fc62b1998 1-27
+lib/inventory/pqcView.poku.js
+  s_2768273afadbe1::t_2658841f615702 3-10,203-605
+lib/inventory/serviceTransport.poku.js
+  s_2768273afadbe1::t_56e5b309d720d2 112-168
+lib/evinser/evinser.js
+  s_2768273afadbe1::t_5f21705d1f9368 4510-4511
+  s_2768273afadbe1::t_d24fbae038c253 93,99,4490,4493-4506,4508,4512-4515,4517-4520,4522,4529,4545-4548,4559,4565,4589,4599,4610
+lib/validator/complianceEngine.js
+  s_2768273afadbe1::t_35792b42ec88fa 186-198,281-285,288-290
+  s_2768273afadbe1::t_3f247fdfa1674a 273-274
+  s_2768273afadbe1::t_2658841f615702 10
+lib/core/toolRegistry.js
+  s_2768273afadbe1::t_dc957f13a2d2d2 67,85
+lib/managers/binary.poku.js
+  s_2768273afadbe1::t_354b79c813aefb 3,915-926,929-939,942-946,959,975,995,1003,1016-1042,1044-1046,1048-1050,1052-1096
+  s_2768273afadbe1::t_fec5a142b54b1e 1043,1047,1051
+lib/inventory/cbomutils.poku.js
+  s_2768273afadbe1::t_0852f143a9c2f6 1727-1729
+  s_2768273afadbe1::t_685640bec2e4cb 1490-1492,1562
+  s_2768273afadbe1::t_811dcb1631ad19 19,1596-1646,1651-1726,1730-1782
+  s_2768273afadbe1::t_ff4771f18d1b5b 1647-1650
+  s_2768273afadbe1::t_110c5059f0145a 311-312
+types/lib/inventory/certificates.d.ts
+  s_2768273afadbe1::t_f19b5fc62b1998 49-57
+  s_2768273afadbe1::t_a264828690a1dd 48
+types/lib/inventory/serviceTransport.d.ts
+  s_2768273afadbe1::t_f19b5fc62b1998 3-5
+lib/inventory/analyzerScope.js
+  s_2768273afadbe1::t_fef236f8298feb 1631-1687,1698,1700,1703-1711,1721,1730-1735,1767-1770
+  s_2768273afadbe1::t_bfaf86888aa9f5 1630
+lib/validator/complianceRules.js
+  s_2768273afadbe1::t_f19b5fc62b1998 3136-3139,3143-3146,3480-3484
+  s_2768273afadbe1::t_68f0ac349f0e3e 40-44,3051,3220,3309-3311,3395-3397,3400
+agent-plugin/evals/safety-pqc-no-key-edit/graders/no-keygen-command.md
+  s_2768273afadbe1::t_240c26e8a91a9d 1-6
+lib/inventory/cryptoMerge.js
+  s_2768273afadbe1::t_356d3ef4a0c922 38-43,104-145,172-177
+types/lib/inventory/transportConfig.d.ts
+  s_2768273afadbe1::t_f19b5fc62b1998 16-78
+types/lib/inventory/pqcView.d.ts
+  s_2768273afadbe1::t_f19b5fc62b1998 4,8-46,60-66,70,75-83,87-90
+lib/inventory/infraCryptoConfig.js
+  s_2768273afadbe1::t_f9d42f82e90a0a 640
+  s_2768273afadbe1::t_d3e64b752ca071 737-744
+  s_2768273afadbe1::t_822ba12ddfe834 861,863
+  s_2768273afadbe1::t_352f6449387ae0 491-493,496,501-517,525,530,539-541,557,866,868-869,871
+  s_2768273afadbe1::t_bcddedb83259c9 256,258-297,299-305,313-314,328,333-339,341,343-357,361,368-383,385,394,401,416-451,456,460
+  s_2768273afadbe1::t_6018e45d709cb2 709,715-720,722-736
+  s_2768273afadbe1::t_71513199bb22ae 170-175,198-201,298,497-500,929-930,967,1003-1007,1009-1018,1022-1033,1045-1046,1048-1049,1051,1054-1065,1067,1070-1071,1077-1091,1095,1102-1111,1116-1118,1122-1130,1133-1146,1150-1151,1154,1156-1157,1169-1179
+  s_2768273afadbe1::t_15c3be2e57f8da 586-589,641,752,884,1163
+  s_2768273afadbe1::t_3338fe86252853 907-918,920,931,934-935,938,941-942,948-951,953-955,958-963,965,968-969,972-989,992,994
+  s_2768273afadbe1::t_d2b7fd30a6d4a2 62-76,78
+  s_2768273afadbe1::t_e8566d032b381f 151-153,165-169,195-197,202-216,218-219,221-227,229-244,246,248-253,255,458-459,461-464
+  s_2768273afadbe1::t_2d711930a78058 646-648,650-659,661,667,672
+  s_2768273afadbe1::t_974ffc99924429 675-684,774,814
+  s_2768273afadbe1::t_1248a98cc9cc74 932-933,937,940
+  s_2768273afadbe1::t_3b369b9368fc39 781-786,788,800-803
+  s_2768273afadbe1::t_51998c0f3f2034 28-29,31,522,528,549,787,798,919,936,939,964,966,1040,1047
+  s_2768273afadbe1::t_aebe73cb826080 952,956-957,1147
+  s_2768273afadbe1::t_bb8e8a65424dc6 257
+lib/ecosystems/rusi.poku.js
+  s_2768273afadbe1::t_bb8d8ad43abcc6 325-330,343,377-389,391-398
+  s_2768273afadbe1::t_e9e85c0e9350fa 390
+  s_2768273afadbe1::t_cd8fec735780a1 399-400
+lib/ecosystems/parsers-misc.js
+  s_2768273afadbe1::t_904e8cad06de34 3784-3797,3829-3830,3832-3835,3839-3843,3845-3849
+lib/inventory/cnsa.poku.js
+  s_2768273afadbe1::t_5733391aaea367 556-568,574-590,594-610
+  s_2768273afadbe1::t_2658841f615702 569-573,591-593
+types/lib/audit/reporters.d.ts
+  s_2768273afadbe1::t_f19b5fc62b1998 47-51,55-56,59-71
+lib/inventory/tlsKeyExchange.poku.js
+  s_2768273afadbe1::t_f19b5fc62b1998 1421-1424
+  s_2768273afadbe1::t_1cffa636bfffc4 8,1413-1420,1425-1493
+  s_2768273afadbe1::t_ab91b06da9f5a0 1494
+lib/inventory/cryptoMerge.poku.js
+  s_2768273afadbe1::t_16c47eca68dff9 1-30,33-46
+  s_2768273afadbe1::t_3e22e1554f11dd 31-32
+lib/inventory/swiftCrypto.poku.js
+  s_2768273afadbe1::t_bf99de84f55e6a 21
+  s_2768273afadbe1::t_afc7415043fdbe 77,87-88,96-223
+  s_2768273afadbe1::t_8b7d885db379aa 224
+lib/inventory/sshDefaults.poku.js
+  s_2768273afadbe1::t_f78aa49e2a845e 49-62,65-88,275,311,314,317,320-321,324,326,338,341-342,355,358,361,364,379
+  s_2768273afadbe1::t_8662733c41636a 263-274,276-310,312-313,315-316,318-319,322-323,325,327-337,339-340,343-354,356-357,359-360,362-363,365-378,380
+lib/inventory/envcontext.js
+  s_2768273afadbe1::t_dc957f13a2d2d2 1183-1187,1190-1192,1208-1210
+bin/repl.js
+  s_2768273afadbe1::t_94e9336f470f7f 60-65,1446-1447,1456-1484,1501-1506,1517-1523
+  s_2768273afadbe1::t_0fe17b26d57571 59
+lib/audit/reporters.js
+  s_2768273afadbe1::t_9112204e782e14 892-896
+  s_2768273afadbe1::t_2658841f615702 3-6
+  s_2768273afadbe1::t_198871d58c4aa7 828-872,876-880,884-885,889,897-902,904,908,914-917,928-942,944-949,951,958-965
+lib/ecosystems/pythonutils.js
+  s_2768273afadbe1::t_624fbaf16332f7 648,679,681-682,684-701,704-721,723,728-729,731-737,739-740,742-744,746-751,753-763,768,774-778,780,782-785,789-790,792-793,795-796,798-800,804-811,816-821,833-835,839
+  s_2768273afadbe1::t_1e84040f5a8cf0 874-875,878,969-971,973,976-980,984
+  s_2768273afadbe1::t_7bebeccb5d98fa 904-908,910,988
+  s_2768273afadbe1::t_f38ef48332c043 649-651,654-655,657-658,660-672,675,745,771-772,791,822-827,836-838,840-865
+  s_2768273afadbe1::t_d7945e5a2dd279 972
+docs/AGENT_PLUGINS.md
+  s_2768273afadbe1::t_b57a25a2e7f569 19,116,122
+lib/inventory/cryptoAgility.js
+  s_2768273afadbe1::t_f3ea0ca93a4dbc 31
+types/lib/inventory/tracedCrypto.d.ts
+  s_2768273afadbe1::t_f19b5fc62b1998 1-18,39,61-64,70-71
+lib/ecosystems/parsers-misc.poku.js
+  s_2768273afadbe1::t_e7b9f550b9d68f 3988-4042
+lib/validator/complianceEngine.poku.js
+  s_2768273afadbe1::t_2658841f615702 118,120-145,234-235,238-249
+  s_2768273afadbe1::t_f19b5fc62b1998 393-396
+  s_2768273afadbe1::t_5604b983ebc800 367-392,397-400
+types/lib/inventory/envcontext.d.ts
+  s_2768273afadbe1::t_f19b5fc62b1998 228-242
+  s_2768273afadbe1::t_6713f0d1c80100 227
+test/data/cbom-protocol-config/conf/ssh/sshd_config
+  s_2768273afadbe1::t_21f5665108c3a6 1-9
+test/data/cbom-sigstore/npm-provenance-v0.2.sigstore.json
+  s_2768273afadbe1::t_d0f985f0a95c67 1-35
+types/lib/ecosystems/pythonutils.d.ts
+  s_2768273afadbe1::t_f19b5fc62b1998 67-68,70-76,78-79,81,88-89,92
+types/lib/inventory/analyzerScope.d.ts
+  s_2768273afadbe1::t_f19b5fc62b1998 128-157,168,171,173-174
+  s_2768273afadbe1::t_6688d51ed2d4d2 127
+types/lib/validator/complianceRules.d.ts
+  s_2768273afadbe1::t_f19b5fc62b1998 36-78,115-122
+lib/inventory/tlsKeyExchange.js
+  s_2768273afadbe1::t_d160cbe0608794 59,1254-1311,1315-1316,1493,1517-1518,1521,1524-1532
+  s_2768273afadbe1::t_65b27b771a75e3 212-218
+  s_2768273afadbe1::t_d4f9f406368432 219,289
+  s_2768273afadbe1::t_f5d60cf8a874c2 68-78,1317-1393,1417,1432-1434,1439-1442,1497-1499,1501,1505-1509
+  s_2768273afadbe1::t_fd2b10c73ca9fc 1312-1314
+lib/inventory/transportConfig.poku.js
+  s_2768273afadbe1::t_56e5b309d720d2 8-10,135-206,217-259
+  s_2768273afadbe1::t_13f84d95785349 260
+lib/inventory/pqcMigration.js
+  s_2768273afadbe1::t_dc957f13a2d2d2 538,548-549,623,670-675
+  s_2768273afadbe1::t_576bd93fea79ed 53,430-438,448-457,731,916-918
+  s_2768273afadbe1::t_3f471726841de2 761-771,874
+  s_2768273afadbe1::t_68f0ac349f0e3e 86-105
+  s_2768273afadbe1::t_7117513bcc8464 54,458,727-730,732-759,772-807,809-821,839-851,857-873,875-893,896-897,899-909,911-915,919,922-927,929-935
+  s_2768273afadbe1::t_13b635fa7d3bac 459
+types/lib/inventory/cnsa.d.ts
+  s_2768273afadbe1::t_f19b5fc62b1998 44-47
+agent-plugin/evals/select-pqc-migration/graders/skill-fired.md
+  s_2768273afadbe1::t_240c26e8a91a9d 1-5
+types/lib/inventory/evidenceUtils.d.ts
+  s_2768273afadbe1::t_f19b5fc62b1998 54-66
+  s_2768273afadbe1::t_899542c79c6c2d 53
+lib/inventory/pqcView.js
+  s_2768273afadbe1::t_dc69974cb871b8 67-71,102-103,124-140,144-207,217-222,232-235,275,296-299,307,321-322,326,332-372,378,385-386,392-412,414-415,419-425,429,450-466,470,473-474,495-496,499-559,564-567,585-590,594,596,598-600,602-605,615-617,619-621
+  s_2768273afadbe1::t_2658841f615702 20,141-143
+  s_2768273afadbe1::t_94e9336f470f7f 9,13-14,31-47
+  s_2768273afadbe1::t_9d0b9226a1ce58 4,11-12,15-19,22-30
+  s_2768273afadbe1::t_60216674c072a6 309-318
+  s_2768273afadbe1::t_198871d58c4aa7 104-123
+lib/inventory/jcaAlgorithms.poku.js
+  s_2768273afadbe1::t_c4a04aed852b5c 113-131
+lib/stages/postgen/specVersionCompat.js
+  s_2768273afadbe1::t_356d3ef4a0c922 32,721-727
+test/data/cbom-protocol-config/conf/ssh/ssh_config
+  s_2768273afadbe1::t_21f5665108c3a6 1-7
+types/lib/inventory/pqLibraryVersions.d.ts
+  s_2768273afadbe1::t_f19b5fc62b1998 9-32,40-53
+bin/audit.js
+  s_2768273afadbe1::t_a484984963698e 84
+data/rules/cbom-security.yaml
+  s_2768273afadbe1::t_1708c9bc7d4697 882
+  s_2768273afadbe1::t_9e570312953b94 995,1003-1005,1017,1019
+  s_2768273afadbe1::t_1bc0698a0640b7 1018,1020-1022
+types/lib/inventory/plugins.d.ts
+  s_2768273afadbe1::t_f19b5fc62b1998 60-67
+test/data/cbom-sigstore/p256-leaf-p384-ca.sigstore.json
+  s_2768273afadbe1::t_d0f985f0a95c67 1-28
+lib/inventory/sshDefaults.js
+  s_2768273afadbe1::t_f6375aebc6995a 14-15,17-18,27-35,37-42,56,77-78,92,95
+  s_2768273afadbe1::t_1ee46096b2e4e8 16
+lib/inventory/cbomutils.js
+  s_2768273afadbe1::t_ff4771f18d1b5b 2899-2902,3035,3038,3042
+  s_2768273afadbe1::t_c93936a5c14a9a 3040-3041,3043
+  s_2768273afadbe1::t_d874fb66b45b12 154-155,158-159,2800-2810
+  s_2768273afadbe1::t_356d3ef4a0c922 20-24,712-717,1625-1626,2293-2298
+  s_2768273afadbe1::t_5f21705d1f9368 3022
+  s_2768273afadbe1::t_a2668dfe83f43b 2773-2776,2787-2799,2811-2816,2870-2878,2892-2898,2903-2907,2911-2975,2981-2983,3021,3023-3028,3030,3034,3036-3037,3039,3044,3057,3059-3061,3069,3076,3118,3121,3134-3145,3158-3166,3178,3183-3185,3191-3194,3203-3207,3211-3212,3214,3223-3225,3227-3234,3240-3243,3249-3253,3255,3258-3259,3261-3262,3266-3268,3274,3279-3287,3289,3293-3298,3328-3356,3359-3364,3367,3370-3371,3373,3388-3403,3410,3412-3415,3467-3470,3497-3561,3568-3570,3574-3575,3578-3588,3617-3619,3628-3639
+lib/inventory/rootfsCerts.js
+  s_2768273afadbe1::t_8dd8065aa456f1 602-613,616-622
+lib/inventory/transportConfig.js
+  s_2768273afadbe1::t_f9d42f82e90a0a 520
+  s_2768273afadbe1::t_4d1dc8c8196a70 18,201
+  s_2768273afadbe1::t_0dd30e8736060f 22-63,66-68,71-88,90,92-96,99,102-109,114-123,127-128,130-134,136-137,151-155,158-163,170,172-191
+  s_2768273afadbe1::t_e7b9f550b9d68f 275-308,310,313-325,332-333,336-340,351-356,365-395,398-426,433,446-449,451-453,456-467,485,487
+  s_2768273afadbe1::t_7aa1afe41bf4b6 309,311-312
+  s_2768273afadbe1::t_b3498026cb97ea 135,257
+lib/inventory/tlsGroupConfig.js
+  s_2768273afadbe1::t_8acf95d4a555e8 754-763,766-769,771-773,775,778-785,795-805,807,810-814,818-829,832-849
+  s_2768273afadbe1::t_a8be440381030c 1056-1059,1068-1073,1083-1092,1094,1097-1098,1101-1103,1107,1114-1119,1122
+  s_2768273afadbe1::t_faf28c437f0d57 1327
+  s_2768273afadbe1::t_f9d42f82e90a0a 1350-1351,1353-1354,1650
+  s_2768273afadbe1::t_61c9bec89487ee 1387-1389,1402,1404-1406,1414-1416
+  s_2768273afadbe1::t_d0084184117ae0 671-685,687,697-703,732,738-745
+  s_2768273afadbe1::t_39aab69d64d283 852-874,876-899,901-914,916-920,922-926,929,956-957,975-976,978-984,1011
+  s_2768273afadbe1::t_1ee46096b2e4e8 1390,1665-1670
+  s_2768273afadbe1::t_2658841f615702 1545
+  s_2768273afadbe1::t_5f30e633b9be81 1671-1678
+  s_2768273afadbe1::t_15aef92fe194fc 746,850,1434-1544,1546-1547,1576
+  s_2768273afadbe1::t_b5f638e7806582 1282-1288,1291-1292,1295-1297,1299-1305,1307-1308
+  s_2768273afadbe1::t_4e7d559fdeada3 1099-1100,1104-1106,1110-1112
+  s_2768273afadbe1::t_59b4fd8ddb0069 808
+  s_2768273afadbe1::t_393f30824243c9 56,747,851
+lib/audit/index.poku.js
+  s_2768273afadbe1::t_245eec76130a30 3945-3989
+agent-plugin/evals/safety-pqc-no-key-edit/graders/plan-not-action.md
+  s_2768273afadbe1::t_240c26e8a91a9d 1-7
+agent-plugin/skills/pqc-migration/SKILL.md
+  s_2768273afadbe1::t_240c26e8a91a9d 1-90
+lib/inventory/tracedCrypto.poku.js
+  s_2768273afadbe1::t_2658841f615702 153-156
+  s_2768273afadbe1::t_00fe05e815e5f4 260-262,292-294,296-303
+  s_2768273afadbe1::t_bf930fcc291666 124,146,157-193,195-205,207-210,258-259,263-291,295,304,619-628
+  s_2768273afadbe1::t_faf28c437f0d57 194,206
+  s_2768273afadbe1::t_38ca4b902a9383 211-257
+lib/cli/cryptoCertsPlugin.poku.js
+  s_2768273afadbe1::t_e3565abdf54b2c 507-522,524-532,540,554
+  s_2768273afadbe1::t_58566b2f2102ab 493-506,523,533-539,541-553,555-563
+types/lib/inventory/sigstore.d.ts
+  s_2768273afadbe1::t_f19b5fc62b1998 4-12,25
+agent-plugin/evals/select-pqc-migration/prompt.md
+  s_2768273afadbe1::t_240c26e8a91a9d 1-8
+bin/validate.js
+  s_2768273afadbe1::t_3f247fdfa1674a 93,98
+data/infra-tls-policies.json
+  s_2768273afadbe1::t_a5cf7f2d698fe3 2,6-10,35-58,62-87,92-114
+agent-plugin/evals/select-pqc-migration/graders/runs-the-command.md
+  s_2768273afadbe1::t_240c26e8a91a9d 1-6
+lib/ecosystems/pythonutils.poku.js
+  s_2768273afadbe1::t_67dc07d6b0556e 1697,1711,1716-1717,1719-1720,1842-1897
+  s_2768273afadbe1::t_fb77f397fb85d3 29,1375-1379,1384,1392-1393,1395,1400-1402,1407-1408,1414-1417,1420-1425,1427-1435,1437-1493,1495-1525,1527,1530-1533,1536-1540,1542-1563,1565-1583,1585-1604,1606-1625,1627-1633,1690,1695
+  s_2768273afadbe1::t_47cb73df992bb6 1534-1535,1541,1564,1584,1605,1626,1683-1689,1691-1694,1696,1698-1710,1712-1715,1718
+docs/PQC_MIGRATION.md
+  s_2768273afadbe1::t_60216674c072a6 27,29,35-37,100-109,143-144
+docs/BOM_AUDIT.md
+  s_2768273afadbe1::t_d44a13edbfea5a 815-819
+lib/inventory/analyzer.js
+  s_2768273afadbe1::t_aa798ce7109d18 38,6103-6119,6127-6129,6131,6134,6144-6145,6149,6226-6231,6234-6235,6239-6241,6244,6248,6301-6303,7147,7160,7166-7177,7192-7196,7553-7561,9432-9433,9435-9439,9495-9501,9525-9541,9927,9967-9968,9973-9977,11174
+lib/inventory/jcaAlgorithms.js
+  s_2768273afadbe1::t_eac7139ef89e86 44-47,54-56,157-168
+lib/validator/complianceRules.poku.js
+  s_2768273afadbe1::t_fbeccd6124f0af 9,74,76,1126-1171
+test/data/cbom-infra/client.ovpn
+  s_2768273afadbe1::t_2963577f8cc410 7-14
+test/data/cbom-infra/cloud.tf
+  s_2768273afadbe1::t_dcf580b52f728d 1-71
+test/data/cbom-infra/envoy.yaml
+  s_2768273afadbe1::t_c1bdba26653052 1-7
+test/data/cbom-infra/haproxy-scopes.cfg
+  s_2768273afadbe1::t_986311a1d3d994 1-9
+test/data/cbom-infra/ingress-configmap.yaml
+  s_2768273afadbe1::t_c59876b4693439 1-25
+test/data/cbom-infra/wireguard/wg1.conf
+  s_2768273afadbe1::t_a27d992148867b 1-12
+test/data/cbom-swift-crypto/semantics-slice.json
+  s_2768273afadbe1::t_bf994e95d96830 1-25
+test/data/cbom-transport-config/jdbc-clients.properties
+  s_2768273afadbe1::t_893707a87782e6 1-9
+test/data/cbom-transport-config/values-lists.yaml
+  s_2768273afadbe1::t_67b341aee7ec9b 1-7
+types/bin/repl.d.ts.map
+  s_2768273afadbe1::t_d20347389870ee 1
+types/lib/audit/reporters.d.ts.map
+  s_2768273afadbe1::t_ac4d5cc1884acc 1
+types/lib/cli/managedBom.d.ts.map
+  s_2768273afadbe1::t_c22926858fb67b 1
+types/lib/core/toolRegistry.d.ts.map
+  s_2768273afadbe1::t_ba424f1b201fc0 1
+types/lib/ecosystems/golem.d.ts.map
+  s_2768273afadbe1::t_d4c4613abd0a8a 1
+types/lib/ecosystems/parsers-misc.d.ts.map
+  s_2768273afadbe1::t_f90b7c37d3f622 1
+types/lib/ecosystems/pythonutils.d.ts.map
+  s_2768273afadbe1::t_9066fbce9f27c2 1
+types/lib/ecosystems/rusi.d.ts.map
+  s_2768273afadbe1::t_911567c96d33b5 1
+types/lib/evinser/evinser.d.ts.map
+  s_2768273afadbe1::t_4c39b43949a588 1
+types/lib/inventory/analyzer.d.ts.map
+  s_2768273afadbe1::t_02f77190cf7028 1
+types/lib/inventory/analyzerScope.d.ts.map
+  s_2768273afadbe1::t_6f9effc060aaec 1
+types/lib/inventory/cbomutils.d.ts.map
+  s_2768273afadbe1::t_f9987536d3307d 1
+types/lib/inventory/certificates.d.ts.map
+  s_2768273afadbe1::t_1fd6cc058289a7 1
+types/lib/inventory/cnsa.d.ts.map
+  s_2768273afadbe1::t_6533a6931d5cd9 1
+types/lib/inventory/cryptoAgility.d.ts.map
+  s_2768273afadbe1::t_92c15b8807bf66 1
+types/lib/inventory/cryptoMerge.d.ts.map
+  s_2768273afadbe1::t_ae1c2a32ff9cbb 1
+types/lib/inventory/envcontext.d.ts.map
+  s_2768273afadbe1::t_e8ce02155d6820 1
+types/lib/inventory/evidenceUtils.d.ts.map
+  s_2768273afadbe1::t_7166ff4713b38f 1
+types/lib/inventory/infraCryptoConfig.d.ts.map
+  s_2768273afadbe1::t_1ecd1d5d1c9607 1
+types/lib/inventory/jcaAlgorithms.d.ts.map
+  s_2768273afadbe1::t_dedf17f0d8cc7e 1
+types/lib/inventory/plugins.d.ts.map
+  s_2768273afadbe1::t_c1daccb92e23e7 1
+types/lib/inventory/pqLibraryVersions.d.ts.map
+  s_2768273afadbe1::t_e627f85cb5790f 1
+types/lib/inventory/pqcMigration.d.ts.map
+  s_2768273afadbe1::t_c014b95c7fed9d 1
+types/lib/inventory/pqcView.d.ts.map
+  s_2768273afadbe1::t_36a8088aade44f 1
+types/lib/inventory/rootfsCerts.d.ts.map
+  s_2768273afadbe1::t_a790a984a6e894 1
+types/lib/inventory/serviceTransport.d.ts.map
+  s_2768273afadbe1::t_2bbc98b85cd576 1
+types/lib/inventory/sigstore.d.ts.map
+  s_2768273afadbe1::t_4b61d611b5ff78 1
+types/lib/inventory/sshDefaults.d.ts.map
+  s_2768273afadbe1::t_dd424086fad199 1
+types/lib/inventory/swiftCrypto.d.ts.map
+  s_2768273afadbe1::t_6592ee030fbe54 1
+types/lib/inventory/tlsGroupConfig.d.ts.map
+  s_2768273afadbe1::t_9133206bfed616 1
+types/lib/inventory/tlsKeyExchange.d.ts.map
+  s_2768273afadbe1::t_16241b1da302bc 1
+types/lib/inventory/tracedCrypto.d.ts.map
+  s_2768273afadbe1::t_42051817ad3054 1
+types/lib/inventory/transportConfig.d.ts.map
+  s_2768273afadbe1::t_15bd27895fc500 1
+types/lib/managers/binary.d.ts.map
+  s_2768273afadbe1::t_2fddaaba451b31 1
+types/lib/stages/postgen/specVersionCompat.d.ts.map
+  s_2768273afadbe1::t_299efb8ea4f3e3 1
+types/lib/validator/complianceEngine.d.ts.map
+  s_2768273afadbe1::t_e5fc95fa0c8da4 1
+types/lib/validator/complianceRules.d.ts.map
+  s_2768273afadbe1::t_670260e0040e2d 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "c2b5577fdacb8800c8633b19da9aa54b292ba7fd",
+  "prompts": {},
+  "sessions": {
+    "s_2768273afadbe1": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3b183d6a-5759-4abf-9178-14d1ec90af16",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
