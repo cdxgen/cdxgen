@@ -543,6 +543,8 @@ This is the recommended category for AI-heavy repositories because it combines p
 
 Both rules read their numeric property through the `$safeNumber` helper, so a model without `cdx:ai:contextWindow` or `cdx:ai:parameterCount`, or with a non-numeric value, simply does not match instead of stopping the rule for the rest of the BOM.
 
+Every rule that reads a number from a property or from `cryptoProperties` (for instance CBS-003, HBP-009 and the GOLEM-SEC counters) uses `$safeNumber` the same way, so an empty value or text such as `n/a` makes the rule skip that component. `auditBom.poku.js` evaluates every loaded rule against a BOM in which each property any rule reads holds an empty, non-numeric, zero or numeric value, and fails on any evaluation error.
+
 ### `ai-oversight`
 
 Rules that evaluate the `cdx:ai:oversight:*` properties emitted by the AI oversight collector at the BOM document root. They check whether AI-assisted code was merged with adequate independent human review and detect rubber-stamping or quality gate bypassing. Use `--bom-audit-categories ai-provenance` to enable both `ai-provenance` and `ai-oversight`.

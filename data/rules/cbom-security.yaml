@@ -175,17 +175,17 @@
       components[
         (
           cryptoProperties.assetType = 'algorithm'
-          and $number(cryptoProperties.algorithmProperties.classicalSecurityLevel) > 0
+          and $safeNumber(cryptoProperties.algorithmProperties.classicalSecurityLevel) > 0
           and (
-            ($asymmetric($) and $number(cryptoProperties.algorithmProperties.classicalSecurityLevel) < 112)
-            or ($not($asymmetric($)) and $number(cryptoProperties.algorithmProperties.classicalSecurityLevel) < 128)
+            ($asymmetric($) and $safeNumber(cryptoProperties.algorithmProperties.classicalSecurityLevel) < 112)
+            or ($not($asymmetric($)) and $safeNumber(cryptoProperties.algorithmProperties.classicalSecurityLevel) < 128)
           )
         )
         or (
           cryptoProperties.assetType = 'related-crypto-material'
           and cryptoProperties.relatedCryptoMaterialProperties.type = 'private-key'
-          and $number(cryptoProperties.relatedCryptoMaterialProperties.size) > 0
-          and $number(cryptoProperties.relatedCryptoMaterialProperties.size) < 2048
+          and $safeNumber(cryptoProperties.relatedCryptoMaterialProperties.size) > 0
+          and $safeNumber(cryptoProperties.relatedCryptoMaterialProperties.size) < 2048
         )
       ]
     )

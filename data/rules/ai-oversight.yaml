@@ -19,7 +19,7 @@
       - "Govern"
       - "Manage"
   condition: |
-    $[$number($nullSafeProp($, 'cdx:ai:oversight:verificationDebtRatio')[$ != '' and $ != 'unavailable']) >= 0.5]
+    $[$safeNumber($nullSafeProp($, 'cdx:ai:oversight:verificationDebtRatio')[$ != '' and $ != 'unavailable']) >= 0.5]
   location: |
     {
       "purl": metadata.component.purl,
@@ -51,7 +51,7 @@
       - "Measure"
       - "Manage"
   condition: |
-    $[$number($nullSafeProp($, 'cdx:ai:oversight:ciWeakeningEvents')[$ != '']) > 0]
+    $[$safeNumber($nullSafeProp($, 'cdx:ai:oversight:ciWeakeningEvents')[$ != '']) > 0]
   location: |
     {
       "purl": metadata.component.purl,
@@ -82,7 +82,7 @@
       - "Govern"
       - "Measure"
   condition: |
-    $[$number($nullSafeProp($, 'cdx:ai:oversight:selfMergeRate')[$ != '' and $ != 'unavailable']) >= 0.5]
+    $[$safeNumber($nullSafeProp($, 'cdx:ai:oversight:selfMergeRate')[$ != '' and $ != 'unavailable']) >= 0.5]
   location: |
     {
       "purl": metadata.component.purl,
@@ -111,7 +111,7 @@
     nist-ai-rmf:
       - "Govern"
   condition: |
-    $[$number($nullSafeProp($, 'cdx:ai:oversight:reviewCoverage')[$ != '' and $ != 'unavailable']) < 0.5]
+    $[$safeNumber($nullSafeProp($, 'cdx:ai:oversight:reviewCoverage')[$ != '' and $ != 'unavailable']) < 0.5]
   location: |
     {
       "purl": metadata.component.purl,
@@ -141,7 +141,7 @@
     nist-ai-rmf:
       - "Govern"
   condition: |
-    $[$number($nullSafeProp($, 'cdx:ai:oversight:codeownersCoverage')[$ != '' and $ != 'unavailable']) < 0.5]
+    $[$safeNumber($nullSafeProp($, 'cdx:ai:oversight:codeownersCoverage')[$ != '' and $ != 'unavailable']) < 0.5]
   location: |
     {
       "purl": metadata.component.purl,
