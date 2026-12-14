@@ -1,0 +1,22 @@
+docs/AI_BOM.md
+  h_0926447d100ad2 70-71
+docs/CUSTOM_PROPERTIES.md
+  h_0926447d100ad2 1507,1520
+lib/cli/aibomDefects.poku.js
+  h_0926447d100ad2 254-297
+lib/inventory/aiCollector.js
+  h_0926447d100ad2 163-320,504-533,1105-1113,2395-2397,2541-2576,2596-2600,2602-2606,2611-2619,2867-2906,2924,2930-2932,2944,3435-3453
+lib/inventory/aiCollector.poku.js
+  h_0926447d100ad2 2133-2164
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "e73b7b61f9cabfd8ded0d605495fbb5dc5e8f847",
+  "prompts": {},
+  "humans": {
+    "h_0926447d100ad2": {
+      "author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
