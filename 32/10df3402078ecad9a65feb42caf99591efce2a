@@ -1,0 +1,36 @@
+bin/validate.js
+  h_0926447d100ad2 411-421
+lib/validator/bomValidator.js
+  h_0926447d100ad2 830-855,857-876,878-933,938-939,943-974,985-988,1009,1027,1047,1155,1167,1177,1186
+lib/validator/bomValidator.poku.js
+  h_0926447d100ad2 8-13,321-324,362-365,367,388-404,443-702
+lib/validator/index.js
+  h_0926447d100ad2 21,129,136,164-171,187,242,262,329
+lib/validator/index.poku.js
+  h_0926447d100ad2 96-125
+lib/validator/reporters.poku.js
+  h_0926447d100ad2 107-114
+lib/validator/reporters/json.js
+  h_0926447d100ad2 20-22
+types/lib/validator/bomValidator.d.ts
+  h_0926447d100ad2 43-58
+types/lib/validator/bomValidator.d.ts.map
+  h_0926447d100ad2 1
+types/lib/validator/index.d.ts
+  h_0926447d100ad2 65,99-103
+types/lib/validator/index.d.ts.map
+  h_0926447d100ad2 1
+types/lib/validator/reporters/json.d.ts.map
+  h_0926447d100ad2 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "3210df3402078ecad9a65feb42caf99591efce2a",
+  "prompts": {},
+  "humans": {
+    "h_0926447d100ad2": {
+      "author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
