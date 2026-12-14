@@ -1,0 +1,16 @@
+lib/validator/bomValidator.js
+  h_0926447d100ad2 875-879,1120-1123,1162-1176
+lib/validator/bomValidator.poku.js
+  h_0926447d100ad2 1127-1201
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "65f5e5a7b77dd0f83aa1d93018ac767eba2abe06",
+  "prompts": {},
+  "humans": {
+    "h_0926447d100ad2": {
+      "author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
