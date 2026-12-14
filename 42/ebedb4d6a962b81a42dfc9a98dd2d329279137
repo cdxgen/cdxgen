@@ -1,0 +1,24 @@
+docs/AI_BOM.md
+  h_0926447d100ad2 68
+docs/CUSTOM_PROPERTIES.md
+  h_0926447d100ad2 1507,1522
+lib/cli/aibomDefects.poku.js
+  h_0926447d100ad2 48-64,99-165
+lib/inventory/aiCollector.js
+  h_0926447d100ad2 499-547,552-554,557-558,577-606,623-664,666,2226-2232,2502-2773,2775-2818,2823,2825,2828,2919,2971-3005,3036-3053,3068-3074,3083,3089-3091,3093,3102-3107,3138,3149-3154,3247-3252
+test/data/aibom-defects/app.js
+  h_0926447d100ad2 11
+test/data/aibom-defects/transformers_only.py
+  h_0926447d100ad2 3-4
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "42ebedb4d6a962b81a42dfc9a98dd2d329279137",
+  "prompts": {},
+  "humans": {
+    "h_0926447d100ad2": {
+      "author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
