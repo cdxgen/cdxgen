@@ -1,0 +1,25 @@
+.github/workflows/repotests-quick.yml
+  s_2768273afadbe1::t_5f0c30e36e0a8b 241
+lib/inventory/protobom.poku.js
+  s_2768273afadbe1::t_041b5d81c27b65 610-677
+lib/inventory/protobom.js
+  s_2768273afadbe1::t_de023df268f7ca 243-269,296
+types/lib/inventory/protobom.d.ts.map
+  s_2768273afadbe1::t_6be0d44652097f 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "ebe8798f802587198fcd6848046619c4b7e35bd7",
+  "prompts": {},
+  "sessions": {
+    "s_2768273afadbe1": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3b183d6a-5759-4abf-9178-14d1ec90af16",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
