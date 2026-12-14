@@ -1,0 +1,44 @@
+docs/CUSTOM_PROPERTIES.md
+  h_0926447d100ad2 2037-2050,2132-2134
+lib/cli/bomAssembly.js
+  h_0926447d100ad2 626-671,1013-1178
+lib/cli/bomAssembly.poku.js
+  h_0926447d100ad2 2-8,1637-1765
+lib/cli/index.js
+  h_0926447d100ad2 742-743,745-756
+lib/managers/binary.js
+  h_0926447d100ad2 1215-1224,1741,1757,1794,3647-3651,3681,3743,3772,3775-3787,3818-3843,4302-4487,5578,5597,5600-5612,5645-5657,5667,5670,5673,5676-5682
+lib/managers/binary.poku.js
+  h_0926447d100ad2 1932,1945-1947,2011-2175,2178-2226
+lib/managers/docker.js
+  h_0926447d100ad2 3,7,10,28,2328-2329,2530-3034,3097-3098,3112-3113,3191-3195,3293-3301,3311-3312
+lib/managers/docker.poku.js
+  h_0926447d100ad2 9,25-26,28,41-42,2823-3089
+test/data/oci-config-capabilities/docker-inspect.json
+  h_0926447d100ad2 1-22
+test/data/oci-config-capabilities/generate-fixtures.py
+  h_0926447d100ad2 1-125
+test/data/oci-config-capabilities/oci-config.json
+  h_0926447d100ad2 1-23
+types/lib/cli/bomAssembly.d.ts.map
+  h_0926447d100ad2 1
+types/lib/cli/index.d.ts.map
+  h_0926447d100ad2 1
+types/lib/managers/binary.d.ts.map
+  h_0926447d100ad2 1
+types/lib/managers/docker.d.ts
+  h_0926447d100ad2 154-215,232-233
+types/lib/managers/docker.d.ts.map
+  h_0926447d100ad2 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "5b13645c1664f3b6ce289d97ab32b93be3a94fe1",
+  "prompts": {},
+  "humans": {
+    "h_0926447d100ad2": {
+      "author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
