@@ -1,0 +1,20 @@
+types/lib/core/propertySanitizer.d.ts.map
+  h_0926447d100ad2 1
+types/lib/ecosystems/parsers-misc.d.ts.map
+  h_0926447d100ad2 1
+types/lib/inventory/mcpConfigParser.d.ts.map
+  h_0926447d100ad2 1
+types/lib/stages/postgen/postgen.d.ts.map
+  h_0926447d100ad2 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "248f230eb259a26db340fce6f1ebef39f9411565",
+  "prompts": {},
+  "humans": {
+    "h_0926447d100ad2": {
+      "author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
