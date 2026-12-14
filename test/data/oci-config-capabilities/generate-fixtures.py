@@ -65,6 +65,103 @@ def add_entry(tf, name, data=b"", mode=0o755, cap_value=None, type_=tarfile.REGT
     tf.addfile(info, io.BytesIO(data) if type_ == tarfile.REGTYPE else None)
 
 
+def tar_header(name, mode, size, typeflag=b"0"):
+    header = bytearray(512)
+
+    def put(offset, data):
+        header[offset:offset + len(data)] = data
+
+    put(0, name.encode("utf-8"))
+    put(100, ("%07o\0" % mode).encode("ascii"))
+    put(108, b"0000000\0")
+    put(116, b"0000000\0")
+    put(124, ("%011o\0" % size).encode("ascii"))
+    put(136, ("%011o\0" % 0).encode("ascii"))
+    put(148, b"        ")
+    put(156, typeflag)
+    put(257, b"ustar\0")
+    put(263, b"00")
+    put(265, b"root\0")
+    put(297, b"root\0")
+    put(329, b"0000000\0")
+    put(337, b"0000000\0")
+    put(148, ("%06o\0 " % sum(header)).encode("ascii"))
+    return bytes(header)
+
+
+def padded(data):
+    return data + b"\0" * ((512 - len(data) % 512) % 512)
+
+
+def pax_record(key, value):
+    if isinstance(value, str):
+        value = value.encode("utf-8")
+    rest = b" " + key.encode("utf-8") + b"=" + value + b"\n"
+    length = len(rest) + 1
+    while True:
+        record = str(length).encode("ascii") + rest
+        if len(record) == length:
+            return record
+        length = len(record)
+
+
+def write_pax_size_override_tar(filename):
+    # A hand-built stream whose first entry states a small size in its
+    # header but a 1024-byte size in its PAX record, with a decimal mode
+    # record (2541 decimal is 0o4755). A reader
+    # that trusts the header size walks into the body and loses the
+    # second entry, while a reader that honours the PAX size finds it.
+    capped = capability_bytes(2, bits(SYS_ADMIN, NET_RAW), bits(NET_RAW), True)
+    after = capability_bytes(1, bits(CHOWN, SETUID), bits(SETUID), True)
+    pax_first = b"".join([
+        pax_record("path", "usr/bin/capped-pax-size"),
+        pax_record("size", "1024"),
+        pax_record("mode", "2541"),
+        pax_record(CAP_XATTR, capped),
+    ])
+    pax_second = b"".join([
+        pax_record("path", "usr/bin/capped-after-pax"),
+        pax_record(CAP_XATTR, after),
+    ])
+    chunks = [
+        tar_header("PaxHeader/capped-pax-size", 0o644, len(pax_first), b"x"),
+        padded(pax_first),
+        tar_header("usr/bin/capped-pax-size", 0o644, 10),
+        padded(b"A" * 1024),
+        tar_header("PaxHeader/capped-after-pax", 0o644, len(pax_second), b"x"),
+        padded(pax_second),
+        tar_header("usr/bin/capped-after-pax", 0o755, 5),
+        padded(b"hello"),
+        b"\0" * 1024,
+    ]
+    path = os.path.join(HERE, filename)
+    with open(path, "wb") as raw:
+        raw.write(b"".join(chunks))
+    print(path)
+
+
+def write_pax_global_mode_tar(filename):
+    # A global header whose decimal mode record (2541 is 0o4755) applies
+    # to every following entry in the scanner mode facts.
+    global_body = b"".join([
+        pax_record("comment", "fixture"),
+        pax_record("mode", "2541"),
+    ])
+    chunks = [
+        tar_header("global", 0o644, len(global_body), b"g"),
+        padded(global_body),
+        tar_header("usr/bin/capped-global-mode", 0o644, 5),
+        padded(b"hello"),
+        tar_header("usr/bin/plain-after-global", 0o755, 2),
+        padded(b"hi"),
+        b"\0" * 1024,
+    ]
+    path = os.path.join(HERE, filename)
+    with open(path, "wb") as raw:
+        raw.write(b"".join(chunks))
+    print(path)
+
+
 def write_tar(filename, entries, gzip_compress=False):
     path = os.path.join(HERE, filename)
     raw = open(path, "wb")
@@ -119,6 +216,8 @@ def main():
     write_tar("layer-setuid-passwd.tar", [
         {"name": "usr/bin/passwd", "data": b"#!/bin/sh\n", "mode": 0o4755},
     ])
+    write_pax_size_override_tar("layer-pax-size-override.tar")
+    write_pax_global_mode_tar("layer-pax-global-mode.tar")
 
 
 if __name__ == "__main__":

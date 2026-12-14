@@ -185,13 +185,16 @@ export declare const scanLayerFileCapabilities: (layerPath: string, budget?: Ext
 /**
  * Scan layer tars in order and replay them into one capability map, so a
  * whiteout in a later layer removes an entry from an earlier one and a later
- * entry replaces the capabilities of the path it overwrites. A zstd layer
- * contributes nothing and clears nothing, which is the recorded unknown for
- * that format rather than a claim that its files carry no capabilities.
+ * entry replaces the capabilities of the path it overwrites. A layer the
+ * scanner cannot read, such as a zstd layer, suppresses the whole map: a
+ * later layer that could not be read may have overwritten any earlier file,
+ * so facts replayed from the layers around it cannot be trusted, and an
+ * empty map records that unknown rather than a claim that no file carries
+ * capabilities.
  *
  * @param {string[]} layerPaths Layer tars in manifest order
  * @param {ExtractBudget} [budget] Budget of the image the layers belong to
- * @returns {Promise<Map<string, Object>>} Capability map keyed by in-image path
+ * @returns {Promise<Map<string, Object>>} Capability map keyed by in-image path, empty when any layer is unreadable to the scanner
  */
 export declare const collectLayerFileCapabilities: (layerPaths: string[], budget?: ExtractBudget) => Promise<Map<string, Object>>;
 /**
@@ -206,11 +209,13 @@ export declare const collectLayerFileCapabilities: (layerPaths: string[], budget
 export declare const scanLayerFileModes: (layerPath: string, budget?: ExtractBudget) => Promise<Map<string, number>>;
 /**
  * Replay layer tars in order into one special-mode-bits map, with the same
- * whiteout and overwrite rules as the capability map.
+ * whiteout and overwrite rules as the capability map. A layer the scanner
+ * cannot read suppresses the whole map, for the same reason as in
+ * `collectLayerFileCapabilities`.
  *
  * @param {string[]} layerPaths Layer tars in manifest order
  * @param {ExtractBudget} [budget] Budget of the image the layers belong to
- * @returns {Promise<Map<string, number>>} Special mode bits by in-image path
+ * @returns {Promise<Map<string, number>>} Special mode bits by in-image path, empty when any layer is unreadable to the scanner
  */
 export declare const collectLayerFileModes: (layerPaths: string[], budget?: ExtractBudget) => Promise<Map<string, number>>;
 /**

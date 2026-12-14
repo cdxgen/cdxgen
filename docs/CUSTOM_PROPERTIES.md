@@ -2199,7 +2199,7 @@ bits itself.
 - `cdx:file:kind`
 - `cdx:file:capabilitiesPermitted`: the sorted, comma-joined Linux capability names in the permitted set of the file, read from the `security.capability` extended attribute recorded in the image layer. Names use the short form without a prefix, such as `SYS_ADMIN`.
 - `cdx:file:capabilitiesInheritable`: the sorted, comma-joined Linux capability names in the inheritable set of the file, read from the same layer record.
-- `cdx:file:capabilitiesEffective`: the sorted, comma-joined Linux capability names in the effective set of the file. The property is omitted when the record carries no effective flag. A layer in zstd format contributes no capability facts, so absence of these properties does not mean that a file has no capabilities.
+- `cdx:file:capabilitiesEffective`: the sorted, comma-joined Linux capability names in the effective set of the file. The property is omitted when the record carries no effective flag. When any layer of the image is in zstd format or is otherwise unreadable to the layer scanner, no capability or mode facts are recorded for the image at all, since the unread layer may have overwritten any file a readable layer described, so absence of these properties does not mean that a file has no capabilities.
 
 **`cdx:flatpak:*`**
 
