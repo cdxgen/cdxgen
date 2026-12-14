@@ -1,0 +1,14 @@
+lib/cli/index.typecheck.poku.js
+  h_0926447d100ad2 83-102,104-125
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "4ae183f54b8a5318b5c84eeeb16288aff40f3c33",
+  "prompts": {},
+  "humans": {
+    "h_0926447d100ad2": {
+      "author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
