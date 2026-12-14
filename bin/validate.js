@@ -408,6 +408,17 @@ for (const { path: refPath, ref } of report.cryptoRefErrors || []) {
     ),
   );
 }
+for (const { ref, count, paths } of report.duplicateBomRefs || []) {
+  const where =
+    paths?.length === 2
+      ? `${paths[0]} and ${paths[1]}`
+      : (paths || []).join(", ");
+  console.error(
+    escapeControlCharacters(
+      `cdx-validate: duplicate bom-ref '${ref}' at ${where} (${count} occurrences)`,
+    ),
+  );
+}
 // Content the deep checks accept with a warning, such as a cryptographic
 // asset without an oid. Reported, never a reason to exit non-zero.
 for (const message of report.deepWarnings || []) {

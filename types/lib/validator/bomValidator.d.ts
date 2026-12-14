@@ -41,6 +41,34 @@ export declare const validatePurls: (bomJson: object, { warnings }?: {
     warnings?: string[];
 }) => boolean;
 /**
+ * Find every bom-ref declared more than once in the scoped sections of a
+ * BOM by different entities. One entry per duplicated ref, with every
+ * JSON path that declares it, so a pathological document that repeats
+ * one ref many times still yields one entry. The scan is a single pass
+ * through a Map, and a missing, empty or non-string bom-ref is never
+ * counted.
+ *
+ * Two component declarations of the same entity are not a collision,
+ * because cdxgen emits that shape itself: the root package as both
+ * metadata.component and a top-level component with the same name,
+ * version and purl, and a workspace member or shared product in the
+ * nested components of a grouping parent as well as in components. A
+ * nested component declaration with no matching declaration outside its
+ * tree is counted, so a nested duplicate of a different entity, and any
+ * repeat between top-level components, is still reported. A ref shared
+ * across declaration kinds, such as a component and a service, is
+ * always a collision.
+ *
+ * @param {object} bomJson Bom json object
+ * @returns {{ ref: string, count: number, paths: string[] }[]} one entry
+ *   per duplicated bom-ref, in first-seen order
+ */
+export declare const findDuplicateBomRefs: (bomJson: object) => {
+    ref: string;
+    count: number;
+    paths: string[];
+}[];
+/**
  * Validate the refs in dependencies block
  *
  * @param {object} bomJson Bom json object
