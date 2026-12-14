@@ -326,6 +326,24 @@ describe("tracebom CLI", () => {
         ],
         120000,
       );
+      // A runner whose sandbox cannot be set up at all (no cgroup write
+      // permission, no user namespaces) refuses the trace before the
+      // traced command runs. That refusal names the engine setup step,
+      // never the forged text, so it says nothing about the behaviour
+      // under test and the test skips there instead of failing. A
+      // refusal that does carry the forged text still fails below.
+      if (
+        status !== 0 &&
+        stderr.includes("Tracing refused under --strict:") &&
+        /(cgroup|user namespaces|operation not permitted|permission denied)/i.test(
+          stderr,
+        ) &&
+        !stderr.includes("FORGED-BY-TRACED-COMMAND")
+      ) {
+        return skip(
+          `sandbox setup unavailable in this environment: ${stderr.split("\n").find((line) => line.includes("Tracing refused"))}`,
+        );
+      }
       assert.strictEqual(
         status,
         0,
