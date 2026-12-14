@@ -1,0 +1,43 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: restricted-bad
+  namespace: security
+spec:
+  selector:
+    matchLabels:
+      app: restricted-bad
+  template:
+    metadata:
+      labels:
+        app: restricted-bad
+    spec:
+      containers:
+        - name: primary
+          image: example.com/primary:1.0
+          securityContext:
+            privileged: false
+            allowPrivilegeEscalation: true
+            runAsUser: 0
+            runAsNonRoot: false
+            readOnlyRootFilesystem: false
+            seccompProfile:
+              type: Unconfined
+            capabilities:
+              add:
+                - SYS_ADMIN
+              drop:
+                - NET_RAW
+          volumeMounts:
+            - name: scratch
+              mountPath: /scratch
+        - name: sidecar
+          image: example.com/sidecar:1.0
+          securityContext:
+            privileged: false
+            capabilities:
+              drop:
+                - ALL
+      volumes:
+        - name: scratch
+          emptyDir: {}

@@ -1,0 +1,35 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: literals
+data:
+  payload: |
+    first line
+    ---
+    topsecret-literal-value
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: secret-bearing
+  namespace: testns
+spec:
+  containers:
+    - &web-container
+      name: web
+      image: example.com/web:1.0
+      env:
+        - name: API_TOKEN
+          value: topsecret-value
+      args:
+        - --token
+        - hunter2
+      command:
+        - /bin/sh
+        - -c
+        - hunter2
+      securityContext:
+        privileged: true
+  initContainers:
+    - <<: *web-container
+      name: web-init

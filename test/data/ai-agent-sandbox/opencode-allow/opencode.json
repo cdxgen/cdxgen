@@ -1,0 +1,23 @@
+{
+  "permission": "allow",
+  "agent": {
+    "release": {
+      "description": "Release agent",
+      "mode": "primary",
+      "permission": {
+        "*": "allow",
+        "bash": "ask"
+      }
+    },
+    "review": {
+      "description": "Review agent",
+      "permission": "ask"
+    }
+  },
+  "mcp": {
+    "tickets": {
+      "type": "local",
+      "command": ["docker", "run", "-i", "--rm", "--read-only", "mcp/tickets:1.2.0"]
+    }
+  }
+}

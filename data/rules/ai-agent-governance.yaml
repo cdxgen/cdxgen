@@ -320,3 +320,95 @@
       "fileKind": $prop($, 'cdx:file:kind'),
       "providerNames": $prop($, 'cdx:agent:providerNames')
     }
+
+- id: AGT-008
+  name: "AI agent configuration disables sandboxing"
+  description: "Agent configuration files that declare a danger-full-access sandbox mode or disable the Claude Code sandbox remove the operating system boundary around agent commands."
+  severity: critical
+  category: ai-agent
+  dry-run-support: full
+  attack:
+    tactics: [TA0004]
+    techniques: [T1611]
+  standards:
+    owasp-ai-top-10:
+      - "LLM08: Excessive Agency"
+      - "LLM06:2025 Excessive Agency"
+    owasp-agentic-top-10-2026:
+      - "Tool Misuse & Exploitation"
+      - "Memory & Context Poisoning"
+    eu-ai-act:
+      - "Human oversight"
+      - "Accuracy, robustness and cybersecurity"
+    eu-cra:
+      - "Secure by default configuration"
+      - "Protection against unauthorized access"
+    nist-ai-rmf:
+      - "Govern"
+      - "Manage"
+    nist-ssdf:
+      - "Review and protect build and automation instructions"
+  condition: |
+    $auditComponents($)[
+      $prop($, 'cdx:agent:sandboxMode') = 'danger-full-access'
+      or $prop($, 'cdx:agent:sandboxMode') = 'disabled'
+    ]
+  location: |
+    {
+      "bomRef": $."bom-ref",
+      "file": $prop($, 'internal:SrcFile')
+    }
+  message: "AI agent configuration '{{ name }}' disables sandboxing"
+  mitigation: "Run the agent with a read-only or workspace-write sandbox mode and enable the sandbox in settings files that are committed to a repository."
+  evidence: |
+    {
+      "sandboxMode": $prop($, 'cdx:agent:sandboxMode'),
+      "framework": $prop($, 'cdx:agent:framework'),
+      "fileKind": $prop($, 'cdx:file:kind'),
+      "permissionBypass": $prop($, 'cdx:agent:permissionBypass')
+    }
+
+- id: AGT-009
+  name: "AI agent configuration bypasses permission prompts"
+  description: "Agent configuration files that bypass every permission prompt let model controlled tool calls run without human review. For Claude Code, bypassPermissions set in a committed project settings file or local project settings file does not take effect in current Claude Code and the session starts in Manual mode, so a finding on such a file records reviewer intent and needs review of the file itself rather than proof that a session bypassed prompts."
+  severity: high
+  category: ai-agent
+  dry-run-support: full
+  attack:
+    tactics: [TA0005]
+    techniques: [T1078]
+  standards:
+    owasp-ai-top-10:
+      - "LLM08: Excessive Agency"
+      - "LLM06:2025 Excessive Agency"
+    owasp-agentic-top-10-2026:
+      - "Tool Misuse & Exploitation"
+      - "Identity & Privilege Abuse"
+    eu-ai-act:
+      - "Human oversight"
+      - "Transparency and instructions for use"
+    eu-cra:
+      - "Secure by default configuration"
+    nist-ai-rmf:
+      - "Govern"
+      - "Manage"
+    nist-ssdf:
+      - "Review and protect build and automation instructions"
+  condition: |
+    $auditComponents($)[
+      $prop($, 'cdx:agent:permissionBypass') = 'true'
+    ]
+  location: |
+    {
+      "bomRef": $."bom-ref",
+      "file": $prop($, 'internal:SrcFile')
+    }
+  message: "AI agent configuration '{{ name }}' bypasses permission prompts"
+  mitigation: "Require permission prompts for tool execution, remove allow-all permission settings from committed files, and review project settings that request bypass mode."
+  evidence: |
+    {
+      "permissionBypass": $prop($, 'cdx:agent:permissionBypass'),
+      "permissionMode": $prop($, 'cdx:agent:permissionMode'),
+      "sandboxMode": $prop($, 'cdx:agent:sandboxMode'),
+      "framework": $prop($, 'cdx:agent:framework')
+    }

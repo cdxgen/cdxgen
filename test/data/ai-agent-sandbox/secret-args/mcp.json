@@ -1,0 +1,28 @@
+{
+  "mcpServers": {
+    "ticketsNpx": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@acme/tickets-mcp@1.2.3",
+        "--api-key",
+        "secret-args-fixture-api-key-11111111",
+        "--token=secret-args-fixture-flag-token-22222222",
+        "API_TOKEN=secret-args-fixture-assignment-33333333",
+        "--header",
+        "Authorization: Bearer secret-args-fixture-bearer-44444444"
+      ]
+    },
+    "filesystemHome": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-filesystem",
+        "${HOME}",
+        "${WORKSPACE:-/tmp/secret-args-fixture-default-workspace}",
+        "${API_TOKEN}",
+        "/"
+      ]
+    }
+  }
+}

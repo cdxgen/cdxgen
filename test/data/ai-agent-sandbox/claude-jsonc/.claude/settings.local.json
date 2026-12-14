@@ -1,0 +1,10 @@
+{
+  // Local Claude settings written as JSONC for this fixture.
+  "permissions": {
+    "defaultMode": "acceptEdits",
+    "allow": ["*"],
+  },
+  "sandbox": {
+    "enabled": true,
+  },
+}

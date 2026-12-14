@@ -101,27 +101,22 @@ export declare function executeAndTrace(commandStr: string, workingDir?: string,
     dryRunSummary?: Object;
 }>;
 /**
- * A write sink for runPipe() that keeps at most about `limit` bytes of what is
- * written to it: the first and the last half, since the engine prints its
- * set-up warnings first and the error that stopped the run last. Everything
- * in between, which is the traced command's own output, is dropped.
+ * Formats the safer-exec engine messages carried in result.messages. Those
+ * records arrive over a private report channel, so a traced command cannot
+ * forge them by printing look-alike lines to stderr. Warnings are rebuilt as
+ * "safer-exec: warning: ..." lines, de-duplicated, and the error that stopped
+ * the run is the last error record. Info records are ignored, since they
+ * include the sandboxed process's own exit notice. Control characters in the
+ * message text are escaped, because that text can interpolate second-order
+ * data such as config paths and environment variable names.
  *
- * @param {number} limit Most bytes to keep
- * @returns {{write: (chunk: Buffer|string) => boolean, text: () => string}} The sink, and the text it kept
- */
-export declare function headAndTailSink(limit: number): {
-    write: (chunk: Buffer | string) => boolean;
-    text: () => string;
-};
-/**
- * Picks the safer-exec engine's own lines out of the stderr it shares with the
- * traced command. Warnings start with "safer-exec: warning:"; when the engine
- * stops a run, its error is the last other "safer-exec: " line it prints.
- *
- * @param {string} stderr Captured stderr of a safer-exec run
+ * @param {{level: string, text: string}[]} messages Engine messages from a safer-exec run
  * @returns {{warnings: string[], error: string|undefined}} Unique engine warnings, and the engine's error if any
  */
-export declare function engineMessages(stderr: string): {
+export declare function engineMessages(messages: {
+    level: string;
+    text: string;
+}[]): {
     warnings: string[];
     error: string | undefined;
 };

@@ -58,6 +58,8 @@ contributes its `steering/*.md`, `settings/cli.json`,
 `settings/permissions.yaml`, and `hooks/*.json`; a plain documentation
 `steering/` folder yields nothing.
 
+Project scans also inventory Claude Code `.claude/settings.json` and `.claude/settings.local.json`, Codex sandbox and approval facts from `.codex/config.toml`, and OpenCode allow-all permission facts at file and per-agent level, recorded as `cdx:agent:sandboxMode`, `cdx:agent:permissionBypass`, `cdx:agent:permissionMode`, and permission rule counts without copying permission patterns.
+
 Paths are recorded relative to the scanned directory. An MCP config file, an
 MCP Registry `server.json` or an agent instruction file is a `file` component
 with the bom-ref `file:<relative path>` (for example `file:.mcp.json`), and the

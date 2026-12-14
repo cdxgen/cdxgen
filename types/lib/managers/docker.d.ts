@@ -151,6 +151,73 @@ export declare const extractTar: (fullImageName: string, dir: string, options: O
  * Returns the location of the layers with additional packages related metadata
  */
 export declare const exportArchive: (fullImageName: any, options?: {}) => Promise<Object | undefined>;
+/** Capability names for Linux capability bits 0 to 40, in bit order. */
+export declare const FILE_CAPABILITY_NAMES: string[];
+/**
+ * Decode a `security.capability` extended attribute value. The value is a
+ * little-endian `struct vfs_cap_data`: a magic word whose top byte is the
+ * revision (1, 2 or 3) and whose low bit is the effective flag, followed by
+ * permitted and inheritable words for capability bits 0-31 and, in revisions
+ * 2 and 3, bits 32-63. Revision 3 appends a root id that has no bearing here.
+ * Revision 1 carries a single pair of words, for bits 0-31. Any other magic
+ * or size is rejected with undefined rather than decoded by guesswork. When
+ * the effective flag is set the effective set equals the permitted set.
+ *
+ * @param {Buffer|Uint8Array} value Raw extended attribute value
+ * @returns {{permitted: string[], inheritable: string[], effective: string[]}|undefined}
+ *   Sorted capability names, or undefined for a value that is not a
+ *   recognised capability structure
+ */
+export declare const decodeFileCapabilities: (value: Buffer | Uint8Array) => {
+    permitted: string[];
+    inheritable: string[];
+    effective: string[];
+} | undefined;
+/**
+ * Scan one layer tar and return the capability map for that layer alone,
+ * keyed by normalised in-image path such as `/usr/bin/demo`.
+ *
+ * @param {string} layerPath Layer tar on disk, optionally gzip compressed
+ * @param {ExtractBudget} [budget] Budget of the image the layer belongs to
+ * @returns {Promise<Map<string, Object>>} Capability map for the layer
+ */
+export declare const scanLayerFileCapabilities: (layerPath: string, budget?: ExtractBudget) => Promise<Map<string, Object>>;
+/**
+ * Scan layer tars in order and replay them into one capability map, so a
+ * whiteout in a later layer removes an entry from an earlier one and a later
+ * entry replaces the capabilities of the path it overwrites. A layer the
+ * scanner cannot read, such as a zstd layer, suppresses the whole map: a
+ * later layer that could not be read may have overwritten any earlier file,
+ * so facts replayed from the layers around it cannot be trusted, and an
+ * empty map records that unknown rather than a claim that no file carries
+ * capabilities.
+ *
+ * @param {string[]} layerPaths Layer tars in manifest order
+ * @param {ExtractBudget} [budget] Budget of the image the layers belong to
+ * @returns {Promise<Map<string, Object>>} Capability map keyed by in-image path, empty when any layer is unreadable to the scanner
+ */
+export declare const collectLayerFileCapabilities: (layerPaths: string[], budget?: ExtractBudget) => Promise<Map<string, Object>>;
+/**
+ * Scan one layer tar and return the setuid, setgid and sticky bits recorded
+ * in its headers, keyed by normalised in-image path. Only paths carrying at
+ * least one of those bits appear in the map.
+ *
+ * @param {string} layerPath Layer tar on disk, optionally gzip compressed
+ * @param {ExtractBudget} [budget] Budget of the image the layer belongs to
+ * @returns {Promise<Map<string, number>>} Special mode bits by in-image path
+ */
+export declare const scanLayerFileModes: (layerPath: string, budget?: ExtractBudget) => Promise<Map<string, number>>;
+/**
+ * Replay layer tars in order into one special-mode-bits map, with the same
+ * whiteout and overwrite rules as the capability map. A layer the scanner
+ * cannot read suppresses the whole map, for the same reason as in
+ * `collectLayerFileCapabilities`.
+ *
+ * @param {string[]} layerPaths Layer tars in manifest order
+ * @param {ExtractBudget} [budget] Budget of the image the layers belong to
+ * @returns {Promise<Map<string, number>>} Special mode bits by in-image path, empty when any layer is unreadable to the scanner
+ */
+export declare const collectLayerFileModes: (layerPaths: string[], budget?: ExtractBudget) => Promise<Map<string, number>>;
 /**
  * Parse a Docker/containerd manifest file and extract all image layers into a
  * single merged directory. Resolves the last layer's config to determine the
@@ -167,7 +234,8 @@ export declare const exportArchive: (fullImageName: any, options?: {}) => Promis
  *   size of the layers in `tempDir`
  * @returns {Promise<Object>} Export data object containing `manifest`,
  *   `allLayersDir`, `allLayersExplodedDir`, `lastLayerConfig`,
- *   `lastWorkingDir`, `binPaths`, and `pkgPathList`
+ *   `lastWorkingDir`, `binPaths`, `fileCapabilities`, `fileModes`, and
+ *   `pkgPathList`
  */
 export declare const extractFromManifest: (manifestFile: string, localData: Object, tempDir: string, allLayersExplodedDir: string, options: Object, budget?: ExtractBudget) => Promise<Object>;
 /**

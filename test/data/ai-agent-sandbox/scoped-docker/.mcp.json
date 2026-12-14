@@ -1,0 +1,20 @@
+{
+  "mcpServers": {
+    "ticketsScoped": {
+      "command": "docker",
+      "args": [
+        "run",
+        "-i",
+        "--rm",
+        "--read-only",
+        "--network",
+        "none",
+        "-v",
+        "${HOME}/tickets-work:/work",
+        "-e",
+        "API_TOKEN=${API_TOKEN}",
+        "mcp/tickets:1.2.0"
+      ]
+    }
+  }
+}

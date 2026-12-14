@@ -41,6 +41,13 @@ export declare function recurseImageNameLookup(keyValueObj: Object | any[] | str
  * Parses the contents of a Dockerfile or Containerfile and returns a list of
  * base image objects referenced by FROM instructions, substituting ARG default
  * values where possible and skipping multi-stage build alias references.
+ * The entry for the final stage image also carries the dockerfile facts
+ * collected from that stage: its effective USER, RUN security and mount
+ * flags, and whether a RUN step granted setuid or setgid bits or file
+ * capabilities. Each fact has a companion property with the 1-based line of
+ * the instruction that established it. A final stage with no USER instruction
+ * and no inheritable stage USER carries no finalUser property, and an
+ * unresolved USER reference is reported as `unknown`.
  *
  * @param {string} fileContents Raw string contents of the Dockerfile/Containerfile
  * @returns {Object[]} Array of objects with an image property for each unique base image
@@ -55,9 +62,34 @@ export declare function parseContainerFile(fileContents: string): Object[];
  */
 export declare function parseBitbucketPipelinesFile(fileContents: string): Object[];
 /**
+ * Largest manifest read by the workload walker. Larger input degrades to no
+ * workload facts instead of exhausting memory on a hostile file.
+ *
+ * @type {number}
+ */
+export declare const MAX_CONTAINER_SPEC_BYTES: number;
+/**
+ * Extracts workload and Compose service facts from container spec text.
+ *
+ * The returned descriptors carry the frozen bom-ref, the image reference as
+ * written in the manifest, and sorted cdx properties. Environment values,
+ * command arguments, Secret and ConfigMap data, and free text annotations
+ * are never copied. The AppArmor annotation contributes only the profile
+ * type and, for a localhost profile, the profile name.
+ *
+ * @param {string} dcData Raw YAML string contents of the container spec file
+ * @returns {{workloads: Object[], composeServices: Object[]}} Workload container and Compose service descriptors
+ */
+export declare function parseContainerWorkloads(dcData: string): {
+    workloads: Object[];
+    composeServices: Object[];
+};
+/**
  * Parses container specification data such as Docker Compose files, Kubernetes
  * manifests, Tekton tasks, Skaffold configs, or Kustomize overlays (YAML, possibly
  * multi-document) and returns a list of image, service, and OCI spec entries.
+ * Workload kinds use the structured walker. Other kinds keep the recursive
+ * image lookup, so Tekton, Skaffold, and Kustomize inputs are unchanged.
  *
  * @param {string} dcData Raw YAML string contents of the container spec file
  * @returns {Object[]} Array of objects with image, service, or ociSpec properties

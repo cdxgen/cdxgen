@@ -5,6 +5,13 @@
       "bom-ref": "library:stdlib:v1.21.0",
       "cpe": "cpe:2.3:a:golang:go:1.21.0:*:*:*:*:*:*:*",
       "group": "",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        }
+      ],
       "name": "stdlib",
       "type": "library",
       "version": "v1.21.0"

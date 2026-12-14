@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "ticketsShell": {
+      "command": "docker run -i --rm --privileged --network host --pid=host --ipc host --device=/dev/kvm --security-opt=seccomp=unconfined --cap-add NET_ADMIN -v /:/host mcp/tickets:1.2.0"
+    }
+  }
+}

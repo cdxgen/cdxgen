@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "defaultMode": "bypassPermissions",
+    "allow": ["Bash(*)"],
+    "ask": ["WebFetch(*)"],
+    "deny": ["Read(.env)"]
+  },
+  "sandbox": {
+    "enabled": false
+  }
+}

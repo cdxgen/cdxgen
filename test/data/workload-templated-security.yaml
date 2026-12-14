@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: templated-app
+  namespace: apps
+spec:
+  containers:
+    - name: worker
+      image: example.com/worker:1.0
+      securityContext:
+        privileged: "{{ .Values.privileged }}"
+        runAsUser: "{{ .Values.uid }}"
+        readOnlyRootFilesystem: "{{ .Values.readOnly }}"

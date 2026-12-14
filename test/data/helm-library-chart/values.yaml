@@ -1,0 +1,3 @@
+# Library charts carry helper templates only in real use. This fixture has
+# no templates directory, so a render produces no workload manifests.
+empty: {}

@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: PodTemplate
+metadata:
+  name: pod-template-app
+  namespace: apps
+template:
+  metadata:
+    labels:
+      app: pod-template-app
+  spec:
+    containers:
+      - name: worker
+        image: example.com/worker:1.0

@@ -1,0 +1,66 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: nightly
+  namespace: jobs
+spec:
+  schedule: "0 0 * * *"
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          initContainers:
+            - name: init
+              image: example.com/init:1.0
+          containers:
+            - name: worker
+              image: example.com/worker:2.0
+          restartPolicy: Never
+---
+apiVersion: v1
+kind: List
+items:
+  - apiVersion: v1
+    kind: Pod
+    metadata:
+      name: listed
+      namespace: listns
+    spec:
+      containers:
+        - name: listed
+          image: example.com/listed:1.0
+  - apiVersion: apps/v1
+    kind: Deployment
+    metadata:
+      name: listed-app
+      namespace: listns
+    spec:
+      selector:
+        matchLabels:
+          app: listed-app
+      template:
+        metadata:
+          labels:
+            app: listed-app
+        spec:
+          containers:
+            - name: app
+              image: example.com/listed-app:1.0
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: duplicates
+  namespace: dupns
+spec:
+  initContainers:
+    - name: same
+      image: example.com/same-init:1.0
+  ephemeralContainers:
+    - name: debug
+      image: example.com/debug:1.0
+  containers:
+    - name: same
+      image: example.com/same:1.0
+    - name: same
+      image: example.com/same:2.0

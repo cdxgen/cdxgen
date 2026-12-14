@@ -487,6 +487,11 @@ Rules that evaluate MCP server inventory emitted from JavaScript/TypeScript sour
 | MCP-006 | high     | MCP configuration suggests confused-deputy risk                         |
 | MCP-007 | high     | MCP configuration forwards or passes through bearer-like credentials    |
 | MCP-008 | medium   | Build/post-build SBOM includes an MCP configuration file                |
+| MCP-009 | medium   | MCP configuration relies on deprecated protocol features                |
+| MCP-010 | low      | MCP bundle declares secret configuration fields                         |
+| MCP-011 | medium   | MCP bundle ships precompiled platform binaries                          |
+| MCP-012 | critical | MCP server launches a privileged container or mounts a runtime socket |
+| MCP-013 | high     | MCP server launches with host namespace sharing                         |
 
 ### `ai-agent` — AI agent instruction and MCP governance
 
@@ -501,6 +506,8 @@ Rules that evaluate AI agent instruction files, skill files, and inferred MCP su
 | AGT-005 | medium   | AI agent instructions reference non-official MCP wrappers or packages          |
 | AGT-006 | critical | AI agent instruction or skill file contains inline credential patterns         |
 | AGT-007 | medium   | Build/post-build SBOM includes an AI instruction or skill file                 |
+| AGT-008 | critical | AI agent configuration disables sandboxing                                     |
+| AGT-009 | high     | AI agent configuration bypasses permission prompts                             |
 
 ### `ai-inventory` — Umbrella alias for AI inventory review
 
@@ -1038,7 +1045,7 @@ The post-quantum migration pack reads the facts cdxgen writes about the transiti
 | PQC-007 | low      | nist-ir-8547 | A leaf certificate or key with a classical algorithm valid past the 2030 deprecation (a composite, stateful or pre-hash algorithm is not classical)                                                     |
 | PQC-008 | low      | nist-ir-8547 | A package repository signing key whose algorithm is quantum-vulnerable                                                                                  |
 | PQC-009 | low      | nist-ir-8547 | SSH key exchange without mlkem768x25519-sha256 or sntrup761x25519-sha512, or a classical SSH host key                                                   |
-| PQC-010 | low      | cnsa-2.0     | An algorithm recorded outside the CNSA suites (`cdx:crypto:cnsa:status=outside-cnsa`)                                                                   |
+| PQC-010 | low      | cnsa-2.0     | An algorithm recorded outside the CNSA suites (`cdx:crypto:cnsa:status=outside-cnsa`); its mitigation plans migration to CNSA 2.0 by December 31, 2031 under the current CNSA 2.0 FAQ (October 2026, Ver. 2.2), with the CNSSP 15 transition no later than 2030, ahead of the per-category 2033 dates in the September 2022 CNSA 2.0 announcement |
 
 PQC-003 joins a configured group list to the TLS stack the BOM records for it: an OpenSSL or LibreSSL package for nginx, Apache and openssl.cnf lists, a JDK for java.security, a Node.js runtime for group lists set in code, and the Go stack the TLS default table wrote for the program (a `cdx:crypto:tls:defaultSource` of `go@...`) for a `crypto/tls.Config` site the golem analyzer saw, whose `cdx:crypto:tls:defaultKeyExchange` is `hybrid-pq`. The Go stack is read from the metadata component a source scan records the program with as well as from the components, because a source scan puts those facts on the metadata component and only a container scan puts them on the binary's component. A golem site stays quiet when the program states `cdx:go:godebug:tlsmlkem=0`, which a source scan and golem record on the metadata component, because the stack then negotiates no hybrid group by default and the explicit classical list is no downgrade. A list whose stack the BOM does not record gives no finding. A finding on a golem site appears when the saved BOM is audited afterwards (`cdx-audit --bom <file>`), because the audit inside the generation (`cdxgen --bom-audit`) runs before the evidence step attaches golem components. PQC-009 reads SSH configuration facts that no producer writes yet (cdxgen#4953), so it fires on fixtures of those facts and not on scan output. Every rule has a passing and a failing fixture in `lib/stages/postgen/auditBomPqc.poku.js`.
 

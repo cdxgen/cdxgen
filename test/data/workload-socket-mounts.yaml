@@ -1,0 +1,40 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: socket-app
+  namespace: apps
+spec:
+  containers:
+    - name: mounts-sock
+      image: example.com/a:1.0
+      volumeMounts:
+        - name: sock
+          mountPath: /var/run/docker.sock
+    - name: mounts-data
+      image: example.com/b:1.0
+      volumeMounts:
+        - name: data
+          mountPath: /data
+    - name: mounts-sock-custom-path
+      image: example.com/c:1.0
+      volumeMounts:
+        - name: sock
+          mountPath: /custom/docker.sock
+    - name: mounts-sock-mount-path
+      image: example.com/d:1.0
+      volumeMounts:
+        - name: sockdir
+          mountPath: /run/containerd/containerd.sock
+  volumes:
+    - name: sock
+      hostPath:
+        path: /var/run/docker.sock
+        type: Socket
+    - name: data
+      hostPath:
+        path: /data
+        type: Directory
+    - name: sockdir
+      hostPath:
+        path: /srv/sockets
+        type: Directory

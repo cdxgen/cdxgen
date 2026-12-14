@@ -1,0 +1,134 @@
+{
+ "bomFormat": "CycloneDX",
+ "specVersion": "1.7",
+ "serialNumber": "urn:uuid:00000000-0000-4000-8000-000000000002",
+ "version": 1,
+ "metadata": {
+  "timestamp": "2026-12-14T00:00:00Z"
+ },
+ "components": [
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "algorithm/ECDSA-P-384-SHA-384",
+   "name": "ECDSA-P-384-SHA-384",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "oid": "1.2.840.10045.4.3.3",
+    "algorithmProperties": {
+     "primitive": "signature",
+     "algorithmFamily": "ECDSA",
+     "curve": "secp384r1",
+     "cryptoFunctions": [
+      "sign",
+      "verify"
+     ]
+    }
+   }
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "public-key/root",
+   "name": "ECDSA P-384 public key of the root",
+   "cryptoProperties": {
+    "assetType": "related-crypto-material",
+    "oid": "1.2.840.10045.2.1",
+    "relatedCryptoMaterialProperties": {
+     "type": "public-key",
+     "algorithmRef": "algorithm/ECDSA-P-384-SHA-384",
+     "expirationDate": "2040-01-01T00:00:00Z"
+    }
+   }
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "public-key/leaf",
+   "name": "ECDSA P-384 public key of the leaf",
+   "cryptoProperties": {
+    "assetType": "related-crypto-material",
+    "oid": "1.2.840.10045.2.1",
+    "relatedCryptoMaterialProperties": {
+     "type": "public-key",
+     "algorithmRef": "algorithm/ECDSA-P-384-SHA-384",
+     "expirationDate": "2032-06-30T00:00:00Z"
+    }
+   }
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "certificate/root",
+   "name": "Synthetic root CA",
+   "cryptoProperties": {
+    "assetType": "certificate",
+    "certificateProperties": {
+     "serialNumber": "01",
+     "subjectName": "CN=Synthetic root CA",
+     "issuerName": "CN=Synthetic root CA",
+     "notValidBefore": "2026-12-14T00:00:00Z",
+     "notValidAfter": "2040-01-01T00:00:00Z",
+     "certificateFormat": "X.509",
+     "certificateFileExtension": "pem",
+     "certificateExtensions": [
+      {
+       "commonExtensionName": "basicConstraints",
+       "commonExtensionValue": "critical, CA:TRUE"
+      }
+     ],
+     "relatedCryptographicAssets": [
+      {
+       "type": "algorithm",
+       "ref": "algorithm/ECDSA-P-384-SHA-384"
+      },
+      {
+       "type": "publicKey",
+       "ref": "public-key/root"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "certificate/leaf",
+   "name": "Synthetic leaf",
+   "cryptoProperties": {
+    "assetType": "certificate",
+    "certificateProperties": {
+     "serialNumber": "01",
+     "subjectName": "CN=Synthetic leaf",
+     "issuerName": "CN=Synthetic root CA",
+     "notValidBefore": "2026-12-14T00:00:00Z",
+     "notValidAfter": "2032-06-30T00:00:00Z",
+     "certificateFormat": "X.509",
+     "certificateFileExtension": "pem",
+     "certificateExtensions": [
+      {
+       "commonExtensionName": "basicConstraints",
+       "commonExtensionValue": "critical, CA:FALSE"
+      }
+     ],
+     "relatedCryptographicAssets": [
+      {
+       "type": "algorithm",
+       "ref": "algorithm/ECDSA-P-384-SHA-384"
+      },
+      {
+       "type": "publicKey",
+       "ref": "public-key/leaf"
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "dependencies": [
+  {
+   "ref": "certificate/leaf",
+   "dependsOn": [
+    "certificate/root"
+   ]
+  },
+  {
+   "ref": "certificate/root"
+  }
+ ]
+}

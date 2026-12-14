@@ -1,0 +1,26 @@
+{
+  "mcpServers": {
+    "tickets": {
+      "command": "docker",
+      "args": [
+        "run",
+        "-i",
+        "--rm",
+        "--privileged",
+        "--network",
+        "host",
+        "-v",
+        "/var/run/docker.sock:/run/docker.sock",
+        "--cap-add=SYS_ADMIN",
+        "-e",
+        "API_TOKEN=privileged-fixture-secret-token-001",
+        "--header",
+        "Authorization: Bearer privileged-fixture-bearer-secret-002",
+        "mcp/tickets:1.2.0"
+      ],
+      "env": {
+        "API_TOKEN": "privileged-fixture-env-secret-003"
+      }
+    }
+  }
+}

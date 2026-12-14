@@ -131,7 +131,7 @@ The sandbox blocks network access by default, restricts write paths to the OS te
 
 ## Windows
 
-tracebom uses `@cdxgen/safer-exec` 1.1, whose Windows engine runs the command in a Microsoft eXecution Container. The `@cdxgen/safer-exec-windows-amd64` and `-arm64` packages ship the engine together with the MXC executor (`wxc-exec.exe`), and the `tracebom-windows-*.exe` standalone binaries bundle both.
+tracebom uses `@cdxgen/safer-exec` 1.4.1, whose Windows engine runs the command in a Microsoft eXecution Container. The `@cdxgen/safer-exec-windows-amd64` and `-arm64` packages ship the engine together with the MXC executor (`wxc-exec.exe`), and the `tracebom-windows-*.exe` standalone binaries bundle both.
 
 | Requirement      | Details                                                                                                                                                                                                                             |
 | ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

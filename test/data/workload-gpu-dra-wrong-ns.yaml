@@ -1,0 +1,36 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: dra-wrong-ns-app
+  namespace: good-ns
+spec:
+  selector:
+    matchLabels:
+      app: dra-wrong-ns-app
+  template:
+    metadata:
+      labels:
+        app: dra-wrong-ns-app
+    spec:
+      resourceClaims:
+        - name: gpu-claim
+          resourceClaimName: gpu-claim
+      containers:
+        - name: trainer
+          image: example.com/trainer:1.0
+          resources:
+            limits:
+              nvidia.com/gpu: "1"
+            claims:
+              - name: gpu-claim
+---
+apiVersion: resource.k8s.io/v1beta1
+kind: ResourceClaim
+metadata:
+  name: gpu-claim
+  namespace: other-ns
+spec:
+  devices:
+    requests:
+      - name: gpu
+        deviceClassName: gpu.nvidia.com

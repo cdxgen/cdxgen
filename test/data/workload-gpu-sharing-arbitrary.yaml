@@ -1,0 +1,28 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: app-config
+  namespace: apps
+data:
+  app.json: '{"timeSlicing": {"resources": [{"replicas": 4, "name": "nvidia.com/gpu"}]}}'
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: arbitrary-config-app
+  namespace: apps
+spec:
+  selector:
+    matchLabels:
+      app: arbitrary-config-app
+  template:
+    metadata:
+      labels:
+        app: arbitrary-config-app
+    spec:
+      containers:
+        - name: worker
+          image: example.com/worker:1.0
+          resources:
+            limits:
+              nvidia.com/gpu: "1"
