@@ -1,0 +1,26 @@
+data/rules/ai-bom.yaml
+  h_0926447d100ad2 272,298
+docs/AI_BOM.md
+  h_0926447d100ad2 13,286,302
+docs/BOM_AUDIT.md
+  h_0926447d100ad2 533-535
+docs/CUSTOM_PROPERTIES.md
+  h_0926447d100ad2 226-227
+lib/cli/aibomDefects.poku.js
+  h_0926447d100ad2 1,8,300-366
+lib/inventory/aiCollector.js
+  h_0926447d100ad2 2-9,14,84-102,1348-1370,3202-3323,3602-3631,3660-3668,4147-4154,4156,4158-4162,4164-4181,4183,4185-4192,4194-4195,4198,4205-4213,4215-4220,4226,4235-4238
+lib/stages/postgen/auditBom.poku.js
+  h_0926447d100ad2 2460-2493
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "3443ec78bcc66c3a79b1b10989f1511a545a07b5",
+  "prompts": {},
+  "humans": {
+    "h_0926447d100ad2": {
+      "author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
