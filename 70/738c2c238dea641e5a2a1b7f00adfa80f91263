@@ -1,0 +1,22 @@
+docs/PROJECT_TYPES.md
+  h_0926447d100ad2 111
+lib/ecosystems/parsers-rust.js
+  h_0926447d100ad2 2608,2624-2634
+lib/ecosystems/parsers-rust.poku.js
+  h_0926447d100ad2 1858-1877,1890-1899,1908-1926
+types/lib/ecosystems/parsers-rust.d.ts
+  h_0926447d100ad2 250
+types/lib/ecosystems/parsers-rust.d.ts.map
+  h_0926447d100ad2 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "70738c2c238dea641e5a2a1b7f00adfa80f91263",
+  "prompts": {},
+  "humans": {
+    "h_0926447d100ad2": {
+      "author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
