@@ -1,0 +1,18 @@
+lib/core/propertySanitizer.js
+  h_0926447d100ad2 1392-1400
+lib/core/propertySanitizer.poku.js
+  h_0926447d100ad2 249-271
+lib/inventory/mcpConfigParser.poku.js
+  h_0926447d100ad2 886-902
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "3029766f4d87a827680952d4b6bba8318319ceae",
+  "prompts": {},
+  "humans": {
+    "h_0926447d100ad2": {
+      "author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
