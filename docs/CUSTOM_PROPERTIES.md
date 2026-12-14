@@ -2054,7 +2054,7 @@ property is emitted that appears nowhere in this file.
 - `oci:image:config:ExposedPorts`: the sorted, comma-joined exposed port keys of the image config, such as `8080/tcp,9000/udp`.
 - `oci:image:config:Entrypoint`: the basename of the first entrypoint element followed by `=` and the count of the remaining elements, such as `sh=2`. Entrypoint arguments are never copied, since they routinely carry credentials.
 - `oci:image:config:Volumes`: the sorted, comma-joined volume keys of the image config.
-- `oci:image:config:Label:<name>`: the value of one label whose name starts with `org.opencontainers.image.`. The value is shortened to 128 characters with control characters removed. Labels with any other name contribute only their names to the next property.
+- `oci:image:config:Label:<name>`: the value of one label whose name starts with `org.opencontainers.image.`. The value is shortened to 128 characters with control characters removed, and a value that is a URL loses its userinfo and any unsafe query parameters, so a source URL written with credentials emits only scheme, host and path. Labels with any other name contribute only their names to the next property.
 - `oci:image:labelNames`: the sorted, comma-joined names of the image labels outside the standard OpenContainers set. Their values are never emitted, since arbitrary labels routinely carry build secrets.
 - `oci:image:config:present`: the string `false` when an image was scanned without an image config, so the absence of the config properties above reads as not collectable rather than as a stated value.
 
