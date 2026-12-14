@@ -293,10 +293,31 @@
       - "Manage"
     nist-ssdf:
       - "Verify provenance of model artifacts before loading"
+  # A pickle artifact is described twice: by a file component that carries the
+  # path and the hash, and by the model component made from it, which depends
+  # on the file. Both carry the unsafe-deserialization flag. The finding is
+  # reported on the file, the one that names the artifact on disk. A flagged
+  # model is reported only when no flagged file stands behind it. Files that
+  # have no model, such as a source file with an unsafe load, are reported too.
+  variables:
+    modelRefsWithFlaggedFile: |
+      (
+        $files := components[
+          type = 'file'
+          and $prop($, 'cdx:ai:unsafeDeserialization') = 'true'
+        ]."bom-ref";
+        dependencies[$exists(dependsOn) and dependsOn[$ in $files]].ref
+      )
   condition: |
     components[
-      (type = 'machine-learning-model' or type = 'file')
-      and $prop($, 'cdx:ai:unsafeDeserialization') = 'true'
+      $prop($, 'cdx:ai:unsafeDeserialization') = 'true'
+      and (
+        type = 'file'
+        or (
+          type = 'machine-learning-model'
+          and $not($."bom-ref" in $modelRefsWithFlaggedFile)
+        )
+      )
     ]
   location: |
     {
