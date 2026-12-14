@@ -1,0 +1,24 @@
+docs/CUSTOM_PROPERTIES.md
+  h_0926447d100ad2 2796
+lib/inventory/certificateDerivedProps.js
+  h_0926447d100ad2 25-30,32-56,59-63,84,89-98,108-127,154-213,221,229,231-232,235,238-239,243-244,246-249,251,306-310
+lib/inventory/certificateDerivedProps.poku.js
+  h_0926447d100ad2 1-272
+lib/inventory/pqcView.js
+  h_0926447d100ad2 375-384,469-480,498-499
+lib/inventory/pqcView.poku.js
+  h_0926447d100ad2 455-508
+lib/stages/postgen/auditBom.poku.js
+  h_0926447d100ad2 11202-11229
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "9b249fd2fef8265768d8f632808557477b4fefbd",
+  "prompts": {},
+  "humans": {
+    "h_0926447d100ad2": {
+      "author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
