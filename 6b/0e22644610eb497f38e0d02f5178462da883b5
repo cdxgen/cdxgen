@@ -1,0 +1,38 @@
+lib/inventory/certificateDerivedProps.js
+  h_0926447d100ad2 1-241
+lib/inventory/display.js
+  h_0926447d100ad2 15,2237,2410
+lib/inventory/display.poku.js
+  h_0926447d100ad2 1089-1186
+lib/inventory/pqcView.js
+  h_0926447d100ad2 9-12,47-52,54,293-300
+lib/inventory/pqcView.poku.js
+  h_0926447d100ad2 606-677
+lib/stages/postgen/auditBom.js
+  h_0926447d100ad2 21,500-505
+lib/stages/postgen/auditBom.poku.js
+  h_0926447d100ad2 10960-11079
+test/data/cbom-cert-related-assets.json
+  h_0926447d100ad2 1-134
+types/lib/inventory/certificateDerivedProps.d.ts
+  h_0926447d100ad2 1-55
+types/lib/inventory/certificateDerivedProps.d.ts.map
+  h_0926447d100ad2 1
+types/lib/inventory/display.d.ts.map
+  h_0926447d100ad2 1
+types/lib/inventory/pqcView.d.ts.map
+  h_0926447d100ad2 1
+types/lib/stages/postgen/auditBom.d.ts.map
+  h_0926447d100ad2 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "6b0e22644610eb497f38e0d02f5178462da883b5",
+  "prompts": {},
+  "humans": {
+    "h_0926447d100ad2": {
+      "author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
