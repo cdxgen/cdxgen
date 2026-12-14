@@ -216,7 +216,7 @@
         $contains($nullSafeProp($, 'cdx:ai:runtime'), 'ollama')
         or $contains($nullSafeProp($, 'cdx:ai:runtime'), 'llama.cpp')
       )
-      and $number($nullSafeProp($, 'cdx:ai:contextWindow')) >= 131072
+      and $safeNumber($nullSafeProp($, 'cdx:ai:contextWindow')) >= 131072
     ]
   location: |
     {
@@ -251,7 +251,7 @@
         $prop($, 'cdx:ai:source') = 'local-artifact'
         or $prop($, 'cdx:ai:source') = 'local-config'
       )
-      and $number($nullSafeProp($, 'cdx:ai:parameterCount')) >= 7000000000
+      and $safeNumber($nullSafeProp($, 'cdx:ai:parameterCount')) >= 7000000000
       and $nullSafeProp($, 'cdx:ai:quantization') = ''
     ]
   location: |

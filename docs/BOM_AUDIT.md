@@ -538,6 +538,8 @@ This is the recommended category for AI-heavy repositories because it combines p
 | AIP-001 | medium   | Local AI model advertises a very large context window |
 | AIP-002 | medium   | Large local AI model lacks quantization metadata      |
 
+Both rules read their numeric property through the `$safeNumber` helper, so a model without `cdx:ai:contextWindow` or `cdx:ai:parameterCount`, or with a non-numeric value, simply does not match instead of stopping the rule for the rest of the BOM.
+
 ### `ai-oversight`
 
 Rules that evaluate the `cdx:ai:oversight:*` properties emitted by the AI oversight collector at the BOM document root. They check whether AI-assisted code was merged with adequate independent human review and detect rubber-stamping or quality gate bypassing. Use `--bom-audit-categories ai-provenance` to enable both `ai-provenance` and `ai-oversight`.
