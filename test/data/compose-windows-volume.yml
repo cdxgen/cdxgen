@@ -1,0 +1,6 @@
+services:
+  winsock:
+    image: example.com/winsock:1.0
+    volumes:
+      - 'C:\host\docker.sock:/var/run/docker.sock'
+      - 'C:/host/podman.sock:/run/podman/podman.sock'

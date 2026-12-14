@@ -1,0 +1,5 @@
+apiVersion: v2
+name: same-chart
+description: Fixture chart that shares its name with another chart
+type: application
+version: 1.0.0
