@@ -1,0 +1,31 @@
+lib/cli/aibomAttribution.poku.js
+  s_7318da1b9edd46::t_aeb79e8001ed29 187-248
+lib/inventory/aiCollector.js
+  s_7318da1b9edd46::t_e8167a01021cba 800-822,899-902,2931-2939,2951-2955,2957-2959,3061-3065
+test/data/aibom-attribution/alias-import/a.py
+  s_7318da1b9edd46::t_bf7e7d04c9f1bf 1-6
+test/data/aibom-attribution/alias-import/multiline.py
+  s_7318da1b9edd46::t_6d5c750faa6dc2 1-8
+test/data/aibom-attribution/cjs-require/app.js
+  s_7318da1b9edd46::t_dbd2f82192c6cc 1-4
+test/data/aibom-attribution/cjs-require/destructured.js
+  s_7318da1b9edd46::t_4f9f49c193a304 1-6
+test/data/aibom-attribution/self-attrs/a.py
+  s_7318da1b9edd46::t_c1e07df83fc15f 1-11
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "83c3cfb2287fbca32e9ed78db9107aa6be35f8b4",
+  "prompts": {},
+  "sessions": {
+    "s_7318da1b9edd46": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ec4cd02e-10f8-411b-a4d1-40ff6af5049b",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
