@@ -1,4 +1,15 @@
 /**
+ * Convert a property value to a number, or give no value when it is not
+ * numeric. JSONata `$number` throws on an empty string, which an absent
+ * property read through `$nullSafeProp` produces, and one such component
+ * would stop its rule from firing on every other component.
+ *
+ * @param {*} value Property value
+ * @returns {number | undefined} The number, or undefined when the value
+ *   is empty or not numeric
+ */
+export declare function parseSafeNumber(value: any): number | undefined;
+/**
  * Epoch milliseconds of an ISO 8601 date or date-time, or undefined when the
  * value is not one. A date and time without a zone is read as UTC.
  *
