@@ -1,0 +1,59 @@
+lib/cli/aibomAttribution.poku.js
+  s_7318da1b9edd46::t_97b4877f9f626d 249-609
+lib/inventory/aiCollector.js
+  s_7318da1b9edd46::t_6ed47c73167848 59,61-62,261-283,312,617,755,772,2356-2363,2366-2369,2374,2384,2387-2391,2394-2419,2421-2422,2425,2428-2433,2550-2554,2556-2557,2564,2572-2574,2577-2578,2606-2608,2610-2612,2617,2649-2652,2689-2692,2732-2763,2857-2875,2878,2886,2946-3043,3046-3048,3050-3099,3101-3180,3185-3187,3192,3206,3212-3220,3226,3228-3229,3237-3242,3246-3247,3260-3263,3276-3355,3364,3370-3373,3384-3385,3388-3397,3401-3404,3419-3428,3430-3431,3438,3440,3446,3484,3488-3491,3495-3518,3573-3575,3601,3827-3828,3835,3838,3860-3930,3974,3978,3986-3993,3995-4001,4005-4032,4034,4036,4072,4077-4085,4124-4128,4133-4141,4278-4282
+lib/inventory/aiCollector.poku.js
+  s_7318da1b9edd46::t_9f80eb38dd25bc 160,542,646-647,1190,1193,1291-1294,1297,1544-1550,1617-1619
+lib/inventory/aiEndpoints.js
+  s_7318da1b9edd46::t_2247ff4f295515 45-55
+lib/inventory/aiSourceMask.poku.js
+  s_7318da1b9edd46::t_98ad082b36ee58 1-48
+test/data/aibom-attribution/const-base-url/a.py
+  s_7318da1b9edd46::t_d6f8a9bdd6ddfb 1-6
+test/data/aibom-attribution/credentials-matrix/b.py
+  s_7318da1b9edd46::t_47182bc87c1fc3 1-20
+test/data/aibom-attribution/env-read-only/a.py
+  s_7318da1b9edd46::t_79bc6584634fdf 1-6
+test/data/aibom-attribution/google-genai/a.py
+  s_7318da1b9edd46::t_2c737e3b158ed6 1-6
+test/data/aibom-attribution/hf-mixed/a.py
+  s_7318da1b9edd46::t_c8905d7bf6123f 1-5
+test/data/aibom-attribution/hosted-no-profile/a.py
+  s_7318da1b9edd46::t_a7130bd2040b89 1-5
+test/data/aibom-attribution/langchain/a.py
+  s_7318da1b9edd46::t_b6cd6cc35218ad 1-8
+test/data/aibom-attribution/local-openai-sdk/a.py
+  s_7318da1b9edd46::t_169d645356dd0e 1-3
+test/data/aibom-attribution/local-transformers/a.py
+  s_7318da1b9edd46::t_66e33745f657d8 1-10
+test/data/aibom-attribution/mixed-local-hosted/a.py
+  s_7318da1b9edd46::t_14d0cbad262c3b 1-12
+test/data/aibom-attribution/ollama-cloud/a.py
+  s_7318da1b9edd46::t_d6da15a1c7076f 1-9
+test/data/aibom-attribution/openrouter-only/app.js
+  s_7318da1b9edd46::t_7a5309e0388fc7 1-4
+test/data/aibom-attribution/single-provider/a.py
+  s_7318da1b9edd46::t_4923131208ac76 1-3
+test/data/aibom-attribution/unresolved-env/a.py
+  s_7318da1b9edd46::t_4b5fae03376f3f 1-4
+test/data/aibom-attribution/unresolved-private/a.py
+  s_7318da1b9edd46::t_9d0bb2b0921960 1-3
+test/data/aibom-attribution/vercel-ai/app.ts
+  s_7318da1b9edd46::t_1d3b901e3c3be6 1-19
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "811e9fbf3d579ea79b7dd4527a20b7b26542ee53",
+  "prompts": {},
+  "sessions": {
+    "s_7318da1b9edd46": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ec4cd02e-10f8-411b-a4d1-40ff6af5049b",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
