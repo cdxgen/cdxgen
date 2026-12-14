@@ -1,0 +1,14 @@
+lib/cli/toolingGateCli.poku.js
+  h_0926447d100ad2 210-214
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "d31f7dcee213d38ce5a38ef473facbd8c2b27702",
+  "prompts": {},
+  "humans": {
+    "h_0926447d100ad2": {
+      "author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
