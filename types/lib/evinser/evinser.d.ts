@@ -649,6 +649,29 @@ export declare function indexVersionlessCrypto(cryptoGeneratePurls: Object): Obj
  */
 export declare function createEvinseFile(sliceArtefacts: Object, options: Object): Promise<Object>;
 /**
+ * The sensitive-data classifications a data-flow slice tags, per file
+ * (#5004). Chen's PII pass tags `sensitive-data`, `pii-*`, `phi-*` and
+ * `pci-*`; the JVM front ends run it today (AppThreat/atom#445 extends it),
+ * and the consumer here is ready for every frontend that tags.
+ *
+ * @param {Object} dataFlowSlice Data flow slice object from atom
+ * @returns {Map<string, Set<string>>} File to classifications
+ */
+export declare function collectSensitiveDataClassifications(dataFlowSlice: Object): Map<string, Set<string>>;
+/**
+ * Attaches sensitive-data classifications to the services detected in the
+ * files that carry them (#5004), as `services[].data[]` entries. A service
+ * with no tagged file gains nothing: a non-sensitive payload produces no
+ * entry. Matching is by the service's detection file (exact or
+ * whole-suffix path), with a basename fallback only when that basename is
+ * unique across the slice.
+ *
+ * @param {Object} servicesMap Internal service definitions
+ * @param {Map<string, Set<string>>} byFile Output of collectSensitiveDataClassifications
+ * @returns {Object} The same servicesMap
+ */
+export declare function attachSensitiveDataClassifications(servicesMap: Object, byFile: Map<string, Set<string>>): Object;
+/**
  * Method to convert dataflow slice into usable callstack frames
  * Implemented based on the logic proposed here - https://github.com/AppThreat/atom/blob/main/specification/docs/slices.md#data-flow-slice
  *
@@ -670,16 +693,7 @@ export declare function collectDataFlowFrames(language: string, userDefinedTypes
  */
 export declare function collectReachableFrames(_language: string, reachablesSlice: Object): {
     dataFlowFrames: {};
-    cryptoComponents: {
-        type: string;
-        name: any;
-        "bom-ref": any;
-        description: any;
-        cryptoProperties: {
-            assetType: string;
-            oid: any;
-        };
-    }[];
+    cryptoComponents: any[];
     cryptoGeneratePurls: {};
 };
 /**

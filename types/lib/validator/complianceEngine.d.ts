@@ -6,7 +6,7 @@
  * (lib/stages/postgen/auditBom.js). The two engines share similar *Finding*
  * output shape so reporters can consume either source uniformly.
  */
-import { getAllComplianceRules, getCisaAiRules, getCisaRules, getCraRules, getScvsRules } from "./complianceRules.js";
+import { getAllComplianceRules, getCbomRules, getCisaAiRules, getCisaRules, getCraRules, getScvsRules } from "./complianceRules.js";
 /**
  * Resolve a benchmark alias (case-insensitive). Returns null when unknown.
  *
@@ -61,12 +61,13 @@ export declare function evaluateAll(bomJson: object, opts?: {
 export declare function scoreBenchmark(benchmark: object, findings: Array<object>): object;
 /**
  * Build scorecards for each requested benchmark. When no benchmarks are
- * specified, returns scorecards for every built-in benchmark alias.
+ * specified, returns scorecards for every built-in benchmark alias, except
+ * the CBOM completeness one when none of its rules ran.
  *
  * @param {Array<object>} findings
  * @param {Array<string>} [requestedAliases]
  * @returns {Array<object>}
  */
 export declare function buildBenchmarkReports(findings: Array<object>, requestedAliases?: Array<string>): Array<object>;
-export { getAllComplianceRules, getCisaAiRules, getCisaRules, getCraRules, getScvsRules, };
+export { getAllComplianceRules, getCbomRules, getCisaAiRules, getCisaRules, getCraRules, getScvsRules, };
 //# sourceMappingURL=complianceEngine.d.ts.map

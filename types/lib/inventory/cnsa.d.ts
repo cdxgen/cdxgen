@@ -41,8 +41,10 @@ export declare const CNSA_STATUS_PROPERTY = "cdx:crypto:cnsa:status";
 export declare function cnsaStatus(component: object, algorithmsByRef?: Map<string, object>, statusesByRef?: Map<string, string | undefined>): string | undefined;
 /**
  * Write `cdx:crypto:cnsa:status` onto every algorithm and key asset a data
- * row decides, once per BOM. A component that already carries the property
- * is left alone, and an asset no row decides gains nothing.
+ * row decides. A status the component already carries is removed and
+ * computed again, so a foreign BOM cannot hand-write its own and a second
+ * run gives the same result as the first; an asset no row decides is left
+ * without one.
  *
  * @param {Object} bomJson The BOM model postProcess works on
  * @returns {Object} The same BOM with the status properties added

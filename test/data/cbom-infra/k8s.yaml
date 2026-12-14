@@ -1,0 +1,25 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: app
+  annotations:
+    nginx.ingress.kubernetes.io/ssl-protocols: "TLSv1.2 TLSv1.3"
+    nginx.ingress.kubernetes.io/ssl-ciphers: "ECDHE-RSA-AES256-GCM-SHA384:ECDHE-RSA-AES128-SHA"
+    nginx.ingress.kubernetes.io/ssl-ecdh-curve: "X25519:prime256v1"
+spec:
+  tls:
+    - hosts:
+        - app.example.com
+      secretName: app-tls
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: app-cert
+spec:
+  secretName: app-tls
+  commonName: app.example.com
+  privateKey:
+    algorithm: RSA
+    size: 3072
+    rotationPolicy: Always

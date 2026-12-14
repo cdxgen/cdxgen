@@ -42,6 +42,25 @@ export declare function renderDirectBomSarifReport(report: object, options?: obj
  */
 export declare function renderConsoleReport(report: object, options?: object): string;
 /**
+ * Render the audit report as Markdown, findings grouped by category with
+ * the policy profile and the not-assessed coverage stated up front
+ * (#4969): the shape a team can attach to a migration ticket. The cbom-pqc
+ * findings are grouped further under the six actions of the NSA advisory,
+ * in its order, as the `.pqc` view groups them. Findings below
+ * `options.minSeverity` are left out, and every value read from a BOM is
+ * escaped or set as a code span.
+ *
+ * @param {object} report aggregate report
+ * @param {object} [options] render options
+ * @param {string} [options.minSeverity] lowest severity to include
+ * @param {string} [options.policy] policy profile to name
+ * @returns {string} markdown text
+ */
+export declare function renderMarkdownReport(report: object, options?: {
+    minSeverity?: string;
+    policy?: string;
+}): string;
+/**
  * Render the requested report format.
  *
  * @param {string} reportType format name

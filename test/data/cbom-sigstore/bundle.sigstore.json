@@ -1,0 +1,27 @@
+{
+  "mediaType": "application/vnd.dev.sigstore.bundle.v0.3+json",
+  "verificationMaterial": {
+    "certificate": {
+      "rawBytes": "MIIBkDCCATagAwIBAgIUSkddy5ueItfJDopmWqr/qcWuyoAwCgYIKoZIzj0EAwIwLjEXMBUGA1UEAwwOY2lAZXhhbXBsZS5jb20xEzARBgNVBAoMCkV4YW1wbGUgQ0kwHhcNMjYxMjEzMTIyMDAxWhcNMjcxMjEzMTIyMDAxWjAuMRcwFQYDVQQDDA5jaUBleGFtcGxlLmNvbTETMBEGA1UECgwKRXhhbXBsZSBDSTBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABLLGOJ+lemxVqwEKhQYqf+h1heibND+Ys+MheHjPhDBuuOf6bfIM/FNNPVIPtQA0cK9mdXHbjJiWP9WVn3Y36I+jMjAwMB0GA1UdDgQWBBSxjmZV6EAfsUuAcluPD4eVkL09DTAPBgNVHRMBAf8EBTADAQH/MAoGCCqGSM49BAMCA0gAMEUCIQD3q9zewppP7mjLP52LrieFKglY7T+q3nXbG0mK+J4wdQIgHKmeqhBUy0n0GhBrJZJ7+oTwUnmSr6gqDMjAr0eAAFQ="
+    },
+    "tlogEntries": [
+      {
+        "logIndex": "12345",
+        "logId": {
+          "keyId": "c8c2b8def1e7d8f8"
+        },
+        "kindPath": {
+          "kind": "REKOR_ENTRY"
+        },
+        "integratedTime": "1767225600"
+      }
+    ]
+  },
+  "messageSignature": {
+    "messageDigest": {
+      "algorithm": "SHA2_256",
+      "digest": "AQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQE="
+    },
+    "signature": "AgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAg=="
+  }
+}

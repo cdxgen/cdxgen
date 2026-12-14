@@ -1,0 +1,28 @@
+{
+  "mediaType": "application/vnd.dev.sigstore.bundle.v0.3+json",
+  "verificationMaterial": {
+    "certificate": {
+      "rawBytes": "MIIB/zCCAYagAwIBAgIUIytlsRti12xELe8hBL66qKp4s0MwCgYIKoZIzj0EAwMwNzEVMBMGA1UECgwMc2lnc3RvcmUuZGV2MR4wHAYDVQQDDBVzaWdzdG9yZS1pbnRlcm1lZGlhdGUwHhcNMjYxMjE0MDEyMjIxWhcNMzYxMjExMDEyMjIxWjAeMRwwGgYDVQQDDBNyZWxlYXNlQGV4YW1wbGUuY29tMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEJqgd/HBLyabTZht8cVKOF/ANPkHoZGHDf31RD/LV38+GpUsXEedxn1SjmWXt6eZGaihLa8sKU0ijwTgK1vwf86OBiDCBhTAOBgNVHQ8BAf8EBAMCB4AwEwYDVR0lBAwwCgYIKwYBBQUHAwMwHgYDVR0RBBcwFYETcmVsZWFzZUBleGFtcGxlLmNvbTAdBgNVHQ4EFgQUB+rvq07JNG0MfpX2s9/SYdWypyAwHwYDVR0jBBgwFoAUbCfMNqSJ+c5y+SeMk16ZzYxpeMMwCgYIKoZIzj0EAwMDZwAwZAIwGXX9QXNtwOYjt/f9prOM8id9nhe6FaSCEVcF8sCGRv9Q9UZsxnC0QWn3aG/zIYX7AjAzjzuPoyt/0LO1Fv4dbhRyur+Td6hWuZS+emCGeJ6qX7Szn+Q+9DW336AECexm02g="
+    },
+    "tlogEntries": [
+      {
+        "logIndex": "98765",
+        "logId": {
+          "keyId": "wNI9atQGlz+VWfO6LRygH4QUfY/8W4RFwiT5i5WRgB0="
+        },
+        "kindVersion": {
+          "kind": "hashedrekord",
+          "version": "0.0.1"
+        },
+        "integratedTime": "1767225600"
+      }
+    ]
+  },
+  "messageSignature": {
+    "messageDigest": {
+      "algorithm": "SHA2_256",
+      "digest": "n4bQgYhMfWWaL+qgxVrQFaO/TxsrC4Is0V1sFbDwCgg="
+    },
+    "signature": "MEUCIQCplaceholderplaceholderplaceholderAAAA"
+  }
+}

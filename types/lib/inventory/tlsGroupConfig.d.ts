@@ -31,8 +31,20 @@
  * `Groups` and `Curves`, which are aliases of one SSL_CONF command. A value
  * that keeps the library default (`auto`, a list with `DEFAULT` that removes
  * no ML-KEM group, an empty value and the like) is not an explicit setting
- * and yields nothing. Cipher suites, protocol versions and anything else
- * these files configure are not read here.
+ * and yields nothing.
+ *
+ * Protocol settings beyond groups are read by parseProtocolConfigSettings
+ * (#4953): nginx `ssl_protocols`/`ssl_ciphers`/`ssl_session_ticket_key`,
+ * Apache `SSLProtocol`/`SSLCipherSuite`, OpenSSL `MinProtocol`/
+ * `CipherString` in the same system_default chain, Java
+ * `jdk.tls.disabledAlgorithms`/`jdk.certpath.disabledAlgorithms`, OpenSSH
+ * `KexAlgorithms`/`Ciphers`/`MACs`/`HostKeyAlgorithms`, and strongSwan/
+ * libreswan IKE and ESP proposals in ipsec.conf/swanctl.conf. Each becomes
+ * a `protocol` component (tls, ssh, ike or ipsec) with the configured
+ * versions and cipher suites, algorithm components for the suites'
+ * constituents, forward-secrecy classification (#5006) and, for a static
+ * nginx session ticket key, a related-crypto-material component naming
+ * the file - never its value.
  */
 /**
  * Reads what an absolute openssl.cnf `.include` path names inside an
@@ -110,6 +122,123 @@ export declare function tlsGroupConfigComponent(source: string, location: string
     hybridPq: boolean;
     line: number;
 }): Object;
+/**
+ * Normalises one TLS or SSL version as configuration files spell it
+ * (`TLSv1.2`, `TLSv1_2`, `TLS1_2`, `TLS_1_0`, `1.2`, `TLSv1`, `SSLv3`) to
+ * `1.0` to `1.3`, `ssl2` or `ssl3`. Every protocol reader shares it.
+ *
+ * @param {string} token Version as written
+ * @returns {string|undefined} Normalised version, or undefined when the
+ *   token names no TLS or SSL version
+ */
+export declare function normalizeTlsVersion(token: string): string | undefined;
+/**
+ * The weakest of several normalised TLS versions, the one rules judge a
+ * configuration by.
+ *
+ * @param {string[]} versions Output of normalizeTlsVersion
+ * @returns {string|undefined} The weakest version
+ */
+export declare function weakestTlsVersion(versions: string[]): string | undefined;
+/**
+ * Splits an OpenSSL-style cipher string into the entries that select
+ * suites. OpenSSL separates entries with colons, commas or spaces. Removal
+ * (`!X`, `-X`) and reordering (`+X`) entries are dropped, and a `TLSv1.3`
+ * or `SSL` protocol prefix (Apache `SSLCipherSuite TLSv1.3 ...`) and an
+ * `@SECLEVEL=` or `@STRENGTH` setting are not suites.
+ *
+ * @param {string} value Cipher string as configured
+ * @returns {string[]} Selecting entries in order
+ */
+export declare function cipherListEntries(value: string): string[];
+/**
+ * True when a cipher entry is an OpenSSL selection keyword or combination
+ * (`HIGH`, `DEFAULT`, `ALL`, `EECDH+AESGCM`, `kRSA`) rather than one suite
+ * name. Such entries expand differently per library and version, so they
+ * leave forward secrecy unknown.
+ *
+ * @param {string} entry Cipher entry
+ * @returns {boolean} Whether the entry is a keyword
+ */
+export declare function isCipherKeyword(entry: string): boolean;
+/**
+ * Forward secrecy of a configured suite list, as the
+ * `cdx:crypto:tls:forwardSecrecy` value: "false" when any named suite lacks
+ * it, "true" when every entry is a named suite that has it, and undefined
+ * when a keyword leaves the answer to the library.
+ *
+ * @param {string[]} suites Output of cipherListEntries
+ * @returns {string|undefined} Property value or undefined
+ */
+export declare function cipherListForwardSecrecy(suites: string[]): string | undefined;
+/**
+ * Reads the protocol settings of one configuration file beyond its TLS
+ * groups (#4953). Dispatched on the source tlsGroupConfigSource reports.
+ *
+ * @param {string} source Configuration format
+ * @param {string} text File content
+ * @param {Object} [options] Same options as parseTlsGroupSettings
+ * @returns {Object|undefined} Parsed protocol settings, or undefined when
+ *   the file carries no explicit protocol/cipher/SSH/IPsec setting
+ */
+export declare function parseProtocolConfigSettings(source: string, text: string, options?: Object): Object | undefined;
+/**
+ * The registry table names of the algorithms one cipher suite is built
+ * from: its cipher, its digest/PRF, and its key-exchange family. A suite
+ * name the table cannot size (an OpenSSL alias such as `ALL`) yields only
+ * the parts that resolve.
+ *
+ * @param {string} suite Cipher suite name (OpenSSL or IANA)
+ * @returns {string[]} Registry table names, cipher first
+ */
+export declare function suiteConstituentNames(suite: string): string[];
+/**
+ * Whether one cipher suite negotiates ephemeral key exchange. An IANA name
+ * (`TLS_..._WITH_...`) is ephemeral only when its key-exchange part is
+ * ECDHE or DHE; a TLS 1.3 IANA name has no `_WITH_` part because its key
+ * exchange is ephemeral by design. An OpenSSL name is ephemeral when it
+ * names ECDHE, DHE or their older spellings EECDH and EDH. Static RSA
+ * (`AES128-SHA`, `TLS_RSA_WITH_AES_128_CBC_SHA`), static ECDH/DH, PSK and
+ * anonymous suites are not.
+ *
+ * @param {string} suite Cipher suite name
+ * @returns {boolean|undefined} True when the suite has forward secrecy,
+ *   undefined for an OpenSSL keyword such as `HIGH` or `EECDH+AESGCM`
+ */
+export declare function suiteForwardSecret(suite: string): boolean | undefined;
+/**
+ * The algorithm components a protocol configuration names: the constituents
+ * of its TLS cipher suites, its SSH ciphers/MACs/host-key algorithms, or
+ * the ciphers and digests of its IPsec proposals.
+ *
+ * @param {string} source Configuration format
+ * @param {string} location File path as the BOM reports it
+ * @param {Object} parsed Output of parseProtocolConfigSettings
+ * @returns {Object[]} Algorithm cryptographic-asset components, deduped by bom-ref
+ */
+export declare function protocolConfigAlgorithmComponents(source: string, location: string, parsed: Object): Object[];
+/**
+ * The related-crypto-material component for a static nginx session ticket
+ * key file (#5006): it names the file and where the directive points at
+ * it, and never reads the key. Empty when no static key is configured.
+ *
+ * @param {string} location Configuration file location as the BOM reports it
+ * @param {Object} parsed Output of parseProtocolConfigSettings
+ * @returns {Object[]} Zero or one component
+ */
+export declare function sessionTicketKeyComponents(location: string, parsed: Object): Object[];
+/**
+ * Builds the protocol component for a non-TLS protocol configuration
+ * (SSH, IKE/IPsec), and for a TLS file that sets no groups through
+ * tlsGroupConfigComponent. The caller merges TLS groups and protocol
+ * settings of one file into a single tlsGroupConfigComponent call.
+ *
+ * @param {string} source Configuration format
+ * @param {string} location File path as the BOM reports it
+ * @param {Object} parsed Output of parseProtocolConfigSettings
+ * @returns {Object} A cryptographic-asset component
+ */
+export declare function protocolConfigComponent(source: string, location: string, parsed: Object): Object;
 /**
  * The TLS group configuration of an unpacked root file system: one protocol
  * component per nginx, Apache, openssl.cnf or java.security file with an

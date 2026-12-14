@@ -1,0 +1,9 @@
+# Hardening by removal: every list takes names out of the built-in default.
+Ciphers -aes128-cbc,-3des-cbc
+KexAlgorithms -sntrup761x25519-sha512*,mlkem768x25519-sha256
+MACs -hmac-sha1
+HostKeyAlgorithms sk-ssh-ed25519@openssh.com,sk-ecdsa-sha2-nistp256@openssh.com,ecdsa-sha2-nistp384
+
+Match User legacy
+    KexAlgorithms diffie-hellman-group1-sha1
+    Ciphers 3des-cbc
