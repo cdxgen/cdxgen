@@ -1,0 +1,39 @@
+types/lib/cli/bomAssembly.d.ts.map
+  s_7318da1b9edd46::t_625a92f7307a9d 1
+types/lib/ecosystems/pythonutils.d.ts
+  s_7318da1b9edd46::t_9fce52d940a9ac 177
+types/lib/inventory/aiCollector.d.ts.map
+  s_7318da1b9edd46::t_aef8a1b713ca59 1
+types/lib/inventory/aiEndpoints.d.ts
+  s_7318da1b9edd46::t_80e5f0c9cc67b8 1-43
+types/lib/inventory/aiEndpoints.d.ts.map
+  s_7318da1b9edd46::t_11fdfd0949ca7f 1
+types/lib/inventory/aiSourceMask.d.ts
+  s_7318da1b9edd46::t_ac7a867660afd2 1-44
+types/lib/inventory/aiSourceMask.d.ts.map
+  s_7318da1b9edd46::t_7be2a93f193e73 1
+types/lib/inventory/depsUtils.d.ts.map
+  s_7318da1b9edd46::t_95c48c50d9c248 1
+types/lib/stages/postgen/annotator.d.ts.map
+  s_7318da1b9edd46::t_c9003d508cba18 1
+types/lib/stages/postgen/ruleEngine.d.ts
+  s_7318da1b9edd46::t_ba8abca9b3159f 1-11
+types/lib/stages/postgen/ruleEngine.d.ts.map
+  s_7318da1b9edd46::t_0f3b8b9f74034e 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "3177d23d44f764b05b7799d74aee3716a6825e3b",
+  "prompts": {},
+  "sessions": {
+    "s_7318da1b9edd46": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ec4cd02e-10f8-411b-a4d1-40ff6af5049b",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
