@@ -1,0 +1,90 @@
+test/data/aibom-attribution/hf-mixed/a.py
+  s_7318da1b9edd46::t_bfa3f9e058a4e1 1-5
+lib/inventory/aiCollector.poku.js
+  s_7318da1b9edd46::t_bfa3f9e058a4e1 160,542,646-647,1190,1193,1291-1294,1297,1544-1550,1617-1619,1672-1673,1693-1695
+test/data/aibom-attribution/alias-import/a.py
+  s_7318da1b9edd46::t_bfa3f9e058a4e1 1-6
+data/ai-providers.json
+  s_7318da1b9edd46::t_bfa3f9e058a4e1 1-236
+data/README.md
+  s_7318da1b9edd46::t_bfa3f9e058a4e1 22-55
+lib/inventory/aiCollector.js
+  s_7318da1b9edd46::t_bfa3f9e058a4e1 4,56-63,74,138-192,259-281,310,615,645-667,744-747,753,770,1995,2022,2372-2379,2382-2385,2390,2403-2407,2410-2435,2437-2438,2441,2444-2449,2566-2570,2572-2573,2580,2588-2590,2593-2594,2622-2624,2626-2628,2633,2665-2668,2705-2708,2748-2779,2841-2849,2861-2865,2867-2869,2873-2891,2894,2902,2937-2943,2947,2950,2952,2955-2981,2983-3001,3003-3006,3008,3011-3059,3062-3064,3066-3156,3158-3196,3201-3204,3207-3208,3210-3214,3222,3228-3236,3242,3244-3247,3253-3258,3262-3264,3266,3276-3279,3292-3371,3380,3386-3389,3392,3400-3401,3404-3413,3417-3420,3435-3444,3446-3447,3454,3456,3459-3463,3467-3473,3484-3485,3487,3492,3498-3532,3549-3553,3568-3569,3575,3579-3587,3589-3591,3617,3628-3630,3632-3635,3644-3646,3652,3658-3661,3670-3671,3843-3844,3851,3854,3876-3947,3973-3982,3991,3994-3995,3998,4003-4010,4012-4018,4022-4049,4051,4053,4089,4093-4102,4141-4145,4150-4158,4165,4295-4299
+test/data/aibom-attribution/comments/app.ts
+  s_7318da1b9edd46::t_bfa3f9e058a4e1 1-6
+test/data/aibom-attribution/credentials-matrix/b.py
+  s_7318da1b9edd46::t_bfa3f9e058a4e1 1-20
+test/data/aibom-attribution/vercel-ai/app.ts
+  s_7318da1b9edd46::t_bfa3f9e058a4e1 1-19
+docs/AI_BOM.md
+  s_7318da1b9edd46::t_bfa3f9e058a4e1 68,70-71
+  s_7318da1b9edd46::t_46af555c6846f1 72
+docs/CUSTOM_PROPERTIES.md
+  s_7318da1b9edd46::t_bfa3f9e058a4e1 1523,1526,1707
+test/data/aibom-attribution/openrouter-only/app.js
+  s_7318da1b9edd46::t_bfa3f9e058a4e1 1-4
+test/data/aibom-attribution/unresolved-private/a.py
+  s_7318da1b9edd46::t_bfa3f9e058a4e1 1-3
+test/data/aibom-attribution/unsafe-loads/src/app.py
+  s_7318da1b9edd46::t_bfa3f9e058a4e1 1-26
+test/data/aibom-attribution/alias-import/multiline.py
+  s_7318da1b9edd46::t_bfa3f9e058a4e1 1-8
+test/data/aibom-attribution/comments/app.py
+  s_7318da1b9edd46::t_bfa3f9e058a4e1 1-9
+test/data/aibom-attribution/single-provider/a.py
+  s_7318da1b9edd46::t_bfa3f9e058a4e1 1-3
+test/data/aibom-attribution/unresolved-env/a.py
+  s_7318da1b9edd46::t_bfa3f9e058a4e1 1-4
+test/data/aibom-attribution/cjs-require/destructured.js
+  s_7318da1b9edd46::t_bfa3f9e058a4e1 1-6
+test/data/aibom-attribution/const-base-url/a.py
+  s_7318da1b9edd46::t_bfa3f9e058a4e1 1-6
+test/data/aibom-attribution/google-genai/a.py
+  s_7318da1b9edd46::t_bfa3f9e058a4e1 1-6
+test/data/aibom-attribution/hosted-no-profile/a.py
+  s_7318da1b9edd46::t_bfa3f9e058a4e1 1-5
+test/data/aibom-attribution/local-transformers/a.py
+  s_7318da1b9edd46::t_bfa3f9e058a4e1 1-10
+test/data/aibom-attribution/self-attrs/a.py
+  s_7318da1b9edd46::t_bfa3f9e058a4e1 1-11
+lib/inventory/aiSourceMask.js
+  s_7318da1b9edd46::t_bfa3f9e058a4e1 1-311
+lib/inventory/aiEndpoints.js
+  s_7318da1b9edd46::t_bfa3f9e058a4e1 1-75
+lib/inventory/aiSourceMask.poku.js
+  s_7318da1b9edd46::t_bfa3f9e058a4e1 1-48
+lib/inventory/aiEndpoints.poku.js
+  s_7318da1b9edd46::t_bfa3f9e058a4e1 1-54
+test/data/aibom-attribution/env-read-only/a.py
+  s_7318da1b9edd46::t_bfa3f9e058a4e1 1-6
+test/data/aibom-attribution/unsafe-loads/src/noimport.py
+  s_7318da1b9edd46::t_bfa3f9e058a4e1 1-11
+test/data/aibom-attribution/cjs-require/app.js
+  s_7318da1b9edd46::t_bfa3f9e058a4e1 1-4
+test/data/aibom-attribution/ollama-cloud/a.py
+  s_7318da1b9edd46::t_bfa3f9e058a4e1 1-9
+test/data/aibom-attribution/langchain/a.py
+  s_7318da1b9edd46::t_bfa3f9e058a4e1 1-8
+test/data/aibom-attribution/mixed-local-hosted/a.py
+  s_7318da1b9edd46::t_bfa3f9e058a4e1 1-12
+test/data/aibom-attribution/local-openai-sdk/a.py
+  s_7318da1b9edd46::t_bfa3f9e058a4e1 1-3
+lib/cli/aibomAttribution.poku.js
+  s_7318da1b9edd46::t_bfa3f9e058a4e1 1-609
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "015478baa1492167d89bfa7088ae2c2ed3e6d641",
+  "prompts": {},
+  "sessions": {
+    "s_7318da1b9edd46": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ec4cd02e-10f8-411b-a4d1-40ff6af5049b",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
