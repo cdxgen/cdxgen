@@ -1,0 +1,236 @@
+{
+  "lastUpdated": "2026-12-14",
+  "$comment": "Hosted AI providers and local inference servers that lib/inventory/aiCollector.js recognises in source code (lib/inventory/aiEndpoints.js loads this file). hostPattern is a regular expression tested against the host of a URL found in code. defaultEndpoint is the canonical API base used when the code names none; a provider whose endpoint depends on a tenant or a region sets tenantScoped and has none, so no host is invented. A row with no defaultEndpoint is still a hosted provider: a remote https URL on its host is a hosted service. providers rows came from the table that used to live in aiCollector.js; the cohere host (api.cohere.com, confirmed at docs.cohere.com) and the together host (api.together.ai, confirmed at docs.together.ai) were corrected when the table moved. lastUpdated is the date a row was last reviewed against sourceUrl. Refresh by reading each sourceUrl and changing the row in a reviewed change; hand edits without a source are not accepted.",
+  "providers": {
+    "openai": {
+      "displayName": "OpenAI",
+      "hostPattern": "(?:^|\\.)openai\\.com$",
+      "defaultEndpoint": "https://api.openai.com/v1",
+      "providerUrl": "https://api.openai.com/v1",
+      "sourceUrl": "https://platform.openai.com/docs/api-reference/introduction",
+      "lastUpdated": "2026-12-14"
+    },
+    "anthropic": {
+      "displayName": "Anthropic",
+      "hostPattern": "(?:^|\\.)anthropic\\.com$",
+      "defaultEndpoint": "https://api.anthropic.com/v1",
+      "providerUrl": "https://api.anthropic.com/v1",
+      "sourceUrl": "https://docs.anthropic.com/en/api/overview",
+      "lastUpdated": "2026-12-14"
+    },
+    "google": {
+      "displayName": "Google Gemini API",
+      "hostPattern": "(?:^|\\.)generativelanguage\\.googleapis\\.com$",
+      "defaultEndpoint": "https://generativelanguage.googleapis.com/v1beta",
+      "providerUrl": "https://generativelanguage.googleapis.com/v1beta",
+      "sourceUrl": "https://ai.google.dev/api",
+      "lastUpdated": "2026-12-14"
+    },
+    "azure-openai": {
+      "displayName": "Azure OpenAI",
+      "hostPattern": "(?:^|\\.)openai\\.azure\\.com$",
+      "providerUrl": "https://azure.microsoft.com/products/ai-services/openai-service",
+      "tenantScoped": true,
+      "sourceUrl": "https://learn.microsoft.com/azure/ai-services/openai/reference",
+      "lastUpdated": "2026-12-14"
+    },
+    "huggingface": {
+      "displayName": "Hugging Face",
+      "hostPattern": "(?:^|\\.)huggingface\\.co$",
+      "sourceUrl": "https://huggingface.co/docs/inference-providers/index",
+      "lastUpdated": "2026-12-14"
+    },
+    "mistral": {
+      "displayName": "Mistral",
+      "hostPattern": "(?:^|\\.)mistral\\.ai$",
+      "defaultEndpoint": "https://api.mistral.ai/v1",
+      "providerUrl": "https://api.mistral.ai/v1",
+      "sourceUrl": "https://docs.mistral.ai/api/",
+      "lastUpdated": "2026-12-14"
+    },
+    "cohere": {
+      "displayName": "Cohere",
+      "hostPattern": "(?:^|\\.)cohere\\.(?:com|ai)$",
+      "defaultEndpoint": "https://api.cohere.com",
+      "providerUrl": "https://api.cohere.com",
+      "sourceUrl": "https://docs.cohere.com/v2/reference/chat",
+      "lastUpdated": "2026-12-14"
+    },
+    "deepseek": {
+      "displayName": "DeepSeek",
+      "hostPattern": "(?:^|\\.)deepseek\\.com$",
+      "defaultEndpoint": "https://api.deepseek.com",
+      "providerUrl": "https://api.deepseek.com",
+      "sourceUrl": "https://api-docs.deepseek.com/",
+      "lastUpdated": "2026-12-14"
+    },
+    "groq": {
+      "displayName": "Groq",
+      "hostPattern": "(?:^|\\.)groq\\.com$",
+      "defaultEndpoint": "https://api.groq.com/openai/v1",
+      "providerUrl": "https://api.groq.com/openai/v1",
+      "sourceUrl": "https://console.groq.com/docs/api-reference",
+      "lastUpdated": "2026-12-14"
+    },
+    "fireworks": {
+      "displayName": "Fireworks AI",
+      "hostPattern": "(?:^|\\.)fireworks\\.ai$",
+      "defaultEndpoint": "https://api.fireworks.ai/inference/v1",
+      "providerUrl": "https://api.fireworks.ai/inference/v1",
+      "sourceUrl": "https://docs.fireworks.ai/api-reference/introduction",
+      "lastUpdated": "2026-12-14"
+    },
+    "together": {
+      "displayName": "Together AI",
+      "hostPattern": "(?:^|\\.)together\\.(?:ai|xyz)$",
+      "defaultEndpoint": "https://api.together.ai/v1",
+      "providerUrl": "https://api.together.ai/v1",
+      "sourceUrl": "https://docs.together.ai/docs/openai-api-compatibility",
+      "lastUpdated": "2026-12-14"
+    },
+    "replicate": {
+      "displayName": "Replicate",
+      "hostPattern": "(?:^|\\.)replicate\\.com$",
+      "defaultEndpoint": "https://api.replicate.com/v1",
+      "providerUrl": "https://api.replicate.com/v1",
+      "sourceUrl": "https://replicate.com/docs/reference/http",
+      "lastUpdated": "2026-12-14"
+    },
+    "perplexity": {
+      "displayName": "Perplexity",
+      "hostPattern": "(?:^|\\.)perplexity\\.ai$",
+      "defaultEndpoint": "https://api.perplexity.ai",
+      "providerUrl": "https://api.perplexity.ai",
+      "sourceUrl": "https://docs.perplexity.ai/",
+      "lastUpdated": "2026-12-14"
+    },
+    "vertex-ai": {
+      "displayName": "Vertex AI",
+      "hostPattern": "(?:^|[.-])aiplatform\\.googleapis\\.com$",
+      "providerUrl": "https://cloud.google.com/vertex-ai",
+      "tenantScoped": true,
+      "sourceUrl": "https://cloud.google.com/vertex-ai/docs/reference/rest",
+      "lastUpdated": "2026-12-14"
+    },
+    "xai": {
+      "displayName": "xAI",
+      "hostPattern": "(?:^|\\.)x\\.ai$",
+      "defaultEndpoint": "https://api.x.ai/v1",
+      "providerUrl": "https://api.x.ai/v1",
+      "sourceUrl": "https://docs.x.ai/docs/api-reference",
+      "lastUpdated": "2026-12-14"
+    },
+    "aws-bedrock": {
+      "displayName": "AWS Bedrock",
+      "hostPattern": "(?:^|\\.)bedrock(?:-runtime)?(?:\\.[a-z0-9-]+)?\\.amazonaws\\.com$",
+      "providerUrl": "https://aws.amazon.com/bedrock/",
+      "tenantScoped": true,
+      "sourceUrl": "https://docs.aws.amazon.com/general/latest/gr/bedrock.html",
+      "lastUpdated": "2026-12-14"
+    },
+    "openrouter": {
+      "displayName": "OpenRouter",
+      "hostPattern": "(?:^|\\.)openrouter\\.ai$",
+      "defaultEndpoint": "https://openrouter.ai/api/v1",
+      "providerUrl": "https://openrouter.ai/api/v1",
+      "sourceUrl": "https://openrouter.ai/docs/api-reference/overview",
+      "lastUpdated": "2026-12-14"
+    },
+    "cerebras": {
+      "displayName": "Cerebras",
+      "hostPattern": "(?:^|\\.)cerebras\\.ai$",
+      "defaultEndpoint": "https://api.cerebras.ai/v1",
+      "providerUrl": "https://api.cerebras.ai/v1",
+      "sourceUrl": "https://inference-docs.cerebras.ai/api-reference/chat-completions",
+      "lastUpdated": "2026-12-14"
+    },
+    "sambanova": {
+      "displayName": "SambaNova",
+      "hostPattern": "(?:^|\\.)sambanova\\.ai$",
+      "sourceUrl": "https://docs.sambanova.ai/cloud/api-reference",
+      "lastUpdated": "2026-12-14"
+    },
+    "moonshot": {
+      "displayName": "Moonshot AI",
+      "hostPattern": "(?:^|\\.)moonshot\\.(?:cn|ai)$",
+      "sourceUrl": "https://platform.moonshot.ai/docs/api/chat",
+      "lastUpdated": "2026-12-14"
+    },
+    "zhipu": {
+      "displayName": "Zhipu AI",
+      "hostPattern": "(?:^|\\.)bigmodel\\.cn$",
+      "sourceUrl": "https://docs.bigmodel.cn/",
+      "lastUpdated": "2026-12-14"
+    },
+    "dashscope": {
+      "displayName": "Alibaba DashScope",
+      "hostPattern": "(?:^|\\.)dashscope(?:-intl)?\\.aliyuncs\\.com$",
+      "sourceUrl": "https://www.alibabacloud.com/help/en/model-studio/",
+      "lastUpdated": "2026-12-14"
+    },
+    "nvidia-nim": {
+      "displayName": "NVIDIA NIM",
+      "hostPattern": "(?:^|\\.)api\\.nvidia\\.com$",
+      "defaultEndpoint": "https://integrate.api.nvidia.com/v1",
+      "providerUrl": "https://integrate.api.nvidia.com/v1",
+      "sourceUrl": "https://docs.api.nvidia.com/nim/reference",
+      "lastUpdated": "2026-12-14"
+    },
+    "baseten": {
+      "displayName": "Baseten",
+      "hostPattern": "(?:^|\\.)baseten\\.co$",
+      "sourceUrl": "https://docs.baseten.co/",
+      "lastUpdated": "2026-12-14"
+    },
+    "novita": {
+      "displayName": "Novita AI",
+      "hostPattern": "(?:^|\\.)novita\\.ai$",
+      "sourceUrl": "https://novita.ai/docs/api-reference/",
+      "lastUpdated": "2026-12-14"
+    },
+    "deepinfra": {
+      "displayName": "DeepInfra",
+      "hostPattern": "(?:^|\\.)deepinfra\\.com$",
+      "sourceUrl": "https://deepinfra.com/docs/openai_api",
+      "lastUpdated": "2026-12-14"
+    },
+    "ollama": {
+      "displayName": "Ollama Cloud",
+      "hostPattern": "(?:^|\\.)ollama\\.com$",
+      "sourceUrl": "https://docs.ollama.com/cloud",
+      "lastUpdated": "2026-12-14"
+    }
+  },
+  "localRuntimes": {
+    "lm-studio": {
+      "port": "1234",
+      "sourceUrl": "https://lmstudio.ai/docs/app/api/endpoints/openai",
+      "lastUpdated": "2026-12-14"
+    },
+    "vllm": {
+      "port": "8000",
+      "sourceUrl": "https://docs.vllm.ai/en/latest/serving/openai_compatible_server.html",
+      "lastUpdated": "2026-12-14"
+    },
+    "llamafile": {
+      "port": "8080",
+      "sourceUrl": "https://github.com/Mozilla-Ocho/llamafile#readme",
+      "lastUpdated": "2026-12-14"
+    },
+    "jan": {
+      "port": "1337",
+      "sourceUrl": "https://jan.ai/docs/desktop/api-server",
+      "lastUpdated": "2026-12-14"
+    },
+    "gpt4all": {
+      "port": "4891",
+      "sourceUrl": "https://docs.gpt4all.io/gpt4all_api_server/home.html",
+      "lastUpdated": "2026-12-14"
+    },
+    "ollama": {
+      "port": "11434",
+      "sourceUrl": "https://docs.ollama.com/api",
+      "lastUpdated": "2026-12-14"
+    }
+  }
+}
