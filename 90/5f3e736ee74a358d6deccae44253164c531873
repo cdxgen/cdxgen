@@ -1,0 +1,24 @@
+docs/CUSTOM_PROPERTIES.md
+  h_0926447d100ad2 2085-2092
+lib/ecosystems/parsers-misc.js
+  h_0926447d100ad2 1264-1268,1325,1364-1366,1409,1437,1445
+lib/ecosystems/parsers-misc.poku.js
+  h_0926447d100ad2 2105-2126
+test/data/Dockerfile
+  h_0926447d100ad2 1-10,33
+test/data/dockerfile-facts/arg-scope-from.dockerfile
+  h_0926447d100ad2 1-5
+test/data/dockerfile-facts/arg-scope-user.dockerfile
+  h_0926447d100ad2 1-3
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "905f3e736ee74a358d6deccae44253164c531873",
+  "prompts": {},
+  "humans": {
+    "h_0926447d100ad2": {
+      "author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}

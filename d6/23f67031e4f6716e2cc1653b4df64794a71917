@@ -1,0 +1,28 @@
+docs/CUSTOM_PROPERTIES.md
+  h_0926447d100ad2 2099-2113
+lib/ecosystems/parsers-misc.js
+  h_0926447d100ad2 706-707,711,718,720,1101-1291,1306-1307,1365-1370,1373,1415-1427,1429-1442,1500-1502,1705-1716
+lib/ecosystems/parsers-misc.poku.js
+  h_0926447d100ad2 2149-2151,2168-2209,2240-2260
+test/data/dockerfile-facts/grant-busybox.dockerfile
+  h_0926447d100ad2 1-4
+test/data/dockerfile-facts/grant-pipe-sh.dockerfile
+  h_0926447d100ad2 1-3
+test/data/dockerfile-facts/grant-run-heredoc.dockerfile
+  h_0926447d100ad2 1-5
+test/data/dockerfile-facts/grant-shell-sh-c.dockerfile
+  h_0926447d100ad2 1-4
+test/data/dockerfile-facts/negative-copy-heredoc.dockerfile
+  h_0926447d100ad2 1-5
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "d623f67031e4f6716e2cc1653b4df64794a71917",
+  "prompts": {},
+  "humans": {
+    "h_0926447d100ad2": {
+      "author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
