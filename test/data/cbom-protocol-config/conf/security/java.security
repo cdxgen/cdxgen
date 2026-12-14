@@ -1,0 +1,2 @@
+jdk.tls.disabledAlgorithms=SSLv3
+jdk.certpath.disabledAlgorithms=MD2

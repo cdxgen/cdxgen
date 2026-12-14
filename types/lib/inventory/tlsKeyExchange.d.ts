@@ -63,6 +63,15 @@
  */
 export declare function comparableVersion(text: string): number[] | undefined;
 /**
+ * Orders two comparableVersion results, a missing segment reading as 0.
+ *
+ * @param {number[]} left
+ * @param {number[]} right
+ * @returns {number} -1, 0 or 1
+ */
+export declare function compareSegments(left: number[], right: number[]): number;
+export declare function purlVersion(component: any): string | undefined;
+/**
  * The data file entry that decides a component's default key exchange, or
  * undefined when the BOM says nothing that decides one. Entries are matched
  * in file order, so a condition entry precedes the broader entry it refines.
@@ -90,4 +99,21 @@ export declare function tlsKeyExchangeProperties(component: Object, context: Obj
  * @returns {Object} The same BOM with the default key-exchange properties added
  */
 export declare function applyTlsKeyExchangeDefaults(bomJson: Object): Object;
+/**
+ * Resolves one effective key exchange per role (#5009), as BOM facts:
+ * `cdx:crypto:tls:effectiveKeyExchange` with `effectiveSource` of
+ * `observed`, `configured` or `default`. Precedence is role-scoped, because
+ * the three facts decide different ends of a connection: a traced client's
+ * observed negotiation decides its own (client) services and never a
+ * server's configured list, and a server configuration decides its protocol
+ * component and never a client's default. Within a role, observed beats
+ * configured beats default, and a configured-or-observed class that differs
+ * from the single unambiguous library default in the same BOM is reported
+ * with `effectiveConflict=true`. With several different defaults present no
+ * default is guessed between them.
+ *
+ * @param {Object} bomJson The BOM model postProcess works on
+ * @returns {Object} The same BOM with effective properties added
+ */
+export declare function applyEffectiveKeyExchange(bomJson: Object): Object;
 //# sourceMappingURL=tlsKeyExchange.d.ts.map

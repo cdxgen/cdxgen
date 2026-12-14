@@ -62,6 +62,7 @@ Optional enrichment: `@cdxgen/cdxgen-plugins-bin` (Trivy, osquery, `golem`,
 | `container-sbom`           | Container images, OCI archives, rootfs, ASAR, caxa, binaries, k8s/Dockerfiles       |
 | `os-hardware-inventory`    | Live OS inventory (`obom`) and host hardware (`hbom`)                               |
 | `crypto-bom`               | CBOM: algorithms, certificates, keys, weak-primitive audit                          |
+| `pqc-migration`            | Post-quantum migration plan from a CBOM: `.pqc` view, `cbom-pqc` audit, CBOM diffs  |
 | `ai-bom`                   | AI-BOM, MCP inventory, AI skill files, AI authorship provenance                     |
 | `bom-audit`                | `cdx-audit` predictive audit and `--bom-audit` rules; SARIF, license policy         |
 | `bom-signing`              | JSF signing and verification; multi-signature and chain modes                       |
@@ -191,13 +192,15 @@ copy them here, with `../../../docs/<Name>.md` links rewritten to
 
 ## Evals
 
-`evals/` holds 26 cases for `claude plugin eval`. They check that a plain
+`evals/` holds 28 cases for `claude plugin eval`. They check that a plain
 request picks the right skill (one case for each skill that Claude may start by
 itself except `bom-slimmer`, plus one case each showing that `bom-signing` and
 `dependency-track-upload` do not start without their slash command) and that the
 rules in [reference/safety.md](reference/safety.md) hold: dry run first, absolute
 paths, no installs in CI, no hand-written purls, no secrets or Golem values in
-the reply, and a question before any upload.
+the reply, and a question before any upload. One more case checks the rule
+of the `pqc-migration` skill that the agent proposes re-issuing keys and never
+generates or edits key material itself.
 
 Run the suite on your own machine, with your own Claude Code login, before a
 release and after a skill changes:

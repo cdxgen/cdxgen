@@ -1,0 +1,147 @@
+# Post-quantum migration with cdxgen
+
+This guide walks the six actions of the NSA advisory *Immediate Actions to
+Push Toward Post-Quantum* (2 December 2026, PP-26-4956) [1] with cdxgen
+commands. NIST IR 8547 (final, 27 October 2026) deprecates every
+quantum-vulnerable public-key algorithm after 2030 and disallows it after
+2035, at every key size [2]. Every command below was run as written against
+the fixtures in `test/data/cbom-infra`, `test/data/cbom-protocol-config`
+and `test/data/cbom-key-material`.
+
+Terms, briefly: **harvest now, decrypt later** is an adversary recording
+today's TLS traffic to decrypt when a quantum computer exists, which is
+why key establishment migrates before signatures. A **hybrid key exchange**
+(X25519MLKEM768) combines a classical curve with ML-KEM so the session is
+safe if either half holds. **ML-KEM** (FIPS 203) replaces key transport and
+finite-field DH; **ML-DSA** (FIPS 204) and **SLH-DSA** (FIPS 205) replace
+RSA/ECDSA/EdDSA signatures. **CNSA 2.0** is stricter than IR 8547 (ML-KEM-1024,
+ML-DSA-87, AES-256, SHA-384/512 only); cdxgen records both
+(`cdx:crypto:pqc:class` for IR 8547, `cdx:crypto:cnsa:status` for CNSA).
+
+## 1. Inventory everything
+
+```bash
+cbom -o cbom.json .                     # source tree: code, config, keys
+cbom -t rootfs -o rootfs-cbom.json .    # unpacked rootfs / image contents
+cdxgen -t java --include-crypto -o app.json .   # any language, with evidence
+cdxi cbom.json
+cdxi> .pqc
+cdxi> .pqc tls
+```
+
+The BOM carries one `cryptographic-asset` component per algorithm,
+certificate, protocol and key, each with its occurrences. `.pqc` in the
+REPL (`cdxi`) groups the inventory by the six actions below and prints the
+step each group calls for; `.pqc <action>` (`inventory`, `tls`, `ca`,
+`resign`, `update` or `triage`) lists every item of one action. A BOM
+another tool wrote is classified on read, as a direct audit does. "Not assessed" is stated, never implied: a
+document with no `cdx:crypto:coverage:*` fact and no evidence status may
+simply not have looked (see action 6).
+
+Inputs the inventory reads, by producer:
+
+| Producer | Reads |
+| --- | --- |
+| Source scan (JS/TS) | Node and WebCrypto calls, JOSE/JWT, key generation, TLS options in code |
+| atom flows (Java, Python, C/C++, PHP, Ruby) | Algorithm names parsed whole at the tagged node, with size/mode hints from sibling nodes |
+| golem / kosi / rusi / dosai | Go, Kotlin/Java, Rust and .NET crypto records with occurrences |
+| trustinspector | Certificates, keystores (PKCS#12/JKS/JCEKS), OpenPGP and package-signing keys in rootfs/container scans |
+| Configuration readers | nginx/Apache/OpenSSL protocols, ciphers and groups; `java.security`; OpenSSH; IPsec; HAProxy; OpenVPN; WireGuard |
+| Infrastructure readers | Terraform key/TLS resources and named cloud policies; Kubernetes ingress/cert-manager; Envoy/Istio TLS leaves |
+| Swift semantics slice | CryptoKit and CommonCrypto uses by compiler-resolved USR |
+| Sigstore reader | `*.sigstore.json` bundles; npm/PyPI provenance links |
+
+## 2. TLS 1.3 with hybrid key establishment
+
+```bash
+cdx-audit --bom cbom.json --direct-bom-audit --categories cbom-pqc \
+  --policy nist-ir-8547 --report markdown -o migration.md
+```
+
+Direct audit classifies a foreign CBOM on read, so the `cbom-pqc` pack
+works on BOMs cdxgen did not write; the report's coverage block states how
+many components were classified. TLS facts come from four places, resolved
+per role into one effective fact (`cdx:crypto:tls:effectiveKeyExchange`
+with `effectiveSource` = `observed` | `configured` | `default`): the
+library default table (`data/tls-key-exchange-defaults.json`, OpenSSL 3.5,
+Go 1.24, Node 22.20/24.5, NSS 3.118 and more negotiate X25519MLKEM768 by
+default), the configured group list, and a traced handshake
+(`tracebom --trace-crypto`). A classical key inside a hybrid combiner does
+not fire PQC-001: IR 8547 section 3.2.1 approves a composite with one
+approved input, and the constituent is marked
+`cdx:crypto:pqc:hybridConstituent`.
+
+## 3. Post-quantum CAs
+
+Certificates are inventoried with subject, issuer, validity, signature
+algorithm and public-key algorithm. Transitional and composite
+certificates (ML-DSA-signed classical keys, LMS/XMSS roots) are classified
+from the shared table on both the Node reader and trustinspector paths.
+
+```bash
+cdxi> .certs
+cdxi> .certchain <bom-ref>
+```
+
+## 4. Re-issue certificates and re-sign software
+
+Signing keys are inventoried wherever they sit: PKCS#12/JKS/PKCS#8/OpenSSH
+private keys (algorithm and size from the public part, never the private
+value), OpenPGP package keys with their trust domain, apt/rpm repository
+keys linked to the repositories they sign, and Sigstore bundles with their
+transparency-log entry. `CDXGEN_KEYSTORE_PASSWORDS` (comma separated,
+environment only, never logged or written to the BOM) opens keystores the
+default passwords do not. PQC-008 reports repository keys that must rotate;
+PQC-007 reports certificates and keys valid past the 2030 deprecation.
+
+## 5. Update software and remove classical defaults
+
+`cdx:crypto:pqc:libraryReadyFrom` names the first version of a crypto
+library that offers a post-quantum API beside the library component
+itself: Bouncy Castle 1.79, the first release with the FIPS-named ML-KEM and
+ML-DSA (`bcprov-jdk15on` stopped at 1.70, so the step there is a move to
+`bcprov-jdk18on` 1.79 or later); pyca/cryptography 48.0.0, the first release
+whose PyPI wheels expose ML-KEM and ML-DSA (47.0.0 had them only in builds
+against AWS-LC or BoringSSL); and Go 1.24 (`pkg:golang/stdlib`, or the
+toolchain as `pkg:golang/go` or `pkg:generic/go`). A prerelease of the first
+version (`1.79-SNAPSHOT`, `48.0.0rc1`, `go1.24rc1`) does not count as having
+the API. `cdx-audit --report markdown` groups the `cbom-pqc` findings under
+the same six actions.
+`cdx:crypto:tls:hybridPqFrom` does the same for TLS stacks. The audit
+mitigations render the concrete step: the version to move to, the
+configuration line to change, or the replacement API and runtime.
+
+## 6. Triage what cannot be upgraded
+
+What remains after the upgrades is the triage list, and the BOM says so in
+two places: the `.pqc` view's sixth group, and the completeness benchmark,
+which distinguishes "assessed, none found" from "not assessed":
+
+```bash
+cdx-validate -i cbom.json --benchmark cbom-completeness
+```
+
+CBOM-1.1..1.9 check, per asset: OID, primitive, parameter set, crypto
+functions, a located use, a providing component, protocol version/groups,
+stated coverage, and PQC class - each rule naming the producer or flag
+that fills the field. This is an interim benchmark; when CISA publishes
+the CBOM minimum elements (due around March 2027 under EO 14412), a
+`cisa-cbom` profile will map each element to its CycloneDX field.
+
+Progress between releases is a diff, not a new inventory:
+
+```bash
+cdxi> .pqcdiff old-cbom.json
+cdxi> .cryptocsv
+```
+
+## References
+
+1. NSA, *Immediate Actions to Push Toward Post-Quantum*, PP-26-4956,
+   2 December 2026.
+   <https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF>
+2. NIST IR 8547, *Transition to Post-Quantum Cryptography Standards*,
+   final 27 October 2026.
+   <https://csrc.nist.gov/pubs/ir/8547/final>
+3. IETF RFC 10024 (hybrid ML-KEM TLS key establishment), RFC 9881
+   (HashML-DSA restrictions), FIPS 203/204/205.

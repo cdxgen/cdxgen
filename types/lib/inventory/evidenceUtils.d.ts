@@ -51,6 +51,20 @@ export declare function addDeclarationOccurrences(components: Object[]): void;
  */
 export declare function createOccurrenceEvidence(location: string, details?: Object): Object | undefined;
 /**
+ * Add the occurrence of a crypto finding to a component, once per place. Two
+ * spellings of one place, `src\\crypto.rs` and `src/crypto.rs`, share an
+ * occurrence key and are one occurrence. The symbol is the code that holds
+ * the finding, by whichever field the analyzer names it.
+ *
+ * @param {Object} component Component whose evidence receives the occurrence
+ * @param {Object} item Finding with `symbol`, `function`, `functionName` or
+ *   `enclosing.name`
+ * @param {string} location File the finding is in, as it is to be recorded
+ * @param {Object} [position] Position with `line` and `column`
+ * @returns {void}
+ */
+export declare function appendCryptoOccurrence(component: Object, item: Object, location: string, position?: Object): void;
+/**
  * Parse a location string into a CycloneDX occurrence with file/line/offset fields.
  *
  * Recognizes `file#line`, `file:line:offset`, and `file:line` forms; other

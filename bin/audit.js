@@ -63,7 +63,7 @@ const args = yargs(hideBin(process.argv))
     type: "string",
   })
   .option("report", {
-    choices: ["console", "json", "sarif"],
+    choices: ["console", "json", "sarif", "markdown"],
     default: "console",
     description: "Output format.",
   })
@@ -81,7 +81,7 @@ const args = yargs(hideBin(process.argv))
     choices: ["low", "medium", "high", "critical"],
     default: "low",
     description:
-      "Minimum final target severity to include in console or SARIF output.",
+      "Minimum final target severity to include in console, SARIF or markdown output.",
     type: "string",
   })
   .option("fail-severity", {

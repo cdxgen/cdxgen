@@ -125,6 +125,37 @@ export declare const resolveStaticValue: (astNode: object, staticValueByName: Ma
  */
 export declare const deriveStaticNarrowingsFromSwitchCase: (switchCaseNode: object, switchStatementNode: object, staticValueByName: Map<string, any>, getLiteralStringValue: (node: object) => (string | undefined), getMemberExpressionPropertyName: (node: object) => (string | undefined), memberReadGuard?: undefined) => Map<string, any> | undefined;
 /**
+ * Map of identifier name to known static value that also remembers the scope
+ * each value was bound in. A value bound in one function is not the value of
+ * a parameter or local of the same name in another function, so a lookup
+ * made through getScopedStaticValueByName sees a scoped value only where the
+ * name resolves to the scope that bound it. Values set with plain `set`
+ * carry no scope and stay visible everywhere.
+ */
+export declare class ScopedBindingValues extends Map {
+    ownerByName: Map<any, any>;
+    scopeOfNameAt: (name: string, path: object) => object;
+    /**
+     * @param {(name: string, path: object) => object} scopeOfNameAt Returns the scope node a name refers to as seen from a Babel path.
+     */
+    constructor(scopeOfNameAt: (name: string, path: object) => object);
+    /**
+     * @param {string} name Identifier name.
+     * @param {*} value Static value.
+     * @param {object} owner Scope node that declares the binding.
+     * @returns {ScopedBindingValues} This map.
+     */
+    setScoped(name: string, value: any, owner: object): ScopedBindingValues;
+    set(name: any, value: any): this;
+    delete(name: any): boolean;
+    /**
+     * @param {string} name Identifier name.
+     * @param {object} [path] Babel path of the read.
+     * @returns {boolean} False when the name at the path refers to another binding than the one the value was recorded for.
+     */
+    isVisibleAt(name: string, path?: object): boolean;
+}
+/**
  * Name-to-value lookup that layers the narrowings of one Babel path over the
  * shared map of known static values. Reads fall through to the shared map, so
  * creating a scope costs only its own narrowings rather than a copy of every
@@ -134,10 +165,13 @@ export declare const deriveStaticNarrowingsFromSwitchCase: (switchCaseNode: obje
 declare class ScopedStaticValues {
     staticValueByName: Map<string, any>;
     narrowedValueByName: Map<any, any>;
+    path: object | undefined;
     /**
      * @param {Map<string, *>} staticValueByName Shared map of identifier name to known static value. Never modified.
+     * @param {object} [path] Babel path the lookup is made from. A shared value recorded with an owning scope is visible only where the name still refers to that scope's binding.
      */
-    constructor(staticValueByName: Map<string, any>);
+    constructor(staticValueByName: Map<string, any>, path?: object);
+    sharedVisible(identifierName: any): any;
     /**
      * @param {string} identifierName Identifier name to look up.
      * @returns {boolean} True when a narrowed or shared value is known.

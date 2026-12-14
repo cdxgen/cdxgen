@@ -1,4 +1,22 @@
 /**
+ * The hybrid TLS key-exchange groups that pair a classical curve with
+ * ML-KEM, by IANA name, with the two halves each one combines. A component
+ * named after one of these is a combiner, whatever primitive a foreign BOM
+ * gave it.
+ */
+export declare const HYBRID_GROUP_HALVES: Readonly<{
+    [k: string]: string[];
+}>;
+/**
+ * The bom-ref of the combiner component a hybrid group becomes. The pair
+ * has no OID, so the ref carries the IANA name and `combiner` in the place
+ * of the OID.
+ *
+ * @param {string} groupName IANA group name, such as X25519MLKEM768
+ * @returns {string} The combiner's bom-ref
+ */
+export declare function hybridCombinerBomRef(groupName: string): string;
+/**
  * Names the bulk cipher of a TLS cipher suite as a crypto-oid.json key, from
  * either its IANA name (TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) or its OpenSSL
  * name (ECDHE-RSA-AES128-GCM-SHA256).
@@ -18,6 +36,7 @@ export declare function suiteCipher(suiteName: string): {
  * - every asset gets a bom-ref, without which the assets merge into one
  * - algorithms carry their OID, and those without one are left out
  * - hybrid key-exchange groups become their classical and ML-KEM halves
+ *   and a combiner component named after the group
  * - cipher suites become their bulk cipher, which the protocol's suites refer
  *   to by bom-ref
  * - algorithm properties keep only values the schema allows
@@ -39,12 +58,17 @@ export declare function normalizeTracedCryptoComponents(cbomComponents: Object[]
  * through the collector as every producer's do. Each TLS protocol component
  * provides the certificates and keys presented under it — the edge safer-
  * exec's own CBOM records — which answers which servers presented a key.
+ * Each protocol also depends on the key-exchange group it negotiated (the
+ * combiner of a hybrid group, which depends on its two halves, or the
+ * classical algorithm of a plain group), for every cipher entry that names
+ * a protocol, whether or not it carries a chain.
  *
  * @param {Object} cryptoResult safer-exec CRYPTO result (`result.crypto`)
  * @param {Set<string>} protocolRefs bom-refs of the protocol components in the BOM;
  *   a provides edge is only emitted for a protocol that is actually present
  * @returns {{components: Object[], dependencies: Object[]}} certificate,
- *   public-key and algorithm components, and the protocol provides edges
+ *   public-key and algorithm components, the protocol provides edges and
+ *   the key-exchange group edges
  */
 export declare function observedChainComponents(cryptoResult: Object, protocolRefs?: Set<string>): {
     components: Object[];

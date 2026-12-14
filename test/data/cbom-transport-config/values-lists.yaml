@@ -1,0 +1,7 @@
+app:
+  caches:
+    - redis://cache-a.internal:6379
+    - rediss://cache-b.internal:6380
+  brokers:
+    - url: amqp://broker-a.internal:5672
+    - url: amqps://broker-b.internal:5671

@@ -84,5 +84,6 @@
 - [Tutorials - Generating OBOM](OBOM_LESSONS.md)
 - [Trust enrichment BOM diff examples](TRUST_ENRICHMENT_DIFF.md)
 - [Certificates in the CBOM](CBOM_CERTIFICATES.md)
+- [Post-quantum migration with cdxgen](PQC_MIGRATION.md)
 - [macOS OBOM troubleshooting](OBOM_MACOS_TROUBLESHOOTING.md)
 - [Support (Enterprise & Community)](SUPPORT.md)

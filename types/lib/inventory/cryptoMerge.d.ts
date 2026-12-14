@@ -1,4 +1,41 @@
 /**
+ * The cryptoFunctions enum in CycloneDX schema order, with 2.0's `tagver`
+ * after `tag`. Every producer and merge orders a component's functions by
+ * it, so a merged list keeps one order whatever order the sightings came in.
+ */
+export declare const CRYPTO_FUNCTIONS_ORDER: string[];
+/**
+ * Merge the `key=value` parts of several occurrence additionalContext
+ * strings. The first value of a key wins, and parts without a key are
+ * dropped.
+ *
+ * @param {...(string|undefined)} contexts additionalContext strings, in priority order
+ * @returns {string|undefined} The merged context, or undefined when no part has a key
+ */
+export declare function mergeOccurrenceContexts(...contexts: (string | undefined)[]): string | undefined;
+/**
+ * The cryptoFunctions a CycloneDX 1.x document can hold. `tagver` (checking
+ * a supplied MAC tag) is a 2.0 function that every 1.x enum lacks (#5036),
+ * so it becomes `tag`.
+ *
+ * @param {string[]} cryptoFunctions Functions, possibly with tagver
+ * @returns {{cryptoFunctions: string[], downgraded: boolean}} The 1.x list and whether tagver was replaced
+ */
+export declare function downgradeTagverFunctions(cryptoFunctions: string[]): {
+    cryptoFunctions: string[];
+    downgraded: boolean;
+};
+/**
+ * Unions occurrence lists by call site (location, line, offset, symbol),
+ * merging each site's additionalContext parts (nameSource, primitive,
+ * cryptoFunction, ...) instead of keeping duplicate occurrences that
+ * differ only by context, or dropping the richer one (review B3).
+ *
+ * @param {Object[]} occurrences Occurrences from every sighting
+ * @returns {Object[]} Merged occurrences, sorted by location/line/offset
+ */
+export declare function unionOccurrences(occurrences: Object[]): Object[];
+/**
  * Rewrite every reference through the alias map. Exported for
  * trimComponents' alias safety net: a merge that drops a bom-ref (two
  * sightings of one package spelling their refs differently) must not leave
