@@ -1,0 +1,16 @@
+lib/managers/docker.js
+  h_0926447d100ad2 2580-2581,2742-2749,2763-2764,2773-2777,2795-2798,2863-2871,2873,2889-2890,2898-2900,2972-2975,2979-2982,3082-3084,3130-3132
+lib/managers/docker.poku.js
+  h_0926447d100ad2 3032-3154
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "c8f34f1b807fd2407cc48d8f7102ac0bbaad7998",
+  "prompts": {},
+  "humans": {
+    "h_0926447d100ad2": {
+      "author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
