@@ -1,0 +1,16 @@
+lib/inventory/certificateDerivedProps.js
+  h_0926447d100ad2 102-112,117-122,306-311
+lib/inventory/certificateDerivedProps.poku.js
+  h_0926447d100ad2 97-210
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "8fcc42a1c0bbd766a94c9c5596456635a46e50a6",
+  "prompts": {},
+  "humans": {
+    "h_0926447d100ad2": {
+      "author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
