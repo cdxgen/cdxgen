@@ -1,0 +1,14 @@
+test/repotests/container-rootfs-smoke/expected/default.json
+  h_0926447d100ad2 199-202
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "5e5df12889f1f64fbaba039ef33e1a6963388e49",
+  "prompts": {},
+  "humans": {
+    "h_0926447d100ad2": {
+      "author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
