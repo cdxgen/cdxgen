@@ -1,0 +1,14 @@
+test/repotests/ai-modelfile-smoke/expected/default.json
+  h_0926447d100ad2 163,199,208-210
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "9707b79ed1f9a37204fb84ea0e0f58aaed665e32",
+  "prompts": {},
+  "humans": {
+    "h_0926447d100ad2": {
+      "author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
