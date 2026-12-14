@@ -1,0 +1,32 @@
+bin/tracebom.poku.js
+  h_0926447d100ad2 278-351
+deno.json
+  h_0926447d100ad2 103
+docs/TRACEBOM.md
+  h_0926447d100ad2 134
+lib/inventory/traceRunner.js
+  h_0926447d100ad2 14,428-431,434,436-441,451,487-492,505-506,511-513,608-615,617,620-635
+lib/inventory/traceRunner.poku.js
+  h_0926447d100ad2 2,43-49,162-177,181,190-207,214-219,234-273,312,314-318,327-328,330-331,337-512,535,544-549,559-564,571-582,586
+package.json
+  h_0926447d100ad2 195
+pnpm-lock.yaml
+  h_0926447d100ad2 331-332,620-621,625-626,630-631,635-636,640-641,645-646,650-651,1603,1606,1609,1612,1615,1618,1621,1623-1628
+test/data/tracebom-forgery.mjs
+  h_0926447d100ad2 1-17
+types/lib/inventory/traceRunner.d.ts
+  h_0926447d100ad2 104-111,113,116-119
+types/lib/inventory/traceRunner.d.ts.map
+  h_0926447d100ad2 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "fb3b285dcfc8adddc96008fcdf941d87350c7249",
+  "prompts": {},
+  "humans": {
+    "h_0926447d100ad2": {
+      "author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
