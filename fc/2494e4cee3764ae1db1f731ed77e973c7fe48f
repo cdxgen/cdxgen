@@ -1,0 +1,25 @@
+docs/AI_BOM.md
+  s_7318da1b9edd46::t_20a113c5e24e1f 68
+lib/cli/aibomLabelAndPickle.poku.js
+  s_7318da1b9edd46::t_5cd94d761037ec 1-106
+lib/stages/postgen/annotator.js
+  s_7318da1b9edd46::t_fa3e1f2d57a4f9 67-102,420-421,449-451
+lib/stages/postgen/annotator.poku.js
+  s_7318da1b9edd46::t_52c98c5a766b2a 674-743
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "fc2494e4cee3764ae1db1f731ed77e973c7fe48f",
+  "prompts": {},
+  "sessions": {
+    "s_7318da1b9edd46": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ec4cd02e-10f8-411b-a4d1-40ff6af5049b",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
