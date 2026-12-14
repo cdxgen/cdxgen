@@ -1,9 +1,10 @@
 {
-  "lastUpdated": "2026-12-08",
-  "$comment": "CNSA 2.0 and CNSA 1.0 membership of the algorithms cdxgen inventories (cdxgen/cdxgen#4951). lib/inventory/cnsa.js resolves a component to one of the statuses below and writes cdx:crypto:cnsa:status; this file holds every fact and its source, and the module adds none of its own. The prime lengths of named Diffie-Hellman groups come from data/crypto-classical-strength.json. Resolution order: algorithm rows by OID, then by compact name (lower-case letters and digits only), then parameter-set rows by family and set, then key-size threshold rows by OID, then curve rows, then family rows. An asset that matches no row carries no status: membership is never guessed. P-384 and P-521 are the curves the NSA advisory names as acceptable during the transition; DSA, EdDSA, FFDH below 3072 bits, ML-KEM-512 and 768, ML-DSA-44 and 65, AES-128 and every pairing-friendly curve are recorded outside-cnsa. A member of both suites (AES-256, SHA-384) records the stronger cnsa-2.0 status; its row note says the CNSA 1.0 suite names it too. Row sources name the document that states the fact; the CNSA 2.0 FAQ states the suite and the 2033 transition terms, the 2 December 2026 NSA advisory states the inventory actions and the acceptable transition curves.",
+  "lastUpdated": "2026-12-14",
+  "$comment": "CNSA 2.0 and CNSA 1.0 membership of the algorithms cdxgen inventories (cdxgen/cdxgen#4951). lib/inventory/cnsa.js resolves a component to one of the statuses below and writes cdx:crypto:cnsa:status; this file holds every fact and its source, and the module adds none of its own. The prime lengths of named Diffie-Hellman groups come from data/crypto-classical-strength.json. Resolution order: algorithm rows by OID, then by compact name (lower-case letters and digits only), then parameter-set rows by family and set, then key-size threshold rows by OID, then curve rows, then family rows. An asset that matches no row carries no status: membership is never guessed. P-384 and P-521 are the curves the NSA advisory names as acceptable during the transition; DSA, EdDSA, FFDH below 3072 bits, ML-KEM-512 and 768, ML-DSA-44 and 65, AES-128 and every pairing-friendly curve are recorded outside-cnsa. A member of both suites (AES-256, SHA-384) records the stronger cnsa-2.0 status; its row note says the CNSA 1.0 suite names it too. Row sources name the document that states the fact; the CNSA 2.0 FAQ (October 2026, Ver. 2.2) states the suite and the mandated dates (CNSSP 15 transition no later than 2030; CNSA 2.0 mandated by December 31, 2031 for full QR), the September 2022 CNSA 2.0 announcement states the CNSA 1.0 parameters and the per-category timeline ending in 2033 for web browsers/servers and cloud services, operating systems, niche equipment and custom applications and legacy equipment, and the 2 December 2026 NSA advisory states the inventory actions and the acceptable transition curves.",
   "source": {
-    "document": "CNSA 2.0 Cybersecurity Advisory FAQ (U/OO/194427-22, PP-24-4014, December 2024 version), which names ML-KEM-1024 and ML-DSA-87, and the NSA advisory 'Immediate Actions Push Toward PQC' (2 December 2026)",
+    "document": "CNSA 2.0 Cybersecurity Advisory FAQ (U/OO/6072712-26, PP-26-3194, October 2026 Ver. 2.2), which names ML-KEM-1024 and ML-DSA-87 and mandates CNSA 2.0 by December 31, 2031 for full QR, the September 2022 CNSA 2.0 announcement (PP-22-1338), which names the CNSA 1.0 parameters and the per-category 2033 timeline, and the NSA advisory 'Immediate Actions Push Toward PQC' (2 December 2026)",
     "url": "https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSA_CNSA_2.0_FAQ_.PDF",
+    "announcementUrl": "https://media.defense.gov/2022/Sep/07/2003071834/-1/-1/0/CSA_CNSA_2.0_ALGORITHMS_.PDF",
     "advisoryUrl": "https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF"
   },
   "algorithms": [
@@ -20,7 +21,7 @@
     {
       "oid": "1.2.840.113549.1.1.1",
       "threshold": "rsa",
-      "source": "CNSA 2.0 FAQ, transition section: RSA with a 3072-bit or larger modulus may protect NSS through 2033; smaller moduli are in neither suite"
+      "source": "September 2022 CNSA 2.0 announcement, Table V: RSA minimum 3072-bit modulus for all classification levels; smaller moduli are in neither suite. October 2026 FAQ Ver. 2.2, Timeframe: by December 31, 2031, CNSA 2.0 algorithms are mandated for use to achieve full QR for NSS"
     },
     {
       "oid": "2.5.8.1.1",
@@ -30,7 +31,7 @@
     {
       "oid": "1.2.840.113549.1.3.1",
       "threshold": "ff",
-      "source": "CNSA 2.0 FAQ, transition section: finite-field key establishment with a 3072-bit or larger prime may protect NSS through 2033; smaller primes are in neither suite"
+      "source": "September 2022 CNSA 2.0 announcement, Table V: DH minimum 3072-bit modulus for all classification levels; smaller primes are in neither suite. October 2026 FAQ Ver. 2.2, Timeframe: by December 31, 2031, CNSA 2.0 algorithms are mandated for use to achieve full QR for NSS"
     },
     {
       "oid": "1.3.132.1.12",
@@ -206,13 +207,13 @@
       "minKeySize": 3072,
       "status": "cnsa-1.0",
       "belowStatus": "outside-cnsa",
-      "source": "CNSA 2.0 FAQ, transition section: RSA at 3072 bits or more may protect NSS through 2033; smaller moduli are in neither suite"
+      "source": "September 2022 CNSA 2.0 announcement, Table V: RSA minimum 3072-bit modulus for all classification levels; smaller moduli are in neither suite. October 2026 FAQ Ver. 2.2, Timeframe: by December 31, 2031, CNSA 2.0 algorithms are mandated for use to achieve full QR for NSS"
     },
     "ff": {
       "minKeySize": 3072,
       "status": "cnsa-1.0",
       "belowStatus": "outside-cnsa",
-      "source": "CNSA 2.0 FAQ, transition section: finite-field key establishment at a 3072-bit prime or more may protect NSS through 2033; smaller primes are in neither suite"
+      "source": "September 2022 CNSA 2.0 announcement, Table V: DH minimum 3072-bit modulus for all classification levels; smaller primes are in neither suite. October 2026 FAQ Ver. 2.2, Timeframe: by December 31, 2031, CNSA 2.0 algorithms are mandated for use to achieve full QR for NSS"
     },
     "ec-curve": {
       "$comment": "The status comes from the curve rows, not a size; this entry documents that an elliptic-curve asset is decided by its curve.",
@@ -229,7 +230,7 @@
         "1.3.132.0.34"
       ],
       "status": "cnsa-1.0",
-      "source": "CNSA 2.0 FAQ and NSA advisory: P-384 may protect NSS through 2033, then CNSA 2.0 takes over; RFC 5480 section 2.1.1.1 names its OID secp384r1 1.3.132.0.34"
+      "source": "October 2026 FAQ Ver. 2.2: compliant devices should be using either Curve P-384, RSA with at least a 3072-bit modulus, or an NSA-approved alternative, and by December 31, 2031, CNSA 2.0 algorithms are mandated for use to achieve full QR for NSS; RFC 5480 section 2.1.1.1 names its OID secp384r1 1.3.132.0.34"
     },
     {
       "curve": "nist/P-521",

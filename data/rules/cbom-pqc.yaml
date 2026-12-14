@@ -395,7 +395,7 @@
       "bomRef": $firstNonEmpty($."bom-ref", bom.serialNumber)
     }
   message: "{{ name }} is outside CNSA 2.0 and CNSA 1.0"
-  mitigation: "Replace with the CNSA 2.0 algorithm for the use: ML-KEM-1024 for key establishment, ML-DSA-87 for signatures, AES-256 and SHA-384 for symmetric cryptography and hashing. The CNSA 1.0 algorithms (RSA-3072, P-384, finite-field DH at 3072 bits) may protect traffic through 2033 while the replacement ships; the cdx:crypto:cnsa:status property of every inventoried algorithm says which side it is on."
+  mitigation: "Replace with the CNSA 2.0 algorithm for the use: ML-KEM-1024 for key establishment, ML-DSA-87 for signatures, AES-256 and SHA-384 for symmetric cryptography and hashing. The CNSA 1.0 algorithms (RSA-3072, P-384, finite-field DH at 3072 bits) may protect traffic through 2033 under the per-category timeline in the September 2022 CNSA 2.0 announcement. The current CNSA 2.0 FAQ (October 2026, Ver. 2.2) mandates CNSA 2.0 algorithms by December 31, 2031 to achieve full quantum resistance for NSS, with the CNSSP 15 transition mandated no later than 2030, so plan the migration to the earlier date. The cdx:crypto:cnsa:status property of every inventoried algorithm says which side it is on."
   evidence: |
     {
       "cnsaStatus": $prop($, 'cdx:crypto:cnsa:status'),
