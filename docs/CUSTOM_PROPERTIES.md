@@ -2043,6 +2043,45 @@ property is emitted that appears nowhere in this file.
 - `cdx:crewai:goal`
 - `cdx:crewai:role`
 
+**`cdx:dockerfile:*`**
+
+These properties come from a Dockerfile or Containerfile parsed during a
+container manifest scan, and they are attached to the image component for
+the final build stage. Only facts from the final stage are reported, with
+one inheritance rule: a final stage built `FROM` an earlier stage in the
+same file inherits that stage's effective `USER`. `COPY --from` does not
+transfer a `USER`. Each fact has a companion property whose name adds the
+suffix `Line`; its value is the 1-based line number of the instruction that
+established the fact. List values are comma-joined and sorted. Absence of a
+property means the fact was not observed in the final stage. In particular,
+`cdx:dockerfile:finalUser` is absent when the final stage sets no `USER`
+and inherits none, and it is never synthesised as `root` from absence. An
+unresolved `USER` reference, such as `USER $UID` with no matching build
+argument, is reported as `unknown` so that absence and unresolved stay
+distinct. `cdx:dockerfile:insecureRun` is `true` when a final stage `RUN`
+used `--security=insecure`. `cdx:dockerfile:mountTypes` lists the `type`
+values of final stage `RUN --mount` flags. `cdx:dockerfile:networkModes`
+and `cdx:dockerfile:devices` list the values of the `--network` and
+`--device` `RUN` flags. `cdx:dockerfile:grantsSetuid` is `true` when a
+final stage `RUN` command in command position grants setuid or setgid bits
+or file capabilities through `setcap`, a `chmod` mode with the setuid or
+setgid bit, or `install -m` with such a mode, including the JSON exec form.
+Mentions inside quoted text, comments, and heredoc bodies do not count, and
+installing the `libcap2-bin` package is not a grant.
+
+- `cdx:dockerfile:devices`
+- `cdx:dockerfile:devicesLine`
+- `cdx:dockerfile:finalUser`
+- `cdx:dockerfile:finalUserLine`
+- `cdx:dockerfile:grantsSetuid`
+- `cdx:dockerfile:grantsSetuidLine`
+- `cdx:dockerfile:insecureRun`
+- `cdx:dockerfile:insecureRunLine`
+- `cdx:dockerfile:mountTypes`
+- `cdx:dockerfile:mountTypesLine`
+- `cdx:dockerfile:networkModes`
+- `cdx:dockerfile:networkModesLine`
+
 **`cdx:crypto:*`**
 
 - `cdx:crypto:divergence`

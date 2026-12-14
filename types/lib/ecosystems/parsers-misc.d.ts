@@ -41,6 +41,13 @@ export declare function recurseImageNameLookup(keyValueObj: Object | any[] | str
  * Parses the contents of a Dockerfile or Containerfile and returns a list of
  * base image objects referenced by FROM instructions, substituting ARG default
  * values where possible and skipping multi-stage build alias references.
+ * The entry for the final stage image also carries the dockerfile facts
+ * collected from that stage: its effective USER, RUN security and mount
+ * flags, and whether a RUN step granted setuid or setgid bits or file
+ * capabilities. Each fact has a companion property with the 1-based line of
+ * the instruction that established it. A final stage with no USER instruction
+ * and no inheritable stage USER carries no finalUser property, and an
+ * unresolved USER reference is reported as `unknown`.
  *
  * @param {string} fileContents Raw string contents of the Dockerfile/Containerfile
  * @returns {Object[]} Array of objects with an image property for each unique base image
