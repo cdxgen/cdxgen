@@ -1,0 +1,30 @@
+docs/CUSTOM_PROPERTIES.md
+  h_6a4cc5cdf68def 2714
+lib/inventory/cbomutils.js
+  h_6a4cc5cdf68def 657-662,923,937,1985-1988,1990-1994
+lib/inventory/cbomutils.poku.js
+  h_6a4cc5cdf68def 763-842,1615-1617
+lib/inventory/cryptoMerge.js
+  h_6a4cc5cdf68def 47
+lib/inventory/cyclonedx20.poku.js
+  h_6a4cc5cdf68def 624-658
+lib/inventory/cyclonedx20ReadEvidence.js
+  h_6a4cc5cdf68def 365-368,371
+lib/inventory/tracedCrypto.js
+  h_6a4cc5cdf68def 54
+lib/stages/postgen/specVersionCompat.js
+  h_6a4cc5cdf68def 700-721
+lib/stages/postgen/specVersionCompat.poku.js
+  h_6a4cc5cdf68def 130-178
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "b2e027ce7a967cdbdaf949bc85964bb70df08ba4",
+  "prompts": {},
+  "humans": {
+    "h_6a4cc5cdf68def": {
+      "author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}

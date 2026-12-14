@@ -1,0 +1,22 @@
+lib/evinser/evinser.js
+  h_6a4cc5cdf68def 152,2211,2303,2321-2330,2988-2995
+lib/inventory/swiftCrypto.js
+  h_6a4cc5cdf68def 1-457
+lib/inventory/swiftCrypto.poku.js
+  h_6a4cc5cdf68def 1-113
+test/data/cbom-swift-crypto/Package.swift
+  h_6a4cc5cdf68def 1-8
+test/data/cbom-swift-crypto/Sources/CryptoFx/main.swift
+  h_6a4cc5cdf68def 1-26
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "5f89355d67b9f80a77e1d7c18f69d1f34ad12572",
+  "prompts": {},
+  "humans": {
+    "h_6a4cc5cdf68def": {
+      "author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}

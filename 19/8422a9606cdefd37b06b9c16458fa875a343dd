@@ -1,0 +1,44 @@
+docs/CUSTOM_PROPERTIES.md
+  h_6a4cc5cdf68def 2717
+lib/cli/managedBom.js
+  h_6a4cc5cdf68def 224-227,3649-3689
+lib/ecosystems/golem.js
+  h_6a4cc5cdf68def 27,461-487,497,505
+lib/ecosystems/golem.poku.js
+  h_6a4cc5cdf68def 828-835
+lib/ecosystems/rusi.js
+  h_6a4cc5cdf68def 34,371-397,407,415
+lib/ecosystems/rusi.poku.js
+  h_6a4cc5cdf68def 323-326
+lib/evinser/evinser.js
+  h_6a4cc5cdf68def 2376-2379,3472-3475,4139-4236,4473,4562-4589
+lib/evinser/evinser.poku.js
+  h_6a4cc5cdf68def 26,33,108-172
+lib/inventory/serviceTransport.js
+  h_6a4cc5cdf68def 1-162
+lib/inventory/serviceTransport.poku.js
+  h_6a4cc5cdf68def 1-112
+lib/inventory/transportConfig.js
+  h_6a4cc5cdf68def 1-344
+lib/inventory/transportConfig.poku.js
+  h_6a4cc5cdf68def 1-141
+lib/stages/postgen/postgen.js
+  h_6a4cc5cdf68def 67,672-674
+test/data/cbom-transport-config/.env.example
+  h_6a4cc5cdf68def 1-5
+test/data/cbom-transport-config/application.properties
+  h_6a4cc5cdf68def 1-3
+test/data/cbom-transport-config/values.yaml
+  h_6a4cc5cdf68def 1-9
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "198422a9606cdefd37b06b9c16458fa875a343dd",
+  "prompts": {},
+  "humans": {
+    "h_6a4cc5cdf68def": {
+      "author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}

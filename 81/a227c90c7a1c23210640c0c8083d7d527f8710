@@ -1,0 +1,124 @@
+docs/PQC_MIGRATION.md
+  h_6a4cc5cdf68def 1-136
+docs/_sidebar.md
+  h_6a4cc5cdf68def 87
+package.json
+  h_6a4cc5cdf68def 3
+types/bin/repl.d.ts.map
+  h_6a4cc5cdf68def 1
+types/lib/audit/index.d.ts.map
+  h_6a4cc5cdf68def 1
+types/lib/audit/reporters.d.ts
+  h_6a4cc5cdf68def 52-62
+types/lib/audit/reporters.d.ts.map
+  h_6a4cc5cdf68def 1
+types/lib/cli/managedBom.d.ts.map
+  h_6a4cc5cdf68def 1
+types/lib/ecosystems/golem.d.ts.map
+  h_6a4cc5cdf68def 1
+types/lib/ecosystems/parsers-misc.d.ts.map
+  h_6a4cc5cdf68def 1
+types/lib/ecosystems/pythonutils.d.ts
+  h_6a4cc5cdf68def 66-87,181
+types/lib/ecosystems/pythonutils.d.ts.map
+  h_6a4cc5cdf68def 1
+types/lib/ecosystems/rusi.d.ts.map
+  h_6a4cc5cdf68def 1
+types/lib/evinser/evinser.d.ts
+  h_6a4cc5cdf68def 651-672,695
+types/lib/evinser/evinser.d.ts.map
+  h_6a4cc5cdf68def 1
+types/lib/inventory/analyzer.d.ts.map
+  h_6a4cc5cdf68def 1
+types/lib/inventory/analyzerScope.d.ts.map
+  h_6a4cc5cdf68def 1
+types/lib/inventory/cbomutils.d.ts
+  h_6a4cc5cdf68def 94-169
+types/lib/inventory/cbomutils.d.ts.map
+  h_6a4cc5cdf68def 1
+types/lib/inventory/certificates.d.ts.map
+  h_6a4cc5cdf68def 1
+types/lib/inventory/cryptoAgility.d.ts.map
+  h_6a4cc5cdf68def 1
+types/lib/inventory/cryptoMerge.d.ts.map
+  h_6a4cc5cdf68def 1
+types/lib/inventory/cyclonedx20ReadEvidence.d.ts.map
+  h_6a4cc5cdf68def 1
+types/lib/inventory/display.d.ts.map
+  h_6a4cc5cdf68def 1
+types/lib/inventory/infraCryptoConfig.d.ts
+  h_6a4cc5cdf68def 1-36
+types/lib/inventory/infraCryptoConfig.d.ts.map
+  h_6a4cc5cdf68def 1
+types/lib/inventory/keyMaterial.d.ts.map
+  h_6a4cc5cdf68def 1
+types/lib/inventory/pqLibraryVersions.d.ts
+  h_6a4cc5cdf68def 1-23
+types/lib/inventory/pqLibraryVersions.d.ts.map
+  h_6a4cc5cdf68def 1
+types/lib/inventory/pqcMigration.d.ts
+  h_6a4cc5cdf68def 155-171
+types/lib/inventory/pqcMigration.d.ts.map
+  h_6a4cc5cdf68def 1
+types/lib/inventory/pqcView.d.ts
+  h_6a4cc5cdf68def 1-43
+types/lib/inventory/pqcView.d.ts.map
+  h_6a4cc5cdf68def 1
+types/lib/inventory/rootfsCerts.d.ts.map
+  h_6a4cc5cdf68def 1
+types/lib/inventory/serviceTransport.d.ts
+  h_6a4cc5cdf68def 1-22
+types/lib/inventory/serviceTransport.d.ts.map
+  h_6a4cc5cdf68def 1
+types/lib/inventory/sigstore.d.ts
+  h_6a4cc5cdf68def 1-36
+types/lib/inventory/sigstore.d.ts.map
+  h_6a4cc5cdf68def 1
+types/lib/inventory/sshDefaults.d.ts
+  h_6a4cc5cdf68def 1-24
+types/lib/inventory/sshDefaults.d.ts.map
+  h_6a4cc5cdf68def 1
+types/lib/inventory/swiftCrypto.d.ts
+  h_6a4cc5cdf68def 1-36
+types/lib/inventory/swiftCrypto.d.ts.map
+  h_6a4cc5cdf68def 1
+types/lib/inventory/tlsGroupConfig.d.ts
+  h_6a4cc5cdf68def 34-47,125-187
+types/lib/inventory/tlsGroupConfig.d.ts.map
+  h_6a4cc5cdf68def 1
+types/lib/inventory/tlsKeyExchange.d.ts
+  h_6a4cc5cdf68def 93-109
+types/lib/inventory/tlsKeyExchange.d.ts.map
+  h_6a4cc5cdf68def 1
+types/lib/inventory/tracedCrypto.d.ts.map
+  h_6a4cc5cdf68def 1
+types/lib/inventory/transportConfig.d.ts
+  h_6a4cc5cdf68def 1-36
+types/lib/inventory/transportConfig.d.ts.map
+  h_6a4cc5cdf68def 1
+types/lib/managers/binary.d.ts.map
+  h_6a4cc5cdf68def 1
+types/lib/stages/postgen/postgen.d.ts.map
+  h_6a4cc5cdf68def 1
+types/lib/stages/postgen/specVersionCompat.d.ts.map
+  h_6a4cc5cdf68def 1
+types/lib/validator/complianceEngine.d.ts
+  h_6a4cc5cdf68def 9,71
+types/lib/validator/complianceEngine.d.ts.map
+  h_6a4cc5cdf68def 1
+types/lib/validator/complianceRules.d.ts
+  h_6a4cc5cdf68def 60-65
+types/lib/validator/complianceRules.d.ts.map
+  h_6a4cc5cdf68def 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "81a227c90c7a1c23210640c0c8083d7d527f8710",
+  "prompts": {},
+  "humans": {
+    "h_6a4cc5cdf68def": {
+      "author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}

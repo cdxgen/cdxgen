@@ -1,0 +1,16 @@
+lib/inventory/cbomutils.js
+  h_6a4cc5cdf68def 2302-2309,2311-2324
+lib/inventory/cbomutils.poku.js
+  h_6a4cc5cdf68def 816-818,820-841,1724-1727
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "a069d5b193b97bbf5c4d25b79e40a9893dd12004",
+  "prompts": {},
+  "humans": {
+    "h_6a4cc5cdf68def": {
+      "author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}

@@ -1,0 +1,50 @@
+docs/CUSTOM_PROPERTIES.md
+  h_6a4cc5cdf68def 2719
+lib/audit/index.js
+  h_6a4cc5cdf68def 436-450
+lib/audit/reporters.js
+  h_6a4cc5cdf68def 842-845,852,854,878,881
+lib/cli/managedBom.js
+  h_6a4cc5cdf68def 3669-3686,3705-3706,3710-3712,3742-3745,3750-3763,3766-3767,3771-3773
+lib/ecosystems/pythonutils.js
+  h_6a4cc5cdf68def 845-849
+lib/inventory/analyzer.js
+  h_6a4cc5cdf68def 6163-6164,6174-6183
+lib/inventory/infraCryptoConfig.js
+  h_6a4cc5cdf68def 232-258,261-269,280-287,302-305,536-541,663,826-830
+lib/inventory/keyMaterial.js
+  h_6a4cc5cdf68def 261-265
+lib/inventory/plugins.js
+  h_6a4cc5cdf68def 468-481
+lib/inventory/pqcView.js
+  h_6a4cc5cdf68def 14-15,17-27,146-151,153-157,191-196,203,205,278-283
+lib/inventory/serviceTransport.js
+  h_6a4cc5cdf68def 124-125,133-134
+lib/inventory/sshDefaults.js
+  h_6a4cc5cdf68def 75-81
+lib/inventory/swiftCrypto.js
+  h_6a4cc5cdf68def 302-304,306-307,309-310,340
+lib/inventory/tlsKeyExchange.js
+  h_6a4cc5cdf68def 1283-1290,1292
+lib/inventory/transportConfig.js
+  h_6a4cc5cdf68def 27-30,245-291,293,327,329-333,365
+lib/managers/binary.js
+  h_6a4cc5cdf68def 3-4,6,9,142,507,561-564,566-568,571-582,585-588,615-629
+lib/managers/binary.poku.js
+  h_6a4cc5cdf68def 196,199-212,223,922-926,934,940,977-993
+lib/validator/complianceEngine.poku.js
+  h_6a4cc5cdf68def 339-340
+lib/validator/complianceRules.js
+  h_6a4cc5cdf68def 3136-3144,3147-3151,3264,3346-3350
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "a124a80bb8a176fef177f2f5dfbe141a0ca33ec1",
+  "prompts": {},
+  "humans": {
+    "h_6a4cc5cdf68def": {
+      "author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}

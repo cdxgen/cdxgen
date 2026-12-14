@@ -1,0 +1,22 @@
+data/pypi-pkg-aliases.json
+  h_6a4cc5cdf68def 836
+lib/ecosystems/parsers-misc.js
+  h_6a4cc5cdf68def 10,3769-3783
+lib/ecosystems/parsers-misc.poku.js
+  h_6a4cc5cdf68def 2943-2998
+lib/ecosystems/pythonutils.js
+  h_6a4cc5cdf68def 647-815,881-889,891-896,899,903
+lib/ecosystems/pythonutils.poku.js
+  h_6a4cc5cdf68def 29,1375-1499
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "f55603e300ae1492fc91f514aa3f62b2b8e46441",
+  "prompts": {},
+  "humans": {
+    "h_6a4cc5cdf68def": {
+      "author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}

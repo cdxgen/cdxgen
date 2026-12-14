@@ -1,0 +1,26 @@
+docs/CUSTOM_PROPERTIES.md
+  h_6a4cc5cdf68def 2714
+lib/inventory/analyzer.js
+  h_6a4cc5cdf68def 6102-6208,6216,6245,6248-6267,7042-7125,7448-7459,7492,9335,9403-9449,9789,9812,9831-9837,9852,9980,10268-10272,10314-10318,10349-10355,10599-10639,11045,11048-11069,11073-11079,11142-11184,11386,11394-11425
+lib/inventory/analyzer.poku.js
+  h_6a4cc5cdf68def 4995-5026,5074-5195
+lib/inventory/analyzerScope.js
+  h_6a4cc5cdf68def 1222-1225,1227-1249
+lib/inventory/cbomutils.js
+  h_6a4cc5cdf68def 35-39,1568,1587,1589-1602,1609-1686,1704,2309-2313
+lib/inventory/cbomutils.poku.js
+  h_6a4cc5cdf68def 843-910
+lib/inventory/cryptoAgility.js
+  h_6a4cc5cdf68def 45,57-62
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "46ce11061dee3dfe1a0de9be6431eb5d4dece5bb",
+  "prompts": {},
+  "humans": {
+    "h_6a4cc5cdf68def": {
+      "author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}

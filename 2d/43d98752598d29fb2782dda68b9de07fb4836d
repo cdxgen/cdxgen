@@ -1,0 +1,27 @@
+data/ssh-key-exchange-defaults.json
+  s_050e1faf4445a2::t_a5f6632e9785d1 1-41
+docs/CUSTOM_PROPERTIES.md
+  s_050e1faf4445a2::t_74bfe262ce6702 2714-2715
+lib/inventory/sshDefaults.poku.js
+  s_050e1faf4445a2::t_70977b4f3f1a71 1-224
+lib/inventory/tlsGroupConfig.poku.js
+  s_050e1faf4445a2::t_40322b96d69585 18,20-21,23-25,39-48,603-803
+lib/inventory/tlsKeyExchange.poku.js
+  s_050e1faf4445a2::t_0ef0829f1f62ae 377-401
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "2d43d98752598d29fb2782dda68b9de07fb4836d",
+  "prompts": {},
+  "sessions": {
+    "s_050e1faf4445a2": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_ba0bf748-bddf-4072-90a0-1f7115a58420",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}

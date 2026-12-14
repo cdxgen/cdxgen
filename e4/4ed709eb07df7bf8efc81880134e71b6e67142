@@ -1,0 +1,30 @@
+bin/validate.js
+  h_6a4cc5cdf68def 93
+data/crypto-pq-library-versions.json
+  h_6a4cc5cdf68def 1-29
+docs/CUSTOM_PROPERTIES.md
+  h_6a4cc5cdf68def 151,2719
+lib/inventory/pqLibraryVersions.js
+  h_6a4cc5cdf68def 1-125
+lib/inventory/pqLibraryVersions.poku.js
+  h_6a4cc5cdf68def 1-77
+lib/stages/postgen/postgen.js
+  h_6a4cc5cdf68def 66,680-681
+lib/validator/complianceEngine.js
+  h_6a4cc5cdf68def 12,88-96,274
+lib/validator/complianceEngine.poku.js
+  h_6a4cc5cdf68def 219-349
+lib/validator/complianceRules.js
+  h_6a4cc5cdf68def 3041-3387,3394-3400,3430-3438
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "e44ed709eb07df7bf8efc81880134e71b6e67142",
+  "prompts": {},
+  "humans": {
+    "h_6a4cc5cdf68def": {
+      "author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
