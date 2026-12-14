@@ -1,0 +1,16 @@
+lib/managers/binary.js
+  h_0926447d100ad2 2206-2240
+lib/managers/binaryRootfsCerts.poku.js
+  h_0926447d100ad2 196-263
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "79467bb0cfebf622fc1bebf32135963c5c6873ec",
+  "prompts": {},
+  "humans": {
+    "h_0926447d100ad2": {
+      "author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
