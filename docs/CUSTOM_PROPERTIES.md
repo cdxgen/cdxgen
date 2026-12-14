@@ -1962,7 +1962,7 @@ property is emitted that appears nowhere in this file.
 - `cdx:agent:permissionAllowRuleCount` (for Claude settings, the length of `permissions.allow`; rule patterns are never copied, and `permissionAllowsAll` is also true when that list holds `*` or `Bash(*)`)
 - `cdx:agent:permissionAllowsAll`
 - `cdx:agent:permissionAskRuleCount`
-- `cdx:agent:permissionBypass` (`true` only: Claude `bypassPermissions`, Codex `approval_policy` set to `never` or a granular table with every key false, or OpenCode allow-all at file, agent, or markdown agent level. Claude `bypassPermissions` and `auto` in a committed project settings file do not take effect in current Claude Code, so the fact records file intent for review rather than proof of an effective bypass)
+- `cdx:agent:permissionBypass` (`true` only: Claude `bypassPermissions`, Codex `approval_policy` set to `never` or a granular table with every key false at the top level or in the resolved `[permissions.<name>]` profile table, or OpenCode allow-all at file, agent, or markdown agent level. Claude `bypassPermissions` and `auto` in a committed project settings file do not take effect in current Claude Code, so the fact records file intent for review rather than proof of an effective bypass)
 - `cdx:agent:permissionCapabilities`
 - `cdx:agent:permissionDenyRuleCount`
 - `cdx:agent:permissionEvaluateRuleCount`
@@ -1975,7 +1975,7 @@ property is emitted that appears nowhere in this file.
 - `cdx:agent:providerNames`
 - `cdx:agent:providerOverride`
 - `cdx:agent:role`
-- `cdx:agent:sandboxMode` (Codex `sandbox_mode` verbatim from `read-only`, `workspace-write`, or `danger-full-access`, a built-in Codex permission profile name mapped to that legacy value, or Claude `sandbox.enabled` as `enabled` or `disabled`; unknown values are dropped)
+- `cdx:agent:sandboxMode` (Codex `sandbox_mode` verbatim from `read-only`, `workspace-write`, or `danger-full-access`, a built-in Codex permission profile name mapped to that legacy value, or an allowlisted `sandbox_mode` resolved through the `[permissions.<name>]` table named by `default_permissions`, or Claude `sandbox.enabled` as `enabled` or `disabled`; unknown values are dropped. A resolved Codex profile takes precedence over the legacy `sandbox_mode` and `approval_policy` pair)
 - `cdx:agent:toolCount`
 - `cdx:agent:tools`
 - `cdx:agent:upgradeRevision`
