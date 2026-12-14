@@ -1,0 +1,16 @@
+lib/cli/bomAssembly.js
+  h_0926447d100ad2 1078-1081,1083-1085
+lib/cli/bomAssembly.poku.js
+  h_0926447d100ad2 1732-1746
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "bdfe92c358c23ac50f1b1368c7095b519d0f1db7",
+  "prompts": {},
+  "humans": {
+    "h_0926447d100ad2": {
+      "author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
