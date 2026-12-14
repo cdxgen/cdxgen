@@ -1,0 +1,27 @@
+data/README.md
+  s_7318da1b9edd46::t_4bb617228e3ba4 22-55
+data/ai-providers.json
+  s_7318da1b9edd46::t_db52e127ca179d 1-236
+lib/inventory/aiCollector.js
+  s_7318da1b9edd46::t_dc9e21ad4a842c 56-60
+lib/inventory/aiEndpoints.js
+  s_7318da1b9edd46::t_ad9c4b30028e80 1-64
+lib/inventory/aiEndpoints.poku.js
+  s_7318da1b9edd46::t_bdc59358c41e57 1-54
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "2ca819030672197f6059e735b846239888f56cbb",
+  "prompts": {},
+  "sessions": {
+    "s_7318da1b9edd46": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ec4cd02e-10f8-411b-a4d1-40ff6af5049b",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
