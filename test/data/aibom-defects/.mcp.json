@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "fs": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-filesystem", "/"]
+    },
+    "remote-tools": {
+      "url": "http://tools.example.com/mcp"
+    }
+  }
+}
