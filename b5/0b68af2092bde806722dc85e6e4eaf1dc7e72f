@@ -1,0 +1,21 @@
+lib/inventory/depsUtils.js
+  s_7318da1b9edd46::t_f4b04a4b822358 862-877,884-895,898-910,913-917,995,998,1099-1103
+lib/inventory/depsUtils.poku.js
+  s_7318da1b9edd46::t_df6b869ad4ea3d 831-885
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "b50b68af2092bde806722dc85e6e4eaf1dc7e72f",
+  "prompts": {},
+  "sessions": {
+    "s_7318da1b9edd46": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ec4cd02e-10f8-411b-a4d1-40ff6af5049b",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
