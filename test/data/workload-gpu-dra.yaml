@@ -1,0 +1,48 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: dra-app
+  namespace: gpu-ns
+spec:
+  selector:
+    matchLabels:
+      app: dra-app
+  template:
+    metadata:
+      labels:
+        app: dra-app
+    spec:
+      resourceClaims:
+        - name: gpu-claim
+          resourceClaimTemplateName: gpu-template
+      containers:
+        - name: trainer
+          image: example.com/trainer:1.0
+          resources:
+            limits:
+              cpu: "4"
+            claims:
+              - name: gpu-claim
+---
+apiVersion: resource.k8s.io/v1beta1
+kind: ResourceClaimTemplate
+metadata:
+  name: gpu-template
+  namespace: gpu-ns
+spec:
+  spec:
+    devices:
+      requests:
+        - name: gpu
+          deviceClassName: gpu.nvidia.com
+---
+apiVersion: resource.k8s.io/v1beta1
+kind: DeviceClass
+metadata:
+  name: gpu.nvidia.com
+spec:
+  driver: gpu.nvidia.com
+  parametersRef:
+    apiGroup: gpu.nvidia.com
+    kind: DeviceClassParameters
+    name: default

@@ -1,0 +1,5 @@
+replicaCount: 1
+image:
+  repository: example.com/workload-app
+  tag: "1.0"
+privileged: true

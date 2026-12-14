@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: plain-app
+  namespace: apps
+spec:
+  selector:
+    matchLabels:
+      app: plain-app
+  template:
+    metadata:
+      labels:
+        app: plain-app
+    spec:
+      containers:
+        - name: web
+          image: example.com/plain-web:1.0
+          resources:
+            limits:
+              cpu: 500m
+              memory: 256Mi
+            requests:
+              cpu: 250m
+              memory: 128Mi

@@ -1,0 +1,61 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: nvidia-device-plugin-config
+  namespace: gpu-operator
+data:
+  config.yaml: |
+    sharing:
+      timeSlicing:
+        renameByDefault: true
+        failRequestsGreaterThanOne: false
+        resources:
+          - replicas: 4
+            name: nvidia.com/gpu
+      mps:
+        renameByDefault: false
+        failRequestsGreaterThanOne: true
+        resources:
+          - replicas: 2
+            name: nvidia.com/gpu
+---
+apiVersion: nvidia.com/v1
+kind: ClusterPolicy
+metadata:
+  name: gpu-operator
+spec:
+  devicePlugin:
+    config:
+      name: nvidia-device-plugin-config
+  migManager:
+    enabled: true
+    config:
+      name: mig-config
+---
+apiVersion: v1
+kind: Node
+metadata:
+  name: node1
+  labels:
+    nvidia.com/gpu.sharing-strategy: time-slicing
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gpu-shared-app
+  namespace: gpu
+spec:
+  selector:
+    matchLabels:
+      app: gpu-shared-app
+  template:
+    metadata:
+      labels:
+        app: gpu-shared-app
+    spec:
+      containers:
+        - name: worker
+          image: example.com/gpu-worker:1.0
+          resources:
+            limits:
+              nvidia.com/gpu: "2"

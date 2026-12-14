@@ -1,0 +1,42 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gpu-mix
+  namespace: gpu
+spec:
+  selector:
+    matchLabels:
+      app: gpu-mix
+  template:
+    metadata:
+      labels:
+        app: gpu-mix
+    spec:
+      containers:
+        - name: gpu
+          image: example.com/gpu:1.0
+          resources:
+            limits:
+              cpu: "2"
+              nvidia.com/gpu: "1"
+        - name: shared
+          image: example.com/shared:1.0
+          resources:
+            limits:
+              nvidia.com/gpu.shared: "2"
+        - name: mig
+          image: example.com/mig:1.0
+          resources:
+            limits:
+              nvidia.com/mig-2g.10gb: "1"
+        - name: amd
+          image: example.com/amd:1.0
+          resources:
+            limits:
+              amd.com/gpu: "1"
+        - name: plain
+          image: example.com/plain:1.0
+          resources:
+            limits:
+              cpu: "1"
+              memory: 128Mi

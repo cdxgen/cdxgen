@@ -62,9 +62,34 @@ export declare function parseContainerFile(fileContents: string): Object[];
  */
 export declare function parseBitbucketPipelinesFile(fileContents: string): Object[];
 /**
+ * Largest manifest read by the workload walker. Larger input degrades to no
+ * workload facts instead of exhausting memory on a hostile file.
+ *
+ * @type {number}
+ */
+export declare const MAX_CONTAINER_SPEC_BYTES: number;
+/**
+ * Extracts workload and Compose service facts from container spec text.
+ *
+ * The returned descriptors carry the frozen bom-ref, the image reference as
+ * written in the manifest, and sorted cdx properties. Environment values,
+ * command arguments, Secret and ConfigMap data, and free text annotations
+ * are never copied. The AppArmor annotation contributes only the profile
+ * type and, for a localhost profile, the profile name.
+ *
+ * @param {string} dcData Raw YAML string contents of the container spec file
+ * @returns {{workloads: Object[], composeServices: Object[]}} Workload container and Compose service descriptors
+ */
+export declare function parseContainerWorkloads(dcData: string): {
+    workloads: Object[];
+    composeServices: Object[];
+};
+/**
  * Parses container specification data such as Docker Compose files, Kubernetes
  * manifests, Tekton tasks, Skaffold configs, or Kustomize overlays (YAML, possibly
  * multi-document) and returns a list of image, service, and OCI spec entries.
+ * Workload kinds use the structured walker. Other kinds keep the recursive
+ * image lookup, so Tekton, Skaffold, and Kustomize inputs are unchanged.
  *
  * @param {string} dcData Raw YAML string contents of the container spec file
  * @returns {Object[]} Array of objects with image, service, or ociSpec properties

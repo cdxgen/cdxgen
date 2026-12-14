@@ -65,6 +65,12 @@ export declare function createJenkinsBom(path: string, options: Object): Promise
 /**
  * Function to create bom string for Helm charts
  *
+ * When a Chart.yaml is present, a render is attempted on a temporary copy
+ * and the rendered manifests go through the workload walker. Charts whose
+ * dependencies are not vendored, charts the local helm binary rejects, and
+ * scans that disallow project tooling fall back to the chart and values
+ * facts with cdx:helm:rendered=false. Only the error class is recorded.
+ *
  * @param {string} path to the project
  * @param {Object} options Parse options from the cli
  * @returns {Object} BOM object

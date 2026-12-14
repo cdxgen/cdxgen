@@ -1,0 +1,57 @@
+services:
+  sockshort:
+    image: example.com/sock:1.0
+    privileged: true
+    cap_add:
+      - SYS_ADMIN
+      - NET_RAW
+    cap_drop:
+      - CHOWN
+    pid: "host"
+    ipc: "host"
+    network_mode: "host"
+    security_opt:
+      - label=disable
+      - apparmor:myprofile
+      - seccomp:unconfined
+      - no-new-privileges:true
+    devices:
+      - /dev/dri:/dev/dri
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    read_only: true
+    user: "1000:1000"
+    environment:
+      - API_TOKEN=topsecret-value
+    command: ["--token", "hunter2"]
+  socklong:
+    image: example.com/socklong:1.0
+    volumes:
+      - type: bind
+        source: /run/containerd/containerd.sock
+        target: /run/containerd/containerd.sock
+        read_only: true
+    devices:
+      - source: /dev/nvidia0
+        target: /dev/nvidia0
+        permissions: rwm
+  gpudeploy:
+    image: example.com/gpudeploy:1.0
+    volumes:
+      - ./data:/data
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 2
+              capabilities: [gpu]
+  legacygpu:
+    image: example.com/legacygpu:1.0
+    gpus: all
+  legacyobj:
+    image: example.com/legacyobj:1.0
+    gpus:
+      - driver: amd
+        count: 1
+        capabilities: [gpu]

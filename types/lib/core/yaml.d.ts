@@ -30,6 +30,7 @@
  * anchored node for every alias, and that count stays zero for an anchored
  * empty collection, so its own `maxAliasCount` limit never applies.
  */
+export { isAlias, isMap, isPair, isScalar, isSeq } from "yaml";
 /**
  * Largest number of alias nodes (`*name`) a document may hold. CI files that
  * merge shared job settings use a few dozen.
