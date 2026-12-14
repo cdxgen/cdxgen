@@ -1,0 +1,35 @@
+data/rules/ai-oversight.yaml
+  s_7318da1b9edd46::t_c61232ee0f494b 22,54,85,114,144
+data/rules/cbom-security.yaml
+  s_7318da1b9edd46::t_b4a83951568c04 178,180-181,187-188
+data/rules/golem-go.yaml
+  s_7318da1b9edd46::t_b4ff92d97d9248 43,108,128-130,154,198,219,322,327,377
+data/rules/hbom-compliance.yaml
+  s_7318da1b9edd46::t_7870d648403831 111,199,228
+data/rules/hbom-performance.yaml
+  s_7318da1b9edd46::t_e0715efe429d6d 16-17,59,92,120,128,163-164,194,196,224-225,230-231,236-237,268,298-299
+data/rules/host-topology.yaml
+  s_7318da1b9edd46::t_63cb150b7029f5 14,19-20,54,86,116-117,122,150,154
+data/rules/obom-runtime.yaml
+  s_7318da1b9edd46::t_af3f0cda1feefa 522
+docs/BOM_AUDIT.md
+  s_7318da1b9edd46::t_b34e5769bae1cb 546-547
+lib/stages/postgen/auditBom.poku.js
+  s_7318da1b9edd46::t_be2549678a6916 234-257,383-400,402-473,475-477,479-481,485,487
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "3baaf76de462596afc4a80f7c10dc65bdde8616f",
+  "prompts": {},
+  "sessions": {
+    "s_7318da1b9edd46": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ec4cd02e-10f8-411b-a4d1-40ff6af5049b",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
