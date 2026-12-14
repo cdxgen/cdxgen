@@ -1,0 +1,18 @@
+lib/stages/postgen/annotator.js
+  h_0926447d100ad2 111,115,122-144,174-177,183
+lib/stages/postgen/annotator.poku.js
+  h_0926447d100ad2 622-696
+types/lib/stages/postgen/annotator.d.ts.map
+  h_0926447d100ad2 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "1da205d3b857b59d5b8fd3f81ecfdb8371cdcdae",
+  "prompts": {},
+  "humans": {
+    "h_0926447d100ad2": {
+      "author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
