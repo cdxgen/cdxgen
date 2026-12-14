@@ -1,0 +1,22 @@
+data/cnsa-algorithms.json
+  h_0926447d100ad2 2-3,5,7,24,34,210,216,233
+data/rules/cbom-pqc.yaml
+  h_0926447d100ad2 398
+docs/BOM_AUDIT.md
+  h_0926447d100ad2 1041
+lib/inventory/cnsa.poku.js
+  h_0926447d100ad2 41-52
+lib/stages/postgen/auditBomPqc.poku.js
+  h_0926447d100ad2 1345-1379
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "672b943e693a39611a7f259a2ed5cff26b7a7a9d",
+  "prompts": {},
+  "humans": {
+    "h_0926447d100ad2": {
+      "author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
