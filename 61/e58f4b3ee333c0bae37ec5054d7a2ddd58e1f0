@@ -1,0 +1,53 @@
+types/lib/validator/bomValidator.d.ts.map
+  h_0926447d100ad2 1
+lib/validator/bomValidator.js
+  h_0926447d100ad2 830-849,862-869,873,875-894,896-899,901-957,962-963,967-975,984,987-997,999-1001,1003-1005,1008,1019,1022-1023,1025,1031,1036-1038,1041-1047,1058-1061,1082,1100,1120,1228,1240,1250,1259
+  78c7573844d41180 964
+  h_0926447d100ad2 850-861,870-872,895,966,976-983,985-986,998,1002,1006-1007,1009-1018,1020-1021,1026-1030,1032-1035
+types/lib/validator/index.d.ts
+  h_0926447d100ad2 65,99-103
+types/lib/validator/bomValidator.d.ts
+  h_0926447d100ad2 43-48,57,60-70
+  h_0926447d100ad2 49-56,58-59
+lib/ecosystems/parsers-js.poku.js
+  s_7d724ea76adc3c::t_083b893033ace2 1590
+  h_0926447d100ad2 1576-1587
+types/lib/validator/index.d.ts.map
+  h_0926447d100ad2 1
+lib/validator/reporters.poku.js
+  h_0926447d100ad2 107-114
+lib/validator/bomValidator.poku.js
+  h_0926447d100ad2 8-13,321-324,362-365,367,388-404,443-685,774-790
+  h_0926447d100ad2 686-773
+lib/validator/reporters/json.js
+  h_0926447d100ad2 20-22
+bin/validate.js
+  h_0926447d100ad2 411-421
+types/lib/validator/reporters/json.d.ts.map
+  h_0926447d100ad2 1
+lib/validator/index.js
+  h_0926447d100ad2 21,129,136,164-171,187,242,262,329
+lib/validator/index.poku.js
+  h_0926447d100ad2 96-125
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "61e58f4b3ee333c0bae37ec5054d7a2ddd58e1f0",
+  "prompts": {},
+  "humans": {
+    "h_0926447d100ad2": {
+      "author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  },
+  "sessions": {
+    "s_7d724ea76adc3c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2a0b9959-84de-46e0-a87e-11e7f1e7f1e3",
+        "model": "claude-opus-5"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
