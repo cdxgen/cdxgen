@@ -1,0 +1,18 @@
+lib/cli/bomAssembly.js
+  h_0926447d100ad2 1336-1345,1351
+lib/cli/aibomDefects.poku.js
+  h_0926447d100ad2 1-82
+docs/AI_BOM.md
+  h_0926447d100ad2 68
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "0e65c1b995349d8119283d5301470fad1d8db6e7",
+  "prompts": {},
+  "humans": {
+    "h_0926447d100ad2": {
+      "author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
