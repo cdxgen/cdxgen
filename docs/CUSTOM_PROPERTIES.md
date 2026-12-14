@@ -2096,9 +2096,21 @@ and `cdx:dockerfile:devices` list the values of the `--network` and
 `--device` `RUN` flags. `cdx:dockerfile:grantsSetuid` is `true` when a
 final stage `RUN` command in command position grants setuid or setgid bits
 or file capabilities through `setcap`, a `chmod` mode with the setuid or
-setgid bit, or `install -m` with such a mode, including the JSON exec form.
-Mentions inside quoted text, comments, and heredoc bodies do not count, and
-installing the `libcap2-bin` package is not a grant.
+setgid bit, or `install -m` with such a mode. The scan covers the JSON exec
+form, a shell-form `sh`, `bash`, or `zsh` command given a script with `-c`,
+a `busybox` or `toybox` applet wrapper, an executed `RUN` heredoc body, and
+`echo` or `printf` output piped into a shell without `-c`. A heredoc body
+counts only when the body is executed as a shell script, meaning a bare
+`RUN` heredoc, a heredoc read by a shell, or a heredoc piped into a shell.
+Mentions inside quoted text and comments do not count, and neither do
+heredoc bodies that are stored rather than executed, such as `COPY`
+heredocs, a heredoc written to a file with `cat`, or a heredoc read by an
+interpreter such as `python3`. Installing the `libcap2-bin` package is not
+a grant. The scan is a heuristic over the instruction text, and its known
+boundary is that a command reached through a variable, `eval`, or a script
+file is not followed, and a `chmod --reference` mode taken from another
+file is not counted because the mode in the instruction does not grant the
+bits itself.
 
 - `cdx:dockerfile:devices`
 - `cdx:dockerfile:devicesLine`
