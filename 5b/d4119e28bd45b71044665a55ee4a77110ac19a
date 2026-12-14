@@ -1,0 +1,14 @@
+bin/tracebom.poku.js
+  h_0926447d100ad2 329-346
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "5bd4119e28bd45b71044665a55ee4a77110ac19a",
+  "prompts": {},
+  "humans": {
+    "h_0926447d100ad2": {
+      "author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
