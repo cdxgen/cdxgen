@@ -1,0 +1,23 @@
+data/rules/ai-bom.yaml
+  s_7318da1b9edd46::t_2b6c909bf4859f 296-310,313-320
+docs/BOM_AUDIT.md
+  s_7318da1b9edd46::t_984161fc9e265f 534
+lib/cli/aibomDefects.poku.js
+  s_7318da1b9edd46::t_127e3ce9181c4b 357-373,375,377-378,381-391
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "80b77043189053ed3bb33f855efdb1f4f72cae80",
+  "prompts": {},
+  "sessions": {
+    "s_7318da1b9edd46": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ec4cd02e-10f8-411b-a4d1-40ff6af5049b",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
