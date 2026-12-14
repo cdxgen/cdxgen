@@ -50,14 +50,20 @@ export declare const validatePurls: (bomJson: object, { warnings }?: {
  *
  * Two component declarations of the same entity are not a collision,
  * because cdxgen emits that shape itself: the root package as both
- * metadata.component and a top-level component with the same name,
- * version and purl, and a workspace member or shared product in the
- * nested components of a grouping parent as well as in components. A
- * nested component declaration with no matching declaration outside its
- * tree is counted, so a nested duplicate of a different entity, and any
- * repeat between top-level components, is still reported. A ref shared
- * across declaration kinds, such as a component and a service, is
- * always a collision.
+ * metadata.component and a top-level component, and a workspace member
+ * or shared product in the nested components of a grouping parent as
+ * well as in components. A copy counts as the same entity only when
+ * both declarations carry a purl and the purls are equal, and group,
+ * name and version all match. A nested copy must also match on type.
+ * The metadata pair does not compare type, because generated output
+ * lists the root package as an application in metadata.component and
+ * as a library in components. When both declarations carry hashes,
+ * their hash sets must also match. A nested component
+ * declaration with no matching declaration outside its tree is counted,
+ * so a nested duplicate of a different entity, and any repeat between
+ * top-level components, is still reported. A ref shared across
+ * declaration kinds, such as a component and a service, is always a
+ * collision.
  *
  * @param {object} bomJson Bom json object
  * @returns {{ ref: string, count: number, paths: string[] }[]} one entry
