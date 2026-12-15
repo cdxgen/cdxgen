@@ -1,5 +1,4 @@
 blockExoticSubdeps: true
-cleanupUnusedCatalogs: true
 lockfileIncludeTarballUrl: true
 minimumReleaseAge: '4320'
 minimumReleaseAgeExclude:
@@ -11,6 +10,8 @@ minimumReleaseAgeExclude:
   # pnpm must be usable as soon as the hash in package.json is refreshed
   - 'pnpm'
   - '@pnpm/*'
+  # atom-parsetools 2.0.4 pins svelte exactly; take its svelte as published
+  - 'svelte'
 optimisticRepeatInstall: true
 preferSymlinkedExecutables: false
 strictDepBuilds: true
@@ -24,6 +25,6 @@ ignoredBuiltDependencies:
   - 'unrs-resolver'
 overrides:
   iconv-lite: '0.7.2'
-  yargs: '18.2.0'
+  yargs: '18.2.1'
   type-detect: '4.1.0'
   on-finished: '2.4.1'
