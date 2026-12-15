@@ -1,0 +1,57 @@
+.cursor-plugin/marketplace.json
+  s_a03b4a2c76e644::t_a13fa10520568d 9,16
+.github/scripts/build-standalone.ps1
+  s_a03b4a2c76e644::t_245c929ef3abef 303-305
+.github/scripts/build-standalone.sh
+  s_a03b4a2c76e644::t_538c722272abbc 435-441,923-924
+.github/workflows/binary-builds.yml
+  s_a03b4a2c76e644::t_536a824fec745a 56-60,146-148
+.github/workflows/repotests.yml
+  s_a03b4a2c76e644::t_2904b23d1aa1a5 1478-1481,1485
+MIGRATING-TO-V13.md
+  s_a03b4a2c76e644::t_41b1b5e93f20c4 521-525
+README.md
+  s_a03b4a2c76e644::t_726798ba75ffae 192,206,220,245,310
+agent-plugin/.claude-plugin/plugin.json
+  s_a03b4a2c76e644::t_31fd2166059362 4
+agent-plugin/gemini-extension.json
+  s_a03b4a2c76e644::t_18648e25d5098e 3
+agent-plugin/plugin.json
+  s_a03b4a2c76e644::t_90978d49b1004f 5
+deno.json
+  s_a03b4a2c76e644::t_c62f9c3f81d9fe 3,106
+docs/LESSON35.md
+  s_a03b4a2c76e644::t_97efb850cf80cf 10
+docs/LESSON36.md
+  s_a03b4a2c76e644::t_e969571d776c07 10
+docs/README.md
+  s_a03b4a2c76e644::t_6d304e4dd2dfa5 9
+jsr.json
+  s_a03b4a2c76e644::t_b28ad0090b0acb 3
+package.json
+  s_a03b4a2c76e644::t_74619eab261fee 3,181
+pnpm-lock.yaml
+  s_a03b4a2c76e644::t_73a448fd361ae9 289-290,388-389,408-409,413-414,418-419,423-424,428-429,1410,1418-1422,1446,1449,1452,1455,1458
+pnpm-workspace.yaml
+  s_a03b4a2c76e644::t_a4345d8996c897 13
+pyproject.toml
+  s_a03b4a2c76e644::t_ba18f945f59adf 3
+uv.lock
+  s_a03b4a2c76e644::t_306eabbf43b54d 322
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "c753f4a2f335503b626175844520bfd913c58b88",
+  "prompts": {},
+  "sessions": {
+    "s_a03b4a2c76e644": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_b811e67f-a073-4ecb-94be-a569d245dc19",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
