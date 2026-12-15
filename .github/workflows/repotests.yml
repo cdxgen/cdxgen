@@ -1475,11 +1475,14 @@ jobs:
           # A ruby project whose only manifest is its gemspec carries no
           # Gemfile.lock and no install. cdxgen names the gem as the subject
           # and reports the gems the gemspec declares as external components
-          # with the constraints it declares (#5032).
+          # with the constraints it declares (#5032). A gemspec without a lock
+          # is reported as degraded ruby evidence, which --fail-on-error turns
+          # into exit code 1, so this scan runs without it and the jq checks
+          # below decide the result.
           mkdir -p "$RUNNER_TEMP/gemspec-manifest-only" bomresults
           tar -czf "$RUNNER_TEMP/gemspec-manifest-only.tgz" -C test/data gemspec-manifest-only
           tar -xzf "$RUNNER_TEMP/gemspec-manifest-only.tgz" -C "$RUNNER_TEMP/gemspec-manifest-only"
-          bin/cdxgen.js -t ruby --no-install-deps --spec-version 1.7 "$RUNNER_TEMP/gemspec-manifest-only/gemspec-manifest-only" -o bomresults/bom-gemspec-manifest-only.json --fail-on-error
+          bin/cdxgen.js -t ruby --no-install-deps --spec-version 1.7 "$RUNNER_TEMP/gemspec-manifest-only/gemspec-manifest-only" -o bomresults/bom-gemspec-manifest-only.json
           jq -e '.metadata.component.purl == "pkg:gem/acme-gem@0.9.5"' bomresults/bom-gemspec-manifest-only.json
           jq -e 'any(.components[]; .name == "rack" and .scope == "required" and .isExternal == true and (.version // null) == null and .versionRange == "vers:gem/>=3.0|<4" and any((.properties // [])[]; .name == "cdx:gem:declaredVersionRange" and .value == "~> 3.0"))' bomresults/bom-gemspec-manifest-only.json
           jq -e 'any(.components[]; .name == "puma" and .scope == "required" and .versionRange == "vers:gem/>=5.0|<7.0")' bomresults/bom-gemspec-manifest-only.json

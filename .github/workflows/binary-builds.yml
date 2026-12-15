@@ -53,14 +53,15 @@ jobs:
           # musl can only be built on linux
           - os: darwin
             libc: musl
+          # No Intel macOS binaries: on the macos-15-intel runners the brew
+          # install step below runs for hours and the job never finishes in
+          # time for a release. The npm package still runs on Intel Macs.
+          - os: darwin
+            arch: amd64
           - os: windows
             libc: musl
         include:
           # Set all the runners
-          - os: darwin
-            arch: amd64
-            runner: macos-15-intel
-            ext: ''
           - os: darwin
             arch: arm64
             runner: macos-15
@@ -142,9 +143,9 @@ jobs:
         with:
           node-version-file: .nvmrc
           package-manager-cache: false
-      # darwin-amd64 and windows-arm64 get atom's jar payload rather than a
-      # native image, and those jars are class-file version 67 (Java 23). The
-      # runner images default to JDK 21, which cannot load them, so the atom
+      # windows-arm64 gets atom's jar payload rather than a
+      # native image, and that jar is class-file version 67 (Java 23). The
+      # runner images default to JDK 21, which cannot load it, so the atom
       # smoke test below needs a JDK of its own. 23 rather than the 24 the rest
       # of the workflows pin: Temurin publishes no 24 build for windows/aarch64,
       # and 23 is the version the payload actually requires.

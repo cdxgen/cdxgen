@@ -218,7 +218,7 @@ Common asset names:
 #### Linux
 
 ```bash
-VERSION="v13.10.0"
+VERSION="v13.10.1"
 ASSET="cdx-audit-linux-amd64"
 BASE_URL="https://github.com/cdxgen/cdxgen/releases/download/${VERSION}"
 
@@ -232,7 +232,7 @@ chmod +x "${ASSET}"
 #### macOS
 
 ```bash
-VERSION="v13.10.0"
+VERSION="v13.10.1"
 ASSET="cdx-audit-darwin-arm64"
 BASE_URL="https://github.com/cdxgen/cdxgen/releases/download/${VERSION}"
 
@@ -246,7 +246,7 @@ chmod +x "${ASSET}"
 #### Windows (PowerShell)
 
 ```powershell
-$Version = "v13.10.0"
+$Version = "v13.10.1"
 $Asset = "cdx-audit-windows-amd64.exe"
 $BaseUrl = "https://github.com/cdxgen/cdxgen/releases/download/$Version"
 
@@ -271,7 +271,7 @@ steps:
     env:
       GH_TOKEN: ${{ github.token }}
     run: |
-      gh release download v13.10.0 \
+      gh release download v13.10.1 \
         --repo cdxgen/cdxgen \
         --pattern 'cdx-audit-linux-amd64' \
         --pattern 'cdx-audit-linux-amd64.sha256'
@@ -336,7 +336,7 @@ For a full and rich experience with support for multiple BOM types, remove `--om
 npm install -g @cdxgen/cdxgen --ignore-scripts --min-release-age=2
 ```
 
-The optional dependencies also decide how JavaScript and TypeScript usage evidence is computed. `@appthreat/atom-parsetools` 2.0.0 writes the type maps for that evidence with its `parsa` binary, which type checks with TypeScript 7's checker and runs about four times faster than the TypeScript 6 fallback. The binary ships as one of six `@appthreat/parsa-<os>-<cpu>` platform packages listed as optional dependencies, so a plain install brings the one matching the host. An install with `--omit=optional` (or pnpm's `--no-optional`) keeps TypeScript 6 instead; astgen's own settings, such as `ASTGEN_TYPES` and `ASTGEN_NATIVE_BIN`, are documented in [atom-parsetools' ASTGEN.md](https://github.com/AppThreat/atom-parsetools/blob/main/docs/ASTGEN.md).
+The optional dependencies also decide how JavaScript and TypeScript usage evidence is computed. `@appthreat/atom-parsetools` 2.0.0 writes the type maps for that evidence with its `parsa` binary, which type checks with TypeScript 7's checker and runs about four times faster than the TypeScript 6 fallback. The binary ships as `@appthreat/parsa-<os>-<cpu>` platform packages for Linux and Windows on x64 and arm64 and for Apple silicon Macs, listed as optional dependencies, so a plain install brings the one matching the host. Intel Macs, and installs with `--omit=optional` (or pnpm's `--no-optional`), keep TypeScript 6 instead; astgen's own settings, such as `ASTGEN_TYPES` and `ASTGEN_NATIVE_BIN`, are documented in [atom-parsetools' ASTGEN.md](https://github.com/AppThreat/atom-parsetools/blob/main/docs/ASTGEN.md).
 
 **pnpm**:
 

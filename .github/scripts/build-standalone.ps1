@@ -300,9 +300,9 @@ function Get-AtomPayloadKindForPackage {
 }
 
 # See resolve_parsa_package_name in build-standalone.sh: atom-parsetools 2.0.0
-# ships parsa as six @appthreat/parsa-<os>-<cpu> packages with npm's own os and
-# cpu words and no libc variant. Returns $null for a target outside the six,
-# where astgen falls back to TypeScript 6 for types.
+# ships parsa as @appthreat/parsa-<os>-<cpu> packages with npm's own os and
+# cpu words and no libc variant, and darwin-x64 is left out. Returns $null for
+# a target without one, where astgen falls back to TypeScript 6 for types.
 function Resolve-ParsaPackageName {
   $targetOs = if ($env:TARGET_OS) { $env:TARGET_OS } else { "windows" }
   $targetArch = if ($env:TARGET_ARCH) { $env:TARGET_ARCH } else {
@@ -314,7 +314,6 @@ function Resolve-ParsaPackageName {
   $knownPackages = @(
     "@appthreat/parsa-linux-x64",
     "@appthreat/parsa-linux-arm64",
-    "@appthreat/parsa-darwin-x64",
     "@appthreat/parsa-darwin-arm64",
     "@appthreat/parsa-win32-x64",
     "@appthreat/parsa-win32-arm64"
