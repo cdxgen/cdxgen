@@ -435,10 +435,10 @@ atom_payload_kind_for_package() {
 # type maps, as @appthreat/parsa-<os>-<cpu> packages carried as its optional
 # dependencies. The names use npm's own os and cpu words (win32, not windows;
 # x64, not amd64) and there is no libc variant: the Linux packages serve glibc
-# and musl builds alike. darwin-x64 is left out because npm removed its 2.0.3
-# and 2.0.4 releases (AppThreat/atom-parsetools#110) and the overrides in
-# pnpm-workspace.yaml remove it. Prints the package name, or exits 1 for a
-# target without one, where astgen falls back to TypeScript 6 for types.
+# and musl builds alike. atom-parsetools 2.0.5 stopped publishing darwin-x64
+# after npm removed its 2.0.3 and 2.0.4 releases (AppThreat/atom-parsetools#110).
+# Prints the package name, or exits 1 for a target without one, where astgen
+# falls back to TypeScript 6 for types.
 resolve_parsa_package_name() {
   node --input-type=module <<'NODE'
     const normalizeOs = (value) => {
