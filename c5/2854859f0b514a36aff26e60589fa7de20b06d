@@ -1,0 +1,21 @@
+.github/workflows/binary-builds.yml
+  s_d46690e4e58451::t_16dfaf1aba4f28 56-60,146-148
+docs/README.md
+  s_d46690e4e58451::t_bb16538262f030 9
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "c52854859f0b514a36aff26e60589fa7de20b06d",
+  "prompts": {},
+  "sessions": {
+    "s_d46690e4e58451": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "7a01bae8-f8f1-4bbe-b677-d300478d39d0",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
