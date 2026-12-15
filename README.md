@@ -336,7 +336,7 @@ For a full and rich experience with support for multiple BOM types, remove `--om
 npm install -g @cdxgen/cdxgen --ignore-scripts --min-release-age=2
 ```
 
-The optional dependencies also decide how JavaScript and TypeScript usage evidence is computed. `@appthreat/atom-parsetools` 2.0.0 writes the type maps for that evidence with its `parsa` binary, which type checks with TypeScript 7's checker and runs about four times faster than the TypeScript 6 fallback. The binary ships as one of six `@appthreat/parsa-<os>-<cpu>` platform packages listed as optional dependencies, so a plain install brings the one matching the host. An install with `--omit=optional` (or pnpm's `--no-optional`) keeps TypeScript 6 instead; astgen's own settings, such as `ASTGEN_TYPES` and `ASTGEN_NATIVE_BIN`, are documented in [atom-parsetools' ASTGEN.md](https://github.com/AppThreat/atom-parsetools/blob/main/docs/ASTGEN.md).
+The optional dependencies also decide how JavaScript and TypeScript usage evidence is computed. `@appthreat/atom-parsetools` 2.0.0 writes the type maps for that evidence with its `parsa` binary, which type checks with TypeScript 7's checker and runs about four times faster than the TypeScript 6 fallback. The binary ships as `@appthreat/parsa-<os>-<cpu>` platform packages for Linux and Windows on x64 and arm64 and for Apple silicon Macs, listed as optional dependencies, so a plain install brings the one matching the host. Intel Macs, and installs with `--omit=optional` (or pnpm's `--no-optional`), keep TypeScript 6 instead; astgen's own settings, such as `ASTGEN_TYPES` and `ASTGEN_NATIVE_BIN`, are documented in [atom-parsetools' ASTGEN.md](https://github.com/AppThreat/atom-parsetools/blob/main/docs/ASTGEN.md).
 
 **pnpm**:
 

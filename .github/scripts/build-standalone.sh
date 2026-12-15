@@ -432,11 +432,13 @@ atom_payload_kind_for_package() {
 
 # Resolve the parsa platform sub-package for the build target. atom-parsetools
 # 2.0.0 ships parsa, the Go binary behind its native JavaScript and TypeScript
-# type maps, as six @appthreat/parsa-<os>-<cpu> packages carried as its
-# optional dependencies. The names use npm's own os and cpu words (win32, not
-# windows; x64, not amd64) and there is no libc variant: the Linux packages
-# serve glibc and musl builds alike. Prints the package name, or exits 1 for a
-# target outside the six, where astgen falls back to TypeScript 6 for types.
+# type maps, as @appthreat/parsa-<os>-<cpu> packages carried as its optional
+# dependencies. The names use npm's own os and cpu words (win32, not windows;
+# x64, not amd64) and there is no libc variant: the Linux packages serve glibc
+# and musl builds alike. darwin-x64 is left out because npm removed its 2.0.3
+# and 2.0.4 releases (AppThreat/atom-parsetools#110) and the overrides in
+# pnpm-workspace.yaml remove it. Prints the package name, or exits 1 for a
+# target without one, where astgen falls back to TypeScript 6 for types.
 resolve_parsa_package_name() {
   node --input-type=module <<'NODE'
     const normalizeOs = (value) => {
@@ -455,7 +457,6 @@ resolve_parsa_package_name() {
     const knownPackages = [
       "@appthreat/parsa-linux-x64",
       "@appthreat/parsa-linux-arm64",
-      "@appthreat/parsa-darwin-x64",
       "@appthreat/parsa-darwin-arm64",
       "@appthreat/parsa-win32-x64",
       "@appthreat/parsa-win32-arm64",
@@ -919,8 +920,8 @@ apply_profile_pruning_and_preflight() {
       assert_package_present "$staging_dir" "$atom_pkg"
       assert_atom_payload_present "$staging_dir" "$atom_pkg"
       remove_redundant_atom_jar "$staging_dir" "$atom_pkg"
-      # Same for the parsa payload of atom-parsetools. A target outside the six
-      # platform packages must not fail the build: astgen falls back to
+      # Same for the parsa payload of atom-parsetools. A target without a
+      # platform package must not fail the build: astgen falls back to
       # TypeScript 6 there, which resolve_parsa_package_name logs.
       local parsa_pkg=""
       parsa_pkg="$(resolve_parsa_package_name)" || true

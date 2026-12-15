@@ -182,6 +182,7 @@ settings:
   excludeLinksFromLockfile: false
 
 overrides:
+  '@appthreat/parsa-darwin-x64': '-'
   iconv-lite: 0.7.2
   yargs: 18.2.1
   type-detect: 4.1.0
@@ -408,11 +409,6 @@ packages:
   '@appthreat/parsa-darwin-arm64@2.0.4':
     resolution: {integrity: sha512-CcTELGZ21dBlUHjXkrhuf1VM7IJrzt4ZJIKIt7p5K6j5mN4gH6EtBqvXgvdL9ndQpciiG0eBTccP+vvIm5LMBg==, tarball: https://registry.npmjs.org/@appthreat/parsa-darwin-arm64/-/parsa-darwin-arm64-2.0.4.tgz}
     cpu: [arm64]
-    os: [darwin]
-
-  '@appthreat/parsa-darwin-x64@2.0.4':
-    resolution: {integrity: sha512-HWNIg9gkGc31jDmgauuoLfuqFqVDPuunteBl2HTxZ6bt7RcgId0zx+uZ3SdsnAqfLDDOTssG4G7klaGIpSzvsg==, tarball: https://registry.npmjs.org/@appthreat/parsa-darwin-x64/-/parsa-darwin-x64-2.0.4.tgz}
-    cpu: [x64]
     os: [darwin]
 
   '@appthreat/parsa-linux-arm64@2.0.4':
@@ -1421,7 +1417,6 @@ snapshots:
       svelte: 5.61.0
     optionalDependencies:
       '@appthreat/parsa-darwin-arm64': 2.0.4
-      '@appthreat/parsa-darwin-x64': 2.0.4
       '@appthreat/parsa-linux-arm64': 2.0.4
       '@appthreat/parsa-linux-x64': 2.0.4
       '@appthreat/parsa-win32-arm64': 2.0.4
@@ -1450,9 +1445,6 @@ snapshots:
     optional: true
 
   '@appthreat/parsa-darwin-arm64@2.0.4':
-    optional: true
-
-  '@appthreat/parsa-darwin-x64@2.0.4':
     optional: true
 
   '@appthreat/parsa-linux-arm64@2.0.4':

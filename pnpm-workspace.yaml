@@ -24,6 +24,13 @@ onlyBuiltDependencies:
 ignoredBuiltDependencies:
   - 'unrs-resolver'
 overrides:
+  # npm removed @appthreat/parsa-darwin-x64 2.0.3 and 2.0.4 shortly after
+  # publishing (AppThreat/atom-parsetools#110). pnpm verifies every lockfile
+  # entry against the registry, including other platforms' optional packages,
+  # so one missing package breaks installs everywhere. Removing it costs
+  # Intel Macs only the native type map writer; astgen falls back to
+  # TypeScript 6 there.
+  '@appthreat/parsa-darwin-x64': '-'
   iconv-lite: '0.7.2'
   yargs: '18.2.1'
   type-detect: '4.1.0'
