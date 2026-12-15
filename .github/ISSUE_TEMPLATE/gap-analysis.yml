@@ -1,0 +1,84 @@
+name: "Gap analysis"
+description: "A comparison of cdxgen with a specification, a standard or another tool, with a reproducer for each gap"
+labels: ["gap-analysis"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A gap analysis compares cdxgen with something outside it and lists what is missing or wrong. See [examples](https://github.com/cdxgen/.github/blob/main/labs/EXAMPLES.md#gap-analysis). Security vulnerabilities in cdxgen go through the [security policy](https://github.com/cdxgen/cdxgen/security/policy), not here.
+  - type: textarea
+    id: baseline
+    attributes:
+      label: "Compared with"
+      description: |
+        The specification, standard, ecosystem tool or data source, with its version or date and a link. Examples: a CycloneDX 1.7 field, NIST IR 8547, CNSA 2.0, an ecosystem's lockfile specification, what the package manager resolves.
+    validations:
+      required: true
+  - type: textarea
+    id: versions
+    attributes:
+      label: "Versions and environment"
+      description: |
+        Everything someone needs to get the same result: the output of `cdxgen --version` or the commit, how cdxgen was installed (npm, binary, or container image with its digest), the version of `@cdxgen/cdxgen-plugins-bin` and of any plugin binary you pointed at, the operating system and architecture, the Node.js, Bun or Deno version, and every flag and environment variable.
+      placeholder: |
+        cdxgen version or commit:
+        Installed from (npm, binary, image and digest):
+        Plugins (cdxgen-plugins-bin version, *_CMD overrides):
+        OS and architecture:
+        Runtime (Node.js / Bun / Deno):
+        Command, flags and environment variables:
+        Network (on / off):
+    validations:
+      required: true
+  - type: textarea
+    id: method
+    attributes:
+      label: "How the comparison was made"
+      description: |
+        The inputs, the commands, and how the two sides were matched (by name, by identifier, by hand). Link to scripts pinned to a commit.
+    validations:
+      required: true
+  - type: textarea
+    id: gaps
+    attributes:
+      label: "Gaps"
+      description: |
+        One row per gap, each with the smallest input that shows it. Boundary cases are especially useful: the last value that works and the first that does not.
+      placeholder: |
+        | Gap | What the baseline says | What the tool does | Reproducer |
+        | --- | --- | --- | --- |
+        | | | | |
+    validations:
+      required: true
+  - type: textarea
+    id: impact
+    attributes:
+      label: "Impact and order"
+      description: |
+        Which gaps matter most to people who read the output, and why. If you can, suggest the change that closes each one.
+    validations:
+      required: true
+  - type: dropdown
+    id: ai-use
+    attributes:
+      label: AI use
+      description: The level that fits how this report was made, as in CONTRIBUTING.md. AI is welcome; the evidence has to hold either way.
+      options:
+        - None
+        - "Assist: AI did part of the work"
+        - "Pair: AI and I did it together, and I understand it in detail"
+        - "Copilot: AI did the work and asked me for decisions along the way"
+        - "Auto: I set the task, and AI agents carried it through"
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before you submit
+      options:
+        - label: "The steps run from a clean checkout or a fresh image, as written here."
+          required: true
+        - label: "Nothing here is a live credential, a key that protects anything real, or anyone's personal data."
+          required: true
+        - label: "This is not a security vulnerability in the tool itself (those go through SECURITY.md, privately)."
+          required: true
