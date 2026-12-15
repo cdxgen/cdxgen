@@ -1,0 +1,29 @@
+.github/scripts/build-standalone.ps1
+  s_d46690e4e58451::t_6fb46ddc9e07d7 303-305
+.github/scripts/build-standalone.sh
+  s_d46690e4e58451::t_9783bc4963c70c 435-441,923-924
+MIGRATING-TO-V13.md
+  s_d46690e4e58451::t_3da43ab798fece 522-526
+README.md
+  s_d46690e4e58451::t_a6076523cc9518 339
+pnpm-lock.yaml
+  s_d46690e4e58451::t_cfe6284520909b 185
+pnpm-workspace.yaml
+  s_d46690e4e58451::t_a389963b339bc9 27-33
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "52d4246dbe72bcff3909fcda7df9981c4f2949eb",
+  "prompts": {},
+  "sessions": {
+    "s_d46690e4e58451": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "7a01bae8-f8f1-4bbe-b677-d300478d39d0",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
