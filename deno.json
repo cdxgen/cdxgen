@@ -1,6 +1,6 @@
 {
   "name": "@cdxgen/cdxgen",
-  "version": "13.11.0",
+  "version": "13.10.1",
   "exports": "./lib/cli/index.js",
   "compilerOptions": {
     "lib": ["deno.window"],
@@ -103,6 +103,6 @@
     "@cdxgen/safer-exec": "npm:@cdxgen/safer-exec@1.4.1",
     "@cdxgen/cdxgen-plugins-bin": "npm:@cdxgen/cdxgen-plugins-bin@4.6.0",
     "undici": "npm:undici@8.14.1",
-    "@appthreat/atom-parsetools": "npm:@appthreat/atom-parsetools@2.0.4"
+    "@appthreat/atom-parsetools": "npm:@appthreat/atom-parsetools@2.0.5"
   }
 }

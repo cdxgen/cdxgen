@@ -7,7 +7,7 @@ observe what cryptography they negotiate. This lesson works one level higher.
 It shows how to read a project the way a cryptographer would, how cdxgen turns
 source, configuration, certificates, and infrastructure manifests into one
 classified inventory, and how to turn that inventory into the six actions of
-the NSA post-quantum advisory. Prerequisites: cdxgen 13.11 or newer with the
+the NSA post-quantum advisory. Prerequisites: cdxgen 13.10 or newer with the
 `cbom` command and the `cdxi` REPL available, and any small Java or JavaScript
 project that uses TLS or crypto libraries to practice on.
 

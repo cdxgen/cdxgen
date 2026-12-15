@@ -6,7 +6,7 @@ cdxgen is available as standalone executable binaries, container images, and an 
 
 ### Standalone executables (recommended)
 
-`cdxgen`, `aibom`, and `hbom` are available as standalone binaries for Linux, macOS, and Windows. These binaries do not require Node.js or `npm` to be installed on the system, making them ideal for CI/CD environments, containerized scans, or quick local usage.
+`cdxgen`, `aibom`, and `hbom` are available as standalone binaries for Linux, macOS on Apple silicon, and Windows. These binaries do not require Node.js or `npm` to be installed on the system, making them ideal for CI/CD environments, containerized scans, or quick local usage.
 
 Binaries are available in the [GitHub Releases](https://github.com/cdxgen/cdxgen/releases) page.
 

@@ -7,7 +7,7 @@ pipeline is sometimes the one who reads the document and asks what is wrong
 with it. This lesson practices that role on machine-generated documents,
 using the defect classes that real triage keeps finding: invented
 identities, copied attributes, services that were never called, and rules
-that silently failed. Prerequisites: cdxgen 13.11 or newer with
+that silently failed. Prerequisites: cdxgen 13.10 or newer with
 `cdx-validate`, `cdx-audit`, and `cdxi` available, and any BOM to practice
 on, ideally one from a tool other than cdxgen.
 
