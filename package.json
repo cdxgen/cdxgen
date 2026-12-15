@@ -178,7 +178,7 @@
   },
   "optionalDependencies": {
     "@appthreat/atom": "4.0.7",
-    "@appthreat/atom-parsetools": "2.0.2",
+    "@appthreat/atom-parsetools": "2.0.4",
     "@cdxgen/cdx-hbom": "0.8.0",
     "@cdxgen/cdx-proto": "2.3.1",
     "@cdxgen/cdxgen-plugins-bin": "4.6.0",

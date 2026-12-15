@@ -10,6 +10,8 @@ minimumReleaseAgeExclude:
   # pnpm must be usable as soon as the hash in package.json is refreshed
   - 'pnpm'
   - '@pnpm/*'
+  # atom-parsetools 2.0.4 pins svelte exactly; take its svelte as published
+  - 'svelte'
 optimisticRepeatInstall: true
 preferSymlinkedExecutables: false
 strictDepBuilds: true
