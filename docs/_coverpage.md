@@ -6,7 +6,7 @@
 
 [Get Started](README.md) · [CLI Usage](CLI.md) · [cdx-audit](CDX_AUDIT.md) · [REPL](REPL.md)
 
-Generate and analyze **SBOM**, **CBOM**, **OBOM**, **SaaSBOM**, **CDXA**, and **VDR** documents from **local paths**, **containers**, **archives**, **git URLs**, and **package URLs** — then validate, sign, convert, and audit them in one toolchain.
+Generate and analyze **SBOM**, **CBOM**, **OBOM**, **SaaSBOM**, **CDXA**, and **VDR** documents from **local paths**, **containers**, **archives**, **git URLs**, and **package URLs**, then validate, sign, convert, and audit them in one toolchain.
 
 ## What cdxgen helps you do
 

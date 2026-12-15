@@ -1,4 +1,4 @@
-# Lesson 18 — Detecting AI-Generated Code and Authorship Provenance
+# Lesson 18, Detecting AI-Generated Code and Authorship Provenance
 
 This lesson shows how cdxgen detects the use of AI, LLMs, and coding agents to
 develop, test, review, and triage a project, records the evidence as namespaced
@@ -29,8 +29,7 @@ combined with a **noisy-OR** model (`1 - Π(1 - cᵢ)`, capped at `0.99`):
 | CI / review workflows      | `anthropics/claude-code-action`, `coderabbitai`, `openai/codex`             | 0.85–0.90          |
 | Branch names               | `copilot/…`, `cursor-…`, `devin/…`                                          | 0.55–0.70          |
 
-Commit-history channels inspect only the most recent commits (default 20) —
-recency is enough to prove active AI use and keeps the scan fast.
+Commit-history channels inspect only the most recent commits (default 20); recency is enough to prove active AI use and keeps the scan fast.
 
 ## Step 2: Generate a provenance BOM
 
@@ -107,7 +106,7 @@ To disable detection during an audit:
 cdx-audit --bom bom.json --direct-bom-audit --no-ai-provenance
 ```
 
-At generation time, simply omit `-t ai-provenance` — detection does not run on
+At generation time, simply omit `-t ai-provenance`: detection does not run on
 ordinary `cdxgen` scans.
 
 See [AI Provenance](AI_PROVENANCE.md) for the full channel list, confidence

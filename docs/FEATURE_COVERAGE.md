@@ -31,6 +31,11 @@ flowchart TD
 | server mode                  | covered         | `SERVER.md`                                                          | API-oriented generation flow                                                                                  |
 | REPL / interactive use       | covered         | `REPL.md`                                                            | interactive exploration and server-adjacent workflows                                                         |
 | evidence enrichment          | covered         | `EVINSE.md`                                                          | evidence, reachability, service, and call-stack enrichment                                                    |
+| memory-safety findings       | covered         | `EVINSE.md`, `BOM_AUDIT.md`, `CUSTOM_PROPERTIES.md`, `GO_EVINSE_GOLEM.md` | rusi, golem, and kosi findings on the BOM, the SARIF document, the audit packs, and `.unsafehotspots` in the REPL |
+| cryptography BOM (CBOM)      | covered         | `CBOM_CERTIFICATES.md`, `PQC_MIGRATION.md`, `LESSON35.md`            | certificates, key material, protocol and infrastructure inventory, the post-quantum migration view, and the cbom-pqc audit pack |
+| AI-BOM                       | covered         | `AI_BOM.md`, `LESSON15.md`                                           | prompt files, AI services, MCP configs, model metadata, and the ai-bom audit categories                        |
+| MCP and agentic inventory    | covered         | `MCP.md`, `AGENTIC_INVENTORY.md`                                     | MCP server recording, agent sandbox and permission facts, and workload facts                                   |
+| OBOM                         | covered         | `OBOM_LESSONS.md`, `OBOM_MACOS_TROUBLESHOOTING.md`                   | live-system inventory, trust enrichment, and macOS permission caveats                                          |
 | hardware BOM                 | covered         | `HBOM.md`, `LESSON13.md`                                             | includes dry-run and validation notes                                                                         |
 | permissions and secure mode  | covered         | `PERMISSIONS.md`, `ALLOWED_HOSTS_AND_COMMANDS.md`, `THREAT_MODEL.md` | describes allowlists, secure mode, and threat boundaries                                                      |
 | supported project types      | covered         | `PROJECT_TYPES.md`                                                   | canonical project type reference                                                                              |
@@ -97,5 +102,5 @@ The documentation already covers the features you called out. The problem was di
 - [BOM Generation Pipeline](BOM_PIPELINE.md)
 - [CLI Usage](CLI.md)
 - [BOM Audit](BOM_AUDIT.md)
-- [cdx-audit — Predictive supply-chain audit](CDX_AUDIT.md)
-- [cdx-validate — Supply-Chain Compliance Validator](CDX_VALIDATE.md)
+- [cdx-audit, Predictive supply-chain audit](CDX_AUDIT.md)
+- [cdx-validate, Supply-Chain Compliance Validator](CDX_VALIDATE.md)

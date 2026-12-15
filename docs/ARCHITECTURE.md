@@ -209,7 +209,7 @@ compatibility.
 The split is enforced by dependency direction, not by judgement: `inventory`
 sits below `ecosystems`, so nothing in `inventory/` may import from
 `ecosystems/`. When a general-purpose module turns out to need
-ecosystem-specific code, the fix is almost always that the code was misfiled —
+ecosystem-specific code, the fix is almost always that the code was misfiled:
 `getCppModules` and `addEvidenceForImports` moved out to
 `ecosystems/cppEvidence.js` and `ecosystems/jsEvidence.js` for exactly this
 reason. Injecting the dependency through a parameter is the fallback, not the

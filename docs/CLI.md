@@ -35,7 +35,7 @@ Some commands are focused aliases rather than separate implementations.
 | `obom`                                        | `cdxgen -t os`                                                                                                                                   |
 | `hbom`                                        | dedicated HBOM command backed by `@cdxgen/cdx-hbom`; includes `hbom diagnostics`; equivalent library path: `cdxgen -t hbom`                      |
 | `spdxgen`                                     | `cdxgen --format spdx`                                                                                                                           |
-| `cbom`                                        | `cdxgen` with `includeCrypto`, `evidence`, `deep`, and CycloneDX `1.7` defaults suited for CBOM generation; rejects `-t os` — use `obom` instead |
+| `cbom`                                        | `cdxgen` with `includeCrypto`, `evidence`, `deep`, and CycloneDX `1.7` defaults suited for CBOM generation; rejects `-t os`: use `obom` instead, and rejects `--component-type`: use `cdxgen --include-crypto` when you need component-type filtering |
 | `saasbom`                                     | `cdxgen` with `evidence`, `deep`, and CycloneDX `1.7` defaults suited for service-evidence collection                                            |
 | `cdxgen-secure`                               | `cdxgen` in secure mode, with dependency installation always off, under Node.js, Bun and Deno alike                                              |
 | `aibom`, `cbom`, `obom`, `saasbom`, `spdxgen` | still accept the regular `cdxgen` flags in addition to their alias behavior                                                                      |
@@ -135,9 +135,9 @@ written; the markdown report goes to stderr.
 
 ### Evidence in the reports
 
-A remediation the ledger ranked carries an `evidence` block — the failed
+A remediation the ledger ranked carries an `evidence` block, the failed
 command, its exit code, the diagnosed cause, and an `outputExcerpt` of at
-most the last 2000 characters of the command's combined output — in both
+most the last 2000 characters of the command's combined output, in both
 reports and in the markdown's "Failed command output" block, so the entry an
 agent is about to act on shows the failure it fixes. Excerpts are redacted
 with the same field-aware redactor as every other free-text field: sensitive
@@ -151,16 +151,16 @@ keeping the exit codes and causes.
 ### Version pins in the reports
 
 cdxgen reads the version pins a project declares through its well-known tool
-pin files — `.tool-versions`, `.nvmrc`, `.java-version`, `.python-version`,
+pin files, `.tool-versions`, `.nvmrc`, `.java-version`, `.python-version`,
 `pyproject.toml`, `go.mod`, `rust-toolchain`/`rust-toolchain.toml`,
 `package.json`, `global.json`, `.sdkmanrc`, and the Gradle/Maven wrapper
-properties — and records what it found in the introspection reports.
+properties, and records what it found in the introspection reports.
 Install commands in remediation actions substitute the strongest source that
 answers: a version the build itself named in a mismatch report first, then a
 pin file, then a `-t` type pin, then any other recorded expectation. Each
 resolved action names the source in `versionFrom` with the reason in
 `versionSource`; when nothing answers, the command keeps its `{{version}}`
-placeholder and the action says so with `versionSourceMissing: true` — the
+placeholder and the action says so with `versionSourceMissing: true`: the
 version is then the user's decision, never an invention.
 
 ### CI gate
@@ -172,7 +172,7 @@ score is below `n` (0-100):
 cdxgen -t java --introspect --introspect-fail-below 70 -o bom.json .
 ```
 
-The BOM and the reports are always written first — the gate never withholds
+The BOM and the reports are always written first, the gate never withholds
 output. The exit status is **4**, distinct from the generic failure status 1,
 so a CI job can tell "cdxgen failed to generate the SBOM" (exit 1) from "the
 SBOM was generated but is not good enough" (exit 4). The two need different
@@ -182,11 +182,11 @@ and re-generate for the second.
 `--fail-on-error` interacts with introspection the same way: the failing
 extractor stops immediately and takes no incomplete-result fallback, but on
 an introspected run the BOM and both reports are still written and the exit
-status is **5** — "an extractor failed", distinct from 1 (no BOM), 4 (a
+status is **5**, "an extractor failed", distinct from 1 (no BOM), 4 (a
 below-threshold score) and 0. Without `--introspect`, `--fail-on-error` still
 exits 1 and writes no BOM. When a deferred failure and a failed gate both
-apply, the failure wins the exit status. A failure that leaves no BOM at all
-— an image archive that cannot be exported, say — keeps exit 1, because
+apply, the failure wins the exit status. A failure that leaves no BOM at all (an
+image archive that cannot be exported, say) keeps exit 1, because
 there is no verdict to read.
 
 Every dependency extractor defers this way: the JVM, JavaScript, Python,
@@ -197,7 +197,7 @@ failures are unchanged and keep their own exit status.
 ### Introspection in `cdx-audit`
 
 `cdx-audit --direct-bom-audit --introspect <bom.json>` grades a BOM it did not
-generate — including the previous iteration's BOM, which is how a remediation
+generate, including the previous iteration's BOM, which is how a remediation
 loop compares progress without re-running generation. Verdicts from audited
 BOMs rest on BOM structure alone and carry `ledger.source: "none"` in the JSON
 to say so.
@@ -642,7 +642,7 @@ cdx-convert -i bom.json --to 1.6              # writes bom-1_6.json
 cdx-convert -i bom.json --to 1.6 -o old.cdx   # writes protobuf
 ```
 
-Refer to [cdx-convert — CycloneDX converter](CDX_CONVERT.md) for complete usage.
+Refer to [cdx-convert, CycloneDX converter](CDX_CONVERT.md) for complete usage.
 
 ## Dynamic Process Tracing (Dynamic SBOM)
 

@@ -119,12 +119,12 @@ not mean the same thing. A `zh:` entry is a SHA-256 of a published provider
 zip, so it is a checksum a consumer can actually verify an artifact against,
 and it goes into `hashes[]`. An `h1:` entry hashes the _contents_ of the
 package rather than the archive, which is what lets Terraform verify an
-unpacked directory — and what makes it useless as an artifact checksum. Decode
+unpacked directory, and what makes it useless as an artifact checksum. Decode
 it and label it SHA-256 and you have handed the consumer a digest that will
 never match the file they downloaded. It is kept as `cdx:tf:h1` instead.
 
 Modules complete the picture, and they are deliberately not in the lock
-file — Terraform only locks providers. Module identity comes from the `source`
+file, Terraform only locks providers. Module identity comes from the `source`
 argument: registry shorthand becomes
 `pkg:generic/<host>/<namespace>/<name>/<system>@<version>` (the whole address
 is the purl path, with `cdx:purl:proposedType=terraform-module`), git and

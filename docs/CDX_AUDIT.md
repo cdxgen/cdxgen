@@ -1,4 +1,4 @@
-# cdx-audit — Upstream supply-chain risk prioritization
+# cdx-audit, Upstream supply-chain risk prioritization
 
 `cdx-audit` helps security, engineering, and governance teams either prioritize upstream dependency review from existing CycloneDX BOMs or evaluate those BOMs directly with the built-in BOM audit rules. It answers two practical operational questions:
 
@@ -160,6 +160,10 @@ cdx-audit --bom bom.json
 cdx-audit --bom obom.json --direct-bom-audit
 
 cdx-audit --bom aibom.json --direct-bom-audit --categories ai-bom
+
+# Review memory-safety findings from an evinse run (rusi, golem, or kosi)
+cdx-audit --bom bom.evinse.json --direct-bom-audit --categories rusi
+cdx-audit --bom bom.evinse.json --direct-bom-audit --categories kosi
 
 # Re-audit a saved OBOM directly and keep the scope explicit
 cdx-audit --bom obom.json --direct-bom-audit --categories obom-runtime
@@ -388,8 +392,8 @@ This severity model is designed for operational use:
 
 Two rule families receive additional weight because they encode attacker-relevant, compound behavior rather than generic hygiene issues:
 
-- `CI-019` — explicit fork-context plus sensitive-context plus downstream dispatch
-- `INT-009` — obfuscated npm lifecycle execution
+- `CI-019`: explicit fork-context plus sensitive-context plus downstream dispatch
+- `INT-009`: obfuscated npm lifecycle execution
 
 This keeps prioritization focused on structurally higher-signal packages while avoiding alert floods from single weak detectors.
 
@@ -521,7 +525,7 @@ The prioritization engine relies on the custom properties documented in [`CUSTOM
 ## Related docs
 
 - [BOM Audit](BOM_AUDIT.md)
-- [cdx-validate — Supply-Chain Compliance Validator](CDX_VALIDATE.md)
+- [cdx-validate, Supply-Chain Compliance Validator](CDX_VALIDATE.md)
 - [cdx: Custom Properties](CUSTOM_PROPERTIES.md)
 - [REPL / cdxi](REPL.md)
 - [Tutorials - Scanning Git URLs and purls with BOM Audit](LESSON8.md)

@@ -63,11 +63,11 @@ cdxgen --dry-run -t asar --bom-audit --bom-audit-categories asar-archive /absolu
 
 The `asar-archive` BOM-audit category currently focuses on:
 
-- `ASAR-001` — archived JavaScript with eval-like or dynamic loading behavior
-- `ASAR-002` — archived JavaScript combining network capability with file or hardware access
-- `ASAR-003` — declared ASAR integrity mismatch
-- `ASAR-004` — embedded npm package with install-time scripts inside the archive
-- `ASAR-005` — Electron signing metadata present but failing ASAR header verification
+- `ASAR-001`: archived JavaScript with eval-like or dynamic loading behavior
+- `ASAR-002`: archived JavaScript combining network capability with file or hardware access
+- `ASAR-003`: declared ASAR integrity mismatch
+- `ASAR-004`: embedded npm package with install-time scripts inside the archive
+- `ASAR-005`: Electron signing metadata present but failing ASAR header verification
 
 These rules are designed to be review-friendly:
 

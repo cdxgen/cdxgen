@@ -3,11 +3,11 @@
 A CBOM can answer three questions about the certificate estate that no SBOM
 could:
 
-- **Q1 — Go exposure:** which Go binaries still trust the intermediates Go
+- **Q1, Go exposure:** which Go binaries still trust the intermediates Go
   1.27.3/1.26.10 distrust (CVE-2026-111943)?
-- **Q2 — presence:** where do those keys, or certificates issued under them,
+- **Q2, presence:** where do those keys, or certificates issued under them,
   exist?
-- **Q3 — impact:** which servers present chains through them?
+- **Q3, impact:** which servers present chains through them?
 
 Generate the BOM with:
 
@@ -24,7 +24,7 @@ cdxi bom.json   # then: .certs   .certchain <spki-prefix>
   `evidence.occurrences` entry.
 - One **public key** is one component keyed by the SHA-256 of the DER
   `SubjectPublicKeyInfo` (`crypto/public-key/<alg-bits>@spki-sha256:<hash>`).
-  Cross-signed and re-issued copies of one key share it — and Go's distrust
+  Cross-signed and re-issued copies of one key share it, and Go's distrust
   list matches on exactly this hash.
 - **Issuer edges** are `dependsOn` entries, and only exist where the
   signature actually verifies. A leaf issued under a cross-signed key depends
@@ -411,7 +411,7 @@ rule does this comparison for you (see `docs/BOM_AUDIT.md`).
 those certificates enter the same model with
 `cdx:crypto:sourceType=observed-tls` and an occurrence of
 `tls://<host>:<port>`. TLS 1.3 encrypts its Certificate message, so those
-connections record no chain — see the limitations below.
+connections record no chain, see the limitations below.
 
 ```bash
 node bin/tracebom.js --cmd 'curl -sk https://api.example.test/' \
@@ -428,12 +428,12 @@ What the run records, and what it deliberately does not:
   never turns the order into issuer edges: no `dependsOn` and no
   `issuerSpkiSha256` come from an observed chain alone. `CBC-004` therefore
   needs the same certificate found on disk (whose issuer signature a producer
-  could verify) merged with the observation — then the flagged leaf carries
+  could verify) merged with the observation, then the flagged leaf carries
   both the file path and the `tls://` server.
 - **The proxy must see the connection.** The egress proxy sets `NO_PROXY` to
   cover loopback, so a loopback fixture server must be reached with
   `curl --noproxy ""` (or an equivalent override), and by a host name listed
-  in `--allow-host`, not an IP literal — the proxy pins hostnames.
+  in `--allow-host`, not an IP literal; the proxy pins hostnames.
 - **Identity is the certificate hash, but the name is the server's too.** The
   bom-ref embeds the certificate's name (PLAN §2.1). A server that presents a
   certificate under a different subject than the copy on disk therefore
@@ -644,6 +644,15 @@ first.
 | `CBC-007`           | an algorithm named only by its dotted OID (composite or pre-standard)                                                                                                           |
 | `CBC-008`           | an RSA public exponent FIPS 186-5 does not allow for signature keys: even, 2^16 or below, or 2^256 or above (it reads `cdx:crypto:rsaPublicExponent`)                           |
 | `CBC-009`           | a certificate with `cdx:crypto:parseIssues` or `cdx:crypto:certificateReadable=false`: strict TLS stacks (Go, rustls, BoringSSL-based clients) refuse it, so it deserves a look |
+| `CBC-010`           | a certificate carrying a HashML-DSA public key, which RFC 9881 section 8.3 forbids in X.509                                                                                    |
+| `CBC-011`           | a CA certificate whose key is ECDSA P-256, which Chrome stops trusting on 15 March 2027                                                                                        |
+| `CBC-012`           | a host trust store holding a CA certificate whose key is ECDSA P-256                                                                                                           |
+| `CBC-013`           | a certificate issued under an ECDSA P-256 CA key, matched by `issuerSpkiSha256` or `authorityKeyId`                                                                            |
+
+The source-analysis rules `CBS-001` to `CBS-006` and the TLS, SSH, IPsec, and
+Secure Boot configuration rules `CBS-007` to `CBS-013` fire from the same
+scans; their conditions are listed in
+[BOM_AUDIT.md](BOM_AUDIT.md#cbom-security).
 
 `GO-TLS-001` (category `go-security`) flags Go binaries built with unpatched
 toolchains. Bring your own deny list with
@@ -675,8 +684,8 @@ See `docs/BOM_AUDIT.md` for the fixed releases and the CLI/web split.
 ## Post-quantum certificates
 
 ML-DSA (RFC 9881), SLH-DSA (RFC 9909) and ML-KEM (RFC 9935) keys and
-signatures are named from their OIDs — `ML-DSA-65`, `SLH-DSA-SHA2-128s`,
-`ML-KEM-768` — never from what the local toolchain happens to print for an
+signatures are named from their OIDs, `ML-DSA-65`, `SLH-DSA-SHA2-128s`,
+`ML-KEM-768`: never from what the local toolchain happens to print for an
 algorithm it may not know. The names, families, primitives, parameter sets
 and NIST quantum security categories come from one shared table,
 `data/crypto-pq-algorithms.json`, which every producer reads:

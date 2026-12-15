@@ -57,14 +57,14 @@ cdx-convert -i bom.json --to 1.6 -o bom-1_6.cdx
 | `--json-pretty`                | off        | Pretty-print JSON output.                  |
 
 `-o` defaults to `<input>.spdx.json` for the SPDX path, and to
-`<input>-<version>.<ext>` for a CycloneDX version conversion — so
+`<input>-<version>.<ext>` for a CycloneDX version conversion, so
 `bom.json --to 1.6` writes `bom-1_6.json` and never overwrites its input. An
 explicit `-o` naming a protobuf extension writes protobuf instead of JSON.
 
 ## CycloneDX version conversion
 
 The reshaping is done by `applySpecVersionCompatibility()` in
-`lib/stages/postgen/specVersionCompat.js` — the same normalizer the postgen
+`lib/stages/postgen/specVersionCompat.js`: the same normalizer the postgen
 stage applies to freshly generated BOMs. `cdx-convert -i bom.json --to 1.6` and
 `cdxgen --spec-version 1.6` therefore agree on the result.
 
@@ -245,6 +245,13 @@ field path.
 Output is schema-validated unless `--no-validate` is passed. cdxgen bundles
 CycloneDX schemas for `1.6`, `1.7`, and `2.0`; converting to any other version
 skips the schema check and says so.
+
+When a conversion is refused, for example because the SPDX target lacks
+something the input needs, the refusal withholds only the refused file: the
+CycloneDX outputs are still written, stdout still carries the CycloneDX
+document, and the run explains the refusal on stderr and exits 1 once. A
+pipeline that fans one input out to several formats therefore loses only the
+format that failed, and the exit code says so.
 
 ## SPDX conversion algorithm
 

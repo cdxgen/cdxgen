@@ -191,6 +191,13 @@ declared one, and a `find_package` of a fetched name does not add a second
 component. CMake command names are matched in any case (`FIND_PACKAGE`,
 `PROJECT`).
 
+`find_dependency()` is read with `find_package` semantics, because that is
+what the `CMakeFindDependencyMacro` contract gives it: the first argument is
+the package and a numeric second argument is the version requirement. A
+dependency or project name that cannot form a purl is skipped with a log
+line, so a malformed CMake file costs you a warning, not a failed scan or a
+nameless purl.
+
 A `project()` declared in a `CMakeLists.txt` below the scan root is a part of
 the project, not a dependency: it becomes a sub-component of the root project
 (`metadata.component.components`) with `cdx:cmake:subprojectDir` naming its
@@ -340,9 +347,9 @@ absolute path outside the project; since a database can come with the code it
 describes, secure mode (`CDXGEN_SECURE_MODE=true`) uses only an explicit
 `--compile-commands`. The same database is used by `evinse -l c`.
 
-This step uses the atom companion — a native binary on most platforms, needing
+This step uses the atom companion, a native binary on most platforms, needing
 Java 23+ only on the jar-based darwin-amd64, windows-arm64, and linux-arm64-musl
-triples — which is why a scan that detects C/C++ among other project types runs
+triples, which is why a scan that detects C/C++ among other project types runs
 it only with `--deep`, and container and OS scans skip it entirely.
 
 ## 7) CI sketch

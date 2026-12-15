@@ -1,4 +1,4 @@
-# cdx-sign — Sign a CycloneDX BOM
+# cdx-sign, Sign a CycloneDX BOM
 
 `cdx-sign` adds a JavaScript Signature Format (JSF) signature to an existing CycloneDX JSON BOM.
 
@@ -6,9 +6,9 @@ Use it when you need to prove who produced a BOM, preserve an approval trail, or
 
 ## Who should use this
 
-- **Build and release teams** — sign BOMs at build time before publishing artifacts
-- **Security teams** — append review or approval signatures without replacing the builder's signature
-- **Compliance teams** — preserve signing evidence for downstream validation and attestation workflows
+- **Build and release teams**, sign BOMs at build time before publishing artifacts
+- **Security teams**, append review or approval signatures without replacing the builder's signature
+- **Compliance teams**, preserve signing evidence for downstream validation and attestation workflows
 
 ## Quick start
 
@@ -32,17 +32,17 @@ cdx-sign -i bom.json -k approver_private.pem -a Ed25519 --mode chain --verify-ex
 | ---------------------------------------------- | --------------- | -------------------------------------------------------------------------------------------------------------- |
 | `-i, --input`                                  | `bom.json`      | Input CycloneDX JSON BOM to sign                                                                               |
 | `-o, --output`                                 | overwrite input | Output file path                                                                                               |
-| `-k, --private-key`                            | —               | PEM-encoded private key file path, or the shared secret file for `HS*` algorithms. Optional if loaded from env |
+| `-k, --private-key`                            |,               | PEM-encoded private key file path, or the shared secret file for `HS*` algorithms. Optional if loaded from env |
 | `-a, --algorithm`                              | `RS512`         | JSF signature algorithm. It must match the key type. Defaults to `SBOM_SIGN_ALGORITHM` if set                  |
 | `-m, --mode`                                   | `replace`       | Signature mode: `replace`, `signers`, or `chain`. Defaults to `SBOM_SIGN_MODE` if set                          |
-| `--key-id`                                     | —               | Optional `keyId` embedded in the signature                                                                     |
-| `--verify-existing-with`                       | —               | Earlier signer's public key (PEM), repeatable. Chain appends need every entry to verify, signers appends one   |
+| `--key-id`                                     |,               | Optional `keyId` embedded in the signature                                                                     |
+| `--verify-existing-with`                       |,               | Earlier signer's public key (PEM), repeatable. Chain appends need every entry to verify, signers appends one   |
 | `--allow-unverified-history`                   | off             | With `--mode chain` or `signers`, append even when existing entries cannot be verified                         |
 | `--embed-public-key` / `--no-embed-public-key` | on              | Embed the signer's public key (JWK) in the root signature. Not used for `HS*` algorithms                       |
 | `--sign-components` / `--no-sign-components`   | see below       | Sign nested components                                                                                         |
 | `--sign-services` / `--no-sign-services`       | see below       | Sign nested services                                                                                           |
 | `--sign-annotations` / `--no-sign-annotations` | see below       | Sign nested annotations                                                                                        |
-| `--attach`                                     | —               | OCI image tag reference to natively attach the signed SBOM to                                                  |
+| `--attach`                                     |,               | OCI image tag reference to natively attach the signed SBOM to                                                  |
 
 Nested components, services, and annotations are signed by default. When `--mode signers` or `--mode chain` appends a signature to a BOM that already has a root signature, they are skipped by default, because re-signing them would change content covered by the existing root signature. Passing `--sign-components`, `--sign-services`, or `--sign-annotations` in that case is refused.
 
@@ -59,10 +59,10 @@ Note: A private key is not required if the input BOM is already signed and you o
 
 Instead of passing CLI options, `cdx-sign` can read key configurations from environment variables:
 
-- `SBOM_SIGN_PRIVATE_KEY` — File path to the PEM-encoded private key, or to the shared secret for `HS*` algorithms
-- `SBOM_SIGN_PRIVATE_KEY_BASE64` — Base64-encoded content of the PEM private key or shared secret
-- `SBOM_SIGN_ALGORITHM` — JSF signature algorithm
-- `SBOM_SIGN_MODE` — Signature mode
+- `SBOM_SIGN_PRIVATE_KEY`: File path to the PEM-encoded private key, or to the shared secret for `HS*` algorithms
+- `SBOM_SIGN_PRIVATE_KEY_BASE64`: Base64-encoded content of the PEM private key or shared secret
+- `SBOM_SIGN_ALGORITHM`: JSF signature algorithm
+- `SBOM_SIGN_MODE`: Signature mode
 
 ## Algorithms and keys
 
@@ -174,6 +174,6 @@ cdx-verify -i my-app:latest --public-key public.pem
 ## Related docs
 
 - [CLI Usage](CLI.md)
-- [cdx-verify — Verify BOM signatures](CDX_VERIFY.md)
+- [cdx-verify, Verify BOM signatures](CDX_VERIFY.md)
 - [Tutorials - Sign & Attach](LESSON3.md)
 - [Tutorials - Multi-Signing and Signature Chaining for SBOMs](LESSON6.md)

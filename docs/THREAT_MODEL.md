@@ -1,17 +1,17 @@
 # Threat Model
 
-This document describes the threat model for cdxgen — a polyglot CycloneDX BOM generator that produces SBOM, CBOM, HBOM, OBOM, SaaSBOM, CDXA, and VDR documents. It identifies threat actors, attack surfaces, trust boundaries, and mitigations across cdxgen's components: CLI, library, HTTP server, REPL, CI/CD infrastructure, container images, dependencies, the optional pure-ESM `@cdxgen/cdx-hbom` host collector, and the optional native helper binaries supplied through `cdxgen-plugins-bin`.
+This document describes the threat model for cdxgen, a polyglot CycloneDX BOM generator that produces SBOM, CBOM, HBOM, OBOM, SaaSBOM, CDXA, and VDR documents. It identifies threat actors, attack surfaces, trust boundaries, and mitigations across cdxgen's components: CLI, library, HTTP server, REPL, CI/CD infrastructure, container images, dependencies, the optional pure-ESM `@cdxgen/cdx-hbom` host collector, and the optional native helper binaries supplied through `cdxgen-plugins-bin`.
 
 ## System Overview
 
-cdxgen generates CycloneDX Bill-of-Materials (BOM) documents — including SBOM, CBOM, HBOM, OBOM, SaaSBOM, CDXA, and VDR — by parsing project manifests/lockfiles and optionally invoking external build tools. It also opportunistically uses the optional pure-ESM `@cdxgen/cdx-hbom` package for live hardware inventory on supported hosts, plus optional helper binaries from `cdxgen-plugins-bin` such as Trivy (container/rootfs OS inventory), osquery (live-OS OBOM), trustinspector (filesystem/signing/trust inventory), SourceKitten, and dosai. It operates in six modes:
+cdxgen generates CycloneDX Bill-of-Materials (BOM) documents, including SBOM, CBOM, HBOM, OBOM, SaaSBOM, CDXA, and VDR, by parsing project manifests/lockfiles and optionally invoking external build tools. It also opportunistically uses the optional pure-ESM `@cdxgen/cdx-hbom` package for live hardware inventory on supported hosts, plus optional helper binaries from `cdxgen-plugins-bin` such as Trivy (container/rootfs OS inventory), osquery (live-OS OBOM), trustinspector (filesystem/signing/trust inventory), SourceKitten, and dosai. It operates in six modes:
 
-1. **CLI** (`bin/cdxgen.js`) — Command-line invocation on local projects
-2. **Library** (`lib/cli/index.js`) — Programmatic use via `createBom(path, options)`
-3. **HTTP Server** (`lib/server/server.js`) — REST API accepting scan requests, optionally with Git clone
-4. **REPL** (`bin/repl.js`) — Interactive shell for ad-hoc BOM operations
-5. **Evinse** (`bin/evinse.js`) — Evidence generation for SBOM verification (analyzes call stacks, data flows, and usages)
-6. **Verify** (`bin/verify.js`) — BOM signature verification using the JSON Signature Format (JSF)
+1. **CLI** (`bin/cdxgen.js`), Command-line invocation on local projects
+2. **Library** (`lib/cli/index.js`), Programmatic use via `createBom(path, options)`
+3. **HTTP Server** (`lib/server/server.js`), REST API accepting scan requests, optionally with Git clone
+4. **REPL** (`bin/repl.js`), Interactive shell for ad-hoc BOM operations
+5. **Evinse** (`bin/evinse.js`), Evidence generation for SBOM verification (analyzes call stacks, data flows, and usages)
+6. **Verify** (`bin/verify.js`), BOM signature verification using the JSON Signature Format (JSF)
 
 ## Trust Boundaries
 
@@ -60,7 +60,7 @@ Trust boundary 5: cdxgen container ←→ container host
 
 ### 1. CLI and Library (`bin/cdxgen.js`, `lib/cli/index.js`)
 
-#### T1.1 — Command injection via project files
+#### T1.1, Command injection via project files
 
 **Threat:** Attacker-controlled values from manifests or lockfiles (package names, versions, URLs) are passed to `safeSpawnSync` in a way that escapes command boundaries.
 
@@ -69,15 +69,15 @@ Trust boundary 5: cdxgen container ←→ container host
 - `safeSpawnSync` uses array-based arguments (not shell strings) via `spawnSync`, preventing shell metacharacter injection
 - `safeSpawnSync` blocks `shell: true` invocations when the command or direct argument values contain shell metacharacters
 - Dry-run/debug activity summaries flag discovered direct paths containing shell metacharacters so operators can review suspicious repository-controlled names before invoking external build tools
-- Command allowlisting via `CDXGEN_ALLOWED_COMMANDS` — only explicitly permitted commands can execute
+- Command allowlisting via `CDXGEN_ALLOWED_COMMANDS`: only explicitly permitted commands can execute
 - In secure mode, automatic package installations are disabled, reducing the set of commands invoked
 - `commandsExecuted` tracks all invoked commands for post-run audit
 
 **Scope note:** These mitigations cover commands, options, and path values that cdxgen itself passes to external processes through `safeSpawnSync`. They do not sanitize every nested project path, module name, or generated path that an external build tool later discovers and interprets inside its own process. That behavior belongs to the separate cdxgen ↔ external build tool trust boundary.
 
-**Residual risk:** Medium — cdxgen invokes many different commands with project-derived arguments, and external build tools may further interpret project-controlled files and paths after cdxgen has safely crossed its own process boundary. Continuous review is needed as new language support is added.
+**Residual risk:** Medium, cdxgen invokes many different commands with project-derived arguments, and external build tools may further interpret project-controlled files and paths after cdxgen has safely crossed its own process boundary. Continuous review is needed as new language support is added.
 
-#### T1.2 — Arbitrary code execution via build tools
+#### T1.2, Arbitrary code execution via build tools
 
 **Threat:** cdxgen invokes `npm install`, `mvn`, `pip install`, `gradle`, etc. These tools execute code from project files (postinstall scripts, `setup.py`, Gradle build scripts, `.mvn/jvm.config`, `Directory.Build.rsp`, SwiftPM manifests, `project.clj`, Podfiles and podspecs, `.cargo/config.toml`, `build.rs`).
 
@@ -115,7 +115,7 @@ The toolchain version probes for formulation also run from the temporary directo
 
 **Residual risk:** High. Accurate dependency resolution often requires invoking build tools that may execute untrusted code, and `--install-deps` or `--introspect` turn that back on. With the project tooling skipped, the SBOM contains only what static parsing of the manifests and lock files can recover; for Maven that is the direct dependencies of each pom, with versions from its properties, its dependencyManagement and parent poms inside the scanned directory.
 
-#### T1.3 — Environment variable poisoning
+#### T1.3, Environment variable poisoning
 
 **Threat:** Attacker sets `NODE_OPTIONS` with `--require` or `--eval` to inject code, or manipulates `JAVA_TOOL_OPTIONS`, `NODE_PATH`, proxy variables, or TLS settings.
 
@@ -133,9 +133,9 @@ The toolchain version probes for formulation also run from the temporary directo
 - Findings are reported with severity ratings and remediation guidance
 - The container images that bundle a JDK set `JAVA_TOOL_OPTIONS` to `-XX:+IgnoreUnrecognizedVMOptions -XX:-UseBASE64Intrinsics`, which turns off the HotSpot Base64 intrinsic that Java4Shell (CVE-2026-114938) overflows on x86-64 CPUs with AVX-512 VBMI. The JVM tools cdxgen runs on a scanned project (Maven, Gradle, sbt) can be pointed at an attacker's repository server by a `pom.xml`, `settings.xml` or build script, which is the client-side shape of that defect. Hosts that run cdxgen outside the images get a one-line warning when the JDK is 17.0.6 or later, the CPU has AVX-512 VBMI and no `-XX:-UseBASE64Intrinsics` is set. The workaround and its limits are described in `docs/ADVANCED.md`.
 
-**Residual risk:** Medium — `auditEnvironment` is pattern-based and may not catch novel obfuscation. An attacker who can set environment variables often already has significant access.
+**Residual risk:** Medium, `auditEnvironment` is pattern-based and may not catch novel obfuscation. An attacker who can set environment variables often already has significant access.
 
-#### T1.4 — Path traversal via file inputs
+#### T1.4, Path traversal via file inputs
 
 **Threat:** Attacker crafts file paths with `../`, Unicode tricks, or Windows device names to read or write outside the intended project directory.
 
@@ -155,7 +155,7 @@ The toolchain version probes for formulation also run from the temporary directo
 
 **Residual risk:** Low in secure mode, Medium in default mode.
 
-#### T1.5 — Remote source scanning via git URL and purl inputs
+#### T1.5, Remote source scanning via git URL and purl inputs
 
 **Threat:** A user (or wrapper tool) supplies a malicious git URL or purl that resolves to an unsafe repository.
 
@@ -167,9 +167,9 @@ The toolchain version probes for formulation also run from the temporary directo
 - Temporary clone directories are removed after scan completion
 - purl resolution emits an explicit warning that registry metadata may be untrusted
 
-**Residual risk:** Medium — trust is delegated to external registry metadata and remote repository hosting unless strict allowlists are configured.
+**Residual risk:** Medium, trust is delegated to external registry metadata and remote repository hosting unless strict allowlists are configured.
 
-#### T1.6 — User-controlled pattern complexity in CLI options
+#### T1.6, User-controlled pattern complexity in CLI options
 
 **Threat:** An operator supplies highly complex glob or regular-expression patterns through CLI/configuration options such as `--exclude`, `--include-regex`, `--exclude-regex`, `ASTGEN_IGNORE_FILE_PATTERN`, or related ignore-pattern environment variables, causing excessive CPU use during local matching or downstream frontend filtering.
 
@@ -184,7 +184,7 @@ The toolchain version probes for formulation also run from the temporary directo
 
 **Residual risk:** Low for intended local/CI usage where the operator controls CLI arguments. Medium for wrappers or server deployments that expose pattern options to untrusted users without additional validation.
 
-#### T1.7 — Malicious archive metadata in packaged release artifacts
+#### T1.7, Malicious archive metadata in packaged release artifacts
 
 **Threat:** An attacker ships a crafted ASAR archive with malformed header data, path-like entry names, integrity mismatches, or unpacked/native payloads intended to confuse inventory, trigger unsafe extraction behavior, or hide high-risk runtime capabilities.
 
@@ -200,9 +200,9 @@ The toolchain version probes for formulation also run from the temporary directo
 - `--dry-run` still blocks temp extraction even for ASAR scans, while allowing in-memory header and file-content analysis
 - JavaScript capability analysis highlights eval/code generation, dynamic fetch/import, network, filesystem, hardware, and child-process indicators in packaged source files
 
-**Residual risk:** Medium — cdxgen can inventory and verify what is present, but a trusted-looking packaged archive may still contain malicious application logic that requires human review or runtime sandboxing to fully assess.
+**Residual risk:** Medium, cdxgen can inventory and verify what is present, but a trusted-looking packaged archive may still contain malicious application logic that requires human review or runtime sandboxing to fully assess.
 
-#### T1.8 — Compromised or substituted helper binary
+#### T1.8, Compromised or substituted helper binary
 
 **Threat:** cdxgen executes optional native helpers from `cdxgen-plugins-bin` (for example Trivy, osquery, and trustinspector). A compromised, replaced, or unexpected binary could tamper with scan output or execute malicious logic. Separately, a forged `plugins-manifest.json` could attempt to spoof helper metadata recorded in `metadata.tools`.
 
@@ -216,9 +216,9 @@ The toolchain version probes for formulation also run from the temporary directo
 - Docker/rootfs tests assert non-cdxgen tool identity evidence and container/rootfs result parity, making silent helper-behavior drift easier to detect in CI
 - macOS osquery execution uses one-shot shell mode with the persistent database disabled, reducing the need for helper-managed state under privileged host paths such as `/var/osquery`
 
-**Residual risk:** Medium — helper binaries remain executable third-party/native code and expand the trusted computing base for deep OS/container inventory. A malicious actor who can replace the plugin directory can still spoof helper metadata or swap binaries, but that is a local integrity problem rather than a new command-injection path through manifest parsing.
+**Residual risk:** Medium, helper binaries remain executable third-party/native code and expand the trusted computing base for deep OS/container inventory. A malicious actor who can replace the plugin directory can still spoof helper metadata or swap binaries, but that is a local integrity problem rather than a new command-injection path through manifest parsing.
 
-#### T1.9 — Malicious rootfs repository or trusted-key metadata
+#### T1.9, Malicious rootfs repository or trusted-key metadata
 
 **Threat:** A crafted image or root filesystem plants misleading repository source files or trusted key material so that the BOM reflects false trust relationships or reviewer-confusing crypto inventory.
 
@@ -229,9 +229,9 @@ The toolchain version probes for formulation also run from the temporary directo
 - When repo config explicitly references a key (`signed-by`, `gpgkey`), cdxgen emits a dependency edge from the repository component to the corresponding key asset instead of flattening the relationship away
 - Docker/rootfs regression tests compare archive and reconstructed-rootfs signatures so repo/key inventory drift is caught during CI
 
-**Residual risk:** Medium — cdxgen inventories what exists on disk and can preserve trust relationships, but it cannot prove that the configured repositories or keys are themselves benign or organization-approved.
+**Residual risk:** Medium, cdxgen inventories what exists on disk and can preserve trust relationships, but it cannot prove that the configured repositories or keys are themselves benign or organization-approved.
 
-#### T1.10 — Over-privileged HBOM live collection on managed hosts
+#### T1.10, Over-privileged HBOM live collection on managed hosts
 
 **Threat:** An operator grants broader privileges than necessary to collect HBOM data on Linux or Windows, or assumes that every partial HBOM requires root or administrator access, increasing the blast radius of the scanning process on production hosts.
 
@@ -247,9 +247,9 @@ The toolchain version probes for formulation also run from the temporary directo
 - Windows collection runs fixed, read-only PowerShell scripts through the absolute `%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe` with `-NoLogo -NoProfile -NonInteractive -Command`, no encoded payload and no execution-policy override. The scripts are static and readable, the BOM records only their digests, and `getCommandPlan` returns them for audit. Allowlisting `powershell.exe` is coarse because it admits any PowerShell invocation, and `SystemRoot` is a trust input in the same way as `PATH`
 - The preflight compares allowlist entries exactly and case-sensitively, as `@cdxgen/cdx-hbom` does when it starts a process, and it keeps checking the Windows and Darwin plans under `--no-command-enrichment`, which those collectors do not honour
 
-**Residual risk:** Medium — HBOM still runs on the target host and may require elevated access for richer firmware or graphics detail (on Windows, for TPM, BitLocker and reliability data, which only an already-elevated session can read). Users remain responsible for applying least privilege and deciding whether the additional evidence is worth the extra permissions.
+**Residual risk:** Medium, HBOM still runs on the target host and may require elevated access for richer firmware or graphics detail (on Windows, for TPM, BitLocker and reliability data, which only an already-elevated session can read). Users remain responsible for applying least privilege and deciding whether the additional evidence is worth the extra permissions.
 
-#### T1.11 — Untrusted AI metadata from remote model registries and local model artifacts
+#### T1.11, Untrusted AI metadata from remote model registries and local model artifacts
 
 **Threat:** A remote model repository (for example on Hugging Face) or a local AI artifact (for example GGUF) exposes misleading, oversized, or secret-bearing metadata that cdxgen could mirror into the BOM, confusing downstream review or leaking sensitive content.
 
@@ -261,11 +261,11 @@ The toolchain version probes for formulation also run from the temporary directo
 - Hugging Face model-card parsing avoids copying raw gated-access prompts, widget conversations, and other unbounded prompt-like payloads into top-level BOM properties; it emits bounded booleans, counts, task/I-O hints, and stable links instead
 - Remote Hugging Face Spaces are modeled as `application` components with explicit model/dataset dependency edges so reviewer-relevant relationships survive without copying large runtime payloads
 
-**Residual risk:** Medium — cdxgen can sanitize and bound what it emits, but it still trusts remote and artifact-provided metadata enough to model lineage, datasets, and popularity/runtime hints. Human review is still required for policy decisions on untrusted third-party models.
+**Residual risk:** Medium, cdxgen can sanitize and bound what it emits, but it still trusts remote and artifact-provided metadata enough to model lineage, datasets, and popularity/runtime hints. Human review is still required for policy decisions on untrusted third-party models.
 
 ### 2. HTTP Server (`lib/server/server.js`)
 
-#### T2.1 — Path traversal via scan requests
+#### T2.1, Path traversal via scan requests
 
 **Threat:** A client sends a scan request with a path like `/app/../../../etc/passwd` to scan or access files outside allowed directories.
 
@@ -279,7 +279,7 @@ The toolchain version probes for formulation also run from the temporary directo
 
 **Residual risk:** Low when `CDXGEN_SERVER_ALLOWED_PATHS` is configured. Medium when unconfigured (any path is scannable).
 
-#### T2.2 — Git clone exploits
+#### T2.2, Git clone exploits
 
 **Threat:** A client sends a Git URL that exploits Git features to execute code during clone (e.g., `ext::` protocol, `fd::` protocol, malicious submodules).
 
@@ -288,21 +288,21 @@ The toolchain version probes for formulation also run from the temporary directo
 - `validateAndRejectGitSource()` rejects dangerous protocols (`ext::`, `fd::`)
 - Validates URL format and hostname against `CDXGEN_SERVER_ALLOWED_HOSTS`
 - Git clone uses hardened configuration:
-  - `core.fsmonitor=false` — disables filesystem monitor hooks
-  - `safe.bareRepository=explicit` — prevents bare repo attacks
-  - `-c alias.clone=` — prevents alias abuse
-  - `core.hooksPath=/dev/null` — disables hook execution entirely
-  - `--template=` — prevents OS hook templates from being copied into the new repo
-  - `GIT_CONFIG_NOSYSTEM=1` and `GIT_CONFIG_GLOBAL=/dev/null` in secure mode — prevents reading system/user configs including Git 2.54 `hook.<name>.command` entries
-  - `GIT_TERMINAL_PROMPT=0` — prevents interactive prompts
+  - `core.fsmonitor=false`: disables filesystem monitor hooks
+  - `safe.bareRepository=explicit`: prevents bare repo attacks
+  - `-c alias.clone=`: prevents alias abuse
+  - `core.hooksPath=/dev/null`: disables hook execution entirely
+  - `--template=`: prevents OS hook templates from being copied into the new repo
+  - `GIT_CONFIG_NOSYSTEM=1` and `GIT_CONFIG_GLOBAL=/dev/null` in secure mode, prevents reading system/user configs including Git 2.54 `hook.<name>.command` entries
+  - `GIT_TERMINAL_PROMPT=0`: prevents interactive prompts
   - `http.followRedirects=false` while `CDXGEN_GIT_ALLOWED_HOSTS`, `CDXGEN_SERVER_ALLOWED_HOSTS` or secure mode applies, so the allowlisted host is the one git talks to
   - `-c credential.helper=` when the URL carries a password, so the credential helpers of the account do not save one client's token and answer with it for another client's request
-  - `--depth 1` — limits history to reduce attack surface
+  - `--depth 1`: limits history to reduce attack surface
 - `GIT_ALLOW_PROTOCOL` defaults to `https:ssh` in secure mode
 
-**Residual risk:** Low — multiple layers of Git hardening are applied.
+**Residual risk:** Low, multiple layers of Git hardening are applied.
 
-#### T2.3 — Server-Side Request Forgery (SSRF)
+#### T2.3, Server-Side Request Forgery (SSRF)
 
 **Threat:** A client triggers cdxgen to make HTTP requests to internal hosts via package registry lookups or Git clone URLs.
 
@@ -315,9 +315,9 @@ The toolchain version probes for formulation also run from the temporary directo
 - Secure mode enforces HTTPS-only
 - Redirect following is disabled in secure mode
 
-**Residual risk:** Medium — build tools invoked by cdxgen make their own HTTP requests that are not controlled by `CDXGEN_ALLOWED_HOSTS`.
+**Residual risk:** Medium, build tools invoked by cdxgen make their own HTTP requests that are not controlled by `CDXGEN_ALLOWED_HOSTS`.
 
-#### T2.4 — Denial of service
+#### T2.4, Denial of service
 
 **Threat:** A client sends many concurrent requests, very large bodies, or requests for enormous projects to exhaust server resources.
 
@@ -334,9 +334,9 @@ The toolchain version probes for formulation also run from the temporary directo
 - Request `type` and `excludeType` lists may not number more than 1024 entries, since both are read for every ecosystem of every scanned path
 - A request's `filter` and `only` lists may each hold at most 128 terms, since every term is searched for in every component of the BOM. A config file in the scanned directory is held to the same limit, and the terms past it are dropped with a warning
 
-**Residual risk:** Medium — no built-in rate limiting or concurrent request limits. The server is designed for trusted internal use. Deploy behind a reverse proxy for production exposure.
+**Residual risk:** Medium, no built-in rate limiting or concurrent request limits. The server is designed for trusted internal use. Deploy behind a reverse proxy for production exposure.
 
-#### T2.5 — No authentication or authorization
+#### T2.5, No authentication or authorization
 
 **Threat:** Any client that can reach the server can trigger scans, potentially accessing the host filesystem.
 
@@ -348,7 +348,7 @@ The toolchain version probes for formulation also run from the temporary directo
 
 **Residual risk:** High if exposed without access controls. Low in intended deployment behind a reverse proxy.
 
-#### T2.6 — Registry metadata poisoning for purl requests
+#### T2.6, Registry metadata poisoning for purl requests
 
 **Threat:** A purl request resolves through registry metadata (`repository`, `homepage`, or similar fields) to attacker-controlled repositories.
 
@@ -358,11 +358,11 @@ The toolchain version probes for formulation also run from the temporary directo
 - Host allowlists can block unexpected repository hosts even when metadata is poisoned
 - cdxgen logs warnings when using registry-derived repository URLs
 
-**Residual risk:** Medium — poisoned metadata can still redirect scans if allowlists are broad or unset.
+**Residual risk:** Medium, poisoned metadata can still redirect scans if allowlists are broad or unset.
 
 ### 3. Dependencies
 
-#### T3.1 — Compromised npm dependency
+#### T3.1, Compromised npm dependency
 
 **Threat:** A direct or transitive dependency publishes a malicious update that executes code when imported.
 
@@ -375,9 +375,9 @@ The toolchain version probes for formulation also run from the temporary directo
 - npm provenance attestation on published packages
 - Optional heavy dependencies (atom, server middleware) are in `optionalDependencies` to reduce the attack surface of minimal installs
 
-**Residual risk:** Medium — supply-chain attacks on npm packages are an industry-wide threat. cdxgen has a moderate dependency tree.
+**Residual risk:** Medium, supply-chain attacks on npm packages are an industry-wide threat. cdxgen has a moderate dependency tree.
 
-#### T3.2 — Dependency confusion
+#### T3.2, Dependency confusion
 
 **Threat:** An attacker publishes a malicious package with the same name as a private dependency to a public registry.
 
@@ -391,7 +391,7 @@ The toolchain version probes for formulation also run from the temporary directo
 
 ### 4. CI/CD Infrastructure
 
-#### T4.1 — GitHub Actions supply-chain attack
+#### T4.1, GitHub Actions supply-chain attack
 
 **Threat:** A compromised GitHub Action or workflow modification injects malicious code into cdxgen releases.
 
@@ -403,9 +403,9 @@ The toolchain version probes for formulation also run from the temporary directo
 - npm provenance (`NPM_CONFIG_PROVENANCE=true`) provides verifiable build attestation
 - Concurrency controls prevent parallel release workflows
 
-**Residual risk:** Low — strong workflow hardening practices are in place.
+**Residual risk:** Low, strong workflow hardening practices are in place.
 
-#### T4.2 — Self-hosted runner compromise
+#### T4.2, Self-hosted runner compromise
 
 **Threat:** A self-hosted CI runner is compromised, allowing an attacker to tamper with builds or access secrets.
 
@@ -416,9 +416,9 @@ The toolchain version probes for formulation also run from the temporary directo
 - `persist-credentials: false` limits credential exposure
 - Jobs on self-hosted runners do not have release/publish permissions
 
-**Residual risk:** Medium — self-hosted runners inherently have a larger trust boundary than GitHub-hosted runners.
+**Residual risk:** Medium, self-hosted runners inherently have a larger trust boundary than GitHub-hosted runners.
 
-#### T4.3 — Release integrity
+#### T4.3, Release integrity
 
 **Threat:** An attacker modifies the npm package or container image between build and publish.
 
@@ -433,7 +433,7 @@ The toolchain version probes for formulation also run from the temporary directo
 
 ### 5. Container Images
 
-#### T5.1 — Container escape
+#### T5.1, Container escape
 
 **Threat:** A vulnerability in the container runtime or cdxgen's container configuration allows escaping to the host.
 
@@ -446,7 +446,7 @@ The toolchain version probes for formulation also run from the temporary directo
 
 **Residual risk:** Low for cdxgen-specific vectors. Container runtime vulnerabilities are the responsibility of the runtime vendor.
 
-#### T5.2 — Vulnerable base image
+#### T5.2, Vulnerable base image
 
 **Threat:** The base container image contains known vulnerabilities.
 
@@ -456,11 +456,11 @@ The toolchain version probes for formulation also run from the temporary directo
 - Images are regularly rebuilt with updated dependencies
 - CI builds test images before publishing
 
-**Residual risk:** Low — regular rebuilds reduce the window of vulnerability.
+**Residual risk:** Low, regular rebuilds reduce the window of vulnerability.
 
 ### 6. SBOM Output
 
-#### T6.1 — Sensitive data in SBOM
+#### T6.1, Sensitive data in SBOM
 
 **Threat:** Generated SBOMs contain sensitive information (file paths, emails, secrets, internal hostnames) that is inadvertently shared.
 
@@ -482,9 +482,9 @@ The toolchain version probes for formulation also run from the temporary directo
   - the `Exec*` lines, other settings and description of package-owned systemd units and init scripts, the apt and yum repository URLs and descriptions of a container or rootfs scan, and the command line, environment and URL columns of osquery rows have credential arguments redacted and URL credentials removed; the container image environment is reported as variable names and the image command as the base name of its executable
   - Hugging Face widget examples, gated-access forms, and GGUF tokenizer/chat-template payloads are reduced to bounded derivatives instead of being copied verbatim into BOM properties
 
-**Residual risk:** Medium — SBOMs inherently contain metadata about the project. Users should review SBOMs before sharing, especially when formulation data is included.
+**Residual risk:** Medium, SBOMs inherently contain metadata about the project. Users should review SBOMs before sharing, especially when formulation data is included.
 
-#### T6.2 — SBOM tampering in transit
+#### T6.2, SBOM tampering in transit
 
 **Threat:** An SBOM is modified during upload to a BOM server (Dependency-Track, etc.).
 
@@ -496,7 +496,7 @@ The toolchain version probes for formulation also run from the temporary directo
 
 **Residual risk:** Low when secure mode and SBOM signing are enabled.
 
-#### T6.3 — Forged or altered signatures accepted by `cdx-verify`
+#### T6.3, Forged or altered signatures accepted by `cdx-verify`
 
 **Threat:** An attacker who can modify a signed BOM (for example in a registry, in transit, or in a pull request that CI verifies) crafts a document that `cdx-verify`, `cdx-validate`, or `verifyBom()` accepts without the signer's private key, or rewrites signature metadata so that the BOM appears to come from another key, algorithm, or approval order. The attacker controls every field of the signature block, including `algorithm`, `keyId`, `publicKey`, and the order of `signers` and `chain` entries, and every byte of the BOM text: they can remove signatures, repeat member names, reuse signatures taken from other BOMs, add entries, and supply files next to the BOM.
 
@@ -521,7 +521,7 @@ The toolchain version probes for formulation also run from the temporary directo
 
 ### 7. Dynamic Process Tracing (`tracebom`, `lib/inventory/traceRunner.js`)
 
-#### T7.1 — Sandbox bypass or escape during command execution
+#### T7.1, Sandbox bypass or escape during command execution
 
 **Threat:** The user executes a malicious binary under `tracebom --cmd` which escapes `@cdxgen/safer-exec` sandboxing to access the host filesystem or perform network operations.
 
@@ -534,7 +534,7 @@ The toolchain version probes for formulation also run from the temporary directo
 
 **Residual risk:** On Windows, `--private-tmp` and `--protect-home` hold only while no granted path reaches the host's temp directory or the user profile; safer-exec reports a grant that does, and `--strict` refuses the run. `--block-interpreters` has no effect on Windows (tracebom warns). TLS parameters recorded through `--proxy-egress` are what each handshake claimed; a command talking to a server it controls can make them say anything, so treat traced crypto assets as an inventory rather than proof.
 
-#### T7.2 — Arbitrary command execution on host operating system
+#### T7.2, Arbitrary command execution on host operating system
 
 **Threat:** The command supplied to `--cmd` contains shell metacharacters or executes untrusted binaries directly.
 
@@ -542,7 +542,7 @@ The toolchain version probes for formulation also run from the temporary directo
 
 - `traceRunner.js` splits and parses the command string into an array of arguments, avoiding shell wrapper execution.
 - Command execution is performed via `SaferExec` class which enforces the standard process constraints and does not run raw strings inside shell wrappers.
-- No allowlist enforcement in traceRunner — the CLI operator is trusted to pass safe commands. The sandbox itself is the enforcement mechanism.
+- No allowlist enforcement in traceRunner, the CLI operator is trusted to pass safe commands. The sandbox itself is the enforcement mechanism.
 - Additional sandbox controls (`--allow-exec`, `--block-exec`, `--block-fork`, `--trace-exec`) allow restricting which child processes the command can spawn, mitigating post-install script attacks.
 
 ## Data Flow Diagram
@@ -604,12 +604,12 @@ _TB = Trust Boundary (see Trust Boundaries section above)_
 
 ## Recommendations for Deployers
 
-1. **Use secure mode** — Set `CDXGEN_SECURE_MODE=true` and configure `NODE_OPTIONS` with the Node.js permission model, or use the `ghcr.io/cdxgen/cdxgen-secure` container image.
-2. **Configure allowlists** — Set `CDXGEN_ALLOWED_HOSTS` and `CDXGEN_ALLOWED_COMMANDS` based on your project types. For HBOM in secure mode, run `hbom --dry-run` first and use the declared command set as the review baseline before enabling live collection (on Windows the declared set is `powershell.exe`).
-3. **Restrict paths deliberately** — When running HBOM in secure mode, set `CDXGEN_ALLOWED_PATHS` to the approved local inventory roots for that host profile (for example `/proc,/sys,/etc` on Linux where appropriate). In server mode, also set `CDXGEN_SERVER_ALLOWED_PATHS` and `CDXGEN_GIT_ALLOWED_HOSTS` (or `CDXGEN_SERVER_ALLOWED_HOSTS`).
-4. **Deploy server behind a proxy** — The cdxgen server has no built-in authentication. Use a reverse proxy (nginx, Envoy, etc.) with authentication and rate limiting.
-5. **Sandbox untrusted projects** — Scan untrusted code in containers or ephemeral CI environments, not on developer machines.
-6. **Review environment** — Check `auditEnvironment` output for warnings. Remediate HIGH severity findings before production use.
-7. **Enable trace logging in CI** — Set `CDXGEN_TRACE_MODE=true` in CI pipelines for auditability of commands and network access.
-8. **Review generated metadata before sharing** — Even with built-in redaction, inspect BOM properties when scanning AI/MCP configs, agent instructions, or browser extension manifests.
-9. **Keep cdxgen updated** — Apply updates promptly, especially those that reference security fixes.
+1. **Use secure mode**, Set `CDXGEN_SECURE_MODE=true` and configure `NODE_OPTIONS` with the Node.js permission model, or use the `ghcr.io/cdxgen/cdxgen-secure` container image.
+2. **Configure allowlists**, Set `CDXGEN_ALLOWED_HOSTS` and `CDXGEN_ALLOWED_COMMANDS` based on your project types. For HBOM in secure mode, run `hbom --dry-run` first and use the declared command set as the review baseline before enabling live collection (on Windows the declared set is `powershell.exe`).
+3. **Restrict paths deliberately**, When running HBOM in secure mode, set `CDXGEN_ALLOWED_PATHS` to the approved local inventory roots for that host profile (for example `/proc,/sys,/etc` on Linux where appropriate). In server mode, also set `CDXGEN_SERVER_ALLOWED_PATHS` and `CDXGEN_GIT_ALLOWED_HOSTS` (or `CDXGEN_SERVER_ALLOWED_HOSTS`).
+4. **Deploy server behind a proxy**, The cdxgen server has no built-in authentication. Use a reverse proxy (nginx, Envoy, etc.) with authentication and rate limiting.
+5. **Sandbox untrusted projects**, Scan untrusted code in containers or ephemeral CI environments, not on developer machines.
+6. **Review environment**, Check `auditEnvironment` output for warnings. Remediate HIGH severity findings before production use.
+7. **Enable trace logging in CI**, Set `CDXGEN_TRACE_MODE=true` in CI pipelines for auditability of commands and network access.
+8. **Review generated metadata before sharing**, Even with built-in redaction, inspect BOM properties when scanning AI/MCP configs, agent instructions, or browser extension manifests.
+9. **Keep cdxgen updated**, Apply updates promptly, especially those that reference security fixes.

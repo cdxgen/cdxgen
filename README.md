@@ -18,7 +18,7 @@ Supported BOM formats:
 
 - Hardware (HBOM) - For supported live hosts such as Apple Silicon macOS, Linux amd64/arm64, and Windows amd64/arm64 systems.
 - Software (SBOM) - For many languages and container images.
-- Cryptography (CBOM) - For Java keystores and certificates, plus JavaScript and TypeScript source-level algorithm inventory.
+- Cryptography (CBOM) - For keystores, certificates, key material, source-level algorithms, TLS and SSH configuration, deployment manifests, and signing provenance, with a post-quantum migration view.
 - Operations (OBOM) - For Linux container images and VMs running Linux or Windows operating systems.
 - Software-as-a-Service (SaaSBOM) - For Java, Python, JavaScript, TypeScript, and PHP projects.
 - AI/ML (AI-BOM) - For prompt files, AI services, MCP configs, and model metadata with explainable AI-governance, security, performance, and agentic findings.
@@ -43,46 +43,38 @@ Supported output document formats:
 | **Compliance teams**  | Validate BOM quality, check SCVS/CRA posture, and export SPDX deliverables                                           | `cdx-validate -i bom.json --benchmark scvs-l2,cra`                         | [cdx-validate](docs/CDX_VALIDATE.md), [cdx-convert](docs/CDX_CONVERT.md), [Permissions][docs-permissions]       |
 | **Security Teams**    | Dynamically trace executions to capture cryptographic activities, CBOM properties, software components, and services | `tracebom --cmd "npm test" --trace-crypto -o cbom.json`                    | [Threat Model](docs/THREAT_MODEL.md)                                                                            |
 
-### Role-based quick starts
+<details>
+<summary>Role-based quick starts</summary>
 
 #### For developers
 
-- Start with a local path, git URL, or purl and generate a BOM in one command.
-- Use [Supported Project Types][docs-project-types] to confirm ecosystem coverage before wiring cdxgen into CI.
+Start with a local path, git URL, or purl and generate a BOM in one command. Confirm ecosystem coverage in [Supported Project Types][docs-project-types] before wiring cdxgen into CI.
 
 #### For hardware and platform teams
 
-- Use `hbom` when you need a CycloneDX hardware inventory for the current host rather than a software dependency graph.
-- Start with the [HBOM guide](docs/HBOM.md) and the [HBOM lesson](docs/LESSON13.md) for supported platforms, enrichment options, and validation workflows.
-- Use `hbom --dry-run` first when you want a read-only partial HBOM plus an exact list of blocked hardware probe commands before a full collection run.
-- Use `hbom diagnostics` when you want a focused summary of missing native utilities and permission-denied enrichments before deciding whether to install host packages or rerun with `--privileged`.
-- Use `hbom --include-runtime` when you want one topology-aware CycloneDX host document that merges hardware inventory with runtime evidence using strict, non-guessing joins.
+Use `hbom` when you need a CycloneDX hardware inventory for the current host rather than a software dependency graph. Start with the [HBOM guide](docs/HBOM.md) and the [HBOM lesson](docs/LESSON13.md) for supported platforms, enrichment options, and validation workflows. Run `hbom --dry-run` first for a read-only partial HBOM plus the exact list of blocked hardware probe commands, and `hbom diagnostics` for a summary of missing native utilities and permission-denied enrichments before deciding whether to install host packages or rerun with `--privileged`. Use `hbom --include-runtime` for one topology-aware CycloneDX host document that merges hardware inventory with runtime evidence using strict, non-guessing joins.
 
 #### For AppSec
 
-- Use `--profile appsec`, `--evidence`, and `--bom-audit` when you want richer security context.
-- Combine generation with [BOM Audit](docs/BOM_AUDIT.md), [cdx-validate](docs/CDX_VALIDATE.md), signing, and verification for a fuller secure-SBOM workflow.
-- Use `tracebom` to dynamically profile applications & services and capture negotiated TLS cipher suites, protocols, cryptographic libraries, dynamically resolved software components, and services in CycloneDX 1.7 format.
+Use `--profile appsec`, `--evidence`, and `--bom-audit` when you want richer security context, and combine generation with [BOM Audit](docs/BOM_AUDIT.md), [cdx-validate](docs/CDX_VALIDATE.md), signing, and verification for a fuller secure-SBOM workflow. Use `tracebom` to dynamically profile applications and services and capture negotiated TLS cipher suites, protocols, cryptographic libraries, dynamically resolved software components, and services in CycloneDX 1.7 format.
 
 #### For AI platform and governance teams
 
-- Use `--include-formulation` plus `--bom-audit --bom-audit-categories ai-bom` when you want one AI-BOM workflow for prompt files, AI services, MCP configs, and model metadata.
-- Use `aibom` when you want the same defaults in one dedicated CLI, including direct Hugging Face purls/URLs and direct Modelfile / `.gguf` inputs.
-- Start with the [AI-BOM Guide](docs/AI_BOM.md) and the [AI-BOM lesson](docs/LESSON15.md) for the preferred alias, review flow, and category breakdown.
+Use `--include-formulation` plus `--bom-audit --bom-audit-categories ai-bom` when you want one AI-BOM workflow for prompt files, AI services, MCP configs, and model metadata. Use `aibom` when you want the same defaults in one dedicated CLI, including direct Hugging Face purls and URLs, Modelfile, and `.gguf` inputs. Start with the [AI-BOM Guide](docs/AI_BOM.md) and the [AI-BOM lesson](docs/LESSON15.md) for the preferred alias, review flow, and category breakdown.
 
 #### For SOC analysts
 
-- Use `obom` for live-system and runtime inventory on Linux, Windows, and macOS hosts.
-- Focus on [OBOM lessons](docs/OBOM_LESSONS.md) when you need host triage, persistence review, Linux GTFOBins-backed runtime analysis, hardening drift review, or incident-response evidence.
+Use `obom` for live-system and runtime inventory on Linux, Windows, and macOS hosts. The [OBOM lessons](docs/OBOM_LESSONS.md) cover host triage, persistence review, Linux GTFOBins-backed runtime analysis, hardening drift review, and incident-response evidence.
 
 #### For compliance and platform governance
 
-- Use `cdx-validate` to assess structural and compliance posture, then `cdx-convert` when SPDX output is required.
-- Review [Permissions][docs-permissions] and hardened-environment guidance before adopting cdxgen in controlled pipelines.
+Use `cdx-validate` to assess structural and compliance posture, then `cdx-convert` when SPDX output is required. Review [Permissions][docs-permissions] and hardened-environment guidance before adopting cdxgen in controlled pipelines.
+
+</details>
 
 ## Why cdxgen?
 
-Most SBOM tools are like simple barcode scanners. For easy applications, they can parse a few package manifests and create a list of components only based on these files without any deep inspection. Further, a typical application might have several repos, components, and libraries with complex build requirements. Traditional techniques to generate an SBOM per language or package manifest either do not work in enterprise environments or don't provide the confidence required for both compliance and automated analysis. So we built cdxgen - the universal polyglot SBOM generator that is user-friendly, precise, and comprehensive!
+Most SBOM tools are like simple barcode scanners. For easy applications, they parse a few package manifests and list components based on those files without any deeper inspection. A typical application might also have several repos, components, and libraries with complex build requirements, and per-language or per-manifest techniques either do not work in enterprise environments or lack the confidence that compliance and automated analysis need. cdxgen is the universal polyglot SBOM generator built for those cases.
 
 **Our philosophy:**
 
@@ -94,42 +86,16 @@ Most SBOM tools are like simple barcode scanners. For easy applications, they ca
 
 ## Documentation
 
-Please visit our [documentation site][docs-homepage] for detailed usage, tutorials, and support documentation.
+The [documentation site][docs-homepage] carries the full usage, tutorial, and support content. These are the pages most readers want first.
 
-Sections include:
+Guides:
 
-- [Getting Started][docs-homepage]
-- [CLI Usage][docs-cli]
-- [Migration to v13](MIGRATING-TO-V13.md)
-- [HBOM Guide](docs/HBOM.md)
-- [Merged Host View Lesson](docs/LESSON13.md)
-- [Server Usage][docs-server]
-- [Hands-on Lessons](docs/LESSON8.md)
-- [Container Escape & Privilege Lesson](docs/LESSON9.md)
-- [HBOM Lesson](docs/LESSON13.md)
-- [Supported Project Types][docs-project-types]
-- [Environment Variables][docs-env-vars]
-- [Advanced Usage][docs-advanced-usage]
-- [Permissions][docs-permissions]
-- [cdx-audit Guide](docs/CDX_AUDIT.md)
-- [cdx-convert Guide](docs/CDX_CONVERT.md)
-- [cdx-validate Guide](docs/CDX_VALIDATE.md)
-- [cdx-verify Guide](docs/CDX_VERIFY.md)
-- [cdx-sign Guide](docs/CDX_SIGN.md)
-- [Tracebom Guide](docs/TRACEBOM.md)
-- [AI-BOM Guide](docs/AI_BOM.md)
-- [MCP Inventory](docs/MCP.md)
-- [REPL Guide](docs/REPL.md)
-- [Custom Properties](docs/CUSTOM_PROPERTIES.md)
-- [Coding Agent Plugin](agent-plugin/README.md)
-- [Installing the plugin in coding agents](docs/AGENT_PLUGINS.md)
-- [Agent CI recipes](docs/AGENT_CI.md)
-- [Deprecations](docs/DEPRECATIONS.md)
-- [Security Policy](SECURITY.md)
-- [Threat Model](docs/THREAT_MODEL.md)
-- [Support (Enterprise & Community)][docs-support]
+- [CLI Usage][docs-cli], [Supported Project Types][docs-project-types], [Environment Variables][docs-env-vars], [Advanced Usage][docs-advanced-usage], [Server Usage][docs-server], [REPL Guide](docs/REPL.md)
+- BOM types: [HBOM](docs/HBOM.md), [AI-BOM](docs/AI_BOM.md), [MCP Inventory](docs/MCP.md), [OBOM lessons](docs/OBOM_LESSONS.md), [Cryptography BOM](docs/CBOM_CERTIFICATES.md), [Post-quantum migration](docs/PQC_MIGRATION.md)
+- Security and quality: [BOM Audit](docs/BOM_AUDIT.md), [cdx-audit](docs/CDX_AUDIT.md), [cdx-validate](docs/CDX_VALIDATE.md), [cdx-sign](docs/CDX_SIGN.md), [cdx-verify](docs/CDX_VERIFY.md), [cdx-convert](docs/CDX_CONVERT.md), [tracebom](docs/TRACEBOM.md), [Custom Properties](docs/CUSTOM_PROPERTIES.md)
+- Ops and safety: [Permissions][docs-permissions], [Threat Model](docs/THREAT_MODEL.md), [Security Policy](SECURITY.md), [Deprecations](docs/DEPRECATIONS.md), [Support][docs-support]
 
-## Usage
+For AI agents that drive cdxgen, see the [Coding Agent Plugin](agent-plugin/README.md), the [installation guide](docs/AGENT_PLUGINS.md), the [agent CI recipes](docs/AGENT_CI.md), and the [Migration to v13](MIGRATING-TO-V13.md) notes. The tutorials are hands-on lessons that grow with every release, from [your first Java SBOM](docs/LESSON1.md) to [critiquing a finished BOM](docs/LESSON36.md); the full list lives in the documentation sidebar.
 
 ## Installing
 
@@ -181,15 +147,20 @@ Regardless of how you install, the following commands are available:
 
 Standalone GitHub release binaries are published for `cdxgen`, `cdxgen-slim`, `aibom`, `cbom`, `obom`, `saasbom`, `hbom`, `hbom-slim`, `cdx-audit`, `cdx-convert`, `cdx-sign`, `cdx-validate`, `cdx-verify`, and `tracebom`.
 
+<details>
+<summary>What the release binaries bundle, and what the companion commands do</summary>
+
 `hbom` release binaries bundle both `@cdxgen/cdx-hbom` and the matching `@cdxgen/cdxgen-plugins-bin*` companion helpers for the target platform. `hbom-slim` keeps the dedicated hardware collector (`@cdxgen/cdx-hbom`) but omits the companion plugin bundle when you want the smallest single-file HBOM executable.
 
-The `cbom` and `saasbom` release binaries bundle the Atom analysis stack (`@appthreat/atom` and `@appthreat/atom-parsetools`) plus protobuf export support (`@cdxgen/cdx-proto`, which installs `@bufbuild/protobuf`). As of atom 3, `cbom` and `saasbom` embed a native atom binary and need **no JDK** on linux-amd64, linux-arm64 (glibc), linux-amd64-musl, darwin-arm64, and windows-amd64. On the jar-kind triples (darwin-amd64, windows-arm64, and linux-arm64-musl), the embedded atom still runs on the JVM and requires Java 23+. The bundled atom-parsetools includes the `parsa` platform package for the target, so the JavaScript and TypeScript type maps behind usage evidence are produced natively on every triple that has one. The `obom` release binary bundles the matching platform plugin package, pruned to runtime OS inventory helpers, plus the same protobuf export support. These aliases therefore support `--export-proto --proto-bin-file <file>` without requiring a separate npm install.
+The `cbom` and `saasbom` release binaries bundle the Atom analysis stack (`@appthreat/atom` and `@appthreat/atom-parsetools`) plus protobuf export support (`@cdxgen/cdx-proto`, which installs `@bufbuild/protobuf`). As of atom 3, `cbom` and `saasbom` embed a native atom binary and need no JDK on linux-amd64, linux-arm64 (glibc), linux-amd64-musl, darwin-arm64, and windows-amd64. On the jar-kind triples (darwin-amd64, windows-arm64, and linux-arm64-musl), the embedded atom still runs on the JVM and requires Java 23 or newer. The bundled atom-parsetools includes the `parsa` platform package for the target, so the JavaScript and TypeScript type maps behind usage evidence are produced natively on every triple that has one. The `obom` release binary bundles the matching platform plugin package, pruned to runtime OS inventory helpers, plus the same protobuf export support. These aliases therefore support `--export-proto --proto-bin-file <file>` without requiring a separate npm install.
 
 `cdx-audit` is designed to accelerate upstream dependency review with explainable, evidence-backed risk prioritization. It complements provenance, reproducibility, and manual investigation rather than replacing them. Beyond the basic `cdx-audit --bom bom.json` usage, it supports three reporters (`--report console|json|sarif`), scope selection (`--scope all|required`), trusted-publishing filters (`--include-trusted` and `--only-trusted`), and license policies via `--license-policy`. Non-zero exit codes on findings make it easy to gate CI pipelines. See the [cdx-audit guide](docs/CDX_AUDIT.md) for the full reference.
 
-For AI-heavy repositories, cdxgen also supports an AI-BOM workflow via the `aibom` command or the `-t ai` project type aliases (`ai`, `aibom`, `ai-bom`). This emits AI service/model evidence and pairs naturally with the `ai-bom` BOM-audit category alias for governance, security, performance, AI-agent, and MCP findings.
+For AI-heavy repositories, cdxgen also supports an AI-BOM workflow via the `aibom` command or the `-t ai` project type aliases (`ai`, `aibom`, `ai-bom`). This emits AI service and model evidence and pairs naturally with the `ai-bom` BOM-audit category alias for governance, security, performance, AI-agent, and MCP findings.
 
 For host inventories, `hbom --include-runtime` produces a merged HBOM + OBOM view with strict topology links such as interface-name, driver-module, storage/runtime (including Windows drive letters), and explicit secure-boot trust matches, plus a `host-topology` BOM audit pack for higher-confidence host findings. When the live hardware collector reports missing utilities or permission-sensitive enrichments, use `hbom diagnostics` (or inspect the derived `cdx:hbom:analysis:*` summary properties) before deciding whether a rerun with `--privileged` is justified. On Windows, `--privileged` only helps from an already-elevated session, and a non-administrator over SSH or WinRM is denied every WMI query; see [HBOM permissions](docs/PERMISSIONS.md#hbom-permissions).
+
+</details>
 
 ### Standalone executables (recommended)
 
@@ -218,7 +189,7 @@ Common asset names:
 #### Linux
 
 ```bash
-VERSION="v13.10.0"
+VERSION="v13.11.0"
 ASSET="cdx-audit-linux-amd64"
 BASE_URL="https://github.com/cdxgen/cdxgen/releases/download/${VERSION}"
 
@@ -232,7 +203,7 @@ chmod +x "${ASSET}"
 #### macOS
 
 ```bash
-VERSION="v13.10.0"
+VERSION="v13.11.0"
 ASSET="cdx-audit-darwin-arm64"
 BASE_URL="https://github.com/cdxgen/cdxgen/releases/download/${VERSION}"
 
@@ -246,7 +217,7 @@ chmod +x "${ASSET}"
 #### Windows (PowerShell)
 
 ```powershell
-$Version = "v13.10.0"
+$Version = "v13.11.0"
 $Asset = "cdx-audit-windows-amd64.exe"
 $BaseUrl = "https://github.com/cdxgen/cdxgen/releases/download/$Version"
 
@@ -271,7 +242,7 @@ steps:
     env:
       GH_TOKEN: ${{ github.token }}
     run: |
-      gh release download v13.10.0 \
+      gh release download v13.11.0 \
         --repo cdxgen/cdxgen \
         --pattern 'cdx-audit-linux-amd64' \
         --pattern 'cdx-audit-linux-amd64.sha256'
@@ -408,38 +379,30 @@ import { createBom, submitBom } from "npm:@cdxgen/cdxgen@^13";
 | Generate an OBOM for live-system triage                    | `obom -o obom.json --deep --bom-audit --bom-audit-categories obom-runtime`                                  | [OBOM lessons](docs/OBOM_LESSONS.md)            |
 | Review an offline rootfs for hardening drift               | `cdxgen /absolute/path/to/rootfs -t rootfs -o bom.json --bom-audit --bom-audit-categories rootfs-hardening` | [BOM Audit](docs/BOM_AUDIT.md)                  |
 
-For the full option reference, use `cdxgen --help` or visit [CLI Usage][docs-cli].
+Most BOM work follows the same path from source to a signed, reviewed document. Each step is optional, and every box is a command shipped with cdxgen.
 
-Companion commands also expose built-in help:
+```mermaid
+flowchart LR
+    src[Project, image, purl, or git URL] --> cdxgen[cdxgen or an alias such as cbom, obom, aibom]
+    cdxgen --> evinse[evinse: evidence, reachability, memory safety]
+    evinse --> audit[bom-audit and cdx-audit: findings and priorities]
+    audit --> validate[cdx-validate: structural and compliance checks]
+    validate --> sign[cdx-sign and cdx-verify: authenticity]
+    sign --> convert[cdx-convert: SPDX output]
+    convert --> publish[Dependency-Track or the Transparency Exchange API]
+```
 
-- `cbom --help`
-- `cdx-audit --help`
-- `cdx-validate --help`
-- `cdx-convert --help`
-- `cdx-sign --help`
-- `cdx-verify --help`
-- `cdxgen-secure --help`
-- `cdxi --help`
-- `evinse --help`
-- `obom --help`
-- `saasbom --help`
-- `spdxgen --help`
+For the full option reference, use `cdxgen --help` or visit [CLI Usage][docs-cli]. Every companion command, from `cbom` to `spdxgen`, exposes the same built-in help.
 
-## Example
+## Common usage
 
-Minimal example.
+The smallest useful run scans the current directory and writes `bom.json`.
 
 ```shell
 cdxgen -o bom.json
 ```
 
-The primary positional input can be:
-
-- a local filesystem path (default: current directory)
-- a git URL that cdxgen clones before scanning
-- a package URL (purl) that cdxgen resolves to source and then scans
-
-Common source input examples:
+The primary positional input is a local filesystem path (default: the current directory), a git URL that cdxgen clones before scanning, or a package URL (purl) that cdxgen resolves and then scans.
 
 ```shell
 # Local path
@@ -452,41 +415,14 @@ cdxgen -t java -o bom.json --git-branch main https://github.com/HooliCorp/java-s
 cdxgen -t js -o bom.json "pkg:npm/lodash@4.17.21"
 ```
 
-For a java project. cdxgen would automatically detect maven, gradle, or sbt and build bom accordingly
+For a Java project, cdxgen automatically detects maven, gradle, or sbt and builds the BOM accordingly. Pass `-p` to print the SBOM as a table, and `-r` to recursively generate a single BOM for a multi-language tree.
 
-```shell
-cdxgen -t java -o bom.json
-```
+<details>
+<summary>Input formats and generation options in depth</summary>
 
-To print the SBOM as a table pass `-p` argument.
+A forge tree URL that names a ref and subdirectory is cloned at that ref and scanned inside the subdirectory, so `https://github.com/owner/repo/tree/v1.2.0/src/app` scans `src/app` at the v1.2.0 tag. GitLab's `/-/tree/<ref>/<subdir>` and Bitbucket's `/src/<ref>/<subdir>` forms are read the same way, and `--git-branch` keeps priority over a ref spelled in the URL. This works anywhere cdxgen expects its primary source input, so a git URL can be used in place of `.` or any other local path.
 
-```shell
-cdxgen -t java -o bom.json -p
-```
-
-To recursively generate a single BOM for all languages pass `-r` argument.
-
-```shell
-cdxgen -r -o bom.json
-```
-
-To generate an SBOM directly from a git URL:
-
-```shell
-cdxgen -t java -o bom.json --git-branch main https://github.com/HooliCorp/java-sec-code.git
-```
-
-A forge tree URL that names a ref and subdirectory is cloned at that ref and scanned inside the subdirectory, so `https://github.com/owner/repo/tree/v1.2.0/src/app` scans `src/app` at the v1.2.0 tag. GitLab's `/-/tree/<ref>/<subdir>` and Bitbucket's `/src/<ref>/<subdir>` forms are read the same way, and `--git-branch` keeps priority over a ref spelled in the URL.
-
-This works anywhere cdxgen expects its primary source input, so a git URL can be used in place of `.` or any other local path.
-
-To generate an SBOM from a package URL (purl), cdxgen resolves registry metadata to a repository URL, clones it, and scans it:
-
-```shell
-cdxgen -t js -o bom.json "pkg:npm/lodash@4.17.21"
-```
-
-Supported purl source types: `npm`, `pypi`, `gem`, `cargo`, `pub`, `golang` (resolved through the module host's go-import meta tag, the module proxy named by `GOPROXY`, or the structural github.com and bitbucket.org mapping; the repository recorded is the canonical one the meta tag or proxy names), `github`, `bitbucket`, `maven` (version required), `composer`, and `generic` (with `vcs_url` or `download_url` qualifier). Any other type, such as `nuget`, `hex`, `cocoapods`, `swift`, `conan` or `gitlab`, is refused by both modes.
+A purl input is resolved to a repository, cloned, and scanned. Supported purl source types: `npm`, `pypi`, `gem`, `cargo`, `pub`, `golang` (resolved through the module host's go-import meta tag, the module proxy named by `GOPROXY`, or the structural github.com and bitbucket.org mapping; the repository recorded is the canonical one the meta tag or proxy names), `github`, `bitbucket`, `maven` (version required), `composer`, and `generic` (with `vcs_url` or `download_url` qualifier). Any other type, such as `nuget`, `hex`, `cocoapods`, `swift`, `conan` or `gitlab`, is refused by both modes.
 
 > **Warning:** Repository URLs resolved from registries may be inaccurate or malicious. Review resolved sources before trusting generated output.
 
@@ -503,13 +439,15 @@ Use repeated `--component-type` values to include only selected CycloneDX compon
 cdxgen -t docker alpine:3.20 --spec-version 1.6 --component-type library --component-type data
 ```
 
-To generate SBOM for C or Python, cdxgen uses the bundled atom companion. On linux-amd64, linux-arm64 (glibc), linux-amd64-musl, darwin-arm64, and windows-amd64, atom ships as a native binary and needs no JDK. Only the jar-based triples (darwin-amd64, windows-arm64, and linux-arm64-musl) run atom on the JVM.
+For C or Python, cdxgen uses the bundled atom companion. On linux-amd64, linux-arm64 (glibc), linux-amd64-musl, darwin-arm64, and windows-amd64, atom ships as a native binary and needs no JDK. Only the jar-based triples (darwin-amd64, windows-arm64, and linux-arm64-musl) run atom on the JVM.
 
 ```shell
 cdxgen -t c -o bom.json
 ```
 
-NOTE: On the jar-based triples, atom requires Java >= 23 and is known to freeze with Java 8 or 11, so ensure a suitable version is installed and the JAVA_HOME environment variable is configured correctly. If in doubt, use the cdxgen container image.
+On the jar-based triples, atom requires Java 23 or newer and is known to freeze with Java 8 or 11, so ensure a suitable version is installed and the JAVA_HOME environment variable is configured correctly. If in doubt, use the cdxgen container image.
+
+</details>
 
 ## Universal SBOM
 
@@ -529,44 +467,43 @@ Or use the container image.
 docker run --rm -v /tmp:/tmp -p 9090:9090 -v $(pwd):/app:rw -t ghcr.io/cdxgen/cdxgen -r /app --server --server-host 0.0.0.0
 ```
 
-Use curl or your favorite tool to pass arguments to the `/sbom` route.
+Use curl or your favorite tool to pass arguments to the `/sbom` route. Arguments can be passed either via the query string or as a JSON body; the [server usage][docs-server] page has the full reference.
 
-### Server arguments
+<details>
+<summary>Server request examples</summary>
 
-Arguments can be passed either via the query string or as a JSON body. Please refer to [Server Usage][docs-server]
-
-### Health endpoint
-
-Use the /health endpoint to check if the SBOM server is up and running.
+Check the health endpoint to see whether the server is up.
 
 ```shell
 curl "http://127.0.0.1:9090/health"
 ```
 
-### Scanning a local path
+Scan a local path.
 
 ```shell
 curl "http://127.0.0.1:9090/sbom?path=/Volumes/Work/sandbox/vulnerable-aws-koa-app&multiProject=true&type=js"
 ```
 
-### Scanning a git repo
+Scan a git repo.
 
 ```shell
 curl "http://127.0.0.1:9090/sbom?url=https://github.com/HooliCorp/vulnerable-aws-koa-app.git&multiProject=true&type=js"
 ```
 
-If you need to pass credentials to authenticate.
+Pass credentials to authenticate.
 
 ```shell
 curl "http://127.0.0.1:9090/sbom?url=https://<access_token>@github.com/some/repo.git&multiProject=true&type=js"
 curl "http://127.0.0.1:9090/sbom?url=https://<username>:<password>@bitbucket.org/some/repo.git&multiProject=true&type=js"
 ```
 
-You can POST the arguments.
+POST the arguments as JSON.
 
 ```bash
 curl -H "Content-Type: application/json" http://localhost:9090/sbom -XPOST -d $'{"url": "https://github.com/HooliCorp/vulnerable-aws-koa-app.git", "type": "nodejs", "multiProject": "true"}'
 ```
+
+</details>
 
 ### Review-first dry runs
 
@@ -604,20 +541,9 @@ export FETCH_LICENSE=true
 
 ## Dependency Tree
 
-cdxgen can retain the dependency tree under the `dependencies` attribute for a small number of supported package manifests. These are currently limited to:
+cdxgen can retain the dependency tree under the `dependencies` attribute for the package manifests listed below.
 
-- package-lock.json
-- yarn.lock
-- pnpm-lock.yaml
-- Maven (pom.xml)
-- Gradle
-- Scala SBT
-- Python (requirements.txt, setup.py, pyproject.toml, poetry.lock)
-- .NET (packages.lock.json, project.assets.json, paket.lock, .nuspec/.nupkg)
-- Go (go.mod)
-- PHP (composer.lock)
-- Ruby (Gemfile.lock)
-- Rust (Cargo.lock)
+`package-lock.json`, `yarn.lock`, `pnpm-lock.yaml`, Maven (pom.xml), Gradle, Scala SBT, Python (requirements.txt, setup.py, pyproject.toml, poetry.lock), .NET (packages.lock.json, project.assets.json, paket.lock, .nuspec/.nupkg), Go (go.mod), PHP (composer.lock), Ruby (Gemfile.lock), and Rust (Cargo.lock).
 
 ## Plugins
 
@@ -682,11 +608,12 @@ podman save -q --format oci-archive -o /tmp/slim.tar shiftleft/scan-slim
 cdxgen /tmp/slim.tar -o /tmp/bom.json -t docker
 ```
 
-### Podman in rootless mode
+<details>
+<summary>Podman in rootless mode, and WSL Containers on Windows</summary>
 
-Setup podman in either [rootless][podman-github-rootless] or [remote][podman-github-remote] mode
+#### Podman in rootless mode
 
-Do not forget to start the podman socket required for API access on Linux.
+Set up podman in either [rootless][podman-github-rootless] or [remote][podman-github-remote] mode, and start the podman socket required for API access on Linux.
 
 ```shell
 systemctl --user enable --now podman.socket
@@ -694,7 +621,7 @@ systemctl --user start podman.socket
 podman system service -t 0 &
 ```
 
-### WSL Containers (wslc) on Windows
+#### WSL Containers (wslc) on Windows
 
 On Windows, Docker Desktop is optional when [WSL Containers][wsl-containers-docs] is available. cdxgen automatically uses the `wslc` CLI (included with WSL 2.9.3 or higher) to pull, inspect, and export images whenever the docker CLI is not installed, so image scans such as the below work with just WSL:
 
@@ -704,6 +631,8 @@ cdxgen alpine:latest -t oci -o bom.json
 ```
 
 Set `DOCKER_CMD=wslc` to prefer wslc even when a docker CLI is installed. See [Generating container SBOM on Windows](./ADVANCED.md#generating-container-sbom-on-windows) for requirements, including the nested virtualization needed when Windows itself runs inside a VM.
+
+</details>
 
 ## Generate OBOM for a live system
 
@@ -715,12 +644,14 @@ obom
 # cdxgen -t os
 ```
 
-This feature is powered by osquery, which is [installed](https://github.com/cdxgen/cdxgen-plugins-bin/blob/main/build.sh#L8) along with the binary plugins. cdxgen would opportunistically try to detect as many components, apps, and extensions as possible using the platform-specific default queries under `data/queries*.json`. The Linux profile includes dedicated `sysctl_hardening` and `mount_hardening` snapshots, GTFOBins enrichment for privileged and network-active runtime rows, Secure Boot certificate inventory, and improved npm package discovery. When the optional `trustinspector` helper is available, OBOM collection is further enriched with:
+This feature is powered by osquery, which is [installed](https://github.com/cdxgen/cdxgen-plugins-bin/blob/main/build.sh#L8) along with the binary plugins. cdxgen opportunistically detects as many components, apps, and extensions as possible using the platform-specific default queries under `data/queries*.json`. The Linux profile includes dedicated `sysctl_hardening` and `mount_hardening` snapshots, GTFOBins enrichment for privileged and network-active runtime rows, Secure Boot certificate inventory, and improved npm package discovery.
 
-- macOS code-signing authority, team ID, and notarization assessment metadata for discovered application paths
-- Windows Authenticode signer/timestamp metadata for discovered executable paths
-- Windows WDAC active-policy inventory
-- batched path inspection so large host inventories keep their trust metadata instead of stopping at the first few hundred paths
+<details>
+<summary>Trust enrichment with the optional trustinspector helper</summary>
+
+When the optional `trustinspector` helper is available, OBOM collection also carries macOS code-signing authority, team ID, and notarization assessment metadata for discovered application paths, Windows Authenticode signer and timestamp metadata for discovered executable paths, and the Windows WDAC active-policy inventory. Path inspection is batched, so large host inventories keep their trust metadata instead of stopping at the first few hundred paths.
+
+</details>
 
 Container and rootfs BOMs also summarize how many executable and shared-library file components were discovered outside OS package ownership. Look for `cdx:container:unpackagedExecutableCount` and `cdx:container:unpackagedSharedLibraryCount` in metadata, or use `.unpackagedbins` and `.unpackagedlibs` in `cdxi` for an interactive pivot.
 
@@ -730,7 +661,7 @@ For practical SOC/IR and compliance workflows, see the dedicated [OBOM lessons](
 
 ## Generate Cryptography Bill of Materials (CBOM)
 
-Use the `cbom` alias to generate a CBOM. In addition to keystores and certificates, cdxgen can also derive cryptographic algorithm inventory from JavaScript and TypeScript source by following lightweight constant propagation through common `node:crypto`, WebCrypto, and JWT call sites.
+Use the `cbom` alias to generate a CBOM. One document combines four kinds of evidence: algorithm inventory from source analysis (JavaScript and TypeScript `node:crypto`, WebCrypto, and JWT call sites, plus Java, Go, Python, Rust, Kotlin, .NET, and Scala flows through the evidence tools), certificates and key material from keystores, PEM bundles, and JWK files, protocol and infrastructure configuration from nginx, Apache, OpenSSL, `java.security`, OpenSSH, strongSwan, HAProxy, OpenVPN, WireGuard, Terraform, Kubernetes, cert-manager, Envoy, Istio, and cloud TLS policies, and signing provenance from Sigstore bundles and npm and PyPI provenance statements.
 
 ```shell
 cbom -t java
@@ -738,9 +669,16 @@ cbom -t java
 
 # Add source-derived crypto algorithms for a JS or TS project
 cdxgen --include-crypto -o bom.json /absolute/path/to/js-project
+
+# Scan library internals under node_modules too, attributed to each package
+cdxgen --include-crypto --include-crypto-node-modules -o bom.json .
 ```
 
-When reviewing the result in `cdxi`, use `.cryptos` for the full cryptographic asset view or `.sourcecryptos` to narrow the list to source-derived algorithm components only.
+Every algorithm use keeps one identity across producers, with post-quantum parameter sets and security levels on the post-quantum families, and each key material sighting carries its origin, scope, and encryption state as public facts; private keys never enter the BOM.
+
+When reviewing the result in `cdxi`, use `.cryptos` for the full cryptographic asset view, `.certs` and `.certchain` for certificates and their issuer chains, `.pqc` for the post-quantum migration view grouped by the six actions of the NSA advisory, and `.cryptocsv` to export one row per algorithm use. `.pqcdiff` compares the loaded CBOM with an earlier one, which is how a migration measures its own progress.
+
+The CBOM carries the facts the audit and validation layers grade. The opt-in `cbom-pqc` category (`--bom-audit --bom-audit-categories cbom-pqc`, with `--bom-audit-policy nist-ir-8547` or `cnsa-2.0`) reports migration findings per advisory action, and `cdx-validate --benchmark cbom-completeness` checks that the document answers what a migration plan depends on. See [PQC migration](./docs/PQC_MIGRATION.md) for the workflow and the [CBOM guide](./docs/CBOM_CERTIFICATES.md) for the certificate and key model.
 
 ### Scanning a purl in artifact mode
 
@@ -769,7 +707,7 @@ See [evinse mode](./ADVANCED.md) in the advanced documentation.
 
 ## BOM signing
 
-cdxgen features a best-in-class, native **JSON Signature Format (JSF)** implementation for BOM signing, providing robust authenticity and non-repudiation capabilities. Unlike basic signing tools, our implementation fully supports granular signatures (signing individual components, services, and annotations), parallel Multi-Signatures (`signers`), and sequential Signature Chains (`chain`).
+cdxgen signs BOMs with the JSON Signature Format (JSF) and supports granular signatures (signing individual components, services, and annotations), parallel multi-signatures (`signers`), and sequential signature chains (`chain`).
 
 To enable automatic signing during BOM generation, set the following environment variables:
 
@@ -784,9 +722,10 @@ When signing is configured (`SBOM_SIGN_ALGORITHM` plus a private key), cdxgen si
 
 BOMs signed with cdxgen 13.2.0 or earlier must be re-signed with the current `cdx-sign` before they verify. See [cdx-sign](docs/CDX_SIGN.md#re-signing-boms-from-earlier-releases).
 
-### Advanced Signing with `cdx-sign`
+<details>
+<summary>Advanced signing, validation, and verification commands</summary>
 
-For complex supply chain orchestration, use the bundled `cdx-sign` CLI. This tool allows multiple entities (e.g., a Builder and an Auditor) to co-sign an existing BOM without modifying its original data.
+For complex supply chain orchestration, use the bundled `cdx-sign` CLI. It lets multiple entities (for example a Builder and an Auditor) co-sign an existing BOM without modifying its original data.
 
 ```shell
 # Append a parallel multi-signature (Auditor co-signing) after checking the Builder's signature
@@ -794,17 +733,11 @@ For complex supply chain orchestration, use the bundled `cdx-sign` CLI. This too
 cdx-sign -i bom.json -k auditor_private.pem -a ES256 --key-id "auditor-qa" --mode signers --no-sign-components --verify-existing-with builder_public.pem
 ```
 
-### Validating CycloneDX BOMs
+Use the bundled `cdx-validate` command to validate CycloneDX BOMs against structural, deep, and compliance checks. The [cdx-validate guide](./docs/CDX_VALIDATE.md) has the usage and the benchmark catalog.
 
-Use the bundled `cdx-validate` command to validate CycloneDX BOMs against **structural**, **deep**, and **compliance** checks. Refer to this [document](./docs/CDX_VALIDATE.md) for usage.
-
-### Verifying the signature
-
-Use the bundled `cdx-verify` command to validate BOM signatures. By default, `cdx-verify` performs a **strict deep verification**, meaning it mathematically validates the top-level BOM signature _and_ the signatures of every nested component, service, and annotation against the provided public key. Refer to this [lesson](./docs/LESSON6.md) for the usage of sign and verify commands.
+Use the bundled `cdx-verify` command to check BOM signatures. By default, `cdx-verify` performs strict deep verification: it mathematically validates the top-level BOM signature and the signatures of every nested component, service, and annotation against the provided public key. The [signing lesson](./docs/LESSON6.md) walks through the sign and verify commands.
 
 ```shell
-npm install -g @cdxgen/cdxgen --omit=optional --ignore-scripts --min-release-age=2
-
 # Perform strict deep verification (default)
 cdx-verify -i bom.json --public-key public.key
 
@@ -815,19 +748,14 @@ cdx-verify -i bom.json --public-key auditor_public.key --no-deep
 cdx-verify -i bom.json --public-key builder_public.key --public-key auditor_public.key --require-all
 ```
 
-### Verifying the signature (pnpm)
-
-You can run the verification tools directly using pnpm (no global install needed):
+Both tools also run through pnpm without a global install:
 
 ```shell
 pnpm dlx @cdxgen/cdxgen cdx-verify -i bom.json --public-key public.key
-```
-
-You can also use pnpm to invoke the signing tool:
-
-```shell
 pnpm dlx @cdxgen/cdxgen cdx-sign -i bom.json -k private.key
 ```
+
+</details>
 
 ---
 
@@ -835,7 +763,7 @@ pnpm dlx @cdxgen/cdxgen cdx-sign -i bom.json -k private.key
 
 For node.js projects, lock files are parsed initially, so the SBOM would include all dependencies, including dev ones. An AST parser powered by babel-parser is then used to detect packages that are imported and used by non-test code. Such imported packages would automatically set their scope property to `required` in the resulting SBOM. A package with no observed usage keeps the scope from the lock file, since packages loaded from configuration, bundler entrypoints, stylesheets, or plugins are invisible to import analysis. A package imported only for its TypeScript types is scoped `excluded`, and a package that only such packages depend on is scoped `optional`. You can turn off this analysis by passing the argument `--no-babel`. Scope property would then be set based on the `dev` attribute in the lock file.
 
-Single-file component frameworks are handled natively by this analysis: `.vue` and `.svelte` templates are segmented position-preservingly so script imports recover with correct file and line evidence. For Svelte and SvelteKit, framework usage signals are additionally collected — SvelteKit virtual modules such as `$app/stores` are attributed to `@sveltejs/kit`, `$lib/*` imports resolve through `kit.alias`, `svelte.config.js` adapters and preprocessors, CSS preprocessor packages implied by `<style lang="...">` blocks together with their `@use`/`@import` package references, npm script executables such as `svelte-kit sync` and `svelte-check`, and rune usage (`$state`, `$derived`, ...) which marks `svelte` required even in components that never import it. This works in every installation; when the optional `@appthreat/atom-parsetools` package is present, template expressions also contribute usage occurrences.
+Single-file component frameworks are handled natively by this analysis: `.vue` and `.svelte` templates are segmented position-preservingly so script imports recover with correct file and line evidence. For Svelte and SvelteKit, cdxgen also collects framework usage signals: SvelteKit virtual modules such as `$app/stores` are attributed to `@sveltejs/kit`, `$lib/*` imports resolve through `kit.alias`, `svelte.config.js` adapters and preprocessors are recorded, CSS preprocessor packages implied by `<style lang="...">` blocks are captured together with their `@use`/`@import` package references, npm script executables such as `svelte-kit sync` and `svelte-check` are listed, and rune usage (`$state`, `$derived`, ...) marks `svelte` required even in components that never import it. This works in every installation; when the optional `@appthreat/atom-parsetools` package is present, template expressions also contribute usage occurrences.
 
 This attribute can be later used for various purposes. For example, [dep-scan][depscan-github] uses this attribute to prioritize vulnerabilities. Unfortunately, tools such as dependency track, do not include this feature and might over-report the CVEs.
 
@@ -980,7 +908,7 @@ cdxgen is an OWASP Foundation production project.
 
 ## cdxgen badge
 
-Copy the below block to your markdown files to show your ❤️ for cdxgen.
+Copy the below block to your markdown files to show your support for cdxgen.
 
 ```markdown
 [![SBOM](https://img.shields.io/badge/SBOM-with_%E2%9D%A4%EF%B8%8F_by_cdxgen-FF753D)](https://github.com/cdxgen/cdxgen)

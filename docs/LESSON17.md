@@ -1,8 +1,8 @@
-# Lesson 17 — License Normalization, Enrichment, and Compliance Policies
+# Lesson 17, License Normalization, Enrichment, and Compliance Policies
 
 This lesson shows how cdxgen normalizes license data, enriches it with factual
 metadata, and how to author a **license compliance policy** that turns those
-facts into pass/warn/fail signals — including a CI gate that blocks a build when
+facts into pass/warn/fail signals, including a CI gate that blocks a build when
 a prohibited license is detected.
 
 ## Goal
@@ -39,7 +39,7 @@ To disable these behaviors, set the environment variables
 `CDXGEN_LICENSE_ENHANCE=false` and/or `CDXGEN_LICENSE_ENRICH=false`.
 
 > cdxgen ships only **factual** flags (category, OSI/FSF approval, deprecation).
-> Any legal conclusion — what is "allowed" or "disallowed" — is supplied by you
+> Any legal conclusion, what is "allowed" or "disallowed", is supplied by you
 > through a policy file. cdxgen does not bundle legal opinions.
 
 ## Step 2: Author a policy file

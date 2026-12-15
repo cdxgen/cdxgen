@@ -129,7 +129,7 @@ components; there is no separate CBOM output flag.
 
 Traced assets use the same 1.7 shape as statically detected ones: an
 `assetType`, an `oid`, and an `algorithmProperties` block carrying
-`algorithmFamily` and — for elliptic-curve assets — `ellipticCurve`. An
+`algorithmFamily` and, for elliptic-curve assets, `ellipticCurve`. An
 algorithm without a known OID is left out, as it is for static detection. The
 field reference is in
 [ADVANCED.md](ADVANCED.md#the-shape-of-a-cryptographic-asset-component).

@@ -63,11 +63,11 @@ jq '.components[] | select(any((.properties // [])[]; .name == "cdx:file:kind" a
 
 The `mcp-server` BOM-audit category currently focuses on:
 
-- `MCP-001` — unauthenticated MCP tool exposure over Streamable HTTP
-- `MCP-002` — unauthenticated MCP HTTP server endpoint
-- `MCP-003` — network-exposed non-official MCP server
-- `MCP-008` — build/post-build SBOM contains an MCP config file
-- `AGT-007` — build/post-build SBOM contains an AI instruction or skill file
+- `MCP-001`: unauthenticated MCP tool exposure over Streamable HTTP
+- `MCP-002`: unauthenticated MCP HTTP server endpoint
+- `MCP-003`: network-exposed non-official MCP server
+- `MCP-008`: build/post-build SBOM contains an MCP config file
+- `AGT-007`: build/post-build SBOM contains an AI instruction or skill file
 
 These rules are designed to be conservative and review-friendly:
 

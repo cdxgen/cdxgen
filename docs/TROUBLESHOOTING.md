@@ -146,6 +146,22 @@ cdxgen -t js --no-install-deps -o bom.json .
 
 If the project is extremely sensitive to Node version drift, use a matching cdxgen Node image instead of relying on the host runtime.
 
+## Symptom: cdxgen refuses to install the scanned project's dependencies
+
+### What this often looks like
+
+The scan stops with a message such as `Refusing to run npm install with the dangerous configuration cache in /path/to/.npmrc`, or names a pnpm or Yarn key.
+
+### Why this happens
+
+When cdxgen installs a scanned project's dependencies, the install is kept inside the project. npm always runs with hoisted installs, pnpm runs without a global virtual store and without `pnpmfile`, and Yarn runs with its path ignored. Configuration that points a write target outside the project is refused the same way as a dangerous `.npmrc` key: npm `cache` or `logs-dir`, pnpm `storeDir`, `virtualStoreDir`, `modulesDir`, `lockfileDir`, `cacheDir` or `globalVirtualStoreDir` (from `pnpm-workspace.yaml`, the `pnpm` field of `package.json`, or `.npmrc`), Yarn `cache-folder`, `modules-folder` or `globalFolder`, Yarn `plugins` in `.yarnrc.yml`, and workspace patterns such as `../sibling` that reach outside the tree. Symlinked lockfiles or `node_modules` are refused for the same reason.
+
+### What to do next
+
+1. move the named setting inside the project, or remove it for the scan run
+2. if the project genuinely needs an out-of-tree store or a sibling workspace, install it yourself and rerun with `--no-install-deps`
+3. rerun with `CDXGEN_DEBUG_MODE=debug` to see the full list of refused settings
+
 ## Symptom: OBOM or container inventory is incomplete
 
 This is usually a plugin, permission, or input-shape issue rather than a JSON-writing problem.

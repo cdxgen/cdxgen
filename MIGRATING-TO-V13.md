@@ -121,7 +121,7 @@ export { createBom } from "jsr:@cyclonedx/cdxgen";
 export { createBom } from "jsr:@cdxgen/cdxgen";
 ```
 
-### `metadata.tools` change — action required for dep-scan and similar consumers
+### `metadata.tools` change, action required for dep-scan and similar consumers
 
 cdxgen records itself in `metadata.tools.components[].purl`. After the rename:
 
@@ -141,8 +141,7 @@ cdxgen records itself in `metadata.tools.components[].purl`. After the rename:
    `pkg:npm/%40cdxgen/cdxgen@*` as equivalent during the transition.
 
 This is the same class of consumer-side break as the PyPI name canonicalization
-(see [Package URL canonicalization](#package-url-purl-canonicalization) above) —
-both land in v13 as one story.
+(see [Package URL canonicalization](#package-url-purl-canonicalization) above), and both land in v13 as one story.
 
 ### Container images move too
 
@@ -188,7 +187,7 @@ generation targets. The default remains **1.7**.
 If you previously used `--spec-version 1.4` or `--spec-version 1.5`, you will
 now receive an error message explaining the change.
 
-Note that generating with `--spec-version 1.6` produces a **1.6** document — it
+Note that generating with `--spec-version 1.6` produces a **1.6** document, it
 does not emit 1.4 or 1.5. The 1.4/1.5 output-downgrade logic in
 `lib/stages/postgen/postgen.js` is retained and is still reachable by library
 callers that pass `specVersion: 1.4`/`1.5` to `createBom()`; only the CLI
@@ -289,7 +288,7 @@ out of `node_modules`.
 
 ## Rust-backed stages
 
-> **Placeholder** — later v13 deliverables will document the `cdxrs` binary
+> **Placeholder**, later v13 deliverables will document the `cdxrs` binary
 > here, including how to disable individual Rust-backed steps via
 > `CDXGEN_RS_DISABLE=<subcommand>[,...]` and the JS fallback guarantee.
 
@@ -311,7 +310,7 @@ PyPI package names containing `.` or `_` are now normalized to `-` per
 | `pkg:pypi/jaraco.context@6.1.1`   | `pkg:pypi/jaraco-context@6.1.1`   |
 | `pkg:pypi/jaraco.functools@4.4.0` | `pkg:pypi/jaraco-functools@4.4.0` |
 
-The component `name` field is **not** changed — only the `purl` and `bom-ref`.
+The component `name` field is **not** changed, only the `purl` and `bom-ref`.
 
 ### Golang namespace case normalization
 
@@ -380,7 +379,7 @@ canonical forms. An unmigrated consumer that looks up
 1. **Normalize incoming purls the same way** before lookup. For PyPI, apply
    PEP 503 normalization: lowercase the name and replace runs of `-`, `_`,
    and `.` with a single `-`. The `@cdxgen/cdx-purl` library does this
-   automatically — use `Purl.parse(purlString).toString()` to canonicalize.
+   automatically, use `Purl.parse(purlString).toString()` to canonicalize.
 
 2. **Treat old and new spellings as equivalent during a transition period.**
    When an exact purl match fails, retry with the canonicalized form. This
@@ -416,7 +415,7 @@ revision remains in `cdx:nix:revision`, the NAR hash in `cdx:nix:nar_hash`,
 and the forge download URL in `cdx:nix:download_url`.
 
 The root dependency edge also changes. It previously referenced
-`pkg:nix/flake@latest`, which matched no component in the BOM — a dangling
+`pkg:nix/flake@latest`, which matched no component in the BOM, a dangling
 `dependencies[].ref`. It now points at the real parent component
 (`application:<project>:latest`), so the graph is well-formed.
 
@@ -425,17 +424,17 @@ The root dependency edge also changes. It previously referenced
 v13 adds Zig, Gleam and Mojo, plus bzlmod dependency extraction for Bazel.
 None of them squats an unregistered purl type:
 
-- **Zig** (`build.zig.zon`) — `pkg:generic/...` with a `download_url`
+- **Zig** (`build.zig.zon`), `pkg:generic/...` with a `download_url`
   qualifier and `cdx:purl:proposedType=zig`. Multihash `1220…` digests are
   emitted as SHA-256 `hashes[]` entries; any other hash encoding is kept as a
   `cdx:zig:hash` property rather than guessing an algorithm.
-- **Gleam** (`gleam.toml`, `manifest.toml`) — `pkg:hex/...`. Gleam resolves
+- **Gleam** (`gleam.toml`, `manifest.toml`), `pkg:hex/...`. Gleam resolves
   through Hex, and a Gleam package on Hex _is_ a Hex package, so no new type is
   needed.
-- **Mojo** (`mojoproject.toml`) — Mojo's own packages are `pkg:generic/...`
+- **Mojo** (`mojoproject.toml`), Mojo's own packages are `pkg:generic/...`
   with `cdx:purl:proposedType=mojo`. Conda and PyPI packages pulled in through
   `pixi.lock` keep their existing `pkg:conda` and `pkg:pypi` types.
-- **Bazel bzlmod** (`MODULE.bazel`, `MODULE.bazel.lock`) — dependencies
+- **Bazel bzlmod** (`MODULE.bazel`, `MODULE.bazel.lock`), dependencies
   resolved through bzlmod map to their true ecosystem purl (`pkg:maven` and so
   on) so advisories match. Only Bazel Central Registry modules use
   `pkg:bazel/...`, which is the registered `bazel` type's intended use: its
@@ -464,7 +463,7 @@ The same applies to `CalledMethods`, `ExportedModules`, `GIT_BRANCH`,
 three `privado*` keys. `docs/CUSTOM_PROPERTIES.md` carries the full list.
 
 Container image properties keep their `oci:` namespace and `java:modules` keeps
-its own — both were already namespaced.
+its own, both were already namespaced.
 
 For source evidence, prefer `evidence.occurrences[].location` and
 `evidence.identity[].methods[].value` over matching `internal:SrcFile`; those
@@ -505,7 +504,7 @@ matching native (or jar) payload for their target triple.
 atom 3's reachables slicer uses a new Flux data-flow engine and additionally
 drops sanitised flows, profile-neutralised flows, `<metaClassAdapter>`
 duplicates, and flows terminating in benign builtins. **Reachables counts will
-fall and purl coverage will rise** — this is the intended upstream improvement,
+fall and purl coverage will rise**, this is the intended upstream improvement,
 not a regression. Re-baseline any reachables-based assertions accordingly.
 
 ### `@appthreat/atom-parsetools` is now mandatory for evinse
@@ -567,7 +566,7 @@ See [`docs/ENV.md`](docs/ENV.md) for the Atom/Evinse env-var table
 
 `--tea-publish` uses exit status **3** for a publish failure, distinct from
 other errors. The BOM is written to disk before the publish is attempted, so a
-failure never costs you the SBOM — gate CI on `3` as "generated but not
+failure never costs you the SBOM, gate CI on `3` as "generated but not
 distributed" rather than as a build failure. `--introspect-fail-below` uses
 exit status **4** the same way: the BOM and the reports are written first, and
 the gate means "generated but not good enough", which needs a different
@@ -582,18 +581,18 @@ was collected before the failure.
 These change component counts or add fields, so they are the ones most likely
 to surprise a diff after upgrading.
 
-- **CycloneDX 1.7 `citations`** — a root-level array recording that cdxgen
+- **CycloneDX 1.7 `citations`**, a root-level array recording that cdxgen
   collected the inventory, plus audit findings when `--bom-audit` ran. Stripped
   automatically at `--spec-version 1.6` and below. See
   [Lesson 19](docs/LESSON19.md).
-- **PEP 770 embedded SBOMs** — components a Python distribution declares in its
+- **PEP 770 embedded SBOMs**, components a Python distribution declares in its
   own `.dist-info/sboms/` directory now appear, as dependencies _of_ that
   distribution. On the project's own test fixture this took the component count
   from 1 to 2.
 - **`algorithmFamily` and `ellipticCurve`** on cryptographic assets, with the
   deprecated free-text `curve` retained when a curve cannot be mapped to the
   1.7 enum.
-- **New ecosystems** — Zig, Gleam, Mojo and bzlmod, listed above.
+- **New ecosystems**, Zig, Gleam, Mojo and bzlmod, listed above.
 
 ## Performance
 
@@ -604,7 +603,7 @@ tarball grew ~0.4 MB. Numbers, methodology and what is still unmeasured are in
 ## Deprecations
 
 The Rust fallback paths are **not** scheduled for removal, reversing the
-original v13 plan — measurement did not justify making the binary mandatory.
+original v13 plan, measurement did not justify making the binary mandatory.
 See [docs/DEPRECATIONS.md](docs/DEPRECATIONS.md) for the full schedule and the
 criteria that would have to hold before anything is removed.
 
@@ -644,7 +643,7 @@ banners, the environment-audit table, or other diagnostics.
 
 cdxgen v13 enforces a strict stream contract:
 
-- **stdout** carries the payload only — the BOM document, and only when you ask
+- **stdout** carries the payload only, the BOM document, and only when you ask
   for it on stdout with `-o -`.
 - **stderr** carries every human-readable diagnostic: progress, banners,
   warnings, the environment audit, audit findings, and the debug, thought, and
@@ -699,7 +698,7 @@ a flag and an env var are set.
 
 The live progress region is used only when stderr is an interactive terminal. It
 is disabled automatically for pipes and redirects, under `CI=true`, when `TERM`
-is `dumb` or `unknown`, in server mode, and inside worker threads — in all of
+is `dumb` or `unknown`, in server mode, and inside worker threads, in all of
 those cases each phase prints one plain line when it finishes, and no ANSI
 escape byte is written.
 
@@ -724,8 +723,8 @@ docker run --rm -t -e CDXGEN_NO_PROGRESS=true ... ghcr.io/cdxgen/cdxgen ...
 docker run --rm -t -e CI=true ... ghcr.io/cdxgen/cdxgen ...
 ```
 
-This is not specific to containers — any `-t`-style pseudo-terminal has the same
-effect — but containers are where it surprises people, because the host's `CI`
+This is not specific to containers, any `-t`-style pseudo-terminal has the same
+effect, but containers are where it surprises people, because the host's `CI`
 is silently absent.
 
 ## Trace records changed shape, and now carry phases
@@ -741,8 +740,8 @@ types.
 | ---------- | ---------- | ------------------------------------------------------------------- |
 | `spawn`    | `cmd`      | `command`, `cwd`                                                    |
 | `http`     | `url`      | `protocol`, `host`, `path`, `pathname`                              |
-| `activity` | —          | `identifier`, `kind`, `status`, `target`, `reason`, `networkIntent` |
-| `phase`    | —          | `phase`, `state`, `detail`, `note`, `done`, `total`, `elapsedMs`    |
+| `activity` |,          | `identifier`, `kind`, `status`, `target`, `reason`, `networkIntent` |
+| `phase`    |,          | `phase`, `state`, `detail`, `note`, `done`, `total`, `elapsedMs`    |
 
 A consumer that read `cmd` or `url` gets nothing in v13. Rebuild the URL from
 its parts:

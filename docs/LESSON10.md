@@ -70,8 +70,8 @@ Cargo predictive audit now correlates:
 
 Examples of the resulting BOM-audit rules:
 
-- `INT-012` — native Cargo build surface plus mutable Cargo setup action
-- `INT-013` — native Cargo build surface exercised by Cargo workflow build/test/package steps
+- `INT-012`: native Cargo build surface plus mutable Cargo setup action
+- `INT-013`: native Cargo build surface exercised by Cargo workflow build/test/package steps
 
 ## 5) Investigate the BOM interactively with `cdxi`
 
