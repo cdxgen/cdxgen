@@ -1,4 +1,4 @@
-# Lesson 19 — Recording provenance with CycloneDX 1.7 citations
+# Lesson 19, Recording provenance with CycloneDX 1.7 citations
 
 A BOM asserts a great many things: that a component is present, that it carries
 a particular license, that its integrity hash is what it says. What a BOM has
@@ -7,8 +7,8 @@ inferred from a lockfile, a component copied from a vendor's own SBOM, and a
 component someone typed in by hand all look identical once serialized.
 
 CycloneDX 1.7 adds a root-level `citations` array to close that gap. This lesson
-shows what cdxgen emits, how to read it, how to add your own, and — most
-importantly — the rules that keep a citation from being worse than no citation
+shows what cdxgen emits, how to read it, how to add your own, and, most
+importantly, the rules that keep a citation from being worse than no citation
 at all.
 
 ## Goal
@@ -105,7 +105,7 @@ cdxgen -t python -o bom.json /path/to/venv-project
 ```
 
 Read that as: _demo-pkg itself says these components are inside it._ The
-attribution is the distribution's own purl, not cdxgen's — because cdxgen did
+attribution is the distribution's own purl, not cdxgen's, because cdxgen did
 not infer these components, it copied them from a document the publisher
 shipped. The expression selects exactly the components carrying the matching
 `cdx:embeddedSbom:source` tag, so the citation and the tag stay in agreement.
@@ -117,7 +117,7 @@ path. A BOM travels beyond the machine that built it.
 
 Components fetched with `--tea-fetch` are tagged `cdx:tea:source` and
 `cdx:tea:collection` and cited the same way, attributed to the cdxgen tool
-component that performed the retrieval — a TEA server is not an object in the
+component that performed the retrieval, a TEA server is not an object in the
 BOM, so it cannot be an attribution target. See [Lesson 20](LESSON20.md).
 
 ## 5) Timestamps come from the document, not the clock
@@ -142,7 +142,7 @@ clock as it was constructed, a single BOM could carry several different
 timestamps for one generation run, and every re-render would churn the diff.
 The annotator follows the same rule.
 
-If you build citations yourself, pass `citationTimestamp(bomJson)` — or leave
+If you build citations yourself, pass `citationTimestamp(bomJson)`: or leave
 `timestamp` unset and let `attachCitations` fill it.
 
 ## 6) Adding your own citations
@@ -174,7 +174,7 @@ two collectors making the same claim produce one entry.
 
 ## 7) What happens on downgrade and on export
 
-**`--spec-version 1.6`** — `citations` is a root-level element, and the
+**`--spec-version 1.6`**, `citations` is a root-level element, and the
 per-key downgrade recursion never sees the document root, so it needs an
 explicit strip. cdxgen does that strip before recursing:
 
@@ -187,7 +187,7 @@ If you add a new root-level 1.7 field, add it to `BOM_1_7_ONLY_FIELDS` in
 `lib/stages/postgen/postgen.js` in the same commit as the emitter. Otherwise a
 1.6 run will emit a 1.7 element and fail your consumers' schema validation.
 
-**`--export-proto`** — protobuf models `Citation.pointers` and
+**`--export-proto`**, protobuf models `Citation.pointers` and
 `Citation.expressions` as wrapper messages around a repeated string, while
 canonical JSON uses bare arrays. `@cdxgen/cdx-proto` 2.3.0 converts between the
 two, so citations survive a binary round-trip unchanged:
@@ -206,5 +206,5 @@ both is rejected at decode rather than silently truncated.
 2. Cite what you actually did. cdxgen cites its own inventory and its own audit,
    and stays quiet about license data it merely relayed.
 3. Derive timestamps from the document so BOMs stay reproducible.
-4. Third-party assertions should be attributed to the third party — that is the
+4. Third-party assertions should be attributed to the third party, that is the
    whole point of the feature.

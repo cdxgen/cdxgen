@@ -1,4 +1,4 @@
-# Lesson 8 — Scanning Git URLs and purls with BOM Audit
+# Lesson 8, Scanning Git URLs and purls with BOM Audit
 
 ## Learning Objective
 

@@ -1,4 +1,4 @@
-# evinse — Add evidence and SaaSBOM context to an SBOM
+# evinse, Add evidence and SaaSBOM context to an SBOM
 
 `evinse` enriches an existing CycloneDX BOM with evidence such as occurrences, call stacks, reachability, and service metadata. Source evidence needs atom 4.0.0 or later, which cdxgen installs as an optional dependency.
 
@@ -11,9 +11,9 @@ It is the right tool when you already have a BOM and want to answer questions su
 
 ## Who should use this
 
-- **AppSec engineers** — prioritize exploitable or reachable dependencies
-- **Developers** — understand which dependencies are exercised by the codebase
-- **Platform teams** — generate SaaSBOM-style service evidence from supported projects
+- **AppSec engineers**, prioritize exploitable or reachable dependencies
+- **Developers**, understand which dependencies are exercised by the codebase
+- **Platform teams**, generate SaaSBOM-style service evidence from supported projects
 
 ## Quick start
 
@@ -89,6 +89,7 @@ evinse -i bom.json -o bom.evinse.json -l java --with-data-flow .
 - `py`, `python`
 - `go`, `golang`
 - `rust`, `rust-lang`, `rs`
+- `kotlin`, `kt`
 - `c`, `cpp`
 - `csharp`, `cs`, `dotnet`, `vb`, `vbnet`, `visualbasic`, `f#`, `fs`, `fsharp`
 - `php`, `ruby`, `swift`, `ios`
@@ -259,6 +260,11 @@ list the components that carry findings. For policy review, run
 `cdx-audit --bom bom.evinse.json --direct-bom-audit --categories rusi` (or
 `golem`, or `kosi`); the packs report high-confidence findings in runtime
 code.
+
+The same flags work on the generation path: `cdxgen --evidence
+--memory-safety-sarif <path>` enriches and writes the SARIF document in one
+run for the languages it evidences, and the flag stays out of `cdxgen
+--help` by design because the evinse form is the primary entry point.
 
 ### .NET evidence powered by dosai
 

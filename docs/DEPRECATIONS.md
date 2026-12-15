@@ -23,10 +23,10 @@ warning.
 of the v13 plan.** The plan assumed the Rust surface would keep growing and the
 JS paths would become dead weight. Measurement went the other way:
 
-- `cdxrs fetch` — the 15x improvement attributed to Rust was concurrency. A
+- `cdxrs fetch`: the 15x improvement attributed to Rust was concurrency. A
   JavaScript pool at 16 matches the Rust binary.
-- `cdxrs license` — dropped.
-- `cdxrs evinse` — atom accounts for 89–99.7% of evinse wall time; JavaScript
+- `cdxrs license`: dropped.
+- `cdxrs evinse`: atom accounts for 89–99.7% of evinse wall time; JavaScript
   is under 0.6%. Nothing to move.
 
 With two subcommands wired and no measured advantage large enough to justify
@@ -60,7 +60,7 @@ Already gone; listed so an upgrade failure is diagnosable.
 | ---------------------------------------------- | ---------------------------------------------------------------------- |
 | Node.js < 24                                   | Node.js >= 24                                                          |
 | CycloneDX 1.4/1.5 as a **target** spec version | 1.6 or 1.7. Downgrade _output_ to 1.4/1.5 still works                  |
-| `ghcr.io/cyclonedx/*` images                   | `ghcr.io/cdxgen/*` — see [MIGRATING-TO-V13.md](../MIGRATING-TO-V13.md) |
+| `ghcr.io/cyclonedx/*` images                   | `ghcr.io/cdxgen/*`: see [MIGRATING-TO-V13.md](../MIGRATING-TO-V13.md) |
 | `@cyclonedx/cdxgen` on npm                     | `@cdxgen/cdxgen`                                                       |
 | Node.js 20 container images                    | `cdxgen-alpine-node24`                                                 |
 | `cheerio` dependency                           | Internal extractor; no user-visible change                             |
@@ -83,6 +83,6 @@ stability promise at all, in either direction: it may change shape, change
 names, or be removed in a minor release. Currently:
 
 - `--experimental-mcp-pinning`
-- `--tea-publish` — the TEA publisher API is a draft recommendation, not part
+- `--tea-publish`: the TEA publisher API is a draft recommendation, not part
   of the Beta 2 conformance spec, and will change when the standard lands.
   `--tea-fetch` targets the conformance spec and is not experimental.

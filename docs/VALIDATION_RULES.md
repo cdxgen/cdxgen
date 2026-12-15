@@ -50,8 +50,8 @@ All metadata checks produce `warning`; none can fail the BOM on their own.
 | ------------------------------------------------- | --------- | --------------------------------------------------------------------------------- |
 | `purl.crypto-asset-has-purl`                      | `error`   | A `cryptographic-asset` component has a `purl` (spec forbids it).                 |
 | `crypto.asset-missing-crypto-properties`          | `error`   | A `cryptographic-asset` component lacks `cryptoProperties`.                       |
-| `crypto.algorithm-missing-oid`                    | `error`   | A `cryptographic-asset` of `assetType: algorithm` has no `oid`.                   |
-| `crypto.certificate-missing-algorithm-properties` | `error`   | A `cryptographic-asset` of `assetType: certificate` has no `algorithmProperties`. |
+| `crypto.algorithm-missing-oid`                    | `warning` | A `cryptographic-asset` of `assetType: algorithm` has no `oid`.                   |
+| `crypto.certificate-missing-algorithm-properties` | `warning` | A `cryptographic-asset` of `assetType: certificate` has no `algorithmProperties`. |
 | `purl.invalid-syntax`                             | `error`   | The purl string cannot be parsed.                                                 |
 | `purl.encoded-slash-without-namespace`            | `error`   | An `npm` or `golang` purl contains `%2F` in the name but has no namespace.        |
 | `purl.version-missing-epoch`                      | `error`   | The component `version` does not start with the epoch qualifier value.            |
@@ -86,6 +86,33 @@ They are cdxgen quality checks, not CycloneDX spec violations.
 | `props.npm-missing-tarball`          | `warning` | Some npm components lack `externalReferences.distribution` while others have it.                      |
 | `props.absolute-srcfile-path`        | `warning` | A `internal:SrcFile` property value starts with `/` (absolute path).                                  |
 | `props.suspicious-native-name`       | `warning` | An npm package has a native-sounding name but no `cdx:npm:native_addon` flag. Not emitted; see below. |
+
+## Deep checks without rule ids
+
+Two deep checks report outside the rule registry, because each occurrence
+names its own location in the document. Both set `deepValid` to false, so
+under `--strict` they fail the run with exit code 2, and without `--strict`
+they print on stderr and appear in the JSON report without changing the
+exit code.
+
+**Unresolved crypto references.** A `cryptographic-asset` that depends on or
+provides a `crypto/algorithm/...`, `crypto/key/...`, or similar reference
+must point at a component the document declares. Each broken reference is
+printed as `cdx-validate: unresolved crypto reference at <path>: <ref>` and
+listed in the `cryptoRefErrors` report field. A CBOM from any tool that
+references an algorithm it never defines is a broken CBOM: consumers cannot
+resolve what the document means.
+
+**Duplicate bom-refs.** Two components sharing one `bom-ref` merge into a
+single node of the dependency graph, so every consumer after the parser sees
+one entity where the producer meant two. Each duplicate is printed as
+`cdx-validate: duplicate bom-ref '<ref>' at <paths> (<count> occurrences)`
+and listed in the `duplicateBomRefs` report field with every declaring
+path. Copies that are deliberately the same entity are tolerated: group
+members that share their group's ref, a component that appears both at the
+root and nested, formulation mirrors, and pedigree trees. A policy that
+wants an empty exit on such documents should fix the duplicates rather than
+drop the check.
 
 ## Not covered by these rules
 

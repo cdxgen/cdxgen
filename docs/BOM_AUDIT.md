@@ -113,9 +113,9 @@ The `cargo` rules read the `cdx:cargo:*` properties cdxgen emits for Rust projec
 
 Built-in BOM audit rules now declare an explicit `dry-run-support` tag with one of these values:
 
-- `full` — the rule is expected to evaluate normally in dry-run mode
-- `partial` — the rule can still match, but dry-run BOM generation may omit some supporting metadata
-- `no` — the rule depends on metadata that dry-run intentionally does not collect
+- `full`: the rule is expected to evaluate normally in dry-run mode
+- `partial`: the rule can still match, but dry-run BOM generation may omit some supporting metadata
+- `no`: the rule depends on metadata that dry-run intentionally does not collect
 
 When you run `cdxgen --bom-audit --dry-run`, the BOM audit summary reports how many of the active rules are tagged `no` and how many are tagged `partial`.
 If the summary reports any `partial` or `no` rules, treat the dry-run result as coverage guidance only and re-run without `--dry-run` before treating a clean result as complete.
@@ -124,10 +124,10 @@ If the summary reports any `partial` or `no` rules, treat the dry-run result as 
 
 The audit runs as a post-processing step after BOM generation:
 
-1. **Load rules** — Built-in rules from `data/rules/` are loaded first. If `--bom-audit-rules-dir` is specified, user rules are merged in.
-2. **Evaluate** — Each rule's JSONata `condition` expression is evaluated against the full BOM. Matching components or workflows become findings.
-3. **Report** — Findings are printed to the console with severity icons and optionally embedded as CycloneDX annotations in the output BOM.
-4. **Gate** — In secure mode (`CDXGEN_SECURE_MODE=true`), findings at or above `--bom-audit-fail-severity` cause a non-zero exit code. So does a CI configuration file (GitHub Actions, GitLab CI, Jenkins, CircleCI or Azure Pipelines) that cdxgen found but could not parse, because the audit never saw its contents; cdxgen lists those files before it exits. In secure mode the `bom-audit` and `bom-audit-*` settings of a config file in the working directory are ignored with a warning, so only the command line and `CDXGEN_` environment variables shape the audit.
+1. **Load rules**, Built-in rules from `data/rules/` are loaded first. If `--bom-audit-rules-dir` is specified, user rules are merged in.
+2. **Evaluate**, Each rule's JSONata `condition` expression is evaluated against the full BOM. Matching components or workflows become findings.
+3. **Report**, Findings are printed to the console with severity icons and optionally embedded as CycloneDX annotations in the output BOM.
+4. **Gate**, In secure mode (`CDXGEN_SECURE_MODE=true`), findings at or above `--bom-audit-fail-severity` cause a non-zero exit code. So does a CI configuration file (GitHub Actions, GitLab CI, Jenkins, CircleCI or Azure Pipelines) that cdxgen found but could not parse, because the audit never saw its contents; cdxgen lists those files before it exits. In secure mode the `bom-audit` and `bom-audit-*` settings of a config file in the working directory are ignored with a warning, so only the command line and `CDXGEN_` environment variables shape the audit.
 
 ```
 ┌──────────────────────┐
@@ -158,7 +158,7 @@ The audit runs as a post-processing step after BOM generation:
 | Option                        | Type    | Default | Description                                                                                                                                                               |
 | ----------------------------- | ------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `--bom-audit`                 | boolean | `false` | Enable post-generation security audit                                                                                                                                     |
-| `--bom-audit-rules-dir`       | string  | —       | Directory containing additional YAML rule files (merged with built-in rules). Only the command line or `CDXGEN_BOM_AUDIT_RULES_DIR` may set it; a config file in the scanned tree is ignored with a warning                                                                                            |
+| `--bom-audit-rules-dir`       | string  |,       | Directory containing additional YAML rule files (merged with built-in rules). Only the command line or `CDXGEN_BOM_AUDIT_RULES_DIR` may set it; a config file in the scanned tree is ignored with a warning                                                                                            |
 | `--bom-audit-categories`      | string  | all     | Comma-separated list of rule categories to enable. Unknown categories are rejected, and aliases such as `ai-inventory` and `hbom` expand to their built-in category sets. |
 | `--bom-audit-min-severity`    | string  | `low`   | Minimum severity to report: `low`, `medium`, `high`                                                                                                                       |
 | `--bom-audit-policy`          | string  | `nist-ir-8547` | Post-quantum rule profile for the `cbom-pqc` category: `nist-ir-8547` or `cnsa-2.0`. A pack rule applies only under the profile its `policy` field names; every other category is unaffected |
@@ -192,7 +192,7 @@ When you also pass `--include-runtime`, cdxgen keeps the same predictive-audit s
 
 ## Built-in rule categories
 
-### `ci-permission` — CI/CD Permission Security
+### `ci-permission`: CI/CD Permission Security
 
 Rules that evaluate GitHub Actions, GitLab CI, and other CI/CD workflow data for privilege and supply-chain risks.
 
@@ -214,7 +214,7 @@ Rules that evaluate GitHub Actions, GitLab CI, and other CI/CD workflow data for
 
 The pinning rules CI-001, CI-003 and INT-012 skip a reference that a GitHub Actions lockfile (`actions.lock`) pins, and CI-012 hands repositories that keep such a lockfile to CI-027. A repository that follows GitHub's guidance and writes readable tag refs, relying on the lockfile for pinning, therefore raises no pinning findings once every reference of an onboarded workflow has a lock entry. The lockfile checks are offline: cdxgen compares the workflow files against the lockfile it finds beside them and reports uncovered references, workflows without a pin list, mutable reusable workflow calls, and lockfiles it cannot read. Unlike `gh actions-lock --verify`, these checks do not contact GitHub, so they cannot confirm that a lock entry is still reachable or that its repository identity matches; run `gh actions-lock --verify` for the online half.
 
-### `dependency-source` — Dependency Source Integrity
+### `dependency-source`: Dependency Source Integrity
 
 Rules that check package manager data for non-registry, local, or mutable dependency sources.
 
@@ -232,7 +232,7 @@ Rules that check package manager data for non-registry, local, or mutable depend
 | PKG-013 | low      | Terraform registry module not pinned to an exact version          |
 | PKG-014 | high     | Terraform module source embeds credentials                        |
 
-### `package-integrity` — Package Integrity and Lifecycle
+### `package-integrity`: Package Integrity and Lifecycle
 
 Rules that detect deprecated, yanked, tampered, or suspicious packages.
 
@@ -284,7 +284,7 @@ Beyond the YAML rule matches above, the current rollout also adds a small number
 
 The Python detections are intentionally conservative phase-1 heuristics. They are meant to catch obviously suspicious packaging behavior today while a deeper Python static-analysis path is developed separately.
 
-### `golem-security`, `golem-performance`, `golem-compliance` — Go Evinse semantic evidence review
+### `golem-security`, `golem-performance`, `golem-compliance`: Go Evinse semantic evidence review
 
 Rules that evaluate `cdx:golem:*` properties emitted by `evinse -l go` when the `golem` helper is available. These rules are intended to run after the base Go SBOM has been enriched into `bom.evinse.json`.
 
@@ -437,7 +437,7 @@ Typical reviewer actions:
 - treat a high-confidence finding in a released component as a defect to fix, and the rest of the pack's silence as absence of high-confidence evidence, not absence of risk
 - re-run evinse after the fix; a finding set that survives an unrelated edit is identifiable by the fingerprint, which leaves the line numbers out
 
-### `asar-archive` — Electron ASAR release artifact review
+### `asar-archive`: Electron ASAR release artifact review
 
 Rules that evaluate packaged Electron `.asar` artifacts for dynamic execution, capability overlap, integrity mismatches, nested archive evidence, and Electron signing metadata.
 
@@ -455,7 +455,7 @@ Notes for reviewers:
 - archive-internal paths are normalized to forward slashes, even when the outer archive lives on Windows
 - `cdx:asar:signingScope=header-only` means Electron signing evidence verifies the ASAR header hash scope, not all packed payload bytes
 
-### `host-topology` — Strict HBOM + OBOM host-view correlation
+### `host-topology`: Strict HBOM + OBOM host-view correlation
 
 Rules that only apply when a host BOM contains both hardware inventory and runtime inventory linked by explicit identifiers.
 
@@ -473,7 +473,7 @@ HMX-006 and HMX-007 read `cdx:java:base64IntrinsicExposure`, which cdxgen comput
 
 These rules are intentionally conservative. They rely on derived `cdx:hostview:*` properties produced only from exact, evidence-backed joins such as interface-name equality, driver-module equality, storage device-node or mount-path equality, logical-drive identifiers, and explicit Secure Boot certificate identifiers. They do **not** infer links from fuzzy naming similarity.
 
-### `mcp-server` — MCP server exposure and trust posture
+### `mcp-server`: MCP server exposure and trust posture
 
 Rules that evaluate MCP server inventory emitted from JavaScript/TypeScript source analysis.
 
@@ -493,7 +493,7 @@ Rules that evaluate MCP server inventory emitted from JavaScript/TypeScript sour
 | MCP-012 | critical | MCP server launches a privileged container or mounts a runtime socket |
 | MCP-013 | high     | MCP server launches with host namespace sharing                         |
 
-### `ai-agent` — AI agent instruction and MCP governance
+### `ai-agent`: AI agent instruction and MCP governance
 
 Rules that evaluate AI agent instruction files, skill files, and inferred MCP surfaces referenced only from those files.
 
@@ -509,11 +509,11 @@ Rules that evaluate AI agent instruction files, skill files, and inferred MCP su
 | AGT-008 | critical | AI agent configuration disables sandboxing                                     |
 | AGT-009 | high     | AI agent configuration bypasses permission prompts                             |
 
-### `ai-inventory` — Umbrella alias for AI inventory review
+### `ai-inventory`: Umbrella alias for AI inventory review
 
 Use `ai-inventory` with `--bom-audit-categories` when you want one switch that enables both `ai-agent` and `mcp-server` findings for AI instruction files, skill files, MCP configs, and discovered MCP services.
 
-### `ai-bom` — Preferred umbrella alias for AI-BOM review
+### `ai-bom`: Preferred umbrella alias for AI-BOM review
 
 Use `ai-bom` when you want one switch that enables:
 
@@ -525,14 +525,14 @@ Use `ai-bom` when you want one switch that enables:
 
 This is the recommended category for AI-heavy repositories because it combines prompt/config governance, AI endpoint hygiene, local-model sizing signals, AI instruction review, and MCP exposure checks in one pass.
 
-### `ai-governance` — Prompt/config and model-governance review
+### `ai-governance`: Prompt/config and model-governance review
 
 | Rule    | Severity | Description                                                   |
 | ------- | -------- | ------------------------------------------------------------- |
 | AIG-001 | medium   | Build/post-build SBOM includes a prompt or model-routing file |
 | AIG-002 | medium   | AI inference service is used without an explicit model ID     |
 
-### `ai-security` — AI endpoint transport review
+### `ai-security`: AI endpoint transport review
 
 | Rule    | Severity | Description                                              |
 | ------- | -------- | -------------------------------------------------------- |
@@ -541,7 +541,7 @@ This is the recommended category for AI-heavy repositories because it combines p
 | AIS-003 | high     | Model artifact or source file uses unsafe pickle deserialization. One finding per artifact: reported on the file component, and on a model only when no flagged file stands behind it |
 | AIS-004 | low      | ONNX model artifact file lacks exporter provenance       |
 
-### `ai-performance` — Local-model capacity and sizing review
+### `ai-performance`: Local-model capacity and sizing review
 
 | Rule    | Severity | Description                                           |
 | ------- | -------- | ----------------------------------------------------- |
@@ -587,13 +587,13 @@ The AI, MCP, and AI-agent rule sets now carry standards metadata that can be sur
 
 Typical reviewer use:
 
-- **acceptable** — localhost-only, official SDK or config, explicit auth posture, no inline credentials
-- **needs review** — public endpoint references, non-official wrappers, tunneled exposure, or undeclared MCP/config references
-- **block** — inline credentials, unauthenticated public MCP endpoints, or confused-deputy / token-passthrough indicators
+- **acceptable**, localhost-only, official SDK or config, explicit auth posture, no inline credentials
+- **needs review**, public endpoint references, non-official wrappers, tunneled exposure, or undeclared MCP/config references
+- **block**, inline credentials, unauthenticated public MCP endpoints, or confused-deputy / token-passthrough indicators
 
 Treat these mappings as reviewer guidance rather than a full certification crosswalk.
 
-### `obom-runtime` — Operational Runtime and Host Posture
+### `obom-runtime`: Operational Runtime and Host Posture
 
 Rules that evaluate OBOM runtime components from osquery-derived host telemetry for persistence, endpoint control gaps, suspicious startup/runtime behavior, Linux GTFOBins-enriched activity, hardening drift, and Windows LOLBAS / ATT&CK-aligned abuse patterns.
 
@@ -644,7 +644,7 @@ Recent additions broaden the Linux and trust-aware host coverage:
 | OBOM-MAC-006 | medium   | macOS running app launches from Downloads, Desktop, or temp path     |
 | OBOM-MAC-007 | high     | macOS startup or application artifact failed notarization assessment |
 
-### `hbom-security`, `hbom-performance`, `hbom-compliance` — Hardware inventory review
+### `hbom-security`, `hbom-performance`, `hbom-compliance`: Hardware inventory review
 
 Rules that evaluate CycloneDX HBOMs generated by `cdxgen -t hbom` (or the dedicated `hbom` command output when later passed to `cdx-audit`) for hardware security posture, performance degradation signals, and governance completeness.
 
@@ -656,7 +656,7 @@ When you run `cdxgen -t hbom --bom-audit` without specifying categories, cdxgen 
 
 You can also use the alias `hbom` with `--bom-audit-categories` to enable the full HBOM review pack in one switch.
 
-#### `hbom-security` — Hardware security posture
+#### `hbom-security`: Hardware security posture
 
 | Rule    | Severity | Description                                                    |
 | ------- | -------- | -------------------------------------------------------------- |
@@ -674,7 +674,7 @@ Typical reviewer actions:
 - move wireless links to WPA2/WPA3-class protections and confirm SSID policy
 - share redacted HBOMs externally unless raw identifiers are explicitly required
 
-#### `hbom-performance` — Hardware capacity and degradation signals
+#### `hbom-performance`: Hardware capacity and degradation signals
 
 | Rule    | Severity | Description                                                     |
 | ------- | -------- | --------------------------------------------------------------- |
@@ -696,7 +696,7 @@ Typical reviewer actions:
 - replace batteries or adjust charging policy for mobile devices with poor health
 - investigate link negotiation, cabling, switch policy, and memory-online drift before blaming application performance alone
 
-#### `hbom-compliance` — Governance and evidence completeness
+#### `hbom-compliance`: Governance and evidence completeness
 
 | Rule    | Severity | Description                                               |
 | ------- | -------- | --------------------------------------------------------- |
@@ -737,7 +737,7 @@ Windows HBOMs are covered by the same packs, driven by the properties the Window
 - HBC-008 (`fwupdmgr`) and the EDID and DRM ids behind HBC-010 stay Linux-only: Windows has no such command whose absence could be reported.
 - HMX-003 does not fire on a Windows host view whose drive-letter volumes link to the osquery `logical_drives` rows.
 
-### `rootfs-hardening` — Offline host and golden-image hardening review
+### `rootfs-hardening`: Offline host and golden-image hardening review
 
 Rules that evaluate reconstructed root filesystems, mounted images, and other offline host snapshots for repository trust, privileged helpers, stale trust anchors, and suspicious service definitions.
 
@@ -754,7 +754,7 @@ Generated image and rootfs BOMs also carry `cdx:container:unpackagedExecutableCo
 | RFS-005 | critical | Offline service executes from writable or temporary path        |
 | RFS-006 | high     | Offline service pre-start step fetches or shells remote content |
 
-### `container-risk` — Container Escape, Privilege, and Post-Exploit Tooling
+### `container-risk`: Container Escape, Privilege, and Post-Exploit Tooling
 
 Rules that evaluate collected container executables against GTFOBins-derived enrichment plus MITRE ATT&CK for Containers, Peirates/CDK/DEEPCE playbook knowledge, and Docker seccomp guidance to highlight container breakout helpers, privileged execution primitives, offensive toolkits, and seccomp-sensitive escape helpers.
 
@@ -771,7 +771,7 @@ When a finding or count summary needs manual follow-up, import the BOM into `cdx
 | CTR-007 | medium   | Container image includes seccomp-sensitive namespace escape helper  |
 | CTR-008 | medium   | Container dependency relies on the mutable 'latest' tag             |
 
-### `vscode-extension` — VS Code Extension Security
+### `vscode-extension`: VS Code Extension Security
 
 Rules that evaluate VS Code extension metadata for install-time execution, always-on activation, workspace trust posture, and privileged capabilities.
 
@@ -786,7 +786,7 @@ Rules that evaluate VS Code extension metadata for install-time execution, alway
 | VSC-011 | medium   | Extension was installed from a local `.vsix` file                   |
 | VSC-012 | high     | Two copies of one extension build have different entry files       |
 
-### `chrome-extension` — Chromium Browser Extension Security
+### `chrome-extension`: Chromium Browser Extension Security
 
 Rules that evaluate Chrome/Chromium/Edge/Brave extension metadata for broad site access, request interception, early script injection, autofill, and capability-derived risk posture (file/device/code-injection/fingerprinting).
 
@@ -1030,7 +1030,7 @@ Rules that evaluate certificate assets in a CBOM for expiry and trust-validation
 | CBC-001 | high     | Certificate's `notValidAfter` is in the past (compared with `$now()` at audit time) |
 | CBC-002 | medium   | Certificate expires within 30 days                                                  |
 
-### `cbom-pqc` — post-quantum migration review (opt-in)
+### `cbom-pqc`: post-quantum migration review (opt-in)
 
 The post-quantum migration pack reads the facts cdxgen writes about the transition (#4950 to #4959): the IR 8547 class and transition dates on each classified asset, the CNSA status, the TLS default key exchange and its migration target, the replacement algorithm and API, and the agility facts. It is an opt-in category, so a default audit cannot mix migration findings into the misuse findings; select it with `--bom-audit-categories cbom-pqc` in cdxgen or `--categories cbom-pqc` in `cdx-audit`. The `--bom-audit-policy` option of cdxgen and the `--policy` option of `cdx-audit` select the profile: `nist-ir-8547` (the default) or `cnsa-2.0`. A rule of a pack applies only when its `policy` field names the active profile; rules of every other category are unaffected, and turning the pack on leaves the `cbom-security` findings of a scan unchanged.
 
@@ -1266,7 +1266,7 @@ Dry-run BOM audit is intentionally conservative:
 1. formulation findings are complete only to the extent that the generated BOM captured the relevant metadata
 2. predictive dependency audit is limited to candidate-target planning
 3. registry metadata enrichment, upstream repository cloning, and child SBOM generation are skipped
-4. categories that depend heavily on predictive upstream inspection—especially parts of `package-integrity`—will produce fewer findings than a normal run
+4. categories that depend heavily on predictive upstream inspection, especially parts of `package-integrity`, will produce fewer findings than a normal run
 
 **Q: Can I disable specific built-in rules?**
 

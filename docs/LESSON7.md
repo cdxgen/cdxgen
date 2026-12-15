@@ -1,4 +1,4 @@
-# Lesson 7 — Validating an SBOM against OWASP SCVS and the EU CRA
+# Lesson 7, Validating an SBOM against OWASP SCVS and the EU CRA
 
 ## Learning Objective
 
@@ -6,9 +6,9 @@ In this lesson we will produce a CycloneDX SBOM, sign it, and run it through
 the new `cdx-validate` CLI to measure how well it satisfies two major
 supply-chain compliance frameworks:
 
-- **OWASP SCVS (Software Component Verification Standard)** — levels L1, L2
+- **OWASP SCVS (Software Component Verification Standard)**, levels L1, L2
   and L3.
-- **EU Cyber Resilience Act (CRA)** — SBOM expectations derived from Annex I
+- **EU Cyber Resilience Act (CRA)**, SBOM expectations derived from Annex I
   and the ENISA guidance.
 
 By the end, you will be able to:
@@ -70,8 +70,8 @@ You will see three sections:
    ```
 3. A table listing each failing control and its remediation.
 
-Failing controls typically include **`SCVS-2.4` — SBOM is signed** (we
-haven't signed it yet) and **`SCVS-2.16` — copyrights** (cdxgen only
+Failing controls typically include **`SCVS-2.4`: SBOM is signed** (we
+haven't signed it yet) and **`SCVS-2.16`: copyrights** (cdxgen only
 records copyrights when `FETCH_LICENSE=true`).
 
 ## Step 3: Sign the SBOM and re-validate
@@ -118,13 +118,13 @@ particular, `cdx-audit` can inspect upstream repositories and surface workflow,
 publishing, provenance, and source-correlation signals that are useful when
 reviewing controls such as:
 
-- `SCVS-2.8` — SBOM is analyzed for risk
-- `SCVS-3.3` — Application uses CI build pipeline
-- `SCVS-3.6` — No arbitrary code execution
-- `SCVS-4.10` — Version-to-source correlation
-- `SCVS-4.11` — Package repository auditability
-- `SCVS-6.1` — Point of origin verifiable
-- `SCVS-6.2` — Chain of custody auditable
+- `SCVS-2.8`: SBOM is analyzed for risk
+- `SCVS-3.3`: Application uses CI build pipeline
+- `SCVS-3.6`: No arbitrary code execution
+- `SCVS-4.10`: Version-to-source correlation
+- `SCVS-4.11`: Package repository auditability
+- `SCVS-6.1`: Point of origin verifiable
+- `SCVS-6.2`: Chain of custody auditable
 
 Run predictive audit against the same BOM:
 
@@ -202,7 +202,7 @@ cdx-validate -i bom.json -r annotations -o bom-annotated.json
 ```
 
 Downstream tooling (including the `bom-audit` engine in cdxgen itself) can
-read these annotations directly — there is no separate format to parse.
+read these annotations directly, there is no separate format to parse.
 
 ## Step 7: Wire it all together in CI
 
@@ -247,6 +247,6 @@ to GitHub so reviewers can triage failures directly in the Security tab.
 - The full rule catalog (with per-control severity and SCVS level) is
   documented in [`CDX_VALIDATE.md`](./CDX_VALIDATE.md).
 - Combine `cdx-validate` with `bom-audit` (see [`BOM_AUDIT.md`](./BOM_AUDIT.md))
-  — both tools share the same annotations format.
+ , both tools share the same annotations format.
 - For reproducible build + sign + validate pipelines across multiple
   signers see [`LESSON6.md`](./LESSON6.md).

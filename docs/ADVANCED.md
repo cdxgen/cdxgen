@@ -256,7 +256,7 @@ When the classification is weak (`CLEAR`, `GREEN`, or `AMBER`), cdxgen redacts k
 
 ## PEP 770 embedded SBOMs (Python)
 
-[PEP 770](https://peps.python.org/pep-0770/) (Final, 2025) lets a Python distribution carry one or more SBOM documents in a reserved `<dist>.dist-info/sboms/` directory. There is no metadata field — presence in the directory is the sole signal — and both CycloneDX and SPDX are permitted.
+[PEP 770](https://peps.python.org/pep-0770/) (Final, 2025) lets a Python distribution carry one or more SBOM documents in a reserved `<dist>.dist-info/sboms/` directory. There is no metadata field, presence in the directory is the sole signal, and both CycloneDX and SPDX are permitted.
 
 cdxgen discovers embedded SBOMs in installed distributions (`site-packages/<dist>.dist-info/sboms/*`) and inside wheels, and merges them into the Python BOM:
 
@@ -269,7 +269,7 @@ The embedded data is untrusted third-party input: cdxgen bounds its size (docume
 
 The same 5 MiB bound applies to every metadata file cdxgen reads out of an archive without extracting it, such as a wheel's `METADATA` or a `.nupkg` package's `.nuspec`. The bound counts the bytes that actually come out of the decompressor, not the size the archive declares, so an entry that inflates past it is skipped.
 
-## TEA — Transparency Exchange API
+## TEA, Transparency Exchange API
 
 The [Transparency Exchange API](https://github.com/CycloneDX/transparency-exchange-api) (ECMA TC54 TG1) is a standard for exchanging transparency artefacts (SBOMs, VEX, attestations) between systems. The consumer API is the current conformance base (spec version 0.4.0); the publisher API exists as a **draft recommendation** in `spec/publisher/` and is subject to change.
 
@@ -279,7 +279,7 @@ The [Transparency Exchange API](https://github.com/CycloneDX/transparency-exchan
 cdxgen -t js /path/to/repo --tea-fetch urn:tei:uuid:cdxgen.github.io:d4d9f54a-abcf-11ee-ac79-1a52914d44b1
 ```
 
-cdxgen resolves the TEI via `/.well-known/tea` discovery (HTTPS only, per the spec), selects the endpoint with the highest matching API version and priority, resolves the TEI to a product release, downloads the latest Collection's BOM artifacts, and merges the upstream components into the generated BOM. Fetched components are tagged `cdx:tea:source` / `cdx:tea:collection` and carry a CycloneDX 1.7 citation. The merge uses the same rule as PEP 770: the upstream document is a stronger assertion than cdxgen's inference, so it wins on conflict and the conflict is recorded rather than discarded. A fetch failure only warns — the locally generated BOM stands.
+cdxgen resolves the TEI via `/.well-known/tea` discovery (HTTPS only, per the spec), selects the endpoint with the highest matching API version and priority, resolves the TEI to a product release, downloads the latest Collection's BOM artifacts, and merges the upstream components into the generated BOM. Fetched components are tagged `cdx:tea:source` / `cdx:tea:collection` and carry a CycloneDX 1.7 citation. The merge uses the same rule as PEP 770: the upstream document is a stronger assertion than cdxgen's inference, so it wins on conflict and the conflict is recorded rather than discarded. A fetch failure only warns; the locally generated BOM stands.
 
 Every checksum a Collection declares must match, and an artifact whose checksums all use algorithms this client cannot compute is rejected rather than merged unverified: remote content whose integrity was asserted and then not checked is worse than fetching nothing. An artifact that declares no checksum at all is a publisher decision, and is merged with a warning. Documents over 5 MiB are skipped, as with PEP 770. At most 32 BOM documents are downloaded from one Collection, and at most 100,000 components and dependencies are merged from them; further documents are skipped with a warning. The `cdx:tea:source` label is the artifact URL without its query and fragment when that fits in 256 characters, and the artifact name otherwise.
 
@@ -396,13 +396,12 @@ comments in `data/rules/build-fidelity.yaml`.
 The build-fidelity rules are one input of build introspection, the feature
 that turns them into a verdict. Run with `--introspect` (or
 `--profile introspect`, or `CDXGEN_INTROSPECT=true`) and cdxgen joins three
-evidence sources — the build ledger it recorded during the run, the
-build-fidelity rule findings, and the ecosystem markers it finds on disk —
-into a per-ecosystem fidelity verdict, an overall score, and a ranked list of
+evidence sources (the build ledger it recorded during the run, the
+build-fidelity rule findings, and the ecosystem markers it finds on disk) into a per-ecosystem fidelity verdict, an overall score, and a ranked list of
 remediations. Introspection measures the environment the user actually has: it
 never installs dependencies and never implies `--bom-audit`. The full feature
-page — tiers, report anatomy, the agent loop, and a worked degraded-to-repaired
-transition with both real reports — lives in
+page, tiers, report anatomy, the agent loop, and a worked degraded-to-repaired
+transition with both real reports, lives in
 [docs/INTROSPECTION.md](./INTROSPECTION.md).
 
 A degraded run looks like this:
@@ -421,13 +420,13 @@ gain, and reproduces the exact invocation:
 ````markdown
 # cdxgen build introspection
 
-Overall: manifest (45/100) — the SBOM is missing transitive dependencies for java; 2 remediation(s) proposed.
+Overall: manifest (45/100), the SBOM is missing transitive dependencies for java; 2 remediation(s) proposed.
 
 ## What to fix
 
 ### 1. Maven build failed; only the direct dependencies declared in pom.xml were captured
 
-- Remediation: `jvm.maven.manifest-fallback` (source: ledger) — ecosystem: `java`, confidence: high
+- Remediation: `jvm.maven.manifest-fallback` (source: ledger), ecosystem: `java`, confidence: high
 - Score: 45 → 100 (tier `resolved`); expected overall gain: +55.00
 - Also resolves: `BF-JVM-001`
 
@@ -466,7 +465,7 @@ see `docs/CLI.md`.
 
 cdxgen follows a strict stream contract:
 
-- **stdout** carries the payload only — the BOM document when no `-o` file is
+- **stdout** carries the payload only, the BOM document when no `-o` file is
   given, or when you use `-o -` to write the BOM to stdout.
 - **stderr** carries every diagnostic: progress, banners, warnings, the
   environment audit table, audit findings, and debug/trace logs.
@@ -832,10 +831,10 @@ crates.io asks automated clients for [at most one request per second, made seria
 
 To avoid the wait, cdxgen reads the local Cargo registry under `CARGO_HOME` (default `~/.cargo`) before it asks crates.io. Two things there answer most of the question:
 
-- `registry/src/<registry>/<name>-<version>/Cargo.toml` — the manifest Cargo normalised at publish time, carrying the license, description, repository, homepage and minimum Rust version.
-- `registry/index/<registry>/.cache/...` — the sparse index, carrying the checksum, feature table, yanked flag and publish time.
+- `registry/src/<registry>/<name>-<version>/Cargo.toml`: the manifest Cargo normalised at publish time, carrying the license, description, repository, homepage and minimum Rust version.
+- `registry/index/<registry>/.cache/...`: the sparse index, carrying the checksum, feature table, yanked flag and publish time.
 
-A crate answered this way is marked `cdx:cargo:metadataSource=local-registry` and costs no request. Crates the local registry cannot account for — typically ones the lockfile pins but the build never compiled — still go to crates.io, one per second.
+A crate answered this way is marked `cdx:cargo:metadataSource=local-registry` and costs no request. Crates the local registry cannot account for, typically ones the lockfile pins but the build never compiled, still go to crates.io, one per second.
 
 ```shell
 # Populate the local registry first, and the SBOM run does far less network I/O
@@ -1001,7 +1000,7 @@ In `ghcr.io/cdxgen/cdxgen`, everything under `/opt`, including the sdkman candid
 
 ### Pinning JVM build tools
 
-The JVM build tools themselves can be pinned the same way by appending an sdkman version to the tool type. cdxgen installs exactly that version with sdkman, sets `MAVEN_HOME`/`GRADLE_HOME`/`SBT_HOME` plus the matching command variables, and uses it for dependency resolution — overriding any wrapper scripts the project may contain.
+The JVM build tools themselves can be pinned the same way by appending an sdkman version to the tool type. cdxgen installs exactly that version with sdkman, sets `MAVEN_HOME`/`GRADLE_HOME`/`SBT_HOME` plus the matching command variables, and uses it for dependency resolution, overriding any wrapper scripts the project may contain.
 
 ```shell
 cdxgen -t maven3.9.9 -t java17     # Maven 3.9.9 plus a Temurin 17 JDK
@@ -1018,7 +1017,7 @@ With the `jvm-tool-setup` feature flag, cdxgen can also derive the toolchain fro
 cdxgen --feature-flags jvm-tool-setup -t java /src
 ```
 
-In this mode, versions are read from a `.sdkmanrc` file, the `MAVEN_VERSION`/`GRADLE_VERSION`/`SBT_VERSION`/`SCALA_VERSION` environment hints used by container images, and Gradle/Maven wrapper properties or sbt's `project/build.properties`. Projects that pin a tool through a wrapper are left alone — the wrapper provisions its own distribution — and only JDK compatibility is checked. Repositories that use a tool without a wrapper get a sensible default installed when no usable command exists.
+In this mode, versions are read from a `.sdkmanrc` file, the `MAVEN_VERSION`/`GRADLE_VERSION`/`SBT_VERSION`/`SCALA_VERSION` environment hints used by container images, and Gradle/Maven wrapper properties or sbt's `project/build.properties`. Projects that pin a tool through a wrapper are left alone, the wrapper provisions its own distribution, and only JDK compatibility is checked. Repositories that use a tool without a wrapper get a sensible default installed when no usable command exists.
 
 Since the versions come from the repository, review them before scanning code you do not trust: a repository can ask for an old build tool, and cdxgen would install and run it. Use `--dry-run` to see the toolchain first.
 
@@ -1082,7 +1081,7 @@ Maven Central answers heavy consumers with HTTP 429 and keeps an IP blocked for 
 - A jar also carries its own metadata: the `pom.xml` under `META-INF/maven` inside it, chosen by the `pom.properties` that matches the jar's own coordinates even in a shaded jar, and the `Bundle-License` the MANIFEST names. Both are read in the local phase, before any remote POM, and a licence the package already has always wins.
 - License enrichment fetches POMs remotely only with `FETCH_LICENSE=true`, and never for snapshots or the project's own modules.
 - A Maven reactor is resolved once, from its aggregator: the recursive `dependency:tree` writes one tree per module, and a member `pom.xml` whose tree came back is not run again. Poms outside the reactor, and every pom after a failed aggregator run, still run on their own.
-- After the first 429, cdxgen stops contacting that host for ten minutes, or for as long as `Retry-After` asks, and prints one warning.
+- After the first 429, cdxgen stops contacting that host for ten minutes, or for as long as `Retry-After` asks, and prints one warning. The jar hash search on central.sonatype.com treats a throttled client the same way: that host answers an over-eager consumer with HTTP 404 and a `Retry-After` header, so a 404 that carries `Retry-After` opens the same circuit as a 429, while a 404 without the header stays a genuine miss. Only the `Retry-After` header turns a 404 into a throttle; rate-limit reset headers that some hosts send with every answer never do.
 - The build tools are stopped as well. When Maven, Gradle or sbt reports an HTTP 429 from its repository, cdxgen runs no further resolution with that tool in the scan: no text-format `dependency:tree` retry, no parent `-N` retry, no Maven run for the remaining pom files, no `copy-dependencies`, no further Gradle task or properties round, no per-subproject sbt retry and no further sbt build. The direct dependencies each remaining `pom.xml` declares are still parsed. Mill and scala-cli resolve in one run, which is reported the same way. In every case one warning names the setting that moves that tool to a mirror: a `<mirror>` in the Maven `settings.xml` or `MVNW_REPOURL` for the wrapper, a repository in a Gradle init script, `~/.sbt/repositories` with `-Dsbt.override.build.repos=true` for sbt, or Coursier's `mirror.properties` with `central.from` and `central.to` for Mill and scala-cli, where several `from` URLs are separated by semicolons. The finding is recorded under the `build.rate-limited` remediation, and a 429 is never read as a missing artifact.
 
 When enrichment needs the network and Central is limiting you, point cdxgen at a repository manager or a mirror, and keep the build tools away from Central:
@@ -1300,7 +1299,7 @@ For service-oriented evidence collection, use the `saasbom` alias or the dedicat
 
 A CBOM is not an SBOM with a different component type. `cryptographic-asset`
 components are described by `cryptoProperties` rather than by a purl, and they
-intentionally carry **no purl at all** — an algorithm is not a package. This is
+intentionally carry **no purl at all**, an algorithm is not a package. This is
 what one looks like:
 
 ```json
@@ -1331,7 +1330,7 @@ what one looks like:
 
 #### `algorithmFamily` (CycloneDX 1.7)
 
-`algorithmFamily` is a closed enum of 77 values (`AES`, `SHA-2`,
+`algorithmFamily` is a closed enum of 99 values (`AES`, `SHA-2`,
 `ML-DSA`, `RSASSA-PSS`, `ChaCha20`, `bcrypt`, …), defined in
 `data/cryptography-defs.schema.json`. cdxgen resolves it from the detected
 algorithm name in three stages:
@@ -1344,8 +1343,7 @@ algorithm name in three stages:
    signature scheme is the family and the hash is a parameter of it.
 
 **When no rule matches, the field is left unset.** The algorithm is still fully
-identified by its OID and name, and a wrong family is worse than an absent one —
-it would silently mis-group assets in any query that pivots on family.
+identified by its OID and name, and a wrong family is worse than an absent one, since it would silently mis-group assets in any query that pivots on family.
 
 #### `primitive` comes from the algorithm, not the call
 
@@ -1460,8 +1458,8 @@ authenticated composite as unauthenticated CBC.
 
 1.7 replaces the free-text `curve` with an `ellipticCurve` enum using namespaced
 names (`nist/P-256`, `secg/secp256k1`, `brainpool/brainpoolP256r1`,
-`other/Ed25519`, `bls/BLS12-381`). cdxgen maps the common aliases — `P-256`,
-`prime256v1`, `secp256r1` and `P256` all resolve — and:
+`other/Ed25519`, `bls/BLS12-381`). cdxgen maps the common aliases, `P-256`,
+`prime256v1`, `secp256r1` and `P256` all resolve, and:
 
 > when a curve name cannot be mapped to the enum, cdxgen writes the deprecated
 > free-text `curve` instead of dropping it.
@@ -1762,7 +1760,7 @@ Replace `:v13` with a release version tag or sha256 hash for fine-grained contro
 
 ## cdxgen badge
 
-Copy the below block to your markdown files to show your ❤️ for cdxgen.
+Copy the below block to your markdown files to show your support for cdxgen.
 
 ```markdown
 [![SBOM](https://img.shields.io/badge/SBOM-with_%E2%9D%A4%EF%B8%8F_by_cdxgen-FF753D)](https://github.com/cdxgen/cdxgen)

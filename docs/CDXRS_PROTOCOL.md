@@ -1,4 +1,4 @@
-# cdxrs — Rust-native CycloneDX tooling for cdxgen
+# cdxrs, Rust-native CycloneDX tooling for cdxgen
 
 This document specifies the protocol, exit codes, environment variables, and
 extension points for the `cdxrs` Rust binary. Every Track B/C/D deliverable
@@ -32,7 +32,7 @@ cdxgen (JS)
 ### Library/binary split (mandatory)
 
 All logic lives in `src/lib.rs` modules. `src/main.rs` is argument parsing
-plus thin dispatch — it contains no business logic and has no `std::process::exit`
+plus thin dispatch; it contains no business logic and has no `std::process::exit`
 calls outside of the dispatch return. This is what makes the eventual napi-rs
 move cheap.
 
@@ -161,7 +161,7 @@ A build without the `capabilities` array has none. cdxgen reads it through
 6. **Add the subcommand to `cdxrsDisabled` coverage** if it should be
    individually disableable via `CDXGEN_RS_DISABLE`.
 
-7. **Write tests** — unit tests in the `.rs` file, and a bridge test with a
+7. **Write tests**, unit tests in the `.rs` file, and a bridge test with a
    fake binary fixture covering at least success and one failure mode.
 
 ## Testing against a locally-built binary
@@ -177,15 +177,15 @@ node bin/cdxgen.js --version --verbose                   # => cdxrs 3.0.0 (avail
 
 Two notes, because the obvious approaches do not work:
 
-- **`pnpm link` does not help.** Binary discovery is purely path-based —
-  `<pluginsDir>/<tool>/<tool>-<platform>-<arch>` — and the version pinned in
+- **`pnpm link` does not help.** Binary discovery is purely path-based:
+  `<pluginsDir>/<tool>/<tool>-<platform>-<arch>`, and the version pinned in
   `package.json` is only used to construct npx/global-store paths, so aligning it
   does nothing for local testing. The platform packages' `plugins/` directories
   are also empty in git (binaries are build artifacts), so linking one yields an
   empty plugins dir.
 - **Prefer this over a bare `CDXRS_CMD`.** `CDXRS_CMD` short-circuits
   `resolvePluginBinary`, so it never exercises the filename convention or the
-  plugins-dir layout — the two things most likely to be wrong. The script stages
+  plugins-dir layout, the two things most likely to be wrong. The script stages
   a composite directory (symlinks to your installed plugins, local builds
   layered on top), so everything else keeps resolving.
 
@@ -223,6 +223,7 @@ transports, and callers do not choose between them:
 | Any request carrying its own `headers`                  | JS pool                  |
 | A GitHub request cdxgen composed, cdxrs takes the token | `cdxrs fetch` subprocess |
 | Any other request to a GitHub host                      | JS pool                  |
+| Any fetch override set (`CDXGEN_FETCH_CONCURRENCY`, `CDXGEN_FETCH_HOST_CONCURRENCY`, or `CDXGEN_FETCH_HOST_INTERVAL_MS`) | JS pool |
 | No binary, or `CDXGEN_RS_DISABLE=fetch`, or `--no-rust` | JS pool                  |
 
 The protocol carries a URL, an `accept` value, an opaque `authRealm` and, for
@@ -243,7 +244,12 @@ as JSON. These requests therefore stay on the pool:
   token (see [GitHub token](#github-token)).
 
 The pool applies the same global and per-host concurrency and rate policy, so
-the batching win is unchanged; only the on-disk cache below is skipped.
+the batching win is unchanged; only the on-disk cache below is skipped. A run
+with a fetch override never reaches the subprocess at all, because cdxrs has
+no interval flag and its per-host concurrency flag would replace the cap for
+every host, published policies included. Slowing down one unpoliced host with
+`CDXGEN_FETCH_HOST_INTERVAL_MS` therefore sends the whole run through the
+pool; see [Environment variables](ENV.md) for the overrides.
 
 Within the pool, a credential the caller attached to a request wins over the
 ambient `GITHUB_TOKEN`. The ambient token is a fallback, never an override,
@@ -391,7 +397,7 @@ cdxgen cache clear   # purge all entries
 The cache directory is resolved by JS and passed to Rust via `--cache-dir` on
 every invocation, so both sides agree on the location. When `CDXGEN_CACHE_DIR`
 is unset, the platform cache directory is used. If no home directory can be
-resolved, the cache is disabled — it never falls back to the working directory.
+resolved, the cache is disabled, it never falls back to the working directory.
 
 ## JS bridge API
 
@@ -505,8 +511,8 @@ object's keys **alphabetically**.
 That difference is invisible if you only test against golden files: cdxgen's
 normalizer (`contrib/sbom-normalize.js`) already sorts keys recursively, so a
 `BTreeMap` round-trips them unchanged. But real cdxgen output is
-insertion-ordered — `bomFormat, specVersion, serialNumber, version, metadata,
-components, dependencies` at the root, and similarly nested — so a `BTreeMap`
+insertion-ordered, `bomFormat, specVersion, serialNumber, version, metadata,
+components, dependencies` at the root, and similarly nested, so a `BTreeMap`
 backend silently reorders every object in any live BOM.
 
 The regression guard is `thirdparty/cdxrs/testdata/real-unsorted-npm.json`, a
@@ -535,11 +541,11 @@ strip = true
 
 The Makefile mirrors `thirdparty/cdxui/Makefile`:
 
-- `make darwin` — darwin-amd64, darwin-arm64 (native macOS)
-- `make linux` — 5 Linux GNU targets (requires Linux host + cargo-zigbuild)
-- `make linuxmusl` — 2 musl targets
-- `make windows` — 2 Windows GNU targets
-- `make all` — all targets for the current host OS + SBOM generation
+- `make darwin`: darwin-amd64, darwin-arm64 (native macOS)
+- `make linux`: 5 Linux GNU targets (requires Linux host + cargo-zigbuild)
+- `make linuxmusl`: 2 musl targets
+- `make windows`: 2 Windows GNU targets
+- `make all`: all targets for the current host OS + SBOM generation
 
 Each binary gets a `.sha256` sidecar.
 
@@ -567,14 +573,14 @@ pnpm run test:rs-disable
 ```
 
 This is a **permanent safety net** that must stay green for the entire v13
-cycle. If it fails, a Rust path is changing output — fix the Rust path, do not
+cycle. If it fails, a Rust path is changing output, fix the Rust path, do not
 weaken the test.
 
 Two properties of this job are load-bearing, and both are easy to lose in a
 well-meant simplification:
 
-1. **It runs every scenario twice** — once with Rust enabled, once with
-   `CDXGEN_RS_DISABLE=all` — and compares the two runs _against each other_.
+1. **It runs every scenario twice**, once with Rust enabled, once with
+   `CDXGEN_RS_DISABLE=all`: and compares the two runs _against each other_.
    Running the golden corpus with `CDXGEN_RS_DISABLE=all` and checking it still
    matches the committed goldens is **not** equivalent and cannot detect a Rust
    path that ignores the flag, because that is exactly the run in which the Rust

@@ -1,4 +1,4 @@
-# cdx-validate — Supply-Chain Compliance Validator
+# cdx-validate, Supply-Chain Compliance Validator
 
 `cdx-validate` is a zero-install CLI and library that validates CycloneDX
 BOMs against **structural**, **deep**, and **compliance** checks.
@@ -44,7 +44,7 @@ changes an exit code. `validateBomAdvanced()` returns the messages as
 
 It is distributed as:
 
-- an npm entry point (`cdx-validate` — installed alongside `cdxgen`)
+- an npm entry point (`cdx-validate`: installed alongside `cdxgen`)
 - a single-executable-application (SEA) binary produced by the
   `binary-builds` GitHub workflow, alongside `cdxgen`, `cdx-verify` and
   `cdx-sign`.
@@ -77,7 +77,7 @@ cdx-validate -i bom.json -r json --fail-severity medium
 | Flag                                       | Default    | Description                                                                                                                   |
 | ------------------------------------------ | ---------- | ----------------------------------------------------------------------------------------------------------------------------- |
 | `-i, --input`                              | `bom.json` | Local SBOM JSON/protobuf path or an OCI reference (resolved natively without `oras`).                                         |
-| `--platform`                               | —          | Platform to pass when the input is an OCI ref.                                                                                |
+| `--platform`                               |,          | Platform to pass when the input is an OCI ref.                                                                                |
 | `-r, --report`                             | `console`  | `console`, `json`, `sarif`, `annotations`.                                                                                    |
 | `-o, --report-file`                        | stdout     | Write the report to a file.                                                                                                   |
 | `--schema` / `--no-schema`                 | on         | Toggle JSON-schema validation.                                                                                                |
@@ -88,8 +88,8 @@ cdx-validate -i bom.json -r json --fail-severity medium
 | `--fail-severity`                          | `high`     | Exit code 3 if any failing finding is ≥ this severity.                                                                        |
 | `--include-manual` / `--no-include-manual` | on         | Show non-automatable manual-review findings.                                                                                  |
 | `--include-pass`                           | off        | Include passing findings (useful for audits).                                                                                 |
-| `--public-key`                             | —          | PEM file. When set, verify the BOM signature for JSON or OCI BOM input. Local protobuf input is not signature-verifiable yet. |
-| `--secret-key`                             | —          | Shared secret file for `HS256`, `HS384`, and `HS512` signatures. HMAC signatures are only accepted with this option.          |
+| `--public-key`                             |,          | PEM file. When set, verify the BOM signature for JSON or OCI BOM input. Local protobuf input is not signature-verifiable yet. |
+| `--secret-key`                             |,          | Shared secret file for `HS256`, `HS384`, and `HS512` signatures. HMAC signatures are only accepted with this option.          |
 | `--no-nested-signatures`                   | off        | Verify only the root signature, for a co-signer's key. By default nested signatures are verified too.                         |
 | `--require-signature`                      | with a key | Exit 4 if verification fails, 1 without a key. On whenever a key is given; `--no-require-signature` only reports.             |
 | `--strict`                                 | off        | Exit 2 when schema / deep validation fails.                                                                                   |
@@ -99,10 +99,15 @@ cdx-validate -i bom.json -r json --fail-severity medium
 | Code | Meaning                                                          |
 | ---- | ---------------------------------------------------------------- |
 | `0`  | All checks passed, or no findings at/above `--fail-severity`.    |
-| `1`  | Configuration error (bad input, missing file, unknown reporter). |
+| `1`  | Configuration error (bad input, missing file, unknown reporter), or the document is not a CycloneDX BOM. |
 | `2`  | Schema / deep validation failed (only with `--strict`).          |
 | `3`  | One or more failing findings at/above `--fail-severity`.         |
 | `4`  | Signature verification was required and failed.                  |
+
+A document that is not a CycloneDX BOM exits with `1`, but the report is
+still written when the document carries a format identifier or a spec
+version, so a pipeline can pick up the report and see what the document
+actually is.
 
 > **Note:** Local protobuf BOM input (`.cdx`, `.cdx.bin`, `.proto`) is supported for structure, deep, and compliance validation. JSF signature verification still requires the source JSON BOM because `cdx-proto` does not currently preserve signature blocks in protobuf form.
 
@@ -221,13 +226,13 @@ signals even though the control still cannot be proven from the BOM alone.
 
 Current mappings include:
 
-- `SCVS-2.8` — SBOM is analyzed for risk
-- `SCVS-3.3` — Application uses CI build pipeline
-- `SCVS-3.6` — No arbitrary code execution
-- `SCVS-4.10` — Version-to-source correlation
-- `SCVS-4.11` — Package repository auditability
-- `SCVS-6.1` — Point of origin verifiable
-- `SCVS-6.2` — Chain of custody auditable
+- `SCVS-2.8`: SBOM is analyzed for risk
+- `SCVS-3.3`: Application uses CI build pipeline
+- `SCVS-3.6`: No arbitrary code execution
+- `SCVS-4.10`: Version-to-source correlation
+- `SCVS-4.11`: Package repository auditability
+- `SCVS-6.1`: Point of origin verifiable
+- `SCVS-6.2`: Chain of custody auditable
 
 For these controls, use the same SBOM as input to predictive audit:
 
@@ -474,9 +479,9 @@ Reporters are intentionally implemented as independent modules under
 
 ## See also
 
-- [`BOM_AUDIT.md`](./BOM_AUDIT.md) — the YAML/JSONata audit engine shipped with
+- [`BOM_AUDIT.md`](./BOM_AUDIT.md), the YAML/JSONata audit engine shipped with
   cdxgen. Its output shape is deliberately compatible with
   `cdx-validate`'s SARIF and annotations reporters.
-- [`LESSON7.md`](./LESSON7.md) — end-to-end tutorial using `cdx-validate`.
-- [`LESSON3.md`](./LESSON3.md) and [`LESSON6.md`](./LESSON6.md) — signing
+- [`LESSON7.md`](./LESSON7.md), end-to-end tutorial using `cdx-validate`.
+- [`LESSON3.md`](./LESSON3.md) and [`LESSON6.md`](./LESSON6.md), signing
   workflows that pair naturally with `--public-key` / `--require-signature`.

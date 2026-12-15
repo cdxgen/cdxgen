@@ -110,7 +110,7 @@ Component-level properties explain how an individual Go module appears in the an
 
 ## Services and SaaSBOM
 
-Golem rolls the routes it finds into a `services[]` section — one service per server, such as a gin engine or a net/http listener, with each route's HTTP method, framework, and composed path. `evinse -l go`, `saasbom`, and `cdxgen -t go --profile research` map it into CycloneDX `services[]`, so a Go SaaSBOM lists its endpoints the way kosi (Kotlin) and dosai (.NET) already do.
+Golem rolls the routes it finds into a `services[]` section, one service per server, such as a gin engine or a net/http listener, with each route's HTTP method, framework, and composed path. `evinse -l go`, `saasbom`, and `cdxgen -t go --profile research` map it into CycloneDX `services[]`, so a Go SaaSBOM lists its endpoints the way kosi (Kotlin) and dosai (.NET) already do.
 
 Golem also rolls the outbound hosts the source calls into services of `kind: "external"`. Those are egress dependencies: they carry `x-trust-boundary: true`, the `cdx:golem:service:kind` property distinguishes them from servers, and their endpoints name full URLs.
 
@@ -180,7 +180,7 @@ Go Evinse properties are covered by three built-in BOM audit categories:
 
 | Category            | Focus                                                                                    |
 | ------------------- | ---------------------------------------------------------------------------------------- |
-| `golem-security`    | Runtime security signals, crypto-flow/crypto findings, and local replacement risk.       |
+| `golem-security`    | Runtime security signals, crypto-flow/crypto findings, local replacement risk, and the golem memory-safety findings (GOLEM-MS rules, high confidence only). |
 | `golem-performance` | Native boundaries, generated/embedded build inputs, and truncated data-flow coverage.    |
 | `golem-compliance`  | Private modules, vendored modules without license-file evidence, and exclude directives. |
 
@@ -190,7 +190,7 @@ Run them directly against an enriched BOM:
 cdx-audit --bom bom.evinse.json --direct-bom-audit --categories golem
 ```
 
-This direct-audit pattern is the expected workflow because `evinse -l go` is the step that adds the Golem properties.
+This direct-audit pattern is the expected workflow because `evinse -l go` is the step that adds the Golem properties. The memory-safety findings need an explicit ask: run `evinse -l go --golem-memory-safety`, or pass `--memory-safety-sarif`, which implies it. A plain `evinse -l go` run does not request them. The per-finding messages live in the SARIF document that flag writes, and `.unsafehotspots` in the REPL lists the components carrying findings.
 
 ## Threat model summary
 
@@ -210,8 +210,8 @@ It does not prove exploitability by itself. Treat the evidence as a prioritizati
 # 1. Generate the base Go SBOM.
 cdxgen -t go -o bom.json /absolute/path/to/go/project
 
-# 2. Add semantic evidence.
-evinse -i bom.json -o bom.evinse.json -l go --golem-callgraph static /absolute/path/to/go/project
+# 2. Add semantic evidence, plus golem's memory-safety inventory.
+evinse -i bom.json -o bom.evinse.json -l go --golem-callgraph static --golem-memory-safety --memory-safety-sarif memory-safety.sarif.json /absolute/path/to/go/project
 
 # 3. Audit Golem-derived properties.
 cdx-audit --bom bom.evinse.json --direct-bom-audit --categories golem
@@ -220,4 +220,4 @@ cdx-audit --bom bom.evinse.json --direct-bom-audit --categories golem
 cdxi bom.evinse.json
 ```
 
-Use `--golem-tests` when test-only dependency use matters for your decision. Keep it off for production-only triage when you want fewer test-scope signals.
+Use `--golem-tests` when test-only dependency use matters for your decision. Keep it off for production-only triage when you want fewer test-scope signals. The memory-safety inventory needs a golem whose analyze help documents `--memory-safety`; an older golem analyzes without it and says so, and the BOM carries no memory-safety properties in that case.

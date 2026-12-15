@@ -84,10 +84,10 @@ jq '
 
 Prioritize findings in this order:
 
-1. `CTR-001` and `CTR-002` — setuid/setgid or container-escape helpers
-2. `CTR-003` and `CTR-004` — privileged escalation, library-load, or exfiltration helpers
-3. `CTR-005` and `CTR-006` — mutable-path helpers and dedicated offensive toolkits
-4. `CTR-007` — seccomp-sensitive namespace escape helpers
+1. `CTR-001` and `CTR-002`: setuid/setgid or container-escape helpers
+2. `CTR-003` and `CTR-004`: privileged escalation, library-load, or exfiltration helpers
+3. `CTR-005` and `CTR-006`: mutable-path helpers and dedicated offensive toolkits
+4. `CTR-007`: seccomp-sensitive namespace escape helpers
 
 Strong remediation patterns:
 

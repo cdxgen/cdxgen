@@ -1,4 +1,4 @@
-# AGENTS.md — cdxgen contributor guide for AI agents
+# AGENTS.md, cdxgen contributor guide for AI agents
 
 This document helps AI coding agents (GitHub Copilot, Claude, Cursor, etc.) understand the cdxgen codebase conventions, architecture, and contribution rules so they can produce code that fits naturally with the existing style.
 
@@ -10,12 +10,12 @@ This document helps AI coding agents (GitHub Copilot, Claude, Cursor, etc.) unde
 
 Primary entry points:
 
-- **CLI** — `bin/cdxgen.js` (calls into `lib/cli/index.js`)
-- **Audit CLI** — `bin/audit.js` (`cdx-audit` predictive supply-chain audit with `console`, `json`, and `sarif` reporters)
-- **Conversion CLI** — `bin/convert.js` (`cdx-convert` CycloneDX → SPDX export)
-- **Library** — `lib/cli/index.js` exports `createBom`, `submitBom`
-- **HTTP server** — `lib/server/server.js` (started via `bin/repl.js` or `cdxgen --server`)
-- **REPL** — `bin/repl.js`
+- **CLI**, `bin/cdxgen.js` (calls into `lib/cli/index.js`)
+- **Audit CLI**, `bin/audit.js` (`cdx-audit` predictive supply-chain audit with `console`, `json`, and `sarif` reporters)
+- **Conversion CLI**, `bin/convert.js` (`cdx-convert` CycloneDX → SPDX export)
+- **Library**, `lib/cli/index.js` exports `createBom`, `submitBom`
+- **HTTP server**, `lib/server/server.js` (started via `bin/repl.js` or `cdxgen --server`)
+- **REPL**, `bin/repl.js`
 
 Companion binaries:
 
@@ -53,7 +53,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import process from "node:process";
 
-// wrong — missing node: prefix
+// wrong, missing node: prefix
 import { readFileSync } from "fs";
 ```
 
@@ -91,15 +91,15 @@ pnpm run lint:errors # errors only
 
 Key rules to be aware of (see `biome.json`):
 
-- `noUndeclaredVariables` — error. Don't leave variables undeclared.
-- `noConstAssign` — error.
-- `useDefaultParameterLast` — error (default params must come last).
-- `useSingleVarDeclarator` — error (one binding per `const`/`let`).
-- `noUnusedVariables` — warn (use `_prefix` for intentionally unused vars).
-- `noParameterAssign` — **off** (reassigning parameters is allowed).
-- `noForEach` — **off** (`.forEach()` is acceptable).
-- `noDelete` — **off** (`delete obj.prop` is acceptable).
-- `noAssignInExpressions` — **off**.
+- `noUndeclaredVariables`: error. Don't leave variables undeclared.
+- `noConstAssign`: error.
+- `useDefaultParameterLast`: error (default params must come last).
+- `useSingleVarDeclarator`: error (one binding per `const`/`let`).
+- `noUnusedVariables`: warn (use `_prefix` for intentionally unused vars).
+- `noParameterAssign`: **off** (reassigning parameters is allowed).
+- `noForEach`: **off** (`.forEach()` is acceptable).
+- `noDelete`: **off** (`delete obj.prop` is acceptable).
+- `noAssignInExpressions`: **off**.
 - Comments starting with `// biome-ignore` are the escape hatch for individual rule suppressions.
 
 ### Prefer deterministic parsing over monolithic regexes
@@ -169,19 +169,19 @@ ci/              Dockerfiles for CI images
 
 ### `options` object
 
-Every public function accepts a single `options` plain object. It is created by the CLI argument parser in `bin/cdxgen.js` and threaded through the entire call chain without mutation. When adding new CLI flags, add them to the yargs builder in `bin/cdxgen.js` **and** pass them through `options` — never read `process.argv` directly inside library code.
+Every public function accepts a single `options` plain object. It is created by the CLI argument parser in `bin/cdxgen.js` and threaded through the entire call chain without mutation. When adding new CLI flags, add them to the yargs builder in `bin/cdxgen.js` **and** pass them through `options`: never read `process.argv` directly inside library code.
 
-### `createBom(path, options)` — `lib/cli/index.js`
+### `createBom(path, options)`: `lib/cli/index.js`
 
 The top-level export. Dispatches to per-language `create*Bom` functions based on `options.projectType`. Returns `{ bomJson, dependencies, parentComponent, … }`.
 
-### `postProcess(bomNSData, options)` — `lib/stages/postgen/postgen.js`
+### `postProcess(bomNSData, options)`: `lib/stages/postgen/postgen.js`
 
-Runs after BOM generation: filtering, standards application, metadata enrichment, formulation population, and annotations. It is called **exactly once** per BOM generation cycle — by `bin/cdxgen.js` and `lib/server/server.js` — after `createBom` returns.
+Runs after BOM generation: filtering, standards application, metadata enrichment, formulation population, and annotations. It is called **exactly once** per BOM generation cycle, by `bin/cdxgen.js` and `lib/server/server.js`: after `createBom` returns.
 
 **Any logic that must execute exactly once across all language types must live here**, not inside `buildBomNSData` (which is invoked once per language type and therefore runs multiple times for multi-type projects).
 
-### `prepareEnv(filePath, options)` — `lib/stages/pregen/pregen.js`
+### `prepareEnv(filePath, options)`: `lib/stages/pregen/pregen.js`
 
 Runs before BOM generation to install missing build tools via sdkman, nvm, rbenv, etc.
 
@@ -200,18 +200,18 @@ Understanding the call chain is critical to placing new logic in the right spot.
 ```
 bin/cdxgen.js (or server.js)
   └── createBom(path, options)                     lib/cli/index.js
-        ├── createXBom(path, options)              — single project type
+        ├── createXBom(path, options)             , single project type
         │     └── create<Language>Bom(path, options)
         │           └── buildBomNSData(options, pkgList, ptype, context)
-        │                 — called ONCE PER LANGUAGE TYPE
-        │                 — returns { bomJson, nsMapping, dependencies, parentComponent, formulationList? }
+        │                , called ONCE PER LANGUAGE TYPE
+        │                , returns { bomJson, nsMapping, dependencies, parentComponent, formulationList? }
         │
-        └── createMultiXBom(pathList, options)     — multiple types or container
+        └── createMultiXBom(pathList, options)    , multiple types or container
               ├── createXBom() × N  (one per type/path)
               └── dedupeBom()  →  merges all per-type results
   └── postProcess(bomNSData, options)              lib/stages/postgen/postgen.js
-        — called EXACTLY ONCE after createBom returns
-        — correct place for: formulation, annotations, filtering, metadata enrichment
+       , called EXACTLY ONCE after createBom returns
+       , correct place for: formulation, annotations, filtering, metadata enrichment
 ```
 
 ### Key implication: multi-invocation of `buildBomNSData`
@@ -271,7 +271,7 @@ need belongs in a layer both can reach:
 
 Go Evinse/Golem evidence mapping belongs in `lib/ecosystems/golem.js`; the
 enriched BOM write-back belongs in `lib/evinser/evinser.js`. Do not move that
-logic into post-processing — Evinse is a separate enrichment command over an
+logic into post-processing, Evinse is a separate enrichment command over an
 existing BOM.
 
 If you find yourself writing `import { … } from "../../cli/index.js"` in a lower
@@ -294,14 +294,14 @@ const purl = tryBuildPurl({
   name: "pkg",
   version: "1.0.0",
 });
-// null when the coordinates cannot form a valid purl — drop the purl rather
+// null when the coordinates cannot form a valid purl, drop the purl rather
 // than emitting an invalid one.
 applyPurl(component, purl, `library:${name}:${version}`);
 ```
 
 Never build a purl by string concatenation: it skips encoding and qualifier
 validation, which is how `pkg:generic/name#/abs/path` and `pkg:npm/test@` once
-reached CI. Never invent a purl `type` that cdx-purl has no rules for — use
+reached CI. Never invent a purl `type` that cdx-purl has no rules for, use
 `pkg:generic` with a `cdx:purl:proposedType` property instead.
 
 ### Hashes
@@ -343,7 +343,7 @@ without documentation.
 
 ### HTTP requests
 
-All outbound HTTP is done through `cdxgenAgent`, exported from `lib/ecosystems/utils.js`. It is a small [undici](https://github.com/nodejs/undici)-backed, `got`-compatible client created by `createHttpClient()` in `lib/core/httpClient.js` — it supports `.get`/`.post`/`.put`/`.head`, `.extend()`, `responseType`, `throwHttpErrors`, `followRedirect`, timeouts, and `beforeRequest`/`afterResponse`/`beforeError` hooks (which power dry-run enforcement, host allow-listing, network-activity recording, and HTTP trace logging). It also keeps an in-memory GET response cache for the run; `CDXGEN_NO_CACHE` and `--no-cache` turn off only the on-disk caches. The cache keys on the URL, the response type and a digest of the request headers, so responses fetched with different credentials never mix; pass `cache: false` for anything short-lived, such as a token exchange. A `beforeNetwork` hook runs only when a request misses the cache, which is how `withHostRateLimit(url, issue, { deferGate: true })` in `lib/inventory/fetchBatch.js` keeps cached reads from waiting for a rate-limit slot. Read Maven POMs, jars and hashes through `lib/inventory/jvmLocalRepos.js` before going to a remote repository. Never talk to the network directly (raw `undici`, `fetch`, `http`, etc.) in new code — use `cdxgenAgent`, or pass it through the `options` object. The one exception is Docker/Podman daemon communication, which uses the unix-socket/TLS connection helper in `lib/managers/dockerConnection.js`.
+All outbound HTTP is done through `cdxgenAgent`, exported from `lib/ecosystems/utils.js`. It is a small [undici](https://github.com/nodejs/undici)-backed, `got`-compatible client created by `createHttpClient()` in `lib/core/httpClient.js`: it supports `.get`/`.post`/`.put`/`.head`, `.extend()`, `responseType`, `throwHttpErrors`, `followRedirect`, timeouts, and `beforeRequest`/`afterResponse`/`beforeError` hooks (which power dry-run enforcement, host allow-listing, network-activity recording, and HTTP trace logging). It also keeps an in-memory GET response cache for the run; `CDXGEN_NO_CACHE` and `--no-cache` turn off only the on-disk caches. The cache keys on the URL, the response type and a digest of the request headers, so responses fetched with different credentials never mix; pass `cache: false` for anything short-lived, such as a token exchange. A `beforeNetwork` hook runs only when a request misses the cache, which is how `withHostRateLimit(url, issue, { deferGate: true })` in `lib/inventory/fetchBatch.js` keeps cached reads from waiting for a rate-limit slot. Read Maven POMs, jars and hashes through `lib/inventory/jvmLocalRepos.js` before going to a remote repository. Never talk to the network directly (raw `undici`, `fetch`, `http`, etc.) in new code, use `cdxgenAgent`, or pass it through the `options` object. The one exception is Docker/Podman daemon communication, which uses the unix-socket/TLS connection helper in `lib/managers/dockerConnection.js`.
 
 ---
 
@@ -425,7 +425,7 @@ tool-specific name such as `JAVA_HOME` or `PYTHON_CMD`). `docs/ENV.md` lists
 every supported variable.
 
 Read them with `readEnvironmentVariable` from `lib/core/activity.js`, never
-`process.env` directly — the helper records the read so dry-run mode can report
+`process.env` directly; the helper records the read so dry-run mode can report
 which variables a scan consulted:
 
 ```js
@@ -564,7 +564,7 @@ const { submitBom } = await esmock("./index.js", {
 
 ## TypeScript types
 
-Types are generated — do not write or edit files under `types/` manually. Source JSDoc is the source of truth:
+Types are generated, do not write or edit files under `types/` manually. Source JSDoc is the source of truth:
 
 ```js
 /**
@@ -659,18 +659,18 @@ Link: https://github.com/OWNER/REPO/issues/123#issuecomment-456
 
 ## What to avoid
 
-- **Do not** talk to the network directly (raw `undici`, `fetch`, `http`/`https`) in new library code — use `cdxgenAgent` from `lib/ecosystems/utils.js` (or `lib/managers/dockerConnection.js` for the container daemon).
-- **Do not** use `spawnSync` / `execSync` directly — use `safeSpawnSync`.
-- **Do not** use `existsSync` / `mkdirSync` directly — use `safeExistsSync` / `safeMkdirSync`.
-- **Do not** shell out to the Electron `asar` CLI or add a runtime dependency for ASAR parsing — use the native reader in `lib/ecosystems/asarutils.js`.
-- **Do not** construct PURL strings by concatenation — use `new PackageURL(…).toString()`.
-- **Do not** read `process.argv` inside library modules — accept options via the `options` object.
+- **Do not** talk to the network directly (raw `undici`, `fetch`, `http`/`https`) in new library code, use `cdxgenAgent` from `lib/ecosystems/utils.js` (or `lib/managers/dockerConnection.js` for the container daemon).
+- **Do not** use `spawnSync` / `execSync` directly, use `safeSpawnSync`.
+- **Do not** use `existsSync` / `mkdirSync` directly, use `safeExistsSync` / `safeMkdirSync`.
+- **Do not** shell out to the Electron `asar` CLI or add a runtime dependency for ASAR parsing, use the native reader in `lib/ecosystems/asarutils.js`.
+- **Do not** construct PURL strings by concatenation, use `new PackageURL(…).toString()`.
+- **Do not** read `process.argv` inside library modules, accept options via the `options` object.
 - **Do not** commit secrets, tokens, or credentials.
 - **Do not** copy raw secret-bearing values into emitted BOM properties, annotations, evidence, endpoints, or service metadata; aggregate, classify, or redact them instead.
 - **Do not** modify generated files under `types/` directly.
 - **Do not** add `console.log` debug statements to production code without gating them on `DEBUG_MODE` or replacing them with `thoughtLog`.
 - **Do not** add or update `pnpm-lock.yaml` unless changing `package.json` dependencies.
-- **Do not** import from `lib/cli/index.js` inside `lib/helpers/*` or `lib/stages/*` — this creates a circular-like cross-layer dependency. Extract the shared function to `lib/helpers/` instead.
-- **Do not** add logic that must execute once-per-BOM inside `buildBomNSData` — it is called once per language type. Use `postProcess` in `lib/stages/postgen/postgen.js` instead.
+- **Do not** import from `lib/cli/index.js` inside `lib/helpers/*` or `lib/stages/*`: this creates a circular-like cross-layer dependency. Extract the shared function to `lib/helpers/` instead.
+- **Do not** add logic that must execute once-per-BOM inside `buildBomNSData`: it is called once per language type. Use `postProcess` in `lib/stages/postgen/postgen.js` instead.
 - **Do not** add any generic functions to `lib/cli/index.js` and `lib/ecosystems/utils.js`.
 - **Do not** add complex all-in-one regex parsers for filenames or other externally sourced strings when tokenization plus small validators will do; that pattern is difficult to maintain and may fail CodeQL inefficient-regex checks.

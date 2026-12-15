@@ -94,6 +94,7 @@ Useful commands:
 .golemsummary
 .golemhotspots
 .golemcoverage
+.unsafehotspots
 .occurrences
 .callstack
 .inspect <component name or purl fragment>
@@ -115,7 +116,7 @@ The rule pack uses `cdx:golem:*` properties for three review tracks:
 
 | Category            | What it catches                                                                          |
 | ------------------- | ---------------------------------------------------------------------------------------- |
-| `golem-security`    | Runtime security signals, crypto-flow/crypto findings, and local replacement risk.       |
+| `golem-security`    | Runtime security signals, crypto-flow/crypto findings, local replacement risk, and the golem memory-safety findings (GOLEM-MS rules, high confidence only). |
 | `golem-performance` | Native boundaries, generated/embedded build inputs, and truncated data-flow coverage.    |
 | `golem-compliance`  | Private modules, vendored modules without license-file evidence, and exclude directives. |
 

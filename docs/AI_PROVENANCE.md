@@ -14,12 +14,12 @@ CycloneDX code provenance detection allows you to analyze code repositories to c
 
 There are two entry points:
 
-1. **BOM generation (`cdxgen`)** — opt in with the `ai-provenance` project type. The
+1. **BOM generation (`cdxgen`)**, opt in with the `ai-provenance` project type. The
    detected signals are written to the BOM document root `properties` array as `cdx:ai:codegen:*`:
    ```bash
    cdxgen -t ai-provenance -o bom.json .
    ```
-2. **Auditing (`cdx-audit`)** — AI provenance detection is **enabled by default**. It runs
+2. **Auditing (`cdx-audit`)**, AI provenance detection is **enabled by default**. It runs
    whenever the `ai-provenance` rule category is active (all categories run by default):
    ```bash
    cdx-audit --bom bom.json --direct-bom-audit
@@ -110,13 +110,13 @@ Properties are attached to the BOM document root `properties` array (not `metada
 When [git-ai](https://github.com/git-ai-project/git-ai) notes are present and carry AI
 attribution data, the following properties are additionally emitted:
 
-- `cdx:ai:codegen:models` — comma-separated unique model names extracted from git-ai note sessions/prompts (e.g., `claude-sonnet-4-20250514,gpt-4o`).
-- `cdx:ai:codegen:agents` — comma-separated unique agent tool names extracted from git-ai note sessions/prompts (e.g., `claude-code,cursor`).
-- `cdx:ai:codegen:noteCount` — number of git-ai notes with AI attribution entries.
-- `cdx:ai:codegen:sessionCount` — total number of AI sessions referenced across all git-ai notes.
-- `cdx:ai:codegen:attributionCount` — total number of AI-attributed line+range entries across all git-ai notes.
+- `cdx:ai:codegen:models`: comma-separated unique model names extracted from git-ai note sessions/prompts (e.g., `claude-sonnet-4-20250514,gpt-4o`).
+- `cdx:ai:codegen:agents`: comma-separated unique agent tool names extracted from git-ai note sessions/prompts (e.g., `claude-code,cursor`).
+- `cdx:ai:codegen:noteCount`: number of git-ai notes with AI attribution entries.
+- `cdx:ai:codegen:sessionCount`: total number of AI sessions referenced across all git-ai notes.
+- `cdx:ai:codegen:attributionCount`: total number of AI-attributed line+range entries across all git-ai notes.
 
-> **Governance limitation — forge squash merges drop git-ai notes.** git-ai stores this
+> **Governance limitation, forge squash merges drop git-ai notes.** git-ai stores this
 > attribution in git notes (default ref `refs/notes/ai`) keyed by **commit SHA**, and the
 > cdxgen collector only reads notes on commits reachable from the current branch
 > (`git log --notes=refs/notes/ai`). A **local** `git merge --squash` preserves attribution
@@ -127,7 +127,7 @@ attribution data, the following properties are additionally emitted:
 > SHAs. The result: `cdx:ai:codegen:models/agents`, `sessionCount`, `attributionCount`, and the
 > entire `cdx:ai:oversight:*` layer collapse to their config-file-only fallback (you keep tool
 > detection from `.claude`/`AGENTS.md` etc., but lose model names and line-level attribution).
-> This is git-ai's documented behavior — forge squash/rebase merges require _Git AI for Teams_
+> This is git-ai's documented behavior, forge squash/rebase merges require _Git AI for Teams_
 > or the _Open Source CI Action_ to preserve attribution.
 >
 > **Workarounds:**
@@ -173,7 +173,7 @@ properties into audit findings:
 
 To move from _"was AI used?"_ (authorship) to _"was there meaningful human oversight?"_ (rigor),
 cdxgen ships an AI human-oversight layer. When AI authorship is detected, it evaluates recent
-git history — and, when a forge token is present, pull/merge request review data — to assign a
+git history, and, when a forge token is present, pull/merge request review data, to assign a
 transparent rigor score (0.00–1.00) and surface governance gaps. It is neutral on whether AI is
 good or bad; the deliverable is **evidence**, mapped to EU AI Act Art. 12/14, NIST AI RMF, and
 ISO/IEC 42001.
@@ -205,20 +205,20 @@ are recorded in `cdx:ai:oversight:dataSources` (`git`, `git-ai-notes`, `github-a
 The oversight collector emits the following `cdx:ai:oversight:*` properties. Numeric metrics use
 fixed precision; review-dependent metrics render `unavailable` when no forge data is present:
 
-- `verificationDebtRatio` — fraction of AI PRs/commits with no independent human review (headline; forge-only).
-- `reviewCoverage` — fraction of AI PRs/commits with a verified independent human approval (forge-only).
-- `reviewLatencyVsSize` — median review time ÷ diff size, a rubber-stamp indicator (forge-only).
-- `selfMergeRate` — AI PRs merged/approved by their own author (forge-only).
-- `batchSizeMedian` — median lines changed per AI commit (context).
-- `revertHotfixRate` — reverts/hotfixes touching AI-authored work.
-- `ciWeakeningEvents` — count of AI commits that delete tests or add quality-gate suppressions (`--no-verify`, `continue-on-error: true`, `|| true` in CI/build scripts).
-- `signoffCoverage` — AI commits carrying a DCO `Signed-off-by` and/or verified signature. OpenPGP and SSH signatures are verified with the local `gpg` and `ssh-keygen`; X.509 (S/MIME, gitsign) signatures are not verified, because `gpgsm` would contact the revocation URL named in the signer's certificate.
-- `codeownersCoverage` — fraction of AI-touched paths covered by CODEOWNERS (`unavailable` when there is no CODEOWNERS file, or when there are too many rules and uncovered paths to check).
-- `aiLineRatio` — AI-authored lines ÷ total (precise from git-ai notes, else heuristic).
-- `score` — aggregate 0.00–1.00 rigor score (transparent weighted mean over the available signals; `ciWeakeningEvents` applies an additional hard penalty).
-- `band` — `strong` (≥ 0.75) / `moderate` (≥ 0.50) / `weak` (< 0.50).
-- `dataSources` — channels that populated the score.
-- `evidence:json` — structured per-signal evidence (sanitized JSON string) for a fully auditable, non-black-box score.
+- `verificationDebtRatio`: fraction of AI PRs/commits with no independent human review (headline; forge-only).
+- `reviewCoverage`: fraction of AI PRs/commits with a verified independent human approval (forge-only).
+- `reviewLatencyVsSize`: median review time ÷ diff size, a rubber-stamp indicator (forge-only).
+- `selfMergeRate`: AI PRs merged/approved by their own author (forge-only).
+- `batchSizeMedian`: median lines changed per AI commit (context).
+- `revertHotfixRate`: reverts/hotfixes touching AI-authored work.
+- `ciWeakeningEvents`: count of AI commits that delete tests or add quality-gate suppressions (`--no-verify`, `continue-on-error: true`, `|| true` in CI/build scripts).
+- `signoffCoverage`: AI commits carrying a DCO `Signed-off-by` and/or verified signature. OpenPGP and SSH signatures are verified with the local `gpg` and `ssh-keygen`; X.509 (S/MIME, gitsign) signatures are not verified, because `gpgsm` would contact the revocation URL named in the signer's certificate.
+- `codeownersCoverage`: fraction of AI-touched paths covered by CODEOWNERS (`unavailable` when there is no CODEOWNERS file, or when there are too many rules and uncovered paths to check).
+- `aiLineRatio`: AI-authored lines ÷ total (precise from git-ai notes, else heuristic).
+- `score`: aggregate 0.00–1.00 rigor score (transparent weighted mean over the available signals; `ciWeakeningEvents` applies an additional hard penalty).
+- `band`: `strong` (≥ 0.75) / `moderate` (≥ 0.50) / `weak` (< 0.50).
+- `dataSources`: channels that populated the score.
+- `evidence:json`: structured per-signal evidence (sanitized JSON string) for a fully auditable, non-black-box score.
 
 ### Audit Rules
 
@@ -239,15 +239,15 @@ authoritative data; in git-only mode those metrics are `unavailable` and the rul
 ### Interpreting the oversight metrics
 
 The score answers one question: **is AI-authored code being merged with a real, independent human
-in the loop, or is it being rubber-stamped?** It is _not_ a measure of code correctness or quality
-— a repository can ship subtly buggy code with excellent oversight, or perfect code with none. Read
+in the loop, or is it being rubber-stamped?** It is _not_ a measure of code correctness or quality:
+a repository can ship subtly buggy code with excellent oversight, or perfect code with none. Read
 the individual signals, not just the headline `score`/`band`.
 
 #### What a strong (human-in-the-loop) workflow looks like
 
 - AI-authored PRs are **reviewed and approved by someone other than the author** (and other than a
   bot) before merge → high `reviewCoverage`, low `verificationDebtRatio`, low `selfMergeRate`.
-- Review time is **proportional to the size of the change** — large AI diffs get more scrutiny, not
+- Review time is **proportional to the size of the change**, large AI diffs get more scrutiny, not
   an instant approve → `reviewLatencyVsSize` is not near-zero for big batches.
 - AI changes are **kept to reviewable batch sizes** → moderate `batchSizeMedian`.
 - **Quality gates stay intact**: no deleted tests, no `--no-verify` / `continue-on-error: true` /
@@ -262,12 +262,12 @@ the individual signals, not just the headline `score`/`band`.
 
 - AI PRs are **merged by their own author** or approved only by bots → high `selfMergeRate`, high
   `verificationDebtRatio`, low `reviewCoverage`.
-- **Instant approvals on huge diffs** — hundreds of AI-authored lines approved in seconds →
+- **Instant approvals on huge diffs**, hundreds of AI-authored lines approved in seconds →
   very low `reviewLatencyVsSize` with a large `batchSizeMedian`.
 - **Gates are being weakened** in the same commits that add AI code → `ciWeakeningEvents > 0`.
 - **No ownership or sign-off** on AI-touched paths → low `codeownersCoverage` / `signoffCoverage`.
 - **Frequent reverts/hotfixes** shortly after AI merges → high `revertHotfixRate`.
-- A high `aiLineRatio` **combined with** any of the above — a large fraction of the code is
+- A high `aiLineRatio` **combined with** any of the above, a large fraction of the code is
   AI-authored _and_ the review signals are poor.
 
 #### Factors to weigh when interpreting the numbers
@@ -276,25 +276,25 @@ the individual signals, not just the headline `score`/`band`.
 | ---------------------------------- | --------------------------------------------------- | ------------------------- | ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
 | `verificationDebtRatio` (headline) | low (→ 0)                                           | high (≥ 0.5)              | Share of AI work with **no** independent human review                                                   | Forge-only; `unavailable` in git-only mode means "not measured", **not** "zero debt"                               |
 | `reviewCoverage`                   | high (→ 1)                                          | low (< 0.5)               | Share of AI PRs with a verified **independent** approval                                                | Forge-only; a PR approved only by its author or a bot does **not** count                                           |
-| `selfMergeRate`                    | low (→ 0)                                           | high (≥ 0.5)              | AI PRs merged/approved by their own author                                                              | Forge-only; solo maintainers legitimately self-merge — pair with team size context                                 |
+| `selfMergeRate`                    | low (→ 0)                                           | high (≥ 0.5)              | AI PRs merged/approved by their own author                                                              | Forge-only; solo maintainers legitimately self-merge, pair with team size context                                 |
 | `reviewLatencyVsSize`              | proportionate                                       | ≈ 0 on large diffs        | Rubber-stamp detector: review time vs diff size                                                         | Fast reviews of _tiny_ changes are fine; judge relative to `batchSizeMedian`                                       |
 | `batchSizeMedian`                  | small/moderate                                      | very large                | Large AI batches compress review capacity                                                               | Context only; a big vendored/generated change can be legitimate                                                    |
-| `ciWeakeningEvents`                | 0                                                   | > 0                       | Tests deleted or gates suppressed (`--no-verify`, `continue-on-error`, `\|\| true`) in CI/build/scripts | Only counts CI/build/script/config files; deleting an obsolete test can be legitimate — inspect the diff           |
+| `ciWeakeningEvents`                | 0                                                   | > 0                       | Tests deleted or gates suppressed (`--no-verify`, `continue-on-error`, `\|\| true`) in CI/build/scripts | Only counts CI/build/script/config files; deleting an obsolete test can be legitimate, inspect the diff           |
 | `signoffCoverage`                  | high                                                | low                       | DCO `Signed-off-by` / verified signatures = explicit human accountability                               | Many projects don't use DCO; low on its own is weak evidence                                                       |
 | `codeownersCoverage`               | high                                                | low (CODEOWNERS exists)   | AI-touched paths have named owners                                                                      | `unavailable` when there is no `CODEOWNERS` file, or too many rules and uncovered paths to check                   |
 | `revertHotfixRate`                 | low                                                 | high                      | Churn correcting AI changes hints at insufficient review                                                | Recent-window heuristic; can be noisy on small samples                                                             |
-| `aiLineRatio`                      | context                                             | high **with** weak review | How much of the code is AI-authored                                                                     | Not bad by itself — dangerous only when review signals are also poor                                               |
-| `dataSources`                      | includes `git-ai-notes` + `github-api`/`gitlab-api` | `git` only                | More channels = higher-fidelity, authoritative score                                                    | `git`-only cannot see reviews, so review metrics read `unavailable` — set `GITHUB_TOKEN`/`GITLAB_TOKEN` to upgrade |
+| `aiLineRatio`                      | context                                             | high **with** weak review | How much of the code is AI-authored                                                                     | Not bad by itself, dangerous only when review signals are also poor                                               |
+| `dataSources`                      | includes `git-ai-notes` + `github-api`/`gitlab-api` | `git` only                | More channels = higher-fidelity, authoritative score                                                    | `git`-only cannot see reviews, so review metrics read `unavailable`: set `GITHUB_TOKEN`/`GITLAB_TOKEN` to upgrade |
 
 **Rules of thumb**
 
 - Treat `git`-only results as **process-hygiene** evidence (CI weakening, sign-off, CODEOWNERS,
   reverts). Add a forge token before drawing conclusions about _review_.
 - A `weak` band driven only by `unavailable` review metrics on a **work-in-progress branch** is
-  expected — evaluate merged/`master` history, or after the reviewed PR merges.
+  expected, evaluate merged/`master` history, or after the reviewed PR merges.
 - One high-severity signal (e.g. `ciWeakeningEvents > 0`) matters more than a mediocre aggregate
   `score`; always open `cdx:ai:oversight:evidence:json` for the raw per-signal numbers.
-- The score measures **rigor, not correctness** — never treat a `strong` band as a guarantee the
+- The score measures **rigor, not correctness**, never treat a `strong` band as a guarantee the
   code is right, nor a `weak` band as proof it is wrong.
 
 ---
@@ -309,8 +309,8 @@ user authorship over an AI system's output. Consequently:
 - **Code produced solely by AI may receive no implicit copyright protection** and could be freely
   used by others unless protected by another mechanism (licence, contract, or trade secret).
 - **AI-assisted code can still be protected** where a human makes sufficiently creative
-  contributions — substantial modification, or creative selection, coordination, and arrangement
-  of AI output — assessed case by case.
+  contributions, substantial modification, or creative selection, coordination, and arrangement
+  of AI output, assessed case by case.
 - The practical takeaway is to **document human creative contributions** across the development
   lifecycle. The `cdx:ai:codegen:*` properties and `AIPROV-*` findings provide an auditable
   starting point for that record.
@@ -318,8 +318,8 @@ user authorship over an AI system's output. Consequently:
 This is informational, not legal advice. Copyright treatment of AI-generated works varies by
 jurisdiction and continues to evolve.
 
-References: [U.S. Copyright Office — Copyright and AI, Part 2 (2025)](https://www.copyright.gov/ai/),
-[Congressional Research Service — Generative AI and Copyright Law](https://www.congress.gov/crs-product/LSB10922).
+References: [U.S. Copyright Office, Copyright and AI, Part 2 (2025)](https://www.copyright.gov/ai/),
+[Congressional Research Service, Generative AI and Copyright Law](https://www.congress.gov/crs-product/LSB10922).
 
 ---
 

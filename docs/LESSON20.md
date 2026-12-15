@@ -1,4 +1,4 @@
-# Lesson 20 — Exchanging BOMs with the Transparency Exchange API (TEA)
+# Lesson 20, Exchanging BOMs with the Transparency Exchange API (TEA)
 
 Most SBOM workflows still move documents by hand: an email attachment, a link in
 a portal, a file in a release page. The [Transparency Exchange
@@ -27,7 +27,7 @@ This distinction determines how much you should trust each half of the feature.
 | Surface                                             | Status                                                               | cdxgen support                     |
 | --------------------------------------------------- | -------------------------------------------------------------------- | ---------------------------------- |
 | Consumer API (`spec/openapi.yaml`, 0.4.0, "Beta 2") | Conformance base                                                     | `--tea-fetch`                      |
-| Publisher API (`spec/publisher/`)                   | **Draft recommendation** — "will be a recommended TEA publisher API" | `--tea-publish`, subject to change |
+| Publisher API (`spec/publisher/`)                   | **Draft recommendation**, "will be a recommended TEA publisher API" | `--tea-publish`, subject to change |
 
 The publisher API is not part of the conformance spec. `--tea-publish` targets
 the draft's `POST /collection` shape and will change when the standard lands.
@@ -46,7 +46,7 @@ urn:tei:uuid:cdxgen.github.io:d4d9f54a-abcf-11ee-ac79-1a52914d44b1
 
 Resolution is four hops, and cdxgen performs all of them:
 
-1. `GET https://cdxgen.github.io/.well-known/tea` — HTTPS only, per spec.
+1. `GET https://cdxgen.github.io/.well-known/tea`: HTTPS only, per spec.
 2. Pick an endpoint: highest API version supported by both sides, highest
    `priority` breaking ties. If a server has moved ahead of this client, cdxgen
    falls back to the server's highest version rather than refusing outright.
@@ -60,7 +60,7 @@ You can watch this against a real third-party server:
 curl -s https://us.sbom.cybeats.com/.well-known/tea | jq
 ```
 
-A `401` from the discovery endpoint is normal for a TEI you do not own — and per
+A `401` from the discovery endpoint is normal for a TEI you do not own, and per
 spec a `401`/`403` must **not** cause failover to the next endpoint, because an
 auth failure is not an availability failure.
 
@@ -84,7 +84,7 @@ and never written into the BOM; a test asserts exactly that.
 ### How the merge works
 
 Fetched components are placed **before** cdxgen's inferred components, and the
-dedupe keeps the first match — so **upstream wins on conflict**. This is
+dedupe keeps the first match, so **upstream wins on conflict**. This is
 deliberate: a supplier's own SBOM is a stronger assertion than cdxgen's
 inference from your lockfile. The conflict is recorded by unioning properties
 rather than discarding the loser.
@@ -98,7 +98,7 @@ Every fetched component carries:
 
 plus a CycloneDX 1.7 citation (see [Lesson 19](LESSON19.md)).
 
-A fetch failure — unresolvable TEI, network error, dead endpoint — produces a
+A fetch failure, unresolvable TEI, network error, dead endpoint, produces a
 warning and nothing else. The locally generated BOM stands. Enrichment is never
 a precondition for getting your SBOM.
 
@@ -107,7 +107,7 @@ a precondition for getting your SBOM.
 Anything retrieved over TEA is untrusted input from a channel you do not
 control, so the client is deliberately unforgiving:
 
-- **Every computable checksum must match.** Not the first one — all of them.
+- **Every computable checksum must match.** Not the first one, all of them.
 - **An artifact whose checksums all use algorithms this client cannot compute is
   rejected.** Merging content whose integrity was asserted and then not verified
   is worse than fetching nothing at all; a silently-unverified merge is the
@@ -117,7 +117,7 @@ control, so the client is deliberately unforgiving:
 - **Documents over 5 MiB are skipped**, as with PEP 770.
 - **Only BOM-type artifacts in a JSON format are downloaded.** VEX documents,
   signatures and XML formats are skipped.
-- **Anything that is not a recognised SBOM shape is skipped with a warning** —
+- **Anything that is not a recognised SBOM shape is skipped with a warning**:
   CycloneDX needs a `specVersion`; SPDX 2.x and 3.x JSON-LD are both accepted.
 
 Every rejection names the artifact, so a skipped document is visible rather than
@@ -136,7 +136,7 @@ cdxgen -t js /path/to/repo -o bom.json \
 
 `--tea-artifact-url` matters more than it looks. The Collection records _where
 the artifact can be downloaded_, and the server generally fetches it from there.
-The default is your local output path, which no server can reach — so supply the
+The default is your local output path, which no server can reach, so supply the
 hosted URL whenever the BOM is published somewhere.
 
 The checksum in the payload is computed over **the file that was written**, not
@@ -197,7 +197,7 @@ distribution failed", which is usually a retry rather than a build failure.
     path: bom.json
 ```
 
-Upload the artifact regardless of the publish result — that is the whole reason
+Upload the artifact regardless of the publish result, that is the whole reason
 the exit status is distinct.
 
 ## What to take away

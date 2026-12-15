@@ -1,4 +1,4 @@
-# Lesson 13 — Generating and validating an HBOM
+# Lesson 13, Generating and validating an HBOM
 
 This lesson shows how to generate a CycloneDX **Hardware Bill of Materials (HBOM)** for the current host using the new `hbom` command in `cdxgen`.
 
@@ -72,8 +72,8 @@ hbom diagnostics
 
 This command focuses on the actionable issues surfaced by `@cdxgen/cdx-hbom`:
 
-- **missing-command** — a useful native utility such as `lsusb`, `lspci`, `fwupdmgr`, or `dmidecode` was not installed on Linux, or `powershell.exe` could not be started on Windows
-- **permission-denied** — the collector reached a documented permission-sensitive enrichment that usually needs `--privileged` (on Windows, also an elevated session; see below)
+- **missing-command**, a useful native utility such as `lsusb`, `lspci`, `fwupdmgr`, or `dmidecode` was not installed on Linux, or `powershell.exe` could not be started on Windows
+- **permission-denied**, the collector reached a documented permission-sensitive enrichment that usually needs `--privileged` (on Windows, also an elevated session; see below)
 
 After you have already generated a BOM, you can summarize the serialized collector diagnostics from the file itself without touching the host again:
 

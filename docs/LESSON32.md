@@ -37,7 +37,7 @@ cdxgen --introspect -t java -o bom.json /path/to/java-project
 ```
 
 To see a verdict worth reading, break the toolchain the way a misconfigured
-CI machine does — by pointing Maven at a command that does not exist. The
+CI machine does, by pointing Maven at a command that does not exist. The
 corpus stays untouched; only the environment changes:
 
 ```shell
@@ -81,9 +81,9 @@ jq '.overall, (.ecosystems[] | {ecosystem, tier, score, state})' bom.json.intros
 ```
 
 `state` matters as much as `tier`. A `graded` row has room to improve. An
-`at-ceiling` row is already as good as that ecosystem gets — a Helm chart is
+`at-ceiling` row is already as good as that ecosystem gets, a Helm chart is
 `manifest` forever, and npm, python and rust cap at `lockfile` because every
-BOM their parsers emit carries lockfile-only evidence — so it scores 100 and
+BOM their parsers emit carries lockfile-only evidence, so it scores 100 and
 proposes nothing. An `unsupported` ecosystem is excluded from the score and
 listed in `coverageGaps[]`: cdxgen's backlog, not a defect in the project.
 
@@ -96,7 +96,7 @@ jq '.ecosystems[] | select(.ecosystem=="java") | .tierReasons' bom.json.introspe
 ## Step 3: Apply what the report ranks
 
 `remediation[]` is ordered by expected score gain, and each entry carries the
-concrete steps — with Windows variants — that close the gap:
+concrete steps, with Windows variants, that close the gap:
 
 ```shell
 jq '.remediation[0] | {remediationId, impact, expectedGain, blocked, actions, verify}' bom.json.introspection.json
@@ -114,8 +114,8 @@ jq '.remediation[0] | {remediationId, impact, expectedGain, blocked, actions, ve
 ```
 
 Two fields decide whether to act. `blocked: true` means the environment
-forbids the fix — the run is offline, or a command-execution policy denies
-it — and the entry names the reason instead of pretending the fix is
+forbids the fix, the run is offline, or a command-execution policy denies
+it, and the entry names the reason instead of pretending the fix is
 available. `verify` is how you check afterwards: the rules that must stop
 firing, and the tier the repair should reach.
 
@@ -145,7 +145,7 @@ echo $?   # 4 when the score is below 70
 
 Exit **4** means "generated, but not good enough": the BOM and both reports
 are written first, always. That is the difference from exit **1**, which
-means no BOM exists. Treat them differently in CI — 4 is a fixable
+means no BOM exists. Treat them differently in CI, 4 is a fixable
 environment, 1 is a broken run.
 
 `--fail-on-error` composes with this. On an introspected run a failing
@@ -157,7 +157,7 @@ MVN_CMD=/nonexistent/mvn cdxgen --introspect --fail-on-error -t java -o bom.json
 echo $?   # 5, with bom.json and both reports on disk
 ```
 
-If the failure left no BOM at all, the exit stays 1 — there is no verdict to
+If the failure left no BOM at all, the exit stays 1, there is no verdict to
 read.
 
 The verdict also travels inside the BOM, so a consumer who only has the
@@ -172,7 +172,7 @@ jq '.metadata.properties[] | select(.name | startswith("cdx:introspection"))' bo
 The report exists so an agent can improve an SBOM without guessing. The
 `sbom-fidelity-loop` skill (in `.agents/skills/`) is the contract: scan, read
 the report, execute the ranked remediation's actions, re-scan, and stop in
-one of six defined ways — `success`, `stalled`, `blocked`,
+one of six defined ways, `success`, `stalled`, `blocked`,
 `nothing-further-available`, `unverifiable`, `budget-exhausted`.
 
 Two rules keep the loop honest. The loop fixes the _environment_; it never
@@ -184,7 +184,7 @@ cdxgen --profile introspect --introspect-fail-below 70 -t java -o bom.json .
 ```
 
 `--profile introspect` is `--introspect` plus formulation and evidence
-passes — the fullest picture, and the mode to use when an agent will act on
+passes, the fullest picture, and the mode to use when an agent will act on
 the result.
 
 ## Step 6: Know what it does not tell you

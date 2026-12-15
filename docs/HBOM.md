@@ -169,14 +169,14 @@ See [Permissions](PERMISSIONS.md#hbom-permissions) for the three Windows session
 
 When you run `cdxgen -t hbom --bom-audit` without specifying categories, cdxgen automatically enables the three built-in HBOM review packs:
 
-- `hbom-security` — encryption, removable media, weak wireless security, and raw identifier exposure
-- `hbom-performance` — storage headroom, storage wear/health, thermal pressure, battery degradation, wired-link negotiation, and memory-online drift
-- `hbom-compliance` — asset identity completeness, firmware/board provenance, collector evidence completeness, storage encryption evidence, and identifier-policy governance
+- `hbom-security`: encryption, removable media, weak wireless security, and raw identifier exposure
+- `hbom-performance`: storage headroom, storage wear/health, thermal pressure, battery degradation, wired-link negotiation, and memory-online drift
+- `hbom-compliance`: asset identity completeness, firmware/board provenance, collector evidence completeness, storage encryption evidence, and identifier-policy governance
   - including command-diagnostic checks for missing native utilities and permission-denied enrichments that should be rerun with `--privileged` only where policy allows
 
 When you add `--include-runtime`, cdxgen also enables:
 
-- `host-topology` — higher-confidence findings derived from strict HBOM ↔ OBOM topology links such as live runtime addresses attached to weak wireless or degraded wired links, mounted storage devices with degraded health, and explicit Secure Boot trust anchors tied to runtime certificate evidence
+- `host-topology`: higher-confidence findings derived from strict HBOM ↔ OBOM topology links such as live runtime addresses attached to weak wireless or degraded wired links, mounted storage devices with degraded health, and explicit Secure Boot trust anchors tied to runtime certificate evidence
 
 You can also use `--bom-audit-categories hbom` as a shorthand alias for the three HBOM-only packs, or `--bom-audit-categories host` for `hbom-security,hbom-performance,hbom-compliance,host-topology`.
 
@@ -265,10 +265,10 @@ On Windows the diagnostic ids are `<command id>:<result key>` for one denied cla
 
 If you import the resulting BOM into `cdxi`, the most useful host pivots for the richer 0.4.0 surface are:
 
-- `.hbomdiagnostics` — parsed missing-command / permission-denied entries with install and privilege hints
-- `.hbomfirmware` — firmware, board, TPM, and update-managed component pivots
-- `.hbombuses` — USB, PCI, display-link, and external-expansion security pivots
-- `.hbompower` — design-capacity and runtime power telemetry pivots
+- `.hbomdiagnostics`: parsed missing-command / permission-denied entries with install and privilege hints
+- `.hbomfirmware`: firmware, board, TPM, and update-managed component pivots
+- `.hbombuses`: USB, PCI, display-link, and external-expansion security pivots
+- `.hbompower`: design-capacity and runtime power telemetry pivots
 
 ## Validation and safety notes
 

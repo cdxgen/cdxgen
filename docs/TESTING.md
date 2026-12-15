@@ -241,7 +241,7 @@ UPDATE_GOLDEN=1 pnpm run test:golden  # Regenerate golden files (prints summary)
 
 **Offline by default**: network-dependent scenarios use a recorded-fixture
 HTTP layer (cassettes under `test/repotests/_cassettes/`). An unmatched request
-throws `CassetteMissError` — the harness never silently falls through to the
+throws `CassetteMissError`: the harness never silently falls through to the
 live network.
 
 ### Differential v12-vs-v13 (`ci/diff-v12-v13.js`)
@@ -296,7 +296,7 @@ lookups):
 1. Set `"network": true` in the scenario definition.
 2. First run with `UPDATE_GOLDEN=1 CDXGEN_CASSETTE_MODE=record` to capture
    the cassette.
-3. Subsequent runs replay from the cassette — no network needed.
+3. Subsequent runs replay from the cassette, no network needed.
 4. Commit the cassette under `test/repotests/_cassettes/`.
 
 ## Related pages

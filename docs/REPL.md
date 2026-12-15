@@ -1,4 +1,4 @@
-# REPL / cdxi — Explore BOMs interactively
+# REPL / cdxi, Explore BOMs interactively
 
 `cdxi` opens an interactive shell for creating, importing, querying, and reviewing CycloneDX BOMs.
 
@@ -6,9 +6,9 @@ It is useful when you want fast, ad hoc investigation without writing one-off sc
 
 ## Who should use this
 
-- **Developers** — inspect dependencies, services, formulation data, and evidence quickly
-- **AppSec engineers** — triage audit annotations, provenance signals, and dependency relationships
-- **IR / platform teams** — pivot through OBOM categories and runtime inventory interactively
+- **Developers**, inspect dependencies, services, formulation data, and evidence quickly
+- **AppSec engineers**, triage audit annotations, provenance signals, and dependency relationships
+- **IR / platform teams**, pivot through OBOM categories and runtime inventory interactively
 
 ## Quick start
 
@@ -59,6 +59,19 @@ If `bom.json` exists in the current directory, `cdxi` imports it automatically.
 .cryptos
 .sourcecryptos
 ```
+
+### Review certificates and the post-quantum migration view
+
+```text
+.certs
+.certchain <bom-ref|spki-prefix|cert-prefix>
+.pqc
+.pqc <action>
+.pqcdiff <old-bom.json>
+.cryptocsv
+```
+
+`.certs` prints the certificate components with role, issuer, expiry, and SPKI prefix, and `.certchain` walks the issuer chain above one certificate and the certificates issued under it. `.pqc` prints the post-quantum migration view grouped by the six actions of the NSA advisory (`inventory`, `tls`, `ca`, `resign`, `update`, `triage`), and `.pqc <action>` lists the items of one action. Both classify a BOM another tool wrote on read, so the view works on foreign CBOMs. `.pqcdiff` compares the loaded CBOM with an earlier file and reports assets added, removed, and changed, and `.cryptocsv` prints the inventory as CSV with one row per algorithm use. See [PQC_MIGRATION.md](PQC_MIGRATION.md) for the workflow these commands serve.
 
 ### Review unpackaged native file inventory from images and rootfs snapshots
 
@@ -160,6 +173,11 @@ If `bom.json` exists in the current directory, `cdxi` imports it automatically.
 | `.provides`       | Print the `provides` tree                                                                       |
 | `.cryptos`        | Show `cryptographic-asset` components                                                           |
 | `.sourcecryptos`  | Show source-derived crypto algorithm components                                                 |
+| `.certs`          | Show certificate components with role, issuer, expiry and SPKI prefix                           |
+| `.certchain`      | Show the issuer chain above a certificate (`.certchain <bom-ref|spki-prefix|cert-prefix>`)      |
+| `.pqc`            | Print the post-quantum migration view; `.pqc <action>` lists one of the six advisory actions    |
+| `.pqcdiff`        | Compare the loaded CBOM with another (`.pqcdiff <old-bom.json>`)                                |
+| `.cryptocsv`      | Print the crypto inventory as CSV, one row per algorithm use                                    |
 | `.unpackagedbins` | Show executable file components not owned by OS packages                                        |
 | `.unpackagedlibs` | Show shared library file components not owned by OS packages                                    |
 | `.instrumented`   | Show dynamically instrumented libraries and verification evidence                               |

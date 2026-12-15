@@ -13,7 +13,7 @@ Node.js >= 24  (to run cdxgen itself)
 ```
 
 > Note: cdxgen requires Node.js >= 24, but Juice Shop's own native dependencies
-> only build on Node.js 20–22. These are separate requirements — see
+> only build on Node.js 20–22. These are separate requirements, see
 > [Important Considerations](#important-considerations) below for the
 > `-t node20` workflow that installs the older Node just for the target app.
 
@@ -53,7 +53,7 @@ Using the cdxgen container images could simplify the SBOM generation. However, b
 
 > The dedicated `ghcr.io/cdxgen/cdxgen-node20` image was removed in cdxgen v13,
 > since cdxgen itself now requires Node.js >= 24. Use `-t node20` with the default
-> image instead — it installs Node.js 20 for the _target application_ only.
+> image instead, it installs Node.js 20 for the _target application_ only.
 
 The default image of cdxgen `ghcr.io/cdxgen/cdxgen:latest` bundles node 24 or higher, which is incompatible with juice-shop. Pass the type `-t node20` to automatically install node.js 20 and use the same for the SBOM generation.
 

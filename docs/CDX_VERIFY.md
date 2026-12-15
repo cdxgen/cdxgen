@@ -1,4 +1,4 @@
-# cdx-verify — Verify CycloneDX BOM signatures
+# cdx-verify, Verify CycloneDX BOM signatures
 
 `cdx-verify` validates JSF signatures on CycloneDX BOMs.
 
@@ -12,9 +12,9 @@ It can verify:
 
 ## Who should use this
 
-- **CI/CD maintainers** — fail a pipeline when a signed BOM no longer verifies
-- **Artifact consumers** — verify the signer before trusting a BOM from another team
-- **Compliance teams** — confirm the published BOM still matches the signed payload
+- **CI/CD maintainers**, fail a pipeline when a signed BOM no longer verifies
+- **Artifact consumers**, verify the signer before trusting a BOM from another team
+- **Compliance teams**, confirm the published BOM still matches the signed payload
 
 ## Quick start
 
@@ -40,9 +40,9 @@ cdx-verify -i bom.json --public-key builder.pem --public-key auditor.pem --requi
 | Flag                   | Default    | Description                                                                                                                                      |
 | ---------------------- | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `-i, --input`          | `bom.json` | Local BOM path or OCI reference                                                                                                                  |
-| `--platform`           | —          | OCI platform override when verifying an attached BOM                                                                                             |
-| `--public-key`         | —          | Trusted PEM-encoded public key. Repeatable: a signature entry verifies when one of the keys verifies it. Required unless `--secret-key` is given |
-| `--secret-key`         | —          | Shared secret file for `HS256`, `HS384`, and `HS512` signatures. Cannot be combined with `--public-key`                                          |
+| `--platform`           |,          | OCI platform override when verifying an attached BOM                                                                                             |
+| `--public-key`         |,          | Trusted PEM-encoded public key. Repeatable: a signature entry verifies when one of the keys verifies it. Required unless `--secret-key` is given |
+| `--secret-key`         |,          | Shared secret file for `HS256`, `HS384`, and `HS512` signatures. Cannot be combined with `--public-key`                                          |
 | `--deep` / `--no-deep` | on         | Verify nested component, service, and annotation signatures too                                                                                  |
 | `--require-all`        | off        | Require every signature entry to verify with one of the keys, and every key to verify an entry of the root signature                             |
 | `--allow-nested-only`  | off        | Accept a BOM without a root signature when every component, service, and annotation carries a signature that verifies                            |
@@ -83,8 +83,8 @@ A document whose `specVersion` is 2.0 or later, or that carries `specFormat`, ho
 
 ## Exit behavior
 
-- exit code `0` — the requested signatures verified successfully
-- exit code `1` — invalid input, missing key, failed verification, or no valid signatures found
+- exit code `0`: the requested signatures verified successfully
+- exit code `1`: invalid input, missing key, failed verification, or no valid signatures found
 
 ## Practical guidance
 
@@ -103,7 +103,7 @@ A document whose `specVersion` is 2.0 or later, or that carries `specFormat`, ho
 
 ## Related docs
 
-- [cdx-sign — Sign a CycloneDX BOM](CDX_SIGN.md)
-- [cdx-validate — Supply-Chain Compliance Validator](CDX_VALIDATE.md)
+- [cdx-sign, Sign a CycloneDX BOM](CDX_SIGN.md)
+- [cdx-validate, Supply-Chain Compliance Validator](CDX_VALIDATE.md)
 - [Tutorials - Sign & Attach](LESSON3.md)
 - [Tutorials - Multi-Signing and Signature Chaining for SBOMs](LESSON6.md)
