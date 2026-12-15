@@ -1,0 +1,57 @@
+MIGRATING-TO-V13.md
+  s_a03b4a2c76e644::t_0e08f908398097 521-525
+deno.json
+  s_a03b4a2c76e644::t_0e08f908398097 3,106
+.github/workflows/binary-builds.yml
+  s_a03b4a2c76e644::t_0e08f908398097 56-60,146-148
+agent-plugin/.claude-plugin/plugin.json
+  s_a03b4a2c76e644::t_0e08f908398097 4
+jsr.json
+  s_a03b4a2c76e644::t_0e08f908398097 3
+docs/LESSON36.md
+  s_a03b4a2c76e644::t_ffed59990be10d 10
+package.json
+  s_a03b4a2c76e644::t_0e08f908398097 3,181
+pnpm-workspace.yaml
+  s_a03b4a2c76e644::t_0e08f908398097 13
+docs/LESSON35.md
+  s_a03b4a2c76e644::t_ffed59990be10d 10
+agent-plugin/gemini-extension.json
+  s_a03b4a2c76e644::t_0e08f908398097 3
+.github/scripts/build-standalone.ps1
+  s_a03b4a2c76e644::t_0e08f908398097 303-305
+docs/README.md
+  s_a03b4a2c76e644::t_0e08f908398097 9
+.github/scripts/build-standalone.sh
+  s_a03b4a2c76e644::t_0e08f908398097 435-441,923-924
+README.md
+  s_a03b4a2c76e644::t_408c6289470b8b 192,206,220,245,310
+.cursor-plugin/marketplace.json
+  s_a03b4a2c76e644::t_0e08f908398097 9,16
+pyproject.toml
+  s_a03b4a2c76e644::t_0e08f908398097 3
+.github/workflows/repotests.yml
+  s_a03b4a2c76e644::t_0e08f908398097 1478-1481,1485
+agent-plugin/plugin.json
+  s_a03b4a2c76e644::t_0e08f908398097 5
+pnpm-lock.yaml
+  s_a03b4a2c76e644::t_82b0a5eca99f48 289-290,388-389,408-409,413-414,418-419,423-424,428-429,1410,1418-1422,1446,1449,1452,1455,1458
+uv.lock
+  s_a03b4a2c76e644::t_431f89bd4c9d14 322
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "2308165e7a78d74d9d87cdc2867ee3eb83502645",
+  "prompts": {},
+  "sessions": {
+    "s_a03b4a2c76e644": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_b811e67f-a073-4ecb-94be-a569d245dc19",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
