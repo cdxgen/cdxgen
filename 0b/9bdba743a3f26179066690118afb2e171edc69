@@ -1,0 +1,18 @@
+deno.json
+  h_0926447d100ad2 106
+package.json
+  h_0926447d100ad2 181
+pnpm-lock.yaml
+  h_0926447d100ad2 289-290,388-389,408-409,413-414,418-419,423-424,428-429,433-434,1414,1422-1427,1451,1454,1457,1460,1463,1466
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "0b9bdba743a3f26179066690118afb2e171edc69",
+  "prompts": {},
+  "humans": {
+    "h_0926447d100ad2": {
+      "author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
