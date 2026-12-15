@@ -1,5 +1,8 @@
 blank_issues_enabled: true
 contact_links:
+  - name: How to write a lab
+    url: https://github.com/cdxgen/.github/blob/main/labs/README.md
+    about: What a lab holds, with examples of reports that were fixed quickly.
   - name: Discussions
     url: https://github.com/cdxgen/cdxgen/discussions
     about: Please ask and answer questions here.

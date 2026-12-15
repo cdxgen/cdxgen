@@ -914,7 +914,7 @@ const dbody = await submitBom(args, bomNSData.bomJson);
 
 ## Contributing
 
-Please check out our [open issues][github-contribute] if you are interested in helping.
+Please check out our [open issues][github-contribute] if you are interested in helping. Reproducible labs, gap analyses, adversarial reviews of what has landed, and performance profiles on real projects help the project most, and each has its own issue form. The [contributing guide](https://github.com/cdxgen/.github/blob/main/CONTRIBUTING.md#what-helps-the-project-most) explains why, the [lab format](https://github.com/cdxgen/.github/blob/main/labs/README.md) describes what a lab holds, and the [examples](https://github.com/cdxgen/.github/blob/main/labs/EXAMPLES.md) show reports from the community that were fixed quickly.
 
 ### Codeberg Mirror
 
