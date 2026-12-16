@@ -1966,9 +1966,13 @@ property is emitted that appears nowhere in this file.
 
 **`cdx:agent:*`**
 
+- `cdx:agent:allowedMarketplaceCount` (the marketplaces a Claude Code managed settings file allows under `strictKnownMarketplaces`, as a count; the names stay out of the BOM)
 - `cdx:agent:allowedToolCount`
 - `cdx:agent:authHints`
+- `cdx:agent:blockedMarketplaceCount` (the marketplaces a Claude Code managed settings file blocks, as a count)
 - `cdx:agent:booleanFeatureFlagCount`
+- `cdx:agent:managedMcpOnly` (`true` only: a Claude Code managed settings file sets `allowManagedMcpServersOnly`, so only the servers the organisation names may start)
+- `cdx:agent:strictKnownMarketplaces` (`true` only: a Claude Code managed settings file restricts installs to the marketplaces it names)
 - `cdx:agent:credentialRiskIndicators`
 - `cdx:agent:defaultAgent`
 - `cdx:agent:description`
@@ -1982,6 +1986,7 @@ property is emitted that appears nowhere in this file.
 - `cdx:agent:hookActionTypes`
 - `cdx:agent:hookCount`
 - `cdx:agent:hookEvents`
+- `cdx:agent:hookMatchers` (the matcher tool selectors of a plugin's hooks, comma-separated, each a plain tool-name shape; matcher values outside that shape stay a count and the hook commands are never copied)
 - `cdx:agent:installScope` (the harness's own scope word for an installed artifact: Claude Code `user`, `project`, `local` or `managed`, Codex `repo`, `user`, `system` or `admin`, OpenCode `builtin`, `package`, `local` or `sdk`, Gemini CLI `git`, `github-release`, `local` or `link`; copied verbatim so it can be compared with the harness's own output)
 - `cdx:agent:inventorySource`
 - `cdx:agent:mcpPackageRefs`
