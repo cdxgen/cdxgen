@@ -1967,11 +1967,15 @@ property is emitted that appears nowhere in this file.
 **`cdx:agent:*`**
 
 - `cdx:agent:allowedMarketplaceCount` (the marketplaces a Claude Code managed settings file allows under `strictKnownMarketplaces`, as a count; the names stay out of the BOM)
+- `cdx:agent:allowedSourceCount` (the marketplace sources a Codex `requirements.toml` allows under `allowed_sources`, as a count; the sources themselves stay out of the BOM)
+- `cdx:agent:pluginEnabled` (`true` or `false`, as the harness records the enablement of an installed plugin; Codex keeps it in `config.toml` as `[plugins."<name>@<marketplace>"] enabled`)
 - `cdx:agent:allowedToolCount`
 - `cdx:agent:authHints`
 - `cdx:agent:blockedMarketplaceCount` (the marketplaces a Claude Code managed settings file blocks, as a count)
 - `cdx:agent:booleanFeatureFlagCount`
 - `cdx:agent:managedMcpOnly` (`true` only: a Claude Code managed settings file sets `allowManagedMcpServersOnly`, so only the servers the organisation names may start)
+- `cdx:agent:marketplacesRestricted` (`true` only: a Codex `requirements.toml` sets `[marketplaces] restrict_to_allowed_sources`, so plugins may come only from the allowed sources)
+- `cdx:agent:requiredMcpIdentityCount` (the managed MCP servers a Codex `requirements.toml` requires an `identity` for, as a count)
 - `cdx:agent:strictKnownMarketplaces` (`true` only: a Claude Code managed settings file restricts installs to the marketplaces it names)
 - `cdx:agent:credentialRiskIndicators`
 - `cdx:agent:defaultAgent`
@@ -2100,6 +2104,10 @@ property is emitted that appears nowhere in this file.
 - `oci:image:config:Label:<name>`: the value of one label whose name starts with `org.opencontainers.image.`. The value is shortened to 128 characters with control characters removed, and a value that is a URL loses its userinfo and any unsafe query parameters, so a source URL written with credentials emits only scheme, host and path. Labels with any other name contribute only their names to the next property.
 - `oci:image:labelNames`: the sorted, comma-joined names of the image labels outside the standard OpenContainers set. Their values are never emitted, since arbitrary labels routinely carry build secrets.
 - `oci:image:config:present`: the string `false` when an image was scanned without an image config, so the absence of the config properties above reads as not collectable rather than as a stated value.
+
+**`cdx:codex:*`**
+
+- `cdx:codex:systemSkillsFingerprint` (the 16-hex fingerprint Codex keeps in `.codex-system-skills.marker`, the digest of the bundled skill tree it last installed; two hosts with the same value ship the same bundled set)
 
 **`cdx:crewai:*`**
 
