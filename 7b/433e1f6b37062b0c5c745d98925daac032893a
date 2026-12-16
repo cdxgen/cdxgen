@@ -1,0 +1,38 @@
+lib/inventory/agentOrigin.js
+  s_1a7244dc38975f::t_e6c0f40083cc17 158
+  s_1a7244dc38975f::t_0d523971843fbd 7,100
+  s_1a7244dc38975f::t_da29c88ff1a809 1,3,72-99,101-112,114-142,144-157,159-162,164-236
+  s_1a7244dc38975f::t_3a61f7305066ac 113,143,163
+  s_1a7244dc38975f::t_4863b1c20ded7c 845-847,854-859,882,888-892,900,906-910
+  s_1a7244dc38975f::t_85188139bd644d 237
+lib/inventory/agentHarnessCatalog.poku.js
+  s_1a7244dc38975f::t_cb4a1bbb1e78ef 1,9-13,15-19,24-46,50-109,112-211,216-238,243-255
+  s_1a7244dc38975f::t_0d523971843fbd 2-8,14,20-23,47-49,110-111,212-215,239-242
+lib/inventory/agentHarnessCatalog.js
+  s_1a7244dc38975f::t_1eb7c5556443ae 1-28,34-94
+  s_1a7244dc38975f::t_0d523971843fbd 29-33
+contrib/gen-agent-harness-catalog.js
+  s_1a7244dc38975f::t_756c7f75cf233e 24,122
+  s_1a7244dc38975f::t_d5b78feeae2fee 1-23,25-121,123-152,155-156,158
+  s_1a7244dc38975f::t_f26461eda0e2f9 153-154,157,159
+data/agent-harness-bundled.json
+  s_1a7244dc38975f::t_c25fdc05562342 1-104
+lib/inventory/agentHarnessRegistry.js
+  s_1a7244dc38975f::t_7c8a8d8ed5b6d7 179-190
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "7b433e1f6b37062b0c5c745d98925daac032893a",
+  "prompts": {},
+  "sessions": {
+    "s_1a7244dc38975f": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_83188c4b-0507-4391-b188-0cc919dd995f",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
