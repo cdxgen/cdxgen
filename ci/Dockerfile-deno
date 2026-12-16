@@ -78,7 +78,7 @@ ENV GOPATH=/opt/app-root/go \
     DENO_DIR=/opt/.cache/deno \
     CARGO_HOME=/opt/.cargo \
     RUSTUP_HOME=/opt/.rustup
-ENV PATH=${PATH}:${JAVA_HOME}/bin:${MAVEN_HOME}/bin:${GRADLE_HOME}/bin:${SCALA_HOME}/bin:${SBT_HOME}/bin:${GOPATH}/bin:/usr/local/go/bin:/usr/local/bin/:/opt/.deno/bin:/opt/.cargo/bin:${PYTHONPATH}/bin:/opt/.rbenv/bin:/opt/.rbenv/versions/4.0.7/bin
+ENV PATH=${PATH}:${JAVA_HOME}/bin:${MAVEN_HOME}/bin:${GRADLE_HOME}/bin:${SCALA_HOME}/bin:${SBT_HOME}/bin:${GOPATH}/bin:/usr/local/go/bin:/usr/local/bin/:/opt/.deno/bin:/opt/.cargo/bin:${PYTHONPATH}/bin:/opt/.rbenv/bin:/opt/.rbenv/versions/${RUBY_VERSION}/bin
 
 RUN set -e; \
     ARCH_NAME="$(rpm --eval '%{_arch}')"; \
