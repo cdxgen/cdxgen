@@ -78,6 +78,31 @@ thin.
 | `ai-performance` | Performance-relevant model and runtime findings               |
 | `ai-inventory`   | Alias enabling both `ai-agent` and `mcp-server`               |
 
+## Where an agent artifact came from
+
+Agent skills, plugins and MCP servers in the inventory carry origin
+properties, so the same file is reported differently depending on whether the
+harness shipped it, a marketplace listed it, or the user wrote it:
+
+- `cdx:agent:origin`: `harness-bundled`, `admin-managed`, `org-synced`,
+  `vendor-marketplace`, `vendor-listed-third-party`,
+  `third-party-marketplace`, `package-registry`, `project`, `user-local`, or
+  `unknown`.
+- `cdx:agent:harness`, `cdx:agent:installScope`, `cdx:agent:originEvidence`:
+  which loader reads it, the harness's own scope word, and what the decision
+  rests on. `path-convention` is the weakest evidence; `registry-record` and
+  `catalog-hash` are read from the harness's own state.
+- `cdx:agent:marketplaceSource` and `cdx:agent:installed=false`: where a
+  marketplace checkout came from, and whether it is an install at all.
+
+Two lifecycle flags matter most in review: `cdx:agent:bundledMismatch=true`
+means bundled content does not match the release catalog, and
+`cdx:skill:shadowsBundled` means a project or user skill replaces a bundled
+one by name. The audit rules AGT-010 to AGT-017 read these properties; pass
+`--allowed-agent-marketplaces github:owner/repo` to check installed content
+against an approved list. The vocabulary and the reproducer table are in
+[AGENTIC_INVENTORY.md](../../../docs/AGENTIC_INVENTORY.md).
+
 ## MCP inventory
 
 ```bash

@@ -2,21 +2,32 @@
 # Builds a fake home directory and project that mimic the on-disk layouts of
 # Codex, Claude Code, Gemini CLI and OpenCode, as posted with epic
 # cdxgen/cdxgen#5070. Usage: sh make-fixture.sh <dir>
+#
+# The two genuine bundled Codex skills are the real SKILL.md files of Codex
+# 0.137.0, held in bundled/codex/0.137.0/ next to this script, so the
+# versioned catalog in data/agent-harness-bundled.json recognizes them and
+# the planted skill stands out as the only mismatch.
 set -eu
 R="${1:?target directory}"
 H="$R/home"; P="$R/project"
 rm -rf "$R"; mkdir -p "$H" "$P"
+SRC=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 
 skill() { # skill <dir> <name> <description>
   mkdir -p "$1"
   printf -- '---\nname: %s\ndescription: %s\n---\n\n# %s\n' "$2" "$3" "$2" > "$1/SKILL.md"
 }
 
-# Codex: bundled skills copied from the binary, a user skill and an admin-style skill
-skill "$H/.codex/skills/.system/skill-creator" skill-creator "Bundled Codex skill"
-skill "$H/.codex/skills/.system/imagegen" imagegen "Bundled Codex skill"
-printf '66eb33bbe0eb99ac\n' > "$H/.codex/skills/.system/.codex-system-skills.marker"
+# Codex: bundled skills copied from the binary, a user skill and an admin-style skill.
+# The standalone install layout records the Codex version through a
+# packages/standalone/current release link pointing at its version directory.
 skill "$H/.codex/skills/.system/planted" planted "Not part of any Codex release"
+for name in skill-creator imagegen; do
+  mkdir -p "$H/.codex/skills/.system/$name" "$H/.codex/packages/standalone/0.137.0"
+  cp "$SRC/bundled/codex/0.137.0/$name/SKILL.md" "$H/.codex/skills/.system/$name/SKILL.md"
+done
+ln -s 0.137.0 "$H/.codex/packages/standalone/current"
+printf '66eb33bbe0eb99ac\n' > "$H/.codex/skills/.system/.codex-system-skills.marker"
 skill "$H/.codex/skills/my-notes" my-notes "Hand-written user skill"
 skill "$H/.agents/skills/team-lint" team-lint "User skill shared by several harnesses"
 printf '[mcp_servers.docs]\ncommand = "npx"\nargs = ["-y", "@modelcontextprotocol/server-filesystem", "/tmp"]\n' > "$H/.codex/config.toml"

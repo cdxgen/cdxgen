@@ -194,6 +194,26 @@ Ruby, PHP, .NET, Go, Rust, Clojure, Swift, CocoaPods and container
 collectors, plus deep-mode environment provisioning. BOM _submission_
 failures are unchanged and keep their own exit status.
 
+## Agent marketplace allowlist
+
+`--allowed-agent-marketplaces` takes a comma-separated list of approved
+marketplace sources, for example
+`github:anthropics/claude-plugins-official,npm:@opencode-ai/plugin`. The same
+list is read from the `CDXGEN_ALLOWED_AGENT_MARKETPLACES` environment
+variable, which is the form to use where the command line is fixed, such as a
+CI job or a container image. The values match the reduced marketplace sources
+a BOM carries in `cdx:agent:marketplaceSource`, so a source configured in the
+harness as `github.com/acme/agents` is written `github:acme/agents`.
+
+With an allowlist configured, the `ai-agent` audit category reports every
+plugin, extension or skill whose marketplace source is not in the list
+(AGT-015). Without one, that rule stays silent. The option mirrors the
+allowlists the harnesses themselves enforce: Claude Code's
+`strictKnownMarketplaces` and the `allowed_sources` of a Codex
+`requirements.toml`, whose names the BOM carries as `cdx:agent:allowedSources`
+for AGT-017. See docs/BOM_AUDIT.md for the rules and
+docs/AGENTIC_INVENTORY.md for the origin properties they read.
+
 ### Introspection in `cdx-audit`
 
 `cdx-audit --direct-bom-audit --introspect <bom.json>` grades a BOM it did not

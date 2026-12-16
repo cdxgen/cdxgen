@@ -142,6 +142,14 @@ A spaced `-p` token, or `-p=value`, is treated as a password flag for non-contai
 - `cdx:langgraph:graphEntryPoint`
 - `cdx:crewai:*`
 
+MCP servers discovered through a harness plugin carry the same origin
+properties as the plugin they belong to (`cdx:agent:origin`,
+`cdx:agent:marketplace`, `cdx:agent:pluginRef`), so an audit can tell a
+server the harness bundles from one a third-party plugin adds. The
+`ai-agent` audit category checks those origins against the approved
+marketplace allowlist; see docs/BOM_AUDIT.md and docs/AGENTIC_INVENTORY.md
+for the vocabulary.
+
 ### MCP Registry manifest components
 
 For `server.json` manifests, cdxgen emits a file component

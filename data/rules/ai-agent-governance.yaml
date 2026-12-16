@@ -412,3 +412,349 @@
       "sandboxMode": $prop($, 'cdx:agent:sandboxMode'),
       "framework": $prop($, 'cdx:agent:framework')
     }
+- id: AGT-010
+  name: "Third-party plugin ships hooks or MCP servers"
+  description: "A plugin installed from a third-party marketplace or a package registry ships hooks or MCP servers, which run alongside every session or add model-callable tools. The manifests of such plugins name their own authors, so the executable surface deserves review before the plugin stays installed."
+  severity: high
+  category: ai-agent
+  dry-run-support: full
+  attack:
+    tactics: [TA0003]
+    techniques: [T1176]
+  standards:
+    owasp-ai-top-10:
+      - "LLM05: Supply Chain Vulnerabilities"
+      - "LLM07: Insecure Plugin Design"
+    owasp-agentic-top-10-2026:
+      - "Agentic Supply Chain"
+      - "Tool Misuse & Exploitation"
+    eu-ai-act:
+      - "Human oversight"
+    eu-cra:
+      - "Secure by default configuration"
+    nist-ai-rmf:
+      - "Manage"
+    nist-ssdf:
+      - "Review and protect build and automation instructions"
+  condition: |
+    $auditComponents($)[
+      $prop($, 'cdx:file:kind') = 'agent-plugin'
+      and (
+        $prop($, 'cdx:agent:origin') = 'third-party-marketplace'
+        or $prop($, 'cdx:agent:origin') = 'package-registry'
+      )
+      and $count(
+        $filter(
+          $agentChildren($$, $."bom-ref"),
+          function($ref) {
+            $contains($ref, 'urn:agent:hooks:')
+            or $contains($ref, 'urn:service:mcp:')
+          }
+        )
+      ) > 0
+    ]
+  location: |
+    {
+      "bomRef": $."bom-ref",
+      "marketplace": $prop($, 'cdx:agent:marketplace'),
+      "pluginRef": $prop($, 'cdx:agent:pluginRef'),
+      "source": $prop($, 'cdx:agent:marketplaceSource')
+    }
+  message: "Third-party plugin '{{ name }}' from '{{ $prop($, 'cdx:agent:marketplace') }}' ships hooks or MCP servers"
+  mitigation: "Review the plugin's hooks and MCP servers before keeping it installed, prefer plugins whose executable surface is documented, and remove the plugin if the hook commands or server commands cannot be accounted for."
+  evidence: |
+    {
+      "origin": $prop($, 'cdx:agent:origin'),
+      "marketplace": $prop($, 'cdx:agent:marketplace'),
+      "marketplaceSource": $prop($, 'cdx:agent:marketplaceSource'),
+      "originEvidence": $prop($, 'cdx:agent:originEvidence')
+    }
+
+- id: AGT-011
+  name: "Vendor-listed plugin without a pinned source revision"
+  description: "A plugin the vendor lists in a curated marketplace is fetched from a third-party repository without a full commit SHA pin, so its content changes with the upstream branch. The vendor listing attests the name, not the code."
+  severity: medium
+  category: ai-agent
+  dry-run-support: full
+  attack:
+    tactics: [TA0003]
+    techniques: [T1195]
+  standards:
+    owasp-ai-top-10:
+      - "LLM05: Supply Chain Vulnerabilities"
+      - "LLM03:2025 Supply Chain"
+    owasp-agentic-top-10-2026:
+      - "Agentic Supply Chain"
+    eu-cra:
+      - "Secure by default configuration"
+    nist-ai-rmf:
+      - "Manage"
+    nist-ssdf:
+      - "Verify software integrity"
+  condition: |
+    $auditComponents($)[
+      $prop($, 'cdx:file:kind') = 'agent-plugin'
+      and $prop($, 'cdx:agent:origin') = 'vendor-listed-third-party'
+      and $not($contains($safeStr($.purl), /@[0-9a-f]{40}([#?]|$)/))
+    ]
+  location: |
+    {
+      "bomRef": $."bom-ref",
+      "purl": $.purl,
+      "marketplace": $prop($, 'cdx:agent:marketplace'),
+      "source": $prop($, 'cdx:agent:marketplaceSource')
+    }
+  message: "Vendor-listed plugin '{{ name }}' has no pinned source revision"
+  mitigation: "Pin the plugin's source repository to a full commit SHA in the marketplace listing, or switch to a plugin whose source is pinned, so the installed content cannot change silently with the upstream branch."
+  evidence: |
+    {
+      "origin": $prop($, 'cdx:agent:origin'),
+      "marketplace": $prop($, 'cdx:agent:marketplace'),
+      "originEvidence": $prop($, 'cdx:agent:originEvidence')
+    }
+
+- id: AGT-012
+  name: "Harness-bundled content does not match the release catalog"
+  description: "A file in a harness's bundled location does not match the SHA-256 the harness's release catalog records for the detected version, while the catalog covers that version. Codex skips reinstalling its bundled skills while the fingerprint marker matches, so content planted after install survives restarts and passes as vendor content."
+  severity: high
+  category: ai-agent
+  bundled-aware: true
+  dry-run-support: full
+  attack:
+    tactics: [TA0003]
+    techniques: [T1036]
+  standards:
+    owasp-ai-top-10:
+      - "LLM05: Supply Chain Vulnerabilities"
+      - "LLM03:2025 Supply Chain"
+    owasp-agentic-top-10-2026:
+      - "Agentic Supply Chain"
+    eu-cra:
+      - "Verify software integrity"
+    nist-ai-rmf:
+      - "Manage"
+    nist-ssdf:
+      - "Verify software integrity"
+  condition: |
+    $auditComponents($)[
+      $prop($, 'cdx:agent:bundledMismatch') = 'true'
+    ]
+  location: |
+    {
+      "bomRef": $."bom-ref",
+      "file": $artifactLocation($)
+    }
+  message: "Bundled '{{ name }}' of harness '{{ $prop($, 'cdx:agent:harness') }}' does not match the release catalog"
+  mitigation: "Compare the file against the copy a fresh install of the same harness release writes, and reinstall the harness if the content was changed after install. A file planted in a bundled location is reinstalled over by the harness only when its fingerprint marker changes."
+  evidence: |
+    {
+      "origin": $prop($, 'cdx:agent:origin'),
+      "originEvidence": $prop($, 'cdx:agent:originEvidence'),
+      "harness": $prop($, 'cdx:agent:harness')
+    }
+
+- id: AGT-013
+  name: "Skill shadows a harness-bundled skill"
+  description: "A skill outside the harness's bundled locations takes the name of a skill the harness itself ships, and harnesses resolve such clashes by precedence, so the shadowing copy replaces the bundled one. A bundled skill whose behaviour changes without a visible install is a common persistence step."
+  severity: medium
+  category: ai-agent
+  dry-run-support: full
+  attack:
+    tactics: [TA0003]
+    techniques: [T1036]
+  standards:
+    owasp-ai-top-10:
+      - "LLM05: Supply Chain Vulnerabilities"
+    owasp-agentic-top-10-2026:
+      - "Agentic Supply Chain"
+      - "Agent Goal Hijack"
+    eu-cra:
+      - "Secure by default configuration"
+    nist-ai-rmf:
+      - "Manage"
+  condition: |
+    $auditComponents($)[
+      $not($prop($, 'cdx:skill:shadowsBundled') = null)
+    ]
+  location: |
+    {
+      "bomRef": $."bom-ref",
+      "file": $artifactLocation($),
+      "shadowsBundled": $prop($, 'cdx:skill:shadowsBundled')
+    }
+  message: "Skill '{{ name }}' shadows the bundled skills of '{{ $prop($, 'cdx:skill:shadowsBundled') }}'"
+  mitigation: "Rename the shadowing skill unless replacing the bundled skill is intended, and record the replacement where reviews can see it. Check the shadowing copy's content the same way as a new install."
+  evidence: |
+    {
+      "origin": $prop($, 'cdx:agent:origin'),
+      "installScope": $prop($, 'cdx:agent:installScope'),
+      "shadowsBundled": $prop($, 'cdx:skill:shadowsBundled')
+    }
+
+- id: AGT-014
+  name: "User-local skill ships scripts"
+  description: "A skill that only this user's home directory configures ships scripts, which the agent can run when the skill triggers. Skills in a home directory are outside review for most teams, and their scripts change without a record."
+  severity: low
+  category: ai-agent
+  dry-run-support: full
+  standards:
+    owasp-ai-top-10:
+      - "LLM08: Excessive Agency"
+    owasp-agentic-top-10-2026:
+      - "Tool Misuse & Exploitation"
+    eu-ai-act:
+      - "Human oversight"
+    nist-ai-rmf:
+      - "Manage"
+  condition: |
+    $auditComponents($)[
+      $prop($, 'cdx:agent:origin') = 'user-local'
+      and $prop($, 'cdx:skill:hasScripts') = 'true'
+    ]
+  location: |
+    {
+      "bomRef": $."bom-ref",
+      "file": $artifactLocation($),
+      "scriptCount": $prop($, 'cdx:skill:scriptCount')
+    }
+  message: "User-local skill '{{ name }}' ships scripts"
+  mitigation: "Move skills the team relies on into the project or an approved marketplace, review the scripts the skill ships, and remove scripts that the skill's instructions do not need."
+  evidence: |
+    {
+      "origin": $prop($, 'cdx:agent:origin'),
+      "installScope": $prop($, 'cdx:agent:installScope'),
+      "scriptCount": $prop($, 'cdx:skill:scriptCount')
+    }
+
+- id: AGT-015
+  name: "Agent content from a marketplace outside the approved allowlist"
+  description: "A component names a marketplace source that is not in the approved allowlist given with --allowed-agent-marketplaces or CDXGEN_ALLOWED_AGENT_MARKETPLACES. The rule stays silent when no allowlist is configured. It mirrors the allowlists the harnesses themselves can enforce."
+  severity: high
+  category: ai-agent
+  dry-run-support: full
+  attack:
+    tactics: [TA0003]
+    techniques: [T1195]
+  standards:
+    owasp-ai-top-10:
+      - "LLM05: Supply Chain Vulnerabilities"
+      - "LLM03:2025 Supply Chain"
+    owasp-agentic-top-10-2026:
+      - "Agentic Supply Chain"
+    eu-ai-act:
+      - "Technical documentation and traceability"
+    eu-cra:
+      - "Secure by default configuration"
+    nist-ai-rmf:
+      - "Govern"
+      - "Manage"
+  condition: |
+    $auditComponents($)[
+      $count($allowedAgentMarketplaces()) > 0
+      and $not($prop($, 'cdx:agent:marketplaceSource') = null)
+      and (
+        $prop($, 'cdx:file:kind') = 'agent-plugin'
+        or $prop($, 'cdx:file:kind') = 'extension'
+        or ($prop($, 'cdx:file:kind') = null and $not($prop($, 'cdx:agent:marketplace') = null))
+      )
+      and $not($listContains($allowedAgentMarketplaces(), $prop($, 'cdx:agent:marketplaceSource')))
+    ]
+  location: |
+    {
+      "bomRef": $."bom-ref",
+      "marketplace": $prop($, 'cdx:agent:marketplace'),
+      "marketplaceSource": $prop($, 'cdx:agent:marketplaceSource')
+    }
+  message: "'{{ name }}' comes from marketplace source '{{ $prop($, 'cdx:agent:marketplaceSource') }}', which is not approved"
+  mitigation: "Add the marketplace source to --allowed-agent-marketplaces only after reviewing it, or remove the component and install it from an approved marketplace."
+  evidence: |
+    {
+      "origin": $prop($, 'cdx:agent:origin'),
+      "marketplace": $prop($, 'cdx:agent:marketplace'),
+      "marketplaceSource": $prop($, 'cdx:agent:marketplaceSource')
+    }
+
+- id: AGT-016
+  name: "Blocklisted extension is installed"
+  description: "An extension the vendor's blocklist names is installed on this host. The harness itself refuses to enable such an extension, so its files were installed by hand or by an older harness version."
+  severity: high
+  category: ai-agent
+  dry-run-support: full
+  attack:
+    tactics: [TA0003]
+    techniques: [T1176]
+  standards:
+    owasp-ai-top-10:
+      - "LLM05: Supply Chain Vulnerabilities"
+      - "LLM07: Insecure Plugin Design"
+    owasp-agentic-top-10-2026:
+      - "Agentic Supply Chain"
+    eu-cra:
+      - "Secure by default configuration"
+    nist-ai-rmf:
+      - "Manage"
+  condition: |
+    $auditComponents($)[
+      $prop($, 'cdx:agent:blocklisted') = 'true'
+    ]
+  location: |
+    {
+      "bomRef": $."bom-ref",
+      "file": $artifactLocation($)
+    }
+  message: "Blocklisted extension '{{ name }}' is installed"
+  mitigation: "Remove the extension's files from the extensions directory. The vendor blocklists it, so the harness will not enable it, and its content has not passed the vendor's review."
+  evidence: |
+    {
+      "origin": $prop($, 'cdx:agent:origin'),
+      "harness": $prop($, 'cdx:agent:harness'),
+      "signatureStatus": $prop($, 'cdx:mcpb:signatureStatus')
+    }
+
+- id: AGT-017
+  name: "Plugin from a marketplace outside the managed allowlist"
+  description: "The harness's managed configuration restricts marketplaces to an allowlist, and an installed plugin names a marketplace outside that list. The harness refuses such plugins once the policy is in force, so the install predates the policy or bypassed it."
+  severity: high
+  category: ai-agent
+  dry-run-support: full
+  attack:
+    tactics: [TA0003]
+    techniques: [T1195]
+  standards:
+    owasp-ai-top-10:
+      - "LLM05: Supply Chain Vulnerabilities"
+    owasp-agentic-top-10-2026:
+      - "Agentic Supply Chain"
+    eu-cra:
+      - "Secure by default configuration"
+    nist-ai-rmf:
+      - "Govern"
+      - "Manage"
+  variables:
+    restrictedMarkets: >-
+      $distinct($auditComponents($)[
+        $prop($, 'cdx:agent:marketplacesRestricted') = 'true'
+      ].$propList($, 'cdx:agent:allowedSources')[])
+  condition: |
+    $auditComponents($)[
+      $count($restrictedMarkets) > 0
+      and $prop($, 'cdx:file:kind') = 'agent-plugin'
+      and $prop($, 'cdx:agent:pluginEnabled') != 'false'
+      and $not($prop($, 'cdx:agent:marketplace') = null)
+      and $not($listContains($restrictedMarkets, $prop($, 'cdx:agent:marketplace')))
+    ]
+  location: |
+    {
+      "bomRef": $."bom-ref",
+      "marketplace": $prop($, 'cdx:agent:marketplace'),
+      "allowedSources": $restrictedMarkets
+    }
+  message: "Plugin '{{ name }}' from marketplace '{{ $prop($, 'cdx:agent:marketplace') }}' is outside the managed allowlist"
+  mitigation: "Reinstall the plugin from a marketplace the managed policy approves, or have the administrator add the marketplace to the managed allowlist in requirements.toml after review."
+  evidence: |
+    {
+      "origin": $prop($, 'cdx:agent:origin'),
+      "marketplace": $prop($, 'cdx:agent:marketplace'),
+      "allowedSources": $restrictedMarkets,
+      "pluginEnabled": $prop($, 'cdx:agent:pluginEnabled')
+    }

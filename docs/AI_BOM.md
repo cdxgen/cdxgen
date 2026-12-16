@@ -60,6 +60,18 @@ contributes its `steering/*.md`, `settings/cli.json`,
 
 Project scans also inventory Claude Code `.claude/settings.json` and `.claude/settings.local.json`, Codex sandbox and approval facts from `.codex/config.toml`, and OpenCode allow-all permission facts at file and per-agent level, recorded as `cdx:agent:sandboxMode`, `cdx:agent:permissionBypass`, `cdx:agent:permissionMode`, and permission rule counts without copying permission patterns.
 
+Every agent skill, plugin, extension and MCP server the inventory reports also
+says where it came from through the origin vocabulary: `cdx:agent:origin`
+distinguishes content the harness itself ships from a marketplace install, a
+project folder and the user's own directory, `cdx:agent:marketplaceSource`
+names the marketplace it was fetched from, and the lifecycle flags mark a
+marketplace checkout that is not an install (`cdx:agent:installed=false`),
+bundled content that does not match the release catalog
+(`cdx:agent:bundledMismatch=true`), and a skill that shadows a bundled one
+(`cdx:skill:shadowsBundled`). The vocabulary, its values, and the reproducer
+table that exercises them are described in docs/AGENTIC_INVENTORY.md, and the
+audit rules that read them are AGT-010 to AGT-017 in docs/BOM_AUDIT.md.
+
 Paths are recorded relative to the scanned directory. An MCP config file, an
 MCP Registry `server.json` or an agent instruction file is a `file` component
 with the bom-ref `file:<relative path>` (for example `file:.mcp.json`), and the

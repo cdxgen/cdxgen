@@ -188,6 +188,77 @@ Useful things to inspect in `agentic-bom.json`:
 - `.dependencies[]` to trace which agents, plugins, and providers belong to each
   tool.
 
+## Origin of every artifact
+
+Every agent skill, plugin, hook file, extension and MCP server the scan
+reports carries the origin vocabulary next to the tool facts, so a BOM can
+say not just what is installed but where it came from:
+
+- `cdx:agent:harness`: the harness or harnesses whose loader reads the
+  artifact. A folder more than one harness reads, such as `~/.agents/skills`,
+  lists all of them.
+- `cdx:agent:origin`: one of `harness-bundled`, `admin-managed`,
+  `org-synced`, `vendor-marketplace`, `vendor-listed-third-party`,
+  `third-party-marketplace`, `package-registry`, `project`, `user-local` or
+  `unknown`. The order is the trust order: bundled and admin locations are
+  only written by the harness or an administrator, while anything a
+  marketplace lists is self-declared content.
+- `cdx:agent:installScope`: the harness's own scope word for the location
+  (`user`, `project`, `repo`, `system`, `plugin`, `git`, `link`, `package`,
+  `local`).
+- `cdx:agent:originEvidence`: what the decision rests on: `registry-record`
+  (read from the harness's own install state), `marker-file`,
+  `catalog-hash`, `package-owner`, `reserved-marketplace`, or the weaker
+  `path-convention`.
+- `cdx:agent:marketplace`, `cdx:agent:marketplaceSource`,
+  `cdx:agent:pluginRef`: the marketplace the content came from, its reduced
+  source (`github:owner/repo`, `git:host/org/repo`, `local`), and the
+  harness's own `plugin@marketplace` reference.
+- Lifecycle flags: `cdx:agent:installed=false` marks a marketplace checkout
+  that is a listing rather than an install, `cdx:agent:bundledMismatch=true`
+  marks bundled content that does not match the release catalog
+  (data/agent-harness-bundled.json), and `cdx:skill:shadowsBundled` names the
+  bundled skills a project or user skill replaces by taking their name.
+
+The same file gets the same answer whichever scan found it. The table below
+comes from the fixture in test/data/agent-origin/make-fixture.sh; run
+`-t ai-skill` over the fixture home and project, and `-t agentic` with
+`HOME` at the fixture home, and every artifact reports the origin in this
+table:
+
+| Artifact | Harness(es) | Origin | Scope | Evidence |
+| --- | --- | --- | --- | --- |
+| team-lint | amp,codex,gemini-cli,opencode | user-local | user | path-convention |
+| gopls-lsp and its contents | claude-code | vendor-marketplace | user | registry-record,reserved-marketplace |
+| vendor-scanner and its contents | claude-code | vendor-listed-third-party | user | registry-record,reserved-marketplace |
+| deploy-helper and its contents | claude-code | third-party-marketplace | project | registry-record |
+| cc-plugin-diff | claude-code | harness-bundled | | registry-record |
+| skill-creator, imagegen | codex | harness-bundled | system | catalog-hash |
+| planted | codex | harness-bundled | system | marker-file |
+| my-notes | codex | user-local | user | path-convention |
+| git-ext | gemini-cli | third-party-marketplace | git | registry-record |
+| linked-ext | gemini-cli | user-local | link | registry-record |
+| opencode-example-plugin | opencode | package-registry | package | registry-record |
+| local-notify | opencode | user-local | local | path-convention |
+| .claude/skills/deploy | amp,claude-code,copilot | project | project | path-convention |
+| .agents/skills/skill-creator | amp,codex,copilot,gemini-cli,opencode | project | repo | path-convention |
+
+`planted` is the point of the table: it sits in the bundled location and
+carries the marker evidence, but its content matches no Codex release, so
+`cdx:agent:bundledMismatch=true` and the AGT-012 audit rule fire on it. The
+project `skill-creator` additionally reports
+`cdx:skill:shadowsBundled=codex,gemini-cli`.
+
+The `unknown` origin is a real answer, not a gap: a file whose path matches
+no rule and no registry record is reported with `cdx:agent:origin=unknown`
+rather than guessed. The OBOM path classifies its osquery rows the same way,
+and the REPL's `.agentorigins` command groups the BOM by harness, origin and
+marketplace.
+
+Audit rules AGT-010 to AGT-017 read these properties; see
+docs/BOM_AUDIT.md, including the `--allowed-agent-marketplaces` allowlist
+that AGT-015 compares against.
+
 ## Related docs
 
 - [AI-BOM Guide](AI_BOM.md)

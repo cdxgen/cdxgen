@@ -1969,7 +1969,8 @@ property is emitted that appears nowhere in this file.
 **`cdx:agent:*`**
 
 - `cdx:agent:allowedMarketplaceCount` (the marketplaces a Claude Code managed settings file allows under `strictKnownMarketplaces`, as a count; the names stay out of the BOM)
-- `cdx:agent:allowedSourceCount` (the marketplace sources a Codex `requirements.toml` allows under `allowed_sources`, as a count; the sources themselves stay out of the BOM)
+- `cdx:agent:allowedSourceCount` (the marketplace sources a Codex `requirements.toml` allows under `allowed_sources`, as a count)
+- `cdx:agent:allowedSources` (the same source names as a sorted comma list, so an audit rule can check a plugin's marketplace against them; only names of letters, digits, dot, dash and underscore survive)
 - `cdx:agent:pluginEnabled` (`true` or `false`, as the harness records the enablement of an installed plugin; Codex keeps it in `config.toml` as `[plugins."<name>@<marketplace>"] enabled`)
 - `cdx:agent:allowedToolCount`
 - `cdx:agent:adminExtensionsEnabled` (`true` only: Gemini CLI managed settings enable extensions through `admin.extensions.enabled`)
