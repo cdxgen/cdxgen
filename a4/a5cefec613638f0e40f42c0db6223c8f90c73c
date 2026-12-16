@@ -1,0 +1,33 @@
+lib/inventory/copilotRegistry.js
+  s_1a7244dc38975f::t_e2ab6b122e76c8 1-3,5-39,48-116
+  s_1a7244dc38975f::t_1993c420962130 4,40-47
+lib/inventory/agentOrigin.js
+  s_1a7244dc38975f::t_7fef114dd7f1a7 221-223,227-229,232-234
+  s_1a7244dc38975f::t_c1779a7d76eaf9 230-231,235-244
+  s_1a7244dc38975f::t_899c3e66b50927 608
+lib/inventory/copilotRegistry.poku.js
+  s_1a7244dc38975f::t_0b17ffbdd84184 1-6,11-42,45-73,80-85,92-100
+  s_1a7244dc38975f::t_c1779a7d76eaf9 43-44
+  s_1a7244dc38975f::t_1993c420962130 7-10,74-79,86-91
+lib/inventory/agentHarnessRegistry.js
+  s_1a7244dc38975f::t_899c3e66b50927 43-47
+  s_1a7244dc38975f::t_792e5b3bdf5528 15
+lib/inventory/communityAiConfigParser.js
+  s_1a7244dc38975f::t_899c3e66b50927 54-59,439-441,2134-2138
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "a4a5cefec613638f0e40f42c0db6223c8f90c73c",
+  "prompts": {},
+  "sessions": {
+    "s_1a7244dc38975f": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_83188c4b-0507-4391-b188-0cc919dd995f",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
