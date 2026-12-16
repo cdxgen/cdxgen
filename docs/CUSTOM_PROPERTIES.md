@@ -232,6 +232,8 @@ These are the highest-leverage keys for first-pass policy authoring.
 | `cdx:mcpb:userConfigFieldCount`                  | Number of declared user-configuration fields in a bundle                                            | Warning / triage |
 | `cdx:mcpb:secretFieldCount`                      | Number of secret-typed configuration fields a bundle injects as env vars                            | Hard deny        |
 | `cdx:mcpb:injectsSecretEnv`                      | Flags bundles that inject secret configuration values as environment variables                      | Hard deny        |
+| `cdx:mcpb:signed`                                | The bundle carries the `MCPB_SIG_V1` trailer `mcpb sign` appends; presence only, no verification    | Warning / triage |
+| `cdx:mcpb:signatureStatus`                       | The `signatureInfo.status` an installed Claude Desktop extension records, such as `unsigned`        | Warning / triage |
 | `cdx:mcpb:platformBinaryCount`                   | Number of precompiled per-platform binaries a bundle ships                                          | Warning / triage |
 | `cdx:ai:quantizationMethod`                      | Non-GGUF quantization method (gptq/awq/exl2/bitsandbytes) distinct from the container format        | Warning / triage |
 | `cdx:ai:unsafeDeserialization`                   | Flags pickle-based model artifacts and source files with unsafe loads that execute code on load      | Hard deny        |
@@ -1973,6 +1975,7 @@ property is emitted that appears nowhere in this file.
 - `cdx:agent:adminExtensionsEnabled` (`true` only: Gemini CLI managed settings enable extensions through `admin.extensions.enabled`)
 - `cdx:agent:allowedExtensionCount` (the extensions Gemini CLI managed settings allow under `security.allowedExtensions`, as a count; the names stay out of the BOM)
 - `cdx:agent:authHints`
+- `cdx:agent:blocklisted` (`true` only: an installed extension's id appears in the harness's blocklist, as Claude Desktop keeps one in `extensions-blocklist.json`; the entry hash, certificate fingerprint and reason text never reach the BOM)
 - `cdx:agent:blockGitExtensions` (`true` only: Gemini CLI managed settings set `security.blockGitExtensions`, so extensions installed from a git URL are refused)
 - `cdx:agent:blockedMarketplaceCount` (the marketplaces a Claude Code managed settings file blocks, as a count)
 - `cdx:agent:booleanFeatureFlagCount`
