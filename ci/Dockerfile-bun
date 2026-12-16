@@ -108,7 +108,7 @@ RUN set -e; \
     # falling back to the jar kind. If bun fails to install the libc-matched
     # sub-package, add it explicitly, e.g.
     #   bun add -g @appthreat/atom-linux-amd64
-    && bun add -g @appthreat/atom @appthreat/atom-parsetools \
+    && bun add -g @appthreat/atom@4.0.8 @appthreat/atom-parsetools@2.0.6 \
     && ATOM_DEBUG=1 atom --help 2>/tmp/atom-resolve.log \
     && grep -q "\[atom\] check native.*-> true" /tmp/atom-resolve.log \
     && rm -f /tmp/atom-resolve.log \
