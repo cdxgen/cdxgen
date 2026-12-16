@@ -1,0 +1,45 @@
+lib/inventory/mcpbBundle.poku.js
+  s_1a7244dc38975f::t_cb36c472d3f5ab 94-103,105,114
+  s_1a7244dc38975f::t_a07df84de142c7 91-93,104,106-113,115-134
+lib/inventory/mcpConfigParser.js
+  s_1a7244dc38975f::t_4c54e038f48d9b 96-102
+  s_1a7244dc38975f::t_50803132923d67 1610
+  s_1a7244dc38975f::t_5958b87238af54 158-171
+lib/inventory/mcpbBundle.js
+  s_1a7244dc38975f::t_aaebe409ff3613 1
+  s_1a7244dc38975f::t_ebf8a0b2efc3c1 35-41,351-379,400-405,512,518
+  s_1a7244dc38975f::t_7c0e133bd45b92 513-517
+lib/inventory/agentHarnessRegistry.js
+  s_1a7244dc38975f::t_7c0e133bd45b92 13
+  s_1a7244dc38975f::t_54a2ca8be14f42 38,40
+lib/helpers/agenticToolutils.poku.js
+  s_1a7244dc38975f::t_90ea1d196d8fc7 309-313
+lib/inventory/claudeDesktopExtensions.poku.js
+  s_1a7244dc38975f::t_7c0e133bd45b92 25-27,37-38,67
+  s_1a7244dc38975f::t_867688ed550c34 1-24,28-36,39-66,68-244
+lib/inventory/claudeDesktopExtensions.js
+  s_1a7244dc38975f::t_7c0e133bd45b92 13-17,71-77,96-99,127,129-132,150-152,208-211,322-325,352-358
+  s_1a7244dc38975f::t_89644ac1a3885e 1-12,18-70,78-89,91-92,100,110-119,122-126,128,133-149,153-207,212-321,326-351,359-372
+  s_1a7244dc38975f::t_0c0ab960735896 90,93-95,101-109,120-121
+docs/CUSTOM_PROPERTIES.md
+  s_1a7244dc38975f::t_e9c9dce3f3837f 1978
+  s_1a7244dc38975f::t_7c0e133bd45b92 235-236
+lib/helpers/agenticToolutils.js
+  s_1a7244dc38975f::t_6aa508a32ff224 566-579
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "3e1b3d491f86e1d8815192f0d617852a12c72412",
+  "prompts": {},
+  "sessions": {
+    "s_1a7244dc38975f": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_83188c4b-0507-4391-b188-0cc919dd995f",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
