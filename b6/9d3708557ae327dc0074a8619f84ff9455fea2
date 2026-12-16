@@ -1,0 +1,41 @@
+lib/cli/index.js
+  s_1a7244dc38975f::t_e2eadd6a610f5d 342-343,349-350
+lib/inventory/evidenceUtils.js
+  s_1a7244dc38975f::t_75c062d113a45b 1374,1379-1389,1391,1490,1492-1493
+  s_1a7244dc38975f::t_645747c86d7380 2,15,18,1443-1445
+  s_1a7244dc38975f::t_4060d57ed0c2b6 16-17,19,1376-1378,1390,1392-1398,1423-1424,1432-1442,1446-1451,1496-1507,1509-1510,1512-1544,1546,1548
+  s_1a7244dc38975f::t_7874d4824c1430 1491,1508,1511,1545,1547
+  s_1a7244dc38975f::t_19cdc3d5773861 886-887,895,898,1425-1431,1487-1489
+lib/helpers/agenticToolutils.poku.js
+  s_1a7244dc38975f::t_237733760b1e9b 313-316
+lib/inventory/evidenceUtils.poku.js
+  s_1a7244dc38975f::t_5a5431112ab1fc 1
+  s_1a7244dc38975f::t_46f410b2ead74e 8,1932-2013,2015-2026,2028-2137,2139-2144,2152,2155
+  s_1a7244dc38975f::t_645747c86d7380 2014,2027,2138,2145-2151,2153-2154
+  s_1a7244dc38975f::t_7e6060837a866e 2156-2157
+lib/inventory/codexRegistry.js
+  s_1a7244dc38975f::t_f4a730b506bf07 252-257
+  s_1a7244dc38975f::t_aadd0640e2d6a3 314,349,390
+docs/OBOM_MACOS_TROUBLESHOOTING.md
+  s_1a7244dc38975f::t_3a24a2f55892ac 10,16-24
+  s_1a7244dc38975f::t_1c22bbf1912fee 25
+docs/OBOM_LESSONS.md
+  s_1a7244dc38975f::t_3a24a2f55892ac 291,297
+  s_1a7244dc38975f::t_ed776598d6b3c0 298
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "b69d3708557ae327dc0074a8619f84ff9455fea2",
+  "prompts": {},
+  "sessions": {
+    "s_1a7244dc38975f": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_83188c4b-0507-4391-b188-0cc919dd995f",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
