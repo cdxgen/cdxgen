@@ -1,0 +1,28 @@
+lib/inventory/geminiExtensions.js
+  s_1a7244dc38975f::t_95cf171603a2b8 12-18,134-136,176-179,195-198
+  s_1a7244dc38975f::t_b6c13e5797ff2f 1-11,19-133,137-175,180-194,199-224,226-305
+  s_1a7244dc38975f::t_1fb6cd71c905f1 225
+lib/inventory/agentHarnessRegistry.js
+  s_1a7244dc38975f::t_97ba01c445b269 14-15,37,40-41
+lib/inventory/geminiExtensions.poku.js
+  s_1a7244dc38975f::t_95cf171603a2b8 30-32,42-43,227-231,233
+  s_1a7244dc38975f::t_42ee3aa164db62 1-29,33-41,44-226,232,234-242
+docs/CUSTOM_PROPERTIES.md
+  s_1a7244dc38975f::t_1f3cf775cda82b 1973-1974,1976,1997
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "dd96de31c3f881859ef14f044f345b99c181723d",
+  "prompts": {},
+  "sessions": {
+    "s_1a7244dc38975f": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_83188c4b-0507-4391-b188-0cc919dd995f",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
