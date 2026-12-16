@@ -1,0 +1,18 @@
+ci/Dockerfile
+  h_0926447d100ad2 64
+ci/Dockerfile-deno
+  h_0926447d100ad2 81
+ci/images/al10/Dockerfile.ruby-builder
+  h_0926447d100ad2 18
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "932d58bc8105814c24744fc076982fae768695f2",
+  "prompts": {},
+  "humans": {
+    "h_0926447d100ad2": {
+      "author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
