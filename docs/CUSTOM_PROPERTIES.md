@@ -1970,7 +1970,10 @@ property is emitted that appears nowhere in this file.
 - `cdx:agent:allowedSourceCount` (the marketplace sources a Codex `requirements.toml` allows under `allowed_sources`, as a count; the sources themselves stay out of the BOM)
 - `cdx:agent:pluginEnabled` (`true` or `false`, as the harness records the enablement of an installed plugin; Codex keeps it in `config.toml` as `[plugins."<name>@<marketplace>"] enabled`)
 - `cdx:agent:allowedToolCount`
+- `cdx:agent:adminExtensionsEnabled` (`true` only: Gemini CLI managed settings enable extensions through `admin.extensions.enabled`)
+- `cdx:agent:allowedExtensionCount` (the extensions Gemini CLI managed settings allow under `security.allowedExtensions`, as a count; the names stay out of the BOM)
 - `cdx:agent:authHints`
+- `cdx:agent:blockGitExtensions` (`true` only: Gemini CLI managed settings set `security.blockGitExtensions`, so extensions installed from a git URL are refused)
 - `cdx:agent:blockedMarketplaceCount` (the marketplaces a Claude Code managed settings file blocks, as a count)
 - `cdx:agent:booleanFeatureFlagCount`
 - `cdx:agent:managedMcpOnly` (`true` only: a Claude Code managed settings file sets `allowManagedMcpServersOnly`, so only the servers the organisation names may start)
@@ -1991,6 +1994,7 @@ property is emitted that appears nowhere in this file.
 - `cdx:agent:hookCount`
 - `cdx:agent:hookEvents`
 - `cdx:agent:hookMatchers` (the matcher tool selectors of a plugin's hooks, comma-separated, each a plain tool-name shape; matcher values outside that shape stay a count and the hook commands are never copied)
+- `cdx:agent:integrityTracked` (`true` only: the harness keeps an integrity record for the installed extension, as Gemini CLI does in `extension_integrity.json`; the hash and signature never reach the BOM, and the record says nothing about the publisher)
 - `cdx:agent:installScope` (the harness's own scope word for an installed artifact: Claude Code `user`, `project`, `local` or `managed`, Codex `repo`, `user`, `system` or `admin`, OpenCode `builtin`, `package`, `local` or `sdk`, Gemini CLI `git`, `github-release`, `local` or `link`; copied verbatim so it can be compared with the harness's own output)
 - `cdx:agent:inventorySource`
 - `cdx:agent:mcpPackageRefs`
