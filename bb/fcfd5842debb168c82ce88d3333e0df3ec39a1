@@ -1,0 +1,23 @@
+biome.json
+  s_829ab6c97c3956::t_85c65f68086049 2
+deno.json
+  s_829ab6c97c3956::t_d18a196a011583 86,96,106
+package.json
+  s_829ab6c97c3956::t_79c71d2b6fe1a5 163,171,180-181
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "bbfcfd5842debb168c82ce88d3333e0df3ec39a1",
+  "prompts": {},
+  "sessions": {
+    "s_829ab6c97c3956": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b7cadec1-5d7e-4e4c-941c-db3ecfd90455",
+        "model": "unknown"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
