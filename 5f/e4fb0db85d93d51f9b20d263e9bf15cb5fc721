@@ -1,0 +1,87 @@
+docs/AGENTIC_INVENTORY.md
+  s_1a7244dc38975f::t_c3e921c2ce22ca 191-261
+agent-plugin/skills/ai-bom/SKILL.md
+  s_1a7244dc38975f::t_153f4822c9cfc3 81-105
+test/data/agent-origin/bundled/codex/0.137.0/imagegen/SKILL.md
+  s_1a7244dc38975f::t_b27fa37646546f 1-356
+docs/CLI.md
+  s_1a7244dc38975f::t_1158f57947d0fe 197-216
+bin/cdxgen.js
+  s_1a7244dc38975f::t_16d293604a98a6 871-882
+  s_1a7244dc38975f::t_ec5003c3157232 1522-1533
+bin/repl.js
+  s_1a7244dc38975f::t_4e70a86d8a3e0c 31,846-857
+  s_1a7244dc38975f::t_9acabd8d4b2478 858-860
+.github/workflows/repotests.yml
+  s_1a7244dc38975f::t_c586227b6a79df 43,603-628,630-643
+  s_1a7244dc38975f::t_739b9dc0a83db3 629
+  s_1a7244dc38975f::t_96e04dca98aeac 644
+lib/inventory/display.js
+  s_1a7244dc38975f::t_4e70a86d8a3e0c 261-346
+lib/stages/postgen/auditBom.poku.js
+  s_1a7244dc38975f::t_d3ffe765e6ad69 11324-11328,11331-11335,11363-11369,11420-11422,11497-11500,11514-11518,11523-11530,11591-11594
+  s_1a7244dc38975f::t_574ee6ffbfcc20 11293-11323,11329-11330,11336-11362,11370-11419,11423-11496,11501-11513,11519-11522,11531-11590,11595-11630
+lib/inventory/agentHarnessRegistry.js
+  s_1a7244dc38975f::t_f2cb0764b2e773 177-181,186,189-195
+  s_1a7244dc38975f::t_0c6ca1c20d37e8 196
+test/data/agent-origin/make-fixture.sh
+  s_1a7244dc38975f::t_f92b0f8dc8864f 5-9,14,21-23,25-30
+lib/inventory/codexRegistry.js
+  s_1a7244dc38975f::t_281b6dc603ec46 297-305,309-313
+  s_1a7244dc38975f::t_7f2f4a5aa12496 531-533,555-560
+lib/helpers/agenticToolutils.js
+  s_1a7244dc38975f::t_f696bcd9f70185 684-687
+  s_1a7244dc38975f::t_5490c9e8fc5a9a 526-562
+docs/AI_BOM.md
+  s_1a7244dc38975f::t_25302911a14e14 63-74
+docs/BOM_AUDIT.md
+  s_1a7244dc38975f::t_625dcf5c445361 511-541
+lib/core/projectConfig.js
+  s_1a7244dc38975f::t_3fe62b73706444 42,50,226
+docs/MCP.md
+  s_1a7244dc38975f::t_0c50cc682e7bb7 145-151
+  s_1a7244dc38975f::t_45f15c6d7b9668 152
+docs/CUSTOM_PROPERTIES.md
+  s_1a7244dc38975f::t_8be43e15752d78 1972-1973
+lib/stages/postgen/auditBom.js
+  s_1a7244dc38975f::t_7518b2f56c125c 43-98,104-113
+  s_1a7244dc38975f::t_61ccdf08d667a0 29
+  s_1a7244dc38975f::t_d88e5c19743c1a 585-589
+  s_1a7244dc38975f::t_4917e835088e52 99-103
+data/rules/ai-agent-governance.yaml
+  s_1a7244dc38975f::t_668d0f59b6b89f 577,654,743
+  s_1a7244dc38975f::t_60cb958986406e 735-737
+  s_1a7244dc38975f::t_5ff4c9017701c4 498
+  s_1a7244dc38975f::t_27da12f4b07262 461,463,545,547,582,585,617,668,703,752
+  s_1a7244dc38975f::t_439eeec25d789a 415-445,455-460,462,464-495,499-544,546,548-576,578-581,583-584,586-616,618-653,660-667,669-702,704-734,738-742,744-751,753-760
+  s_1a7244dc38975f::t_613bea164e93ec 446-454
+  s_1a7244dc38975f::t_709a401d3549ac 496-497,655-659
+test/data/agent-origin/bundled/codex/0.137.0/skill-creator/SKILL.md
+  s_1a7244dc38975f::t_b27fa37646546f 1-416
+lib/stages/postgen/ruleEngine.js
+  s_1a7244dc38975f::t_5428a701c7ef8d 464-466,471-473
+  s_1a7244dc38975f::t_ee31232431888f 1090-1102,1112
+  s_1a7244dc38975f::t_d845aaf89e8d90 877-881
+  s_1a7244dc38975f::t_f867d09af4e07b 456-463
+  s_1a7244dc38975f::t_d3ffe765e6ad69 467-470,477-481
+  s_1a7244dc38975f::t_067a472dba917d 474-476,482
+  s_1a7244dc38975f::t_3e45db9c81e61c 1089
+docs/ENV.md
+  s_1a7244dc38975f::t_1158f57947d0fe 43
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "5fe4fb0db85d93d51f9b20d263e9bf15cb5fc721",
+  "prompts": {},
+  "sessions": {
+    "s_1a7244dc38975f": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_83188c4b-0507-4391-b188-0cc919dd995f",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
