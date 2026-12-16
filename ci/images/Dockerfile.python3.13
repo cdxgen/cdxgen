@@ -1,5 +1,5 @@
 # Base-image
-FROM registry.suse.com/bci/python:3.13.14@sha256:7938e2169dc280692db36fe98d615fade02ca1638fcbd69dbddb4c5d5bd9c412 AS base
+FROM registry.suse.com/bci/python:3.13.18@sha256:bfca8c5079a34cb6bcab10b9323ea3904c9f07f37bf44901a26bd1b3bfb921ce AS base
 
 # Disables the HotSpot Base64 intrinsic that Java4Shell (CVE-2026-114938) abuses on
 # x86-64 CPUs with AVX-512 VBMI. The flag is harmless on other platforms, and

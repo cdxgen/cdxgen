@@ -9,7 +9,7 @@ ENV JAVA_TOOL_OPTIONS="-XX:+IgnoreUnrecognizedVMOptions -XX:-UseBASE64Intrinsics
 ARG GITHUB_RAW_URL=https://raw.githubusercontent.com
 ARG GITHUB_URL=https://github.com
 # renovate: datasource=golang-version depName=golang
-ARG GO_VERSION=1.27.4
+ARG GO_VERSION=1.27.5
 ARG GOOGLE_URL=https://dl.google.com
 ARG NODE_26
 ARG NODE_VERSION=${NODE_26}

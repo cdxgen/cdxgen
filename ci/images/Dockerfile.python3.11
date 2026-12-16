@@ -1,5 +1,5 @@
 # Base-image
-FROM registry.suse.com/bci/python:3.11.15@sha256:d5195e54b81a79c4d0c59e83b03a1acfe164398ed851d66f6a29e49964e9072d AS base
+FROM registry.suse.com/bci/python:3.11.18@sha256:c8b742b5848ecf6fe1cc69170c5c1bf7d9b1412a171e7484ef0cc866493636c8 AS base
 
 # Disables the HotSpot Base64 intrinsic that Java4Shell (CVE-2026-114938) abuses on
 # x86-64 CPUs with AVX-512 VBMI. The flag is harmless on other platforms, and
@@ -10,7 +10,7 @@ ARG GCC_VERSION=14
 ARG GITHUB_RAW_URL=https://raw.githubusercontent.com
 ARG GITHUB_URL=https://github.com
 # renovate: datasource=golang-version depName=golang
-ARG GO_VERSION=1.27.4
+ARG GO_VERSION=1.27.5
 ARG GOOGLE_URL=https://dl.google.com
 ARG JAVA_VERSION=25.0.5.1+2-tem
 ARG MAVEN_3

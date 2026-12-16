@@ -28,7 +28,7 @@ ARG MAVEN_VERSION=3.10.2
 # renovate: datasource=gradle-version depName=gradle
 ARG GRADLE_VERSION=9.9.3
 # renovate: datasource=golang-version depName=golang
-ARG GO_VERSION=1.27.4
+ARG GO_VERSION=1.27.5
 ARG PYTHON_VERSION=3.12
 # pecl.php.net no longer answers the release lookup `pecl install timezonedb`
 # relies on (rest/r/timezonedb/allreleases2.xml is a 404), so the release
