@@ -1,5 +1,5 @@
 # Base-image
-FROM rust:1.100.0-alpine@sha256:8d0e82abfdf9a38071e07cabc5afba4ddbe077631a80e4e742a760c38beadc33 AS base
+FROM rust:1.100.1-alpine@sha256:2f8c15e04967a212aa08ed42123f793030e0db65b3d5da840b54cc48ef4bd51b AS base
 
 ARG ALPINE_REPO
 ARG NODEJS_DIST_URL

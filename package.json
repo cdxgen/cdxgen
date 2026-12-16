@@ -160,7 +160,7 @@
     "parse-conflict-json": "6.0.0",
     "semver": "7.8.6",
     "smol-toml": "1.9.1",
-    "tar": "8.1.7",
+    "tar": "8.1.8",
     "treeverse": "3.0.0",
     "undici": "8.14.1",
     "walk-up-path": "4.0.0",
@@ -168,7 +168,7 @@
     "yargs": "18.2.1"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.10",
+    "@biomejs/biome": "2.6.11",
     "ajv": "8.20.0",
     "ajv-formats": "3.0.1",
     "esmock": "3.0.0",
@@ -177,8 +177,8 @@
     "typescript": "^7.0.2"
   },
   "optionalDependencies": {
-    "@appthreat/atom": "4.0.7",
-    "@appthreat/atom-parsetools": "2.0.5",
+    "@appthreat/atom": "4.0.8",
+    "@appthreat/atom-parsetools": "2.0.6",
     "@cdxgen/cdx-hbom": "0.8.0",
     "@cdxgen/cdx-proto": "2.3.1",
     "@cdxgen/cdxgen-plugins-bin": "4.6.0",

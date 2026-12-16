@@ -28,7 +28,7 @@ ARG MAVEN_VERSION=3.10.2
 # renovate: datasource=gradle-version depName=gradle
 ARG GRADLE_VERSION=9.9.3
 # renovate: datasource=golang-version depName=golang
-ARG GO_VERSION=1.27.4
+ARG GO_VERSION=1.27.5
 ARG PYTHON_VERSION=3.12
 ARG RUBY_VERSION=4.0.10
 ARG SCALA_VERSION=3.10.1
@@ -78,7 +78,7 @@ ENV GOPATH=/opt/app-root/go \
     DENO_DIR=/opt/.cache/deno \
     CARGO_HOME=/opt/.cargo \
     RUSTUP_HOME=/opt/.rustup
-ENV PATH=${PATH}:${JAVA_HOME}/bin:${MAVEN_HOME}/bin:${GRADLE_HOME}/bin:${SCALA_HOME}/bin:${SBT_HOME}/bin:${GOPATH}/bin:/usr/local/go/bin:/usr/local/bin/:/opt/.deno/bin:/opt/.cargo/bin:${PYTHONPATH}/bin:/opt/.rbenv/bin:/opt/.rbenv/versions/4.0.7/bin
+ENV PATH=${PATH}:${JAVA_HOME}/bin:${MAVEN_HOME}/bin:${GRADLE_HOME}/bin:${SCALA_HOME}/bin:${SBT_HOME}/bin:${GOPATH}/bin:/usr/local/go/bin:/usr/local/bin/:/opt/.deno/bin:/opt/.cargo/bin:${PYTHONPATH}/bin:/opt/.rbenv/bin:/opt/.rbenv/versions/${RUBY_VERSION}/bin
 
 RUN set -e; \
     ARCH_NAME="$(rpm --eval '%{_arch}')"; \
@@ -105,11 +105,17 @@ RUN set -e; \
     && curl -fsSL https://deno.land/x/install/install.sh | sh \
     && ln -s /opt/.deno/bin/deno /usr/bin/node \
     && deno install -g --node-modules-dir=auto --allow-read --allow-write --allow-run --allow-env --allow-sys --allow-net npm:node-gyp@12 \
-    && deno install -g --allow-read --allow-env --allow-run --allow-sys=uid,systemMemoryInfo,gid,homedir --allow-write -n atom "npm:@appthreat/atom/atom" \
-    && deno install -g --allow-read --allow-env --allow-run --allow-sys=uid,systemMemoryInfo,gid,homedir --allow-write -n astgen "npm:@appthreat/atom-parsetools/astgen" \
-    && deno install -g --allow-read --allow-env --allow-run --allow-sys=uid,systemMemoryInfo,gid,homedir --allow-write -n phpastgen "npm:@appthreat/atom-parsetools/phpastgen" \
-    && deno install -g --allow-read --allow-env --allow-run --allow-sys=uid,systemMemoryInfo,gid,homedir --allow-write -n rbastgen "npm:@appthreat/atom-parsetools/rbastgen" \
-    && deno install -g --allow-read --allow-env --allow-run --allow-sys=uid,systemMemoryInfo,gid,homedir --allow-write -n scalasem "npm:@appthreat/atom-parsetools/scalasem" \
+    # Pin atom and atom-parsetools to the package.json/deno.json versions and
+    # disable deno's minimum dependency age for these installs: they run
+    # before the repo is copied in, so deno.json's policy (which excludes
+    # @appthreat/*) does not apply and the 24h default skips freshly
+    # published builds, landing on an older atom-parsetools whose
+    # parsa-darwin-x64 optional dependency no longer exists on npm.
+    && deno install -g --minimum-dependency-age=0 --allow-read --allow-env --allow-run --allow-sys=uid,systemMemoryInfo,gid,homedir --allow-write -n atom "npm:@appthreat/atom@4.0.8/atom" \
+    && deno install -g --minimum-dependency-age=0 --allow-read --allow-env --allow-run --allow-sys=uid,systemMemoryInfo,gid,homedir --allow-write -n astgen "npm:@appthreat/atom-parsetools@2.0.6/astgen" \
+    && deno install -g --minimum-dependency-age=0 --allow-read --allow-env --allow-run --allow-sys=uid,systemMemoryInfo,gid,homedir --allow-write -n phpastgen "npm:@appthreat/atom-parsetools@2.0.6/phpastgen" \
+    && deno install -g --minimum-dependency-age=0 --allow-read --allow-env --allow-run --allow-sys=uid,systemMemoryInfo,gid,homedir --allow-write -n rbastgen "npm:@appthreat/atom-parsetools@2.0.6/rbastgen" \
+    && deno install -g --minimum-dependency-age=0 --allow-read --allow-env --allow-run --allow-sys=uid,systemMemoryInfo,gid,homedir --allow-write -n scalasem "npm:@appthreat/atom-parsetools@2.0.6/scalasem" \
     # atom ships a dispatcher plus per-platform optional sub-packages; assert
     # the resolver finds the native payload rather than silently falling back to
     # the jar kind. If deno does not install the libc-matched sub-package, add it
