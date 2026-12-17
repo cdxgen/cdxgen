@@ -23,7 +23,7 @@ export declare const AGENT_ORIGIN_EVIDENCE: {
     REGISTRY_RECORD: string;
     MARKER_FILE: string;
     RESERVED_MARKETPLACE: string;
-    CATALOG_HASH: string;
+    HARNESS_BINARY: string;
     PACKAGE_OWNER: string;
     PATH_CONVENTION: string;
 };
@@ -50,6 +50,23 @@ export declare const AGENT_ORIGIN_PROPERTY_NAMES: {
  * @returns {string|undefined} The fingerprint, or undefined when the file is missing or malformed
  */
 export declare function readCodexSystemSkillsFingerprint(markerPath: string): string | undefined;
+/**
+ * SHA-256 of a skill's SKILL.md, hex, so the same version of a skill can be
+ * compared across hosts. A link, a directory or a file over 1 MiB gives no
+ * hash.
+ *
+ * @param {string} filePath Absolute path of the skill file
+ * @returns {string|undefined} The digest, or undefined
+ */
+export declare function skillContentHash(filePath: string): string | undefined;
+/**
+ * The cdx:agent:contentHash property of a skill file, as a list that is
+ * empty when the file cannot be hashed.
+ *
+ * @param {string} filePath Absolute path of the skill file
+ * @returns {Object[]} Property list
+ */
+export declare function skillContentHashProperties(filePath: string): Object[];
 /**
  * Resolve the per-harness directories a scan classifies paths against.
  *
@@ -164,7 +181,8 @@ export declare function matchRegistryRecord(filePath: string, harnessRegistry: O
  *     harnessDirs, harnessRegistry, osqueryScope, osqueryAgent }
  * @returns {{ harness: string[], origin: string, installScope?: string,
  *   evidence?: string, marketplace?: string, marketplaceSource?: string,
- *   pluginRef?: string }} The origin record
+ *   pluginRef?: string, verifiedAgainst?: string, bundledMismatch?: boolean,
+ *   shadowsBundled?: string[], contentHash?: string }} The origin record
  */
 export declare function classifyAgentArtifactOrigin(filePath: string, context?: Object): {
     harness: string[];
@@ -174,6 +192,10 @@ export declare function classifyAgentArtifactOrigin(filePath: string, context?: 
     marketplace?: string;
     marketplaceSource?: string;
     pluginRef?: string;
+    verifiedAgainst?: string;
+    bundledMismatch?: boolean;
+    shadowsBundled?: string[];
+    contentHash?: string;
 };
 /**
  * Turn an origin record into cdx:agent:* properties. Values pass the BOM
