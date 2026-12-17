@@ -122,7 +122,13 @@ sntrup761x25519-sha512@openssh.com. An OpenSSH package inside a container
 moves the base image, and the view's step says so: "move the base image
 openssl-fixture:3.0 to one that ships openssl 3.5.0 or later" for a classical
 OpenSSL 3.0, or the same shape for an OpenSSH 8.9 image with openssh-server
-9.0. The image is named by the reference the scan recorded in
+9.0, followed by the release notes the version comes from in parentheses
+(`cdx:crypto:ssh:hybridPqSourceUrl`, or `cdx:crypto:tls:hybridPqSourceUrl`
+for a TLS stack) when the scan recorded them. A Go module is named by its
+module path (`golang.org/x/crypto/ssh` for the SSH package inside
+`golang.org/x/crypto`), and a Homebrew, MacPorts, snap or flatpak package
+never moves a base image: only deb, rpm, apk and alpm packages do. The
+image is named by the reference the scan recorded in
 `oci:image:RepoTag` (an image archive's manifest supplies it), and by the
 container subject's name when none was recorded. An SSH implementation with a classical default joins the update action
 of the `.pqc` view beside the libraries that are not ready, and
