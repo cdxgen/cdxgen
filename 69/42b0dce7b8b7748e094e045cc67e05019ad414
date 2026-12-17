@@ -1,0 +1,35 @@
+types/lib/ecosystems/pythonutils.d.ts
+  s_c193a0607dc37f::t_c4ec637a366316 175
+types/lib/inventory/agentOrigin.d.ts
+  s_c193a0607dc37f::t_c4ec637a366316 166
+types/lib/inventory/agentHarnessUtils.d.ts.map
+  s_c193a0607dc37f::t_2657f4065b66fd 1
+types/lib/inventory/agentOrigin.d.ts.map
+  s_c193a0607dc37f::t_03631dd1d177e9 1
+types/lib/inventory/claudeDesktopExtensions.d.ts.map
+  s_c193a0607dc37f::t_c0b4edc6b4474d 1
+types/lib/inventory/codexRegistry.d.ts.map
+  s_c193a0607dc37f::t_4cfc80c542c116 1
+types/lib/inventory/geminiExtensions.d.ts.map
+  s_c193a0607dc37f::t_80d73495b19136 1
+types/lib/stages/postgen/auditBom.d.ts.map
+  s_c193a0607dc37f::t_734221401e40c8 1
+types/lib/stages/postgen/ruleEngine.d.ts.map
+  s_c193a0607dc37f::t_2d45997384c9e4 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "6942b0dce7b8b7748e094e045cc67e05019ad414",
+  "prompts": {},
+  "sessions": {
+    "s_c193a0607dc37f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "25cd0ca2-d082-4cc2-bcde-c09493ee425a",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}

@@ -1,0 +1,58 @@
+lib/inventory/agentOrigin.js
+  s_c193a0607dc37f::t_055dc9adf2b84b 7
+  s_c193a0607dc37f::t_38f04bd74dc672 616,993
+  s_c193a0607dc37f::t_86ff4f23530dd9 629,956
+docs/CUSTOM_PROPERTIES.md
+  s_c193a0607dc37f::t_b0e62355df1007 1599,2011
+docs/BOM_AUDIT.md
+  s_c193a0607dc37f::t_37e070fa5a4527 537,545-547
+  s_c193a0607dc37f::t_f6033f514e9517 538
+bin/cdxgen.js
+  s_c193a0607dc37f::t_b0e62355df1007 878
+docs/OBOM_LESSONS.md
+  s_c193a0607dc37f::t_b0e62355df1007 297
+test/data/agent-origin/make-fixture.sh
+  s_c193a0607dc37f::t_c09b88fc50b243 6,17-19
+  s_c193a0607dc37f::t_d7da3c58946711 16
+lib/inventory/codexRegistry.poku.js
+  s_c193a0607dc37f::t_af6a704bae731d 1
+  s_c193a0607dc37f::t_055dc9adf2b84b 96
+  s_c193a0607dc37f::t_33a48a95f2458f 97,107-116,119
+  s_c193a0607dc37f::t_d3592bf04a5c2f 117-118
+agent-plugin/skills/ai-bom/SKILL.md
+  s_c193a0607dc37f::t_b0e62355df1007 93-94,98-99
+lib/inventory/agentOrigin.poku.js
+  s_c193a0607dc37f::t_af6a704bae731d 1
+  s_c193a0607dc37f::t_baaf636ce649c6 859-861,866-869,871-872
+docs/CLI.md
+  s_c193a0607dc37f::t_37e070fa5a4527 229-230
+lib/stages/postgen/auditBom.js
+  s_c193a0607dc37f::t_a47db48abe7e52 108-109,120-122
+docs/AGENTIC_INVENTORY.md
+  s_c193a0607dc37f::t_2fbbcf1f37eb60 211,217,223-230,236-239,248,257
+  s_c193a0607dc37f::t_64c0a2fa667c9d 218-219,233
+  s_c193a0607dc37f::t_cf21eb42de6baa 222
+docs/AI_BOM.md
+  s_c193a0607dc37f::t_b0e62355df1007 69
+lib/inventory/codexRegistry.js
+  s_c193a0607dc37f::t_cfca823ffe6240 272
+.github/workflows/repotests.yml
+  s_c193a0607dc37f::t_d7da3c58946711 606-607,616,631-632,699
+  s_c193a0607dc37f::t_b3270730c27b35 634
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "4512f4538bfe076cf28dd9d9b0d2586930f63f7e",
+  "prompts": {},
+  "sessions": {
+    "s_c193a0607dc37f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "25cd0ca2-d082-4cc2-bcde-c09493ee425a",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
