@@ -1,0 +1,25 @@
+docs/PQC_MIGRATION.md
+  s_7318da1b9edd46::t_47d5ef071b69c5 125-131
+lib/inventory/cryptoPqReadiness.poku.js
+  s_7318da1b9edd46::t_8c8fe9b21fd591 500-506
+lib/inventory/pqcView.js
+  s_7318da1b9edd46::t_cb8bf8921187cc 63-66,69,71,73-80,85-90,93-103,125,128,133
+lib/inventory/pqcView.poku.js
+  s_7318da1b9edd46::t_0368ad634aee78 476-479,488,507-510,517,521-560
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "00ef9139531089dd34e325800f01e531fe4ebdf4",
+  "prompts": {},
+  "sessions": {
+    "s_7318da1b9edd46": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ec4cd02e-10f8-411b-a4d1-40ff6af5049b",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}

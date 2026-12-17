@@ -1,0 +1,21 @@
+data/rules/cbom-pqc.yaml
+  s_7318da1b9edd46::t_a2eab2feaf91b0 46,55-56,60-63,69,190,199-216,374,382-384,386-393,395-398,400-404,407-409,414,419-420
+lib/stages/postgen/auditBomPqc.poku.js
+  s_7318da1b9edd46::t_c87cc86f7e27f7 1351-1516
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "ac0c7b0598d337cc12a5022aff1d8c4286f98413",
+  "prompts": {},
+  "sessions": {
+    "s_7318da1b9edd46": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ec4cd02e-10f8-411b-a4d1-40ff6af5049b",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}

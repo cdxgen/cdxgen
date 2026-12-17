@@ -1,0 +1,21 @@
+lib/inventory/pqLibraryVersions.js
+  s_c1e58d3d78355f::t_b862b367751c07 37-41,48-56
+lib/inventory/pqLibraryVersions.poku.js
+  s_c1e58d3d78355f::t_cd0c07d5393edc 336-417
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "72ce2a4e628acc1e1b953446564871d8be760c2a",
+  "prompts": {},
+  "sessions": {
+    "s_c1e58d3d78355f": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_dc51d527-bb02-4515-9f0e-73fc37f0c0e7",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}

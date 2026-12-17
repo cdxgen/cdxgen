@@ -1,0 +1,25 @@
+data/ssh-key-exchange-defaults.json
+  s_7318da1b9edd46::t_35a831b61ac6ac 2,6,12-17,44,50-55,82,88-93,117-118,124-129,141,144-179,188,194-199,222,228-233,256,276
+lib/inventory/sshDefaults.js
+  s_7318da1b9edd46::t_29f61bf5aa6c4e 27-32,178-183,188,203-212,226-233
+lib/inventory/sshDefaults.poku.js
+  s_7318da1b9edd46::t_4f3f6662eb07a9 1-3,6-8,60,124-125,127,197,227,230-233,238,585-828
+lib/inventory/tlsKeyExchange.js
+  s_7318da1b9edd46::t_d6dea925fdad04 1411-1428,1450-1452,1455-1457,1462,1469-1473,1475-1478,1481-1484,1486,1557,1559-1567
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "a10ff82a01c85cd9a104888e06935a2b417d9310",
+  "prompts": {},
+  "sessions": {
+    "s_7318da1b9edd46": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ec4cd02e-10f8-411b-a4d1-40ff6af5049b",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}

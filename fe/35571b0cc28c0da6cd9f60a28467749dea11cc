@@ -1,0 +1,43 @@
+types/lib/cli/managedBom.d.ts.map
+  s_4103536ba0bfe0::t_65b2204fcd75b3 1
+types/lib/inventory/depsUtils.d.ts
+  s_4103536ba0bfe0::t_5dff8f37d42eca 158-161,173-194
+types/lib/inventory/depsUtils.d.ts.map
+  s_4103536ba0bfe0::t_832dc77554665b 1
+types/lib/inventory/pqLibraryVersions.d.ts
+  s_4103536ba0bfe0::t_be23f56dc7106f 11-16,59-79
+types/lib/inventory/pqLibraryVersions.d.ts.map
+  s_4103536ba0bfe0::t_b4837e17621d67 1
+types/lib/inventory/pqcView.d.ts.map
+  s_4103536ba0bfe0::t_bf1ccd17ab0634 1
+types/lib/inventory/source.d.ts.map
+  s_4103536ba0bfe0::t_db93af75f078a0 1
+types/lib/inventory/sshDefaults.d.ts.map
+  s_4103536ba0bfe0::t_11951ecec479e1 1
+types/lib/inventory/tlsGroupConfig.d.ts
+  s_4103536ba0bfe0::t_03f500a8ccc677 64-89
+types/lib/inventory/tlsGroupConfig.d.ts.map
+  s_4103536ba0bfe0::t_aae0442893d50f 1
+types/lib/inventory/tlsKeyExchange.d.ts.map
+  s_4103536ba0bfe0::t_d45cf5920c50a8 1
+types/lib/managers/docker.d.ts.map
+  s_4103536ba0bfe0::t_cfb1a3c1179685 1
+types/lib/stages/postgen/postgen.d.ts.map
+  s_4103536ba0bfe0::t_b2e26e2f3dc106 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "fe35571b0cc28c0da6cd9f60a28467749dea11cc",
+  "prompts": {},
+  "sessions": {
+    "s_4103536ba0bfe0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5042ca09-950d-4459-9876-d8af3a8c84cf",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}

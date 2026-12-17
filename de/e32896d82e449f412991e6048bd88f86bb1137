@@ -1,0 +1,26 @@
+lib/inventory/cryptoPqReadiness.poku.js
+  s_7318da1b9edd46::t_e9624d9e5a968b 395-409
+lib/inventory/tlsKeyExchange.js
+  s_7318da1b9edd46::t_16b22002d11209 862-863
+  s_7318da1b9edd46::t_0c079ebed6dfef 354-355,387-391,393-395,400-402,436-440
+docs/CUSTOM_PROPERTIES.md
+  s_7318da1b9edd46::t_e9624d9e5a968b 2865
+docs/CBOM_CERTIFICATES.md
+  s_7318da1b9edd46::t_e9624d9e5a968b 785-788
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "dee32896d82e449f412991e6048bd88f86bb1137",
+  "prompts": {},
+  "sessions": {
+    "s_7318da1b9edd46": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ec4cd02e-10f8-411b-a4d1-40ff6af5049b",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}

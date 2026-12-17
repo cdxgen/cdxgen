@@ -1,0 +1,39 @@
+lib/inventory/cryptoPqReadiness.poku.js
+  s_7318da1b9edd46::t_fb5f2dff42be51 241-249,251-262,264-265,267-292,295-304,306-307,311-323
+lib/inventory/depsUtils.js
+  s_7318da1b9edd46::t_cd48be7ec19786 1251-1254,1295-1400
+lib/inventory/depsUtils.poku.js
+  s_7318da1b9edd46::t_f184003fb1316a 14,1509-1536,1539-1540,1542-1543,1547-1548,1551,1559-1561,1563,1567-1579,1581-1588
+lib/stages/postgen/postgen.js
+  s_4103536ba0bfe0::t_d5828c7f1099db 51-55,754-760
+test/data/crypto-pq-readiness/js-nginx/nginx.conf
+  s_7318da1b9edd46::t_0615c615d51114 1-4
+test/data/crypto-pq-readiness/js-nginx/package-lock.json
+  s_7318da1b9edd46::t_d027f9e75fe368 1-12
+test/data/crypto-pq-readiness/js-nginx/package.json
+  s_7318da1b9edd46::t_a3859f1d4d0144 1-4
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "a4ef0ba98224b5943273dcb0caef60aa5cc8b529",
+  "prompts": {},
+  "sessions": {
+    "s_4103536ba0bfe0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5042ca09-950d-4459-9876-d8af3a8c84cf",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    },
+    "s_7318da1b9edd46": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ec4cd02e-10f8-411b-a4d1-40ff6af5049b",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}

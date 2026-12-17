@@ -1,0 +1,27 @@
+data/rules/cbom-pqc.yaml
+  s_c1e58d3d78355f::t_222640730092c2 360
+docs/CUSTOM_PROPERTIES.md
+  s_c1e58d3d78355f::t_5ec608b8b9e2a6 2867
+  s_c1e58d3d78355f::t_49cb7a0bdb8a02 151
+docs/BOM_AUDIT.md
+  s_c1e58d3d78355f::t_6876d2de251223 1097
+docs/PQC_MIGRATION.md
+  s_c1e58d3d78355f::t_9225eb31cc1cdc 122-123
+  s_c1e58d3d78355f::t_df877ef1194c2a 103-104,109-121,125
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "84f7f7f1b1055a4e02fdf32fdd2f537afbca6031",
+  "prompts": {},
+  "sessions": {
+    "s_c1e58d3d78355f": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_dc51d527-bb02-4515-9f0e-73fc37f0c0e7",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}

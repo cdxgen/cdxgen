@@ -1,0 +1,23 @@
+docs/CUSTOM_PROPERTIES.md
+  s_7318da1b9edd46::t_842119a96d37a7 151
+lib/inventory/pqLibraryVersions.js
+  s_7318da1b9edd46::t_bcf876072b14ba 31-43,50-51,73
+lib/inventory/pqLibraryVersions.poku.js
+  s_7318da1b9edd46::t_924c8bd3913d84 322-326,335-336,375-378
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "c520efd6a3215432e665d7d72683f1a4debbe53a",
+  "prompts": {},
+  "sessions": {
+    "s_7318da1b9edd46": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ec4cd02e-10f8-411b-a4d1-40ff6af5049b",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
