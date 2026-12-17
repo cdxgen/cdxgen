@@ -875,7 +875,7 @@ const args = _yargs
   })
   .option("bom-audit-include-bundled", {
     description:
-      "Keep harness-bundled skills and plugins in the BOM audit. By default the audit skips content the harness itself ships, except the rules that describe bundled content.",
+      "Keep harness-bundled skills and plugins in the BOM audit. By default the audit skips content the harness itself ships.",
     type: "boolean",
     default: false,
     hidden: true,

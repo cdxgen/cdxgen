@@ -208,80 +208,35 @@ say not just what is installed but where it came from:
   `local`).
 - `cdx:agent:originEvidence`: what the decision rests on: `registry-record`
   (read from the harness's own install state), `marker-file`,
-  `harness-binary`, `package-owner`, `reserved-marketplace`, or the weaker
-  `path-convention`.
+  `package-owner`, `reserved-marketplace`, or the weaker `path-convention`.
 - `cdx:agent:marketplace`, `cdx:agent:marketplaceSource`,
   `cdx:agent:pluginRef`: the marketplace the content came from, its reduced
   source (`github:owner/repo`, `git:host/org/repo`, `local`), and the
   harness's own `plugin@marketplace` reference.
 - Lifecycle flags: `cdx:agent:installed=false` marks a marketplace checkout
-  that is a listing rather than an install, `cdx:agent:bundledMismatch=true`
-  marks a bundled skill with a file the installed harness binary does not
-  carry (see below), and `cdx:skill:shadowsBundled` names the bundled skills
-  a project or user skill replaces by taking their name. The bundled names
-  are read from the scanned system: the Codex `.system` folder and the
+  that is a listing rather than an install, and `cdx:skill:shadowsBundled`
+  names the bundled skills a project or user skill replaces by taking their
+  name. The bundled names are read from the scanned system: the Codex `.system` folder and the
   `skills/builtin` folder of an installed Gemini CLI package. A harness that
   is not installed names nothing.
-- `cdx:agent:contentHash`: the SHA-256 of a skill's SKILL.md, hex, so fleet
-  tools can compare one version of a skill across hosts.
 
-### Verifying bundled Codex skills
+### Bundled skills
 
-Codex compiles its `.system` skills into its executable and installs them to
-`$CODEX_HOME/skills/.system/<name>/` beside a `.codex-system-skills.marker`
-file. The scan compares every file of every `.system` skill with the Codex
-binary that is installed on the scanned system, so no list of release hashes
-is kept in cdxgen. The binary is found without reading PATH and is never run:
-the standalone layout `<CODEX_HOME>/packages/standalone/current/bin/codex`
-(`codex.exe` on Windows), the npm package
-`node_modules/@openai/codex/vendor/<target>/codex/codex`, and the Homebrew
-cask layout `Caskroom/codex/<version>/bin/codex`. The npm and Homebrew
-folders belong to the machine, so only a scan of the scanning user's own
-home looks at them; an image root and a copied home use the standalone
-layout alone. A link that leaves the layout's folder is refused, and a
-binary over 512 MiB is skipped. The binary is read once, in chunks, and the
-answer is kept for the process.
-
-A skill whose files are all in the binary reports the origin evidence
-`harness-binary` and `cdx:agent:verifiedAgainst` with the binary's version.
-When the binary is installed and a skill has a file it does not carry, a
-file that was changed, or an extra file, the skill keeps the marker
-evidence and gets `cdx:agent:bundledMismatch=true`. A link inside a skill
-folder, a file over 1 MiB and a skill with more than 256 files cannot be
-genuine and count as a mismatch. When no binary is found, or the binary
-holds none of the installed skills' `<skill>/SKILL.md` paths (a build that
-does not embed the skills, such as some Homebrew or other packaged builds),
-nothing is said about verification and no mismatch is reported. A mismatch
-is reported only when at least one of those paths is in the binary, so a
-planted skill or a modified genuine one stands out.
-
-The binary stores each embedded file as a table entry of four 64-bit words
-(path pointer, path length, contents pointer, contents length) beside the
-contents. When at least one installed file has such an entry, every
-non-empty file must have one with its own path length and size, which is
-what rejects a file that was cut short at the end. A plain substring match
-accepts a truncated file, because a prefix of the embedded text is still a
-substring. The entry layout was confirmed on the 64-bit macOS build of
-Codex 0.137.0, where all 49 files of the five bundled skills have exactly
-one matching entry. A binary with a different layout falls back to the
-substring match, and a truncated file is not detected there. A skill file
-that was deleted is not detected either: the check covers the files that are
-present.
+Codex installs its `.system` skills to `$CODEX_HOME/skills/.system/<name>/`
+beside a `.codex-system-skills.marker` file. A skill in that folder is
+`harness-bundled` with the `marker-file` evidence when the marker holds a
+16-digit lower-case hex fingerprint; a `.system` folder without a valid
+marker is `unknown`. The content of the skills is not compared with
+anything.
 
 Gemini CLI reads its built-in skills from its own npm package, so there is
-no second copy to compare them with. They keep the `package-owner` evidence
-and are not verified.
+no marker file. They get the `package-owner` evidence.
 
 The same file gets the same answer whichever scan found it. The table below
-comes from the fixture in test/data/agent-origin/make-fixture.sh, which
-downloads the two genuine bundled Codex skills (skill-creator and imagegen)
-from the openai/codex commit behind tag rust-v0.137.0 and checks their
-SHA-256 digests, then embeds them in a fake Codex binary under
-`packages/standalone/releases/0.137.0-<target>/bin/codex`, so building it
-needs network access; run
-`-t ai-skill` over the fixture home and project, and `-t agentic` with
-`HOME` at the fixture home, and every artifact reports the origin in this
-table:
+comes from the fixture in test/data/agent-origin/make-fixture.sh, which needs
+no network. Run `-t ai-skill` over the fixture home and project, and
+`-t agentic` with `HOME` at the fixture home, and every artifact reports the
+origin in this table:
 
 | Artifact | Harness(es) | Origin | Scope | Evidence |
 | --- | --- | --- | --- | --- |
@@ -290,8 +245,7 @@ table:
 | vendor-scanner and its contents | claude-code | vendor-listed-third-party | user | registry-record,reserved-marketplace |
 | deploy-helper and its contents | claude-code | third-party-marketplace | project | registry-record |
 | cc-plugin-diff | claude-code | harness-bundled | | registry-record |
-| skill-creator, imagegen | codex | harness-bundled | system | harness-binary |
-| planted | codex | harness-bundled | system | marker-file |
+| skill-creator, imagegen, planted | codex | harness-bundled | system | marker-file |
 | my-notes | codex | user-local | user | path-convention |
 | git-ext | gemini-cli | third-party-marketplace | git | registry-record |
 | linked-ext | gemini-cli | user-local | link | registry-record |
@@ -300,11 +254,7 @@ table:
 | .claude/skills/deploy | amp,claude-code,copilot | project | project | path-convention |
 | .agents/skills/skill-creator | amp,codex,copilot,gemini-cli,opencode | project | repo | path-convention |
 
-`planted` is the point of the table: it sits in the bundled location and
-carries the marker evidence, but the installed Codex binary does not carry
-its content, so
-`cdx:agent:bundledMismatch=true` and the AGT-012 audit rule fire on it. The
-project `skill-creator` additionally reports
+The project `skill-creator` additionally reports
 `cdx:skill:shadowsBundled=codex,gemini-cli`.
 
 The `unknown` origin is a real answer, not a gap: a file whose path matches

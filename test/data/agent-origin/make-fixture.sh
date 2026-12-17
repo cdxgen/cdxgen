@@ -3,77 +3,20 @@
 # Codex, Claude Code, Gemini CLI and OpenCode, as posted with epic
 # cdxgen/cdxgen#5070. Usage: sh make-fixture.sh <dir>
 #
-# The two genuine bundled Codex skills (skill-creator and imagegen) are
-# downloaded when the fixture is built, from the openai/codex commit that
-# tag rust-v0.137.0 points at, and checked against the SKILL.md digests
-# below. The fake Codex binary under packages/standalone is built from those
-# two files between filler bytes, so the scan finds both skills in the
-# installed binary and the planted skill stands out as the only mismatch.
-# The script needs network access and curl, and stops with a message when a
-# download fails or a digest differs.
+# The fixture needs no network and no tools beyond a POSIX shell.
 set -eu
 R="${1:?target directory}"
 H="$R/home"; P="$R/project"
 rm -rf "$R"; mkdir -p "$H" "$P"
-CODEX_COMMIT=f221438b691b8f749d98f22077c93ebe01923fbe
-SHA_IMAGEGEN=59981d23519222bcecf1be48bb37730bbc50539ceb0e35ad09fcef98a3df19d3
-SHA_SKILL_CREATOR=da44c88f6b3845a8fa8c60792ec9a722110a55a9793c279757b48fefb11f819c
-
-sha256_of() {
-  if command -v sha256sum >/dev/null 2>&1; then
-    sha256sum "$1" | cut -d ' ' -f 1
-  else
-    shasum -a 256 "$1" | cut -d ' ' -f 1
-  fi
-}
-
-# fetch_codex_skill <name> <expected sha256> <destination file>
-fetch_codex_skill() {
-  url="https://raw.githubusercontent.com/openai/codex/$CODEX_COMMIT/codex-rs/skills/src/assets/samples/$1/SKILL.md"
-  if ! curl -fsSL --retry 2 -o "$3" "$url"; then
-    echo "make-fixture: could not download $url (the fixture needs network access)" >&2
-    exit 1
-  fi
-  actual=$(sha256_of "$3")
-  if [ "$actual" != "$2" ]; then
-    echo "make-fixture: $1/SKILL.md from openai/codex $CODEX_COMMIT has sha256 $actual, expected $2" >&2
-    exit 1
-  fi
-}
-
 skill() { # skill <dir> <name> <description>
   mkdir -p "$1"
   printf -- '---\nname: %s\ndescription: %s\n---\n\n# %s\n' "$2" "$3" "$2" > "$1/SKILL.md"
 }
 
-# Codex: bundled skills copied from the binary, a user skill and an admin-style skill.
-# The standalone install layout keeps the binary in a release folder named
-# <version>-<target triple> under packages/standalone/releases, and a current
-# link to that folder. The link must be a real symlink. The binary is a fake:
-# the two downloaded skill files between filler bytes, each preceded by its
-# <skill>/SKILL.md path as the real binary's table stores it, which is all the
-# scan needs to find them.
-RELEASE="0.137.0-x86_64-unknown-linux-musl"
-S="$H/.codex/packages/standalone"
-skill "$H/.codex/skills/.system/planted" planted "Not part of any Codex release"
-mkdir -p "$H/.codex/skills/.system/skill-creator" "$H/.codex/skills/.system/imagegen" "$S/releases/$RELEASE/bin"
-fetch_codex_skill skill-creator "$SHA_SKILL_CREATOR" "$H/.codex/skills/.system/skill-creator/SKILL.md"
-fetch_codex_skill imagegen "$SHA_IMAGEGEN" "$H/.codex/skills/.system/imagegen/SKILL.md"
-{
-  printf 'fake codex binary, filler before the embedded skills\n'
-  printf 'skill-creator/SKILL.md\000'
-  cat "$H/.codex/skills/.system/skill-creator/SKILL.md"
-  printf 'filler between the embedded skills\n'
-  printf 'imagegen/SKILL.md\000'
-  cat "$H/.codex/skills/.system/imagegen/SKILL.md"
-  printf 'filler after the embedded skills\n'
-} > "$S/releases/$RELEASE/bin/codex"
-chmod +x "$S/releases/$RELEASE/bin/codex"
-ln -s "releases/$RELEASE" "$S/current"
-if [ ! -L "$S/current" ]; then
-  echo "make-fixture.sh: the Codex current link was not created as a symlink; on Windows Git Bash set MSYS=winsymlinks:nativestrict" >&2
-  exit 1
-fi
+# Codex: bundled skills under .system beside the marker file, and a user skill.
+skill "$H/.codex/skills/.system/skill-creator" skill-creator "Bundled Codex skill"
+skill "$H/.codex/skills/.system/imagegen" imagegen "Bundled Codex skill"
+skill "$H/.codex/skills/.system/planted" planted "Bundled Codex skill"
 printf '66eb33bbe0eb99ac\n' > "$H/.codex/skills/.system/.codex-system-skills.marker"
 skill "$H/.codex/skills/my-notes" my-notes "Hand-written user skill"
 skill "$H/.agents/skills/team-lint" team-lint "User skill shared by several harnesses"

@@ -603,10 +603,8 @@ jobs:
       - name: repotests agent origin
         run: |
           # The epic's reproducer fixture: a fake home and project with the
-          # layouts of Codex, Claude Code, Gemini CLI and OpenCode, and a
-          # planted skill in Codex's bundled location. The fixture script
-          # downloads the two genuine bundled Codex skills from a pinned
-          # openai/codex commit and checks their digests. The scans run with
+          # layouts of Codex, Claude Code, Gemini CLI and OpenCode, built by a
+          # script that needs no network. The scans run with
           # the home directory at the fixture (HOME for POSIX, USERPROFILE for
           # Node on Windows) and the harness location variables unset, never
           # at the runner's real home.
@@ -615,9 +613,7 @@ jobs:
           if command -v cygpath >/dev/null 2>&1; then
             FX=$(cygpath -m "$FX")
           fi
-          # Git Bash on Windows copies instead of linking unless it is asked to
-          # create native symlinks, and the Codex version layout needs a link.
-          MSYS=winsymlinks:nativestrict sh test/data/agent-origin/make-fixture.sh "$FX"
+          sh test/data/agent-origin/make-fixture.sh "$FX"
           mkdir -p bomresults
           (
             export HOME="$FX/home" USERPROFILE="$FX/home"
@@ -632,12 +628,10 @@ jobs:
           jq -e 'any(.components[]; .name == "deploy" and any((.properties // [])[]; .name == "cdx:agent:origin" and .value == "project") and any((.properties // [])[]; .name == "cdx:agent:harness" and (.value | contains("claude-code"))))' bomresults/bom-agent-origin-project.json
           jq -e 'any(.components[]; .name == "skill-creator" and any((.properties // [])[]; .name == "cdx:agent:installScope" and .value == "repo") and any((.properties // [])[]; .name == "cdx:skill:shadowsBundled" and .value == "codex,gemini-cli"))' bomresults/bom-agent-origin-project.json
           jq -e 'any(.components[]; .name == "team-lint" and any((.properties // [])[]; .name == "cdx:agent:harness" and .value == "amp,codex,gemini-cli,opencode"))' bomresults/bom-agent-origin-home.json
-          # The host scan: the three plugins with their registry origins, the
-          # bundled Codex skills verified against the fixture's Codex binary,
-          # and the planted skill that the binary does not carry.
+          # The host scan: the three plugins with their registry origins and
+          # the bundled Codex skills with their marker-file evidence.
           jq -e 'any(.components[]; .name == "gopls-lsp" and any((.properties // [])[]; .name == "cdx:agent:origin" and .value == "vendor-marketplace")) and any(.components[]; .name == "vendor-scanner" and any((.properties // [])[]; .name == "cdx:agent:origin" and .value == "vendor-listed-third-party")) and any(.components[]; .name == "deploy-helper" and any((.properties // [])[]; .name == "cdx:agent:origin" and .value == "third-party-marketplace") and any((.properties // [])[]; .name == "cdx:agent:installScope" and .value == "project"))' bomresults/bom-agent-origin-agentic.json
-          jq -e 'any(.components[]; .name == "skill-creator" and any((.properties // [])[]; .name == "cdx:agent:origin" and .value == "harness-bundled") and any((.properties // [])[]; .name == "cdx:agent:originEvidence" and .value == "harness-binary") and any((.properties // [])[]; .name == "cdx:agent:verifiedAgainst" and .value == "0.137.0") and any((.properties // [])[]; .name == "cdx:agent:contentHash" and (.value | test("^[0-9a-f]{64}$"))))' bomresults/bom-agent-origin-agentic.json
-          jq -e 'any(.components[]; .name == "planted" and any((.properties // [])[]; .name == "cdx:agent:bundledMismatch" and .value == "true"))' bomresults/bom-agent-origin-agentic.json
+          jq -e '.components as $c | ["skill-creator", "imagegen", "planted"] | all(. as $n | any($c[]; .name == $n and any((.properties // [])[]; .name == "cdx:agent:origin" and .value == "harness-bundled") and any((.properties // [])[]; .name == "cdx:agent:originEvidence" and .value == "marker-file")))' bomresults/bom-agent-origin-agentic.json
           # The audit annotations name the rule and the subject's bom-ref in
           # their property table. The checks below compare the exact subjects
           # of each rule, so a rule that fires on the wrong plugin fails.
@@ -690,7 +684,6 @@ jobs:
           const agentic = load("bomresults/bom-agent-origin-agentic.json");
           const project = load("bomresults/bom-agent-origin-project.json");
           expectSubjects(agentic, "AGT-010", ["urn:agent:plugin:acme-tools:deploy-helper:2.0.0"]);
-          expectSubjects(agentic, "AGT-012", ["urn:agent:bundled-skill:codex:planted"]);
           // AGT-015 reports once per installable unit: the acme-tools
           // marketplace listing, the deploy-helper plugin (its skill and hooks
           // file are covered by that finding) and the gemini git-ext extension.
@@ -703,10 +696,8 @@ jobs:
           if (JSON.stringify(unapproved) !== JSON.stringify(expectedUnapproved)) {
             throw new Error(`AGT-015 subjects ${JSON.stringify(unapproved)}`);
           }
-          // The project skill-creator is the only shadowing skill, and the
-          // project scan classifies no skill under Codex's .system folder.
+          // The project skill-creator is the only shadowing skill.
           expectSubjects(project, "AGT-013", ["urn:component:agent-compatible:skill-file:skill-creator:skill.md"]);
-          if (subjects(project, "AGT-012").length) throw new Error("AGT-012 fired on the project scan");
           if (subjects(agentic, "AGT-013").length) throw new Error("AGT-013 fired on the host scan");
           for (const rule of ["AGT-011", "AGT-016", "AGT-017"]) {
             if (subjects(agentic, rule).length) throw new Error(`${rule} fired on the fixture`);

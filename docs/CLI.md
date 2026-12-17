@@ -226,9 +226,8 @@ for AGT-017. See docs/BOM_AUDIT.md for the rules and
 docs/AGENTIC_INVENTORY.md for the origin properties they read.
 
 `--bom-audit-include-bundled` keeps harness-bundled skills and plugins in the
-BOM audit. By default the audit skips them in every rule except those that
-describe bundled content (AGT-012), because what a harness ships is vendor
-content and not an install decision. Like the allowlist, this switch can only
+BOM audit. By default the audit skips them in every rule, because what a
+harness ships is vendor content and not an install decision. Like the allowlist, this switch can only
 come from the command line or the library options, not from a configuration
 file in the scanned project. Like the other `--bom-audit-*` options it is
 hidden from `--help`.

@@ -90,15 +90,13 @@ harness shipped it, a marketplace listed it, or the user wrote it:
   `unknown`.
 - `cdx:agent:harness`, `cdx:agent:installScope`, `cdx:agent:originEvidence`:
   which loader reads it, the harness's own scope word, and what the decision
-  rests on. `path-convention` is the weakest evidence; `registry-record` and
-  `harness-binary` are read from the harness's own state.
+  rests on. `path-convention` is the weakest evidence; `registry-record` is
+  read from the harness's own state.
 - `cdx:agent:marketplaceSource` and `cdx:agent:installed=false`: where a
   marketplace checkout came from, and whether it is an install at all.
 
-Two lifecycle flags matter most in review: `cdx:agent:bundledMismatch=true`
-means a bundled skill has a file the installed harness binary does not carry, and
-`cdx:skill:shadowsBundled` means a project or user skill replaces a bundled
-one by name. The audit rules AGT-010 to AGT-017 read these properties; pass
+One lifecycle flag matters most in review: `cdx:skill:shadowsBundled` means a
+project or user skill replaces a bundled one by name. The audit rules AGT-010 to AGT-017 read these properties; pass
 `--allowed-agent-marketplaces github:owner/repo` to check installed content
 against an approved list. The vocabulary and the reproducer table are in
 [AGENTIC_INVENTORY.md](../../../docs/AGENTIC_INVENTORY.md).

@@ -513,46 +513,6 @@
       "originEvidence": $prop($, 'cdx:agent:originEvidence')
     }
 
-- id: AGT-012
-  name: "Harness-bundled content does not match the installed harness"
-  description: "A skill in a harness's bundled location has a file that the installed harness binary does not carry. Codex embeds its bundled skills in its executable and skips reinstalling them while the fingerprint marker matches, so content planted or edited after install survives restarts and passes as vendor content. The rule fires only when a Codex binary is installed to compare against."
-  severity: high
-  category: ai-agent
-  bundled-aware: true
-  dry-run-support: full
-  attack:
-    tactics: [TA0003]
-    techniques: [T1036]
-  standards:
-    owasp-ai-top-10:
-      - "LLM05: Supply Chain Vulnerabilities"
-      - "LLM03:2025 Supply Chain"
-    owasp-agentic-top-10-2026:
-      - "Agentic Supply Chain"
-    eu-cra:
-      - "Verify software integrity"
-    nist-ai-rmf:
-      - "Manage"
-    nist-ssdf:
-      - "Verify software integrity"
-  condition: |
-    $auditComponents($)[
-      $prop($, 'cdx:agent:bundledMismatch') = 'true'
-    ]
-  location: |
-    {
-      "bomRef": $."bom-ref",
-      "file": $artifactLocation($)
-    }
-  message: "Bundled '{{ name }}' of harness '{{ $prop($, 'cdx:agent:harness') }}' does not match the installed harness binary"
-  mitigation: "Compare the file against the copy a fresh install of the same harness release writes, and reinstall the harness if the content was changed after install. A file planted in a bundled location is reinstalled over by the harness only when its fingerprint marker changes."
-  evidence: |
-    {
-      "origin": $prop($, 'cdx:agent:origin'),
-      "originEvidence": $prop($, 'cdx:agent:originEvidence'),
-      "harness": $prop($, 'cdx:agent:harness')
-    }
-
 - id: AGT-013
   name: "Skill shadows a harness-bundled skill"
   description: "A skill outside the harness's bundled locations takes the name of a skill the harness itself ships, and harnesses resolve such clashes by precedence, so the shadowing copy replaces the bundled one. A bundled skill whose behaviour changes without a visible install is a common persistence step."
