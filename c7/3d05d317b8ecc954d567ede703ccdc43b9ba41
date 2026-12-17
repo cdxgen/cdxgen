@@ -1,0 +1,21 @@
+lib/helpers/agenticToolutils.js
+  s_c193a0607dc37f::t_23b2ea7168e38d 563-564,567-572,594-608,649,651,661,671,1092-1093
+lib/helpers/agenticToolutils.poku.js
+  s_c193a0607dc37f::t_cb89e2864b307c 22,305-312,750-864
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "c73d05d317b8ecc954d567ede703ccdc43b9ba41",
+  "prompts": {},
+  "sessions": {
+    "s_c193a0607dc37f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "25cd0ca2-d082-4cc2-bcde-c09493ee425a",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
