@@ -1,0 +1,30 @@
+lib/stages/postgen/auditBomPqc.poku.js
+  s_c1e58d3d78355f::t_32bd2bc893f64c 1323-1324,1327-1331,1338,1341-1353
+  s_c1e58d3d78355f::t_e690af06326823 1354
+data/rules/package-integrity.yaml
+  s_c1e58d3d78355f::t_0898b3f4d18ddc 176-177
+lib/stages/postgen/rulePropertyAudit.poku.js
+  s_c1e58d3d78355f::t_f1919e6fbb1dee 1-15,19-128,136-217
+  s_c1e58d3d78355f::t_5380a9a8dfd30f 16-18
+  s_c1e58d3d78355f::t_09376ef109bc41 129-135
+data/rules/cbom-pqc.yaml
+  s_c1e58d3d78355f::t_2b06d4329fe7bf 397
+  s_c1e58d3d78355f::t_8d6926bbbadbdb 369-387
+  s_c1e58d3d78355f::t_8edd14af44eb6a 392
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "4cc563df8dfa5983f81c3c248a832c0ad74d85a1",
+  "prompts": {},
+  "sessions": {
+    "s_c1e58d3d78355f": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_dc51d527-bb02-4515-9f0e-73fc37f0c0e7",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
