@@ -633,9 +633,10 @@ jobs:
           jq -e 'any(.components[]; .name == "skill-creator" and any((.properties // [])[]; .name == "cdx:agent:installScope" and .value == "repo") and any((.properties // [])[]; .name == "cdx:skill:shadowsBundled" and .value == "codex,gemini-cli"))' bomresults/bom-agent-origin-project.json
           jq -e 'any(.components[]; .name == "team-lint" and any((.properties // [])[]; .name == "cdx:agent:harness" and .value == "amp,codex,gemini-cli,opencode"))' bomresults/bom-agent-origin-home.json
           # The host scan: the three plugins with their registry origins, the
-          # bundled Codex skills dated by the catalog, and the planted skill.
+          # bundled Codex skills verified against the fixture's Codex binary,
+          # and the planted skill that the binary does not carry.
           jq -e 'any(.components[]; .name == "gopls-lsp" and any((.properties // [])[]; .name == "cdx:agent:origin" and .value == "vendor-marketplace")) and any(.components[]; .name == "vendor-scanner" and any((.properties // [])[]; .name == "cdx:agent:origin" and .value == "vendor-listed-third-party")) and any(.components[]; .name == "deploy-helper" and any((.properties // [])[]; .name == "cdx:agent:origin" and .value == "third-party-marketplace") and any((.properties // [])[]; .name == "cdx:agent:installScope" and .value == "project"))' bomresults/bom-agent-origin-agentic.json
-          jq -e 'any(.components[]; .name == "skill-creator" and any((.properties // [])[]; .name == "cdx:agent:origin" and .value == "harness-bundled") and any((.properties // [])[]; .name == "cdx:agent:originEvidence" and .value == "catalog-hash"))' bomresults/bom-agent-origin-agentic.json
+          jq -e 'any(.components[]; .name == "skill-creator" and any((.properties // [])[]; .name == "cdx:agent:origin" and .value == "harness-bundled") and any((.properties // [])[]; .name == "cdx:agent:originEvidence" and .value == "harness-binary") and any((.properties // [])[]; .name == "cdx:agent:verifiedAgainst" and .value == "0.137.0") and any((.properties // [])[]; .name == "cdx:agent:contentHash" and (.value | test("^[0-9a-f]{64}$"))))' bomresults/bom-agent-origin-agentic.json
           jq -e 'any(.components[]; .name == "planted" and any((.properties // [])[]; .name == "cdx:agent:bundledMismatch" and .value == "true"))' bomresults/bom-agent-origin-agentic.json
           # The audit annotations name the rule and the subject's bom-ref in
           # their property table. The checks below compare the exact subjects
@@ -703,7 +704,7 @@ jobs:
             throw new Error(`AGT-015 subjects ${JSON.stringify(unapproved)}`);
           }
           // The project skill-creator is the only shadowing skill, and the
-          // project scan finds no bundled content to compare.
+          // project scan classifies no skill under Codex's .system folder.
           expectSubjects(project, "AGT-013", ["urn:component:agent-compatible:skill-file:skill-creator:skill.md"]);
           if (subjects(project, "AGT-012").length) throw new Error("AGT-012 fired on the project scan");
           if (subjects(agentic, "AGT-013").length) throw new Error("AGT-013 fired on the host scan");

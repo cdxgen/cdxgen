@@ -5,11 +5,12 @@
 #
 # The two genuine bundled Codex skills (skill-creator and imagegen) are
 # downloaded when the fixture is built, from the openai/codex commit that
-# tag rust-v0.137.0 points at, and checked against the SKILL.md digests in
-# data/agent-harness-bundled.json. The versioned catalog then recognizes
-# them, and the planted skill stands out as the only mismatch. The script
-# needs network access and curl, and stops with a message when a download
-# fails or a digest differs.
+# tag rust-v0.137.0 points at, and checked against the SKILL.md digests
+# below. The fake Codex binary under packages/standalone is built from those
+# two files between filler bytes, so the scan finds both skills in the
+# installed binary and the planted skill stands out as the only mismatch.
+# The script needs network access and curl, and stops with a message when a
+# download fails or a digest differs.
 set -eu
 R="${1:?target directory}"
 H="$R/home"; P="$R/project"
@@ -46,14 +47,27 @@ skill() { # skill <dir> <name> <description>
 }
 
 # Codex: bundled skills copied from the binary, a user skill and an admin-style skill.
-# The standalone install layout keeps the Codex version in a directory under
-# packages/standalone, and a current link to it. The link must be a real symlink.
+# The standalone install layout keeps the binary in a release folder named
+# <version>-<target triple> under packages/standalone/releases, and a current
+# link to that folder. The link must be a real symlink. The binary is a fake:
+# the two downloaded skill files between filler bytes, which is all the scan
+# needs to find them.
+RELEASE="0.137.0-x86_64-unknown-linux-musl"
+S="$H/.codex/packages/standalone"
 skill "$H/.codex/skills/.system/planted" planted "Not part of any Codex release"
-mkdir -p "$H/.codex/skills/.system/skill-creator" "$H/.codex/skills/.system/imagegen" "$H/.codex/packages/standalone/0.137.0"
+mkdir -p "$H/.codex/skills/.system/skill-creator" "$H/.codex/skills/.system/imagegen" "$S/releases/$RELEASE/bin"
 fetch_codex_skill skill-creator "$SHA_SKILL_CREATOR" "$H/.codex/skills/.system/skill-creator/SKILL.md"
 fetch_codex_skill imagegen "$SHA_IMAGEGEN" "$H/.codex/skills/.system/imagegen/SKILL.md"
-ln -s 0.137.0 "$H/.codex/packages/standalone/current"
-if [ ! -L "$H/.codex/packages/standalone/current" ]; then
+{
+  printf 'fake codex binary, filler before the embedded skills\n'
+  cat "$H/.codex/skills/.system/skill-creator/SKILL.md"
+  printf 'filler between the embedded skills\n'
+  cat "$H/.codex/skills/.system/imagegen/SKILL.md"
+  printf 'filler after the embedded skills\n'
+} > "$S/releases/$RELEASE/bin/codex"
+chmod +x "$S/releases/$RELEASE/bin/codex"
+ln -s "releases/$RELEASE" "$S/current"
+if [ ! -L "$S/current" ]; then
   echo "make-fixture.sh: the Codex current link was not created as a symlink; on Windows Git Bash set MSYS=winsymlinks:nativestrict" >&2
   exit 1
 fi
