@@ -52,20 +52,13 @@ const auditArgs = [
  * @returns {Object} The spawn result.
  */
 function runAuditCli(extraArgs) {
-  return spawnSync(
-    process.execPath,
-    [
-      ...auditArgs,
-      ...extraArgs,
-    ],
-    {
-      encoding: "utf-8",
-      timeout: 120000,
-      // A direct audit reads no repository; an empty directory keeps it that way.
-      cwd: scratchDir,
-      env: { ...process.env, CI: "true" },
-    },
-  );
+  return spawnSync(process.execPath, [...auditArgs, ...extraArgs], {
+    encoding: "utf-8",
+    timeout: 120000,
+    // A direct audit reads no repository; an empty directory keeps it that way.
+    cwd: scratchDir,
+    env: { ...process.env, CI: "true" },
+  });
 }
 
 describe("cdx-audit keeps piped stdout complete", () => {
