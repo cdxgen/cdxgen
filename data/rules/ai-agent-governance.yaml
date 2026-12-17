@@ -514,8 +514,8 @@
     }
 
 - id: AGT-012
-  name: "Harness-bundled content does not match the release catalog"
-  description: "A file in a harness's bundled location does not match the SHA-256 the harness's release catalog records for the detected version, while the catalog covers that version. Codex skips reinstalling its bundled skills while the fingerprint marker matches, so content planted after install survives restarts and passes as vendor content."
+  name: "Harness-bundled content does not match the installed harness"
+  description: "A skill in a harness's bundled location has a file that the installed harness binary does not carry. Codex embeds its bundled skills in its executable and skips reinstalling them while the fingerprint marker matches, so content planted or edited after install survives restarts and passes as vendor content. The rule fires only when a Codex binary is installed to compare against."
   severity: high
   category: ai-agent
   bundled-aware: true
@@ -544,7 +544,7 @@
       "bomRef": $."bom-ref",
       "file": $artifactLocation($)
     }
-  message: "Bundled '{{ name }}' of harness '{{ $prop($, 'cdx:agent:harness') }}' does not match the release catalog"
+  message: "Bundled '{{ name }}' of harness '{{ $prop($, 'cdx:agent:harness') }}' does not match the installed harness binary"
   mitigation: "Compare the file against the copy a fresh install of the same harness release writes, and reinstall the harness if the content was changed after install. A file planted in a bundled location is reinstalled over by the harness only when its fingerprint marker changes."
   evidence: |
     {

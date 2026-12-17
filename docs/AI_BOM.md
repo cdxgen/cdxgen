@@ -66,7 +66,7 @@ distinguishes content the harness itself ships from a marketplace install, a
 project folder and the user's own directory, `cdx:agent:marketplaceSource`
 names the marketplace it was fetched from, and the lifecycle flags mark a
 marketplace checkout that is not an install (`cdx:agent:installed=false`),
-bundled content that does not match the release catalog
+bundled content that does not match the installed harness binary
 (`cdx:agent:bundledMismatch=true`), and a skill that shadows a bundled one
 (`cdx:skill:shadowsBundled`). The vocabulary, its values, and the reproducer
 table that exercises them are described in docs/AGENTIC_INVENTORY.md, and the

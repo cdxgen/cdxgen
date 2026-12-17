@@ -512,7 +512,7 @@ Rules that evaluate AI agent instruction files, skill files, and inferred MCP su
 | AGT-009 | high     | AI agent configuration bypasses permission prompts                             |
 | AGT-010 | high     | Third-party plugin ships hooks or MCP servers                                  |
 | AGT-011 | medium   | Vendor-listed plugin without a pinned source revision                          |
-| AGT-012 | high     | Harness-bundled content does not match the release catalog                     |
+| AGT-012 | high     | Harness-bundled content does not match the installed harness                 |
 | AGT-013 | medium   | Skill shadows a harness-bundled skill                                          |
 | AGT-014 | low      | User-local skill ships scripts                                                 |
 | AGT-015 | high     | Agent content from a marketplace outside the approved allowlist                |
