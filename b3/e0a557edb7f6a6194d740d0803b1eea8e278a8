@@ -1,0 +1,70 @@
+lib/inventory/sshDefaults.poku.js
+  s_c1e58d3d78355f::t_7a3983ec26a1f5 221-222,227-267
+test/data/crypto-pq-readiness/openssl-image/.gitignore
+  s_c1e58d3d78355f::t_4287b113ca572f 1
+lib/inventory/sshDefaults.js
+  s_c1e58d3d78355f::t_31fd81fee5a548 167,181-196
+lib/inventory/pqcView.poku.js
+  s_c1e58d3d78355f::t_db761675d2b79a 375-492
+lib/inventory/cryptoPqReadiness.poku.js
+  s_c1e58d3d78355f::t_cb6d2048991db4 9,12,26-33
+  s_c1e58d3d78355f::t_d344fdc0270cd5 359-426
+  s_c1e58d3d78355f::t_fe9700440ac803 71-102
+  s_8b36b60610d3e7::t_b639259f975649 34
+lib/inventory/pqcView.js
+  s_c1e58d3d78355f::t_b2f73d70a13d01 16
+  s_c1e58d3d78355f::t_e4f4a8d3d6795c 320-327,334
+  s_c1e58d3d78355f::t_7366e080fe7070 431-443
+  s_c1e58d3d78355f::t_ddbac83f89c152 63-119
+test/data/crypto-pq-readiness/openssh-image/.gitignore
+  s_c1e58d3d78355f::t_4287b113ca572f 1
+data/ssh-key-exchange-defaults.json
+  s_c1e58d3d78355f::t_93907f46230610 2,32-33,64-65,94-95,122-123,150-151,178-179
+  s_c1e58d3d78355f::t_aab33ee11643b6 197-198,214-215
+test/data/crypto-pq-readiness/openssh-image/build-image.py
+  s_c1e58d3d78355f::t_e3579a2cf4e426 1-19
+test/data/crypto-pq-readiness/openssh-image/rootfs/etc/lsb-release
+  s_c1e58d3d78355f::t_8e77c42c414550 1-4
+test/data/crypto-pq-readiness/openssh-image/rootfs/etc/os-release
+  s_c1e58d3d78355f::t_d17973dbefbac7 1-6
+test/data/crypto-pq-readiness/openssh-image/rootfs/etc/ssh/sshd_config
+  s_c1e58d3d78355f::t_8c8c97b5327807 1-2
+test/data/crypto-pq-readiness/openssh-image/rootfs/usr/lib/os-release
+  s_c1e58d3d78355f::t_849466df44a541 1-6
+test/data/crypto-pq-readiness/openssh-image/rootfs/var/lib/dpkg/status
+  s_c1e58d3d78355f::t_414a86f8f12920 1-12
+test/data/crypto-pq-readiness/openssl-image/build-image.py
+  s_c1e58d3d78355f::t_d915d57bac98bf 1-19
+test/data/crypto-pq-readiness/openssl-image/rootfs/etc/lsb-release
+  s_c1e58d3d78355f::t_15ccb0543fa559 1-4
+test/data/crypto-pq-readiness/openssl-image/rootfs/etc/os-release
+  s_c1e58d3d78355f::t_edf42d650ed7e6 1-6
+test/data/crypto-pq-readiness/openssl-image/rootfs/usr/lib/os-release
+  s_c1e58d3d78355f::t_5e52ff0c87b70d 1-6
+test/data/crypto-pq-readiness/openssl-image/rootfs/var/lib/dpkg/status
+  s_c1e58d3d78355f::t_4669f1fe7623db 1-45
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "b3e0a557edb7f6a6194d740d0803b1eea8e278a8",
+  "prompts": {},
+  "sessions": {
+    "s_8b36b60610d3e7": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_35d3d061-7aaf-40cc-8ef6-e987c71c60ed",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    },
+    "s_c1e58d3d78355f": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_dc51d527-bb02-4515-9f0e-73fc37f0c0e7",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
