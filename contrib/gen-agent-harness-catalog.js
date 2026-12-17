@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// gen-agent-harness-catalog.js — build the versioned catalog of harness-bundled
+// gen-agent-harness-catalog.js: build the versioned catalog of harness-bundled
 // agent skills that data/agent-harness-bundled.json holds.
 //
 // This runs in a maintainer's checkout, never during a scan. For each harness
@@ -20,17 +20,23 @@
 // --input <harness>=<dir>:<version>, recorded with the version they came
 // from.
 
-import { createHash } from "node:crypto";
-import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { spawnSync } from "node:child_process";
+import {
+  mkdtempSync,
+  readdirSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 import { basename, join } from "node:path";
 import process from "node:process";
 
-import { spawnSync } from "node:child_process";
-
 import {
   buildCatalogSection,
   hashArtifactFolder,
+  mergeCatalogSections,
+  parseCatalogInput,
 } from "../lib/inventory/agentHarnessCatalog.js";
 
 function parseArgs(argv) {
@@ -112,15 +118,23 @@ function collectUpstream(harness, tag, scratchDir) {
 
 function main() {
   const args = parseArgs(process.argv);
+  // Sections of harnesses this run does not rebuild, and the inputs merged
+  // below, extend what the output file already holds.
+  let previous = {};
+  try {
+    previous = JSON.parse(readFileSync(args.out, "utf-8"));
+  } catch {
+    // No earlier catalog to extend.
+  }
   const catalog = {
     generatedAt: new Date().toISOString(),
     // The tags each harness section was built from, so a maintainer can
     // re-run the generator over the same range.
     range: {
-      codex: args.codexTags || [],
-      "gemini-cli": args.geminiTags || [],
+      codex: args.codexTags || previous.range?.codex || [],
+      "gemini-cli": args.geminiTags || previous.range?.["gemini-cli"] || [],
     },
-    harnesses: {},
+    harnesses: { ...previous.harnesses },
   };
   const scratchDir = mkdtempSync(join(tmpdir(), "cdxgen-harness-catalog-"));
   try {
@@ -137,13 +151,22 @@ function main() {
     }
     for (const input of args.inputs) {
       // <harness>=<dir>:<version>, for bundles no upstream source covers.
-      const [harness, rest] = input.split("=");
-      const [dir, version] = rest.split(":");
-      const artifacts = { [version]: { [basename(dir)]: hashArtifact(dir) } };
-      catalog.harnesses[harness] = {
-        ...catalog.harnesses[harness],
-        ...buildCatalogSection(artifacts),
+      const parsed = parseCatalogInput(input);
+      if (!parsed) {
+        process.stderr.write(
+          `Ignoring --input ${input}: expected <harness>=<dir>:<version>\n`,
+        );
+        continue;
+      }
+      const artifacts = {
+        [parsed.version]: {
+          [basename(parsed.dir)]: hashArtifactFolder(parsed.dir),
+        },
       };
+      catalog.harnesses[parsed.harness] = mergeCatalogSections(
+        catalog.harnesses[parsed.harness],
+        buildCatalogSection(artifacts),
+      );
     }
     if (!Object.keys(catalog.harnesses).length) {
       process.stderr.write("Nothing to catalog: pass --codex-tags or --gemini-tags\n");
