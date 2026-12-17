@@ -1,0 +1,23 @@
+contrib/gen-agent-harness-catalog.js
+  s_c193a0607dc37f::t_9f4d53145b6920 2,23-30,38-39,121-128,134-135,137,154-164,166-169
+lib/inventory/agentHarnessCatalog.js
+  s_c193a0607dc37f::t_9a28f53b86567f 2-3,24,26-32,34-36,77-121
+lib/inventory/agentHarnessCatalog.poku.js
+  s_c193a0607dc37f::t_8af2d79c85425c 7,19,21-22,260-323
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "5b040d4a3a168bf2d75b003c555c03233e5c0c09",
+  "prompts": {},
+  "sessions": {
+    "s_c193a0607dc37f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "25cd0ca2-d082-4cc2-bcde-c09493ee425a",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
