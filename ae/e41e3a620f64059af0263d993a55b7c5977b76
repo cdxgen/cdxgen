@@ -1,0 +1,21 @@
+lib/inventory/tlsGroupConfig.js
+  s_7318da1b9edd46::t_416b72638693b7 189-246,249-265,268-275,277,364
+lib/inventory/tlsGroupConfig.poku.js
+  s_7318da1b9edd46::t_6cd5e3d33206b6 1152-1192
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "aee41e3a620f64059af0263d993a55b7c5977b76",
+  "prompts": {},
+  "sessions": {
+    "s_7318da1b9edd46": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ec4cd02e-10f8-411b-a4d1-40ff6af5049b",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
