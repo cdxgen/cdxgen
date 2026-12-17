@@ -782,7 +782,10 @@ only if every toolchain the module allows gives the same answer. For a
 binary it reads the toolchain from the build info and the TLS settings of the
 `DefaultGODEBUG` line the linker recorded. `cdx:crypto:tls:defaultOverride`
 names the setting that turned the default off, as `godebug:tlsmlkem=0` or
-`go-directive:go1.22`. A dependency module's own go line decides nothing.
+`go-directive:go1.22`. In workspace mode the go line of the go.work that
+applies to the module decides instead, as the go command does, and the reason
+reads `go-work-directive:go1.22`. A dependency module's own go line decides
+nothing.
 
 **Explicit configuration.** The cbom scan reads key-exchange group settings
 from nginx (`ssl_ecdh_curve`), Apache (`SSLOpenSSLConfCmd Groups` and

@@ -155,7 +155,10 @@ export declare function specVersionAllowsProvides(specVersion: number | undefine
  * cryptographic asset no other dependency row provides: the crypto found in
  * the subject's own tree, as opposed to the crypto attributed to an
  * installed library. For a container or rootfs subject this includes the
- * trust-store certificates and every other asset the image scan lists.
+ * trust-store certificates and every other asset the image scan lists. The
+ * row is built while the BOM is assembled, before the TLS and SSH facts of
+ * the subject exist, so it lists everything unclaimed;
+ * scopeSubjectCryptoProvides narrows it once the facts are written (#5083).
  *
  * @param {string|undefined} subjectRef bom-ref of the metadata component
  * @param {Object[]} components Every component of the BOM
@@ -167,4 +170,26 @@ export declare function subjectCryptoProvidesRow(subjectRef: string | undefined,
     ref: string;
     provides: string[];
 } | undefined;
+/**
+ * Settle the subject's `provides` row once the TLS and SSH facts have been
+ * written and every producer (the evidence phase included) has added its
+ * crypto. Crypto assets no other row claims join the row, as
+ * subjectCryptoProvidesRow does while the BOM is assembled, and the row is
+ * then narrowed to the crypto that is the subject's own.
+ *
+ * A project subject provides what its tree configures for TLS (the protocol
+ * assets and the algorithms a TLS configuration names, whether or not the
+ * subject carries a TLS fact: an nginx.conf under a JavaScript tree is the
+ * project's own), and an SSH or IPsec protocol asset, with the algorithms
+ * read from that configuration, only when the subject's own facts are about
+ * that protocol. A Go module's TLS default therefore never reaches the
+ * asset of an sshd_config the scan happened to see, which stays unclaimed
+ * (#5083). A container or rootfs subject aggregates everything its image
+ * lists and is left as it is.
+ *
+ * @param {Object} bomJson The BOM model postProcess works on
+ * @param {number|undefined} specVersion Spec version of the BOM being built
+ * @returns {Object} The same BOM, with the subject's provides row settled
+ */
+export declare function scopeSubjectCryptoProvides(bomJson: Object, specVersion: number | undefined): Object;
 //# sourceMappingURL=depsUtils.d.ts.map

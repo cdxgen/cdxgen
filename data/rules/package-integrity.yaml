@@ -173,8 +173,8 @@
   mitigation: "Prefer non-shaded dependency variants where available to maintain transparent dependency resolution"
   evidence: |
     {
-      "unshadedNamespaces": $prop($, 'cdx:maven:unshadedNamespaces'),
-      "scope": $prop($, 'cdx:maven:component_scope')
+      "shaded": $prop($, 'cdx:maven:shaded'),
+      "unshadedNamespaces": $prop($, 'cdx:maven:unshadedNamespaces')
     }
 
 - id: INT-008

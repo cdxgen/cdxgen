@@ -29,3 +29,9 @@ test/data/cbom-pq-tls-code/** -text
 # The AI BOM defect fixtures carry binary model files whose bytes the tests
 # read as GGUF, safetensors and pickle headers on every platform.
 test/data/aibom-defects/** -text
+
+# The post-quantum readiness fixtures hold Linux root file systems (dpkg
+# status databases, sshd_config files) that build-image.py packs byte for
+# byte into image archives. A CRLF checkout would join every dpkg paragraph
+# into one package, so they keep LF on every platform.
+test/data/crypto-pq-readiness/** text eol=lf

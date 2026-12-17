@@ -1,0 +1,2 @@
+Port 22
+KexAlgorithms +diffie-hellman-group14-sha256

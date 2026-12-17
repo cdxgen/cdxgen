@@ -61,6 +61,32 @@ export declare function readTlsConfigInclude(rootDir: string, includePath: strin
     location: string;
     text: string;
 }[];
+/**
+ * Builds the function that reads what an OpenSSH `Include` token names
+ * (sshd_config and ssh_config), for parseProtocolConfigSettings. Only files
+ * inside the scanned tree are ever read: a path that resolves, through a
+ * link or a `..`, outside the tree names nothing. A relative token is
+ * relative to /etc/ssh, which is the directory of the top-level
+ * configuration file in a source tree, and an absolute /etc/ssh/... token
+ * maps to the same directory there; any other absolute token is looked up
+ * below the scan root. A glob is expanded and its files are read in name
+ * order, as glob(3) returns them.
+ *
+ * @param {Object} options
+ * @param {string} options.root Scan root: the unpacked root file system in a
+ *   container scan, otherwise the scanned directory
+ * @param {boolean} [options.rootfs] True when root holds a root file system,
+ *   where links resolve inside the image
+ * @param {string} [options.configFile] Host path of the top-level file, for
+ *   a source tree
+ * @returns {Function} Given a token, returns the `{location, text}` of each
+ *   file it names, location being the host path
+ */
+export declare function createOpensshIncludeReader({ root, rootfs, configFile }: {
+    root: string;
+    rootfs?: boolean;
+    configFile?: string;
+}): Function;
 export declare const PQ_GROUPS: Set<string>;
 /**
  * Names the configuration format a file carries TLS group settings in.

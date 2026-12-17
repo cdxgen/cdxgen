@@ -43,7 +43,7 @@
 
 - id: PQC-002
   name: "TLS stack whose default is classical while a release with a hybrid default exists"
-  description: "The component's TLS library or runtime offers no post-quantum key exchange by default, and the data file records a release of the same library that does. A version bump, or removing the setting recorded in cdx:crypto:tls:defaultOverride, turns the hybrid group on. A pre-standard hybrid default is reported by PQC-005 instead."
+  description: "The component's TLS library or runtime offers no post-quantum key exchange by default, and the data file records a release of the same library that does. A version bump, or removing the setting recorded in cdx:crypto:tls:defaultOverride, turns the hybrid group on. A pre-standard hybrid default is reported by PQC-005 instead. The metadata component is read as well as components[], and a bom-ref present in both is reported once."
   severity: medium
   category: cbom-pqc
   policy: nist-ir-8547
@@ -52,11 +52,24 @@
     nist-ir-8547:
       - "Section 4.2: transition to quantum-resistant algorithms for key establishment"
   condition: |
-    components[
-      $prop($, 'cdx:crypto:tls:defaultKeyExchange') = 'classical'
-      and $prop($, 'cdx:crypto:tls:hybridPqFrom') != null
-      and $prop($, 'cdx:crypto:tls:hybridPqFrom') != 'never'
-    ]
+    (
+      $listed := components[
+        $prop($, 'cdx:crypto:tls:defaultKeyExchange') = 'classical'
+        and $prop($, 'cdx:crypto:tls:hybridPqFrom') != null
+        and $prop($, 'cdx:crypto:tls:hybridPqFrom') != 'never'
+      ];
+      $mc := metadata.component;
+      $append(
+        $listed,
+        (
+          $exists($mc)
+          and $prop($mc, 'cdx:crypto:tls:defaultKeyExchange') = 'classical'
+          and $prop($mc, 'cdx:crypto:tls:hybridPqFrom') != null
+          and $prop($mc, 'cdx:crypto:tls:hybridPqFrom') != 'never'
+          and $not($exists($mc."bom-ref") and $mc."bom-ref" in $listed."bom-ref")
+        ) ? [$mc] : []
+      )
+    )
   location: |
     {
       "bomRef": $firstNonEmpty($."bom-ref", bom.serialNumber)
@@ -174,7 +187,7 @@
 
 - id: PQC-005
   name: "Pre-standard hybrid key exchange still in use"
-  description: "A TLS stack offers a pre-standard hybrid (X25519Kyber768Draft00) by default, or a configured or observed group list names one. The draft's key combination is not the final ML-KEM construction, so a connection that negotiated it is not protected by the standardized scheme and both peers must support the final group."
+  description: "A TLS stack offers a pre-standard hybrid (X25519Kyber768Draft00) by default, or a configured or observed group list names one. The draft's key combination is not the final ML-KEM construction, so a connection that negotiated it is not protected by the standardized scheme and both peers must support the final group. The metadata component is read as well as components[], and a bom-ref present in both is reported once."
   severity: low
   category: cbom-pqc
   policy: nist-ir-8547
@@ -183,12 +196,24 @@
     nist-ir-8547:
       - "Section 3.2.1: hybrid schemes combine an approved classical and a quantum-resistant algorithm"
   condition: |
-    components[
-      $exists(properties[name = 'cdx:crypto:tls:defaultKeyExchange'].value[$ = 'pre-standard-hybrid'])
-      or $match($safeStr($prop($, 'cdx:crypto:tls:configuredGroups')), /Kyber768Draft00/) != null
-      or $match($safeStr($prop($, 'cdx:crypto:tls:negotiatedGroup')), /Kyber768Draft00/) != null
-      or $match($safeStr($prop($, 'cdx:crypto:tls:offeredGroups')), /Kyber768Draft00/) != null
-    ]
+    (
+      $preStandard := function($c) {
+        $exists($c.properties[name = 'cdx:crypto:tls:defaultKeyExchange'].value[$ = 'pre-standard-hybrid'])
+        or $match($safeStr($prop($c, 'cdx:crypto:tls:configuredGroups')), /Kyber768Draft00/) != null
+        or $match($safeStr($prop($c, 'cdx:crypto:tls:negotiatedGroup')), /Kyber768Draft00/) != null
+        or $match($safeStr($prop($c, 'cdx:crypto:tls:offeredGroups')), /Kyber768Draft00/) != null
+      };
+      $listed := components[$preStandard($)];
+      $mc := metadata.component;
+      $append(
+        $listed,
+        (
+          $exists($mc)
+          and $preStandard($mc)
+          and $not($exists($mc."bom-ref") and $mc."bom-ref" in $listed."bom-ref")
+        ) ? [$mc] : []
+      )
+    )
   location: |
     {
       "bomRef": $firstNonEmpty($."bom-ref", bom.serialNumber)
@@ -346,7 +371,7 @@
 
 - id: PQC-009
   name: "SSH key exchange offers no post-quantum hybrid"
-  description: "The SSH configuration's key-exchange list offers neither mlkem768x25519-sha256 (the OpenSSH 10.0 default, available since 9.9) nor sntrup761x25519-sha512 (the OpenSSH 9.0 default), or an SSH host key is a quantum-vulnerable algorithm. cdxgen does not read SSH configuration yet (cdxgen#4953), so this rule fires on fixtures of the facts a future producer writes, not on scan output."
+  description: "The SSH configuration's effective key-exchange list offers neither mlkem768x25519-sha256 (the OpenSSH 10.0 default, available since 9.9) nor sntrup761x25519-sha512 (the OpenSSH 9.0 default), or an SSH host key is a quantum-vulnerable algorithm (ssh-rsa, rsa-sha2-*, ssh-dss, ssh-ed25519, ssh-ed448, ecdsa-sha2-* and the FIDO sk- variants). A plain KexAlgorithms list is judged as written. A list that starts with + or ^ keeps the built-in default in the effective list, and a list that starts with - removes from it, so those are judged by the cdx:crypto:ssh:effectiveKeyExchange fact resolved against the OpenSSH default of the same BOM and stay quiet when it is hybrid-pq or when no default could be resolved. The facts are the ones the sshd_config and ssh_config reader writes on the protocol component. The message names only the part that fired."
   severity: low
   category: cbom-pqc
   policy: nist-ir-8547
@@ -354,25 +379,46 @@
   standards:
     nist-ir-8547:
       - "Section 4.2: transition to quantum-resistant algorithms for key establishment"
+  variables:
+    kexFires: |
+      function($c) {
+        (
+          $mode := $prop($c, 'cdx:crypto:ssh:kexAlgorithmsMode');
+          $mode in ['append', 'prepend', 'remove']
+            ? $prop($c, 'cdx:crypto:ssh:effectiveKeyExchange') = 'classical'
+            : (
+                $prop($c, 'cdx:crypto:ssh:kexAlgorithms') != null
+                and $not($contains($safeStr($prop($c, 'cdx:crypto:ssh:kexAlgorithms')), 'mlkem768x25519-sha256'))
+                and $not($contains($safeStr($prop($c, 'cdx:crypto:ssh:kexAlgorithms')), 'sntrup761x25519-sha512'))
+              )
+        )
+      }
+    hostKeyFires: |
+      function($c) {
+        $count(
+          $filter(
+            $split($safeStr($prop($c, 'cdx:crypto:ssh:hostKeyAlgorithms')), /[,\s]+/),
+            function($k) {
+              $k != ''
+              and $match($lowercase($k), /^(ssh-rsa|ssh-dss|ssh-ed25519|ssh-ed448|ecdsa-sha2-|rsa-sha2-|sk-ssh-ed25519@|sk-ecdsa-sha2-)/) != null
+            }
+          )
+        ) > 0
+      }
   condition: |
-    components[
-      (
-        $prop($, 'cdx:crypto:ssh:kexAlgorithms') != null
-        and $not($contains($safeStr($prop($, 'cdx:crypto:ssh:kexAlgorithms')), 'mlkem768x25519-sha256'))
-        and $not($contains($safeStr($prop($, 'cdx:crypto:ssh:kexAlgorithms')), 'sntrup761x25519-sha512'))
-      )
-      or $match($lowercase($safeStr($prop($, 'cdx:crypto:ssh:hostKeyAlgorithm'))), /^(ssh-rsa|ssh-dss|ssh-ed25519|ssh-ed448|ecdsa-sha2-|rsa-sha2-)/) != null
-    ]
+    components[$kexFires($) or $hostKeyFires($)]
   location: |
     {
       "bomRef": $firstNonEmpty($."bom-ref", bom.serialNumber)
     }
-  message: "SSH {{ $prop($, 'cdx:crypto:ssh:kexAlgorithms') ? ('key exchange offers ' & $prop($, 'cdx:crypto:ssh:kexAlgorithms')) : '' }}{{ $prop($, 'cdx:crypto:ssh:kexAlgorithms') and $prop($, 'cdx:crypto:ssh:hostKeyAlgorithm') ? '; ' : '' }}{{ $prop($, 'cdx:crypto:ssh:hostKeyAlgorithm') ? ('host key ' & $prop($, 'cdx:crypto:ssh:hostKeyAlgorithm')) : '' }} without a post-quantum hybrid"
+  message: "SSH {{ $join([$kexFires($) ? ($prop($, 'cdx:crypto:ssh:kexAlgorithmsMode') ? ('key exchange list modified with ' & $prop($, 'cdx:crypto:ssh:kexAlgorithmsMode') & ' leaves a classical effective key exchange, with no post-quantum hybrid offered') : ('key exchange offers ' & $prop($, 'cdx:crypto:ssh:kexAlgorithms') & ' without a post-quantum hybrid')) : '', $hostKeyFires($) ? ('host key ' & $prop($, 'cdx:crypto:ssh:hostKeyAlgorithms') & ' is a quantum-vulnerable algorithm') : ''][$ != ''], '; ') }}"
   mitigation: "Add mlkem768x25519-sha256 (OpenSSH 9.9 and later; the default from 10.0) to the KexAlgorithms line of sshd_config and the clients' config, ahead of the classical exchanges; sntrup761x25519-sha512 is the earlier hybrid, offered by default since OpenSSH 9.0. A classical host key stays until OpenSSH ships a post-quantum host key type; record it so it is replaced when one is available."
   evidence: |
     {
       "kexAlgorithms": $prop($, 'cdx:crypto:ssh:kexAlgorithms'),
-      "hostKeyType": $prop($, 'cdx:crypto:ssh:hostKeyAlgorithm')
+      "kexAlgorithmsMode": $prop($, 'cdx:crypto:ssh:kexAlgorithmsMode'),
+      "effectiveKeyExchange": $prop($, 'cdx:crypto:ssh:effectiveKeyExchange'),
+      "hostKeyType": $prop($, 'cdx:crypto:ssh:hostKeyAlgorithms')
     }
 
 - id: PQC-010
