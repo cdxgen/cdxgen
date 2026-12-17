@@ -52,11 +52,22 @@
     nist-ir-8547:
       - "Section 4.2: transition to quantum-resistant algorithms for key establishment"
   condition: |
-    components[
-      $prop($, 'cdx:crypto:tls:defaultKeyExchange') = 'classical'
-      and $prop($, 'cdx:crypto:tls:hybridPqFrom') != null
-      and $prop($, 'cdx:crypto:tls:hybridPqFrom') != 'never'
-    ]
+    $append(
+      components[
+        $prop($, 'cdx:crypto:tls:defaultKeyExchange') = 'classical'
+        and $prop($, 'cdx:crypto:tls:hybridPqFrom') != null
+        and $prop($, 'cdx:crypto:tls:hybridPqFrom') != 'never'
+      ],
+      (
+        $mc := metadata.component;
+        (
+          $exists($mc)
+          and $prop($mc, 'cdx:crypto:tls:defaultKeyExchange') = 'classical'
+          and $prop($mc, 'cdx:crypto:tls:hybridPqFrom') != null
+          and $prop($mc, 'cdx:crypto:tls:hybridPqFrom') != 'never'
+        ) ? [$mc] : []
+      )
+    )
   location: |
     {
       "bomRef": $firstNonEmpty($."bom-ref", bom.serialNumber)
