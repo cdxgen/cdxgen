@@ -1,0 +1,29 @@
+lib/inventory/aiInventory.js
+  s_c193a0607dc37f::t_690545eb80dc20 324-328,332,334
+lib/inventory/agentOrigin.js
+  s_c193a0607dc37f::t_690545eb80dc20 77-96,680,692-696
+lib/inventory/aiInventory.poku.js
+  s_c193a0607dc37f::t_5fe514db9c5cad 851-874
+  s_c193a0607dc37f::t_8d66d20018209f 9-10
+lib/inventory/codexRegistry.js
+  s_c193a0607dc37f::t_690545eb80dc20 27,236-237
+lib/inventory/agentOrigin.poku.js
+  s_c193a0607dc37f::t_5fe514db9c5cad 81-113,515-516,520-521,886
+  s_c193a0607dc37f::t_c5a064bc9578c0 517-519
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "d4f96e1b729d2a91c7320b0a4e721fd59420e28a",
+  "prompts": {},
+  "sessions": {
+    "s_c193a0607dc37f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "25cd0ca2-d082-4cc2-bcde-c09493ee425a",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
