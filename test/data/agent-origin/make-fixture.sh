@@ -50,8 +50,9 @@ skill() { # skill <dir> <name> <description>
 # The standalone install layout keeps the binary in a release folder named
 # <version>-<target triple> under packages/standalone/releases, and a current
 # link to that folder. The link must be a real symlink. The binary is a fake:
-# the two downloaded skill files between filler bytes, which is all the scan
-# needs to find them.
+# the two downloaded skill files between filler bytes, each preceded by its
+# <skill>/SKILL.md path as the real binary's table stores it, which is all the
+# scan needs to find them.
 RELEASE="0.137.0-x86_64-unknown-linux-musl"
 S="$H/.codex/packages/standalone"
 skill "$H/.codex/skills/.system/planted" planted "Not part of any Codex release"
@@ -60,8 +61,10 @@ fetch_codex_skill skill-creator "$SHA_SKILL_CREATOR" "$H/.codex/skills/.system/s
 fetch_codex_skill imagegen "$SHA_IMAGEGEN" "$H/.codex/skills/.system/imagegen/SKILL.md"
 {
   printf 'fake codex binary, filler before the embedded skills\n'
+  printf 'skill-creator/SKILL.md\000'
   cat "$H/.codex/skills/.system/skill-creator/SKILL.md"
   printf 'filler between the embedded skills\n'
+  printf 'imagegen/SKILL.md\000'
   cat "$H/.codex/skills/.system/imagegen/SKILL.md"
   printf 'filler after the embedded skills\n'
 } > "$S/releases/$RELEASE/bin/codex"

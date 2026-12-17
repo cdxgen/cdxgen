@@ -248,8 +248,12 @@ When the binary is installed and a skill has a file it does not carry, a
 file that was changed, or an extra file, the skill keeps the marker
 evidence and gets `cdx:agent:bundledMismatch=true`. A link inside a skill
 folder, a file over 1 MiB and a skill with more than 256 files cannot be
-genuine and count as a mismatch. When no binary is found, nothing is said
-about verification and no mismatch is reported.
+genuine and count as a mismatch. When no binary is found, or the binary
+holds none of the installed skills' `<skill>/SKILL.md` paths (a build that
+does not embed the skills, such as some Homebrew or other packaged builds),
+nothing is said about verification and no mismatch is reported. A mismatch
+is reported only when at least one of those paths is in the binary, so a
+planted skill or a modified genuine one stands out.
 
 The binary stores each embedded file as a table entry of four 64-bit words
 (path pointer, path length, contents pointer, contents length) beside the
