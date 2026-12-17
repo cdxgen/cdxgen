@@ -1,0 +1,38 @@
+data/ssh-key-exchange-defaults.json
+  s_c1e58d3d78355f::t_9645940fb7a322 2
+  s_c1e58d3d78355f::t_67f7461675bdc8 10-11,40-41,70-71,98-99,124-125,150-151
+  s_c1e58d3d78355f::t_fd085bbbb171c4 12-21,42-51,72-81,100-109,126-135,152-161,175-177,192-194
+lib/inventory/cryptoPqReadiness.poku.js
+  s_c1e58d3d78355f::t_2088a89ea2362c 1-81
+lib/inventory/sshDefaults.js
+  s_c1e58d3d78355f::t_3ea109eb5650b8 102-103,118-125
+  s_c1e58d3d78355f::t_6f817dc5a19012 45-49,53-54,58,61-73,76-92
+  s_c1e58d3d78355f::t_ebd3e13b496fc3 126-128
+lib/inventory/sshDefaults.poku.js
+  s_c1e58d3d78355f::t_016f047d9a3d6d 75-133
+  s_c1e58d3d78355f::t_133a5dad30616d 24-28
+  s_c1e58d3d78355f::t_a24b83b67c3978 205-210
+  s_c1e58d3d78355f::t_4967b7f6147d2f 196
+  s_c1e58d3d78355f::t_58432faa0fa12c 393-400
+  s_c1e58d3d78355f::t_9b0db958267fcb 177-181,185-189,193-195,197
+  s_c1e58d3d78355f::t_d382eb2dce8010 9-13
+  s_c1e58d3d78355f::t_844b80910a9797 63-66
+test/data/crypto-pq-readiness/openssh-pypi/requirements.txt
+  s_c1e58d3d78355f::t_adbc645452d05e 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "d00091e748f85d3bbdfd86ddec6f0d82586f6bba",
+  "prompts": {},
+  "sessions": {
+    "s_c1e58d3d78355f": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_dc51d527-bb02-4515-9f0e-73fc37f0c0e7",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}

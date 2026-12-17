@@ -1,0 +1,43 @@
+lib/inventory/pqLibraryVersions.js
+  s_c1e58d3d78355f::t_8da2df09b48bee 223,234
+  s_c1e58d3d78355f::t_9fc69e93fba7af 181-192
+  s_c1e58d3d78355f::t_170e901695b8b9 176-180,193-222,224-233,235-249
+  s_c1e58d3d78355f::t_30f10eb035bf8a 14-16,18
+  s_c1e58d3d78355f::t_dd89e7555453f1 17
+  s_c1e58d3d78355f::t_8dac7516c1912c 274-283,285,301-303
+  s_5ba6b6e010b3b9::t_2d27802a8c5220 304
+test/data/crypto-pq-readiness/go-toolchain/main.go
+  s_c1e58d3d78355f::t_f1732395af4509 1-3
+test/data/crypto-pq-readiness/go-toolchain/go.mod
+  s_c1e58d3d78355f::t_f1732395af4509 1-5
+lib/inventory/pqLibraryVersions.poku.js
+  s_c1e58d3d78355f::t_1ff5afb11c552d 80-213
+  s_c1e58d3d78355f::t_b26d7da03f1270 6
+lib/inventory/cryptoPqReadiness.poku.js
+  s_c1e58d3d78355f::t_d9754096c12218 238-282
+  s_c1e58d3d78355f::t_799aa6f9ae7d92 62-65
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "1e8ae549bea1d5d6b4f5928bd986f650dd665221",
+  "prompts": {},
+  "sessions": {
+    "s_5ba6b6e010b3b9": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "05261f40-ec79-453b-8453-df5dd8a36021",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    },
+    "s_c1e58d3d78355f": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_dc51d527-bb02-4515-9f0e-73fc37f0c0e7",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
