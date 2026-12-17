@@ -1,0 +1,34 @@
+lib/inventory/pqLibraryVersions.js
+  s_c1e58d3d78355f::t_3a580ed2c31471 230
+  s_c1e58d3d78355f::t_7ddfa318cac98f 286
+  s_c1e58d3d78355f::t_9695df493f3ec9 210-212
+lib/stages/postgen/rulePropertyAudit.poku.js
+  s_c1e58d3d78355f::t_efac7cc27e72da 61-64
+  s_c1e58d3d78355f::t_aa139626146dd2 83,113
+  s_c1e58d3d78355f::t_156c1327acc074 70,76,94,101,125,135,142
+  s_c1e58d3d78355f::t_9695df493f3ec9 10,17-19,35-38,77
+lib/inventory/mcpConfigParser.js
+  s_c1e58d3d78355f::t_606c9e9bd9a699 551
+lib/stages/postgen/postgen.poku.js
+  s_c1e58d3d78355f::t_606c9e9bd9a699 1689
+data/rules/cbom-pqc.yaml
+  s_c1e58d3d78355f::t_30f25466a59806 360
+lib/core/propertySanitizer.js
+  s_c1e58d3d78355f::t_606c9e9bd9a699 1370
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "d12954f1d10afa2614369eaf08cf0bc2d7c7af50",
+  "prompts": {},
+  "sessions": {
+    "s_c1e58d3d78355f": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_dc51d527-bb02-4515-9f0e-73fc37f0c0e7",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
