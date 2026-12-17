@@ -1,0 +1,31 @@
+lib/cli/index.poku.js
+  s_c193a0607dc37f::t_f2321b7451e5a5 1816-1820,2147-2149
+lib/inventory/agentOrigin.js
+  s_c193a0607dc37f::t_af2f5729b38680 1,3-4,7-11,13,133-144,146,148,153-162,184-189,196-197,199-203,205-206,222-229,252-253,256,280-290,352-378,385-405,419-422,574-620,623,627,630,635,639-644,664,666,669-672,692-693,710,712,726-729,731-737,740-741,754-755,757-762,768-776,778-783,786-806,808-809,820,823-827,843,845,928,932-933,938,949-979,990-993,1003-1022,1025,1033-1036,1038-1041,1054,1060,1070,1085-1090,1092-1093,1122-1125,1127-1131
+lib/inventory/agentOrigin.poku.js
+  s_c193a0607dc37f::t_6c47fd18280273 1-9,11,19,21,500-913
+lib/inventory/aiInventory.js
+  s_c193a0607dc37f::t_af9ce558d9e67e 86-88,94-95,335-364,376,454-459
+lib/inventory/aiInventory.poku.js
+  s_c193a0607dc37f::t_a8fdd484c11f2e 848-909
+lib/inventory/evidenceUtils.js
+  s_c193a0607dc37f::t_655d7b6393a716 19-20,1445,1447
+lib/inventory/evidenceUtils.poku.js
+  s_c193a0607dc37f::t_9d0fe051750894 2098-2156
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "b6f3330377f375bce1b5661a1a2b9609faed87d9",
+  "prompts": {},
+  "sessions": {
+    "s_c193a0607dc37f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "25cd0ca2-d082-4cc2-bcde-c09493ee425a",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
