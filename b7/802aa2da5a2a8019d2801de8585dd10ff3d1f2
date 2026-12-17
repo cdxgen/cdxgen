@@ -1,0 +1,37 @@
+lib/cli/aibomAttribution.poku.js
+  s_c193a0607dc37f::t_c55cc73257a6c6 183-184
+lib/cli/index.typecheck.poku.js
+  s_c193a0607dc37f::t_a66ecb7c019fa8 2,9-13,25-34,37,69,72,93-120,122,124,126-134
+lib/core/paths.poku.js
+  s_c193a0607dc37f::t_569df2bcc51221 22
+lib/parsers/gguf.poku.js
+  s_c193a0607dc37f::t_091477dd71e11f 342
+lib/parsers/huggingfaceManifest.poku.js
+  s_c193a0607dc37f::t_060df8ed34ff55 19-22
+lib/parsers/iri.poku.js
+  s_c193a0607dc37f::t_56d53fe6fc2d55 411
+lib/parsers/strictJson.poku.js
+  s_c193a0607dc37f::t_4da701e02b02a1 183-185
+lib/parsers/terraformConfig.poku.js
+  s_c193a0607dc37f::t_adce2cb8f304ce 568
+lib/stages/postgen/postgen.poku.js
+  s_c193a0607dc37f::t_f384b885383008 1690,1694-1696,1762,1771,1776
+lib/stages/postgen/ruleEngine.poku.js
+  s_c193a0607dc37f::t_57464732fd4175 40
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "b7802aa2da5a2a8019d2801de8585dd10ff3d1f2",
+  "prompts": {},
+  "sessions": {
+    "s_c193a0607dc37f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "25cd0ca2-d082-4cc2-bcde-c09493ee425a",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
