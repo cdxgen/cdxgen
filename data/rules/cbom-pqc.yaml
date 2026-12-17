@@ -357,7 +357,7 @@
 
 - id: PQC-009
   name: "SSH key exchange offers no post-quantum hybrid"
-  description: "The SSH configuration's key-exchange list offers neither mlkem768x25519-sha256 (the OpenSSH 10.0 default, available since 9.9) nor sntrup761x25519-sha512 (the OpenSSH 9.0 default), or an SSH host key is a quantum-vulnerable algorithm. cdxgen does not read SSH configuration yet (cdxgen#4953), so this rule fires on fixtures of the facts a future producer writes, not on scan output."
+  description: "The SSH configuration's key-exchange list offers neither mlkem768x25519-sha256 (the OpenSSH 10.0 default, available since 9.9) nor sntrup761x25519-sha512 (the OpenSSH 9.0 default), or an SSH host key is a quantum-vulnerable algorithm. The facts are the ones the sshd_config and ssh_config reader writes on the protocol component; the built-in default an OpenSSH implementation carries is read beside them as cdx:crypto:ssh:defaultKeyExchange."
   severity: low
   category: cbom-pqc
   policy: nist-ir-8547

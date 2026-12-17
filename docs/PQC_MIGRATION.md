@@ -100,14 +100,29 @@ PQC-007 reports certificates and keys valid past the 2030 deprecation.
 library that offers a post-quantum API beside the library component
 itself: Bouncy Castle 1.79, the first release with the FIPS-named ML-KEM and
 ML-DSA (`bcprov-jdk15on` stopped at 1.70, so the step there is a move to
-`bcprov-jdk18on` 1.79 or later); pyca/cryptography 48.0.0, the first release
+`bcprov-jdk18on` 1.79 or later, named in the BOM as
+`cdx:crypto:pqc:librarySuccessorPurl`); pyca/cryptography 48.0.0, the first release
 whose PyPI wheels expose ML-KEM and ML-DSA (47.0.0 had them only in builds
 against AWS-LC or BoringSSL); and Go 1.24 (`pkg:golang/stdlib`, or the
 toolchain as `pkg:golang/go` or `pkg:generic/go`). A prerelease of the first
 version (`1.79-SNAPSHOT`, `48.0.0rc1`, `go1.24rc1`) does not count as having
-the API. `cdx-audit --report markdown` groups the `cbom-pqc` findings under
+the API. The Go standard library's readiness follows the toolchain the scan
+resolved rather than the `go` directive alone, and
+`cdx:crypto:pqc:libraryVersionSource` names the fact that decided
+(`resolved-toolchain`, `toolchain-directive`, `go-directive` or
+`component-version`).
+`cdx:crypto:tls:hybridPqFrom` does the same for TLS stacks, and
+`cdx:crypto:ssh:hybridPqFrom` for SSH implementations: an OpenSSH below 9.0
+moves to 9.0, the first release whose default key exchange is the hybrid
+sntrup761x25519-sha512@openssh.com. An OpenSSH package inside a container
+moves the base image, and the view's step says so: "move the base image
+openssl-image to one that ships openssl 3.5.0 or later" for a classical
+OpenSSL 3.0, or the same shape for an OpenSSH 8.9 image with openssh-server
+9.0. An SSH implementation with a classical default joins the update action
+of the `.pqc` view beside the libraries that are not ready, and
+`cdx-audit --report markdown` groups the `cbom-pqc` findings under
 the same six actions.
-`cdx:crypto:tls:hybridPqFrom` does the same for TLS stacks. The audit
+The audit
 mitigations render the concrete step: the version to move to, the
 configuration line to change, or the replacement API and runtime.
 
