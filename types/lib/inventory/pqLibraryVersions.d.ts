@@ -8,7 +8,12 @@
  */
 /**
  * Split a library version into its numeric core and whether it is a
- * prerelease. A leading `v` or `go` ("v1.24.1", "go1.24.1") is dropped.
+ * prerelease. A leading `v` or `go` ("v1.24.1", "go1.24.1") is dropped, a
+ * leading Debian or RPM epoch ("1:1.79b") is dropped, a letter release
+ * suffix ("1.1.1w", "1.79b") stays out of the core without making the
+ * version a prerelease, and a Debian revision ("3.0.2-0ubuntu1.18") or an
+ * Alpine "-rN" stays behind the core the same way. A Debian tilde tail
+ * ("3.5.0~rc1-1ubuntu1", "1.80~b1") marks a prerelease.
  *
  * @param {string} version A version string
  * @returns {{core: string, prerelease: boolean}|undefined} The parts, or
@@ -51,6 +56,27 @@ export declare function pqLibraryUpgradeTarget(component: Object): {
     name: string;
     version: string;
 } | undefined;
+/**
+ * The Go standard library version the readiness decision reads, with the
+ * source it came from. The stdlib component of a source scan is versioned
+ * from the toolchain the project declares (the go.work that applies first,
+ * then go.mod, the `toolchain` line before the `go` line) and from the
+ * scanner's own `go env GOVERSION` only when nothing is declared, so its
+ * version is the answer and `cdx:go:stdlibVersionSource` on the root says
+ * which of those it was. The readiness never reads the scanner host's Go
+ * beside that: the same module scanned on a machine with another Go gives
+ * the same facts, and they agree with the TLS default the module's own
+ * directives decide (#5083). A stdlib component the scan did not derive
+ * from a module (a Go binary in an image) is read by its own version.
+ *
+ * @param {Object|undefined} rootComponent The BOM's metadata component
+ * @param {string} componentVersion The version the stdlib component names
+ * @returns {{version: string, source: string}}
+ */
+export declare function goStdlibReadinessVersion(rootComponent: Object | undefined, componentVersion: string): {
+    version: string;
+    source: string;
+};
 /**
  * Enriches every component the PQ-library table decides, once per BOM.
  *
