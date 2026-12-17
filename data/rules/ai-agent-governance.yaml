@@ -513,7 +513,7 @@
       "originEvidence": $prop($, 'cdx:agent:originEvidence')
     }
 
-- id: AGT-013
+- id: AGT-012
   name: "Skill shadows a harness-bundled skill"
   description: "A skill outside the harness's bundled locations takes the name of a skill the harness itself ships, and harnesses resolve such clashes by precedence, so the shadowing copy replaces the bundled one. A bundled skill whose behaviour changes without a visible install is a common persistence step."
   severity: medium
@@ -551,7 +551,7 @@
       "shadowsBundled": $prop($, 'cdx:skill:shadowsBundled')
     }
 
-- id: AGT-014
+- id: AGT-013
   name: "User-local skill ships scripts"
   description: "A skill that only this user's home directory configures ships scripts, which the agent can run when the skill triggers. Skills in a home directory are outside review for most teams, and their scripts change without a record."
   severity: low
@@ -586,7 +586,7 @@
       "scriptCount": $prop($, 'cdx:skill:scriptCount')
     }
 
-- id: AGT-015
+- id: AGT-014
   name: "Agent content from a marketplace outside the approved allowlist"
   description: "A component that records a marketplace source (cdx:agent:marketplaceSource) names one that is not in the approved allowlist given with --allowed-agent-marketplaces or CDXGEN_ALLOWED_AGENT_MARKETPLACES. Harness-bundled content and marketplace checkouts that are not installed are skipped, and the comparison ignores case. A skill, hooks file or other content of a plugin that is itself in the BOM is covered by the finding on the plugin, so each installable unit is reported once. The rule stays silent when no allowlist is configured. It mirrors the allowlists the harnesses themselves can enforce."
   severity: high
@@ -639,7 +639,7 @@
       "marketplaceSource": $prop($, 'cdx:agent:marketplaceSource')
     }
 
-- id: AGT-016
+- id: AGT-015
   name: "Blocklisted extension is installed"
   description: "An extension the vendor's blocklist names is installed on this host. The harness itself refuses to enable such an extension, so its files were installed by hand or by an older harness version."
   severity: high
@@ -676,7 +676,7 @@
       "signatureStatus": $prop($, 'cdx:mcpb:signatureStatus')
     }
 
-- id: AGT-017
+- id: AGT-016
   name: "Plugin from a marketplace outside the managed allowlist"
   description: "The harness's managed configuration restricts marketplaces to an allowlist (an empty list allows none), and an installed plugin names a marketplace outside that list. The harness refuses such plugins once the policy is in force, so the install predates the policy or bypassed it."
   severity: high

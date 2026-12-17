@@ -96,7 +96,7 @@ harness shipped it, a marketplace listed it, or the user wrote it:
   marketplace checkout came from, and whether it is an install at all.
 
 One lifecycle flag matters most in review: `cdx:skill:shadowsBundled` means a
-project or user skill replaces a bundled one by name. The audit rules AGT-010 to AGT-017 read these properties; pass
+project or user skill replaces a bundled one by name. The audit rules AGT-010 to AGT-016 read these properties; pass
 `--allowed-agent-marketplaces github:owner/repo` to check installed content
 against an approved list. The vocabulary and the reproducer table are in
 [AGENTIC_INVENTORY.md](../../../docs/AGENTIC_INVENTORY.md).

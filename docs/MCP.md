@@ -147,7 +147,7 @@ properties as the plugin they belong to (`cdx:agent:origin`,
 `cdx:agent:marketplace`, `cdx:agent:pluginRef`), so an audit can tell a
 server the harness bundles from one a third-party plugin adds. The
 `ai-agent` audit category rule AGT-010 reports a third-party plugin that
-ships an MCP server or hooks. The approved marketplace allowlist (AGT-015)
+ships an MCP server or hooks. The approved marketplace allowlist (AGT-014)
 checks the marketplace source recorded on agent artifacts such as plugins,
 extensions and skills, not the MCP servers themselves; an MCP server that
 belongs to a plugin is covered through the plugin. See docs/BOM_AUDIT.md and

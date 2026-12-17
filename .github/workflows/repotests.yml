@@ -684,22 +684,22 @@ jobs:
           const agentic = load("bomresults/bom-agent-origin-agentic.json");
           const project = load("bomresults/bom-agent-origin-project.json");
           expectSubjects(agentic, "AGT-010", ["urn:agent:plugin:acme-tools:deploy-helper:2.0.0"]);
-          // AGT-015 reports once per installable unit: the acme-tools
+          // AGT-014 reports once per installable unit: the acme-tools
           // marketplace listing, the deploy-helper plugin (its skill and hooks
           // file are covered by that finding) and the gemini git-ext extension.
-          const unapproved = subjects(agentic, "AGT-015");
+          const unapproved = subjects(agentic, "AGT-014");
           const expectedUnapproved = [
             "urn:agent:extension:gemini-cli:git-ext",
             "urn:agent:marketplace:claude-code:acme-tools",
             "urn:agent:plugin:acme-tools:deploy-helper:2.0.0",
           ];
           if (JSON.stringify(unapproved) !== JSON.stringify(expectedUnapproved)) {
-            throw new Error(`AGT-015 subjects ${JSON.stringify(unapproved)}`);
+            throw new Error(`AGT-014 subjects ${JSON.stringify(unapproved)}`);
           }
           // The project skill-creator is the only shadowing skill.
-          expectSubjects(project, "AGT-013", ["urn:component:agent-compatible:skill-file:skill-creator:skill.md"]);
-          if (subjects(agentic, "AGT-013").length) throw new Error("AGT-013 fired on the host scan");
-          for (const rule of ["AGT-011", "AGT-016", "AGT-017"]) {
+          expectSubjects(project, "AGT-012", ["urn:component:agent-compatible:skill-file:skill-creator:skill.md"]);
+          if (subjects(agentic, "AGT-012").length) throw new Error("AGT-012 fired on the host scan");
+          for (const rule of ["AGT-011", "AGT-015", "AGT-016"]) {
             if (subjects(agentic, rule).length) throw new Error(`${rule} fired on the fixture`);
           }
           // Nothing names the vendor plugins or the genuine bundled skills.

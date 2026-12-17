@@ -68,7 +68,7 @@ names the marketplace it was fetched from, and the lifecycle flags mark a
 marketplace checkout that is not an install (`cdx:agent:installed=false`),
 and a skill that shadows a bundled one (`cdx:skill:shadowsBundled`). The vocabulary, its values, and the reproducer
 table that exercises them are described in docs/AGENTIC_INVENTORY.md, and the
-audit rules that read them are AGT-010 to AGT-017 in docs/BOM_AUDIT.md.
+audit rules that read them are AGT-010 to AGT-016 in docs/BOM_AUDIT.md.
 
 Paths are recorded relative to the scanned directory. An MCP config file, an
 MCP Registry `server.json` or an agent instruction file is a `file` component

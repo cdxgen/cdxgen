@@ -214,7 +214,7 @@ repository must not approve its own marketplaces.
 With an allowlist configured, the `ai-agent` audit category reports every
 artifact that records a `cdx:agent:marketplaceSource` (plugins, extensions
 and skills read from a marketplace) when that source is not in the list
-(AGT-015). A value with several comma-separated sources is reported when any
+(AGT-014). A value with several comma-separated sources is reported when any
 of them is not approved. Harness-bundled content and marketplace checkouts
 that are not installed (`cdx:agent:installed=false`) are skipped. The rule
 does not look at MCP servers directly. Without an allowlist, that rule stays
@@ -222,7 +222,7 @@ silent. The option mirrors the
 allowlists the harnesses themselves enforce: Claude Code's
 `strictKnownMarketplaces` and the `allowed_sources` of a Codex
 `requirements.toml`, whose names the BOM carries as `cdx:agent:allowedSources`
-for AGT-017. See docs/BOM_AUDIT.md for the rules and
+for AGT-016. See docs/BOM_AUDIT.md for the rules and
 docs/AGENTIC_INVENTORY.md for the origin properties they read.
 
 `--bom-audit-include-bundled` keeps harness-bundled skills and plugins in the

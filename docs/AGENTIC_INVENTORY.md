@@ -263,9 +263,9 @@ rather than guessed. The OBOM path classifies its osquery rows the same way,
 and the REPL's `.agentorigins` command groups the BOM by harness, origin and
 marketplace.
 
-Audit rules AGT-010 to AGT-017 read these properties; see
+Audit rules AGT-010 to AGT-016 read these properties; see
 docs/BOM_AUDIT.md, including the `--allowed-agent-marketplaces` allowlist
-that AGT-015 compares against.
+that AGT-014 compares against.
 
 ## Related docs
 
