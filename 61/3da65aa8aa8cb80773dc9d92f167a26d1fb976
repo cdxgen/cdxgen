@@ -1,0 +1,35 @@
+data/rules/ai-agent-governance.yaml
+  s_c193a0607dc37f::t_05117e93fa0a7e 516,554,589,642,679
+docs/AI_BOM.md
+  s_c193a0607dc37f::t_05117e93fa0a7e 71
+.github/workflows/repotests.yml
+  s_c193a0607dc37f::t_05117e93fa0a7e 687,690,697,700-702
+docs/BOM_AUDIT.md
+  s_c193a0607dc37f::t_05117e93fa0a7e 169,515-519,521,529,532,549,555
+docs/CLI.md
+  s_c193a0607dc37f::t_05117e93fa0a7e 217,225
+lib/stages/postgen/auditBom.poku.js
+  s_c193a0607dc37f::t_05117e93fa0a7e 11409-11410,11428-11429,11458-11459,11509-11510,11562-11563,11581-11582,11612-11613,11655-11656,11682,11698,11701-11702
+agent-plugin/skills/ai-bom/SKILL.md
+  s_c193a0607dc37f::t_05117e93fa0a7e 99
+docs/MCP.md
+  s_c193a0607dc37f::t_05117e93fa0a7e 150
+docs/AGENTIC_INVENTORY.md
+  s_c193a0607dc37f::t_05117e93fa0a7e 266,268
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "613da65aa8aa8cb80773dc9d92f167a26d1fb976",
+  "prompts": {},
+  "sessions": {
+    "s_c193a0607dc37f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "25cd0ca2-d082-4cc2-bcde-c09493ee425a",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
