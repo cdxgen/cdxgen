@@ -120,9 +120,11 @@ stdlib no module derived, such as a Go binary in an image).
 moves to 9.0, the first release whose default key exchange is the hybrid
 sntrup761x25519-sha512@openssh.com. An OpenSSH package inside a container
 moves the base image, and the view's step says so: "move the base image
-openssl-image to one that ships openssl 3.5.0 or later" for a classical
+openssl-fixture:3.0 to one that ships openssl 3.5.0 or later" for a classical
 OpenSSL 3.0, or the same shape for an OpenSSH 8.9 image with openssh-server
-9.0. An SSH implementation with a classical default joins the update action
+9.0. The image is named by the reference the scan recorded in
+`oci:image:RepoTag` (an image archive's manifest supplies it), and by the
+container subject's name when none was recorded. An SSH implementation with a classical default joins the update action
 of the `.pqc` view beside the libraries that are not ready, and
 `cdx-audit --report markdown` groups the `cbom-pqc` findings under
 the same six actions.
