@@ -106,11 +106,15 @@ whose PyPI wheels expose ML-KEM and ML-DSA (47.0.0 had them only in builds
 against AWS-LC or BoringSSL); and Go 1.24 (`pkg:golang/stdlib`, or the
 toolchain as `pkg:golang/go` or `pkg:generic/go`). A prerelease of the first
 version (`1.79-SNAPSHOT`, `48.0.0rc1`, `go1.24rc1`) does not count as having
-the API. The Go standard library's readiness follows the toolchain the scan
-resolved rather than the `go` directive alone, and
-`cdx:crypto:pqc:libraryVersionSource` names the fact that decided
-(`resolved-toolchain`, `toolchain-directive`, `go-directive` or
-`component-version`).
+the API. The Go standard library's readiness reads the version of the stdlib
+component itself, which a source scan takes from the toolchain the project
+declares (the go.work that applies first, then go.mod, the `toolchain` line
+before the `go` line) and from the scanner's own `go env GOVERSION` only when
+nothing is declared. The scanner host's Go never decides it, so a `go 1.22`
+module is not ready on any machine and one with `toolchain go1.24.0` is.
+`cdx:crypto:pqc:libraryVersionSource` names where the version came from
+(`toolchain-directive`, `go-directive`, `go-env`, or `component-version` for a
+stdlib no module derived, such as a Go binary in an image).
 `cdx:crypto:tls:hybridPqFrom` does the same for TLS stacks, and
 `cdx:crypto:ssh:hybridPqFrom` for SSH implementations: an OpenSSH below 9.0
 moves to 9.0, the first release whose default key exchange is the hybrid
