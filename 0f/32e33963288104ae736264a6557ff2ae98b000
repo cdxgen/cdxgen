@@ -1,0 +1,19 @@
+lib/stages/postgen/auditBom.poku.js
+  s_c193a0607dc37f::t_3c7010bb4a2456 11296-11297,11299-11300
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "0f32e33963288104ae736264a6557ff2ae98b000",
+  "prompts": {},
+  "sessions": {
+    "s_c193a0607dc37f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "25cd0ca2-d082-4cc2-bcde-c09493ee425a",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
