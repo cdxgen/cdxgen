@@ -1,0 +1,28 @@
+lib/inventory/cryptoPqReadiness.poku.js
+  s_c1e58d3d78355f::t_b9612ef7f7b499 162-168,173-176,183-186
+  s_c1e58d3d78355f::t_1a4e70cadf7088 159-161,169-172,177-182,187-235
+lib/inventory/depsUtils.poku.js
+  s_c1e58d3d78355f::t_c4c19f8e587934 1507-1629
+lib/inventory/depsUtils.js
+  s_c1e58d3d78355f::t_31be2c04ed3da6 1246-1263,1269-1272,1278,1286,1299-1304,1309-1311,1313-1322,1324
+lib/cli/bomAssembly.js
+  s_c1e58d3d78355f::t_2662bb5cfd8d49 2609
+lib/cli/index.js
+  s_c1e58d3d78355f::t_80db4bfe1eb7c2 2885
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "c1e5d7e78256e1ec1bdf66729cc9b77a78de2237",
+  "prompts": {},
+  "sessions": {
+    "s_c1e58d3d78355f": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_dc51d527-bb02-4515-9f0e-73fc37f0c0e7",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
