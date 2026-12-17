@@ -366,24 +366,35 @@
     nist-ir-8547:
       - "Section 4.2: transition to quantum-resistant algorithms for key establishment"
   condition: |
-    components[
-      (
-        $prop($, 'cdx:crypto:ssh:kexAlgorithms') != null
-        and $not($contains($safeStr($prop($, 'cdx:crypto:ssh:kexAlgorithms')), 'mlkem768x25519-sha256'))
-        and $not($contains($safeStr($prop($, 'cdx:crypto:ssh:kexAlgorithms')), 'sntrup761x25519-sha512'))
-      )
-      or $match($lowercase($safeStr($prop($, 'cdx:crypto:ssh:hostKeyAlgorithm'))), /^(ssh-rsa|ssh-dss|ssh-ed25519|ssh-ed448|ecdsa-sha2-|rsa-sha2-)/) != null
-    ]
+    (
+      $vulnerableHostKey := function($k) {
+        $k != ''
+        and $match($lowercase($k), /^(ssh-rsa|ssh-dss|ssh-ed25519|ssh-ed448|ecdsa-sha2-|rsa-sha2-)/) != null
+      };
+      components[
+        (
+          $prop($, 'cdx:crypto:ssh:kexAlgorithms') != null
+          and $not($contains($safeStr($prop($, 'cdx:crypto:ssh:kexAlgorithms')), 'mlkem768x25519-sha256'))
+          and $not($contains($safeStr($prop($, 'cdx:crypto:ssh:kexAlgorithms')), 'sntrup761x25519-sha512'))
+        )
+        or $count(
+          $filter(
+            $split($safeStr($prop($, 'cdx:crypto:ssh:hostKeyAlgorithms')), /[,\s]+/),
+            $vulnerableHostKey
+          )
+        ) > 0
+      ]
+    )
   location: |
     {
       "bomRef": $firstNonEmpty($."bom-ref", bom.serialNumber)
     }
-  message: "SSH {{ $prop($, 'cdx:crypto:ssh:kexAlgorithms') ? ('key exchange offers ' & $prop($, 'cdx:crypto:ssh:kexAlgorithms')) : '' }}{{ $prop($, 'cdx:crypto:ssh:kexAlgorithms') and $prop($, 'cdx:crypto:ssh:hostKeyAlgorithm') ? '; ' : '' }}{{ $prop($, 'cdx:crypto:ssh:hostKeyAlgorithm') ? ('host key ' & $prop($, 'cdx:crypto:ssh:hostKeyAlgorithm')) : '' }} without a post-quantum hybrid"
+  message: "SSH {{ $prop($, 'cdx:crypto:ssh:kexAlgorithms') ? ('key exchange offers ' & $prop($, 'cdx:crypto:ssh:kexAlgorithms')) : '' }}{{ $prop($, 'cdx:crypto:ssh:kexAlgorithms') and $prop($, 'cdx:crypto:ssh:hostKeyAlgorithms') ? '; ' : '' }}{{ $prop($, 'cdx:crypto:ssh:hostKeyAlgorithms') ? ('host key ' & $prop($, 'cdx:crypto:ssh:hostKeyAlgorithms')) : '' }} without a post-quantum hybrid"
   mitigation: "Add mlkem768x25519-sha256 (OpenSSH 9.9 and later; the default from 10.0) to the KexAlgorithms line of sshd_config and the clients' config, ahead of the classical exchanges; sntrup761x25519-sha512 is the earlier hybrid, offered by default since OpenSSH 9.0. A classical host key stays until OpenSSH ships a post-quantum host key type; record it so it is replaced when one is available."
   evidence: |
     {
       "kexAlgorithms": $prop($, 'cdx:crypto:ssh:kexAlgorithms'),
-      "hostKeyType": $prop($, 'cdx:crypto:ssh:hostKeyAlgorithm')
+      "hostKeyType": $prop($, 'cdx:crypto:ssh:hostKeyAlgorithms')
     }
 
 - id: PQC-010
