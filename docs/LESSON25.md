@@ -118,8 +118,9 @@ codebase rather than being sprinkled through call sites.
 `CDXGEN_ALLOWED_HOSTS` and `CDXGEN_GIT_ALLOWED_HOSTS` overlap on purpose.
 `CDXGEN_ALLOWED_HOSTS` is the general HTTP gate (registry lookups, license
 fetches, DT submission). `CDXGEN_GIT_ALLOWED_HOSTS` is the clone gate, which
-matters most in server mode. When both are unset, the server logs an SSRF
-warning at startup.
+matters most in server mode. It also decides which Go module hosts cdxgen asks
+for a `go-import` tag when it resolves a `pkg:golang` purl. When both are
+unset, the server logs an SSRF warning at startup.
 
 Host matching supports exact names and `*.suffix` wildcards, and rejects names
 that contain dangerous Unicode (homograph defence). A typical JavaScript
