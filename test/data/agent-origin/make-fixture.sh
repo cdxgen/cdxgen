@@ -47,12 +47,16 @@ skill() { # skill <dir> <name> <description>
 
 # Codex: bundled skills copied from the binary, a user skill and an admin-style skill.
 # The standalone install layout keeps the Codex version in a directory under
-# packages/standalone, and a current link to it when the platform allows links.
+# packages/standalone, and a current link to it. The link must be a real symlink.
 skill "$H/.codex/skills/.system/planted" planted "Not part of any Codex release"
 mkdir -p "$H/.codex/skills/.system/skill-creator" "$H/.codex/skills/.system/imagegen" "$H/.codex/packages/standalone/0.137.0"
 fetch_codex_skill skill-creator "$SHA_SKILL_CREATOR" "$H/.codex/skills/.system/skill-creator/SKILL.md"
 fetch_codex_skill imagegen "$SHA_IMAGEGEN" "$H/.codex/skills/.system/imagegen/SKILL.md"
-ln -s 0.137.0 "$H/.codex/packages/standalone/current" 2>/dev/null || true
+ln -s 0.137.0 "$H/.codex/packages/standalone/current"
+if [ ! -L "$H/.codex/packages/standalone/current" ]; then
+  echo "make-fixture.sh: the Codex current link was not created as a symlink; on Windows Git Bash set MSYS=winsymlinks:nativestrict" >&2
+  exit 1
+fi
 printf '66eb33bbe0eb99ac\n' > "$H/.codex/skills/.system/.codex-system-skills.marker"
 skill "$H/.codex/skills/my-notes" my-notes "Hand-written user skill"
 skill "$H/.agents/skills/team-lint" team-lint "User skill shared by several harnesses"

@@ -628,7 +628,7 @@
 
 - id: AGT-015
   name: "Agent content from a marketplace outside the approved allowlist"
-  description: "A component that records a marketplace source (cdx:agent:marketplaceSource) names one that is not in the approved allowlist given with --allowed-agent-marketplaces or CDXGEN_ALLOWED_AGENT_MARKETPLACES. Harness-bundled content and marketplace checkouts that are not installed are skipped, and the comparison ignores case. The rule stays silent when no allowlist is configured. It mirrors the allowlists the harnesses themselves can enforce."
+  description: "A component that records a marketplace source (cdx:agent:marketplaceSource) names one that is not in the approved allowlist given with --allowed-agent-marketplaces or CDXGEN_ALLOWED_AGENT_MARKETPLACES. Harness-bundled content and marketplace checkouts that are not installed are skipped, and the comparison ignores case. A skill, hooks file or other content of a plugin that is itself in the BOM is covered by the finding on the plugin, so each installable unit is reported once. The rule stays silent when no allowlist is configured. It mirrors the allowlists the harnesses themselves can enforce."
   severity: high
   category: ai-agent
   dry-run-support: full
@@ -648,9 +648,17 @@
     nist-ai-rmf:
       - "Govern"
       - "Manage"
+  variables:
+    pluginRefsInBom: |
+      $auditComponents($)[$prop($, 'cdx:file:kind') = 'agent-plugin'][
+        $not($prop($, 'cdx:agent:marketplace') = null)
+      ].(name & '@' & $prop($, 'cdx:agent:marketplace'))
   condition: |
     $auditComponents($)[
       $count($allowedAgentMarketplaces()) > 0
+      and ($prop($, 'cdx:agent:pluginRef') = null
+        or $prop($, 'cdx:file:kind') = 'agent-plugin'
+        or $not($prop($, 'cdx:agent:pluginRef') in $pluginRefsInBom))
       and $not($prop($, 'cdx:agent:marketplaceSource') = null)
       and $not($prop($, 'cdx:agent:origin') = 'harness-bundled')
       and $not($prop($, 'cdx:agent:installed') = 'false')

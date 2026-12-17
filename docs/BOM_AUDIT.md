@@ -550,7 +550,11 @@ bundled content needs the flag, or the run needs `--bom-audit-include-bundled`.
 
 AGT-015 reads every artifact that records `cdx:agent:marketplaceSource`, splits
 comma-separated values, compares them in lower case and skips harness-bundled
-content and checkouts marked `cdx:agent:installed=false`. AGT-017 treats a
+content and checkouts marked `cdx:agent:installed=false`. It reports once per
+installable unit: a component whose `cdx:agent:pluginRef` names a plugin that is
+also in the BOM (its skills and hooks files) is covered by the finding on that
+plugin, while marketplace listings and standalone artifacts are reported on
+their own. AGT-017 treats a
 managed policy that restricts marketplaces with an empty allowlist as one that
 allows none, so every enabled plugin with a marketplace is reported.
 

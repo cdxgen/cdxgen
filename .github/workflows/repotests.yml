@@ -615,7 +615,9 @@ jobs:
           if command -v cygpath >/dev/null 2>&1; then
             FX=$(cygpath -m "$FX")
           fi
-          sh test/data/agent-origin/make-fixture.sh "$FX"
+          # Git Bash on Windows copies instead of linking unless it is asked to
+          # create native symlinks, and the Codex version layout needs a link.
+          MSYS=winsymlinks:nativestrict sh test/data/agent-origin/make-fixture.sh "$FX"
           mkdir -p bomresults
           (
             export HOME="$FX/home" USERPROFILE="$FX/home"
@@ -670,10 +672,13 @@ jobs:
             }
             return findings;
           };
+          // A bom-ref ends in an install tag (scope and a path digest) that
+          // differs between machines, so subjects are compared without it.
+          const stripTag = (ref) => ref.replace(/:(project|user|local|managed|system):[0-9a-f]{8}$/u, "").replace(/:[0-9a-f]{8}$/u, "");
           const subjects = (findings, rule) =>
             findings
               .filter((f) => f.rule === rule)
-              .map((f) => f.ref)
+              .map((f) => stripTag(f.ref))
               .sort();
           const expectSubjects = (findings, rule, expected) => {
             const actual = subjects(findings, rule);
@@ -685,17 +690,14 @@ jobs:
           const project = load("bomresults/bom-agent-origin-project.json");
           expectSubjects(agentic, "AGT-010", ["urn:agent:plugin:acme-tools:deploy-helper:2.0.0"]);
           expectSubjects(agentic, "AGT-012", ["urn:agent:bundled-skill:codex:planted"]);
-          // The marketplace listing of acme-tools may or may not be reported
-          // as a subject of its own; the installed artifacts are exact.
-          const unapproved = agentic
-            .filter((f) => f.rule === "AGT-015" && !f.ref.startsWith("urn:agent:marketplace:"))
-            .map((f) => f.ref)
-            .sort();
+          // AGT-015 reports once per installable unit: the acme-tools
+          // marketplace listing, the deploy-helper plugin (its skill and hooks
+          // file are covered by that finding) and the gemini git-ext extension.
+          const unapproved = subjects(agentic, "AGT-015");
           const expectedUnapproved = [
             "urn:agent:extension:gemini-cli:git-ext",
-            "urn:agent:hooks:acme-tools:deploy-helper:hooks.json",
+            "urn:agent:marketplace:claude-code:acme-tools",
             "urn:agent:plugin:acme-tools:deploy-helper:2.0.0",
-            "urn:agent:skill:acme-tools:deploy-helper:deploy-helper-skill",
           ];
           if (JSON.stringify(unapproved) !== JSON.stringify(expectedUnapproved)) {
             throw new Error(`AGT-015 subjects ${JSON.stringify(unapproved)}`);
