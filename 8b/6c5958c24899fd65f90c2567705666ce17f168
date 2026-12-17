@@ -1,0 +1,33 @@
+lib/inventory/aiOversightCollector.poku.js
+  s_c193a0607dc37f::t_04f8cb0015e280 248,251,285
+lib/inventory/analyzer.lineLookup.poku.js
+  s_c193a0607dc37f::t_aee06f5b439502 9
+lib/inventory/analyzer.poku.js
+  s_c193a0607dc37f::t_f09d943a64ac6b 3315-3316,3323,3331
+lib/inventory/certificates.poku.js
+  s_c193a0607dc37f::t_e751505c412e22 3988
+lib/inventory/ciParsers/jenkins.poku.js
+  s_c193a0607dc37f::t_1b5545e2d6e4f8 344,353,361
+lib/inventory/communityAiConfigParser.poku.js
+  s_c193a0607dc37f::t_a2825cb32e8ccc 534-537,1441-1442
+lib/inventory/cyclonedx20Read.poku.js
+  s_c193a0607dc37f::t_ba89e195440e4f 823
+lib/inventory/svelteUtils.poku.js
+  s_c193a0607dc37f::t_19cbb4b3c31846 361,369-370
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "8b6c5958c24899fd65f90c2567705666ce17f168",
+  "prompts": {},
+  "sessions": {
+    "s_c193a0607dc37f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "25cd0ca2-d082-4cc2-bcde-c09493ee425a",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
