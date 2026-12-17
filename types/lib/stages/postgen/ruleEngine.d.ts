@@ -1,4 +1,15 @@
 /**
+ * Turn the approved agent marketplace sources into a clean list: an array or
+ * a comma-separated string, trimmed, lowercased and without empty entries.
+ * When the caller passes nothing, CDXGEN_ALLOWED_AGENT_MARKETPLACES is read,
+ * so library, server and cdx-audit callers get the same allowlist as the
+ * command line.
+ *
+ * @param {string[]|string|undefined} value Allowlist as the caller gave it
+ * @returns {string[]} Normalised allowlist, empty when none is in force
+ */
+export declare function normalizeAllowedAgentMarketplaces(value: string[] | string | undefined): string[];
+/**
  * Convert a property value to a number, or give no value when it is not
  * numeric. JSONata `$number` throws on an empty string, which an absent
  * property read through `$nullSafeProp` produces, and one such component
@@ -35,7 +46,14 @@ export declare function loadRules(rulesDir: any): Promise<any[]>;
  */
 export declare function evaluateRule(rule: Object, bomJson: Object, baseOptions?: Object): Promise<any[]>;
 /**
+ * Order findings by severity, then by rule id.
+ *
+ * @param {Object[]} findings Findings to sort in place
+ * @returns {Object[]} The sorted findings
+ */
+export declare function sortFindings(findings: Object[]): Object[];
+/**
  * Evaluate all rules against a BOM
  */
-export declare function evaluateRules(rules: any, bomJson: any, options?: {}): Promise<any[]>;
+export declare function evaluateRules(rules: any, bomJson: any, options?: {}): Promise<Object[]>;
 //# sourceMappingURL=ruleEngine.d.ts.map

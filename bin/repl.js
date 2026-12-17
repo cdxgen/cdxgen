@@ -28,6 +28,7 @@ import {
   thoughtLogReadLosses,
 } from "../lib/inventory/cyclonedx20.js";
 import {
+  printAgentOrigins,
   printAiBomDatasets,
   printAiBomInsights,
   printAiBomPedigree,
@@ -839,6 +840,21 @@ cdxgenRepl.defineCommand("aibom", {
       return;
     }
     printAiBomInsights(interactiveBom);
+    this.displayPrompt();
+  },
+});
+cdxgenRepl.defineCommand("agentorigins", {
+  help: "group agent skills, plugins and MCP servers by harness, origin and marketplace",
+  action() {
+    const interactiveBom = getInteractiveBom();
+    if (!interactiveBom) {
+      console.log(
+        "\u26a0 No BOM is loaded. Use .import command to import an existing BOM",
+      );
+      this.displayPrompt();
+      return;
+    }
+    printAgentOrigins(interactiveBom);
     this.displayPrompt();
   },
 });

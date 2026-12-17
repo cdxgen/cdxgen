@@ -40,6 +40,7 @@ on:
       - 'test/data/gguf-ai-repotest/**'
       - 'test/data/js-pnpm-metadata-repotest/**'
       - 'test/data/maven-optional-repotest/**'
+      - 'test/data/agent-origin/**'
       - 'test/data/mcp-repotest/**'
       - 'test/data/npm-hidden-lockfile-repotest/**'
       - 'test/data/npm-manifest-only/**'
@@ -598,6 +599,117 @@ jobs:
           # engine that wrote the JavaScript type maps. Every runner in this
           # matrix has a parsa platform package, so the engine must be native.
           jq -s -e 'any(.[]; .kind == "types" and .engine == "native" and ((.binary // "") | test("parsa-(linux|darwin|win32)-(x64|arm64)")))' repotests/shiftleft-ts-example/.chen/astgen/*/astgen_manifest.jsonl
+        shell: bash
+      - name: repotests agent origin
+        run: |
+          # The epic's reproducer fixture: a fake home and project with the
+          # layouts of Codex, Claude Code, Gemini CLI and OpenCode, built by a
+          # script that needs no network. The scans run with
+          # the home directory at the fixture (HOME for POSIX, USERPROFILE for
+          # Node on Windows) and the harness location variables unset, never
+          # at the runner's real home.
+          REPO=$(pwd)
+          FX="$(cd "$RUNNER_TEMP" && pwd)/agent-origin-fx"
+          if command -v cygpath >/dev/null 2>&1; then
+            FX=$(cygpath -m "$FX")
+          fi
+          sh test/data/agent-origin/make-fixture.sh "$FX"
+          mkdir -p bomresults
+          (
+            export HOME="$FX/home" USERPROFILE="$FX/home"
+            unset XDG_CONFIG_HOME XDG_DATA_HOME CODEX_HOME CLAUDE_CONFIG_DIR GEMINI_CLI_HOME OPENCODE_CONFIG_DIR
+            cd "$FX/project"
+            node "$REPO/bin/cdxgen.js" -t ai-skill -o "$REPO/bomresults/bom-agent-origin-project.json" "$FX/project" --bom-audit --bom-audit-categories ai-agent
+            node "$REPO/bin/cdxgen.js" -t ai-skill -o "$REPO/bomresults/bom-agent-origin-home.json" "$FX/home"
+            node "$REPO/bin/cdxgen.js" -t agentic -o "$REPO/bomresults/bom-agent-origin-agentic.json" --bom-audit --bom-audit-categories ai-agent --allowed-agent-marketplaces github:anthropics/claude-plugins-official
+          )
+          # Project and user skills carry the origin their path names, and a
+          # skill that takes a bundled skill's name records the shadowing.
+          jq -e 'any(.components[]; .name == "deploy" and any((.properties // [])[]; .name == "cdx:agent:origin" and .value == "project") and any((.properties // [])[]; .name == "cdx:agent:harness" and (.value | contains("claude-code"))))' bomresults/bom-agent-origin-project.json
+          jq -e 'any(.components[]; .name == "skill-creator" and any((.properties // [])[]; .name == "cdx:agent:installScope" and .value == "repo") and any((.properties // [])[]; .name == "cdx:skill:shadowsBundled" and .value == "codex,gemini-cli"))' bomresults/bom-agent-origin-project.json
+          jq -e 'any(.components[]; .name == "team-lint" and any((.properties // [])[]; .name == "cdx:agent:harness" and .value == "amp,codex,gemini-cli,opencode"))' bomresults/bom-agent-origin-home.json
+          # The host scan: the three plugins with their registry origins and
+          # the bundled Codex skills with their marker-file evidence.
+          jq -e 'any(.components[]; .name == "gopls-lsp" and any((.properties // [])[]; .name == "cdx:agent:origin" and .value == "vendor-marketplace")) and any(.components[]; .name == "vendor-scanner" and any((.properties // [])[]; .name == "cdx:agent:origin" and .value == "vendor-listed-third-party")) and any(.components[]; .name == "deploy-helper" and any((.properties // [])[]; .name == "cdx:agent:origin" and .value == "third-party-marketplace") and any((.properties // [])[]; .name == "cdx:agent:installScope" and .value == "project"))' bomresults/bom-agent-origin-agentic.json
+          jq -e '.components as $c | ["skill-creator", "imagegen", "planted"] | all(. as $n | any($c[]; .name == $n and any((.properties // [])[]; .name == "cdx:agent:origin" and .value == "harness-bundled") and any((.properties // [])[]; .name == "cdx:agent:originEvidence" and .value == "marker-file")))' bomresults/bom-agent-origin-agentic.json
+          # The audit annotations name the rule and the subject's bom-ref in
+          # their property table. The checks below compare the exact subjects
+          # of each rule, so a rule that fires on the wrong plugin fails.
+          node --input-type=module <<'EOF'
+          import { readFileSync } from "node:fs";
+
+          const load = (file) => {
+            const bom = JSON.parse(readFileSync(file, "utf-8"));
+            const names = new Map();
+            const walk = (items) => {
+              for (const item of items || []) {
+                if (item["bom-ref"]) names.set(item["bom-ref"], item.name);
+                walk(item.components);
+              }
+            };
+            walk(bom.components);
+            walk(bom.services);
+            const findings = [];
+            for (const annotation of bom.annotations || []) {
+              const props = {};
+              for (const line of (annotation.text || "").split("\n")) {
+                const match = /^\| (cdx:audit:[^ |]+) \| (.*) \|$/u.exec(line);
+                if (match) props[match[1]] = match[2];
+              }
+              if (props["cdx:audit:ruleId"]) {
+                const ref = props["cdx:audit:location:bomRef"] || "";
+                findings.push({
+                  rule: props["cdx:audit:ruleId"],
+                  ref,
+                  name: names.get(ref) || "",
+                });
+              }
+            }
+            return findings;
+          };
+          // A bom-ref ends in an install tag (scope and a path digest) that
+          // differs between machines, so subjects are compared without it.
+          const stripTag = (ref) => ref.replace(/:(project|user|local|managed|system):[0-9a-f]{8}$/u, "").replace(/:[0-9a-f]{8}$/u, "");
+          const subjects = (findings, rule) =>
+            findings
+              .filter((f) => f.rule === rule)
+              .map((f) => stripTag(f.ref))
+              .sort();
+          const expectSubjects = (findings, rule, expected) => {
+            const actual = subjects(findings, rule);
+            if (JSON.stringify(actual) !== JSON.stringify([...expected].sort())) {
+              throw new Error(`${rule} subjects ${JSON.stringify(actual)}, expected ${JSON.stringify(expected)}`);
+            }
+          };
+          const agentic = load("bomresults/bom-agent-origin-agentic.json");
+          const project = load("bomresults/bom-agent-origin-project.json");
+          expectSubjects(agentic, "AGT-010", ["urn:agent:plugin:acme-tools:deploy-helper:2.0.0"]);
+          // AGT-014 reports once per installable unit: the acme-tools
+          // marketplace listing, the deploy-helper plugin (its skill and hooks
+          // file are covered by that finding) and the gemini git-ext extension.
+          const unapproved = subjects(agentic, "AGT-014");
+          const expectedUnapproved = [
+            "urn:agent:extension:gemini-cli:git-ext",
+            "urn:agent:marketplace:claude-code:acme-tools",
+            "urn:agent:plugin:acme-tools:deploy-helper:2.0.0",
+          ];
+          if (JSON.stringify(unapproved) !== JSON.stringify(expectedUnapproved)) {
+            throw new Error(`AGT-014 subjects ${JSON.stringify(unapproved)}`);
+          }
+          // The project skill-creator is the only shadowing skill.
+          expectSubjects(project, "AGT-012", ["urn:component:agent-compatible:skill-file:skill-creator:skill.md"]);
+          if (subjects(agentic, "AGT-012").length) throw new Error("AGT-012 fired on the host scan");
+          for (const rule of ["AGT-011", "AGT-015", "AGT-016"]) {
+            if (subjects(agentic, rule).length) throw new Error(`${rule} fired on the fixture`);
+          }
+          // Nothing names the vendor plugins or the genuine bundled skills.
+          const silent = ["gopls-lsp", "vendor-scanner", "skill-creator", "imagegen"];
+          for (const f of agentic) {
+            if (silent.includes(f.name) || silent.some((name) => f.ref.includes(`:${name}`))) {
+              throw new Error(`${f.rule} names ${f.name || f.ref}, which must stay silent`);
+            }
+          }
+          EOF
         shell: bash
       - name: repotests tracebom
         run: |

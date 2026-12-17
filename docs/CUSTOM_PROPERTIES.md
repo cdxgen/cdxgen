@@ -195,6 +195,8 @@ These are the highest-leverage keys for first-pass policy authoring.
 | `cdx:skill:hasScripts`                           | Marks a skill bundling executable `scripts/` the agent may run                                      | Warning / triage |
 | `cdx:skill:hasReferences`                        | Marks a skill bundling on-demand `references/` documentation                                        | Informational    |
 | `cdx:skill:hasAssets`                            | Marks a skill bundling `assets/` such as templates or data files                                    | Informational    |
+| `cdx:agent:origin`                               | Tells bundled, administrator-managed, marketplace-sourced, project and user-written agent content apart, instead of treating them alike                            | Warning / triage |
+| `cdx:agent:marketplaceSource`                    | Names where a plugin's marketplace lives, reduced to scheme, host and repository, so an allowlist can approve sources without storing URLs                          | Hard deny        |
 | `cdx:skill:agent`                                | Agent runtime a host-installed skill was found for, from osquery's `ai_agent_skills` (OBOM)         | Informational    |
 | `cdx:skill:scope`                                | Where a host-installed skill lives: `user`, `plugin`, `system` or `project`                         | Warning / triage |
 | `cdx:skill:allowedTools`                         | The `allowed-tools` a skill pre-approves, as its frontmatter declares them                          | Warning / triage |
@@ -230,6 +232,8 @@ These are the highest-leverage keys for first-pass policy authoring.
 | `cdx:mcpb:userConfigFieldCount`                  | Number of declared user-configuration fields in a bundle                                            | Warning / triage |
 | `cdx:mcpb:secretFieldCount`                      | Number of secret-typed configuration fields a bundle injects as env vars                            | Hard deny        |
 | `cdx:mcpb:injectsSecretEnv`                      | Flags bundles that inject secret configuration values as environment variables                      | Hard deny        |
+| `cdx:mcpb:signed`                                | A well-formed `MCPB_SIG_V1` signature block ends the archive; it is present but never verified here    | Warning / triage |
+| `cdx:mcpb:signatureStatus`                       | The `signatureInfo.status` an installed Claude Desktop extension records: signed, unsigned, unknown        | Warning / triage |
 | `cdx:mcpb:platformBinaryCount`                   | Number of precompiled per-platform binaries a bundle ships                                          | Warning / triage |
 | `cdx:ai:quantizationMethod`                      | Non-GGUF quantization method (gptq/awq/exl2/bitsandbytes) distinct from the container format        | Warning / triage |
 | `cdx:ai:unsafeDeserialization`                   | Flags pickle-based model artifacts and source files with unsafe loads that execute code on load      | Hard deny        |
@@ -1573,6 +1577,33 @@ These properties are enum values and short explanatory sentences produced by dos
 - `cdx:gguf:type=LoRA` + missing `pedigree.ancestors[]` on the corresponding model component
 - `cdx:gguf:shardCount` present + fewer observed GGUF file components than expected
 
+#### Agent artifact origin
+
+Every skill, plugin, subagent, command, hook file and MCP server component
+carries these properties, whichever discovery path found it: the project scan
+of an AI inventory, the host scan of agentic tools, an OBOM built from osquery
+rows, or a container or rootfs walk. The values describe where the artifact
+came from and what the decision rests on, so reviewers can tell a skill the
+vendor shipped from one a user wrote or a stranger's plugin. Author and owner
+fields read from a manifest are never treated as verified identity: they fill
+`supplier` and `authors` only for a vendor marketplace whose origin rests on
+more than a path convention, and `cdx:agent:publisherDeclared` carries the
+declared name for every plugin, so a third-party plugin that names a vendor
+never reads as that vendor's.
+
+| Key                                              | Scope                              | Value type     | Typical values                                                                                                                                                             | When emitted                                                                                                                                                                                                                | Why it matters                                                                          | Policy readiness  |
+| ------------------------------------------------ | ---------------------------------- | -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- | ----------------- |
+| `cdx:agent:harness`                              | agent artifact component           | enum list      | `claude-code`, `claude-desktop`, `codex`, `gemini-cli`, `opencode`, `copilot`, `cursor`, `kiro`, `windsurf`, `amp`, `unknown`                                              | On every agent artifact, naming the harness whose loader would pick the file up. A file read by several harnesses, such as `.agents/skills`, carries a comma-separated sorted list                                           | Routes every other origin property to the right tool                                    | Warning / triage  |
+| `cdx:agent:origin`                               | agent artifact component           | enum string    | `harness-bundled`, `admin-managed`, `org-synced`, `vendor-marketplace`, `vendor-listed-third-party`, `third-party-marketplace`, `package-registry`, `project`, `user-local`, `unknown` | On every agent artifact. `unknown` is a real answer: the artifact is reported, nothing is guessed                                                                                                                            | Separates bundled, administrator-managed, marketplace-sourced, project and user-written content; audit rules key on it | Warning / triage  |
+| `cdx:agent:installScope`                         | agent artifact component           | enum string    | `user`, `project`, `repo`, `local`, `managed`, `system`, `admin`, `git`, `github-release`, `link`, `package`                                                               | When the harness records a scope: Claude Code `installed_plugins.json` scopes, Codex `SkillScope` values, OpenCode `Plugin.Source` kinds, Gemini CLI install types. Copied verbatim, never translated                        | Matches the harness's own output, so policies can reuse the harness's wording           | Warning / triage  |
+| `cdx:agent:originEvidence`                       | agent artifact component           | enum string    | `registry-record`, `marker-file`, `reserved-marketplace`, `package-owner`, `path-convention`                                                             | With every decided origin. `path-convention` is the weakest: the file sits where one harness writes                                                                                                                         | Tells review how much to trust the origin decision                                      | Warning / triage  |
+| `cdx:agent:marketplace`                          | plugin and plugin content components | name           | `claude-plugins-official`, `acme-tools`                                                                                                                                    | On plugins installed from a marketplace, and on every component the plugin ships                                                                                                                                            | Groups plugin contents without walking dependencies                                     | Warning / triage  |
+| `cdx:agent:marketplaceSource`                    | marketplace and plugin components  | reduced source | `github:anthropics/claude-plugins-official`, `git:github.com/acme-example/agent-tools`, `npm:@scope/pkg`, `local`, `url:example.com`                                       | When the marketplace or plugin records where its source lives. Reduced to scheme, host and repository: userinfo, query strings, fragments and tokens are stripped, and a local path becomes `local`                          | Lets an organisation allowlist approved sources without storing URLs                    | Hard deny         |
+| `cdx:agent:pluginRef`                            | plugin content components          | reference      | `deploy-helper@acme-tools`                                                                                                                                                 | On every child component of a plugin                                                                                                                                                                                        | Groups contents with their plugin                                                       | Warning / triage  |
+| `cdx:agent:publisherDeclared`                    | plugin and marketplace components  | sanitized text | `Anthropic`                                                                                                                                                                | When a manifest declares an author or owner name; a plain string, cut and sanitized                                                                                                                                         | Keeps declared identity from being read as verified identity                            | Informational     |
+| `cdx:agent:installed`                            | plugin content components          | boolean string | `false`                                                                                                                                                                    | `false` only, on a file that sits in a marketplace checkout without being an installed copy of a plugin, such as a row under `~/.claude/plugins/marketplaces/` in an OBOM                                                    | Keeps a marketplace's whole catalog from reading as installed plugins                   | Warning / triage  |
+| `cdx:skill:shadowsBundled`                       | skill component                    | harness list   | `codex`, `gemini-cli`                                                                                                                                                      | On a skill outside bundled locations whose name equals a bundled skill of a harness that would load it, since harnesses resolve the clash by precedence                                                                      | Surfaces a user or project skill that silently replaces a vendor skill                  | Warning / triage  |
+
 <a id="inventory-cross-cutting"></a>
 
 ### Cross-cutting BOM/service/build metadata
@@ -1937,9 +1968,22 @@ property is emitted that appears nowhere in this file.
 
 **`cdx:agent:*`**
 
+- `cdx:agent:allowedMarketplaceCount` (the marketplaces a Claude Code managed settings file allows under `strictKnownMarketplaces`, as a count; the names stay out of the BOM)
+- `cdx:agent:allowedSourceCount` (the marketplace sources a Codex `requirements.toml` allows under `allowed_sources`, as a count)
+- `cdx:agent:allowedSources` (the same source names as a sorted comma list, so an audit rule can check a plugin's marketplace against them; only names of letters, digits, dot, dash and underscore survive)
+- `cdx:agent:pluginEnabled` (`true` or `false`, as the harness records the enablement of an installed plugin; Codex keeps it in `config.toml` as `[plugins."<name>@<marketplace>"] enabled`)
 - `cdx:agent:allowedToolCount`
+- `cdx:agent:adminExtensionsEnabled` (`true` only: Gemini CLI managed settings enable extensions through `admin.extensions.enabled`)
+- `cdx:agent:allowedExtensionCount` (the extensions Gemini CLI managed settings allow under `security.allowedExtensions`, as a count; the names stay out of the BOM)
 - `cdx:agent:authHints`
+- `cdx:agent:blocklisted` (`true` only: an installed extension's id appears in the harness's blocklist, as Claude Desktop keeps one in `extensions-blocklist.json`; the entry hash, certificate fingerprint and reason text never reach the BOM)
+- `cdx:agent:blockGitExtensions` (`true` only: Gemini CLI managed settings set `security.blockGitExtensions`, so extensions installed from a git URL are refused)
+- `cdx:agent:blockedMarketplaceCount` (the marketplaces a Claude Code managed settings file blocks, as a count)
 - `cdx:agent:booleanFeatureFlagCount`
+- `cdx:agent:managedMcpOnly` (`true` only: a Claude Code managed settings file sets `allowManagedMcpServersOnly`, so only the servers the organisation names may start)
+- `cdx:agent:marketplacesRestricted` (`true` only: a Codex `requirements.toml` sets `[marketplaces] restrict_to_allowed_sources`, so plugins may come only from the allowed sources)
+- `cdx:agent:requiredMcpIdentityCount` (the managed MCP servers a Codex `requirements.toml` requires an `identity` for, as a count)
+- `cdx:agent:strictKnownMarketplaces` (`true` only: a Claude Code managed settings file restricts installs to the marketplaces it names)
 - `cdx:agent:credentialRiskIndicators`
 - `cdx:agent:defaultAgent`
 - `cdx:agent:description`
@@ -1953,11 +1997,18 @@ property is emitted that appears nowhere in this file.
 - `cdx:agent:hookActionTypes`
 - `cdx:agent:hookCount`
 - `cdx:agent:hookEvents`
+- `cdx:agent:hookMatchers` (the matcher tool selectors of a plugin's hooks, comma-separated, each a plain tool-name shape; matcher values outside that shape stay a count and the hook commands are never copied)
+- `cdx:agent:integrityTracked` (`true` only: the harness keeps an integrity record for the installed extension, as Gemini CLI does in `extension_integrity.json`; the hash and signature never reach the BOM, and the record says nothing about the publisher)
+- `cdx:agent:installScope` (the harness's own scope word for an installed artifact: Claude Code `user`, `project`, `local` or `managed`, Codex `repo`, `user`, `system` or `admin`, OpenCode `builtin`, `package`, `local` or `sdk`, Gemini CLI `git`, `github-release`, `local` or `link`; copied verbatim so it can be compared with the harness's own output)
 - `cdx:agent:inventorySource`
 - `cdx:agent:mcpPackageRefs`
 - `cdx:agent:mcpServerCount`
 - `cdx:agent:mode`
 - `cdx:agent:model`
+- `cdx:agent:marketplace` (the marketplace a plugin was installed from, as the harness records it)
+- `cdx:agent:marketplaceSource` (the marketplace's source reduced to scheme, host and repository, such as `github:anthropics/claude-plugins-official`; userinfo, query strings and fragments are stripped, and a local path becomes `local`)
+- `cdx:agent:origin` (where an agent artifact came from: `harness-bundled`, `admin-managed`, `org-synced`, `vendor-marketplace`, `vendor-listed-third-party`, `third-party-marketplace`, `package-registry`, `project`, `user-local`, or `unknown`, which is reported rather than guessed)
+- `cdx:agent:originEvidence` (what the origin decision rests on: `registry-record`, `marker-file`, `reserved-marketplace`, `package-owner`, or the weaker `path-convention`)
 - `cdx:agent:permission`
 - `cdx:agent:permissionAllowRuleCount` (for Claude settings, the length of `permissions.allow`; rule patterns are never copied, and `permissionAllowsAll` is also true when that list holds `*` or `Bash(*)`)
 - `cdx:agent:permissionAllowsAll`
@@ -1973,7 +2024,9 @@ property is emitted that appears nowhere in this file.
 - `cdx:agent:permissionUnrestrictedAllowCapabilities`
 - `cdx:agent:permissionWorkspaceTrusted`
 - `cdx:agent:providerNames`
+- `cdx:agent:pluginRef` (`<plugin>@<marketplace>` on every child component of a plugin, so contents group without walking dependencies)
 - `cdx:agent:providerOverride`
+- `cdx:agent:publisherDeclared` (the sanitized name a manifest declares as author or owner, a plain string only, so nobody reads it as verified identity)
 - `cdx:agent:role`
 - `cdx:agent:sandboxMode` (Codex `sandbox_mode` verbatim from `read-only`, `workspace-write`, or `danger-full-access`, a built-in Codex permission profile name mapped to that legacy value, or an allowlisted `sandbox_mode` resolved through the `[permissions.<name>]` table named by `default_permissions`, or Claude `sandbox.enabled` as `enabled` or `disabled`; unknown values are dropped. A resolved Codex profile takes precedence over the legacy `sandbox_mode` and `approval_policy` pair)
 - `cdx:agent:toolCount`
@@ -2057,6 +2110,10 @@ property is emitted that appears nowhere in this file.
 - `oci:image:config:Label:<name>`: the value of one label whose name starts with `org.opencontainers.image.`. The value is shortened to 128 characters with control characters removed, and a value that is a URL loses its userinfo and any unsafe query parameters, so a source URL written with credentials emits only scheme, host and path. Labels with any other name contribute only their names to the next property.
 - `oci:image:labelNames`: the sorted, comma-joined names of the image labels outside the standard OpenContainers set. Their values are never emitted, since arbitrary labels routinely carry build secrets.
 - `oci:image:config:present`: the string `false` when an image was scanned without an image config, so the absence of the config properties above reads as not collectable rather than as a stated value.
+
+**`cdx:codex:*`**
+
+- `cdx:codex:systemSkillsFingerprint` (the 16-hex fingerprint Codex keeps in `.codex-system-skills.marker`, the digest of the bundled skill tree it last installed; two hosts with the same value ship the same bundled set)
 
 **`cdx:crewai:*`**
 
@@ -2662,6 +2719,7 @@ Container and rootfs scans turn the systemd unit files and init scripts that OS 
 - `cdx:skill:description`
 - `cdx:skill:license`
 - `cdx:skill:metadata`
+- `cdx:skill:shadowsBundled` (the harnesses, sorted, whose bundled skill shares this skill's name and whose loader would prefer it; the bundled names come from the installed Codex `.system` folder and the `skills/builtin` folder of an installed Gemini CLI package, so a harness that is not installed names nothing; a project or user skill can silently replace a vendor skill, so the clash is recorded)
 
 **`cdx:snap:*`**
 

@@ -50,6 +50,23 @@ export declare function discoverAgenticTools(home?: string): Array<{
     ide?: string;
 }>;
 /**
+ * Read the installed OpenCode version from the binary's own location. The
+ * native installer keeps the binary at ~/.opencode/bin/opencode, Homebrew
+ * links bin/opencode into a Cellar folder named for the version, and a
+ * global npm install has a package.json. No binary is executed and no
+ * version is guessed from the config folder; without one of these sources
+ * the version stays empty.
+ *
+ * @param {string} home Home directory the tool was found in
+ * @param {string} dir The discovered tool directory
+ * @param {string[]} [launcherCandidates] The launcher links to resolve, for
+ *   tests; the documented locations by default
+ * @param {string[]} [npmRootCandidates] The global npm library folders to
+ *   look in, for tests; the documented locations of this machine by default
+ * @returns {string|undefined} The version, or undefined
+ */
+export declare function readOpencodeBinaryVersion(home: string, dir: string, launcherCandidates?: string[], npmRootCandidates?: string[]): string | undefined;
+/**
  * Count the MCP servers a tool lists across its configuration files. A server
  * named in two files is counted once.
  *

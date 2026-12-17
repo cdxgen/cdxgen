@@ -868,6 +868,18 @@ const args = _yargs
     type: "number",
     hidden: true,
   })
+  .option("allowed-agent-marketplaces", {
+    description:
+      "Comma-separated list of approved agent marketplace sources (github:owner/repo, npm:name). Mirrors the strictKnownMarketplaces and Codex allowed_sources policies. Also read from CDXGEN_ALLOWED_AGENT_MARKETPLACES.",
+    type: "string",
+  })
+  .option("bom-audit-include-bundled", {
+    description:
+      "Keep harness-bundled skills and plugins in the BOM audit. By default the audit skips content the harness itself ships.",
+    type: "boolean",
+    default: false,
+    hidden: true,
+  })
   .option("bom-audit-include-trusted", {
     description:
       "Include packages already marked with trusted publishing metadata in predictive BOM audit target selection.",
@@ -1506,6 +1518,18 @@ if (options.bomAudit && !options.bomAuditCategories) {
       `Defaulting BOM audit categories to '${defaultBomAuditCategories}' for this OBOM or explicit os-only invocation.`,
     );
   }
+}
+// The approved agent marketplace sources, from the command line or the
+// environment. The values are compared against the reduced marketplace
+// sources the BOM carries, such as github:owner/repo or npm:name.
+const allowedAgentMarketplacesArg =
+  args.allowedAgentMarketplaces ||
+  readEnvironmentVariable("CDXGEN_ALLOWED_AGENT_MARKETPLACES");
+if (allowedAgentMarketplacesArg) {
+  options.allowedAgentMarketplaces = `${allowedAgentMarketplacesArg}`
+    .split(",")
+    .map((value) => value.trim())
+    .filter(Boolean);
 }
 
 setActivityContext({

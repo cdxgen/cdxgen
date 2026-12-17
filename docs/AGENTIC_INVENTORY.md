@@ -188,6 +188,85 @@ Useful things to inspect in `agentic-bom.json`:
 - `.dependencies[]` to trace which agents, plugins, and providers belong to each
   tool.
 
+## Origin of every artifact
+
+Every agent skill, plugin, hook file, extension and MCP server the scan
+reports carries the origin vocabulary next to the tool facts, so a BOM can
+say not just what is installed but where it came from:
+
+- `cdx:agent:harness`: the harness or harnesses whose loader reads the
+  artifact. A folder more than one harness reads, such as `~/.agents/skills`,
+  lists all of them.
+- `cdx:agent:origin`: one of `harness-bundled`, `admin-managed`,
+  `org-synced`, `vendor-marketplace`, `vendor-listed-third-party`,
+  `third-party-marketplace`, `package-registry`, `project`, `user-local` or
+  `unknown`. The order is the trust order: bundled and admin locations are
+  only written by the harness or an administrator, while anything a
+  marketplace lists is self-declared content.
+- `cdx:agent:installScope`: the harness's own scope word for the location
+  (`user`, `project`, `repo`, `system`, `plugin`, `git`, `link`, `package`,
+  `local`).
+- `cdx:agent:originEvidence`: what the decision rests on: `registry-record`
+  (read from the harness's own install state), `marker-file`,
+  `package-owner`, `reserved-marketplace`, or the weaker `path-convention`.
+- `cdx:agent:marketplace`, `cdx:agent:marketplaceSource`,
+  `cdx:agent:pluginRef`: the marketplace the content came from, its reduced
+  source (`github:owner/repo`, `git:host/org/repo`, `local`), and the
+  harness's own `plugin@marketplace` reference.
+- Lifecycle flags: `cdx:agent:installed=false` marks a marketplace checkout
+  that is a listing rather than an install, and `cdx:skill:shadowsBundled`
+  names the bundled skills a project or user skill replaces by taking their
+  name. The bundled names are read from the scanned system: the Codex `.system` folder and the
+  `skills/builtin` folder of an installed Gemini CLI package. A harness that
+  is not installed names nothing.
+
+### Bundled skills
+
+Codex installs its `.system` skills to `$CODEX_HOME/skills/.system/<name>/`
+beside a `.codex-system-skills.marker` file. A skill in that folder is
+`harness-bundled` with the `marker-file` evidence when the marker holds a
+16-digit lower-case hex fingerprint; a `.system` folder without a valid
+marker is `unknown`. The content of the skills is not compared with
+anything.
+
+Gemini CLI reads its built-in skills from its own npm package, so there is
+no marker file. They get the `package-owner` evidence.
+
+The same file gets the same answer whichever scan found it. The table below
+comes from the fixture in test/data/agent-origin/make-fixture.sh, which needs
+no network. Run `-t ai-skill` over the fixture home and project, and
+`-t agentic` with `HOME` at the fixture home, and every artifact reports the
+origin in this table:
+
+| Artifact | Harness(es) | Origin | Scope | Evidence |
+| --- | --- | --- | --- | --- |
+| team-lint | amp,codex,gemini-cli,opencode | user-local | user | path-convention |
+| gopls-lsp and its contents | claude-code | vendor-marketplace | user | registry-record,reserved-marketplace |
+| vendor-scanner and its contents | claude-code | vendor-listed-third-party | user | registry-record,reserved-marketplace |
+| deploy-helper and its contents | claude-code | third-party-marketplace | project | registry-record |
+| cc-plugin-diff | claude-code | harness-bundled | | registry-record |
+| skill-creator, imagegen, planted | codex | harness-bundled | system | marker-file |
+| my-notes | codex | user-local | user | path-convention |
+| git-ext | gemini-cli | third-party-marketplace | git | registry-record |
+| linked-ext | gemini-cli | user-local | link | registry-record |
+| opencode-example-plugin | opencode | package-registry | package | registry-record |
+| local-notify | opencode | user-local | local | path-convention |
+| .claude/skills/deploy | amp,claude-code,copilot | project | project | path-convention |
+| .agents/skills/skill-creator | amp,codex,copilot,gemini-cli,opencode | project | repo | path-convention |
+
+The project `skill-creator` additionally reports
+`cdx:skill:shadowsBundled=codex,gemini-cli`.
+
+The `unknown` origin is a real answer, not a gap: a file whose path matches
+no rule and no registry record is reported with `cdx:agent:origin=unknown`
+rather than guessed. The OBOM path classifies its osquery rows the same way,
+and the REPL's `.agentorigins` command groups the BOM by harness, origin and
+marketplace.
+
+Audit rules AGT-010 to AGT-016 read these properties; see
+docs/BOM_AUDIT.md, including the `--allowed-agent-marketplaces` allowlist
+that AGT-014 compares against.
+
 ## Related docs
 
 - [AI-BOM Guide](AI_BOM.md)
