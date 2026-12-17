@@ -1,0 +1,23 @@
+.github/workflows/repotests.yml
+  s_c193a0607dc37f::t_72e32f4747e1de 607-627,638-640,643-717
+docs/AGENTIC_INVENTORY.md
+  s_c193a0607dc37f::t_7bb162df0f0bdd 224-228
+test/data/agent-origin/make-fixture.sh
+  s_c193a0607dc37f::t_05cda3db9666a2 6-12,17-41,49-50,52-55
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "d1101760d8d1bf31d27ae547f71f1a222bf6119c",
+  "prompts": {},
+  "sessions": {
+    "s_c193a0607dc37f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "25cd0ca2-d082-4cc2-bcde-c09493ee425a",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
