@@ -1,0 +1,27 @@
+docs/CUSTOM_PROPERTIES.md
+  s_c193a0607dc37f::t_5f507eca937772 235-236,1589-1592,1603,2033
+lib/inventory/mcpConfigParser.js
+  s_c193a0607dc37f::t_218bcb5e5b2b07 155,162-164,2070-2073
+lib/inventory/mcpConfigParser.poku.js
+  s_c193a0607dc37f::t_d813241ad37170 2-8,1609-1640
+lib/inventory/mcpbBundle.js
+  s_c193a0607dc37f::t_ba9fe4badfea33 1,35-44,167-180,188-255,258,423-426,429-430,432,435-440,454-461,483-485,599
+lib/inventory/mcpbBundle.poku.js
+  s_c193a0607dc37f::t_f84218d5c46d96 25,28-29,36,52,67,76,78-93,108-239,242-254
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "0924c471871fafe28d2b6c652c9f4f9e0ee5db5d",
+  "prompts": {},
+  "sessions": {
+    "s_c193a0607dc37f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "25cd0ca2-d082-4cc2-bcde-c09493ee425a",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
