@@ -1,0 +1,31 @@
+lib/ecosystems/cppBuildContext.poku.js
+  s_c193a0607dc37f::t_452e30db9893ac 311
+lib/ecosystems/dotnetutils.poku.js
+  s_c193a0607dc37f::t_c1b69d43dfeb9e 446-449
+lib/ecosystems/parsers-bazel.poku.js
+  s_c193a0607dc37f::t_d5886da38036dd 138
+lib/ecosystems/parsers-js.poku.js
+  s_c193a0607dc37f::t_fd759b9a0c6364 259,353
+lib/ecosystems/parsers-rust.poku.js
+  s_c193a0607dc37f::t_09cd7dfd42f6b2 2019
+lib/ecosystems/pythonutils.poku.js
+  s_c193a0607dc37f::t_0126cfe35d3b49 352
+lib/ecosystems/rubyutils.poku.js
+  s_c193a0607dc37f::t_fd5d208b948530 1469
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "414604bd83ba405c6bc664a27597fda3a2dc1e88",
+  "prompts": {},
+  "sessions": {
+    "s_c193a0607dc37f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "25cd0ca2-d082-4cc2-bcde-c09493ee425a",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}

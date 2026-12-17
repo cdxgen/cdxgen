@@ -1,0 +1,43 @@
+lib/inventory/agentHarnessRegistry.js
+  s_c193a0607dc37f::t_dc6209ffea98b5 5,83,212-215
+lib/inventory/agentHarnessRegistry.poku.js
+  s_c193a0607dc37f::t_eb65e927ce4a6b 1-92
+lib/inventory/agentHarnessUtils.js
+  s_c193a0607dc37f::t_06844d0b4fde41 1-3,5,8,10-15,18,46-49,52-53,56-58,60-62,64-74,76-326,328-479,648-650,654,664,698,723,740-748,766,795
+lib/inventory/claudeCodeRegistry.js
+  s_c193a0607dc37f::t_2b52bccccdc98e 7-12,15-16,19,44-51,53-82,85-86,89,91-92,94,107-108,116-119,136-138,141-142,171-183,186,211-216,230-233,240-248,285-287,289,310-324,335-342,361,370-371,384-387,446,448,460-465
+lib/inventory/claudeCodeRegistry.poku.js
+  s_c193a0607dc37f::t_2118bf65c9c9ba 1-7,213-216,230-237,342-343,368-602,604-642
+lib/inventory/claudeDesktopExtensions.js
+  s_c193a0607dc37f::t_294ff237e365b1 7-8,10,14,46-48,133-136,139-141,149,158-162,166-175,200,202,208-210,214,222-224,232,247-252,287-288,322
+lib/inventory/claudeDesktopExtensions.poku.js
+  s_c193a0607dc37f::t_d38bf64d5c9876 14-24,56,88,116,151,166,189,205,226,241-366
+lib/inventory/codexRegistry.js
+  s_c193a0607dc37f::t_99abf5dc9c3fb0 10-11,13,15,17,26,101-105,108,110,122-137,142-144,155,157,161-163,178,229-232,235-242,244-249,253-255,258,268,270-299,309,342,381,383,387-392,395,419-424,427,429,457-458,460,463-476,480-487,500,518,601,629-631
+lib/inventory/codexRegistry.poku.js
+  s_c193a0607dc37f::t_7d0ff0c27e96e7 96-127,316-443
+lib/inventory/geminiExtensions.js
+  s_c193a0607dc37f::t_6ad9c0d5997e6b 7,11,13,40-45,147,163-165,167,210,221-230,243,258,266
+lib/inventory/geminiExtensions.poku.js
+  s_c193a0607dc37f::t_2edacf5a6f972d 1-7,248-291
+lib/inventory/opencodeRegistry.js
+  s_c193a0607dc37f::t_f265c781405d74 1,7,9,13,20,37-45,49-53,55-57,59-65,68-76,78-83,87-128,166-185,239,254-256,258-286,289-290,381
+lib/inventory/opencodeRegistry.poku.js
+  s_c193a0607dc37f::t_171d15a60f87d3 14,150-242
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "0b53cfeace2b4386a6ffccf595e4f0907d8e41b9",
+  "prompts": {},
+  "sessions": {
+    "s_c193a0607dc37f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "25cd0ca2-d082-4cc2-bcde-c09493ee425a",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}

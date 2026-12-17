@@ -1,0 +1,32 @@
+lib/stages/postgen/auditBom.poku.js
+  s_c193a0607dc37f::t_29b617ca3b32e7 11536-11539,11544-11560,11565-11588
+  s_c193a0607dc37f::t_c5a064bc9578c0 11540-11543
+  s_c193a0607dc37f::t_97a78dd54cc4ed 11561-11564
+data/rules/ai-agent-governance.yaml
+  s_c193a0607dc37f::t_97a78dd54cc4ed 660
+  s_c193a0607dc37f::t_1c1431445c3219 631,651-655,659,661
+.github/workflows/repotests.yml
+  s_c193a0607dc37f::t_97a78dd54cc4ed 675-677,681
+  s_c193a0607dc37f::t_ef7f43172e2f44 618-620,693-696,699
+docs/BOM_AUDIT.md
+  s_c193a0607dc37f::t_1c1431445c3219 553-557
+test/data/agent-origin/make-fixture.sh
+  s_c193a0607dc37f::t_ef7f43172e2f44 55-59
+  s_c193a0607dc37f::t_c5a064bc9578c0 50
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "63aa1e41233e9e71955b1a4663d1556b74b9aeb9",
+  "prompts": {},
+  "sessions": {
+    "s_c193a0607dc37f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "25cd0ca2-d082-4cc2-bcde-c09493ee425a",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
