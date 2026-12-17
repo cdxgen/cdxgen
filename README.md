@@ -189,7 +189,7 @@ Common asset names:
 #### Linux
 
 ```bash
-VERSION="v13.10.1"
+VERSION="v13.11.0"
 ASSET="cdx-audit-linux-amd64"
 BASE_URL="https://github.com/cdxgen/cdxgen/releases/download/${VERSION}"
 
@@ -203,7 +203,7 @@ chmod +x "${ASSET}"
 #### macOS
 
 ```bash
-VERSION="v13.10.1"
+VERSION="v13.11.0"
 ASSET="cdx-audit-darwin-arm64"
 BASE_URL="https://github.com/cdxgen/cdxgen/releases/download/${VERSION}"
 
@@ -217,7 +217,7 @@ chmod +x "${ASSET}"
 #### Windows (PowerShell)
 
 ```powershell
-$Version = "v13.10.1"
+$Version = "v13.11.0"
 $Asset = "cdx-audit-windows-amd64.exe"
 $BaseUrl = "https://github.com/cdxgen/cdxgen/releases/download/$Version"
 
@@ -242,7 +242,7 @@ steps:
     env:
       GH_TOKEN: ${{ github.token }}
     run: |
-      gh release download v13.10.1 \
+      gh release download v13.11.0 \
         --repo cdxgen/cdxgen \
         --pattern 'cdx-audit-linux-amd64' \
         --pattern 'cdx-audit-linux-amd64.sha256'
