@@ -1,0 +1,24 @@
+data/ssh-key-exchange-defaults.json
+  s_c1e58d3d78355f::t_61b1398eb5efd9 2,21,33,57,60,67,69-83,87-102
+lib/inventory/sshDefaults.poku.js
+  s_c1e58d3d78355f::t_5e52421d400ea0 113
+  s_c1e58d3d78355f::t_fae4a8dc4dfcdd 132,134
+  s_c1e58d3d78355f::t_57250eb4ff322a 17,35-61
+  s_c1e58d3d78355f::t_1f08e5eae3eef2 62-63
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "19f6ccc6155ce4440d43e779e878c4d7c55784c2",
+  "prompts": {},
+  "sessions": {
+    "s_c1e58d3d78355f": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_dc51d527-bb02-4515-9f0e-73fc37f0c0e7",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
