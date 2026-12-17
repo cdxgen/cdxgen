@@ -1,0 +1,31 @@
+lib/inventory/tlsKeyExchange.js
+  s_c1e58d3d78355f::t_fde3b6e14f1788 1381,1395-1408
+  s_c1e58d3d78355f::t_54ddb446b27fa0 1527-1534
+  s_c1e58d3d78355f::t_03fbc2b4805344 1409-1410
+test/data/crypto-pq-readiness/openssh/sshd_config
+  s_c1e58d3d78355f::t_7633dcf1b5ab6d 1-2
+test/data/crypto-pq-readiness/openssh-defaults/sshd_config
+  s_c1e58d3d78355f::t_7633dcf1b5ab6d 1-2
+lib/inventory/sshDefaults.poku.js
+  s_c1e58d3d78355f::t_89709bcfd63fed 464-492
+lib/inventory/cryptoPqReadiness.poku.js
+  s_c1e58d3d78355f::t_c1a87373dccfdc 88-95,97-99,101-137
+  s_c1e58d3d78355f::t_662bd181634aca 96,100
+  s_c1e58d3d78355f::t_977513cd1042a0 64-70
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "185106b441ccc87c7eae8af96e2cea4e2f096e88",
+  "prompts": {},
+  "sessions": {
+    "s_c1e58d3d78355f": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_dc51d527-bb02-4515-9f0e-73fc37f0c0e7",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
