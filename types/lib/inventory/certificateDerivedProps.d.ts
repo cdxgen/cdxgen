@@ -9,8 +9,11 @@
  * `signatureAlgorithmRef`/`subjectPublicKeyRef` in 1.6 documents) plus the
  * `basicConstraints` extension says nothing to those readers until the
  * facts are derived. This module derives them from the CycloneDX fields;
- * a property the component already carries always wins and is never
- * overwritten.
+ * a property the component already carries always wins. The one
+ * exception is spelling: a stated OID property whose value is a padded
+ * dotted OID is rewritten in normalized form, because the audit rules
+ * read the property directly and the algorithm tables list the
+ * normalized spelling.
  */
 /**
  * The certRole, publicKeyAlgorithmOid and signatureAlgorithmOid a
@@ -46,7 +49,10 @@ export declare function effectiveCertificateProperty(certificate: Object, name: 
  * Write the derived certificate facts onto every certificate component
  * that does not already carry them, so the audit rules read the same
  * facts on a foreign CBOM as on one cdxgen wrote. Properties already
- * present are kept as they are.
+ * present keep their values, except that a padded stated OID is
+ * rewritten in normalized form as described at the top of this module;
+ * the same rewrite applies to the OID properties of algorithm assets,
+ * which receive no derived certificate facts.
  *
  * @param {Object} bomJson The BOM model to complete (mutated in place)
  * @returns {number} Count of properties added

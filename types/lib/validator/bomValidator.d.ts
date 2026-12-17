@@ -50,20 +50,23 @@ export declare const validatePurls: (bomJson: object, { warnings }?: {
  *
  * Two component declarations of the same entity are not a collision,
  * because cdxgen emits that shape itself: the root package as both
- * metadata.component and a top-level component, and a workspace member
+ * metadata.component and a top-level component, a workspace member
  * or shared product in the nested components of a grouping parent as
- * well as in components. A copy counts as the same entity only when
- * both declarations carry a purl and the purls are equal, and group,
- * name and version all match. A nested copy must also match on type.
- * The metadata pair does not compare type, because generated output
- * lists the root package as an application in metadata.component and
- * as a library in components. When both declarations carry hashes,
- * their hash sets must also match. A nested component
- * declaration with no matching declaration outside its tree is counted,
- * so a nested duplicate of a different entity, and any repeat between
- * top-level components, is still reported. A ref shared across
- * declaration kinds, such as a component and a service, is always a
- * collision.
+ * well as in components, a component in a pedigree tree, and a component
+ * repeated in a formulation section. A copy counts as the same entity
+ * when every identity field both declarations carry agrees: type
+ * (case-insensitively), group, name, version and purl, with an empty
+ * string counting as missing. A field only one copy carries is not a
+ * difference, so a copy missing its purl is still the same entity,
+ * wherever the pair is declared.
+ * A pair with one copy in the metadata tree and one top-level copy
+ * does not compare type, because generated output lists the root
+ * package as an application in the metadata tree and as a library in
+ * components. When both declarations carry hashes,
+ * their hash sets must also match. Two different packages sharing a ref
+ * disagree on a field both carry and are still reported. A ref shared
+ * across declaration kinds, such as a component and a service, is always
+ * a collision.
  *
  * @param {object} bomJson Bom json object
  * @returns {{ ref: string, count: number, paths: string[] }[]} one entry

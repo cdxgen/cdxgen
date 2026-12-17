@@ -135,8 +135,10 @@ export declare function addEvidenceForDotnet(pkgList: Object[], slicesFile: stri
  * @param {Object} queryObj Query Object from the queries.json configuration
  * @param {Array} results Query Results
  * @param {Boolean} enhance Optionally enhance results by invoking additional package manager commands
+ * @param {Object} context Optional conversion context for ai_agent_skills rows:
+ *   { homeDir, harnessRegistry, localRun }
  */
-export declare function convertOSQueryResults(queryCategory: string, queryObj: Object, results: any[], enhance?: boolean, osPackageListers?: undefined): any[];
+export declare function convertOSQueryResults(queryCategory: string, queryObj: Object, results: any[], enhance?: boolean, osPackageListers?: undefined, context?: Object): any[];
 /**
  * Convert the packages of an apk installed database into components.
  *
@@ -164,5 +166,5 @@ export declare function convertApkPackages(packages: Object[]): Object[];
  * @param {Object[]} results Rows of `ai_agent_skills` joined with `hash`
  * @returns {Object[]} Components
  */
-export declare function convertAgentSkillRows(results: Object[]): Object[];
+export declare function convertAgentSkillRows(results: Object[], context?: {}): Object[];
 //# sourceMappingURL=evidenceUtils.d.ts.map

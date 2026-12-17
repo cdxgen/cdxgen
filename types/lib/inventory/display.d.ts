@@ -6,6 +6,29 @@
  */
 export declare function buildAiBomInsightLines(bomJson: Object): string[];
 /**
+ * The components and services that carry an agent origin, grouped by the
+ * harness that loads them, the origin the classifier decided, and the
+ * marketplace they came from.
+ *
+ * @param {Object} bomJson CycloneDX BOM JSON object
+ * @returns {Object[]} One row per harness, origin and marketplace with its count
+ */
+export declare function buildAgentOriginGroups(bomJson: Object): Object[];
+/**
+ * Build the agent origin pivot lines for REPL inspection: one row per
+ * harness, origin and marketplace with the number of artifacts in it.
+ *
+ * @param {Object} bomJson CycloneDX BOM JSON object
+ * @returns {string[]} formatted pivot lines
+ */
+export declare function buildAgentOriginLines(bomJson: Object): string[];
+/**
+ * Print agent origin pivot lines.
+ *
+ * @param {Object} bomJson CycloneDX BOM JSON object
+ */
+export declare function printAgentOrigins(bomJson: Object): void;
+/**
  * Print operator-facing AI-BOM summary lines.
  *
  * @param {Object} bomJson CycloneDX BOM JSON object

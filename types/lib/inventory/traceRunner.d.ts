@@ -104,11 +104,14 @@ export declare function executeAndTrace(commandStr: string, workingDir?: string,
  * Formats the safer-exec engine messages carried in result.messages. Those
  * records arrive over a private report channel, so a traced command cannot
  * forge them by printing look-alike lines to stderr. Warnings are rebuilt as
- * "safer-exec: warning: ..." lines, de-duplicated, and the error that stopped
- * the run is the last error record. Info records are ignored, since they
- * include the sandboxed process's own exit notice. Control characters in the
- * message text are escaped, because that text can interpolate second-order
- * data such as config paths and environment variable names.
+ * "safer-exec: warning: ..." lines, de-duplicated, and every error record is
+ * kept in order, each rebuilt as a "safer-exec: ..." line, so no failure is
+ * dropped when the engine reports more than one. Records at a level this
+ * build does not know are relayed as warnings rather than dropped silently.
+ * Info records are ignored, since they include the sandboxed process's own
+ * exit notice. Control characters in the message text are escaped, because
+ * that text can interpolate second-order data such as config paths and
+ * environment variable names.
  *
  * @param {{level: string, text: string}[]} messages Engine messages from a safer-exec run
  * @returns {{warnings: string[], error: string|undefined}} Unique engine warnings, and the engine's error if any
