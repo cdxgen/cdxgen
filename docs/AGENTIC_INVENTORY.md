@@ -221,7 +221,11 @@ say not just what is installed but where it came from:
   bundled skills a project or user skill replaces by taking their name.
 
 The same file gets the same answer whichever scan found it. The table below
-comes from the fixture in test/data/agent-origin/make-fixture.sh; run
+comes from the fixture in test/data/agent-origin/make-fixture.sh, which
+downloads the two genuine bundled Codex skills (skill-creator and imagegen)
+from the openai/codex commit behind tag rust-v0.137.0 and checks their
+SHA-256 digests against the catalog, so building it needs network access;
+run
 `-t ai-skill` over the fixture home and project, and `-t agentic` with
 `HOME` at the fixture home, and every artifact reports the origin in this
 table:

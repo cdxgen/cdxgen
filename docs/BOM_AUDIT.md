@@ -166,6 +166,8 @@ The audit runs as a post-processing step after BOM generation:
 | `--bom-audit-scope`           | string  | `all`   | Predictive dependency audit target scope: `all` or `required`                                                                                                             |
 | `--bom-audit-max-targets`     | number  | auto    | Predictive dependency audit cap. By default cdxgen prioritizes direct runtime and required targets first and expands to at least 50 targets                               |
 | `--bom-audit-include-trusted` | boolean | `false` | Include predictive audit targets that already carry trusted publishing metadata                                                                                           |
+| `--allowed-agent-marketplaces` | string |,       | Comma-separated approved agent marketplace sources for AGT-015. Also `CDXGEN_ALLOWED_AGENT_MARKETPLACES`; command line and library options only |
+| `--bom-audit-include-bundled` | boolean | `false` | Keep harness-bundled skills and plugins in the audit scope; command line and library options only |
 | `--bom-audit-only-trusted`    | boolean | `false` | Restrict predictive audit targets to trusted-publishing-backed packages only                                                                                              |
 
 ## Predictive dependency target selection
@@ -539,6 +541,18 @@ itself ships is vendor content, not an install decision, and without the
 skip every bundled file would produce content findings nobody can act on.
 The BOM still lists the bundled components; only the audit scope changes.
 Pass `--bom-audit-include-bundled` to audit them like everything else.
+
+The skip removes harness-bundled components and services (and the dependency
+edges that name them) from the BOM the rules see. A rule sees the BOM without
+that content unless its file sets `bundled-aware: true`; this includes custom
+rules loaded with `--bom-audit-rules-dir`, so a custom rule that must describe
+bundled content needs the flag, or the run needs `--bom-audit-include-bundled`.
+
+AGT-015 reads every artifact that records `cdx:agent:marketplaceSource`, splits
+comma-separated values, compares them in lower case and skips harness-bundled
+content and checkouts marked `cdx:agent:installed=false`. AGT-017 treats a
+managed policy that restricts marketplaces with an empty allowlist as one that
+allows none, so every enabled plugin with a marketplace is reported.
 
 ### `ai-inventory`: Umbrella alias for AI inventory review
 

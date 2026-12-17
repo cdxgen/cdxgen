@@ -628,7 +628,7 @@
 
 - id: AGT-015
   name: "Agent content from a marketplace outside the approved allowlist"
-  description: "A component names a marketplace source that is not in the approved allowlist given with --allowed-agent-marketplaces or CDXGEN_ALLOWED_AGENT_MARKETPLACES. The rule stays silent when no allowlist is configured. It mirrors the allowlists the harnesses themselves can enforce."
+  description: "A component that records a marketplace source (cdx:agent:marketplaceSource) names one that is not in the approved allowlist given with --allowed-agent-marketplaces or CDXGEN_ALLOWED_AGENT_MARKETPLACES. Harness-bundled content and marketplace checkouts that are not installed are skipped, and the comparison ignores case. The rule stays silent when no allowlist is configured. It mirrors the allowlists the harnesses themselves can enforce."
   severity: high
   category: ai-agent
   dry-run-support: full
@@ -652,12 +652,9 @@
     $auditComponents($)[
       $count($allowedAgentMarketplaces()) > 0
       and $not($prop($, 'cdx:agent:marketplaceSource') = null)
-      and (
-        $prop($, 'cdx:file:kind') = 'agent-plugin'
-        or $prop($, 'cdx:file:kind') = 'extension'
-        or ($prop($, 'cdx:file:kind') = null and $not($prop($, 'cdx:agent:marketplace') = null))
-      )
-      and $not($listContains($allowedAgentMarketplaces(), $prop($, 'cdx:agent:marketplaceSource')))
+      and $not($prop($, 'cdx:agent:origin') = 'harness-bundled')
+      and $not($prop($, 'cdx:agent:installed') = 'false')
+      and $agentMarketplaceUnapproved($prop($, 'cdx:agent:marketplaceSource'))
     ]
   location: |
     {
@@ -713,7 +710,7 @@
 
 - id: AGT-017
   name: "Plugin from a marketplace outside the managed allowlist"
-  description: "The harness's managed configuration restricts marketplaces to an allowlist, and an installed plugin names a marketplace outside that list. The harness refuses such plugins once the policy is in force, so the install predates the policy or bypassed it."
+  description: "The harness's managed configuration restricts marketplaces to an allowlist (an empty list allows none), and an installed plugin names a marketplace outside that list. The harness refuses such plugins once the policy is in force, so the install predates the policy or bypassed it."
   severity: high
   category: ai-agent
   dry-run-support: full
@@ -731,17 +728,21 @@
       - "Govern"
       - "Manage"
   variables:
+    marketsRestricted: >-
+      $count($auditComponents($)[
+        $prop($, 'cdx:agent:marketplacesRestricted') = 'true'
+      ]) > 0
     restrictedMarkets: >-
       $distinct($auditComponents($)[
         $prop($, 'cdx:agent:marketplacesRestricted') = 'true'
-      ].$propList($, 'cdx:agent:allowedSources')[])
+      ].$propList($, 'cdx:agent:allowedSources')[]).$lowercase($)
   condition: |
     $auditComponents($)[
-      $count($restrictedMarkets) > 0
+      $marketsRestricted
       and $prop($, 'cdx:file:kind') = 'agent-plugin'
       and $prop($, 'cdx:agent:pluginEnabled') != 'false'
       and $not($prop($, 'cdx:agent:marketplace') = null)
-      and $not($listContains($restrictedMarkets, $prop($, 'cdx:agent:marketplace')))
+      and $not($listContains($restrictedMarkets, $lowercase($nullSafeProp($, 'cdx:agent:marketplace'))))
     ]
   location: |
     {

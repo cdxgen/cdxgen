@@ -205,14 +205,33 @@ CI job or a container image. The values match the reduced marketplace sources
 a BOM carries in `cdx:agent:marketplaceSource`, so a source configured in the
 harness as `github.com/acme/agents` is written `github:acme/agents`.
 
+The list is trimmed and compared in lower case on both sides, and library,
+server and `cdx-audit` callers get the same behavior through the
+`allowedAgentMarketplaces` option or the environment variable. A
+configuration file in the scanned project cannot set it, because a
+repository must not approve its own marketplaces.
+
 With an allowlist configured, the `ai-agent` audit category reports every
-plugin, extension or skill whose marketplace source is not in the list
-(AGT-015). Without one, that rule stays silent. The option mirrors the
+artifact that records a `cdx:agent:marketplaceSource` (plugins, extensions
+and skills read from a marketplace) when that source is not in the list
+(AGT-015). A value with several comma-separated sources is reported when any
+of them is not approved. Harness-bundled content and marketplace checkouts
+that are not installed (`cdx:agent:installed=false`) are skipped. The rule
+does not look at MCP servers directly. Without an allowlist, that rule stays
+silent. The option mirrors the
 allowlists the harnesses themselves enforce: Claude Code's
 `strictKnownMarketplaces` and the `allowed_sources` of a Codex
 `requirements.toml`, whose names the BOM carries as `cdx:agent:allowedSources`
 for AGT-017. See docs/BOM_AUDIT.md for the rules and
 docs/AGENTIC_INVENTORY.md for the origin properties they read.
+
+`--bom-audit-include-bundled` keeps harness-bundled skills and plugins in the
+BOM audit. By default the audit skips them in every rule except those that
+describe bundled content (AGT-012), because what a harness ships is vendor
+content and not an install decision. Like the allowlist, this switch can only
+come from the command line or the library options, not from a configuration
+file in the scanned project. Like the other `--bom-audit-*` options it is
+hidden from `--help`.
 
 ### Introspection in `cdx-audit`
 

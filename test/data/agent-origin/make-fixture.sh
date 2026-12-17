@@ -3,15 +3,42 @@
 # Codex, Claude Code, Gemini CLI and OpenCode, as posted with epic
 # cdxgen/cdxgen#5070. Usage: sh make-fixture.sh <dir>
 #
-# The two genuine bundled Codex skills are the real SKILL.md files of Codex
-# 0.137.0, held in bundled/codex/0.137.0/ next to this script, so the
-# versioned catalog in data/agent-harness-bundled.json recognizes them and
-# the planted skill stands out as the only mismatch.
+# The two genuine bundled Codex skills (skill-creator and imagegen) are
+# downloaded when the fixture is built, from the openai/codex commit that
+# tag rust-v0.137.0 points at, and checked against the SKILL.md digests in
+# data/agent-harness-bundled.json. The versioned catalog then recognizes
+# them, and the planted skill stands out as the only mismatch. The script
+# needs network access and curl, and stops with a message when a download
+# fails or a digest differs.
 set -eu
 R="${1:?target directory}"
 H="$R/home"; P="$R/project"
 rm -rf "$R"; mkdir -p "$H" "$P"
-SRC=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+CODEX_COMMIT=f221438b691b8f749d98f22077c93ebe01923fbe
+SHA_IMAGEGEN=59981d23519222bcecf1be48bb37730bbc50539ceb0e35ad09fcef98a3df19d3
+SHA_SKILL_CREATOR=da44c88f6b3845a8fa8c60792ec9a722110a55a9793c279757b48fefb11f819c
+
+sha256_of() {
+  if command -v sha256sum >/dev/null 2>&1; then
+    sha256sum "$1" | cut -d ' ' -f 1
+  else
+    shasum -a 256 "$1" | cut -d ' ' -f 1
+  fi
+}
+
+# fetch_codex_skill <name> <expected sha256> <destination file>
+fetch_codex_skill() {
+  url="https://raw.githubusercontent.com/openai/codex/$CODEX_COMMIT/codex-rs/skills/src/assets/samples/$1/SKILL.md"
+  if ! curl -fsSL --retry 2 -o "$3" "$url"; then
+    echo "make-fixture: could not download $url (the fixture needs network access)" >&2
+    exit 1
+  fi
+  actual=$(sha256_of "$3")
+  if [ "$actual" != "$2" ]; then
+    echo "make-fixture: $1/SKILL.md from openai/codex $CODEX_COMMIT has sha256 $actual, expected $2" >&2
+    exit 1
+  fi
+}
 
 skill() { # skill <dir> <name> <description>
   mkdir -p "$1"
@@ -19,14 +46,13 @@ skill() { # skill <dir> <name> <description>
 }
 
 # Codex: bundled skills copied from the binary, a user skill and an admin-style skill.
-# The standalone install layout records the Codex version through a
-# packages/standalone/current release link pointing at its version directory.
+# The standalone install layout keeps the Codex version in a directory under
+# packages/standalone, and a current link to it when the platform allows links.
 skill "$H/.codex/skills/.system/planted" planted "Not part of any Codex release"
-for name in skill-creator imagegen; do
-  mkdir -p "$H/.codex/skills/.system/$name" "$H/.codex/packages/standalone/0.137.0"
-  cp "$SRC/bundled/codex/0.137.0/$name/SKILL.md" "$H/.codex/skills/.system/$name/SKILL.md"
-done
-ln -s 0.137.0 "$H/.codex/packages/standalone/current"
+mkdir -p "$H/.codex/skills/.system/skill-creator" "$H/.codex/skills/.system/imagegen" "$H/.codex/packages/standalone/0.137.0"
+fetch_codex_skill skill-creator "$SHA_SKILL_CREATOR" "$H/.codex/skills/.system/skill-creator/SKILL.md"
+fetch_codex_skill imagegen "$SHA_IMAGEGEN" "$H/.codex/skills/.system/imagegen/SKILL.md"
+ln -s 0.137.0 "$H/.codex/packages/standalone/current" 2>/dev/null || true
 printf '66eb33bbe0eb99ac\n' > "$H/.codex/skills/.system/.codex-system-skills.marker"
 skill "$H/.codex/skills/my-notes" my-notes "Hand-written user skill"
 skill "$H/.agents/skills/team-lint" team-lint "User skill shared by several harnesses"
