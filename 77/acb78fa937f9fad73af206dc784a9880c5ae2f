@@ -1,0 +1,41 @@
+docs/CUSTOM_PROPERTIES.md
+  s_4103536ba0bfe0::t_55421086f4ee68 151
+docs/PQC_MIGRATION.md
+  s_4103536ba0bfe0::t_707ea496cf679c 109-117
+lib/inventory/cryptoPqReadiness.poku.js
+  s_7318da1b9edd46::t_cae4256f36876a 324-327,335,338-341,346-347,349,352,355-357,360-367
+lib/inventory/pqLibraryVersions.js
+  s_7318da1b9edd46::t_897b71c6bdc2ce 199-206,209-218,221,225-231,259
+lib/inventory/pqLibraryVersions.poku.js
+  s_7318da1b9edd46::t_210a49ec968c16 84-88,97-106,109,113-114,116,120,124-132,135,137,140,145
+test/data/crypto-pq-readiness/go-work/go.work
+  s_7318da1b9edd46::t_fe00709b904410 1-3
+test/data/crypto-pq-readiness/go-work/mod/go.mod
+  s_7318da1b9edd46::t_181652c20cc286 1-3
+test/data/crypto-pq-readiness/go-work/mod/main.go
+  s_7318da1b9edd46::t_d64594e81b3548 1-3
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "77acb78fa937f9fad73af206dc784a9880c5ae2f",
+  "prompts": {},
+  "sessions": {
+    "s_4103536ba0bfe0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5042ca09-950d-4459-9876-d8af3a8c84cf",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    },
+    "s_7318da1b9edd46": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ec4cd02e-10f8-411b-a4d1-40ff6af5049b",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
