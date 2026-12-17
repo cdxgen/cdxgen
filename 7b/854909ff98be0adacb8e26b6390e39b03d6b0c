@@ -1,0 +1,21 @@
+lib/inventory/cryptoPqReadiness.poku.js
+  s_7318da1b9edd46::t_adb709b3981da5 207-229
+lib/inventory/pqcView.js
+  s_7318da1b9edd46::t_821455fa1c0094 280-282,286-292,296-304,306
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "7b854909ff98be0adacb8e26b6390e39b03d6b0c",
+  "prompts": {},
+  "sessions": {
+    "s_7318da1b9edd46": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ec4cd02e-10f8-411b-a4d1-40ff6af5049b",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
