@@ -727,3 +727,43 @@
       "allowedSources": $restrictedMarkets,
       "pluginEnabled": $prop($, 'cdx:agent:pluginEnabled')
     }
+
+- id: AGT-017
+  name: "opencode agent or policy allows every tool"
+  description: "An opencode agent or a top-level permission or policy state allows every action on every resource (an allow-all rule), so the agent can run any tool unasked. Committed files that ask for the widest permission an agent can have deserve review before they are merged."
+  severity: high
+  category: ai-agent
+  dry-run-support: full
+  attack:
+    tactics: [TA0003]
+    techniques: [T1176]
+  standards:
+    owasp-ai-top-10:
+      - "LLM08: Excessive Agency"
+      - "LLM06:2025 Excessive Agency"
+    owasp-agentic-top-10-2026:
+      - "Tool Misuse & Exploitation"
+      - "Identity & Privilege Abuse"
+    eu-ai-act:
+      - "Human oversight"
+    eu-cra:
+      - "Secure by default configuration"
+    nist-ai-rmf:
+      - "Govern"
+      - "Manage"
+  condition: |
+    $auditComponents($)[
+      $prop($, 'cdx:opencode:permission:allowAll') = 'true'
+    ]
+  location: |
+    {
+      "bomRef": $."bom-ref",
+      "file": $prop($, 'internal:SrcFile')
+    }
+  message: "opencode configuration '{{ name }}' allows every tool"
+  mitigation: "List the tools the agent needs instead of the allow-all rule, keep write and shell actions behind a prompt or a deny rule, and review the committed configuration with the agent's author."
+  evidence: |
+    {
+      "framework": $prop($, 'cdx:agent:framework'),
+      "fileKind": $prop($, 'cdx:file:kind')
+    }
