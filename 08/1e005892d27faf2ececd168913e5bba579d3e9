@@ -1,0 +1,19 @@
+lib/inventory/aiCollector.js
+  s_4671ef3f9a91a8::t_d7a49a604ee8d6 3571,3575-3577
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "081e005892d27faf2ececd168913e5bba579d3e9",
+  "prompts": {},
+  "sessions": {
+    "s_4671ef3f9a91a8": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_5fa6478d-705a-48b3-b219-bfa09a2a24dd",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
