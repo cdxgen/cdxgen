@@ -1,0 +1,25 @@
+contrib/generate-ai-catalog.mjs
+  s_567e287f5ec82a::t_82e6effa4b5c7a 134-155,650-653,788
+data/ai-providers.json
+  s_567e287f5ec82a::t_addbb0db955dc1 2,17213,17219,17442,17790,17796,17802,18095,18101,18214,18270,18341,18427,18433,18564,18800
+lib/inventory/aiEndpoints.js
+  s_567e287f5ec82a::t_c23b8bbd403058 72-74,79-81
+lib/inventory/aiEndpoints.poku.js
+  s_567e287f5ec82a::t_0ad8f6b8bfc2dd 16,181-190
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "2d0f12a260fd3cdc32f8e7ad10a89b3e34345e9c",
+  "prompts": {},
+  "sessions": {
+    "s_567e287f5ec82a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "961c1c8c-e70d-425d-a82d-3d5959040e0b",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
