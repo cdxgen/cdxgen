@@ -1,0 +1,19 @@
+test/repotests/ai-modelfile-smoke/expected/default.json
+  s_4671ef3f9a91a8::t_27207f3811ef86 203-206
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "f7ff2791c712f3b93f3540502f67c6c0f19d6a61",
+  "prompts": {},
+  "sessions": {
+    "s_4671ef3f9a91a8": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_5fa6478d-705a-48b3-b219-bfa09a2a24dd",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
