@@ -1,0 +1,26 @@
+lib/inventory/aiCollector.poku.js
+  s_4671ef3f9a91a8::t_9582b39a7c4d92 2591-2592,2601-2665,2667-2679
+  s_4671ef3f9a91a8::t_8d7b0c8d6a6b6a 2593-2600
+  s_4671ef3f9a91a8::t_ce8b934f6d056d 2666
+lib/inventory/aiCollector.js
+  s_4671ef3f9a91a8::t_b166e08246202c 21
+  s_4671ef3f9a91a8::t_ed52a8bb9446eb 2080-2083,2097-2101,2105,2128-2129,2135
+  s_4671ef3f9a91a8::t_1e61d477624ab2 214-282
+  s_4671ef3f9a91a8::t_72c0376e534e52 2092,2096,2111-2112,2117-2118,2120-2127
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "c9adbb20599c481e5e4ca6e7a1ffb91a49f62d85",
+  "prompts": {},
+  "sessions": {
+    "s_4671ef3f9a91a8": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_5fa6478d-705a-48b3-b219-bfa09a2a24dd",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
