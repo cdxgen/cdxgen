@@ -1,0 +1,21 @@
+lib/cli/jsBom.js
+  s_567e287f5ec82a::t_621f7448f2c5f7 1798-1801,1803-1805
+lib/cli/jsBom.poku.js
+  s_567e287f5ec82a::t_1fa4bd08462b04 1764-1795
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "3d71398e27eb80dd71078cb094f0dc5b1ea9bc17",
+  "prompts": {},
+  "sessions": {
+    "s_567e287f5ec82a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "961c1c8c-e70d-425d-a82d-3d5959040e0b",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
