@@ -136,7 +136,8 @@ flowchart TD
 
 `.pqc` in the REPL prints the post-quantum migration view: the six actions of
 the NSA advisory of 2 December 2026, in its order, with every classified
-asset filed under one of them.
+asset filed under one of them, plus a seventh group for certificates whose
+signature algorithm the tables cannot assess.
 
 | Action   | Meaning                                                            |
 | -------- | ------------------------------------------------------------------ |
@@ -213,7 +214,8 @@ digest, protocol and infrastructure configuration expanded from cited tables,
 and signing provenance linked to the packages it covers. One identity per
 algorithm use keeps the count honest, and the post-quantum classification
 turns that inventory into the six actions of the advisory: inventory, TLS,
-CAs, re-signing, updates, and triage. The `cbom-pqc` pack and the
+CAs, re-signing, updates, and triage, with an unassessed group beside them
+for the certificates the algorithm tables cannot classify. The `cbom-pqc` pack and the
 `cbom-completeness` benchmark grade the result, and `.pqcdiff` measures the
 only thing that matters to a program: what changed since last time. When a
 document fails the grading, trust the failing check over the document; when
