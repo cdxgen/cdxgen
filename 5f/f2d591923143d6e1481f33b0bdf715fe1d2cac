@@ -1,0 +1,25 @@
+ci/Dockerfile-ppc64
+  s_d0c0b91c810b10::t_4d79cbc5215f77 30
+.nvmrc
+  s_d0c0b91c810b10::t_4d79cbc5215f77 1
+.versions/node_26
+  s_d0c0b91c810b10::t_4d79cbc5215f77 2
+ci/Dockerfile
+  s_d0c0b91c810b10::t_4d79cbc5215f77 17
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "5ff2d591923143d6e1481f33b0bdf715fe1d2cac",
+  "prompts": {},
+  "sessions": {
+    "s_d0c0b91c810b10": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d34e9e2e-dbbe-4e0b-adb7-c9106488eaf0",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
