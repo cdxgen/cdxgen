@@ -293,4 +293,16 @@ export declare function isPackageManagerAllowed(name: string, conflictingManager
  * @returns {Array[String]} Binary Paths identified from the environment variables
  */
 export declare function extractPathEnv(envValues: any): any;
+/**
+ * Split comma-joined project type values into their individual types.
+ *
+ * yargs keeps a value such as `-t ai,mcp` as the single element `ai,mcp`
+ * (greedy arrays are off), while every type check compares whole elements
+ * against an alias table. A library caller may pass the string the CLI
+ * argument was written with, so a plain string is accepted too.
+ *
+ * @param {string|string[]|undefined|null} projectTypes Raw project type value
+ * @returns {string[]|undefined} The individual types, or undefined when none were given
+ */
+export declare function splitProjectTypes(projectTypes: string | string[] | undefined | null): string[] | undefined;
 //# sourceMappingURL=env.d.ts.map

@@ -1,0 +1,51 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "anthropic/claude-sonnet-4-5",
+  "small_model": "openai/gpt-4.1-mini",
+  "provider": {
+    "acme": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Acme",
+      "options": {
+        "baseURL": "https://llm.acme.example/v1",
+        "apiKey": "{env:ACME_API_KEY}",
+        "headers": { "X-Acme-Tenant": "acme-prod" }
+      },
+      "models": {
+        "acme-coder": { "name": "Acme Coder" },
+        "acme-vision": {
+          "name": "Acme Vision",
+          "tool_call": true,
+          "reasoning": true,
+          "limit": { "context": 131072, "output": 16384 },
+          "attachment": true
+        }
+      }
+    },
+    "deepseek": { "models": { "deepseek-chat": {} } },
+    "groq": {}
+  },
+  "agent": {
+    "reviewer": {
+      "description": "Reviews code.",
+      "model": "openai/gpt-4.1",
+      "prompt": "Review the diff.",
+      "permission": { "bash": "allow", "edit": "deny" }
+    }
+  },
+  "mode": {
+    "plan": { "model": "google/gemini-2.5-pro", "permission": { "edit": "deny" } }
+  },
+  "permission": { "edit": "ask", "bash": "allow" },
+  "plugin": ["opencode-notifier@1.2.0"],
+  "mcp": {
+    "github": {
+      "type": "remote",
+      "url": "https://api.githubcopilot.com/mcp/",
+      "enabled": true,
+      "headers": { "Authorization": "Bearer {env:GITHUB_PAT}" }
+    }
+  },
+  "enabled_providers": ["anthropic", "openai", "google", "acme", "deepseek"],
+  "autoupdate": "notify"
+}

@@ -711,6 +711,30 @@ jobs:
           }
           EOF
         shell: bash
+      - name: repotests opencode v2
+        run: |
+          # The opencode 2 fixture carries the V2 configuration keys beside the
+          # V1 spellings a project can still use, so the scans below read both
+          # generations, both agent directory names and all three plugin
+          # sources. The combined scan must hold at least the union of the two
+          # single-type scans, which for this fixture is an exact match.
+          mkdir -p bomresults
+          bin/cdxgen.js -t ai -o bomresults/bom-opencode-v2-ai.json test/data/opencode/acme-opencode-v2 --fail-on-error
+          bin/cdxgen.js -t mcp -o bomresults/bom-opencode-v2-mcp.json test/data/opencode/acme-opencode-v2 --fail-on-error
+          bin/cdxgen.js -t ai,mcp -o bomresults/bom-opencode-v2-ai-mcp.json test/data/opencode/acme-opencode-v2 --fail-on-error
+          for scan in ai ai-mcp; do
+            jq -e --arg scan "$scan" '
+              ([.services[] | select(any(.properties[]?; .name == "cdx:agentic:kind" and .value == "provider"))] | length == 13)
+              and ([.components[] | select(.type == "machine-learning-model")] | length == 7)
+              and any(.components[]; any(.properties[]?; .name == "cdx:opencode:permission:allowAll" and .value == "true"))
+              | if . then . else error("opencode v2 \($scan) scan lost its provider, model or permission inventory") end
+            ' "bomresults/bom-opencode-v2-$scan.json"
+          done
+          jq -e '[.services[] | select(any(.properties[]?; .name == "cdx:mcp:serviceType" and .value == "configured-server"))] | length == 3' bomresults/bom-opencode-v2-mcp.json
+          jq -e '([.services[] | select(any(.properties[]?; .name == "cdx:mcp:serviceType" and .value == "configured-server"))] | length == 3)
+            and any(.components[]; any(.properties[]?; .name == "cdx:file:kind" and (.value == "agent-config" or .value == "agent-definition")))
+            | if . then . else error("the combined scan lost the MCP servers or the agents") end' bomresults/bom-opencode-v2-ai-mcp.json
+        shell: bash
       - name: repotests tracebom
         run: |
           bash test/repotests/dynamic-smoke/test.sh

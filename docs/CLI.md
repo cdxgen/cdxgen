@@ -470,7 +470,8 @@ Options:
       --server-host               Listen address                                         [string] [default: "127.0.0.1"]
       --server-port               Listen port                                                   [number] [default: 9090]
       --install-deps              Install dependencies automatically for some projects. Defaults to true but disabled
-                                  for containers and oci scans. Use --no-install-deps to disable this feature.
+                                  for containers, oci and AI scans (the types ai, mcp and ai-skill, alone or
+                                  combined), where it is opt-in. Use --no-install-deps to disable this feature.
                                                                                                [boolean] [default: true]
       --package-extensions        Apply npm packageExtensions manifest repairs on --deep scans. Defaults to true,
                                   matching npm. Pass --no-package-extensions to produce a BOM that reflects manifests

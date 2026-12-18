@@ -26,6 +26,17 @@ export declare function inventoryPropertyValue(subject: Object, name: string): s
  */
 export declare function optionIncludesAiInventoryProjectType(optionValue: string | string[] | undefined, type: string): boolean;
 /**
+ * Determine whether every project type the scan selects is an AI inventory
+ * type, so a combination such as `-t ai,mcp` is an AI scan of two kinds
+ * rather than a JavaScript one with AI extras. A mixed selection such as
+ * `-t js,ai` is a JavaScript scan: the JavaScript components stay in the BOM
+ * next to the AI inventory.
+ *
+ * @param {object} options CLI options
+ * @returns {boolean} true when at least one type is selected and every selected type is an AI inventory type
+ */
+export declare function isAiInventoryOnlyScan(options: object): boolean;
+/**
  * Classify an inventory subject into AI inventory types.
  *
  * @param {Object} subject component or service

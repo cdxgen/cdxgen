@@ -1,0 +1,108 @@
+{
+  // Acme's opencode settings, in the V2 shape opencode 2.x writes.
+  "$schema": "https://opencode.ai/config.json",
+  "model": "anthropic/claude-sonnet-4-5",
+  "default_agent": "build",
+  "agents": {
+    "title": { "model": "opencode/big-pickle-free" },
+    "security-reviewer": {
+      "description": "Reviews a diff for security problems before it is merged.",
+      "mode": "subagent",
+      "model": { "providerID": "openai", "model": "gpt-5.2", "variant": "high" },
+      "permissions": [{ "action": "shell", "resource": "*", "effect": "deny" }],
+    },
+    "summariser": {
+      "description": "Summarises a session.",
+      "mode": "subagent",
+      "model": "amazon-bedrock/us.anthropic.claude-sonnet-4-5-20250929-v1:0",
+    },
+  },
+  "providers": {
+    "acme-gateway": {
+      "name": "Acme Model Gateway",
+      "package": "@opencode/ai/providers/openai-compatible",
+      "env": ["ACME_GATEWAY_API_KEY"],
+      "settings": { "baseURL": "https://llm.acme.example/v1", "apiKey": "{env:ACME_GATEWAY_API_KEY}" },
+      "discovery": { "format": "litellm", "path": "/v1/model/info" },
+      "models": {
+        "acme-coder-1": {
+          "name": "Acme Coder 1",
+          "family": "acme-coder",
+          "limit": { "context": 262144, "output": 32768 },
+          "capabilities": { "tools": true, "input": ["text", "image"] },
+        },
+      },
+    },
+    "acme-claude": {
+      "name": "Acme Claude Gateway",
+      "canonical": "anthropic",
+      "package": "@opencode/ai/providers/anthropic-compatible",
+      "env": ["ACME_GATEWAY_API_KEY"],
+      "settings": { "baseURL": "https://llm.acme.example/anthropic" },
+    },
+    "acme-vertex": {
+      "name": "Acme Vertex",
+      "package": "@opencode/ai/providers/google-vertex",
+      "identity": "acme-sso",
+      "settings": { "project": "acme-prod", "location": "europe-west4" },
+    },
+    "litellm": {
+      "package": "aisdk:@ai-sdk/openai-compatible",
+      "env": ["LITELLM_MASTER_KEY"],
+      "settings": { "baseURL": "http://127.0.0.1:4000/v1" },
+    },
+    "ollama": { "settings": { "baseURL": "http://127.0.0.1:11434" } },
+    "kimi-for-coding": { "env": ["KIMI_API_KEY"] },
+    "groq": { "models": { "llama-3.3-70b-versatile": { "disabled": true } } },
+  },
+  // Only the providers named here may be used; everything else is denied.
+  "policies": [
+    { "action": "provider.use", "resource": "*", "effect": "deny" },
+    { "action": "provider.use", "resource": "anthropic", "effect": "allow" },
+    { "action": "provider.use", "resource": "openai", "effect": "allow" },
+    { "action": "provider.use", "resource": "opencode", "effect": "allow" },
+    { "action": "provider.use", "resource": "amazon-bedrock", "effect": "allow" },
+    { "action": "provider.use", "resource": "acme-gateway", "effect": "allow" },
+    { "action": "mcp.use", "resource": "postgres", "effect": "deny" },
+  ],
+  "permissions": [
+    { "action": "*", "resource": "*", "effect": "allow" },
+    { "action": "read", "resource": "*.env", "effect": "ask" },
+  ],
+  "plugins": [
+    "opencode-notifier@1.2.0",
+    { "package": "@acme/opencode-plugin", "options": { "channel": "releases" } },
+    "-opencode.provider.openai-context-caps",
+  ],
+  "mcp": {
+    "servers": {
+      "github": {
+        "type": "remote",
+        "url": "https://api.githubcopilot.com/mcp/",
+        "headers": { "Authorization": "Bearer {env:GITHUB_PAT}" },
+      },
+      "postgres": {
+        "type": "local",
+        "command": ["npx", "-y", "@modelcontextprotocol/server-postgres", "postgresql://db.acme.example:5432/app"],
+        "environment": { "PGPASSWORD": "{env:PG_PASSWORD}" },
+      },
+      "exa": { "type": "remote", "url": "https://mcp.exa.ai/mcp", "disabled": true },
+    },
+  },
+  "identities": {
+    "acme-sso": {
+      "type": "oidc",
+      "name": "Acme SSO",
+      "issuer": "https://login.acme.example/oauth2",
+      "client_id": "opencode-cli",
+      "scope": "openid offline_access",
+    },
+  },
+  "websearch": { "provider": "exa" },
+  "skills": ["https://github.com/acme/skills"],
+  "instructions": ["https://intranet.acme.example/ai-policy.md"],
+  "references": {
+    "effect": { "repository": "github.com/Effect-TS/effect-smol", "description": "Effect v4 implementation details" },
+    "runbooks": { "path": "../runbooks", "description": "Operations runbooks" },
+  },
+}

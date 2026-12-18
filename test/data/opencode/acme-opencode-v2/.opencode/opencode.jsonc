@@ -1,0 +1,4 @@
+{
+  // A project-level override, which outranks the opencode.jsonc in the repository root.
+  "model": "github-copilot/gpt-5.2",
+}
