@@ -524,6 +524,12 @@ Options:
       --include-crypto            Include crypto libraries as components.                     [boolean] [default: false]
       --include-crypto-node-modules  Scan the crypto use of the installed libraries under
                                   node_modules and attribute it to each library's purl.       [boolean]
+      --dosai-dependency-flows    Dependency-flow mode of the dosai data-flow and crypto
+                                  analysis of .NET projects. all keeps every flow dosai computes,
+                                  reachable keeps only the flows that reach the records dosai
+                                  reports. Defaults to the DOSAI_DEPENDENCY_FLOWS environment
+                                  variable, and to dosai's own default when neither is set.
+                                                                                                  [string] [choices: "all", "reachable"]
       --license-policy            Path to a license compliance policy YAML file.                                 [string]
       --license-ref               Synthesize custom LicenseRef IDs for unresolved licenses.   [boolean] [default: false]
       --metadata-property         Custom property to add to the BOM metadata, as name=value. Repeat the flag for several

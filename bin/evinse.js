@@ -304,6 +304,12 @@ const args = yargs(hideBin(process.argv))
     default: false,
     description: "Disable default ignore lists during scanning.",
   })
+  .option("dosai-dependency-flows", {
+    type: "string",
+    choices: ["all", "reachable"],
+    description:
+      "Dependency-flow mode of the dosai data-flow and crypto analysis of .NET projects. all keeps every flow dosai computes, reachable keeps only the flows that reach the records dosai reports. Defaults to the DOSAI_DEPENDENCY_FLOWS environment variable, and to dosai's own default when neither is set.",
+  })
   .option("usages-slices-file", {
     description: "Use an existing usages slices file.",
     default: "usages.slices.json",
