@@ -1,0 +1,59 @@
+types/lib/cli/cliOptions.d.ts.map
+  s_567e287f5ec82a::t_1ad5de6da7317a 1
+types/lib/cli/index.d.ts.map
+  s_567e287f5ec82a::t_b786db335d3053 1
+types/lib/cli/jsBom.d.ts.map
+  s_567e287f5ec82a::t_29c906c7f5051f 1
+types/lib/core/env.d.ts
+  s_567e287f5ec82a::t_1f7c696dc60c92 296-307
+types/lib/core/env.d.ts.map
+  s_567e287f5ec82a::t_8fd4ac7ad21a36 1
+types/lib/helpers/agenticToolutils.d.ts.map
+  s_567e287f5ec82a::t_beda960a45d04d 1
+types/lib/inventory/aiCatalog.d.ts
+  s_567e287f5ec82a::t_554fd9afc07d5a 1-123
+types/lib/inventory/aiCatalog.d.ts.map
+  s_567e287f5ec82a::t_e7caa4e636f818 1
+types/lib/inventory/aiCollector.d.ts
+  s_567e287f5ec82a::t_e7dab6e36baefd 1-20
+types/lib/inventory/aiCollector.d.ts.map
+  s_567e287f5ec82a::t_9bfc14a17301ee 1
+types/lib/inventory/aiEndpoints.d.ts
+  s_567e287f5ec82a::t_088aa8db08c910 1,3-21,26-53,78-81,86-92
+types/lib/inventory/aiEndpoints.d.ts.map
+  s_567e287f5ec82a::t_df82057ee8f0d6 1
+types/lib/inventory/aiInventory.d.ts
+  s_567e287f5ec82a::t_7eb2f223f1059b 28-38
+types/lib/inventory/aiInventory.d.ts.map
+  s_567e287f5ec82a::t_b959fdb0356494 1
+types/lib/inventory/aiProviders.d.ts
+  s_567e287f5ec82a::t_cffdc857ea94fe 77-79
+types/lib/inventory/aiProviders.d.ts.map
+  s_567e287f5ec82a::t_31fa75d7d3f14d 1
+types/lib/inventory/communityAiConfigParser.d.ts.map
+  s_567e287f5ec82a::t_9bf3597b8dd24c 1
+types/lib/inventory/mcpConfigParser.d.ts.map
+  s_567e287f5ec82a::t_0ead24581d072e 1
+types/lib/inventory/opencodeConfig.d.ts
+  s_567e287f5ec82a::t_729b1bc5f1d834 1-125
+types/lib/inventory/opencodeConfig.d.ts.map
+  s_567e287f5ec82a::t_bf94a854ed609d 1
+types/lib/inventory/opencodeRegistry.d.ts.map
+  s_567e287f5ec82a::t_b4eec9e2d8b8e9 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "1ec57cc1d37f245a88cab3152a34d4b533f9b9fa",
+  "prompts": {},
+  "sessions": {
+    "s_567e287f5ec82a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "961c1c8c-e70d-425d-a82d-3d5959040e0b",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
