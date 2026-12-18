@@ -1,0 +1,27 @@
+lib/inventory/opencodeConfig.js
+  s_4671ef3f9a91a8::t_7b45d66a2b3971 521,540,545-575,592-598
+  s_4671ef3f9a91a8::t_eb70331adbeb43 7
+  s_4671ef3f9a91a8::t_c45f0833a61a96 600-620
+  s_4671ef3f9a91a8::t_40b9ca25f9ce28 630-632
+  s_4671ef3f9a91a8::t_df2effea8fd772 599
+lib/inventory/opencodeConfig.poku.js
+  s_4671ef3f9a91a8::t_431b40ac2ab86b 3-6,14
+  s_4671ef3f9a91a8::t_8e60e8b3c5b70b 215-248,253-292
+  s_4671ef3f9a91a8::t_b53524e1969258 249-252
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "d34f55b203a139469ef4d8d7bf4b38d63b27702a",
+  "prompts": {},
+  "sessions": {
+    "s_4671ef3f9a91a8": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_5fa6478d-705a-48b3-b219-bfa09a2a24dd",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
