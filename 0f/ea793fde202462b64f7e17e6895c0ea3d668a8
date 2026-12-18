@@ -1,0 +1,23 @@
+lib/cli/cliOptions.js
+  s_567e287f5ec82a::t_4ec601adbf6912 18-22
+lib/cli/index.js
+  s_567e287f5ec82a::t_771eb2cc06a15b 35-39,2930-2934
+lib/core/env.js
+  s_567e287f5ec82a::t_5311c6ae22123a 971-997
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "0fea793fde202462b64f7e17e6895c0ea3d668a8",
+  "prompts": {},
+  "sessions": {
+    "s_567e287f5ec82a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "961c1c8c-e70d-425d-a82d-3d5959040e0b",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}

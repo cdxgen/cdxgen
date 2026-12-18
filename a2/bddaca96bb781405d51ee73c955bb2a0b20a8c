@@ -1,0 +1,38 @@
+lib/inventory/tlsKeyExchange.poku.js
+  s_d05ce53cd6c0cc::t_7549dc260e17a5 240-287
+  s_d05ce53cd6c0cc::t_0171b6d50c5a4f 170-171,288
+data/rules/cbom-pqc.yaml
+  s_d05ce53cd6c0cc::t_1fffa647683af7 496,510-512,520-521,525
+data/rules/go-binaries.yaml
+  s_d05ce53cd6c0cc::t_965fc1c2f367d7 136-137,143-145,147-158,167-168,171-172
+data/tls-key-exchange-defaults.json
+  s_d05ce53cd6c0cc::t_d81668fbd41418 127-143
+docs/BOM_AUDIT.md
+  s_d05ce53cd6c0cc::t_98908b225b8746 1009,1098-1099,1103
+docs/CUSTOM_PROPERTIES.md
+  s_d05ce53cd6c0cc::t_c649d15f1f9f2e 2865
+docs/PQC_MIGRATION.md
+  s_d05ce53cd6c0cc::t_ac7fc1129b3614 143,176-189,194-195
+lib/inventory/tlsKeyExchange.js
+  s_d05ce53cd6c0cc::t_94012aafb61359 219-225,497-498,508,516,532-536,538-544,565-566,570-572,575
+lib/stages/postgen/auditBom.poku.js
+  s_d05ce53cd6c0cc::t_c65a2bee2f1e72 9584-9589,9592,9594-9599,9601-9609,9612,9614-9615
+lib/stages/postgen/auditBomPqc.poku.js
+  s_d05ce53cd6c0cc::t_fb96e43575ddc2 95,423
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "a2bddaca96bb781405d51ee73c955bb2a0b20a8c",
+  "prompts": {},
+  "sessions": {
+    "s_d05ce53cd6c0cc": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "fe8c4257-7bb3-4f7e-bee3-74678b18493d",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}

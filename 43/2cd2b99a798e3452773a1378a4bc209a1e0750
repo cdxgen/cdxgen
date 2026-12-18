@@ -1,0 +1,54 @@
+test/data/go-godebug/go-list-deps.txt
+  s_943aa1f39d7711::t_694018ffb0b78e 1-28
+test/data/go-godebug/go-mod-graph.txt
+  s_943aa1f39d7711::t_694018ffb0b78e 1-2
+test/data/go-godebug/main.go
+  s_943aa1f39d7711::t_694018ffb0b78e 1-3
+lib/inventory/goBuildInfo.poku.js
+  s_943aa1f39d7711::t_82d9e7a057d9af 423-426
+  s_943aa1f39d7711::t_725720b5083018 368,372-374,377-381,386-407,411,416-422,427-451
+  s_943aa1f39d7711::t_ea340b2b91487f 566-567
+  s_943aa1f39d7711::t_0e3f030a74470c 452,484-540
+  s_943aa1f39d7711::t_850a03bd3cadbc 382
+  s_943aa1f39d7711::t_1b5a1046bd8aa8 453
+lib/inventory/tlsKeyExchange.poku.js
+  s_943aa1f39d7711::t_1fa559563d449e 412-425,429-450,454-477,481-534
+  s_943aa1f39d7711::t_82d9e7a057d9af 426-428,451-453,478-480
+lib/inventory/goBuildInfo.js
+  s_943aa1f39d7711::t_2a6fdc955f64a9 368-372
+  s_943aa1f39d7711::t_22e1b91c5be4fb 243-255
+  s_943aa1f39d7711::t_96f60746980c4d 224-242
+  s_943aa1f39d7711::t_c163adf41416c0 277,279-280,304-308,316-317,344-346,352,357,373-375,391
+  s_943aa1f39d7711::t_b374c64ae472e3 358-367
+  s_943aa1f39d7711::t_82d9e7a057d9af 351
+lib/cli/nativeBom.js
+  s_943aa1f39d7711::t_bdb540b66e8bcf 338-342,344-358
+  s_943aa1f39d7711::t_82d9e7a057d9af 147
+lib/inventory/tlsKeyExchange.js
+  s_943aa1f39d7711::t_42f4b63b8b36d8 491,493-495,498-499,505-508,514-519,526-532,540
+  s_943aa1f39d7711::t_052061a1314dc6 535-537,539
+test/data/go-godebug/go.mod
+  s_943aa1f39d7711::t_694018ffb0b78e 1-10
+lib/cli/nativeBom.poku.js
+  s_943aa1f39d7711::t_4aae2772fb96a7 410-427,435-437
+  s_943aa1f39d7711::t_82d9e7a057d9af 428-429
+  s_943aa1f39d7711::t_4b86fae999d6af 430-434
+lib/managers/binary.js
+  s_943aa1f39d7711::t_2a9c82578e6cf8 5130,5133-5141
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "432cd2b99a798e3452773a1378a4bc209a1e0750",
+  "prompts": {},
+  "sessions": {
+    "s_943aa1f39d7711": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_a9f0c876-ee6c-4e4d-80b8-e41b92f477a0",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}

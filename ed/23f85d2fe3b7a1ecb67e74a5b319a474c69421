@@ -1,0 +1,34 @@
+lib/inventory/sshDefaults.poku.js
+  s_943aa1f39d7711::t_e24adeb9bbb814 295-298
+  s_943aa1f39d7711::t_e49855d2db1e0d 279-294,299-304,309-320,323-335,338-339,342-345,348-387,389-391
+  s_943aa1f39d7711::t_aea9c7a82be948 305-308
+  s_943aa1f39d7711::t_a5e5484f4a7b9b 321-322,336-337,340-341,346-347,388
+data/crypto-pq-library-versions.json
+  s_943aa1f39d7711::t_de281fecbcf3f5 2
+  s_943aa1f39d7711::t_95647e5f195075 51-68
+  s_943aa1f39d7711::t_4ee8f65e0bc507 50
+lib/inventory/pqLibraryVersions.poku.js
+  s_943aa1f39d7711::t_10e95c8b9f1035 47-80
+data/ssh-key-exchange-defaults.json
+  s_943aa1f39d7711::t_ef324a6679a501 272-274
+  s_943aa1f39d7711::t_d56774946a1839 2
+lib/inventory/sshDefaults.js
+  s_943aa1f39d7711::t_4aa7fcff9d59a7 155-219,222-223,229,255-258,260
+  s_943aa1f39d7711::t_bfa1a3dd7ae698 259
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "ed23f85d2fe3b7a1ecb67e74a5b319a474c69421",
+  "prompts": {},
+  "sessions": {
+    "s_943aa1f39d7711": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_a9f0c876-ee6c-4e4d-80b8-e41b92f477a0",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}

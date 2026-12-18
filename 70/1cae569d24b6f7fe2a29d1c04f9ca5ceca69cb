@@ -1,0 +1,35 @@
+data/rules/go-binaries.yaml
+  s_943aa1f39d7711::t_d031a908b1b256 134-189,197-213
+  s_943aa1f39d7711::t_695844a11832da 190-196
+data/rules/cbom-pqc.yaml
+  s_943aa1f39d7711::t_dec17488dd2b11 465,505
+  s_943aa1f39d7711::t_c3cd647b4a6607 450-464,466-504,506-528
+docs/BOM_AUDIT.md
+  s_943aa1f39d7711::t_d34f33b2cc0c85 1009-1010
+  s_943aa1f39d7711::t_ee4ee1b7bdb449 1098-1099
+  s_943aa1f39d7711::t_cbd3510126dc0e 1103-1104
+lib/stages/postgen/auditBom.poku.js
+  s_943aa1f39d7711::t_3bd35c7a369ef9 9580-9667,9669-9670
+  s_943aa1f39d7711::t_f18c91e812162c 9668,9671-9672
+lib/stages/postgen/auditBomPqc.poku.js
+  s_943aa1f39d7711::t_3f1277a1a486fa 373-374,379,381,383-384,386-387,396,398,400-401,422-424
+  s_943aa1f39d7711::t_717a4a84afd6cd 245,247,250-280
+  s_943aa1f39d7711::t_949dd315344274 375-378,380,382,385,388-395,397,399,402-405
+  s_943aa1f39d7711::t_d6876a9c5bd122 73,86-87,94-97,99-100
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "701cae569d24b6f7fe2a29d1c04f9ca5ceca69cb",
+  "prompts": {},
+  "sessions": {
+    "s_943aa1f39d7711": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_a9f0c876-ee6c-4e4d-80b8-e41b92f477a0",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
