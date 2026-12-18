@@ -8,14 +8,26 @@ export declare const PRE_1_18_VERSION = "unknown-pre-1.18";
  */
 export declare function readGoBuildVersion(filePath: string): string | undefined;
 /**
+ * Whether a GODEBUG setting is one the cdx:go:godebug property records, with
+ * a value the Go documentation allows for it. The go.mod writer and the
+ * DefaultGODEBUG parser share the table, so both writers of the property
+ * keep one vocabulary.
+ *
+ * @param {string} name Setting name from a godebug block or DefaultGODEBUG line
+ * @param {string} value Setting value as written
+ * @returns {boolean}
+ */
+export declare function isRecordedGodebugSetting(name: string, value: string): boolean;
+/**
  * Read the build settings of a Go executable: the toolchain version plus the
  * settings its module-info `build` lines record. Everything here is provenance
  * about the build; flag values stay in the binary.
  *
  * @param {string} filePath absolute path to a possible Go binary
- * @returns {{buildVersion: string, cgoEnabled: boolean|undefined, cgoEnvFlagNames: string[], trimpath: boolean, buildmode: string|undefined, tlsGodebug: string[]}|undefined}
+ * @returns {{buildVersion: string, cgoEnabled: boolean|undefined, cgoEnvFlagNames: string[], trimpath: boolean, buildmode: string|undefined, cryptoGodebug: string[], fips140Module: string|undefined}|undefined}
  *   undefined when the file carries no Go buildinfo; `cgoEnabled` is
- *   undefined when the binary records no CGO_ENABLED line
+ *   undefined when the binary records no CGO_ENABLED line;
+ *   `fips140Module` is undefined when the binary records no GOFIPS140 line
  */
 export declare function readGoBuildSettings(filePath: string): {
     buildVersion: string;
@@ -23,7 +35,8 @@ export declare function readGoBuildSettings(filePath: string): {
     cgoEnvFlagNames: string[];
     trimpath: boolean;
     buildmode: string | undefined;
-    tlsGodebug: string[];
+    cryptoGodebug: string[];
+    fips140Module: string | undefined;
 } | undefined;
 /**
  * Parse the `build` settings out of a module-info string.
@@ -38,15 +51,18 @@ export declare function readGoBuildSettings(filePath: string): {
  *
  * @param {string|undefined} moduleInfo raw module-info string with the
  *   16-byte sentinels Go wraps it in, or undefined
- * @returns {{cgoEnabled: boolean|undefined, cgoEnvFlagNames: string[], trimpath: boolean, buildmode: string|undefined, tlsGodebug: string[]}}
- *   `tlsGodebug` lists the crypto/tls key-exchange settings of the
- *   DefaultGODEBUG line, as sorted `name=value` pairs
+ * @returns {{cgoEnabled: boolean|undefined, cgoEnvFlagNames: string[], trimpath: boolean, buildmode: string|undefined, cryptoGodebug: string[], fips140Module: string|undefined}}
+ *   `cryptoGodebug` lists the crypto/tls and FIPS GODEBUG settings of the
+ *   DefaultGODEBUG line, as sorted `name=value` pairs; `fips140Module` is
+ *   the validated module version of the GOFIPS140 line, without the commit
+ *   hash the go command appends
  */
 export declare function parseGoBuildModuleSettings(moduleInfo: string | undefined): {
     cgoEnabled: boolean | undefined;
     cgoEnvFlagNames: string[];
     trimpath: boolean;
     buildmode: string | undefined;
-    tlsGodebug: string[];
+    cryptoGodebug: string[];
+    fips140Module: string | undefined;
 };
 //# sourceMappingURL=goBuildInfo.d.ts.map
