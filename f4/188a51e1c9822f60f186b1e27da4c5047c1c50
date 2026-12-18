@@ -1,0 +1,78 @@
+test/data/opencode/acme-opencode-v2/.opencode/skills/release/SKILL.md
+  s_4671ef3f9a91a8::t_78cb0990f5fc56 1-6
+test/data/opencode/acme-opencode-v2/.opencode/package.json
+  s_4671ef3f9a91a8::t_78cb0990f5fc56 1-9
+test/data/opencode/acme-opencode-v2/README.md
+  s_4671ef3f9a91a8::t_78cb0990f5fc56 1-5
+test/data/opencode/acme-opencode-v1/.opencode/agents/reviewer.md
+  s_4671ef3f9a91a8::t_78cb0990f5fc56 1-9
+test/data/opencode/acme-sdk-usage/package.json
+  s_4671ef3f9a91a8::t_78cb0990f5fc56 1-13
+test/data/opencode/home-config/.config/opencode/opencode.jsonc
+  s_4671ef3f9a91a8::t_78cb0990f5fc56 1-18
+test/data/opencode/home-config/.config/opencode/package.json
+  s_4671ef3f9a91a8::t_78cb0990f5fc56 1-9
+lib/cli/jsBom.js
+  s_4671ef3f9a91a8::t_d93c5f427a60cc 1792-1811
+  s_4671ef3f9a91a8::t_b0c6e563c5930d 97
+test/data/opencode/acme-opencode-v2/.opencode/tool/notify.ts
+  s_4671ef3f9a91a8::t_78cb0990f5fc56 1-17
+lib/cli/cliOptions.js
+  s_4671ef3f9a91a8::t_4439c6a1a0c42e 741-771,781-782
+test/data/opencode/acme-opencode-v2/.opencode/plugins/audit.ts
+  s_4671ef3f9a91a8::t_78cb0990f5fc56 1-7
+test/data/opencode/acme-opencode-v2/.opencode/agent/legacy-reviewer.md
+  s_4671ef3f9a91a8::t_78cb0990f5fc56 1-6
+test/data/opencode/acme-opencode-v1/opencode.json
+  s_4671ef3f9a91a8::t_78cb0990f5fc56 1-51
+test/data/opencode/acme-opencode-v1/.opencode/agent/legacy.md
+  s_4671ef3f9a91a8::t_78cb0990f5fc56 1-6
+test/data/opencode/acme-opencode-v2/opencode.jsonc
+  s_4671ef3f9a91a8::t_78cb0990f5fc56 1-108
+test/data/opencode/acme-opencode-v2/.opencode/tools/audit.ts
+  s_4671ef3f9a91a8::t_78cb0990f5fc56 1-17
+lib/cli/cliOptions.poku.js
+  s_4671ef3f9a91a8::t_7b32ea73acf8ec 178-208,210-211
+  s_4671ef3f9a91a8::t_e422af973ddc5d 209
+test/data/opencode/acme-opencode-v2/.opencode/command/deploy.md
+  s_4671ef3f9a91a8::t_78cb0990f5fc56 1-6
+lib/cli/jsBom.poku.js
+  s_4671ef3f9a91a8::t_61b9b31ea75c85 1706-1787
+test/data/opencode/acme-sdk-usage/README.md
+  s_4671ef3f9a91a8::t_78cb0990f5fc56 1-5
+test/data/opencode/acme-sdk-usage/src/agents.ts
+  s_4671ef3f9a91a8::t_78cb0990f5fc56 1-31
+test/data/opencode/acme-opencode-v2/.opencode/opencode.jsonc
+  s_4671ef3f9a91a8::t_78cb0990f5fc56 1-4
+test/data/opencode/acme-opencode-v2/.opencode/agents/security-reviewer.md
+  s_4671ef3f9a91a8::t_78cb0990f5fc56 1-10
+test/data/opencode/acme-opencode-v1/README.md
+  s_4671ef3f9a91a8::t_78cb0990f5fc56 1-5
+test/data/opencode/acme-opencode-v2/.opencode/commands/release.md
+  s_4671ef3f9a91a8::t_78cb0990f5fc56 1-6
+test/data/opencode/home-config/.config/opencode/plugins/notify.js
+  s_4671ef3f9a91a8::t_78cb0990f5fc56 1
+lib/inventory/aiInventory.js
+  s_4671ef3f9a91a8::t_eb05ec4fb137d2 179-201
+  s_4671ef3f9a91a8::t_032dd145f39493 176-178
+test/data/opencode/acme-opencode-v2/.opencode/agents/anything-goes.md
+  s_4671ef3f9a91a8::t_78cb0990f5fc56 1-10
+lib/cli/index.js
+  s_4671ef3f9a91a8::t_78776e0027fa0a 2927-2936
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "f4188a51e1c9822f60f186b1e27da4c5047c1c50",
+  "prompts": {},
+  "sessions": {
+    "s_4671ef3f9a91a8": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_5fa6478d-705a-48b3-b219-bfa09a2a24dd",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
