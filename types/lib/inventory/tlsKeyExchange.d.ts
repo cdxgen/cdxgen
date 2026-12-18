@@ -52,6 +52,19 @@
  * distribution nodejs package inherits only through the dependency graph.
  */
 /**
+ * Whether a toolchain carries the crypto/tls change the Go team shipped in
+ * Go 1.26.12, Go 1.27.5 and Go 1.28: P-384 and P-521 ahead of X25519 and
+ * P-256, the narrowed key-share list, and the tlskex and tlsauth settings.
+ * go.dev/doc/godebug names only the 1.27.5 backport, but
+ * src/crypto/tls/defaults.go at the go1.26.12 tag carries the same change
+ * (diffed against go1.26.11), and the internal/godebugs table there lists
+ * tlskex and tlsauth.
+ *
+ * @param {number[]} toolchain comparableVersion of the toolchain
+ * @returns {boolean}
+ */
+export declare function hasTlsPqcBackport(toolchain: number[]): boolean;
+/**
  * The leading numeric segments of a version string, so comparisons ignore a
  * distro suffix, an epoch ("1:3.5.8-1.el9_8"), a build ("25.0.5+12") or an
  * update level ("1.8.0_392"), and accept the "go" prefix of Go build

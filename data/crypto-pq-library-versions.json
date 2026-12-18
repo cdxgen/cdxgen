@@ -1,5 +1,5 @@
 {
-  "$comment": "First version of each crypto library whose published packages offer a post-quantum API (#5008). A row states the implementation, the first version carrying the API, the release that proves it, and the package coordinates it matches: purl type, the namespaces it accepts (the Maven group; an empty string for a purl without one) and the package names, with the package that replaces a discontinued one (successors). A library with no row claims nothing. Bouncy Castle Java 1.79 is the first release with the FIPS-named ML-KEM, ML-DSA (including pre-hash) and SLH-DSA in the provider and lightweight API (https://www.bouncycastle.org/resources/latest-nist-pqc-standards-and-more-bouncy-castle-java-1-79/); bcprov-jdk15on stopped at 1.70, so a project on it moves to bcprov-jdk18on 1.79 or later. pyca/cryptography 47.0.0 added the ML-KEM and ML-DSA modules for builds against AWS-LC or BoringSSL only, and 48.0.0 is the first release whose PyPI wheels (built with OpenSSL 3.5 or later) expose them (https://cryptography.io/en/latest/changelog/). Go 1.24 added crypto/mlkem and the default X25519MLKEM768 TLS key exchange (https://go.dev/doc/go1.24); its standard library appears as pkg:golang/stdlib, and the toolchain as pkg:golang/go or pkg:generic/go.",
+  "$comment": "First version of each crypto library whose published packages offer a post-quantum API (#5008). A row states the implementation, the first version carrying the API, the release that proves it, and the package coordinates it matches: purl type, the namespaces it accepts (the Maven group; an empty string for a purl without one) and the package names, with the package that replaces a discontinued one (successors). A library with no row claims nothing. Bouncy Castle Java 1.79 is the first release with the FIPS-named ML-KEM, ML-DSA (including pre-hash) and SLH-DSA in the provider and lightweight API (https://www.bouncycastle.org/resources/latest-nist-pqc-standards-and-more-bouncy-castle-java-1-79/); bcprov-jdk15on stopped at 1.70, so a project on it moves to bcprov-jdk18on 1.79 or later. pyca/cryptography 47.0.0 added the ML-KEM and ML-DSA modules for builds against AWS-LC or BoringSSL only, and 48.0.0 is the first release whose PyPI wheels (built with OpenSSL 3.5 or later) expose them (https://cryptography.io/en/latest/changelog/). Go 1.24 added crypto/mlkem and the default X25519MLKEM768 TLS key exchange (https://go.dev/doc/go1.24); its standard library appears as pkg:golang/stdlib, and the toolchain as pkg:golang/go or pkg:generic/go. golang.org/x/crypto offers its post-quantum API in stages, so its row records the first one only: the mlkem768x25519-sha256 key exchange from v0.38.0, which builds only with Go 1.24 or later (https://go.dev/blog/go-256ecc-pqc). The standalone ML-DSA SSH keys of v0.58.0 and the ssh-mldsa44-ed25519 composite of v0.60.0 (built with Go 1.27 or later, accepted by OpenSSH 10.6 or later) have no row, because the table states one firstPqVersion per package and v0.38.0 already offers a post-quantum API; the facts live here.",
   "libraries": [
     {
       "id": "bcprov@1.79",
@@ -46,6 +46,25 @@
         "ML-DSA"
       ],
       "source": "https://cryptography.io/en/latest/changelog/"
+    },
+    {
+      "id": "x/crypto@0.38.0",
+      "packages": [
+        {
+          "purlType": "golang",
+          "names": [
+            "crypto"
+          ],
+          "namespaces": [
+            "golang.org/x"
+          ]
+        }
+      ],
+      "firstPqVersion": "0.38.0",
+      "algorithms": [
+        "ML-KEM"
+      ],
+      "source": "https://go.dev/blog/go-256ecc-pqc"
     },
     {
       "id": "go@1.24",
