@@ -1,0 +1,51 @@
+bin/repl.js
+  s_0e400cbf229c2b::t_61e453e491ce83 1462
+lib/inventory/display.js
+  s_0e400cbf229c2b::t_7984f31dab6bd4 2359
+lib/audit/reporters.js
+  s_0e400cbf229c2b::t_49e4b0e0f93302 877
+docs/REPL.md
+  s_0e400cbf229c2b::t_7984f31dab6bd4 178
+  s_0e400cbf229c2b::t_49e4b0e0f93302 74
+lib/inventory/pqcView.js
+  s_0e400cbf229c2b::t_1432814cd01590 189-191
+  s_0e400cbf229c2b::t_b1893541fbdff3 192-193
+  s_0e400cbf229c2b::t_2a49c82d1157df 436,443-446,454-477
+  s_0e400cbf229c2b::t_d43a8537bbd6af 363
+  s_0e400cbf229c2b::t_338d5ec4b8ded8 3-4,15-20
+  s_0e400cbf229c2b::t_ccc096ec86e268 194
+lib/inventory/pqcView.poku.js
+  s_0e400cbf229c2b::t_8d0fb3963c091c 1006-1008,1010-1039,1044-1053,1055-1066,1068-1074,1079-1100,1107-1171
+  s_0e400cbf229c2b::t_b1893541fbdff3 1040-1043,1054,1101-1106
+  s_0e400cbf229c2b::t_24661912bce33c 1009
+  s_0e400cbf229c2b::t_935887653dc779 32,59
+  s_0e400cbf229c2b::t_a1c273a8c1b3f8 1067,1075-1078
+  s_0e400cbf229c2b::t_b644da550d6c41 1172
+docs/PQC_MIGRATION.md
+  s_0e400cbf229c2b::t_49e4b0e0f93302 34,146
+  s_0e400cbf229c2b::t_c6967007d89a2c 81-90,233-243
+  s_0e400cbf229c2b::t_64c69750687b4e 244
+docs/LESSON35.md
+  s_0e400cbf229c2b::t_b437cb8c10940a 139-140,217-218
+lib/inventory/cryptoIdentity.js
+  s_0e400cbf229c2b::t_ead18b2c263def 318-321,323-357
+  s_0e400cbf229c2b::t_b1893541fbdff3 322
+test/data/cbom-mtc-unsigned.cdx.json
+  s_0e400cbf229c2b::t_3f2381c436a8e0 62,64-68,73-74,76-80,100
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "ce0edaecafe8a4edddbd776e1694bbd30abe162e",
+  "prompts": {},
+  "sessions": {
+    "s_0e400cbf229c2b": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_ad1c01b6-5666-4da6-9a34-d3e9e8b41de6",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
