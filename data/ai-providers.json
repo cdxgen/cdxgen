@@ -20,7 +20,7 @@
         "api.claudin.io"
       ],
       "defaultEndpoint": "https://api.claudin.io/v1",
-      "providerUrl": "https://claudin.io",
+      "providerUrl": "https://api.claudin.io/v1",
       "sourceUrl": "https://claudin.io",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -60,7 +60,7 @@
         "api.tokenlab.amd.com"
       ],
       "defaultEndpoint": "https://api.tokenlab.amd.com/v1",
-      "providerUrl": "https://notebooks.amd.com/tokenlab",
+      "providerUrl": "https://api.tokenlab.amd.com/v1",
       "sourceUrl": "https://notebooks.amd.com/tokenlab",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -99,7 +99,7 @@
         "inference.runanywhere.ai"
       ],
       "defaultEndpoint": "https://inference.runanywhere.ai/v1",
-      "providerUrl": "https://docs.runanywhere.ai/wally-cloud/api",
+      "providerUrl": "https://inference.runanywhere.ai/v1",
       "sourceUrl": "https://docs.runanywhere.ai/wally-cloud/api",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -138,7 +138,7 @@
         "api.node.humainaic.com"
       ],
       "defaultEndpoint": "https://api.node.humainaic.com/v1",
-      "providerUrl": "https://platform.node.humain.com",
+      "providerUrl": "https://api.node.humainaic.com/v1",
       "sourceUrl": "https://platform.node.humain.com",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -174,7 +174,7 @@
         "api.inferall.ai"
       ],
       "defaultEndpoint": "https://api.inferall.ai/v1",
-      "providerUrl": "https://inferall.ai/docs",
+      "providerUrl": "https://api.inferall.ai/v1",
       "sourceUrl": "https://inferall.ai/docs",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -208,7 +208,7 @@
         "inference.us-west.modal.direct"
       ],
       "defaultEndpoint": "https://inference.us-west.modal.direct/v1",
-      "providerUrl": "https://modal.com/docs/guide/endpoints",
+      "providerUrl": "https://inference.us-west.modal.direct/v1",
       "sourceUrl": "https://modal.com/docs/guide/endpoints",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -253,7 +253,7 @@
         "aistupidlevel.info"
       ],
       "defaultEndpoint": "https://aistupidlevel.info/v1",
-      "providerUrl": "https://aistupidlevel.info/router/docs",
+      "providerUrl": "https://aistupidlevel.info/v1",
       "sourceUrl": "https://aistupidlevel.info/router/docs",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -292,7 +292,7 @@
         "api.elevenlabs.io"
       ],
       "defaultEndpoint": "https://api.elevenlabs.io",
-      "providerUrl": "https://elevenlabs.io/docs/overview/models",
+      "providerUrl": "https://api.elevenlabs.io",
       "sourceUrl": "https://elevenlabs.io/docs/overview/models",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -327,7 +327,7 @@
         "pass.wafer.ai"
       ],
       "defaultEndpoint": "https://pass.wafer.ai/v1",
-      "providerUrl": "https://docs.wafer.ai/serverless/models",
+      "providerUrl": "https://pass.wafer.ai/v1",
       "sourceUrl": "https://docs.wafer.ai/serverless/models",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -366,7 +366,7 @@
         "cloud-api.near.ai"
       ],
       "defaultEndpoint": "https://cloud-api.near.ai/v1",
-      "providerUrl": "https://docs.near.ai/",
+      "providerUrl": "https://cloud-api.near.ai/v1",
       "sourceUrl": "https://docs.near.ai/",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -418,7 +418,7 @@
         "inference.phala.com"
       ],
       "defaultEndpoint": "https://inference.phala.com/v1",
-      "providerUrl": "https://docs.phala.com/phala-cloud/confidential-ai/confidential-model/confidential-ai-api",
+      "providerUrl": "https://inference.phala.com/v1",
       "sourceUrl": "https://docs.phala.com/phala-cloud/confidential-ai/confidential-model/confidential-ai-api",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -461,7 +461,7 @@
         "api.intelligence.io.solutions"
       ],
       "defaultEndpoint": "https://api.intelligence.io.solutions/api/v1",
-      "providerUrl": "https://io.net/docs/guides/intelligence/io-intelligence",
+      "providerUrl": "https://api.intelligence.io.solutions/api/v1",
       "sourceUrl": "https://io.net/docs/guides/intelligence/io-intelligence",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -501,7 +501,6 @@
         "api.cloudflare.com",
         "gateway.ai.cloudflare.com"
       ],
-      "providerUrl": "https://developers.cloudflare.com/ai-gateway/",
       "sourceUrl": "https://developers.cloudflare.com/ai-gateway/",
       "lastUpdated": "2026-12-17",
       "tenantScoped": true,
@@ -555,7 +554,7 @@
         "api.minimax.cn"
       ],
       "defaultEndpoint": "https://api.minimax.cn/v1",
-      "providerUrl": "https://platform.minimaxi.com/docs/token-plan/intro",
+      "providerUrl": "https://api.minimax.cn/v1",
       "sourceUrl": "https://platform.minimaxi.com/docs/token-plan/intro",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -612,7 +611,7 @@
         "api.aipowergrid.io"
       ],
       "defaultEndpoint": "https://api.aipowergrid.io/v1",
-      "providerUrl": "https://aipowergrid.io/docs/integrations",
+      "providerUrl": "https://api.aipowergrid.io/v1",
       "sourceUrl": "https://aipowergrid.io/docs/integrations",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -648,7 +647,7 @@
         "llm.chutes.ai"
       ],
       "defaultEndpoint": "https://llm.chutes.ai/v1",
-      "providerUrl": "https://llm.chutes.ai/v1/models",
+      "providerUrl": "https://llm.chutes.ai/v1",
       "sourceUrl": "https://llm.chutes.ai/v1/models",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -687,7 +686,7 @@
         "coding-intl.dashscope.aliyuncs.com"
       ],
       "defaultEndpoint": "https://coding-intl.dashscope.aliyuncs.com/v1",
-      "providerUrl": "https://www.alibabacloud.com/help/en/model-studio/coding-plan",
+      "providerUrl": "https://coding-intl.dashscope.aliyuncs.com/v1",
       "sourceUrl": "https://www.alibabacloud.com/help/en/model-studio/coding-plan",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -729,7 +728,7 @@
         "api.cloudcode.one"
       ],
       "defaultEndpoint": "https://api.cloudcode.one/v1",
-      "providerUrl": "https://cloudcode.one",
+      "providerUrl": "https://api.cloudcode.one/v1",
       "sourceUrl": "https://cloudcode.one",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -768,7 +767,7 @@
         "api.sambanova.ai"
       ],
       "defaultEndpoint": "https://api.sambanova.ai/v1",
-      "providerUrl": "https://docs.sambanova.ai/cloud/docs/get-started/supported-models",
+      "providerUrl": "https://api.sambanova.ai/v1",
       "sourceUrl": "https://docs.sambanova.ai/cloud/docs/get-started/supported-models",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -806,7 +805,7 @@
         "api.jiekou.ai"
       ],
       "defaultEndpoint": "https://api.jiekou.ai/openai",
-      "providerUrl": "https://docs.jiekou.ai/docs/support/quickstart?utm_source=github_models.dev",
+      "providerUrl": "https://api.jiekou.ai/openai",
       "sourceUrl": "https://docs.jiekou.ai/docs/support/quickstart?utm_source=github_models.dev",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -845,7 +844,7 @@
         "api.kimi.com"
       ],
       "defaultEndpoint": "https://api.kimi.com/coding/v1",
-      "providerUrl": "https://www.kimi.com/code/docs/en/kimi-code/models.html",
+      "providerUrl": "https://api.kimi.com/coding/v1",
       "sourceUrl": "https://www.kimi.com/code/docs/en/kimi-code/models.html",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -890,7 +889,7 @@
         "api.mallardai.co.uk"
       ],
       "defaultEndpoint": "https://api.mallardai.co.uk/v1",
-      "providerUrl": "https://mallardai.co.uk/docs/",
+      "providerUrl": "https://api.mallardai.co.uk/v1",
       "sourceUrl": "https://mallardai.co.uk/docs/",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -925,7 +924,7 @@
         "api.302.ai"
       ],
       "defaultEndpoint": "https://api.302.ai/v1",
-      "providerUrl": "https://doc.302.ai",
+      "providerUrl": "https://api.302.ai/v1",
       "sourceUrl": "https://doc.302.ai",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -965,7 +964,7 @@
         "developer.amd.com.cn"
       ],
       "defaultEndpoint": "https://developer.amd.com.cn/radeon/api/v1",
-      "providerUrl": "https://developer.amd.com.cn/radeon/tokenfactory",
+      "providerUrl": "https://developer.amd.com.cn/radeon/api/v1",
       "sourceUrl": "https://developer.amd.com.cn/radeon/tokenfactory",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -1012,7 +1011,7 @@
         "api.typesafe.ai"
       ],
       "defaultEndpoint": "https://api.typesafe.ai/v1",
-      "providerUrl": "https://docs.typesafe.ai/models",
+      "providerUrl": "https://api.typesafe.ai/v1",
       "sourceUrl": "https://docs.typesafe.ai/models",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -1046,7 +1045,7 @@
         "api.openai-compat.model-serving.eu01.onstackit.cloud"
       ],
       "defaultEndpoint": "https://api.openai-compat.model-serving.eu01.onstackit.cloud/v1",
-      "providerUrl": "https://docs.stackit.cloud/products/data-and-ai/ai-model-serving/basics/available-shared-models",
+      "providerUrl": "https://api.openai-compat.model-serving.eu01.onstackit.cloud/v1",
       "sourceUrl": "https://docs.stackit.cloud/products/data-and-ai/ai-model-serving/basics/available-shared-models",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -1088,7 +1087,7 @@
         "vancine.com"
       ],
       "defaultEndpoint": "https://vancine.com/v1",
-      "providerUrl": "https://vancine.com/docs",
+      "providerUrl": "https://vancine.com/v1",
       "sourceUrl": "https://vancine.com/docs",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -1127,7 +1126,7 @@
         "api.empiriolabs.ai"
       ],
       "defaultEndpoint": "https://api.empiriolabs.ai/v1",
-      "providerUrl": "https://docs.empiriolabs.ai",
+      "providerUrl": "https://api.empiriolabs.ai/v1",
       "sourceUrl": "https://docs.empiriolabs.ai",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -1166,7 +1165,7 @@
         "api.edenai.run"
       ],
       "defaultEndpoint": "https://api.edenai.run/v3",
-      "providerUrl": "https://docs.edenai.co",
+      "providerUrl": "https://api.edenai.run/v3",
       "sourceUrl": "https://docs.edenai.co",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -1208,7 +1207,7 @@
         "api.sparrowcodes.com"
       ],
       "defaultEndpoint": "https://api.sparrowcodes.com/v1",
-      "providerUrl": "https://sparrowcodes.com/models",
+      "providerUrl": "https://api.sparrowcodes.com/v1",
       "sourceUrl": "https://sparrowcodes.com/models",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -1247,7 +1246,7 @@
         "gisoo.pro"
       ],
       "defaultEndpoint": "https://gisoo.pro/api/v1",
-      "providerUrl": "https://gisoo.pro/docs/models",
+      "providerUrl": "https://gisoo.pro/api/v1",
       "sourceUrl": "https://gisoo.pro/docs/models",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -1286,7 +1285,7 @@
         "api.gmi-serving.com"
       ],
       "defaultEndpoint": "https://api.gmi-serving.com/v1",
-      "providerUrl": "https://docs.gmicloud.ai/inference-engine/api-reference/llm-api-reference",
+      "providerUrl": "https://api.gmi-serving.com/v1",
       "sourceUrl": "https://docs.gmicloud.ai/inference-engine/api-reference/llm-api-reference",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -1327,7 +1326,7 @@
         "api.fastrouter.ai"
       ],
       "defaultEndpoint": "https://go.fastrouter.ai/api/v1",
-      "providerUrl": "https://fastrouter.ai/models",
+      "providerUrl": "https://go.fastrouter.ai/api/v1",
       "sourceUrl": "https://fastrouter.ai/models",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -1373,7 +1372,7 @@
         "api.longcat.chat"
       ],
       "defaultEndpoint": "https://api.longcat.chat/openai",
-      "providerUrl": "https://longcat.chat/platform/docs/",
+      "providerUrl": "https://api.longcat.chat/openai",
       "sourceUrl": "https://longcat.chat/platform/docs/",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -1415,7 +1414,7 @@
         "api.moonshot.cn"
       ],
       "defaultEndpoint": "https://api.moonshot.cn/v1",
-      "providerUrl": "https://platform.kimi.com/docs/api/chat",
+      "providerUrl": "https://api.moonshot.cn/v1",
       "sourceUrl": "https://platform.kimi.com/docs/api/chat",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -1460,7 +1459,7 @@
         "oai.endpoints.kepler.ai.cloud.ovh.net"
       ],
       "defaultEndpoint": "https://oai.endpoints.kepler.ai.cloud.ovh.net/v1",
-      "providerUrl": "https://www.ovhcloud.com/en/public-cloud/ai-endpoints/catalog//",
+      "providerUrl": "https://oai.endpoints.kepler.ai.cloud.ovh.net/v1",
       "sourceUrl": "https://www.ovhcloud.com/en/public-cloud/ai-endpoints/catalog//",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -1499,7 +1498,7 @@
         "ai-gateway.vercel.sh"
       ],
       "defaultEndpoint": "https://ai-gateway.vercel.sh/v1",
-      "providerUrl": "https://github.com/vercel/ai/tree/5eb85cc45a259553501f535b8ac79a77d0e79223/packages/gateway",
+      "providerUrl": "https://ai-gateway.vercel.sh/v1",
       "sourceUrl": "https://github.com/vercel/ai/tree/5eb85cc45a259553501f535b8ac79a77d0e79223/packages/gateway",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -1563,7 +1562,7 @@
         "api.cheapaimodel.ai"
       ],
       "defaultEndpoint": "https://api.cheapaimodel.ai/v1",
-      "providerUrl": "https://cheapaimodel.ai/docs",
+      "providerUrl": "https://api.cheapaimodel.ai/v1",
       "sourceUrl": "https://cheapaimodel.ai/docs",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -1602,7 +1601,7 @@
         "api.tokenfactory.nebius.com"
       ],
       "defaultEndpoint": "https://api.tokenfactory.nebius.com/v1",
-      "providerUrl": "https://docs.tokenfactory.nebius.com/",
+      "providerUrl": "https://api.tokenfactory.nebius.com/v1",
       "sourceUrl": "https://docs.tokenfactory.nebius.com/",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -1647,7 +1646,7 @@
         "api.tokenify.dev"
       ],
       "defaultEndpoint": "https://api.tokenify.dev/v1",
-      "providerUrl": "https://www.tokenify.dev/docs/",
+      "providerUrl": "https://api.tokenify.dev/v1",
       "sourceUrl": "https://www.tokenify.dev/docs/",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -1686,7 +1685,7 @@
         "inference.generativeai.us-chicago-1.oci.oraclecloud.com"
       ],
       "defaultEndpoint": "https://inference.generativeai.us-chicago-1.oci.oraclecloud.com/openai/v1",
-      "providerUrl": "https://docs.oracle.com/en-us/iaas/Content/generative-ai/pretrained-models.htm",
+      "providerUrl": "https://inference.generativeai.us-chicago-1.oci.oraclecloud.com/openai/v1",
       "sourceUrl": "https://docs.oracle.com/en-us/iaas/Content/generative-ai/pretrained-models.htm",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -1725,7 +1724,7 @@
         "api.ambient.xyz"
       ],
       "defaultEndpoint": "https://api.ambient.xyz/v1",
-      "providerUrl": "https://ambient.xyz",
+      "providerUrl": "https://api.ambient.xyz/v1",
       "sourceUrl": "https://ambient.xyz",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -1764,7 +1763,7 @@
         "api.subconscious.dev"
       ],
       "defaultEndpoint": "https://api.subconscious.dev/v1",
-      "providerUrl": "https://docs.subconscious.dev",
+      "providerUrl": "https://api.subconscious.dev/v1",
       "sourceUrl": "https://docs.subconscious.dev",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -1800,7 +1799,7 @@
         "api.scx.ai"
       ],
       "defaultEndpoint": "https://api.scx.ai/v1",
-      "providerUrl": "https://platform.scx.ai/docs",
+      "providerUrl": "https://api.scx.ai/v1",
       "sourceUrl": "https://platform.scx.ai/docs",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -1839,7 +1838,7 @@
         "api.nodecode.ai"
       ],
       "defaultEndpoint": "https://api.nodecode.ai/v1",
-      "providerUrl": "https://nodecode.ai/docs/cyber",
+      "providerUrl": "https://api.nodecode.ai/v1",
       "sourceUrl": "https://nodecode.ai/docs/cyber",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -1880,7 +1879,7 @@
         "api.anyapi.ai"
       ],
       "defaultEndpoint": "https://api.anyapi.ai/v1",
-      "providerUrl": "https://docs.anyapi.ai",
+      "providerUrl": "https://api.anyapi.ai/v1",
       "sourceUrl": "https://docs.anyapi.ai",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -1919,7 +1918,7 @@
         "api.rayline.ai"
       ],
       "defaultEndpoint": "https://api.rayline.ai/v1",
-      "providerUrl": "https://docs.rayline.ai/tools/opencode",
+      "providerUrl": "https://api.rayline.ai/v1",
       "sourceUrl": "https://docs.rayline.ai/tools/opencode",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -1955,7 +1954,7 @@
         "api.modular.com"
       ],
       "defaultEndpoint": "https://api.modular.com/v1",
-      "providerUrl": "https://docs.modular.com/models",
+      "providerUrl": "https://api.modular.com/v1",
       "sourceUrl": "https://docs.modular.com/models",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -1994,7 +1993,7 @@
         "aki.io"
       ],
       "defaultEndpoint": "https://aki.io/openai/v1",
-      "providerUrl": "https://aki.io/docs/",
+      "providerUrl": "https://aki.io/openai/v1",
       "sourceUrl": "https://aki.io/docs/",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -2033,7 +2032,7 @@
         "api.teamorouter.com"
       ],
       "defaultEndpoint": "https://api.teamorouter.com/v1",
-      "providerUrl": "https://teamorouter.com/docs/api-integration",
+      "providerUrl": "https://api.teamorouter.com/v1",
       "sourceUrl": "https://teamorouter.com/docs/api-integration",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -2078,7 +2077,7 @@
         "www.ruapi.ai"
       ],
       "defaultEndpoint": "https://www.ruapi.ai/v1",
-      "providerUrl": "https://www.ruapi.ai/pricing?lng=en",
+      "providerUrl": "https://www.ruapi.ai/v1",
       "sourceUrl": "https://www.ruapi.ai/pricing?lng=en",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -2133,7 +2132,6 @@
         "wss://${GOOGLE_VERTEX_ENDPOINT}/ws/google.cloud.aiplatform.v1.LlmBidiService",
         "https://${GOOGLE_VERTEX_ENDPOINT}/v1/projects/${GOOGLE_VERTEX_PROJECT}/locations/${GOOGLE_VERTEX_LOCATION}/endpoints/openapi"
       ],
-      "providerUrl": "https://cloud.google.com/vertex-ai/generative-ai/docs/models",
       "sourceUrl": "https://cloud.google.com/vertex-ai/generative-ai/docs/models",
       "lastUpdated": "2026-12-17",
       "tenantScoped": true,
@@ -2206,7 +2204,7 @@
         "api.butlercompute.com"
       ],
       "defaultEndpoint": "https://api.butlercompute.com/v1",
-      "providerUrl": "https://butlercompute.com/platform/",
+      "providerUrl": "https://api.butlercompute.com/v1",
       "sourceUrl": "https://butlercompute.com/platform/",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -2241,7 +2239,7 @@
         "llm.kimchi.dev"
       ],
       "defaultEndpoint": "https://llm.kimchi.dev/openai/v1",
-      "providerUrl": "https://docs.kimchi.dev/docs/model-apis-pricing",
+      "providerUrl": "https://llm.kimchi.dev/openai/v1",
       "sourceUrl": "https://docs.kimchi.dev/docs/model-apis-pricing",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -2280,7 +2278,7 @@
         "inference.verda.com"
       ],
       "defaultEndpoint": "https://inference.verda.com/v1",
-      "providerUrl": "https://docs.verda.com/inference/quickstart/",
+      "providerUrl": "https://inference.verda.com/v1",
       "sourceUrl": "https://docs.verda.com/inference/quickstart/",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -2317,7 +2315,7 @@
         "opencode.ai"
       ],
       "defaultEndpoint": "https://opencode.ai/inference/openai/v1",
-      "providerUrl": "https://opencode.ai/v2/docs/console/models/",
+      "providerUrl": "https://opencode.ai/inference/openai/v1",
       "sourceUrl": "https://opencode.ai/v2/docs/console/models/",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -2400,7 +2398,7 @@
         "api.keln.ai"
       ],
       "defaultEndpoint": "https://api.keln.ai/v1",
-      "providerUrl": "https://docs.keln.ai/models-pricing/",
+      "providerUrl": "https://api.keln.ai/v1",
       "sourceUrl": "https://docs.keln.ai/models-pricing/",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -2439,7 +2437,7 @@
         "api.siliconflow.cn"
       ],
       "defaultEndpoint": "https://api.siliconflow.cn/v1",
-      "providerUrl": "https://cloud.siliconflow.com/models",
+      "providerUrl": "https://api.siliconflow.cn/v1",
       "sourceUrl": "https://cloud.siliconflow.com/models",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -2478,7 +2476,7 @@
         "api.klavo.ru"
       ],
       "defaultEndpoint": "https://api.klavo.ru/v1",
-      "providerUrl": "https://ai.klavo.ru/docs",
+      "providerUrl": "https://api.klavo.ru/v1",
       "sourceUrl": "https://ai.klavo.ru/docs",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -2518,7 +2516,7 @@
         "integrate.api.nvidia.com"
       ],
       "defaultEndpoint": "https://integrate.api.nvidia.com/v1",
-      "providerUrl": "https://docs.api.nvidia.com/nim/",
+      "providerUrl": "https://integrate.api.nvidia.com/v1",
       "sourceUrl": "https://docs.api.nvidia.com/nim/",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -2568,7 +2566,7 @@
         "api.munito.ai"
       ],
       "defaultEndpoint": "https://api.munito.ai/inference/v1",
-      "providerUrl": "https://docs.munito.ai/models",
+      "providerUrl": "https://api.munito.ai/inference/v1",
       "sourceUrl": "https://docs.munito.ai/models",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -2600,7 +2598,7 @@
     "lm-studio": {
       "displayName": "LMStudio",
       "defaultEndpoint": "http://127.0.0.1:1234/v1",
-      "providerUrl": "https://lmstudio.ai/models",
+      "providerUrl": "http://127.0.0.1:1234/v1",
       "sourceUrl": "https://lmstudio.ai/models",
       "lastUpdated": "2026-12-17",
       "local": true,
@@ -2626,7 +2624,7 @@
         "llmtr.com"
       ],
       "defaultEndpoint": "https://llmtr.com/v1",
-      "providerUrl": "https://llmtr.com/docs",
+      "providerUrl": "https://llmtr.com/v1",
       "sourceUrl": "https://llmtr.com/docs",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -2665,7 +2663,7 @@
         "tokenhub.tencentmaas.com"
       ],
       "defaultEndpoint": "https://tokenhub.tencentmaas.com/v1",
-      "providerUrl": "https://cloud.tencent.com/document/product/1823/130050",
+      "providerUrl": "https://tokenhub.tencentmaas.com/v1",
       "sourceUrl": "https://cloud.tencent.com/document/product/1823/130050",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -2707,7 +2705,7 @@
         "api-sherlock.cloudferro.com"
       ],
       "defaultEndpoint": "https://api-sherlock.cloudferro.com/openai/v1",
-      "providerUrl": "https://docs.cloudferro.com/en/latest/sherlock/sherlock.html",
+      "providerUrl": "https://api-sherlock.cloudferro.com/openai/v1",
       "sourceUrl": "https://docs.cloudferro.com/en/latest/sherlock/sherlock.html",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -2745,7 +2743,7 @@
         "api.confidential.ai"
       ],
       "defaultEndpoint": "https://api.confidential.ai/v1",
-      "providerUrl": "https://confidential.ai/docs/inference-api/get-started",
+      "providerUrl": "https://api.confidential.ai/v1",
       "sourceUrl": "https://confidential.ai/docs/inference-api/get-started",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -2777,7 +2775,7 @@
         "kenari.id"
       ],
       "defaultEndpoint": "https://kenari.id/v1",
-      "providerUrl": "https://kenari.id/docs",
+      "providerUrl": "https://kenari.id/v1",
       "sourceUrl": "https://kenari.id/docs",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -2826,7 +2824,7 @@
         "api.inference.wandb.ai"
       ],
       "defaultEndpoint": "https://api.inference.wandb.ai/v1",
-      "providerUrl": "https://docs.coreweave.com/products/inference/serverless",
+      "providerUrl": "https://api.inference.wandb.ai/v1",
       "sourceUrl": "https://docs.coreweave.com/products/inference/serverless",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -2865,7 +2863,7 @@
         "api.mistral.ai"
       ],
       "defaultEndpoint": "https://api.mistral.ai/v1",
-      "providerUrl": "https://docs.mistral.ai/getting-started/models/",
+      "providerUrl": "https://api.mistral.ai/v1",
       "sourceUrl": "https://docs.mistral.ai/getting-started/models/",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -2915,7 +2913,7 @@
         "router.hostinger.com"
       ],
       "defaultEndpoint": "https://router.hostinger.com/v1",
-      "providerUrl": "https://www.hostinger.com/ai-router",
+      "providerUrl": "https://router.hostinger.com/v1",
       "sourceUrl": "https://www.hostinger.com/ai-router",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -2951,7 +2949,7 @@
         "tokenharbor.ai"
       ],
       "defaultEndpoint": "https://tokenharbor.ai/v1",
-      "providerUrl": "https://tokenharbor.ai/docs",
+      "providerUrl": "https://tokenharbor.ai/v1",
       "sourceUrl": "https://tokenharbor.ai/docs",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -2990,7 +2988,7 @@
         "api.vultrinference.com"
       ],
       "defaultEndpoint": "https://api.vultrinference.com/v1",
-      "providerUrl": "https://api.vultrinference.com/",
+      "providerUrl": "https://api.vultrinference.com/v1",
       "sourceUrl": "https://api.vultrinference.com/",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -3029,7 +3027,7 @@
         "api.llmgateway.io"
       ],
       "defaultEndpoint": "https://api.llmgateway.io/v1",
-      "providerUrl": "https://llmgateway.io/docs",
+      "providerUrl": "https://api.llmgateway.io/v1",
       "sourceUrl": "https://llmgateway.io/docs",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -3067,7 +3065,7 @@
     "lynkr": {
       "displayName": "Lynkr",
       "defaultEndpoint": "http://127.0.0.1:8081/v1",
-      "providerUrl": "https://github.com/Fast-Editor/Lynkr",
+      "providerUrl": "http://127.0.0.1:8081/v1",
       "sourceUrl": "https://github.com/Fast-Editor/Lynkr",
       "lastUpdated": "2026-12-17",
       "local": true,
@@ -3091,7 +3089,7 @@
         "api.tensorx.ai"
       ],
       "defaultEndpoint": "https://api.tensorx.ai/v1",
-      "providerUrl": "https://docs.tensorx.ai/",
+      "providerUrl": "https://api.tensorx.ai/v1",
       "sourceUrl": "https://docs.tensorx.ai/",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -3130,7 +3128,7 @@
         "api.tokenlab.sh"
       ],
       "defaultEndpoint": "https://api.tokenlab.sh/v1",
-      "providerUrl": "https://tokenlab.sh/docs",
+      "providerUrl": "https://api.tokenlab.sh/v1",
       "sourceUrl": "https://tokenlab.sh/docs",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -3165,7 +3163,7 @@
         "api.infersia.com"
       ],
       "defaultEndpoint": "https://api.infersia.com/v1",
-      "providerUrl": "https://infersia.com/models",
+      "providerUrl": "https://api.infersia.com/v1",
       "sourceUrl": "https://infersia.com/models",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -3204,7 +3202,7 @@
         "api.z.ai"
       ],
       "defaultEndpoint": "https://api.z.ai/api/coding/paas/v4",
-      "providerUrl": "https://docs.z.ai/devpack/overview",
+      "providerUrl": "https://api.z.ai/api/coding/paas/v4",
       "sourceUrl": "https://docs.z.ai/devpack/overview",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -3251,7 +3249,7 @@
         "api.perplexity.ai"
       ],
       "defaultEndpoint": "https://api.perplexity.ai",
-      "providerUrl": "https://docs.perplexity.ai",
+      "providerUrl": "https://api.perplexity.ai",
       "sourceUrl": "https://docs.perplexity.ai",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -3289,7 +3287,7 @@
         "api.ant-ling.com"
       ],
       "defaultEndpoint": "https://api.ant-ling.com/v1",
-      "providerUrl": "https://developer.ant-ling.com/zh-CN/docs",
+      "providerUrl": "https://api.ant-ling.com/v1",
       "sourceUrl": "https://developer.ant-ling.com/zh-CN/docs",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -3334,7 +3332,7 @@
         "api.reflection.ai"
       ],
       "defaultEndpoint": "https://api.reflection.ai/openai/v1",
-      "providerUrl": "https://developers.reflection.ai/models",
+      "providerUrl": "https://api.reflection.ai/openai/v1",
       "sourceUrl": "https://developers.reflection.ai/models",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -3369,7 +3367,7 @@
         "nano-gpt.com"
       ],
       "defaultEndpoint": "https://nano-gpt.com/api/v1",
-      "providerUrl": "https://docs.nano-gpt.com",
+      "providerUrl": "https://nano-gpt.com/api/v1",
       "sourceUrl": "https://docs.nano-gpt.com",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -3409,7 +3407,7 @@
         "api.z.ai"
       ],
       "defaultEndpoint": "https://api.z.ai/api/paas/v4",
-      "providerUrl": "https://docs.z.ai/guides/overview/pricing",
+      "providerUrl": "https://api.z.ai/api/paas/v4",
       "sourceUrl": "https://docs.z.ai/guides/overview/pricing",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -3463,7 +3461,7 @@
         "api.code.umans.ai"
       ],
       "defaultEndpoint": "https://api.code.umans.ai/v1",
-      "providerUrl": "https://app.umans.ai/offers/code/docs",
+      "providerUrl": "https://api.code.umans.ai/v1",
       "sourceUrl": "https://app.umans.ai/offers/code/docs",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -3506,7 +3504,7 @@
         "api.qhaigc.net"
       ],
       "defaultEndpoint": "https://api.qhaigc.net/v1",
-      "providerUrl": "https://www.qhaigc.net/docs",
+      "providerUrl": "https://api.qhaigc.net/v1",
       "sourceUrl": "https://www.qhaigc.net/docs",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -3545,7 +3543,7 @@
         "api-gateway.merge.dev"
       ],
       "defaultEndpoint": "https://api-gateway.merge.dev/v1/ai-sdk",
-      "providerUrl": "https://docs.merge.dev/merge-gateway",
+      "providerUrl": "https://api-gateway.merge.dev/v1/ai-sdk",
       "sourceUrl": "https://docs.merge.dev/merge-gateway",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -3592,7 +3590,7 @@
         "api.greenpt.ai"
       ],
       "defaultEndpoint": "https://api.greenpt.ai/v1",
-      "providerUrl": "https://docs.greenpt.ai",
+      "providerUrl": "https://api.greenpt.ai/v1",
       "sourceUrl": "https://docs.greenpt.ai",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -3638,7 +3636,7 @@
         "api.tokenrouter.com"
       ],
       "defaultEndpoint": "https://api.tokenrouter.com/v1",
-      "providerUrl": "https://www.tokenrouter.com/docs/tokenrouter-feature-guide/",
+      "providerUrl": "https://api.tokenrouter.com/v1",
       "sourceUrl": "https://www.tokenrouter.com/docs/tokenrouter-feature-guide/",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -3685,7 +3683,7 @@
         "api.moneo.one"
       ],
       "defaultEndpoint": "https://api.moneo.one/v1",
-      "providerUrl": "https://moneo.one/api.html",
+      "providerUrl": "https://api.moneo.one/v1",
       "sourceUrl": "https://moneo.one/api.html",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -3724,7 +3722,7 @@
         "openai.bothub.ru"
       ],
       "defaultEndpoint": "https://openai.bothub.ru/v1",
-      "providerUrl": "https://bothub.ru/models",
+      "providerUrl": "https://openai.bothub.ru/v1",
       "sourceUrl": "https://bothub.ru/models",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -3763,7 +3761,7 @@
         "adzukiai.com"
       ],
       "defaultEndpoint": "https://adzukiai.com/v1",
-      "providerUrl": "https://adzukiai.com/docs",
+      "providerUrl": "https://adzukiai.com/v1",
       "sourceUrl": "https://adzukiai.com/docs",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -3802,7 +3800,7 @@
         "router.bumo.ai"
       ],
       "defaultEndpoint": "https://router.bumo.ai/v1",
-      "providerUrl": "https://bumo.ai/docs/api",
+      "providerUrl": "https://router.bumo.ai/v1",
       "sourceUrl": "https://bumo.ai/docs/api",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -3841,7 +3839,7 @@
         "api.unorouter.com"
       ],
       "defaultEndpoint": "https://api.unorouter.com/v1",
-      "providerUrl": "https://unorouter.com/models",
+      "providerUrl": "https://api.unorouter.com/v1",
       "sourceUrl": "https://unorouter.com/models",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -3880,7 +3878,7 @@
         "llm.scalefrequency.com"
       ],
       "defaultEndpoint": "https://llm.scalefrequency.com/v2",
-      "providerUrl": "https://docs.miraiminds.co/v2/llm",
+      "providerUrl": "https://llm.scalefrequency.com/v2",
       "sourceUrl": "https://docs.miraiminds.co/v2/llm",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -3915,7 +3913,7 @@
         "api.modeloracle.com"
       ],
       "defaultEndpoint": "https://api.modeloracle.com/api/v1",
-      "providerUrl": "https://modeloracle.com/setup/",
+      "providerUrl": "https://api.modeloracle.com/api/v1",
       "sourceUrl": "https://modeloracle.com/setup/",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -3954,7 +3952,7 @@
         "api.modelarts-maas.com"
       ],
       "defaultEndpoint": "https://api.modelarts-maas.com/openai/v1",
-      "providerUrl": "https://support.huaweicloud.com/model-call-maas/model-call-021.html",
+      "providerUrl": "https://api.modelarts-maas.com/openai/v1",
       "sourceUrl": "https://support.huaweicloud.com/model-call-maas/model-call-021.html",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -3993,7 +3991,7 @@
         "api.deepseek.com"
       ],
       "defaultEndpoint": "https://api.deepseek.com",
-      "providerUrl": "https://api-docs.deepseek.com/quick_start/pricing",
+      "providerUrl": "https://api.deepseek.com",
       "sourceUrl": "https://api-docs.deepseek.com/quick_start/pricing",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -4037,7 +4035,7 @@
         "api.teapotrouter.com"
       ],
       "defaultEndpoint": "https://api.teapotrouter.com/v1",
-      "providerUrl": "https://teapotrouter.com/docs",
+      "providerUrl": "https://api.teapotrouter.com/v1",
       "sourceUrl": "https://teapotrouter.com/docs",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -4079,7 +4077,7 @@
         "api.abliteration.ai"
       ],
       "defaultEndpoint": "https://api.abliteration.ai/v1",
-      "providerUrl": "https://docs.abliteration.ai/models",
+      "providerUrl": "https://api.abliteration.ai/v1",
       "sourceUrl": "https://docs.abliteration.ai/models",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -4117,7 +4115,7 @@
         "api.saygm.com"
       ],
       "defaultEndpoint": "https://api.saygm.com/v1",
-      "providerUrl": "https://saygm.com",
+      "providerUrl": "https://api.saygm.com/v1",
       "sourceUrl": "https://saygm.com",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -4166,7 +4164,7 @@
         "api.kilo.ai"
       ],
       "defaultEndpoint": "https://api.kilo.ai/api/gateway",
-      "providerUrl": "https://kilo.ai",
+      "providerUrl": "https://api.kilo.ai/api/gateway",
       "sourceUrl": "https://kilo.ai",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -4207,7 +4205,7 @@
         "api.decisionmodels.io"
       ],
       "defaultEndpoint": "https://api.decisionmodels.io/v1",
-      "providerUrl": "https://decisionmodels.io/models",
+      "providerUrl": "https://api.decisionmodels.io/v1",
       "sourceUrl": "https://decisionmodels.io/models",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -4240,7 +4238,7 @@
         "jzstoken.com"
       ],
       "defaultEndpoint": "https://jzstoken.com/api/v1",
-      "providerUrl": "https://jzstoken.com",
+      "providerUrl": "https://jzstoken.com/api/v1",
       "sourceUrl": "https://jzstoken.com",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -4279,7 +4277,7 @@
         "api.inference.net"
       ],
       "defaultEndpoint": "https://api.inference.net/v1",
-      "providerUrl": "https://inference.net/models/",
+      "providerUrl": "https://api.inference.net/v1",
       "sourceUrl": "https://inference.net/models/",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -4316,7 +4314,7 @@
         "api.lab.vispark.in"
       ],
       "defaultEndpoint": "https://api.lab.vispark.in/v1",
-      "providerUrl": "https://lab.vispark.in/#vision",
+      "providerUrl": "https://api.lab.vispark.in/v1",
       "sourceUrl": "https://lab.vispark.in/#vision",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -4353,7 +4351,7 @@
         "api.ezkielyna.store"
       ],
       "defaultEndpoint": "https://api.ezkielyna.store/v1",
-      "providerUrl": "https://ezkielyna.store/models",
+      "providerUrl": "https://api.ezkielyna.store/v1",
       "sourceUrl": "https://ezkielyna.store/models",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -4392,7 +4390,7 @@
         "api.uplinkswitch.com"
       ],
       "defaultEndpoint": "https://api.uplinkswitch.com/v1",
-      "providerUrl": "https://uplinkswitch.ai/models",
+      "providerUrl": "https://api.uplinkswitch.com/v1",
       "sourceUrl": "https://uplinkswitch.ai/models",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -4431,7 +4429,7 @@
         "cheapllm.shop"
       ],
       "defaultEndpoint": "https://cheapllm.shop/v1",
-      "providerUrl": "https://cheapllm.shop/docs",
+      "providerUrl": "https://cheapllm.shop/v1",
       "sourceUrl": "https://cheapllm.shop/docs",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -4466,7 +4464,7 @@
         "api.venice.ai"
       ],
       "defaultEndpoint": "https://api.venice.ai/api/v1",
-      "providerUrl": "https://docs.venice.ai",
+      "providerUrl": "https://api.venice.ai/api/v1",
       "sourceUrl": "https://docs.venice.ai",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -4508,7 +4506,7 @@
         "api.isoquant.ai"
       ],
       "defaultEndpoint": "https://api.isoquant.ai/v1",
-      "providerUrl": "https://isoquant.ai/docs",
+      "providerUrl": "https://api.isoquant.ai/v1",
       "sourceUrl": "https://isoquant.ai/docs",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -4549,7 +4547,6 @@
       "hosts": [
         "api.infomaniak.com"
       ],
-      "providerUrl": "https://www.infomaniak.com/en/hosting/ai-services/open-source-models",
       "sourceUrl": "https://www.infomaniak.com/en/hosting/ai-services/open-source-models",
       "lastUpdated": "2026-12-17",
       "tenantScoped": true,
@@ -4593,7 +4590,7 @@
         "api.iteracompute.com"
       ],
       "defaultEndpoint": "https://api.iteracompute.com/v1",
-      "providerUrl": "https://iteracompute.com/docs.html",
+      "providerUrl": "https://api.iteracompute.com/v1",
       "sourceUrl": "https://iteracompute.com/docs.html",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -4633,7 +4630,7 @@
         "huggingface.co"
       ],
       "defaultEndpoint": "https://router.huggingface.co/v1",
-      "providerUrl": "https://huggingface.co/docs/inference-providers",
+      "providerUrl": "https://router.huggingface.co/v1",
       "sourceUrl": "https://huggingface.co/docs/inference-providers",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -4678,7 +4675,7 @@
         "api.inceptron.io"
       ],
       "defaultEndpoint": "https://api.inceptron.io/v1",
-      "providerUrl": "https://docs.inceptron.io",
+      "providerUrl": "https://api.inceptron.io/v1",
       "sourceUrl": "https://docs.inceptron.io",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -4717,7 +4714,7 @@
         "api.withhopper.com"
       ],
       "defaultEndpoint": "https://api.withhopper.com/v1",
-      "providerUrl": "https://withhopper.com/agents/deepseek-v4.1-flash-1017",
+      "providerUrl": "https://api.withhopper.com/v1",
       "sourceUrl": "https://withhopper.com/agents/deepseek-v4.1-flash-1017",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -4756,7 +4753,7 @@
         "api.anthropic.com"
       ],
       "defaultEndpoint": "https://api.anthropic.com/v1",
-      "providerUrl": "https://docs.anthropic.com/en/docs/about-claude/models",
+      "providerUrl": "https://api.anthropic.com/v1",
       "sourceUrl": "https://docs.anthropic.com/en/docs/about-claude/models",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -4798,7 +4795,7 @@
         "ark.cn-beijing.volces.com"
       ],
       "defaultEndpoint": "https://ark.cn-beijing.volces.com/api/v3",
-      "providerUrl": "https://www.volcengine.com/docs/82379/1330310",
+      "providerUrl": "https://ark.cn-beijing.volces.com/api/v3",
       "sourceUrl": "https://www.volcengine.com/docs/82379/1330310",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -4846,7 +4843,7 @@
         "api.minimax.cn"
       ],
       "defaultEndpoint": "https://api.minimax.cn/v1",
-      "providerUrl": "https://platform.minimax.cn/docs/guides/quickstart-preparation",
+      "providerUrl": "https://api.minimax.cn/v1",
       "sourceUrl": "https://platform.minimax.cn/docs/guides/quickstart-preparation",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -4902,7 +4899,7 @@
         "api.koscompute.com"
       ],
       "defaultEndpoint": "https://api.koscompute.com/v1",
-      "providerUrl": "https://api.koscompute.com/docs/",
+      "providerUrl": "https://api.koscompute.com/v1",
       "sourceUrl": "https://api.koscompute.com/docs/",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -4937,7 +4934,7 @@
         "cc.freemodel.dev"
       ],
       "defaultEndpoint": "https://cc.freemodel.dev/v1",
-      "providerUrl": "https://freemodel.dev",
+      "providerUrl": "https://cc.freemodel.dev/v1",
       "sourceUrl": "https://freemodel.dev",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -4981,7 +4978,6 @@
         "bedrock-runtime.${aws_region}.amazonaws.com",
         "bedrock-mantle.${aws_region}.api.aws"
       ],
-      "providerUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/models-supported.html",
       "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/models-supported.html",
       "lastUpdated": "2026-12-17",
       "tenantScoped": true,
@@ -5039,7 +5035,7 @@
         "paraloncloud.com"
       ],
       "defaultEndpoint": "https://paraloncloud.com/v1",
-      "providerUrl": "https://paraloncloud.com/docs/inference-api",
+      "providerUrl": "https://paraloncloud.com/v1",
       "sourceUrl": "https://paraloncloud.com/docs/inference-api",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -5075,7 +5071,7 @@
         "api.together.ai"
       ],
       "defaultEndpoint": "https://api.together.xyz/v1",
-      "providerUrl": "https://docs.together.ai/docs/serverless-models",
+      "providerUrl": "https://api.together.xyz/v1",
       "sourceUrl": "https://docs.together.ai/docs/serverless-models",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -5120,7 +5116,7 @@
         "chatgpt.com"
       ],
       "defaultEndpoint": "https://chatgpt.com/backend-api/codex",
-      "providerUrl": "https://developers.openai.com/codex",
+      "providerUrl": "https://chatgpt.com/backend-api/codex",
       "sourceUrl": "https://developers.openai.com/codex",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -5162,7 +5158,7 @@
         "llm.stoney-cloud.com"
       ],
       "defaultEndpoint": "https://llm.stoney-cloud.com/v1",
-      "providerUrl": "https://www.stepping-stone.ch/en/products/artificial-intelligence",
+      "providerUrl": "https://llm.stoney-cloud.com/v1",
       "sourceUrl": "https://www.stepping-stone.ch/en/products/artificial-intelligence",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -5207,7 +5203,7 @@
         "api-inference.modelscope.cn"
       ],
       "defaultEndpoint": "https://api-inference.modelscope.cn/v1",
-      "providerUrl": "https://modelscope.cn/docs/model-service/API-Inference/intro",
+      "providerUrl": "https://api-inference.modelscope.cn/v1",
       "sourceUrl": "https://modelscope.cn/docs/model-service/API-Inference/intro",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -5246,7 +5242,7 @@
         "api.jalapeno-cloud.ai"
       ],
       "defaultEndpoint": "https://api.jalapeno-cloud.ai/v1",
-      "providerUrl": "https://www.jalapeno-cloud.ai/docs/",
+      "providerUrl": "https://api.jalapeno-cloud.ai/v1",
       "sourceUrl": "https://www.jalapeno-cloud.ai/docs/",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -5285,7 +5281,7 @@
         "api.superbot.gg"
       ],
       "defaultEndpoint": "https://api.superbot.gg/v1",
-      "providerUrl": "https://superbot.gg/api",
+      "providerUrl": "https://api.superbot.gg/v1",
       "sourceUrl": "https://superbot.gg/api",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -5321,7 +5317,7 @@
         "coding.dashscope.aliyuncs.com"
       ],
       "defaultEndpoint": "https://coding.dashscope.aliyuncs.com/v1",
-      "providerUrl": "https://help.aliyun.com/zh/model-studio/coding-plan",
+      "providerUrl": "https://coding.dashscope.aliyuncs.com/v1",
       "sourceUrl": "https://help.aliyun.com/zh/model-studio/coding-plan",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -5363,7 +5359,7 @@
         "api.ai.50x.energy"
       ],
       "defaultEndpoint": "https://api.ai.50x.energy/v1",
-      "providerUrl": "https://ai.50x.energy/docs",
+      "providerUrl": "https://api.ai.50x.energy/v1",
       "sourceUrl": "https://ai.50x.energy/docs",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -5398,7 +5394,7 @@
         "console.tenstorrent.com"
       ],
       "defaultEndpoint": "https://console.tenstorrent.com/v1",
-      "providerUrl": "https://console.tenstorrent.com",
+      "providerUrl": "https://console.tenstorrent.com/v1",
       "sourceUrl": "https://console.tenstorrent.com",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -5436,7 +5432,7 @@
         "api.melious.ai"
       ],
       "defaultEndpoint": "https://api.melious.ai/v1",
-      "providerUrl": "https://melious.ai/docs/reference/models",
+      "providerUrl": "https://api.melious.ai/v1",
       "sourceUrl": "https://melious.ai/docs/reference/models",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -5479,7 +5475,7 @@
         "ark.ap-southeast.bytepluses.com"
       ],
       "defaultEndpoint": "https://ark.ap-southeast.bytepluses.com/api/v3",
-      "providerUrl": "https://docs.byteplus.com/en/docs/ModelArk/1529329",
+      "providerUrl": "https://ark.ap-southeast.bytepluses.com/api/v3",
       "sourceUrl": "https://docs.byteplus.com/en/docs/ModelArk/1529329",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -5522,7 +5518,7 @@
         "open.bigmodel.cn"
       ],
       "defaultEndpoint": "https://open.bigmodel.cn/api/paas/v4",
-      "providerUrl": "https://docs.bigmodel.cn/cn/guide/start/pricing",
+      "providerUrl": "https://open.bigmodel.cn/api/paas/v4",
       "sourceUrl": "https://docs.bigmodel.cn/cn/guide/start/pricing",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -5581,7 +5577,7 @@
         "api.neuralwatt.com"
       ],
       "defaultEndpoint": "https://api.neuralwatt.com/v1",
-      "providerUrl": "https://portal.neuralwatt.com/docs",
+      "providerUrl": "https://api.neuralwatt.com/v1",
       "sourceUrl": "https://portal.neuralwatt.com/docs",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -5625,7 +5621,7 @@
         "cn-beijing.maas.qwencloudapi.com"
       ],
       "defaultEndpoint": "https://dashscope.aliyuncs.com/compatible-mode/v1",
-      "providerUrl": "https://www.alibabacloud.com/help/en/model-studio/models",
+      "providerUrl": "https://dashscope.aliyuncs.com/compatible-mode/v1",
       "sourceUrl": "https://www.alibabacloud.com/help/en/model-studio/models",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -5687,7 +5683,7 @@
         "api.unbiased.ai"
       ],
       "defaultEndpoint": "https://api.unbiased.ai/v1",
-      "providerUrl": "https://unbiased.ai/developers/",
+      "providerUrl": "https://api.unbiased.ai/v1",
       "sourceUrl": "https://unbiased.ai/developers/",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -5722,7 +5718,7 @@
         "api.paretoinference.com"
       ],
       "defaultEndpoint": "https://api.paretoinference.com/v1",
-      "providerUrl": "https://docs.paretoinference.com/",
+      "providerUrl": "https://api.paretoinference.com/v1",
       "sourceUrl": "https://docs.paretoinference.com/",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -5758,7 +5754,7 @@
         "ai.salad.cloud"
       ],
       "defaultEndpoint": "https://ai.salad.cloud/v1",
-      "providerUrl": "https://docs.salad.com/ai-gateway/explanation/overview",
+      "providerUrl": "https://ai.salad.cloud/v1",
       "sourceUrl": "https://docs.salad.com/ai-gateway/explanation/overview",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -5790,7 +5786,7 @@
         "api.inference.crusoecloud.com"
       ],
       "defaultEndpoint": "https://api.inference.crusoecloud.com/v1",
-      "providerUrl": "https://docs.crusoe.ai/serverless-inference/overview/index.html",
+      "providerUrl": "https://api.inference.crusoecloud.com/v1",
       "sourceUrl": "https://docs.crusoe.ai/serverless-inference/overview/index.html",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -5829,7 +5825,7 @@
         "api.eu.munito.ai"
       ],
       "defaultEndpoint": "https://api.eu.munito.ai/inference/v1",
-      "providerUrl": "https://docs.munito.ai/regions",
+      "providerUrl": "https://api.eu.munito.ai/inference/v1",
       "sourceUrl": "https://docs.munito.ai/regions",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -5867,7 +5863,7 @@
         "ark.cn-beijing.volces.com"
       ],
       "defaultEndpoint": "https://ark.cn-beijing.volces.com/api/coding/v3",
-      "providerUrl": "https://www.volcengine.com/docs/82379/1928261",
+      "providerUrl": "https://ark.cn-beijing.volces.com/api/coding/v3",
       "sourceUrl": "https://www.volcengine.com/docs/82379/1928261",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -5910,7 +5906,7 @@
         "api.inferris.ai"
       ],
       "defaultEndpoint": "https://api.inferris.ai/v1",
-      "providerUrl": "https://inferris.ai/developers.md",
+      "providerUrl": "https://api.inferris.ai/v1",
       "sourceUrl": "https://inferris.ai/developers.md",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -5948,7 +5944,7 @@
         "api.concentrate.ai"
       ],
       "defaultEndpoint": "https://api.concentrate.ai/v1",
-      "providerUrl": "https://concentrate.ai/docs",
+      "providerUrl": "https://api.concentrate.ai/v1",
       "sourceUrl": "https://concentrate.ai/docs",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -5994,7 +5990,7 @@
         "api.sarvam.ai"
       ],
       "defaultEndpoint": "https://api.sarvam.ai/v2",
-      "providerUrl": "https://docs.sarvam.ai/api/token-factory/models",
+      "providerUrl": "https://api.sarvam.ai/v2",
       "sourceUrl": "https://docs.sarvam.ai/api/token-factory/models",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -6036,7 +6032,7 @@
     "privatemode-ai": {
       "displayName": "Privatemode",
       "defaultEndpoint": "http://localhost:8080/v1",
-      "providerUrl": "https://docs.privatemode.ai/models/overview/",
+      "providerUrl": "http://localhost:8080/v1",
       "sourceUrl": "https://docs.privatemode.ai/models/overview/",
       "lastUpdated": "2026-12-17",
       "local": true,
@@ -6063,7 +6059,7 @@
         "api.turion.ai"
       ],
       "defaultEndpoint": "https://api.turion.ai/v1",
-      "providerUrl": "https://turion.ai/docs",
+      "providerUrl": "https://api.turion.ai/v1",
       "sourceUrl": "https://turion.ai/docs",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -6096,7 +6092,7 @@
         "api.stepfun.ai"
       ],
       "defaultEndpoint": "https://api.stepfun.ai/step_plan/v1",
-      "providerUrl": "https://platform.stepfun.ai/docs/en/step-plan/integrations/reasoning-api",
+      "providerUrl": "https://api.stepfun.ai/step_plan/v1",
       "sourceUrl": "https://platform.stepfun.ai/docs/en/step-plan/integrations/reasoning-api",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -6148,7 +6144,7 @@
         "aigrow.gg"
       ],
       "defaultEndpoint": "https://aigrow.gg/v1",
-      "providerUrl": "https://aigrow.gg/ai-api/guide",
+      "providerUrl": "https://aigrow.gg/v1",
       "sourceUrl": "https://aigrow.gg/ai-api/guide",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -6190,7 +6186,7 @@
         "api.cline.bot"
       ],
       "defaultEndpoint": "https://api.cline.bot/api/v1",
-      "providerUrl": "https://docs.cline.bot/getting-started/clinepass",
+      "providerUrl": "https://api.cline.bot/api/v1",
       "sourceUrl": "https://docs.cline.bot/getting-started/clinepass",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -6229,7 +6225,7 @@
         "www.xpersona.co"
       ],
       "defaultEndpoint": "https://www.xpersona.co/v1",
-      "providerUrl": "https://www.xpersona.co/docs",
+      "providerUrl": "https://www.xpersona.co/v1",
       "sourceUrl": "https://www.xpersona.co/docs",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -6268,7 +6264,7 @@
         "api.thegrid.ai"
       ],
       "defaultEndpoint": "https://api.thegrid.ai/v1",
-      "providerUrl": "https://thegrid.ai/docs",
+      "providerUrl": "https://api.thegrid.ai/v1",
       "sourceUrl": "https://thegrid.ai/docs",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -6307,7 +6303,7 @@
         "api.openai.com"
       ],
       "defaultEndpoint": "https://api.openai.com/v1",
-      "providerUrl": "https://platform.openai.com/docs/models",
+      "providerUrl": "https://api.openai.com/v1",
       "sourceUrl": "https://platform.openai.com/docs/models",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -6366,7 +6362,7 @@
         "inference.poolside.ai"
       ],
       "defaultEndpoint": "https://inference.poolside.ai/v1",
-      "providerUrl": "https://platform.poolside.ai",
+      "providerUrl": "https://inference.poolside.ai/v1",
       "sourceUrl": "https://platform.poolside.ai",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -6403,7 +6399,7 @@
         "gateway.inference.coop"
       ],
       "defaultEndpoint": "https://gateway.inference.coop/v1",
-      "providerUrl": "https://inference.coop",
+      "providerUrl": "https://gateway.inference.coop/v1",
       "sourceUrl": "https://inference.coop",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -6448,7 +6444,7 @@
         "api.trustedtokens.eu"
       ],
       "defaultEndpoint": "https://api.trustedtokens.eu/v1",
-      "providerUrl": "https://trustedtokens.eu/docs",
+      "providerUrl": "https://api.trustedtokens.eu/v1",
       "sourceUrl": "https://trustedtokens.eu/docs",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -6487,7 +6483,7 @@
         "api.apiko.app"
       ],
       "defaultEndpoint": "https://api.apiko.app/v1",
-      "providerUrl": "https://apiko.app/docs/introduction",
+      "providerUrl": "https://api.apiko.app/v1",
       "sourceUrl": "https://apiko.app/docs/introduction",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -6527,7 +6523,7 @@
         "nokeep.ai"
       ],
       "defaultEndpoint": "https://nokeep.ai/v1",
-      "providerUrl": "https://nokeep.ai/docs",
+      "providerUrl": "https://nokeep.ai/v1",
       "sourceUrl": "https://nokeep.ai/docs",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -6564,7 +6560,7 @@
         "api.groq.com"
       ],
       "defaultEndpoint": "https://api.groq.com/openai/v1",
-      "providerUrl": "https://console.groq.com/docs/models",
+      "providerUrl": "https://api.groq.com/openai/v1",
       "sourceUrl": "https://console.groq.com/docs/models",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -6612,7 +6608,7 @@
         "api.cheapest-token.com"
       ],
       "defaultEndpoint": "https://api.cheapest-token.com/v1",
-      "providerUrl": "https://cheapest-token.com/docs/opencode",
+      "providerUrl": "https://api.cheapest-token.com/v1",
       "sourceUrl": "https://cheapest-token.com/docs/opencode",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -6651,7 +6647,7 @@
         "token-plan-cn.xiaomimimo.com"
       ],
       "defaultEndpoint": "https://token-plan-cn.xiaomimimo.com/v1",
-      "providerUrl": "https://platform.xiaomimimo.com/#/docs",
+      "providerUrl": "https://token-plan-cn.xiaomimimo.com/v1",
       "sourceUrl": "https://platform.xiaomimimo.com/#/docs",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -6696,7 +6692,7 @@
         "api.bee.heossi.com"
       ],
       "defaultEndpoint": "https://api.bee.heossi.com/bee",
-      "providerUrl": "https://bee.heossi.com/docs/sdks",
+      "providerUrl": "https://api.bee.heossi.com/bee",
       "sourceUrl": "https://bee.heossi.com/docs/sdks",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -6735,7 +6731,7 @@
         "api.cortecs.ai"
       ],
       "defaultEndpoint": "https://api.cortecs.ai/v1",
-      "providerUrl": "https://api.cortecs.ai/v1/models",
+      "providerUrl": "https://api.cortecs.ai/v1",
       "sourceUrl": "https://api.cortecs.ai/v1/models",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -6774,7 +6770,7 @@
         "obscurify.ai"
       ],
       "defaultEndpoint": "https://obscurify.ai/v1",
-      "providerUrl": "https://obscurify.ai/api-docs",
+      "providerUrl": "https://obscurify.ai/v1",
       "sourceUrl": "https://obscurify.ai/api-docs",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -6805,7 +6801,6 @@
     },
     "neon": {
       "displayName": "Neon",
-      "providerUrl": "https://neon.com/docs",
       "sourceUrl": "https://neon.com/docs",
       "lastUpdated": "2026-12-17",
       "tenantScoped": true,
@@ -6858,7 +6853,7 @@
         "api.watt-cloud.com"
       ],
       "defaultEndpoint": "https://api.watt-cloud.com/v1",
-      "providerUrl": "https://www.watt-cloud.com/docs/",
+      "providerUrl": "https://api.watt-cloud.com/v1",
       "sourceUrl": "https://www.watt-cloud.com/docs/",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -6897,7 +6892,7 @@
         "api.moonshot.ai"
       ],
       "defaultEndpoint": "https://api.moonshot.ai/v1",
-      "providerUrl": "https://platform.kimi.ai/docs/api/chat",
+      "providerUrl": "https://api.moonshot.ai/v1",
       "sourceUrl": "https://platform.kimi.ai/docs/api/chat",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -6942,7 +6937,7 @@
         "api.hubris.pw"
       ],
       "defaultEndpoint": "https://api.hubris.pw/v1",
-      "providerUrl": "https://hubris.pro/models",
+      "providerUrl": "https://api.hubris.pw/v1",
       "sourceUrl": "https://hubris.pro/models",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -6981,7 +6976,7 @@
         "api.scnet.cn"
       ],
       "defaultEndpoint": "https://api.scnet.cn/api/llm/v1",
-      "providerUrl": "https://www.scnet.cn/ac/openapi/doc/2.0/moduleapi/plans/token-plan.html",
+      "providerUrl": "https://api.scnet.cn/api/llm/v1",
       "sourceUrl": "https://www.scnet.cn/ac/openapi/doc/2.0/moduleapi/plans/token-plan.html",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -7020,7 +7015,7 @@
         "api.perplexity.ai"
       ],
       "defaultEndpoint": "https://api.perplexity.ai/v1",
-      "providerUrl": "https://docs.perplexity.ai/docs/agent-api/models",
+      "providerUrl": "https://api.perplexity.ai/v1",
       "sourceUrl": "https://docs.perplexity.ai/docs/agent-api/models",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -7069,7 +7064,7 @@
         "microquickjs.com"
       ],
       "defaultEndpoint": "https://microquickjs.com/v1",
-      "providerUrl": "https://ainetcafe.com/k3/guides/",
+      "providerUrl": "https://microquickjs.com/v1",
       "sourceUrl": "https://ainetcafe.com/k3/guides/",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -7104,7 +7099,7 @@
         "api.qnaigc.com"
       ],
       "defaultEndpoint": "https://api.qnaigc.com/v1",
-      "providerUrl": "https://developer.qiniu.com/aitokenapi",
+      "providerUrl": "https://api.qnaigc.com/v1",
       "sourceUrl": "https://developer.qiniu.com/aitokenapi",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -7145,7 +7140,7 @@
         "token-plan-ams.xiaomimimo.com"
       ],
       "defaultEndpoint": "https://token-plan-ams.xiaomimimo.com/v1",
-      "providerUrl": "https://platform.xiaomimimo.com/#/docs",
+      "providerUrl": "https://token-plan-ams.xiaomimimo.com/v1",
       "sourceUrl": "https://platform.xiaomimimo.com/#/docs",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -7190,7 +7185,7 @@
         "routellm.abacus.ai"
       ],
       "defaultEndpoint": "https://routellm.abacus.ai/v1",
-      "providerUrl": "https://abacus.ai/help/api",
+      "providerUrl": "https://routellm.abacus.ai/v1",
       "sourceUrl": "https://abacus.ai/help/api",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -7230,7 +7225,7 @@
         "aihubmix.com"
       ],
       "defaultEndpoint": "https://aihubmix.com",
-      "providerUrl": "https://docs.aihubmix.com",
+      "providerUrl": "https://aihubmix.com",
       "sourceUrl": "https://docs.aihubmix.com",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -7272,7 +7267,7 @@
         "openrouter.ai"
       ],
       "defaultEndpoint": "https://openrouter.ai/api/v1",
-      "providerUrl": "https://openrouter.ai/models",
+      "providerUrl": "https://openrouter.ai/api/v1",
       "sourceUrl": "https://openrouter.ai/models",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -7336,7 +7331,7 @@
         "api.auriko.ai"
       ],
       "defaultEndpoint": "https://api.auriko.ai/v1",
-      "providerUrl": "https://docs.auriko.ai",
+      "providerUrl": "https://api.auriko.ai/v1",
       "sourceUrl": "https://docs.auriko.ai",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -7375,7 +7370,7 @@
         "app.frogbot.ai"
       ],
       "defaultEndpoint": "https://app.frogbot.ai/api/v1",
-      "providerUrl": "https://docs.frogbot.ai",
+      "providerUrl": "https://app.frogbot.ai/api/v1",
       "sourceUrl": "https://docs.frogbot.ai",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -7414,7 +7409,7 @@
         "api.powerspring.eu"
       ],
       "defaultEndpoint": "https://api.powerspring.eu/v1",
-      "providerUrl": "https://powerspring.eu/models",
+      "providerUrl": "https://api.powerspring.eu/v1",
       "sourceUrl": "https://powerspring.eu/models",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -7456,7 +7451,7 @@
         "api.novita.ai"
       ],
       "defaultEndpoint": "https://api.novita.ai/openai",
-      "providerUrl": "https://novita.ai/docs/guides/introduction",
+      "providerUrl": "https://api.novita.ai/openai",
       "sourceUrl": "https://novita.ai/docs/guides/introduction",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -7504,7 +7499,7 @@
         "api.abliteratedllm.dev"
       ],
       "defaultEndpoint": "https://api.abliteratedllm.dev/v1",
-      "providerUrl": "https://abliteratedllm.dev/docs/models",
+      "providerUrl": "https://api.abliteratedllm.dev/v1",
       "sourceUrl": "https://abliteratedllm.dev/docs/models",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -7554,7 +7549,6 @@
         "${azure_resource_name}.openai.azure.com",
         "${azure_resource_name}.services.ai.azure.com"
       ],
-      "providerUrl": "https://learn.microsoft.com/en-us/azure/ai-services/openai/concepts/models",
       "sourceUrl": "https://learn.microsoft.com/en-us/azure/ai-services/openai/concepts/models",
       "lastUpdated": "2026-12-17",
       "tenantScoped": true,
@@ -7613,7 +7607,7 @@
         "api.inceptionlabs.ai"
       ],
       "defaultEndpoint": "https://api.inceptionlabs.ai/v1",
-      "providerUrl": "https://docs.inceptionlabs.ai/get-started/models",
+      "providerUrl": "https://api.inceptionlabs.ai/v1",
       "sourceUrl": "https://docs.inceptionlabs.ai/get-started/models",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -7649,7 +7643,6 @@
       "unresolvedHostTemplates": [
         "${AICORE_DEPLOYMENT_URL}"
       ],
-      "providerUrl": "https://help.sap.com/docs/sap-ai-core",
       "sourceUrl": "https://help.sap.com/docs/sap-ai-core",
       "lastUpdated": "2026-12-17",
       "tenantScoped": true,
@@ -7688,7 +7681,7 @@
         "api.stdcmpt.com"
       ],
       "defaultEndpoint": "https://api.stdcmpt.com/v1",
-      "providerUrl": "https://docs.standardcompute.com/models",
+      "providerUrl": "https://api.stdcmpt.com/v1",
       "sourceUrl": "https://docs.standardcompute.com/models",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -7727,7 +7720,7 @@
         "api.code.umans.ai"
       ],
       "defaultEndpoint": "https://api.code.umans.ai/v1",
-      "providerUrl": "https://app.umans.ai/offers/code/docs/orgs",
+      "providerUrl": "https://api.code.umans.ai/v1",
       "sourceUrl": "https://app.umans.ai/offers/code/docs/orgs",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -7766,7 +7759,7 @@
         "meragpt.com"
       ],
       "defaultEndpoint": "https://meragpt.com/v1",
-      "providerUrl": "https://meragpt.com/docs/models",
+      "providerUrl": "https://meragpt.com/v1",
       "sourceUrl": "https://meragpt.com/docs/models",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -7805,7 +7798,7 @@
         "api.hpc-ai.com"
       ],
       "defaultEndpoint": "https://api.hpc-ai.com/inference/v1",
-      "providerUrl": "https://www.hpc-ai.com/doc/docs/quickstart/",
+      "providerUrl": "https://api.hpc-ai.com/inference/v1",
       "sourceUrl": "https://www.hpc-ai.com/doc/docs/quickstart/",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -7844,7 +7837,7 @@
         "daoxe.com"
       ],
       "defaultEndpoint": "https://daoxe.com/v1",
-      "providerUrl": "https://daoxe.com/pricing",
+      "providerUrl": "https://daoxe.com/v1",
       "sourceUrl": "https://daoxe.com/pricing",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -7883,7 +7876,7 @@
         "synthorai.io"
       ],
       "defaultEndpoint": "https://synthorai.io/v1",
-      "providerUrl": "https://synthorai.io/docs/",
+      "providerUrl": "https://synthorai.io/v1",
       "sourceUrl": "https://synthorai.io/docs/",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -7922,7 +7915,7 @@
         "echo.tracerml.ai"
       ],
       "defaultEndpoint": "https://echo.tracerml.ai/v1",
-      "providerUrl": "https://app.tracerml.ai/docs",
+      "providerUrl": "https://echo.tracerml.ai/v1",
       "sourceUrl": "https://app.tracerml.ai/docs",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -7957,7 +7950,7 @@
         "models.think.evroc.com"
       ],
       "defaultEndpoint": "https://models.think.evroc.com/v1",
-      "providerUrl": "https://docs.evroc.com/products/think/think.html",
+      "providerUrl": "https://models.think.evroc.com/v1",
       "sourceUrl": "https://docs.evroc.com/products/think/think.html",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -8003,7 +7996,7 @@
         "open.bigmodel.cn"
       ],
       "defaultEndpoint": "https://open.bigmodel.cn/api/coding/paas/v4",
-      "providerUrl": "https://docs.bigmodel.cn/cn/coding-plan/overview",
+      "providerUrl": "https://open.bigmodel.cn/api/coding/paas/v4",
       "sourceUrl": "https://docs.bigmodel.cn/cn/coding-plan/overview",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -8050,7 +8043,7 @@
         "api.cerebras.ai"
       ],
       "defaultEndpoint": "https://api.cerebras.ai/v1",
-      "providerUrl": "https://inference-docs.cerebras.ai/models/overview",
+      "providerUrl": "https://api.cerebras.ai/v1",
       "sourceUrl": "https://inference-docs.cerebras.ai/models/overview",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -8088,7 +8081,7 @@
         "baseten.co"
       ],
       "defaultEndpoint": "https://inference.baseten.co/v1",
-      "providerUrl": "https://docs.baseten.co/inference/model-apis/overview",
+      "providerUrl": "https://inference.baseten.co/v1",
       "sourceUrl": "https://docs.baseten.co/inference/model-apis/overview",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -8137,7 +8130,7 @@
         "gateway.respan.ai"
       ],
       "defaultEndpoint": "https://gateway.respan.ai/v1",
-      "providerUrl": "https://respan.ai/docs/gateway/overview",
+      "providerUrl": "https://gateway.respan.ai/v1",
       "sourceUrl": "https://respan.ai/docs/gateway/overview",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -8176,7 +8169,7 @@
         "api.siliconflow.com"
       ],
       "defaultEndpoint": "https://api.siliconflow.com/v1",
-      "providerUrl": "https://cloud.siliconflow.com/models",
+      "providerUrl": "https://api.siliconflow.com/v1",
       "sourceUrl": "https://cloud.siliconflow.com/models",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -8215,7 +8208,7 @@
         "api.deepinfra.com"
       ],
       "defaultEndpoint": "https://api.deepinfra.com/v1/openai",
-      "providerUrl": "https://deepinfra.com/models",
+      "providerUrl": "https://api.deepinfra.com/v1/openai",
       "sourceUrl": "https://deepinfra.com/models",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -8268,7 +8261,7 @@
         "tokenhub.tencentmaas.com"
       ],
       "defaultEndpoint": "https://tokenhub.tencentmaas.com/plan/v3",
-      "providerUrl": "https://cloud.tencent.com/document/product/1823/130060",
+      "providerUrl": "https://tokenhub.tencentmaas.com/plan/v3",
       "sourceUrl": "https://cloud.tencent.com/document/product/1823/130060",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -8310,7 +8303,7 @@
         "zenmux.ai"
       ],
       "defaultEndpoint": "https://zenmux.ai/api/v1",
-      "providerUrl": "https://docs.zenmux.ai",
+      "providerUrl": "https://zenmux.ai/api/v1",
       "sourceUrl": "https://docs.zenmux.ai",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -8362,7 +8355,7 @@
         "api.meta.ai"
       ],
       "defaultEndpoint": "https://api.meta.ai/v1",
-      "providerUrl": "https://dev.meta.ai/docs",
+      "providerUrl": "https://api.meta.ai/v1",
       "sourceUrl": "https://dev.meta.ai/docs",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -8412,7 +8405,7 @@
         "api.openreason.app"
       ],
       "defaultEndpoint": "https://api.openreason.app/v1",
-      "providerUrl": "https://openreason.app/docs",
+      "providerUrl": "https://api.openreason.app/v1",
       "sourceUrl": "https://openreason.app/docs",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -8449,7 +8442,7 @@
         "coding-plan-endpoint.kuaecloud.net"
       ],
       "defaultEndpoint": "https://coding-plan-endpoint.kuaecloud.net/v1",
-      "providerUrl": "https://docs.mthreads.com/kuaecloud/kuaecloud-doc-online/coding_plan/",
+      "providerUrl": "https://coding-plan-endpoint.kuaecloud.net/v1",
       "sourceUrl": "https://docs.mthreads.com/kuaecloud/kuaecloud-doc-online/coding_plan/",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -8484,7 +8477,7 @@
         "token-plan.maas.qianwenaiapi.com"
       ],
       "defaultEndpoint": "https://token-plan.maas.qianwenaiapi.com/compatible-mode/v1",
-      "providerUrl": "https://www.alibabacloud.com/help/zh/model-studio/token-plan-overview",
+      "providerUrl": "https://token-plan.maas.qianwenaiapi.com/compatible-mode/v1",
       "sourceUrl": "https://www.alibabacloud.com/help/zh/model-studio/token-plan-overview",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -8543,7 +8536,7 @@
         "generativelanguage.googleapis.com"
       ],
       "defaultEndpoint": "https://generativelanguage.googleapis.com/v1beta",
-      "providerUrl": "https://ai.google.dev/gemini-api/docs/models",
+      "providerUrl": "https://generativelanguage.googleapis.com/v1beta",
       "sourceUrl": "https://ai.google.dev/gemini-api/docs/models",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -8612,7 +8605,7 @@
         "api.kunavo.com"
       ],
       "defaultEndpoint": "https://api.kunavo.com/v1",
-      "providerUrl": "https://kunavo.com/docs/quickstart?utm_source=models.dev&utm_medium=directory",
+      "providerUrl": "https://api.kunavo.com/v1",
       "sourceUrl": "https://kunavo.com/docs/quickstart?utm_source=models.dev&utm_medium=directory",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -8657,7 +8650,7 @@
         "api-singapore.klingai.com"
       ],
       "defaultEndpoint": "https://api-singapore.klingai.com",
-      "providerUrl": "https://kling.ai/document-api/guides/get-started/overview",
+      "providerUrl": "https://api-singapore.klingai.com",
       "sourceUrl": "https://kling.ai/document-api/guides/get-started/overview",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -8686,7 +8679,7 @@
         "tokenhub-intl.tencentcloudmaas.com"
       ],
       "defaultEndpoint": "https://tokenhub-intl.tencentcloudmaas.com/plan/v3",
-      "providerUrl": "https://intl.cloud.tencent.com/document/product/1300/81315",
+      "providerUrl": "https://tokenhub-intl.tencentcloudmaas.com/plan/v3",
       "sourceUrl": "https://intl.cloud.tencent.com/document/product/1300/81315",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -8725,7 +8718,7 @@
         "api.inference.boundless.network"
       ],
       "defaultEndpoint": "https://api.inference.boundless.network/v1",
-      "providerUrl": "https://inference.boundless.network/models",
+      "providerUrl": "https://api.inference.boundless.network/v1",
       "sourceUrl": "https://inference.boundless.network/models",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -8764,7 +8757,7 @@
         "api.nova.amazon.com"
       ],
       "defaultEndpoint": "https://api.nova.amazon.com/v1",
-      "providerUrl": "https://nova.amazon.com/dev/documentation",
+      "providerUrl": "https://api.nova.amazon.com/v1",
       "sourceUrl": "https://nova.amazon.com/dev/documentation",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -8793,7 +8786,7 @@
     "qvac": {
       "displayName": "QVAC",
       "defaultEndpoint": "http://127.0.0.1:11434/v1",
-      "providerUrl": "https://www.npmjs.com/package/@qvac/ai-sdk-provider",
+      "providerUrl": "http://127.0.0.1:11434/v1",
       "sourceUrl": "https://www.npmjs.com/package/@qvac/ai-sdk-provider",
       "lastUpdated": "2026-12-17",
       "local": true,
@@ -8814,7 +8807,7 @@
         "router.sokkan.ch"
       ],
       "defaultEndpoint": "https://router.sokkan.ch/v1",
-      "providerUrl": "https://router.sokkan.ch/docs",
+      "providerUrl": "https://router.sokkan.ch/v1",
       "sourceUrl": "https://router.sokkan.ch/docs",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -8849,7 +8842,7 @@
         "api.synthetic.new"
       ],
       "defaultEndpoint": "https://api.synthetic.new/openai/v1",
-      "providerUrl": "https://synthetic.new/pricing",
+      "providerUrl": "https://api.synthetic.new/openai/v1",
       "sourceUrl": "https://synthetic.new/pricing",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -8888,7 +8881,7 @@
         "api.engy.ai"
       ],
       "defaultEndpoint": "https://api.engy.ai/v1",
-      "providerUrl": "https://engy.ai/pricing",
+      "providerUrl": "https://api.engy.ai/v1",
       "sourceUrl": "https://engy.ai/pricing",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -8926,7 +8919,6 @@
       "hosts": [
         "api.cloudflare.com"
       ],
-      "providerUrl": "https://developers.cloudflare.com/workers-ai/models/",
       "sourceUrl": "https://developers.cloudflare.com/workers-ai/models/",
       "lastUpdated": "2026-12-17",
       "tenantScoped": true,
@@ -8983,7 +8975,7 @@
         "api.commandcode.ai"
       ],
       "defaultEndpoint": "https://api.commandcode.ai/provider/v1",
-      "providerUrl": "https://commandcode.ai/docs/provider",
+      "providerUrl": "https://api.commandcode.ai/provider/v1",
       "sourceUrl": "https://commandcode.ai/docs/provider",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -9025,7 +9017,7 @@
         "api.lucidquery.com"
       ],
       "defaultEndpoint": "https://api.lucidquery.com/v1",
-      "providerUrl": "https://lucidquery.com/docs",
+      "providerUrl": "https://api.lucidquery.com/v1",
       "sourceUrl": "https://lucidquery.com/docs",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -9063,7 +9055,7 @@
         "xxapi.ai"
       ],
       "defaultEndpoint": "https://xxapi.ai/v1",
-      "providerUrl": "https://docs.xxapi.ai/opencode",
+      "providerUrl": "https://xxapi.ai/v1",
       "sourceUrl": "https://docs.xxapi.ai/opencode",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -9105,7 +9097,7 @@
         "api.tokengo.com"
       ],
       "defaultEndpoint": "https://api.tokengo.com/v1",
-      "providerUrl": "https://www.tokengo.com/docs",
+      "providerUrl": "https://api.tokengo.com/v1",
       "sourceUrl": "https://www.tokengo.com/docs",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -9144,7 +9136,7 @@
         "llm.submodel.ai"
       ],
       "defaultEndpoint": "https://llm.submodel.ai/v1",
-      "providerUrl": "https://submodel.gitbook.io",
+      "providerUrl": "https://llm.submodel.ai/v1",
       "sourceUrl": "https://submodel.gitbook.io",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -9183,7 +9175,7 @@
         "moark.com"
       ],
       "defaultEndpoint": "https://moark.com/v1",
-      "providerUrl": "https://moark.com/docs/openapi/v1#tag/%E6%96%87%E6%9C%AC%E7%94%9F%E6%88%90",
+      "providerUrl": "https://moark.com/v1",
       "sourceUrl": "https://moark.com/docs/openapi/v1#tag/%E6%96%87%E6%9C%AC%E7%94%9F%E6%88%90",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -9222,7 +9214,7 @@
         "api.arcee.ai"
       ],
       "defaultEndpoint": "https://api.arcee.ai/api/v1",
-      "providerUrl": "https://docs.arcee.ai",
+      "providerUrl": "https://api.arcee.ai/api/v1",
       "sourceUrl": "https://docs.arcee.ai",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -9261,7 +9253,7 @@
         "maas-api.ebcloud.com"
       ],
       "defaultEndpoint": "https://maas-api.ebcloud.com/v1",
-      "providerUrl": "https://docs.ebtech.com/ai/model-api.html",
+      "providerUrl": "https://maas-api.ebcloud.com/v1",
       "sourceUrl": "https://docs.ebtech.com/ai/model-api.html",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -9299,7 +9291,7 @@
         "api.runcrate.ai"
       ],
       "defaultEndpoint": "https://api.runcrate.ai/v1",
-      "providerUrl": "https://www.runcrate.ai/docs/models/overview",
+      "providerUrl": "https://api.runcrate.ai/v1",
       "sourceUrl": "https://www.runcrate.ai/docs/models/overview",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -9331,7 +9323,7 @@
     "atomic-chat": {
       "displayName": "Atomic Chat",
       "defaultEndpoint": "http://127.0.0.1:1337/v1",
-      "providerUrl": "https://atomic.chat",
+      "providerUrl": "http://127.0.0.1:1337/v1",
       "sourceUrl": "https://atomic.chat",
       "lastUpdated": "2026-12-17",
       "local": true,
@@ -9355,7 +9347,7 @@
         "router.phase.xyz"
       ],
       "defaultEndpoint": "https://router.phase.xyz/v1",
-      "providerUrl": "https://router.phase.xyz/models",
+      "providerUrl": "https://router.phase.xyz/v1",
       "sourceUrl": "https://router.phase.xyz/models",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -9391,7 +9383,7 @@
         "agentrouter.org"
       ],
       "defaultEndpoint": "https://agentrouter.org/v1",
-      "providerUrl": "https://agentrouter.org/docs/opencode.html",
+      "providerUrl": "https://agentrouter.org/v1",
       "sourceUrl": "https://agentrouter.org/docs/opencode.html",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -9436,7 +9428,7 @@
         "api.inco.ai"
       ],
       "defaultEndpoint": "https://api.inco.ai/v1",
-      "providerUrl": "https://platform.inco.ai/docs",
+      "providerUrl": "https://api.inco.ai/v1",
       "sourceUrl": "https://platform.inco.ai/docs",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -9473,7 +9465,7 @@
         "inference.do-ai.run"
       ],
       "defaultEndpoint": "https://inference.do-ai.run/v1",
-      "providerUrl": "https://docs.digitalocean.com/products/gradient-ai-platform/details/models/",
+      "providerUrl": "https://inference.do-ai.run/v1",
       "sourceUrl": "https://docs.digitalocean.com/products/gradient-ai-platform/details/models/",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -9533,7 +9525,7 @@
         "hyper.charm.land"
       ],
       "defaultEndpoint": "https://hyper.charm.land/v1",
-      "providerUrl": "https://hyper.charm.land",
+      "providerUrl": "https://hyper.charm.land/v1",
       "sourceUrl": "https://hyper.charm.land",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -9572,7 +9564,7 @@
         "apihub.agnes-ai.com"
       ],
       "defaultEndpoint": "https://apihub.agnes-ai.com/v1",
-      "providerUrl": "https://agnes-ai.com/en/docs/overview",
+      "providerUrl": "https://apihub.agnes-ai.com/v1",
       "sourceUrl": "https://agnes-ai.com/en/docs/overview",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -9610,7 +9602,7 @@
         "api.doubleword.ai"
       ],
       "defaultEndpoint": "https://api.doubleword.ai/v1",
-      "providerUrl": "https://docs.doubleword.ai/inference-api/models",
+      "providerUrl": "https://api.doubleword.ai/v1",
       "sourceUrl": "https://docs.doubleword.ai/inference-api/models",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -9652,7 +9644,7 @@
         "api.meganova.ai"
       ],
       "defaultEndpoint": "https://api.meganova.ai/v1",
-      "providerUrl": "https://docs.meganova.ai",
+      "providerUrl": "https://api.meganova.ai/v1",
       "sourceUrl": "https://docs.meganova.ai",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -9691,7 +9683,7 @@
         "api.steadyrouter.com"
       ],
       "defaultEndpoint": "https://api.steadyrouter.com/v1",
-      "providerUrl": "https://www.steadyrouter.com/site/docs.html?utm_source=models.dev",
+      "providerUrl": "https://api.steadyrouter.com/v1",
       "sourceUrl": "https://www.steadyrouter.com/site/docs.html?utm_source=models.dev",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -9735,7 +9727,7 @@
         "api.zeldoc.ai"
       ],
       "defaultEndpoint": "https://api.zeldoc.ai/v1",
-      "providerUrl": "https://docs.zeldoc.ai",
+      "providerUrl": "https://api.zeldoc.ai/v1",
       "sourceUrl": "https://docs.zeldoc.ai",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -9770,7 +9762,7 @@
         "api.above.dev"
       ],
       "defaultEndpoint": "https://api.above.dev/v1",
-      "providerUrl": "https://above.dev/docs",
+      "providerUrl": "https://api.above.dev/v1",
       "sourceUrl": "https://above.dev/docs",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -9809,7 +9801,7 @@
         "api.inferenceapis.com"
       ],
       "defaultEndpoint": "https://api.inferenceapis.com/v1",
-      "providerUrl": "https://inferenceapis.com/models",
+      "providerUrl": "https://api.inferenceapis.com/v1",
       "sourceUrl": "https://inferenceapis.com/models",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -9845,7 +9837,7 @@
         "api.prod.adaptionlabs.ai"
       ],
       "defaultEndpoint": "https://api.prod.adaptionlabs.ai/api/v1",
-      "providerUrl": "https://docs.adaptionlabs.ai",
+      "providerUrl": "https://api.prod.adaptionlabs.ai/api/v1",
       "sourceUrl": "https://docs.adaptionlabs.ai",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -9884,7 +9876,7 @@
         "oathbreaker.ai"
       ],
       "defaultEndpoint": "https://oathbreaker.ai/v1",
-      "providerUrl": "https://oathbreaker.ai/docs",
+      "providerUrl": "https://oathbreaker.ai/v1",
       "sourceUrl": "https://oathbreaker.ai/docs",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -9923,7 +9915,7 @@
         "uncensuredai.com"
       ],
       "defaultEndpoint": "https://uncensuredai.com/v1",
-      "providerUrl": "https://uncensuredai.com/en/api/reference",
+      "providerUrl": "https://uncensuredai.com/v1",
       "sourceUrl": "https://uncensuredai.com/en/api/reference",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -9960,7 +9952,7 @@
         "router.neosmith.ai"
       ],
       "defaultEndpoint": "https://router.neosmith.ai/v1",
-      "providerUrl": "https://neosmith.ai/docs",
+      "providerUrl": "https://router.neosmith.ai/v1",
       "sourceUrl": "https://neosmith.ai/docs",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -9998,7 +9990,7 @@
         "api.aixy-gateway.com"
       ],
       "defaultEndpoint": "https://api.aixy-gateway.com/v1",
-      "providerUrl": "https://docs.aixy-gateway.com/integrations/overview",
+      "providerUrl": "https://api.aixy-gateway.com/v1",
       "sourceUrl": "https://docs.aixy-gateway.com/integrations/overview",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -10043,7 +10035,7 @@
         "token-plan.maas.qwencloudapi.com"
       ],
       "defaultEndpoint": "https://token-plan.maas.qwencloudapi.com/compatible-mode/v1",
-      "providerUrl": "https://www.alibabacloud.com/help/en/model-studio/token-plan-overview",
+      "providerUrl": "https://token-plan.maas.qwencloudapi.com/compatible-mode/v1",
       "sourceUrl": "https://www.alibabacloud.com/help/en/model-studio/token-plan-overview",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -10102,7 +10094,7 @@
         "api.fastino.ai"
       ],
       "defaultEndpoint": "https://api.fastino.ai/v1",
-      "providerUrl": "https://agent.fastino.ai/llms.txt",
+      "providerUrl": "https://api.fastino.ai/v1",
       "sourceUrl": "https://agent.fastino.ai/llms.txt",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -10141,7 +10133,7 @@
         "api.lowrouter.ai"
       ],
       "defaultEndpoint": "https://api.lowrouter.ai/v1",
-      "providerUrl": "https://lowrouter.ai/docs/models/available",
+      "providerUrl": "https://api.lowrouter.ai/v1",
       "sourceUrl": "https://lowrouter.ai/docs/models/available",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -10180,7 +10172,7 @@
         "token-plan-sgp.xiaomimimo.com"
       ],
       "defaultEndpoint": "https://token-plan-sgp.xiaomimimo.com/v1",
-      "providerUrl": "https://platform.xiaomimimo.com/#/docs",
+      "providerUrl": "https://token-plan-sgp.xiaomimimo.com/v1",
       "sourceUrl": "https://platform.xiaomimimo.com/#/docs",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -10225,7 +10217,7 @@
         "api.fortytwo.network"
       ],
       "defaultEndpoint": "https://api.fortytwo.network/v1",
-      "providerUrl": "https://docs.fortytwo.network/docs/models",
+      "providerUrl": "https://api.fortytwo.network/v1",
       "sourceUrl": "https://docs.fortytwo.network/docs/models",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -10263,7 +10255,6 @@
         "https://${DATABRICKS_HOST}/ai-gateway/anthropic/v1",
         "https://${DATABRICKS_HOST}/ai-gateway/gemini/v1beta"
       ],
-      "providerUrl": "https://docs.databricks.com/aws/en/machine-learning/foundation-models/",
       "sourceUrl": "https://docs.databricks.com/aws/en/machine-learning/foundation-models/",
       "lastUpdated": "2026-12-17",
       "tenantScoped": true,
@@ -10319,7 +10310,7 @@
         "proxystacks.com"
       ],
       "defaultEndpoint": "https://proxystacks.com/v1",
-      "providerUrl": "https://proxystacks.com/en/docs/opencode",
+      "providerUrl": "https://proxystacks.com/v1",
       "sourceUrl": "https://proxystacks.com/en/docs/opencode",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -10357,7 +10348,7 @@
         "api.minimax.io"
       ],
       "defaultEndpoint": "https://api.minimax.io/v1",
-      "providerUrl": "https://platform.minimax.io/docs/token-plan/intro",
+      "providerUrl": "https://api.minimax.io/v1",
       "sourceUrl": "https://platform.minimax.io/docs/token-plan/intro",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -10414,7 +10405,7 @@
         "api.dinference.com"
       ],
       "defaultEndpoint": "https://api.dinference.com/v1",
-      "providerUrl": "https://dinference.com",
+      "providerUrl": "https://api.dinference.com/v1",
       "sourceUrl": "https://dinference.com",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -10451,7 +10442,7 @@
         "api.githubcopilot.com"
       ],
       "defaultEndpoint": "https://api.githubcopilot.com",
-      "providerUrl": "https://docs.github.com/en/copilot",
+      "providerUrl": "https://api.githubcopilot.com",
       "sourceUrl": "https://docs.github.com/en/copilot",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -10499,7 +10490,7 @@
         "api.lkeap.cloud.tencent.com"
       ],
       "defaultEndpoint": "https://api.lkeap.cloud.tencent.com/coding/v3",
-      "providerUrl": "https://cloud.tencent.com/document/product/1772/128947",
+      "providerUrl": "https://api.lkeap.cloud.tencent.com/coding/v3",
       "sourceUrl": "https://cloud.tencent.com/document/product/1772/128947",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -10534,7 +10525,7 @@
         "ollama.com"
       ],
       "defaultEndpoint": "https://ollama.com/v1",
-      "providerUrl": "https://docs.ollama.com/cloud",
+      "providerUrl": "https://ollama.com/v1",
       "sourceUrl": "https://docs.ollama.com/cloud",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -10583,7 +10574,7 @@
         "api.minimax.io"
       ],
       "defaultEndpoint": "https://api.minimax.io/v1",
-      "providerUrl": "https://platform.minimax.io/docs/guides/quickstart",
+      "providerUrl": "https://api.minimax.io/v1",
       "sourceUrl": "https://platform.minimax.io/docs/guides/quickstart",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -10639,7 +10630,7 @@
         "router.requesty.ai"
       ],
       "defaultEndpoint": "https://router.requesty.ai/v1",
-      "providerUrl": "https://requesty.ai/solution/llm-routing/models",
+      "providerUrl": "https://router.requesty.ai/v1",
       "sourceUrl": "https://requesty.ai/solution/llm-routing/models",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -10679,7 +10670,7 @@
         "opencode.ai"
       ],
       "defaultEndpoint": "https://opencode.ai/inference/go/openai/v1",
-      "providerUrl": "https://opencode.ai/v2/docs/console/go/",
+      "providerUrl": "https://opencode.ai/inference/go/openai/v1",
       "sourceUrl": "https://opencode.ai/v2/docs/console/go/",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -10742,7 +10733,7 @@
         "api.regolo.ai"
       ],
       "defaultEndpoint": "https://api.regolo.ai/v1",
-      "providerUrl": "https://docs.regolo.ai/",
+      "providerUrl": "https://api.regolo.ai/v1",
       "sourceUrl": "https://docs.regolo.ai/",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -10790,7 +10781,7 @@
         "api.logits.com"
       ],
       "defaultEndpoint": "https://api.logits.com/v1",
-      "providerUrl": "https://logits.com/docs",
+      "providerUrl": "https://api.logits.com/v1",
       "sourceUrl": "https://logits.com/docs",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -10826,7 +10817,7 @@
         "api.autarcho.com"
       ],
       "defaultEndpoint": "https://api.autarcho.com/v1",
-      "providerUrl": "https://autarcho.com/use/",
+      "providerUrl": "https://api.autarcho.com/v1",
       "sourceUrl": "https://autarcho.com/use/",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -10861,7 +10852,7 @@
         "api.stepfun.ai"
       ],
       "defaultEndpoint": "https://api.stepfun.ai/v1",
-      "providerUrl": "https://platform.stepfun.ai/docs/en/overview/concept",
+      "providerUrl": "https://api.stepfun.ai/v1",
       "sourceUrl": "https://platform.stepfun.ai/docs/en/overview/concept",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -10911,7 +10902,7 @@
         "api.sakana.ai"
       ],
       "defaultEndpoint": "https://api.sakana.ai/v1",
-      "providerUrl": "https://console.sakana.ai/models",
+      "providerUrl": "https://api.sakana.ai/v1",
       "sourceUrl": "https://console.sakana.ai/models",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -10952,7 +10943,7 @@
         "model.inferx.net"
       ],
       "defaultEndpoint": "https://model.inferx.net/endpoints/v1",
-      "providerUrl": "https://model.inferx.net/catalog/endpoints",
+      "providerUrl": "https://model.inferx.net/endpoints/v1",
       "sourceUrl": "https://model.inferx.net/catalog/endpoints",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -10992,7 +10983,7 @@
         "api.lyceum.technology"
       ],
       "defaultEndpoint": "https://api.lyceum.technology/openai/v1",
-      "providerUrl": "https://docs.lyceum.technology/docs/inference/serverless",
+      "providerUrl": "https://api.lyceum.technology/openai/v1",
       "sourceUrl": "https://docs.lyceum.technology/docs/inference/serverless",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -11034,7 +11025,7 @@
         "api.crossmodel.ai"
       ],
       "defaultEndpoint": "https://api.crossmodel.ai/v1",
-      "providerUrl": "https://www.crossmodel.ai/docs",
+      "providerUrl": "https://api.crossmodel.ai/v1",
       "sourceUrl": "https://www.crossmodel.ai/docs",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -11073,7 +11064,7 @@
         "infer.flow7.org"
       ],
       "defaultEndpoint": "https://infer.flow7.org/v1",
-      "providerUrl": "https://infer.flow7.org/opencode",
+      "providerUrl": "https://infer.flow7.org/v1",
       "sourceUrl": "https://infer.flow7.org/opencode",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -11112,7 +11103,7 @@
         "api.wallabytoken.com"
       ],
       "defaultEndpoint": "https://api.wallabytoken.com/v1",
-      "providerUrl": "https://wallabytoken.com/docs",
+      "providerUrl": "https://api.wallabytoken.com/v1",
       "sourceUrl": "https://wallabytoken.com/docs",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -11149,7 +11140,7 @@
         "ai-gateway.helicone.ai"
       ],
       "defaultEndpoint": "https://ai-gateway.helicone.ai/v1",
-      "providerUrl": "https://helicone.ai/models",
+      "providerUrl": "https://ai-gateway.helicone.ai/v1",
       "sourceUrl": "https://helicone.ai/models",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -11188,7 +11179,7 @@
         "api.pinference.ai"
       ],
       "defaultEndpoint": "https://api.pinference.ai/api/v1",
-      "providerUrl": "https://docs.primeintellect.ai/inference/overview",
+      "providerUrl": "https://api.pinference.ai/api/v1",
       "sourceUrl": "https://docs.primeintellect.ai/inference/overview",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -11227,7 +11218,7 @@
         "api.morphllm.com"
       ],
       "defaultEndpoint": "https://api.morphllm.com/v1",
-      "providerUrl": "https://docs.morphllm.com/introduction",
+      "providerUrl": "https://api.morphllm.com/v1",
       "sourceUrl": "https://docs.morphllm.com/introduction",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -11278,7 +11269,7 @@
         "api.outerlabs.ai"
       ],
       "defaultEndpoint": "https://api.outerlabs.ai/v1",
-      "providerUrl": "https://outerlabs.ai/docs",
+      "providerUrl": "https://api.outerlabs.ai/v1",
       "sourceUrl": "https://outerlabs.ai/docs",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -11320,7 +11311,7 @@
         "api.aiand.com"
       ],
       "defaultEndpoint": "https://api.aiand.com/v1",
-      "providerUrl": "https://docs.aiand.com/",
+      "providerUrl": "https://api.aiand.com/v1",
       "sourceUrl": "https://docs.aiand.com/",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -11359,7 +11350,7 @@
         "api.friendli.ai"
       ],
       "defaultEndpoint": "https://api.friendli.ai/serverless/v1",
-      "providerUrl": "https://friendli.ai/docs/guides/serverless_endpoints/introduction",
+      "providerUrl": "https://api.friendli.ai/serverless/v1",
       "sourceUrl": "https://friendli.ai/docs/guides/serverless_endpoints/introduction",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -11398,7 +11389,7 @@
         "api.aimlapi.com"
       ],
       "defaultEndpoint": "https://api.aimlapi.com/v1",
-      "providerUrl": "https://docs.aimlapi.com",
+      "providerUrl": "https://api.aimlapi.com/v1",
       "sourceUrl": "https://docs.aimlapi.com",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -11438,7 +11429,7 @@
         "api.x.ai"
       ],
       "defaultEndpoint": "https://api.x.ai/v1",
-      "providerUrl": "https://docs.x.ai/docs/models",
+      "providerUrl": "https://api.x.ai/v1",
       "sourceUrl": "https://docs.x.ai/docs/models",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -11491,7 +11482,7 @@
         "api.pendra.ai"
       ],
       "defaultEndpoint": "https://api.pendra.ai/api/v1",
-      "providerUrl": "https://pendra.ai/docs/integrations/opencode",
+      "providerUrl": "https://api.pendra.ai/api/v1",
       "sourceUrl": "https://pendra.ai/docs/integrations/opencode",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -11532,7 +11523,7 @@
         "serving.thinkingmachines.dev"
       ],
       "defaultEndpoint": "https://tinker.thinkingmachines.dev/services/tinker-prod/anthropic/api/v1",
-      "providerUrl": "https://tinker-docs.thinkingmachines.ai/tinker/compatible-apis/anthropic/",
+      "providerUrl": "https://tinker.thinkingmachines.dev/services/tinker-prod/anthropic/api/v1",
       "sourceUrl": "https://tinker-docs.thinkingmachines.ai/tinker/compatible-apis/anthropic/",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -11574,7 +11565,7 @@
         "gitlab.com"
       ],
       "defaultEndpoint": "https://gitlab.com/api/v4",
-      "providerUrl": "https://docs.gitlab.com/user/duo_agent_platform/",
+      "providerUrl": "https://gitlab.com/api/v4",
       "sourceUrl": "https://docs.gitlab.com/user/duo_agent_platform/",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -11612,7 +11603,7 @@
         "chat.d.run"
       ],
       "defaultEndpoint": "https://chat.d.run/v1",
-      "providerUrl": "https://www.d.run",
+      "providerUrl": "https://chat.d.run/v1",
       "sourceUrl": "https://www.d.run",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -11649,7 +11640,7 @@
         "router.inference.ai.exchange"
       ],
       "defaultEndpoint": "https://router.inference.ai.exchange/v1",
-      "providerUrl": "https://liquidinference.ai/docs",
+      "providerUrl": "https://router.inference.ai.exchange/v1",
       "sourceUrl": "https://liquidinference.ai/docs",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -11688,7 +11679,7 @@
         "api.refuseless.com"
       ],
       "defaultEndpoint": "https://api.refuseless.com/v1",
-      "providerUrl": "https://docs.refuseless.com/models",
+      "providerUrl": "https://api.refuseless.com/v1",
       "sourceUrl": "https://docs.refuseless.com/models",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -11730,7 +11721,7 @@
         "inference.hetzner.com"
       ],
       "defaultEndpoint": "https://inference.hetzner.com/v1",
-      "providerUrl": "https://docs.hetzner.com/ai/inference-api/overview",
+      "providerUrl": "https://inference.hetzner.com/v1",
       "sourceUrl": "https://docs.hetzner.com/ai/inference-api/overview",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -11767,7 +11758,7 @@
         "api.orcarouter.ai"
       ],
       "defaultEndpoint": "https://api.orcarouter.ai/v1",
-      "providerUrl": "https://docs.orcarouter.ai",
+      "providerUrl": "https://api.orcarouter.ai/v1",
       "sourceUrl": "https://docs.orcarouter.ai",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -11806,7 +11797,7 @@
         "api.runinfra.ai"
       ],
       "defaultEndpoint": "https://api.runinfra.ai/v1",
-      "providerUrl": "https://www.rightnowai.co/docs/open-models",
+      "providerUrl": "https://api.runinfra.ai/v1",
       "sourceUrl": "https://www.rightnowai.co/docs/open-models",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -11845,7 +11836,7 @@
         "gateway.dothoosh.com"
       ],
       "defaultEndpoint": "https://gateway.dothoosh.com/v1",
-      "providerUrl": "https://gateway.dothoosh.com/docs",
+      "providerUrl": "https://gateway.dothoosh.com/v1",
       "sourceUrl": "https://gateway.dothoosh.com/docs",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -11890,7 +11881,7 @@
         "api.stepfun.com"
       ],
       "defaultEndpoint": "https://api.stepfun.com/v1",
-      "providerUrl": "https://platform.stepfun.com/docs/zh/overview/concept",
+      "providerUrl": "https://api.stepfun.com/v1",
       "sourceUrl": "https://platform.stepfun.com/docs/zh/overview/concept",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -11941,7 +11932,7 @@
         "api.zerogpu.ai"
       ],
       "defaultEndpoint": "https://api.zerogpu.ai/v1",
-      "providerUrl": "https://docs.zerogpu.ai/docs/model-catalog",
+      "providerUrl": "https://api.zerogpu.ai/v1",
       "sourceUrl": "https://docs.zerogpu.ai/docs/model-catalog",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -11990,7 +11981,7 @@
         "api.kitani.ai"
       ],
       "defaultEndpoint": "https://api.kitani.ai/v1",
-      "providerUrl": "https://kitani.ai/docs",
+      "providerUrl": "https://api.kitani.ai/v1",
       "sourceUrl": "https://kitani.ai/docs",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -12029,7 +12020,7 @@
         "model.graphn.ai"
       ],
       "defaultEndpoint": "https://model.graphn.ai/v1",
-      "providerUrl": "https://graphn.ai/docs/getting-started",
+      "providerUrl": "https://model.graphn.ai/v1",
       "sourceUrl": "https://graphn.ai/docs/getting-started",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -12068,7 +12059,7 @@
         "api.nan.builders"
       ],
       "defaultEndpoint": "https://api.nan.builders/v1",
-      "providerUrl": "https://nan.builders/docs/models",
+      "providerUrl": "https://api.nan.builders/v1",
       "sourceUrl": "https://nan.builders/docs/models",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -12107,7 +12098,7 @@
         "api.vivgrid.com"
       ],
       "defaultEndpoint": "https://api.vivgrid.com/v1",
-      "providerUrl": "https://docs.vivgrid.com/models",
+      "providerUrl": "https://api.vivgrid.com/v1",
       "sourceUrl": "https://docs.vivgrid.com/models",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -12158,7 +12149,6 @@
       "tenantHosts": [
         "${watsonx_region}.ml.cloud.ibm.com"
       ],
-      "providerUrl": "https://www.ibm.com/docs/en/watsonx/saas?topic=solutions-supported-foundation-models",
       "sourceUrl": "https://www.ibm.com/docs/en/watsonx/saas?topic=solutions-supported-foundation-models",
       "lastUpdated": "2026-12-17",
       "tenantScoped": true,
@@ -12198,7 +12188,7 @@
         "api.subq.ai"
       ],
       "defaultEndpoint": "https://api.subq.ai/v1",
-      "providerUrl": "https://docs.subq.ai/",
+      "providerUrl": "https://api.subq.ai/v1",
       "sourceUrl": "https://docs.subq.ai/",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -12240,7 +12230,7 @@
         "api.xiaomimimo.com"
       ],
       "defaultEndpoint": "https://api.xiaomimimo.com/v1",
-      "providerUrl": "https://platform.xiaomimimo.com/#/docs",
+      "providerUrl": "https://api.xiaomimimo.com/v1",
       "sourceUrl": "https://platform.xiaomimimo.com/#/docs",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -12286,7 +12276,7 @@
         "api.cohere.com"
       ],
       "defaultEndpoint": "https://api.cohere.ai/compatibility/v1",
-      "providerUrl": "https://docs.cohere.com/docs/models",
+      "providerUrl": "https://api.cohere.ai/compatibility/v1",
       "sourceUrl": "https://docs.cohere.com/docs/models",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -12333,7 +12323,7 @@
         "api.sandbase.ai"
       ],
       "defaultEndpoint": "https://api.sandbase.ai/v1",
-      "providerUrl": "https://www.sandbase.ai/docs/model-api-reference/llm-models",
+      "providerUrl": "https://api.sandbase.ai/v1",
       "sourceUrl": "https://www.sandbase.ai/docs/model-api-reference/llm-models",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -12375,7 +12365,7 @@
         "modelishub.com"
       ],
       "defaultEndpoint": "https://modelishub.com/v1",
-      "providerUrl": "https://modelishub.com/pricing",
+      "providerUrl": "https://modelishub.com/v1",
       "sourceUrl": "https://modelishub.com/pricing",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -12414,7 +12404,7 @@
         "api-gw.klok.ipaas.se"
       ],
       "defaultEndpoint": "https://api-gw.klok.ipaas.se/proxy/kloker-key/v1",
-      "providerUrl": "https://klokintegration.se/docs/ai-api",
+      "providerUrl": "https://api-gw.klok.ipaas.se/proxy/kloker-key/v1",
       "sourceUrl": "https://klokintegration.se/docs/ai-api",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -12451,7 +12441,7 @@
         "api.kimi.ai"
       ],
       "defaultEndpoint": "https://api.kimi.ai/coding/v1",
-      "providerUrl": "https://www.kimi.com/code/docs/en/kimi-code/models.html",
+      "providerUrl": "https://api.kimi.ai/coding/v1",
       "sourceUrl": "https://www.kimi.com/code/docs/en/kimi-code/models.html",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -12496,7 +12486,7 @@
         "api.cedarllm.com"
       ],
       "defaultEndpoint": "https://api.cedarllm.com/v1",
-      "providerUrl": "https://cedarllm.com/docs",
+      "providerUrl": "https://api.cedarllm.com/v1",
       "sourceUrl": "https://cedarllm.com/docs",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -12531,7 +12521,7 @@
         "api.therouter.ai"
       ],
       "defaultEndpoint": "https://api.therouter.ai/v1",
-      "providerUrl": "https://therouter.ai/docs/quickstart/",
+      "providerUrl": "https://api.therouter.ai/v1",
       "sourceUrl": "https://therouter.ai/docs/quickstart/",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -12567,7 +12557,7 @@
         "api.ai-router.dev"
       ],
       "defaultEndpoint": "https://api.ai-router.dev/v1",
-      "providerUrl": "https://ai-router.dev/openai-compatible-api-gateway/",
+      "providerUrl": "https://api.ai-router.dev/v1",
       "sourceUrl": "https://ai-router.dev/openai-compatible-api-gateway/",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -12606,7 +12596,7 @@
         "api.unrestricted.sh"
       ],
       "defaultEndpoint": "https://api.unrestricted.sh/v1",
-      "providerUrl": "https://unrestricted.sh/reference",
+      "providerUrl": "https://api.unrestricted.sh/v1",
       "sourceUrl": "https://unrestricted.sh/reference",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -12643,7 +12633,7 @@
         "inference.coralbricks.ai"
       ],
       "defaultEndpoint": "https://inference.coralbricks.ai/v1",
-      "providerUrl": "https://www.coralbricks.ai/docs",
+      "providerUrl": "https://inference.coralbricks.ai/v1",
       "sourceUrl": "https://www.coralbricks.ai/docs",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -12681,7 +12671,7 @@
         "api.primalabs.ai"
       ],
       "defaultEndpoint": "https://api.primalabs.ai/v1",
-      "providerUrl": "https://docs.primalabs.ai/inference/models",
+      "providerUrl": "https://api.primalabs.ai/v1",
       "sourceUrl": "https://docs.primalabs.ai/inference/models",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -12726,7 +12716,7 @@
         "api.scaleway.ai"
       ],
       "defaultEndpoint": "https://api.scaleway.ai/v1",
-      "providerUrl": "https://www.scaleway.com/en/docs/generative-apis/",
+      "providerUrl": "https://api.scaleway.ai/v1",
       "sourceUrl": "https://www.scaleway.com/en/docs/generative-apis/",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -12771,7 +12761,7 @@
         "korouter.ai"
       ],
       "defaultEndpoint": "https://korouter.ai/v1",
-      "providerUrl": "https://korouter.ai/docs",
+      "providerUrl": "https://korouter.ai/v1",
       "sourceUrl": "https://korouter.ai/docs",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -12810,7 +12800,7 @@
         "api.openai.com"
       ],
       "defaultEndpoint": "https://api.openai.com/v1",
-      "providerUrl": "https://developers.openai.com/siwc/token-sharing-open-source",
+      "providerUrl": "https://api.openai.com/v1",
       "sourceUrl": "https://developers.openai.com/siwc/token-sharing-open-source",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -12853,7 +12843,7 @@
         "api.entrim.ai"
       ],
       "defaultEndpoint": "https://api.entrim.ai/v1",
-      "providerUrl": "https://docs.entrim.ai/model-api/",
+      "providerUrl": "https://api.entrim.ai/v1",
       "sourceUrl": "https://docs.entrim.ai/model-api/",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -12893,7 +12883,7 @@
         "token.sensenova.cn"
       ],
       "defaultEndpoint": "https://token.sensenova.cn/v1",
-      "providerUrl": "https://platform.sensenova.cn/docs",
+      "providerUrl": "https://token.sensenova.cn/v1",
       "sourceUrl": "https://platform.sensenova.cn/docs",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -12932,7 +12922,7 @@
         "gate.joingonka.ai"
       ],
       "defaultEndpoint": "https://gate.joingonka.ai/v1",
-      "providerUrl": "https://gate.joingonka.ai/docs/models",
+      "providerUrl": "https://gate.joingonka.ai/v1",
       "sourceUrl": "https://gate.joingonka.ai/docs/models",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -12969,7 +12959,7 @@
         "api.tokenwatt.io"
       ],
       "defaultEndpoint": "https://api.tokenwatt.io/v1",
-      "providerUrl": "https://www.tokenwatt.io/api.html",
+      "providerUrl": "https://api.tokenwatt.io/v1",
       "sourceUrl": "https://www.tokenwatt.io/api.html",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -13004,7 +12994,7 @@
         "api.routing.run"
       ],
       "defaultEndpoint": "https://api.routing.run/v1",
-      "providerUrl": "https://app.routing.run/docs",
+      "providerUrl": "https://api.routing.run/v1",
       "sourceUrl": "https://app.routing.run/docs",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -13041,7 +13031,7 @@
         "api.vachana.ai"
       ],
       "defaultEndpoint": "https://api.vachana.ai/v1",
-      "providerUrl": "https://docs.gnani.ai/api/LLM/overview",
+      "providerUrl": "https://api.vachana.ai/v1",
       "sourceUrl": "https://docs.gnani.ai/api/LLM/overview",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -13076,7 +13066,7 @@
         "zro.moonmath.ai"
       ],
       "defaultEndpoint": "https://zro.moonmath.ai/v1",
-      "providerUrl": "https://zro.moonmath.ai/",
+      "providerUrl": "https://zro.moonmath.ai/v1",
       "sourceUrl": "https://zro.moonmath.ai/",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -13115,7 +13105,7 @@
         "api.anonrouter.ai"
       ],
       "defaultEndpoint": "https://api.anonrouter.ai/v1",
-      "providerUrl": "https://docs.anonrouter.ai/models",
+      "providerUrl": "https://api.anonrouter.ai/v1",
       "sourceUrl": "https://docs.anonrouter.ai/models",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -13152,7 +13142,7 @@
         "api.augureai.ca"
       ],
       "defaultEndpoint": "https://api.augureai.ca/v1",
-      "providerUrl": "https://augureai.ca/docs/api",
+      "providerUrl": "https://api.augureai.ca/v1",
       "sourceUrl": "https://augureai.ca/docs/api",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -13191,7 +13181,7 @@
         "api.upstage.ai"
       ],
       "defaultEndpoint": "https://api.upstage.ai/v1/solar",
-      "providerUrl": "https://developers.upstage.ai/docs/apis/chat",
+      "providerUrl": "https://api.upstage.ai/v1/solar",
       "sourceUrl": "https://developers.upstage.ai/docs/apis/chat",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -13228,7 +13218,7 @@
         "api.llmgateway.io"
       ],
       "defaultEndpoint": "https://api.llmgateway.io/v1",
-      "providerUrl": "https://llmgateway.io/docs",
+      "providerUrl": "https://api.llmgateway.io/v1",
       "sourceUrl": "https://llmgateway.io/docs",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -13269,7 +13259,7 @@
         "openai.blueclaw.network"
       ],
       "defaultEndpoint": "https://openai.blueclaw.network/v1",
-      "providerUrl": "https://blueclaw.network",
+      "providerUrl": "https://openai.blueclaw.network/v1",
       "sourceUrl": "https://blueclaw.network",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -13304,7 +13294,7 @@
         "inference.tinfoil.sh"
       ],
       "defaultEndpoint": "https://inference.tinfoil.sh/v1",
-      "providerUrl": "https://docs.tinfoil.sh",
+      "providerUrl": "https://inference.tinfoil.sh/v1",
       "sourceUrl": "https://docs.tinfoil.sh",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -13349,7 +13339,7 @@
         "ai.zenifra.com"
       ],
       "defaultEndpoint": "https://ai.zenifra.com/v1",
-      "providerUrl": "https://docs.zenifra.com",
+      "providerUrl": "https://ai.zenifra.com/v1",
       "sourceUrl": "https://docs.zenifra.com",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -13389,7 +13379,7 @@
         "toapis.com"
       ],
       "defaultEndpoint": "https://toapis.com/v1",
-      "providerUrl": "https://docs.toapis.com",
+      "providerUrl": "https://toapis.com/v1",
       "sourceUrl": "https://docs.toapis.com",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -13426,7 +13416,7 @@
         "api.trustedrouter.com"
       ],
       "defaultEndpoint": "https://api.trustedrouter.com/v1",
-      "providerUrl": "https://trustedrouter.com/docs",
+      "providerUrl": "https://api.trustedrouter.com/v1",
       "sourceUrl": "https://trustedrouter.com/docs",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -13465,7 +13455,7 @@
         "models.mixlayer.ai"
       ],
       "defaultEndpoint": "https://models.mixlayer.ai/v1",
-      "providerUrl": "https://docs.mixlayer.com",
+      "providerUrl": "https://models.mixlayer.ai/v1",
       "sourceUrl": "https://docs.mixlayer.com",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -13504,7 +13494,7 @@
         "api.poe.com"
       ],
       "defaultEndpoint": "https://api.poe.com/v1",
-      "providerUrl": "https://creator.poe.com/docs/external-applications/openai-compatible-api",
+      "providerUrl": "https://api.poe.com/v1",
       "sourceUrl": "https://creator.poe.com/docs/external-applications/openai-compatible-api",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -13547,7 +13537,7 @@
         "api.stepfun.com"
       ],
       "defaultEndpoint": "https://api.stepfun.com/step_plan/v1",
-      "providerUrl": "https://platform.stepfun.com/docs/zh/step-plan/integrations/reasoning-api",
+      "providerUrl": "https://api.stepfun.com/step_plan/v1",
       "sourceUrl": "https://platform.stepfun.com/docs/zh/step-plan/integrations/reasoning-api",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -13599,7 +13589,7 @@
         "api.ofox.ai"
       ],
       "defaultEndpoint": "https://api.ofox.ai/v1",
-      "providerUrl": "https://ofox.ai/docs",
+      "providerUrl": "https://api.ofox.ai/v1",
       "sourceUrl": "https://ofox.ai/docs",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -13657,7 +13647,6 @@
       "tenantHosts": [
         "${snowflake_account}.snowflakecomputing.com"
       ],
-      "providerUrl": "https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-rest-api",
       "sourceUrl": "https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-rest-api",
       "lastUpdated": "2026-12-17",
       "tenantScoped": true,
@@ -13701,7 +13690,7 @@
         "api.impossibl.com"
       ],
       "defaultEndpoint": "https://api.impossibl.com/v1",
-      "providerUrl": "https://impossibl.com/docs/models",
+      "providerUrl": "https://api.impossibl.com/v1",
       "sourceUrl": "https://impossibl.com/docs/models",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -13740,7 +13729,7 @@
         "api.opper.ai"
       ],
       "defaultEndpoint": "https://api.opper.ai/v3/compat",
-      "providerUrl": "https://opper.ai/models",
+      "providerUrl": "https://api.opper.ai/v3/compat",
       "sourceUrl": "https://opper.ai/models",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -13779,7 +13768,7 @@
         "api.berget.ai"
       ],
       "defaultEndpoint": "https://api.berget.ai/v1",
-      "providerUrl": "https://api.berget.ai",
+      "providerUrl": "https://api.berget.ai/v1",
       "sourceUrl": "https://api.berget.ai",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -13818,7 +13807,7 @@
         "us.api.fireworks.ai"
       ],
       "defaultEndpoint": "https://api.fireworks.ai/inference/v1",
-      "providerUrl": "https://fireworks.ai/docs/",
+      "providerUrl": "https://api.fireworks.ai/inference/v1",
       "sourceUrl": "https://fireworks.ai/docs/",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -13870,7 +13859,7 @@
         "api.lithosai.cloud"
       ],
       "defaultEndpoint": "https://api.lithosai.cloud/v1",
-      "providerUrl": "https://docs.lithosai.com",
+      "providerUrl": "https://api.lithosai.cloud/v1",
       "sourceUrl": "https://docs.lithosai.com",
       "lastUpdated": "2026-12-17",
       "env": [
@@ -13909,7 +13898,7 @@
         "api.privatedeskai.com"
       ],
       "defaultEndpoint": "https://api.privatedeskai.com/v1",
-      "providerUrl": "https://api.privatedeskai.com/docs",
+      "providerUrl": "https://api.privatedeskai.com/v1",
       "sourceUrl": "https://api.privatedeskai.com/docs",
       "lastUpdated": "2026-12-17",
       "env": [

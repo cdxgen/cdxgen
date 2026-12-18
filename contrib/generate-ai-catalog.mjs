@@ -582,7 +582,9 @@ for (const provider of catalogProvidersById.values()) {
     tenantHosts: templatedHosts.length ? templatedHosts : undefined,
     unresolvedHostTemplates: templateOnly.length ? templateOnly : undefined,
     defaultEndpoint,
-    providerUrl: provider.doc,
+    // The provider entity's URL is its API base, as in the hand-reviewed
+    // table; the documentation link is the row's sourceUrl.
+    providerUrl: defaultEndpoint,
     sourceUrl: provider.doc ?? sourceUrl,
     lastUpdated: reviewDate,
     tenantScoped: tenantScoped || undefined,
