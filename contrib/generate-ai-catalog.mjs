@@ -131,6 +131,28 @@ const HAND_LOCAL_RUNTIMES = new Set([
   "vllm",
 ]);
 
+// Environment variables the catalog lists for a provider that belong to a
+// whole cloud platform or developer service rather than to its inference
+// API. A program reads AWS_REGION or GITLAB_TOKEN for many reasons, so these
+// are marked platform and never name a provider from a source read alone.
+const PLATFORM_VARIABLES = new Set([
+  "AWS_ACCESS_KEY_ID",
+  "AWS_REGION",
+  "AWS_SECRET_ACCESS_KEY",
+  "AZURE_API_KEY",
+  "AZURE_RESOURCE_NAME",
+  "CLOUDFLARE_ACCOUNT_ID",
+  "CLOUDFLARE_API_KEY",
+  "CLOUDFLARE_API_TOKEN",
+  "DATABRICKS_HOST",
+  "DATABRICKS_TOKEN",
+  "DIGITALOCEAN_ACCESS_TOKEN",
+  "GITLAB_TOKEN",
+  "GOOGLE_API_KEY",
+  "GOOGLE_APPLICATION_CREDENTIALS",
+  "SNOWFLAKE_ACCOUNT",
+]);
+
 // The row for replicate, which the catalog dropped but source code still
 // names. Facts from the hand table of 2026-12-14, kept verbatim.
 const PINNED_PROVIDERS = {
@@ -625,7 +647,10 @@ for (const provider of catalogProvidersById.values()) {
     }
   }
   for (const name of provider.env) {
-    (envMap[name] ??= { providers: [] }).providers.push(id);
+    (envMap[name] ??= {
+      platform: PLATFORM_VARIABLES.has(name) || undefined,
+      providers: [],
+    }).providers.push(id);
   }
   for (const name of npm) {
     (npmMap[name] ??= { kind: "ai-sdk", providers: [] }).providers.push(id);
@@ -760,7 +785,7 @@ const comment = [
   "hosts lists the remote hosts, tenantHosts those with a region or tenant placeholder, and unresolvedHostTemplates the base URLs the catalog gives only as an environment placeholder. env names the environment variables that hold the provider key, npm the AI SDK packages the catalog names for the provider, and opencodeai the native @opencode/ai/providers entrypoints.",
   "The catalog ids that differ from the id cdxgen emits map through aliases, and replicate is pinned because the catalog no longer lists it. A provider served from the loopback interface is listed under localRuntimes with its port and gets no host pattern; ports 1337, 8080 and 11434 are each shared by two runtimes (jan and atomic-chat, llamafile and privatemode-ai, ollama and qvac); portSharedWith lists the others, and portDefault marks the runtime a call to the port is attributed to, the one cdxgen named before the catalog added the second.",
   "sameHostAs names the providers that answer on the same host, which are plan, region or sign-in variants of one service or, where no id extends another, different services behind one API host. variantOf names the provider whose id a variant extends.",
-  "hosts, envMap and npmPackageMap map a host, an environment variable name or an npm package name to the cdxgen provider ids it names. A host that two different services share cannot separate them by itself, so such an entry lists every provider behind the host.",
+  "hosts, envMap and npmPackageMap map a host, an environment variable name or an npm package name to the cdxgen provider ids it names; an envMap entry marked platform belongs to a whole cloud platform or developer service and names no provider from a source read alone. A host that two different services share cannot separate them by itself, so such an entry lists every provider behind the host.",
 ].join(" ");
 
 const providersTable = {

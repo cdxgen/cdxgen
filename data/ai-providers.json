@@ -1,5 +1,5 @@
 {
-  "$comment": "Generated from the models.dev catalog that opencode loads (https://github.com/anomalyco/opencode and https://models.dev, both MIT licensed) by contrib/generate-ai-catalog.mjs; do not edit by hand. Catalog source https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription,speech&include=openai-codex,openai-chatgpt, sha256 1563f11d98cc0c9fcbea24a9722c030b2f011638d2c04fe408340b808a548f5b, fetched 2026-12-17, rows reviewed 2026-12-17. Each providers row follows the shape lib/inventory/aiEndpoints.js reads: hostPattern is tested against the host of a URL found in code and is an alternation of self-anchored patterns, defaultEndpoint is the most common placeholder-free base URL and is omitted for a provider whose endpoint depends on a tenant, an account or a region (tenantScoped). hosts lists the remote hosts, tenantHosts those with a region or tenant placeholder, and unresolvedHostTemplates the base URLs the catalog gives only as an environment placeholder. env names the environment variables that hold the provider key, npm the AI SDK packages the catalog names for the provider, and opencodeai the native @opencode/ai/providers entrypoints. The catalog ids that differ from the id cdxgen emits map through aliases, and replicate is pinned because the catalog no longer lists it. A provider served from the loopback interface is listed under localRuntimes with its port and gets no host pattern; ports 1337, 8080 and 11434 are each shared by two runtimes (jan and atomic-chat, llamafile and privatemode-ai, ollama and qvac); portSharedWith lists the others, and portDefault marks the runtime a call to the port is attributed to, the one cdxgen named before the catalog added the second. sameHostAs names the providers that answer on the same host, which are plan, region or sign-in variants of one service or, where no id extends another, different services behind one API host. variantOf names the provider whose id a variant extends. hosts, envMap and npmPackageMap map a host, an environment variable name or an npm package name to the cdxgen provider ids it names. A host that two different services share cannot separate them by itself, so such an entry lists every provider behind the host.",
+  "$comment": "Generated from the models.dev catalog that opencode loads (https://github.com/anomalyco/opencode and https://models.dev, both MIT licensed) by contrib/generate-ai-catalog.mjs; do not edit by hand. Catalog source https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription,speech&include=openai-codex,openai-chatgpt, sha256 1563f11d98cc0c9fcbea24a9722c030b2f011638d2c04fe408340b808a548f5b, fetched 2026-12-17, rows reviewed 2026-12-17. Each providers row follows the shape lib/inventory/aiEndpoints.js reads: hostPattern is tested against the host of a URL found in code and is an alternation of self-anchored patterns, defaultEndpoint is the most common placeholder-free base URL and is omitted for a provider whose endpoint depends on a tenant, an account or a region (tenantScoped). hosts lists the remote hosts, tenantHosts those with a region or tenant placeholder, and unresolvedHostTemplates the base URLs the catalog gives only as an environment placeholder. env names the environment variables that hold the provider key, npm the AI SDK packages the catalog names for the provider, and opencodeai the native @opencode/ai/providers entrypoints. The catalog ids that differ from the id cdxgen emits map through aliases, and replicate is pinned because the catalog no longer lists it. A provider served from the loopback interface is listed under localRuntimes with its port and gets no host pattern; ports 1337, 8080 and 11434 are each shared by two runtimes (jan and atomic-chat, llamafile and privatemode-ai, ollama and qvac); portSharedWith lists the others, and portDefault marks the runtime a call to the port is attributed to, the one cdxgen named before the catalog added the second. sameHostAs names the providers that answer on the same host, which are plan, region or sign-in variants of one service or, where no id extends another, different services behind one API host. variantOf names the provider whose id a variant extends. hosts, envMap and npmPackageMap map a host, an environment variable name or an npm package name to the cdxgen provider ids it names; an envMap entry marked platform belongs to a whole cloud platform or developer service and names no provider from a source read alone. A host that two different services share cannot separate them by itself, so such an entry lists every provider behind the host.",
   "lastUpdated": "2026-12-17",
   "source": {
     "url": "https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription,speech&include=openai-codex,openai-chatgpt",
@@ -17210,11 +17210,13 @@
       ]
     },
     "CLOUDFLARE_API_TOKEN": {
+      "platform": true,
       "providers": [
         "cloudflare-ai-gateway"
       ]
     },
     "CLOUDFLARE_ACCOUNT_ID": {
+      "platform": true,
       "providers": [
         "cloudflare-ai-gateway",
         "cloudflare-workers-ai"
@@ -17437,6 +17439,7 @@
       ]
     },
     "GOOGLE_APPLICATION_CREDENTIALS": {
+      "platform": true,
       "providers": [
         "vertex-ai"
       ]
@@ -17784,16 +17787,19 @@
       ]
     },
     "AWS_ACCESS_KEY_ID": {
+      "platform": true,
       "providers": [
         "aws-bedrock"
       ]
     },
     "AWS_SECRET_ACCESS_KEY": {
+      "platform": true,
       "providers": [
         "aws-bedrock"
       ]
     },
     "AWS_REGION": {
+      "platform": true,
       "providers": [
         "aws-bedrock"
       ]
@@ -18086,11 +18092,13 @@
       ]
     },
     "AZURE_RESOURCE_NAME": {
+      "platform": true,
       "providers": [
         "azure-openai"
       ]
     },
     "AZURE_API_KEY": {
+      "platform": true,
       "providers": [
         "azure-openai"
       ]
@@ -18203,6 +18211,7 @@
       ]
     },
     "GOOGLE_API_KEY": {
+      "platform": true,
       "providers": [
         "google"
       ]
@@ -18258,6 +18267,7 @@
       ]
     },
     "CLOUDFLARE_API_KEY": {
+      "platform": true,
       "providers": [
         "cloudflare-workers-ai"
       ]
@@ -18328,6 +18338,7 @@
       ]
     },
     "DIGITALOCEAN_ACCESS_TOKEN": {
+      "platform": true,
       "providers": [
         "digitalocean"
       ]
@@ -18413,11 +18424,13 @@
       ]
     },
     "DATABRICKS_HOST": {
+      "platform": true,
       "providers": [
         "databricks"
       ]
     },
     "DATABRICKS_TOKEN": {
+      "platform": true,
       "providers": [
         "databricks"
       ]
@@ -18548,6 +18561,7 @@
       ]
     },
     "GITLAB_TOKEN": {
+      "platform": true,
       "providers": [
         "gitlab"
       ]
@@ -18783,6 +18797,7 @@
       ]
     },
     "SNOWFLAKE_ACCOUNT": {
+      "platform": true,
       "providers": [
         "snowflake-cortex"
       ]
