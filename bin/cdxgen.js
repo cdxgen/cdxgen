@@ -509,7 +509,7 @@ const args = _yargs
     type: "boolean",
     default: !isSecureMode,
     description:
-      "Install dependencies automatically for some projects. Defaults to true but disabled for containers and oci scans. Use --no-install-deps to disable this feature.",
+      "Install dependencies automatically for some projects. Defaults to true but disabled for containers, oci and AI scans (the types ai, mcp and ai-skill, alone or combined), where it is opt-in. Use --no-install-deps to disable this feature.",
   })
   .option("package-extensions", {
     type: "boolean",

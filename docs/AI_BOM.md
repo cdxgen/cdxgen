@@ -138,6 +138,8 @@ the models, services, and prompt-config artifacts.
 
 Use `aibom <input>` when you want the dedicated AI-oriented defaults for a single scan. Use `cdxgen -t ai ...` when you want to combine AI inventory with other `cdxgen` project types or flags explicitly.
 
+A scan whose every project type is one of the AI types (`ai`, `mcp`, `ai-skill`, alone or combined, for example `-t ai,mcp`) keeps dependency installation off unless the operator passes `--install-deps` or sets `CDXGEN_INSTALL_DEPS=true`. An AI scan reads agent configurations and source signals and never needs the dependencies of the manifests it meets, so installs of the scanned project's own code stay an explicit choice. A mixed selection such as `-t js,ai` keeps the default behaviour of a JavaScript scan.
+
 ## AI-BOM categories
 
 `ai-bom` is the preferred umbrella alias. It expands to:
