@@ -1,0 +1,40 @@
+lib/inventory/aiProviders.js
+  s_4671ef3f9a91a8::t_6d0d12803d6936 1-5,343-344
+lib/cli/index.js
+  s_4671ef3f9a91a8::t_6d0d12803d6936 2933-2939
+lib/inventory/aiCatalog.js
+  s_4671ef3f9a91a8::t_6d0d12803d6936 12,50,127-131,142-144,305-309,317,319
+lib/cli/aibomAttribution.poku.js
+  s_4671ef3f9a91a8::t_6d0d12803d6936 335-338
+lib/inventory/aiEndpoints.js
+  s_4671ef3f9a91a8::t_6d0d12803d6936 91-93
+lib/inventory/aiEndpoints.poku.js
+  s_4671ef3f9a91a8::t_6d0d12803d6936 1-3,6,10,159-161
+lib/inventory/aiCatalog.poku.js
+  s_4671ef3f9a91a8::t_6d0d12803d6936 31-38,42-49,65-68,74-76,109-112,176-183,194-197
+lib/helpers/agenticToolutils.js
+  s_4671ef3f9a91a8::t_6d0d12803d6936 1419-1425
+lib/inventory/aiCollector.poku.js
+  s_4671ef3f9a91a8::t_6d0d12803d6936 2253-2255,2265-2268,2291-2294,2320-2322,2329-2335,2809
+  s_4671ef3f9a91a8::t_8c94812e316a66 2252
+lib/inventory/opencodeRegistry.js
+  s_4671ef3f9a91a8::t_6d0d12803d6936 377-379
+lib/cli/cliOptions.js
+  s_4671ef3f9a91a8::t_6d0d12803d6936 776
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "669a72c9df56858cc5d40201866e53579b97e7c7",
+  "prompts": {},
+  "sessions": {
+    "s_4671ef3f9a91a8": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_5fa6478d-705a-48b3-b219-bfa09a2a24dd",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
