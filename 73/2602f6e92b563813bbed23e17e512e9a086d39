@@ -1,0 +1,21 @@
+docs/BOM_AUDIT.md
+  s_4671ef3f9a91a8::t_7fd8338fcb4f1f 520-527
+data/rules/ai-agent-governance.yaml
+  s_4671ef3f9a91a8::t_7fd8338fcb4f1f 730-769
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "732602f6e92b563813bbed23e17e512e9a086d39",
+  "prompts": {},
+  "sessions": {
+    "s_4671ef3f9a91a8": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_5fa6478d-705a-48b3-b219-bfa09a2a24dd",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
