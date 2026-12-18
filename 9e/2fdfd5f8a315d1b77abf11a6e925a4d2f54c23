@@ -1,0 +1,24 @@
+docs/PQC_MIGRATION.md
+  s_943aa1f39d7711::t_161e4e76183edc 141-197
+  s_943aa1f39d7711::t_283948d9d58e4e 232-234
+docs/CUSTOM_PROPERTIES.md
+  s_943aa1f39d7711::t_f04fd32671e806 2865
+  s_943aa1f39d7711::t_9d15e0249b35cc 2867
+  s_943aa1f39d7711::t_a7f44846dcd41e 549,2864
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "9e2fdfd5f8a315d1b77abf11a6e925a4d2f54c23",
+  "prompts": {},
+  "sessions": {
+    "s_943aa1f39d7711": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_a9f0c876-ee6c-4e4d-80b8-e41b92f477a0",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
