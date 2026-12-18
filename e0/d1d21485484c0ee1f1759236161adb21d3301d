@@ -1,0 +1,23 @@
+ci/images/debian/Dockerfile.node26
+  s_d0c0b91c810b10::t_bacd337819fbcf 2
+.oss-scanner/Dockerfile
+  s_d0c0b91c810b10::t_bacd337819fbcf 5
+ci/images/alpine/Dockerfile.node26
+  s_d0c0b91c810b10::t_bacd337819fbcf 2
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "e0d1d21485484c0ee1f1759236161adb21d3301d",
+  "prompts": {},
+  "sessions": {
+    "s_d0c0b91c810b10": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d34e9e2e-dbbe-4e0b-adb7-c9106488eaf0",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
