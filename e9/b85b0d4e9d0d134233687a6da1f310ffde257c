@@ -1,0 +1,32 @@
+lib/inventory/opencodeConfig.js
+  s_4671ef3f9a91a8::t_dea9fab8d5cd7f 546
+  s_4671ef3f9a91a8::t_fdb36ce79ef82c 521,606,643
+  s_4671ef3f9a91a8::t_768ef4c94d3ed7 527
+  s_4671ef3f9a91a8::t_3045beac2d1e63 604-605,607,611
+  s_4671ef3f9a91a8::t_48f244d8bb4012 528-529,531,542-545,547,550-555
+lib/inventory/opencodeConfig.poku.js
+  s_4671ef3f9a91a8::t_5e71a206b5e468 265
+  s_4671ef3f9a91a8::t_768ef4c94d3ed7 5-6,246-248
+  s_4671ef3f9a91a8::t_8b642eabf98dbf 251-254
+lib/inventory/opencodeInventory.poku.js
+  s_4671ef3f9a91a8::t_93d632f1e95fae 201-203,206
+lib/inventory/communityAiConfigParser.js
+  s_4671ef3f9a91a8::t_820d43f8c24584 1600-1605
+  s_4671ef3f9a91a8::t_768ef4c94d3ed7 1606-1610
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "e9b85b0d4e9d0d134233687a6da1f310ffde257c",
+  "prompts": {},
+  "sessions": {
+    "s_4671ef3f9a91a8": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_5fa6478d-705a-48b3-b219-bfa09a2a24dd",
+        "model": "GLM-5.3"
+      },
+      "human_author": null
+    }
+  }
+}
