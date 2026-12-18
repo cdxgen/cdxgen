@@ -1,5 +1,5 @@
 {
-  "$comment": "TLS key-exchange defaults for the libraries that bundle a TLS stack (cdxgen/cdxgen). Every entry cites the upstream release note, changelog, commit or source file that states the default; a version range is lower-bound inclusive and upper-bound exclusive, and null means current. lib/inventory/tlsKeyExchange.js matches a component to one entry and adds the cdx:crypto:tls:defaultKeyExchange, cdx:crypto:tls:defaultGroups and cdx:crypto:tls:defaultSource properties. Entries are matched in order, so the feature and provider entries come first where their condition applies. Go entries are chosen from the toolchain and the GODEBUG values in effect (the main module's go line, the go.mod godebug block, or a binary's DefaultGODEBUG line); the entries with an override field are the ones a setting of \"0\" selects. Groups use IANA registry names in the order the library offers them. Runtimes that use the operating system's TLS library (Python, .NET, Ruby, PHP, nginx, Apache, curl) are deliberately absent as native entries: their answer is inherited from the system OpenSSL entry of the same BOM, with cdx:crypto:tls:defaultSource naming the package. A Node.js build that an OS package carries (a distribution build linked to the system OpenSSL) inherits the same way; only a Node.js that bundles its own OpenSSL gets the node entries. Conscrypt, Windows Schannel and wolfSSL have no entry: no primary source states a hybrid default for them (the issue research itself marks Conscrypt unconfirmed, Schannel's default is off, and wolfSSL's groups are build-flag dependent). docs/CUSTOM_PROPERTIES.md documents the properties.",
+  "$comment": "TLS key-exchange defaults for the libraries that bundle a TLS stack (cdxgen/cdxgen). Every entry cites the upstream release note, changelog, commit or source file that states the default; a version range is lower-bound inclusive and upper-bound exclusive, and null means current. lib/inventory/tlsKeyExchange.js matches a component to one entry and adds the cdx:crypto:tls:defaultKeyExchange, cdx:crypto:tls:defaultGroups and cdx:crypto:tls:defaultSource properties. Entries are matched in order, so the feature and provider entries come first where their condition applies. Go entries are chosen from the toolchain and the GODEBUG values in effect (the main module's go line, the go.mod godebug block, or a binary's DefaultGODEBUG line); the entries with an override field are the ones a setting of \"0\" selects. The demoted-order rows (go@>=1.27.5 and the -demoted override rows) and the tlsdemote256ecc-off row record the change of 17 December 2026 (https://go.dev/blog/go-256ecc-pqc, https://go.dev/doc/godebug), which Go 1.26.12, Go 1.27.5 and Go 1.28 shipped whatever go line the main module declares. The tlskex setting of those same releases (all, no256ecc, pq) is not a row: it narrows the groups of whatever entry the toolchain picks, so lib/inventory/tlsKeyExchange.js applies it as a filter over the matched entry, citing the blog and the GODEBUG history there. Groups use IANA registry names in the order the library offers them. Runtimes that use the operating system's TLS library (Python, .NET, Ruby, PHP, nginx, Apache, curl) are deliberately absent as native entries: their answer is inherited from the system OpenSSL entry of the same BOM, with cdx:crypto:tls:defaultSource naming the package. A Node.js build that an OS package carries (a distribution build linked to the system OpenSSL) inherits the same way; only a Node.js that bundles its own OpenSSL gets the node entries. Conscrypt, Windows Schannel and wolfSSL have no entry: no primary source states a hybrid default for them (the issue research itself marks Conscrypt unconfirmed, Schannel's default is off, and wolfSSL's groups are build-flag dependent). docs/CUSTOM_PROPERTIES.md documents the properties.",
   "$notes": [
     "OpenSSL default group lists include GOST groups in 3.0 to 3.4 and no longer in 3.5; the GOST groups have no IANA names and are left out of the lists here.",
     "Chromium enabled the post-quantum key agreement on desktop platforms in Chrome 124 and on Android and iOS in Chrome 132; the entries record the desktop defaults, which every Electron release follows.",
@@ -26,7 +26,22 @@
           ],
           "override": "godebug:tlsmlkem=0",
           "source": "https://go.dev/doc/go1.24",
-          "note": "The go.mod godebug block or //go:debug directive sets tlsmlkem=0. Go 1.24 release notes: 'GODEBUG setting tlsmlkem=0 reverts the default'; the reverted list is the non-hybrid remainder of crypto/tls defaults.go. From Go 1.27.5 P-384 and P-521 precede X25519 and P-256 in this list unless tlsdemote256ecc=0 (https://go.dev/doc/godebug); the class does not change."
+          "note": "The go.mod godebug block or //go:debug directive sets tlsmlkem=0. Go 1.24 release notes: 'GODEBUG setting tlsmlkem=0 reverts the default'; the reverted list is the non-hybrid remainder of crypto/tls defaults.go. This row is the order of the toolchains without the 17 December 2026 backport (https://go.dev/blog/go-256ecc-pqc): the 1.24 and 1.25 lines entirely, the 1.26 line before 1.26.12 and the 1.27 line before 1.27.5; a backported toolchain picks go@tlsmlkem-off-demoted instead, where P-384 and P-521 precede X25519 and P-256. The class does not change."
+        },
+        {
+          "id": "go@tlsmlkem-off-demoted",
+          "minVersion": "1.26.12",
+          "maxVersion": null,
+          "class": "classical",
+          "groups": [
+            "secp384r1",
+            "secp521r1",
+            "x25519",
+            "secp256r1"
+          ],
+          "override": "godebug:tlsmlkem=0",
+          "source": "https://github.com/golang/go/blob/go1.26.12/src/crypto/tls/defaults.go",
+          "note": "tlsmlkem=0 on a toolchain with the 17 December 2026 backport (https://go.dev/blog/go-256ecc-pqc), which the 1.26 line carries from 1.26.12, the 1.27 line from 1.27.5, and every line from 1.28 on. tlsmlkem=0 still removes every hybrid group, and the demoted order of defaultCurvePreferences in crypto/tls defaults.go puts P-384 and P-521 ahead of X25519 and P-256. The class does not change."
         },
         {
           "id": "go@tlskyber-off",
@@ -57,7 +72,41 @@
           ],
           "override": "godebug:tlssecpmlkem=0",
           "source": "https://go.dev/doc/go1.26",
-          "note": "The go.mod godebug block sets tlssecpmlkem=0, which drops SecP256r1MLKEM768 and SecP384r1MLKEM1024 from the defaults and keeps X25519MLKEM768: the default is still hybrid post-quantum. From Go 1.27.5 P-384 and P-521 precede X25519 and P-256 in this list unless tlsdemote256ecc=0 (https://go.dev/doc/godebug); the class does not change."
+          "note": "The go.mod godebug block sets tlssecpmlkem=0, which drops SecP256r1MLKEM768 and SecP384r1MLKEM1024 from the defaults and keeps X25519MLKEM768: the default is still hybrid post-quantum. This row is the order of the toolchains without the 17 December 2026 backport (https://go.dev/blog/go-256ecc-pqc), that is the 1.26 line before 1.26.12 and the 1.27 line before 1.27.5; a backported toolchain picks go@tlssecpmlkem-off-demoted instead, where P-384 and P-521 precede X25519 and P-256. The class does not change."
+        },
+        {
+          "id": "go@tlssecpmlkem-off-demoted",
+          "minVersion": "1.26.12",
+          "maxVersion": null,
+          "class": "hybrid-pq",
+          "groups": [
+            "X25519MLKEM768",
+            "secp384r1",
+            "secp521r1",
+            "x25519",
+            "secp256r1"
+          ],
+          "override": "godebug:tlssecpmlkem=0",
+          "source": "https://github.com/golang/go/blob/go1.26.12/src/crypto/tls/defaults.go",
+          "note": "tlssecpmlkem=0 on a toolchain with the 17 December 2026 backport (https://go.dev/blog/go-256ecc-pqc), which the 1.26 line carries from 1.26.12, the 1.27 line from 1.27.5, and every line from 1.28 on. tlssecpmlkem=0 still keeps X25519MLKEM768, and the demoted order of defaultCurvePreferences in crypto/tls defaults.go puts P-384 and P-521 ahead of X25519 and P-256. The class does not change."
+        },
+        {
+          "id": "go@tlsdemote256ecc-off",
+          "minVersion": "1.26.12",
+          "maxVersion": null,
+          "class": "hybrid-pq",
+          "groups": [
+            "X25519MLKEM768",
+            "SecP256r1MLKEM768",
+            "SecP384r1MLKEM1024",
+            "x25519",
+            "secp256r1",
+            "secp384r1",
+            "secp521r1"
+          ],
+          "override": "godebug:tlsdemote256ecc=0",
+          "source": "https://go.dev/blog/go-256ecc-pqc",
+          "note": "tlsdemote256ecc=0 restores the order the backport moved: the GODEBUG history (https://go.dev/doc/godebug) records 'tlsdemote256ecc=0 restores the previous group order and key shares'. The groups are the three hybrids of Go 1.26 in front of the classical list with X25519 and P-256 first, as defaultCurvePreferences in crypto/tls defaults.go computes it when tlsdemote256ecc is 0. The setting exists on the backported toolchains only, and the go line never moves its default."
         },
         {
           "id": "go@>=1.27.5",
@@ -73,12 +122,29 @@
             "x25519",
             "secp256r1"
           ],
-          "source": "https://go.dev/doc/godebug",
-          "note": "The GODEBUG history for Go 1.28: 'Go 1.28 moved P-384 and P-521 ahead of X25519 and P-256 in the TLS group preference order ... This change was backported to Go 1.27.5', and tlsdemote256ecc=0 restores the previous order. The order is curvePreferenceOrder in crypto/tls defaults.go on release-branch.go1.27. The change applies whatever go line the main module declares."
+          "source": "https://go.dev/blog/go-256ecc-pqc",
+          "note": "Go, 256-bit ECC, and Post-Quantum Cryptography (17 December 2026): 'all clients and TLS 1.3 servers now prefer P-384 and P-521 over X25519/P-256 by default' and, 'From Go 1.26.12, Go 1.27.5, and Go 1.28, crypto/tls clients negotiating TLS 1.3 will send only X25519MLKEM768 and P-384 key shares'. The GODEBUG history (https://go.dev/doc/godebug) records the change under tlsdemote256ecc with the backport to Go 1.27.5; src/crypto/tls/defaults.go at the go1.26.12 tag shows the 1.26 line carries it from 1.26.12 too, and every release from 1.28 on ships it. The change applies whatever go line the main module declares, and tlsdemote256ecc=0 restores the previous order."
         },
         {
-          "id": "go@>=1.26.0,<1.27.5",
+          "id": "go@>=1.26.0,<1.26.12",
           "minVersion": "1.26.0",
+          "maxVersion": "1.26.12",
+          "class": "hybrid-pq",
+          "groups": [
+            "X25519MLKEM768",
+            "SecP256r1MLKEM768",
+            "SecP384r1MLKEM1024",
+            "x25519",
+            "secp256r1",
+            "secp384r1",
+            "secp521r1"
+          ],
+          "source": "https://github.com/golang/go/blob/go1.26.0/src/crypto/tls/defaults.go",
+          "note": "Go 1.26 release notes (https://go.dev/doc/go1.26): 'The hybrid SecP256r1MLKEM768 and SecP384r1MLKEM1024 post-quantum key exchanges are now enabled by default'; the order is defaultCurvePreferences in crypto/tls defaults.go at go1.26.0, unchanged through go1.26.11: the diff of defaults.go between the go1.26.11 and go1.26.12 tags is where the demoted order of the backport begins (https://go.dev/blog/go-256ecc-pqc). Go 1.27 supports pure MLKEM1024 but does not enable it by default."
+        },
+        {
+          "id": "go@>=1.27.0,<1.27.5",
+          "minVersion": "1.27.0",
           "maxVersion": "1.27.5",
           "class": "hybrid-pq",
           "groups": [
@@ -91,7 +157,7 @@
             "secp521r1"
           ],
           "source": "https://github.com/golang/go/blob/go1.26.0/src/crypto/tls/defaults.go",
-          "note": "Go 1.26 release notes (https://go.dev/doc/go1.26): 'The hybrid SecP256r1MLKEM768 and SecP384r1MLKEM1024 post-quantum key exchanges are now enabled by default'; the order is defaultCurvePreferences in crypto/tls defaults.go at go1.26.0, unchanged through go1.27.4. Go 1.27 supports pure MLKEM1024 but does not enable it by default."
+          "note": "The 1.27 line keeps the Go 1.26 order until the backport of 17 December 2026 arrives in 1.27.5 (https://go.dev/blog/go-256ecc-pqc, https://go.dev/doc/godebug); the order is defaultCurvePreferences in crypto/tls defaults.go, unchanged from go1.26.0 through go1.27.4. Go 1.27 supports pure MLKEM1024 but does not enable it by default."
         },
         {
           "id": "go@>=1.24.0,<1.26.0",
