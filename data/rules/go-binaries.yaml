@@ -131,3 +131,83 @@
       "buildVersion": $prop($, 'cdx:go:buildVersion'),
       "srcFile": $prop($, 'internal:SrcFile')
     }
+
+- id: GO-SUM-001
+  name: "Go binary built with a toolchain that does not check the ML-DSA-44 signature of the checksum database"
+  description: "Go links its standard library and its module verification statically, so a binary's own integrity habits were fixed at build time. Since 17 December 2026 sum.golang.org carries an ML-DSA-44 signature beside its Ed25519 one, and cmd/go verifies both when it is built with go1.26.12, go1.27.5 or go1.28 or later (https://go.dev/blog/go-256ecc-pqc); the go1.26 line carries this from 1.26.12 and the go1.27 line from 1.27.5, and release candidates of newer lines (go1.28rc1) already verify both. Toolchains of the older lines, and a binary whose toolchain predates Go 1.18 and so carries no readable version (unknown-pre-1.18), check only the Ed25519 signature and download whatever passes it. The rule reads the cdx:go:buildVersion property a container or rootfs scan recorded for the binary."
+  severity: medium
+  category: go-security
+  dry-run-support: full
+  condition: |
+    components[
+      type = 'file'
+      and $hasProp($, 'cdx:go:buildVersion')
+      and (
+        $prop($, 'cdx:go:buildVersion') = 'unknown-pre-1.18'
+        or (
+          $m := $match($prop($, 'cdx:go:buildVersion'), /^go(\d+)\.(\d+)(?:\.(\d+))?/);
+          $m != null
+          and $number($m.groups[0]) = 1
+          and (
+            $number($m.groups[1]) < 26
+            or (
+              $number($m.groups[1]) = 26
+              and ($m.groups[2] != null ? $number($m.groups[2]) : 0) < 12
+            )
+            or (
+              $number($m.groups[1]) = 27
+              and ($m.groups[2] != null ? $number($m.groups[2]) : 0) < 5
+            )
+          )
+        )
+      )
+    ]
+  location: |
+    {
+      "bomRef": $firstNonEmpty($."bom-ref", bom.serialNumber)
+    }
+  message: "Go binary '{{ name }}' was built with {{ $prop($, 'cdx:go:buildVersion') }}, which checks only the Ed25519 signature of sum.golang.org and not the ML-DSA-44 one"
+  mitigation: "Rebuild the binary with go1.26.12, go1.27.5 or newer so its module downloads verify both sum.golang.org signatures, and upgrade the toolchains and CI systems that fetch go.sum lines or toolchain updates."
+  evidence: |
+    {
+      "buildVersion": $prop($, 'cdx:go:buildVersion'),
+      "srcFile": $prop($, 'internal:SrcFile')
+    }
+
+- id: GO-TLSAUTH-001
+  name: "Go binary configured with tlsauth=pq that cannot honour it"
+  description: "The binary records GODEBUG tlsauth=pq on its DefaultGODEBUG line, which restricts TLS authentication to ML-DSA keys across the verified chain and disables TLS 1.2 and earlier (https://go.dev/doc/godebug). The setting panics the program at startup when ML-DSA is unavailable: on the whole Go 1.26 line, where tlsauth=pq is not supported, and on any build linked with the v1.0.0 FIPS 140-3 module, the first validated module, which carries ML-KEM but no ML-DSA. Both states are visible in the buildinfo: cdx:go:buildVersion names the toolchain and cdx:go:fips140Module the validated module version, which the go command resolves from GOFIPS140=certified or GOFIPS140=v1.0.0 to v1.0.0. Go 1.27.5, Go 1.28 and later with the validated v1.26.0 module (CMVP certificate #5581) run the setting (https://go.dev/blog/go-256ecc-pqc)."
+  severity: high
+  category: go-security
+  dry-run-support: full
+  condition: |
+    components[
+      type = 'file'
+      and $hasProp($, 'cdx:go:godebug')
+      and 'tlsauth=pq' in $split($prop($, 'cdx:go:godebug'), ',')
+      and (
+        (
+          $hasProp($, 'cdx:go:buildVersion')
+          and (
+            $m := $match($prop($, 'cdx:go:buildVersion'), /^go(\d+)\.(\d+)/);
+            $m != null
+            and $number($m.groups[0]) = 1
+            and $number($m.groups[1]) = 26
+          )
+        )
+        or $prop($, 'cdx:go:fips140Module') = 'v1.0.0'
+      )
+    ]
+  location: |
+    {
+      "bomRef": $firstNonEmpty($."bom-ref", bom.serialNumber)
+    }
+  message: "Go binary '{{ name }}' records tlsauth=pq but {{ $prop($, 'cdx:go:fips140Module') = 'v1.0.0' ? 'the FIPS 140-3 module it links (v1.0.0) has no ML-DSA' : 'its Go 1.26 toolchain does not support the setting' }}, so the program panics at startup"
+  mitigation: "Move the binary to Go 1.27.5, Go 1.28 or later and build with GOFIPS140=v1.26.0 or another module that carries ML-DSA before enabling tlsauth=pq, or drop the setting until the toolchain and module support it."
+  evidence: |
+    {
+      "buildVersion": $prop($, 'cdx:go:buildVersion'),
+      "godebug": $prop($, 'cdx:go:godebug'),
+      "fips140Module": $prop($, 'cdx:go:fips140Module'),
+      "srcFile": $prop($, 'internal:SrcFile')
+    }
