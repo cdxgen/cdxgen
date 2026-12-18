@@ -1,0 +1,9 @@
+{
+  "name": "opencode-config",
+  "private": true,
+  "dependencies": {
+    "@opencode/plugin": "^2.6.1",
+    "opencode-mcp-local": "^0.4.0",
+    "opencode-notifier": "^1.2.0"
+  }
+}

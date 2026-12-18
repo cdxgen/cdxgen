@@ -1,0 +1,18 @@
+{
+  // The user's global opencode settings, as the host scan of an installed CLI reads it.
+  "$schema": "https://opencode.ai/config.json",
+  "model": "zai/glm-5.3",
+  "providers": {
+    "github-copilot": {},
+    "acme-gateway": {
+      "name": "Acme Model Gateway",
+      "package": "@opencode/ai/providers/openai-compatible",
+      "env": ["ACME_GATEWAY_API_KEY"],
+      "settings": { "baseURL": "https://llm.acme.example/v1" },
+    },
+    "kimi-for-coding": { "env": ["KIMI_API_KEY"] },
+    "minimax": {},
+    "opencode": {},
+  },
+  "plugins": ["opencode-notifier@1.2.0", "opencode-mcp-local@0.4.0"],
+}
