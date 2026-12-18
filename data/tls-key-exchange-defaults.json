@@ -126,6 +126,23 @@
           "note": "Go, 256-bit ECC, and Post-Quantum Cryptography (17 December 2026): 'all clients and TLS 1.3 servers now prefer P-384 and P-521 over X25519/P-256 by default' and, 'From Go 1.26.12, Go 1.27.5, and Go 1.28, crypto/tls clients negotiating TLS 1.3 will send only X25519MLKEM768 and P-384 key shares'. The GODEBUG history (https://go.dev/doc/godebug) records the change under tlsdemote256ecc with the backport to Go 1.27.5; src/crypto/tls/defaults.go at the go1.26.12 tag shows the 1.26 line carries it from 1.26.12 too, and every release from 1.28 on ships it. The change applies whatever go line the main module declares, and tlsdemote256ecc=0 restores the previous order."
         },
         {
+          "id": "go@>=1.26.12,<1.27.0",
+          "minVersion": "1.26.12",
+          "maxVersion": "1.27.0",
+          "class": "hybrid-pq",
+          "groups": [
+            "X25519MLKEM768",
+            "SecP256r1MLKEM768",
+            "SecP384r1MLKEM1024",
+            "secp384r1",
+            "secp521r1",
+            "x25519",
+            "secp256r1"
+          ],
+          "source": "https://go.dev/blog/go-256ecc-pqc",
+          "note": "Go, 256-bit ECC, and Post-Quantum Cryptography (17 December 2026): 'all clients and TLS 1.3 servers now prefer P-384 and P-521 over X25519/P-256 by default' and, 'From Go 1.26.12, Go 1.27.5, and Go 1.28, crypto/tls clients negotiating TLS 1.3 will send only X25519MLKEM768 and P-384 key shares'. The GODEBUG history (https://go.dev/doc/godebug) records the change under tlsdemote256ecc with the backport to Go 1.27.5; src/crypto/tls/defaults.go at the go1.26.12 tag shows the 1.26 line carries it from 1.26.12 too, and every release from 1.28 on ships it. The change applies whatever go line the main module declares, and tlsdemote256ecc=0 restores the previous order."
+        },
+        {
           "id": "go@>=1.26.0,<1.26.12",
           "minVersion": "1.26.0",
           "maxVersion": "1.26.12",

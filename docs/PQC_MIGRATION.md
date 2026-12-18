@@ -140,8 +140,7 @@ configuration line to change, or the replacement API and runtime.
 
 ### Go programs
 
-Go moved its TLS defaults twice, and both moves travel through the cdxgen
-facts. Since Go 1.26.12, Go 1.27.5 and Go 1.28, all clients and TLS 1.3
+Since Go 1.26.12, Go 1.27.5 and Go 1.28, all clients and TLS 1.3
 servers prefer P-384 and P-521 over X25519 and P-256, and TLS 1.3 clients
 send key shares for X25519MLKEM768 and P-384 only, or P-384 alone when
 post-quantum key exchange is off; the change applies whatever go line the
@@ -174,24 +173,26 @@ both severity high because the program does not start.
 Three pitfalls keep post-quantum key exchange off a Go program that never
 asked for it. An explicit `tls.Config.CurvePreferences` replaces the
 default group list with whatever it names, so a list written before Go
-1.24 keeps the connection classical; the blog's own checklist is "ensure
-that you are not setting tls.Config.CurvePreferences". A go.mod whose go
-line is older than go 1.24 defaults `tlsmlkem` to 0 whatever toolchain
-builds it, so the module runs classical until the line moves; the BOM
-shows this as a `classical` default with
-`cdx:crypto:tls:defaultOverride` of `go-directive:go1.22`, and PQC-002
-names the version to move to from `cdx:crypto:tls:hybridPqFrom`. A
-toolchain older than the 17 December 2026 backports keeps the pre-1.26
-group order even when the module is current; GO-SUM-001 (a binary) and
-PQC-011 (a source module) also fire on it, because such a toolchain
-checks only the Ed25519 signature of sum.golang.org and not the
-ML-DSA-44 one the transparency log now carries.
+1.24 keeps the connection classical. A go.mod whose go line is older than
+go 1.24 defaults `tlsmlkem` to 0 whatever toolchain builds it, so the
+module runs classical until the line moves; the BOM shows this as a
+`classical` default with `cdx:crypto:tls:defaultOverride` of
+`go-directive:go1.22`, and PQC-002 names the version to move to from
+`cdx:crypto:tls:hybridPqFrom`. A toolchain older than the 17 December 2026
+releases keeps X25519 and P-256 ahead of P-384 and P-521 even when the
+module is current.
+
+The go command itself is part of the update: from go1.26.12, go1.27.5 and
+go1.28 it checks the ML-DSA-44 signature that sum.golang.org now carries
+beside the Ed25519 one. PQC-011 flags a source module resolved by an older
+toolchain, and GO-SUM-001 flags an older toolchain installed in an image or
+on a host.
 
 The FIPS 140-3 module is part of the same update. Go 1.26.12, 1.27.5 and
 1.28 ship the validated Go Cryptographic Module v1.26.0, CMVP certificate
 #5581, the first version with ML-DSA; `GOFIPS140=certified` still selects
-v1.0.0 until Go 1.28, so a module build needs `GOFIPS140=v1.26.0` to run
-`tlsauth=pq` or verify the ML-DSA-44 checksum signature. The BOM records
+v1.0.0 until Go 1.28, so a FIPS build needs `GOFIPS140=v1.26.0` before it
+can run `tlsauth=pq`. The BOM records
 the linked module as `cdx:go:fips140Module` on the binary's component
 (`v1.0.0`, `v1.26.0`), from the `GOFIPS140` build line the linker keeps.
 

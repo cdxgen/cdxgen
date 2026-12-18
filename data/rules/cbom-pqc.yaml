@@ -493,7 +493,7 @@
 
 - id: PQC-012
   name: "Go module configured with tlsauth=pq that cannot honour it"
-  description: "The main module's godebug block states tlsauth=pq, which restricts TLS authentication to ML-DSA keys across the verified chain and disables TLS 1.2 and earlier (https://go.dev/doc/godebug). The program panics at startup when ML-DSA is unavailable: when the resolved toolchain is in the Go 1.26 line, where tlsauth=pq is not supported, or when the build was linked with the v1.0.0 FIPS 140-3 module, which carries ML-KEM but no ML-DSA. The rule reads cdx:go:resolvedToolchain on the metadata component for the toolchain, so a go or toolchain directive alone, being only a lower bound, gives no finding; cdx:go:fips140Module is read when the document carries it, as a binary's buildinfo scan beside a source scan would. Go 1.27.5, Go 1.28 and later with the validated v1.26.0 module (CMVP certificate #5581) run the setting (https://go.dev/blog/go-256ecc-pqc)."
+  description: "The main module's godebug block states tlsauth=pq, which restricts TLS authentication to ML-DSA keys across the verified chain and disables TLS 1.2 and earlier (https://go.dev/doc/godebug). Go panics at startup with tlsauth=pq on the Go 1.26 line, which has no ML-DSA. The rule reads cdx:go:resolvedToolchain on the metadata component, so a go or toolchain directive alone, being only a lower bound, gives no finding. The FIPS 140-3 module a source build will link is chosen by GOFIPS140 at build time and is not visible in a source scan; GO-TLSAUTH-001 covers that case on binaries."
   severity: high
   category: cbom-pqc
   policy: nist-ir-8547
@@ -507,10 +507,9 @@
       $exists($mc)
       and $hasProp($mc, 'cdx:go:godebug')
       and 'tlsauth=pq' in $split($prop($mc, 'cdx:go:godebug'), ',')
-      and (
-        ($m != null and $number($m.groups[0]) = 1 and $number($m.groups[1]) = 26)
-        or $prop($mc, 'cdx:go:fips140Module') = 'v1.0.0'
-      )
+      and $m != null
+      and $number($m.groups[0]) = 1
+      and $number($m.groups[1]) = 26
       ? [$mc]
       : []
     )
@@ -518,11 +517,10 @@
     {
       "bomRef": $firstNonEmpty($."bom-ref", bom.serialNumber)
     }
-  message: "The project states tlsauth=pq but {{ $prop($, 'cdx:go:fips140Module') = 'v1.0.0' ? 'the FIPS 140-3 module it links (v1.0.0) has no ML-DSA' : 'its Go 1.26 toolchain does not support the setting' }}, so the program panics at startup"
-  mitigation: "Move the project to go1.27.5, go1.28 or newer and build with GOFIPS140=v1.26.0 or another module that carries ML-DSA before enabling tlsauth=pq, or drop the setting until the toolchain and module support it."
+  message: "The project states tlsauth=pq but resolves with {{ $prop($, 'cdx:go:resolvedToolchain') }}, whose Go 1.26 line does not support the setting, so the program panics at startup"
+  mitigation: "Move the project to go1.27.5, go1.28 or newer, and build it in FIPS mode only with GOFIPS140=v1.26.0, before enabling tlsauth=pq, or drop the setting until then."
   evidence: |
     {
       "resolvedToolchain": $prop($, 'cdx:go:resolvedToolchain'),
-      "godebug": $prop($, 'cdx:go:godebug'),
-      "fips140Module": $prop($, 'cdx:go:fips140Module')
+      "godebug": $prop($, 'cdx:go:godebug')
     }

@@ -133,31 +133,29 @@
     }
 
 - id: GO-SUM-001
-  name: "Go binary built with a toolchain that does not check the ML-DSA-44 signature of the checksum database"
-  description: "Go links its standard library and its module verification statically, so a binary's own integrity habits were fixed at build time. Since 17 December 2026 sum.golang.org carries an ML-DSA-44 signature beside its Ed25519 one, and cmd/go verifies both when it is built with go1.26.12, go1.27.5 or go1.28 or later (https://go.dev/blog/go-256ecc-pqc); the go1.26 line carries this from 1.26.12 and the go1.27 line from 1.27.5, and release candidates of newer lines (go1.28rc1) already verify both. Toolchains of the older lines, and a binary whose toolchain predates Go 1.18 and so carries no readable version (unknown-pre-1.18), check only the Ed25519 signature and download whatever passes it. The rule reads the cdx:go:buildVersion property a container or rootfs scan recorded for the binary."
+  name: "Go toolchain that does not check the ML-DSA-44 signature of the checksum database"
+  description: "Since 17 December 2026 sum.golang.org carries an ML-DSA-44 signature beside its Ed25519 one, and the go command verifies both from go1.26.12, go1.27.5 and go1.28 (https://go.dev/blog/go-256ecc-pqc). An older go command checks only the Ed25519 signature when it downloads modules or adds go.sum lines. The check belongs to the go command, not to the programs it builds, so the rule reads the Go toolchain component a container, rootfs or host scan records for an installed GOROOT (type platform, pkg:generic/go), not the build version of every Go binary. A pre-release version such as 1.28rc1 is not flagged."
   severity: medium
   category: go-security
   dry-run-support: full
   condition: |
     components[
-      type = 'file'
-      and $hasProp($, 'cdx:go:buildVersion')
+      type = 'platform'
+      and name = 'go'
+      and $substringBefore($safeStr(purl), '@') = 'pkg:generic/go'
       and (
-        $prop($, 'cdx:go:buildVersion') = 'unknown-pre-1.18'
-        or (
-          $m := $match($prop($, 'cdx:go:buildVersion'), /^go(\d+)\.(\d+)(?:\.(\d+))?/);
-          $m != null
-          and $number($m.groups[0]) = 1
-          and (
-            $number($m.groups[1]) < 26
-            or (
-              $number($m.groups[1]) = 26
-              and ($m.groups[2] != null ? $number($m.groups[2]) : 0) < 12
-            )
-            or (
-              $number($m.groups[1]) = 27
-              and ($m.groups[2] != null ? $number($m.groups[2]) : 0) < 5
-            )
+        $m := $match($safeStr(version), /^(\d+)\.(\d+)(?:\.(\d+))?$/);
+        $m != null
+        and $number($m.groups[0]) = 1
+        and (
+          $number($m.groups[1]) < 26
+          or (
+            $number($m.groups[1]) = 26
+            and ($m.groups[2] != null ? $number($m.groups[2]) : 0) < 12
+          )
+          or (
+            $number($m.groups[1]) = 27
+            and ($m.groups[2] != null ? $number($m.groups[2]) : 0) < 5
           )
         )
       )
@@ -166,12 +164,12 @@
     {
       "bomRef": $firstNonEmpty($."bom-ref", bom.serialNumber)
     }
-  message: "Go binary '{{ name }}' was built with {{ $prop($, 'cdx:go:buildVersion') }}, which checks only the Ed25519 signature of sum.golang.org and not the ML-DSA-44 one"
-  mitigation: "Rebuild the binary with go1.26.12, go1.27.5 or newer so its module downloads verify both sum.golang.org signatures, and upgrade the toolchains and CI systems that fetch go.sum lines or toolchain updates."
+  message: "Go toolchain {{ version }} checks only the Ed25519 signature of sum.golang.org and not the ML-DSA-44 one"
+  mitigation: "Upgrade the toolchain to go1.26.12, go1.27.5 or newer, including the toolchains of CI systems that fetch go.sum lines or toolchain updates, so module downloads verify both sum.golang.org signatures."
   evidence: |
     {
-      "buildVersion": $prop($, 'cdx:go:buildVersion'),
-      "srcFile": $prop($, 'internal:SrcFile')
+      "version": version,
+      "purl": purl
     }
 
 - id: GO-TLSAUTH-001
