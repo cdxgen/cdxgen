@@ -1,0 +1,25 @@
+lib/helpers/agenticToolutils.js
+  s_4671ef3f9a91a8::t_06398c9c85b4fe 135-141,615-616,618-629,829-831,1419
+lib/helpers/agenticToolutils.poku.js
+  s_4671ef3f9a91a8::t_06398c9c85b4fe 146-168,852-873
+lib/inventory/opencodeRegistry.js
+  s_4671ef3f9a91a8::t_2e1dfe9b1a1bb0 375-382,385,388,390-392
+docs/AGENTIC_INVENTORY.md
+  s_4671ef3f9a91a8::t_3d0866087211ad 111
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "59c315dcabf7f9c59df8fc198f709452a9bc1dae",
+  "prompts": {},
+  "sessions": {
+    "s_4671ef3f9a91a8": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_5fa6478d-705a-48b3-b219-bfa09a2a24dd",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
