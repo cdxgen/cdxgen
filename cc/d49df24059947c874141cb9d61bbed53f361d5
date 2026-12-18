@@ -1,0 +1,36 @@
+lib/inventory/tlsKeyExchange.poku.js
+  s_943aa1f39d7711::t_fa46073069dc6e 293
+  s_943aa1f39d7711::t_b0a63984c1b565 256,271-281
+  s_943aa1f39d7711::t_a746082a4ace23 162-167,175-181,185-193,199-223,226-239
+  s_943aa1f39d7711::t_b0360133cb163d 224-225
+  s_943aa1f39d7711::t_a5da0cc32d3e41 169-174,182-184,194-198
+  s_943aa1f39d7711::t_70cdf28fb8e8c5 100-102,108-110,112
+  s_943aa1f39d7711::t_963fcf0fd04436 168
+lib/inventory/tlsKeyExchange.js
+  s_943aa1f39d7711::t_b0360133cb163d 170
+  s_943aa1f39d7711::t_c9872d485d2ea2 481-485,490,501-503,512-514,518-529,531,533,537-561
+  s_943aa1f39d7711::t_1b78216983203c 167-169,171-200
+  s_943aa1f39d7711::t_1e826c18a6f983 579-581,586-594
+data/tls-key-exchange-defaults.json
+  s_943aa1f39d7711::t_e05ffc1eb3f543 75-108,125,129,131-147,160
+  s_943aa1f39d7711::t_d4974897f7e321 29-44
+  s_943aa1f39d7711::t_8a7179c5c79f19 126
+  s_943aa1f39d7711::t_2a3f480d392cbe 2
+  s_943aa1f39d7711::t_1808ea3c364540 109
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "ccd49df24059947c874141cb9d61bbed53f361d5",
+  "prompts": {},
+  "sessions": {
+    "s_943aa1f39d7711": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_a9f0c876-ee6c-4e4d-80b8-e41b92f477a0",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
