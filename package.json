@@ -174,11 +174,11 @@
     "esmock": "3.0.0",
     "poku": "4.5.0",
     "sinon": "22.1.0",
-    "typescript": "^7.0.2"
+    "typescript": "^7.1.2"
   },
   "optionalDependencies": {
     "@appthreat/atom": "4.0.8",
-    "@appthreat/atom-parsetools": "2.0.6",
+    "@appthreat/atom-parsetools": "2.0.7",
     "@cdxgen/cdx-hbom": "0.8.0",
     "@cdxgen/cdx-proto": "2.3.1",
     "@cdxgen/cdxgen-plugins-bin": "4.6.0",

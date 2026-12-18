@@ -97,11 +97,11 @@ export declare function conanPackageOf(file: string, conan2: Object[]): {
  *   (`cdx:vendored:path`) claim the headers under their directories
  * @param {string[]} [context.buildDirs] Build directories, searched for
  *   `vcpkg_installed`
- * @param {function(string): boolean} [context.isFirstPartyHeader] Whether a
+ * @param {(a: string) => boolean} [context.isFirstPartyHeader] Whether a
  *   file is the project's own
  * @param {boolean} [context.hostDevPackages=true] Whether a file may be
  *   attributed to a package of this host's Conan cache or operating system
- * @returns {function(Iterable<string>): Object|undefined} Given the resolved
+ * @returns {(a: Iterable<string>) => Object|undefined} Given the resolved
  *   files, `{kind: "first-party"}`, `{kind: "component", component}`,
  *   `{kind: "vcpkg", port, version, triplet}`, `{kind: "conan", name,
  *   version}`, `{kind: "os", pkgInfo}`, or `undefined` when no file says.
@@ -111,5 +111,7 @@ export declare function createIncludeAttributor(context: {
     src: string;
     components?: Object[];
     buildDirs?: string[];
-}): Function;
+    isFirstPartyHeader?: (a: string) => boolean;
+    hostDevPackages?: boolean;
+}): (a: Iterable<string>) => Object | undefined;
 //# sourceMappingURL=cppIncludeResolver.d.ts.map

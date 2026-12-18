@@ -82,7 +82,7 @@ export declare function operatorNpmrcKeys(key: string): string[];
  * @param {Object} [options.env] Environment, defaulting to the process one
  * @param {Object} [options.userConfig] Parsed user .npmrc of the operator
  * @param {string} [options.nullDevice] Path npm reads as an empty file
- * @param {function(): string} [options.defaultCaFile] Returns the path of a
+ * @param {() => string} [options.defaultCaFile] Returns the path of a
  *   PEM file with the default certificate authorities
  * @returns {Object} Variables to merge into the environment of npm
  */
@@ -90,6 +90,7 @@ export declare function npmOperatorConfigEnv(keys: string[], options?: {
     env?: Object;
     userConfig?: Object;
     nullDevice?: string;
+    defaultCaFile?: () => string;
 }): Object;
 /**
  * Parse .npmrc content into a plain key-value object.

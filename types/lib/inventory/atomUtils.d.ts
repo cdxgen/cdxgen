@@ -148,9 +148,9 @@ export declare function globPatternsToAtomIgnoreRegex(patterns?: string[]): stri
  * that tests many paths against one list should build the test once.
  *
  * @param {string[]} [patterns=[]] Glob exclude patterns.
- * @returns {function(string): boolean} Test that is true for an excluded path.
+ * @returns {(a: string) => boolean} Test that is true for an excluded path.
  */
-export declare function createGlobExcludeMatcher(patterns?: string[]): Function;
+export declare function createGlobExcludeMatcher(patterns?: string[]): (a: string) => boolean;
 /**
  * Determine whether a file path is excluded by the given atom-style glob
  * exclude patterns.

@@ -77,7 +77,7 @@ export declare function distinctMemorySafetyFindings(findings?: Array<object>): 
  * @param {Array<object>} findings Findings of the shared contract
  * @param {string} tool `rusi`, `golem` or `kosi`
  * @param {object} [options={}] Maps to fill and the joins to resolve with
- * @param {function(string): (string|undefined)} [options.resolvePurl] Maps a
+ * @param {(a: string) => (string|undefined)} [options.resolvePurl] Maps a
  *   finding purl to the purl of a component in this BOM
  * @param {string} [options.projectPurl] Purl of the analyzed project's
  *   component, which receives the findings of the project's own code
@@ -89,7 +89,13 @@ export declare function distinctMemorySafetyFindings(findings?: Array<object>): 
  *   properties, filled in place
  * @returns {{groupedPurls: string[]}} The component purls that received findings
  */
-export declare function addMemorySafetyEvidence(findings: Array<object>, tool: string, { resolvePurl, projectPurl, componentPropertiesMap, purlLocationMap, metadataProperties, }?: object): {
+export declare function addMemorySafetyEvidence(findings: Array<object>, tool: string, { resolvePurl, projectPurl, componentPropertiesMap, purlLocationMap, metadataProperties, }?: {
+    resolvePurl?: (a: string) => (string | undefined);
+    projectPurl?: string;
+    componentPropertiesMap?: Record<string, object[]>;
+    purlLocationMap?: Record<string, Set<string>>;
+    metadataProperties?: Array<object>;
+}): {
     groupedPurls: string[];
 };
 /**

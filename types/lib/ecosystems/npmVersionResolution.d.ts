@@ -57,9 +57,9 @@ export declare function directDependencyRefs(dependencies: Array<{
  * @param {Object[]} dependencies Dependency tree
  * @param {string[]} rootRefs bom-refs of the project and the sub-components it lists
  * @param {string} [srcDir] Directory the project's file names are relative to
- * @returns {function(string): Set<string>[]} Lookup from a file name, relative to the project, to sets of bom-refs
+ * @returns {(a: string) => Set<string>[]} Lookup from a file name, relative to the project, to sets of bom-refs
  */
-export declare function createDirectDependencyLookup(components: Object[], dependencies: Object[], rootRefs: string[], srcDir?: string): Function;
+export declare function createDirectDependencyLookup(components: Object[], dependencies: Object[], rootRefs: string[], srcDir?: string): (a: string) => Set<string>[];
 /**
  * bom-refs of a parent component and the sub-components it lists, which are
  * the roots whose direct dependencies a project's own files use.

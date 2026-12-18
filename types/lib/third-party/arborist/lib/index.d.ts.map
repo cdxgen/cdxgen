@@ -1,1 +1,1 @@
-{"version":3,"file":"index.d.ts","sourceRoot":"","sources":["../../../../../lib/third-party/arborist/lib/index.js"],"names":[],"mappings":"AAKA,OAAO,QAAQ,MAAM,qBAAqB,CAAC;eAgB5B,QAAQ"}
+{"version":3,"file":"index.d.ts","sources":["../../../../../lib/third-party/arborist/lib/index.js"],"names":[],"mappings":"AAKA,OAAO,QAAQ,MAAM,qBAAqB,CAAC;AAgB3C,eAAe,QAAQ,CAAC"}

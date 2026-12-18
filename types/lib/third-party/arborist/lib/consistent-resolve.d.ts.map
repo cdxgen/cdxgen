@@ -1,1 +1,1 @@
-{"version":3,"file":"consistent-resolve.d.ts","sourceRoot":"","sources":["../../../../../lib/third-party/arborist/lib/consistent-resolve.js"],"names":[],"mappings":"AAQA,QAAA,MAAM,iBAAiB,wEAgCtB,CAAC;eACa,iBAAiB"}
+{"version":3,"file":"consistent-resolve.d.ts","sources":["../../../../../lib/third-party/arborist/lib/consistent-resolve.js"],"names":[],"mappings":"AAQA,QAAA,MAAM,iBAAiB,wEAgCtB,CAAC;AACF,eAAe,iBAAiB,CAAC"}
