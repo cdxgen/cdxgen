@@ -1,0 +1,23 @@
+lib/inventory/analyzer.poku.js
+  s_6df6e8b705908b::t_64051c993284e6 430-448,450-468
+  s_6df6e8b705908b::t_f3ac7606b7471d 449
+lib/inventory/analyzer.js
+  s_6df6e8b705908b::t_ca3edc9fa0f7c6 3563,13199
+  s_6df6e8b705908b::t_f3ac7606b7471d 383-389
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "2d075e7da8ce3f111862e2d45358f4a4ec440373",
+  "prompts": {},
+  "sessions": {
+    "s_6df6e8b705908b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "10dfaf43-c51a-4079-bd6a-f48ed1f2d90e",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
