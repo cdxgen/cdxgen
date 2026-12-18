@@ -74,7 +74,9 @@ export declare function resolveModelCreator(modelId: string, context?: {
     runtimes?: Iterable<string>;
 }): string | undefined;
 /**
- * Build the CycloneDX organisational entity for a creator id.
+ * Build the CycloneDX organisational entity for a creator id. The ids the
+ * catalogue adds beyond the hand table name their organisation through the
+ * display-name table the generator ships next to the index.
  *
  * @param {string} creator Creator id
  * @returns {{ name: string }|undefined} Manufacturer entity
