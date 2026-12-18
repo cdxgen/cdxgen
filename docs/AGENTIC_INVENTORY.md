@@ -108,7 +108,7 @@ describe them.
 | Kiro CLI           | `~/.kiro`, recognised by `settings/cli.json` or `sessions/cli`, and the platform support directory           |
 | Kiro (editor)      | `~/.kiro`, recognised by `~/.kiro/extensions`                                                                |
 | zcode              | `~/.zcode`                                                                                                   |
-| opencode           | `~/.config/opencode`, `~/.opencode`, `~/.local/share/opencode`                                               |
+| opencode           | `~/.config/opencode`, `~/.opencode`, `~/.local/share/opencode`, and the desktop data directory (`~/Library/Application Support/rune-opencode` on macOS, `%APPDATA%\rune-opencode` on Windows) |
 | Claude Code        | `~/.claude`, plus the user MCP servers in `~/.claude.json`                                                   |
 | Claude Desktop     | `~/Library/Application Support/Claude`, `%APPDATA%\Claude`, `~/.config/Claude`                               |
 | OpenAI Codex       | `~/.codex`                                                                                                   |
