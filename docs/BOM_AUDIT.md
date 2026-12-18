@@ -521,7 +521,8 @@ Rules that evaluate AI agent instruction files, skill files, and inferred MCP su
 
 AGT-017 reads the `cdx:opencode:permission:allowAll` property the opencode
 parsers stamp on an agent definition or a settings file whose permissions
-or policies allow every action on every resource, in either the V1 record
+or policies allow every action on every resource or every shell command
+(an unrestricted shell reaches everything the other tools do), in either the V1 record
 form or the V2 rule list form of the configuration. The widest permission
 an agent can have is a review finding on its own, and the rule states it
 without waiting for the agent to misuse it.

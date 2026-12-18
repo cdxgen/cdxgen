@@ -730,7 +730,7 @@
 
 - id: AGT-017
   name: "opencode agent or policy allows every tool"
-  description: "An opencode agent or a top-level permission or policy state allows every action on every resource (an allow-all rule), so the agent can run any tool unasked. Committed files that ask for the widest permission an agent can have deserve review before they are merged."
+  description: "An opencode agent or a top-level permission or policy state allows every action on every resource (an allow-all rule) or every shell command, so the agent can run any tool unasked. Committed files that ask for the widest permission an agent can have deserve review before they are merged."
   severity: high
   category: ai-agent
   dry-run-support: full
