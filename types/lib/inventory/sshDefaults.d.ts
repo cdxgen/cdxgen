@@ -15,7 +15,8 @@
 export declare function matchSshDefault(component: Object): Object | undefined;
 /**
  * Enriches every component the SSH defaults table decides, once per BOM.
- * A component already carrying a default gains nothing.
+ * A component already carrying a default gains nothing, and a row whose
+ * minGoToolchain the BOM cannot prove gains nothing either.
  *
  * @param {Object} bomJson The BOM model postProcess works on
  * @returns {Object} The same BOM with SSH default properties added

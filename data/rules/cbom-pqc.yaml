@@ -447,3 +447,80 @@
       "cnsaStatus": $prop($, 'cdx:crypto:cnsa:status'),
       "irClass": $prop($, 'cdx:crypto:pqc:class')
     }
+
+- id: PQC-011
+  name: "Source module resolved by a toolchain that does not check the ML-DSA-44 signature of the checksum database"
+  description: "sum.golang.org carries an ML-DSA-44 signature beside its Ed25519 one since 17 December 2026, and cmd/go verifies both when it is go1.26.12, go1.27.5 or go1.28 or later (https://go.dev/blog/go-256ecc-pqc); the go1.26 line carries this from 1.26.12 and the go1.27 line from 1.27.5, and release candidates of newer lines already verify both. The rule reads cdx:go:resolvedToolchain on the metadata component, the toolchain that resolved the module graph and would build it: a go or toolchain directive is only a lower bound the go command may exceed, so a module whose resolved toolchain the scan did not record gives no finding. A source scan resolves with the exact toolchain or says nothing, which is why the rule can stay quiet there where GO-SUM-001 reads the exact version every binary carries."
+  severity: medium
+  category: cbom-pqc
+  policy: nist-ir-8547
+  dry-run-support: full
+  standards:
+    nist-ir-8547:
+      - "Section 4.2: transition to quantum-resistant algorithms for key establishment"
+  condition: |
+    (
+      $mc := metadata.component;
+      $m := $exists($mc) and $hasProp($mc, 'cdx:go:resolvedToolchain')
+        ? $match($prop($mc, 'cdx:go:resolvedToolchain'), /^(?:go)?(\d+)\.(\d+)(?:\.(\d+))?/)
+        : null;
+      $m != null
+      and $number($m.groups[0]) = 1
+      and (
+        $number($m.groups[1]) < 26
+        or (
+          $number($m.groups[1]) = 26
+          and ($m.groups[2] != null ? $number($m.groups[2]) : 0) < 12
+        )
+        or (
+          $number($m.groups[1]) = 27
+          and ($m.groups[2] != null ? $number($m.groups[2]) : 0) < 5
+        )
+      )
+      ? [$mc]
+      : []
+    )
+  location: |
+    {
+      "bomRef": $firstNonEmpty($."bom-ref", bom.serialNumber)
+    }
+  message: "The project resolves with {{ $prop($, 'cdx:go:resolvedToolchain') }}, which checks only the Ed25519 signature of sum.golang.org and not the ML-DSA-44 one"
+  mitigation: "Update the project to go1.26.12, go1.27.5 or newer so its module downloads verify both sum.golang.org signatures, and upgrade the toolchains and CI systems that fetch go.sum lines or toolchain updates."
+  evidence: |
+    {
+      "resolvedToolchain": $prop($, 'cdx:go:resolvedToolchain')
+    }
+
+- id: PQC-012
+  name: "Go module configured with tlsauth=pq that cannot honour it"
+  description: "The main module's godebug block states tlsauth=pq, which restricts TLS authentication to ML-DSA keys across the verified chain and disables TLS 1.2 and earlier (https://go.dev/doc/godebug). Go panics at startup with tlsauth=pq on the Go 1.26 line, which has no ML-DSA. The rule reads cdx:go:resolvedToolchain on the metadata component, so a go or toolchain directive alone, being only a lower bound, gives no finding. The FIPS 140-3 module a source build will link is chosen by GOFIPS140 at build time and is not visible in a source scan; GO-TLSAUTH-001 covers that case on binaries."
+  severity: high
+  category: cbom-pqc
+  policy: nist-ir-8547
+  dry-run-support: full
+  condition: |
+    (
+      $mc := metadata.component;
+      $m := $exists($mc) and $hasProp($mc, 'cdx:go:resolvedToolchain')
+        ? $match($prop($mc, 'cdx:go:resolvedToolchain'), /^(?:go)?(\d+)\.(\d+)(?:\.(\d+))?/)
+        : null;
+      $exists($mc)
+      and $hasProp($mc, 'cdx:go:godebug')
+      and 'tlsauth=pq' in $split($prop($mc, 'cdx:go:godebug'), ',')
+      and $m != null
+      and $number($m.groups[0]) = 1
+      and $number($m.groups[1]) = 26
+      ? [$mc]
+      : []
+    )
+  location: |
+    {
+      "bomRef": $firstNonEmpty($."bom-ref", bom.serialNumber)
+    }
+  message: "The project states tlsauth=pq but resolves with {{ $prop($, 'cdx:go:resolvedToolchain') }}, whose Go 1.26 line does not support the setting, so the program panics at startup"
+  mitigation: "Move the project to go1.27.5, go1.28 or newer, and build it in FIPS mode only with GOFIPS140=v1.26.0, before enabling tlsauth=pq, or drop the setting until then."
+  evidence: |
+    {
+      "resolvedToolchain": $prop($, 'cdx:go:resolvedToolchain'),
+      "godebug": $prop($, 'cdx:go:godebug')
+    }

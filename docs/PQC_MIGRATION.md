@@ -138,6 +138,64 @@ The audit
 mitigations render the concrete step: the version to move to, the
 configuration line to change, or the replacement API and runtime.
 
+### Go programs
+
+Since Go 1.26.12, Go 1.27.5 and Go 1.28, all clients and TLS 1.3
+servers prefer P-384 and P-521 over X25519 and P-256, and TLS 1.3 clients
+send key shares for X25519MLKEM768 and P-384 only, or P-384 alone when
+post-quantum key exchange is off; the change applies whatever go line the
+main module declares, and GODEBUG `tlsdemote256ecc=0` restores the
+previous order. The Go team published the reasoning and the numbers in
+*Go, 256-bit ECC, and Post-Quantum Cryptography* (17 December 2026)
+[4]. A cdxgen BOM shows the order a binary or module runs with as
+`cdx:crypto:tls:defaultGroups` and names the setting that moved it in
+`cdx:crypto:tls:defaultOverride` (`godebug:tlsdemote256ecc=0`), decided
+from the toolchain (`cdx:go:buildVersion` on a binary,
+`cdx:go:resolvedToolchain` on a source module), the main module's go line
+and its `cdx:go:godebug` settings.
+
+The same three releases added the `tlskex` and `tlsauth` GODEBUG
+settings, which restrict crypto/tls regardless of `crypto/tls.Config`:
+`tlskex=no256ecc` drops the standalone X25519 and P-256 key exchanges
+(the hybrids that contain them stay), `tlskex=pq` allows only
+post-quantum key exchange and disables TLS 1.2 and earlier,
+`tlsauth=no256ecc` rejects P-256 and Ed25519 authentication keys, and
+`tlsauth=pq` allows only ML-DSA keys across the verified chain. Any other
+value panics the program at startup, and `tlsauth=pq` panics on the Go
+1.26 line, which does not support the setting, and on builds linked with
+the v1.0.0 FIPS 140-3 module, which has no ML-DSA. The BOM carries the
+settings in `cdx:go:godebug` and the restriction in
+`cdx:crypto:tls:defaultOverride` (`godebug:tlskex=pq`,
+`godebug:tlskex=no256ecc`); a build that cannot honour `tlsauth=pq` is
+the audit rule GO-TLSAUTH-001 on a binary and PQC-012 on a source module,
+both severity high because the program does not start.
+
+Three pitfalls keep post-quantum key exchange off a Go program that never
+asked for it. An explicit `tls.Config.CurvePreferences` replaces the
+default group list with whatever it names, so a list written before Go
+1.24 keeps the connection classical. A go.mod whose go line is older than
+go 1.24 defaults `tlsmlkem` to 0 whatever toolchain builds it, so the
+module runs classical until the line moves; the BOM shows this as a
+`classical` default with `cdx:crypto:tls:defaultOverride` of
+`go-directive:go1.22`, and PQC-002 names the version to move to from
+`cdx:crypto:tls:hybridPqFrom`. A toolchain older than the 17 December 2026
+releases keeps X25519 and P-256 ahead of P-384 and P-521 even when the
+module is current.
+
+The go command itself is part of the update: from go1.26.12, go1.27.5 and
+go1.28 it checks the ML-DSA-44 signature that sum.golang.org now carries
+beside the Ed25519 one. PQC-011 flags a source module resolved by an older
+toolchain, and GO-SUM-001 flags an older toolchain installed in an image or
+on a host.
+
+The FIPS 140-3 module is part of the same update. Go 1.26.12, 1.27.5 and
+1.28 ship the validated Go Cryptographic Module v1.26.0, CMVP certificate
+#5581, the first version with ML-DSA; `GOFIPS140=certified` still selects
+v1.0.0 until Go 1.28, so a FIPS build needs `GOFIPS140=v1.26.0` before it
+can run `tlsauth=pq`. The BOM records
+the linked module as `cdx:go:fips140Module` on the binary's component
+(`v1.0.0`, `v1.26.0`), from the `GOFIPS140` build line the linker keeps.
+
 ## 6. Triage what cannot be upgraded
 
 What remains after the upgrades is the triage list, and the BOM says so in
@@ -172,3 +230,6 @@ cdxi> .cryptocsv
    <https://csrc.nist.gov/pubs/ir/8547/final>
 3. IETF RFC 10024 (hybrid ML-KEM TLS key establishment), RFC 9881
    (HashML-DSA restrictions), FIPS 203/204/205.
+4. Filippo Valsorda and Neal Patel, *Go, 256-bit ECC, and Post-Quantum
+   Cryptography*, The Go Blog, 17 December 2026.
+   <https://go.dev/blog/go-256ecc-pqc>
