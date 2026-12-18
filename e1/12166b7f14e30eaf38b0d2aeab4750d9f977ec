@@ -1,0 +1,52 @@
+data/crypto-oid.json
+  s_0e400cbf229c2b::t_33b85327b1a561 642-649
+data/rules/cbom-security.yaml
+  s_0e400cbf229c2b::t_ed46fc42bd0483 429,438,444
+  s_0e400cbf229c2b::t_98a07d725caa8a 454,465-468
+  s_0e400cbf229c2b::t_f39c1924ca0e54 461-464,469-470
+lib/inventory/cryptoIdentity.js
+  s_0e400cbf229c2b::t_8937551a361a79 288-317
+lib/inventory/cryptoIdentity.poku.js
+  s_0e400cbf229c2b::t_8fff1c828104c1 1070-1077,1082-1085,1087-1090,1092-1095,1097-1104,1106-1109
+  s_0e400cbf229c2b::t_9359bcdb44ebf3 17
+  s_0e400cbf229c2b::t_3e2a6861e6014b 1058-1069,1078-1081,1086,1091,1096,1105,1110
+  s_0e400cbf229c2b::t_2f1be055f533f9 1111
+lib/stages/postgen/ruleEngine.js
+  s_0e400cbf229c2b::t_4feae116571a45 15-18
+  s_0e400cbf229c2b::t_5419576b42ca97 615-617,621-629
+  s_0e400cbf229c2b::t_def9730c2cec33 630
+lib/inventory/certificateDerivedProps.js
+  s_0e400cbf229c2b::t_8fff1c828104c1 288,338-340
+  s_0e400cbf229c2b::t_cc06722769099c 5-6
+  s_0e400cbf229c2b::t_f5f7eeb52985c3 28
+  s_0e400cbf229c2b::t_854b78144e2948 19-20
+  s_0e400cbf229c2b::t_486e673f191f1c 284-287,289-306,308-311,314-317,321,332,335-337,348-350
+lib/inventory/certificateDerivedProps.poku.js
+  s_0e400cbf229c2b::t_8fff1c828104c1 506-509
+  s_0e400cbf229c2b::t_06d9b9b8025b08 495-496
+  s_0e400cbf229c2b::t_16462cfbb8012c 510-511
+  s_0e400cbf229c2b::t_35c9dc38799f5c 500-505,512-554
+  s_0e400cbf229c2b::t_342a02301698ad 555
+test/data/cbom-mtc-unsigned.cdx.json
+  s_0e400cbf229c2b::t_2654d76f880f70 1-193
+lib/stages/postgen/auditBom.poku.js
+  s_0e400cbf229c2b::t_b8f9b3fc73c3ac 7875
+  s_0e400cbf229c2b::t_8fff1c828104c1 20,7861-7874,7876-7906
+  s_0e400cbf229c2b::t_771e6897b0a042 7907-7908
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "e112166b7f14e30eaf38b0d2aeab4750d9f977ec",
+  "prompts": {},
+  "sessions": {
+    "s_0e400cbf229c2b": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_ad1c01b6-5666-4da6-9a34-d3e9e8b41de6",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
