@@ -200,7 +200,10 @@
         }
       ],
       "provider": {
-        "name": "ollama"
+        "name": "ollama",
+        "url": [
+          "https://docs.ollama.com/cloud"
+        ]
       },
       "tags": [
         "ai"
