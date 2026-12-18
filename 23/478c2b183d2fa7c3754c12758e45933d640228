@@ -1,0 +1,21 @@
+lib/inventory/aiCollector.poku.js
+  s_4671ef3f9a91a8::t_de6e88bc7f0ee4 2921-2923,2929
+  s_4671ef3f9a91a8::t_1110deacf669ee 12-13
+  s_4671ef3f9a91a8::t_6a04b5d942edc0 2887-2920,2924-2928,2930
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "23478c2b183d2fa7c3754c12758e45933d640228",
+  "prompts": {},
+  "sessions": {
+    "s_4671ef3f9a91a8": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_5fa6478d-705a-48b3-b219-bfa09a2a24dd",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
