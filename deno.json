@@ -55,7 +55,13 @@
   },
   "minimumDependencyAge": {
     "age": "P3D",
-    "exclude": ["npm:@cdxgen/*", "npm:@appthreat/*", "npm:svelte"]
+    "exclude": [
+      "npm:@cdxgen/*",
+      "npm:@appthreat/*",
+      "npm:svelte",
+      "npm:typescript",
+      "npm:@typescript/*"
+    ]
   },
   "lock": false,
   "nodeModulesDir": "auto",
