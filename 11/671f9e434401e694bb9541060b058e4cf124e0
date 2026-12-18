@@ -1,0 +1,19 @@
+deno.json
+  s_6df6e8b705908b::t_8748f58f63f34a 58-64
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "11671f9e434401e694bb9541060b058e4cf124e0",
+  "prompts": {},
+  "sessions": {
+    "s_6df6e8b705908b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "10dfaf43-c51a-4079-bd6a-f48ed1f2d90e",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
