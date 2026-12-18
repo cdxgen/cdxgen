@@ -32,7 +32,7 @@
 //     [--cdxgen-repo <repo-root>]
 //
 // Example:
-//   node contrib/generate-ai-catalog.mjs ~/work/opencode-research-2026-12-17/sources/live/opencode-models-v2.json \
+//   node contrib/generate-ai-catalog.mjs /path/to/opencode-models-v2.json \
 //     --source-url "https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription,speech&include=openai-codex,openai-chatgpt" \
 //     --fetched-at 2026-12-17
 
@@ -83,20 +83,61 @@ const EXTRA_HOSTS = {
   baseten: ["baseten.co"],
 };
 
-// Host pattern alternatives the hand table knew beyond any single host, for
-// a provider whose endpoints live on subdomains the catalog never names
-// (model-<id>.api.baseten.co).
-const EXTRA_HOST_PATTERNS = {
-  baseten: ["(?:[a-z0-9-]+\\.)*baseten\\.co"],
+// The host patterns of the hand-reviewed table the generated one replaced.
+// They match every subdomain of a provider's domain, where the catalog names
+// only the API hosts its models use, so each is kept as an alternative of the
+// provider's pattern and a host the hand table recognised is still recognised.
+// Each pattern anchors itself at the end and at a label boundary.
+const HAND_HOST_PATTERNS = {
+  openai: "(?:^|\\.)openai\\.com$",
+  anthropic: "(?:^|\\.)anthropic\\.com$",
+  google: "(?:^|\\.)generativelanguage\\.googleapis\\.com$",
+  "azure-openai": "(?:^|\\.)openai\\.azure\\.com$",
+  huggingface: "(?:^|\\.)huggingface\\.co$",
+  mistral: "(?:^|\\.)mistral\\.ai$",
+  cohere: "(?:^|\\.)cohere\\.(?:com|ai)$",
+  deepseek: "(?:^|\\.)deepseek\\.com$",
+  groq: "(?:^|\\.)groq\\.com$",
+  fireworks: "(?:^|\\.)fireworks\\.ai$",
+  together: "(?:^|\\.)together\\.(?:ai|xyz)$",
+  replicate: "(?:^|\\.)replicate\\.com$",
+  perplexity: "(?:^|\\.)perplexity\\.ai$",
+  "vertex-ai": "(?:^|[.-])aiplatform\\.googleapis\\.com$",
+  xai: "(?:^|\\.)x\\.ai$",
+  "aws-bedrock":
+    "(?:^|\\.)bedrock(?:-runtime)?(?:\\.[a-z0-9-]+)?\\.amazonaws\\.com$",
+  openrouter: "(?:^|\\.)openrouter\\.ai$",
+  cerebras: "(?:^|\\.)cerebras\\.ai$",
+  sambanova: "(?:^|\\.)sambanova\\.ai$",
+  moonshot: "(?:^|\\.)moonshot\\.(?:cn|ai)$",
+  zhipu: "(?:^|\\.)bigmodel\\.cn$",
+  dashscope: "(?:^|\\.)dashscope(?:-intl)?\\.aliyuncs\\.com$",
+  "nvidia-nim": "(?:^|\\.)api\\.nvidia\\.com$",
+  baseten: "(?:^|\\.)baseten\\.co$",
+  novita: "(?:^|\\.)novita\\.ai$",
+  deepinfra: "(?:^|\\.)deepinfra\\.com$",
+  ollama: "(?:^|\\.)ollama\\.com$",
 };
+
+// The local runtimes of the hand-reviewed table. On a port that a runtime
+// the catalog adds also binds, the runtime cdxgen has always named keeps the
+// port, so code that calls localhost:11434 still names ollama.
+const HAND_LOCAL_RUNTIMES = new Set([
+  "gpt4all",
+  "jan",
+  "llamafile",
+  "lm-studio",
+  "ollama",
+  "vllm",
+]);
 
 // The row for replicate, which the catalog dropped but source code still
 // names. Facts from the hand table of 2026-12-14, kept verbatim.
 const PINNED_PROVIDERS = {
   replicate: {
     displayName: "Replicate",
-    hostPattern: "^(?:[a-z0-9-]+\\.)?replicate\\.com$",
-    hostPatterns: ["^(?:[a-z0-9-]+\\.)?replicate\\.com$"],
+    hostPattern: "(?:^|\\.)replicate\\.com$",
+    hostPatterns: ["(?:^|\\.)replicate\\.com$"],
     hosts: ["api.replicate.com", "replicate.com"],
     defaultEndpoint: "https://api.replicate.com/v1",
     providerUrl: "https://api.replicate.com/v1",
@@ -452,7 +493,15 @@ for (const provider of catalogProvidersById.values()) {
       ...templatedHosts.filter(isPatternableTemplateHost),
     ]),
   ];
-  const extraPatterns = EXTRA_HOST_PATTERNS[id] ?? [];
+  // A host the hand pattern already matches adds nothing to the pattern.
+  const handPattern = HAND_HOST_PATTERNS[id];
+  const handRegex = handPattern ? new RegExp(handPattern, "iu") : undefined;
+  const hostAlternatives = [
+    ...(handPattern ? [handPattern] : []),
+    ...patternHosts
+      .filter((host) => !handRegex?.test(host.replace(PLACEHOLDER, "x")))
+      .map(hostPatternFor),
+  ];
 
   // The canonical base: the most common placeholder-free base URL of the
   // chat-completions API, else of the recommended API, else of any API. A
@@ -502,14 +551,11 @@ for (const provider of catalogProvidersById.values()) {
 
   const row = {
     displayName: MERGED_DISPLAY_NAMES[id] ?? provider.name,
-    hostPattern:
-      patternHosts.length || extraPatterns.length
-        ? `^(?:${[...patternHosts.map(hostPatternFor), ...extraPatterns].join("|")})$`
-        : undefined,
-    hostPatterns:
-      patternHosts.length || extraPatterns.length
-        ? [...patternHosts.map(hostPatternFor), ...extraPatterns]
-        : undefined,
+    // Every alternative anchors itself, so they join at the top level.
+    hostPattern: hostAlternatives.length
+      ? hostAlternatives.join("|")
+      : undefined,
+    hostPatterns: hostAlternatives.length ? hostAlternatives : undefined,
     hosts: remoteHosts.length ? remoteHosts : undefined,
     tenantHosts: templatedHosts.length ? templatedHosts : undefined,
     unresolvedHostTemplates: templateOnly.length ? templateOnly : undefined,
@@ -651,8 +697,8 @@ for (const [id, row] of Object.entries(EXTRA_LOCAL_RUNTIMES)) {
 }
 
 // Ports two runtimes share: jan and atomic-chat both bind 1337, llamafile and
-// privatemode-ai both bind 8080, and ollama and qvac both bind 11434, so a
-// port alone never names a runtime.
+// privatemode-ai both bind 8080, and ollama and qvac both bind 11434. The
+// runtime of the hand-reviewed table keeps the port (portDefault).
 const runtimesByPort = new Map();
 for (const [id, row] of Object.entries(localRuntimes)) {
   if (!runtimesByPort.has(row.port)) runtimesByPort.set(row.port, []);
@@ -662,6 +708,7 @@ for (const [port, ids] of runtimesByPort) {
   if (ids.length < 2) continue;
   for (const id of ids) {
     localRuntimes[id].portSharedWith = ids.filter((other) => other !== id).sort();
+    if (HAND_LOCAL_RUNTIMES.has(id)) localRuntimes[id].portDefault = true;
   }
 }
 
@@ -709,9 +756,9 @@ for (const [id, bases] of hostVariants) {
 const comment = [
   "Generated from the models.dev catalog that opencode loads (https://github.com/anomalyco/opencode and https://models.dev, both MIT licensed) by contrib/generate-ai-catalog.mjs; do not edit by hand.",
   `Catalog source ${sourceUrl}, sha256 ${sha256}, fetched ${fetchedAt}, rows reviewed ${reviewDate}.`,
-  "Each providers row follows the shape lib/inventory/aiEndpoints.js reads: hostPattern is tested against the host of a URL found in code, defaultEndpoint is the most common placeholder-free base URL and is omitted for a provider whose endpoint depends on a tenant, an account or a region (tenantScoped).",
+  "Each providers row follows the shape lib/inventory/aiEndpoints.js reads: hostPattern is tested against the host of a URL found in code and is an alternation of self-anchored patterns, defaultEndpoint is the most common placeholder-free base URL and is omitted for a provider whose endpoint depends on a tenant, an account or a region (tenantScoped).",
   "hosts lists the remote hosts, tenantHosts those with a region or tenant placeholder, and unresolvedHostTemplates the base URLs the catalog gives only as an environment placeholder. env names the environment variables that hold the provider key, npm the AI SDK packages the catalog names for the provider, and opencodeai the native @opencode/ai/providers entrypoints.",
-  "The catalog ids that differ from the id cdxgen emits map through aliases, and replicate is pinned because the catalog no longer lists it. A provider served from the loopback interface is listed under localRuntimes with its port and gets no host pattern; ports 1337, 8080 and 11434 are each shared by two runtimes (jan and atomic-chat, llamafile and privatemode-ai, ollama and qvac), so a port alone never names a runtime.",
+  "The catalog ids that differ from the id cdxgen emits map through aliases, and replicate is pinned because the catalog no longer lists it. A provider served from the loopback interface is listed under localRuntimes with its port and gets no host pattern; ports 1337, 8080 and 11434 are each shared by two runtimes (jan and atomic-chat, llamafile and privatemode-ai, ollama and qvac); portSharedWith lists the others, and portDefault marks the runtime a call to the port is attributed to, the one cdxgen named before the catalog added the second.",
   "sameHostAs names the providers that answer on the same host, which are plan, region or sign-in variants of one service or, where no id extends another, different services behind one API host. variantOf names the provider whose id a variant extends.",
   "hosts, envMap and npmPackageMap map a host, an environment variable name or an npm package name to the cdxgen provider ids it names. A host that two different services share cannot separate them by itself, so such an entry lists every provider behind the host.",
 ].join(" ");

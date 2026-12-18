@@ -1,5 +1,5 @@
 {
-  "$comment": "Generated from the models.dev catalog that opencode loads (https://github.com/anomalyco/opencode and https://models.dev, both MIT licensed) by contrib/generate-ai-catalog.mjs; do not edit by hand. Catalog source https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription,speech&include=openai-codex,openai-chatgpt, sha256 1563f11d98cc0c9fcbea24a9722c030b2f011638d2c04fe408340b808a548f5b, fetched 2026-12-17, rows reviewed 2026-12-17. Each providers row follows the shape lib/inventory/aiEndpoints.js reads: hostPattern is tested against the host of a URL found in code, defaultEndpoint is the most common placeholder-free base URL and is omitted for a provider whose endpoint depends on a tenant, an account or a region (tenantScoped). hosts lists the remote hosts, tenantHosts those with a region or tenant placeholder, and unresolvedHostTemplates the base URLs the catalog gives only as an environment placeholder. env names the environment variables that hold the provider key, npm the AI SDK packages the catalog names for the provider, and opencodeai the native @opencode/ai/providers entrypoints. The catalog ids that differ from the id cdxgen emits map through aliases, and replicate is pinned because the catalog no longer lists it. A provider served from the loopback interface is listed under localRuntimes with its port and gets no host pattern; ports 1337, 8080 and 11434 are each shared by two runtimes (jan and atomic-chat, llamafile and privatemode-ai, ollama and qvac), so a port alone never names a runtime. sameHostAs names the providers that answer on the same host, which are plan, region or sign-in variants of one service or, where no id extends another, different services behind one API host. variantOf names the provider whose id a variant extends. hosts, envMap and npmPackageMap map a host, an environment variable name or an npm package name to the cdxgen provider ids it names. A host that two different services share cannot separate them by itself, so such an entry lists every provider behind the host.",
+  "$comment": "Generated from the models.dev catalog that opencode loads (https://github.com/anomalyco/opencode and https://models.dev, both MIT licensed) by contrib/generate-ai-catalog.mjs; do not edit by hand. Catalog source https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription,speech&include=openai-codex,openai-chatgpt, sha256 1563f11d98cc0c9fcbea24a9722c030b2f011638d2c04fe408340b808a548f5b, fetched 2026-12-17, rows reviewed 2026-12-17. Each providers row follows the shape lib/inventory/aiEndpoints.js reads: hostPattern is tested against the host of a URL found in code and is an alternation of self-anchored patterns, defaultEndpoint is the most common placeholder-free base URL and is omitted for a provider whose endpoint depends on a tenant, an account or a region (tenantScoped). hosts lists the remote hosts, tenantHosts those with a region or tenant placeholder, and unresolvedHostTemplates the base URLs the catalog gives only as an environment placeholder. env names the environment variables that hold the provider key, npm the AI SDK packages the catalog names for the provider, and opencodeai the native @opencode/ai/providers entrypoints. The catalog ids that differ from the id cdxgen emits map through aliases, and replicate is pinned because the catalog no longer lists it. A provider served from the loopback interface is listed under localRuntimes with its port and gets no host pattern; ports 1337, 8080 and 11434 are each shared by two runtimes (jan and atomic-chat, llamafile and privatemode-ai, ollama and qvac); portSharedWith lists the others, and portDefault marks the runtime a call to the port is attributed to, the one cdxgen named before the catalog added the second. sameHostAs names the providers that answer on the same host, which are plan, region or sign-in variants of one service or, where no id extends another, different services behind one API host. variantOf names the provider whose id a variant extends. hosts, envMap and npmPackageMap map a host, an environment variable name or an npm package name to the cdxgen provider ids it names. A host that two different services share cannot separate them by itself, so such an entry lists every provider behind the host.",
   "lastUpdated": "2026-12-17",
   "source": {
     "url": "https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription,speech&include=openai-codex,openai-chatgpt",
@@ -12,7 +12,7 @@
   "providers": {
     "claudinio": {
       "displayName": "Claudinio",
-      "hostPattern": "^(?:^api\\.claudin\\.io$)$",
+      "hostPattern": "^api\\.claudin\\.io$",
       "hostPatterns": [
         "^api\\.claudin\\.io$"
       ],
@@ -52,7 +52,7 @@
     },
     "amd-tokenlab": {
       "displayName": "AMD Token Lab (Global)",
-      "hostPattern": "^(?:^api\\.tokenlab\\.amd\\.com$)$",
+      "hostPattern": "^api\\.tokenlab\\.amd\\.com$",
       "hostPatterns": [
         "^api\\.tokenlab\\.amd\\.com$"
       ],
@@ -91,7 +91,7 @@
     },
     "wally": {
       "displayName": "Wally",
-      "hostPattern": "^(?:^inference\\.runanywhere\\.ai$)$",
+      "hostPattern": "^inference\\.runanywhere\\.ai$",
       "hostPatterns": [
         "^inference\\.runanywhere\\.ai$"
       ],
@@ -130,7 +130,7 @@
     },
     "humain": {
       "displayName": "HUMAIN",
-      "hostPattern": "^(?:^api\\.node\\.humainaic\\.com$)$",
+      "hostPattern": "^api\\.node\\.humainaic\\.com$",
       "hostPatterns": [
         "^api\\.node\\.humainaic\\.com$"
       ],
@@ -166,7 +166,7 @@
     },
     "inferall": {
       "displayName": "InferAll",
-      "hostPattern": "^(?:^api\\.inferall\\.ai$)$",
+      "hostPattern": "^api\\.inferall\\.ai$",
       "hostPatterns": [
         "^api\\.inferall\\.ai$"
       ],
@@ -200,7 +200,7 @@
     },
     "modal": {
       "displayName": "Modal",
-      "hostPattern": "^(?:^inference\\.us-west\\.modal\\.direct$)$",
+      "hostPattern": "^inference\\.us-west\\.modal\\.direct$",
       "hostPatterns": [
         "^inference\\.us-west\\.modal\\.direct$"
       ],
@@ -245,7 +245,7 @@
     },
     "aistupidlevel": {
       "displayName": "AI Stupid Level",
-      "hostPattern": "^(?:^aistupidlevel\\.info$)$",
+      "hostPattern": "^aistupidlevel\\.info$",
       "hostPatterns": [
         "^aistupidlevel\\.info$"
       ],
@@ -284,7 +284,7 @@
     },
     "elevenlabs": {
       "displayName": "ElevenLabs",
-      "hostPattern": "^(?:^api\\.elevenlabs\\.io$)$",
+      "hostPattern": "^api\\.elevenlabs\\.io$",
       "hostPatterns": [
         "^api\\.elevenlabs\\.io$"
       ],
@@ -319,7 +319,7 @@
     },
     "wafer.ai": {
       "displayName": "Wafer",
-      "hostPattern": "^(?:^pass\\.wafer\\.ai$)$",
+      "hostPattern": "^pass\\.wafer\\.ai$",
       "hostPatterns": [
         "^pass\\.wafer\\.ai$"
       ],
@@ -358,7 +358,7 @@
     },
     "nearai": {
       "displayName": "NEAR AI Cloud",
-      "hostPattern": "^(?:^cloud-api\\.near\\.ai$)$",
+      "hostPattern": "^cloud-api\\.near\\.ai$",
       "hostPatterns": [
         "^cloud-api\\.near\\.ai$"
       ],
@@ -410,7 +410,7 @@
     },
     "phala": {
       "displayName": "Phala",
-      "hostPattern": "^(?:^inference\\.phala\\.com$)$",
+      "hostPattern": "^inference\\.phala\\.com$",
       "hostPatterns": [
         "^inference\\.phala\\.com$"
       ],
@@ -453,7 +453,7 @@
     },
     "io-net": {
       "displayName": "IO.NET",
-      "hostPattern": "^(?:^api\\.intelligence\\.io\\.solutions$)$",
+      "hostPattern": "^api\\.intelligence\\.io\\.solutions$",
       "hostPatterns": [
         "^api\\.intelligence\\.io\\.solutions$"
       ],
@@ -492,7 +492,7 @@
     },
     "cloudflare-ai-gateway": {
       "displayName": "Cloudflare AI Gateway",
-      "hostPattern": "^(?:^api\\.cloudflare\\.com$|^gateway\\.ai\\.cloudflare\\.com$)$",
+      "hostPattern": "^api\\.cloudflare\\.com$|^gateway\\.ai\\.cloudflare\\.com$",
       "hostPatterns": [
         "^api\\.cloudflare\\.com$",
         "^gateway\\.ai\\.cloudflare\\.com$"
@@ -547,7 +547,7 @@
     },
     "minimax-cn-coding-plan": {
       "displayName": "MiniMax Token Plan (minimax.cn)",
-      "hostPattern": "^(?:^api\\.minimax\\.cn$)$",
+      "hostPattern": "^api\\.minimax\\.cn$",
       "hostPatterns": [
         "^api\\.minimax\\.cn$"
       ],
@@ -604,7 +604,7 @@
     },
     "aipg": {
       "displayName": "AI Power Grid",
-      "hostPattern": "^(?:^api\\.aipowergrid\\.io$)$",
+      "hostPattern": "^api\\.aipowergrid\\.io$",
       "hostPatterns": [
         "^api\\.aipowergrid\\.io$"
       ],
@@ -640,7 +640,7 @@
     },
     "chutes": {
       "displayName": "Chutes",
-      "hostPattern": "^(?:^llm\\.chutes\\.ai$)$",
+      "hostPattern": "^llm\\.chutes\\.ai$",
       "hostPatterns": [
         "^llm\\.chutes\\.ai$"
       ],
@@ -679,7 +679,7 @@
     },
     "alibaba-coding-plan": {
       "displayName": "Alibaba Coding Plan",
-      "hostPattern": "^(?:^coding-intl\\.dashscope\\.aliyuncs\\.com$)$",
+      "hostPattern": "^coding-intl\\.dashscope\\.aliyuncs\\.com$",
       "hostPatterns": [
         "^coding-intl\\.dashscope\\.aliyuncs\\.com$"
       ],
@@ -721,7 +721,7 @@
     },
     "cloudcode": {
       "displayName": "CloudCode.ONE",
-      "hostPattern": "^(?:^api\\.cloudcode\\.one$)$",
+      "hostPattern": "^api\\.cloudcode\\.one$",
       "hostPatterns": [
         "^api\\.cloudcode\\.one$"
       ],
@@ -760,9 +760,9 @@
     },
     "sambanova": {
       "displayName": "SambaNova",
-      "hostPattern": "^(?:^api\\.sambanova\\.ai$)$",
+      "hostPattern": "(?:^|\\.)sambanova\\.ai$",
       "hostPatterns": [
-        "^api\\.sambanova\\.ai$"
+        "(?:^|\\.)sambanova\\.ai$"
       ],
       "hosts": [
         "api.sambanova.ai"
@@ -798,7 +798,7 @@
     },
     "jiekou": {
       "displayName": "Jiekou.AI",
-      "hostPattern": "^(?:^api\\.jiekou\\.ai$)$",
+      "hostPattern": "^api\\.jiekou\\.ai$",
       "hostPatterns": [
         "^api\\.jiekou\\.ai$"
       ],
@@ -837,7 +837,7 @@
     },
     "kimi-code-plan-cn": {
       "displayName": "Kimi For Coding (kimi.com)",
-      "hostPattern": "^(?:^api\\.kimi\\.com$)$",
+      "hostPattern": "^api\\.kimi\\.com$",
       "hostPatterns": [
         "^api\\.kimi\\.com$"
       ],
@@ -882,7 +882,7 @@
     },
     "mallard": {
       "displayName": "Mallard AI",
-      "hostPattern": "^(?:^api\\.mallardai\\.co\\.uk$)$",
+      "hostPattern": "^api\\.mallardai\\.co\\.uk$",
       "hostPatterns": [
         "^api\\.mallardai\\.co\\.uk$"
       ],
@@ -917,7 +917,7 @@
     },
     "302ai": {
       "displayName": "302.AI",
-      "hostPattern": "^(?:^api\\.302\\.ai$)$",
+      "hostPattern": "^api\\.302\\.ai$",
       "hostPatterns": [
         "^api\\.302\\.ai$"
       ],
@@ -957,7 +957,7 @@
     },
     "amd": {
       "displayName": "AMD Token Factory (China)",
-      "hostPattern": "^(?:^developer\\.amd\\.com\\.cn$)$",
+      "hostPattern": "^developer\\.amd\\.com\\.cn$",
       "hostPatterns": [
         "^developer\\.amd\\.com\\.cn$"
       ],
@@ -1004,7 +1004,7 @@
     },
     "typesafe": {
       "displayName": "TypeSafe",
-      "hostPattern": "^(?:^api\\.typesafe\\.ai$)$",
+      "hostPattern": "^api\\.typesafe\\.ai$",
       "hostPatterns": [
         "^api\\.typesafe\\.ai$"
       ],
@@ -1038,7 +1038,7 @@
     },
     "stackit": {
       "displayName": "STACKIT",
-      "hostPattern": "^(?:^api\\.openai-compat\\.model-serving\\.eu01\\.onstackit\\.cloud$)$",
+      "hostPattern": "^api\\.openai-compat\\.model-serving\\.eu01\\.onstackit\\.cloud$",
       "hostPatterns": [
         "^api\\.openai-compat\\.model-serving\\.eu01\\.onstackit\\.cloud$"
       ],
@@ -1080,7 +1080,7 @@
     },
     "vancine": {
       "displayName": "Vancine",
-      "hostPattern": "^(?:^vancine\\.com$)$",
+      "hostPattern": "^vancine\\.com$",
       "hostPatterns": [
         "^vancine\\.com$"
       ],
@@ -1119,7 +1119,7 @@
     },
     "empiriolabs": {
       "displayName": "EmpirioLabs AI",
-      "hostPattern": "^(?:^api\\.empiriolabs\\.ai$)$",
+      "hostPattern": "^api\\.empiriolabs\\.ai$",
       "hostPatterns": [
         "^api\\.empiriolabs\\.ai$"
       ],
@@ -1158,7 +1158,7 @@
     },
     "edenai": {
       "displayName": "Eden AI",
-      "hostPattern": "^(?:^api\\.edenai\\.run$)$",
+      "hostPattern": "^api\\.edenai\\.run$",
       "hostPatterns": [
         "^api\\.edenai\\.run$"
       ],
@@ -1200,7 +1200,7 @@
     },
     "sparrowcodes": {
       "displayName": "SparrowCodes",
-      "hostPattern": "^(?:^api\\.sparrowcodes\\.com$)$",
+      "hostPattern": "^api\\.sparrowcodes\\.com$",
       "hostPatterns": [
         "^api\\.sparrowcodes\\.com$"
       ],
@@ -1239,7 +1239,7 @@
     },
     "gisoo": {
       "displayName": "Gisoo",
-      "hostPattern": "^(?:^gisoo\\.pro$)$",
+      "hostPattern": "^gisoo\\.pro$",
       "hostPatterns": [
         "^gisoo\\.pro$"
       ],
@@ -1278,7 +1278,7 @@
     },
     "gmicloud": {
       "displayName": "GMI Cloud",
-      "hostPattern": "^(?:^api\\.gmi-serving\\.com$)$",
+      "hostPattern": "^api\\.gmi-serving\\.com$",
       "hostPatterns": [
         "^api\\.gmi-serving\\.com$"
       ],
@@ -1317,7 +1317,7 @@
     },
     "fastrouter": {
       "displayName": "FastRouter",
-      "hostPattern": "^(?:^go\\.fastrouter\\.ai$|^api\\.fastrouter\\.ai$)$",
+      "hostPattern": "^go\\.fastrouter\\.ai$|^api\\.fastrouter\\.ai$",
       "hostPatterns": [
         "^go\\.fastrouter\\.ai$",
         "^api\\.fastrouter\\.ai$"
@@ -1365,7 +1365,7 @@
     },
     "longcat": {
       "displayName": "LongCat",
-      "hostPattern": "^(?:^api\\.longcat\\.chat$)$",
+      "hostPattern": "^api\\.longcat\\.chat$",
       "hostPatterns": [
         "^api\\.longcat\\.chat$"
       ],
@@ -1407,7 +1407,7 @@
     },
     "moonshotai-cn": {
       "displayName": "Moonshot AI (China)",
-      "hostPattern": "^(?:^api\\.moonshot\\.cn$)$",
+      "hostPattern": "^api\\.moonshot\\.cn$",
       "hostPatterns": [
         "^api\\.moonshot\\.cn$"
       ],
@@ -1452,7 +1452,7 @@
     },
     "ovhcloud": {
       "displayName": "OVHcloud AI Endpoints",
-      "hostPattern": "^(?:^oai\\.endpoints\\.kepler\\.ai\\.cloud\\.ovh\\.net$)$",
+      "hostPattern": "^oai\\.endpoints\\.kepler\\.ai\\.cloud\\.ovh\\.net$",
       "hostPatterns": [
         "^oai\\.endpoints\\.kepler\\.ai\\.cloud\\.ovh\\.net$"
       ],
@@ -1491,7 +1491,7 @@
     },
     "vercel": {
       "displayName": "Vercel AI Gateway",
-      "hostPattern": "^(?:^ai-gateway\\.vercel\\.sh$)$",
+      "hostPattern": "^ai-gateway\\.vercel\\.sh$",
       "hostPatterns": [
         "^ai-gateway\\.vercel\\.sh$"
       ],
@@ -1555,7 +1555,7 @@
     },
     "cheapaimodel": {
       "displayName": "cheapaimodel",
-      "hostPattern": "^(?:^api\\.cheapaimodel\\.ai$)$",
+      "hostPattern": "^api\\.cheapaimodel\\.ai$",
       "hostPatterns": [
         "^api\\.cheapaimodel\\.ai$"
       ],
@@ -1594,7 +1594,7 @@
     },
     "nebius": {
       "displayName": "Nebius Token Factory",
-      "hostPattern": "^(?:^api\\.tokenfactory\\.nebius\\.com$)$",
+      "hostPattern": "^api\\.tokenfactory\\.nebius\\.com$",
       "hostPatterns": [
         "^api\\.tokenfactory\\.nebius\\.com$"
       ],
@@ -1639,7 +1639,7 @@
     },
     "tokenify": {
       "displayName": "Tokenify",
-      "hostPattern": "^(?:^api\\.tokenify\\.dev$)$",
+      "hostPattern": "^api\\.tokenify\\.dev$",
       "hostPatterns": [
         "^api\\.tokenify\\.dev$"
       ],
@@ -1678,7 +1678,7 @@
     },
     "oci": {
       "displayName": "OCI Generative AI",
-      "hostPattern": "^(?:^inference\\.generativeai\\.us-chicago-1\\.oci\\.oraclecloud\\.com$)$",
+      "hostPattern": "^inference\\.generativeai\\.us-chicago-1\\.oci\\.oraclecloud\\.com$",
       "hostPatterns": [
         "^inference\\.generativeai\\.us-chicago-1\\.oci\\.oraclecloud\\.com$"
       ],
@@ -1717,7 +1717,7 @@
     },
     "ambient": {
       "displayName": "Ambient",
-      "hostPattern": "^(?:^api\\.ambient\\.xyz$)$",
+      "hostPattern": "^api\\.ambient\\.xyz$",
       "hostPatterns": [
         "^api\\.ambient\\.xyz$"
       ],
@@ -1756,7 +1756,7 @@
     },
     "subconscious": {
       "displayName": "Subconscious",
-      "hostPattern": "^(?:^api\\.subconscious\\.dev$)$",
+      "hostPattern": "^api\\.subconscious\\.dev$",
       "hostPatterns": [
         "^api\\.subconscious\\.dev$"
       ],
@@ -1792,7 +1792,7 @@
     },
     "scx-ai": {
       "displayName": "SCX.ai",
-      "hostPattern": "^(?:^api\\.scx\\.ai$)$",
+      "hostPattern": "^api\\.scx\\.ai$",
       "hostPatterns": [
         "^api\\.scx\\.ai$"
       ],
@@ -1831,7 +1831,7 @@
     },
     "nodecode": {
       "displayName": "Nodecode",
-      "hostPattern": "^(?:^api\\.nodecode\\.ai$)$",
+      "hostPattern": "^api\\.nodecode\\.ai$",
       "hostPatterns": [
         "^api\\.nodecode\\.ai$"
       ],
@@ -1872,7 +1872,7 @@
     },
     "anyapi": {
       "displayName": "AnyAPI",
-      "hostPattern": "^(?:^api\\.anyapi\\.ai$)$",
+      "hostPattern": "^api\\.anyapi\\.ai$",
       "hostPatterns": [
         "^api\\.anyapi\\.ai$"
       ],
@@ -1911,7 +1911,7 @@
     },
     "rayline": {
       "displayName": "Rayline",
-      "hostPattern": "^(?:^api\\.rayline\\.ai$)$",
+      "hostPattern": "^api\\.rayline\\.ai$",
       "hostPatterns": [
         "^api\\.rayline\\.ai$"
       ],
@@ -1947,7 +1947,7 @@
     },
     "modular": {
       "displayName": "Modular",
-      "hostPattern": "^(?:^api\\.modular\\.com$)$",
+      "hostPattern": "^api\\.modular\\.com$",
       "hostPatterns": [
         "^api\\.modular\\.com$"
       ],
@@ -1986,7 +1986,7 @@
     },
     "aki-io": {
       "displayName": "AKI.IO",
-      "hostPattern": "^(?:^aki\\.io$)$",
+      "hostPattern": "^aki\\.io$",
       "hostPatterns": [
         "^aki\\.io$"
       ],
@@ -2025,7 +2025,7 @@
     },
     "teamorouter": {
       "displayName": "TeamoRouter",
-      "hostPattern": "^(?:^api\\.teamorouter\\.com$)$",
+      "hostPattern": "^api\\.teamorouter\\.com$",
       "hostPatterns": [
         "^api\\.teamorouter\\.com$"
       ],
@@ -2070,7 +2070,7 @@
     },
     "ruapi": {
       "displayName": "RuAPI",
-      "hostPattern": "^(?:^www\\.ruapi\\.ai$)$",
+      "hostPattern": "^www\\.ruapi\\.ai$",
       "hostPatterns": [
         "^www\\.ruapi\\.ai$"
       ],
@@ -2112,11 +2112,9 @@
     },
     "vertex-ai": {
       "displayName": "Vertex",
-      "hostPattern": "^(?:^aiplatform\\.googleapis\\.com$|^us-central1-aiplatform\\.googleapis\\.com$|^[a-z0-9-]+-aiplatform\\.googleapis\\.com$)$",
+      "hostPattern": "(?:^|[.-])aiplatform\\.googleapis\\.com$",
       "hostPatterns": [
-        "^aiplatform\\.googleapis\\.com$",
-        "^us-central1-aiplatform\\.googleapis\\.com$",
-        "^[a-z0-9-]+-aiplatform\\.googleapis\\.com$"
+        "(?:^|[.-])aiplatform\\.googleapis\\.com$"
       ],
       "hosts": [
         "aiplatform.googleapis.com",
@@ -2200,7 +2198,7 @@
     },
     "butler": {
       "displayName": "Butler",
-      "hostPattern": "^(?:^api\\.butlercompute\\.com$)$",
+      "hostPattern": "^api\\.butlercompute\\.com$",
       "hostPatterns": [
         "^api\\.butlercompute\\.com$"
       ],
@@ -2235,7 +2233,7 @@
     },
     "kimchi": {
       "displayName": "Kimchi Inference",
-      "hostPattern": "^(?:^llm\\.kimchi\\.dev$)$",
+      "hostPattern": "^llm\\.kimchi\\.dev$",
       "hostPatterns": [
         "^llm\\.kimchi\\.dev$"
       ],
@@ -2274,7 +2272,7 @@
     },
     "verda": {
       "displayName": "Verda",
-      "hostPattern": "^(?:^inference\\.verda\\.com$)$",
+      "hostPattern": "^inference\\.verda\\.com$",
       "hostPatterns": [
         "^inference\\.verda\\.com$"
       ],
@@ -2311,7 +2309,7 @@
     },
     "opencode": {
       "displayName": "OpenCode",
-      "hostPattern": "^(?:^opencode\\.ai$)$",
+      "hostPattern": "^opencode\\.ai$",
       "hostPatterns": [
         "^opencode\\.ai$"
       ],
@@ -2394,7 +2392,7 @@
     },
     "keln": {
       "displayName": "Keln",
-      "hostPattern": "^(?:^api\\.keln\\.ai$)$",
+      "hostPattern": "^api\\.keln\\.ai$",
       "hostPatterns": [
         "^api\\.keln\\.ai$"
       ],
@@ -2433,7 +2431,7 @@
     },
     "siliconflow-cn": {
       "displayName": "SiliconFlow (China)",
-      "hostPattern": "^(?:^api\\.siliconflow\\.cn$)$",
+      "hostPattern": "^api\\.siliconflow\\.cn$",
       "hostPatterns": [
         "^api\\.siliconflow\\.cn$"
       ],
@@ -2472,7 +2470,7 @@
     },
     "klavo": {
       "displayName": "Klavo AI",
-      "hostPattern": "^(?:^api\\.klavo\\.ru$)$",
+      "hostPattern": "^api\\.klavo\\.ru$",
       "hostPatterns": [
         "^api\\.klavo\\.ru$"
       ],
@@ -2511,10 +2509,9 @@
     },
     "nvidia-nim": {
       "displayName": "Nvidia",
-      "hostPattern": "^(?:^ai\\.api\\.nvidia\\.com$|^integrate\\.api\\.nvidia\\.com$)$",
+      "hostPattern": "(?:^|\\.)api\\.nvidia\\.com$",
       "hostPatterns": [
-        "^ai\\.api\\.nvidia\\.com$",
-        "^integrate\\.api\\.nvidia\\.com$"
+        "(?:^|\\.)api\\.nvidia\\.com$"
       ],
       "hosts": [
         "ai.api.nvidia.com",
@@ -2563,7 +2560,7 @@
     },
     "munito": {
       "displayName": "Munito AI",
-      "hostPattern": "^(?:^api\\.munito\\.ai$)$",
+      "hostPattern": "^api\\.munito\\.ai$",
       "hostPatterns": [
         "^api\\.munito\\.ai$"
       ],
@@ -2621,7 +2618,7 @@
     },
     "llmtr": {
       "displayName": "LLMTR",
-      "hostPattern": "^(?:^llmtr\\.com$)$",
+      "hostPattern": "^llmtr\\.com$",
       "hostPatterns": [
         "^llmtr\\.com$"
       ],
@@ -2660,7 +2657,7 @@
     },
     "tencent-tokenhub": {
       "displayName": "Tencent TokenHub",
-      "hostPattern": "^(?:^tokenhub\\.tencentmaas\\.com$)$",
+      "hostPattern": "^tokenhub\\.tencentmaas\\.com$",
       "hostPatterns": [
         "^tokenhub\\.tencentmaas\\.com$"
       ],
@@ -2702,7 +2699,7 @@
     },
     "cloudferro-sherlock": {
       "displayName": "CloudFerro Sherlock",
-      "hostPattern": "^(?:^api-sherlock\\.cloudferro\\.com$)$",
+      "hostPattern": "^api-sherlock\\.cloudferro\\.com$",
       "hostPatterns": [
         "^api-sherlock\\.cloudferro\\.com$"
       ],
@@ -2740,7 +2737,7 @@
     },
     "confidential-ai": {
       "displayName": "Confidential AI",
-      "hostPattern": "^(?:^api\\.confidential\\.ai$)$",
+      "hostPattern": "^api\\.confidential\\.ai$",
       "hostPatterns": [
         "^api\\.confidential\\.ai$"
       ],
@@ -2772,7 +2769,7 @@
     },
     "kenari": {
       "displayName": "Kenari",
-      "hostPattern": "^(?:^kenari\\.id$)$",
+      "hostPattern": "^kenari\\.id$",
       "hostPatterns": [
         "^kenari\\.id$"
       ],
@@ -2821,7 +2818,7 @@
     },
     "wandb": {
       "displayName": "CoreWeave",
-      "hostPattern": "^(?:^api\\.inference\\.wandb\\.ai$)$",
+      "hostPattern": "^api\\.inference\\.wandb\\.ai$",
       "hostPatterns": [
         "^api\\.inference\\.wandb\\.ai$"
       ],
@@ -2860,9 +2857,9 @@
     },
     "mistral": {
       "displayName": "Mistral",
-      "hostPattern": "^(?:^api\\.mistral\\.ai$)$",
+      "hostPattern": "(?:^|\\.)mistral\\.ai$",
       "hostPatterns": [
-        "^api\\.mistral\\.ai$"
+        "(?:^|\\.)mistral\\.ai$"
       ],
       "hosts": [
         "api.mistral.ai"
@@ -2910,7 +2907,7 @@
     },
     "hostinger-router": {
       "displayName": "Hostinger Router",
-      "hostPattern": "^(?:^router\\.hostinger\\.com$)$",
+      "hostPattern": "^router\\.hostinger\\.com$",
       "hostPatterns": [
         "^router\\.hostinger\\.com$"
       ],
@@ -2946,7 +2943,7 @@
     },
     "tokenharbor": {
       "displayName": "Token Harbor",
-      "hostPattern": "^(?:^tokenharbor\\.ai$)$",
+      "hostPattern": "^tokenharbor\\.ai$",
       "hostPatterns": [
         "^tokenharbor\\.ai$"
       ],
@@ -2985,7 +2982,7 @@
     },
     "vultr": {
       "displayName": "Vultr",
-      "hostPattern": "^(?:^api\\.vultrinference\\.com$)$",
+      "hostPattern": "^api\\.vultrinference\\.com$",
       "hostPatterns": [
         "^api\\.vultrinference\\.com$"
       ],
@@ -3024,7 +3021,7 @@
     },
     "llmgateway-providers": {
       "displayName": "LLM Gateway",
-      "hostPattern": "^(?:^api\\.llmgateway\\.io$)$",
+      "hostPattern": "^api\\.llmgateway\\.io$",
       "hostPatterns": [
         "^api\\.llmgateway\\.io$"
       ],
@@ -3086,7 +3083,7 @@
     },
     "tensorx": {
       "displayName": "TensorX",
-      "hostPattern": "^(?:^api\\.tensorx\\.ai$)$",
+      "hostPattern": "^api\\.tensorx\\.ai$",
       "hostPatterns": [
         "^api\\.tensorx\\.ai$"
       ],
@@ -3125,7 +3122,7 @@
     },
     "tokenlab": {
       "displayName": "TokenLab",
-      "hostPattern": "^(?:^api\\.tokenlab\\.sh$)$",
+      "hostPattern": "^api\\.tokenlab\\.sh$",
       "hostPatterns": [
         "^api\\.tokenlab\\.sh$"
       ],
@@ -3160,7 +3157,7 @@
     },
     "infersia": {
       "displayName": "Infersia",
-      "hostPattern": "^(?:^api\\.infersia\\.com$)$",
+      "hostPattern": "^api\\.infersia\\.com$",
       "hostPatterns": [
         "^api\\.infersia\\.com$"
       ],
@@ -3199,7 +3196,7 @@
     },
     "zai-coding-plan": {
       "displayName": "Z.AI Coding Plan",
-      "hostPattern": "^(?:^api\\.z\\.ai$)$",
+      "hostPattern": "^api\\.z\\.ai$",
       "hostPatterns": [
         "^api\\.z\\.ai$"
       ],
@@ -3246,9 +3243,9 @@
     },
     "perplexity": {
       "displayName": "Perplexity",
-      "hostPattern": "^(?:^api\\.perplexity\\.ai$)$",
+      "hostPattern": "(?:^|\\.)perplexity\\.ai$",
       "hostPatterns": [
-        "^api\\.perplexity\\.ai$"
+        "(?:^|\\.)perplexity\\.ai$"
       ],
       "hosts": [
         "api.perplexity.ai"
@@ -3284,7 +3281,7 @@
     },
     "bailing": {
       "displayName": "Bailing",
-      "hostPattern": "^(?:^api\\.ant-ling\\.com$)$",
+      "hostPattern": "^api\\.ant-ling\\.com$",
       "hostPatterns": [
         "^api\\.ant-ling\\.com$"
       ],
@@ -3329,7 +3326,7 @@
     },
     "reflection": {
       "displayName": "Reflection",
-      "hostPattern": "^(?:^api\\.reflection\\.ai$)$",
+      "hostPattern": "^api\\.reflection\\.ai$",
       "hostPatterns": [
         "^api\\.reflection\\.ai$"
       ],
@@ -3364,7 +3361,7 @@
     },
     "nano-gpt": {
       "displayName": "NanoGPT",
-      "hostPattern": "^(?:^nano-gpt\\.com$)$",
+      "hostPattern": "^nano-gpt\\.com$",
       "hostPatterns": [
         "^nano-gpt\\.com$"
       ],
@@ -3404,7 +3401,7 @@
     },
     "zai": {
       "displayName": "Z.AI",
-      "hostPattern": "^(?:^api\\.z\\.ai$)$",
+      "hostPattern": "^api\\.z\\.ai$",
       "hostPatterns": [
         "^api\\.z\\.ai$"
       ],
@@ -3458,7 +3455,7 @@
     },
     "umans-ai-coding-plan": {
       "displayName": "Umans AI Coding Plan",
-      "hostPattern": "^(?:^api\\.code\\.umans\\.ai$)$",
+      "hostPattern": "^api\\.code\\.umans\\.ai$",
       "hostPatterns": [
         "^api\\.code\\.umans\\.ai$"
       ],
@@ -3501,7 +3498,7 @@
     },
     "qihang-ai": {
       "displayName": "QiHang",
-      "hostPattern": "^(?:^api\\.qhaigc\\.net$)$",
+      "hostPattern": "^api\\.qhaigc\\.net$",
       "hostPatterns": [
         "^api\\.qhaigc\\.net$"
       ],
@@ -3540,7 +3537,7 @@
     },
     "merge-gateway": {
       "displayName": "Merge Gateway",
-      "hostPattern": "^(?:^api-gateway\\.merge\\.dev$)$",
+      "hostPattern": "^api-gateway\\.merge\\.dev$",
       "hostPatterns": [
         "^api-gateway\\.merge\\.dev$"
       ],
@@ -3587,7 +3584,7 @@
     },
     "greenpt": {
       "displayName": "GreenPT",
-      "hostPattern": "^(?:^api\\.greenpt\\.ai$)$",
+      "hostPattern": "^api\\.greenpt\\.ai$",
       "hostPatterns": [
         "^api\\.greenpt\\.ai$"
       ],
@@ -3633,7 +3630,7 @@
     },
     "tokenrouter": {
       "displayName": "TokenRouter",
-      "hostPattern": "^(?:^api\\.tokenrouter\\.com$)$",
+      "hostPattern": "^api\\.tokenrouter\\.com$",
       "hostPatterns": [
         "^api\\.tokenrouter\\.com$"
       ],
@@ -3680,7 +3677,7 @@
     },
     "moneo": {
       "displayName": "Moneo",
-      "hostPattern": "^(?:^api\\.moneo\\.one$)$",
+      "hostPattern": "^api\\.moneo\\.one$",
       "hostPatterns": [
         "^api\\.moneo\\.one$"
       ],
@@ -3719,7 +3716,7 @@
     },
     "bothub": {
       "displayName": "Bothub",
-      "hostPattern": "^(?:^openai\\.bothub\\.ru$)$",
+      "hostPattern": "^openai\\.bothub\\.ru$",
       "hostPatterns": [
         "^openai\\.bothub\\.ru$"
       ],
@@ -3758,7 +3755,7 @@
     },
     "adzuki": {
       "displayName": "Adzuki AI",
-      "hostPattern": "^(?:^adzukiai\\.com$)$",
+      "hostPattern": "^adzukiai\\.com$",
       "hostPatterns": [
         "^adzukiai\\.com$"
       ],
@@ -3797,7 +3794,7 @@
     },
     "bumo": {
       "displayName": "Bumo Router",
-      "hostPattern": "^(?:^router\\.bumo\\.ai$)$",
+      "hostPattern": "^router\\.bumo\\.ai$",
       "hostPatterns": [
         "^router\\.bumo\\.ai$"
       ],
@@ -3836,7 +3833,7 @@
     },
     "unorouter": {
       "displayName": "UnoRouter",
-      "hostPattern": "^(?:^api\\.unorouter\\.com$)$",
+      "hostPattern": "^api\\.unorouter\\.com$",
       "hostPatterns": [
         "^api\\.unorouter\\.com$"
       ],
@@ -3875,7 +3872,7 @@
     },
     "frequency": {
       "displayName": "Frequency",
-      "hostPattern": "^(?:^llm\\.scalefrequency\\.com$)$",
+      "hostPattern": "^llm\\.scalefrequency\\.com$",
       "hostPatterns": [
         "^llm\\.scalefrequency\\.com$"
       ],
@@ -3910,7 +3907,7 @@
     },
     "model-oracle-ai": {
       "displayName": "Model Oracle AI",
-      "hostPattern": "^(?:^api\\.modeloracle\\.com$)$",
+      "hostPattern": "^api\\.modeloracle\\.com$",
       "hostPatterns": [
         "^api\\.modeloracle\\.com$"
       ],
@@ -3949,7 +3946,7 @@
     },
     "huawei-maas": {
       "displayName": "Huawei Cloud MAAS",
-      "hostPattern": "^(?:^api\\.modelarts-maas\\.com$)$",
+      "hostPattern": "^api\\.modelarts-maas\\.com$",
       "hostPatterns": [
         "^api\\.modelarts-maas\\.com$"
       ],
@@ -3988,9 +3985,9 @@
     },
     "deepseek": {
       "displayName": "DeepSeek",
-      "hostPattern": "^(?:^api\\.deepseek\\.com$)$",
+      "hostPattern": "(?:^|\\.)deepseek\\.com$",
       "hostPatterns": [
-        "^api\\.deepseek\\.com$"
+        "(?:^|\\.)deepseek\\.com$"
       ],
       "hosts": [
         "api.deepseek.com"
@@ -4032,7 +4029,7 @@
     },
     "teapot-router": {
       "displayName": "Teapot Router",
-      "hostPattern": "^(?:^api\\.teapotrouter\\.com$)$",
+      "hostPattern": "^api\\.teapotrouter\\.com$",
       "hostPatterns": [
         "^api\\.teapotrouter\\.com$"
       ],
@@ -4074,7 +4071,7 @@
     },
     "abliteration-ai": {
       "displayName": "abliteration.ai",
-      "hostPattern": "^(?:^api\\.abliteration\\.ai$)$",
+      "hostPattern": "^api\\.abliteration\\.ai$",
       "hostPatterns": [
         "^api\\.abliteration\\.ai$"
       ],
@@ -4112,7 +4109,7 @@
     },
     "saygm": {
       "displayName": "SayGM",
-      "hostPattern": "^(?:^api\\.saygm\\.com$)$",
+      "hostPattern": "^api\\.saygm\\.com$",
       "hostPatterns": [
         "^api\\.saygm\\.com$"
       ],
@@ -4161,7 +4158,7 @@
     },
     "kilo": {
       "displayName": "Kilo Gateway",
-      "hostPattern": "^(?:^api\\.kilo\\.ai$)$",
+      "hostPattern": "^api\\.kilo\\.ai$",
       "hostPatterns": [
         "^api\\.kilo\\.ai$"
       ],
@@ -4202,7 +4199,7 @@
     },
     "decisionmodels": {
       "displayName": "Decision Models",
-      "hostPattern": "^(?:^api\\.decisionmodels\\.io$)$",
+      "hostPattern": "^api\\.decisionmodels\\.io$",
       "hostPatterns": [
         "^api\\.decisionmodels\\.io$"
       ],
@@ -4235,7 +4232,7 @@
     },
     "jzstoken": {
       "displayName": "JZSTOKEN",
-      "hostPattern": "^(?:^jzstoken\\.com$)$",
+      "hostPattern": "^jzstoken\\.com$",
       "hostPatterns": [
         "^jzstoken\\.com$"
       ],
@@ -4274,7 +4271,7 @@
     },
     "inference": {
       "displayName": "Inference",
-      "hostPattern": "^(?:^api\\.inference\\.net$)$",
+      "hostPattern": "^api\\.inference\\.net$",
       "hostPatterns": [
         "^api\\.inference\\.net$"
       ],
@@ -4311,7 +4308,7 @@
     },
     "vispark": {
       "displayName": "Vispark",
-      "hostPattern": "^(?:^api\\.lab\\.vispark\\.in$)$",
+      "hostPattern": "^api\\.lab\\.vispark\\.in$",
       "hostPatterns": [
         "^api\\.lab\\.vispark\\.in$"
       ],
@@ -4348,7 +4345,7 @@
     },
     "ezkielyna": {
       "displayName": "Ezkielyna",
-      "hostPattern": "^(?:^api\\.ezkielyna\\.store$)$",
+      "hostPattern": "^api\\.ezkielyna\\.store$",
       "hostPatterns": [
         "^api\\.ezkielyna\\.store$"
       ],
@@ -4387,7 +4384,7 @@
     },
     "uplinkswitch": {
       "displayName": "UplinkSwitch",
-      "hostPattern": "^(?:^api\\.uplinkswitch\\.com$)$",
+      "hostPattern": "^api\\.uplinkswitch\\.com$",
       "hostPatterns": [
         "^api\\.uplinkswitch\\.com$"
       ],
@@ -4426,7 +4423,7 @@
     },
     "cheapllm": {
       "displayName": "cheapllm.shop",
-      "hostPattern": "^(?:^cheapllm\\.shop$)$",
+      "hostPattern": "^cheapllm\\.shop$",
       "hostPatterns": [
         "^cheapllm\\.shop$"
       ],
@@ -4461,7 +4458,7 @@
     },
     "venice": {
       "displayName": "Venice AI",
-      "hostPattern": "^(?:^api\\.venice\\.ai$)$",
+      "hostPattern": "^api\\.venice\\.ai$",
       "hostPatterns": [
         "^api\\.venice\\.ai$"
       ],
@@ -4503,7 +4500,7 @@
     },
     "isoquant": {
       "displayName": "Isoquant",
-      "hostPattern": "^(?:^api\\.isoquant\\.ai$)$",
+      "hostPattern": "^api\\.isoquant\\.ai$",
       "hostPatterns": [
         "^api\\.isoquant\\.ai$"
       ],
@@ -4545,7 +4542,7 @@
     },
     "infomaniak": {
       "displayName": "Infomaniak",
-      "hostPattern": "^(?:^api\\.infomaniak\\.com$)$",
+      "hostPattern": "^api\\.infomaniak\\.com$",
       "hostPatterns": [
         "^api\\.infomaniak\\.com$"
       ],
@@ -4588,7 +4585,7 @@
     },
     "iteracompute": {
       "displayName": "IteraCompute",
-      "hostPattern": "^(?:^api\\.iteracompute\\.com$)$",
+      "hostPattern": "^api\\.iteracompute\\.com$",
       "hostPatterns": [
         "^api\\.iteracompute\\.com$"
       ],
@@ -4627,10 +4624,9 @@
     },
     "huggingface": {
       "displayName": "Hugging Face",
-      "hostPattern": "^(?:^router\\.huggingface\\.co$|^huggingface\\.co$)$",
+      "hostPattern": "(?:^|\\.)huggingface\\.co$",
       "hostPatterns": [
-        "^router\\.huggingface\\.co$",
-        "^huggingface\\.co$"
+        "(?:^|\\.)huggingface\\.co$"
       ],
       "hosts": [
         "router.huggingface.co",
@@ -4674,7 +4670,7 @@
     },
     "inceptron": {
       "displayName": "Inceptron",
-      "hostPattern": "^(?:^api\\.inceptron\\.io$)$",
+      "hostPattern": "^api\\.inceptron\\.io$",
       "hostPatterns": [
         "^api\\.inceptron\\.io$"
       ],
@@ -4713,7 +4709,7 @@
     },
     "hopper": {
       "displayName": "Hopper",
-      "hostPattern": "^(?:^api\\.withhopper\\.com$)$",
+      "hostPattern": "^api\\.withhopper\\.com$",
       "hostPatterns": [
         "^api\\.withhopper\\.com$"
       ],
@@ -4752,9 +4748,9 @@
     },
     "anthropic": {
       "displayName": "Anthropic",
-      "hostPattern": "^(?:^api\\.anthropic\\.com$)$",
+      "hostPattern": "(?:^|\\.)anthropic\\.com$",
       "hostPatterns": [
-        "^api\\.anthropic\\.com$"
+        "(?:^|\\.)anthropic\\.com$"
       ],
       "hosts": [
         "api.anthropic.com"
@@ -4794,7 +4790,7 @@
     },
     "volcengine": {
       "displayName": "Volcengine Ark",
-      "hostPattern": "^(?:^ark\\.cn-beijing\\.volces\\.com$)$",
+      "hostPattern": "^ark\\.cn-beijing\\.volces\\.com$",
       "hostPatterns": [
         "^ark\\.cn-beijing\\.volces\\.com$"
       ],
@@ -4842,7 +4838,7 @@
     },
     "minimax-cn": {
       "displayName": "MiniMax (minimax.cn)",
-      "hostPattern": "^(?:^api\\.minimax\\.cn$)$",
+      "hostPattern": "^api\\.minimax\\.cn$",
       "hostPatterns": [
         "^api\\.minimax\\.cn$"
       ],
@@ -4898,7 +4894,7 @@
     },
     "kosmik": {
       "displayName": "Kosmik Compute",
-      "hostPattern": "^(?:^api\\.koscompute\\.com$)$",
+      "hostPattern": "^api\\.koscompute\\.com$",
       "hostPatterns": [
         "^api\\.koscompute\\.com$"
       ],
@@ -4933,7 +4929,7 @@
     },
     "freemodel": {
       "displayName": "FreeModel",
-      "hostPattern": "^(?:^cc\\.freemodel\\.dev$)$",
+      "hostPattern": "^cc\\.freemodel\\.dev$",
       "hostPatterns": [
         "^cc\\.freemodel\\.dev$"
       ],
@@ -4972,9 +4968,9 @@
     },
     "aws-bedrock": {
       "displayName": "Amazon Bedrock",
-      "hostPattern": "^(?:^bedrock-runtime\\.[a-z0-9-]+\\.amazonaws\\.com$|^bedrock-mantle\\.[a-z0-9-]+\\.api\\.aws$)$",
+      "hostPattern": "(?:^|\\.)bedrock(?:-runtime)?(?:\\.[a-z0-9-]+)?\\.amazonaws\\.com$|^bedrock-mantle\\.[a-z0-9-]+\\.api\\.aws$",
       "hostPatterns": [
-        "^bedrock-runtime\\.[a-z0-9-]+\\.amazonaws\\.com$",
+        "(?:^|\\.)bedrock(?:-runtime)?(?:\\.[a-z0-9-]+)?\\.amazonaws\\.com$",
         "^bedrock-mantle\\.[a-z0-9-]+\\.api\\.aws$"
       ],
       "hosts": [
@@ -5035,7 +5031,7 @@
     },
     "paraloncloud": {
       "displayName": "ParalonCloud",
-      "hostPattern": "^(?:^paraloncloud\\.com$)$",
+      "hostPattern": "^paraloncloud\\.com$",
       "hostPatterns": [
         "^paraloncloud\\.com$"
       ],
@@ -5070,10 +5066,9 @@
     },
     "together": {
       "displayName": "Together AI",
-      "hostPattern": "^(?:^api\\.together\\.xyz$|^api\\.together\\.ai$)$",
+      "hostPattern": "(?:^|\\.)together\\.(?:ai|xyz)$",
       "hostPatterns": [
-        "^api\\.together\\.xyz$",
-        "^api\\.together\\.ai$"
+        "(?:^|\\.)together\\.(?:ai|xyz)$"
       ],
       "hosts": [
         "api.together.xyz",
@@ -5117,7 +5112,7 @@
     },
     "openai-codex": {
       "displayName": "OpenAI Codex (ChatGPT plan)",
-      "hostPattern": "^(?:^chatgpt\\.com$)$",
+      "hostPattern": "^chatgpt\\.com$",
       "hostPatterns": [
         "^chatgpt\\.com$"
       ],
@@ -5159,7 +5154,7 @@
     },
     "stepping-stone": {
       "displayName": "stepping stone AG",
-      "hostPattern": "^(?:^llm\\.stoney-cloud\\.com$)$",
+      "hostPattern": "^llm\\.stoney-cloud\\.com$",
       "hostPatterns": [
         "^llm\\.stoney-cloud\\.com$"
       ],
@@ -5204,7 +5199,7 @@
     },
     "modelscope": {
       "displayName": "ModelScope",
-      "hostPattern": "^(?:^api-inference\\.modelscope\\.cn$)$",
+      "hostPattern": "^api-inference\\.modelscope\\.cn$",
       "hostPatterns": [
         "^api-inference\\.modelscope\\.cn$"
       ],
@@ -5243,7 +5238,7 @@
     },
     "jalapeno": {
       "displayName": "Jalapeno Cloud",
-      "hostPattern": "^(?:^api\\.jalapeno-cloud\\.ai$)$",
+      "hostPattern": "^api\\.jalapeno-cloud\\.ai$",
       "hostPatterns": [
         "^api\\.jalapeno-cloud\\.ai$"
       ],
@@ -5282,7 +5277,7 @@
     },
     "superbot-gg": {
       "displayName": "superbot",
-      "hostPattern": "^(?:^api\\.superbot\\.gg$)$",
+      "hostPattern": "^api\\.superbot\\.gg$",
       "hostPatterns": [
         "^api\\.superbot\\.gg$"
       ],
@@ -5318,7 +5313,7 @@
     },
     "alibaba-coding-plan-cn": {
       "displayName": "Alibaba Coding Plan (China)",
-      "hostPattern": "^(?:^coding\\.dashscope\\.aliyuncs\\.com$)$",
+      "hostPattern": "^coding\\.dashscope\\.aliyuncs\\.com$",
       "hostPatterns": [
         "^coding\\.dashscope\\.aliyuncs\\.com$"
       ],
@@ -5360,7 +5355,7 @@
     },
     "fiftyx": {
       "displayName": "50X",
-      "hostPattern": "^(?:^api\\.ai\\.50x\\.energy$)$",
+      "hostPattern": "^api\\.ai\\.50x\\.energy$",
       "hostPatterns": [
         "^api\\.ai\\.50x\\.energy$"
       ],
@@ -5395,7 +5390,7 @@
     },
     "tenstorrent": {
       "displayName": "Tenstorrent",
-      "hostPattern": "^(?:^console\\.tenstorrent\\.com$)$",
+      "hostPattern": "^console\\.tenstorrent\\.com$",
       "hostPatterns": [
         "^console\\.tenstorrent\\.com$"
       ],
@@ -5433,7 +5428,7 @@
     },
     "melious": {
       "displayName": "Melious",
-      "hostPattern": "^(?:^api\\.melious\\.ai$)$",
+      "hostPattern": "^api\\.melious\\.ai$",
       "hostPatterns": [
         "^api\\.melious\\.ai$"
       ],
@@ -5476,7 +5471,7 @@
     },
     "byteplus": {
       "displayName": "BytePlus ModelArk",
-      "hostPattern": "^(?:^ark\\.ap-southeast\\.bytepluses\\.com$)$",
+      "hostPattern": "^ark\\.ap-southeast\\.bytepluses\\.com$",
       "hostPatterns": [
         "^ark\\.ap-southeast\\.bytepluses\\.com$"
       ],
@@ -5519,9 +5514,9 @@
     },
     "zhipu": {
       "displayName": "Zhipu AI",
-      "hostPattern": "^(?:^open\\.bigmodel\\.cn$)$",
+      "hostPattern": "(?:^|\\.)bigmodel\\.cn$",
       "hostPatterns": [
-        "^open\\.bigmodel\\.cn$"
+        "(?:^|\\.)bigmodel\\.cn$"
       ],
       "hosts": [
         "open.bigmodel.cn"
@@ -5578,7 +5573,7 @@
     },
     "neuralwatt": {
       "displayName": "Neuralwatt",
-      "hostPattern": "^(?:^api\\.neuralwatt\\.com$)$",
+      "hostPattern": "^api\\.neuralwatt\\.com$",
       "hostPatterns": [
         "^api\\.neuralwatt\\.com$"
       ],
@@ -5617,11 +5612,10 @@
     },
     "dashscope": {
       "displayName": "Alibaba DashScope",
-      "hostPattern": "^(?:^dashscope-intl\\.aliyuncs\\.com$|^ap-southeast-1\\.maas\\.qwencloudapi\\.com$|^dashscope\\.aliyuncs\\.com$|^cn-beijing\\.maas\\.qwencloudapi\\.com$)$",
+      "hostPattern": "(?:^|\\.)dashscope(?:-intl)?\\.aliyuncs\\.com$|^ap-southeast-1\\.maas\\.qwencloudapi\\.com$|^cn-beijing\\.maas\\.qwencloudapi\\.com$",
       "hostPatterns": [
-        "^dashscope-intl\\.aliyuncs\\.com$",
+        "(?:^|\\.)dashscope(?:-intl)?\\.aliyuncs\\.com$",
         "^ap-southeast-1\\.maas\\.qwencloudapi\\.com$",
-        "^dashscope\\.aliyuncs\\.com$",
         "^cn-beijing\\.maas\\.qwencloudapi\\.com$"
       ],
       "hosts": [
@@ -5685,7 +5679,7 @@
     },
     "unbiased": {
       "displayName": "Pareto by Unbiased",
-      "hostPattern": "^(?:^api\\.unbiased\\.ai$)$",
+      "hostPattern": "^api\\.unbiased\\.ai$",
       "hostPatterns": [
         "^api\\.unbiased\\.ai$"
       ],
@@ -5720,7 +5714,7 @@
     },
     "pareto": {
       "displayName": "Pareto Inference",
-      "hostPattern": "^(?:^api\\.paretoinference\\.com$)$",
+      "hostPattern": "^api\\.paretoinference\\.com$",
       "hostPatterns": [
         "^api\\.paretoinference\\.com$"
       ],
@@ -5756,7 +5750,7 @@
     },
     "salad-cloud": {
       "displayName": "SaladCloud AI Gateway",
-      "hostPattern": "^(?:^ai\\.salad\\.cloud$)$",
+      "hostPattern": "^ai\\.salad\\.cloud$",
       "hostPatterns": [
         "^ai\\.salad\\.cloud$"
       ],
@@ -5788,7 +5782,7 @@
     },
     "crusoe": {
       "displayName": "Crusoe",
-      "hostPattern": "^(?:^api\\.inference\\.crusoecloud\\.com$)$",
+      "hostPattern": "^api\\.inference\\.crusoecloud\\.com$",
       "hostPatterns": [
         "^api\\.inference\\.crusoecloud\\.com$"
       ],
@@ -5827,7 +5821,7 @@
     },
     "munito-eu": {
       "displayName": "Munito AI (EU)",
-      "hostPattern": "^(?:^api\\.eu\\.munito\\.ai$)$",
+      "hostPattern": "^api\\.eu\\.munito\\.ai$",
       "hostPatterns": [
         "^api\\.eu\\.munito\\.ai$"
       ],
@@ -5865,7 +5859,7 @@
     },
     "volcengine-coding-plan": {
       "displayName": "Volcengine Ark Coding Plan",
-      "hostPattern": "^(?:^ark\\.cn-beijing\\.volces\\.com$)$",
+      "hostPattern": "^ark\\.cn-beijing\\.volces\\.com$",
       "hostPatterns": [
         "^ark\\.cn-beijing\\.volces\\.com$"
       ],
@@ -5908,7 +5902,7 @@
     },
     "inferris": {
       "displayName": "Inferris",
-      "hostPattern": "^(?:^api\\.inferris\\.ai$)$",
+      "hostPattern": "^api\\.inferris\\.ai$",
       "hostPatterns": [
         "^api\\.inferris\\.ai$"
       ],
@@ -5946,7 +5940,7 @@
     },
     "concentrate": {
       "displayName": "Concentrate",
-      "hostPattern": "^(?:^api\\.concentrate\\.ai$)$",
+      "hostPattern": "^api\\.concentrate\\.ai$",
       "hostPatterns": [
         "^api\\.concentrate\\.ai$"
       ],
@@ -5992,7 +5986,7 @@
     },
     "sarvam": {
       "displayName": "Sarvam AI",
-      "hostPattern": "^(?:^api\\.sarvam\\.ai$)$",
+      "hostPattern": "^api\\.sarvam\\.ai$",
       "hostPatterns": [
         "^api\\.sarvam\\.ai$"
       ],
@@ -6061,7 +6055,7 @@
     },
     "turion": {
       "displayName": "Turion",
-      "hostPattern": "^(?:^api\\.turion\\.ai$)$",
+      "hostPattern": "^api\\.turion\\.ai$",
       "hostPatterns": [
         "^api\\.turion\\.ai$"
       ],
@@ -6094,7 +6088,7 @@
     },
     "stepfun-ai-step-plan": {
       "displayName": "StepFun Step Plan (Global)",
-      "hostPattern": "^(?:^api\\.stepfun\\.ai$)$",
+      "hostPattern": "^api\\.stepfun\\.ai$",
       "hostPatterns": [
         "^api\\.stepfun\\.ai$"
       ],
@@ -6146,7 +6140,7 @@
     },
     "aigrow": {
       "displayName": "AIGROW",
-      "hostPattern": "^(?:^aigrow\\.gg$)$",
+      "hostPattern": "^aigrow\\.gg$",
       "hostPatterns": [
         "^aigrow\\.gg$"
       ],
@@ -6188,7 +6182,7 @@
     },
     "cline-pass": {
       "displayName": "ClinePass",
-      "hostPattern": "^(?:^api\\.cline\\.bot$)$",
+      "hostPattern": "^api\\.cline\\.bot$",
       "hostPatterns": [
         "^api\\.cline\\.bot$"
       ],
@@ -6227,7 +6221,7 @@
     },
     "xpersona": {
       "displayName": "Xpersona",
-      "hostPattern": "^(?:^www\\.xpersona\\.co$)$",
+      "hostPattern": "^www\\.xpersona\\.co$",
       "hostPatterns": [
         "^www\\.xpersona\\.co$"
       ],
@@ -6266,7 +6260,7 @@
     },
     "the-grid-ai": {
       "displayName": "The Grid AI",
-      "hostPattern": "^(?:^api\\.thegrid\\.ai$)$",
+      "hostPattern": "^api\\.thegrid\\.ai$",
       "hostPatterns": [
         "^api\\.thegrid\\.ai$"
       ],
@@ -6305,9 +6299,9 @@
     },
     "openai": {
       "displayName": "OpenAI",
-      "hostPattern": "^(?:^api\\.openai\\.com$)$",
+      "hostPattern": "(?:^|\\.)openai\\.com$",
       "hostPatterns": [
-        "^api\\.openai\\.com$"
+        "(?:^|\\.)openai\\.com$"
       ],
       "hosts": [
         "api.openai.com"
@@ -6364,7 +6358,7 @@
     },
     "poolside": {
       "displayName": "Poolside",
-      "hostPattern": "^(?:^inference\\.poolside\\.ai$)$",
+      "hostPattern": "^inference\\.poolside\\.ai$",
       "hostPatterns": [
         "^inference\\.poolside\\.ai$"
       ],
@@ -6401,7 +6395,7 @@
     },
     "inference-coop": {
       "displayName": "Inference Cooperative",
-      "hostPattern": "^(?:^gateway\\.inference\\.coop$)$",
+      "hostPattern": "^gateway\\.inference\\.coop$",
       "hostPatterns": [
         "^gateway\\.inference\\.coop$"
       ],
@@ -6446,7 +6440,7 @@
     },
     "trustedtokens": {
       "displayName": "TrustedTokens",
-      "hostPattern": "^(?:^api\\.trustedtokens\\.eu$)$",
+      "hostPattern": "^api\\.trustedtokens\\.eu$",
       "hostPatterns": [
         "^api\\.trustedtokens\\.eu$"
       ],
@@ -6485,7 +6479,7 @@
     },
     "apiko": {
       "displayName": "APIKO",
-      "hostPattern": "^(?:^api\\.apiko\\.app$)$",
+      "hostPattern": "^api\\.apiko\\.app$",
       "hostPatterns": [
         "^api\\.apiko\\.app$"
       ],
@@ -6525,7 +6519,7 @@
     },
     "nokeep": {
       "displayName": "nokeep",
-      "hostPattern": "^(?:^nokeep\\.ai$)$",
+      "hostPattern": "^nokeep\\.ai$",
       "hostPatterns": [
         "^nokeep\\.ai$"
       ],
@@ -6562,9 +6556,9 @@
     },
     "groq": {
       "displayName": "Groq",
-      "hostPattern": "^(?:^api\\.groq\\.com$)$",
+      "hostPattern": "(?:^|\\.)groq\\.com$",
       "hostPatterns": [
-        "^api\\.groq\\.com$"
+        "(?:^|\\.)groq\\.com$"
       ],
       "hosts": [
         "api.groq.com"
@@ -6610,7 +6604,7 @@
     },
     "cheapest-token": {
       "displayName": "CheapestToken",
-      "hostPattern": "^(?:^api\\.cheapest-token\\.com$)$",
+      "hostPattern": "^api\\.cheapest-token\\.com$",
       "hostPatterns": [
         "^api\\.cheapest-token\\.com$"
       ],
@@ -6649,7 +6643,7 @@
     },
     "xiaomi-token-plan-cn": {
       "displayName": "Xiaomi Token Plan (China)",
-      "hostPattern": "^(?:^token-plan-cn\\.xiaomimimo\\.com$)$",
+      "hostPattern": "^token-plan-cn\\.xiaomimimo\\.com$",
       "hostPatterns": [
         "^token-plan-cn\\.xiaomimimo\\.com$"
       ],
@@ -6694,7 +6688,7 @@
     },
     "bee": {
       "displayName": "Bee by HEOSSI",
-      "hostPattern": "^(?:^api\\.bee\\.heossi\\.com$)$",
+      "hostPattern": "^api\\.bee\\.heossi\\.com$",
       "hostPatterns": [
         "^api\\.bee\\.heossi\\.com$"
       ],
@@ -6733,7 +6727,7 @@
     },
     "cortecs": {
       "displayName": "Cortecs",
-      "hostPattern": "^(?:^api\\.cortecs\\.ai$)$",
+      "hostPattern": "^api\\.cortecs\\.ai$",
       "hostPatterns": [
         "^api\\.cortecs\\.ai$"
       ],
@@ -6772,7 +6766,7 @@
     },
     "obscurify": {
       "displayName": "Obscurify.ai",
-      "hostPattern": "^(?:^obscurify\\.ai$)$",
+      "hostPattern": "^obscurify\\.ai$",
       "hostPatterns": [
         "^obscurify\\.ai$"
       ],
@@ -6856,7 +6850,7 @@
     },
     "watt": {
       "displayName": "Watt Cloud",
-      "hostPattern": "^(?:^api\\.watt-cloud\\.com$)$",
+      "hostPattern": "^api\\.watt-cloud\\.com$",
       "hostPatterns": [
         "^api\\.watt-cloud\\.com$"
       ],
@@ -6895,9 +6889,9 @@
     },
     "moonshot": {
       "displayName": "Moonshot AI",
-      "hostPattern": "^(?:^api\\.moonshot\\.ai$)$",
+      "hostPattern": "(?:^|\\.)moonshot\\.(?:cn|ai)$",
       "hostPatterns": [
-        "^api\\.moonshot\\.ai$"
+        "(?:^|\\.)moonshot\\.(?:cn|ai)$"
       ],
       "hosts": [
         "api.moonshot.ai"
@@ -6940,7 +6934,7 @@
     },
     "hubris": {
       "displayName": "Hubris",
-      "hostPattern": "^(?:^api\\.hubris\\.pw$)$",
+      "hostPattern": "^api\\.hubris\\.pw$",
       "hostPatterns": [
         "^api\\.hubris\\.pw$"
       ],
@@ -6979,7 +6973,7 @@
     },
     "scnet-token-plan": {
       "displayName": "SCNet Token Plan",
-      "hostPattern": "^(?:^api\\.scnet\\.cn$)$",
+      "hostPattern": "^api\\.scnet\\.cn$",
       "hostPatterns": [
         "^api\\.scnet\\.cn$"
       ],
@@ -7018,7 +7012,7 @@
     },
     "perplexity-agent": {
       "displayName": "Perplexity Agent",
-      "hostPattern": "^(?:^api\\.perplexity\\.ai$)$",
+      "hostPattern": "^api\\.perplexity\\.ai$",
       "hostPatterns": [
         "^api\\.perplexity\\.ai$"
       ],
@@ -7067,7 +7061,7 @@
     },
     "ainetcafe": {
       "displayName": "ainetcafe",
-      "hostPattern": "^(?:^microquickjs\\.com$)$",
+      "hostPattern": "^microquickjs\\.com$",
       "hostPatterns": [
         "^microquickjs\\.com$"
       ],
@@ -7102,7 +7096,7 @@
     },
     "qiniu-ai": {
       "displayName": "Qiniu",
-      "hostPattern": "^(?:^api\\.qnaigc\\.com$)$",
+      "hostPattern": "^api\\.qnaigc\\.com$",
       "hostPatterns": [
         "^api\\.qnaigc\\.com$"
       ],
@@ -7143,7 +7137,7 @@
     },
     "xiaomi-token-plan-ams": {
       "displayName": "Xiaomi Token Plan (Europe)",
-      "hostPattern": "^(?:^token-plan-ams\\.xiaomimimo\\.com$)$",
+      "hostPattern": "^token-plan-ams\\.xiaomimimo\\.com$",
       "hostPatterns": [
         "^token-plan-ams\\.xiaomimimo\\.com$"
       ],
@@ -7188,7 +7182,7 @@
     },
     "abacus": {
       "displayName": "Abacus",
-      "hostPattern": "^(?:^routellm\\.abacus\\.ai$)$",
+      "hostPattern": "^routellm\\.abacus\\.ai$",
       "hostPatterns": [
         "^routellm\\.abacus\\.ai$"
       ],
@@ -7228,7 +7222,7 @@
     },
     "aihubmix": {
       "displayName": "AIHubMix",
-      "hostPattern": "^(?:^aihubmix\\.com$)$",
+      "hostPattern": "^aihubmix\\.com$",
       "hostPatterns": [
         "^aihubmix\\.com$"
       ],
@@ -7270,9 +7264,9 @@
     },
     "openrouter": {
       "displayName": "OpenRouter",
-      "hostPattern": "^(?:^openrouter\\.ai$)$",
+      "hostPattern": "(?:^|\\.)openrouter\\.ai$",
       "hostPatterns": [
-        "^openrouter\\.ai$"
+        "(?:^|\\.)openrouter\\.ai$"
       ],
       "hosts": [
         "openrouter.ai"
@@ -7334,7 +7328,7 @@
     },
     "auriko": {
       "displayName": "Auriko",
-      "hostPattern": "^(?:^api\\.auriko\\.ai$)$",
+      "hostPattern": "^api\\.auriko\\.ai$",
       "hostPatterns": [
         "^api\\.auriko\\.ai$"
       ],
@@ -7373,7 +7367,7 @@
     },
     "frogbot": {
       "displayName": "FrogBot",
-      "hostPattern": "^(?:^app\\.frogbot\\.ai$)$",
+      "hostPattern": "^app\\.frogbot\\.ai$",
       "hostPatterns": [
         "^app\\.frogbot\\.ai$"
       ],
@@ -7412,7 +7406,7 @@
     },
     "powerspring": {
       "displayName": "Powerspring",
-      "hostPattern": "^(?:^api\\.powerspring\\.eu$)$",
+      "hostPattern": "^api\\.powerspring\\.eu$",
       "hostPatterns": [
         "^api\\.powerspring\\.eu$"
       ],
@@ -7454,9 +7448,9 @@
     },
     "novita": {
       "displayName": "Novita AI",
-      "hostPattern": "^(?:^api\\.novita\\.ai$)$",
+      "hostPattern": "(?:^|\\.)novita\\.ai$",
       "hostPatterns": [
-        "^api\\.novita\\.ai$"
+        "(?:^|\\.)novita\\.ai$"
       ],
       "hosts": [
         "api.novita.ai"
@@ -7502,7 +7496,7 @@
     },
     "abliteratedllm": {
       "displayName": "AbliteratedLLM",
-      "hostPattern": "^(?:^api\\.abliteratedllm\\.dev$)$",
+      "hostPattern": "^api\\.abliteratedllm\\.dev$",
       "hostPatterns": [
         "^api\\.abliteratedllm\\.dev$"
       ],
@@ -7547,9 +7541,9 @@
     },
     "azure-openai": {
       "displayName": "Azure",
-      "hostPattern": "^(?:^(?:[a-z0-9-]+\\.)?openai\\.azure\\.com$|^(?:[a-z0-9-]+\\.)?services\\.ai\\.azure\\.com$)$",
+      "hostPattern": "(?:^|\\.)openai\\.azure\\.com$|^(?:[a-z0-9-]+\\.)?services\\.ai\\.azure\\.com$",
       "hostPatterns": [
-        "^(?:[a-z0-9-]+\\.)?openai\\.azure\\.com$",
+        "(?:^|\\.)openai\\.azure\\.com$",
         "^(?:[a-z0-9-]+\\.)?services\\.ai\\.azure\\.com$"
       ],
       "hosts": [
@@ -7611,7 +7605,7 @@
     },
     "inception": {
       "displayName": "Inception",
-      "hostPattern": "^(?:^api\\.inceptionlabs\\.ai$)$",
+      "hostPattern": "^api\\.inceptionlabs\\.ai$",
       "hostPatterns": [
         "^api\\.inceptionlabs\\.ai$"
       ],
@@ -7686,7 +7680,7 @@
     },
     "standardcompute": {
       "displayName": "Standard Compute",
-      "hostPattern": "^(?:^api\\.stdcmpt\\.com$)$",
+      "hostPattern": "^api\\.stdcmpt\\.com$",
       "hostPatterns": [
         "^api\\.stdcmpt\\.com$"
       ],
@@ -7725,7 +7719,7 @@
     },
     "umans-ai": {
       "displayName": "Umans AI",
-      "hostPattern": "^(?:^api\\.code\\.umans\\.ai$)$",
+      "hostPattern": "^api\\.code\\.umans\\.ai$",
       "hostPatterns": [
         "^api\\.code\\.umans\\.ai$"
       ],
@@ -7764,7 +7758,7 @@
     },
     "meragpt": {
       "displayName": "meraGPT",
-      "hostPattern": "^(?:^meragpt\\.com$)$",
+      "hostPattern": "^meragpt\\.com$",
       "hostPatterns": [
         "^meragpt\\.com$"
       ],
@@ -7803,7 +7797,7 @@
     },
     "hpc-ai": {
       "displayName": "HPC-AI",
-      "hostPattern": "^(?:^api\\.hpc-ai\\.com$)$",
+      "hostPattern": "^api\\.hpc-ai\\.com$",
       "hostPatterns": [
         "^api\\.hpc-ai\\.com$"
       ],
@@ -7842,7 +7836,7 @@
     },
     "daoxe": {
       "displayName": "DaoXE",
-      "hostPattern": "^(?:^daoxe\\.com$)$",
+      "hostPattern": "^daoxe\\.com$",
       "hostPatterns": [
         "^daoxe\\.com$"
       ],
@@ -7881,7 +7875,7 @@
     },
     "synthorai": {
       "displayName": "Synthorai",
-      "hostPattern": "^(?:^synthorai\\.io$)$",
+      "hostPattern": "^synthorai\\.io$",
       "hostPatterns": [
         "^synthorai\\.io$"
       ],
@@ -7920,7 +7914,7 @@
     },
     "echo": {
       "displayName": "Echo",
-      "hostPattern": "^(?:^echo\\.tracerml\\.ai$)$",
+      "hostPattern": "^echo\\.tracerml\\.ai$",
       "hostPatterns": [
         "^echo\\.tracerml\\.ai$"
       ],
@@ -7955,7 +7949,7 @@
     },
     "evroc": {
       "displayName": "evroc",
-      "hostPattern": "^(?:^models\\.think\\.evroc\\.com$)$",
+      "hostPattern": "^models\\.think\\.evroc\\.com$",
       "hostPatterns": [
         "^models\\.think\\.evroc\\.com$"
       ],
@@ -8001,7 +7995,7 @@
     },
     "zhipuai-coding-plan": {
       "displayName": "Zhipu AI Coding Plan",
-      "hostPattern": "^(?:^open\\.bigmodel\\.cn$)$",
+      "hostPattern": "^open\\.bigmodel\\.cn$",
       "hostPatterns": [
         "^open\\.bigmodel\\.cn$"
       ],
@@ -8048,9 +8042,9 @@
     },
     "cerebras": {
       "displayName": "Cerebras",
-      "hostPattern": "^(?:^api\\.cerebras\\.ai$)$",
+      "hostPattern": "(?:^|\\.)cerebras\\.ai$",
       "hostPatterns": [
-        "^api\\.cerebras\\.ai$"
+        "(?:^|\\.)cerebras\\.ai$"
       ],
       "hosts": [
         "api.cerebras.ai"
@@ -8085,11 +8079,9 @@
     },
     "baseten": {
       "displayName": "Baseten",
-      "hostPattern": "^(?:^inference\\.baseten\\.co$|^baseten\\.co$|(?:[a-z0-9-]+\\.)*baseten\\.co)$",
+      "hostPattern": "(?:^|\\.)baseten\\.co$",
       "hostPatterns": [
-        "^inference\\.baseten\\.co$",
-        "^baseten\\.co$",
-        "(?:[a-z0-9-]+\\.)*baseten\\.co"
+        "(?:^|\\.)baseten\\.co$"
       ],
       "hosts": [
         "inference.baseten.co",
@@ -8137,7 +8129,7 @@
     },
     "respan": {
       "displayName": "Respan",
-      "hostPattern": "^(?:^gateway\\.respan\\.ai$)$",
+      "hostPattern": "^gateway\\.respan\\.ai$",
       "hostPatterns": [
         "^gateway\\.respan\\.ai$"
       ],
@@ -8176,7 +8168,7 @@
     },
     "siliconflow": {
       "displayName": "SiliconFlow",
-      "hostPattern": "^(?:^api\\.siliconflow\\.com$)$",
+      "hostPattern": "^api\\.siliconflow\\.com$",
       "hostPatterns": [
         "^api\\.siliconflow\\.com$"
       ],
@@ -8215,9 +8207,9 @@
     },
     "deepinfra": {
       "displayName": "Deep Infra",
-      "hostPattern": "^(?:^api\\.deepinfra\\.com$)$",
+      "hostPattern": "(?:^|\\.)deepinfra\\.com$",
       "hostPatterns": [
-        "^api\\.deepinfra\\.com$"
+        "(?:^|\\.)deepinfra\\.com$"
       ],
       "hosts": [
         "api.deepinfra.com"
@@ -8268,7 +8260,7 @@
     },
     "tencent-token-plan": {
       "displayName": "Tencent Token Plan",
-      "hostPattern": "^(?:^tokenhub\\.tencentmaas\\.com$)$",
+      "hostPattern": "^tokenhub\\.tencentmaas\\.com$",
       "hostPatterns": [
         "^tokenhub\\.tencentmaas\\.com$"
       ],
@@ -8310,7 +8302,7 @@
     },
     "zenmux": {
       "displayName": "ZenMux",
-      "hostPattern": "^(?:^zenmux\\.ai$)$",
+      "hostPattern": "^zenmux\\.ai$",
       "hostPatterns": [
         "^zenmux\\.ai$"
       ],
@@ -8362,7 +8354,7 @@
     },
     "meta": {
       "displayName": "Meta",
-      "hostPattern": "^(?:^api\\.meta\\.ai$)$",
+      "hostPattern": "^api\\.meta\\.ai$",
       "hostPatterns": [
         "^api\\.meta\\.ai$"
       ],
@@ -8412,7 +8404,7 @@
     },
     "openreason": {
       "displayName": "OpenReason",
-      "hostPattern": "^(?:^api\\.openreason\\.app$)$",
+      "hostPattern": "^api\\.openreason\\.app$",
       "hostPatterns": [
         "^api\\.openreason\\.app$"
       ],
@@ -8449,7 +8441,7 @@
     },
     "kuae-cloud-coding-plan": {
       "displayName": "KUAE Cloud Coding Plan",
-      "hostPattern": "^(?:^coding-plan-endpoint\\.kuaecloud\\.net$)$",
+      "hostPattern": "^coding-plan-endpoint\\.kuaecloud\\.net$",
       "hostPatterns": [
         "^coding-plan-endpoint\\.kuaecloud\\.net$"
       ],
@@ -8484,7 +8476,7 @@
     },
     "alibaba-token-plan-cn": {
       "displayName": "Alibaba Token Plan (China)",
-      "hostPattern": "^(?:^token-plan\\.maas\\.qianwenaiapi\\.com$)$",
+      "hostPattern": "^token-plan\\.maas\\.qianwenaiapi\\.com$",
       "hostPatterns": [
         "^token-plan\\.maas\\.qianwenaiapi\\.com$"
       ],
@@ -8543,9 +8535,9 @@
     },
     "google": {
       "displayName": "Google",
-      "hostPattern": "^(?:^generativelanguage\\.googleapis\\.com$)$",
+      "hostPattern": "(?:^|\\.)generativelanguage\\.googleapis\\.com$",
       "hostPatterns": [
-        "^generativelanguage\\.googleapis\\.com$"
+        "(?:^|\\.)generativelanguage\\.googleapis\\.com$"
       ],
       "hosts": [
         "generativelanguage.googleapis.com"
@@ -8612,7 +8604,7 @@
     },
     "kunavo": {
       "displayName": "Kunavo",
-      "hostPattern": "^(?:^api\\.kunavo\\.com$)$",
+      "hostPattern": "^api\\.kunavo\\.com$",
       "hostPatterns": [
         "^api\\.kunavo\\.com$"
       ],
@@ -8657,7 +8649,7 @@
     },
     "klingai": {
       "displayName": "Kling AI",
-      "hostPattern": "^(?:^api-singapore\\.klingai\\.com$)$",
+      "hostPattern": "^api-singapore\\.klingai\\.com$",
       "hostPatterns": [
         "^api-singapore\\.klingai\\.com$"
       ],
@@ -8686,7 +8678,7 @@
     },
     "tencent-token-plan-intl": {
       "displayName": "Tencent Token Plan (International)",
-      "hostPattern": "^(?:^tokenhub-intl\\.tencentcloudmaas\\.com$)$",
+      "hostPattern": "^tokenhub-intl\\.tencentcloudmaas\\.com$",
       "hostPatterns": [
         "^tokenhub-intl\\.tencentcloudmaas\\.com$"
       ],
@@ -8725,7 +8717,7 @@
     },
     "boundless": {
       "displayName": "Boundless",
-      "hostPattern": "^(?:^api\\.inference\\.boundless\\.network$)$",
+      "hostPattern": "^api\\.inference\\.boundless\\.network$",
       "hostPatterns": [
         "^api\\.inference\\.boundless\\.network$"
       ],
@@ -8764,7 +8756,7 @@
     },
     "nova": {
       "displayName": "Nova",
-      "hostPattern": "^(?:^api\\.nova\\.amazon\\.com$)$",
+      "hostPattern": "^api\\.nova\\.amazon\\.com$",
       "hostPatterns": [
         "^api\\.nova\\.amazon\\.com$"
       ],
@@ -8814,7 +8806,7 @@
     },
     "sokkan": {
       "displayName": "SOKKAN Router",
-      "hostPattern": "^(?:^router\\.sokkan\\.ch$)$",
+      "hostPattern": "^router\\.sokkan\\.ch$",
       "hostPatterns": [
         "^router\\.sokkan\\.ch$"
       ],
@@ -8849,7 +8841,7 @@
     },
     "synthetic": {
       "displayName": "Synthetic",
-      "hostPattern": "^(?:^api\\.synthetic\\.new$)$",
+      "hostPattern": "^api\\.synthetic\\.new$",
       "hostPatterns": [
         "^api\\.synthetic\\.new$"
       ],
@@ -8888,7 +8880,7 @@
     },
     "engy": {
       "displayName": "engy",
-      "hostPattern": "^(?:^api\\.engy\\.ai$)$",
+      "hostPattern": "^api\\.engy\\.ai$",
       "hostPatterns": [
         "^api\\.engy\\.ai$"
       ],
@@ -8927,7 +8919,7 @@
     },
     "cloudflare-workers-ai": {
       "displayName": "Cloudflare Workers AI",
-      "hostPattern": "^(?:^api\\.cloudflare\\.com$)$",
+      "hostPattern": "^api\\.cloudflare\\.com$",
       "hostPatterns": [
         "^api\\.cloudflare\\.com$"
       ],
@@ -8983,7 +8975,7 @@
     },
     "commandcode": {
       "displayName": "CommandCode",
-      "hostPattern": "^(?:^api\\.commandcode\\.ai$)$",
+      "hostPattern": "^api\\.commandcode\\.ai$",
       "hostPatterns": [
         "^api\\.commandcode\\.ai$"
       ],
@@ -9025,7 +9017,7 @@
     },
     "lucidquery": {
       "displayName": "LucidQuery",
-      "hostPattern": "^(?:^api\\.lucidquery\\.com$)$",
+      "hostPattern": "^api\\.lucidquery\\.com$",
       "hostPatterns": [
         "^api\\.lucidquery\\.com$"
       ],
@@ -9063,7 +9055,7 @@
     },
     "xxapi": {
       "displayName": "xxapi",
-      "hostPattern": "^(?:^xxapi\\.ai$)$",
+      "hostPattern": "^xxapi\\.ai$",
       "hostPatterns": [
         "^xxapi\\.ai$"
       ],
@@ -9105,7 +9097,7 @@
     },
     "tokengo": {
       "displayName": "TokenGo",
-      "hostPattern": "^(?:^api\\.tokengo\\.com$)$",
+      "hostPattern": "^api\\.tokengo\\.com$",
       "hostPatterns": [
         "^api\\.tokengo\\.com$"
       ],
@@ -9144,7 +9136,7 @@
     },
     "submodel": {
       "displayName": "submodel",
-      "hostPattern": "^(?:^llm\\.submodel\\.ai$)$",
+      "hostPattern": "^llm\\.submodel\\.ai$",
       "hostPatterns": [
         "^llm\\.submodel\\.ai$"
       ],
@@ -9183,7 +9175,7 @@
     },
     "moark": {
       "displayName": "Moark",
-      "hostPattern": "^(?:^moark\\.com$)$",
+      "hostPattern": "^moark\\.com$",
       "hostPatterns": [
         "^moark\\.com$"
       ],
@@ -9222,7 +9214,7 @@
     },
     "arcee": {
       "displayName": "Arcee",
-      "hostPattern": "^(?:^api\\.arcee\\.ai$)$",
+      "hostPattern": "^api\\.arcee\\.ai$",
       "hostPatterns": [
         "^api\\.arcee\\.ai$"
       ],
@@ -9261,7 +9253,7 @@
     },
     "ebcloud": {
       "displayName": "EBCloud",
-      "hostPattern": "^(?:^maas-api\\.ebcloud\\.com$)$",
+      "hostPattern": "^maas-api\\.ebcloud\\.com$",
       "hostPatterns": [
         "^maas-api\\.ebcloud\\.com$"
       ],
@@ -9299,7 +9291,7 @@
     },
     "runcrate": {
       "displayName": "Runcrate",
-      "hostPattern": "^(?:^api\\.runcrate\\.ai$)$",
+      "hostPattern": "^api\\.runcrate\\.ai$",
       "hostPatterns": [
         "^api\\.runcrate\\.ai$"
       ],
@@ -9355,7 +9347,7 @@
     },
     "phase": {
       "displayName": "Phase Router",
-      "hostPattern": "^(?:^router\\.phase\\.xyz$)$",
+      "hostPattern": "^router\\.phase\\.xyz$",
       "hostPatterns": [
         "^router\\.phase\\.xyz$"
       ],
@@ -9391,7 +9383,7 @@
     },
     "agentrouter": {
       "displayName": "AgentRouter",
-      "hostPattern": "^(?:^agentrouter\\.org$)$",
+      "hostPattern": "^agentrouter\\.org$",
       "hostPatterns": [
         "^agentrouter\\.org$"
       ],
@@ -9436,7 +9428,7 @@
     },
     "inco": {
       "displayName": "Inco",
-      "hostPattern": "^(?:^api\\.inco\\.ai$)$",
+      "hostPattern": "^api\\.inco\\.ai$",
       "hostPatterns": [
         "^api\\.inco\\.ai$"
       ],
@@ -9473,7 +9465,7 @@
     },
     "digitalocean": {
       "displayName": "DigitalOcean",
-      "hostPattern": "^(?:^inference\\.do-ai\\.run$)$",
+      "hostPattern": "^inference\\.do-ai\\.run$",
       "hostPatterns": [
         "^inference\\.do-ai\\.run$"
       ],
@@ -9533,7 +9525,7 @@
     },
     "hyper": {
       "displayName": "Charm Hyper",
-      "hostPattern": "^(?:^hyper\\.charm\\.land$)$",
+      "hostPattern": "^hyper\\.charm\\.land$",
       "hostPatterns": [
         "^hyper\\.charm\\.land$"
       ],
@@ -9572,7 +9564,7 @@
     },
     "agnes": {
       "displayName": "Agnes AI",
-      "hostPattern": "^(?:^apihub\\.agnes-ai\\.com$)$",
+      "hostPattern": "^apihub\\.agnes-ai\\.com$",
       "hostPatterns": [
         "^apihub\\.agnes-ai\\.com$"
       ],
@@ -9610,7 +9602,7 @@
     },
     "doubleword": {
       "displayName": "Doubleword",
-      "hostPattern": "^(?:^api\\.doubleword\\.ai$)$",
+      "hostPattern": "^api\\.doubleword\\.ai$",
       "hostPatterns": [
         "^api\\.doubleword\\.ai$"
       ],
@@ -9652,7 +9644,7 @@
     },
     "meganova": {
       "displayName": "Meganova",
-      "hostPattern": "^(?:^api\\.meganova\\.ai$)$",
+      "hostPattern": "^api\\.meganova\\.ai$",
       "hostPatterns": [
         "^api\\.meganova\\.ai$"
       ],
@@ -9691,7 +9683,7 @@
     },
     "steadyrouter": {
       "displayName": "SteadyRouter",
-      "hostPattern": "^(?:^api\\.steadyrouter\\.com$)$",
+      "hostPattern": "^api\\.steadyrouter\\.com$",
       "hostPatterns": [
         "^api\\.steadyrouter\\.com$"
       ],
@@ -9735,7 +9727,7 @@
     },
     "zeldoc": {
       "displayName": "Zeldoc",
-      "hostPattern": "^(?:^api\\.zeldoc\\.ai$)$",
+      "hostPattern": "^api\\.zeldoc\\.ai$",
       "hostPatterns": [
         "^api\\.zeldoc\\.ai$"
       ],
@@ -9770,7 +9762,7 @@
     },
     "above": {
       "displayName": "above.dev",
-      "hostPattern": "^(?:^api\\.above\\.dev$)$",
+      "hostPattern": "^api\\.above\\.dev$",
       "hostPatterns": [
         "^api\\.above\\.dev$"
       ],
@@ -9809,7 +9801,7 @@
     },
     "inferenceapis": {
       "displayName": "Inference APIs",
-      "hostPattern": "^(?:^api\\.inferenceapis\\.com$)$",
+      "hostPattern": "^api\\.inferenceapis\\.com$",
       "hostPatterns": [
         "^api\\.inferenceapis\\.com$"
       ],
@@ -9845,7 +9837,7 @@
     },
     "adaption": {
       "displayName": "Adaption",
-      "hostPattern": "^(?:^api\\.prod\\.adaptionlabs\\.ai$)$",
+      "hostPattern": "^api\\.prod\\.adaptionlabs\\.ai$",
       "hostPatterns": [
         "^api\\.prod\\.adaptionlabs\\.ai$"
       ],
@@ -9884,7 +9876,7 @@
     },
     "oathbreaker": {
       "displayName": "Oathbreaker AI",
-      "hostPattern": "^(?:^oathbreaker\\.ai$)$",
+      "hostPattern": "^oathbreaker\\.ai$",
       "hostPatterns": [
         "^oathbreaker\\.ai$"
       ],
@@ -9923,7 +9915,7 @@
     },
     "uncensuredai": {
       "displayName": "UncensuredAI",
-      "hostPattern": "^(?:^uncensuredai\\.com$)$",
+      "hostPattern": "^uncensuredai\\.com$",
       "hostPatterns": [
         "^uncensuredai\\.com$"
       ],
@@ -9960,7 +9952,7 @@
     },
     "neosmith": {
       "displayName": "NeoSmith",
-      "hostPattern": "^(?:^router\\.neosmith\\.ai$)$",
+      "hostPattern": "^router\\.neosmith\\.ai$",
       "hostPatterns": [
         "^router\\.neosmith\\.ai$"
       ],
@@ -9998,7 +9990,7 @@
     },
     "aixy": {
       "displayName": "Aixy",
-      "hostPattern": "^(?:^api\\.aixy-gateway\\.com$)$",
+      "hostPattern": "^api\\.aixy-gateway\\.com$",
       "hostPatterns": [
         "^api\\.aixy-gateway\\.com$"
       ],
@@ -10043,7 +10035,7 @@
     },
     "alibaba-token-plan": {
       "displayName": "Alibaba Token Plan",
-      "hostPattern": "^(?:^token-plan\\.maas\\.qwencloudapi\\.com$)$",
+      "hostPattern": "^token-plan\\.maas\\.qwencloudapi\\.com$",
       "hostPatterns": [
         "^token-plan\\.maas\\.qwencloudapi\\.com$"
       ],
@@ -10102,7 +10094,7 @@
     },
     "pioneer": {
       "displayName": "Pioneer",
-      "hostPattern": "^(?:^api\\.fastino\\.ai$)$",
+      "hostPattern": "^api\\.fastino\\.ai$",
       "hostPatterns": [
         "^api\\.fastino\\.ai$"
       ],
@@ -10141,7 +10133,7 @@
     },
     "lowrouter": {
       "displayName": "LowRouter",
-      "hostPattern": "^(?:^api\\.lowrouter\\.ai$)$",
+      "hostPattern": "^api\\.lowrouter\\.ai$",
       "hostPatterns": [
         "^api\\.lowrouter\\.ai$"
       ],
@@ -10180,7 +10172,7 @@
     },
     "xiaomi-token-plan-sgp": {
       "displayName": "Xiaomi Token Plan (Singapore)",
-      "hostPattern": "^(?:^token-plan-sgp\\.xiaomimimo\\.com$)$",
+      "hostPattern": "^token-plan-sgp\\.xiaomimimo\\.com$",
       "hostPatterns": [
         "^token-plan-sgp\\.xiaomimimo\\.com$"
       ],
@@ -10225,7 +10217,7 @@
     },
     "fortytwo": {
       "displayName": "Fortytwo",
-      "hostPattern": "^(?:^api\\.fortytwo\\.network$)$",
+      "hostPattern": "^api\\.fortytwo\\.network$",
       "hostPatterns": [
         "^api\\.fortytwo\\.network$"
       ],
@@ -10319,7 +10311,7 @@
     },
     "proxystacks": {
       "displayName": "ProxyStacks Relay",
-      "hostPattern": "^(?:^proxystacks\\.com$)$",
+      "hostPattern": "^proxystacks\\.com$",
       "hostPatterns": [
         "^proxystacks\\.com$"
       ],
@@ -10357,7 +10349,7 @@
     },
     "minimax-coding-plan": {
       "displayName": "MiniMax Token Plan (minimax.io)",
-      "hostPattern": "^(?:^api\\.minimax\\.io$)$",
+      "hostPattern": "^api\\.minimax\\.io$",
       "hostPatterns": [
         "^api\\.minimax\\.io$"
       ],
@@ -10414,7 +10406,7 @@
     },
     "dinference": {
       "displayName": "DInference",
-      "hostPattern": "^(?:^api\\.dinference\\.com$)$",
+      "hostPattern": "^api\\.dinference\\.com$",
       "hostPatterns": [
         "^api\\.dinference\\.com$"
       ],
@@ -10451,7 +10443,7 @@
     },
     "github-copilot": {
       "displayName": "GitHub Copilot",
-      "hostPattern": "^(?:^api\\.githubcopilot\\.com$)$",
+      "hostPattern": "^api\\.githubcopilot\\.com$",
       "hostPatterns": [
         "^api\\.githubcopilot\\.com$"
       ],
@@ -10499,7 +10491,7 @@
     },
     "tencent-coding-plan": {
       "displayName": "Tencent Coding Plan (China)",
-      "hostPattern": "^(?:^api\\.lkeap\\.cloud\\.tencent\\.com$)$",
+      "hostPattern": "^api\\.lkeap\\.cloud\\.tencent\\.com$",
       "hostPatterns": [
         "^api\\.lkeap\\.cloud\\.tencent\\.com$"
       ],
@@ -10534,9 +10526,9 @@
     },
     "ollama": {
       "displayName": "Ollama Cloud",
-      "hostPattern": "^(?:^ollama\\.com$)$",
+      "hostPattern": "(?:^|\\.)ollama\\.com$",
       "hostPatterns": [
-        "^ollama\\.com$"
+        "(?:^|\\.)ollama\\.com$"
       ],
       "hosts": [
         "ollama.com"
@@ -10583,7 +10575,7 @@
     },
     "minimax": {
       "displayName": "MiniMax (minimax.io)",
-      "hostPattern": "^(?:^api\\.minimax\\.io$)$",
+      "hostPattern": "^api\\.minimax\\.io$",
       "hostPatterns": [
         "^api\\.minimax\\.io$"
       ],
@@ -10639,7 +10631,7 @@
     },
     "requesty": {
       "displayName": "Requesty",
-      "hostPattern": "^(?:^router\\.requesty\\.ai$)$",
+      "hostPattern": "^router\\.requesty\\.ai$",
       "hostPatterns": [
         "^router\\.requesty\\.ai$"
       ],
@@ -10679,7 +10671,7 @@
     },
     "opencode-go": {
       "displayName": "OpenCode Go",
-      "hostPattern": "^(?:^opencode\\.ai$)$",
+      "hostPattern": "^opencode\\.ai$",
       "hostPatterns": [
         "^opencode\\.ai$"
       ],
@@ -10742,7 +10734,7 @@
     },
     "regolo-ai": {
       "displayName": "Regolo AI",
-      "hostPattern": "^(?:^api\\.regolo\\.ai$)$",
+      "hostPattern": "^api\\.regolo\\.ai$",
       "hostPatterns": [
         "^api\\.regolo\\.ai$"
       ],
@@ -10790,7 +10782,7 @@
     },
     "logits": {
       "displayName": "Logits",
-      "hostPattern": "^(?:^api\\.logits\\.com$)$",
+      "hostPattern": "^api\\.logits\\.com$",
       "hostPatterns": [
         "^api\\.logits\\.com$"
       ],
@@ -10826,7 +10818,7 @@
     },
     "autarcho": {
       "displayName": "Autarcho",
-      "hostPattern": "^(?:^api\\.autarcho\\.com$)$",
+      "hostPattern": "^api\\.autarcho\\.com$",
       "hostPatterns": [
         "^api\\.autarcho\\.com$"
       ],
@@ -10861,7 +10853,7 @@
     },
     "stepfun-ai": {
       "displayName": "StepFun (Global)",
-      "hostPattern": "^(?:^api\\.stepfun\\.ai$)$",
+      "hostPattern": "^api\\.stepfun\\.ai$",
       "hostPatterns": [
         "^api\\.stepfun\\.ai$"
       ],
@@ -10911,7 +10903,7 @@
     },
     "sakana": {
       "displayName": "Sakana AI",
-      "hostPattern": "^(?:^api\\.sakana\\.ai$)$",
+      "hostPattern": "^api\\.sakana\\.ai$",
       "hostPatterns": [
         "^api\\.sakana\\.ai$"
       ],
@@ -10952,7 +10944,7 @@
     },
     "inferx": {
       "displayName": "InferX",
-      "hostPattern": "^(?:^model\\.inferx\\.net$)$",
+      "hostPattern": "^model\\.inferx\\.net$",
       "hostPatterns": [
         "^model\\.inferx\\.net$"
       ],
@@ -10992,7 +10984,7 @@
     },
     "lyceum": {
       "displayName": "Lyceum",
-      "hostPattern": "^(?:^api\\.lyceum\\.technology$)$",
+      "hostPattern": "^api\\.lyceum\\.technology$",
       "hostPatterns": [
         "^api\\.lyceum\\.technology$"
       ],
@@ -11034,7 +11026,7 @@
     },
     "crossmodel": {
       "displayName": "CrossModel",
-      "hostPattern": "^(?:^api\\.crossmodel\\.ai$)$",
+      "hostPattern": "^api\\.crossmodel\\.ai$",
       "hostPatterns": [
         "^api\\.crossmodel\\.ai$"
       ],
@@ -11073,7 +11065,7 @@
     },
     "infer": {
       "displayName": "Infer by Flow7",
-      "hostPattern": "^(?:^infer\\.flow7\\.org$)$",
+      "hostPattern": "^infer\\.flow7\\.org$",
       "hostPatterns": [
         "^infer\\.flow7\\.org$"
       ],
@@ -11112,7 +11104,7 @@
     },
     "wallaby": {
       "displayName": "Wallaby",
-      "hostPattern": "^(?:^api\\.wallabytoken\\.com$)$",
+      "hostPattern": "^api\\.wallabytoken\\.com$",
       "hostPatterns": [
         "^api\\.wallabytoken\\.com$"
       ],
@@ -11149,7 +11141,7 @@
     },
     "helicone": {
       "displayName": "Helicone",
-      "hostPattern": "^(?:^ai-gateway\\.helicone\\.ai$)$",
+      "hostPattern": "^ai-gateway\\.helicone\\.ai$",
       "hostPatterns": [
         "^ai-gateway\\.helicone\\.ai$"
       ],
@@ -11188,7 +11180,7 @@
     },
     "prime": {
       "displayName": "Prime Inference",
-      "hostPattern": "^(?:^api\\.pinference\\.ai$)$",
+      "hostPattern": "^api\\.pinference\\.ai$",
       "hostPatterns": [
         "^api\\.pinference\\.ai$"
       ],
@@ -11227,7 +11219,7 @@
     },
     "morph": {
       "displayName": "Morph",
-      "hostPattern": "^(?:^api\\.morphllm\\.com$)$",
+      "hostPattern": "^api\\.morphllm\\.com$",
       "hostPatterns": [
         "^api\\.morphllm\\.com$"
       ],
@@ -11278,7 +11270,7 @@
     },
     "outerlabs": {
       "displayName": "Outer Labs",
-      "hostPattern": "^(?:^api\\.outerlabs\\.ai$)$",
+      "hostPattern": "^api\\.outerlabs\\.ai$",
       "hostPatterns": [
         "^api\\.outerlabs\\.ai$"
       ],
@@ -11320,7 +11312,7 @@
     },
     "aiand": {
       "displayName": "ai&",
-      "hostPattern": "^(?:^api\\.aiand\\.com$)$",
+      "hostPattern": "^api\\.aiand\\.com$",
       "hostPatterns": [
         "^api\\.aiand\\.com$"
       ],
@@ -11359,7 +11351,7 @@
     },
     "friendli": {
       "displayName": "Friendli",
-      "hostPattern": "^(?:^api\\.friendli\\.ai$)$",
+      "hostPattern": "^api\\.friendli\\.ai$",
       "hostPatterns": [
         "^api\\.friendli\\.ai$"
       ],
@@ -11398,7 +11390,7 @@
     },
     "aimlapi": {
       "displayName": "AI/ML API",
-      "hostPattern": "^(?:^api\\.aimlapi\\.com$)$",
+      "hostPattern": "^api\\.aimlapi\\.com$",
       "hostPatterns": [
         "^api\\.aimlapi\\.com$"
       ],
@@ -11438,9 +11430,9 @@
     },
     "xai": {
       "displayName": "SpaceXSI",
-      "hostPattern": "^(?:^api\\.x\\.ai$)$",
+      "hostPattern": "(?:^|\\.)x\\.ai$",
       "hostPatterns": [
-        "^api\\.x\\.ai$"
+        "(?:^|\\.)x\\.ai$"
       ],
       "hosts": [
         "api.x.ai"
@@ -11491,7 +11483,7 @@
     },
     "pendra": {
       "displayName": "Pendra",
-      "hostPattern": "^(?:^api\\.pendra\\.ai$)$",
+      "hostPattern": "^api\\.pendra\\.ai$",
       "hostPatterns": [
         "^api\\.pendra\\.ai$"
       ],
@@ -11530,7 +11522,7 @@
     },
     "thinkingmachines": {
       "displayName": "Thinking Machines",
-      "hostPattern": "^(?:^tinker\\.thinkingmachines\\.dev$|^serving\\.thinkingmachines\\.dev$)$",
+      "hostPattern": "^tinker\\.thinkingmachines\\.dev$|^serving\\.thinkingmachines\\.dev$",
       "hostPatterns": [
         "^tinker\\.thinkingmachines\\.dev$",
         "^serving\\.thinkingmachines\\.dev$"
@@ -11574,7 +11566,7 @@
     },
     "gitlab": {
       "displayName": "GitLab Duo",
-      "hostPattern": "^(?:^gitlab\\.com$)$",
+      "hostPattern": "^gitlab\\.com$",
       "hostPatterns": [
         "^gitlab\\.com$"
       ],
@@ -11612,7 +11604,7 @@
     },
     "drun": {
       "displayName": "D.Run (China)",
-      "hostPattern": "^(?:^chat\\.d\\.run$)$",
+      "hostPattern": "^chat\\.d\\.run$",
       "hostPatterns": [
         "^chat\\.d\\.run$"
       ],
@@ -11649,7 +11641,7 @@
     },
     "liquid": {
       "displayName": "Architect Inference",
-      "hostPattern": "^(?:^router\\.inference\\.ai\\.exchange$)$",
+      "hostPattern": "^router\\.inference\\.ai\\.exchange$",
       "hostPatterns": [
         "^router\\.inference\\.ai\\.exchange$"
       ],
@@ -11688,7 +11680,7 @@
     },
     "refuseless": {
       "displayName": "Refuseless",
-      "hostPattern": "^(?:^api\\.refuseless\\.com$)$",
+      "hostPattern": "^api\\.refuseless\\.com$",
       "hostPatterns": [
         "^api\\.refuseless\\.com$"
       ],
@@ -11730,7 +11722,7 @@
     },
     "hetzner": {
       "displayName": "Hetzner",
-      "hostPattern": "^(?:^inference\\.hetzner\\.com$)$",
+      "hostPattern": "^inference\\.hetzner\\.com$",
       "hostPatterns": [
         "^inference\\.hetzner\\.com$"
       ],
@@ -11767,7 +11759,7 @@
     },
     "orcarouter": {
       "displayName": "OrcaRouter",
-      "hostPattern": "^(?:^api\\.orcarouter\\.ai$)$",
+      "hostPattern": "^api\\.orcarouter\\.ai$",
       "hostPatterns": [
         "^api\\.orcarouter\\.ai$"
       ],
@@ -11806,7 +11798,7 @@
     },
     "runinfra": {
       "displayName": "RunInfra",
-      "hostPattern": "^(?:^api\\.runinfra\\.ai$)$",
+      "hostPattern": "^api\\.runinfra\\.ai$",
       "hostPatterns": [
         "^api\\.runinfra\\.ai$"
       ],
@@ -11845,7 +11837,7 @@
     },
     "dothoosh": {
       "displayName": "DotHoosh",
-      "hostPattern": "^(?:^gateway\\.dothoosh\\.com$)$",
+      "hostPattern": "^gateway\\.dothoosh\\.com$",
       "hostPatterns": [
         "^gateway\\.dothoosh\\.com$"
       ],
@@ -11890,7 +11882,7 @@
     },
     "stepfun": {
       "displayName": "StepFun (China)",
-      "hostPattern": "^(?:^api\\.stepfun\\.com$)$",
+      "hostPattern": "^api\\.stepfun\\.com$",
       "hostPatterns": [
         "^api\\.stepfun\\.com$"
       ],
@@ -11941,7 +11933,7 @@
     },
     "zerogpu": {
       "displayName": "ZeroGPU",
-      "hostPattern": "^(?:^api\\.zerogpu\\.ai$)$",
+      "hostPattern": "^api\\.zerogpu\\.ai$",
       "hostPatterns": [
         "^api\\.zerogpu\\.ai$"
       ],
@@ -11990,7 +11982,7 @@
     },
     "kitani": {
       "displayName": "Kitani",
-      "hostPattern": "^(?:^api\\.kitani\\.ai$)$",
+      "hostPattern": "^api\\.kitani\\.ai$",
       "hostPatterns": [
         "^api\\.kitani\\.ai$"
       ],
@@ -12029,7 +12021,7 @@
     },
     "graphn": {
       "displayName": "GraphN",
-      "hostPattern": "^(?:^model\\.graphn\\.ai$)$",
+      "hostPattern": "^model\\.graphn\\.ai$",
       "hostPatterns": [
         "^model\\.graphn\\.ai$"
       ],
@@ -12068,7 +12060,7 @@
     },
     "nan": {
       "displayName": "NaN",
-      "hostPattern": "^(?:^api\\.nan\\.builders$)$",
+      "hostPattern": "^api\\.nan\\.builders$",
       "hostPatterns": [
         "^api\\.nan\\.builders$"
       ],
@@ -12107,7 +12099,7 @@
     },
     "vivgrid": {
       "displayName": "Vivgrid",
-      "hostPattern": "^(?:^api\\.vivgrid\\.com$)$",
+      "hostPattern": "^api\\.vivgrid\\.com$",
       "hostPatterns": [
         "^api\\.vivgrid\\.com$"
       ],
@@ -12156,7 +12148,7 @@
     },
     "watsonx": {
       "displayName": "watsonx.ai",
-      "hostPattern": "^(?:^(?:[a-z0-9-]+\\.)?ml\\.cloud\\.ibm\\.com$)$",
+      "hostPattern": "^(?:[a-z0-9-]+\\.)?ml\\.cloud\\.ibm\\.com$",
       "hostPatterns": [
         "^(?:[a-z0-9-]+\\.)?ml\\.cloud\\.ibm\\.com$"
       ],
@@ -12198,7 +12190,7 @@
     },
     "subq": {
       "displayName": "SubQ",
-      "hostPattern": "^(?:^api\\.subq\\.ai$)$",
+      "hostPattern": "^api\\.subq\\.ai$",
       "hostPatterns": [
         "^api\\.subq\\.ai$"
       ],
@@ -12240,7 +12232,7 @@
     },
     "xiaomi": {
       "displayName": "Xiaomi",
-      "hostPattern": "^(?:^api\\.xiaomimimo\\.com$)$",
+      "hostPattern": "^api\\.xiaomimimo\\.com$",
       "hostPatterns": [
         "^api\\.xiaomimimo\\.com$"
       ],
@@ -12285,10 +12277,9 @@
     },
     "cohere": {
       "displayName": "Cohere",
-      "hostPattern": "^(?:^api\\.cohere\\.ai$|^api\\.cohere\\.com$)$",
+      "hostPattern": "(?:^|\\.)cohere\\.(?:com|ai)$",
       "hostPatterns": [
-        "^api\\.cohere\\.ai$",
-        "^api\\.cohere\\.com$"
+        "(?:^|\\.)cohere\\.(?:com|ai)$"
       ],
       "hosts": [
         "api.cohere.ai",
@@ -12334,7 +12325,7 @@
     },
     "sandbase": {
       "displayName": "SandBase",
-      "hostPattern": "^(?:^api\\.sandbase\\.ai$)$",
+      "hostPattern": "^api\\.sandbase\\.ai$",
       "hostPatterns": [
         "^api\\.sandbase\\.ai$"
       ],
@@ -12376,7 +12367,7 @@
     },
     "modelis": {
       "displayName": "Modelis",
-      "hostPattern": "^(?:^modelishub\\.com$)$",
+      "hostPattern": "^modelishub\\.com$",
       "hostPatterns": [
         "^modelishub\\.com$"
       ],
@@ -12415,7 +12406,7 @@
     },
     "klokintegration": {
       "displayName": "klokintegration.se",
-      "hostPattern": "^(?:^api-gw\\.klok\\.ipaas\\.se$)$",
+      "hostPattern": "^api-gw\\.klok\\.ipaas\\.se$",
       "hostPatterns": [
         "^api-gw\\.klok\\.ipaas\\.se$"
       ],
@@ -12452,7 +12443,7 @@
     },
     "kimi-code-plan-global": {
       "displayName": "Kimi For Coding (kimi.ai)",
-      "hostPattern": "^(?:^api\\.kimi\\.ai$)$",
+      "hostPattern": "^api\\.kimi\\.ai$",
       "hostPatterns": [
         "^api\\.kimi\\.ai$"
       ],
@@ -12497,7 +12488,7 @@
     },
     "cedarllm": {
       "displayName": "CedarLLM",
-      "hostPattern": "^(?:^api\\.cedarllm\\.com$)$",
+      "hostPattern": "^api\\.cedarllm\\.com$",
       "hostPatterns": [
         "^api\\.cedarllm\\.com$"
       ],
@@ -12532,7 +12523,7 @@
     },
     "therouter": {
       "displayName": "TheRouter",
-      "hostPattern": "^(?:^api\\.therouter\\.ai$)$",
+      "hostPattern": "^api\\.therouter\\.ai$",
       "hostPatterns": [
         "^api\\.therouter\\.ai$"
       ],
@@ -12568,7 +12559,7 @@
     },
     "ai-router": {
       "displayName": "AI-ROUTER",
-      "hostPattern": "^(?:^api\\.ai-router\\.dev$)$",
+      "hostPattern": "^api\\.ai-router\\.dev$",
       "hostPatterns": [
         "^api\\.ai-router\\.dev$"
       ],
@@ -12607,7 +12598,7 @@
     },
     "unrestricted": {
       "displayName": "Unrestricted",
-      "hostPattern": "^(?:^api\\.unrestricted\\.sh$)$",
+      "hostPattern": "^api\\.unrestricted\\.sh$",
       "hostPatterns": [
         "^api\\.unrestricted\\.sh$"
       ],
@@ -12644,7 +12635,7 @@
     },
     "coralbricks": {
       "displayName": "CoralBricks",
-      "hostPattern": "^(?:^inference\\.coralbricks\\.ai$)$",
+      "hostPattern": "^inference\\.coralbricks\\.ai$",
       "hostPatterns": [
         "^inference\\.coralbricks\\.ai$"
       ],
@@ -12682,7 +12673,7 @@
     },
     "primalabs": {
       "displayName": "PrimaLabs",
-      "hostPattern": "^(?:^api\\.primalabs\\.ai$)$",
+      "hostPattern": "^api\\.primalabs\\.ai$",
       "hostPatterns": [
         "^api\\.primalabs\\.ai$"
       ],
@@ -12727,7 +12718,7 @@
     },
     "scaleway": {
       "displayName": "Scaleway",
-      "hostPattern": "^(?:^api\\.scaleway\\.ai$)$",
+      "hostPattern": "^api\\.scaleway\\.ai$",
       "hostPatterns": [
         "^api\\.scaleway\\.ai$"
       ],
@@ -12772,7 +12763,7 @@
     },
     "korouter": {
       "displayName": "KoRouter",
-      "hostPattern": "^(?:^korouter\\.ai$)$",
+      "hostPattern": "^korouter\\.ai$",
       "hostPatterns": [
         "^korouter\\.ai$"
       ],
@@ -12811,7 +12802,7 @@
     },
     "openai-chatgpt": {
       "displayName": "OpenAI (Sign in with ChatGPT)",
-      "hostPattern": "^(?:^api\\.openai\\.com$)$",
+      "hostPattern": "^api\\.openai\\.com$",
       "hostPatterns": [
         "^api\\.openai\\.com$"
       ],
@@ -12854,7 +12845,7 @@
     },
     "entrim": {
       "displayName": "Entrim",
-      "hostPattern": "^(?:^api\\.entrim\\.ai$)$",
+      "hostPattern": "^api\\.entrim\\.ai$",
       "hostPatterns": [
         "^api\\.entrim\\.ai$"
       ],
@@ -12894,7 +12885,7 @@
     },
     "sensenova": {
       "displayName": "SenseNova (China)",
-      "hostPattern": "^(?:^token\\.sensenova\\.cn$)$",
+      "hostPattern": "^token\\.sensenova\\.cn$",
       "hostPatterns": [
         "^token\\.sensenova\\.cn$"
       ],
@@ -12933,7 +12924,7 @@
     },
     "joingonka": {
       "displayName": "JoinGonka",
-      "hostPattern": "^(?:^gate\\.joingonka\\.ai$)$",
+      "hostPattern": "^gate\\.joingonka\\.ai$",
       "hostPatterns": [
         "^gate\\.joingonka\\.ai$"
       ],
@@ -12970,7 +12961,7 @@
     },
     "tokenwatt": {
       "displayName": "TokenWatt",
-      "hostPattern": "^(?:^api\\.tokenwatt\\.io$)$",
+      "hostPattern": "^api\\.tokenwatt\\.io$",
       "hostPatterns": [
         "^api\\.tokenwatt\\.io$"
       ],
@@ -13005,7 +12996,7 @@
     },
     "routing-run": {
       "displayName": "routing.run",
-      "hostPattern": "^(?:^api\\.routing\\.run$)$",
+      "hostPattern": "^api\\.routing\\.run$",
       "hostPatterns": [
         "^api\\.routing\\.run$"
       ],
@@ -13042,7 +13033,7 @@
     },
     "gnani": {
       "displayName": "Gnani AI",
-      "hostPattern": "^(?:^api\\.vachana\\.ai$)$",
+      "hostPattern": "^api\\.vachana\\.ai$",
       "hostPatterns": [
         "^api\\.vachana\\.ai$"
       ],
@@ -13077,7 +13068,7 @@
     },
     "zro": {
       "displayName": "Zro",
-      "hostPattern": "^(?:^zro\\.moonmath\\.ai$)$",
+      "hostPattern": "^zro\\.moonmath\\.ai$",
       "hostPatterns": [
         "^zro\\.moonmath\\.ai$"
       ],
@@ -13116,7 +13107,7 @@
     },
     "anonrouter": {
       "displayName": "AnonRouter",
-      "hostPattern": "^(?:^api\\.anonrouter\\.ai$)$",
+      "hostPattern": "^api\\.anonrouter\\.ai$",
       "hostPatterns": [
         "^api\\.anonrouter\\.ai$"
       ],
@@ -13153,7 +13144,7 @@
     },
     "augure": {
       "displayName": "Augure",
-      "hostPattern": "^(?:^api\\.augureai\\.ca$)$",
+      "hostPattern": "^api\\.augureai\\.ca$",
       "hostPatterns": [
         "^api\\.augureai\\.ca$"
       ],
@@ -13192,7 +13183,7 @@
     },
     "upstage": {
       "displayName": "Upstage",
-      "hostPattern": "^(?:^api\\.upstage\\.ai$)$",
+      "hostPattern": "^api\\.upstage\\.ai$",
       "hostPatterns": [
         "^api\\.upstage\\.ai$"
       ],
@@ -13229,7 +13220,7 @@
     },
     "llmgateway": {
       "displayName": "DevPass (LLM Gateway)",
-      "hostPattern": "^(?:^api\\.llmgateway\\.io$)$",
+      "hostPattern": "^api\\.llmgateway\\.io$",
       "hostPatterns": [
         "^api\\.llmgateway\\.io$"
       ],
@@ -13270,7 +13261,7 @@
     },
     "blueclaw": {
       "displayName": "Blue Claw",
-      "hostPattern": "^(?:^openai\\.blueclaw\\.network$)$",
+      "hostPattern": "^openai\\.blueclaw\\.network$",
       "hostPatterns": [
         "^openai\\.blueclaw\\.network$"
       ],
@@ -13305,7 +13296,7 @@
     },
     "tinfoil": {
       "displayName": "Tinfoil",
-      "hostPattern": "^(?:^inference\\.tinfoil\\.sh$)$",
+      "hostPattern": "^inference\\.tinfoil\\.sh$",
       "hostPatterns": [
         "^inference\\.tinfoil\\.sh$"
       ],
@@ -13350,7 +13341,7 @@
     },
     "zenifra": {
       "displayName": "Zenifra",
-      "hostPattern": "^(?:^ai\\.zenifra\\.com$)$",
+      "hostPattern": "^ai\\.zenifra\\.com$",
       "hostPatterns": [
         "^ai\\.zenifra\\.com$"
       ],
@@ -13390,7 +13381,7 @@
     },
     "toapis": {
       "displayName": "ToAPIs",
-      "hostPattern": "^(?:^toapis\\.com$)$",
+      "hostPattern": "^toapis\\.com$",
       "hostPatterns": [
         "^toapis\\.com$"
       ],
@@ -13427,7 +13418,7 @@
     },
     "trustedrouter": {
       "displayName": "TrustedRouter",
-      "hostPattern": "^(?:^api\\.trustedrouter\\.com$)$",
+      "hostPattern": "^api\\.trustedrouter\\.com$",
       "hostPatterns": [
         "^api\\.trustedrouter\\.com$"
       ],
@@ -13466,7 +13457,7 @@
     },
     "mixlayer": {
       "displayName": "Mixlayer",
-      "hostPattern": "^(?:^models\\.mixlayer\\.ai$)$",
+      "hostPattern": "^models\\.mixlayer\\.ai$",
       "hostPatterns": [
         "^models\\.mixlayer\\.ai$"
       ],
@@ -13505,7 +13496,7 @@
     },
     "poe": {
       "displayName": "Poe",
-      "hostPattern": "^(?:^api\\.poe\\.com$)$",
+      "hostPattern": "^api\\.poe\\.com$",
       "hostPatterns": [
         "^api\\.poe\\.com$"
       ],
@@ -13548,7 +13539,7 @@
     },
     "stepfun-step-plan": {
       "displayName": "StepFun Step Plan (China)",
-      "hostPattern": "^(?:^api\\.stepfun\\.com$)$",
+      "hostPattern": "^api\\.stepfun\\.com$",
       "hostPatterns": [
         "^api\\.stepfun\\.com$"
       ],
@@ -13600,7 +13591,7 @@
     },
     "ofox": {
       "displayName": "Ofox",
-      "hostPattern": "^(?:^api\\.ofox\\.ai$)$",
+      "hostPattern": "^api\\.ofox\\.ai$",
       "hostPatterns": [
         "^api\\.ofox\\.ai$"
       ],
@@ -13656,7 +13647,7 @@
     },
     "snowflake-cortex": {
       "displayName": "Snowflake Cortex",
-      "hostPattern": "^(?:^(?:[a-z0-9-]+\\.)?snowflakecomputing\\.com$)$",
+      "hostPattern": "^(?:[a-z0-9-]+\\.)?snowflakecomputing\\.com$",
       "hostPatterns": [
         "^(?:[a-z0-9-]+\\.)?snowflakecomputing\\.com$"
       ],
@@ -13702,7 +13693,7 @@
     },
     "impossibl": {
       "displayName": "Impossibl",
-      "hostPattern": "^(?:^api\\.impossibl\\.com$)$",
+      "hostPattern": "^api\\.impossibl\\.com$",
       "hostPatterns": [
         "^api\\.impossibl\\.com$"
       ],
@@ -13741,7 +13732,7 @@
     },
     "opper": {
       "displayName": "Opper",
-      "hostPattern": "^(?:^api\\.opper\\.ai$)$",
+      "hostPattern": "^api\\.opper\\.ai$",
       "hostPatterns": [
         "^api\\.opper\\.ai$"
       ],
@@ -13780,7 +13771,7 @@
     },
     "berget": {
       "displayName": "Berget.AI",
-      "hostPattern": "^(?:^api\\.berget\\.ai$)$",
+      "hostPattern": "^api\\.berget\\.ai$",
       "hostPatterns": [
         "^api\\.berget\\.ai$"
       ],
@@ -13818,10 +13809,9 @@
     },
     "fireworks": {
       "displayName": "Fireworks AI",
-      "hostPattern": "^(?:^api\\.fireworks\\.ai$|^us\\.api\\.fireworks\\.ai$)$",
+      "hostPattern": "(?:^|\\.)fireworks\\.ai$",
       "hostPatterns": [
-        "^api\\.fireworks\\.ai$",
-        "^us\\.api\\.fireworks\\.ai$"
+        "(?:^|\\.)fireworks\\.ai$"
       ],
       "hosts": [
         "api.fireworks.ai",
@@ -13872,7 +13862,7 @@
     },
     "lithosai": {
       "displayName": "LithosAI",
-      "hostPattern": "^(?:^api\\.lithosai\\.cloud$)$",
+      "hostPattern": "^api\\.lithosai\\.cloud$",
       "hostPatterns": [
         "^api\\.lithosai\\.cloud$"
       ],
@@ -13911,7 +13901,7 @@
     },
     "sagg": {
       "displayName": "SAGG",
-      "hostPattern": "^(?:^api\\.privatedeskai\\.com$)$",
+      "hostPattern": "^api\\.privatedeskai\\.com$",
       "hostPatterns": [
         "^api\\.privatedeskai\\.com$"
       ],
@@ -13946,9 +13936,9 @@
     },
     "replicate": {
       "displayName": "Replicate",
-      "hostPattern": "^(?:[a-z0-9-]+\\.)?replicate\\.com$",
+      "hostPattern": "(?:^|\\.)replicate\\.com$",
       "hostPatterns": [
-        "^(?:[a-z0-9-]+\\.)?replicate\\.com$"
+        "(?:^|\\.)replicate\\.com$"
       ],
       "hosts": [
         "api.replicate.com",
@@ -14050,7 +14040,8 @@
       "lastUpdated": "2026-12-17",
       "portSharedWith": [
         "privatemode-ai"
-      ]
+      ],
+      "portDefault": true
     },
     "jan": {
       "port": "1337",
@@ -14059,7 +14050,8 @@
       "lastUpdated": "2026-12-17",
       "portSharedWith": [
         "atomic-chat"
-      ]
+      ],
+      "portDefault": true
     },
     "gpt4all": {
       "port": "4891",
@@ -14074,7 +14066,8 @@
       "lastUpdated": "2026-12-17",
       "portSharedWith": [
         "qvac"
-      ]
+      ],
+      "portDefault": true
     }
   },
   "hostMap": {
