@@ -32,9 +32,10 @@ const MIB = 1024 * 1024;
 const JSR_LIMIT = 20 * MIB;
 // Raised from 18 MiB for the 13.10.0 feature work (workload walker,
 // Dockerfile parser, layer scanner and related modules added about
-// 0.2 MiB of runtime code). The budget stays below the registry limit
-// so future growth still shows up in a pull request.
-const BUDGET = 18.5 * MIB;
+// 0.2 MiB of runtime code), and from 18.5 MiB for the AI provider table and
+// the gzip-compressed model index (about 0.35 MiB). The budget stays below
+// the registry limit so future growth still shows up in a pull request.
+const BUDGET = 19 * MIB;
 
 const topArg = process.argv.indexOf("--top");
 const topCount =

@@ -10,7 +10,7 @@
 //     environment-variable map and the npm-package map that name providers,
 //     and the alias table that maps the catalog's provider ids onto the ids
 //     cdxgen emits.
-//   data/ai-models.json     a compact model index keyed by canonical id
+//   data/ai-models.json.gz  a gzip-compressed model index keyed by canonical id
 //     (`anthropic/claude-sonnet-4-5`), with the aliases that map a
 //     provider-specific id onto its canonical id and the routes that record
 //     which providers serve a canonical id under exactly that id.
@@ -38,6 +38,7 @@
 
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { gzipSync } from "node:zlib";
 import { dirname, join, resolve } from "node:path";
 
 // ---------------------------------------------------------------------------
@@ -784,7 +785,7 @@ const comment = [
   "Generated from the models.dev catalog that opencode loads (https://github.com/anomalyco/opencode and https://models.dev, both MIT licensed) by contrib/generate-ai-catalog.mjs; do not edit by hand.",
   `Catalog source ${sourceUrl}, sha256 ${sha256}, fetched ${fetchedAt}, rows reviewed ${reviewDate}.`,
   "Each providers row follows the shape lib/inventory/aiEndpoints.js reads: hostPattern is tested against the host of a URL found in code and is an alternation of self-anchored patterns, defaultEndpoint is the most common placeholder-free base URL and is omitted for a provider whose endpoint depends on a tenant, an account or a region (tenantScoped).",
-  "hosts lists the remote hosts, tenantHosts those with a region or tenant placeholder, and unresolvedHostTemplates the base URLs the catalog gives only as an environment placeholder. env names the environment variables that hold the provider key, npm the AI SDK packages the catalog names for the provider, and opencodeai the native @opencode/ai/providers entrypoints.",
+  "chatModelCount orders host patterns that overlap, biggest catalogue first.",
   "The catalog ids that differ from the id cdxgen emits map through aliases, and replicate is pinned because the catalog no longer lists it. A provider served from the loopback interface is listed under localRuntimes with its port and gets no host pattern; ports 1337, 8080 and 11434 are each shared by two runtimes (jan and atomic-chat, llamafile and privatemode-ai, ollama and qvac); portSharedWith lists the others, and portDefault marks the runtime a call to the port is attributed to, the one cdxgen named before the catalog added the second.",
   "sameHostAs names the providers that answer on the same host, which are plan, region or sign-in variants of one service or, where no id extends another, different services behind one API host. variantOf names the provider whose id a variant extends.",
   "hosts, envMap and npmPackageMap map a host, an environment variable name or an npm package name to the cdxgen provider ids it names; an envMap entry marked platform belongs to a whole cloud platform or developer service and names no provider from a source read alone. A host that two different services share cannot separate them by itself, so such an entry lists every provider behind the host.",
@@ -862,7 +863,7 @@ const clean = (value) => {
   return value;
 };
 
-const entry = (model, canonicalId, sourceProvider, providerCount) =>
+const entry = (model, canonicalId) =>
   clean({
     maker: canonicalId?.split("/")[0],
     name: model.name,
@@ -876,12 +877,8 @@ const entry = (model, canonicalId, sourceProvider, providerCount) =>
     outputLimit: model.limit.output || undefined,
     tools: model.tools || undefined,
     reasoning: model.reasoningSupported || undefined,
-    temperature: model.temperature,
     input: model.modalities.input.filter((kind) => kind !== "text"),
     output: model.modalities.output.filter((kind) => kind !== "text"),
-    cost: model.cost,
-    providers: providerCount,
-    sourceProvider,
   });
 
 // The row that describes a canonical model best: the maker's own catalog
@@ -924,16 +921,14 @@ for (const model of catalog.models) {
   if (!models[canonicalId]) {
     const rows = canonicalRows.get(canonicalId);
     const best = bestRow(rows);
-    models[canonicalId] = entry(
-      best,
-      canonicalId,
-      cdxgenId(best.provider),
-      rows.length,
-    );
+    models[canonicalId] = entry(best, canonicalId);
   }
   // The canonical model part, after the slash.
   const canonicalModel = canonicalId.split("/").slice(1).join("/");
-  if (model.id !== canonicalModel) {
+  if (model.id === canonicalId) {
+    // A gateway id that is the canonical id itself (openrouter serving
+    // anthropic/claude-haiku-4-5) is found through the canonical key.
+  } else if (model.id !== canonicalModel) {
     // An id that differs from the canonical one cannot be found through the
     // canonical key.
     aliases[reference] = canonicalId;
@@ -958,7 +953,7 @@ for (const model of catalog.models) {
       ? model.id
       : reference
     : undefined;
-  models[reference] = entry(model, canonicalId, cdxgenId(model.provider), 1);
+  models[reference] = entry(model, canonicalId);
   unresolvedCount++;
 }
 
@@ -973,7 +968,7 @@ const modelComment = [
   `Catalog source ${sourceUrl}, sha256 ${sha256}, fetched ${fetchedAt}, rows reviewed ${reviewDate}.`,
   "models is keyed by canonical id, `<maker>/<model>`, the same form as the pkg:generic/<provider>/<name> purl cdxgen gives a model that is not on Hugging Face. A row without a canonical id is keyed by `<provider>/<model>` and counted in counts.unresolved.",
   "aliases maps a provider-specific model id, `<provider>/<id>`, to its canonical id, for ids that differ from the canonical model part (region and version-prefixed ids on aws-bedrock, ids with a vendor segment on routing gateways). routes maps a canonical id to the providers that serve it under exactly the canonical model part, so a lookup by provider and id is exact in both cases.",
-  "context and outputLimit are token limits, cost is USD per million tokens, providers is the number of catalogs serving the model, and sourceProvider is the catalog the facts were taken from (the maker's own when it has one). status is omitted while the model is active.",
+  "A gateway id that equals a canonical id needs no alias. context and outputLimit are token limits, and the facts of a canonical model come from the maker's own catalog when it has one. status is omitted while the model is active. The file is stored gzip-compressed as data/ai-models.json.gz.",
 ].join(" ");
 
 const modelIndex = {
@@ -1008,9 +1003,44 @@ const modelIndex = {
 
 mkdirSync(dataDir, { recursive: true });
 const providersFile = join(dataDir, "ai-providers.json");
-const modelsFile = join(dataDir, "ai-models.json");
-writeFileSync(providersFile, `${JSON.stringify(providersTable, null, 2)}\n`);
-writeFileSync(modelsFile, `${JSON.stringify(modelIndex)}\n`);
+const modelsFile = join(dataDir, "ai-models.json.gz");
+// The shipped table keeps the fields lib/inventory/aiEndpoints.js and
+// aiCatalog.js read; the catalogue's per-provider env, npm and host lists
+// live in the envMap, npmPackageMap and hostMap.
+const RUNTIME_PROVIDER_FIELDS = [
+  "displayName",
+  "hostPattern",
+  "defaultEndpoint",
+  "providerUrl",
+  "sourceUrl",
+  "lastUpdated",
+  "tenantScoped",
+  "local",
+  "chatModelCount",
+  "sameHostAs",
+  "variantOf",
+];
+const shippedProviders = {
+  ...providersTable,
+  providers: Object.fromEntries(
+    Object.entries(providersTable.providers).map(([id, row]) => [
+      id,
+      Object.fromEntries(
+        RUNTIME_PROVIDER_FIELDS.filter((key) => row[key] !== undefined).map(
+          (key) => [key, row[key]],
+        ),
+      ),
+    ]),
+  ),
+};
+writeFileSync(providersFile, `${JSON.stringify(shippedProviders, null, 2)}\n`);
+// gzip writes no file name and a zero mtime; the OS byte of the header is
+// fixed to Unix so the bytes match on every platform.
+const modelsGzip = gzipSync(Buffer.from(`${JSON.stringify(modelIndex)}\n`), {
+  level: 9,
+});
+modelsGzip[9] = 3;
+writeFileSync(modelsFile, modelsGzip);
 
 const rows = Object.values(providers);
 console.log(
