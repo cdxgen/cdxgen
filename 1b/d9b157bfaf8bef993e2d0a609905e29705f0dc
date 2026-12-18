@@ -1,0 +1,45 @@
+lib/inventory/jvmLocalRepos.js
+  s_0e400cbf229c2b::t_deb1628104da14 820-853
+  s_0e400cbf229c2b::t_cf56428c87fab2 819
+  s_0e400cbf229c2b::t_366c6a034d01ac 894
+lib/ecosystems/scalacliutils.js
+  s_0e400cbf229c2b::t_c42d9c606340ab 443,454-458
+  s_0e400cbf229c2b::t_740c563cc67296 11-14,16
+  s_0e400cbf229c2b::t_c4a85199df0ffc 7
+  s_3d7d6a983c65b1::t_6d49672029c5bf 215
+  s_3d7d6a983c65b1::t_803a58d81520eb 320,328,444-445,459-462
+  s_0e400cbf229c2b::t_be444e41a28f32 293-300
+  s_0e400cbf229c2b::t_423101b822a165 307
+  s_0e400cbf229c2b::t_9feca4aeff6f2a 216-258,263-269,272-273,290-292,301-306,308-316
+lib/ecosystems/scalacliutils.poku.js
+  s_0e400cbf229c2b::t_8760f4a88166a0 1
+  s_0e400cbf229c2b::t_b429a7ce09b0fa 313-315,317-320,323-401,403-410
+  s_0e400cbf229c2b::t_1c705565d4e9fe 402
+  s_3d7d6a983c65b1::t_c430894ba9d72b 3,7-8
+  s_0e400cbf229c2b::t_76efd9e9df5def 214-312,316,321-322,411-415
+  s_0e400cbf229c2b::t_9452f429522bf5 416-442
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "1bd9b157bfaf8bef993e2d0a609905e29705f0dc",
+  "prompts": {},
+  "sessions": {
+    "s_0e400cbf229c2b": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_ad1c01b6-5666-4da6-9a34-d3e9e8b41de6",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    },
+    "s_3d7d6a983c65b1": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_55524da7-87f9-47b9-8dd8-484a3146db9d",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
