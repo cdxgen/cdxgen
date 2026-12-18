@@ -1,0 +1,31 @@
+data/rules/ai-agent-governance.yaml
+  s_567e287f5ec82a::t_eb5333d625201a 733
+docs/BOM_AUDIT.md
+  s_567e287f5ec82a::t_18f0d710848fcd 524-525
+docs/CUSTOM_PROPERTIES.md
+  s_567e287f5ec82a::t_71e6463caa174d 1546
+lib/inventory/aiCatalog.js
+  s_567e287f5ec82a::t_a9d1d8b58c7115 362,401-405
+lib/inventory/communityAiConfigParser.js
+  s_567e287f5ec82a::t_9fd1da11e922b6 35-36,1569,1626-1627,1631-1632,1636-1639
+lib/inventory/opencodeConfig.js
+  s_567e287f5ec82a::t_dc565cf00d3d11 399-401,429-527,591-592,661-663,667-673,691-693,698-701
+lib/inventory/opencodeConfig.poku.js
+  s_567e287f5ec82a::t_b4f676c78a1407 14-15,298-347
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "7a83bafce108f9d94caf65035f990c27a9ac214a",
+  "prompts": {},
+  "sessions": {
+    "s_567e287f5ec82a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "961c1c8c-e70d-425d-a82d-3d5959040e0b",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
