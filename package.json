@@ -174,7 +174,7 @@
     "esmock": "3.0.0",
     "poku": "4.5.0",
     "sinon": "22.1.0",
-    "typescript": "^7.0.2"
+    "typescript": "^7.1.2"
   },
   "optionalDependencies": {
     "@appthreat/atom": "4.0.8",

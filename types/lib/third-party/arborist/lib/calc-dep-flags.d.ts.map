@@ -1,1 +1,1 @@
-{"version":3,"file":"calc-dep-flags.d.ts","sourceRoot":"","sources":["../../../../../lib/third-party/arborist/lib/calc-dep-flags.js"],"names":[],"mappings":"AAYA,QAAA,MAAM,YAAY,0CAmHjB,CAAC;eAEa,YAAY"}
+{"version":3,"file":"calc-dep-flags.d.ts","sources":["../../../../../lib/third-party/arborist/lib/calc-dep-flags.js"],"names":[],"mappings":"AAYA,QAAA,MAAM,YAAY,0CAmHjB,CAAC;AAEF,eAAe,YAAY,CAAC"}

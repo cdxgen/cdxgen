@@ -12,7 +12,7 @@
  *   and ChocolateyInstall, instead of the process's
  * @param {{dpkgInfoDirectory?: string, apkInstalledFile?: string, rpmDatabaseDirectories?: string[]}} [options.packageDatabases]
  *   where the package databases are, instead of under `rootPath`
- * @param {function(string): (Object[]|undefined)} [options.executeOsQuery] runs
+ * @param {(a: string) => (Object[]|undefined)} [options.executeOsQuery] runs
  *   an osquery query; the rpm database is only asked through it
  * @param {Object[]} [options.packageComponents] the packages the OS scan has
  *   inventoried, from which Chocolatey's are known
@@ -28,6 +28,9 @@ export declare function probeHostPhp(options?: {
         apkInstalledFile?: string;
         rpmDatabaseDirectories?: string[];
     };
+    executeOsQuery?: (a: string) => (Object[] | undefined);
+    packageComponents?: Object[];
+    maxProbes?: number;
 }): {
     components: Object[];
     dependencies: Object[];

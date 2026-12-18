@@ -254,11 +254,11 @@ export declare function defaultGemInstall(gemspecPath: string): {
  * directory, as when an image scan reads each gem home on its own.
  *
  * @param {string} filePath absolute path, either separator
- * @param {function(string): boolean} exists existence check
+ * @param {(a: string) => boolean} exists existence check
  * @param {string} [scanRoot] the directory the scan started from
  * @returns {boolean}
  */
-export declare function isInsideInstalledGem(filePath: string, exists: Function, scanRoot?: string): boolean;
+export declare function isInsideInstalledGem(filePath: string, exists: (a: string) => boolean, scanRoot?: string): boolean;
 /**
  * Link the default gems of an unpackaged Ruby to the runtime they ship with.
  * The runtime is known from its `file` components, which carry the build

@@ -1,1 +1,1 @@
-{"version":3,"file":"spdx.d.ts","sourceRoot":"","sources":["../../../lib/core/spdx.js"],"names":[],"mappings":"AAAA,sFAAsF;AACtF,eAAO,MAAM,mBAAmB,mDACkB,CAAC;AACnD,+EAA+E;AAC/E,eAAO,MAAM,iBAAiB,UAAU,CAAC"}
+{"version":3,"file":"spdx.d.ts","sources":["../../../lib/core/spdx.js"],"names":[],"mappings":"AAAA,sFAAsF;AACtF,eAAO,MAAM,mBAAmB,mDACkB,CAAC;AACnD,+EAA+E;AAC/E,eAAO,MAAM,iBAAiB,UAAU,CAAC"}

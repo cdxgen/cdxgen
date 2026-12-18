@@ -1,1 +1,1 @@
-{"version":3,"file":"spec-from-lock.d.ts","sourceRoot":"","sources":["../../../../../lib/third-party/arborist/lib/spec-from-lock.js"],"names":[],"mappings":"AAGA,QAAA,MAAM,YAAY,2CA4BjB,CAAC;eAEa,YAAY"}
+{"version":3,"file":"spec-from-lock.d.ts","sources":["../../../../../lib/third-party/arborist/lib/spec-from-lock.js"],"names":[],"mappings":"AAGA,QAAA,MAAM,YAAY,2CA4BjB,CAAC;AAEF,eAAe,YAAY,CAAC"}

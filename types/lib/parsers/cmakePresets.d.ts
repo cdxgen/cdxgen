@@ -45,7 +45,7 @@ export declare function expandPresetMacros(value: string, context?: Object): str
  * Evaluate a preset condition (schema version 3 and later).
  *
  * @param {*} condition Condition object (or boolean, or null)
- * @param {function(string): string} expand Macro expander for the preset
+ * @param {(a: string) => string} expand Macro expander for the preset
  * @param {{remaining: number}} [work] Budget charged one unit per condition
  *   and list item; once it is spent, the condition is not decided
  * @param {number} [depth] Nesting depth of `condition`
@@ -54,7 +54,7 @@ export declare function expandPresetMacros(value: string, context?: Object): str
  *   repository, which is not run, and a condition nested too deeply or past
  *   the work budget is not decided either
  */
-export declare function evaluatePresetCondition(condition: any, expand: Function, work?: {
+export declare function evaluatePresetCondition(condition: any, expand: (a: string) => string, work?: {
     remaining: number;
 }, depth?: number): boolean | undefined;
 /**

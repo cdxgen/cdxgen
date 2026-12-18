@@ -1,1 +1,1 @@
-{"version":3,"file":"mcpPinning.d.ts","sourceRoot":"","sources":["../../../lib/inventory/mcpPinning.js"],"names":[],"mappings":"AAoIA;;;;;;;;GAQG;AACH,wBAAgB,oBAAoB,CAAC,OAAO,EAJjC,MAIiC,EAAE,OAAO,AAHlD,CACA,EADQ,MAG+C,GAF7C,MAAM,EAAE,CAqEpB"}
+{"version":3,"file":"mcpPinning.d.ts","sources":["../../../lib/inventory/mcpPinning.js"],"names":[],"mappings":"AAoIA;;;;;;;;GAQG;AACH,wBAAgB,oBAAoB,CAAC,OAAO,EAJjC,MAIiC,EAAE,OAAO,AAHlD,CACA,EADQ,MAG+C,GAF7C,MAAM,EAAE,CAqEpB"}

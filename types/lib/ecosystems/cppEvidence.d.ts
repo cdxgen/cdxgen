@@ -37,7 +37,7 @@ export declare function installedVcpkgPorts(src: string, options?: Object): Map<
  * @param {Object} [options] options
  * @param {Map<string, {version: string, triplet: string}>} [options.installedPorts]
  *   ports vcpkg installed, by lower-case name
- * @param {function(string): boolean} [options.isListed] whether another source
+ * @param {(a: string) => boolean} [options.isListed] whether another source
  *   already lists a port by that name
  * @returns {{parentComponent: Object|undefined, pkgList: Object[]}}
  */
@@ -46,6 +46,7 @@ export declare function parseVcpkgManifest(src: string, options?: {
         version: string;
         triplet: string;
     }>;
+    isListed?: (a: string) => boolean;
 }): {
     parentComponent: Object | undefined;
     pkgList: Object[];
@@ -57,12 +58,12 @@ export declare function parseVcpkgManifest(src: string, options?: {
  * @param {object} options Command line options
  * @param {array} osPkgsList Array of OS pacakges represented as components
  * @param {array} epkgList Existing packages list
- * @param {function(string): boolean} [isFirstPartyHeader] Whether an
+ * @param {(a: string) => boolean} [isFirstPartyHeader] Whether an
  *   included header is the project's own (found under the project root or
  *   one of its own include directories, outside any dependency's sources);
  *   such a header is not a component
  */
-export declare function getCppModules(src: string, options: object, osPkgsList: array, epkgList: array, isFirstPartyHeader?: Function): {
+export declare function getCppModules(src: string, options: object, osPkgsList: array, epkgList: array, isFirstPartyHeader?: (a: string) => boolean): {
     parentComponent: Object | {
         group: any;
         name: any;

@@ -14,7 +14,7 @@ export declare function findGemHomes(rootPath: string, platform: string): string
  * @param {Object} [options] options
  * @param {string} [options.rootPath="/"] root directory; tests point it at a built tree
  * @param {string} [options.platform] `linux`, `darwin` or `win32`
- * @param {function(string): (Object[]|undefined)} [options.executeOsQuery] runs
+ * @param {(a: string) => (Object[]|undefined)} [options.executeOsQuery] runs
  *   an osquery query, for rpm ownership
  * @param {Object[]} [options.packageComponents] the OS packages the scan has
  *   inventoried, which name the owners
@@ -24,5 +24,8 @@ export declare function findGemHomes(rootPath: string, platform: string): string
 export declare function probeHostRubyGems(options?: {
     rootPath?: string;
     platform?: string;
+    executeOsQuery?: (a: string) => (Object[] | undefined);
+    packageComponents?: Object[];
+    packageDatabases?: Object;
 }): Promise<Object[]>;
 //# sourceMappingURL=gemHostProbe.d.ts.map

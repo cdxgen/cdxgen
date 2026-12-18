@@ -55,11 +55,11 @@ export declare function parseJavaVersionOutput(text: string | undefined): Object
  *
  * @param {string} javaHome absolute path of the JDK home
  * @param {string|undefined} rootDir directory the home must live in
- * @param {function(string, number, string): (string|undefined)} [readText]
+ * @param {(a: string, b: number, c: string) => (string|undefined)} [readText]
  *   bounded reader, `readScanFileText` unless a test brings one
  * @returns {Object|undefined} identity with `home`, or undefined
  */
-export declare function readJdkIdentity(javaHome: string, rootDir: string | undefined, readText: Function): Object | undefined;
+export declare function readJdkIdentity(javaHome: string, rootDir: string | undefined, readText?: (a: string, b: number, c: string) => (string | undefined)): Object | undefined;
 /**
  * The properties a JDK component carries. Values are small facts: the
  * vendor, versions and the place; never the release file's other keys.

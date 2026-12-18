@@ -84,12 +84,12 @@ export declare function generateSigningKeyPair(algorithm: string): {
  * a deeply nested document cannot exhaust the call stack.
  *
  * @param {Object} bom - CycloneDX BOM Object
- * @param {function(Object): boolean} isSigned - Tells whether an element carries a signature
+ * @param {(a: Object) => boolean} isSigned - Tells whether an element carries a signature
  * @returns {{ found: Array<{ path: string, item: Object }>, tooDeep: number }}
  *   Each signed element with its path in the BOM; `tooDeep` counts the signed
  *   elements below MAX_SIGNED_ELEMENT_DEPTH, which are not listed
  */
-export declare function signedElements(bom: Object, isSigned: Function): {
+export declare function signedElements(bom: Object, isSigned: (a: Object) => boolean): {
     found: Array<{
         path: string;
         item: Object;
