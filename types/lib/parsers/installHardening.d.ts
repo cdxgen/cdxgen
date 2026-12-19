@@ -106,6 +106,13 @@ export declare function hardenedInstallArgString(pkgMgr: string, argString: stri
  * npm ignores an empty variable, hence the single space for `node-options`,
  * which npm trims to an empty value.
  *
+ * The settings that decide where npm installs and what it links are pinned
+ * for the same reason: a bare `global` line, `install-links`,
+ * `foreground-scripts` or `bin-links` in a project .npmrc, or a `location`
+ * or `userconfig` that the file's parser missed, must not change the install.
+ * `userconfig` is pinned to the file npm would read anyway, so that no project
+ * file can name another one. The operator's own `globalconfig` stays as it is.
+ *
  * `rush` drives pnpm (and sometimes npm or Yarn), so it gets the pnpm and
  * Yarn settings.
  *
@@ -117,12 +124,16 @@ export declare function hardenedInstallArgString(pkgMgr: string, argString: stri
  *   settings of a project .npmrc (see npmOperatorConfigEnv). They go before
  *   the pinned settings.
  * @param {string} [options.gitCommand] The git executable npm may run
+ * @param {boolean} [options.ignoreScripts] The install runs with
+ *   `--ignore-scripts`, so npm exports `ignore-scripts=true` to the nested
+ *   installs of git dependencies unless the operator set the variable
  * @returns {Object} Environment for the child process
  */
 export declare function hardenedInstallEnv(pkgMgr: string, options?: {
     env?: Object;
     extraEnv?: Object;
     gitCommand?: string;
+    ignoreScripts?: boolean;
 }): Object;
 /**
  * Environment for an npm install of a project, with the proxy and TLS
@@ -143,12 +154,15 @@ export declare function hardenedInstallEnv(pkgMgr: string, options?: {
  * @param {Object} [options] Options
  * @param {string} [options.gitCommand] The git executable npm may run
  * @param {Object} [options.env] Environment to start from
+ * @param {boolean} [options.ignoreScripts] The install runs with
+ *   `--ignore-scripts`
  * @returns {{env: Object, cleanup: function(): void}} The environment, and a
  *   function that removes the temporary files made for it
  */
 export declare function npmInstallEnvironment(operatorKeys: string[], options?: {
     gitCommand?: string;
     env?: Object;
+    ignoreScripts?: boolean;
 }): {
     env: Object;
     cleanup: Function;
@@ -194,15 +208,65 @@ export declare function resetPackageManagerPinNotice(): void;
  */
 export declare function locationEscapeReason(value: any, baseDir: string, rootDir: string): string | undefined;
 /**
+ * Expand the `{a,b}` alternatives of a glob pattern, nested ones included, as
+ * the glob matchers of npm and Yarn do before they match. A brace group
+ * without a comma, and an unbalanced brace, stand for themselves. The
+ * expansion keeps a work list instead of recursing, so its depth does not
+ * grow with the pattern.
+ *
+ * @param {string} pattern Glob pattern
+ * @returns {string[]|undefined} Every expansion, or undefined when there are
+ *   more than MAX_BRACE_EXPANSIONS
+ */
+export declare function expandBracePattern(pattern: string): string[] | undefined;
+/**
  * Why a pnpm workspace `packages` pattern selects projects outside the
  * workspace, or undefined. pnpm installs every selected project, which writes
  * its `node_modules`, so `../sibling` reaches outside. A `..` after a wildcard
  * cannot be resolved without listing the disk and is refused.
  *
+ * The braces are validated first (balanced, nested, no empty or escaped
+ * group, no comma outside a group). The `{a,b}` alternatives are then expanded
+ * and each expansion is checked, because `.{.,x}/outside` selects
+ * `../outside`. A pattern with more than MAX_BRACE_EXPANSIONS expansions is
+ * refused.
+ *
  * @param {any} pattern A `packages` entry
  * @returns {string|undefined} Reason, or undefined when the pattern stays inside
  */
 export declare function workspacePatternEscapeReason(pattern: any): string | undefined;
+/**
+ * pnpm settings, compared as PNPM_LOCATION_KEYS are, that send requests
+ * through a proxy or choose the certificates the install trusts. pnpm 12 reads
+ * them from `pnpm-workspace.yaml`, and the operator's registry token travels
+ * with those requests, so a project may not set them.
+ *
+ * @type {Set<string>}
+ */
+export declare const PNPM_NETWORK_KEYS: Set<string>;
+/**
+ * Why a registry URL chosen by a project would expose the operator's token,
+ * or undefined. npm, pnpm and Yarn send the token of the operator's user
+ * configuration to a registry that the project names, and npm matches the
+ * token to the host without looking at the scheme, so a plain `http:` registry
+ * sends it in cleartext.
+ *
+ * For a value read from an npm `.npmrc` (the default), `${NAME}` is expanded
+ * from the environment as npm expands it, and only a plain `http:` URL is
+ * refused, loopback hosts excepted, because the request does not leave the
+ * machine. With `options.strict`, which applies to pnpm and Yarn sources, no
+ * variable is expanded and a value is refused unless it starts with `https://`
+ * or is a loopback `http:` URL without a variable.
+ *
+ * @param {any} value Value of a registry setting
+ * @param {Object} [options] Options
+ * @param {boolean} [options.strict] Accept only a literal `https://` value or
+ *   a loopback `http:` URL
+ * @returns {string|undefined} Reason, or undefined when the value is acceptable
+ */
+export declare function insecureRegistryReason(value: any, options?: {
+    strict?: boolean;
+}): string | undefined;
 /**
  * Files an install creates or rewrites in the project directory. A project can
  * commit one of them as a symbolic link, and the install then writes through
@@ -274,34 +338,110 @@ export declare function findPnpmWorkspaceFile(startDir: string): string | undefi
  */
 export declare function auditPnpmProjectConfig(projectDir: string, packageJson?: Object): Object[];
 /**
+ * Read the `.yarnrc` of Yarn 1 as Yarn does: `key value`, `key "value"`,
+ * `key: value`, `"key" "value"` and `key1, key2 value` lines, with `#`
+ * comments. A key is returned under the option name Yarn derives from it.
+ * A line that does not have that shape is returned in `unreadable`, because
+ * whatever Yarn makes of it is not known.
+ *
+ * @param {string} content File content
+ * @returns {{entries: {key: string, value: string}[], unreadable: string[]}}
+ *   The settings, and the lines that could not be read
+ */
+export declare function parseYarnrc(content: string): {
+    entries: {
+        key: string;
+        value: string;
+    }[];
+    unreadable: string[];
+};
+/**
+ * Yarn settings, compared as PNPM_LOCATION_KEYS are, that send requests
+ * through a proxy or choose the certificates the install trusts. They are in
+ * the spelling of Yarn 1 (`.yarnrc`, `.npmrc`) and of Yarn 2 and later
+ * (`.yarnrc.yml`).
+ *
+ * @type {Set<string>}
+ */
+export declare const YARN_NETWORK_KEYS: Set<string>;
+/**
  * Check the Yarn settings of a project for any that would make an install
- * write outside the project. `.yarnrc` is verified against Yarn 1.22.22
- * (`cache-folder` and `modules-folder` escaped). `.yarnrc.yml` uses the same
- * check on the setting names of Yarn 2 and later, which is not verified here.
+ * write outside the project, send the operator's token through a proxy or to a
+ * plain http registry, or load code. `.yarnrc` is read as Yarn 1.22.22 reads it
+ * (see parseYarnrc) and a line that cannot be read is a finding. A
+ * `.yarnrc.yml` that begins with the `# yarn lockfile v1` header is read by
+ * Yarn 2 and later with that same reader, so it is checked the same way, and a
+ * `.yarnrc.yml` that is not a mapping is a finding. `.yarnrc.yml` uses the
+ * setting names of Yarn 2 and later, which are not verified here beyond the
+ * proxy, certificate and registry settings.
  *
  * @param {string} projectDir Directory of the package.json that is installed
+ * @param {Object} [options] Options
+ * @param {Set<string>} [options.skipFiles] Resolved paths of files that are not
+ *   audited, such as the operator's own configuration
  * @returns {Object[]} Findings, each {file, key, value, reason}
  */
-export declare function auditYarnProjectConfig(projectDir: string): Object[];
+export declare function auditYarnProjectConfig(projectDir: string, options?: {
+    skipFiles?: Set<string>;
+}): Object[];
 /**
  * Check the project `.npmrc` before an install and report what has to change.
  *
- * - A key on the npm blocklist, a proxy or TLS key under a registry or scope
+ * - A key on the npm blocklist, a key that is not written the way npm decodes
+ *   it (see decodeNpmrcKey), a proxy or TLS key under a registry or scope
  *   prefix, and a location key whose value leaves the project are findings.
+ * - A `registry` or `@scope:registry` value that is a plain http URL is a
+ *   finding, because the operator's token would travel in cleartext.
  * - The plain proxy and TLS keys are not findings for npm, which gets the
- *   operator's values instead; they are returned in `operatorKeys`.
+ *   operator's values instead; they are returned in `operatorKeys`, together
+ *   with the OPERATOR_NPMRC_POLICY_KEYS the file names.
  * - For pnpm the pnpm location keys apply, as pnpm 10 and earlier read them
- *   from `.npmrc`; pnpm 12 ignores them there. Yarn keeps its own settings in
- *   `.yarnrc` (see auditYarnProjectConfig).
+ *   from `.npmrc`; pnpm 12 ignores them there. Yarn 1 reads its location keys
+ *   (`cache-folder`, `yarn-offline-mirror`, ...) from `.npmrc` as well as from
+ *   `.yarnrc`, so they apply for Yarn (see auditYarnProjectConfig).
  *
  * @param {string} npmrcFile Path of the .npmrc
  * @param {string} pkgMgr npm, pnpm or yarn
  * @param {Object} [options] Options
  * @param {Object} [options.parsed] The parsed file, when the caller has it
+ * @param {string} [options.basePath] Directory the package manager runs in. A
+ *   relative location value is checked as resolved from the directory of the
+ *   file and from this directory, and either may not leave its project.
  * @returns {{findings: Object[], operatorKeys: string[]}} What was found
  */
 export declare function auditNpmrcFile(npmrcFile: string, pkgMgr: string, options?: {
     parsed?: Object;
+    basePath?: string;
+}): {
+    findings: Object[];
+    operatorKeys: string[];
+};
+/**
+ * Audit every file that can change a JavaScript install of the project in
+ * `basePath`, before the package manager runs: the `.npmrc` of the project and
+ * of every directory the install reads (see installConfigDirectories), the
+ * Yarn and pnpm settings, the `workspaces` of the project and of the
+ * workspace root, and the links the install writes through.
+ *
+ * npm and pnpm use the `.npmrc` and workspace of the root when the project is
+ * a workspace member, and Yarn reads the files of every directory from the
+ * filesystem root down, so a project is not safe because its own directory is
+ * clean.
+ *
+ * @param {string} basePath Directory of the package.json that is installed
+ * @param {string} pkgMgr npm, pnpm or yarn
+ * @param {Object} [options] Options
+ * @param {string} [options.scanRoot] The directory the scan started in
+ * @param {string} [options.homeDir] The operator's home directory, whose
+ *   configuration files are not audited; defaults to the user's home directory
+ * @param {Object} [options.packageJson] Parsed package.json of the project
+ * @returns {{findings: Object[], operatorKeys: string[]}} What was found, and
+ *   the settings of the .npmrc files that the operator's values replace
+ */
+export declare function auditJavaScriptInstallConfig(basePath: string, pkgMgr: string, options?: {
+    scanRoot?: string;
+    homeDir?: string;
+    packageJson?: Object;
 }): {
     findings: Object[];
     operatorKeys: string[];
