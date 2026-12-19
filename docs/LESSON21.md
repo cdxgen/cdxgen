@@ -77,9 +77,23 @@ CycloneDX dependencies become SPDX `Relationship` elements with
 jq '.["@graph"][] | select(.type == "Relationship") | {from, to}' bom.spdx.json | head -40
 ```
 
+Component licenses become SimpleLicensing `simplelicensing_LicenseExpression`
+elements, related to their package with `hasDeclaredLicense`, or with
+`hasConcludedLicense` when the CycloneDX license has
+`acknowledgement: concluded`:
+
+```shell
+jq '.["@graph"][] | select(.type == "simplelicensing_LicenseExpression") | .simplelicensing_licenseExpression' bom.spdx.json
+```
+
+A license name or an expression that is not a valid SPDX license expression
+becomes a `LicenseRef-` reference, never an SPDX license id. The CycloneDX
+supplier becomes an `Organization` named in `suppliedBy`.
+
 Fields with no direct SPDX 3.0.1 equivalent (properties, evidence, pedigree,
-licenses, supplier, and so on) are preserved inside an `extension` block keyed
-`cdxgen:cyclonedx`, so no compliance metadata is silently lost.
+and so on) are preserved in an `extension_CdxPropertiesExtension` block, which
+also keeps a copy of the CycloneDX licenses and supplier, so no compliance
+metadata is silently lost.
 
 ## Step 2: Cross-version CycloneDX conversion
 
