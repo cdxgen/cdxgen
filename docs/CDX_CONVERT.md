@@ -294,13 +294,15 @@ SPDX mapping behavior includes:
   `simplelicensing_customIdToUri` points to. `NOASSERTION` and `NONE` are not
   mapped.
 - supplier mapping: the CycloneDX supplier becomes an `Organization`, named in
-  the package's `suppliedBy`
+  the package's `suppliedBy`; its URLs are written without userinfo, query
+  string or a token-like fragment
 - a CPE becomes an `externalIdentifier` of type `cpe23` or `cpe22`
 - hashes use the SPDX 3.0.1 `HashAlgorithm` names; Streebog, which SPDX 3.0.1
   does not list, is written as `other` with the CycloneDX name in `comment`
 - `software_homePage` comes only from a `website` external reference
 - `created` is written as UTC with a resolution of seconds, as the SPDX
-  `DateTime` type requires, and `createdBy` names a `SoftwareAgent` element for
+  `DateTime` type requires (a CycloneDX timestamp without an offset is read
+  as UTC), and `createdBy` names a `SoftwareAgent` element for
   cdxgen unless `CDXGEN_SPDX_CREATED_BY` is set
 - retention of CycloneDX-specific data in `extension_CdxPropertiesExtension`
   fields when there is no direct SPDX 3.0.1 field
