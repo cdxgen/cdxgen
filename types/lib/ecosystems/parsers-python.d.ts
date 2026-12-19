@@ -400,7 +400,8 @@ export declare function parseEnvironmentYmlFile(environmentYmlFile: string): Pro
  */
 export declare function parsePixiTomlFile(pixiToml: string): {};
 /**
- * Method to run cli command `pixi install` in the project directory.
+ * Method to run cli command `pixi install` in the project directory. Secure
+ * mode does not run it, since the install builds the project's own packages.
  *
  * @param {string} projectPath Directory containing pixi.toml
  * @returns {boolean} true when pixi install succeeded
