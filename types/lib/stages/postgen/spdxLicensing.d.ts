@@ -25,7 +25,9 @@ export declare function toSpdxLicenseExpression(expression: string): string | un
  * shared by every package that uses it. A license name that is not an SPDX
  * license expression becomes a LicenseRef- reference, never an SPDX id, and
  * when the CycloneDX license carries its text, the text becomes a
- * SimpleLicensingText element that customIdToUri points to. A license with
+ * SimpleLicensingText element that customIdToUri points to. Without text,
+ * customIdToUri points to the license's http(s) URL when it has one, written
+ * without credentials. A license with
  * `acknowledgement: concluded` is related to its component with
  * hasConcludedLicense; every other license with hasDeclaredLicense.
  *

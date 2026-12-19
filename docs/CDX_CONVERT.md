@@ -291,8 +291,18 @@ SPDX mapping behavior includes:
   ids are on the SPDX License List; a license name or any other value becomes
   a `LicenseRef-` reference built from it, and a license text that comes with
   the name becomes a `simplelicensing_SimpleLicensingText` that
-  `simplelicensing_customIdToUri` points to. `NOASSERTION` and `NONE` are not
-  mapped.
+  `simplelicensing_customIdToUri` points to. Without a text, the reference
+  points to the license's `http` or `https` URL instead, written without
+  credentials; licenses that share a name but have different URLs, such as
+  the `CUSTOM` name cdxgen gives a license it knows only by URL, get
+  different references. `NOASSERTION` and `NONE` are not mapped.
+- the SPDX document does not list the `extension` profile in
+  `profileConformance`, although packages carry extension data: under the
+  official 3.0.1 JSON-LD context the value `extension` expands to the wrong
+  IRI and fails SHACL validation
+  ([spdx/spdx-3-model#1477](https://github.com/spdx/spdx-3-model/issues/1477)),
+  while the full IRI fails the SPDX JSON schema. Declaring a profile is
+  optional, so the document stays valid under both.
 - supplier mapping: the CycloneDX supplier becomes an `Organization`, named in
   the package's `suppliedBy`; its URLs are written without userinfo, query
   string or a token-like fragment

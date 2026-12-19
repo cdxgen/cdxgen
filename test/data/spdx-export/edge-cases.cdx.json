@@ -270,6 +270,45 @@
           }
         }
       ]
+    },
+    {
+      "type": "library",
+      "name": "url-licenses",
+      "version": "1.0.0",
+      "bom-ref": "pkg:maven/org.example/url-licenses@1.0.0",
+      "purl": "pkg:maven/org.example/url-licenses@1.0.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "CUSTOM",
+            "url": "https://a.example/LICENSE.txt?token=abc123"
+          }
+        },
+        {
+          "license": {
+            "name": "CUSTOM",
+            "url": "https://b.example/license.html"
+          }
+        },
+        {
+          "license": {
+            "name": "Bouncy Castle Licence",
+            "url": "https://www.bouncycastle.org/licence.html"
+          }
+        },
+        {
+          "license": {
+            "name": "Vendor Terms",
+            "url": "ftp://files.example/terms.txt"
+          }
+        },
+        {
+          "license": {
+            "name": "CUSTOM",
+            "url": "https://a.example/LICENSE.txt"
+          }
+        }
+      ]
     }
   ],
   "dependencies": [
