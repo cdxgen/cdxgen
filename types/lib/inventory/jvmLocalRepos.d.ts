@@ -175,8 +175,10 @@ export declare function splitArtifactFileName(fileName: string, name: string, ve
  *
  * @param {string} artifactPath Path of a jar or other artifact in the cache.
  * @returns {{group: string, name: string, version: string, classifier: string, extension: string}|undefined}
- *   Undefined when the file is not in the `<name>/<version>/<file>` layout,
- *   has no readable sibling POM, or the POM names another artifactId.
+ *   Undefined when the file is outside the Coursier cache (`COURSIER_CACHE`
+ *   or the platform default), is not in the `<name>/<version>/<file>`
+ *   layout, has no readable sibling POM, or the POM names another
+ *   artifactId or a group other than its directory path.
  */
 export declare function coordinatesFromSiblingPom(artifactPath: string): {
     group: string;
