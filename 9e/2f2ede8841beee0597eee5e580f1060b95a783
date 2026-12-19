@@ -1,0 +1,37 @@
+docs/CDX_CONVERT.md
+  s_2b6df7ea5f3677::t_a34d579fa12e4d 294-305
+lib/stages/postgen/spdxConverter.js
+  s_2b6df7ea5f3677::t_049fe81adab7aa 1100-1106
+lib/stages/postgen/spdxConverter.poku.js
+  s_2b6df7ea5f3677::t_4b3dcdf46cc711 326,478,1192-1195,1206-1270
+lib/stages/postgen/spdxLicensing.js
+  s_2b6df7ea5f3677::t_5b595dcd93481d 4,179-199,222-224,240-244,247-248,251-252,324-332,334-338
+lib/stages/postgen/spdxLicensing.poku.js
+  s_2b6df7ea5f3677::t_f382805b91bdbf 166-206
+test/data/spdx-export/edge-cases.cdx.json
+  s_2b6df7ea5f3677::t_9c67e9cc41cb40 273-311
+types/lib/stages/postgen/spdxConverter.d.ts.map
+  s_2b6df7ea5f3677::t_08a66b85d7550d 1
+types/lib/stages/postgen/spdxLicensing.d.ts
+  s_2b6df7ea5f3677::t_64dca669a79e5d 28-30
+types/lib/stages/postgen/spdxLicensing.d.ts.map
+  s_2b6df7ea5f3677::t_201b5bd5b08865 1
+types/lib/validator/bomValidator.d.ts.map
+  s_2b6df7ea5f3677::t_98b1fdc7a63865 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "9e2f2ede8841beee0597eee5e580f1060b95a783",
+  "prompts": {},
+  "sessions": {
+    "s_2b6df7ea5f3677": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f470dd78-49ab-4e7e-8cd5-afd9508aae86",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
