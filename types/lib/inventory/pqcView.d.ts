@@ -1,6 +1,7 @@
 /**
  * The post-quantum migration view over a CBOM (#4969): the NSA advisory's
- * six actions as groups over the same facts the rules read, a diff of two
+ * six actions as groups over the same facts the rules read, a group for the
+ * certificates the algorithm tables cannot assess, a diff of two
  * CBOMs by asset identity, and the flat CSV inventory shape a federal
  * inventory memo asks for. Pure functions over a parsed BOM; the REPL and
  * the audit reporters render them.
@@ -30,7 +31,8 @@ export declare const PQC_MIGRATION_ACTIONS: readonly {
  * can group findings the way the `.pqc` view groups assets: the TLS rules
  * under the TLS action, the certificate and signing rules under the CA and
  * re-issue actions, the SSH and CNSA rules under updating software and
- * triage.
+ * triage, and the Go toolchain rules (checksum-database signatures and
+ * tlsauth=pq) under updating software.
  */
 export declare const PQC_RULE_ACTIONS: Readonly<{
     "PQC-001": "tls";
@@ -43,9 +45,11 @@ export declare const PQC_RULE_ACTIONS: Readonly<{
     "PQC-008": "resign";
     "PQC-009": "update";
     "PQC-010": "triage";
+    "PQC-011": "update";
+    "PQC-012": "update";
 }>;
 /**
- * Groups a CBOM's migration items under the six advisory actions.
+ * Groups a CBOM's migration items under the advisory actions.
  *
  * @param {Object} bomJson Parsed BOM
  * @returns {Array<{id: string, title: string, detail: string, items: Object[]}>}

@@ -181,7 +181,10 @@ export declare function parseCloudBuildData(cbwData: string): Object[];
  * and parent component dependencies.
  *
  * Supports both the legacy `graph_lock.nodes` format (Conan 1.x) and the newer
- * `requires` format (Conan 2.x).
+ * `requires` format (Conan 2.x). A Conan 2.x lock lists its build, Python and
+ * configuration requirements beside the host requirements, and a Conan 1.x
+ * lock marks a node the graph reaches only through `build_requires` edges as
+ * optional, since only the host requirements ship.
  *
  * @param {string} conanLockData Raw JSON string of the Conan lock file
  * @returns {{ pkgList: Object[], dependencies: Object, parentComponentDependencies: string[] }}
@@ -193,6 +196,17 @@ export declare function parseConanLockData(conanLockData: string): {
 };
 /**
  * Parse a Conan conanfile.txt and extract required and optional packages.
+ *
+ * Package references are read only inside a requirement section:
+ * `[requires]` scopes its references required, and `[tool_requires]`,
+ * `[test_requires]` and `[build_requires]` scope theirs optional, since tool
+ * and test requirements do not ship with the product. Any other section
+ * header, matched as the whole line, ends the requirement section. A `#` that
+ * follows whitespace begins a comment, while one attached to the reference
+ * names its recipe revision. A reference whose version is a range
+ * expression, such as `fmt/[>=10 <11]`, constrains rather than pins, so its
+ * component carries no version and keeps the range in the
+ * `cdx:conan:declaredVersionRange` property.
  *
  * @param {string} conanData Raw text contents of a conanfile.txt
  * @returns {Object[]} Array of package objects with purl, name, version, and scope

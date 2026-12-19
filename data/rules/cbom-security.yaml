@@ -451,7 +451,7 @@
 
 - id: CBC-007
   name: "Unrecognised certificate algorithm"
-  description: "The key or signature algorithm is named only by its dotted OID, which means a composite, pre-standard or otherwise unregistered algorithm the inventory cannot classify. A certificate whose signature OID sits in neither the post-quantum nor the classical table and whose algorithm carries no name is reported here, so an OID the registry data or the algorithm asset names (id-alg-unsigned, id-alg-mtcProof) is not re-reported as unrecognised; a signature stated as a dotted OID with no OID property lands here as before. PLAN assigns this rule info severity; the rule engine's lowest level is low."
+  description: "The key or signature algorithm is named only by its dotted OID, or the certificate's signature OID is in neither the post-quantum nor the classical table and has no name, which means a composite, pre-standard or otherwise unregistered algorithm the inventory cannot classify. An OID that the OID registry data or the referenced algorithm asset names, such as id-alg-unsigned or id-alg-mtcProof, is not reported. PLAN assigns this rule info severity; the rule engine's lowest level is low."
   severity: low
   category: cbom-security
   dry-run-support: full
@@ -480,7 +480,7 @@
     {
       "bomRef": $firstNonEmpty($."bom-ref", bom.serialNumber)
     }
-  message: "'{{ name }}' uses an algorithm named only by its OID '{{ $firstNonEmpty($prop($, 'cdx:crypto:signatureAlgorithm'), name) }}'"
+  message: "'{{ name }}' uses an algorithm named only by its OID '{{ $firstNonEmpty($prop($, 'cdx:crypto:signatureAlgorithm'), $prop($, 'cdx:crypto:signatureAlgorithmOid'), name) }}'"
   mitigation: "Identify the algorithm behind the OID and confirm it is an approved one for this use."
   evidence: |
     {

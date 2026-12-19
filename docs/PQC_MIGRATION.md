@@ -33,7 +33,7 @@ The BOM carries one `cryptographic-asset` component per algorithm,
 certificate, protocol and key, each with its occurrences. `.pqc` in the
 REPL (`cdxi`) groups the inventory by the actions below and prints the
 step each group calls for; `.pqc <action>` (`inventory`, `tls`, `ca`,
-`resign`, `update` or `triage`) lists every item of one action. A BOM
+`resign`, `update`, `triage` or `unassessed`) lists every item of one action. A BOM
 another tool wrote is classified on read, as a direct audit does. "Not assessed" is stated, never implied: a
 document with no `cdx:crypto:coverage:*` fact and no evidence status may
 simply not have looked (see action 6).
@@ -81,12 +81,13 @@ from the shared table on both the Node reader and trustinspector paths.
 The `.pqc` view's third group lists the certificates whose migration is
 actionable: classical-signed certificates to re-issue under a post-quantum
 or composite signer, and post-quantum-signed certificates that bind a
-classical public key to re-key. A certificate whose signature OID no
-algorithm table classifies, or that states no signature at all
-(id-alg-unsigned, RFC 9925; id-alg-mtcProof of the Merkle tree
-certificate draft), is not called classical: it lands in the seventh
-group, "Certificates the algorithm tables cannot assess", whose note says
-which of the two cases it is.
+classical public key to re-key. A certificate whose signature OID neither
+algorithm table classifies (such as id-alg-mtcProof of the Merkle tree
+certificate draft), one that states it carries no signature
+(id-alg-unsigned, RFC 9925), and one for which the BOM names no signature
+algorithm are not called classical: they are listed in the seventh group,
+"Certificates the algorithm tables cannot assess", with a note that says
+which case applies.
 
 ```bash
 cdxi> .certs
@@ -232,15 +233,13 @@ cdxi> .cryptocsv
 
 ## 7. Certificates the algorithm tables cannot assess
 
-A certificate the signature tables cannot classify is reported as
-unassessed, not as classical: an unknown signature OID, an unsigned
-certificate (id-alg-unsigned, RFC 9925, whose signatureValue is empty), a
-Merkle tree certificate proof (id-alg-mtcProof of
-draft-ietf-plants-merkle-tree-certs), and a certificate that states no
-signature algorithm at all land in the `.pqc` view's seventh group, so a
-re-issue list never tells you to re-issue a certificate that carries no
-classical signature. The audit reports the same facts as CBC-007
-(unrecognised algorithm) when no name for the OID exists.
+A certificate is listed here, and not in the re-issue list, when its
+signature cannot be called classical: its signature OID is in neither the
+post-quantum nor the classical table (a Merkle tree certificate proof,
+id-alg-mtcProof of draft-ietf-plants-merkle-tree-certs, or a pre-standard
+scheme), it states that it carries no signature (id-alg-unsigned, RFC 9925),
+or the BOM names no signature algorithm for it. The audit reports a
+signature OID that has no name as CBC-007 (unrecognised algorithm).
 
 ## References
 

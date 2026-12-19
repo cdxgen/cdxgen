@@ -715,7 +715,7 @@ const args = _yargs
     type: "string",
     choices: ["all", "reachable"],
     description:
-      "Dependency-flow mode of the dosai data-flow and crypto analysis of .NET projects. all keeps every flow dosai computes, reachable keeps only the flows that reach the records dosai reports. Defaults to the DOSAI_DEPENDENCY_FLOWS environment variable, and to dosai's own default when neither is set.",
+      "Which package methods the dosai data-flow and crypto analysis of .NET projects follows: all analyses every method of the package assemblies, reachable only the methods the application's code reaches, which is much faster but can miss a flow. Defaults to the DOSAI_DEPENDENCY_FLOWS environment variable, and to dosai's own default when neither is set.",
   })
   .option("include-crypto-node-modules", {
     type: "boolean",

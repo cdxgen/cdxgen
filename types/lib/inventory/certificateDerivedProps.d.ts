@@ -2,8 +2,8 @@
  * The cdx:crypto: certificate facts a BOM written by another tool states
  * only in CycloneDX fields (cdxgen/cdxgen#5058). The certificate rules and
  * the post-quantum views read `cdx:crypto:certRole`,
- * `cdx:crypto:publicKeyAlgorithmOid` and
- * `cdx:crypto:signatureAlgorithmOid`, which cdxgen writes itself. A CBOM
+ * `cdx:crypto:publicKeyAlgorithmOid`, `cdx:crypto:signatureAlgorithmOid` and
+ * `cdx:crypto:signatureAlgorithm`, which cdxgen writes itself. A CBOM
  * that carries the same facts as
  * `certificateProperties.relatedCryptographicAssets` (and the deprecated
  * `signatureAlgorithmRef`/`subjectPublicKeyRef` in 1.6 documents) plus the
@@ -16,23 +16,27 @@
  * normalized spelling.
  */
 /**
- * The certRole, publicKeyAlgorithmOid and signatureAlgorithmOid a
- * certificate component states in CycloneDX fields, each undefined when
- * the document does not say. The signature OID comes from the
- * `algorithm` related asset (falling back to the deprecated
+ * The certRole, publicKeyAlgorithmOid, signatureAlgorithmOid and
+ * signatureAlgorithm a certificate component states in CycloneDX fields,
+ * each undefined when the document does not say. The signature OID comes
+ * from the `algorithm` related asset (falling back to the deprecated
  * `signatureAlgorithmRef`); the public key OID from the `publicKey`
  * related asset (falling back to `subjectPublicKeyRef`); the role from
- * the `basicConstraints` extension and the issuer and subject names.
+ * the `basicConstraints` extension and the issuer and subject names. The
+ * signature name is the algorithm asset's own name, falling back to the
+ * algorithm tables for the OID, which names a scheme the tables do not
+ * know by its dotted OID.
  *
  * @param {Object} certificate A certificate component
  * @param {Map} [byRef] bom-ref to component map used to resolve references
- * @returns {{certRole: (string|undefined), publicKeyAlgorithmOid: (string|undefined), signatureAlgorithmOid: (string|undefined)}}
+ * @returns {{certRole: (string|undefined), publicKeyAlgorithmOid: (string|undefined), signatureAlgorithmOid: (string|undefined), signatureAlgorithm: (string|undefined)}}
  *   the derived facts
  */
 export declare function derivedCertificateFacts(certificate: Object, byRef?: Map<any, any>): {
     certRole: (string | undefined);
     publicKeyAlgorithmOid: (string | undefined);
     signatureAlgorithmOid: (string | undefined);
+    signatureAlgorithm: (string | undefined);
 };
 /**
  * The value of a `cdx:crypto:` certificate property, derived from the
