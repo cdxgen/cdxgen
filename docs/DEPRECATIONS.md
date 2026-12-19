@@ -61,7 +61,7 @@ Already gone; listed so an upgrade failure is diagnosable.
 | Node.js < 24                                   | Node.js >= 24                                                          |
 | CycloneDX 1.4/1.5 as a **target** spec version | 1.6 or 1.7. Downgrade _output_ to 1.4/1.5 still works                  |
 | `ghcr.io/cyclonedx/*` images                   | `ghcr.io/cdxgen/*`: see [MIGRATING-TO-V13.md](../MIGRATING-TO-V13.md) |
-| `@cyclonedx/cdxgen` on npm                     | `@cdxgen/cdxgen`                                                       |
+| `@cyclonedx/cdxgen` as the npm package name    | `@cdxgen/cdxgen`. v12 keeps the old name, see [README](../README.md)   |
 | Node.js 20 container images                    | `cdxgen-alpine-node24`                                                 |
 | `cheerio` dependency                           | Internal extractor; no user-visible change                             |
 

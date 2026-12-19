@@ -174,7 +174,7 @@ upgrade to Node 24 (current LTS) or Node 26 before installing v13.
 
 | cdxgen | Minimum Node | Notes                             |
 | ------ | ------------ | --------------------------------- |
-| v12    | 20           | End of maintenance once v13 ships |
+| v12    | 20           | Fixes until July 2027 (planned)   |
 | v13    | 24           | Active development target         |
 
 ## CycloneDX spec version changes
