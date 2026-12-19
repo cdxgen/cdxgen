@@ -1459,7 +1459,7 @@ cdxgenRepl.defineCommand("certs", {
   },
 });
 cdxgenRepl.defineCommand("pqc", {
-  help: `print the post-quantum migration view: the six advisory actions, then class, CNSA status, replacement and agility per algorithm. .pqc <action> lists every item of one action (${PQC_MIGRATION_ACTIONS.map((action) => action.id).join(", ")})`,
+  help: `print the post-quantum migration view: the advisory actions, then class, CNSA status, replacement and agility per algorithm. .pqc <action> lists every item of one action (${PQC_MIGRATION_ACTIONS.map((action) => action.id).join(", ")})`,
   action(actionId) {
     const interactiveBom = getInteractiveBom();
     if (!interactiveBom) {

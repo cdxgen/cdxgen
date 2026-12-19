@@ -1,0 +1,199 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "serialNumber": "urn:uuid:3f2b7a1e-8c4d-4e5a-9b6f-0a1c2d3e4f5a",
+  "version": 1,
+  "metadata": {
+    "component": {
+      "type": "application",
+      "name": "mtc-unsigned-sample",
+      "bom-ref": "pkg:generic/mtc-unsigned-sample@1.0.0"
+    }
+  },
+  "components": [
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ML-DSA-65@2.16.840.1.101.3.4.3.18",
+      "name": "ML-DSA-65",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "oid": "2.16.840.1.101.3.4.3.18"
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/SHA256-RSA@1.2.840.113549.1.1.11",
+      "name": "SHA256-RSA",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "oid": "1.2.840.113549.1.1.11"
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/id-alg-mtcProof@1.3.6.1.5.5.7.6.67",
+      "name": "id-alg-mtcProof",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "oid": "1.3.6.1.5.5.7.6.67"
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/id-alg-unsigned@1.3.6.1.5.5.7.6.36",
+      "name": "id-alg-unsigned",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "oid": "1.3.6.1.5.5.7.6.36"
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/unregistered-sig@1.3.6.1.4.1.99999.1",
+      "name": "1.3.6.1.4.1.99999.1",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "oid": "1.3.6.1.4.1.99999.1"
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/key/RSA-2048@1.2.840.113549.1.1.1",
+      "name": "RSA-2048 public key",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "oid": "1.2.840.113549.1.1.1",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/key/Ed25519@1.3.101.112",
+      "name": "Ed25519 public key",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "oid": "1.3.101.112",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "certificate/mtc-ca",
+      "name": "mtc-ca",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "CN=mtc-ca",
+          "issuerName": "CN=mtc-ca",
+          "notValidAfter": "2040-01-01T00:00:00Z",
+          "certificateExtensions": [
+            {
+              "commonExtensionName": "basicConstraints",
+              "commonExtensionValue": "critical, CA:TRUE"
+            }
+          ],
+          "relatedCryptographicAssets": [
+            { "type": "public-key", "ref": "crypto/key/Ed25519@1.3.101.112" },
+            { "type": "algorithm", "ref": "crypto/algorithm/id-alg-mtcProof@1.3.6.1.5.5.7.6.67" }
+          ]
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "certificate/site-example",
+      "name": "site.example (simulated)",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "CN=site.example",
+          "issuerName": "CN=mtc-ca",
+          "notValidAfter": "2038-06-01T00:00:00Z",
+          "certificateExtensions": [
+            {
+              "commonExtensionName": "basicConstraints",
+              "commonExtensionValue": "CA:FALSE"
+            }
+          ],
+          "relatedCryptographicAssets": [
+            { "type": "public-key", "ref": "crypto/algorithm/ML-DSA-65@2.16.840.1.101.3.4.3.18" },
+            { "type": "algorithm", "ref": "crypto/algorithm/unregistered-sig@1.3.6.1.4.1.99999.1" }
+          ]
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "certificate/unsigned-server",
+      "name": "unsigned-server.example",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "CN=unsigned-server.example",
+          "issuerName": "CN=mtc-ca",
+          "notValidAfter": "2038-06-01T00:00:00Z",
+          "certificateExtensions": [
+            {
+              "commonExtensionName": "basicConstraints",
+              "commonExtensionValue": "CA:FALSE"
+            }
+          ],
+          "relatedCryptographicAssets": [
+            { "type": "public-key", "ref": "crypto/key/RSA-2048@1.2.840.113549.1.1.1" },
+            { "type": "algorithm", "ref": "crypto/algorithm/id-alg-unsigned@1.3.6.1.5.5.7.6.36" }
+          ]
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "certificate/hybrid-control",
+      "name": "hybrid-control.example",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "CN=hybrid-control.example",
+          "issuerName": "CN=mtc-ca",
+          "notValidAfter": "2038-06-01T00:00:00Z",
+          "certificateExtensions": [
+            {
+              "commonExtensionName": "basicConstraints",
+              "commonExtensionValue": "CA:FALSE"
+            }
+          ],
+          "relatedCryptographicAssets": [
+            { "type": "public-key", "ref": "crypto/algorithm/ML-DSA-65@2.16.840.1.101.3.4.3.18" },
+            { "type": "algorithm", "ref": "crypto/algorithm/SHA256-RSA@1.2.840.113549.1.1.11" }
+          ]
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "certificate/classical-leaf",
+      "name": "classical-leaf.example",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "CN=classical-leaf.example",
+          "issuerName": "CN=mtc-ca",
+          "notValidAfter": "2038-06-01T00:00:00Z",
+          "certificateExtensions": [
+            {
+              "commonExtensionName": "basicConstraints",
+              "commonExtensionValue": "CA:FALSE"
+            }
+          ],
+          "relatedCryptographicAssets": [
+            { "type": "public-key", "ref": "crypto/key/RSA-2048@1.2.840.113549.1.1.1" },
+            { "type": "algorithm", "ref": "crypto/algorithm/SHA256-RSA@1.2.840.113549.1.1.11" }
+          ]
+        }
+      }
+    }
+  ]
+}

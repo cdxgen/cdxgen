@@ -273,6 +273,14 @@ For .NET projects, `evinse` uses the bundled `dosai` helper from `@cdxgen/cdxgen
 - `dosai methods` adds occurrence evidence from package reachability and method-call slices.
 - `dosai ApiEndpoints` are converted into CycloneDX `services` for SaaSBOM views.
 - `dosai dataflows` adds call-stack evidence when `--with-data-flow` is used.
+- `--dosai-dependency-flows` chooses which package methods the `dosai dataflows`
+  and `dosai crypto` runs follow. `all` analyses every method of the package
+  assemblies; `reachable` only the methods the application's code reaches.
+  On the sample in cdxgen/cdxgen#4981, `reachable` took 21 s against 5 min 50 s
+  for `all`, but it can miss a flow, such as the one in
+  owasp-dep-scan/dosai#158, so no cdxgen profile changes dosai's default.
+  `DOSAI_DEPENDENCY_FLOWS` sets the same choice from the environment, and a
+  dosai build that predates the flag runs with its own mode after one warning.
 - `--profile research` enables both data-flow and crypto analysis for .NET projects.
 - dosai schema 5.0.0 (.NET 11 / C# 15) outputs are consumed as-is: the schema
   change over 4.x is additive, so occurrence, call-stack, service, and crypto

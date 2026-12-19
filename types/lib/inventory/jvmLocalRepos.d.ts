@@ -167,6 +167,27 @@ export declare function splitArtifactFileName(fileName: string, name: string, ve
     extension: string;
 } | undefined;
 /**
+ * Coordinates of an artifact in the Coursier cache, read from the POM beside
+ * it. Coursier stores a download as
+ * `<cache>/v1/<protocol>/[<user>@]<host>/<repo path>/<group path>/<name>/<version>/<name>-<version>[-<classifier>].<ext>`,
+ * and the repository prefix and the group path cannot be told apart from the
+ * path alone, so the POM states the coordinates.
+ *
+ * @param {string} artifactPath Path of a jar or other artifact in the cache.
+ * @returns {{group: string, name: string, version: string, classifier: string, extension: string}|undefined}
+ *   Undefined when the file is outside the Coursier cache (`COURSIER_CACHE`
+ *   or the platform default), is not in the `<name>/<version>/<file>`
+ *   layout, has no readable sibling POM, or the POM names another
+ *   artifactId or a group other than its directory path.
+ */
+export declare function coordinatesFromSiblingPom(artifactPath: string): {
+    group: string;
+    name: string;
+    version: string;
+    classifier: string;
+    extension: string;
+} | undefined;
+/**
  * Infer Maven coordinates from where an artifact sits on disk.
  *
  * Paths inside a configured Maven repository or Gradle cache are read by

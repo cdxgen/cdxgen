@@ -105,7 +105,10 @@ export declare function buildDosaiPurlAliasMap(components?: Object[], options?: 
 /**
  * Choose among the components that share a file name (two versions of a
  * package ship the same DLLs): the only one, else the one whose project
- * directory is nearest the record's location.
+ * directory is nearest the record's location. The only candidate still loses
+ * a record whose owning project has restore output that names other projects,
+ * since that project pruned the package (see
+ * {@link locationRestoresCandidate}).
  *
  * @param {Iterable<string>} purls Candidate component purls, a collection that is
  *        not changed once passed
@@ -119,10 +122,12 @@ export declare function pickDosaiComponentByLocation(purls: Iterable<string>, pu
  *
  * The exact purl wins, then the same package at the same version (ids compare
  * case-insensitively). A versionless purl, or a version the BOM does not hold,
- * maps to the package's only component when it has one. When the BOM holds
- * several versions, the record's location picks the version of the project
- * that file belongs to; without a location that settles it the purl maps to
- * nothing rather than to an arbitrary version (issue dosai#72).
+ * maps to the package's only component when it has one, unless the record's
+ * location names a project whose restore output says it pruned the package, in
+ * which case the record maps to nothing (see {@link locationRestoresCandidate}).
+ * When the BOM holds several versions, the record's location picks the version
+ * of the project that file belongs to; without a location that settles it the
+ * purl maps to nothing rather than to an arbitrary version (issue dosai#72).
  *
  * @param {string} purl Purl reported by dosai
  * @param {Map<string, string>} purlAliasMap Alias map built by buildDosaiPurlAliasMap

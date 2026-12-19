@@ -258,20 +258,32 @@ export declare function dosaiRunWasStopped(outputFile: string): boolean;
  */
 export declare function dosaiFailureReported(outputFile: string): boolean;
 /**
+ * The dependency-flow mode a dosai dataflows or crypto run is asked for: the
+ * `--dosai-dependency-flows` option, or the `DOSAI_DEPENDENCY_FLOWS` default,
+ * or none, which leaves dosai's own default in place. A value outside the two
+ * modes dosai knows is ignored with a warning, because passing it would only
+ * be rejected.
+ *
+ * @param {Object} [options] Options carrying dosaiDependencyFlows
+ * @returns {string|undefined} "all" or "reachable", or undefined
+ */
+export declare function dosaiDependencyFlowsArgument(options?: Object): string | undefined;
+/**
  * Run a dosai subcommand ("methods", "dataflows", or "crypto") against a source
  * tree and write its JSON output to the given file.
  *
  * Flags cdxgen adds for its own benefit that an older dosai may not know
- * (--exclude, --sections, --crypto-dataflows) are optional: when dosai reports
- * them as unknown, every rejected one is dropped in a single retry, later runs
- * of the same executable skip them up front, and dropping is reported once
- * (a warning for --exclude, whose loss changes results; a debug line for the
- * size-only flags). A run that rejects anything else has simply failed.
+ * (--exclude, --sections, --crypto-dataflows, --dependency-flows) are optional:
+ * when dosai reports them as unknown, every rejected one is dropped in a single
+ * retry, later runs of the same executable skip them up front, and dropping is
+ * reported once (a warning for --exclude and --dependency-flows, whose loss
+ * changes results; a debug line for the size-only flags). A run that rejects
+ * anything else has simply failed.
  *
  * @param {string} command Dosai subcommand to execute
  * @param {string} src Source directory to analyze
  * @param {string} outputFile Path where the dosai JSON output is written
- * @param {Object} [options] Options carrying dosaiCommand, dataFlowPatterns, patternPacks, exclude globs, or dosaiMethodsSections
+ * @param {Object} [options] Options carrying dosaiCommand, dataFlowPatterns, patternPacks, exclude globs, dosaiDependencyFlows, or dosaiMethodsSections
  * @returns {boolean} True when the command succeeded and produced the output file, false otherwise
  */
 export declare function runDosaiCommand(command: string, src: string, outputFile: string, options?: Object): boolean;

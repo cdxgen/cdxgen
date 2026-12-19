@@ -4,7 +4,13 @@
   "opensta/4.0.0#765a7eed989e624c762a73291d712b14%1753176507.254",
   "cudd/3.0.0#9a819868ee37728bff063a7b39333b54%1753175752.342"
  ],
- "build_requires": [],
- "python_requires": [],
- "config_requires": []
+ "build_requires": [
+  "cmake/3.28.1#f1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6%1753176507.254"
+ ],
+ "python_requires": [
+  "conan-tools/1.2.0@acme/stable#a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6%1753176507.254"
+ ],
+ "config_requires": [
+  "config-helper/0.9.0#b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6%1753176507.254"
+ ]
 }

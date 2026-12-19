@@ -426,7 +426,7 @@
 
 - id: CBC-006
   name: "Post-quantum key certified with a classical signature"
-  description: "The certificate's public key is a row of the shared post-quantum algorithm table (the FIPS 203/204/205 sets and their pre-hash forms, the RFC 10073 composites, and the stateful hash-based signatures HSS/LMS, XMSS and XMSS^MT) but its signature algorithm is classical, so the authentication of that key is only as strong as the classical signature."
+  description: "The certificate's public key is a row of the shared post-quantum algorithm table (the FIPS 203/204/205 sets and their pre-hash forms, the RFC 10073 composites, and the stateful hash-based signatures HSS/LMS, XMSS and XMSS^MT) but its signature algorithm is a known classical scheme, so the authentication of that key is only as strong as the classical signature. A signature the tables cannot classify is not thereby classical; CBC-007 reports it instead."
   severity: medium
   category: cbom-security
   dry-run-support: full
@@ -435,13 +435,13 @@
       cryptoProperties.assetType = 'certificate'
       and $quantumResistantOid($prop($, 'cdx:crypto:publicKeyAlgorithmOid'))
       and $prop($, 'cdx:crypto:signatureAlgorithmOid') != null
-      and $not($quantumResistantOid($prop($, 'cdx:crypto:signatureAlgorithmOid')))
+      and $classicalSignatureOid($prop($, 'cdx:crypto:signatureAlgorithmOid'))
     ]
   location: |
     {
       "bomRef": $firstNonEmpty($."bom-ref", bom.serialNumber)
     }
-  message: "Certificate '{{ name }}' binds a post-quantum key with the classical signature '{{ $prop($, 'cdx:crypto:signatureAlgorithm') }}'"
+  message: "Certificate '{{ name }}' binds a post-quantum key with the classical signature '{{ $firstNonEmpty($prop($, 'cdx:crypto:signatureAlgorithm'), $prop($, 'cdx:crypto:signatureAlgorithmOid')) }}'"
   mitigation: "Re-issue the certificate under a post-quantum or composite signature scheme once one is standardised for your chain."
   evidence: |
     {
@@ -451,13 +451,23 @@
 
 - id: CBC-007
   name: "Unrecognised certificate algorithm"
-  description: "The key or signature algorithm is named only by its dotted OID, which means a composite, pre-standard or otherwise unregistered algorithm the inventory cannot classify. PLAN assigns this rule info severity; the rule engine's lowest level is low."
+  description: "The key or signature algorithm is named only by its dotted OID, or the certificate's signature OID is in neither the post-quantum nor the classical table and has no name, which means a composite, pre-standard or otherwise unregistered algorithm the inventory cannot classify. An OID that the OID registry data or the referenced algorithm asset names, such as id-alg-unsigned or id-alg-mtcProof, is not reported. PLAN assigns this rule info severity; the rule engine's lowest level is low."
   severity: low
   category: cbom-security
   dry-run-support: full
   condition: |
     components[
       (
+        cryptoProperties.assetType = 'certificate'
+        and $prop($, 'cdx:crypto:signatureAlgorithmOid') != null
+        and $not($quantumResistantOid($prop($, 'cdx:crypto:signatureAlgorithmOid')))
+        and $not($classicalSignatureOid($prop($, 'cdx:crypto:signatureAlgorithmOid')))
+        and (
+          $prop($, 'cdx:crypto:signatureAlgorithm') = null
+          or $match($safeStr($prop($, 'cdx:crypto:signatureAlgorithm')), /^[0-9]+(\.[0-9]+)+$/)
+        )
+      )
+      or (
         cryptoProperties.assetType = 'certificate'
         and $match($safeStr($prop($, 'cdx:crypto:signatureAlgorithm')), /^[0-9]+(\.[0-9]+)+$/)
       )
@@ -470,7 +480,7 @@
     {
       "bomRef": $firstNonEmpty($."bom-ref", bom.serialNumber)
     }
-  message: "'{{ name }}' uses an algorithm named only by its OID '{{ $firstNonEmpty($prop($, 'cdx:crypto:signatureAlgorithm'), name) }}'"
+  message: "'{{ name }}' uses an algorithm named only by its OID '{{ $firstNonEmpty($prop($, 'cdx:crypto:signatureAlgorithm'), $prop($, 'cdx:crypto:signatureAlgorithmOid'), name) }}'"
   mitigation: "Identify the algorithm behind the OID and confirm it is an approved one for this use."
   evidence: |
     {

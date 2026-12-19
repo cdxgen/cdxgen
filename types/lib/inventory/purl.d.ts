@@ -413,7 +413,10 @@ export declare function locateGenericPackage(apkg: object): object;
  *
  * Accepts references such as `name/version@user/channel#recipe_revision` and
  * returns a `[purl, name, version]` tuple, or `[null, null, null]` when the
- * reference cannot be parsed.
+ * reference cannot be parsed. A reference whose version is a range
+ * expression, such as `fmt/[>=10 <11]`, names no version: its purl carries no
+ * version and the range expression itself is returned in the version element,
+ * so a caller can record it as the constraint the manifest declares.
  *
  * @param {string} conanPkgRef Conan package reference
  * @returns {(string|null)[]} Tuple of purl string, package name, and version

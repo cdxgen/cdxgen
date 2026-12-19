@@ -62,6 +62,32 @@ declare const SIGNATURE_NAMES_BY_OID: {
     "1.2.156.10197.1.501": string;
     "1.2.156.10197.1.504": string;
 };
+/**
+ * Whether an OID names a classical signature algorithm the tables know.
+ * The complement of the post-quantum and classical tables together is not
+ * classical: it holds the schemes no table classifies, and the OIDs that
+ * state no signature at all.
+ *
+ * @param {string} oid dotted algorithm OID
+ * @returns {boolean} true when the OID is a known classical signature algorithm
+ */
+export declare function isClassicalSignatureAlgorithmOid(oid: string): boolean;
+/**
+ * Whether an OID states that a certificate carries no signature.
+ *
+ * @param {string} oid dotted algorithm OID
+ * @returns {boolean} true when the OID names the absence of a signature
+ */
+export declare function isNoSignatureAlgorithmOid(oid: string): boolean;
+/**
+ * Whether an OID names a classical key-pair algorithm the tables know. The
+ * agreement-only OIDs (X25519, X448) and the schemes no table knows are
+ * not key pairs a certificate re-key moves.
+ *
+ * @param {string} oid dotted algorithm OID
+ * @returns {boolean} true when the OID is a known classical key algorithm
+ */
+export declare function isClassicalKeyAlgorithmOid(oid: string): boolean;
 export { KEY_NAMES_BY_OID, SIGNATURE_NAMES_BY_OID };
 /**
  * Build the bom-ref of an algorithm identity. The parameter set is the part

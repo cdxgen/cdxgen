@@ -31,9 +31,9 @@ cdxi> .pqc tls
 
 The BOM carries one `cryptographic-asset` component per algorithm,
 certificate, protocol and key, each with its occurrences. `.pqc` in the
-REPL (`cdxi`) groups the inventory by the six actions below and prints the
+REPL (`cdxi`) groups the inventory by the actions below and prints the
 step each group calls for; `.pqc <action>` (`inventory`, `tls`, `ca`,
-`resign`, `update` or `triage`) lists every item of one action. A BOM
+`resign`, `update`, `triage` or `unassessed`) lists every item of one action. A BOM
 another tool wrote is classified on read, as a direct audit does. "Not assessed" is stated, never implied: a
 document with no `cdx:crypto:coverage:*` fact and no evidence status may
 simply not have looked (see action 6).
@@ -77,6 +77,17 @@ Certificates are inventoried with subject, issuer, validity, signature
 algorithm and public-key algorithm. Transitional and composite
 certificates (ML-DSA-signed classical keys, LMS/XMSS roots) are classified
 from the shared table on both the Node reader and trustinspector paths.
+
+The `.pqc` view's third group lists the certificates whose migration is
+actionable: classical-signed certificates to re-issue under a post-quantum
+or composite signer, and post-quantum-signed certificates that bind a
+classical public key to re-key. A certificate whose signature OID neither
+algorithm table classifies (such as id-alg-mtcProof of the Merkle tree
+certificate draft), one that states it carries no signature
+(id-alg-unsigned, RFC 9925), and one for which the BOM names no signature
+algorithm are not called classical: they are listed in the seventh group,
+"Certificates the algorithm tables cannot assess", with a note that says
+which case applies.
 
 ```bash
 cdxi> .certs
@@ -133,7 +144,7 @@ image is named by the reference the scan recorded in
 container subject's name when none was recorded. An SSH implementation with a classical default joins the update action
 of the `.pqc` view beside the libraries that are not ready, and
 `cdx-audit --report markdown` groups the `cbom-pqc` findings under
-the same six actions.
+the same actions.
 The audit
 mitigations render the concrete step: the version to move to, the
 configuration line to change, or the replacement API and runtime.
@@ -219,6 +230,16 @@ Progress between releases is a diff, not a new inventory:
 cdxi> .pqcdiff old-cbom.json
 cdxi> .cryptocsv
 ```
+
+## 7. Certificates the algorithm tables cannot assess
+
+A certificate is listed here, and not in the re-issue list, when its
+signature cannot be called classical: its signature OID is in neither the
+post-quantum nor the classical table (a Merkle tree certificate proof,
+id-alg-mtcProof of draft-ietf-plants-merkle-tree-certs, or a pre-standard
+scheme), it states that it carries no signature (id-alg-unsigned, RFC 9925),
+or the BOM names no signature algorithm for it. The audit reports a
+signature OID that has no name as CBC-007 (unrecognised algorithm).
 
 ## References
 
