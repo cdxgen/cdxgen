@@ -1,0 +1,33 @@
+.github/workflows/repotests-quick.yml
+  s_2b6df7ea5f3677::t_59ff92408c3598 125-129
+docs/CDX_CONVERT.md
+  s_2b6df7ea5f3677::t_1b54b3709fb65c 297-298,304-305
+lib/stages/postgen/spdxConverter.js
+  s_2b6df7ea5f3677::t_ff8e6338476848 5,728-737,856-876,879-881,887,890-891
+lib/stages/postgen/spdxConverter.poku.js
+  s_2b6df7ea5f3677::t_215eb8f3bc9536 1-3,1036-1328
+test/data/spdx-export/edge-cases.cdx.json
+  s_2b6df7ea5f3677::t_66cbd361bea857 1-292
+test/data/spdx-licence-lab/package-lock.json
+  s_2b6df7ea5f3677::t_83f25cdc3d0865 1-31
+test/data/spdx-licence-lab/package.json
+  s_2b6df7ea5f3677::t_5e2ca5417c92af 1
+types/lib/stages/postgen/spdxConverter.d.ts.map
+  s_2b6df7ea5f3677::t_d7e6db662dd33c 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "67022ea1ba835bf435cce03686c88953d7d38a02",
+  "prompts": {},
+  "sessions": {
+    "s_2b6df7ea5f3677": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f470dd78-49ab-4e7e-8cd5-afd9508aae86",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
