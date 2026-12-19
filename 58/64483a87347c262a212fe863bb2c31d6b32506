@@ -1,0 +1,29 @@
+lib/ecosystems/scalacliutils.poku.js
+  s_1ff3791d9fe2c7::t_5954eff7602a05 311-313,414-418,549-551,577-581
+lib/inventory/dosaiParsers.js
+  s_1ff3791d9fe2c7::t_ff371110cc73cf 540-545,556-557
+types/lib/inventory/jvmLocalRepos.d.ts
+  s_1ff3791d9fe2c7::t_66c99e8c9d6bf8 178-181
+lib/inventory/jvmLocalRepos.js
+  s_1ff3791d9fe2c7::t_ff371110cc73cf 828-831,834-837,840-845
+types/lib/inventory/dosaiParsers.d.ts.map
+  s_1ff3791d9fe2c7::t_f496c0630aac9e 1
+types/lib/inventory/jvmLocalRepos.d.ts.map
+  s_1ff3791d9fe2c7::t_11b824bf910c54 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "5864483a87347c262a212fe863bb2c31d6b32506",
+  "prompts": {},
+  "sessions": {
+    "s_1ff3791d9fe2c7": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e70fde9e-0d87-4ef4-9654-d73f4e6bc9b0",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
