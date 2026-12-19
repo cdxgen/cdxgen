@@ -1,0 +1,28 @@
+lib/parsers/pipRequirements.js
+  s_98e4221adb8305::t_9a937206aacd29 5,635-636,639-640,705-711
+types/lib/parsers/pipRequirements.d.ts
+  s_98e4221adb8305::t_5aafc020c84c24 15-16,19-20
+lib/parsers/pipRequirements.poku.js
+  s_98e4221adb8305::t_b224df15aadda1 1-7,203-233,235
+  s_98e4221adb8305::t_37fc13790d1859 234,236-237
+docs/THREAT_MODEL.md
+  s_98e4221adb8305::t_ed61d2232f2090 98
+types/lib/parsers/pipRequirements.d.ts.map
+  s_98e4221adb8305::t_9315f857cc050f 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "c3e026d21e2846d89efd0e6ef61b82f2e58513a2",
+  "prompts": {},
+  "sessions": {
+    "s_98e4221adb8305": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f94d042b-2152-4692-aa26-ef718f2b306a",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
