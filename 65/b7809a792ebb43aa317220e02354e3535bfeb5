@@ -1,0 +1,106 @@
+lib/inventory/jvmLocalRepos.js
+  s_1ff3791d9fe2c7::t_cfb0dc768a620c 846-850,859-871
+  s_1ff3791d9fe2c7::t_e60ed710012c5f 844-845
+  s_1ff3791d9fe2c7::t_e23f38f2f1a5c7 872-873
+docs/PQC_MIGRATION.md
+  s_1ff3791d9fe2c7::t_541474df9c80c5 36,84-90,236-242
+types/lib/ecosystems/parsers-misc.d.ts
+  s_1ff3791d9fe2c7::t_8a19f21a30b4fc 184-187,200-209
+  s_1ff3791d9fe2c7::t_efe887394dd9e8 210
+lib/stages/postgen/auditBom.poku.js
+  s_1ff3791d9fe2c7::t_dfd149afb9a9fd 7907-7965
+types/lib/inventory/dosaiParsers.d.ts
+  s_1ff3791d9fe2c7::t_8a19f21a30b4fc 108-111,125-130
+types/lib/inventory/pqcView.d.ts
+  s_1ff3791d9fe2c7::t_8a19f21a30b4fc 3-4,34-35,48-49,52
+types/lib/audit/reporters.d.ts
+  s_1ff3791d9fe2c7::t_8a19f21a30b4fc 48
+types/lib/inventory/dosai.d.ts
+  s_1ff3791d9fe2c7::t_8a19f21a30b4fc 261-270,276-281,286
+  s_1ff3791d9fe2c7::t_ff5eb61856fd4e 260
+lib/inventory/pqcView.js
+  s_1ff3791d9fe2c7::t_a9a04a6eab6c5b 362-374,484
+lib/inventory/cryptoIdentity.js
+  s_1ff3791d9fe2c7::t_738d0d41c9ffd3 288-301,304-307,309-327,330-332,350
+lib/inventory/cryptoIdentity.poku.js
+  s_1ff3791d9fe2c7::t_494e197233713e 1086-1097
+docs/CLI.md
+  s_1ff3791d9fe2c7::t_c8f4cd9f2f04b8 527-531
+types/lib/ecosystems/scalacliutils.d.ts
+  s_1ff3791d9fe2c7::t_8a19f21a30b4fc 32-38,41-42,48
+lib/inventory/dosaiParsers.js
+  s_1ff3791d9fe2c7::t_e60ed710012c5f 540-542
+  s_1ff3791d9fe2c7::t_15bbb84715a88c 491-506,551-556,629,675,748-774,821-823,825
+docs/EVINSE.md
+  s_1ff3791d9fe2c7::t_c8f4cd9f2f04b8 276-283
+lib/inventory/dosaiParsers.poku.js
+  s_1ff3791d9fe2c7::t_d3bc18fb9cb3fa 297-320,324-378
+  s_1ff3791d9fe2c7::t_e60ed710012c5f 321-323
+data/rules/cbom-security.yaml
+  s_1ff3791d9fe2c7::t_7b977be8f922f2 454,483
+lib/inventory/dosai.js
+  s_1ff3791d9fe2c7::t_94329c024962a7 1394,1474-1476,1499-1500,1546
+docs/ENV.md
+  s_1ff3791d9fe2c7::t_c8f4cd9f2f04b8 165
+lib/ecosystems/scalacliutils.poku.js
+  s_1ff3791d9fe2c7::t_494e197233713e 538-577
+types/lib/inventory/cryptoIdentity.d.ts
+  s_1ff3791d9fe2c7::t_8a19f21a30b4fc 65-90
+bin/evinse.js
+  s_1ff3791d9fe2c7::t_94329c024962a7 311
+test/data/cbom-mtc-reported.cdx.json
+  s_1ff3791d9fe2c7::t_25cfe51c890241 1-289
+types/lib/inventory/purl.d.ts
+  s_1ff3791d9fe2c7::t_8a19f21a30b4fc 416-419
+bin/cdxgen.js
+  s_1ff3791d9fe2c7::t_94329c024962a7 718
+types/lib/inventory/jvmLocalRepos.d.ts
+  s_1ff3791d9fe2c7::t_8a19f21a30b4fc 170-187
+  s_1ff3791d9fe2c7::t_3e528148158639 169
+lib/inventory/pqcView.poku.js
+  s_1ff3791d9fe2c7::t_25cfe51c890241 1030-1031,1042,1059-1085,1195
+lib/ecosystems/scalacliutils.js
+  s_1ff3791d9fe2c7::t_4af3c958cffbc1 232-234
+types/lib/inventory/certificateDerivedProps.d.ts
+  s_1ff3791d9fe2c7::t_8a19f21a30b4fc 5-6,19-22,25-28,32,39
+types/lib/cli/nativeBom.d.ts.map
+  s_1ff3791d9fe2c7::t_ecf4f7bd125e7e 1
+types/lib/core/projectConfig.d.ts.map
+  s_1ff3791d9fe2c7::t_90fb8b72208712 1
+types/lib/ecosystems/parsers-misc.d.ts.map
+  s_1ff3791d9fe2c7::t_a25c38fd5b8fd2 1
+types/lib/ecosystems/scalacliutils.d.ts.map
+  s_1ff3791d9fe2c7::t_0174a24b9d6f76 1
+types/lib/inventory/certificateDerivedProps.d.ts.map
+  s_1ff3791d9fe2c7::t_ab14bde931ceec 1
+types/lib/inventory/cryptoIdentity.d.ts.map
+  s_1ff3791d9fe2c7::t_696266a8319bd3 1
+types/lib/inventory/dosai.d.ts.map
+  s_1ff3791d9fe2c7::t_515706daeb14ac 1
+types/lib/inventory/dosaiParsers.d.ts.map
+  s_1ff3791d9fe2c7::t_7b9affe327d46a 1
+types/lib/inventory/jvmLocalRepos.d.ts.map
+  s_1ff3791d9fe2c7::t_3c977354376f85 1
+types/lib/inventory/pqcView.d.ts.map
+  s_1ff3791d9fe2c7::t_9ac39648f2db38 1
+types/lib/inventory/purl.d.ts.map
+  s_1ff3791d9fe2c7::t_61375d475ab1ab 1
+types/lib/stages/postgen/ruleEngine.d.ts.map
+  s_1ff3791d9fe2c7::t_fbd03ece05275b 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "65b7809a792ebb43aa317220e02354e3535bfeb5",
+  "prompts": {},
+  "sessions": {
+    "s_1ff3791d9fe2c7": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e70fde9e-0d87-4ef4-9654-d73f4e6bc9b0",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}

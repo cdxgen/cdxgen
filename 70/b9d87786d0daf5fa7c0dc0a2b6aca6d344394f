@@ -1,0 +1,21 @@
+lib/parsers/pipRequirements.js
+  s_98e4221adb8305::t_f6b1b4b0e9642d 1-2,645-663,721-725,740
+types/lib/parsers/pipRequirements.d.ts.map
+  s_98e4221adb8305::t_087e6b7accadc1 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "70b9d87786d0daf5fa7c0dc0a2b6aca6d344394f",
+  "prompts": {},
+  "sessions": {
+    "s_98e4221adb8305": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f94d042b-2152-4692-aa26-ef718f2b306a",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}

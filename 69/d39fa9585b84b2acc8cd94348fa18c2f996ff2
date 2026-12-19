@@ -1,0 +1,36 @@
+bin/evinse.js
+  s_0e400cbf229c2b::t_67f92c82cc661f 307-312
+docs/ENV.md
+  s_0e400cbf229c2b::t_c00137b8835c1d 165
+docs/EVINSE.md
+  s_0e400cbf229c2b::t_c00137b8835c1d 276-284
+docs/CLI.md
+  s_0e400cbf229c2b::t_8aa226bb6fe438 527-532
+lib/inventory/dosai.poku.js
+  s_0e400cbf229c2b::t_99be2c1f8c5e65 1753-1789,1791-1793,1795-1820,1822-1833,1838-1859,1861-1872,1874-1875
+  s_0e400cbf229c2b::t_94897b000ac732 1790,1794,1821,1834-1837,1860,1873
+lib/inventory/dosai.js
+  s_0e400cbf229c2b::t_03e16b548d9707 1375-1399,1405-1410,1415
+  s_0e400cbf229c2b::t_975538bed8e1da 1543
+  s_0e400cbf229c2b::t_1265231a27cfd4 1474-1486
+  s_0e400cbf229c2b::t_a16d27e832e3bf 1545-1546
+  s_0e400cbf229c2b::t_7501b6ebc4c45c 1374
+bin/cdxgen.js
+  s_0e400cbf229c2b::t_01325aa7dffb14 714-719
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "69d39fa9585b84b2acc8cd94348fa18c2f996ff2",
+  "prompts": {},
+  "sessions": {
+    "s_0e400cbf229c2b": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_ad1c01b6-5666-4da6-9a34-d3e9e8b41de6",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}

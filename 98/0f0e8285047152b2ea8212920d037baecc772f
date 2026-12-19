@@ -1,0 +1,41 @@
+lib/cli/nativeBom.poku.js
+  s_0e400cbf229c2b::t_41e7d125fc0eab 2708
+  s_0e400cbf229c2b::t_bd68cc865dd34b 22
+  s_0e400cbf229c2b::t_8a3e0c05df6cd3 2707
+  s_0e400cbf229c2b::t_a881c1af5454a7 2636-2706,2709,2712,2714-2725
+  s_0e400cbf229c2b::t_2ba4b9c262c727 2710-2711,2713
+  s_0e400cbf229c2b::t_4fa3f0421a59ac 2726
+lib/inventory/purl.js
+  s_0e400cbf229c2b::t_089713ba9451cd 1020-1026,1037
+  s_0e400cbf229c2b::t_ab32e834d73049 901-904
+lib/ecosystems/parsers-misc.poku.js
+  s_0e400cbf229c2b::t_c262569d01fe63 687-688
+  s_0e400cbf229c2b::t_b695c27cc1e263 280-281
+  s_0e400cbf229c2b::t_794ee24f956168 371-436
+  s_0e400cbf229c2b::t_54fa7d17adb739 317,323,325-332
+  s_0e400cbf229c2b::t_f2a6b7fe792a21 437
+lib/ecosystems/parsers-misc.js
+  s_0e400cbf229c2b::t_eaf763a06910b7 4095-4145,4151-4154,4169-4175,4182,4198,4230-4233,4235-4254,4262-4272,4281-4282,4284-4289,4291-4292,4294,4298-4304,4306-4323
+docs/CUSTOM_PROPERTIES.md
+  s_0e400cbf229c2b::t_fadbeaab1a92cc 578,804
+lib/cli/nativeBom.js
+  s_0e400cbf229c2b::t_e39b05427923f1 2022-2026
+test/data/conan-v2.lock
+  s_0e400cbf229c2b::t_876aa2aa0e850e 7-16
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "980f0e8285047152b2ea8212920d037baecc772f",
+  "prompts": {},
+  "sessions": {
+    "s_0e400cbf229c2b": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_ad1c01b6-5666-4da6-9a34-d3e9e8b41de6",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
