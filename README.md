@@ -117,6 +117,22 @@ Sections include:
 
 ## Installing
 
+> [!IMPORTANT]
+> **The npm package was renamed in v13.** This is the v12 line, published as
+> `@cyclonedx/cdxgen`. It receives fixes on the `release/12.0.x` branch until
+> July 2027 (planned), but does not receive v13 features. v13 and later are
+> published as [`@cdxgen/cdxgen`](https://www.npmjs.com/package/@cdxgen/cdxgen)
+> and need Node.js 24 or later.
+>
+> Upgrading means changing the package name, not just the version:
+>
+> ```shell
+> npm uninstall -g @cyclonedx/cdxgen
+> npm install -g @cdxgen/cdxgen --ignore-scripts --min-release-age=2
+> ```
+>
+> See [Migrating to cdxgen v13](https://github.com/cdxgen/cdxgen/blob/master/MIGRATING-TO-V13.md).
+
 Install the npm package without the optional binary plugins for basic SBOM generation.
 
 **npm**:
