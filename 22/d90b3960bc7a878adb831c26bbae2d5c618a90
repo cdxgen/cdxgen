@@ -1,0 +1,32 @@
+test/data/spdx-export/edge-cases.cdx.json
+  s_ee4f002b01681b::t_3e7fadf3a01efb 364-378
+docs/CDX_CONVERT.md
+  s_ee4f002b01681b::t_bf229ef1a9207a 282-286
+lib/stages/postgen/spdxConverter.js
+  s_ee4f002b01681b::t_10e3917bc333c6 457,465
+  s_ee4f002b01681b::t_a2f666607a1ef3 490-519,526-527,531,545,549,589-594
+  s_ee4f002b01681b::t_c6c795753e06f7 705-707,721
+  s_ee4f002b01681b::t_742952531eeae8 1228,1231,1238-1245
+  s_ee4f002b01681b::t_85fd13be8587c6 1132-1135
+  s_ee4f002b01681b::t_92ef9583b36a8d 598-602,604-606,608,618
+docs/LESSON21.md
+  s_ee4f002b01681b::t_e4292b7c490f1f 93-96
+lib/stages/postgen/spdxConverter.poku.js
+  s_ee4f002b01681b::t_57aa0c10cfff86 1394-1422
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "22d90b3960bc7a878adb831c26bbae2d5c618a90",
+  "prompts": {},
+  "sessions": {
+    "s_ee4f002b01681b": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_ef3cbb26-d68a-485e-8bfa-837ebf232b00",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
