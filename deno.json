@@ -30,7 +30,16 @@
     "lib/third-party/arborist/CHANGELOG.md"
   ],
   "publish": {
-    "exclude": ["lib/validator/generated/", "types/"]
+    "exclude": [
+      "lib/validator/generated/",
+      "types/",
+      "AGENTS.md",
+      "SKILL.md",
+      "MIGRATING-TO-V13.md",
+      "data/README.md",
+      "lib/third-party/arborist/README.md",
+      "lib/third-party/arborist/snapshots/"
+    ]
   },
   "compile": {
     "include": ["data", "package.json"]
