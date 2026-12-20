@@ -75,7 +75,8 @@ The creation info separates who created the document from the tooling:
 `createdUsing` names a `Tool` element for cdxgen with its version in the
 element comment. A `SoftwareAgent` element for cdxgen appears only when the
 BOM names nobody and `CDXGEN_SPDX_CREATED_BY` is unset; see [ENV.md](ENV.md)
-for the variable.
+for the variable. The `OWASP Foundation` default of `--author` does not count
+as a name here, so pass `--author` to name yourself or your team.
 
 CycloneDX dependencies become SPDX `Relationship` elements with
 `relationshipType: "dependsOn"`:

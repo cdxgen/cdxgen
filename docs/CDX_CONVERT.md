@@ -309,10 +309,12 @@ SPDX mapping behavior includes:
   licenses in `hasDeclaredLicense`, without repeating a license the
   component already declares. Whether
   several `licenses` entries mean a choice is decided where it is known, in
-  the generator: the Maven, npm and Composer manifest documentation defines a
-  list of licenses as a choice, so `getLicenses()` folds a list of SPDX
-  License List ids from those ecosystems into one `{ expression: "A OR B" }`
-  entry, and the export reads it as one `hasDeclaredLicense`. An ecosystem
+  the parser that reads the manifest: the documentation of a Maven POM's
+  `<licenses>` list, a `composer.lock` license array and npm's legacy
+  `licenses` array defines the list as a choice, so those parsers fold a
+  list of SPDX License List ids into one `A OR B` expression, and the export
+  reads it as one `hasDeclaredLicense`. The `Bundle-License` list of a jar
+  manifest is not folded. An ecosystem
   whose documentation does not define the combination, RubyGems among them
   (its specification reference states that the array itself does not state
   how the licenses combine), keeps one entry per license, and the export
@@ -332,7 +334,9 @@ SPDX mapping behavior includes:
   elements, named in the package's `originatedBy`. An organization that
   shares its name with the supplier is the same `Organization` element the
   `suppliedBy` property names. Only a name is written: an email address or
-  phone number has no SPDX property and can carry secrets
+  phone number has no SPDX property and can carry secrets. An npm author
+  string such as `Jane Doe <jane@example.com> (https://jane.example)` keeps
+  only `Jane Doe`, and a value that is only a contact detail names no one
 - a CPE becomes an `externalIdentifier` of type `cpe23` or `cpe22`
 - `dataLicense` is left unset. SPDX 2 required `CC0-1.0` here, while SPDX
   3.0.1 makes `dataLicense` optional, and cdxgen does not choose a license
@@ -349,7 +353,9 @@ SPDX mapping behavior includes:
   comment, because the SPDX 3.0.1 model gives `Tool` no version property.
   `createdBy` names the BOM's metadata authors as `Person` elements and its
   manufacturer as an `Organization`, with a `SoftwareAgent` element for
-  cdxgen defined only when the BOM names nobody. `CDXGEN_SPDX_CREATED_BY`
+  cdxgen defined only when the BOM names nobody. `OWASP Foundation`, which
+  cdxgen writes as the author when `--author` is not given, names the
+  tool's maintainer rather than the creator of the BOM and is left out. `CDXGEN_SPDX_CREATED_BY`
   overrides both: an IRI is written as a reference to an Agent defined in
   another SPDX document, and a plain name defines an `Organization` element
   of the export

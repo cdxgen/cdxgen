@@ -47,6 +47,7 @@ import {
 } from "../lib/core/projectConfig.js";
 import { isSecureModeActive } from "../lib/core/projectTooling.js";
 import { sanitizeBomUrl } from "../lib/core/propertySanitizer.js";
+import { CDXGEN_DEFAULT_AUTHOR } from "../lib/core/state.js";
 import { escapeControlCharacters } from "../lib/core/text.js";
 import {
   ui as defaultUi,
@@ -598,7 +599,7 @@ const args = _yargs
   .option("author", {
     description:
       "The person(s) who created the BOM. Set this value if you're intending the modify the BOM and claim authorship.",
-    default: "OWASP Foundation",
+    default: CDXGEN_DEFAULT_AUTHOR,
   })
   .option("profile", {
     description: "BOM profile to use for generation. Default generic.",
