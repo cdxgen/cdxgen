@@ -1,0 +1,19 @@
+lib/stages/postgen/spdxLicensing.poku.js
+  s_ee4f002b01681b::t_4316c93cff8cd1 125-142
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "513398b4f9ddbfe8ff264c53bb697f89dff84265",
+  "prompts": {},
+  "sessions": {
+    "s_ee4f002b01681b": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_ef3cbb26-d68a-485e-8bfa-837ebf232b00",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
