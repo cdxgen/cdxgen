@@ -106,6 +106,12 @@ Tags come from `docker/metadata-action`:
 move `latest` backwards. Release the older series with
 `rebuild-images-only`, or repoint `latest` afterwards.
 
+A run with `rebuild-images-only`, or with a `tag` input, never rebuilds or
+republishes `cdxgen-ruby-builder:master`. It builds on top of the published
+master builder, so the rebuilt tag carries that builder's Ruby instead of the
+version its own Dockerfile pinned, and `:master` always reflects a master
+checkout.
+
 The image catalogue is in [images/README.md](images/README.md).
 
 ## Before tagging
