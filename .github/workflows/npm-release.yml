@@ -138,8 +138,15 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
+  # The ruby-builder published as :master has to come from a master checkout.
+  # A rebuild of an already-released tag checks out that tag, and a builder
+  # built from an older tag can keep Ruby off the image PATH while
+  # ci/Dockerfile and ci/Dockerfile-deno expect to find it there, so
+  # overwriting :master with such a builder fails every image job with
+  # "ruby: command not found". Rebuilds skip these jobs and build on top of
+  # the published master builder instead.
   containers-ruby-builder-amd64:
-    if: github.repository == 'cdxgen/cdxgen'
+    if: github.repository == 'cdxgen/cdxgen' && github.event.inputs.rebuild-images-only != 'true' && github.event.inputs.tag == ''
     runs-on: 'ubuntu-24.04'
     outputs:
       image-uri: ghcr.io/cdxgen/cdxgen-ruby-builder@${{ steps.build.outputs.digest }}
@@ -182,8 +189,9 @@ jobs:
         with:
           outputs: |-
             image-uri: ghcr.io/cdxgen/cdxgen-ruby-builder@${{ steps.build.outputs.digest }}
+  # Skipped for rebuilds of released tags; see the comment on the amd64 job.
   containers-ruby-builder-arm64:
-    if: github.repository == 'cdxgen/cdxgen'
+    if: github.repository == 'cdxgen/cdxgen' && github.event.inputs.rebuild-images-only != 'true' && github.event.inputs.tag == ''
     runs-on: 'ubuntu-24.04-arm'
     outputs:
       image-uri: ghcr.io/cdxgen/cdxgen-ruby-builder@${{ steps.build.outputs.digest }}
@@ -226,8 +234,11 @@ jobs:
         with:
           outputs: |-
             image-uri: ghcr.io/cdxgen/cdxgen-ruby-builder@${{ steps.build.outputs.digest }}
+  # Runs even when the builder jobs above are skipped for a rebuild, so the
+  # image jobs below keep a satisfied needs chain. Its steps no-op in that
+  # case, and it is still skipped whenever a builder job actually failed.
   containers-ruby-builder-deploy-manifest:
-    if: github.repository == 'cdxgen/cdxgen'
+    if: github.repository == 'cdxgen/cdxgen' && always() && !failure() && !cancelled()
     runs-on: ubuntu-24.04
     needs: [ containers-ruby-builder-amd64, containers-ruby-builder-arm64 ]
     outputs:
@@ -236,21 +247,25 @@ jobs:
       packages: write  # needed for uploading images to GH package registry
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        if: github.event.inputs.rebuild-images-only != 'true' && github.event.inputs.tag == ''
         with:
           ref: ${{ env.REF }}
           persist-credentials: false
           fetch-depth: 0
       - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550  # v4.8.0
+        if: github.event.inputs.rebuild-images-only != 'true' && github.event.inputs.tag == ''
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
       - uses: docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302  # v6.2.0
         id: metadata
+        if: github.event.inputs.rebuild-images-only != 'true' && github.event.inputs.tag == ''
         with:
           images: ghcr.io/${{ github.repository }}
       - uses: int128/docker-manifest-create-action@3017ee3111145ac278bd27bf53b934f73def55af  # v2.31.0
         id: build
+        if: github.event.inputs.rebuild-images-only != 'true' && github.event.inputs.tag == ''
         with:
           index-annotations: ${{ steps.metadata.outputs.labels }}
           tags: ghcr.io/cdxgen/cdxgen-ruby-builder:master
