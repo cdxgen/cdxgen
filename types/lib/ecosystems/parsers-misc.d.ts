@@ -226,19 +226,104 @@ export declare function parseColliderLockData(colliderLockData: string, lockFile
     parentComponentDependencies: string[];
 };
 /**
+ * Parse a flake reference, either the URL-like form of
+ * https://nix.dev/manual/nix/latest/command-ref/new-cli/nix3-flake#flake-references
+ * (`github:owner/repo/ref?dir=sub`, `git+https://...`, `path:./x`,
+ * `nixpkgs/nixos-24.11`) or the attribute form a flake input can take.
+ *
+ * The result has a `kind` (github, gitlab, sourcehut, git, mercurial,
+ * tarball, file, path, indirect), `owner`, `repo`, `ref`, `rev`, `dir`,
+ * `host`, `url`, `path` and `id` as far as the reference gives them, and a
+ * `forge` ("github", "gitlab" or "bitbucket") only when it identifies a
+ * repository on that forge's public host.
+ *
+ * @param {string|Object} reference Flake reference string, or attribute set
+ * with `type`, `owner`, `repo`, `ref`, `rev`, `dir`, `host`, `url`, `id` or
+ * `path`
+ * @returns {Object|undefined} Parsed reference, or undefined when it is not
+ * a reference this parser understands
+ */
+export declare function parseFlakeReference(reference: string | Object): Object | undefined;
+/**
+ * The purl of a flake reference that identifies a repository on GitHub or
+ * Bitbucket: `pkg:github/owner/repo@version`, with the commit as the version
+ * when the reference pins one, else the ref, and `dir` as the subpath. Names
+ * are lowercased, as the purl rules for these hosts say. GitLab has no
+ * registered purl type, so a GitLab reference gets no purl here; see
+ * {@link flakeGitlabPurl}.
+ *
+ * @param {Object} descriptor Result of parseFlakeReference
+ * @returns {string|null} The purl, or null when the reference names no forge
+ * repository
+ */
+export declare function flakeReferencePurl(descriptor: Object): string | null;
+/**
  * Method to parse flake.nix files
  *
+ * The inputs are read from the `inputs` attribute of the top-level attribute
+ * set, in every form flakes use (`inputs = { a.url = ...; b = { ... }; }`,
+ * `inputs.a.url = ...;`, attribute-style `type`/`owner`/`repo` inputs). An
+ * input that names a repository on GitHub or Bitbucket gets a `pkg:github/...`
+ * or `pkg:bitbucket/...` purl. A GitLab input is a `pkg:generic` purl with a
+ * `vcs_url` qualifier and `cdx:purl:proposedType=gitlab`. An input on another
+ * host (GitHub Enterprise, a self-hosted GitLab) is a `pkg:generic` purl with
+ * that host as the `vcs_url`, and any other input keeps a plain `pkg:generic`
+ * purl.
+ *
  * @param {String} flakeNixFile flake.nix file to parse
- * @returns {Object} Object containing package information
+ * @returns {Object} Object containing package information, no dependencies,
+ * and the bom-refs of the inputs as `rootInputs`
  */
 export declare function parseFlakeNix(flakeNixFile: string): Object;
 /**
+ * Merge the components that have the same bom-ref into one, keeping the first
+ * and adding the properties of the others that it does not have. Lock nodes
+ * of one repository and revision, and inputs that name one repository, have
+ * one purl, and each of them adds its own `cdx:nix:inputName`.
+ *
+ * @param {Object[]} pkgs Components
+ * @returns {Object[]} The components, one per bom-ref
+ */
+export declare function mergeNixPackages(pkgs: Object[]): Object[];
+/**
+ * Merge dependency entries by ref: one entry per ref, the union of the
+ * `dependsOn` lists, in the order they were first seen, with no ref depending
+ * on itself.
+ *
+ * @param {Object[]} dependencies Dependency entries
+ * @returns {Object[]} One entry per ref; entries left with nothing to depend
+ * on are dropped
+ */
+export declare function mergeNixDependencies(dependencies: Object[]): Object[];
+/**
  * Method to parse flake.lock files
  *
+ * A node that is not shaped as a lock file node is left out with one warning,
+ * and the rest of the file is still read. The `inputs` of each node become
+ * dependency edges, with `follows` paths resolved, so every locked node that
+ * the root reaches has an incoming edge.
+ *
  * @param {String} flakeLockFile flake.lock file to parse
- * @returns {Object} Object containing locked dependency information
+ * @returns {Object} Object containing locked dependency information:
+ * `pkgList`, `dependencies`, the bom-refs of the root's inputs as
+ * `rootInputs`, the same by input name as `rootInputsByName`, and
+ * `hasRootInputs`, which is true when the lock file names inputs of the root
  */
 export declare function parseFlakeLock(flakeLockFile: string): Object;
+/**
+ * The sources a Nix component names by locator: a repository (tool, host,
+ * path, `dir`) or an archive (scheme, host, path, `dir`), as read from the
+ * reference. The revision is not part of it: a flake.nix names a branch and
+ * its flake.lock names the commit. A lock node has the source of its
+ * `original` reference first, which is the text of the flake.nix input, and
+ * the source of the `locked` reference second, which can be another host when
+ * a server redirected a tarball to its immutable address.
+ *
+ * @param {Object} pkg Component from parseFlakeNix or parseFlakeLock
+ * @returns {Object[]} The sources, none when the component names no locator
+ * (a registry id, a `path:` input)
+ */
+export declare function nixPackageSource(pkg: Object): Object[];
 /**
  * Parse composer.json file
  *

@@ -116,6 +116,9 @@ export declare function createCocoaBom(path: string, options: Object): Promise<O
 /**
  * Function to create bom string for Nix flakes
  *
+ * Each flake.nix is read together with the flake.lock in its own directory,
+ * so the projects of a monorepo keep their own inputs and revisions.
+ *
  * @param {string} path to the project
  * @param {Object} options Parse options from the cli
  * @returns {Promise<Object>} Promise resolving to BOM object

@@ -210,9 +210,11 @@ export declare function mavenPurl(group: string, name: string, version?: string,
  * @param {string} name Package name
  * @param {string} [version] Package version (typically the short revision)
  * @param {object} [qualifiers] Optional qualifiers such as `{ vcs_url }`
+ * @param {string} [subpath] Directory of the repository the flake reference
+ *   names with `dir`
  * @returns {string|null} Canonical purl, or null when invalid
  */
-export declare function nixGenericPurl(name: string, version?: string, qualifiers?: object): string | null;
+export declare function nixGenericPurl(name: string, version?: string, qualifiers?: object, subpath?: string): string | null;
 /**
  * Identifier for a Nix flake project, whose version is not pinned by the flake
  * itself.
