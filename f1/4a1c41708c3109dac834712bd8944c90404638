@@ -1,0 +1,25 @@
+lib/stages/postgen/spdxConverter.poku.js
+  s_ee4f002b01681b::t_946bebc9875bc8 188-191,209-211,233-235,257-259,1421-1423
+lib/inventory/spdx.poku.js
+  s_ee4f002b01681b::t_946bebc9875bc8 287,296-299,305-310,342
+lib/ecosystems/rubyutils.js
+  s_ee4f002b01681b::t_946bebc9875bc8 40
+lib/stages/postgen/spdxConverter.js
+  s_ee4f002b01681b::t_946bebc9875bc8 7,531-534,552-555,834,1242-1245,1249-1252
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "f14a1c41708c3109dac834712bd8944c90404638",
+  "prompts": {},
+  "sessions": {
+    "s_ee4f002b01681b": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_ef3cbb26-d68a-485e-8bfa-837ebf232b00",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
