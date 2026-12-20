@@ -1,0 +1,44 @@
+types/lib/core/state.d.ts
+  s_2b6df7ea5f3677::t_b86be6f6e8f94d 11-16
+types/lib/inventory/spdx.d.ts
+  s_2b6df7ea5f3677::t_b86be6f6e8f94d 27-48,64-68,70
+  s_2b6df7ea5f3677::t_3a541865c62b7e 26
+types/lib/stages/postgen/spdxLicensing.d.ts
+  s_2b6df7ea5f3677::t_b86be6f6e8f94d 32-34
+types/lib/core/state.d.ts.map
+  s_2b6df7ea5f3677::t_2fc065f71d7850 1
+types/lib/ecosystems/ecosystems.d.ts.map
+  s_2b6df7ea5f3677::t_43977adf1d461e 1
+types/lib/ecosystems/npmutils.d.ts.map
+  s_2b6df7ea5f3677::t_5ab59d064b740f 1
+types/lib/ecosystems/parsers-misc.d.ts.map
+  s_2b6df7ea5f3677::t_e8c17a34eb0c33 1
+types/lib/ecosystems/rubyutils.d.ts.map
+  s_2b6df7ea5f3677::t_3230d7a3a98209 1
+types/lib/inventory/spdx.d.ts.map
+  s_2b6df7ea5f3677::t_b6a755eedd4035 1
+types/lib/stages/postgen/spdxConverter.d.ts.map
+  s_2b6df7ea5f3677::t_9b38318260a742 1
+types/lib/stages/postgen/spdxLicensing.d.ts.map
+  s_2b6df7ea5f3677::t_81983432b2b149 1
+types/lib/validator/bomValidator.d.ts.map
+  s_2b6df7ea5f3677::t_61392cede4a462 1
+types/lib/validator/complianceRules.d.ts.map
+  s_2b6df7ea5f3677::t_d79866527cd0a6 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "3cb37cd2a869b9501873d6b4e9e730f7448f077b",
+  "prompts": {},
+  "sessions": {
+    "s_2b6df7ea5f3677": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f470dd78-49ab-4e7e-8cd5-afd9508aae86",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
