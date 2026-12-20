@@ -1,0 +1,23 @@
+.github/workflows/npm-release.yml
+  s_799a1d37f48924::t_43bb2a5ee15287 192,194
+  s_799a1d37f48924::t_357f608a182064 141-147,149
+  s_799a1d37f48924::t_2ca6346c09cc74 237-239,241,250,256,263,268
+ci/RELEASING.md
+  s_799a1d37f48924::t_066afd227f2c35 109-114
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "31a63277caf391c9914729579003ed80fec3c22b",
+  "prompts": {},
+  "sessions": {
+    "s_799a1d37f48924": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_35a88c37-cce4-4400-bc20-36cc6bb72878",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
