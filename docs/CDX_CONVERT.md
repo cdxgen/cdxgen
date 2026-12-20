@@ -295,7 +295,16 @@ SPDX mapping behavior includes:
   points to the license's `http` or `https` URL instead, written without
   credentials; licenses that share a name but have different URLs, such as
   the `CUSTOM` name cdxgen gives a license it knows only by URL, get
-  different references. `NOASSERTION` and `NONE` are not mapped.
+  different references. `NOASSERTION` and `NONE` are not mapped. Whether
+  several `licenses` entries mean a choice is decided where it is known, in
+  the generator: the Maven, npm and Composer manifest documentation defines a
+  list of licenses as a choice, so `getLicenses()` folds a list of SPDX
+  License List ids from those ecosystems into one `{ expression: "A OR B" }`
+  entry, and the export reads it as one `hasDeclaredLicense`. An ecosystem
+  whose documentation does not define the combination, RubyGems among them
+  (its specification reference states that the array itself does not state
+  how the licenses combine), keeps one entry per license, and the export
+  writes one `hasDeclaredLicense` relationship per entry.
 - the SPDX document does not list the `extension` profile in
   `profileConformance`, although packages carry extension data: under the
   official 3.0.1 JSON-LD context the value `extension` expands to the wrong

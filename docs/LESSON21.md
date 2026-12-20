@@ -88,7 +88,13 @@ jq '.["@graph"][] | select(.type == "simplelicensing_LicenseExpression") | .simp
 
 A license name or an expression that is not a valid SPDX license expression
 becomes a `LicenseRef-` reference, never an SPDX license id. The CycloneDX
-supplier becomes an `Organization` named in `suppliedBy`.
+supplier becomes an `Organization` named in `suppliedBy`. Several `licenses`
+entries on one component read as licenses that all apply. When the manifest
+of the ecosystem defines a list as a choice, cdxgen already folded the list
+into one `A OR B` expression while generating the BOM: the Maven model
+reference, the npm `package.json` documentation and Composer say so for their
+manifests, while RubyGems leaves the combination undefined and a gem keeps
+one entry per license.
 
 Fields with no direct SPDX 3.0.1 equivalent (properties, evidence, pedigree,
 and so on) are preserved in an `extension_CdxPropertiesExtension` block, which
