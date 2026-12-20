@@ -304,7 +304,10 @@ SPDX mapping behavior includes:
   points to the license's `http` or `https` URL instead, written without
   credentials; licenses that share a name but have different URLs, such as
   the `CUSTOM` name cdxgen gives a license it knows only by URL, get
-  different references. `NOASSERTION` and `NONE` are not mapped. Whether
+  different references. `NOASSERTION` and `NONE` are not mapped. A license
+  the component's `evidence.licenses` section detected joins the declared
+  licenses in `hasDeclaredLicense`, without repeating a license the
+  component already declares. Whether
   several `licenses` entries mean a choice is decided where it is known, in
   the generator: the Maven, npm and Composer manifest documentation defines a
   list of licenses as a choice, so `getLicenses()` folds a list of SPDX

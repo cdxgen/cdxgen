@@ -80,7 +80,8 @@ jq '.["@graph"][] | select(.type == "Relationship") | {from, to}' bom.spdx.json 
 Component licenses become SimpleLicensing `simplelicensing_LicenseExpression`
 elements, related to their package with `hasDeclaredLicense`, or with
 `hasConcludedLicense` when the CycloneDX license has
-`acknowledgement: concluded`:
+`acknowledgement: concluded`. A license the component's evidence section
+detected joins the declared ones without repetition:
 
 ```shell
 jq '.["@graph"][] | select(.type == "simplelicensing_LicenseExpression") | .simplelicensing_licenseExpression' bom.spdx.json
