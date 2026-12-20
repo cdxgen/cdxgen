@@ -1,0 +1,23 @@
+test/repotests/ruby-smoke/expected/default.json
+  s_ee4f002b01681b::t_bc2c191797daa6 4307
+test/repotests/ruby-otel-action-mailer/expected/default.json
+  s_ee4f002b01681b::t_bc2c191797daa6 2137
+test/repotests/ruby-otel-action-mailer/expected/registry-enrichment.json
+  s_ee4f002b01681b::t_bc2c191797daa6 2331
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "e96eccea5b3ff483604a54685746273b58b4da6b",
+  "prompts": {},
+  "sessions": {
+    "s_ee4f002b01681b": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_ef3cbb26-d68a-485e-8bfa-837ebf232b00",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
