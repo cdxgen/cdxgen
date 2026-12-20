@@ -107,7 +107,7 @@ pnpm add -g @cdxgen/cdxgen --ignore-scripts --config.minimum-release-age=2880
 bun install -g @cdxgen/cdxgen --ignore-scripts
 ```
 
-> **Note:** cdxgen v13 moved to the `@cdxgen/cdxgen` package (the older `@cyclonedx/cdxgen` name is deprecated). If you are upgrading from v0.x or v1.x, review the migration guide in [MIGRATING-TO-V13.md](../MIGRATING-TO-V13.md) and the list of removed features in [docs/DEPRECATIONS.md](DEPRECATIONS.md) before installing.
+> **Note:** cdxgen v13 moved to the `@cdxgen/cdxgen` package (the older `@cyclonedx/cdxgen` name stays on v12 and receives fixes until July 2027 (planned)). If you are upgrading from v0.x or v1.x, review the migration guide in [MIGRATING-TO-V13.md](../MIGRATING-TO-V13.md) and the list of removed features in [docs/DEPRECATIONS.md](DEPRECATIONS.md) before installing.
 
 ## Generate BOM for source code inputs
 

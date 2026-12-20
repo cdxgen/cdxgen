@@ -103,8 +103,8 @@ For AI agents that drive cdxgen, see the [Coding Agent Plugin](agent-plugin/READ
 > **The npm package was renamed in v13.** v13 and later are published as
 > [`@cdxgen/cdxgen`][npmjs-cdxgen]. v12 and earlier are published as
 > [`@cyclonedx/cdxgen`][npmjs-cdxgen-v12], which stays on npm and continues to
-> receive fixes on the `release/12.0.x` branch, but does not receive v13
-> features.
+> receive fixes on the `release/12.0.x` branch until July 2027 (planned), but
+> does not receive v13 features.
 >
 > Upgrading means changing the package name, not just the version:
 >
