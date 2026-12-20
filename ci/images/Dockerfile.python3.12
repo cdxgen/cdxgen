@@ -122,7 +122,7 @@ RUN set -e; \
       --target ${PYTHONPATH} \
       --upgrade \
         atom-tools \
-        blint \
+        "blint>=4.2.0" \
         pipenv \
         poetry \
         uv \
