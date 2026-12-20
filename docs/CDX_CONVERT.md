@@ -321,8 +321,16 @@ SPDX mapping behavior includes:
 - `software_homePage` comes only from a `website` external reference
 - `created` is written as UTC with a resolution of seconds, as the SPDX
   `DateTime` type requires (a CycloneDX timestamp without an offset is read
-  as UTC), and `createdBy` names a `SoftwareAgent` element for
-  cdxgen unless `CDXGEN_SPDX_CREATED_BY` is set
+  as UTC)
+- `createdBy` names who created the document and `createdUsing` the tooling:
+  cdxgen is written as a `Tool` element, with its version in the element
+  comment, because the SPDX 3.0.1 model gives `Tool` no version property.
+  `createdBy` names the BOM's metadata authors as `Person` elements and its
+  manufacturer as an `Organization`, with a `SoftwareAgent` element for
+  cdxgen defined only when the BOM names nobody. `CDXGEN_SPDX_CREATED_BY`
+  overrides both: an IRI is written as a reference to an Agent defined in
+  another SPDX document, and a plain name defines an `Organization` element
+  of the export
 - retention of CycloneDX-specific data in `extension_CdxPropertiesExtension`
   fields when there is no direct SPDX 3.0.1 field
 
