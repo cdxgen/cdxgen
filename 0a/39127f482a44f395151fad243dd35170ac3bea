@@ -1,0 +1,25 @@
+lib/ecosystems/rubyutils.poku.js
+  s_ee4f002b01681b::t_77f5411e06cb4f 1005,1061,1218,1247-1248
+  s_ee4f002b01681b::t_5c69506fe3d1ab 1259-1273
+  s_ee4f002b01681b::t_a9de89ff5bd8fc 1274
+  s_ee4f002b01681b::t_961e68509b1111 706,765,840,926
+lib/ecosystems/rubyutils.js
+  s_ee4f002b01681b::t_15ef4ea44da733 34
+  s_ee4f002b01681b::t_a9fda8256d7377 2166-2168,2170-2171
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "0a39127f482a44f395151fad243dd35170ac3bea",
+  "prompts": {},
+  "sessions": {
+    "s_ee4f002b01681b": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_ef3cbb26-d68a-485e-8bfa-837ebf232b00",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
