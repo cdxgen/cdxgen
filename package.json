@@ -177,7 +177,7 @@
     "typescript": "^7.1.2"
   },
   "optionalDependencies": {
-    "@appthreat/atom": "4.0.8",
+    "@appthreat/atom": "4.0.9",
     "@appthreat/atom-parsetools": "2.0.7",
     "@cdxgen/cdx-hbom": "0.8.0",
     "@cdxgen/cdx-proto": "2.3.1",
