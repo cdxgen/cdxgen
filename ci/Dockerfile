@@ -85,7 +85,7 @@ RUN set -e; \
     && which ruby \
     && /usr/bin/python3 --version \
     && /usr/bin/python3 -m pip install --no-cache-dir --upgrade setuptools wheel pip virtualenv \
-    && /usr/bin/python3 -m pip install --no-cache-dir --upgrade pipenv poetry blint atom-tools uv --target /opt/pypi \
+    && /usr/bin/python3 -m pip install --no-cache-dir --upgrade pipenv poetry "blint>=4.2.0" atom-tools uv --target /opt/pypi \
     && ${PYTHONPATH}/bin/poetry --version \
     && ${PYTHONPATH}/bin/pipenv --version \
     && ${PYTHONPATH}/bin/blint --help \

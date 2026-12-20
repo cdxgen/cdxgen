@@ -46,7 +46,7 @@ RUN set -e; \
       --no-cache-dir \
       --target ${PYTHONPATH} \
       --upgrade \
-        blint \
+        "blint>=4.2.0" \
  && node -v \
  && npm -v \
  && elixir --version \

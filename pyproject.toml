@@ -6,7 +6,7 @@ readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
     "atom-tools>=1.0.5",
-    "blint>=4.0.1",
+    "blint>=4.2.0",
     "custom-json-diff>=2.1.6",
 ]
 license = "Apache-2.0"

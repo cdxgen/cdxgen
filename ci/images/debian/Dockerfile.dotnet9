@@ -67,7 +67,7 @@ RUN set -e; \
       --target ${PYTHONPATH} \
       --upgrade \
         atom-tools \
-        blint \
+        "blint>=4.2.0" \
  && node -v \
  && npm -v \
  && apt-get purge -y --auto-remove \

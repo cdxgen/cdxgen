@@ -1502,7 +1502,7 @@ jobs:
         shell: bash
       - name: post-build lifecycle tests
         run: |
-          python3 -m pip install blint
+          python3 -m pip install "blint>=4.2.0"
           mkdir -p bintests
           cd bintests
           curl -LO https://github.com/owasp-dep-scan/dosai/releases/download/v0.1.1/Dosai.exe
