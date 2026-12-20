@@ -334,6 +334,10 @@ SPDX mapping behavior includes:
   `suppliedBy` property names. Only a name is written: an email address or
   phone number has no SPDX property and can carry secrets
 - a CPE becomes an `externalIdentifier` of type `cpe23` or `cpe22`
+- `dataLicense` is left unset. SPDX 2 required `CC0-1.0` here, while SPDX
+  3.0.1 makes `dataLicense` optional, and cdxgen does not choose a license
+  for the SBOM data of its users; a consumer that needs one can add it to
+  the document after conversion
 - hashes use the SPDX 3.0.1 `HashAlgorithm` names; Streebog, which SPDX 3.0.1
   does not list, is written as `other` with the CycloneDX name in `comment`
 - `software_homePage` comes only from a `website` external reference
