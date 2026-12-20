@@ -122,6 +122,11 @@ jobs:
           bin/cdxgen.js -t java repotests/java-sec-code -o bomresults/bom-java-sec-code-11.json --spec-version 1.7 --export-proto --proto-bin-file bomresults/bom-java-sec-code-11.cdx --fail-on-error
           node bin/convert.js -i bomresults/bom-java-sec-code-11.json -o bomresults/bom-java-sec-code-11.spdx.json
           node bin/convert.js -i bomresults/bom-java-sec-code-11.cdx -o bomresults/bom-java-sec-code-11.proto.spdx.json
+          FETCH_LICENSE=false bin/cdxgen.js -t js --no-install-deps test/data/spdx-licence-lab --format cyclonedx,spdx -o bomresults/bom-spdx-licence-lab.json --fail-on-error
+          jq -e '[.["@graph"][] | select(.type == "SpdxDocument") | .profileConformance[]] | index("simpleLicensing") != null' bomresults/bom-spdx-licence-lab.spdx.json
+          jq -e '[.["@graph"][] | select(.type == "simplelicensing_LicenseExpression") | .simplelicensing_licenseExpression] | sort == ["MIT", "MIT OR Apache-2.0"]' bomresults/bom-spdx-licence-lab.spdx.json
+          jq -e '[.["@graph"][] | select(.type == "Relationship" and .relationshipType == "hasDeclaredLicense")] | length == 3' bomresults/bom-spdx-licence-lab.spdx.json
+          jq -e '[.["@graph"][] | select(.type == "Relationship" and .relationshipType == "dependsOn")] | length == 2' bomresults/bom-spdx-licence-lab.spdx.json
           bin/validate.js -i bomresults/bom-java-sec-code-11.cdx --fail-severity critical --no-deep --report json > bomresults/bom-java-sec-code-11.validate.json
           ls -lh bomresults
           bin/cdxgen.js -t java repotests/java-sec-code -o bomresults/bom-java-sec-code-8.json --profile license-compliance

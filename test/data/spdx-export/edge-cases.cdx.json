@@ -1,0 +1,331 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:5e1f0b4c-2b7a-4d8e-9c61-0d3f5a7b9e21",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2025-06-30T23:59:59.987",
+    "component": {
+      "type": "application",
+      "name": "spdx-edge-app",
+      "version": "2.0.0",
+      "bom-ref": "DOCUMENT",
+      "licenses": [
+        {
+          "license": {
+            "name": "NOASSERTION"
+          }
+        }
+      ],
+      "components": [
+        {
+          "type": "library",
+          "name": "workspace-member",
+          "version": "2.0.0",
+          "bom-ref": "pkg:npm/workspace-member@2.0.0",
+          "purl": "pkg:npm/workspace-member@2.0.0",
+          "licenses": [
+            {
+              "expression": "mit or apache-2.0"
+            }
+          ],
+          "components": [
+            {
+              "type": "file",
+              "name": "member/index.js",
+              "bom-ref": "file:member/index.js",
+              "hashes": [
+                {
+                  "alg": "SHA-256",
+                  "content": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "library",
+          "name": "shared-util",
+          "version": "1.0.0",
+          "bom-ref": "pkg:npm/shared-util@1.0.0",
+          "purl": "pkg:npm/shared-util@1.0.0"
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "type": "library",
+      "name": "dual",
+      "version": "1.0.0",
+      "bom-ref": "pkg:npm/dual@1.0.0",
+      "purl": "pkg:npm/dual@1.0.0",
+      "licenses": [
+        {
+          "expression": "(MIT OR Apache-2.0) AND BSD-3-Clause",
+          "acknowledgement": "declared"
+        }
+      ],
+      "supplier": {
+        "name": "Acme Corp",
+        "url": [
+          "https://deploy:s3cr3t@acme.example/vendor?token=abc#sig=xyz",
+          "https://acme.example/"
+        ]
+      },
+      "cpe": "cpe:2.3:a:acme:dual:1.0.0:*:*:*:*:*:*:*",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/dual/-/dual-1.0.0.tgz"
+        },
+        {
+          "type": "website",
+          "url": "https://dual.example/"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        },
+        {
+          "alg": "SHA3-256",
+          "content": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        },
+        {
+          "alg": "BLAKE2b-256",
+          "content": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+        },
+        {
+          "alg": "BLAKE3",
+          "content": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+        },
+        {
+          "alg": "Streebog-512",
+          "content": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "mixed-ack",
+      "version": "3.1.0",
+      "bom-ref": "pkg:maven/org.example/mixed-ack@3.1.0",
+      "purl": "pkg:maven/org.example/mixed-ack@3.1.0",
+      "group": "org.example",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0",
+            "acknowledgement": "declared"
+          }
+        },
+        {
+          "license": {
+            "id": "gpl-2.0-only",
+            "acknowledgement": "concluded"
+          }
+        },
+        {
+          "license": {
+            "id": "Classpath-exception-2.0"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "Acme Corp",
+        "url": [
+          "https://acme.example/other"
+        ]
+      },
+      "cpe": "cpe:/a:example:mixed-ack:3.1.0"
+    },
+    {
+      "type": "library",
+      "name": "with-exception",
+      "version": "1.0.0",
+      "bom-ref": "pkg:maven/org.example/with-exception@1.0.0",
+      "purl": "pkg:maven/org.example/with-exception@1.0.0",
+      "licenses": [
+        {
+          "expression": "GPL-2.0-only WITH Classpath-exception-2.0",
+          "acknowledgement": "concluded"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "free-text",
+      "version": "0.1.0",
+      "bom-ref": "pkg:pypi/free-text@0.1.0",
+      "purl": "pkg:pypi/free-text@0.1.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "Acme Commercial EULA",
+            "text": {
+              "contentType": "text/plain",
+              "encoding": "base64",
+              "content": "QWNtZSBDb21tZXJjaWFsIEVVTEEKQWxsIHJpZ2h0cyByZXNlcnZlZC4K"
+            }
+          }
+        },
+        {
+          "license": {
+            "name": "acme commercial eula"
+          }
+        },
+        {
+          "license": {
+            "name": "Logo artwork",
+            "text": {
+              "contentType": "image/png",
+              "encoding": "base64",
+              "content": "iVBORw0KGgo="
+            }
+          }
+        },
+        {
+          "license": {
+            "url": "https://licenses.example/only-a-url"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "bad-expressions",
+      "version": "0.0.1",
+      "bom-ref": "pkg:npm/bad-expressions@0.0.1",
+      "purl": "pkg:npm/bad-expressions@0.0.1",
+      "licenses": [
+        {
+          "expression": "MIT/X11"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "bad-expressions-2",
+      "version": "0.0.1",
+      "bom-ref": "pkg:npm/bad-expressions-2@0.0.1",
+      "purl": "pkg:npm/bad-expressions-2@0.0.1",
+      "licenses": [
+        {
+          "expression": "Apache 2.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "unlisted-id",
+      "version": "1.0.0",
+      "bom-ref": "pkg:npm/unlisted-id@1.0.0",
+      "purl": "pkg:npm/unlisted-id@1.0.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "NOT-ON-THE-LIST"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "explicit-ref",
+      "version": "1.0.0",
+      "bom-ref": "pkg:npm/explicit-ref@1.0.0",
+      "purl": "pkg:npm/explicit-ref@1.0.0",
+      "licenses": [
+        {
+          "expression": "LicenseRef-Acme-Commercial-EULA OR MIT"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "semver-build",
+      "version": "1.0.0+build.1",
+      "bom-ref": "pkg:npm/semver-build@1.0.0+build.1",
+      "purl": "pkg:npm/semver-build@1.0.0%2Bbuild.1"
+    },
+    {
+      "type": "library",
+      "name": "semver-build",
+      "version": "1.0.0-build.1",
+      "bom-ref": "pkg:npm/semver-build@1.0.0-build.1",
+      "purl": "pkg:npm/semver-build@1.0.0-build.1"
+    },
+    {
+      "type": "library",
+      "name": "shared-util",
+      "version": "1.0.0",
+      "bom-ref": "pkg:npm/shared-util@1.0.0",
+      "purl": "pkg:npm/shared-util@1.0.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "ISC"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "url-licenses",
+      "version": "1.0.0",
+      "bom-ref": "pkg:maven/org.example/url-licenses@1.0.0",
+      "purl": "pkg:maven/org.example/url-licenses@1.0.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "CUSTOM",
+            "url": "https://a.example/LICENSE.txt?token=abc123"
+          }
+        },
+        {
+          "license": {
+            "name": "CUSTOM",
+            "url": "https://b.example/license.html"
+          }
+        },
+        {
+          "license": {
+            "name": "Bouncy Castle Licence",
+            "url": "https://www.bouncycastle.org/licence.html"
+          }
+        },
+        {
+          "license": {
+            "name": "Vendor Terms",
+            "url": "ftp://files.example/terms.txt"
+          }
+        },
+        {
+          "license": {
+            "name": "CUSTOM",
+            "url": "https://a.example/LICENSE.txt"
+          }
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "DOCUMENT",
+      "dependsOn": [
+        "pkg:npm/workspace-member@2.0.0",
+        "pkg:npm/dual@1.0.0"
+      ]
+    },
+    {
+      "ref": "pkg:npm/workspace-member@2.0.0",
+      "dependsOn": [
+        "pkg:npm/shared-util@1.0.0",
+        "pkg:npm/semver-build@1.0.0+build.1",
+        "pkg:npm/semver-build@1.0.0-build.1"
+      ]
+    }
+  ]
+}

@@ -277,11 +277,45 @@ SPDX mapping behavior includes:
   becomes `operatingSystem`, `device-driver` becomes `deviceDriver`,
   `machine-learning-model` becomes `model`); `cryptographic-asset` has no
   SPDX purpose, and every element keeps its CycloneDX type as `componentType`
-  in the `cdxgen:cyclonedx` extension
+  in the `extension_CdxPropertiesExtension` block
 - an empty component list exports as a document with an empty `element` list
 - dependency mapping to SPDX relationships
-- retention of CycloneDX-specific data in `cdxgen:cyclonedx` extension fields
-  when there is no direct SPDX 3.0.1 field
+- nested components (`components` inside a component, including
+  `metadata.component.components`) become elements of their own, and a
+  `contains` relationship goes from each parent to its nested components
+- license mapping to the SimpleLicensing profile: each distinct license
+  expression becomes one `simplelicensing_LicenseExpression`, related to its
+  components with `hasDeclaredLicense`, or with `hasConcludedLicense` when the
+  CycloneDX license has `acknowledgement: concluded`. A license id or
+  expression is written only when it is a valid SPDX license expression whose
+  ids are on the SPDX License List; a license name or any other value becomes
+  a `LicenseRef-` reference built from it, and a license text that comes with
+  the name becomes a `simplelicensing_SimpleLicensingText` that
+  `simplelicensing_customIdToUri` points to. Without a text, the reference
+  points to the license's `http` or `https` URL instead, written without
+  credentials; licenses that share a name but have different URLs, such as
+  the `CUSTOM` name cdxgen gives a license it knows only by URL, get
+  different references. `NOASSERTION` and `NONE` are not mapped.
+- the SPDX document does not list the `extension` profile in
+  `profileConformance`, although packages carry extension data: under the
+  official 3.0.1 JSON-LD context the value `extension` expands to the wrong
+  IRI and fails SHACL validation
+  ([spdx/spdx-3-model#1477](https://github.com/spdx/spdx-3-model/issues/1477)),
+  while the full IRI fails the SPDX JSON schema. Declaring a profile is
+  optional, so the document stays valid under both.
+- supplier mapping: the CycloneDX supplier becomes an `Organization`, named in
+  the package's `suppliedBy`; its URLs are written without userinfo, query
+  string or a token-like fragment
+- a CPE becomes an `externalIdentifier` of type `cpe23` or `cpe22`
+- hashes use the SPDX 3.0.1 `HashAlgorithm` names; Streebog, which SPDX 3.0.1
+  does not list, is written as `other` with the CycloneDX name in `comment`
+- `software_homePage` comes only from a `website` external reference
+- `created` is written as UTC with a resolution of seconds, as the SPDX
+  `DateTime` type requires (a CycloneDX timestamp without an offset is read
+  as UTC), and `createdBy` names a `SoftwareAgent` element for
+  cdxgen unless `CDXGEN_SPDX_CREATED_BY` is set
+- retention of CycloneDX-specific data in `extension_CdxPropertiesExtension`
+  fields when there is no direct SPDX 3.0.1 field
 
 ## Features
 
@@ -291,7 +325,7 @@ SPDX mapping behavior includes:
 - predictable output naming (`<input>.spdx.json` when `-o` is omitted)
 - directory auto-creation for output paths
 - preservation of key compliance metadata in extension fields, including
-  authors, publisher, maintainers, tags, and licenses
+  authors, publisher, maintainers, tags, and a copy of the licenses
 
 ## Limitations
 

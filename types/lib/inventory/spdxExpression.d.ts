@@ -1,4 +1,21 @@
 /**
+ * Look up a license identifier on the bundled SPDX License List only, without
+ * the aliases and the license database that `correctLicenseId` also consults.
+ * The match ignores case, as SPDX license expressions do.
+ *
+ * @param {string} id License identifier, without a trailing `+`
+ * @returns {string|null} The identifier as the list spells it, or null when it is not on the list
+ */
+export declare function getSpdxListedLicenseId(id: string): string | null;
+/**
+ * Look up a license exception identifier on the bundled SPDX License List only.
+ * The match ignores case, as SPDX license expressions do.
+ *
+ * @param {string} id License exception identifier
+ * @returns {string|null} The identifier as the list spells it, or null when it is not on the list
+ */
+export declare function getSpdxListedExceptionId(id: string): string | null;
+/**
  * Returns true if the identifier is a LicenseRef-/DocumentRef- style document
  * reference rather than an SPDX short identifier.
  *

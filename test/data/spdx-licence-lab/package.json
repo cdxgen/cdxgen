@@ -1,0 +1,1 @@
+{ "name": "spdx-licence-lab", "version": "0.0.0", "private": true, "dependencies": { "JSONStream": "1.3.5" } }
