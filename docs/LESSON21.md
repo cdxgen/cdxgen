@@ -70,6 +70,13 @@ file-type components) with `software_packageUrl` set to the original purl:
 jq '.["@graph"][] | select(.type == "software_Package") | {name, spdxId, "purl": .software_packageUrl}' bom.spdx.json
 ```
 
+The creation info separates who created the document from the tooling:
+`createdBy` names the metadata authors and manufacturer of the BOM, and
+`createdUsing` names a `Tool` element for cdxgen with its version in the
+element comment. A `SoftwareAgent` element for cdxgen appears only when the
+BOM names nobody and `CDXGEN_SPDX_CREATED_BY` is unset; see [ENV.md](ENV.md)
+for the variable.
+
 CycloneDX dependencies become SPDX `Relationship` elements with
 `relationshipType: "dependsOn"`:
 
