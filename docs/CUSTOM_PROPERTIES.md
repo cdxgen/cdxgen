@@ -35,6 +35,8 @@ The full set: `internal:CalledMethods`, `internal:ExportedModules`,
 `internal:privadoCLIVersion`, `internal:privadoCoreVersion`,
 `internal:privado_violations`.
 
+`internal:GradleProfileName` is repeated: a Gradle component carries one property for each configuration that resolves it (for example `checkstyle` and `compileClasspath`), in the order `gradle dependencies` prints them. The component `scope` still follows the strongest of those configurations.
+
 Container image properties keep their existing `oci:` namespace, and
 `java:modules` keeps its own, because both were already namespaced.
 
