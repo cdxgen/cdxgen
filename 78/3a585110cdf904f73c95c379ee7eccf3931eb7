@@ -1,0 +1,21 @@
+lib/stages/postgen/spdxConverter.js
+  s_ee4f002b01681b::t_0e5d56a0ed64a6 837-844
+lib/stages/postgen/spdxLicensing.poku.js
+  s_ee4f002b01681b::t_4316c93cff8cd1 128-131
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "783a585110cdf904f73c95c379ee7eccf3931eb7",
+  "prompts": {},
+  "sessions": {
+    "s_ee4f002b01681b": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_ef3cbb26-d68a-485e-8bfa-837ebf232b00",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
