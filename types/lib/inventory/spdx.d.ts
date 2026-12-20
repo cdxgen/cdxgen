@@ -24,6 +24,29 @@ export declare function isSpdxLicenseExpression(license: string): boolean;
  */
 export declare function isSpdxLicenseIdLike(value: unknown): boolean;
 /**
+ * Return the SPDX OR expression that a manifest's list of license values
+ * stands for, or the values unchanged when the list cannot be read as one.
+ * Call it only for a manifest format whose documentation defines a list of
+ * licenses as a choice between them: the Maven model reference
+ * (https://maven.apache.org/ref/3.9.9/maven-model/maven.html) says of a
+ * `<licenses>` list that "the user can select any of them, not that they must
+ * accept all", Composer (https://getcomposer.org/doc/04-schema.md#license)
+ * calls an array a "disjunctive license", and npm gives `(MIT OR Apache-2.0)`
+ * as the replacement for the deprecated `licenses` array. The RubyGems
+ * specification reference, by contrast, leaves open how the licenses of a
+ * gem combine, so gemspec lists are never passed here.
+ *
+ * The list becomes an expression only when it names at least two distinct ids
+ * on the SPDX License List and nothing else. A joined operand is always a
+ * plain id, so the expression needs no parentheses. A list with free text, a
+ * URL or an unknown id keeps one entry per license, because the id of every
+ * entry is not known.
+ *
+ * @param {*} values License values a manifest lists
+ * @returns {*} "A OR B" or the values unchanged
+ */
+export declare function toLicenseChoice(values: any): any;
+/**
  * Convert the array of licenses to a CycloneDX 1.5 compliant license array.
  * This should return an array containing:
  * - one or more SPDX license if no expression is present
@@ -38,9 +61,13 @@ export declare function adjustLicenseInformation(licenses: any[]): any[];
  * Performs a lookup + validation of the license specified in the
  * package. If the license is a valid SPDX license ID, set the 'id'
  * and url of the license object, otherwise, set the 'name' of the license
- * object.
+ * object. Several values stay one entry each; a parser that knows its
+ * manifest defines a list as a choice folds it first with toLicenseChoice.
+ *
+ * @param {Object} pkg Package
+ * @returns {Array|undefined} CycloneDX licenses
  */
-export declare function getLicenses(pkg: any): any[] | undefined;
+export declare function getLicenses(pkg: Object): any[] | undefined;
 /**
  * Method to retrieve known license by known-licenses.json
  *

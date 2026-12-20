@@ -29,7 +29,9 @@ export declare function toSpdxLicenseExpression(expression: string): string | un
  * customIdToUri points to the license's http(s) URL when it has one, written
  * without credentials. A license with
  * `acknowledgement: concluded` is related to its component with
- * hasConcludedLicense; every other license with hasDeclaredLicense.
+ * hasConcludedLicense; every other license with hasDeclaredLicense. Licenses
+ * the component's evidence section detected join the declared ones, without
+ * repeating a license the component already declares.
  *
  * @param {string} creationInfoId Id of the document's CreationInfo
  * @param {Function} allocateSpdxId Returns a unique spdxId for a prefix and a key
