@@ -1,0 +1,32 @@
+lib/stages/postgen/spdxConverter.js
+  s_ee4f002b01681b::t_4583ac345446cf 1214,1217
+  s_ee4f002b01681b::t_eecf702cbd4db0 751-787,938
+  s_ee4f002b01681b::t_13dca1739ef2ff 5
+  s_ee4f002b01681b::t_c3c741a01b7c32 939-951,970-998,1000-1028,1042,1050
+  s_ee4f002b01681b::t_322c25f4563e34 1182
+docs/CDX_CONVERT.md
+  s_ee4f002b01681b::t_35fef195790e6f 324-333
+lib/stages/postgen/spdxConverter.poku.js
+  s_ee4f002b01681b::t_05da17005afaf1 163-251
+  s_ee4f002b01681b::t_45d5fa3b7243c5 4
+lib/validator/bomValidator.js
+  s_ee4f002b01681b::t_737f4eccfde701 37,41
+docs/ENV.md
+  s_ee4f002b01681b::t_0fe8714e2f95ac 40
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "2275efcdf763dfe0c15a6db2aef3ab16f778450a",
+  "prompts": {},
+  "sessions": {
+    "s_ee4f002b01681b": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_ef3cbb26-d68a-485e-8bfa-837ebf232b00",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
