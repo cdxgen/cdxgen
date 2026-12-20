@@ -315,6 +315,12 @@ SPDX mapping behavior includes:
 - supplier mapping: the CycloneDX supplier becomes an `Organization`, named in
   the package's `suppliedBy`; its URLs are written without userinfo, query
   string or a token-like fragment
+- originator mapping: a component's `manufacturer` becomes an `Organization`
+  and its `authors` (and the deprecated `author` string) become `Person`
+  elements, named in the package's `originatedBy`. An organization that
+  shares its name with the supplier is the same `Organization` element the
+  `suppliedBy` property names. Only a name is written: an email address or
+  phone number has no SPDX property and can carry secrets
 - a CPE becomes an `externalIdentifier` of type `cpe23` or `cpe22`
 - hashes use the SPDX 3.0.1 `HashAlgorithm` names; Streebog, which SPDX 3.0.1
   does not list, is written as `other` with the CycloneDX name in `comment`

@@ -88,7 +88,9 @@ jq '.["@graph"][] | select(.type == "simplelicensing_LicenseExpression") | .simp
 
 A license name or an expression that is not a valid SPDX license expression
 becomes a `LicenseRef-` reference, never an SPDX license id. The CycloneDX
-supplier becomes an `Organization` named in `suppliedBy`. Several `licenses`
+supplier becomes an `Organization` named in `suppliedBy`, and a component's
+manufacturer and authors become `Organization` and `Person` elements named
+in `originatedBy`, written with names only. Several `licenses`
 entries on one component read as licenses that all apply. When the manifest
 of the ecosystem defines a list as a choice, cdxgen already folded the list
 into one `A OR B` expression while generating the BOM: the Maven model

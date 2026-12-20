@@ -340,6 +340,25 @@
           }
         }
       ]
+    },
+    {
+      "type": "library",
+      "name": "gem-origin",
+      "version": "1.7.0",
+      "bom-ref": "pkg:gem/gem-origin@1.7.0",
+      "purl": "pkg:gem/gem-origin@1.7.0",
+      "manufacturer": {
+        "name": "Ruby core team",
+        "url": ["https://www.ruby-lang.org"]
+      },
+      "authors": [
+        { "name": "Naotoshi Seo", "email": "sonots@example.com" },
+        { "phone": "+1 234 567 890" }
+      ],
+      "author": "Hiroshi Shibata",
+      "supplier": {
+        "name": "Ruby core team"
+      }
     }
   ],
   "dependencies": [
