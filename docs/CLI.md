@@ -597,6 +597,12 @@ You can also scan an explicit absolute path:
 cdxgen -t js -o /tmp/bom.json /Users/me/work/my-app
 ```
 
+### Missing, unreadable and empty inputs
+
+A path that does not exist, or that cdxgen cannot read, ends the run with exit code 1 and a message that names the path, for every project type except the ones that ignore the path or fall back to a default location (`os`, `hbom`, `helm-index`, `gradle-index`, `sbt-index`, `maven-index`, `maven-repo`, `cargo-cache`, `agentic`, `vscode-extension` and `chrome-extension`). Nine of them read the host, a cache or the agent tool directories of the current user; the last two read the extensions installed for the current user when the path holds none. An input that looks like a container image and is not a path (`ghcr.io/owner/image:1`, `image@sha256:...`, `name:latest`, or any image reference with `-t docker`) is pulled, and a pull that fails ends the run with exit code 1 for every project type. With no `-t`, a missing path written like an image with a tag or digest (`ubuntu:22.04`) gets a hint to pass `-t docker`. A link given as the scan root, with or without a trailing slash, is scanned as the directory it points to; a link to a file keeps its own name. Every entry of a comma-separated list has to exist. A package URL, a git URL, a Hugging Face reference with `-t ai` and a container image are not local paths, and the check leaves them to the code that fetches them.
+
+When `-t` names a project type that finds nothing in an existing path, cdxgen writes an empty BOM and exits 0, so that the output file always exists. The subject is the scanned project, or the one named with `--project-name` and `--project-version`. A file given to a type that scans directories gets the same empty BOM and a warning that names the directory to pass. With `--bom-audit` the audit runs on the empty BOM. A CI file that no parser could read is named in the BOM by a `cdx:ci:unparsedFile` property, and in secure mode it fails the audit.
+
 ### Git URL
 
 ```shell

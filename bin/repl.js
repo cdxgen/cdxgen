@@ -747,7 +747,7 @@ cdxgenRepl.defineCommand("create", {
       isSecureMode: isSecureModeActive(),
     });
     const bomNSData = await createBom(sbomOrPath, createOptions);
-    if (bomNSData) {
+    if (bomNSData?.bomJson) {
       sbom = bomNSData.bomJson;
       sbomIs20 = false;
       importedBom20 = undefined;
@@ -802,7 +802,9 @@ cdxgenRepl.defineCommand("create", {
         );
       }
     } else {
-      console.log("BOM was not generated successfully");
+      console.log(
+        `BOM was not generated successfully: ${bomNSData?.exportFailure || "no BOM was produced"}. The BOM already loaded is unchanged.`,
+      );
     }
     this.displayPrompt();
   },

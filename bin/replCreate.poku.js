@@ -157,3 +157,28 @@ await it("cdxi .create runs the project's Maven by default", () => {
   assert.strictEqual(status, 0, output);
   assert.ok(mvnRuns.length > 0, `the stand-in mvn never ran: ${output}`);
 });
+
+it("reports why .create produced no BOM instead of claiming success", () => {
+  const root = mkdtempSync(path.join(tmpdir(), "cdxgen-repl-missing-"));
+  try {
+    const home = path.join(root, "home");
+    mkdirSync(home);
+    const env = { ...process.env, HOME: home, USERPROFILE: home };
+    env.CDXGEN_REPL_HISTORY = path.join(root, "repl_history");
+    delete env.CDXGEN_SECURE_MODE;
+    delete env.NODE_PATH;
+    const result = spawnSync(process.execPath, runtimeArgs(replEntry), {
+      cwd: root,
+      encoding: "utf-8",
+      env,
+      input: `.create ${path.join(root, "no-such-project")}\n`,
+      timeout: 120000,
+    });
+    const output = `${result.stdout || ""}${result.stderr || ""}`;
+    assert.match(output, /BOM was not generated successfully/);
+    assert.match(output, /no-such-project does not exist/);
+    assert.doesNotMatch(output, /BOM imported successfully/);
+  } finally {
+    rmSync(root, { force: true, recursive: true, maxRetries: 3 });
+  }
+});

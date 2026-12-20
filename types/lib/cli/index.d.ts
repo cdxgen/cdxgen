@@ -97,21 +97,39 @@ export declare function createXBom(path: string, options: Object): Promise<Objec
  */
 export declare function createHBom(_path: string, options: Object): Promise<Object>;
 /**
- * Function to create bom string for various languages
+ * Generate a BOM for one path, or for several, and return it with the data
+ * the later stages need.
  *
- * @param {string} path to the project
- * @param {Object} options Parse options from the cli
- * @returns {Promise<Object>} Promise resolving to BOM object
+ * The result holds `bomJson` when a BOM was produced. A scan that could not
+ * be carried out returns `{ exportFailure }` instead, with a sentence naming
+ * the cause: a path that does not exist or cannot be read, or an image that
+ * cannot be exported. Check `bomJson` before using the result. A deferred
+ * fail-on-error abort returns the empty BOM the flag promises rather than
+ * unwinding past the reports.
+ *
+ * @param {string|string[]} path Source path, or a list of paths
+ * @param {Object} options CLI options
+ * @returns {Promise<{bomJson?: Object, exportFailure?: string, [key: string]: any}>}
+ *   BOM data, or the reason no BOM was produced
  */
+export declare function createBom(path: string | string[], options: Object): Promise<{
+    bomJson?: Object;
+    exportFailure?: string;
+    [key: string]: any;
+}>;
 /**
- * Generate a BOM for one path, letting a deferred fail-on-error abort return
- * the empty BOM the flag promises rather than unwinding past the reports.
+ * Create the BOM for a single explicit project type, or for the detected types
+ * when none was given.
  *
- * @param {string} path Source path.
- * @param {Object} options CLI options.
- * @returns {Promise<Object>} BOM NS data.
+ * @param {string} path Scanned path
+ * @param {Object} options Generation options
+ * @param {string[]} projectType Project types
+ * @param {{viaMultiType: boolean}} state Set when the multi-type builder list ran
+ * @returns {Promise<Object>} BOM data
  */
-export declare function createBom(path: string, options: Object): Promise<Object>;
+export declare function createBomForProjectType(path: string, options: Object, projectType: string[], state: {
+    viaMultiType: boolean;
+}): Promise<Object>;
 /**
  * Method to submit the generated bom to dependency-track or cyclonedx server
  *

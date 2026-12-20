@@ -9,7 +9,9 @@
  * later mutation. At 1.x `internalBomJson` is unset.
  *
  * @param {Object} bomNSData BOM with namespaces object
- * @param {Object} options CLI options
+ * @param {Object} options CLI options. `scanRoots` lists the directories of a
+ *   scan of several, so that names in the BOM are relative to the one that
+ *   holds each file.
  * @param {string} [filePath] Source path used for formulation and metadata context
  *
  * @returns {Promise<Object>} Modified bomNSData

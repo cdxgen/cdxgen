@@ -67,6 +67,10 @@ Arguments can be passed either via the query string or as a JSON body. The follo
 
 > **Note:** The `--*-slices-file` options the server was started with, including their defaults, do not apply to requests. Every scan writes its atom and dosai slices to a temporary directory of its own, so no request starts from the slices of another.
 
+A scan that cannot be carried out, such as a corrupt image archive, or that produces no SBOM answers `422` with `{"error": "Unable to generate SBOM", "details": "<reason>"}`. Before, the answer was `200` with an empty body. A path that does not exist still answers `404`. A project type that finds nothing in an existing directory answers `200` with an empty SBOM.
+
+Every error body has the same two fields, `error` and `details`, and `details` is one text (it was a list of texts for a failed Dependency-Track submission). A request that names a Dependency-Track server (`serverUrl` and `apiKey`) is checked before the scan: arguments that cannot be submitted, such as `parentProjectName` without `parentProjectVersion`, answer `400` with `{"error": "Invalid Dependency-Track Submission Arguments", "details": "<what to provide>"}`. After the scan, an upload that fails answers `500` with `{"error": "Unable to submit the SBOM to the Dependency-Track server", "details": "<text>"}` and no BOM, where it used to answer `200` with the BOM and ignore the failure unless Dependency-Track had sent an error list. A refused connection, a timeout, an answer that is not a success (4xx, 5xx and redirects, which are not followed) and an unreadable answer all give the same `details`, `The Dependency-Track submission failed.`, so the text does not tell what is listening at the address; the reason, without the address or the key, is written to the server log. When Dependency-Track itself sends an error list, `details` holds its entries joined by `; `. A `200` answer with a body that is not JSON gives `The Dependency-Track server answered 200 with a body that is not JSON, so the upload may have been accepted.`, because a retry could upload twice.
+
 ## Ways to use server mode
 
 ### Scanning a local path

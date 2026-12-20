@@ -196,8 +196,20 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/CycloneDXSBOM'
+        '422':
+          description: The scan could not be carried out or produced no SBOM, for example a corrupt image archive. `error` is `Unable to generate SBOM` and `details` is one text naming the reason.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '400':
+          description: The request is not valid. Among others, `error` is `Invalid Dependency-Track Submission Arguments` when `serverUrl` and `apiKey` are given with arguments that cannot be submitted, such as `parentProjectName` without a parent project version. `details` is one text.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
         '500':
-          description: Failed operation
+          description: Failed operation. `error` is `Unable to submit the SBOM to the Dependency-Track server` when the upload requested with `serverUrl` and `apiKey` failed; no SBOM is returned then. `details` holds the error list of Dependency-Track joined by `; ` when it sent one, and otherwise one fixed text that does not tell the cause apart (`The Dependency-Track submission failed.`), or says that a `200` answer was not JSON and the upload may have been accepted.
           content:
             application/json:
               schema:
@@ -223,6 +235,24 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/CycloneDXSBOM'
+        '422':
+          description: The scan could not be carried out or produced no SBOM. `error` is `Unable to generate SBOM` and `details` is one text naming the reason.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '400':
+          description: The request is not valid. Among others, `error` is `Invalid Dependency-Track Submission Arguments` when `serverUrl` and `apiKey` are given with arguments that cannot be submitted, such as `parentProjectName` without a parent project version. `details` is one text.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Failed operation. `error` is `Unable to submit the SBOM to the Dependency-Track server` when the upload requested with `serverUrl` and `apiKey` failed; no SBOM is returned then. `details` holds the error list of Dependency-Track joined by `; ` when it sent one, and otherwise one fixed text that does not tell the cause apart (`The Dependency-Track submission failed.`), or says that a `200` answer was not JSON and the upload may have been accepted.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
 
 components:
   schemas:
@@ -409,10 +439,8 @@ components:
           type: string
           description: Message explaining the reason of the error
         details:
-          type: array
-          items:
-            type: string
-          description: Optionally gives details about the error
+          type: string
+          description: Optionally gives details about the error, as one text
 
     Metadata:
       type: object
