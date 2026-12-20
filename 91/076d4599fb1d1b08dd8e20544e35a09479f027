@@ -1,0 +1,36 @@
+lib/ecosystems/mavenMetadata.poku.js
+  s_2b6df7ea5f3677::t_f88648bb668c5d 103-115,177-185
+lib/cli/bomAssembly.js
+  s_2b6df7ea5f3677::t_7532c13c29a2e4 1588
+lib/ecosystems/npmutils.js
+  s_2b6df7ea5f3677::t_ea9975cfff72af 11,429-431
+  s_2b6df7ea5f3677::t_15ccea9284289d 433-434
+lib/inventory/spdx.js
+  s_2b6df7ea5f3677::t_7532c13c29a2e4 84-100,102-103,105-107,110-113,115-116,119,165-166,171
+lib/inventory/spdx.poku.js
+  s_2b6df7ea5f3677::t_d63e0796338225 283-287,289-292,294-314,316-318,320-321
+lib/ecosystems/ecosystems.js
+  s_2b6df7ea5f3677::t_945032da7d954b 947,949-951,1253-1256
+  s_2b6df7ea5f3677::t_8d9f62799222ae 109
+lib/ecosystems/parsers-misc.js
+  s_2b6df7ea5f3677::t_945032da7d954b 67-70,5174-5175
+  s_2b6df7ea5f3677::t_fb0082756dbe91 66
+lib/ecosystems/parsers-misc.poku.js
+  s_2b6df7ea5f3677::t_3b8ffac1e24331 922-955
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "91076d4599fb1d1b08dd8e20544e35a09479f027",
+  "prompts": {},
+  "sessions": {
+    "s_2b6df7ea5f3677": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f470dd78-49ab-4e7e-8cd5-afd9508aae86",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
