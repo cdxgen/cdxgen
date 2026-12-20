@@ -1574,8 +1574,12 @@ jobs:
           # subject and reports the declared dependencies as external
           # components with the ranges the manifest declares (#5032).
           mkdir -p "$RUNNER_TEMP/npm-manifest-only" bomresults
+          # tar never sees $RUNNER_TEMP: on Windows it is a drive-letter path,
+          # which GNU tar reads in -f as a remote host and MSYS2 tar cannot
+          # open in -C. The archive goes through stdin and the shell changes
+          # into the target directory instead.
           npm pack --silent --pack-destination "$RUNNER_TEMP" test/data/npm-manifest-only
-          tar -xzf "$RUNNER_TEMP/acme-manifest-only-app-2.1.0.tgz" -C "$RUNNER_TEMP/npm-manifest-only"
+          (cd "$RUNNER_TEMP/npm-manifest-only" && tar -xzf -) < "$RUNNER_TEMP/acme-manifest-only-app-2.1.0.tgz"
           bin/cdxgen.js -t npm --no-install-deps --spec-version 1.7 "$RUNNER_TEMP/npm-manifest-only/package" -o bomresults/bom-npm-manifest-only.json --fail-on-error
           jq -e '.metadata.component.purl == "pkg:npm/%40acme/manifest-only-app@2.1.0"' bomresults/bom-npm-manifest-only.json
           jq -e 'any(.components[]; .name == "lodash" and .scope == "required" and .isExternal == true and .versionRange == "vers:npm/>=4.17.21|<5.0.0" and any((.properties // [])[]; .name == "cdx:npm:declaredVersionRange" and .value == "^4.17.21"))' bomresults/bom-npm-manifest-only.json
@@ -1595,8 +1599,7 @@ jobs:
           # external components with the requirement strings the manifest
           # declares (#5032).
           mkdir -p "$RUNNER_TEMP/pyproject-manifest-only" bomresults
-          tar -czf "$RUNNER_TEMP/pyproject-manifest-only.tgz" -C test/data pyproject-manifest-only
-          tar -xzf "$RUNNER_TEMP/pyproject-manifest-only.tgz" -C "$RUNNER_TEMP/pyproject-manifest-only"
+          tar -czf - -C test/data pyproject-manifest-only | (cd "$RUNNER_TEMP/pyproject-manifest-only" && tar -xzf -)
           bin/cdxgen.js -t python --no-install-deps --spec-version 1.7 "$RUNNER_TEMP/pyproject-manifest-only/pyproject-manifest-only" -o bomresults/bom-pyproject-manifest-only.json --fail-on-error
           jq -e '.metadata.component.purl == "pkg:pypi/acme-manifest-only-app@1.4.2"' bomresults/bom-pyproject-manifest-only.json
           jq -e 'any(.components[]; .name == "requests" and .scope == "required" and .isExternal == true and (.version // null) == null and any((.properties // [])[]; .name == "cdx:pypi:declaredVersionRange" and .value == "requests>=2.0"))' bomresults/bom-pyproject-manifest-only.json
@@ -1604,7 +1607,7 @@ jobs:
           jq -e 'any(.components[]; .name == "flask" and .scope == "required")' bomresults/bom-pyproject-manifest-only.json
           jq -e 'any(.components[]; .name == "pytest" and .scope == "optional" and any((.properties // [])[]; .name == "cdx:pypi:declaredVersionRange" and .value == "pytest>=7.0,<9.0"))' bomresults/bom-pyproject-manifest-only.json
           jq -e '"pkg:pypi/flask pkg:pypi/pytest pkg:pypi/requests" as $expected | any(.dependencies[]; .ref == "pkg:pypi/acme-manifest-only-app@1.4.2" and ((.dependsOn | sort | join(" ")) == $expected))' bomresults/bom-pyproject-manifest-only.json
-          rm -rf "$RUNNER_TEMP/pyproject-manifest-only" "$RUNNER_TEMP/pyproject-manifest-only.tgz"
+          rm -rf "$RUNNER_TEMP/pyproject-manifest-only"
         shell: bash
       - name: repotests gemspec manifest-only fixture
         run: |
@@ -1616,8 +1619,7 @@ jobs:
           # into exit code 1, so this scan runs without it and the jq checks
           # below decide the result.
           mkdir -p "$RUNNER_TEMP/gemspec-manifest-only" bomresults
-          tar -czf "$RUNNER_TEMP/gemspec-manifest-only.tgz" -C test/data gemspec-manifest-only
-          tar -xzf "$RUNNER_TEMP/gemspec-manifest-only.tgz" -C "$RUNNER_TEMP/gemspec-manifest-only"
+          tar -czf - -C test/data gemspec-manifest-only | (cd "$RUNNER_TEMP/gemspec-manifest-only" && tar -xzf -)
           bin/cdxgen.js -t ruby --no-install-deps --spec-version 1.7 "$RUNNER_TEMP/gemspec-manifest-only/gemspec-manifest-only" -o bomresults/bom-gemspec-manifest-only.json
           jq -e '.metadata.component.purl == "pkg:gem/acme-gem@0.9.5"' bomresults/bom-gemspec-manifest-only.json
           jq -e 'any(.components[]; .name == "rack" and .scope == "required" and .isExternal == true and (.version // null) == null and .versionRange == "vers:gem/>=3.0|<4" and any((.properties // [])[]; .name == "cdx:gem:declaredVersionRange" and .value == "~> 3.0"))' bomresults/bom-gemspec-manifest-only.json
@@ -1625,7 +1627,8 @@ jobs:
           jq -e 'any(.components[]; .name == "rspec" and .scope == "optional" and .versionRange == "vers:gem/>=3.12|<4")' bomresults/bom-gemspec-manifest-only.json
           jq -e 'all(.components[]?; ((.version // null) == null) or ((.versionRange // null) == null))' bomresults/bom-gemspec-manifest-only.json
           jq -e '"pkg:gem/puma pkg:gem/rack pkg:gem/rspec pkg:generic/ruby" as $expected | any(.dependencies[]; .ref == "pkg:gem/acme-gem@0.9.5" and ((.dependsOn | sort | join(" ")) == $expected))' bomresults/bom-gemspec-manifest-only.json
-          rm -rf "$RUNNER_TEMP/gemspec-manifest-only" "$RUNNER_TEMP/gemspec-manifest-only.tgz"
+          rm -rf "$RUNNER_TEMP/gemspec-manifest-only"
+        shell: bash
       - name: repotests purl artifact mode
         run: |
           mkdir -p bomresults
