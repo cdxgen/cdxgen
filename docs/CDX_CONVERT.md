@@ -279,6 +279,11 @@ SPDX mapping behavior includes:
   SPDX purpose, and every element keeps its CycloneDX type as `componentType`
   in the `extension_CdxPropertiesExtension` block
 - an empty component list exports as a document with an empty `element` list
+- service mapping: a CycloneDX service has no SPDX element class of its own,
+  so it becomes a synthetic package whose `software_primaryPurpose` is
+  `other`, with the service data kept in the extension. Nested services
+  (`services` inside a service) become elements of their own, related to
+  their parent with `contains`
 - dependency mapping to SPDX relationships
 - nested components (`components` inside a component, including
   `metadata.component.components`) become elements of their own, and a

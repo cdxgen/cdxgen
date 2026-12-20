@@ -361,6 +361,21 @@
       }
     }
   ],
+  "services": [
+    {
+      "bom-ref": "service-payments",
+      "name": "payments-api",
+      "version": "2",
+      "endpoints": ["https://payments.example/v2"],
+      "services": [
+        {
+          "bom-ref": "service-ledger",
+          "name": "ledger",
+          "version": "1"
+        }
+      ]
+    }
+  ],
   "dependencies": [
     {
       "ref": "DOCUMENT",

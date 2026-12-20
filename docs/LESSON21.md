@@ -90,7 +90,10 @@ A license name or an expression that is not a valid SPDX license expression
 becomes a `LicenseRef-` reference, never an SPDX license id. The CycloneDX
 supplier becomes an `Organization` named in `suppliedBy`, and a component's
 manufacturer and authors become `Organization` and `Person` elements named
-in `originatedBy`, written with names only. Several `licenses`
+in `originatedBy`, written with names only. A CycloneDX service has no SPDX
+element class of its own, so it exports as a package with the purpose
+`other`, and a service nested under another service becomes an element of
+its own, related to its parent with `contains`. Several `licenses`
 entries on one component read as licenses that all apply. When the manifest
 of the ecosystem defines a list as a choice, cdxgen already folded the list
 into one `A OR B` expression while generating the BOM: the Maven model
