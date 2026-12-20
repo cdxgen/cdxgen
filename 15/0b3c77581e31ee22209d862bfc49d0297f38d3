@@ -1,0 +1,20 @@
+docs/LESSON21.md
+  s_ee4f002b01681b::t_ed2fc54656f1b1 77-78
+  s_ee4f002b01681b::t_5d059ba2a5d988 73-76,79
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "150b3c77581e31ee22209d862bfc49d0297f38d3",
+  "prompts": {},
+  "sessions": {
+    "s_ee4f002b01681b": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_ef3cbb26-d68a-485e-8bfa-837ebf232b00",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
