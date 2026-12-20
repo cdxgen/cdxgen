@@ -309,6 +309,85 @@
           }
         }
       ]
+    },
+    {
+      "type": "library",
+      "name": "maven-choice",
+      "version": "1.1.9",
+      "bom-ref": "pkg:maven/ch.qos.logback/maven-choice@1.1.9",
+      "purl": "pkg:maven/ch.qos.logback/maven-choice@1.1.9",
+      "licenses": [
+        {
+          "expression": "EPL-1.0 OR LGPL-2.1-only"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "gem-undecided",
+      "version": "1.7.0",
+      "bom-ref": "pkg:gem/gem-undecided@1.7.0",
+      "purl": "pkg:gem/gem-undecided@1.7.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-2-Clause"
+          }
+        },
+        {
+          "license": {
+            "id": "Ruby"
+          }
+        }
+      ],
+      "evidence": {
+        "licenses": [
+          {
+            "license": {
+              "id": "BSD-2-Clause"
+            }
+          },
+          {
+            "license": {
+              "id": "MIT"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "library",
+      "name": "gem-origin",
+      "version": "1.7.0",
+      "bom-ref": "pkg:gem/gem-origin@1.7.0",
+      "purl": "pkg:gem/gem-origin@1.7.0",
+      "manufacturer": {
+        "name": "Ruby core team",
+        "url": ["https://www.ruby-lang.org"]
+      },
+      "authors": [
+        { "name": "Naotoshi Seo", "email": "sonots@example.com" },
+        { "phone": "+1 234 567 890" }
+      ],
+      "author": "Hiroshi Shibata",
+      "supplier": {
+        "name": "Ruby core team"
+      }
+    }
+  ],
+  "services": [
+    {
+      "bom-ref": "service-payments",
+      "name": "payments-api",
+      "version": "2",
+      "endpoints": ["https://payments.example/v2"],
+      "services": [
+        {
+          "bom-ref": "service-ledger",
+          "name": "ledger",
+          "version": "1"
+        }
+      ]
     }
   ],
   "dependencies": [

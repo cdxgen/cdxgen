@@ -8,6 +8,12 @@ export declare const frameworksList: any;
 declare const CPP_STD_MODULES: any;
 /** Installed cdxgen version, read from package.json. */
 export declare const CDXGEN_VERSION: any;
+/**
+ * The --author default of bin/cdxgen.js: the tool's maintainer. It names no
+ * one who created a particular BOM, which the compliance rules and the SPDX
+ * export take into account.
+ */
+export declare const CDXGEN_DEFAULT_AUTHOR = "OWASP Foundation";
 /** cdxgen npm scope group (e.g. "@cdxgen"), or empty string when unscoped. */
 export declare const CDXGEN_TOOL_GROUP: any;
 /** cdxgen bare tool name (the final path segment of the package name). */

@@ -279,6 +279,15 @@ SPDX mapping behavior includes:
   SPDX purpose, and every element keeps its CycloneDX type as `componentType`
   in the `extension_CdxPropertiesExtension` block
 - an empty component list exports as a document with an empty `element` list
+- service mapping: a CycloneDX service has no SPDX element class of its own,
+  so it becomes a synthetic package whose `software_primaryPurpose` is
+  `other`, with the service data kept in the extension. Nested services
+  (`services` inside a service) become elements of their own, related to
+  their parent with `contains`
+- formulation mapping: formulation components and services export like the
+  components and services of the document; workflows and their tasks stay
+  synthetic packages with the CycloneDX data in the extension (see
+  [Why formulation workflows are not build_Build elements](#why-formulation-workflows-are-not-build_build-elements))
 - dependency mapping to SPDX relationships
 - nested components (`components` inside a component, including
   `metadata.component.components`) become elements of their own, and a
@@ -295,7 +304,21 @@ SPDX mapping behavior includes:
   points to the license's `http` or `https` URL instead, written without
   credentials; licenses that share a name but have different URLs, such as
   the `CUSTOM` name cdxgen gives a license it knows only by URL, get
-  different references. `NOASSERTION` and `NONE` are not mapped.
+  different references. `NOASSERTION` and `NONE` are not mapped. A license
+  the component's `evidence.licenses` section detected joins the declared
+  licenses in `hasDeclaredLicense`, without repeating a license the
+  component already declares. Whether
+  several `licenses` entries mean a choice is decided where it is known, in
+  the parser that reads the manifest: the documentation of a Maven POM's
+  `<licenses>` list, a `composer.lock` license array and npm's legacy
+  `licenses` array defines the list as a choice, so those parsers fold a
+  list of SPDX License List ids into one `A OR B` expression, and the export
+  reads it as one `hasDeclaredLicense`. The `Bundle-License` list of a jar
+  manifest is not folded. An ecosystem
+  whose documentation does not define the combination, RubyGems among them
+  (its specification reference states that the array itself does not state
+  how the licenses combine), keeps one entry per license, and the export
+  writes one `hasDeclaredLicense` relationship per entry.
 - the SPDX document does not list the `extension` profile in
   `profileConformance`, although packages carry extension data: under the
   official 3.0.1 JSON-LD context the value `extension` expands to the wrong
@@ -306,16 +329,74 @@ SPDX mapping behavior includes:
 - supplier mapping: the CycloneDX supplier becomes an `Organization`, named in
   the package's `suppliedBy`; its URLs are written without userinfo, query
   string or a token-like fragment
+- originator mapping: a component's `manufacturer` becomes an `Organization`
+  and its `authors` (and the deprecated `author` string) become `Person`
+  elements, named in the package's `originatedBy`. An organization that
+  shares its name with the supplier is the same `Organization` element the
+  `suppliedBy` property names. Only a name is written: an email address or
+  phone number has no SPDX property and can carry secrets. An npm author
+  string such as `Jane Doe <jane@example.com> (https://jane.example)` keeps
+  only `Jane Doe`, and a value that is only a contact detail names no one
 - a CPE becomes an `externalIdentifier` of type `cpe23` or `cpe22`
+- `dataLicense` is left unset. SPDX 2 required `CC0-1.0` here, while SPDX
+  3.0.1 makes `dataLicense` optional, and cdxgen does not choose a license
+  for the SBOM data of its users; a consumer that needs one can add it to
+  the document after conversion
 - hashes use the SPDX 3.0.1 `HashAlgorithm` names; Streebog, which SPDX 3.0.1
   does not list, is written as `other` with the CycloneDX name in `comment`
 - `software_homePage` comes only from a `website` external reference
 - `created` is written as UTC with a resolution of seconds, as the SPDX
   `DateTime` type requires (a CycloneDX timestamp without an offset is read
-  as UTC), and `createdBy` names a `SoftwareAgent` element for
-  cdxgen unless `CDXGEN_SPDX_CREATED_BY` is set
+  as UTC)
+- `createdBy` names who created the document and `createdUsing` the tooling:
+  cdxgen is written as a `Tool` element, with its version in the element
+  comment, because the SPDX 3.0.1 model gives `Tool` no version property.
+  `createdBy` names the BOM's metadata authors as `Person` elements and its
+  manufacturer as an `Organization`, with a `SoftwareAgent` element for
+  cdxgen defined only when the BOM names nobody. `OWASP Foundation`, which
+  cdxgen writes as the author when `--author` is not given, names the
+  tool's maintainer rather than the creator of the BOM and is left out. `CDXGEN_SPDX_CREATED_BY`
+  overrides both: an IRI is written as a reference to an Agent defined in
+  another SPDX document, and a plain name defines an `Organization` element
+  of the export
 - retention of CycloneDX-specific data in `extension_CdxPropertiesExtension`
   fields when there is no direct SPDX 3.0.1 field
+
+### Why formulation workflows are not build_Build elements
+
+The SPDX 3.0.1 Build profile describes "a build instance of
+software/artifacts", and a CycloneDX workflow looks like a fit at first
+glance. The mapping was prototyped against real cdxgen formulation data
+(`cdxgen -t js --include-formulation` on this repository, 30 workflows and
+107 tasks) and dropped, because the fields that would make an honest
+`build_Build` element do not exist in the data:
+
+- `build_buildType` is required and must be an IRI that hints at the
+  toolchain, platform or infrastructure the build was invoked on. cdxgen
+  carries no such IRI; the `taskTypes` values its parsers write
+  (`build`) come from a CycloneDX enumeration, and an IRI minted per CI
+  system would be an invention rather than a fact of the scanned project.
+- `build_buildId` is "a locally unique identifier used by a builder to
+  identify a unique instance of a build produced by it". The `uid` of a
+  cdxgen workflow is a UUID cdxgen generates at scan time; the builder, such
+  as GitHub Actions, never issued it, so writing it as `build_buildId`
+  asserts provenance that does not hold.
+- `build_buildStartTime` and `build_buildEndTime` and the `hasInput` and
+  `hasOutput` relationships, the part of the profile that carries
+  information, have nothing to draw from: no cdxgen formulation parser
+  writes workflow or task start and end times, and no workflow in real
+  cdxgen data names an input or output resource (the times and resource
+  references exist in the CycloneDX model and in hand-written BOMs, so the
+  conversion of such a document could map them, but the elements would be
+  empty for every BOM cdxgen generates).
+
+What an audit needs from a workflow, such as the `cdx:github:workflow:*`
+properties, the job steps and the permissions data, sits in properties and
+tasks and reaches the extension either way. A `build_Build` element would
+add a name, a generated id and an invented type IRI, and its tasks would
+stay packages because the Build profile has no sub-build concept, so the
+workflows keep their synthetic export. Revisit this when cdxgen records
+builder-issued build ids or build times in the formulation.
 
 ## Features
 

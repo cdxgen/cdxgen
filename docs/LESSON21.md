@@ -70,6 +70,14 @@ file-type components) with `software_packageUrl` set to the original purl:
 jq '.["@graph"][] | select(.type == "software_Package") | {name, spdxId, "purl": .software_packageUrl}' bom.spdx.json
 ```
 
+The creation info separates who created the document from the tooling:
+`createdBy` names the metadata authors and manufacturer of the BOM, and
+`createdUsing` names a `Tool` element for cdxgen with its version in the
+element comment. A `SoftwareAgent` element for cdxgen appears only when the
+BOM names nobody and `CDXGEN_SPDX_CREATED_BY` is unset; see [ENV.md](ENV.md)
+for the variable. The `OWASP Foundation` default of `--author` does not count
+as a name here, so pass `--author` to name yourself or your team.
+
 CycloneDX dependencies become SPDX `Relationship` elements with
 `relationshipType: "dependsOn"`:
 
@@ -80,7 +88,8 @@ jq '.["@graph"][] | select(.type == "Relationship") | {from, to}' bom.spdx.json 
 Component licenses become SimpleLicensing `simplelicensing_LicenseExpression`
 elements, related to their package with `hasDeclaredLicense`, or with
 `hasConcludedLicense` when the CycloneDX license has
-`acknowledgement: concluded`:
+`acknowledgement: concluded`. A license the component's evidence section
+detected joins the declared ones without repetition:
 
 ```shell
 jq '.["@graph"][] | select(.type == "simplelicensing_LicenseExpression") | .simplelicensing_licenseExpression' bom.spdx.json
@@ -88,7 +97,18 @@ jq '.["@graph"][] | select(.type == "simplelicensing_LicenseExpression") | .simp
 
 A license name or an expression that is not a valid SPDX license expression
 becomes a `LicenseRef-` reference, never an SPDX license id. The CycloneDX
-supplier becomes an `Organization` named in `suppliedBy`.
+supplier becomes an `Organization` named in `suppliedBy`, and a component's
+manufacturer and authors become `Organization` and `Person` elements named
+in `originatedBy`, written with names only. A CycloneDX service has no SPDX
+element class of its own, so it exports as a package with the purpose
+`other`, and a service nested under another service becomes an element of
+its own, related to its parent with `contains`. Several `licenses`
+entries on one component read as licenses that all apply. When the manifest
+of the ecosystem defines a list as a choice, cdxgen already folded the list
+into one `A OR B` expression while generating the BOM: the Maven model
+reference, the npm `package.json` documentation and Composer say so for their
+manifests, while RubyGems leaves the combination undefined and a gem keeps
+one entry per license.
 
 Fields with no direct SPDX 3.0.1 equivalent (properties, evidence, pedigree,
 and so on) are preserved in an `extension_CdxPropertiesExtension` block, which
