@@ -1,0 +1,25 @@
+MIGRATING-TO-V13.md
+  s_015ea6a77cc118::t_a945e486d81205 177
+README.md
+  s_015ea6a77cc118::t_458d24a6403213 106-107
+docs/DEPRECATIONS.md
+  s_015ea6a77cc118::t_b9cc27ced8515e 64
+docs/README.md
+  s_015ea6a77cc118::t_4f7b912a82dbd7 110
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "7be3651f2e688a32854e6dd7bcb0e93274a9cf7d",
+  "prompts": {},
+  "sessions": {
+    "s_015ea6a77cc118": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_021a031b-72f6-441a-a5b7-dc8776333e96",
+        "model": "GLM-5.3-Flash"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
