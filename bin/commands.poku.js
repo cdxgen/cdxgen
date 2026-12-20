@@ -1051,8 +1051,10 @@ describe("cdxgen path allowlist", () => {
       `${dirs[0]},${join(allowed, "missing")}`,
       join(allowed, "missing.json"),
     );
-    assert.strictEqual(missing.status, 0, missing.stderr);
+    // An entry that is missing fails the run instead of being left out.
+    assert.strictEqual(missing.status, 1, missing.stderr);
     assert.match(`${missing.stdout}${missing.stderr}`, /does not exist/);
+    assert.ok(!existsSync(join(allowed, "missing.json")));
   });
 
   it("refuses a scan path that leaves CDXGEN_ALLOWED_PATHS through a link", async () => {

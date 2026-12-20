@@ -25,6 +25,12 @@
     "**/*.d.ts.map",
     "lib/third-party/arborist/CHANGELOG.md",
     "lib/validator/generated/",
-    "types/"
+    "types/",
+    "AGENTS.md",
+    "SKILL.md",
+    "MIGRATING-TO-V13.md",
+    "data/README.md",
+    "lib/third-party/arborist/README.md",
+    "lib/third-party/arborist/snapshots/"
   ]
 }

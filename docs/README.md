@@ -390,11 +390,17 @@ See the [Deno Readme](https://github.com/cdxgen/cdxgen/blob/master/contrib/deno/
 
 ```javascript
 import { createBom, submitBom } from "@cdxgen/cdxgen";
-// bomNSData would contain bomJson
 const bomNSData = await createBom(filePath, options);
+if (!bomNSData.bomJson) {
+  // No BOM was produced. exportFailure names the cause, such as a path that
+  // does not exist or cannot be read, or an image that cannot be exported.
+  throw new Error(bomNSData.exportFailure || "No BOM was produced");
+}
 // Submission to dependency track server
 const dbody = await submitBom(args, bomNSData.bomJson);
 ```
+
+On the command line, a path that does not exist or cannot be read ends the run with exit code 1, and so does a scan that produces no BOM. When `-t` names a project type that finds nothing in an existing path, cdxgen writes an empty BOM with the scanned project as its subject and exits 0. In server mode, such a scan answers 422 with the reason.
 
 #### **BOM Signing**
 

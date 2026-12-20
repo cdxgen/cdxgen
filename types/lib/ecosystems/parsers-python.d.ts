@@ -195,6 +195,40 @@ export declare function parsePyLockData(lockData: string, lockFile: string, pyPr
     workspaceWarningShown: boolean;
 }>;
 /**
+ * Version a PEP 508 requirement pins: the version of its only exact clause.
+ *
+ * A requirement with no exact clause, a wildcard (`==1.2.*`) or more than one
+ * exact clause pins no version, so a range such as `>=1.0,<2` gives null
+ * rather than one of its bounds. Per-requirement options such as
+ * `--config-settings` are not clauses.
+ *
+ * @param {String} versionSpecifiers Version specifiers of the requirement
+ * @returns {String|null} The pinned version, or null
+ */
+export declare function pinnedRequirementVersion(versionSpecifiers: string): string | null;
+/**
+ * The specifier set to record for a requirement whose exact clause gave the
+ * component its version. The clauses stay in the order they were written
+ * (`!=3.0.0,==3.0.3`), with the parentheses of the set when it had them. The
+ * pin is written without the white space between its operator and its
+ * version, as the atom path writes it. A set that is only that clause
+ * (`==1.0` or `(==1.0)`) leaves nothing to record, except `===1.0`, which
+ * is kept.
+ *
+ * @param {string} specifierSet Specifier set of the requirement
+ * @param {string|null|undefined} version The pinned version
+ * @returns {string|undefined} The set to record, or undefined for none
+ */
+export declare function recordedSpecifierSet(specifierSet: string, version: string | null | undefined): string | undefined;
+/**
+ * The warning for a requirement or module whose name is not ASCII, which no
+ * PyPI package can have (PEP 508). Both the requirements reader and the atom
+ * path write it.
+ *
+ * @param {string} name The name that was skipped
+ */
+export declare function warnNonAsciiPythonName(name: string): void;
+/**
  * Method to parse requirements.txt file. This must be replaced with atom parsedeps.
  *
  * @param {String} reqFile Requirements.txt file

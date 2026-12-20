@@ -182,6 +182,61 @@ export declare const PROJECT_TYPE_ALIASES: {
     "ai-provenance": string[];
 };
 /**
+ * How a project type uses the path given on the command line, for the types
+ * that do not simply scan it. The key is a group of PROJECT_TYPE_ALIASES and
+ * applies to every alias in it.
+ *
+ * - `ignored`: the builder never reads the path. It reads the host (`os`,
+ *   `hbom`) or a cache directory of the user (`gradle-index`, `sbt-index`,
+ *   `maven-index`, `maven-repo`, `cargo-cache`, `helm-index`).
+ * - `optional`: the builder reads the path when it holds something to scan
+ *   and otherwise reads the extensions installed for the current user
+ *   (`vscode-extension`, `chrome-extension`), or it reads the path only to
+ *   refuse one that names another directory than the current one (`agentic`).
+ *
+ * A key that is not a group names one type that the dispatcher in
+ * lib/cli/index.js (createBomForProjectType) handles by itself (`maven-repo`).
+ * A type that has no entry scans the path, so a path that does not exist is
+ * an error for it. A test compares this table with the dispatcher and with
+ * the documentation.
+ */
+export declare const PROJECT_TYPE_PATH_USAGE: {
+    os: string;
+    hbom: string;
+    "helm-index": string;
+    "gradle-index": string;
+    "sbt-index": string;
+    "maven-index": string;
+    "maven-repo": string;
+    "cargo-cache": string;
+    agentic: string;
+    "vscode-extension": string;
+    "chrome-extension": string;
+};
+/**
+ * Aliases that a group of PROJECT_TYPE_PATH_USAGE lists, and that the
+ * dispatcher nevertheless hands to a builder that reads the path:
+ * `maven-core` is listed with the Maven cache types and falls through to the
+ * scan of the path.
+ */
+export declare const PATH_READING_ALIASES: Set<string>;
+/**
+ * Tell whether a project type never needs the path to exist: its builder
+ * ignores the path or falls back to a default location.
+ *
+ * @param {string} projectType A project type or one of its aliases
+ * @returns {boolean} true when the path is ignored or optional
+ */
+export declare function isPathlessProjectType(projectType: string): boolean;
+/**
+ * Tell whether every project type given is pathless. No type at all is not.
+ *
+ * @param {string|string[]|undefined} projectTypes Project types, as a list or
+ *   a comma-separated string
+ * @returns {boolean} true when the path may be missing for the whole run
+ */
+export declare function areAllProjectTypesPathless(projectTypes: string | string[] | undefined): boolean;
+/**
  * Project types, with their aliases, that inventory the host cdxgen runs on
  * rather than the scan path: installed packages, users, shell history, IDE
  * and browser extensions, or the Maven, Gradle, sbt, Cargo and Helm caches in

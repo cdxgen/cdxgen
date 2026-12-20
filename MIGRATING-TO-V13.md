@@ -828,3 +828,15 @@ the ecosystem being scanned, since they are not packages of that ecosystem.
 Previously this also discarded a purl the collector had already resolved. A
 `pkg:generic/...` purl set by a collector is now preserved, which is what makes
 these components joinable across BOMs.
+
+## A run that produces no BOM no longer exits 0
+
+Before, `cdxgen -t go -o bom.json empty-dir` and `cdxgen -t github -o bom.json repo-with-a-broken-workflow` wrote no file and exited 0, so a pipeline that read only the exit code passed and `--bom-audit` never ran. Now:
+
+- A path that does not exist or cannot be read exits 1 with a message naming it, for every project type that scans a path, and in a dry run too (a dry run does not pull an image, so `-t docker` and `-t oci` read the name as an image and exit 0). Types that ignore the path or fall back to a default location (`os`, `hbom`, `helm-index`, `gradle-index`, `sbt-index`, `maven-index`, `maven-repo`, `cargo-cache`, `agentic`, `vscode-extension` and `chrome-extension`) are not checked. A failed pull of an image, or a failed fetch of a Hugging Face asset, also exits 1 for every type; before, the run could end with an empty BOM. Every entry of a comma-separated list has to exist; before, a missing entry only produced a warning. A scan script that passed a path which might be absent and relied on exit 0 has to create the path or test for it.
+- When `-t` names a project type that finds nothing in an existing path, cdxgen writes an empty BOM and exits 0. With `--project-name` and `--project-version` its subject is the same as for a scan that finds components. A file given to a type that scans directories gets the empty BOM and a warning that names the directory to pass.
+- `--bom-audit` runs on that empty BOM. In secure mode a GitHub Actions workflow that cannot be parsed fails the audit for `-t github`, as it already did without `-t`. The BOM lists unparsed CI files in the `cdx:ci:unparsedFile` metadata property.
+- A corrupt image archive exits 1 with the export failure.
+- In server mode a scan that cannot be carried out or produces no SBOM answers 422 with the reason, where it answered 200 with an empty body.
+- Library callers: `createBom()` returns `{ exportFailure }` without `bomJson` when the scan could not be carried out. Check `bomJson` before passing the result on. The REPL `.create` command reports the failure.
+- Server mode: an upload to Dependency-Track that fails now answers 500 with `{"error": "Unable to submit the SBOM to the Dependency-Track server", "details": "<text>"}` and no BOM. Before, the server answered 200 with the BOM unless Dependency-Track had sent a list of errors. Upload arguments that cannot be submitted (`parentProjectName` without a version) answer 400 before the scan. `details` of every error body is one text; for a failed submission it was a list. A client that uploads through the server and ignores the result of the upload has to handle the error status, and one that read `details` as a list has to read it as text.

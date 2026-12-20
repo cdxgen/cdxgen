@@ -143,6 +143,114 @@ export declare function redactCommandCredentials(value: unknown): string;
  */
 export declare function sanitizeBomReferenceUrl(value: unknown): string;
 /**
+ * Whether a name is a query parameter that Nix documents for a flake
+ * reference, without regard to case.
+ *
+ * @param {string} name Parameter or attribute name, such as `narHash`
+ * @returns {boolean} true for a documented parameter
+ */
+export declare function isNixFlakeParameterName(name: string): boolean;
+/**
+ * The patterns of the access tokens that hasTokenShape finds, for tests that
+ * run them on hostile input.
+ *
+ * @returns {RegExp[]} The patterns
+ */
+export declare function tokenShapePatterns(): RegExp[];
+/**
+ * Whether a text holds the shape of an access token that a host issues,
+ * anywhere in it: a token that has a prefix or a file suffix
+ * (`x-ghp_<36 characters>.tar.gz`, `AKIA<16 characters>.zip`) is found too,
+ * while a descriptive name that only starts like one is not, and neither is
+ * a word that ends like a prefix (`pnpm_<36 characters>`).
+ *
+ * @param {unknown} text Text to check, such as a path segment or a value
+ * @returns {boolean} true when a token shape is found
+ */
+export declare function hasTokenShape(text: unknown): boolean;
+/**
+ * Whether a text is a usable git ref, by the rules of `git check-ref-format`
+ * with the characters that would end or change a flake reference left out:
+ * no `?`, `&`, space, `~`, `^`, `:`, `[`, `\`, `*`, control characters,
+ * `..`, `@{`, empty or `.`-leading components, a trailing `/`, `.` or
+ * `.lock`, and no shape of an access token.
+ *
+ * @param {unknown} ref Decoded ref
+ * @returns {boolean} true when the ref is valid
+ */
+export declare function isValidNixRef(ref: unknown): boolean;
+/**
+ * Whether a `dir` is a relative path inside the repository that holds no
+ * query text: no `?`, `&`, backslash, control character, absolute or
+ * drive-letter start, `..` or empty segment, and no token shape.
+ *
+ * @param {unknown} dir Decoded dir
+ * @returns {boolean} true when the dir is usable
+ */
+export declare function isValidNixDir(dir: unknown): boolean;
+/**
+ * Whether a text is the owner or the name of a repository on a forge: letters,
+ * digits and `._~-`, with percent escapes (GitLab writes a subgroup as
+ * `group%2Fsub`), and no shape of an access token.
+ *
+ * @param {unknown} name Owner or repository name
+ * @returns {boolean} true when it can name an owner or a repository
+ */
+export declare function isValidNixRepositoryName(name: unknown): boolean;
+/**
+ * Whether a text is a host name by RFC 1123 (labels of letters, digits and
+ * hyphens, and the underscore that some internal names use), an IPv4 address,
+ * or a bracketed IPv6 address, with an optional port.
+ *
+ * @param {unknown} host Host as written in a `host` parameter
+ * @returns {boolean} true when it is a host name or address
+ */
+export declare function isValidNixHost(host: unknown): boolean;
+/**
+ * A flake reference parameter value written as text, the way Nix writes it:
+ * every character except letters, digits and `-._~` is percent-encoded, so a
+ * `+` is `%2B`, a `/` is `%2F` and a standard query parser reads the value
+ * back as it was.
+ *
+ * @param {string} value Decoded parameter value
+ * @returns {string} Escaped value
+ */
+export declare function encodeNixQueryValue(value: string): string;
+/**
+ * Whether the value of a documented flake reference parameter is what the
+ * parameter means. A value that is not is dropped, since text of another kind
+ * in a ref, a host or a name can be a credential, or can continue the
+ * reference.
+ *
+ * @param {string} name Lower-case parameter name
+ * @param {string} value Decoded value
+ * @returns {boolean} true when the value is valid for the parameter
+ */
+export declare function isValidNixParameter(name: string, value: string): boolean;
+/**
+ * Reduce a flake input reference, as written in flake.nix, to what names its
+ * source. The fragment and the userinfo of a URL are removed (the `git@` of
+ * an ssh URL stays), a path segment that has the shape of an access token is
+ * replaced by `REDACTED`, and only the query parameters that Nix documents
+ * for a flake reference are kept, each as it was written, so
+ * `ref=pkg@1.0.0` stays whole. A kept parameter must also hold what its name
+ * means (a git ref, a commit, a host name, a relative directory, a hash); a
+ * value of another kind is dropped.
+ *
+ * @param {unknown} text Reference text, such as `github:o/r?dir=sub`
+ * @returns {string} The reference without credentials
+ */
+export declare function sanitizeNixInputUrl(text: unknown): string;
+/**
+ * The names of the documented parameters of a flake reference that
+ * {@link sanitizeNixInputUrl} leaves out because their value is not what the
+ * parameter means. Never the values, which can be credentials.
+ *
+ * @param {unknown} text Reference text
+ * @returns {string[]} Lower-case parameter names
+ */
+export declare function droppedNixParameters(text: unknown): string[];
+/**
  * Remove credentials from the URL values of component properties that a
  * parser copied from a scanned manifest or lock file, such as
  * `cdx:gem:remote`, `cdx:cargo:sourceUrl` or `cdx:pypi:manifestSource`.

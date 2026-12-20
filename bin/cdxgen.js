@@ -17,7 +17,6 @@ import process from "node:process";
 import yargs from "yargs";
 import { hideBin } from "yargs/helpers";
 
-import { getExactAiInventoryType } from "../lib/cli/bomAssembly.js";
 import {
   applyAdvancedOptions as applyAdvancedOptionsImpl,
   applyOperatorToolingChoice,
@@ -32,12 +31,18 @@ import {
   validateSpecVersion,
 } from "../lib/cli/cliOptions.js";
 import { createBom, submitBom } from "../lib/cli/index.js";
+import {
+  checkLocalInputList,
+  getDirectHuggingFaceSource,
+  resolveScanRoot,
+} from "../lib/cli/inputReference.js";
 import { closeLedger } from "../lib/core/buildLedger.js";
 import {
   getDeferredFailures,
   INTROSPECTION_FAILURE_EXIT_CODE,
   isDeferredFailOnError,
 } from "../lib/core/deferredExit.js";
+import { areAllProjectTypesPathless } from "../lib/core/env.js";
 import { safeMkdtempSync } from "../lib/core/fs.js";
 import { TRACE_MODE, thoughtEnd, thoughtLog } from "../lib/core/logger.js";
 import { resolveSourcePathArgument } from "../lib/core/pluginRun.js";
@@ -56,7 +61,6 @@ import {
 } from "../lib/core/ui.js";
 import { parse as _load } from "../lib/core/yaml.js";
 import { fetchPomXmlAsJson } from "../lib/ecosystems/ecosystems.js";
-import { normalizeHuggingFaceReference } from "../lib/ecosystems/remote/huggingface.js";
 import {
   commandsExecuted,
   DEBUG_MODE,
@@ -2076,9 +2080,10 @@ const writeCycloneDxOutput = (jsonFile, bomJson, options) => {
   // sveltejs-realworld) unless an AI inventory type such as `-t ai` is
   // explicitly selected. Unambiguous purls and huggingface.co URLs always
   // resolve.
-  const directHuggingFaceSource = normalizeHuggingFaceReference(sourcePath, {
-    explicitOnly: getExactAiInventoryType(options) !== "ai",
-  });
+  const directHuggingFaceSource = getDirectHuggingFaceSource(
+    sourcePath,
+    options,
+  );
   // A forge tree URL names a repository, a ref and a subdirectory; the
   // repository is cloned and the scan runs inside the subdirectory.
   // --git-branch keeps priority over a ref spelled in the URL.
@@ -2210,19 +2215,27 @@ const writeCycloneDxOutput = (jsonFile, bomJson, options) => {
     return;
   }
   let srcDir = sourcePath;
-  // Entries of a comma-separated list that exist; they are scanned together
+  // Entries of a comma-separated list; they are scanned together
   let scanTarget;
   if (localSourcePaths.length > 1) {
-    const existing = localSourcePaths.filter((entry) => safeExistsSync(entry));
-    for (const entry of localSourcePaths) {
-      if (!existing.includes(entry)) {
-        console.warn(`Skipping '${entry}', which does not exist.`);
-      }
+    // Every entry is a local path, so one that is missing fails the run: a BOM
+    // that silently leaves a named directory out would read as complete.
+    const listFailure = areAllProjectTypesPathless(options.projectType)
+      ? undefined
+      : checkLocalInputList(localSourcePaths, options, options.projectType);
+    if (listFailure) {
+      console.error(`cdxgen failed to generate a BOM: ${listFailure}.`);
+      process.exit(1);
     }
-    if (existing.length) {
-      srcDir = existing[0];
-      scanTarget = existing.length > 1 ? existing : undefined;
-    }
+    srcDir = localSourcePaths[0];
+    scanTarget = localSourcePaths;
+  }
+  // A link given as the scan root is scanned as the directory it points to, so
+  // that every name derived from the root, in the scan and after it, comes
+  // from the same path.
+  if (!areAllProjectTypesPathless(options.projectType)) {
+    srcDir = resolveScanRoot(srcDir);
+    scanTarget = scanTarget?.map(resolveScanRoot);
   }
   let gitRef = options.gitBranch;
   if (!gitRef && gitTreeSource?.ref) {
@@ -2391,6 +2404,29 @@ const writeCycloneDxOutput = (jsonFile, bomJson, options) => {
     }
     process.exit(1);
   }
+  // A run that produced no BOM must not look like a scan that found nothing:
+  // a pipeline that reads only the exit code would pass, and the BOM audit
+  // would never have looked at the project. A dry run produces none on purpose.
+  // A failure deferred by --fail-on-error is reported, with its own exit code,
+  // further down.
+  if (!bomNSData?.bomJson && !isDryRun && !getDeferredFailures().length) {
+    const requestedTypes = [options.projectType].flat().filter(Boolean);
+    const auditNote = options.bomAudit ? " The BOM audit did not run." : "";
+    if (requestedTypes.length) {
+      console.error(
+        `cdxgen did not produce a BOM for ${sourcePathForLogs} with the project type ${requestedTypes.join(", ")}, so nothing was written.${auditNote}`,
+      );
+    } else {
+      console.error(
+        `cdxgen did not produce a BOM for ${sourcePathForLogs}, so nothing was written.${auditNote}`,
+      );
+      console.error("Try running the command with -t <type> or -r argument.");
+    }
+    if (cleanup) {
+      cleanupScanSource(scanCleanupDir);
+    }
+    process.exit(1);
+  }
   if (bomNSData?.bomJson) {
     thoughtLog(
       "Tweaking the generated BOM data with useful annotations and properties.",
@@ -2425,7 +2461,11 @@ const writeCycloneDxOutput = (jsonFile, bomJson, options) => {
     try {
       bomNSData = await postProcess(
         bomNSData,
-        { ...options, executeOsQuery },
+        {
+          ...options,
+          executeOsQuery,
+          scanRoots: scanTarget,
+        },
         srcDir,
       );
       postPhase.succeed("");

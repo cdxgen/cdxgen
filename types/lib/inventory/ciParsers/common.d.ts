@@ -36,6 +36,18 @@ export declare function getCiParseFailures(): {
  */
 export declare function resetCiParseFailures(): void;
 /**
+ * Name the CI files that no parser could read in the metadata of the BOM, one
+ * `cdx:ci:unparsedFile` property per file. An empty component list alone does
+ * not tell a reader whether a project has no CI dependencies or whether its
+ * CI file was never understood.
+ *
+ * @param {Object} bomJson BOM document, changed in place
+ * @param {string|string[]} [sourceDir] Directory that was scanned, or the
+ *   directories of a scan of several, used to make the file paths relative
+ * @returns {Object} The same `bomJson`
+ */
+export declare function appendCiParseFailureProperties(bomJson: Object, sourceDir?: string | string[]): Object;
+/**
  * The largest CI configuration file read. A larger file is skipped.
  *
  * @type {number}
