@@ -127,6 +127,9 @@ export declare function hardenedInstallArgString(pkgMgr: string, argString: stri
  * @param {boolean} [options.ignoreScripts] The install runs with
  *   `--ignore-scripts`, so npm exports `ignore-scripts=true` to the nested
  *   installs of git dependencies unless the operator set the variable
+ * @param {boolean} [options.withholdCredentials] The project names a registry
+ *   the operator has not configured, so credentials of the operator that name
+ *   no registry are removed
  * @returns {Object} Environment for the child process
  */
 export declare function hardenedInstallEnv(pkgMgr: string, options?: {
@@ -134,6 +137,7 @@ export declare function hardenedInstallEnv(pkgMgr: string, options?: {
     extraEnv?: Object;
     gitCommand?: string;
     ignoreScripts?: boolean;
+    withholdCredentials?: boolean;
 }): Object;
 /**
  * Environment for an npm install of a project, with the proxy and TLS
@@ -156,6 +160,7 @@ export declare function hardenedInstallEnv(pkgMgr: string, options?: {
  * @param {Object} [options.env] Environment to start from
  * @param {boolean} [options.ignoreScripts] The install runs with
  *   `--ignore-scripts`
+ * @param {boolean} [options.withholdCredentials] As for hardenedInstallEnv
  * @returns {{env: Object, cleanup: function(): void}} The environment, and a
  *   function that removes the temporary files made for it
  */
@@ -163,6 +168,7 @@ export declare function npmInstallEnvironment(operatorKeys: string[], options?: 
     gitCommand?: string;
     env?: Object;
     ignoreScripts?: boolean;
+    withholdCredentials?: boolean;
 }): {
     env: Object;
     cleanup: Function;
@@ -379,10 +385,13 @@ export declare const YARN_NETWORK_KEYS: Set<string>;
  * @param {Object} [options] Options
  * @param {Set<string>} [options.skipFiles] Resolved paths of files that are not
  *   audited, such as the operator's own configuration
+ * @param {Set<string>} [options.trustedHosts] Registry hosts the operator
+ *   configured (see operatorRegistries)
  * @returns {Object[]} Findings, each {file, key, value, reason}
  */
 export declare function auditYarnProjectConfig(projectDir: string, options?: {
     skipFiles?: Set<string>;
+    trustedHosts?: Set<string>;
 }): Object[];
 /**
  * Check the project `.npmrc` before an install and report what has to change.
@@ -391,7 +400,10 @@ export declare function auditYarnProjectConfig(projectDir: string, options?: {
  *   it (see decodeNpmrcKey), a proxy or TLS key under a registry or scope
  *   prefix, and a location key whose value leaves the project are findings.
  * - A `registry` or `@scope:registry` value that is a plain http URL is a
- *   finding, because the operator's token would travel in cleartext.
+ *   finding, because the operator's token would travel in cleartext, and so is
+ *   one whose host CDXGEN_ALLOWED_HOSTS does not name.
+ * - A reference to an environment variable is a finding, except in a
+ *   credential for a registry the operator configured (see registryTrust).
  * - The plain proxy and TLS keys are not findings for npm, which gets the
  *   operator's values instead; they are returned in `operatorKeys`, together
  *   with the OPERATOR_NPMRC_POLICY_KEYS the file names.
@@ -407,11 +419,14 @@ export declare function auditYarnProjectConfig(projectDir: string, options?: {
  * @param {string} [options.basePath] Directory the package manager runs in. A
  *   relative location value is checked as resolved from the directory of the
  *   file and from this directory, and either may not leave its project.
+ * @param {Set<string>} [options.trustedHosts] Registry hosts the operator
+ *   configured (see operatorRegistries)
  * @returns {{findings: Object[], operatorKeys: string[]}} What was found
  */
 export declare function auditNpmrcFile(npmrcFile: string, pkgMgr: string, options?: {
     parsed?: Object;
     basePath?: string;
+    trustedHosts?: Set<string>;
 }): {
     findings: Object[];
     operatorKeys: string[];
@@ -435,8 +450,10 @@ export declare function auditNpmrcFile(npmrcFile: string, pkgMgr: string, option
  * @param {string} [options.homeDir] The operator's home directory, whose
  *   configuration files are not audited; defaults to the user's home directory
  * @param {Object} [options.packageJson] Parsed package.json of the project
- * @returns {{findings: Object[], operatorKeys: string[]}} What was found, and
- *   the settings of the .npmrc files that the operator's values replace
+ * @returns {{findings: Object[], operatorKeys: string[],
+ *   withholdCredentials: boolean}} What was found, the settings of the .npmrc
+ *   files that the operator's values replace, and whether the project names a
+ *   registry the operator has not configured
  */
 export declare function auditJavaScriptInstallConfig(basePath: string, pkgMgr: string, options?: {
     scanRoot?: string;
@@ -445,5 +462,19 @@ export declare function auditJavaScriptInstallConfig(basePath: string, pkgMgr: s
 }): {
     findings: Object[];
     operatorKeys: string[];
+    withholdCredentials: boolean;
 };
+/**
+ * Check the `.npmrc` files that `rush install` hands to the package manager it
+ * starts, for references to environment variables and for hosts that
+ * CDXGEN_ALLOWED_HOSTS does not name.
+ *
+ * @param {string} rushDir Directory of rush.json
+ * @param {Object} [options] Options
+ * @param {string} [options.homeDir] The operator's home directory
+ * @returns {Object[]} Findings, each {file, key, value, reason}
+ */
+export declare function auditRushRegistryConfig(rushDir: string, options?: {
+    homeDir?: string;
+}): Object[];
 //# sourceMappingURL=installHardening.d.ts.map
