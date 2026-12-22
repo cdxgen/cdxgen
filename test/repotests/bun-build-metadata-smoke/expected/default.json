@@ -90,7 +90,7 @@
       "version": "1.3.0"
     },
     {
-      "bom-ref": "pkg:npm/localdep_download_url_.%2Flocaldep.tgz",
+      "bom-ref": "pkg:npm/localdep@2.5.0%2Bbuild.7_download_url_.%2Flocaldep.tgz",
       "evidence": {
         "identity": [
           {
@@ -102,6 +102,11 @@
                 "confidence": 1,
                 "technique": "manifest-analysis",
                 "value": "$ROOT/bun.lock"
+              },
+              {
+                "confidence": 1,
+                "technique": "manifest-analysis",
+                "value": "$ROOT/localdep.tgz"
               }
             ]
           }
@@ -111,11 +116,15 @@
       "hashes": [
         {
           "alg": "SHA-512",
-          "content": "9dfe2e8d58c10906e41ced6566c2b97b34a59143939f43048c7e778d981b3660f26d1e4264ef156f5427a7ae6bd91f9bee67511555024dcaabe99952429c7623"
+          "content": "991b85df716a17a38b1fc66ed9ae109d702607c6de4015d0c3426c62d184b542ff0feed974260d486eeddce564ebc63986e23d93cf99197e4751ecab391f3c37"
         }
       ],
       "name": "localdep",
       "properties": [
+        {
+          "name": "cdx:npm:cleanedVersion",
+          "value": "2.5.0"
+        },
         {
           "name": "cdx:npm:isRegistryDependency",
           "value": "false"
@@ -137,8 +146,9 @@
           "value": "$ROOT/bun.lock"
         }
       ],
-      "purl": "pkg:npm/localdep?download_url=.%2Flocaldep.tgz",
-      "type": "library"
+      "purl": "pkg:npm/localdep@2.5.0%2Bbuild.7?download_url=.%2Flocaldep.tgz",
+      "type": "library",
+      "version": "2.5.0+build.7"
     },
     {
       "bom-ref": "pkg:npm/wsmember@3.0.0%2Bws",
@@ -192,7 +202,7 @@
       "dependsOn": [
         "pkg:npm/%40acme/tools@0.9.0%2Bexp.sha.5114f85",
         "pkg:npm/left-pad@1.3.0",
-        "pkg:npm/localdep_download_url_.%2Flocaldep.tgz",
+        "pkg:npm/localdep@2.5.0%2Bbuild.7_download_url_.%2Flocaldep.tgz",
         "pkg:npm/wsmember@3.0.0%2Bws"
       ],
       "ref": "pkg:npm/bun-build-metadata@1.0.0%2Broot"
@@ -203,7 +213,7 @@
     },
     {
       "dependsOn": [],
-      "ref": "pkg:npm/localdep_download_url_.%2Flocaldep.tgz"
+      "ref": "pkg:npm/localdep@2.5.0%2Bbuild.7_download_url_.%2Flocaldep.tgz"
     },
     {
       "dependsOn": [],
