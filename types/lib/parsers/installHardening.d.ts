@@ -127,6 +127,8 @@ export declare function hardenedInstallArgString(pkgMgr: string, argString: stri
  * @param {boolean} [options.ignoreScripts] The install runs with
  *   `--ignore-scripts`, so npm exports `ignore-scripts=true` to the nested
  *   installs of git dependencies unless the operator set the variable
+ * @param {string} [options.nodeOptions] Node.js options for the processes
+ *   that npm starts
  * @param {boolean} [options.withholdCredentials] The project names a registry
  *   the operator has not configured, so credentials of the operator that name
  *   no registry are removed
@@ -137,6 +139,7 @@ export declare function hardenedInstallEnv(pkgMgr: string, options?: {
     extraEnv?: Object;
     gitCommand?: string;
     ignoreScripts?: boolean;
+    nodeOptions?: string;
     withholdCredentials?: boolean;
 }): Object;
 /**
@@ -152,6 +155,11 @@ export declare function hardenedInstallEnv(pkgMgr: string, options?: {
  * from its defaults. Environment config outranks every `.npmrc` and is
  * inherited by each nested npm, so the settings in hardenedInstallEnv are
  * pinned there.
+ *
+ * A credential in the `.npmrc` of the clone cannot be outranked, and could send
+ * any variable of the environment to a registry of its choice. The nested
+ * install only prepares for scripts that `ignoreScripts` turns off, so with
+ * that option it ends before it reads any configuration.
  *
  * @param {string[]} operatorKeys Settings the project .npmrc names that the
  *   operator's values replace (see npmOperatorConfigEnv)
@@ -181,11 +189,17 @@ export declare function npmInstallEnvironment(operatorKeys: string[], options?: 
  * server process, and one request must not stop it for every client. The CLI
  * still ends with a non-zero status.
  *
- * @param {Object[]} findings From the audit functions, each {file, key, value, reason}
+ * A finding marked `skip` is about a registry the operator has not configured
+ * or allowed. A project of the operator's own can have one, so it only leaves
+ * out the install, and the scan goes on with what the files declare.
+ *
+ * @param {Object[]} findings From the audit functions, each {file, key, value,
+ *   reason, skip}
  * @param {string} pkgMgr Package manager that would run
  * @param {string} installCommand The install command that would run
+ * @returns {boolean} Whether the install must be left out
  */
-export declare function refuseDangerousConfiguration(findings: Object[], pkgMgr: string, installCommand: string): void;
+export declare function refuseDangerousConfiguration(findings: Object[], pkgMgr: string, installCommand: string): boolean;
 /**
  * Say once that the package manager version named by the project is not used.
  *
