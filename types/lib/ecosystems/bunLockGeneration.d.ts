@@ -56,13 +56,16 @@ export declare function findUnlockedBunProjects(packageJsonFiles: string[], scan
  * @param {string} projectDir Directory of the project
  * @param {string} scanRoot Directory the scan started in
  * @param {Object} [options] CLI options (`installDeps`)
- * @returns {{lockFile: string, cleanup: Function}|{reason: string}} The
- *   lockfile and the function that removes its directory, or why there is none
+ * @returns {{lockFile: string, cleanup: Function}|{reason: string}|
+ *   {noDependencies: boolean}} The lockfile and the function that removes its
+ *   directory, why there is none, or that there is nothing to lock
  */
 export declare function generateBunLockfile(projectDir: string, scanRoot: string, options?: Object): {
     lockFile: string;
     cleanup: Function;
 } | {
     reason: string;
+} | {
+    noDependencies: boolean;
 };
 //# sourceMappingURL=bunLockGeneration.d.ts.map
