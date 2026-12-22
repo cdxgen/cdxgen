@@ -1,0 +1,24 @@
+lib/inventory/shippedData.poku.js
+  s_a7f6131f87245a::t_766e0585c5f2db 93-96
+  s_a7f6131f87245a::t_3db401ebced99a 92
+lib/inventory/containerRisk.js
+  s_a7f6131f87245a::t_766e0585c5f2db 1,3,6,8-14,40,43,48,51,56,59,69
+types/lib/inventory/containerRisk.d.ts.map
+  s_a7f6131f87245a::t_87b7ba653aade7 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "5d92e9532ddf7625b24185d0fb3d8448d08fd6f1",
+  "prompts": {},
+  "sessions": {
+    "s_a7f6131f87245a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f70b0f6f-c733-4831-ba9c-fb06a34a44c6",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
