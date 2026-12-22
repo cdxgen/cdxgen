@@ -1,0 +1,49 @@
+docs/CUSTOM_PROPERTIES.md
+  s_a7f6131f87245a::t_db7b8ea60a7b5c 75,550,887-891
+docs/PROJECT_TYPES.md
+  s_a7f6131f87245a::t_f58c1c0cc6ea16 103
+lib/ecosystems/bunutils.js
+  s_a7f6131f87245a::t_96436d223e782e 1,3,8,11,30-32,131-132,150-151,154-157,166-168,193-282,308-311,321-323,355-358,407-409,411,415-418,434-446,457,608-628,701,710-712,725,737-745,757-774,817
+lib/ecosystems/bunutils.poku.js
+  s_a7f6131f87245a::t_acd738fd97bc7e 1-8,11,18-20,490-503,617,936-1082
+test/data/bun/sources/bun.lock
+  s_a7f6131f87245a::t_40a10e9cc96b41 1-173
+test/data/bun/sources/local/folderdep/package.json
+  s_a7f6131f87245a::t_75793545197eb3 1
+test/data/bun/sources/local/linked/package.json
+  s_a7f6131f87245a::t_d64cb08644d7e4 1
+test/data/bun/sources/local/noversion/package.json
+  s_a7f6131f87245a::t_f69af03a24b831 1
+test/data/bun/sources/package.json
+  s_a7f6131f87245a::t_17aab783f9702e 1-72
+test/data/bun/sources/packages/a/package.json
+  s_a7f6131f87245a::t_3fc1c1d9ec3adb 1
+test/data/bun/sources/packages/a/vendored/package.json
+  s_a7f6131f87245a::t_197b3f3b4fce12 1
+test/data/bun/sources/packages/b/package.json
+  s_a7f6131f87245a::t_8b904b7451e54f 1
+test/data/bun/sources/patches/left-pad@1.3.0.patch
+  s_a7f6131f87245a::t_c8ac25d0f7876f 1-8
+test/data/bun/sources/patches/ms-new.patch
+  s_a7f6131f87245a::t_09f700dd1d103c 1-8
+test/data/bun/sources/patches/ms-old.patch
+  s_a7f6131f87245a::t_9eb31b6ce8143e 1-8
+test/data/bun/sources/patches/slugify.patch
+  s_a7f6131f87245a::t_ab3ce7c57efbd7 1-8
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "54d735526df50880fe7ac015f48e2dec84e55223",
+  "prompts": {},
+  "sessions": {
+    "s_a7f6131f87245a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f70b0f6f-c733-4831-ba9c-fb06a34a44c6",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
