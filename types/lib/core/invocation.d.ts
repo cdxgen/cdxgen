@@ -54,4 +54,16 @@ export declare function findOnPath(name: string, searchPath?: string, isWindows?
  * @returns {string|undefined} Runtime to start, or undefined when there is none
  */
 export declare function scriptRuntime(isStandalone?: boolean): string | undefined;
+/**
+ * The value of `BUN_OPTIONS` for a script that runs in a scanned project. Bun
+ * runs the `preload` files that a `bunfig.toml` in its working directory names,
+ * loads a `.env` from there and installs packages that are missing. The project
+ * is not trusted, so all three are turned off. Node.js ignores the variable,
+ * and processes the script starts inherit it.
+ *
+ * @param {string} [existing] Value the user set
+ * @param {boolean} [isWindows] Whether the platform is Windows
+ * @returns {string} Value to pass on
+ */
+export declare function untrustedDirectoryBunOptions(existing?: string, isWindows?: boolean): string;
 //# sourceMappingURL=invocation.d.ts.map
