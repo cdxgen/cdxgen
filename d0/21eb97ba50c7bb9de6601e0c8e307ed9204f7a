@@ -1,0 +1,36 @@
+lib/stages/postgen/ruleEngine.js
+  s_a7f6131f87245a::t_50dddb417f21b2 11
+  s_a7f6131f87245a::t_8219c449d08ffc 876
+  s_a7f6131f87245a::t_6595b143e348e6 853-861
+  s_a7f6131f87245a::t_e68906cd986524 862,864-869,871,874-875,880-883,886-890,896-903
+lib/stages/postgen/auditBom.js
+  s_a7f6131f87245a::t_e68906cd986524 11,31,125
+types/lib/stages/postgen/ruleEngine.d.ts
+  s_a7f6131f87245a::t_493fc78926309a 39-50
+lib/stages/postgen/builtinRules.poku.js
+  s_a7f6131f87245a::t_0e567541be80dd 1-49
+lib/stages/postgen/introspection/reflect.js
+  s_a7f6131f87245a::t_e68906cd986524 275-278
+types/lib/stages/postgen/auditBom.d.ts.map
+  s_a7f6131f87245a::t_5c3c1ce5ae32e3 1
+types/lib/stages/postgen/introspection/reflect.d.ts.map
+  s_a7f6131f87245a::t_80bc4e93832b3e 1
+types/lib/stages/postgen/ruleEngine.d.ts.map
+  s_a7f6131f87245a::t_74fcec95a8bc1d 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "d021eb97ba50c7bb9de6601e0c8e307ed9204f7a",
+  "prompts": {},
+  "sessions": {
+    "s_a7f6131f87245a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f70b0f6f-c733-4831-ba9c-fb06a34a44c6",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
