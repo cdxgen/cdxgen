@@ -498,25 +498,6 @@ function Copy-RuntimeSources {
   }
 }
 
-function New-CdxgenAliasEntryPoint {
-  param(
-    [Parameter(Mandatory = $true)]
-    [string]$StagingDir,
-    [Parameter(Mandatory = $true)]
-    [string]$CommandName
-  )
-
-  $wrapperFile = Join-Path $StagingDir "bin/$CommandName.js"
-  @'
-#!/usr/bin/env node
-import { setCommandName } from "../lib/core/invocation.js";
-
-setCommandName("__COMMAND_NAME__");
-process.argv[1] = new URL(import.meta.url).pathname;
-await import("./cdxgen.js");
-'@.Replace('__COMMAND_NAME__', $CommandName) | Set-Content -Path $wrapperFile -Encoding utf8
-}
-
 function Install-ProfileDependencies {
   param(
     [Parameter(Mandatory = $true)]
@@ -742,8 +723,8 @@ function Invoke-ProfilePruningAndPreflight {
 function Get-TargetEntryPoint {
   param([string]$Target)
   switch ($Target) {
-    { $_ -in @("aibom", "cdxgen", "cdxgen-slim") } { return "bin/cdxgen.js" }
-    { $_ -in @("cbom", "obom", "saasbom") } { return "bin/$Target.js" }
+    { $_ -in @("cdxgen", "cdxgen-slim") } { return "bin/cdxgen.js" }
+    { $_ -in @("aibom", "cbom", "obom", "saasbom") } { return "bin/$Target.js" }
     "cdx-audit" { return "bin/audit.js" }
     "cdx-verify" { return "bin/verify.js" }
     "cdx-sign" { return "bin/sign.js" }
@@ -789,9 +770,6 @@ function Invoke-StandaloneTargetBuild {
 
   Write-Host "Building $Target with standalone profile $profile"
   Copy-RuntimeSources -StagingDir $stagingDir
-  if ($Target -in @("aibom", "cbom", "obom", "saasbom")) {
-    New-CdxgenAliasEntryPoint -StagingDir $stagingDir -CommandName $Target
-  }
   Install-ProfileDependencies -StagingDir $stagingDir -Profile $profile
   Invoke-ProfilePruningAndPreflight -StagingDir $stagingDir -Profile $profile
   Invoke-BinaryBuildFromStage -StagingDir $stagingDir -Output $Target -MetadataFile ".$Target-metadata.json" -EntryPoint $entryPoint

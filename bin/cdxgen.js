@@ -42,7 +42,7 @@ import {
   INTROSPECTION_FAILURE_EXIT_CODE,
   isDeferredFailOnError,
 } from "../lib/core/deferredExit.js";
-import { areAllProjectTypesPathless } from "../lib/core/env.js";
+import { areAllProjectTypesPathless, getCommandName } from "../lib/core/env.js";
 import { safeMkdtempSync } from "../lib/core/fs.js";
 import {
   invokedCommandPath,
@@ -256,10 +256,8 @@ for (const configPattern of PROJECT_CONFIG_FILENAMES) {
 const _yargs = yargs(hideBin(process.argv));
 /** Actions accepted by the `cdxgen cache` subcommand. */
 const CACHE_ACTIONS = ["info", "clear"];
-const invokedCommandName = basename(invokedCommandPath() || "cdxgen").replace(
-  /\.(?:[cm]?js|exe)$/u,
-  "",
-);
+// Lowercase, because Windows also starts obom.exe when OBOM is typed.
+const invokedCommandName = getCommandName(invokedCommandPath() || "cdxgen");
 const defaultComponentTypeChoices = getSupportedCycloneDxComponentTypes(
   DEFAULT_CDX_SPEC_VERSION,
 );

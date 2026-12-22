@@ -40,10 +40,10 @@ const KNOWN_GAPS = {
     "lib/stages/postgen/introspection/loop.poku.js": "spawns the node, deno and bun CLIs directly",
     "lib/stages/postgen/introspection/skill.poku.js": "spawns the node CLI directly",
     "lib/core/deferredExit.poku.js": "spawns the node CLI directly",
-    "lib/cli/toolingGateCli.poku.js":
-      "spawns the node CLI directly, and bun resolves the cdxgen-secure symlink, so argv[1] no longer names the command",
   },
   deno: {
+    "bin/commandAliases.poku.js":
+      "spawns process.execPath directly, which under deno needs a run subcommand and permission flags",
     "bin/cdxgenSecure.poku.js":
       "spawns process.execPath directly, which under deno needs a run subcommand and permission flags",
     "bin/commands.poku.js":

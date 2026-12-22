@@ -93,8 +93,8 @@
   },
   "types": "./types/lib/cli/index.d.ts",
   "bin": {
-    "aibom": "bin/cdxgen.js",
-    "cbom": "bin/cdxgen.js",
+    "aibom": "bin/aibom.js",
+    "cbom": "bin/cbom.js",
     "cdx-audit": "bin/audit.js",
     "cdx-convert": "bin/convert.js",
     "cdx-validate": "bin/validate.js",
@@ -105,10 +105,10 @@
     "cdxi": "bin/repl.js",
     "evinse": "bin/evinse.js",
     "hbom": "bin/hbom.js",
-    "obom": "bin/cdxgen.js",
+    "obom": "bin/obom.js",
     "tracebom": "bin/tracebom.js",
-    "saasbom": "bin/cdxgen.js",
-    "spdxgen": "bin/cdxgen.js"
+    "saasbom": "bin/saasbom.js",
+    "spdxgen": "bin/spdxgen.js"
   },
   "files": [
     "*.js",
