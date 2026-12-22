@@ -1,0 +1,45 @@
+docs/CUSTOM_PROPERTIES.md
+  s_a7f6131f87245a::t_b4972598e83854 612
+docs/PROJECT_TYPES.md
+  s_a7f6131f87245a::t_ae07ce6f8b903f 103
+lib/cli/jsBom.js
+  s_a7f6131f87245a::t_88e354371cd8ef 461-462,468-473
+lib/cli/jsBom.poku.js
+  s_a7f6131f87245a::t_ffa65904c77794 2817-2850
+lib/ecosystems/bunutils.js
+  s_a7f6131f87245a::t_56b59fe4c6b8cf 25-27,199-202,228-230,232,236-240,399-401,406-408,411-416,617-625
+lib/ecosystems/bunutils.poku.js
+  s_a7f6131f87245a::t_ebcf36daa80e75 1,5-6,14-16,845-926
+test/data/bun/platform/bun.lock
+  s_a7f6131f87245a::t_6a020c49ab8a63 1-36
+test/data/bun/platform/local/linked/package.json
+  s_a7f6131f87245a::t_8eaf9c2ffd730b 1-4
+test/data/bun/platform/package.json
+  s_a7f6131f87245a::t_e707dfe6903298 1-17
+test/data/bun/unresolved/bun.lock
+  s_a7f6131f87245a::t_8beb082bacae7f 1-27
+test/data/bun/unresolved/package.json
+  s_a7f6131f87245a::t_a8aa4e0c35a92d 1-9
+test/data/bun/unresolved/packages/a/package.json
+  s_a7f6131f87245a::t_f9d02ecb768c76 1-7
+types/lib/ecosystems/bunutils.d.ts
+  s_a7f6131f87245a::t_b26ae9881182a7 36-39
+types/lib/ecosystems/bunutils.d.ts.map
+  s_a7f6131f87245a::t_13d243ed1966c7 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "38757e56962994d552a67eecd9f340f0566f9c46",
+  "prompts": {},
+  "sessions": {
+    "s_a7f6131f87245a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f70b0f6f-c733-4831-ba9c-fb06a34a44c6",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
