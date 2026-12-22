@@ -1,0 +1,216 @@
+{
+  "parentComponent": {
+    "group": "",
+    "name": "@cdxgen/cdxgen",
+    "version": "13.12.0",
+    "purl": "pkg:generic/%40cdxgen/cdxgen@13.12.0",
+    "bom-ref": "pkg:generic/@cdxgen/cdxgen@13.12.0",
+    "properties": [
+      {
+        "name": "cdx:caxa:arch",
+        "value": "arm64"
+      },
+      {
+        "name": "cdx:caxa:platform",
+        "value": "darwin"
+      },
+      {
+        "name": "cdx:caxa:runtime",
+        "value": "bun"
+      },
+      {
+        "name": "cdx:caxa:bunMode",
+        "value": "aot"
+      }
+    ],
+    "description": "Creates CycloneDX Software Bill of Materials (SBOM) from source or container image",
+    "license": "Apache-2.0",
+    "type": "application"
+  },
+  "components": [
+    {
+      "name": "bun",
+      "version": "1.5.0",
+      "purl": "pkg:generic/oven-sh/bun@1.5.0",
+      "bom-ref": "pkg:generic/oven-sh/bun@1.5.0",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "internal:is_executable",
+          "value": "true"
+        }
+      ],
+      "components": [
+        {
+          "name": "boringssl",
+          "version": "3b0ec9f1c48faf732ff266a876053a503da3cb2d",
+          "description": "Built into Bun 1.5.0",
+          "type": "library",
+          "scope": "required",
+          "purl": "pkg:generic/boringssl@3b0ec9f1c48faf732ff266a876053a503da3cb2d",
+          "bom-ref": "pkg:generic/boringssl@3b0ec9f1c48faf732ff266a876053a503da3cb2d"
+        },
+        {
+          "name": "llhttp",
+          "version": "9.4.4",
+          "description": "Built into Bun 1.5.0",
+          "type": "library",
+          "scope": "required",
+          "purl": "pkg:generic/llhttp@9.4.4",
+          "bom-ref": "pkg:generic/llhttp@9.4.4"
+        },
+        {
+          "name": "mimalloc",
+          "version": "3.6.0",
+          "description": "Built into Bun 1.5.0",
+          "type": "library",
+          "scope": "required",
+          "purl": "pkg:generic/mimalloc@3.6.0",
+          "bom-ref": "pkg:generic/mimalloc@3.6.0"
+        },
+        {
+          "name": "uwebsockets",
+          "version": "9749a871ac9f4fec0bc51eea60116890314e5e37",
+          "description": "Built into Bun 1.5.0",
+          "type": "library",
+          "scope": "required",
+          "purl": "pkg:generic/uwebsockets@9749a871ac9f4fec0bc51eea60116890314e5e37",
+          "bom-ref": "pkg:generic/uwebsockets@9749a871ac9f4fec0bc51eea60116890314e5e37"
+        },
+        {
+          "name": "webkit",
+          "version": "98ba5155977261a0fdb17431816ab17b7fff031b",
+          "description": "Built into Bun 1.5.0",
+          "type": "library",
+          "scope": "required",
+          "purl": "pkg:generic/webkit@98ba5155977261a0fdb17431816ab17b7fff031b",
+          "bom-ref": "pkg:generic/webkit@98ba5155977261a0fdb17431816ab17b7fff031b"
+        },
+        {
+          "name": "zig",
+          "version": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "description": "Built into Bun 1.5.0",
+          "type": "library",
+          "scope": "required",
+          "purl": "pkg:generic/zig@04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "bom-ref": "pkg:generic/zig@04e7f6ac1e009525bc00934f20199c68f04e0a24"
+        },
+        {
+          "name": "zlib",
+          "version": "1.3.2.1-motley",
+          "description": "Built into Bun 1.5.0",
+          "type": "library",
+          "scope": "required",
+          "purl": "pkg:generic/zlib@1.3.2.1-motley",
+          "bom-ref": "pkg:generic/zlib@1.3.2.1-motley"
+        },
+        {
+          "name": "tinycc",
+          "version": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "description": "Built into Bun 1.5.0",
+          "type": "library",
+          "scope": "required",
+          "purl": "pkg:generic/tinycc@05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "bom-ref": "pkg:generic/tinycc@05f0fafaa3be31e31d7b4b5c17dc60f62c991171"
+        },
+        {
+          "name": "lolhtml",
+          "version": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "description": "Built into Bun 1.5.0",
+          "type": "library",
+          "scope": "required",
+          "purl": "pkg:generic/lolhtml@725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "bom-ref": "pkg:generic/lolhtml@725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e"
+        },
+        {
+          "name": "ares",
+          "version": "1.34.9",
+          "description": "Built into Bun 1.5.0",
+          "type": "library",
+          "scope": "required",
+          "purl": "pkg:generic/ares@1.34.9",
+          "bom-ref": "pkg:generic/ares@1.34.9"
+        },
+        {
+          "name": "usockets",
+          "version": "9749a871ac9f4fec0bc51eea60116890314e5e37",
+          "description": "Built into Bun 1.5.0",
+          "type": "library",
+          "scope": "required",
+          "purl": "pkg:generic/usockets@9749a871ac9f4fec0bc51eea60116890314e5e37",
+          "bom-ref": "pkg:generic/usockets@9749a871ac9f4fec0bc51eea60116890314e5e37"
+        },
+        {
+          "name": "zstd",
+          "version": "1.5.7",
+          "description": "Built into Bun 1.5.0",
+          "type": "library",
+          "scope": "required",
+          "purl": "pkg:generic/zstd@1.5.7",
+          "bom-ref": "pkg:generic/zstd@1.5.7"
+        }
+      ]
+    },
+    {
+      "group": "",
+      "name": "cliui",
+      "description": "easily create complex multi-column command-line-interfaces",
+      "license": "ISC",
+      "version": "9.0.1",
+      "purl": "pkg:npm/cliui@9.0.1",
+      "bom-ref": "pkg:npm/cliui@9.0.1"
+    },
+    {
+      "group": "",
+      "name": "yargs",
+      "description": "yargs the modern, pirate-themed, successor to optimist.",
+      "license": "MIT",
+      "version": "18.2.1",
+      "purl": "pkg:npm/yargs@18.2.1",
+      "bom-ref": "pkg:npm/yargs@18.2.1"
+    },
+    {
+      "group": "@cdxgen",
+      "name": "cdxgen",
+      "description": "Creates CycloneDX Software Bill of Materials (SBOM) from source or container image",
+      "license": "Apache-2.0",
+      "version": "13.12.0",
+      "purl": "pkg:npm/%40cdxgen/cdxgen@13.12.0",
+      "bom-ref": "pkg:npm/@cdxgen/cdxgen@13.12.0"
+    },
+    {
+      "group": "@bufbuild",
+      "name": "protobuf",
+      "description": "Protocol Buffers for ECMAScript. Fully compliant with the Protobuf conformance tests.",
+      "license": "(Apache-2.0 AND BSD-3-Clause)",
+      "version": "2.17.0",
+      "purl": "pkg:npm/%40bufbuild/protobuf@2.17.0",
+      "bom-ref": "pkg:npm/@bufbuild/protobuf@2.17.0"
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "pkg:npm/cliui@9.0.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/yargs@18.2.1",
+      "dependsOn": [
+        "pkg:npm/cliui@9.0.1"
+      ]
+    },
+    {
+      "ref": "pkg:npm/@cdxgen/cdxgen@13.12.0",
+      "dependsOn": [
+        "pkg:npm/yargs@18.2.1"
+      ]
+    },
+    {
+      "ref": "pkg:generic/@cdxgen/cdxgen@13.12.0",
+      "dependsOn": [
+        "pkg:generic/oven-sh/bun@1.5.0",
+        "pkg:npm/@cdxgen/cdxgen@13.12.0"
+      ]
+    }
+  ]
+}
