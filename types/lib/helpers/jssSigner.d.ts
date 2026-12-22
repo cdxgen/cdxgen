@@ -79,6 +79,17 @@ export declare const JSS_SIGNATURE_ALGORITHMS: readonly (string | string[] | nul
  */
 export declare function isEd448Available(): boolean;
 /**
+ * Explain why a key cannot be used when it is an Ed448 key and this runtime
+ * has no Ed448, where loading it would report only a BoringSSL error code. An
+ * encrypted key hides its type and is not recognised.
+ *
+ * @param {string|Buffer} content Content of a key or certificate file
+ * @param {string} command Command that was asked to use the key
+ * @param {Object} [facts] What is known about the runtime, for tests
+ * @returns {string|undefined} Message for the user, or undefined
+ */
+export declare function unsupportedEd448KeyReason(content: string | Buffer, command: string, facts?: Object): string | undefined;
+/**
  * Checks that a key fits a JSS algorithm, the binding X.590 Table 1 (clause
  * 6.2.2) defines through JWA [IETF RFC 7518] sections 3.3 to 3.5 and
  * [IETF RFC 8037]: RS* need an rsa key, PS* an rsa or rsa-pss key, both of
