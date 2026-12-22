@@ -14,6 +14,23 @@ export declare function parseBunDescriptor(descriptor: string): {
     version: string;
 };
 /**
+ * Convert a binary `bun.lockb` to the text `bun.lock` with a locally installed
+ * bun. bun never runs in the scanned project: the lockfile, the `package.json`
+ * files and the patches are copied to a private temporary directory, without
+ * `bunfig.toml`, `.npmrc` or `.env`, and bun runs there offline with scripts
+ * disabled. Nothing is run when installs are disabled, or in dry-run or secure
+ * mode.
+ *
+ * @param {string} lockbFile Path to bun.lockb
+ * @param {Object} [options] CLI options (`installDeps`)
+ * @returns {{lockFile: string, cleanup: Function}|undefined} The text lockfile
+ *   and the function that removes its directory, or undefined
+ */
+export declare function convertBunBinaryLockfile(lockbFile: string, options?: Object): {
+    lockFile: string;
+    cleanup: Function;
+} | undefined;
+/**
  * Parse a bun text lockfile (`bun.lock`, lockfileVersion 1-3; v1 was written
  * by the Zig implementation in bun 1.2.x-1.3.x and v2/v3 by the Rust one in
  * bun 1.4+ - the content shape is identical, only parse strictness changed).
@@ -38,7 +55,10 @@ export declare function parseBunDescriptor(descriptor: string): {
  * read as far as the known layout allows.
  *
  * @param {string} bunLockFile Path to the bun.lock file.
- * @param {Object} [options] Parsing options (`parentComponent`).
+ * @param {Object} [options] Parsing options: `parentComponent`, `projectRoot`
+ *   (the directory the local paths of the lockfile hang off, by default that of
+ *   the lockfile) and `srcFile` (the file to name as evidence, when the lockfile
+ *   was converted from another one).
  * @returns {Promise<{pkgList: Array, dependenciesList: Array}>} Parsed packages
  *   and dependency graph, matching the shape of the other lockfile parsers.
  */
