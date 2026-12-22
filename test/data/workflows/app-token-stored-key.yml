@@ -1,0 +1,15 @@
+name: App token stored key
+on: push
+jobs:
+  from-dot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/create-github-app-token@v3.5.0
+        with:
+          private-key: ${{ secrets.DISTINCTIVE_APP_TOKEN_KEY }}
+  from-bracket:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/create-github-app-token@v3
+        with:
+          private-key: ${{ secrets['DISTINCTIVE_APP_TOKEN_KEY'] }}

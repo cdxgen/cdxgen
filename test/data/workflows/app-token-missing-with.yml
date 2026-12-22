@@ -1,0 +1,7 @@
+name: App token step without a with block
+on: push
+jobs:
+  defaults:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/create-github-app-token@v3

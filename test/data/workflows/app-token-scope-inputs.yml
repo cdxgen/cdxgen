@@ -1,0 +1,36 @@
+name: App token scope inputs
+on: push
+jobs:
+  owner-only:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/create-github-app-token@v3
+        with:
+          owner: distinctive-token-owner
+  owner-and-repositories:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/create-github-app-token@v3
+        with:
+          owner: distinctive-token-owner
+          repositories: distinctive-repo-one,distinctive-repo-two
+  owner-with-permission:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/create-github-app-token@v3
+        with:
+          owner: distinctive-token-owner
+          permission-contents: write
+  owner-separators:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/create-github-app-token@v3
+        with:
+          owner: distinctive-token-owner
+          repositories: " \n , "
+  no-scope-inputs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/create-github-app-token@v3
+        with:
+          private-key: ${{ steps.get-secrets.outputs.key }}

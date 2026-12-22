@@ -1,0 +1,21 @@
+name: App token key from a step output
+on: push
+jobs:
+  vault-step:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/create-github-app-token@v3
+        with:
+          private-key: ${{ steps.get-secrets.outputs.key }}
+  step-named-secrets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/create-github-app-token@v3
+        with:
+          private-key: ${{ steps.secrets.outputs.key }}
+  step-output-index:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/create-github-app-token@v3
+        with:
+          private-key: ${{ steps.my_secrets['x'] }}

@@ -213,8 +213,13 @@ Rules that evaluate GitHub Actions, GitLab CI, and other CI/CD workflow data for
 | CI-026 | medium   | Workflow has no pin list in the repository's actions lockfile                                |
 | CI-027 | medium   | Reusable workflow call on a mutable ref, which the lockfile does not cover                   |
 | CI-028 | high     | Actions lockfile cannot be parsed or its version is unsupported                              |
+| CI-029 | low      | A job reads a GitHub App private key from the `secrets` context for a token step             |
+| CI-030 | medium   | A job gets a GitHub App token through OIDC in a workflow that a high-risk trigger can start  |
+| CI-031 | medium   | A job gets a GitHub App token that covers the whole installation without a permission request |
 
 The pinning rules CI-001, CI-003 and INT-012 skip a reference that a GitHub Actions lockfile (`actions.lock`) pins, and CI-012 hands repositories that keep such a lockfile to CI-027. A repository that follows GitHub's guidance and writes readable tag refs, relying on the lockfile for pinning, therefore raises no pinning findings once every reference of an onboarded workflow has a lock entry. The lockfile checks are offline: cdxgen compares the workflow files against the lockfile it finds beside them and reports uncovered references, workflows without a pin list, mutable reusable workflow calls, and lockfiles it cannot read. Unlike `gh actions-lock --verify`, these checks do not contact GitHub, so they cannot confirm that a lock entry is still reachable or that its repository identity matches; run `gh actions-lock --verify` for the online half.
+
+The app token rules CI-029, CI-030 and CI-031 read the `with` inputs of `actions/create-github-app-token` steps in the workflow file, and the workflow's triggers. They cannot see the app's workload federation policy, whether the app is private, or who owns it, so CI-030 asks for review instead of proving that the policy trusts a high-risk event. A private key passed through an `env` variable is not recognised, and a token created inside a local or composite action is not seen.
 
 ### `dependency-source`: Dependency Source Integrity
 

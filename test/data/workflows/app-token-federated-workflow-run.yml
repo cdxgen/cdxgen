@@ -1,0 +1,12 @@
+name: App token through OIDC on workflow_run
+on:
+  workflow_run:
+    workflows: [build]
+    types: [completed]
+jobs:
+  oidc-on-workflow-run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/create-github-app-token@v3
+        with:
+          client-id: Iv1.DISTINCTIVECLIENTID11

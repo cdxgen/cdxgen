@@ -905,3 +905,82 @@
     {
       "workflowName": $prop($, 'cdx:github:workflow:name')
     }
+
+- id: CI-029
+  name: "GitHub App private key stored in Actions secrets"
+  description: "A step creates a GitHub App installation token from a private key read out of the secrets context, so a long-lived app credential sits in Actions secrets where every workflow that can read the secret could mint a token"
+  severity: low
+  category: ci-permission
+  dry-run-support: full
+  attack:
+    tactics: [TA0006]
+    techniques: [T1552]
+  condition: |
+    $auditWorkflows($)[
+      $safeStr($prop($, 'cdx:github:workflow:appTokenStoredKeyJobs')) != ''
+    ]
+  location: |
+    {
+      "bomRef": $."bom-ref",
+      "file": $prop($, 'cdx:github:workflow:file')
+    }
+  message: "Workflow '{{ $prop($, 'cdx:github:workflow:file') }}' creates a GitHub App installation token from a private key stored in Actions secrets in job(s) '{{ $prop($, 'cdx:github:workflow:appTokenStoredKeyJobs') }}'"
+  mitigation: "Use workload federation instead of the stored key when it applies: the app must be private, owned by the organization that runs the workflow, and the run must start on a branch the workload federation policy trusts. The feature is in public preview. Where federation does not apply, keep the key in Actions secrets, restrict which workflows and jobs can read it, and rotate it"
+  evidence: |
+    {
+      "storedKeyJobs": $prop($, 'cdx:github:workflow:appTokenStoredKeyJobs'),
+      "triggers": $prop($, 'cdx:github:workflow:triggers')
+    }
+
+- id: CI-030
+  name: "OIDC app token in a workflow people without write access can start"
+  description: "A workflow that pull_request_target, issue_comment or workflow_run can start obtains a GitHub App installation token through OIDC. A workload federation policy can restrict events, but its branch condition alone does not exclude these three, so a policy that allows all events also trusts runs started by people without write access"
+  severity: medium
+  category: ci-permission
+  dry-run-support: full
+  attack:
+    tactics: [TA0006]
+    techniques: [T1528]
+  condition: |
+    $auditWorkflows($)[
+      $safeStr($prop($, 'cdx:github:workflow:appTokenFederatedJobs')) != ''
+      and $prop($, 'cdx:github:workflow:hasHighRiskTrigger') = 'true'
+    ]
+  location: |
+    {
+      "bomRef": $."bom-ref",
+      "file": $prop($, 'cdx:github:workflow:file')
+    }
+  message: "Workflow '{{ $prop($, 'cdx:github:workflow:file') }}' obtains a GitHub App installation token through OIDC in job(s) '{{ $prop($, 'cdx:github:workflow:appTokenFederatedJobs') }}' and can be started without write access through a pull_request_target, issue_comment or workflow_run trigger"
+  mitigation: "cdxgen reads the workflow file and cannot see the app's workload federation policy, so review this finding: allow only the event types the workflow needs in the policy, never run pull request code in the job that requests the token, and move the token step into its own job. Code running in a job with id-token: write can request a token with every permission the app holds, whatever the step's permission-* inputs say"
+  evidence: |
+    {
+      "federatedJobs": $prop($, 'cdx:github:workflow:appTokenFederatedJobs'),
+      "triggers": $prop($, 'cdx:github:workflow:triggers')
+    }
+
+- id: CI-031
+  name: "GitHub App token covers the whole installation"
+  description: "A step requests a GitHub App installation token with no permission-* input, either with owner and no repositories, which covers every repository of that installation, or with enterprise, which covers the enterprise installation. The token carries every permission the app holds there"
+  severity: medium
+  category: ci-permission
+  dry-run-support: full
+  attack:
+    tactics: [TA0006]
+    techniques: [T1528]
+  condition: |
+    $auditWorkflows($)[
+      $safeStr($prop($, 'cdx:github:workflow:appTokenUnscopedJobs')) != ''
+    ]
+  location: |
+    {
+      "bomRef": $."bom-ref",
+      "file": $prop($, 'cdx:github:workflow:file')
+    }
+  message: "Workflow '{{ $prop($, 'cdx:github:workflow:file') }}' requests an installation-wide GitHub App token with every permission the app holds in job(s) '{{ $prop($, 'cdx:github:workflow:appTokenUnscopedJobs') }}'"
+  mitigation: "Pass permission-* inputs for only the permissions the job uses. For a token requested with owner, also set the repositories input to the repositories the job needs. The action rejects repositories together with enterprise, so an enterprise token can only be narrowed with permission-* inputs"
+  evidence: |
+    {
+      "unscopedJobs": $prop($, 'cdx:github:workflow:appTokenUnscopedJobs'),
+      "triggers": $prop($, 'cdx:github:workflow:triggers')
+    }

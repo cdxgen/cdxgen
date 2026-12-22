@@ -1,0 +1,9 @@
+name: App token through OIDC on a high-risk trigger
+on: pull_request_target
+jobs:
+  oidc-on-pr-target:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/create-github-app-token@v3
+        with:
+          client-id: Iv1.DISTINCTIVECLIENTID11

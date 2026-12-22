@@ -1,0 +1,10 @@
+name: App token against a custom API URL
+on: push
+jobs:
+  ghe-stored-key:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/create-github-app-token@v3
+        with:
+          github-api-url: https://ghe.distinctive-host.invalid/api/v3
+          private-key: ${{ secrets.DISTINCTIVE_APP_TOKEN_KEY }}

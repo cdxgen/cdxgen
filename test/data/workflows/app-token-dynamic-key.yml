@@ -1,0 +1,21 @@
+name: App token stored key read through an index
+on: push
+jobs:
+  from-matrix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/create-github-app-token@v3
+        with:
+          private-key: ${{ secrets[matrix.distinctive-matrix-key] }}
+  from-input:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/create-github-app-token@v3
+        with:
+          private-key: ${{ secrets[inputs.distinctive-input-key] }}
+  from-format:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/create-github-app-token@v3
+        with:
+          private-key: ${{ secrets[format('{0}_DISTINCTIVE_SUFFIX', inputs.env)] }}

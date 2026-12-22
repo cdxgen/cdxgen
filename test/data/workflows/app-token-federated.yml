@@ -1,0 +1,16 @@
+name: App token through OIDC
+on: push
+jobs:
+  oidc-client-id:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/create-github-app-token@v3.5.0
+        with:
+          client-id: Iv1.DISTINCTIVECLIENTID11
+  oidc-blank-key:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/create-github-app-token@v3
+        with:
+          client-id: Iv1.DISTINCTIVECLIENTID11
+          private-key: ""

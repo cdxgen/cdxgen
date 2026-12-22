@@ -1,0 +1,9 @@
+name: App token with the deprecated app id
+on: push
+jobs:
+  deprecated-app-id:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/create-github-app-token@v3
+        with:
+          app-id: 999999
