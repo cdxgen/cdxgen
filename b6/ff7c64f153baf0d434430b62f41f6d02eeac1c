@@ -1,0 +1,71 @@
+test/data/workflows/app-token-mixed-case.yml
+  s_de346d35c6feeb::t_40053da53eef77 1-15
+test/data/workflows/app-token-app-id-only.yml
+  s_de346d35c6feeb::t_444155e59a1163 1-9
+test/data/workflows/app-token-github-api-url.yml
+  s_de346d35c6feeb::t_f084efe13d51ed 1-10
+test/data/workflows/app-token-step-output-key.yml
+  s_de346d35c6feeb::t_a806c57e9334e8 1-15
+test/data/workflows/app-token-federated.yml
+  s_de346d35c6feeb::t_05d1a2c4c77f7c 1-16
+test/data/workflows/app-token-missing-with.yml
+  s_de346d35c6feeb::t_06daa61aaa70d4 1-7
+test/data/workflows/app-token-stored-key.yml
+  s_de346d35c6feeb::t_eea7ec09371d43 1-15
+test/data/workflows/app-token-lookalike.yml
+  s_de346d35c6feeb::t_8982f2e6e71d6c 1-15
+test/data/workflows/app-token-mixed-jobs.yml
+  s_de346d35c6feeb::t_1eadaf3dd6c173 1-15
+docs/BOM_AUDIT.md
+  s_de346d35c6feeb::t_3ff509b97726dc 216-218,222
+  s_de346d35c6feeb::t_acdf84948a2b27 223
+test/data/workflows/app-token-enterprise.yml
+  s_de346d35c6feeb::t_4267a842ab7720 1-10
+test/data/workflows/app-token-federation-pr-target.yml
+  s_de346d35c6feeb::t_4599e6e7840397 1-9
+docs/CUSTOM_PROPERTIES.md
+  s_de346d35c6feeb::t_47d244ae863c18 404
+  s_de346d35c6feeb::t_4bfd1793d3d310 485-487
+data/rules/ci-permissions.yaml
+  s_de346d35c6feeb::t_e07fa6a1927234 908-963,965-986
+  s_de346d35c6feeb::t_0e480e1731086b 964
+test/data/workflows/app-token-scope-inputs.yml
+  s_de346d35c6feeb::t_290d29eea3059a 1-36
+lib/inventory/ciParsers/githubActions.poku.js
+  s_de346d35c6feeb::t_70212b0cf81a88 4107-4118,4123-4125,4128-4150,4152-4189,4191-4212,4217
+  s_de346d35c6feeb::t_327db67553eedf 4106
+  s_de346d35c6feeb::t_a495a4c019be08 4105,4218-4219
+  s_de346d35c6feeb::t_2a487ab5a7a2fc 4126-4127,4151,4213-4216
+  s_de346d35c6feeb::t_293dda458c9236 4190
+  s_de346d35c6feeb::t_52d63d8a4360a8 4119-4122
+test/data/workflows/app-token-federation-push.yml
+  s_de346d35c6feeb::t_140344299b91d3 1-9
+lib/stages/postgen/auditBom.poku.js
+  s_de346d35c6feeb::t_04e37576d9aabe 4029-4063,4065-4085,4090-4115,4121-4122,4124,4126-4182,4187-4238
+  s_de346d35c6feeb::t_88fa040b854119 4064,4086-4089,4183-4186
+  s_de346d35c6feeb::t_d122c54054e927 4116-4120,4123,4125
+lib/inventory/ciParsers/githubActions.js
+  s_de346d35c6feeb::t_3082b5f697e126 684
+  s_de346d35c6feeb::t_ab86dff88ff87b 2294-2300
+  s_de346d35c6feeb::t_bcb6c0d993f9d4 620-683,685-744
+  s_de346d35c6feeb::t_c457fcfac1055b 2448-2459
+  s_de346d35c6feeb::t_6f0bc4baecb40a 2975-2990
+test/data/workflows/app-token-federated-high-risk.yml
+  s_de346d35c6feeb::t_847269307ab8de 1-9
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "b6ff7c64f153baf0d434430b62f41f6d02eeac1c",
+  "prompts": {},
+  "sessions": {
+    "s_de346d35c6feeb": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_5cde06bf-7fa4-4f35-a07b-ad0f8ab6de0d",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
