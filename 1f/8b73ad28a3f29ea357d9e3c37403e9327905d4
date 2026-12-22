@@ -1,0 +1,44 @@
+types/lib/validator/generated/validate-spdx-export.d.mts
+  s_a7f6131f87245a::t_493fc78926309a 1-15
+types/lib/validator/generated/validate-1.6.d.mts
+  s_a7f6131f87245a::t_493fc78926309a 1-7
+types/lib/validator/generated/validate-2.0.d.mts
+  s_a7f6131f87245a::t_493fc78926309a 1-15
+lib/validator/bomValidator.js
+  s_a7f6131f87245a::t_7d3ad9b7860c58 152-158,186
+  s_a7f6131f87245a::t_1a05ebc93a3a7c 306-311
+lib/validator/bomValidator.poku.js
+  s_a7f6131f87245a::t_0e567541be80dd 1563-1581
+types/lib/validator/generated/validate-1.7.d.mts
+  s_a7f6131f87245a::t_493fc78926309a 1-7
+types/lib/validator/generated/runtime.d.mts
+  s_a7f6131f87245a::t_493fc78926309a 1-11
+types/lib/validator/bomValidator.d.ts.map
+  s_a7f6131f87245a::t_6bf2d7c62f6d16 1
+types/lib/validator/generated/runtime.d.mts.map
+  s_a7f6131f87245a::t_1e30afc7674d8c 1
+types/lib/validator/generated/validate-1.6.d.mts.map
+  s_a7f6131f87245a::t_fd8d285b285ee8 1
+types/lib/validator/generated/validate-1.7.d.mts.map
+  s_a7f6131f87245a::t_2b8bfd69471458 1
+types/lib/validator/generated/validate-2.0.d.mts.map
+  s_a7f6131f87245a::t_6af0c9176b53fe 1
+types/lib/validator/generated/validate-spdx-export.d.mts.map
+  s_a7f6131f87245a::t_bff46bbbc34070 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "1f8b73ad28a3f29ea357d9e3c37403e9327905d4",
+  "prompts": {},
+  "sessions": {
+    "s_a7f6131f87245a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f70b0f6f-c733-4831-ba9c-fb06a34a44c6",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
