@@ -1,0 +1,25 @@
+docs/PROJECT_TYPES.md
+  s_a7f6131f87245a::t_cc03ca42e9d883 103
+lib/ecosystems/bunLockGeneration.js
+  s_a7f6131f87245a::t_6f3e5364fc4ba3 73-77,530-536,538-547,551,555,581-588,597,628-633,635-638,664-665,705-707,729,761,777-781,810-815,827,845-852
+lib/ecosystems/bunLockGeneration.poku.js
+  s_a7f6131f87245a::t_009443660560af 1,176-186,451-515
+types/lib/ecosystems/bunLockGeneration.d.ts.map
+  s_a7f6131f87245a::t_495f9c2d76f9e4 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "b7e7062707c353f1e775b761617c2ec20d912373",
+  "prompts": {},
+  "sessions": {
+    "s_a7f6131f87245a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f70b0f6f-c733-4831-ba9c-fb06a34a44c6",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
