@@ -47,6 +47,8 @@ on:
       - 'test/data/pyproject-manifest-only/**'
       - 'test/data/gemspec-manifest-only/**'
       - 'test/data/composer-manifest-only/**'
+      - 'test/data/php-app-repotest/**'
+      - 'test/data/wordpress-repotest/**'
       - 'test/data/cargo-manifest-only/**'
       - 'test/data/pom-manifest-only/**'
       - 'test/data/pixi-workspace-repotest/**'
@@ -1590,6 +1592,31 @@ jobs:
           jq -e 'all(.components[]?; ((.version // null) == null) or ((.versionRange // null) == null))' bomresults/bom-npm-manifest-only.json
           jq -e '"pkg:npm/@types/node pkg:npm/chalk pkg:npm/fsevents pkg:npm/git-dep pkg:npm/lodash pkg:npm/react pkg:npm/typescript pkg:npm/workspace-member" as $expected | any(.dependencies[]; .ref == "pkg:npm/@acme/manifest-only-app@2.1.0" and ((.dependsOn | sort | join(" ")) == $expected))' bomresults/bom-npm-manifest-only.json
           rm -rf "$RUNNER_TEMP/npm-manifest-only" "$RUNNER_TEMP"/acme-manifest-only-app-*.tgz
+        shell: bash
+      - name: repotests self-hosted PHP application fixture
+        run: |
+          # A Nextcloud tree names no project in its root composer.json and
+          # holds a placeholder version in package.json. The version is read
+          # from version.php, and a bundled app is not the subject (#5125).
+          mkdir -p bomresults
+          bin/cdxgen.js -t php --no-install-deps test/data/php-app-repotest -o bomresults/bom-php-app.json --fail-on-error
+          jq -e '.metadata.component.purl == "pkg:generic/nextcloud@34.0.0"' bomresults/bom-php-app.json
+          jq -e 'any(.components[]; .purl == "pkg:github/nextcloud/server@34.0.0" and .type == "application" and any(.properties[]; .name == "cdx:php:appVersionSource" and .value == "version.php"))' bomresults/bom-php-app.json
+          jq -e 'any(.dependencies[]; .ref == "pkg:generic/nextcloud@34.0.0" and (.dependsOn | index("pkg:composer/psr/clock@1.0.0") and index("pkg:github/nextcloud/server@34.0.0")))' bomresults/bom-php-app.json
+          bin/cdxgen.js --no-install-deps test/data/php-app-repotest -o bomresults/bom-php-app-all.json --fail-on-error
+          jq -e '.metadata.component.purl == "pkg:npm/nextcloud@34.0.0"' bomresults/bom-php-app-all.json
+        shell: bash
+      - name: repotests WordPress site fixture
+        run: |
+          # A site installed from the release archive has no Composer file.
+          # Core, plugins and themes are read from disk, as pkg:generic.
+          mkdir -p bomresults
+          bin/cdxgen.js -t wordpress --no-install-deps test/data/wordpress-repotest -o bomresults/bom-wordpress.json --fail-on-error
+          jq -e '.metadata.component.purl == "pkg:generic/wordpress@6.4.2"' bomresults/bom-wordpress.json
+          jq -e '[.components[].purl] | sort == ["pkg:generic/wordpress/plugin/akismet@5.3", "pkg:generic/wordpress/plugin/hello-dolly@1.7.2", "pkg:generic/wordpress/theme/astra@4.6.3", "pkg:generic/wordpress/wordpress@6.4.2"]' bomresults/bom-wordpress.json
+          jq -e 'any(.dependencies[]; .ref == "pkg:generic/wordpress@6.4.2" and (.dependsOn | length) == 4)' bomresults/bom-wordpress.json
+          bin/cdxgen.js --no-install-deps test/data/wordpress-repotest -o bomresults/bom-wordpress-all.json --fail-on-error
+          jq -e '.metadata.component.purl == "pkg:generic/wordpress@6.4.2"' bomresults/bom-wordpress-all.json
         shell: bash
       - name: repotests pyproject manifest-only fixture
         run: |
