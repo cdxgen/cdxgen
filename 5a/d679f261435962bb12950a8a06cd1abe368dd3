@@ -1,0 +1,28 @@
+lib/ecosystems/scalasem.js
+  s_a7f6131f87245a::t_1f7d65947a90d9 19
+  s_a7f6131f87245a::t_d338c4a29f3936 454,506-522,533,544
+docs/SCALA_EVINSE.md
+  s_a7f6131f87245a::t_1f7d65947a90d9 139
+lib/ecosystems/scalasemRuntime.poku.js
+  s_a7f6131f87245a::t_0e558a6406d720 1-49
+docs/CUSTOM_PROPERTIES.md
+  s_a7f6131f87245a::t_1f7d65947a90d9 1428
+types/lib/ecosystems/scalasem.d.ts.map
+  s_a7f6131f87245a::t_bac24658b3be6b 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "5ad679f261435962bb12950a8a06cd1abe368dd3",
+  "prompts": {},
+  "sessions": {
+    "s_a7f6131f87245a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f70b0f6f-c733-4831-ba9c-fb06a34a44c6",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
