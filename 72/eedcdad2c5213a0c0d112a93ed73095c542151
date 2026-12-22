@@ -1,0 +1,19 @@
+README.md
+  s_015ea6a77cc118::t_472e5f44655c68 120-135
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "72eedcdad2c5213a0c0d112a93ed73095c542151",
+  "prompts": {},
+  "sessions": {
+    "s_015ea6a77cc118": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_021a031b-72f6-441a-a5b7-dc8776333e96",
+        "model": "GLM-5.3-Flash"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
