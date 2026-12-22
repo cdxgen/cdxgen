@@ -1,0 +1,23 @@
+docs/CUSTOM_PROPERTIES.md
+  s_a7f6131f87245a::t_d5177faa2a0607 549,888
+lib/ecosystems/parsers-js.js
+  s_a7f6131f87245a::t_9d57b2355a8ef1 4733-4749,4869-4881,4904,4923,4930,5043,5061,5083,5211,5394,5438,5841,5844
+lib/ecosystems/parsers-js.poku.js
+  s_a7f6131f87245a::t_90a7b41386bcc9 7543-7558
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "c8b50ad6b4d4f400d1f98cec51a5acd992dfacde",
+  "prompts": {},
+  "sessions": {
+    "s_a7f6131f87245a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f70b0f6f-c733-4831-ba9c-fb06a34a44c6",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
