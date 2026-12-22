@@ -1,0 +1,19 @@
+docs/THREAT_MODEL.md
+  s_d02c0a5d530d7c::t_30e657e06336d6 94
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "7f85ff8103673863336d5b75da3a2faec1518bbf",
+  "prompts": {},
+  "sessions": {
+    "s_d02c0a5d530d7c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b58ee502-6742-4479-b4f4-ccb4c7ca661e",
+        "model": "claude-sonnet-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
