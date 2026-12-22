@@ -1,0 +1,26 @@
+package.json
+  s_a7f6131f87245a::t_d11ca02572dc39 128
+lib/boundaries.poku.js
+  s_a7f6131f87245a::t_0e567541be80dd 2-8,16,236-264
+  s_a7f6131f87245a::t_6e068b5f1f4e23 265
+contrib/check-self-location.js
+  s_a7f6131f87245a::t_d11ca02572dc39 1-131
+types/lib/inventory/traceRunner.d.ts.map
+  s_a7f6131f87245a::t_9c8a3f9726c9da 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "886ed6d1f28bf36e0681b5f9e57fdc94cc2a0455",
+  "prompts": {},
+  "sessions": {
+    "s_a7f6131f87245a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f70b0f6f-c733-4831-ba9c-fb06a34a44c6",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
