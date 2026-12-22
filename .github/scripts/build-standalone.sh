@@ -631,8 +631,11 @@ create_cdxgen_alias_entry_point() {
   local command_name="$2"
   local wrapper_file="$staging_dir/bin/${command_name}.js"
 
-  cat > "$wrapper_file" <<'NODE'
+  cat > "$wrapper_file" <<NODE
 #!/usr/bin/env node
+import { setCommandName } from "../lib/core/invocation.js";
+
+setCommandName("$command_name");
 process.argv[1] = new URL(import.meta.url).pathname;
 await import("./cdxgen.js");
 NODE

@@ -509,9 +509,12 @@ function New-CdxgenAliasEntryPoint {
   $wrapperFile = Join-Path $StagingDir "bin/$CommandName.js"
   @'
 #!/usr/bin/env node
+import { setCommandName } from "../lib/core/invocation.js";
+
+setCommandName("__COMMAND_NAME__");
 process.argv[1] = new URL(import.meta.url).pathname;
 await import("./cdxgen.js");
-'@ | Set-Content -Path $wrapperFile -Encoding utf8
+'@.Replace('__COMMAND_NAME__', $CommandName) | Set-Content -Path $wrapperFile -Encoding utf8
 }
 
 function Install-ProfileDependencies {
