@@ -1,0 +1,55 @@
+types/lib/cli/index.d.ts.map
+  s_a7f6131f87245a::t_a65922c2dc9fe0 1
+types/lib/cli/inputReference.d.ts.map
+  s_a7f6131f87245a::t_841809f8410880 1
+types/lib/cli/jsBom.d.ts.map
+  s_a7f6131f87245a::t_1d2f5b165d847d 1
+types/lib/cli/managedBom.d.ts.map
+  s_a7f6131f87245a::t_ea65b9b1688865 1
+types/lib/core/boundedFile.d.ts
+  s_a7f6131f87245a::t_ed4ffbe0ab526f 77-88
+types/lib/core/boundedFile.d.ts.map
+  s_a7f6131f87245a::t_b39bc580daa69a 1
+types/lib/ecosystems/bunutils.d.ts
+  s_a7f6131f87245a::t_e4114c6994446f 16-32,58-61
+types/lib/ecosystems/bunutils.d.ts.map
+  s_a7f6131f87245a::t_c0bab62c6de784 1
+types/lib/ecosystems/parsers-misc.d.ts
+  s_a7f6131f87245a::t_aa6618f482acd0 330-333
+types/lib/ecosystems/parsers-misc.d.ts.map
+  s_a7f6131f87245a::t_8611bf76ae9d0d 1
+types/lib/ecosystems/phpApplicationFiles.d.ts
+  s_a7f6131f87245a::t_3badf9c6d60313 1-86
+types/lib/ecosystems/phpApplicationFiles.d.ts.map
+  s_a7f6131f87245a::t_f5f3eb7e623d14 1
+types/lib/ecosystems/phpApplications.d.ts
+  s_a7f6131f87245a::t_ebcfbcf126d7e0 1-190
+types/lib/ecosystems/phpApplications.d.ts.map
+  s_a7f6131f87245a::t_d10d764c855039 1
+types/lib/ecosystems/wordpress.d.ts
+  s_a7f6131f87245a::t_52185af15f4a7a 1-55
+types/lib/ecosystems/wordpress.d.ts.map
+  s_a7f6131f87245a::t_1bfbe8360f7507 1
+types/lib/inventory/purl.d.ts
+  s_a7f6131f87245a::t_d2ed9df3118e51 87-104
+types/lib/inventory/purl.d.ts.map
+  s_a7f6131f87245a::t_d289061530192a 1
+types/lib/managers/docker.d.ts.map
+  s_a7f6131f87245a::t_01ec9214bbef29 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "af9bbae0866d240b4d6d575a6128baf013938dfb",
+  "prompts": {},
+  "sessions": {
+    "s_a7f6131f87245a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f70b0f6f-c733-4831-ba9c-fb06a34a44c6",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
