@@ -7,6 +7,7 @@ on:
       - ci/images/common/**
       - ci/Dockerfile-bun
       - ci/Dockerfile-deno
+      - .bun-version
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
@@ -45,6 +46,12 @@ jobs:
               /^ci\/images\/.*\/?Dockerfile.*$/.test(f) ||
               /^ci\/Dockerfile-(bun|deno)$/.test(f)
             ));
+
+            // ci/Dockerfile-bun installs the Bun version named in
+            // .bun-version.
+            if (changed.includes('.bun-version')) {
+              files.add('ci/Dockerfile-bun');
+            }
 
             // The shared scripts under ci/images/common/ are baked into every
             // image that sources them, so a change there builds one
