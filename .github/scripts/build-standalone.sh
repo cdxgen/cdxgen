@@ -22,6 +22,23 @@ DEFAULT_TARGETS=(
   tracebom
 )
 
+# STANDALONE_RUNTIME=bun compiles these targets ahead of time with Bun instead,
+# and names them <target>-bun. The other targets need atom or native plugins,
+# which a Bun binary does not carry.
+STANDALONE_RUNTIME="${STANDALONE_RUNTIME:-node}"
+BUN_TARGETS=(
+  aibom
+  cdxgen-slim
+  cdx-audit
+  cdx-verify
+  cdx-sign
+  cdx-validate
+  cdx-convert
+  hbom-slim
+)
+# Path of the Bun named in bun-standalone.json; see setup-bun-standalone.mjs.
+STANDALONE_BUN="${STANDALONE_BUN:-bun}"
+
 # The post-build SBOM describes one binary: its caxa metadata file, completed
 # from the app the binary extracts (see write_postbuild_sbom). It is generated
 # from the repository root, which formulation reads git metadata from, so keep
@@ -34,7 +51,14 @@ COMMON_SBOM_ARGS=(
   --exclude "test/**"
 )
 
-CAXA_PACKAGE="${CAXA_PACKAGE:-@cdxgen/caxa@^4.0.0}"
+case "$STANDALONE_RUNTIME" in
+  node) CAXA_PACKAGE="${CAXA_PACKAGE:-@cdxgen/caxa@^4.0.0}" ;;
+  bun) CAXA_PACKAGE="${CAXA_PACKAGE:-@cdxgen/caxa@^5.0.0}" ;;
+  *)
+    echo "STANDALONE_RUNTIME must be node or bun, not '$STANDALONE_RUNTIME'." >&2
+    exit 1
+    ;;
+esac
 
 cleanup_staging_dirs() {
   for staging_dir in "${STAGING_DIRS[@]:-}"; do
@@ -68,7 +92,7 @@ assert_binary_size_limit() {
   local max_bytes="$FAT_MAX_BYTES"
   local size_bytes
 
-  if [[ "$output" == *-slim ]]; then
+  if [[ "$output" == *-slim || "$output" == *-slim-bun ]]; then
     max_bytes="$SLIM_MAX_BYTES"
   fi
   size_bytes="$(file_size_bytes "$output")"
@@ -116,6 +140,57 @@ run_binary_build() {
     run_aibom_smoke_test "$output"
   fi
   assert_binary_size_limit "$output"
+}
+
+# The Bun build compiles the entry point ahead of time with every package in
+# it, and packs the executable alone: data/ and package.json are embedded.
+run_bun_binary_build() {
+  local staging_dir="$1"
+  local output="$2"
+  local metadata_file="$3"
+  local entry_point="$4"
+  local target="$5"
+
+  node .github/scripts/bun-standalone-stubs.mjs "$staging_dir" "$entry_point" "$STANDALONE_BUN"
+
+  local caxa_args=(
+    --input "$staging_dir"
+    --metadata-file "$metadata_file"
+    --output "$output"
+    --runtime bun
+    --bun-mode aot
+    --bun "$STANDALONE_BUN"
+    --entry "$entry_point"
+    --bun-build-arg=--root=.
+    --bun-build-arg=--asset=data
+    --bun-build-arg=--asset=package.json
+    --exclude "**"
+  )
+
+  if [[ "$(uname -s)" == "Linux" ]]; then
+    caxa_args+=(--upx --upx-args '--best' '--lzma')
+  fi
+
+  run_caxa "${caxa_args[@]}"
+  chmod +x "$output"
+  # caxa records in its metadata file the packages Bun compiled, so the SBOM
+  # needs nothing from the extracted app.
+  node "$staging_dir/bin/cdxgen.js" "${COMMON_SBOM_ARGS[@]}" \
+    --include-regex "$metadata_file" \
+    -o ".${output}-postbuild.cdx.json"
+  "./$output" --version
+  "./$output" --help
+  if [[ "$target" == "aibom" ]]; then
+    run_aibom_smoke_test "$output"
+  fi
+  assert_binary_size_limit "$output"
+  node .github/scripts/test-bun-standalone.mjs \
+    --target "$target" \
+    --binary "$output" \
+    --reference "$staging_dir" \
+    --bun "$STANDALONE_BUN" \
+    --sbom ".${output}-postbuild.cdx.json" \
+    --metadata "$metadata_file"
 }
 
 # The SBOM of a binary covers what it ships, so it is built from what the
@@ -1009,6 +1084,10 @@ target_profile() {
 
 selected_targets() {
   if [[ -z "${STANDALONE_TARGETS:-}" ]]; then
+    if [[ "$STANDALONE_RUNTIME" == "bun" ]]; then
+      printf '%s\n' "${BUN_TARGETS[@]}"
+      return
+    fi
     printf '%s\n' "${DEFAULT_TARGETS[@]}"
     return
   fi
@@ -1030,19 +1109,49 @@ build_target() {
   copy_runtime_sources "$staging_dir"
   install_profile_dependencies "$staging_dir" "$profile"
   apply_profile_pruning_and_preflight "$staging_dir" "$profile"
-  run_binary_build "$staging_dir" "$target" ".$target-metadata.json" "$entry_point"
+  if [[ "$STANDALONE_RUNTIME" == "bun" ]]; then
+    run_bun_binary_build "$staging_dir" "$target-bun" \
+      ".$target-bun-metadata.json" "$entry_point" "$target"
+  else
+    run_binary_build "$staging_dir" "$target" ".$target-metadata.json" "$entry_point"
+  fi
   rm -rf "$staging_dir"
 }
 
-rm -f \
-  aibom cdxgen cdxgen-slim cbom obom saasbom cdx-audit cdx-verify cdx-sign cdx-validate cdx-convert hbom hbom-slim tracebom \
-  .aibom-postbuild.cdx.json \
-  .cdxgen-postbuild.cdx.json .cdxgen-slim-postbuild.cdx.json \
-  .cbom-postbuild.cdx.json .obom-postbuild.cdx.json .saasbom-postbuild.cdx.json \
-  .cdx-audit-postbuild.cdx.json .cdx-verify-postbuild.cdx.json \
-  .cdx-sign-postbuild.cdx.json .cdx-validate-postbuild.cdx.json \
-  .cdx-convert-postbuild.cdx.json .hbom-postbuild.cdx.json \
-  .hbom-slim-postbuild.cdx.json .tracebom-postbuild.cdx.json
+# Fail before building anything when a target or the Bun to build it with is
+# not usable.
+check_bun_build() {
+  local target pinned actual
+  while IFS= read -r target; do
+    if [[ " ${BUN_TARGETS[*]} " != *" $target "* ]]; then
+      echo "No Bun binary can be built for '$target': it needs atom or native plugins, which only the Node binaries carry. STANDALONE_RUNTIME=bun builds: ${BUN_TARGETS[*]}." >&2
+      exit 1
+    fi
+  done < <(selected_targets)
+  pinned="$(node -p 'require("./.github/scripts/bun-standalone.json").version')"
+  actual="$("$STANDALONE_BUN" --version)"
+  if [[ "$actual" != "$pinned" ]]; then
+    echo "STANDALONE_RUNTIME=bun needs Bun $pinned, but '$STANDALONE_BUN' is $actual. Get it with .github/scripts/setup-bun-standalone.mjs." >&2
+    exit 1
+  fi
+}
+
+if [[ "$STANDALONE_RUNTIME" == "bun" ]]; then
+  check_bun_build
+  while IFS= read -r target; do
+    rm -f "$target-bun" ".$target-bun-postbuild.cdx.json"
+  done < <(selected_targets)
+else
+  rm -f \
+    aibom cdxgen cdxgen-slim cbom obom saasbom cdx-audit cdx-verify cdx-sign cdx-validate cdx-convert hbom hbom-slim tracebom \
+    .aibom-postbuild.cdx.json \
+    .cdxgen-postbuild.cdx.json .cdxgen-slim-postbuild.cdx.json \
+    .cbom-postbuild.cdx.json .obom-postbuild.cdx.json .saasbom-postbuild.cdx.json \
+    .cdx-audit-postbuild.cdx.json .cdx-verify-postbuild.cdx.json \
+    .cdx-sign-postbuild.cdx.json .cdx-validate-postbuild.cdx.json \
+    .cdx-convert-postbuild.cdx.json .hbom-postbuild.cdx.json \
+    .hbom-slim-postbuild.cdx.json .tracebom-postbuild.cdx.json
+fi
 
 while IFS= read -r target; do
   build_target "$target"
