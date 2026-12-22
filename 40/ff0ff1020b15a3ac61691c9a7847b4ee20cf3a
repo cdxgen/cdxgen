@@ -1,0 +1,19 @@
+.github/scripts/test-bun-standalone.mjs
+  s_a7f6131f87245a::t_b2a2f21bd4cd3d 750-751,754
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "40ff0ff1020b15a3ac61691c9a7847b4ee20cf3a",
+  "prompts": {},
+  "sessions": {
+    "s_a7f6131f87245a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f70b0f6f-c733-4831-ba9c-fb06a34a44c6",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
