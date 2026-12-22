@@ -1,0 +1,25 @@
+docs/THREAT_MODEL.md
+  s_a7f6131f87245a::t_372cb189768261 93
+lib/parsers/installHardening.js
+  s_a7f6131f87245a::t_df4bdff3cfbd4e 386-388,391,394,396-397,399,401-414,437-444
+lib/parsers/installHardening.poku.js
+  s_a7f6131f87245a::t_40138c95304096 255-287
+types/lib/parsers/installHardening.d.ts.map
+  s_a7f6131f87245a::t_b16801c5bf73bf 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "511a33106425f460d4d76a00bc99b42f3e58a390",
+  "prompts": {},
+  "sessions": {
+    "s_a7f6131f87245a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f70b0f6f-c733-4831-ba9c-fb06a34a44c6",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
