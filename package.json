@@ -125,7 +125,7 @@
   "scripts": {
     "check:agent-plugin": "node contrib/check-agent-plugin.js",
     "check:boundaries": "node contrib/check-boundaries.js",
-    "check:lib-paths": "node contrib/check-lib-paths.js",
+    "check:lib-paths": "node contrib/check-lib-paths.js && node contrib/check-self-location.js",
     "check:validators": "node contrib/gen-validators.mjs --check",
     "check:vendor-arborist": "node contrib/check-vendored-arborist.js",
     "gen-types": "pnpm exec tsc",
