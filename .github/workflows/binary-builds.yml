@@ -434,8 +434,6 @@ jobs:
             # The images of the binaries job, for the same reasons.
             image: php:8.4-bookworm@sha256:496b5e02fe9fe44fcfb715023b931048111dc4e0bc719789d83c906be9f04b05
             node-download-url: https://nodejs.org/dist/
-            stub-target: x86_64-unknown-linux-musl
-            stub-name: stub--linux--x64
           - os: linux
             arch: arm64
             libc: gnu
@@ -444,8 +442,6 @@ jobs:
             ext: ''
             image: php:8.4-bookworm@sha256:496b5e02fe9fe44fcfb715023b931048111dc4e0bc719789d83c906be9f04b05
             node-download-url: https://nodejs.org/dist/
-            stub-target: aarch64-unknown-linux-musl
-            stub-name: stub--linux--arm64
           - os: linux
             arch: amd64
             libc: musl
@@ -454,8 +450,6 @@ jobs:
             ext: ''
             image: php:8.4-alpine3.23@sha256:cfad62ae579344f0da20710517cd251777cb4e3cd824dd201d4169719d95fcbd
             node-download-url: https://unofficial-builds.nodejs.org/download/release
-            stub-target: x86_64-unknown-linux-musl
-            stub-name: stub--linux--x64
           - os: linux
             arch: arm64
             libc: musl
@@ -464,8 +458,6 @@ jobs:
             ext: ''
             image: php:8.4-alpine3.23@sha256:cfad62ae579344f0da20710517cd251777cb4e3cd824dd201d4169719d95fcbd
             node-download-url: https://unofficial-builds.nodejs.org/download/release
-            stub-target: aarch64-unknown-linux-musl
-            stub-name: stub--linux--arm64
           - os: windows
             arch: amd64
             libc-suffix: ''
@@ -479,20 +471,9 @@ jobs:
     runs-on: ${{ matrix.runner }}
     permissions:
       contents: write  # needed to upload release assets
-    env:
-      # caxa 5 is not on npm yet, so it is built from this commit of
-      # cdxgen/caxa. Set it to '' to use the npm release the build scripts name.
-      CAXA_SOURCE_REF: 35bf46700c2ca8116016d99aa11a577bb817bc0f
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
-          persist-credentials: false
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
-        if: env.CAXA_SOURCE_REF != ''
-        with:
-          repository: cdxgen/caxa
-          ref: ${{ env.CAXA_SOURCE_REF }}
-          path: caxa-source
           persist-credentials: false
       - name: Setup pnpm
         if: ${{ matrix.os != 'linux' }}
@@ -502,38 +483,6 @@ jobs:
         with:
           node-version-file: .nvmrc
           package-manager-cache: false
-      # The stub is linked statically against musl on Linux, so that it starts
-      # on every distribution, as the stubs of the npm release do.
-      - name: Package caxa for linux
-        if: ${{ env.CAXA_SOURCE_REF != '' && matrix.os == 'linux' }}
-        working-directory: caxa-source
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y musl-tools
-          rustup target add ${{ matrix.stub-target }}
-          (cd stubs && cargo build --release --locked --target ${{ matrix.stub-target }})
-          cp stubs/target/${{ matrix.stub-target }}/release/caxa-stub stubs/${{ matrix.stub-name }}
-          npm ci --ignore-scripts
-          npx tsc
-          npm pack --ignore-scripts
-          echo "CAXA_PACKAGE=$PWD/$(ls ./*.tgz)" >> "$GITHUB_ENV"
-      - name: Package caxa for darwin and windows
-        if: ${{ env.CAXA_SOURCE_REF != '' && matrix.os != 'linux' }}
-        working-directory: caxa-source
-        shell: bash
-        env:
-          CAXA_STUBS: host
-          # A Windows stub that needs no Visual C++ runtime.
-          RUSTFLAGS: ${{ matrix.os == 'windows' && '-C target-feature=+crt-static' || '' }}
-        run: |
-          set -euo pipefail
-          npm ci
-          npm pack --ignore-scripts
-          package="$PWD/$(ls ./*.tgz)"
-          if [ "$RUNNER_OS" = Windows ]; then
-            package="$(cygpath -m "$package")"
-          fi
-          echo "CAXA_PACKAGE=$package" >> "$GITHUB_ENV"
       - name: Install php and composer
         if: ${{ matrix.os == 'darwin' }}
         run: brew install php composer
@@ -591,7 +540,6 @@ jobs:
             -e NVM_NODEJS_ORG_MIRROR="${{ matrix.node-download-url }}" \
             -e FETCH_LICENSE=true \
             -e STANDALONE_RUNTIME=bun \
-            -e CAXA_PACKAGE \
             ${{ matrix.image }} \
             /bin/sh build-in-docker.sh
       - name: Build for darwin

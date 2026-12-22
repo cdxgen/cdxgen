@@ -51,24 +51,6 @@
           "bom-ref": "pkg:generic/boringssl@3b0ec9f1c48faf732ff266a876053a503da3cb2d"
         },
         {
-          "name": "llhttp",
-          "version": "9.4.4",
-          "description": "Built into Bun 1.5.0",
-          "type": "library",
-          "scope": "required",
-          "purl": "pkg:generic/llhttp@9.4.4",
-          "bom-ref": "pkg:generic/llhttp@9.4.4"
-        },
-        {
-          "name": "mimalloc",
-          "version": "3.6.0",
-          "description": "Built into Bun 1.5.0",
-          "type": "library",
-          "scope": "required",
-          "purl": "pkg:generic/mimalloc@3.6.0",
-          "bom-ref": "pkg:generic/mimalloc@3.6.0"
-        },
-        {
           "name": "uwebsockets",
           "version": "9749a871ac9f4fec0bc51eea60116890314e5e37",
           "description": "Built into Bun 1.5.0",
@@ -85,24 +67,6 @@
           "scope": "required",
           "purl": "pkg:generic/webkit@98ba5155977261a0fdb17431816ab17b7fff031b",
           "bom-ref": "pkg:generic/webkit@98ba5155977261a0fdb17431816ab17b7fff031b"
-        },
-        {
-          "name": "zig",
-          "version": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
-          "description": "Built into Bun 1.5.0",
-          "type": "library",
-          "scope": "required",
-          "purl": "pkg:generic/zig@04e7f6ac1e009525bc00934f20199c68f04e0a24",
-          "bom-ref": "pkg:generic/zig@04e7f6ac1e009525bc00934f20199c68f04e0a24"
-        },
-        {
-          "name": "zlib",
-          "version": "1.3.2.1-motley",
-          "description": "Built into Bun 1.5.0",
-          "type": "library",
-          "scope": "required",
-          "purl": "pkg:generic/zlib@1.3.2.1-motley",
-          "bom-ref": "pkg:generic/zlib@1.3.2.1-motley"
         },
         {
           "name": "tinycc",
@@ -123,15 +87,6 @@
           "bom-ref": "pkg:generic/lolhtml@725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e"
         },
         {
-          "name": "ares",
-          "version": "1.34.9",
-          "description": "Built into Bun 1.5.0",
-          "type": "library",
-          "scope": "required",
-          "purl": "pkg:generic/ares@1.34.9",
-          "bom-ref": "pkg:generic/ares@1.34.9"
-        },
-        {
           "name": "usockets",
           "version": "9749a871ac9f4fec0bc51eea60116890314e5e37",
           "description": "Built into Bun 1.5.0",
@@ -141,13 +96,40 @@
           "bom-ref": "pkg:generic/usockets@9749a871ac9f4fec0bc51eea60116890314e5e37"
         },
         {
-          "name": "zstd",
-          "version": "1.5.7",
+          "name": "highway",
+          "version": "2607d3b5b0113992fe84d3848859eae13b3b52c1",
           "description": "Built into Bun 1.5.0",
           "type": "library",
           "scope": "required",
-          "purl": "pkg:generic/zstd@1.5.7",
-          "bom-ref": "pkg:generic/zstd@1.5.7"
+          "purl": "pkg:generic/highway@2607d3b5b0113992fe84d3848859eae13b3b52c1",
+          "bom-ref": "pkg:generic/highway@2607d3b5b0113992fe84d3848859eae13b3b52c1"
+        },
+        {
+          "name": "lsqpack",
+          "version": "91567706c41c0d97ab8dc576873ecd472d7869fa",
+          "description": "Built into Bun 1.5.0",
+          "type": "library",
+          "scope": "required",
+          "purl": "pkg:generic/lsqpack@91567706c41c0d97ab8dc576873ecd472d7869fa",
+          "bom-ref": "pkg:generic/lsqpack@91567706c41c0d97ab8dc576873ecd472d7869fa"
+        },
+        {
+          "name": "lsquic",
+          "version": "f52c00172e04f9b889ab9e28d21e5d1805133cfb",
+          "description": "Built into Bun 1.5.0",
+          "type": "library",
+          "scope": "required",
+          "purl": "pkg:generic/lsquic@f52c00172e04f9b889ab9e28d21e5d1805133cfb",
+          "bom-ref": "pkg:generic/lsquic@f52c00172e04f9b889ab9e28d21e5d1805133cfb"
+        },
+        {
+          "name": "rust-argon2",
+          "version": "ed81866f163f0c7026aa6fd8388adf37242eb32a",
+          "description": "Built into Bun 1.5.0",
+          "type": "library",
+          "scope": "required",
+          "purl": "pkg:generic/rust-argon2@ed81866f163f0c7026aa6fd8388adf37242eb32a",
+          "bom-ref": "pkg:generic/rust-argon2@ed81866f163f0c7026aa6fd8388adf37242eb32a"
         }
       ]
     },

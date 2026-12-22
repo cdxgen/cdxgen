@@ -693,6 +693,13 @@ function assertSbom() {
   );
   const libraries = allComponents(bun.components).map((c) => c["bom-ref"]);
   assert.ok(libraries.length, "Bun lists no bundled library");
+  // Bun reports versions of these for compatibility, but does not link them.
+  for (const name of ["ares", "llhttp", "mimalloc", "uv", "zig", "zlib"]) {
+    assert.ok(
+      !libraries.some((library) => library.startsWith(`pkg:generic/${name}@`)),
+      `the SBOM lists ${name}, which is not part of Bun`,
+    );
+  }
   assert.deepEqual(dependsOn(ref).toSorted(), libraries.toSorted());
 
   for (const c of components) {

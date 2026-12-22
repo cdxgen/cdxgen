@@ -53,7 +53,7 @@ COMMON_SBOM_ARGS=(
 
 case "$STANDALONE_RUNTIME" in
   node) CAXA_PACKAGE="${CAXA_PACKAGE:-@cdxgen/caxa@^4.0.0}" ;;
-  bun) CAXA_PACKAGE="${CAXA_PACKAGE:-@cdxgen/caxa@^5.0.0}" ;;
+  bun) CAXA_PACKAGE="${CAXA_PACKAGE:-@cdxgen/caxa@^5.0.1}" ;;
   *)
     echo "STANDALONE_RUNTIME must be node or bun, not '$STANDALONE_RUNTIME'." >&2
     exit 1
