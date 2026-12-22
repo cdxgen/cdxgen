@@ -1,0 +1,56 @@
+lib/parsers/registryTrust.js
+  s_d02c0a5d530d7c::t_274de7b35b9a54 91-98,187,318,352,382
+  s_d02c0a5d530d7c::t_b9eaf1b007e553 158-159
+  s_d02c0a5d530d7c::t_26e593d199bfb3 1-90,99-157,160-186,188-317,319-351,353-381,383-390
+lib/ecosystems/bunLockGeneration.js
+  s_d02c0a5d530d7c::t_274de7b35b9a54 7,51-55,762-764,776-777,800-801
+docs/ENV.md
+  s_d02c0a5d530d7c::t_a3cccb0074f28d 240
+lib/cli/jsBom.poku.js
+  s_d02c0a5d530d7c::t_d4b0d6be0b9b96 1662
+lib/stages/pregen/pregen.js
+  s_d02c0a5d530d7c::t_274de7b35b9a54 1557
+lib/cli/jsBom.js
+  s_d02c0a5d530d7c::t_274de7b35b9a54 132,750,772,825,827-830,1206-1210
+docs/THREAT_MODEL.md
+  s_d02c0a5d530d7c::t_d4b0d6be0b9b96 93
+  s_d02c0a5d530d7c::t_a3cccb0074f28d 94
+types/lib/parsers/installHardening.d.ts
+  s_d02c0a5d530d7c::t_a3cccb0074f28d 130-132,140,163,171,388-389,394,403-406,422-423,429,453-456,465,467-479
+lib/parsers/installHardening.js
+  s_d02c0a5d530d7c::t_274de7b35b9a54 40-50,276-278,283-292,387,409,796-803,912,914-920,948-958,1494-1496,1554-1555,1595-1605,1633-1636,1652-1653,1661-1668,1689-1693,1705-1710,1715,1855-1858,1868-1877,1882-1891,1893,1895,1913-1919,1949-2034
+  s_d02c0a5d530d7c::t_6a93cf3d2aab94 814,819,822
+  s_d02c0a5d530d7c::t_3fab14d1e0c711 804
+lib/parsers/registryTrust.poku.js
+  s_d02c0a5d530d7c::t_d4b0d6be0b9b96 107
+  s_d02c0a5d530d7c::t_b93a80541b0d2f 2-106,108-150,153-302,304-337
+  s_d02c0a5d530d7c::t_53bb0e9a06c4b4 1,151-152,303
+types/lib/parsers/registryTrust.d.ts
+  s_d02c0a5d530d7c::t_a3cccb0074f28d 1-83
+types/lib/cli/jsBom.d.ts.map
+  s_d02c0a5d530d7c::t_47976f5a151956 1
+types/lib/ecosystems/bunLockGeneration.d.ts.map
+  s_d02c0a5d530d7c::t_ce62a621f75a7e 1
+types/lib/parsers/installHardening.d.ts.map
+  s_d02c0a5d530d7c::t_364c0075840b11 1
+types/lib/parsers/registryTrust.d.ts.map
+  s_d02c0a5d530d7c::t_56bc6a9f23140a 1
+types/lib/stages/pregen/pregen.d.ts.map
+  s_d02c0a5d530d7c::t_79e1110c3c2d94 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "a28fe6a9032eca8d5602fde7232abcb3c578a7d0",
+  "prompts": {},
+  "sessions": {
+    "s_d02c0a5d530d7c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b58ee502-6742-4479-b4f4-ccb4c7ca661e",
+        "model": "claude-sonnet-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
