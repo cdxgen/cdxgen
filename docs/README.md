@@ -85,6 +85,27 @@ On Linux and macOS, the large native plugins such as atom, trivy and osquery are
 
 Each release extracts into a directory of its own, and old ones are never removed automatically. To reclaim the space, delete the `caxa` cache directory while no cdxgen binary is running; the next run extracts again.
 
+#### Bun binaries (experimental)
+
+Releases also carry experimental builds of the smaller tools that are compiled ahead of time with [Bun](https://bun.com) instead of bundling Node.js. Their names end in `-bun`, for example `cdxgen-linux-amd64-slim-bun`, `cdx-sign-darwin-arm64-bun` and `cdx-verify-windows-amd64-bun.exe`. They exist for `aibom`, `cdxgen` (slim only), `cdx-audit`, `cdx-convert`, `cdx-sign`, `cdx-validate`, `cdx-verify` and `hbom` (slim only). The other tools need atom or native plugins and have Node.js builds only. Use the Node.js binaries when you need a supported one: ahead-of-time compilation is experimental in Bun, and these builds may change or be withdrawn.
+
+They differ from the Node.js binaries in these ways.
+
+- Ed448 keys and signatures are not supported, because Bun's crypto library (BoringSSL) has no Ed448. `cdx-sign` and `cdx-verify` say so when given an Ed448 key; use their Node.js binaries for it.
+- `NODE_OPTIONS` has no effect, so it can neither configure the runtime nor turn on Node.js's [permission model](PERMISSIONS.md).
+- There is no `cdxgen-secure` among them. With `CDXGEN_SECURE_MODE=true`, `cdxgen-slim-bun` still applies cdxgen's own secure mode rules, such as not installing dependencies, but nothing restricts which files it reads and writes or which processes it starts. Use a Node.js binary or the `ghcr.io/cdxgen/cdxgen-secure` image when those limits matter.
+- Like the slim Node.js binaries, they leave out the optional packages, so for example `cdxgen-slim-bun` has no `--server` and no protobuf export.
+- The x64 builds use Bun's standard x64 runtime, which needs a processor with AVX2.
+
+The executables load no code from the directory they run in: a `bunfig.toml`, `.env`, `package.json`, `tsconfig.json` or `node_modules` there is ignored.
+
+To build them from a checkout, fetch the pinned Bun and run the standalone build with `STANDALONE_RUNTIME=bun`. `STANDALONE_TARGETS` selects targets, as for the Node.js builds.
+
+```bash
+export STANDALONE_BUN="$(node .github/scripts/setup-bun-standalone.mjs /tmp/bun-standalone)"
+STANDALONE_RUNTIME=bun bash .github/scripts/build-standalone.sh
+```
+
 ### npm and JavaScript package managers
 
 The npm package is an alternative when you already have Node.js >= 24 available or need cdxgen as a library.
