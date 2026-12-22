@@ -1,0 +1,31 @@
+types/lib/cli/jsBom.d.ts.map
+  s_a7f6131f87245a::t_ab77178cf74963 1
+types/lib/ecosystems/bunLockGeneration.d.ts
+  s_a7f6131f87245a::t_c8f06e1ec53ad9 1-68
+types/lib/ecosystems/bunLockGeneration.d.ts.map
+  s_a7f6131f87245a::t_f897f4380cba74 1
+types/lib/ecosystems/bunutils.d.ts
+  s_a7f6131f87245a::t_f05e52821753fd 17-19,21-24,26,53-57
+types/lib/ecosystems/bunutils.d.ts.map
+  s_a7f6131f87245a::t_47395ef17befcf 1
+types/lib/ecosystems/parsers-js.d.ts.map
+  s_a7f6131f87245a::t_7c58045e012eeb 1
+types/lib/stages/pregen/pregen.d.ts.map
+  s_a7f6131f87245a::t_2b39d7f823a735 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "6722c34568fbeda7cc87b64f2baa607eb632621e",
+  "prompts": {},
+  "sessions": {
+    "s_a7f6131f87245a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f70b0f6f-c733-4831-ba9c-fb06a34a44c6",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
