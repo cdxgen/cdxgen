@@ -1,0 +1,29 @@
+.bun-version
+  s_a7f6131f87245a::t_16f6120d947a9a 1
+.dockerignore
+  s_a7f6131f87245a::t_9899ceeb81b1f5 2
+.github/workflows/bun.yml
+  s_a7f6131f87245a::t_bd1f3b19f44cc8 6,21,64-65
+.github/workflows/repotests.yml
+  s_a7f6131f87245a::t_ec411abc5c1345 135,3331
+ci/Dockerfile-bun
+  s_a7f6131f87245a::t_50775f51f233cd 74-75,103-104
+package.json
+  s_a7f6131f87245a::t_6f5e1a3b9ed015 215
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "508309f9b729a44b24a8f9801d8fcf2c2baa3fb7",
+  "prompts": {},
+  "sessions": {
+    "s_a7f6131f87245a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f70b0f6f-c733-4831-ba9c-fb06a34a44c6",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
