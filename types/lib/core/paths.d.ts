@@ -13,8 +13,26 @@
  * `jsr.json` publishes `lib/cli/index.js` to JSR, so `import.meta.url` can be an
  * `https://` URL, and `fileURLToPath` throws `ERR_INVALID_URL_SCHEME` on those.
  */
-/** Absolute path to the cdxgen repository root, resolved from the module URL. */
-export declare const dirNameStr: any;
+/**
+ * The directory that `data/` and `package.json` are read from.
+ *
+ * It is normally the repository root, three levels above this module. A Bun
+ * standalone executable that bundles its modules reports one
+ * `import.meta.url`, that of the executable, for all of them, so the depth of
+ * this file says nothing there and the root of the embedded file system is
+ * used instead. An executable compiled ahead of time keeps the source layout
+ * in `import.meta.url`, and the root is derived from it as usual.
+ *
+ * @param {string|undefined} moduleUrl `file://` URL of this module, or
+ *   undefined in a CommonJS build
+ * @param {boolean} isStandalone Whether this runs in a Bun standalone
+ *   executable
+ * @param {boolean} isWindows Whether the platform is Windows
+ * @returns {string} Absolute path of the root directory
+ */
+export declare function resolveRootDir(moduleUrl: string | undefined, isStandalone: boolean, isWindows: boolean): string;
+/** Absolute path to the cdxgen root, where `data/` and `package.json` are. */
+export declare const dirNameStr: string;
 /** True when running on Windows. */
 export declare const isWin: boolean;
 /** True when running on macOS. */
