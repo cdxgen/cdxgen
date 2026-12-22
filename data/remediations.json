@@ -1458,6 +1458,30 @@
     },
     "docs": "https://cyclonedx.github.io/cdxgen/#/PROJECT_TYPES?id=php"
   },
+  "php.wordpress.budget-exhausted": {
+    "ecosystem": "php",
+    "kind": "evidence.degraded",
+    "impact": "components",
+    "title": "A WordPress site holds more plugins and themes than are read, so some of them were not identified",
+    "targetTier": null,
+    "actions": [
+      {
+        "kind": "config",
+        "command": "Remove the plugin and theme directories the site does not use, and run the scan again"
+      },
+      {
+        "kind": "rerun"
+      }
+    ],
+    "verify": {
+      "rules": [],
+      "expectTier": null,
+      "eventsCleared": [
+        "php.wordpress.budget-exhausted"
+      ]
+    },
+    "docs": "https://cyclonedx.github.io/cdxgen/#/PROJECT_TYPES?id=php"
+  },
   "ruby.host-probe.package-db-unreadable": {
     "ecosystem": "ruby",
     "kind": "evidence.degraded",
