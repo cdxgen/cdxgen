@@ -1,0 +1,45 @@
+docs/ENV.md
+  s_a7f6131f87245a::t_3e876716f0a7fa 240
+docs/THREAT_MODEL.md
+  s_a7f6131f87245a::t_005431a5655e44 93-94
+lib/cli/jsBom.js
+  s_a7f6131f87245a::t_6b36cb62b30e03 771-780,1214-1217,1221-1222
+lib/cli/jsBom.poku.js
+  s_a7f6131f87245a::t_91b6bba32ad3fd 1659-1667
+lib/parsers/installHardening.js
+  s_a7f6131f87245a::t_273a25bff06f67 276-277,303,368-385,400-404,417-421,426,435-437,441-443,456-461,464,467-474,476-477,852-858,962,964-969,971-977,1013,1550-1551,1553-1559,1766-1769,1776,2081-2087
+lib/parsers/installHardening.poku.js
+  s_a7f6131f87245a::t_1b601ed83479f7 1,12,189-211
+lib/parsers/registryTrust.js
+  s_a7f6131f87245a::t_ff5917ae522bbe 294,386-391
+lib/parsers/registryTrust.poku.js
+  s_a7f6131f87245a::t_2fc5922833c940 1,219,225-229,231-232
+lib/stages/pregen/pregen.js
+  s_a7f6131f87245a::t_238bec950dddb6 1550-1554
+types/lib/cli/jsBom.d.ts.map
+  s_a7f6131f87245a::t_7306b0d2b9e131 1
+types/lib/parsers/installHardening.d.ts
+  s_a7f6131f87245a::t_81dc7b7b365ffc 130-131,142,159-163,192-197,200,202
+types/lib/parsers/installHardening.d.ts.map
+  s_a7f6131f87245a::t_8f6da7b2c31a4a 1
+types/lib/parsers/registryTrust.d.ts.map
+  s_a7f6131f87245a::t_188f2d1c548f67 1
+types/lib/stages/pregen/pregen.d.ts.map
+  s_a7f6131f87245a::t_d596c6e45bf8db 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "bca072872aaed97a0b71c64c6aff94710661c202",
+  "prompts": {},
+  "sessions": {
+    "s_a7f6131f87245a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f70b0f6f-c733-4831-ba9c-fb06a34a44c6",
+        "model": "unknown"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
