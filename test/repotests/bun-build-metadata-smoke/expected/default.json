@@ -90,7 +90,7 @@
       "version": "1.3.0"
     },
     {
-      "bom-ref": "pkg:npm/localdep@.%2Flocaldep.tgz_download_url_.%2Flocaldep.tgz",
+      "bom-ref": "pkg:npm/localdep_download_url_.%2Flocaldep.tgz",
       "evidence": {
         "identity": [
           {
@@ -121,13 +121,24 @@
           "value": "false"
         },
         {
+          "name": "cdx:npm:manifestSource",
+          "value": "./localdep.tgz"
+        },
+        {
+          "name": "cdx:npm:manifestSourceType",
+          "value": "path"
+        },
+        {
+          "name": "cdx:npm:resolvedPath",
+          "value": "localdep.tgz"
+        },
+        {
           "name": "internal:SrcFile",
           "value": "$ROOT/bun.lock"
         }
       ],
-      "purl": "pkg:npm/localdep@.%2Flocaldep.tgz?download_url=.%2Flocaldep.tgz",
-      "type": "library",
-      "version": "./localdep.tgz"
+      "purl": "pkg:npm/localdep?download_url=.%2Flocaldep.tgz",
+      "type": "library"
     },
     {
       "bom-ref": "pkg:npm/wsmember@3.0.0%2Bws",
@@ -181,7 +192,7 @@
       "dependsOn": [
         "pkg:npm/%40acme/tools@0.9.0%2Bexp.sha.5114f85",
         "pkg:npm/left-pad@1.3.0",
-        "pkg:npm/localdep@.%2Flocaldep.tgz_download_url_.%2Flocaldep.tgz",
+        "pkg:npm/localdep_download_url_.%2Flocaldep.tgz",
         "pkg:npm/wsmember@3.0.0%2Bws"
       ],
       "ref": "pkg:npm/bun-build-metadata@1.0.0%2Broot"
@@ -192,7 +203,7 @@
     },
     {
       "dependsOn": [],
-      "ref": "pkg:npm/localdep@.%2Flocaldep.tgz_download_url_.%2Flocaldep.tgz"
+      "ref": "pkg:npm/localdep_download_url_.%2Flocaldep.tgz"
     },
     {
       "dependsOn": [],
