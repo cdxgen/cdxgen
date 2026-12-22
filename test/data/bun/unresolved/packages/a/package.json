@@ -1,0 +1,7 @@
+{
+  "name": "unresolved-member",
+  "version": "1.0.0",
+  "optionalDependencies": {
+    "ms": "99.0.0"
+  }
+}

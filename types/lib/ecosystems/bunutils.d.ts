@@ -33,6 +33,10 @@ export declare function parseBunDescriptor(descriptor: string): {
  * The binary lockfile (`bun.lockb`) is intentionally not supported - callers
  * should ask users to regenerate it with `bun install --save-text-lockfile`.
  *
+ * A warning is printed when the file cannot be parsed, or when its
+ * `lockfileVersion` is newer than the ones above, in which case it is still
+ * read as far as the known layout allows.
+ *
  * @param {string} bunLockFile Path to the bun.lock file.
  * @param {Object} [options] Parsing options (`parentComponent`).
  * @returns {Promise<{pkgList: Array, dependenciesList: Array}>} Parsed packages

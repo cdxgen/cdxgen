@@ -1,0 +1,17 @@
+{
+  "name": "bun-platform-fixture",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "@rollup/rollup-linux-x64-gnu": "4.20.0",
+    "@rollup/rollup-linux-x64-musl": "4.20.0",
+    "bufferutil": "4.0.8",
+    "debug": "4.3.4",
+    "linked": "link:./local/linked"
+  },
+  "packageExtensions": {
+    "debug@4": {
+      "dependencies": { "is-buffer": "2.0.5" }
+    }
+  }
+}
