@@ -670,12 +670,10 @@ function compiledPackages() {
 function assertSbom() {
   const sbom = JSON.parse(readFileSync(values.sbom, "utf8"));
   const components = allComponents(sbom.components);
-  const bunVersion = JSON.parse(
-    readFileSync(
-      path.join(repository, ".github/scripts/bun-standalone.json"),
-      "utf8",
-    ),
-  ).version;
+  const bunVersion = readFileSync(
+    path.join(repository, ".bun-version"),
+    "utf8",
+  ).trim();
   const ref = `pkg:generic/oven-sh/bun@${bunVersion}`;
   const runtimes = components.filter((c) => c.name === "bun");
   assert.equal(runtimes.length, 1, "the SBOM needs one Bun runtime component");

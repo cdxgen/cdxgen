@@ -1,7 +1,8 @@
 #!/usr/bin/env node
-// Downloads the Bun release that the Bun standalone binaries are built with,
-// checks it against the SHA-256 pinned in bun-standalone.json and prints the
-// path of the executable. The version and checksums live only in that file.
+// Downloads the Bun release that .bun-version names, checks it against the
+// SHA-256 pinned in bun-standalone.json and prints the path of the executable.
+// A new version in .bun-version needs new checksums, from the SHASUMS256.txt of
+// that release.
 //
 // Usage: node .github/scripts/setup-bun-standalone.mjs <directory>
 
@@ -11,7 +12,11 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import process from "node:process";
 
-const pin = JSON.parse(
+const version = readFileSync(
+  new URL("../../.bun-version", import.meta.url),
+  "utf8",
+).trim();
+const checksums = JSON.parse(
   readFileSync(new URL("./bun-standalone.json", import.meta.url), "utf8"),
 );
 
@@ -29,13 +34,13 @@ const isMusl =
   process.platform === "linux" &&
   !process.report.getReport().header.glibcVersionRuntime;
 const asset = `bun-${os}-${arch}${isMusl ? "-musl" : ""}`;
-const expected = pin.sha256[asset];
+const expected = checksums[asset];
 if (!expected) {
   console.error(`No pinned Bun checksum for ${asset}.`);
   process.exit(1);
 }
 
-const url = `https://github.com/oven-sh/bun/releases/download/bun-v${pin.version}/${asset}.zip`;
+const url = `https://github.com/oven-sh/bun/releases/download/bun-v${version}/${asset}.zip`;
 const response = await fetch(url);
 if (!response.ok) {
   console.error(`Download of ${url} failed with status ${response.status}.`);

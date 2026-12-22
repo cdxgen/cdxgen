@@ -832,7 +832,7 @@ function Assert-BunBuild {
       throw "No Bun binary can be built for '$target': it needs atom or native plugins, which only the Node binaries carry. STANDALONE_RUNTIME=bun builds: $($bunTargets -join ' ')."
     }
   }
-  $pinned = (Get-Content -Path .github/scripts/bun-standalone.json -Raw | ConvertFrom-Json).version
+  $pinned = (Get-Content -Path .bun-version -Raw).Trim()
   $actual = & $standaloneBun --version
   if ($actual -ne $pinned) {
     throw "STANDALONE_RUNTIME=bun needs Bun $pinned, but '$standaloneBun' is $actual. Get it with .github/scripts/setup-bun-standalone.mjs."

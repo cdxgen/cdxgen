@@ -5,6 +5,7 @@ on:
     paths:
       - '.github/scripts/**'
       - '.github/workflows/binary-builds.yml'
+      - '.bun-version'
       - '.nvmrc'
       - '.pnpmfile.cjs'
       - 'bin/**'
@@ -22,6 +23,7 @@ on:
     paths:
       - '.github/scripts/**'
       - '.github/workflows/binary-builds.yml'
+      - '.bun-version'
       - '.nvmrc'
       - '.pnpmfile.cjs'
       - 'bin/**'

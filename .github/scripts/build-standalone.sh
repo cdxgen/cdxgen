@@ -36,7 +36,7 @@ BUN_TARGETS=(
   cdx-convert
   hbom-slim
 )
-# Path of the Bun named in bun-standalone.json; see setup-bun-standalone.mjs.
+# Path of the Bun that .bun-version names; see setup-bun-standalone.mjs.
 STANDALONE_BUN="${STANDALONE_BUN:-bun}"
 
 # The post-build SBOM describes one binary: its caxa metadata file, completed
@@ -1128,7 +1128,7 @@ check_bun_build() {
       exit 1
     fi
   done < <(selected_targets)
-  pinned="$(node -p 'require("./.github/scripts/bun-standalone.json").version')"
+  pinned="$(cat .bun-version)"
   actual="$("$STANDALONE_BUN" --version)"
   if [[ "$actual" != "$pinned" ]]; then
     echo "STANDALONE_RUNTIME=bun needs Bun $pinned, but '$STANDALONE_BUN' is $actual. Get it with .github/scripts/setup-bun-standalone.mjs." >&2
