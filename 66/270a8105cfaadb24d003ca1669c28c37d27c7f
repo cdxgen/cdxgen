@@ -1,0 +1,39 @@
+.github/scripts/build-standalone.ps1
+  s_a7f6131f87245a::t_52761f3b558145 835
+.github/scripts/build-standalone.sh
+  s_a7f6131f87245a::t_b1774d1de92a95 39,1131
+.github/scripts/bun-standalone.json
+  s_a7f6131f87245a::t_ee38a66cf87d46 2-8
+.github/scripts/setup-bun-standalone.mjs
+  s_a7f6131f87245a::t_6656cc818977cd 2-5,15-19,37,43
+.github/scripts/test-bun-standalone.mjs
+  s_a7f6131f87245a::t_c3ad3a78a3a108 673-676
+.github/workflows/binary-builds.yml
+  s_a7f6131f87245a::t_229959f59ce0b0 8,26
+docs/ENV.md
+  s_a7f6131f87245a::t_9a226e985cfb2f 243
+docs/PROJECT_TYPES.md
+  s_a7f6131f87245a::t_bc8410d96aa7d6 103
+lib/cli/bunProject.poku.js
+  s_a7f6131f87245a::t_00d4551496b245 108,121,125-131,186-199
+lib/cli/jsBom.js
+  s_a7f6131f87245a::t_07b8125c226034 1491-1492,1499-1501,1507
+types/lib/cli/jsBom.d.ts.map
+  s_a7f6131f87245a::t_8e788c6191f15f 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "66270a8105cfaadb24d003ca1669c28c37d27c7f",
+  "prompts": {},
+  "sessions": {
+    "s_a7f6131f87245a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f70b0f6f-c733-4831-ba9c-fb06a34a44c6",
+        "model": "unknown"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
