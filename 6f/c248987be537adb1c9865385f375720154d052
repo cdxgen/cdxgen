@@ -1,0 +1,30 @@
+lib/cli/jsBomRegistryTrust.poku.js
+  s_d02c0a5d530d7c::t_583cd448c5e418 1-99
+  s_d02c0a5d530d7c::t_71357dfe59574f 100-102
+docs/THREAT_MODEL.md
+  s_d02c0a5d530d7c::t_b6d81355b4d8c8 93
+lib/parsers/registryTrust.poku.js
+  s_d02c0a5d530d7c::t_b6d81355b4d8c8 330-332,334-335
+lib/parsers/installHardening.js
+  s_d02c0a5d530d7c::t_b6d81355b4d8c8 284
+types/lib/parsers/installHardening.d.ts.map
+  s_d02c0a5d530d7c::t_fb3e58cc0b6c45 1
+types/lib/parsers/registryTrust.d.ts.map
+  s_d02c0a5d530d7c::t_19a1dbb732a65c 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "6fc248987be537adb1c9865385f375720154d052",
+  "prompts": {},
+  "sessions": {
+    "s_d02c0a5d530d7c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b58ee502-6742-4479-b4f4-ccb4c7ca661e",
+        "model": "claude-sonnet-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
