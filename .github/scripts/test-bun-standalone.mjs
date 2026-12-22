@@ -747,8 +747,11 @@ function assertSbom() {
     runNode("bin/cdxgen.js", ["-t", "caxa", scan, "-o", rescanned], scan),
     "Scanning the metadata",
   );
+  // With FETCH_LICENSE the SBOM also names the algorithm npm signs packages
+  // with, which this scan does not ask the registry for.
   const identities = (bom) => ({
     components: allComponents(bom.components)
+      .filter((c) => c.type !== "cryptographic-asset")
       .map((c) => c["bom-ref"])
       .sort(),
     dependencies: Object.fromEntries(
