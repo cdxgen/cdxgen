@@ -1,0 +1,47 @@
+.agents/skills/sbom-fidelity-loop/SKILL.md
+  s_7e413c5863b82a::t_862f824cf43f53 26
+.github/workflows/repotests.yml
+  s_7e413c5863b82a::t_6c00236bc156a4 51,1609-1620
+agent-plugin/skills/sbom-fidelity-loop/SKILL.md
+  s_7e413c5863b82a::t_a84de7c0d7c34b 26
+docs/CUSTOM_PROPERTIES.md
+  s_7e413c5863b82a::t_c51d2ca4cc3dc4 112,947
+docs/PROJECT_TYPES.md
+  s_7e413c5863b82a::t_0e99f188b440a2 118
+lib/cli/phpApplications.poku.js
+  s_7e413c5863b82a::t_6b5aca5b5398cf 545-828
+lib/ecosystems/phpApplicationFiles.js
+  s_7e413c5863b82a::t_71c0c0d0e36cba 1-228
+lib/ecosystems/phpApplications.js
+  s_7e413c5863b82a::t_35d418718fd05f 14,22-39,54-56,100,110,118,133,140,147,167,320-322,340-346,651-670,703-704,711-728,730,732,736-737,740,753-755
+lib/ecosystems/phpApplications.poku.js
+  s_7e413c5863b82a::t_4469c084a94406 154-162
+lib/ecosystems/wordpress.js
+  s_7e413c5863b82a::t_e6e44ab3c2ac63 1,4,6-14,29,35-50,96-97,99,116-117,120-155,157-159,162-174,177,180-187,191,196-198,201,207,216-247,252-265,271-273,276,289,295,298,306-308,312-314,316-319,321,323-337,339-341,343-354,357-397
+lib/ecosystems/wordpress.poku.js
+  s_7e413c5863b82a::t_6fa480d450afc2 18-19,91-93,147,150-155,182-187,206,229,260-266,284-295,300,303-306,310-314,359,383-386
+test/data/wordpress-repotest/wp-content/plugins/akismet/akismet.php
+  s_7e413c5863b82a::t_00d29fe39da07c 1-5
+test/data/wordpress-repotest/wp-content/plugins/hello.php
+  s_7e413c5863b82a::t_c33fb1930daabd 1-5
+test/data/wordpress-repotest/wp-content/themes/astra/style.css
+  s_7e413c5863b82a::t_81b6d57e5108de 1-4
+test/data/wordpress-repotest/wp-includes/version.php
+  s_7e413c5863b82a::t_a2256d6c7701ec 1-2
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "6571704a1544d0b6f628ac52e29e3b04eea5f61a",
+  "prompts": {},
+  "sessions": {
+    "s_7e413c5863b82a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d1cde8b0-b93b-4152-989b-bb12b74a2579",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
