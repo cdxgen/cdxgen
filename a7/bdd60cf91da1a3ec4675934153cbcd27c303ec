@@ -1,0 +1,31 @@
+data/remediations.json
+  s_7e413c5863b82a::t_d083e4b35e4c18 1437-1460
+lib/core/boundedFile.js
+  s_7e413c5863b82a::t_9467c8c3469435 158-181,199-200,203,353-376
+lib/core/boundedFile.poku.js
+  s_7e413c5863b82a::t_fcf6edab33cad4 22,431-451
+lib/ecosystems/wordpress.js
+  s_7e413c5863b82a::t_8bbf66f89a3245 1-363
+lib/ecosystems/wordpress.poku.js
+  s_7e413c5863b82a::t_85bcbe5cbe119b 1-390
+lib/inventory/purl.js
+  s_7e413c5863b82a::t_856b54208478b2 151-173
+lib/inventory/purl.poku.js
+  s_7e413c5863b82a::t_d78cb41b8aa0ee 10,440-454
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "a7bdd60cf91da1a3ec4675934153cbcd27c303ec",
+  "prompts": {},
+  "sessions": {
+    "s_7e413c5863b82a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d1cde8b0-b93b-4152-989b-bb12b74a2579",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}

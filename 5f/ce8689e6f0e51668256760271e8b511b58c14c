@@ -1,0 +1,29 @@
+lib/cli/phpApplications.poku.js
+  s_7e413c5863b82a::t_89f911f0b1cc15 791
+  s_7e413c5863b82a::t_a500c403bffe28 695-706,781-790,792-806
+  s_7e413c5863b82a::t_a633df23352ec8 807
+lib/ecosystems/wordpress.js
+  s_7e413c5863b82a::t_34d8d73654d634 123-125,153-157,367,372
+lib/managers/docker.poku.js
+  s_7e413c5863b82a::t_a500c403bffe28 4965-4974
+lib/managers/docker.js
+  s_7e413c5863b82a::t_34d8d73654d634 3798-3799,3803-3804,3810,3831-3834,3836
+lib/ecosystems/phpApplications.poku.js
+  s_7e413c5863b82a::t_ebae91c0b26d87 7
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "5fce8689e6f0e51668256760271e8b511b58c14c",
+  "prompts": {},
+  "sessions": {
+    "s_7e413c5863b82a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d1cde8b0-b93b-4152-989b-bb12b74a2579",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}

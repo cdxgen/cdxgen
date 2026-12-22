@@ -1,0 +1,52 @@
+lib/ecosystems/phpApplications.js
+  s_7e413c5863b82a::t_ebb4bb5c693015 1-855
+  s_7e413c5863b82a::t_b8137895faa61e 856-862
+.github/workflows/repotests.yml
+  s_7e413c5863b82a::t_4ff200bc6b6f0b 50,1595-1607
+docs/CUSTOM_PROPERTIES.md
+  s_7e413c5863b82a::t_2c4a40bd6513d0 552,947
+docs/PROJECT_TYPES.md
+  s_7e413c5863b82a::t_a0b3dc3fc43be7 116-118
+lib/cli/index.js
+  s_7e413c5863b82a::t_368576ca019a04 68-72,1166-1168,1190,1206-1211,1487,1765-1766,1824-1827,1941,2008-2016,2064-2096,2140-2156,2454-2458
+lib/cli/jsBom.js
+  s_7e413c5863b82a::t_deea69c5a0553c 73-76,347-360,364,1807-1822
+lib/cli/managedBom.js
+  s_7e413c5863b82a::t_9d1214c1d6e861 115-120,255,1855-1883,1976-1978,1980-1984,1994,1998-2010,2050-2056,2075-2114,2126-2127,2129-2135,2151,2154-2157,2170,2173,2177-2180
+lib/cli/managedBom.poku.js
+  s_7e413c5863b82a::t_d65f2834af8b87 14,4070-4074
+lib/cli/phpApplications.poku.js
+  s_7e413c5863b82a::t_95a41c4d709788 1-544
+lib/ecosystems/phpApplications.poku.js
+  s_7e413c5863b82a::t_47105b6fc914d3 1-180
+test/data/php-app-repotest/apps/viewer/composer.json
+  s_7e413c5863b82a::t_51da9ede31f536 1
+test/data/php-app-repotest/apps/viewer/composer.lock
+  s_7e413c5863b82a::t_00a48f525d216a 1
+test/data/php-app-repotest/composer.json
+  s_7e413c5863b82a::t_bfc4978082fdd4 1
+test/data/php-app-repotest/composer.lock
+  s_7e413c5863b82a::t_c1b9c978ebe493 1-4
+test/data/php-app-repotest/package.json
+  s_7e413c5863b82a::t_d6bb4a769d3efe 1
+test/data/php-app-repotest/version.php
+  s_7e413c5863b82a::t_c6a0a953cf212d 1-4
+test/repotests/composer-smoke/expected/default.json
+  s_7e413c5863b82a::t_0e25003ec364dd 3593-3601,3606-3613
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "c2f25bf39e63b9e2126ec2006be48f81d670abb9",
+  "prompts": {},
+  "sessions": {
+    "s_7e413c5863b82a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d1cde8b0-b93b-4152-989b-bb12b74a2579",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
