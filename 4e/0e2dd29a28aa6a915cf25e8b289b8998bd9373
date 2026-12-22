@@ -1,0 +1,27 @@
+docs/PROJECT_TYPES.md
+  s_a7f6131f87245a::t_30aba595f96b51 103
+lib/cli/jsBom.js
+  s_a7f6131f87245a::t_89c48e10d621eb 24,35-38,465-473,475,629,631-636,1468,1471,1474-1491,1541-1551
+lib/cli/jsBom.poku.js
+  s_a7f6131f87245a::t_53ac9fd0d090be 3,2852-2900
+lib/ecosystems/bunutils.js
+  s_a7f6131f87245a::t_3758c3ebcc55a1 2-4,8-13,15-28,30-31,50,52-57,309-454
+lib/ecosystems/bunutils.poku.js
+  s_a7f6131f87245a::t_a760ee9fb0ea58 2,17-21,1088-1161
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "4e0e2dd29a28aa6a915cf25e8b289b8998bd9373",
+  "prompts": {},
+  "sessions": {
+    "s_a7f6131f87245a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f70b0f6f-c733-4831-ba9c-fb06a34a44c6",
+        "model": "unknown"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
