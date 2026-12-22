@@ -1,0 +1,69 @@
+data/rules/ci-permissions.yaml
+  s_75e2ecaf4b8b7e::t_babb4fa62ca839 908-986
+docs/BOM_AUDIT.md
+  s_75e2ecaf4b8b7e::t_5839fea3c92fe3 216-218,222-223
+docs/CUSTOM_PROPERTIES.md
+  s_75e2ecaf4b8b7e::t_96b1fc210e6a08 404,485-487
+lib/inventory/ciParsers/githubActions.js
+  s_75e2ecaf4b8b7e::t_9a77355984cb22 620-710,2260-2264,2412-2423,2939-2951
+lib/inventory/ciParsers/githubActions.poku.js
+  s_75e2ecaf4b8b7e::t_d0d9885abff4d9 4105-4248
+lib/stages/postgen/auditBom.poku.js
+  s_75e2ecaf4b8b7e::t_8648826363f4fc 4029-4261
+test/data/workflows/app-token-app-id-only.yml
+  s_75e2ecaf4b8b7e::t_fe4e9135d01529 1-9
+test/data/workflows/app-token-duplicate-steps.yml
+  s_75e2ecaf4b8b7e::t_3f8725222fd3d0 1-20
+test/data/workflows/app-token-dynamic-key.yml
+  s_75e2ecaf4b8b7e::t_64dd35d24b4851 1-21
+test/data/workflows/app-token-enterprise.yml
+  s_75e2ecaf4b8b7e::t_f6cb7e08a6d3bb 1-10
+test/data/workflows/app-token-federated-high-risk.yml
+  s_75e2ecaf4b8b7e::t_38650b88f0f39b 1-9
+test/data/workflows/app-token-federated-issue-comment.yml
+  s_75e2ecaf4b8b7e::t_18b67c3a712e04 1-9
+test/data/workflows/app-token-federated-workflow-run.yml
+  s_75e2ecaf4b8b7e::t_4b219cbf718441 1-12
+test/data/workflows/app-token-federated.yml
+  s_75e2ecaf4b8b7e::t_de789a4dd73bca 1-16
+test/data/workflows/app-token-federation-pr-target.yml
+  s_75e2ecaf4b8b7e::t_dd1b26d83afb0a 1-9
+test/data/workflows/app-token-federation-push.yml
+  s_75e2ecaf4b8b7e::t_b257b82350683f 1-9
+test/data/workflows/app-token-github-api-url.yml
+  s_75e2ecaf4b8b7e::t_acf8399a1a7d4c 1-10
+test/data/workflows/app-token-lookalike.yml
+  s_75e2ecaf4b8b7e::t_d584a76b58c3f2 1-15
+test/data/workflows/app-token-missing-with.yml
+  s_75e2ecaf4b8b7e::t_035b9c835188a6 1-7
+test/data/workflows/app-token-mixed-case.yml
+  s_75e2ecaf4b8b7e::t_3e5d1bb3f5662d 1-15
+test/data/workflows/app-token-mixed-jobs.yml
+  s_75e2ecaf4b8b7e::t_61d8c20c7d561e 1-15
+test/data/workflows/app-token-non-mapping-with.yml
+  s_75e2ecaf4b8b7e::t_a7bf2d0111e01d 1-14
+test/data/workflows/app-token-scope-inputs.yml
+  s_75e2ecaf4b8b7e::t_c84ef1355177d1 1-36
+test/data/workflows/app-token-step-output-key.yml
+  s_75e2ecaf4b8b7e::t_cfd374d1f2c18b 1-21
+test/data/workflows/app-token-stored-key.yml
+  s_75e2ecaf4b8b7e::t_69c9c666706e59 1-15
+types/lib/inventory/ciParsers/githubActions.d.ts.map
+  s_75e2ecaf4b8b7e::t_63a00000128c5a 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "28252ef0a4c87937e357ed0428a7901209968863",
+  "prompts": {},
+  "sessions": {
+    "s_75e2ecaf4b8b7e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "02b76805-e0ed-484f-87be-bfe7d1fca7d6",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
