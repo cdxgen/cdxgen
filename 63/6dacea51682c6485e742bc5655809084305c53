@@ -1,0 +1,54 @@
+lib/inventory/licenseData.js
+  s_a7f6131f87245a::t_c8619dd2071184 1-31
+types/lib/core/dataFiles.d.ts
+  s_a7f6131f87245a::t_493fc78926309a 1-29
+lib/inventory/licenseEnhancer.js
+  s_a7f6131f87245a::t_c8619dd2071184 7-10
+  s_a7f6131f87245a::t_90745b5a5902ec 6
+lib/inventory/lolbas.js
+  s_a7f6131f87245a::t_c8619dd2071184 3-4,65
+  s_a7f6131f87245a::t_e68906cd986524 63,66-68
+  s_a7f6131f87245a::t_afcccdd2fd7b2a 100,104,162,173-174,241
+lib/core/dataFiles.js
+  s_a7f6131f87245a::t_c8619dd2071184 1-65
+lib/inventory/shippedData.poku.js
+  s_a7f6131f87245a::t_0e567541be80dd 1-110
+lib/core/dataFiles.poku.js
+  s_a7f6131f87245a::t_0e567541be80dd 1-53
+types/lib/inventory/licenseData.d.ts
+  s_a7f6131f87245a::t_493fc78926309a 1-15
+lib/inventory/gtfobins.js
+  s_a7f6131f87245a::t_afcccdd2fd7b2a 92,95,99,105,168,180-181,188,200-201,314
+  s_a7f6131f87245a::t_e68906cd986524 49,52-54
+  s_a7f6131f87245a::t_c8619dd2071184 3-4,51
+lib/inventory/spdxExpression.js
+  s_a7f6131f87245a::t_c8619dd2071184 1-7,16,18,27,29,39,333-337
+types/lib/core/dataFiles.d.ts.map
+  s_a7f6131f87245a::t_8260b48e834964 1
+types/lib/inventory/gtfobins.d.ts.map
+  s_a7f6131f87245a::t_9e8c6581f880d1 1
+types/lib/inventory/licenseData.d.ts.map
+  s_a7f6131f87245a::t_825ceedb36b321 1
+types/lib/inventory/licenseEnhancer.d.ts.map
+  s_a7f6131f87245a::t_d552d781d409c1 1
+types/lib/inventory/lolbas.d.ts.map
+  s_a7f6131f87245a::t_9268a71a8ab19d 1
+types/lib/inventory/spdxExpression.d.ts.map
+  s_a7f6131f87245a::t_b9887f2f4cfcbd 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "636dacea51682c6485e742bc5655809084305c53",
+  "prompts": {},
+  "sessions": {
+    "s_a7f6131f87245a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f70b0f6f-c733-4831-ba9c-fb06a34a44c6",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
