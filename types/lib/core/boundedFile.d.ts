@@ -75,6 +75,18 @@ export declare function realPathWithin(absPath: string, scanRoot: string): strin
  */
 export declare function readScanFileText(absPath: string, maxBytes: number, scanRoot?: string): string | undefined;
 /**
+ * Read the start of a text file found in a scanned tree, under the rules of
+ * readScanFileText, except that a file larger than maxBytes is read up to
+ * that many bytes instead of being left out. For formats that declare their
+ * metadata at the top of a file of any size.
+ *
+ * @param {string} absPath path of the file
+ * @param {number} maxBytes number of bytes read at most
+ * @param {string} [scanRoot] directory the scan was started from
+ * @returns {string|undefined} the text, or undefined
+ */
+export declare function readScanFileHead(absPath: string, maxBytes: number, scanRoot?: string): string | undefined;
+/**
  * Find byte markers in a file with bounded chunked reads.
  *
  * Each hit records up to `beforeBytes` bytes before the marker and up to

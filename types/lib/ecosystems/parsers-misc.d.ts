@@ -327,6 +327,10 @@ export declare function nixPackageSource(pkg: Object): Object[];
 /**
  * Parse composer.json file
  *
+ * A manifest that does not parse, or that is not an object, names no project
+ * and records `php.composer.manifest-unreadable`. A `name`, `version` or
+ * `description` of the wrong type is read as absent.
+ *
  * @param {string} composerJsonFile composer.json file
  *
  * @returns {Object} Object with rootRequires and parent component

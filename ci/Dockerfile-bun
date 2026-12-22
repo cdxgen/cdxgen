@@ -71,6 +71,8 @@ ENV GOPATH=/opt/app-root/go \
     BUN_INSTALL=/opt/.bun
 ENV PATH=${PATH}:${JAVA_HOME}/bin:${MAVEN_HOME}/bin:${GRADLE_HOME}/bin:${SBT_HOME}/bin:${GOPATH}/bin:/usr/local/go/bin:/usr/local/bin/:/opt/.bun/bin:/opt/.cargo/bin:${PYTHONPATH}/bin
 
+COPY .bun-version /tmp/.bun-version
+
 RUN set -e; \
     ARCH_NAME="$(rpm --eval '%{_arch}')"; \
     url=; \
@@ -98,7 +100,8 @@ RUN set -e; \
     && curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y \
     && cargo --version \
     && rustc --version \
-    && curl -fsSL https://bun.sh/install | bash \
+    && curl -fsSL https://bun.sh/install | bash -s "bun-v$(cat /tmp/.bun-version)" \
+    && rm /tmp/.bun-version \
     && ln -s /opt/.bun/bin/bun /usr/bin/node \
     # Install atom and the atom-parsetools commands (astgen, phpastgen,
     # rbastgen, scalasem) globally so `cdxgen --profile research` and `--deep`
