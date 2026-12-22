@@ -1,0 +1,75 @@
+bin/cbom.js
+  s_a7f6131f87245a::t_a5ec991d12da76 1-7
+bin/saasbom.js
+  s_a7f6131f87245a::t_a5ec991d12da76 1-7
+.github/scripts/build-standalone.ps1
+  s_a7f6131f87245a::t_a5ec991d12da76 726-727
+bin/spdxgen.js
+  s_a7f6131f87245a::t_a5ec991d12da76 1-7
+types/bin/spdxgen.d.ts
+  s_a7f6131f87245a::t_4de7b57dc2082e 1-3
+bin/obom.js
+  s_a7f6131f87245a::t_a5ec991d12da76 1-7
+.github/scripts/build-standalone.sh
+  s_a7f6131f87245a::t_a5ec991d12da76 980-981
+lib/cli/cliOptions.js
+  s_a7f6131f87245a::t_71d5c7bcd40a9e 882
+  s_a7f6131f87245a::t_696bbdc06ff6ef 883-884
+  s_a7f6131f87245a::t_a5ec991d12da76 881
+bin/commandAliases.poku.js
+  s_a7f6131f87245a::t_52c4f4393193e8 1-17,19-53,66-68,75-85,101-153
+  s_a7f6131f87245a::t_5ae99fb00267d3 69-74
+  s_a7f6131f87245a::t_57a60f7f8c83f7 18,54-65,86-100
+contrib/alt-runtime-tests.js
+  s_a7f6131f87245a::t_52c4f4393193e8 45-46
+lib/cli/toolingGateCli.poku.js
+  s_a7f6131f87245a::t_ea0eb76f6dc911 459-462
+  s_a7f6131f87245a::t_7164614215a825 423,426,428,432,435-437,443,445
+bin/cdxgen.js
+  s_a7f6131f87245a::t_5ae99fb00267d3 45
+  s_a7f6131f87245a::t_57a60f7f8c83f7 259-260
+types/bin/aibom.d.ts
+  s_a7f6131f87245a::t_4de7b57dc2082e 1-3
+package.json
+  s_a7f6131f87245a::t_a5ec991d12da76 96-97,108,110-111
+docs/CLI.md
+  s_a7f6131f87245a::t_52c4f4393193e8 43-44
+.github/workflows/repotests.yml
+  s_a7f6131f87245a::t_a5ec991d12da76 1554-1559,1561,1567
+bin/aibom.js
+  s_a7f6131f87245a::t_a5ec991d12da76 1-7
+ci/Dockerfile
+  s_a7f6131f87245a::t_a5ec991d12da76 179
+types/bin/cbom.d.ts
+  s_a7f6131f87245a::t_4de7b57dc2082e 1-3
+types/bin/saasbom.d.ts
+  s_a7f6131f87245a::t_4de7b57dc2082e 1-3
+types/bin/obom.d.ts
+  s_a7f6131f87245a::t_4de7b57dc2082e 1-3
+types/bin/aibom.d.ts.map
+  s_a7f6131f87245a::t_d4c3c4e4722834 1
+types/bin/cbom.d.ts.map
+  s_a7f6131f87245a::t_56e20e01e00915 1
+types/bin/obom.d.ts.map
+  s_a7f6131f87245a::t_9c086825d4f78c 1
+types/bin/saasbom.d.ts.map
+  s_a7f6131f87245a::t_9b69a2e4cd087d 1
+types/bin/spdxgen.d.ts.map
+  s_a7f6131f87245a::t_6fe149a960d415 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "3b182f1c561d1a2e6581b9ed006267d65f317afd",
+  "prompts": {},
+  "sessions": {
+    "s_a7f6131f87245a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f70b0f6f-c733-4831-ba9c-fb06a34a44c6",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
