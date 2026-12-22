@@ -143,6 +143,20 @@ export declare function hardenedInstallEnv(pkgMgr: string, options?: {
     withholdCredentials?: boolean;
 }): Object;
 /**
+ * Environment for a yarn install of a project. Yarn 1 runs the scripts of a git
+ * dependency and reads the settings of its repository, whatever arguments the
+ * install was given.
+ *
+ * @param {Object} [options] As for hardenedInstallEnv
+ * @returns {{env: Object, cleanup: function(): void}} The environment, and a
+ *   function that removes the temporary files made for it
+ */
+export declare function yarnInstallEnvironment(options?: Object): {
+    env: Object;
+    cleanup: Function;
+    (): void;
+};
+/**
  * Environment for an npm install of a project, with the proxy and TLS
  * settings of the project .npmrc replaced by the operator's.
  *

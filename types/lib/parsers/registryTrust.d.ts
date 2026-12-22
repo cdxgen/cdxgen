@@ -16,8 +16,6 @@ export declare const PUBLIC_REGISTRY = "https://registry.npmjs.org/";
  * names.
  */
 export declare const REGISTRYLESS_CREDENTIAL: RegExp;
-/** Tokens that Yarn 1 attaches to requests to every registry. */
-export declare const YARN_GLOBAL_TOKEN: RegExp;
 /** Whether a package manager could expand a variable in this text. */
 export declare function hasEnvReference(value: any): boolean;
 /** The host, with its port, of a registry URL or of a `//host/path` key. */
