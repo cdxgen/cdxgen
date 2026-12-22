@@ -1,0 +1,14 @@
+name: App token step with a non-mapping with block
+on: push
+jobs:
+  scalar-with:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/create-github-app-token@v3
+        with: distinctive-scalar-with
+  list-with:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/create-github-app-token@v3
+        with:
+          - distinctive-list-with

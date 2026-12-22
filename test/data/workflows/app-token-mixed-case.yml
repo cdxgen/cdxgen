@@ -1,0 +1,15 @@
+name: App token action and inputs in mixed case
+on: push
+jobs:
+  mixed-stored:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: ACTIONS/Create-GitHub-App-Token@V3.5.0
+        with:
+          Private-Key: ${{ secrets.DISTINCTIVE_APP_TOKEN_KEY }}
+  mixed-oidc:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: ACTIONS/CREATE-GITHUB-APP-TOKEN@v3
+        with:
+          Client-Id: Iv1.DISTINCTIVECLIENTID11

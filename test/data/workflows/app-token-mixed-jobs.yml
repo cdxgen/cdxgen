@@ -1,0 +1,15 @@
+name: Two jobs share one app token action ref
+on: push
+jobs:
+  one:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/create-github-app-token@v3
+        with:
+          client-id: Iv1.DISTINCTIVECLIENTID11
+  two:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/create-github-app-token@v3
+        with:
+          private-key: ${{ secrets.DISTINCTIVE_APP_TOKEN_KEY }}

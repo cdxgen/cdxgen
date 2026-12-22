@@ -1,0 +1,15 @@
+name: Look-alike app token actions
+on: push
+jobs:
+  prefixed-name:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: my-org/actions-create-github-app-token@v1
+        with:
+          owner: distinctive-token-owner
+  fork-name:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: some-org/create-github-app-token@v3
+        with:
+          client-id: Iv1.DISTINCTIVECLIENTID11
