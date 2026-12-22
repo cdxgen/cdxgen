@@ -7,6 +7,7 @@ import { hideBin } from "yargs/helpers";
 
 import { validateSpecVersion } from "../lib/cli/cliOptions.js";
 import { createDynamicBom } from "../lib/cli/index.js";
+import { invokedCommandPath } from "../lib/core/invocation.js";
 import { installConsoleShim, restoreConsole } from "../lib/core/ui.js";
 import {
   DEBUG_MODE,
@@ -234,7 +235,7 @@ const args = _yargs
   .check((argv) => {
     const specVersionError = validateSpecVersion(
       argv.specVersion,
-      basename(process.argv[1] || "tracebom").replace(
+      basename(invokedCommandPath() || "tracebom").replace(
         /\.(?:[cm]?js|exe)$/u,
         "",
       ),
@@ -245,7 +246,10 @@ const args = _yargs
     return true;
   })
   .scriptName(
-    basename(process.argv[1] || "tracebom").replace(/\.(?:[cm]?js|exe)$/u, ""),
+    basename(invokedCommandPath() || "tracebom").replace(
+      /\.(?:[cm]?js|exe)$/u,
+      "",
+    ),
   )
   .version(retrieveCdxgenVersion())
   .alias("v", "version")

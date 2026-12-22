@@ -1551,23 +1551,20 @@ jobs:
       - name: repotests cbom jose default route
         shell: bash
         run: |
-          # The cbom command turns on when the invoked script name contains
-          # cbom, so the step runs a copy of the entry script named cbom.mjs;
-          # symlinks are not portable to the Windows leg of this job. The scan
-          # names no -t: the default route must keep the subject the builder
-          # detected from the manifest and run the evidence analysis (#5032).
-          # The scan writes a lockfile into the fixture even with
-          # NODE_INSTALL_ARGS=0, so the cleanup below removes it on every exit
-          # path, a failed assertion included.
+          # bin/cbom.js is the cbom command's own entry file. The scan names no
+          # -t: the default route must keep the subject the builder detected
+          # from the manifest and run the evidence analysis (#5032). The scan
+          # writes a lockfile into the fixture even with NODE_INSTALL_ARGS=0, so
+          # the cleanup below removes it on every exit path, a failed assertion
+          # included.
           cleanup() {
-            rm -f bin/cbom.mjs bomresults/bom-jose-default-route.json \
+            rm -f bomresults/bom-jose-default-route.json \
               test/data/cbom-js-jose/package-lock.json \
               test/data/cbom-js-jose/.package-lock.json
           }
           trap cleanup EXIT
-          cp bin/cdxgen.js bin/cbom.mjs
           mkdir -p bomresults
-          NODE_INSTALL_ARGS=0 node bin/cbom.mjs test/data/cbom-js-jose -o bomresults/bom-jose-default-route.json --spec-version 1.7
+          NODE_INSTALL_ARGS=0 node bin/cbom.js test/data/cbom-js-jose -o bomresults/bom-jose-default-route.json --spec-version 1.7
           node -e "const assert = require('node:assert'); const bom = require('./bomresults/bom-jose-default-route.json'); assert.strictEqual(bom.metadata.component && bom.metadata.component.purl, 'pkg:npm/jose@6.3.1', 'the default route keeps the subject'); const assets = (bom.components || []).filter((c) => c.type === 'cryptographic-asset'); const algorithmAssets = assets.filter((c) => c.cryptoProperties && c.cryptoProperties.assetType === 'algorithm'); assert.ok(algorithmAssets.length > 10, 'the fixture records its algorithms, got ' + algorithmAssets.length); assert.ok(algorithmAssets.every((c) => typeof c.cryptoProperties.oid === 'string' && c.cryptoProperties.oid.length > 0), 'no algorithm asset lacks an OID');"
       - name: repotests npm manifest-only fixture
         run: |

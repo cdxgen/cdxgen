@@ -136,6 +136,7 @@ reason:
 | ------------------------- | ---------------------------------------------------------------------------- |
 | `scalasem-missing`        | No analyzer was found.                                                       |
 | `scalasem-not-runnable`   | The analyzer could not be started.                                           |
+| `scalasem-runtime-missing` | No Node.js or Bun to run the analyzer with (standalone executables only).    |
 | `scalasem-timeout`        | The run did not finish in time and was stopped.                              |
 | `scalasem-no-report`      | The run wrote no report.                                                     |
 | `scalasem-invalid-report` | The report is not valid JSON.                                                |

@@ -114,6 +114,10 @@ function collectUnresolved() {
             ? [path.resolve(path.dirname(file), spec)]
             : [path.resolve(path.dirname(file), spec), path.join(REPO_ROOT, spec)]
           : [path.join(REPO_ROOT, spec)];
+        // The build scripts write alias entry points into bin/.
+        if (relFile.split(path.sep).join("/").startsWith(".github/scripts/build-")) {
+          candidates.push(path.resolve(REPO_ROOT, "bin", spec));
+        }
         if (!candidates.some((c) => existsSync(c))) {
           unresolved.push({ file: relFile, reference: spec });
         }

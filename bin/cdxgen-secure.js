@@ -12,4 +12,7 @@ import process from "node:process";
 
 process.env.CDXGEN_SECURE_MODE = "true";
 
+// Loaded here and not above, so that no module is read before secure mode is on.
+const { setCommandName } = await import("../lib/core/invocation.js");
+setCommandName("cdxgen-secure");
 await import("./cdxgen.js");

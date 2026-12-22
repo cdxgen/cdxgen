@@ -13,8 +13,54 @@
  * `jsr.json` publishes `lib/cli/index.js` to JSR, so `import.meta.url` can be an
  * `https://` URL, and `fileURLToPath` throws `ERR_INVALID_URL_SCHEME` on those.
  */
-/** Absolute path to the cdxgen repository root, resolved from the module URL. */
-export declare const dirNameStr: any;
+/**
+ * The directory that `data/` and `package.json` are read from.
+ *
+ * It is normally the repository root, three levels above this module. A Bun
+ * standalone executable that bundles its modules reports one
+ * `import.meta.url`, that of the executable, for all of them, so the depth of
+ * this file says nothing there and the root of the embedded file system is
+ * used instead. An executable compiled ahead of time keeps the source layout
+ * in `import.meta.url`, and the root is derived from it as usual.
+ *
+ * @param {string|undefined} moduleUrl `file://` URL of this module, or
+ *   undefined in a CommonJS build
+ * @param {boolean} isStandalone Whether this runs in a Bun standalone
+ *   executable
+ * @param {boolean} isWindows Whether the platform is Windows
+ * @returns {string} Absolute path of the root directory
+ */
+export declare function resolveRootDir(moduleUrl: string | undefined, isStandalone: boolean, isWindows: boolean): string;
+/** Absolute path to the cdxgen root, where `data/` and `package.json` are. */
+export declare const dirNameStr: string;
+/**
+ * The directory caxa extracted the application to, when `CAXA_APP_DIR` can be
+ * believed.
+ *
+ * The directory decides which programs cdxgen starts, and an environment
+ * variable alone is anyone's to set, so it counts only when the running Bun
+ * executable is inside it: caxa extracts the executable there and names the
+ * directory together with `CAXA_EXECUTABLE`. Both paths are compared after
+ * symbolic links are resolved, a whole segment at a time.
+ *
+ * @param {Object} facts What is known about this process
+ * @param {boolean} facts.isStandalone Whether this is a Bun standalone
+ *   executable
+ * @param {string} [facts.appDir] Value of `CAXA_APP_DIR`
+ * @param {string} [facts.caxaExecutable] Value of `CAXA_EXECUTABLE`
+ * @param {string} facts.execPath Path of the running executable
+ * @param {boolean} facts.isWindows Whether the platform is Windows
+ * @param {(filePath: string) => string} [facts.realpath] Link resolver
+ * @returns {string|undefined} The resolved directory, or undefined
+ */
+export declare function resolveCaxaAppDir({ isStandalone, appDir, caxaExecutable, execPath, isWindows, realpath, }: {
+    isStandalone: boolean;
+    appDir?: string;
+    caxaExecutable?: string;
+    execPath: string;
+    isWindows: boolean;
+    realpath?: (filePath: string) => string;
+}): string | undefined;
 /** True when running on Windows. */
 export declare const isWin: boolean;
 /** True when running on macOS. */

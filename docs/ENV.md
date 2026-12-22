@@ -370,6 +370,15 @@ The standalone binaries are self-extracting caxa executables. These variables ar
 | CAXA_TEMP_DIR | Directory the standalone binaries extract themselves into on their first run. Defaults to `caxa` under the system temp directory. Set it when the temp directory is read-only or mounted `noexec`.            |
 | CAXA_PREFETCH | Set to `0` to stop the Linux and macOS binaries from extracting the remaining native plugins in a low-priority background process after startup. Each plugin is then extracted the first time a scan runs it. |
 
+A binary compiled by Bun and packaged with caxa keeps its own code inside the executable, and finds atom, the plugins and the other installed packages in the directory caxa extracts. caxa sets these two variables; they are not meant to be set by hand.
+
+| Variable        | Description                                                                                                                                                                                                                                                                                                                                                                             |
+| --------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| CAXA_APP_DIR    | Directory that holds the `node_modules` and `plugins` of an executable. It decides which programs run, so cdxgen reads it only in a Bun executable, only when `CAXA_EXECUTABLE` is set too, and only when the running executable is inside that directory. Without it, atom and the bundled plugins are reported as absent; the current directory is never searched for them.             |
+| CAXA_EXECUTABLE | Path of the caxa binary that was run. Its name selects the defaults of an alias such as `obom` or `cbom`, because the executable inside has a fixed name.                                                                                                                                                                                                                               |
+
+An executable runs scripts that need a JavaScript runtime, such as the Scala analyzer, with `NODE_CMD`, or else `node` or `bun` from `PATH`.
+
 ## Rust acceleration
 
 cdxgen uses the optional `cdxrs` Rust binary to accelerate registry metadata fetches and other hot paths, falling back to the JavaScript path on any failure. These variables control that acceleration.

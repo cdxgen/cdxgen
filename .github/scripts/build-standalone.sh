@@ -626,18 +626,6 @@ copy_runtime_sources() {
   find "$staging_dir/lib" -name "*.poku.js" -type f -delete
 }
 
-create_cdxgen_alias_entry_point() {
-  local staging_dir="$1"
-  local command_name="$2"
-  local wrapper_file="$staging_dir/bin/${command_name}.js"
-
-  cat > "$wrapper_file" <<'NODE'
-#!/usr/bin/env node
-process.argv[1] = new URL(import.meta.url).pathname;
-await import("./cdxgen.js");
-NODE
-}
-
 install_profile_dependencies() {
   local staging_dir="$1"
   local profile="$2"
@@ -989,11 +977,8 @@ apply_profile_pruning_and_preflight() {
 target_entry_point() {
   case "$1" in
     cdxgen|cdxgen-slim) echo "bin/cdxgen.js" ;;
-    # The alias commands must launch through their alias entry point, not
-    # bin/cdxgen.js: the alias rewrites process.argv[1] so cdxgen derives the
-    # invoked command name and applies the per-command defaults (e.g. -t ai
-    # for aibom). Pointing aibom at bin/cdxgen.js makes it behave like plain
-    # cdxgen (#4379).
+    # The alias commands must launch through their own entry file, which names
+    # the command: bin/cdxgen.js would make aibom behave like plain cdxgen (#4379).
     aibom|cbom|obom|saasbom) echo "bin/$1.js" ;;
     cdx-audit) echo "bin/audit.js" ;;
     cdx-verify) echo "bin/verify.js" ;;
@@ -1043,9 +1028,6 @@ build_target() {
 
   echo "Building $target with standalone profile $profile"
   copy_runtime_sources "$staging_dir"
-  if [[ "$target" == "aibom" || "$target" == "cbom" || "$target" == "obom" || "$target" == "saasbom" ]]; then
-    create_cdxgen_alias_entry_point "$staging_dir" "$target"
-  fi
   install_profile_dependencies "$staging_dir" "$profile"
   apply_profile_pruning_and_preflight "$staging_dir" "$profile"
   run_binary_build "$staging_dir" "$target" ".$target-metadata.json" "$entry_point"

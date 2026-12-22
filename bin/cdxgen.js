@@ -42,9 +42,14 @@ import {
   INTROSPECTION_FAILURE_EXIT_CODE,
   isDeferredFailOnError,
 } from "../lib/core/deferredExit.js";
-import { areAllProjectTypesPathless } from "../lib/core/env.js";
+import { areAllProjectTypesPathless, getCommandName } from "../lib/core/env.js";
 import { safeMkdtempSync } from "../lib/core/fs.js";
+import {
+  invokedCommandPath,
+  selfExecutablePath,
+} from "../lib/core/invocation.js";
 import { TRACE_MODE, thoughtEnd, thoughtLog } from "../lib/core/logger.js";
+import { isStandaloneExecutable } from "../lib/core/packagesRoot.js";
 import { resolveSourcePathArgument } from "../lib/core/pluginRun.js";
 import {
   PROJECT_CONFIG_FILENAMES,
@@ -251,10 +256,8 @@ for (const configPattern of PROJECT_CONFIG_FILENAMES) {
 const _yargs = yargs(hideBin(process.argv));
 /** Actions accepted by the `cdxgen cache` subcommand. */
 const CACHE_ACTIONS = ["info", "clear"];
-const invokedCommandName = basename(process.argv[1] || "cdxgen").replace(
-  /\.(?:[cm]?js|exe)$/u,
-  "",
-);
+// Lowercase, because Windows also starts obom.exe when OBOM is typed.
+const invokedCommandName = getCommandName(invokedCommandPath() || "cdxgen");
 const defaultComponentTypeChoices = getSupportedCycloneDxComponentTypes(
   DEFAULT_CDX_SPEC_VERSION,
 );
@@ -1098,6 +1101,10 @@ if (args.bomAuditIncludeTrusted && args.bomAuditOnlyTrusted) {
  * @returns {string[]} Command parts, without empty entries
  */
 function selfCommandParts() {
+  // An executable is the whole command: its argv[1] is a path inside itself.
+  if (isStandaloneExecutable) {
+    return [selfExecutablePath()];
+  }
   const parts = [process.argv[0]];
   const permissions = globalThis.Deno?.permissions;
   if (isDeno && typeof permissions?.querySync === "function") {
@@ -1521,7 +1528,7 @@ for (const warning of advancedWarnings) {
 if (options.bomAudit && !options.bomAuditCategories) {
   const defaultBomAuditCategories = getDefaultBomAuditCategories(
     options,
-    process.argv[1],
+    invokedCommandPath(),
   );
   if (defaultBomAuditCategories) {
     options.bomAuditCategories = defaultBomAuditCategories;
@@ -2373,7 +2380,7 @@ const writeCycloneDxOutput = (jsonFile, bomJson, options) => {
   );
   const shouldRunPredictiveAudit = shouldRunPredictiveBomAudit(
     options,
-    process.argv[1],
+    invokedCommandPath(),
   );
   if (options.bomAudit && shouldRunPredictiveAudit) {
     process.env.CDXGEN_FETCH_PKG_METADATA = "true";

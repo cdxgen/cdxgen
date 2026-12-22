@@ -36,7 +36,18 @@ export declare function parseTimeMillis(value: unknown): number | undefined;
  *   does not parse
  */
 export declare function parseCertificateEndMillis(value: any): number | undefined;
-export declare function loadRules(rulesDir: any): Promise<any[]>;
+/**
+ * Load and validate rules from a directory of YAML files
+ *
+ * @param {string} rulesDir - Path to directory containing .yaml rule files
+ * @param {Object} [options]
+ * @param {boolean} [options.builtin] The directory is the one cdxgen ships, so
+ *   its absence is an error
+ * @returns {Promise<Array>} Array of parsed rule objects
+ */
+export declare function loadRules(rulesDir: string, { builtin }?: {
+    builtin?: boolean;
+}): Promise<any[]>;
 /**
  * Evaluate a single rule against the BOM using JSONata
  * @param {Object} rule - Parsed rule object

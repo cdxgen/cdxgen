@@ -7,6 +7,7 @@ import yargs from "yargs";
 import { hideBin } from "yargs/helpers";
 
 import { createHBom } from "../lib/cli/index.js";
+import { invokedCommandPath } from "../lib/core/invocation.js";
 import { thoughtLog } from "../lib/core/logger.js";
 import { installConsoleShim, restoreConsole } from "../lib/core/ui.js";
 import {
@@ -37,7 +38,7 @@ import {
 import { validateBom } from "../lib/validator/bomValidator.js";
 
 function determineHbomCommandName() {
-  const invokedScriptName = basename(process.argv[1] || "hbom").replace(
+  const invokedScriptName = basename(invokedCommandPath() || "hbom").replace(
     /\.(?:[cm]?js|exe)$/u,
     "",
   );
