@@ -1,0 +1,40 @@
+lib/ecosystems/minjs.js
+  s_965021117f2c93::t_04609da305882e 1-677
+  s_965021117f2c93::t_fc97445421a1c5 678-693
+data/README.md
+  s_965021117f2c93::t_f8cc2594e0d82e 37
+data/js-banner-aliases.json
+  s_965021117f2c93::t_e3e74703d24979 1-162
+docs/PROJECT_TYPES.md
+  s_965021117f2c93::t_5dd925628155ab 80-85
+lib/ecosystems/minjs.poku.js
+  s_965021117f2c93::t_4608fff01fdde0 1-236
+lib/ecosystems/parsers-js.js
+  s_965021117f2c93::t_c2067bc7552fef 48,6086-6088,6095-6115,6117-6121
+lib/ecosystems/parsers-js.poku.js
+  s_965021117f2c93::t_443d3e5fd8b7b0 5786,5798-5801
+types/lib/ecosystems/minjs.d.ts
+  s_965021117f2c93::t_648d3d7c234abb 1-44
+types/lib/ecosystems/minjs.d.ts.map
+  s_965021117f2c93::t_f864dfab5be192 1
+types/lib/ecosystems/parsers-js.d.ts
+  s_965021117f2c93::t_6593bec5f64794 314-316
+types/lib/ecosystems/parsers-js.d.ts.map
+  s_965021117f2c93::t_71bef9a697074d 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "16071f3c252f3dd85a578b854dc7514a0ec5da73",
+  "prompts": {},
+  "sessions": {
+    "s_965021117f2c93": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1d9d0a60-b00d-4e8a-b40b-5dd40905a130",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
