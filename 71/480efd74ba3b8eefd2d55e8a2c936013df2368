@@ -1,0 +1,25 @@
+lib/ecosystems/denoutils.js
+  s_0006fa0aacffc5::t_b5c9da984fe6d5 219-259,460-461,488-489,526,766-774,780-781,841-909,911-912,917-919,924,928,1000,1004,1015,1017-1026,1030-1037,1080,1083-1088,1091-1097,1100,1102,1105-1111,1181-1196,1198-1213
+lib/ecosystems/denoutils.poku.js
+  s_0006fa0aacffc5::t_4a0c6506d85e81 321-592
+test/data/deno-peers/nested.deno.lock
+  s_0006fa0aacffc5::t_30022def52e6db 1-928
+test/data/deno-peers/variants.deno.lock
+  s_0006fa0aacffc5::t_36eaa04010124a 1-274
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "71480efd74ba3b8eefd2d55e8a2c936013df2368",
+  "prompts": {},
+  "sessions": {
+    "s_0006fa0aacffc5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d3c4075b-78ba-4fe0-9c8d-5a3ae8ca2085",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
