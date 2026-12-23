@@ -1,0 +1,57 @@
+data/rules/cbom-pqc.yaml
+  s_0006fa0aacffc5::t_7cd371df25b077 374,415
+docs/CBOM_CERTIFICATES.md
+  s_0006fa0aacffc5::t_c2a128b12c731e 592-593,618-634
+docs/CUSTOM_PROPERTIES.md
+  s_0006fa0aacffc5::t_db83a8411702e0 2929,2942
+lib/cli/managedBom.js
+  s_0006fa0aacffc5::t_76e786e6da5493 3710-3715
+lib/inventory/certificates.js
+  s_0006fa0aacffc5::t_fe875d762f1db7 1894-1896,2157,2174-2177,2408-2410,3153-3155,3157-3168
+lib/inventory/publicKeys.js
+  s_0006fa0aacffc5::t_f07146b6ee3608 15-23,46-83,320,385-397,407-409,552-553,600-602,605-613,624-627,719-721,746-756
+lib/inventory/rootfsCerts.js
+  s_0006fa0aacffc5::t_b341b48b0f7c91 38,276,768
+lib/inventory/sshMldsaKeys.poku.js
+  s_0006fa0aacffc5::t_80a399a0a42a8d 1-419
+test/cbom-corpus/cases/ssh-5093/case.json
+  s_0006fa0aacffc5::t_16892ee5ad0fbc 1-213
+test/data/ssh-mldsa/README.md
+  s_0006fa0aacffc5::t_d5c6a31b353a49 1-7
+test/data/ssh-mldsa/facts.json
+  s_0006fa0aacffc5::t_6bf981e598a259 1-56
+test/data/ssh-mldsa/generator/go.mod
+  s_0006fa0aacffc5::t_f2ea170a8d8b1e 1-7
+test/data/ssh-mldsa/generator/go.sum
+  s_0006fa0aacffc5::t_c91e4cc0c14aee 1-6
+test/data/ssh-mldsa/generator/main.go
+  s_0006fa0aacffc5::t_dffa368c7f144a 1-172
+test/data/ssh-mldsa/rootfs/etc/ssh/ssh_host_mldsa44_ed25519_key.pub
+  s_0006fa0aacffc5::t_5094bfccdae2a2 1
+test/data/ssh-mldsa/rootfs/etc/ssh/ssh_known_hosts
+  s_0006fa0aacffc5::t_bcc5c2268b62ac 1-2
+test/data/ssh-mldsa/rootfs/home/builder/.ssh/known_hosts
+  s_0006fa0aacffc5::t_5ac32a3284b66b 1-6
+test/data/ssh-mldsa/rootfs/root/.ssh/authorized_keys
+  s_0006fa0aacffc5::t_a875a2b24ce5d5 1-3
+test/data/ssh-mldsa/same-key/mldsa44.crt
+  s_0006fa0aacffc5::t_d91b759a0ad948 1-84
+test/data/ssh-mldsa/same-key/mldsa44.spki.pem
+  s_0006fa0aacffc5::t_01812720fbd548 1-30
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "c82c66ee589e2e10833a4da819b7ccd51a514f55",
+  "prompts": {},
+  "sessions": {
+    "s_0006fa0aacffc5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d3c4075b-78ba-4fe0-9c8d-5a3ae8ca2085",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
