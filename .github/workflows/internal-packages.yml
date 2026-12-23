@@ -76,6 +76,8 @@ jobs:
           pnpm exec poku test/internal-packages lib/ecosystems/preflight lib/core/packagePolicy.poku.js lib/core/packagePolicyGuard.poku.js lib/core/packageTools.poku.js lib/stages/postgen/internalPackages.poku.js
         env:
           CI: true
+          # Without cdxrs its transport would be skipped, so fail instead.
+          CDXGEN_REQUIRE_CDXRS: 1
 
   hermetic:
     needs: [changes]
