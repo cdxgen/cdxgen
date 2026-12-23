@@ -1,0 +1,55 @@
+SKILL.md
+  s_0006fa0aacffc5::t_7c137a96338bd9 71
+agent-plugin/reference/safety.md
+  s_0006fa0aacffc5::t_8a69d6aa7a25f3 44-45
+bin/audit.js
+  s_0006fa0aacffc5::t_912e5c302a1c34 224-227,249
+bin/cdxgen.js
+  s_0006fa0aacffc5::t_80a56428a818d2 951-954
+bin/evinse.js
+  s_0006fa0aacffc5::t_ee7cf1209d2d17 402-405,447
+docs/CLI.md
+  s_0006fa0aacffc5::t_cdf49c6af84323 583-584,636-638
+docs/ENV.md
+  s_0006fa0aacffc5::t_c19618088bce5d 419
+docs/INTERNAL_PACKAGES.md
+  s_0006fa0aacffc5::t_d313814709bd47 125-161,194,196,200,206
+lib/core/fs.js
+  s_0006fa0aacffc5::t_88f912de35ad59 58,1940,1987-2000,2009,2012
+lib/core/internalPackageOptions.js
+  s_0006fa0aacffc5::t_a575d3ea5f75d3 44-49,104-113,115
+lib/core/projectConfig.js
+  s_0006fa0aacffc5::t_3d9c29780b2333 174
+lib/core/toolConfinement.poku.js
+  s_0006fa0aacffc5::t_291c7edc60465b 1-502
+lib/inventory/traceRunnerInternal.poku.js
+  s_0006fa0aacffc5::t_ae94a7c9a592b4 98-115
+lib/server/packageRequest.js
+  s_0006fa0aacffc5::t_e265fc7e138e0d 38
+types/lib/core/fs.d.ts.map
+  s_0006fa0aacffc5::t_ea0d02d3c61e2d 1
+types/lib/core/internalPackageOptions.d.ts
+  s_0006fa0aacffc5::t_7190778fa7896c 35-39
+types/lib/core/internalPackageOptions.d.ts.map
+  s_0006fa0aacffc5::t_1e98f1ad0077e9 1
+types/lib/core/projectConfig.d.ts.map
+  s_0006fa0aacffc5::t_185941ef2daac9 1
+types/lib/server/packageRequest.d.ts.map
+  s_0006fa0aacffc5::t_083832da7f6075 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "97ba168d8652c9d317d6510db996bdd574ca8bc6",
+  "prompts": {},
+  "sessions": {
+    "s_0006fa0aacffc5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d3c4075b-78ba-4fe0-9c8d-5a3ae8ca2085",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
