@@ -107,6 +107,7 @@ with credentials, for one).
 | `invalid-version`              | the version is not v1, v2 or v3                                                                               |
 | `malformed-validity`           | a validity time is not in a format RFC 5280 allows                                                            |
 | `signature-algorithm-mismatch` | the inner and outer signature algorithm identifiers differ                                                    |
+| `invalid-signature`            | the CA signature of an OpenSSH certificate does not verify                                                    |
 | `trailing-data`                | bytes follow the certificate inside one PEM block                                                             |
 | `non-der-encoding`             | BER lengths (a non-minimal length, an indefinite length) at any depth, a Name or the value of a modelled extension included; a public key, a signature or an unknown extension's value is not read |
 | `malformed-encoding`           | unreadable (see above)                                                                                        |
@@ -652,8 +653,49 @@ id-ecPublicKey with the named curve and the point, Ed25519 without parameters,
 DSA with its parameters), so a key found in a certificate and in a key file, or
 in an SPKI file and an OpenSSH file, is one component with every occurrence.
 OpenSSH security keys have no SPKI equivalent: their bom-ref uses the SHA-256 of
-the key blob in place of the SPKI hash and their names are `sk-ssh-ed25519` and
-`sk-ecdsa-P256`.
+the key blob in place of the SPKI hash, their names are `sk-ssh-ed25519` and
+`sk-ecdsa-P256`, and their `algorithmRef` is that of Ed25519 or ECDSA on P-256.
+
+An OpenSSH private key file names its algorithm in its unencrypted public
+section, so an encrypted file is described too. The types are those above,
+`ssh-mldsa-44`, `-65`, `-87`, `ssh-mldsa44-ed25519` and the two security-key
+types included. The private section is never read. A private key depends on the
+public-key component of the same SPKI hash, or of the same
+`cdx:crypto:keyBlobSha256` for a key that has no SPKI. A standalone ML-DSA,
+composite or security-key file names an algorithm only when its public key blob
+decodes whole. OpenSSH 10.6 does not write standalone ML-DSA private files.
+
+### OpenSSH certificates
+
+A certificate of `PROTOCOL.certkeys` is read from `*-cert.pub` files,
+`authorized_keys` and `known_hosts` lines, and from any file that starts with a
+certificate type name, so a `HostCertificate` path of any name is found. The
+types are `ssh-rsa`, `ssh-dss`, `ecdsa-sha2-nistp256`, `-nistp384`,
+`-nistp521`, `ssh-ed25519` and the two `sk-` types with
+`-cert-v01@openssh.com`, `ssh-mldsa44-ed25519-cert`, and the
+`ssh-mldsa-44`, `-65` and `-87` `-cert-v01@golang.org` names that
+golang.org/x/crypto writes, which no specification defines.
+
+It is a `certificate` asset with `certificateFormat` `OpenSSH`, named by its
+type, whose SHA-256 is that of the certificate blob. It states the certified
+key (linked as its public key), the CA key (a public-key component the
+certificate depends on), the signature algorithm,
+`cdx:crypto:ssh:certificateType` (`user` or `host`), and the validity. A start
+of zero states no `notValidBefore`; an end of 2^64 - 1 states no
+`notValidAfter` and sets `cdx:crypto:ssh:certificateNeverExpires`. It has no
+subject or issuer name, and the key id, principals, critical options,
+extensions and serial number are never read, because they name people and
+hosts.
+
+The CA signature is checked with `node:crypto`. A signature that verifies gives
+`cdx:crypto:issuerSpkiSha256` (`cdx:crypto:issuerKeyBlobSha256` when the CA key
+has no SPKI). One that cannot be checked, such as a composite signature, gives
+`cdx:crypto:unverifiedIssuerSpkiSha256` or
+`cdx:crypto:unverifiedIssuerKeyBlobSha256`. One that does not verify gives no
+issuer link and the parse issue `invalid-signature`. A certificate that is
+truncated, has bytes left over, or names a certificate as its CA key is one
+OpenSSH refuses to load, and gives nothing. A key revocation list is binary and
+is not read.
 
 A standalone ML-DSA key has the SPKI of RFC 9881, so it is the same component
 as the key in a certificate. The `ssh-mldsa44-ed25519` composite
@@ -666,7 +708,12 @@ draft maps to SSH, which marks it post-quantum.
 read wherever they are in a rootfs, image or source directory. Only the key
 type and the key are read: host names, addresses, ports and hashed host fields
 never reach the BOM or the logs. A key of a `@cert-authority` or `@revoked`
-line carries `cdx:crypto:ssh:knownHostsMarker`. Certificate lines such as
+line carries `cdx:crypto:ssh:knownHostsMarker`. So does every key and
+certificate of a revoked-key file, marked `revoked`: a file named
+`revoked_keys`, or one that `RevokedKeys` in an `sshd_config` or
+`RevokedHostKeys` in an `ssh_config` names. A key that is also trusted
+elsewhere stays one component, with both places as occurrences and the marker.
+A binary key revocation list is not read. Certificate lines such as
 `ssh-ed25519-cert-v01@openssh.com` are not read.
 
 The reader walks a file line by line and stops at 20,000

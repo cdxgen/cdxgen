@@ -40,6 +40,8 @@ Some commands are focused aliases rather than separate implementations.
 | `cdxgen-secure`                               | `cdxgen` in secure mode, with dependency installation always off, under Node.js, Bun and Deno alike                                              |
 | `aibom`, `cbom`, `obom`, `saasbom`, `spdxgen` | still accept the regular `cdxgen` flags in addition to their alias behavior                                                                      |
 
+`cbom` is a command, not a value of `-t`. To collect cryptographic assets with `cdxgen`, pass `--include-crypto`; `-t cbom` alone selects no packages and prints a hint.
+
 Each of these commands has an entry file of its own under `bin/`, so it keeps its behavior however it is launched, including through the Windows shims of npm, the shims of pnpm, and Bun. A link named after an alias that points at `bin/cdxgen.js` selects the alias only under runtimes that keep the link's name, which Bun does not.
 
 Installing `@cdxgen/cdxgen` from npm exposes the commands in the command map plus the aliases in this section. The standalone `aibom`, `cbom`, `obom`, and `saasbom` release binaries preserve the same alias behavior. The `cbom`, `obom`, and `saasbom` binaries also include protobuf export support, so `--export-proto --proto-bin-file <file>` works without installing optional npm dependencies separately.

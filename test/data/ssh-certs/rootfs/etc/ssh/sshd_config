@@ -1,0 +1,2 @@
+HostCertificate /etc/pki/hostcerts/web01
+RevokedKeys /etc/ssh/revoked_keys

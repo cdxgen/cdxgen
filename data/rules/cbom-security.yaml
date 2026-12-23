@@ -941,7 +941,7 @@
   mitigation: "Add the missing entries - SSLv3, TLSv1, TLSv1.1, RC4, DES, 3DES, MD5 - to jdk.tls.disabledAlgorithms, or drop the explicit list so the JDK's shipped default applies."
 - id: CBS-011
   name: "Weak SSH algorithms in configuration"
-  description: "An OpenSSH KexAlgorithms, Ciphers, MACs or HostKeyAlgorithms list that names a 1024-bit MODP group (diffie-hellman-group1), a SHA-1 MODP group, a CBC cipher, an MD5/SHA-1 MAC or an ssh-dss host key offers key exchange and authentication modern peers reject - and a passive observer records against a future quantum adversary."
+  description: "An OpenSSH KexAlgorithms, Ciphers or MACs list that names a 1024-bit MODP group (diffie-hellman-group1), a SHA-1 MODP group, a CBC cipher or an MD5/SHA-1 MAC, or a HostKeyAlgorithms, PubkeyAcceptedAlgorithms, CASignatureAlgorithms or HostbasedAcceptedAlgorithms list that names ssh-dss or ssh-rsa (RSA with SHA-1), in the plain or the certificate form, offers key exchange and authentication modern peers reject - and a passive observer records against a future quantum adversary. Names a list removes (-name) are not offered and are not reported."
   severity: high
   category: cbom-security
   dry-run-support: full
@@ -958,7 +958,19 @@
         or $contains($lowercase($safeStr($prop($, 'cdx:crypto:ssh:ciphers'))), '-cbc')
         or $contains($lowercase($safeStr($prop($, 'cdx:crypto:ssh:macs'))), 'hmac-md5')
         or $contains($lowercase($safeStr($prop($, 'cdx:crypto:ssh:macs'))), 'hmac-sha1')
-        or $contains($lowercase($safeStr($prop($, 'cdx:crypto:ssh:hostKeyAlgorithms'))), 'ssh-dss')
+        or $count(
+          $filter(
+            [
+              $prop($, 'cdx:crypto:ssh:hostKeyAlgorithms'),
+              $prop($, 'cdx:crypto:ssh:pubkeyAcceptedAlgorithms'),
+              $prop($, 'cdx:crypto:ssh:caSignatureAlgorithms'),
+              $prop($, 'cdx:crypto:ssh:hostbasedAcceptedAlgorithms')
+            ],
+            function($list) {
+              $match($lowercase($safeStr($list)), /(^|,)ssh-(dss|rsa)(-cert-v0[01]@openssh\.com)?(,|$)/)
+            }
+          )
+        ) > 0
       )
     ]
   location: |
@@ -966,7 +978,7 @@
       "bomRef": $firstNonEmpty($."bom-ref", bom.serialNumber)
     }
   message: "OpenSSH configuration at '{{ $prop($, 'cdx:crypto:sourceLocation') }}' offers weak SSH algorithms (kex='{{ $prop($, 'cdx:crypto:ssh:kexAlgorithms') }}', ciphers='{{ $prop($, 'cdx:crypto:ssh:ciphers') }}', macs='{{ $prop($, 'cdx:crypto:ssh:macs') }}')"
-  mitigation: "Remove diffie-hellman-group1-sha1 and group14-sha1, hmac-md5/hmac-sha1 and ssh-dss from the lists; prefer mlkem768x25519-sha256 (OpenSSH 10.0+) or sntrup761x25519-sha512 key exchange and AEAD ciphers (chacha20-poly1305@openssh.com, aes256-gcm@openssh.com)."
+  mitigation: "Remove diffie-hellman-group1-sha1 and group14-sha1, hmac-md5/hmac-sha1, ssh-dss and ssh-rsa from the lists (rsa-sha2-256 and rsa-sha2-512 use the same keys); prefer mlkem768x25519-sha256 (OpenSSH 10.0+) or sntrup761x25519-sha512 key exchange and AEAD ciphers (chacha20-poly1305@openssh.com, aes256-gcm@openssh.com)."
 - id: CBS-012
   name: "Weak IPsec IKE/ESP proposals in configuration"
   description: "A strongSwan or libreswan IKE or ESP proposal naming 3DES, MD5, SHA-1 or a 1024-bit MODP group negotiates cryptography a passive observer can record and a modern peer rejects."
