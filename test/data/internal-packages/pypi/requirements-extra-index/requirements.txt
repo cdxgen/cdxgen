@@ -1,0 +1,3 @@
+--extra-index-url https://pypi.corp.invalid/simple
+cdxcanary_billing==1.0.0
+requests==2.31.0

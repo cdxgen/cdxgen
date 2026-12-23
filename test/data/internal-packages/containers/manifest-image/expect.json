@@ -1,0 +1,18 @@
+{
+  "projectType": [
+    "yaml-manifest"
+  ],
+  "internal": [
+    "cdxcanary/app:1.0"
+  ],
+  "patterns": [
+    "pkg:docker/cdxcanary/",
+    "pkg:oci/cdxcanary/",
+    "cdxcanary/"
+  ],
+  "trustedHosts": [],
+  "lookalikes": [],
+  "tools": {
+    "docker": "unsafe"
+  }
+}

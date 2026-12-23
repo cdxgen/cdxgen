@@ -1,0 +1,9 @@
+[package]
+name = "app"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+cdxcanary_core = { version = "1", registry = "corp" }
+cdxcanary-core = "1"
+serde = "1"

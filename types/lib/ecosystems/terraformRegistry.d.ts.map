@@ -1,1 +1,1 @@
-{"version":3,"file":"terraformRegistry.d.ts","sources":["../../../lib/ecosystems/terraformRegistry.js"],"names":[],"mappings":"AA0GA;;;;;;GAMG;AACH,wBAAsB,4BAA4B,CAAC,OAAO,EAH/C,MAAM,EAGyC,GAF7C,OAAO,CAAC,MAAM,EAAE,CAAC,CAiL7B"}
+{"version":3,"file":"terraformRegistry.d.ts","sources":["../../../lib/ecosystems/terraformRegistry.js"],"names":[],"mappings":"AA6EA;;;;;;GAMG;AACH,wBAAgB,oBAAoB,CAAC,GAAG,EAH7B,MAG6B,GAF3B,MAAM,EAAE,CAsBpB;AAED;;;;;;GAMG;AACH,wBAAsB,4BAA4B,CAAC,OAAO,EAH/C,MAAM,EAGyC,GAF7C,OAAO,CAAC,MAAM,EAAE,CAAC,CAiL7B"}

@@ -1,0 +1,18 @@
+{
+  "projectType": [
+    "java"
+  ],
+  "internal": [
+    "io.cdxcanary.internal:billing-core",
+    "io.cdxcanary.internal:parent",
+    "io.cdxcanary.internal:platform"
+  ],
+  "patterns": [
+    "pkg:maven/io.cdxcanary."
+  ],
+  "trustedHosts": [],
+  "lookalikes": [],
+  "tools": {
+    "mvn": "unsafe"
+  }
+}

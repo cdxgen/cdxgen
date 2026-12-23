@@ -1,0 +1,15 @@
+{
+  "version": "4",
+  "specifiers": {
+    "jsr:@cdxcanary/billing@1.0.0": "1.0.0",
+    "jsr:@std/path@1.0.0": "1.0.0"
+  },
+  "jsr": {
+    "@cdxcanary/billing@1.0.0": {
+      "integrity": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "@std/path@1.0.0": {
+      "integrity": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+  }
+}

@@ -1,0 +1,24 @@
+version = 3
+
+[[package]]
+name = "app"
+version = "0.1.0"
+dependencies = ["cdxcanary-core", "cdxcanary_core", "serde"]
+
+[[package]]
+name = "cdxcanary-core"
+version = "1.0.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+
+[[package]]
+name = "cdxcanary_core"
+version = "1.0.0"
+source = "sparse+https://cargo.corp.invalid/index/"
+checksum = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+
+[[package]]
+name = "serde"
+version = "1.0.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"

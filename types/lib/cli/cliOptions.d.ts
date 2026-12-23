@@ -166,6 +166,31 @@ export declare function dropConfigFileServerUrl(options: object, context?: {
     env?: object;
 }): boolean;
 /**
+ * Whether the BOM may be uploaded to the server an option names. With an
+ * active internal package policy, a server that only the config file names
+ * must be a host the operator trusts: the file is usually part of the scanned
+ * project, and the BOM holds the internal names. Registry settings of the
+ * project do not count, or the project could vouch for its own server.
+ *
+ * Asked right before the upload, because detection can turn the policy on
+ * during the scan.
+ *
+ * @param {string} option `server-url` or `tea-publish`
+ * @param {string} url Its value
+ * @param {object} context
+ * @param {object} context.policy The package policy of the run
+ * @param {object} [context.projectConfig] Sanitized config file contents
+ * @param {string[]} [context.argv] Raw command-line arguments
+ * @param {object} [context.env] Environment variables
+ * @returns {boolean}
+ */
+export declare function mayUploadBomTo(option: string, url: string, context: {
+    policy: object;
+    projectConfig?: object;
+    argv?: string[];
+    env?: object;
+}): boolean;
+/**
  * The options naming a slices file that atom, dosai and the other analyzers
  * write, and that a later step of the same run, or of a later run, reads back
  * as the project's evidence. Re-exported from lib/inventory/

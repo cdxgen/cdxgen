@@ -1,0 +1,17 @@
+{
+  "projectType": [
+    "dotnet"
+  ],
+  "internal": [
+    "CdxCanary.Internal.Billing"
+  ],
+  "patterns": [],
+  "trustedHosts": [
+    "nuget.corp.invalid"
+  ],
+  "lookalikes": [],
+  "tools": {
+    "dotnet": "safe"
+  },
+  "detection": "nuget-source-mapping"
+}

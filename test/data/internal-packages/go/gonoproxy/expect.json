@@ -1,0 +1,19 @@
+{
+  "projectType": [
+    "go"
+  ],
+  "internal": [
+    "git.corp.invalid/cdxcanary/Billing",
+    "git.corp.invalid/cdxcanary/billing/v2"
+  ],
+  "patterns": [],
+  "trustedHosts": [],
+  "lookalikes": [],
+  "tools": {
+    "go": "made-safe"
+  },
+  "env": {
+    "GONOPROXY": "git.corp.invalid/*"
+  },
+  "detection": "goprivate"
+}

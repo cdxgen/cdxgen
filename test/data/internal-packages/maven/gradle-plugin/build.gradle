@@ -1,0 +1,12 @@
+plugins {
+  id "java"
+  id "io.cdxcanary.conventions" version "1.0.0"
+}
+
+repositories {
+  mavenCentral()
+}
+
+dependencies {
+  implementation "io.cdxcanary.internal:billing-core:1.0.0"
+}

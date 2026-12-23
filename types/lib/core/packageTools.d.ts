@@ -53,6 +53,28 @@ export declare function resetPreflights(): void;
  */
 export declare function setToolSkipRecorder(recorder: (remediationId: string, fields: Object) => void): void;
 /**
+ * The package tools a spawn runs, through wrappers and shell strings.
+ *
+ * @param {string} command The executable or shell line
+ * @param {string[]} [args] Its arguments
+ * @param {Object} [options] Spawn options; `shell` is read
+ * @returns {{tool: string, args: string[], assigned?: boolean}[]}
+ */
+export declare function findInvocations(command: string, args?: string[], options?: Object): {
+    tool: string;
+    args: string[];
+    assigned?: boolean;
+}[];
+/**
+ * Whether one tool invocation could ask a registry about a package.
+ *
+ * @param {string} tool Name from `PACKAGE_TOOL_FAMILIES`
+ * @param {string[]} args Arguments of the tool
+ * @param {Object} [env] Environment of the child
+ * @returns {boolean}
+ */
+export declare function isNetworkCapable(tool: string, args: string[], env?: Object): boolean;
+/**
  * Whether a command could ask a registry about a package. Version probes,
  * configuration reads, offline runs and other local uses are not.
  *
@@ -72,6 +94,15 @@ export declare function isNetworkCapableInvocation(command: string, args?: strin
  * @returns {string|undefined} The package tool that is in the way
  */
 export declare function refuseUncheckedTool(command: string, args?: string[]): string | undefined;
+/**
+ * Skip a tool that `--internal-registry-only` cannot confine, and record why.
+ *
+ * @param {string} tool Tool name
+ * @param {string} remediationId Entry of the remediation catalog
+ * @param {string} reason A fixed text that names no host or package
+ * @returns {Object} The result to give in place of the spawn
+ */
+export declare function skipTool(tool: string, remediationId: string, reason: string): Object;
 /**
  * Check a spawn under the run's package policy.
  *

@@ -416,6 +416,7 @@ levels.
 | `CDXGEN_INTERNAL_REGISTRY`        | Registries that may receive internal names, separated by commas. Added to `--internal-registry`.        |
 | `CDXGEN_INTERNAL_PACKAGE_POLICY`  | `metadata-only`, `safe` or `strict`. The stricter of this and `--internal-package-policy` applies.      |
 | `CDXGEN_INTERNAL_PACKAGE_DETECT`  | `false` to stop deriving internal names from registry configuration, as `--no-internal-package-detect`. |
+| `CDXGEN_INTERNAL_REGISTRY_ONLY`   | `true` to run package tools in a sandbox that reaches only the trusted registries and loopback, as `--internal-registry-only`. |
 | `CDXGEN_EGRESS_REPORT`            | File for the egress report, as `--egress-report`. See [Internal package names](INTERNAL_PACKAGES.md). |
 
 ## Secure mode allow-lists

@@ -1,0 +1,15 @@
+{
+  "projectType": [
+    "ai"
+  ],
+  "internal": [
+    "cdxcanary/model"
+  ],
+  "patterns": [
+    "pkg:huggingface/cdxcanary/"
+  ],
+  "trustedHosts": [],
+  "lookalikes": [],
+  "tools": {},
+  "target": "pkg:huggingface/example-org/adapter"
+}

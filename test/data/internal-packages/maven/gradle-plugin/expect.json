@@ -1,0 +1,18 @@
+{
+  "projectType": [
+    "gradle"
+  ],
+  "internal": [
+    "io.cdxcanary.conventions",
+    "io.cdxcanary.internal:billing-core"
+  ],
+  "patterns": [
+    "pkg:maven/io.cdxcanary."
+  ],
+  "trustedHosts": [],
+  "lookalikes": [],
+  "tools": {
+    "gradle": "made-safe"
+  },
+  "lookup": false
+}

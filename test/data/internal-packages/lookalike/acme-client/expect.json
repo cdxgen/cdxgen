@@ -1,0 +1,16 @@
+{
+  "projectType": [
+    "js"
+  ],
+  "internal": [
+    "acme-client"
+  ],
+  "patterns": [
+    "acme-client"
+  ],
+  "trustedHosts": [],
+  "lookalikes": [
+    "acme-client"
+  ],
+  "tools": {}
+}

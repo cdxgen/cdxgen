@@ -1,0 +1,15 @@
+{
+  "name": "cdxcanary-app",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "packages/*"
+  ],
+  "dependencies": {
+    "@cdxcanary/billing": "1.0.0",
+    "cdxcanary-utils": "1.0.0",
+    "utils": "npm:@cdxcanary/utils@1.0.0",
+    "cdxcanary-git": "git+https://git.corp.invalid/cdxcanary/git.git#v1.0.0",
+    "left-pad": "1.3.0"
+  }
+}

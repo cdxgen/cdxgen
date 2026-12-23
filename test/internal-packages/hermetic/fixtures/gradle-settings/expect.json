@@ -1,0 +1,12 @@
+{
+  "projectType": ["gradle"],
+  "internal": [
+    "io.cdxcanary.settings-conventions",
+    "io.cdxcanary.internal:billing-core",
+    "io.cdxcanary.internal:parent",
+    "io.cdxcanary.internal:build-logic",
+    "io.cdxcanary.internal:script-helper"
+  ],
+  "patterns": ["pkg:maven/io.cdxcanary."],
+  "trustedHosts": []
+}

@@ -1,0 +1,4 @@
+name: app
+dependencies:
+  cdxcanary_billing: 1.0.0
+  http: 1.0.0

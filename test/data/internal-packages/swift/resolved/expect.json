@@ -1,0 +1,17 @@
+{
+  "projectType": [
+    "swift"
+  ],
+  "internal": [
+    "cdxcanary-kit"
+  ],
+  "patterns": [
+    "cdxcanary",
+    "pkg:swift/github.com/cdxcanary-org/"
+  ],
+  "trustedHosts": [],
+  "lookalikes": [],
+  "tools": {
+    "swift": "safe"
+  }
+}

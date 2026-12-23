@@ -1,0 +1,18 @@
+{
+  "projectType": [
+    "js"
+  ],
+  "internal": [
+    "@cdxcanary/billing",
+    "cdxcanary-utils"
+  ],
+  "patterns": [
+    "@cdxcanary/",
+    "cdxcanary-"
+  ],
+  "trustedHosts": [],
+  "lookalikes": [],
+  "tools": {
+    "pnpm": "unsafe"
+  }
+}

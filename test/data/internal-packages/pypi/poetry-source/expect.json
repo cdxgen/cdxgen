@@ -1,0 +1,17 @@
+{
+  "projectType": [
+    "python"
+  ],
+  "internal": [
+    "cdxcanary-billing"
+  ],
+  "patterns": [],
+  "trustedHosts": [
+    "pypi.corp.invalid"
+  ],
+  "lookalikes": [],
+  "tools": {
+    "poetry": "unsafe"
+  },
+  "detection": "poetry-source"
+}

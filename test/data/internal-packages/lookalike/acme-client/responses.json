@@ -1,0 +1,44 @@
+[
+  {
+    "url": "https://registry.npmjs.org/acme-client",
+    "source": "https://registry.npmjs.org/acme-client",
+    "recorded": "2026-12-23",
+    "status": 200,
+    "body": {
+      "name": "acme-client",
+      "description": "Simple and unopinionated ACME client",
+      "license": "MIT",
+      "repository": {
+        "type": "git",
+        "url": "git+https://github.com/publishlab/node-acme-client.git"
+      },
+      "homepage": "https://github.com/publishlab/node-acme-client",
+      "dist-tags": {
+        "latest": "5.4.0"
+      },
+      "time": {
+        "created": "2017-09-14T19:23:36.327Z",
+        "modified": "2024-07-16T13:40:12.049Z",
+        "5.4.0": "2024-07-16T13:40:11.917Z"
+      },
+      "versions": {
+        "5.4.0": {
+          "name": "acme-client",
+          "version": "5.4.0",
+          "description": "Simple and unopinionated ACME client",
+          "license": "MIT",
+          "repository": {
+            "type": "git",
+            "url": "git+https://github.com/publishlab/node-acme-client.git"
+          },
+          "homepage": "https://github.com/publishlab/node-acme-client",
+          "dist": {
+            "tarball": "https://registry.npmjs.org/acme-client/-/acme-client-5.4.0.tgz",
+            "integrity": "sha512-mORqg60S8iML6XSmVjqjGHJkINrCGLMj2QvDmFzI9vIlv1RGlyjmw3nrzaINJjkNsYXC41XhhD5pfy7CtuGcbA==",
+            "shasum": "989e0625c3ff916d16fb7d7377035e80565aa635"
+          }
+        }
+      }
+    }
+  }
+]

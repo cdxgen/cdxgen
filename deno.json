@@ -118,7 +118,7 @@
     "jsonata": "npm:jsonata@2.3.3",
     "smol-toml": "npm:smol-toml@1.9.1",
     "@cdxgen/safer-exec": "npm:@cdxgen/safer-exec@1.4.3",
-    "@cdxgen/cdxgen-plugins-bin": "npm:@cdxgen/cdxgen-plugins-bin@4.6.0",
+    "@cdxgen/cdxgen-plugins-bin": "npm:@cdxgen/cdxgen-plugins-bin@4.7.0",
     "undici": "npm:undici@8.14.1",
     "@appthreat/atom-parsetools": "npm:@appthreat/atom-parsetools@2.0.8"
   }

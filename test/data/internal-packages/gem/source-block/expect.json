@@ -1,0 +1,17 @@
+{
+  "projectType": [
+    "ruby"
+  ],
+  "internal": [
+    "cdxcanary-billing"
+  ],
+  "patterns": [],
+  "trustedHosts": [
+    "gems.corp.invalid"
+  ],
+  "lookalikes": [],
+  "tools": {
+    "bundle": "safe"
+  },
+  "detection": "gemfile-source"
+}

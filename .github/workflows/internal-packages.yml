@@ -1,0 +1,148 @@
+name: Internal package names
+
+# Shows that a scan keeps internal package names away from public hosts: the
+# in-process tests on three operating systems, and the package tools in a
+# container without a network (test/internal-packages/hermetic).
+#
+# The `internal-packages` job is the one to require. A workflow with a path
+# filter reports nothing when it is skipped, so this one always starts, and the
+# `changes` job decides whether the tests have to run.
+on:
+  pull_request:
+  merge_group:
+  schedule:
+    - cron: '23 2 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+# https://docs.github.com/en/actions/writing-workflows/choosing-what-your-workflow-does/controlling-permissions-for-github_token
+permissions: {}
+
+jobs:
+  changes:
+    runs-on: 'ubuntu-latest'
+    permissions:
+      contents: read
+    outputs:
+      run: ${{ steps.diff.outputs.run }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      # The head of a pull request or merge group build is a merge commit, so
+      # its first parent is what the change is compared with.
+      - id: diff
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          run=true
+          if [ "$EVENT_NAME" = pull_request ] || [ "$EVENT_NAME" = merge_group ]; then
+            changed=$(git diff --name-only HEAD^1 HEAD)
+            if ! grep -qE '^(lib|bin|data|test/internal-packages|test/data/internal-packages)/|^(package\.json|pnpm-lock\.yaml|\.github/workflows/internal-packages\.yml)$' <<<"$changed"; then
+              run=false
+            fi
+          fi
+          echo "run=$run" >> "$GITHUB_OUTPUT"
+
+  in-process:
+    needs: [changes]
+    if: needs.changes.outputs.run == 'true'
+    strategy:
+      fail-fast: false
+      matrix:
+        os: ['ubuntu-latest', 'macos-latest', 'windows-latest']
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Setup pnpm
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115  # v6.1.1
+      - name: Use Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce  # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      # The sandbox needs user namespaces, and admits registries on port 80 or
+      # 443 only, so its test has to listen on one of them.
+      - name: Let the sandbox tests run
+        if: runner.os == 'Linux'
+        run: sudo sysctl -w net.ipv4.ip_unprivileged_port_start=80 kernel.apparmor_restrict_unprivileged_userns=0
+      - name: pnpm install and test
+        run: |
+          pnpm install:frozen
+          pnpm exec poku test/internal-packages lib/ecosystems/preflight lib/core/packagePolicy.poku.js lib/core/packagePolicyGuard.poku.js lib/core/packageTools.poku.js lib/core/toolConfinement.poku.js lib/stages/postgen/internalPackages.poku.js
+        env:
+          CI: true
+          # Without cdxrs its transport would be skipped, so fail instead.
+          CDXGEN_REQUIRE_CDXRS: 1
+          # Confinement does not exist on Windows.
+          CDXGEN_REQUIRE_CONFINEMENT: ${{ runner.os != 'Windows' && '1' || '' }}
+
+  hermetic:
+    needs: [changes]
+    if: needs.changes.outputs.run == 'true'
+    runs-on: 'ubuntu-latest'
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Use Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce  # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      # The image takes about 7 GB, twice that while it is being loaded.
+      - name: Free disk space
+        run: sudo rm -rf /usr/local/lib/android /usr/local/lib/node_modules /usr/share/swift /opt/ghc /opt/hostedtoolcache/CodeQL
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069  # v4.4.1
+      # Built here and cached by GitHub Actions, so no registry is written to.
+      - name: Build the image
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc  # v7.4.0
+        with:
+          context: .
+          file: test/internal-packages/hermetic/Dockerfile
+          load: true
+          tags: cdxgen-hermetic:ci
+          cache-from: type=gha,scope=cdxgen-hermetic
+          cache-to: type=gha,mode=min,scope=cdxgen-hermetic
+      - name: Run the hermetic tests
+        run: node test/internal-packages/hermetic/run.js --jobs 3 --out "$RUNNER_TEMP/hermetic"
+        env:
+          CDXGEN_HERMETIC_IMAGE: cdxgen-hermetic:ci
+      # The recordings hold canary names only.
+      - name: Keep the recordings of a failed run
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: hermetic-recordings
+          path: ${{ runner.temp }}/hermetic
+          retention-days: 7
+
+  internal-packages:
+    needs: [changes, in-process, hermetic]
+    if: always()
+    runs-on: 'ubuntu-latest'
+    steps:
+      - name: Check the results
+        env:
+          RUN: ${{ needs.changes.outputs.run }}
+          CHANGES: ${{ needs.changes.result }}
+          IN_PROCESS: ${{ needs.in-process.result }}
+          HERMETIC: ${{ needs.hermetic.result }}
+        run: |
+          echo "changes=$CHANGES run=$RUN in-process=$IN_PROCESS hermetic=$HERMETIC"
+          [ "$CHANGES" = success ] || exit 1
+          [ "$RUN" = false ] && exit 0
+          [ "$IN_PROCESS" = success ] && [ "$HERMETIC" = success ]

@@ -1,0 +1,18 @@
+{
+  "projectType": [
+    "ruby"
+  ],
+  "internal": [
+    "cdxcanary-billing"
+  ],
+  "patterns": [
+    "cdxcanary-"
+  ],
+  "trustedHosts": [
+    "gems.corp.invalid"
+  ],
+  "lookalikes": [],
+  "tools": {
+    "bundle": "unsafe"
+  }
+}

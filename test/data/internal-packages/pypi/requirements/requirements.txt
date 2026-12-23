@@ -1,0 +1,4 @@
+cdxcanary_billing==1.0.0
+CdxCanary.Core==2.0.0
+cdxcanary-utils[cli]==3.0.0
+requests==2.31.0

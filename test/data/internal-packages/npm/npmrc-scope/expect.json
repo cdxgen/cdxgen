@@ -1,0 +1,20 @@
+{
+  "projectType": [
+    "js"
+  ],
+  "internal": [
+    "@cdxcanary/billing"
+  ],
+  "patterns": [],
+  "trustedHosts": [
+    "npm.corp.invalid"
+  ],
+  "lookalikes": [],
+  "tools": {
+    "npm": "unsafe"
+  },
+  "detection": "npmrc-scope",
+  "controlRemoves": [
+    ".npmrc"
+  ]
+}

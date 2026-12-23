@@ -107,8 +107,8 @@ A skipped tool usually means a less complete dependency tree. The [build introsp
 | --- | --- | --- |
 | npm, pnpm, Yarn, Bun, Deno | Give each internal scope a trusted registry in `.npmrc`. An unscoped internal name needs a trusted default registry | Lifecycle scripts |
 | pip, uv, Poetry, pdm, Pipenv, conda | pip: one trusted `index-url` and no public `extra-index-url`. uv: an `explicit = true` index with `tool.uv.sources`. Poetry: a source with priority `explicit` | Build backends and `setup.py` |
-| Maven | A mirror in `settings.xml` with `<mirrorOf>*</mirrorOf>` or `external:*` on a trusted host, or `MAVEN_CENTRAL_MIRROR` naming one. cdxgen then writes the mirror for the run, so that host has to serve every artifact the build needs | Build extensions, plugins and the wrapper script |
-| Gradle | Nothing. cdxgen adds an init script that keeps internal groups away from untrusted repositories. It needs Gradle 6 or later | Build scripts, tasks that download by URL, other Gradle processes started by the build |
+| Maven | A mirror in `settings.xml` with `<mirrorOf>*</mirrorOf>` or `external:*` on a trusted host, or `MAVEN_CENTRAL_MIRROR` naming one. cdxgen then writes the mirror for the run, so that host has to serve every artifact the build needs. Without such a mirror, see [Maven repository filtering](#maven-repository-filtering) | Code that extensions, plugins and the wrapper script run |
+| Gradle | Nothing. cdxgen adds an init script that keeps internal groups away from untrusted repositories. It needs Gradle 6 or later | Build scripts, tasks that download by URL, other Gradle processes and Tooling API builds that the build starts |
 | sbt | A repositories file that lists only trusted hosts. With sbt 2, pass `--server`. A build that sets resolver keys such as `externalResolvers` is skipped | The build definition can open its own connections or replace resolvers |
 | Mill, Leiningen, Clojure CLI, Bazel, scala-cli | No configuration can be shown safe, so these are skipped | |
 | Go | Set `GOPRIVATE` or give golang patterns. cdxgen sets `GOPRIVATE`, `GONOPROXY` and `GONOSUMDB` for the run | |
@@ -120,7 +120,68 @@ A skipped tool usually means a less complete dependency tree. The [build introsp
 | CocoaPods | Only trusted sources, or a lock file that lists every pod with a trusted source first | |
 | Container images | Write the registry host in image references. A name without one goes to Docker Hub or the unqualified search registries | |
 
-For Maven, cdxgen does not use Maven's remote repository filtering to make a run safe, because its group matching differs from pattern matching.
+For Yarn, the settings of Yarn 1 (`.npmrc` and `.yarnrc`) and of Yarn 2 and later (`.yarnrc.yml`) are both checked, whatever `packageManager` or `devEngines.packageManager` says. cdxgen tells Corepack to ignore those fields, and a Yarn installed without Corepack does not read them, so either generation may be the one that runs. A registry that only one of them is configured with is given to the other for the run (`npm_config_registry` and the scope variables, or `YARN_NPM_REGISTRY_SERVER`). Yarn 2 and later has no variable for the registry of a scope. When only the internal scopes are mapped, in `.npmrc` or `.yarnrc`, it is given the registry of a scope as its default and asks that registry for public packages too.
+
+Maven 4 also reads `maven.properties`, `maven-user.properties` and `maven-system.properties` from the `.mvn` directory of the project, where they can name another `settings.xml`. A project with one of these files is skipped, with a mirror too.
+
+### Maven repository filtering
+
+Without a mirror on a trusted host, Maven 3.10 and Maven 4.0.0-rc-7 can still be made safe. cdxgen turns on Maven's remote repository filtering for the run, with rule files in a temporary directory:
+
+- A repository or mirror on a trusted host serves every group.
+- Central and every other repository of your settings and of the project's POMs serve every group except the internal ones.
+- A repository that only the POM of a dependency or of a remote parent declares is not asked at all. Declare it in `settings.xml` or in the project if the build needs it.
+
+This needs all of the following, and the run is skipped otherwise:
+
+- Every Maven pattern ends where a part of the group ends: `pkg:maven/com.acme.` (groups below `com.acme`), `pkg:maven/com.acme/` (the group `com.acme` itself) or `pkg:maven/com.acme:core`. Give the first two to cover a group and everything below it. `pkg:maven/com.acme` also matches `com.acmeinc`, which Maven's filter cannot express. A group may have at most 16 letters, because every spelling in upper and lower case is listed.
+- cdxgen runs `mvn` from an installed Maven, not the wrapper or the daemon. cdxgen prefers the `mvnw` of a project that has one, so such a project needs a mirror.
+- No setting, property file, variable or argument mentions `aether.remoteRepositoryFilter` or the repository key functions, since a profile in `settings.xml` can switch the filter off for one repository. No `mavenrc` file has content.
+- Your local repository has no `groupId-*.txt` filter files in `.remoteRepositoryFilters`. Your prefix filter files keep working.
+- The system is not Windows.
+
+Maven 3.8 has no such filter. The filter of Maven 3.9 can only list the groups a repository may serve, and asks a repository that has no list about everything, so both need a mirror.
+
+## Confining package tools
+
+`--internal-registry-only` (or `CDXGEN_INTERNAL_REGISTRY_ONLY=true`) is for organizations whose mirrors serve everything. It does not depend on patterns: every package tool that can reach a registry runs under [safer-exec](https://github.com/cdxgen/safer-exec), and its network connections can only go through a local proxy that admits the trusted hosts and loopback. The sandbox confines the network only. The tool sees the same files and environment as without the option, and its child processes are confined with it.
+
+```shell
+cdxgen -t js --install-deps \
+  --internal-registry https://npm.corp.example/ \
+  --internal-registry-only \
+  --egress-report egress.json \
+  -o bom.json .
+```
+
+The hosts admitted are those of `--internal-registry`, `CDXGEN_INTERNAL_REGISTRY` and the registry base URL variables such as `NPM_URL`. Hosts that the scanned project or a `.npmrc` routes names to are not added. Name every host the tools need, including download hosts that the mirror redirects to. Loopback is reachable on the same ports as the trusted hosts, so a mirror on `localhost:4873` is named with that port.
+
+A tool that cannot be confined is not run. The end-of-run summary and the `reason` field of the [egress report](#egress-report) say why:
+
+| Case | Why it is skipped |
+| --- | --- |
+| No trusted host is named | There is nothing to allow |
+| `@cdxgen/safer-exec` is not installed | No sandbox |
+| Linux below kernel 6.7, or without Landlock | Connections that ignore the proxy cannot be blocked |
+| Linux, and a trusted host has a port other than 80 or 443 | Opening the port would open it to every host |
+| macOS inside another sandbox | The sandbox cannot be started |
+| Windows, Bun or Deno | Not supported |
+| Gradle, sbt, Mill, Bazel, scala-cli, .NET, NuGet, MSBuild, Maven Daemon, Docker, Podman, nerdctl and Buildah | They hand work to a daemon or build server that would not be confined |
+| Maven | It reads no proxy setting from the environment, so it could reach no registry |
+
+Before the first tool of a run, cdxgen checks on the machine itself that a direct connection is blocked. Each confined tool takes a few seconds longer to start.
+
+The policy level does not loosen this: under `metadata-only` a tool that cannot be confined is skipped too, and under `strict` a skipped tool or a refused host ends the run with exit status 6. With patterns, the checks in [Package tools](#package-tools) still apply first.
+
+The proxy settings of your machine are replaced for the confined tool, and the proxy does not chain to another one, so a registry that is only reachable through a corporate proxy cannot be used with this option.
+
+What is confined is TCP traffic. On Linux, UDP (including DNS lookups) and Unix sockets are not restricted, and on macOS the system resolver stays reachable, so a hostile build script can still send data in a host name, and on Linux can reach a local daemon such as Docker. The option is not a sandbox for code you do not trust. It also covers only package tools: a `make` target or a CMake download that cdxgen starts is not confined.
+
+Refused public registry hosts are named in the egress report. Other refused hosts are only counted, because their names may hold internal names.
+
+## Uploading the BOM
+
+The BOM holds the internal names. When internal packages are declared or detected, cdxgen does not upload it to a Dependency-Track or TEA server that only the config file of the working directory names, because that file is usually part of the scanned project. Name the server on the command line or in the environment, or trust its host with `--internal-registry`. Registry settings of the project do not make its host trusted for an upload.
 
 ## Registry side
 
@@ -154,19 +215,19 @@ If your consumers must not learn which components are internal, remove the `cdx:
 - the number of requests cdxgen made, by public registry host, with all other hosts only counted,
 - the lookups withheld, by ecosystem and reason,
 - the requests the HTTP guard refused,
-- the package tools checked, with their verdict.
+- the package tools checked, with their verdict, and the reason when one could not be confined.
 
-It counts only cdxgen's own requests. It does not see what a package tool, a build script or another process sent. Use a proxy or a firewall log for that.
+It counts cdxgen's own requests, and under `--internal-registry-only` the hosts that the proxy refused a confined tool. It does not see what an unconfined tool, a build script or another process sent. Use a proxy or a firewall log for that.
 
 ## Server mode
 
-The operator's settings are the floor for every request. A request may send `internalPackagePrefix` to add patterns (at most 200, each up to 256 characters) and `internalPackagePolicy` to raise the level, in the query or the body. Pattern files, trusted hosts, detection and the report path cannot be set by a request. Concurrent requests do not see each other's patterns. No host that a scanned project names is trusted.
+The operator's settings are the floor for every request. A request may send `internalPackagePrefix` to add patterns (at most 200, each up to 256 characters) and `internalPackagePolicy` to raise the level, in the query or the body. Pattern files, trusted hosts, detection, confinement and the report path cannot be set by a request. Concurrent requests do not see each other's patterns. No host that a scanned project names is trusted.
 
 Under `strict`, a request whose scan skipped a tool or refused a request answers `422` with the error `Internal Package Policy Not Met` and the BOM in the `bom` field. The egress report of a server covers every request since it started.
 
 ## Other commands
 
-`cdx-audit` and `evinse` accept the same options and read the same `CDXGEN_INTERNAL_*` variables. `cdx-audit` treats everything it scans as third-party code, and it looks up no package that its `--allowlist-file` lists. `cdxi` and the other commands use the variables. `tracebom` refuses to trace a package tool that could reach an untrusted host: trace it without network access, or use `--proxy-egress` and allow only trusted hosts.
+`cdx-audit` and `evinse` accept the same options and read the same `CDXGEN_INTERNAL_*` variables. `cdx-audit` treats everything it scans as third-party code, and it looks up no package that its `--allowlist-file` lists. `cdxi` and the other commands use the variables. `tracebom` refuses to trace a package tool that could reach an untrusted host: trace it without network access, or use `--proxy-egress` and allow only trusted hosts. `CDXGEN_INTERNAL_REGISTRY_ONLY` applies the same rule without patterns.
 
 Without patterns, a mark in an input BOM withholds the lookups of that component, but package tools are not checked.
 

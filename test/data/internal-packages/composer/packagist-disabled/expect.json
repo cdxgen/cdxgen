@@ -1,0 +1,18 @@
+{
+  "projectType": [
+    "php"
+  ],
+  "internal": [
+    "cdxcanary/billing"
+  ],
+  "patterns": [],
+  "trustedHosts": [
+    "composer.corp.invalid"
+  ],
+  "lookalikes": [],
+  "tools": {
+    "composer": "made-safe"
+  },
+  "detection": "composer-repository",
+  "lookup": false
+}

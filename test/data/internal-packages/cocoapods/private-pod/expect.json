@@ -1,0 +1,16 @@
+{
+  "projectType": [
+    "cocoa"
+  ],
+  "internal": [
+    "CdxCanaryKit"
+  ],
+  "patterns": [
+    "cdxcanary"
+  ],
+  "trustedHosts": [],
+  "lookalikes": [],
+  "tools": {
+    "pod": "safe"
+  }
+}

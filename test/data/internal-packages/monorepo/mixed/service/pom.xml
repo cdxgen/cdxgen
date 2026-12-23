@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>com.example</groupId>
+  <artifactId>service</artifactId>
+  <version>1.0.0</version>
+  <dependencies><dependency><groupId>io.cdxcanary.internal</groupId><artifactId>billing-core</artifactId><version>1.0.0</version></dependency></dependencies>
+</project>
