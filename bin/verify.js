@@ -1,5 +1,7 @@
 #!/usr/bin/env node
 
+import "../lib/core/directoryOrder.js";
+
 import fs from "node:fs";
 import { join } from "node:path";
 import process from "node:process";
@@ -20,7 +22,10 @@ import {
   loadVerificationKey,
   verifyBomSignatures,
 } from "../lib/helpers/bomSigner.js";
-import { verifyJssBom } from "../lib/helpers/jssSigner.js";
+import {
+  unsupportedEd448KeyReason,
+  verifyJssBom,
+} from "../lib/helpers/jssSigner.js";
 import {
   getNonCycloneDxErrorMessage,
   isCycloneDx20SpecVersion,
@@ -189,6 +194,16 @@ for (const keyFile of args.secretKey ? [args.secretKey] : publicKeyFiles) {
         : `Public key '${keyFile}' for signature verification is missing!`,
     );
     process.exit(1);
+  }
+  if (!args.secretKey) {
+    const reason = unsupportedEd448KeyReason(
+      fs.readFileSync(keyFile),
+      "cdx-verify",
+    );
+    if (reason) {
+      printLine(`Unable to use '${keyFile}': ${reason}`);
+      process.exit(1);
+    }
   }
   try {
     verificationKeys.push(

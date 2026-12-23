@@ -85,6 +85,24 @@ export declare function encodeForPurl(s: string): string;
  */
 export declare function tryBuildPurl(parts: object): string | null;
 /**
+ * Build the purl of a WordPress core, plugin or theme. `wordpress` is not a
+ * registered purl type, so these are `pkg:generic` purls, in the namespace
+ * `wordpress` for core and `wordpress/plugin` or `wordpress/theme` for the
+ * others, since one slug can name both a plugin and a theme. Vulnerability
+ * databases key their WordPress rows on exactly these purls.
+ *
+ * @param {object} parts
+ * @param {"core"|"plugin"|"theme"} parts.kind What the purl names
+ * @param {string} [parts.slug] Plugin or theme slug; unused for core
+ * @param {string} [parts.version] Version, when one is known
+ * @returns {string|null} Canonical purl string, or `null` if it is not valid
+ */
+export declare function buildWordPressPurl({ kind, slug, version }: {
+    kind: "core" | "plugin" | "theme";
+    slug?: string;
+    version?: string;
+}): string | null;
+/**
  * The purl a remote-source subject carries: the input purl's coordinates,
  * rebuilt through the registered rules. Identity qualifiers (`classifier`,
  * `type`, `arch`, `distro` and the like) are kept. A qualifier that carries a

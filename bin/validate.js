@@ -16,6 +16,8 @@
  * schema check names the member that is wrong.
  */
 
+import "../lib/core/directoryOrder.js";
+
 import fs from "node:fs";
 import { dirname, join } from "node:path";
 import process from "node:process";

@@ -1,5 +1,7 @@
 #!/usr/bin/env node
 
+import "../lib/core/directoryOrder.js";
+
 import crypto from "node:crypto";
 import fs from "node:fs";
 import process from "node:process";
@@ -24,6 +26,7 @@ import {
   removeJssSignatures,
   selectJssAlgorithmForKey,
   signJssBom,
+  unsupportedEd448KeyReason,
   verifyJss,
 } from "../lib/helpers/jssSigner.js";
 import {
@@ -156,6 +159,20 @@ if (args.privateKey) {
     console.error(
       "Failed to decode SBOM_SIGN_PRIVATE_KEY_BASE64 environment variable.",
     );
+    process.exit(1);
+  }
+}
+
+// Loading an Ed448 key fails with a bare error code in a runtime without it.
+for (const content of [
+  privateKeyContent,
+  ...(args.verifyExistingWith || [])
+    .filter((keyFile) => safeExistsSync(keyFile))
+    .map((keyFile) => fs.readFileSync(keyFile)),
+]) {
+  const reason = content && unsupportedEd448KeyReason(content, "cdx-sign");
+  if (reason) {
+    console.error(`SBOM signing failed: ${reason}`);
     process.exit(1);
   }
 }

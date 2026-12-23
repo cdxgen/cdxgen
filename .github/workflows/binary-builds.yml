@@ -5,6 +5,7 @@ on:
     paths:
       - '.github/scripts/**'
       - '.github/workflows/binary-builds.yml'
+      - '.bun-version'
       - '.nvmrc'
       - '.pnpmfile.cjs'
       - 'bin/**'
@@ -22,6 +23,7 @@ on:
     paths:
       - '.github/scripts/**'
       - '.github/workflows/binary-builds.yml'
+      - '.bun-version'
       - '.nvmrc'
       - '.pnpmfile.cjs'
       - 'bin/**'
@@ -412,8 +414,199 @@ jobs:
             hbom-${{ matrix.os }}-${{ matrix.arch }}${{ matrix.libc-suffix }}*
             tracebom-${{ matrix.os }}-${{ matrix.arch }}${{ matrix.libc-suffix }}*
  
+  # Experimental Bun builds of the smaller tools, in a job of their own so that
+  # they cannot hold back the Node.js binaries. Their names end in -bun.
+  bun-binaries:
+    if: github.repository == 'cdxgen/cdxgen'
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: darwin
+            arch: arm64
+            libc-suffix: ''
+            runner: macos-15
+            ext: ''
+          - os: linux
+            arch: amd64
+            libc: gnu
+            libc-suffix: ''
+            runner: ubuntu-24.04
+            ext: ''
+            # The images of the binaries job, for the same reasons.
+            image: php:8.4-bookworm@sha256:496b5e02fe9fe44fcfb715023b931048111dc4e0bc719789d83c906be9f04b05
+            node-download-url: https://nodejs.org/dist/
+          - os: linux
+            arch: arm64
+            libc: gnu
+            libc-suffix: ''
+            runner: ubuntu-24.04-arm
+            ext: ''
+            image: php:8.4-bookworm@sha256:496b5e02fe9fe44fcfb715023b931048111dc4e0bc719789d83c906be9f04b05
+            node-download-url: https://nodejs.org/dist/
+          - os: linux
+            arch: amd64
+            libc: musl
+            libc-suffix: -musl
+            runner: ubuntu-24.04
+            ext: ''
+            image: php:8.4-alpine3.23@sha256:cfad62ae579344f0da20710517cd251777cb4e3cd824dd201d4169719d95fcbd
+            node-download-url: https://unofficial-builds.nodejs.org/download/release
+          - os: linux
+            arch: arm64
+            libc: musl
+            libc-suffix: -musl
+            runner: ubuntu-24.04-arm
+            ext: ''
+            image: php:8.4-alpine3.23@sha256:cfad62ae579344f0da20710517cd251777cb4e3cd824dd201d4169719d95fcbd
+            node-download-url: https://unofficial-builds.nodejs.org/download/release
+          - os: windows
+            arch: amd64
+            libc-suffix: ''
+            runner: windows-2022
+            ext: .exe
+          - os: windows
+            arch: arm64
+            libc-suffix: ''
+            runner: windows-11-arm
+            ext: .exe
+    runs-on: ${{ matrix.runner }}
+    permissions:
+      contents: write  # needed to upload release assets
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Setup pnpm
+        if: ${{ matrix.os != 'linux' }}
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115  # v6.1.1
+      - name: Use Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce  # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - name: Install php and composer
+        if: ${{ matrix.os == 'darwin' }}
+        run: brew install php composer
+      - name: Get user info
+        id: user_info
+        if: ${{ matrix.os == 'linux' }}
+        run: |
+          echo -n "user=$(id -u):$(id -g)" >> $GITHUB_OUTPUT
+      - name: Build for linux
+        if: ${{ matrix.os == 'linux' }}
+        run: |
+          cat << "EOF" > build-in-docker.sh
+          #!/bin/sh
+          set -e
+          if command -v apk >/dev/null; then
+            apk add --no-cache bash curl libstdc++ xz unzip
+          else
+            apt update
+            apt install -y curl xz-utils unzip
+          fi
+          ARCH="amd64"
+          UPX_SHA256="1ff660454227861e00772f743f66b900072116b9dc24f6ee28b97cce88a7828a"
+          if [ "$(uname -m)" = "aarch64" ]; then
+            ARCH="arm64"
+            UPX_SHA256="a307c2c821eeab47607ba5c232408b22ab884cca13884682508b98f7308b8443"
+          fi
+          sh ./.github/scripts/setup-upx.sh 5.1.1 "upx-5.1.1-${ARCH}_linux.tar.xz" "$UPX_SHA256"
+          exec bash << "BASH_EOF"
+          set -e
+          export NVM_DIR="$HOME/.nvm"
+          mkdir -p "$NVM_DIR"
+          touch "$HOME/.bashrc" "$HOME/.profile"
+          NVM_VERSION=$(awk 'BEGIN {ORS=""}; FNR==2 {print $1}' .versions/nvm)
+          curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/$NVM_VERSION/install.sh | bash
+          if [[ "${{ matrix.libc }}" == "musl" ]]; then
+            sed -i 's/x64) NVM_ARCH=x64-musl ;;/*) NVM_ARCH="${NVM_ARCH}-musl" ;;/g' "$NVM_DIR/nvm.sh"
+          fi
+          [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh" --no-use
+          nvm install
+          npm install --global "pnpm@$(node -p "require('./package.json').packageManager.split('pnpm@')[1].split('+')[0]")"
+          curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer
+
+          STANDALONE_BUN="$(node .github/scripts/setup-bun-standalone.mjs "$HOME/bun-standalone")"
+          export STANDALONE_BUN
+          bash .github/scripts/build-standalone.sh
+          chown -R ${{ steps.user_info.outputs.user }} .
+          BASH_EOF
+          EOF
+          chmod +x build-in-docker.sh
+
+          docker run --rm \
+            --network host \
+            -v "${{ github.workspace }}:${{ github.workspace }}" \
+            -w "${{ github.workspace }}" \
+            -e NVM_NODEJS_ORG_MIRROR="${{ matrix.node-download-url }}" \
+            -e FETCH_LICENSE=true \
+            -e STANDALONE_RUNTIME=bun \
+            ${{ matrix.image }} \
+            /bin/sh build-in-docker.sh
+      - name: Build for darwin
+        if: ${{ matrix.os == 'darwin' }}
+        run: |
+          STANDALONE_BUN="$(node .github/scripts/setup-bun-standalone.mjs "$RUNNER_TEMP/bun-standalone")"
+          export STANDALONE_BUN
+          bash .github/scripts/build-standalone.sh
+        env:
+          FETCH_LICENSE: true
+          STANDALONE_RUNTIME: bun
+      - name: Build for windows
+        if: ${{ matrix.os == 'windows' }}
+        run: |
+          $env:STANDALONE_BUN = node .github/scripts/setup-bun-standalone.mjs "$env:RUNNER_TEMP\bun-standalone"
+          ./.github/scripts/build-standalone.ps1
+        shell: pwsh
+        env:
+          FETCH_LICENSE: true
+          STANDALONE_RUNTIME: bun
+      # <name>-<os>-<arch>[-<libc-suffix>][-<variant>]-bun[.ext]
+      - name: Correct filenames
+        shell: bash
+        run: |
+          set -euo pipefail
+          for target in aibom cdxgen-slim cdx-audit cdx-verify cdx-sign cdx-validate cdx-convert hbom-slim; do
+            variant=""
+            if [[ "$target" == *-slim ]]; then
+              variant="-slim"
+            fi
+            name="${target%-slim}-${{ matrix.os }}-${{ matrix.arch }}${{ matrix.libc-suffix }}${variant}-bun"
+            mv "${target}-bun${{ matrix.ext }}" "${name}${{ matrix.ext }}"
+            mv ".${target}-bun-postbuild.cdx.json" "${name}-postbuild.cdx.json"
+          done
+      - name: Generate checksums for darwin and linux
+        if: ${{ matrix.os != 'windows' }}
+        run: |
+          set -euo pipefail
+          check="sha256sum"
+          command -v sha256sum >/dev/null || check="shasum -a 256"
+          for binary in *-${{ matrix.os }}-${{ matrix.arch }}*-bun; do
+            $check "$binary" > "$binary.sha256"
+          done
+      - name: Generate checksums for windows
+        if: ${{ matrix.os == 'windows' }}
+        shell: pwsh
+        run: |
+          Get-ChildItem -Path "*-${{ matrix.os }}-${{ matrix.arch }}*-bun.exe" | ForEach-Object {
+            (Get-FileHash $_.FullName).hash | Out-File -FilePath "$($_.FullName).sha256"
+          }
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: cdx-bun-binaries-${{ matrix.os }}-${{ matrix.arch }}${{ matrix.libc-suffix }}
+          path: |
+            *-${{ matrix.os }}-${{ matrix.arch }}*-bun*
+          if-no-files-found: error
+      - name: Release
+        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60  # v3.0.5
+        if: startsWith(github.ref, 'refs/tags/')
+        with:
+          files: |
+            *-${{ matrix.os }}-${{ matrix.arch }}*-bun*
+
   retry:
-    needs: binaries
+    needs: [binaries, bun-binaries]
     if: failure() && fromJSON(github.run_attempt) < 2
     runs-on: ubuntu-latest
     concurrency:

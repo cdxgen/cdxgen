@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 // Evinse (Evinse Verification Is Nearly SBOM Evidence)
 
+import "../lib/core/directoryOrder.js";
+
 import fs from "node:fs";
 import process from "node:process";
 
