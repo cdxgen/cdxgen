@@ -1,0 +1,33 @@
+docs/CBOM_CERTIFICATES.md
+  s_0006fa0aacffc5::t_90257cd86d19ff 465
+lib/inventory/keyMaterial.poku.js
+  s_0006fa0aacffc5::t_90257cd86d19ff 99-130
+lib/inventory/rootfsCerts.js
+  s_0006fa0aacffc5::t_65cca39aa8ceda 196,262-265,502-504
+lib/inventory/rootfsCertsSweep.poku.js
+  s_0006fa0aacffc5::t_90257cd86d19ff 19-22,88-114
+  s_0006fa0aacffc5::t_7a7636ffa49276 115
+lib/inventory/keyMaterial.js
+  s_0006fa0aacffc5::t_90257cd86d19ff 184-185,187-195
+  s_0006fa0aacffc5::t_65cca39aa8ceda 222-225,251-253,256-257,259-264,284
+types/lib/inventory/keyMaterial.d.ts.map
+  s_0006fa0aacffc5::t_2c81a0b7d33abe 1
+types/lib/inventory/rootfsCerts.d.ts.map
+  s_0006fa0aacffc5::t_3b7af6ac89c84a 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "d052470c2b1ea1d2fcd6628327bf98744825ba29",
+  "prompts": {},
+  "sessions": {
+    "s_0006fa0aacffc5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d3c4075b-78ba-4fe0-9c8d-5a3ae8ca2085",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
