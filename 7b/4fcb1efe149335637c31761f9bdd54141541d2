@@ -1,0 +1,173 @@
+test/cbom-corpus/README.md
+  s_0006fa0aacffc5::t_c6488f0b97e976 1-116
+test/cbom-corpus/baseline.json
+  s_0006fa0aacffc5::t_d8715a28726063 1-886
+test/cbom-corpus/cases/cfg-apache/case.json
+  s_0006fa0aacffc5::t_8fcc2a77425f05 1-79
+test/cbom-corpus/cases/cfg-apache/files/apache2/apache2.conf
+  s_0006fa0aacffc5::t_b9743c4268214f 1-6
+test/cbom-corpus/cases/cfg-envoy/case.json
+  s_0006fa0aacffc5::t_3d11f78abcf5cf 1-160
+test/cbom-corpus/cases/cfg-envoy/files/envoy.yaml
+  s_0006fa0aacffc5::t_1d7eacba1e1486 1-16
+test/cbom-corpus/cases/cfg-haproxy/case.json
+  s_0006fa0aacffc5::t_9f848c0249cfb8 1-171
+test/cbom-corpus/cases/cfg-haproxy/files/haproxy/haproxy.cfg
+  s_0006fa0aacffc5::t_8781d569fa073f 1-8
+test/cbom-corpus/cases/cfg-ingress/case.json
+  s_0006fa0aacffc5::t_80aa29b6b825ee 1-73
+test/cbom-corpus/cases/cfg-ingress/files/ingress.yaml
+  s_0006fa0aacffc5::t_fb4079bebcf76f 1-10
+test/cbom-corpus/cases/cfg-istio/case.json
+  s_0006fa0aacffc5::t_748ece1c3c7a1e 1-22
+test/cbom-corpus/cases/cfg-istio/files/gateway.yaml
+  s_0006fa0aacffc5::t_3ce3a0aef98c5f 1-14
+test/cbom-corpus/cases/cfg-java-security/case.json
+  s_0006fa0aacffc5::t_131e1dee5cd4aa 1-124
+test/cbom-corpus/cases/cfg-java-security/files/conf/security/java.security
+  s_0006fa0aacffc5::t_655368fe01c96d 1-5
+test/cbom-corpus/cases/cfg-nginx/case.json
+  s_0006fa0aacffc5::t_bb60ac14735899 1-195
+test/cbom-corpus/cases/cfg-nginx/files/nginx/nginx.conf
+  s_0006fa0aacffc5::t_ea3b0bee649882 1-11
+test/cbom-corpus/cases/cfg-openvpn/case.json
+  s_0006fa0aacffc5::t_6840adc4be90f8 1-83
+test/cbom-corpus/cases/cfg-openvpn/files/client.ovpn
+  s_0006fa0aacffc5::t_b0bbd4677adb39 1-7
+test/cbom-corpus/cases/cfg-ssh-client/case.json
+  s_0006fa0aacffc5::t_df74164bf19dcb 1-144
+test/cbom-corpus/cases/cfg-ssh-client/files/etc/ssh/ssh_config
+  s_0006fa0aacffc5::t_e9c541c051b734 1-5
+test/cbom-corpus/cases/cfg-sshd/case.json
+  s_0006fa0aacffc5::t_006bb02adb2511 1-179
+test/cbom-corpus/cases/cfg-sshd/files/etc/ssh/sshd_config
+  s_0006fa0aacffc5::t_de25dba4bbf146 1-6
+test/cbom-corpus/cases/cfg-strongswan/case.json
+  s_0006fa0aacffc5::t_e5879fc7bca144 1-101
+test/cbom-corpus/cases/cfg-strongswan/files/etc/strongswan/ipsec.conf
+  s_0006fa0aacffc5::t_0ffdf9849344b5 1-6
+test/cbom-corpus/cases/cfg-terraform/case.json
+  s_0006fa0aacffc5::t_c5b8dc222adf5e 1-68
+test/cbom-corpus/cases/cfg-terraform/files/main.tf
+  s_0006fa0aacffc5::t_52a46a020ef425 1-20
+test/cbom-corpus/cases/cfg-wireguard/case.json
+  s_0006fa0aacffc5::t_4c47fa3175b8b3 1-111
+test/cbom-corpus/cases/cfg-wireguard/files/wireguard/wg0.conf
+  s_0006fa0aacffc5::t_f5dbbb78743eda 1-9
+test/cbom-corpus/cases/fixture-key-bundles/case.json
+  s_0006fa0aacffc5::t_caf6546652ed5a 1-426
+test/cbom-corpus/cases/fixture-key-material/case.json
+  s_0006fa0aacffc5::t_aff48ec84f1501 1-278
+test/cbom-corpus/cases/go-stdlib/case.json
+  s_0006fa0aacffc5::t_cccfc295e2e267 1-182
+test/cbom-corpus/cases/go-stdlib/files/go.mod
+  s_0006fa0aacffc5::t_9d3366c3040086 1-3
+test/cbom-corpus/cases/go-stdlib/files/main.go
+  s_0006fa0aacffc5::t_2aeb4096a55eaa 1-27
+test/cbom-corpus/cases/go-stdlib/files/sha1/sha1.go
+  s_0006fa0aacffc5::t_b8a342fc9f1163 1-5
+test/cbom-corpus/cases/java-jca/case.json
+  s_0006fa0aacffc5::t_6bcb270fbc1d88 1-156
+test/cbom-corpus/cases/java-jca/files/src/main/java/demo/App.java
+  s_0006fa0aacffc5::t_41a46641ab099d 1-35
+test/cbom-corpus/cases/js-5015-comments/case.json
+  s_0006fa0aacffc5::t_b5f907d62eaa3b 1-446
+test/cbom-corpus/cases/js-5015-comments/files/class-field.js
+  s_0006fa0aacffc5::t_23692fc7793879 1-3
+test/cbom-corpus/cases/js-5015-comments/files/destructure.js
+  s_0006fa0aacffc5::t_4f4253d4989c09 1-3
+test/cbom-corpus/cases/js-5015-comments/files/flag.js
+  s_0006fa0aacffc5::t_b7607502b9c319 1-7
+test/cbom-corpus/cases/js-5015-comments/files/helper-index.js
+  s_0006fa0aacffc5::t_e457bfac824e55 1-3
+test/cbom-corpus/cases/js-5015-comments/files/helper-return.js
+  s_0006fa0aacffc5::t_2170b7318776eb 1-4
+test/cbom-corpus/cases/js-5015-comments/files/webcrypto-default.js
+  s_0006fa0aacffc5::t_f39db9b44598ce 1-5
+test/cbom-corpus/cases/js-5015-issue/case.json
+  s_0006fa0aacffc5::t_3d931f91f91343 1-464
+test/cbom-corpus/cases/js-5015-issue/files/ec.jwk.json
+  s_0006fa0aacffc5::t_88e7299ba23519 1
+test/cbom-corpus/cases/js-5015-issue/files/ed25519.jwk.json
+  s_0006fa0aacffc5::t_4f435d59e58b43 1
+test/cbom-corpus/cases/js-5015-issue/files/from-setting.js
+  s_0006fa0aacffc5::t_7e8827d1b3d3cf 1-6
+test/cbom-corpus/cases/js-5015-issue/files/literal.js
+  s_0006fa0aacffc5::t_18cb61909f4b21 1-4
+test/cbom-corpus/cases/js-5015-issue/files/settings.json
+  s_0006fa0aacffc5::t_027bfa9cb691dc 1
+test/cbom-corpus/cases/js-5015-issue/files/signing.pem
+  s_0006fa0aacffc5::t_73574b890cba0d 1-5
+test/cbom-corpus/cases/js-negatives/case.json
+  s_0006fa0aacffc5::t_72e85ee2704aa6 1-109
+test/cbom-corpus/cases/js-negatives/files/crc.js
+  s_0006fa0aacffc5::t_02103962f47482 1-2
+test/cbom-corpus/cases/js-negatives/files/index.js
+  s_0006fa0aacffc5::t_6770d0a3175e49 1-19
+test/cbom-corpus/cases/js-negatives/files/unknown.js
+  s_0006fa0aacffc5::t_0e285b725ea31b 1-8
+test/cbom-corpus/cases/kotlin-259/case.json
+  s_0006fa0aacffc5::t_b9a628231cfb29 1-131
+test/cbom-corpus/cases/kotlin-259/files/build.gradle.kts
+  s_0006fa0aacffc5::t_4e137b392cd748 1-2
+test/cbom-corpus/cases/kotlin-259/files/settings.gradle.kts
+  s_0006fa0aacffc5::t_386482d38fdc4f 1
+test/cbom-corpus/cases/kotlin-259/files/src/main/kotlin/demo/Kpg.kt
+  s_0006fa0aacffc5::t_4a80d1fd734515 1-24
+test/cbom-corpus/cases/kotlin-negatives/case.json
+  s_0006fa0aacffc5::t_b1458ce5be937a 1-70
+test/cbom-corpus/cases/kotlin-negatives/files/build.gradle.kts
+  s_0006fa0aacffc5::t_68fc6d5a817e4e 1-2
+test/cbom-corpus/cases/kotlin-negatives/files/settings.gradle.kts
+  s_0006fa0aacffc5::t_a71a6d1428d8f7 1
+test/cbom-corpus/cases/kotlin-negatives/files/src/main/kotlin/demo/Names.kt
+  s_0006fa0aacffc5::t_4e28f7ea5629b9 1-22
+test/cbom-corpus/cases/py-negatives/case.json
+  s_0006fa0aacffc5::t_352db09dc40357 1-93
+test/cbom-corpus/cases/py-negatives/files/app.py
+  s_0006fa0aacffc5::t_ea7ccc562c0946 1-21
+test/cbom-corpus/cases/py-negatives/files/local_keys.py
+  s_0006fa0aacffc5::t_73b4a6fb277f91 1-6
+test/cbom-corpus/cases/rust-261/case.json
+  s_0006fa0aacffc5::t_8eb93fe5d5da84 1-165
+test/cbom-corpus/cases/rust-261/files/Cargo.lock
+  s_0006fa0aacffc5::t_11595cbd3dd585 1-706
+test/cbom-corpus/cases/rust-261/files/Cargo.toml
+  s_0006fa0aacffc5::t_07c6618e325ecb 1-10
+test/cbom-corpus/cases/rust-261/files/src/main.rs
+  s_0006fa0aacffc5::t_89a7cc4e15d538 1-20
+test/cbom-corpus/cases/rust-negatives/case.json
+  s_0006fa0aacffc5::t_760b17b0a30439 1-40
+test/cbom-corpus/cases/rust-negatives/files/Cargo.lock
+  s_0006fa0aacffc5::t_d57913f4705af8 1-197
+test/cbom-corpus/cases/rust-negatives/files/Cargo.toml
+  s_0006fa0aacffc5::t_cb7c55594cf93c 1-7
+test/cbom-corpus/cases/rust-negatives/files/src/main.rs
+  s_0006fa0aacffc5::t_829d4b43e7f24f 1-20
+test/cbom-corpus/cases/ts-primitives/case.json
+  s_0006fa0aacffc5::t_5863c85de0e20f 1-161
+test/cbom-corpus/cases/ts-primitives/files/index.ts
+  s_0006fa0aacffc5::t_6b119862373369 1-8
+test/cbom-corpus/corpus-manifest.json
+  s_0006fa0aacffc5::t_75a6888e642ed4 1-408
+test/cbom-corpus/corpus-manifest.schema.json
+  s_0006fa0aacffc5::t_eb84b3a43cba6f 1-55
+test/cbom-corpus/lib/cases.poku.js
+  s_0006fa0aacffc5::t_035e0aae933628 1-104
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "7b4fcb1efe149335637c31761f9bdd54141541d2",
+  "prompts": {},
+  "sessions": {
+    "s_0006fa0aacffc5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d3c4075b-78ba-4fe0-9c8d-5a3ae8ca2085",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
