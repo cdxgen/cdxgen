@@ -120,6 +120,8 @@ A skipped tool usually means a less complete dependency tree. The [build introsp
 | CocoaPods | Only trusted sources, or a lock file that lists every pod with a trusted source first | |
 | Container images | Write the registry host in image references. A name without one goes to Docker Hub or the unqualified search registries | |
 
+For Yarn, the settings of Yarn 1 (`.npmrc` and `.yarnrc`) and of Yarn 2 and later (`.yarnrc.yml`) are both checked, whatever `packageManager` or `devEngines.packageManager` says. cdxgen tells Corepack to ignore those fields, and a Yarn installed without Corepack does not read them, so either generation may be the one that runs. A registry that only one of them is configured with is given to the other for the run (`npm_config_registry` and the scope variables, or `YARN_NPM_REGISTRY_SERVER`). Yarn 2 and later has no variable for the registry of a scope, so a project that maps internal scopes in `.npmrc` or `.yarnrc` alone needs them in `npmScopes` too, or a trusted default registry.
+
 For Maven, cdxgen does not use Maven's remote repository filtering to make a run safe, because its group matching differs from pattern matching.
 
 ## Confining package tools
