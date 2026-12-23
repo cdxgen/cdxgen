@@ -1,0 +1,23 @@
+jsr.json
+  s_965021117f2c93::t_1ca9c7c4291635 33-35
+  s_965021117f2c93::t_af0c87efaf7461 30-32
+deno.json
+  s_965021117f2c93::t_1ca9c7c4291635 40-42
+  s_965021117f2c93::t_af0c87efaf7461 37-39
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "646f24d6773fd9ff393eec35e5da164cb15a356b",
+  "prompts": {},
+  "sessions": {
+    "s_965021117f2c93": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1d9d0a60-b00d-4e8a-b40b-5dd40905a130",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
