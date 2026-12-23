@@ -1,3 +1,39 @@
+lib/cli/composerVendor.poku.js
+  s_965021117f2c93::t_257d89f8015185 1-326
+types/lib/ecosystems/parsers-misc.d.ts
+  s_965021117f2c93::t_257d89f8015185 392-415
+lib/managers/docker.js
+  s_965021117f2c93::t_257d89f8015185 3910-3914
+data/remediations.json
+  s_965021117f2c93::t_257d89f8015185 1413-1436
+agent-plugin/skills/sbom-fidelity-loop/SKILL.md
+  s_965021117f2c93::t_257d89f8015185 26
+lib/ecosystems/caxa.js
+  s_965021117f2c93::t_257d89f8015185 14,17-21,449,466-488
+docs/PROJECT_TYPES.md
+  s_965021117f2c93::t_257d89f8015185 39,118
+test/data/composer-vendor-repotest/wp-content/plugins/demo-forms/demo-forms.php
+  s_965021117f2c93::t_257d89f8015185 1-5
+lib/ecosystems/parsers-misc.js
+  s_965021117f2c93::t_257d89f8015185 24,7297-7508,7525,7534-7546,7549-7601,7603-7623,7626-7627
+lib/cli/index.js
+  s_965021117f2c93::t_257d89f8015185 56,2463
+.agents/skills/sbom-fidelity-loop/SKILL.md
+  s_965021117f2c93::t_257d89f8015185 26
+types/lib/ecosystems/composerVendor.d.ts
+  s_965021117f2c93::t_257d89f8015185 1-38
+lib/ecosystems/caxa.poku.js
+  s_965021117f2c93::t_257d89f8015185 432-460
+.github/workflows/repotests.yml
+  s_965021117f2c93::t_257d89f8015185 52,1619-1630
+lib/cli/managedBom.js
+  s_965021117f2c93::t_257d89f8015185 57,84,1821-1951,1978-1994,1996-2033,2041-2054,2075-2080,2084-2086,2091-2115,2168,2199-2212,2223-2228,2246,2252,2255-2264,2303-2306,2378-2386,2388,2398,2419
+lib/ecosystems/composerVendor.js
+  s_965021117f2c93::t_257d89f8015185 1-94
+docs/INTROSPECTION.md
+  s_965021117f2c93::t_257d89f8015185 107
+lib/ecosystems/parsers-misc.poku.js
+  s_965021117f2c93::t_257d89f8015185 7038-7130
 ---
 {
   "schema_version": "authorship/3.0.0",
