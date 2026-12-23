@@ -1,0 +1,60 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Order sizes of curves and finite-field groups",
+  "description": "orderBits is the bit length of n, the prime order of the subgroup the base point generates (n in SEC 1, L in RFC 8032, q for a finite-field group), which is the modulus of signature scalar arithmetic. It is not the size of the whole group of a curve with a cofactor h, whose order is h times n.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["lastUpdated", "sources", "ellipticCurves", "namedGroups"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "$comment": { "type": "string" },
+    "lastUpdated": { "type": "string" },
+    "sources": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["document", "url"],
+        "properties": {
+          "document": { "type": "string", "minLength": 1 },
+          "url": { "type": "string", "pattern": "^https://" }
+        }
+      }
+    },
+    "ellipticCurves": {
+      "description": "Keyed by the ellipticCurve value of the CycloneDX registry, such as nist/P-521.",
+      "type": "object",
+      "additionalProperties": { "$ref": "#/definitions/entry" }
+    },
+    "namedGroups": {
+      "description": "Named finite-field Diffie-Hellman groups, keyed by group name, such as ffdhe2048.",
+      "type": "object",
+      "additionalProperties": { "$ref": "#/definitions/entry" }
+    }
+  },
+  "definitions": {
+    "entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["orderBits", "source"],
+      "properties": {
+        "orderBits": {
+          "description": "The bit length of the prime order of the subgroup the base point or generator generates.",
+          "type": "integer",
+          "minimum": 100,
+          "maximum": 8192
+        },
+        "source": {
+          "description": "A key of sources.",
+          "type": "string"
+        },
+        "aliases": {
+          "description": "Other names of a finite-field group. Aliases of curves are those of cryptography-defs.json.",
+          "type": "array",
+          "items": { "type": "string" },
+          "uniqueItems": true
+        }
+      }
+    }
+  }
+}
