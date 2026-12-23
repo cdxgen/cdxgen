@@ -1,0 +1,20 @@
+data/ssh-key-exchange-defaults.json
+  s_0006fa0aacffc5::t_61ce0cc4444540 358-359,387-388,494,505,511-538,543,545,565,602
+  s_0006fa0aacffc5::t_d4907f2eb44a96 593-594
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "d67274c61b53ccce0c84ca60cb70cdfebc69918c",
+  "prompts": {},
+  "sessions": {
+    "s_0006fa0aacffc5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d3c4075b-78ba-4fe0-9c8d-5a3ae8ca2085",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
