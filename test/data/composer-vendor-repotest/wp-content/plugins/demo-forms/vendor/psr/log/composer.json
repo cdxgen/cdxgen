@@ -1,0 +1,1 @@
+{ "name": "psr/log", "require": { "php": ">=8.0.0" } }

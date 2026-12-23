@@ -63,56 +63,62 @@ export type DetectedApplication = {
 };
 /**
  * The applications cdxgen knows. `pattern` captures the version in its last
- * group. An application without a pattern keeps the whole file as its version.
- * `vendor` is a second line the version file must hold, and `composerName` the
+ * group, and a list of patterns lists the ways releases have declared it. An
+ * application without a pattern keeps the whole file as its version.
+ * `headBytes` reads only the start of a version file.
+ * `marker` is a second line the version file must hold, and `composerName` the
  * name the composer.json of the application must declare.
  */
 export declare const PHP_APPLICATIONS: ({
     name: string;
     versionFile: string;
-    pattern: RegExp;
+    pattern: RegExp[];
     repository: string[];
     manifestNames: {
         composer: string[];
         npm: string[];
     };
-    vendor?: undefined;
+    marker?: undefined;
+    headBytes?: undefined;
     composerName?: undefined;
 } | {
     name: string;
     versionFile: string;
     pattern: RegExp;
-    vendor: RegExp;
+    marker: RegExp;
     repository: string[];
     manifestNames: {
         npm: string[];
         composer?: undefined;
     };
+    headBytes?: undefined;
     composerName?: undefined;
 } | {
     name: string;
     versionFile: string;
     pattern: RegExp;
-    vendor: RegExp;
+    marker: RegExp;
     repository: string[];
     manifestNames: {
         composer: string[];
         npm?: undefined;
     };
+    headBytes?: undefined;
     composerName?: undefined;
 } | {
-    vendor?: undefined;
     name: string;
     versionFile: string;
     pattern: RegExp;
-    composerName: string;
+    marker: RegExp;
     repository: string[];
     manifestNames: {
         composer: string[];
         npm: string[];
     };
+    headBytes?: undefined;
+    composerName?: undefined;
 } | {
-    vendor?: undefined;
+    marker?: undefined;
     name: string;
     versionFile: string;
     pattern: RegExp;
@@ -121,9 +127,23 @@ export declare const PHP_APPLICATIONS: ({
         npm?: undefined;
         composer: string[];
     };
+    headBytes?: undefined;
     composerName?: undefined;
 } | {
-    vendor?: undefined;
+    marker?: undefined;
+    name: string;
+    versionFile: string;
+    headBytes: number;
+    pattern: RegExp;
+    repository: string[];
+    manifestNames: {
+        npm?: undefined;
+        composer: string[];
+    };
+    composerName?: undefined;
+} | {
+    marker?: undefined;
+    headBytes?: undefined;
     pattern?: undefined;
     name: string;
     versionFile: string;

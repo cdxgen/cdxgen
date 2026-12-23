@@ -127,6 +127,21 @@ Occurrence evidence is read from the two slices atom writes in one run:
   occurrences from the callsites slice alone yet; a language switches once its callsites evidence
   is known to keep the coverage the usages slice adds.
 
+For PHP, Python and Ruby, a claim covers a name when it equals it or ends on a namespace or
+member boundary of it, so `requests` does not claim `requests_oauthlib`, and only the longest
+covering claim counts: `zope.interface` wins over `zope`. A PHP PSR-0 prefix such as `Twig_` covers
+`Twig_Environment`. The `usages` slice credits every package sharing that longest claim, while a
+`callsites` record with a shared claim is left unattributed. For Ruby, the `usages` slice also
+credits the gems whose claims are nested below the name. An empty namespace claims nothing.
+
+A PHP project with an installed vendor directory (`vendor`, or `config.vendor-dir` of
+`composer.json`) is resolved the way composer's autoloader does it: `evinse` reads
+`composer/installed.json`, tries the longest PSR-4 or PSR-0 prefix of a class first, falls back to
+shorter ones while the class file does not exist, and credits the package that holds the file.
+`laravel/ui` declares `Illuminate\Foundation\Auth\`, so without the files
+`Illuminate\Foundation\Auth\User` is credited to it and not to `laravel/framework`. PHP is never
+run, and no file outside the project is read.
+
 When the lock file installs more than one version of an npm package, an occurrence belongs only to
 the version the file loads. With `package-lock.json`, cdxgen follows Node.js resolution: it walks
 up from the file's directory to the first `node_modules/<name>` the lock file installs, so a copy
