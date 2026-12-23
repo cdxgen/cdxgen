@@ -107,8 +107,8 @@ A skipped tool usually means a less complete dependency tree. The [build introsp
 | --- | --- | --- |
 | npm, pnpm, Yarn, Bun, Deno | Give each internal scope a trusted registry in `.npmrc`. An unscoped internal name needs a trusted default registry | Lifecycle scripts |
 | pip, uv, Poetry, pdm, Pipenv, conda | pip: one trusted `index-url` and no public `extra-index-url`. uv: an `explicit = true` index with `tool.uv.sources`. Poetry: a source with priority `explicit` | Build backends and `setup.py` |
-| Maven | A mirror in `settings.xml` with `<mirrorOf>*</mirrorOf>` or `external:*` on a trusted host, or `MAVEN_CENTRAL_MIRROR` naming one. cdxgen then writes the mirror for the run, so that host has to serve every artifact the build needs | Build extensions, plugins and the wrapper script |
-| Gradle | Nothing. cdxgen adds an init script that keeps internal groups away from untrusted repositories. It needs Gradle 6 or later | Build scripts, tasks that download by URL, other Gradle processes started by the build |
+| Maven | A mirror in `settings.xml` with `<mirrorOf>*</mirrorOf>` or `external:*` on a trusted host, or `MAVEN_CENTRAL_MIRROR` naming one. cdxgen then writes the mirror for the run, so that host has to serve every artifact the build needs. Without such a mirror, see [Maven repository filtering](#maven-repository-filtering) | Code that extensions, plugins and the wrapper script run |
+| Gradle | Nothing. cdxgen adds an init script that keeps internal groups away from untrusted repositories. It needs Gradle 6 or later | Build scripts, tasks that download by URL, other Gradle processes and Tooling API builds that the build starts |
 | sbt | A repositories file that lists only trusted hosts. With sbt 2, pass `--server`. A build that sets resolver keys such as `externalResolvers` is skipped | The build definition can open its own connections or replace resolvers |
 | Mill, Leiningen, Clojure CLI, Bazel, scala-cli | No configuration can be shown safe, so these are skipped | |
 | Go | Set `GOPRIVATE` or give golang patterns. cdxgen sets `GOPRIVATE`, `GONOPROXY` and `GONOSUMDB` for the run | |
@@ -120,7 +120,23 @@ A skipped tool usually means a less complete dependency tree. The [build introsp
 | CocoaPods | Only trusted sources, or a lock file that lists every pod with a trusted source first | |
 | Container images | Write the registry host in image references. A name without one goes to Docker Hub or the unqualified search registries | |
 
-For Maven, cdxgen does not use Maven's remote repository filtering to make a run safe, because its group matching differs from pattern matching.
+### Maven repository filtering
+
+Without a mirror on a trusted host, Maven 3.10 and Maven 4.0.0-rc-7 can still be made safe. cdxgen turns on Maven's remote repository filtering for the run, with rule files in a temporary directory:
+
+- A repository or mirror on a trusted host serves every group.
+- Central and every other repository of your settings and of the project's POMs serve every group except the internal ones.
+- A repository that only the POM of a dependency or of a remote parent declares is not asked at all. Declare it in `settings.xml` or in the project if the build needs it.
+
+This needs all of the following, and the run is skipped otherwise:
+
+- Every Maven pattern ends where a part of the group ends: `pkg:maven/com.acme.` (groups below `com.acme`), `pkg:maven/com.acme/` (the group `com.acme` itself) or `pkg:maven/com.acme:core`. Give the first two to cover a group and everything below it. `pkg:maven/com.acme` also matches `com.acmeinc`, which Maven's filter cannot express. A group may have at most 16 letters, because every spelling in upper and lower case is listed.
+- cdxgen runs `mvn` from an installed Maven, not the wrapper or the daemon. cdxgen prefers the `mvnw` of a project that has one, so such a project needs a mirror.
+- No setting, property file, variable or argument mentions `aether.remoteRepositoryFilter` or the repository key functions, since a profile in `settings.xml` can switch the filter off for one repository. There is no `.mvn/maven.properties` and no `mavenrc` file with content.
+- Your local repository has no `groupId-*.txt` filter files in `.remoteRepositoryFilters`. Your prefix filter files keep working.
+- The system is not Windows.
+
+Maven 3.8 has no such filter. The filter of Maven 3.9 can only list the groups a repository may serve, and asks a repository that has no list about everything, so both need a mirror.
 
 ## Registry side
 
