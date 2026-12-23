@@ -13,9 +13,15 @@ made with ordinary keys in the form a token writes) and for the private key
 files. The `id_ed25519`, `id_rsa` and `id_mldsa44_ed25519` files are written by
 `ssh.MarshalPrivateKey`, and in `encrypted/` by
 `ssh.MarshalPrivateKeyWithPassphrase` with the passphrase the generator
-states. x/crypto writes no standalone ML-DSA or security-key private files, so
-those follow the layout of `PROTOCOL.key` with the real public key blob and
-filler text for the private section: they hold no private key.
+states. x/crypto writes no standalone ML-DSA or security-key private files, so those
+are built by hand on the layout of `PROTOCOL.key` with the real public key
+blob. The security-key files and the encrypted ML-DSA files have filler for the
+private section. The unencrypted ML-DSA files hold the throwaway seed in a
+section laid out like the composite key x/crypto writes, since no specification
+defines one. `lib/inventory/sshCertificates.poku.js` reads that seed, derives
+the key with `node:crypto`, checks that its public half is the one in the file
+and signs with it, so the files agree with FIPS 204. No independent SSH tool
+confirms the layout, and cdxgen never reads a private section.
 
 The principals, key ids, critical options, extensions, comments and private
 sections are sentinels that no output may hold.

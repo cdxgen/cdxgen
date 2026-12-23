@@ -123,21 +123,39 @@ func certificate(key ssh.PublicKey, signer ssh.Signer, kind uint32) *ssh.Certifi
 }
 
 // An OpenSSH private key file of a type x/crypto does not write: the public
-// section is the real public key, and the private section is filler, so the
-// file holds no key at all. PROTOCOL.key is the layout.
-func handMade(public []byte, encrypted bool) []byte {
+// section is the real public key, and the private section is what the caller
+// gives. PROTOCOL.key is the layout.
+func handMade(public, section []byte, encrypted bool) []byte {
 	cipher, kdf, options := "none", "none", []byte{}
 	if encrypted {
 		cipher, kdf = "aes256-ctr", "bcrypt"
 		options = join(str(seed("salt")[:16]), []byte{0, 0, 0, 16})
 	}
-	section := []byte(strings.Repeat("private-section-sentinel.", 8))
 	blob := join(
 		[]byte("openssh-key-v1\x00"),
 		str([]byte(cipher)), str([]byte(kdf)), str(options),
 		[]byte{0, 0, 0, 1}, str(public), str(section),
 	)
 	return pem.EncodeToMemory(&pem.Block{Type: "OPENSSH PRIVATE KEY", Bytes: blob})
+}
+
+// Filler for a private section that holds no key.
+func filler() []byte {
+	return []byte(strings.Repeat("private-section-sentinel.", 8))
+}
+
+// The private section of an ML-DSA key. No specification defines one, so it
+// follows the composite key x/crypto writes: two equal check numbers, the key
+// type, the public key, the 32 byte seed of FIPS 204 and the comment, padded
+// with 1, 2, 3 to the cipher block size.
+func mldsaSection(keyType string, public, seed []byte, comment string) []byte {
+	check := binary.BigEndian.AppendUint32(nil, 0x5eed5eed)
+	section := join(check, check, str([]byte(keyType)), str(public), str(seed),
+		str([]byte(comment)))
+	for pad := byte(1); len(section)%8 != 0; pad++ {
+		section = append(section, pad)
+	}
+	return section
 }
 
 type keyFacts struct {
@@ -191,8 +209,10 @@ func main() {
 		append(seed("composite mldsa"), seed("composite ed25519")...)))
 	marshalled("id_mldsa44_ed25519", composite, nil)
 
-	handPair := func(name string, key ssh.PublicKey, public crypto.PublicKey) {
-		pair(name, key, handMade(key.Marshal(), false), handMade(key.Marshal(), true))
+	handPair := func(name string, key ssh.PublicKey, public crypto.PublicKey, section []byte) {
+		// An encrypted section is opaque, so it stays filler.
+		pair(name, key, handMade(key.Marshal(), section, false),
+			handMade(key.Marshal(), filler(), true))
 		record(name, key, public)
 	}
 	parameters := map[string]mldsa.Parameters{
@@ -202,7 +222,16 @@ func main() {
 	for _, set := range []string{"44", "65", "87"} {
 		private := must(mldsa.NewPrivateKey(parameters[set], seed("private mldsa"+set)))
 		mldsaKeys[set] = private
-		handPair("id_mldsa"+set, must(ssh.NewPublicKey(private.Public())), private.Public())
+		sshKey := must(ssh.NewPublicKey(private.Public()))
+		raw := private.PublicKey().Bytes()
+		section := mldsaSection(sshKey.Type(), raw, private.Bytes(),
+			"dev@comment-private-marker")
+		handPair("id_mldsa"+set, sshKey, private.Public(), section)
+		// The seed must never be in an output, in any spelling.
+		encoded := base64.StdEncoding.EncodeToString(section)
+		secrets = append(secrets, fmt.Sprintf("%x", private.Bytes()),
+			base64.StdEncoding.EncodeToString(private.Bytes()),
+			encoded[len(encoded)-96:len(encoded)-48])
 	}
 
 	skEdPrivate := ed25519.NewKeyFromSeed(seed("sk ed25519"))
@@ -211,7 +240,7 @@ func main() {
 		str(skEdPrivate.Public().(ed25519.PublicKey)),
 		str([]byte(skApplication)),
 	)))
-	handPair("id_ed25519_sk", skEd, nil)
+	handPair("id_ed25519_sk", skEd, nil, filler())
 	skEcPrivate := must(ecdsa.ParseRawPrivateKey(elliptic.P256(), seed("sk ecdsa")))
 	skEc := must(ssh.ParsePublicKey(join(
 		str([]byte("sk-ecdsa-sha2-nistp256@openssh.com")),
@@ -219,7 +248,7 @@ func main() {
 		str(must(skEcPrivate.PublicKey.Bytes())),
 		str([]byte(skApplication)),
 	)))
-	handPair("id_ecdsa_sk", skEc, nil)
+	handPair("id_ecdsa_sk", skEc, nil, filler())
 
 	// Certificates of the types ssh-keygen 9.9 cannot sign.
 	mldsaSigner := func(set string) ssh.Signer {
