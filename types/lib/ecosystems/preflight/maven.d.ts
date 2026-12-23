@@ -3,22 +3,18 @@
  *
  * Maven asks every repository it knows about an artifact: the ones of the
  * settings, of the POM, of its parents, of active profiles and of the POMs of
- * dependencies. Only a mirror in the settings reaches all of them, so a run is
- * safe when the effective settings send every repository to a trusted host and
- * no mirror sends any to another one. When they do not, and
+ * dependencies. A mirror in the settings reaches all of them, so a run is safe
+ * when the effective settings send every repository to a trusted host and no
+ * mirror sends any to another one. When they do not, and
  * `MAVEN_CENTRAL_MIRROR` or `MAVEN_CENTRAL_URL` names a repository on a
  * trusted host, the run gets a temporary copy of the user's settings with a
- * mirror of everything added. Anything else is unsafe.
- *
- * Remote repository filtering of Maven Resolver is not used. Its group filter
- * compares group ids case-sensitively and by whole segments, while a pattern
- * ignores case and may end inside a segment, and it takes one file per
- * repository id, so a repository that only a dependency's POM declares would
- * not be filtered.
+ * mirror of everything added. Without one, Maven 3.10 and later can be told
+ * which repositories to leave the internal groups out of; see
+ * `mavenRepositoryFilter.js`. Anything else is unsafe.
  *
  * What this cannot cover: build extensions, plugins and the wrapper script are
  * programs, and one that opens its own connections is not bound by the
- * settings.
+ * settings or the filter.
  */
 import "../../core/directoryOrder.js";
 /**
