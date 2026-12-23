@@ -18,29 +18,8 @@
       "case": "cfg-haproxy",
       "variant": "default",
       "type": "missed",
-      "key": "tls-group-x25519-haproxy-haproxy-cfg",
-      "reason": "The HAProxy reader reads neither ssl-default-bind-curves nor ssl-max-ver."
-    },
-    {
-      "case": "cfg-haproxy",
-      "variant": "default",
-      "type": "missed",
-      "key": "tls-group-x25519mlkem768-haproxy-haproxy-cfg",
-      "reason": "The HAProxy reader reads neither ssl-default-bind-curves nor ssl-max-ver."
-    },
-    {
-      "case": "cfg-haproxy",
-      "variant": "default",
-      "type": "missed",
       "key": "tls-version-1-3-haproxy-haproxy-cfg",
-      "reason": "The HAProxy reader reads neither ssl-default-bind-curves nor ssl-max-ver."
-    },
-    {
-      "case": "cfg-haproxy",
-      "variant": "default",
-      "type": "rule-missed",
-      "key": "PQC-004|tls-group-x25519mlkem768-haproxy-haproxy-cfg,tls-group-x25519-haproxy-haproxy-cfg",
-      "reason": "The HAProxy reader reads neither ssl-default-bind-curves nor ssl-max-ver."
+      "reason": "The HAProxy reader does not read ssl-max-ver."
     },
     {
       "case": "cfg-ingress",

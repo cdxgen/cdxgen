@@ -1,0 +1,103 @@
+{
+  "id": "js-4962-options",
+  "title": "secureOptions, parameters and hybrid groups in JavaScript (issue 4962)",
+  "types": [
+    "js"
+  ],
+  "producers": [
+    "js"
+  ],
+  "truth": "Node.js 24 handshakes for the versions a server accepts and a client offers with SSL_OP_NO_TLSv1_1; RFC 9954 and the X25519MLKEM768 IANA entry for the halves of the group; NIST CSOR for the ML-KEM-768 OID. Labels written from the source by hand. https://github.com/cdxgen/cdxgen/issues/4962",
+  "requires": [
+    "atom"
+  ],
+  "labels": [
+    {
+      "id": "tls-version-1-0-server-7",
+      "kind": "protocol-setting",
+      "name": "1.0",
+      "protocol": "tls",
+      "setting": "version",
+      "file": "server.js",
+      "line": 7
+    },
+    {
+      "id": "tls-version-1-2-server-7",
+      "kind": "protocol-setting",
+      "name": "1.2",
+      "protocol": "tls",
+      "setting": "version",
+      "file": "server.js",
+      "line": 7
+    },
+    {
+      "id": "tls-version-1-3-server-7",
+      "kind": "protocol-setting",
+      "name": "1.3",
+      "protocol": "tls",
+      "setting": "version",
+      "file": "server.js",
+      "line": 7
+    },
+    {
+      "id": "tls-version-1-0-client-4",
+      "kind": "protocol-setting",
+      "name": "1.0",
+      "protocol": "tls",
+      "setting": "version",
+      "file": "client.js",
+      "line": 4
+    },
+    {
+      "id": "tls-group-x25519mlkem768-hybrid-3",
+      "kind": "protocol-setting",
+      "name": "X25519MLKEM768",
+      "protocol": "tls",
+      "setting": "group",
+      "file": "hybrid.js",
+      "line": 3,
+      "quantumVulnerable": false
+    },
+    {
+      "id": "alg-x25519mlkem768-hybrid-3",
+      "kind": "algorithm",
+      "name": "X25519MLKEM768",
+      "file": "hybrid.js",
+      "line": 3,
+      "quantumVulnerable": false
+    },
+    {
+      "id": "alg-ml-kem-768-hybrid-3",
+      "kind": "algorithm",
+      "name": "ML-KEM-768",
+      "file": "hybrid.js",
+      "line": 3,
+      "oid": "2.16.840.1.101.3.4.4.2",
+      "quantumVulnerable": false
+    },
+    {
+      "id": "alg-x25519-hybrid-3",
+      "kind": "algorithm",
+      "name": "X25519",
+      "file": "hybrid.js",
+      "line": 3,
+      "oid": "1.3.101.110",
+      "quantumVulnerable": true,
+      "curve": "X25519"
+    }
+  ],
+  "rules": [
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-ml-kem-768-hybrid-3"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-x25519-hybrid-3"
+      ]
+    }
+  ]
+}

@@ -98,6 +98,14 @@
       "name": "ECDSA",
       "file": "haproxy/haproxy.cfg",
       "quantumVulnerable": true
+    },
+    {
+      "id": "alg-ml-kem-768-haproxy-haproxy-cfg",
+      "kind": "algorithm",
+      "name": "ML-KEM-768",
+      "file": "haproxy/haproxy.cfg",
+      "oid": "2.16.840.1.101.3.4.4.2",
+      "quantumVulnerable": false
     }
   ],
   "absent": [
@@ -166,6 +174,12 @@
         "alg-ecdsa-haproxy-haproxy-cfg"
       ],
       "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-ml-kem-768-haproxy-haproxy-cfg"
+      ]
     }
   ]
 }

@@ -52,6 +52,23 @@
       "curve": "P384",
       "quantumVulnerable": true,
       "optional": true
+    },
+    {
+      "id": "alg-ml-kem-768-apache2-apache2-conf",
+      "kind": "algorithm",
+      "name": "ML-KEM-768",
+      "file": "apache2/apache2.conf",
+      "oid": "2.16.840.1.101.3.4.4.2",
+      "quantumVulnerable": false
+    },
+    {
+      "id": "alg-x25519-apache2-apache2-conf",
+      "kind": "algorithm",
+      "name": "X25519",
+      "file": "apache2/apache2.conf",
+      "oid": "1.3.101.110",
+      "curve": "X25519",
+      "quantumVulnerable": true
     }
   ],
   "absent": [
@@ -74,6 +91,24 @@
         "alg-x25519mlkem768-apache2-apache2-conf"
       ],
       "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-ml-kem-768-apache2-apache2-conf"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-x25519-apache2-apache2-conf"
+      ]
+    },
+    {
+      "rule": "PQC-001",
+      "labels": [
+        "alg-ecdh-p384-apache2-apache2-conf"
+      ]
     }
   ]
 }

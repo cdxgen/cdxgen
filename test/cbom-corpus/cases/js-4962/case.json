@@ -193,6 +193,23 @@
       "setting": "version",
       "file": "client.js",
       "line": 6
+    },
+    {
+      "id": "alg-x25519mlkem768-modern-8",
+      "kind": "algorithm",
+      "name": "X25519MLKEM768",
+      "file": "modern.js",
+      "line": 8,
+      "quantumVulnerable": false
+    },
+    {
+      "id": "alg-ml-kem-768-modern-8",
+      "kind": "algorithm",
+      "name": "ML-KEM-768",
+      "file": "modern.js",
+      "line": 8,
+      "oid": "2.16.840.1.101.3.4.4.2",
+      "quantumVulnerable": false
     }
   ],
   "absent": [
@@ -247,6 +264,12 @@
       "labels": [
         "alg-x25519-server-3",
         "alg-x25519-modern-8"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-ml-kem-768-modern-8"
       ]
     }
   ]
