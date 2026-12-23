@@ -1,0 +1,129 @@
+bin/aibom.js
+  s_a7f6131f87245a::t_784370007fbaed 4-5
+bin/audit.js
+  s_a7f6131f87245a::t_479f7aff186702 3-4
+bin/cbom.js
+  s_a7f6131f87245a::t_f318799edef9ed 4-5
+bin/cdxgen-secure.js
+  s_a7f6131f87245a::t_a28e2c85512a5d 9-13
+bin/cdxgen.js
+  s_a7f6131f87245a::t_1d9901c903f581 2-3
+bin/convert.js
+  s_a7f6131f87245a::t_d7105edbc0dc4d 3-4
+bin/evinse.js
+  s_a7f6131f87245a::t_dfe3682492e1bf 4-5
+bin/hbom.js
+  s_a7f6131f87245a::t_b764f810b22757 2-3
+bin/obom.js
+  s_a7f6131f87245a::t_577682d5460887 4-5
+bin/repl.js
+  s_a7f6131f87245a::t_c34a79aa7f8665 3-4
+bin/saasbom.js
+  s_a7f6131f87245a::t_c4c0089450869c 4-5
+bin/sign.js
+  s_a7f6131f87245a::t_7cad076e3f9cf9 3-4
+bin/spdxgen.js
+  s_a7f6131f87245a::t_844bf4cec75f06 4-5
+bin/tracebom.js
+  s_a7f6131f87245a::t_ab084be5b38308 2-3
+bin/validate.js
+  s_a7f6131f87245a::t_9a781202ac082b 19-20
+bin/verify.js
+  s_a7f6131f87245a::t_810e38d43ad973 3-4
+lib/cli/index.js
+  s_a7f6131f87245a::t_4738284ea01748 1-2
+lib/core/directoryOrder.js
+  s_a7f6131f87245a::t_09573ccda31279 1-61
+lib/core/directoryOrder.poku.js
+  s_a7f6131f87245a::t_3bb325e648726b 1-110
+types/bin/aibom.d.ts
+  s_a7f6131f87245a::t_e30d592d03158c 2
+types/bin/aibom.d.ts.map
+  s_a7f6131f87245a::t_e53ce93932eb7a 1
+types/bin/audit.d.ts
+  s_a7f6131f87245a::t_ce30b1800fc03b 2
+types/bin/audit.d.ts.map
+  s_a7f6131f87245a::t_9a22b802288040 1
+types/bin/cbom.d.ts
+  s_a7f6131f87245a::t_ca24fb9e8e35b7 2
+types/bin/cbom.d.ts.map
+  s_a7f6131f87245a::t_db1e6908b4fbd1 1
+types/bin/cdxgen-secure.d.ts
+  s_a7f6131f87245a::t_319e8f01d8cd79 2
+types/bin/cdxgen-secure.d.ts.map
+  s_a7f6131f87245a::t_05dd0c4812bc3b 1
+types/bin/cdxgen.d.ts
+  s_a7f6131f87245a::t_b38231a0c1f9ee 2
+types/bin/cdxgen.d.ts.map
+  s_a7f6131f87245a::t_d9b358a28493a5 1
+types/bin/convert.d.ts
+  s_a7f6131f87245a::t_f40476167d5a2c 2
+types/bin/convert.d.ts.map
+  s_a7f6131f87245a::t_e71d43ec1ed28a 1
+types/bin/evinse.d.ts
+  s_a7f6131f87245a::t_db4a8415d27f90 2
+types/bin/evinse.d.ts.map
+  s_a7f6131f87245a::t_c3e631de38d00b 1
+types/bin/hbom.d.ts
+  s_a7f6131f87245a::t_599c1e3341dde7 2
+types/bin/hbom.d.ts.map
+  s_a7f6131f87245a::t_a14f17bf0d9f7c 1
+types/bin/obom.d.ts
+  s_a7f6131f87245a::t_80d20b5ed6dad0 2
+types/bin/obom.d.ts.map
+  s_a7f6131f87245a::t_f2f7f418f14f79 1
+types/bin/repl.d.ts
+  s_a7f6131f87245a::t_ee02ef11083126 2
+types/bin/repl.d.ts.map
+  s_a7f6131f87245a::t_8031c2d7aed96e 1
+types/bin/saasbom.d.ts
+  s_a7f6131f87245a::t_3910b03d63ad24 2
+types/bin/saasbom.d.ts.map
+  s_a7f6131f87245a::t_723aa5ba73f82c 1
+types/bin/sign.d.ts
+  s_a7f6131f87245a::t_8f0fdf1dec5d54 2
+types/bin/sign.d.ts.map
+  s_a7f6131f87245a::t_85f1fcb5d2dcbc 1
+types/bin/spdxgen.d.ts
+  s_a7f6131f87245a::t_8303e9292d20ad 2
+types/bin/spdxgen.d.ts.map
+  s_a7f6131f87245a::t_5870f6350767bf 1
+types/bin/tracebom.d.ts
+  s_a7f6131f87245a::t_f99dab694e79d1 2
+types/bin/tracebom.d.ts.map
+  s_a7f6131f87245a::t_a9dc956d67aa6a 1
+types/bin/validate.d.ts
+  s_a7f6131f87245a::t_23fa173862cdd7 17
+types/bin/validate.d.ts.map
+  s_a7f6131f87245a::t_f99b9417924d0e 1
+types/bin/verify.d.ts
+  s_a7f6131f87245a::t_ef56fabc53651e 2
+types/bin/verify.d.ts.map
+  s_a7f6131f87245a::t_fefcf20fc15bca 1
+types/lib/cli/index.d.ts
+  s_a7f6131f87245a::t_18ab9f5c14f4f1 1
+types/lib/cli/index.d.ts.map
+  s_a7f6131f87245a::t_534d590225030b 1
+types/lib/core/directoryOrder.d.ts
+  s_a7f6131f87245a::t_b068f479b29ff8 1-18
+types/lib/core/directoryOrder.d.ts.map
+  s_a7f6131f87245a::t_632a2bdc4bdb85 1
+types/lib/inventory/atomUtils.d.ts.map
+  s_a7f6131f87245a::t_011edae20f0552 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "72762a7b83cf92fc681e93fce3d1da573f9cc761",
+  "prompts": {},
+  "sessions": {
+    "s_a7f6131f87245a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f70b0f6f-c733-4831-ba9c-fb06a34a44c6",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
