@@ -1,0 +1,22 @@
+test/internal-packages/hermetic/README.md
+  s_0006fa0aacffc5::t_90750c2d732932 1-36
+test/internal-packages/hermetic/cases.js
+  s_0006fa0aacffc5::t_c360a5033c5a44 126-172,174-180,192-205,839
+  s_0006fa0aacffc5::t_b02a86e7ed3e4d 173
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "d0e0dc51a7b5ae781b3712b7538280ff407a9731",
+  "prompts": {},
+  "sessions": {
+    "s_0006fa0aacffc5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d3c4075b-78ba-4fe0-9c8d-5a3ae8ca2085",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
