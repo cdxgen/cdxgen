@@ -1,0 +1,35 @@
+lib/inventory/tlsSourceSettings.poku.js
+  s_0006fa0aacffc5::t_69b3ee7e7be71a 1-529
+  s_0006fa0aacffc5::t_79e8594e35cc81 530
+lib/inventory/tlsSourceSettings.js
+  s_0006fa0aacffc5::t_f12c0a9ce45226 1-1418
+  s_0006fa0aacffc5::t_bda7f156f3126c 1419-1504
+data/tls-cipher-suites.json
+  s_0006fa0aacffc5::t_8ef0177feb65f7 1-179
+docs/CUSTOM_PROPERTIES.md
+  s_0006fa0aacffc5::t_ca4ba242bc9cdc 2272,2934
+lib/inventory/analyzer.js
+  s_0006fa0aacffc5::t_91fa15701ab998 63,11613-11617,11621
+lib/inventory/analyzer.poku.js
+  s_0006fa0aacffc5::t_60dcdfe43bce1b 5066,5076-5078,5080-5083,5088
+lib/inventory/cbomutils.js
+  s_0006fa0aacffc5::t_0ada68ba1d5aac 41-42,45-46,49-53,1581-1590,1592-1594,1605,1638-1639,1641-1643,1646,1649-1656,1663-1666,1668-1702,1704-1717,1719-1725,1727-1749,1751,1753-1759
+lib/inventory/tlsGroupConfig.js
+  s_0006fa0aacffc5::t_00c6e99f9505e8 1874-1908
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "c99d09413df19ea0614430e7ee038b647da06946",
+  "prompts": {},
+  "sessions": {
+    "s_0006fa0aacffc5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d3c4075b-78ba-4fe0-9c8d-5a3ae8ca2085",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
