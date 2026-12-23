@@ -1,0 +1,79 @@
+{
+  "id": "cfg-lines-4962",
+  "title": "nginx directives on one line and an HAProxy file outside its directory (issue 4962)",
+  "types": [
+    "js"
+  ],
+  "producers": [
+    "config"
+  ],
+  "truth": "nginx ssl_protocols, ssl_ecdh_curve and configuration inheritance; HAProxy bind options ssl-max-ver and ecdhe. Labels written from the files by hand. https://github.com/cdxgen/cdxgen/issues/4962",
+  "labels": [
+    {
+      "id": "tls-version-nginx",
+      "kind": "protocol-setting",
+      "name": "1.3",
+      "protocol": "tls",
+      "setting": "version",
+      "file": "nginx/site.conf"
+    },
+    {
+      "id": "tls-group-nginx",
+      "kind": "protocol-setting",
+      "name": "secp384r1",
+      "protocol": "tls",
+      "setting": "group",
+      "file": "nginx/site.conf",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "alg-nginx",
+      "kind": "algorithm",
+      "name": "ECDH-P384",
+      "file": "nginx/site.conf",
+      "oid": "1.3.132.1.12",
+      "curve": "P384",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "tls-version-haproxy",
+      "kind": "protocol-setting",
+      "name": "1.2",
+      "protocol": "tls",
+      "setting": "version",
+      "file": "deploy/haproxy.cfg"
+    },
+    {
+      "id": "tls-group-haproxy",
+      "kind": "protocol-setting",
+      "name": "secp521r1",
+      "protocol": "tls",
+      "setting": "group",
+      "file": "deploy/haproxy.cfg",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "alg-haproxy",
+      "kind": "algorithm",
+      "name": "ECDH-P521",
+      "file": "deploy/haproxy.cfg",
+      "oid": "1.3.132.1.12",
+      "curve": "P521",
+      "quantumVulnerable": true
+    }
+  ],
+  "rules": [
+    {
+      "rule": "PQC-001",
+      "labels": [
+        "alg-nginx"
+      ]
+    },
+    {
+      "rule": "PQC-001",
+      "labels": [
+        "alg-haproxy"
+      ]
+    }
+  ]
+}

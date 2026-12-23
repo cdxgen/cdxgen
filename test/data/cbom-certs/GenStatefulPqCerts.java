@@ -7,12 +7,12 @@
 //
 // Issued certificates:
 //   Self-signed roots, notBefore 2026-12-10, notAfter 2040-06-30:
-//     hss-lms-root xmss-root xmssmt-root hashslhdsa-root hashmlddsa65-root
+//     hss-lms-root xmss-root xmssmt-root hashslhdsa-root hashmldsa65-root
 //     sm2-root sm3rsa-root ecdsa-p384-root (the classical control)
 //   ML-DSA-65 leaves under each root, notAfter 2032-12-31:
-//     hss-lms-mlddsa65-leaf xmss-mlddsa65-leaf xmssmt-mlddsa65-leaf
-//     hashslhdsa-mlddsa65-leaf hashmlddsa65-mlddsa65-leaf
-//     ecdsa-p384-mlddsa65-leaf (the control leaf)
+//     hss-lms-mldsa65-leaf xmss-mldsa65-leaf xmssmt-mldsa65-leaf
+//     hashslhdsa-mldsa65-leaf hashmldsa65-mldsa65-leaf
+//     ecdsa-p384-mldsa65-leaf (the control leaf)
 //   Leaves keyed and signed with one scheme, notAfter 2032-12-31:
 //     lms-lms-leaf xmss-xmss-leaf xmssmt-xmssmt-leaf sm2-leaf
 //
