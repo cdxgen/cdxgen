@@ -1,0 +1,35 @@
+ci/Dockerfile-deno
+  s_0006fa0aacffc5::t_69ac2d3468f1ae 114
+deno.json
+  s_0006fa0aacffc5::t_1526f6e771aaa4 103
+lib/inventory/atomUtils.poku.js
+  s_3e1709ebd3e8c3::t_e4e69c854e95b8 766-772
+package.json
+  s_0006fa0aacffc5::t_85d8998ff16150 181
+pnpm-lock.yaml
+  s_0006fa0aacffc5::t_cda62a727b2d49 286-287,351-352,356-357,359-360,365-366,371-372,377-378,388-389,393-394,398-399,1405,1408,1411,1414,1417,1420,1440,1443,1446,1448-1455
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "36fc6b163fd4d37c3128e6761c9f08a5878c0c7d",
+  "prompts": {},
+  "sessions": {
+    "s_0006fa0aacffc5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d3c4075b-78ba-4fe0-9c8d-5a3ae8ca2085",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    },
+    "s_3e1709ebd3e8c3": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "cadd2321-f22e-4a81-9937-549bc027ffca",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
