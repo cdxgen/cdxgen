@@ -1,0 +1,33 @@
+docs/CUSTOM_PROPERTIES.md
+  s_99149a04ea4a5d::t_5722741ffb21e9 2275-2277,2939
+lib/inventory/cbomutils.js
+  s_0006fa0aacffc5::t_987652f2fd299e 1579-1583,1610,1663-1680
+lib/inventory/tlsSourceOptions.poku.js
+  s_0006fa0aacffc5::t_f075a04ed42805 1-474
+lib/inventory/tlsSourceSettings.js
+  s_0006fa0aacffc5::t_e42c5b9d35ddc3 9-11,28,43-48,66-67,70-90,222-237,241,430-435,525,549-570,578,623-625,908,952,957-960,966,971,982-987,996-1119,1156-1159,1172-1176,1215,1218-1221,1322-1331,1333,1438-1494,1500,1502,1505,1509-1510,1515,1518-1523,1525,1529,1531,1535-1545,1547,1549-1552,1554,1557,1559-1601,1609-1614,1629-1668,1674,1677,1726-1743,1774,1776,1812-1876,1886-1888,1891,1894-1934,1937-1942,1945-1963,1967-2009,2012,2016,2021,2023-2065
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "2d85fda23aad9fcf4ab722a571dccc50539f150e",
+  "prompts": {},
+  "sessions": {
+    "s_0006fa0aacffc5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d3c4075b-78ba-4fe0-9c8d-5a3ae8ca2085",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    },
+    "s_99149a04ea4a5d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "bfd92bf7-6870-4f5d-9af3-4a95fa8b58c7",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
