@@ -392,6 +392,273 @@ libraryDependencies += "io.cdxcanary" %% "billing" % "1.0.0"
   ),
 ];
 
+
+const CRATES = /^(index\.)?crates\.io$|^static\.crates\.io$/;
+const cargo = (name, settings) => ({
+  family: "cargo",
+  name,
+  fixture: "data:cargo/registry-and-plain",
+  write: { "src/main.rs": "fn main() {}\n" },
+  args: ["--deep"],
+  control: [{ host: CRATES, path: /cdxcanary/, client: /^cargo/ }],
+  controlMayFail: true,
+  ...settings,
+});
+const cargoCases = [
+  cargo("cargo-no-lockfile", { drop: ["Cargo.lock"] }),
+  cargo("cargo-lockfile", {}),
+  cargo("cargo-routed", {
+    write: {
+      "src/main.rs": "fn main() {}\n",
+      "Cargo.toml": `[package]
+name = "app"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+cdxcanary_core = { version = "1", registry = "corp" }
+`,
+    },
+    drop: ["Cargo.lock"],
+    control: undefined,
+    trustedHosts: ["cargo.corp.invalid"],
+    routed: [{ host: /^cargo\.corp\.invalid$/, client: /^cargo/ }],
+  }),
+];
+
+const NUGET = /(^|\.)nuget\.org$/;
+const NUGET_DOWN = `<?xml version="1.0" encoding="utf-8"?>
+<configuration>
+  <packageSources>
+    <clear />
+    <add key="nuget.org" value="https://api.nuget.org/v3/index.json" />
+    <add key="corp" value="https://down.nuget.corp.invalid/v3/index.json" />
+  </packageSources>
+  <packageSourceMapping>
+    <packageSource key="nuget.org"><package pattern="Newtonsoft.*" /></packageSource>
+    <packageSource key="corp"><package pattern="CdxCanary.*" /></packageSource>
+  </packageSourceMapping>
+</configuration>
+`;
+const dotnetCases = [
+  {
+    family: "dotnet",
+    name: "dotnet-no-mapping",
+    fixture: "data:nuget/no-mapping",
+    drop: ["packages.lock.json"],
+    control: [{ host: NUGET, path: /cdxcanary/ }],
+    controlMayFail: true,
+  },
+  {
+    family: "dotnet",
+    name: "dotnet-source-mapping",
+    fixture: "data:nuget/source-mapping",
+    drop: ["packages.lock.json"],
+    routed: [{ host: /^nuget\.corp\.invalid$/ }],
+  },
+  // With a private feed that is down, restore would ask nuget.org for the
+  // names it could not get there.
+  {
+    family: "dotnet",
+    name: "dotnet-private-feed-down",
+    fixture: "data:nuget/no-mapping",
+    drop: ["packages.lock.json"],
+    write: {
+      "nuget.config": NUGET_DOWN.replace(
+        /\s*<packageSourceMapping>[\s\S]*<\/packageSourceMapping>/,
+        "",
+      ),
+    },
+    trustedHosts: ["down.nuget.corp.invalid"],
+    control: [{ host: NUGET, path: /cdxcanary/ }],
+    controlMayFail: true,
+  },
+  {
+    family: "dotnet",
+    name: "dotnet-mapped-feed-down",
+    fixture: "data:nuget/source-mapping",
+    drop: ["packages.lock.json"],
+    write: { "nuget.config": NUGET_DOWN },
+    trustedHosts: ["down.nuget.corp.invalid"],
+    reached: [{ host: /^down\.nuget\.corp\.invalid$/ }],
+  },
+];
+
+const RUBYGEMS = /(^|\.)rubygems\.org$/;
+const rubyCases = [
+  {
+    family: "ruby",
+    name: "bundle-two-global-sources",
+    fixture: "data:gem/two-global-sources",
+    drop: ["Gemfile.lock"],
+    control: [{ host: RUBYGEMS, path: /cdxcanary/ }],
+    controlMayFail: true,
+  },
+  {
+    family: "ruby",
+    name: "bundle-trusted-source",
+    fixture: "data:gem/source-block",
+    drop: ["Gemfile.lock"],
+    write: {
+      Gemfile: 'source "https://gems.corp.invalid"\n\ngem "cdxcanary-billing"\n',
+    },
+    routed: [{ host: /^gems\.corp\.invalid$/ }],
+  },
+];
+
+const PACKAGIST = /(^|\.)packagist\.org$/;
+const phpCases = [
+  written(
+    "php",
+    "composer-packagist",
+    "php",
+    {
+      "composer.json": JSON.stringify({
+        name: "example/app",
+        require: { "cdxcanary/billing": "1.0.0", "psr/log": "3.0.0" },
+      }),
+    },
+    {
+      patterns: ["cdxcanary/"],
+      control: [{ host: PACKAGIST, path: /cdxcanary/, client: /^Composer\// }],
+      controlMayFail: true,
+    },
+  ),
+  {
+    family: "php",
+    name: "composer-packagist-disabled",
+    fixture: "data:composer/packagist-disabled",
+    drop: ["composer.lock"],
+    routed: [{ host: /^composer\.corp\.invalid$/, client: /^Composer\// }],
+  },
+];
+
+const POD_OPTIONS = "install! 'cocoapods', :integrate_targets => false\n";
+const podfile = (sources) => `${sources}${POD_OPTIONS}platform :ios, '15.0'
+
+target 'App' do
+  pod 'CdxCanaryKit', '1.0.0'
+end
+`;
+const cocoapodsCases = [
+  written(
+    "cocoapods",
+    "pod-trunk",
+    "cocoa",
+    { Podfile: podfile("source 'https://cdn.cocoapods.org/'\n") },
+    {
+      patterns: ["cdxcanary"],
+      names: ["CdxCanaryKit"],
+      control: [{ host: /cocoapods\.org$/, path: /CdxCanary/ }],
+      controlMayFail: true,
+    },
+  ),
+  written(
+    "cocoapods",
+    "pod-private-source",
+    "cocoa",
+    { Podfile: podfile("source 'https://pods.corp.invalid/'\n") },
+    {
+      patterns: ["cdxcanary"],
+      names: ["CdxCanaryKit"],
+      trustedHosts: ["pods.corp.invalid"],
+      routed: [{ host: /^pods\.corp\.invalid$/, path: /CdxCanary/ }],
+    },
+  ),
+];
+
+/** Tools that are stubs in the image: only whether they ran can be seen. */
+const stubbed = (family, name, type, write, tool, settings = {}) =>
+  written(family, name, type, write, {
+    patterns: ["cdxcanary", "cdxcanary/", "pkg:maven/io.cdxcanary"],
+    control: [{ host: STUB, path: new RegExp(`cdxcanary-${tool}`) }],
+    controlMayFail: true,
+    ...settings,
+  });
+const stubCases = [
+  stubbed(
+    "swift",
+    "swift-unresolved",
+    "swift",
+    {
+      "Package.swift": `// swift-tools-version:5.9
+import PackageDescription
+let package = Package(name: "app", dependencies: [
+  .package(url: "https://github.com/cdxcanary-org/cdxcanary-kit.git", from: "1.0.0"),
+])
+`,
+    },
+    "swift",
+    {
+      patterns: ["pkg:swift/github.com/cdxcanary-org/"],
+      // A mirror that sends an internal repository to another forge.
+      home: {
+        ".swiftpm/configuration/mirrors.json": JSON.stringify({
+          object: [
+            {
+              original:
+                "https://github.com/cdxcanary-org/cdxcanary-kit.git",
+              mirror: "https://gitlab.com/mirrors/cdxcanary-kit.git",
+            },
+          ],
+          version: 1,
+        }),
+      },
+    },
+  ),
+  stubbed(
+    "jvm-other",
+    "bazel",
+    "bazel",
+    {
+      "MODULE.bazel": 'bazel_dep(name = "cdxcanary", version = "1.0.0")\n',
+      BUILD: 'java_library(name = "app")\n',
+    },
+    "bazel",
+  ),
+  stubbed(
+    "jvm-other",
+    "scala-cli",
+    "scala",
+    {
+      "app.scala":
+        '//> using dep "io.cdxcanary::billing:1.0.0"\nobject App\n',
+      "project.scala": '//> using scala "3.7.3"\n',
+    },
+    "scala-cli",
+  ),
+];
+
+const containerCases = [
+  {
+    family: "containers",
+    name: "manifest-image",
+    fixture: "data:containers/manifest-image",
+    env: { DOCKER_CMD: "docker" },
+    control: [{ host: STUB, path: /cdxcanary%2Fapp|cdxcanary\/app/i }],
+    controlMayFail: true,
+  },
+];
+
+
+// Commands that run whether or not dependencies are to be installed.
+const outsideTheGate = (cases, name, as) => ({
+  ...cases.find((testCase) => testCase.name === name),
+  name: as,
+  installDeps: false,
+});
+
+const monorepoCases = [
+  {
+    family: "monorepo",
+    name: "monorepo-mixed",
+    fixture: "data:monorepo/mixed",
+    drop: ["worker/go.sum"],
+    control: [GO_PROXY, { host: MAVEN_CENTRAL, path: /cdxcanary/ }],
+    controlMayFail: true,
+  },
+];
+
 export const CASES = [
   goCase("go-patterns", "private-module", { control: [GO_PROXY, GO_SUMDB] }),
   goCase("go-patterns-mod-mod", "private-module", {
@@ -439,4 +706,18 @@ export const CASES = [
   ...mavenCases,
   ...gradleCases,
   ...jvmOtherCases,
+  ...cargoCases,
+  ...dotnetCases,
+  ...rubyCases,
+  ...phpCases,
+  ...cocoapodsCases,
+  ...stubCases,
+  ...containerCases,
+  ...monorepoCases,
 ];
+
+CASES.push(
+  outsideTheGate(CASES, "go-patterns", "go-no-install-deps"),
+  outsideTheGate(CASES, "go-mod-why", "go-mod-why-no-install-deps"),
+  outsideTheGate(CASES, "clojure", "clojure-no-install-deps"),
+);

@@ -414,7 +414,7 @@ function composer(host, path) {
 }
 
 /** The trunk of CocoaPods lists names in files chosen by a hash of the name. */
-function cocoapods(path, names) {
+function cocoapods(host, path, names) {
   if (path.endsWith("CocoaPods-version.yml")) {
     return text("---\nmin: 1.0.0\nlast: 1.17.0\nprefix_lengths:\n- 1\n- 1\n- 1\n");
   }
@@ -433,7 +433,7 @@ function cocoapods(path, names) {
     ? json({
         name: spec[1],
         version: spec[2],
-        source: { http: `https://cdn.cocoapods.org/pods/${spec[1]}.zip` },
+        source: { http: `https://${host}/pods/${spec[1]}.zip` },
       })
     : undefined;
 }
@@ -460,7 +460,7 @@ export function answer({ host, request, catalog }) {
     return undefined;
   }
   if (/(^|\.)cocoapods\.org$/.test(host) || host.startsWith("pods.")) {
-    return cocoapods(path, names);
+    return cocoapods(host, path, names);
   }
   // A private feed that is down.
   if (host.startsWith("down.")) {

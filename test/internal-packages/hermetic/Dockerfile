@@ -110,7 +110,7 @@ RUN pnpm install --prod --frozen-lockfile --ignore-scripts \
 # and a protected run shows that it did not.
 RUN mkdir -p /opt/stubs \
     && printf '%s\n' '#!/bin/sh' \
-        'case "$*" in ""|*--version*|*-version*|*--help*) echo "stub 1.0.0"; exit 0;; esac' \
+        'case "$*" in ""|*--version*|*-version*|*--help*|*dump-package*) echo "stub 1.0.0"; exit 0;; esac' \
         'curl -s -o /dev/null -G --data-urlencode "args=$*" "https://stub.example.com/cdxcanary-$(basename "$0")"' \
         'exit 1' > /opt/stubs/.stub \
     && chmod 755 /opt/stubs/.stub \

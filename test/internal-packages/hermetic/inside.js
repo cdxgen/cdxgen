@@ -128,6 +128,8 @@ const env = {
   COMPOSER_HOME: "/tmp/composer",
   CARGO_HOME: "/home/node/.cargo",
   GOTOOLCHAIN: "local",
+  // CocoaPods stops without a UTF-8 locale.
+  LANG: "C.UTF-8",
   CDXGEN_DEBUG_MODE: "debug",
   ...spec.env,
 };

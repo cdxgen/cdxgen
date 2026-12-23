@@ -117,7 +117,7 @@ function commands(testCase, expect, mode) {
     "node",
     "/opt/cdxgen/bin/cdxgen.js",
     ...types,
-    "--install-deps",
+    testCase.installDeps === false ? "--no-install-deps" : "--install-deps",
     ...(testCase.args ?? expect.args ?? []).filter(
       (arg) => arg !== "--install-deps",
     ),
@@ -229,7 +229,7 @@ function leakingRecords(records) {
 }
 
 async function runCase(image, testCase, directory) {
-  const modes = testCase.routed ? ["protected"] : ["protected", "control"];
+  const modes = testCase.control ? ["protected", "control"] : ["protected"];
   const [guarded, control] = await Promise.all(
     modes.map((mode) => runOnce(image, testCase, mode, directory)),
   );
@@ -255,6 +255,14 @@ async function runCase(image, testCase, directory) {
           `BLIND control: nothing like ${Object.values(wanted).join(" ")}`,
         );
       }
+    }
+  }
+  // Where no name can be sent, this shows that the tool ran.
+  for (const wanted of testCase.reached || []) {
+    if (!guarded.records.some((record) => matches(wanted, record))) {
+      problems.push(
+        `BLIND: nothing like ${Object.values(wanted).join(" ")} was asked`,
+      );
     }
   }
   for (const wanted of testCase.routed || []) {
@@ -306,7 +314,7 @@ for (const { testCase, guarded, control, problems } of results) {
   rows.push([
     testCase.family,
     testCase.name,
-    control ? String(control.leaks.length) : "routed",
+    control ? String(control.leaks.length) : "none",
     String(guarded.leaks.length),
     problems.length ? "FAIL" : "pass",
   ]);
