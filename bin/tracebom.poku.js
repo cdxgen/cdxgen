@@ -253,6 +253,22 @@ describe("tracebom CLI", () => {
     unlinkSync(tmpFile);
   });
 
+  it("--crypto-probe-mode rejects an unknown mode", async () => {
+    const tmpFile = join(process.cwd(), "tmp-tracebom-badprobemode.json");
+    const { status, stderr } = await execNode([
+      binPath,
+      "--cmd",
+      "echo hello",
+      "--crypto-probe-mode",
+      "operation",
+      "--output",
+      tmpFile,
+    ]);
+    assert.notStrictEqual(status, 0);
+    assert.match(stderr, /tls-only/);
+    assert.ok(!existsSync(tmpFile));
+  });
+
   it("--strict is accepted", async () => {
     const tmpFile = join(process.cwd(), "tmp-tracebom-strict.json");
     const { status, stderr } = await execNode([
@@ -396,6 +412,50 @@ describe("tracebom CLI", () => {
     assert.strictEqual(status, 0);
     assert.ok(existsSync(tmpFile));
     unlinkSync(tmpFile);
+  });
+
+  it("--allow-host turns on the egress proxy unless another network option is set", async (t) => {
+    if (process.platform === "win32") {
+      return t?.skip?.("curl and the container differ on Windows");
+    }
+    // The proxy refuses the host before any lookup, so this needs no network.
+    const decisions = async (name, ...flags) => {
+      const tmpFile = join(process.cwd(), `tmp-tracebom-egress-${name}.json`);
+      try {
+        const { status } = await execNode([
+          binPath,
+          "--cmd",
+          "curl -s -m 10 https://blocked.invalid/",
+          "--allow-host",
+          "example.com",
+          ...flags,
+          "--output",
+          tmpFile,
+        ]);
+        assert.strictEqual(status, 0);
+        const bom = JSON.parse(readFileSync(tmpFile, "utf-8"));
+        return (bom.services || []).flatMap((service) =>
+          (service.properties || [])
+            .filter((p) => p.name === "cdx:dynamic:egressDecision")
+            .map((p) => `${service.endpoints.join()} ${p.value}`),
+        );
+      } finally {
+        if (existsSync(tmpFile)) {
+          unlinkSync(tmpFile);
+        }
+      }
+    };
+    const denied = ["https://blocked.invalid denied"];
+    assert.deepEqual(
+      await decisions("off", "--disable-network"),
+      [],
+      "an explicit --disable-network wins",
+    );
+    assert.deepEqual(await decisions("noproxy", "--no-proxy-egress"), []);
+    // Where the proxy cannot run or curl is missing, both forms see nothing.
+    const explicit = await decisions("explicit", "--proxy-egress");
+    assert.ok(explicit.length === 0 || explicit[0] === denied[0]);
+    assert.deepEqual(await decisions("default"), explicit);
   });
 
   it("--allow-port is accepted", async () => {

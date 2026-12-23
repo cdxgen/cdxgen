@@ -45,9 +45,8 @@ forces every connection through a hostname-pinning proxy, and only hosts
 listed in `--allow-host` or `--allow-url` are reachable. It fails closed: with
 an empty allowlist every target is denied. It works on every platform the
 sandbox works on, including macOS and Windows where eBPF is unavailable, and it
-records denied attempts as faithfully as allowed ones. On Windows it is also
-the only way to pin egress to hostnames: a plain `--allow-host` there is
-resolved to addresses, which other sites on the same CDN share. The trade-off is resolution:
+records denied attempts as faithfully as allowed ones. It is also
+what you get when you pass `--allow-host` without another network flag. The trade-off is resolution:
 the proxy sees scheme and host, not the path, so an endpoint like
 `https://telemetry.example.com/collect?token=xyz` is recorded as
 `https://telemetry.example.com` with the decision `denied`. For an inventory
@@ -58,7 +57,7 @@ flowchart TD
     start[Trace a command that may use the network] --> root{Root on Linux 5.8+?}
     root -- yes --> needspaths{Need request paths and methods?}
     needspaths -- yes --> eBPF[--trace-http-urls]
-    needspaths -- no --> proxy[--proxy-egress with --allow-host]
+    needspaths -- no --> proxy[--allow-host through the proxy]
     root -- no --> proxy
 ```
 

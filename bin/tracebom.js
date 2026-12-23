@@ -89,8 +89,7 @@ const args = _yargs
   })
   .option("disable-network", {
     description:
-      "Disable network inside sandbox. Automatically disabled when --trace-http-urls or --proxy-egress is set.",
-    default: true,
+      "Disable network inside sandbox. This is the default, unless --trace-http-urls, --proxy-egress or --allow-host is set.",
     type: "boolean",
   })
   .option("trace-http-urls", {
@@ -126,8 +125,9 @@ const args = _yargs
   })
   .option("crypto-probe-mode", {
     description:
-      "Crypto probe mode controlling tracing depth: tls-only (default) or operations (digest, encrypt, sign).",
+      "Crypto tracing depth: tls-only, or operations to also record digest and cipher calls, including those a TLS library makes by itself (Linux only).",
     default: "tls-only",
+    choices: ["tls-only", "operations"],
     type: "string",
   })
   .option("diff", {
@@ -143,7 +143,7 @@ const args = _yargs
   })
   .option("allow-host", {
     description:
-      "Comma-separated hostnames to allow network access to (when network is enabled).",
+      "Comma-separated hostnames to allow network access to. Every other host stays blocked: egress goes through --proxy-egress unless another network option is set.",
     type: "string",
   })
   .option("allow-port", {
@@ -182,8 +182,7 @@ const args = _yargs
   })
   .option("proxy-egress", {
     description:
-      "Route all outbound traffic through safer-exec's hostname-pinning egress proxy. Only --allow-host (and --allow-url) hosts are reachable; allowed and denied targets are recorded as services. Enables the network.",
-    default: false,
+      "Route all outbound traffic through safer-exec's hostname-pinning egress proxy. Only --allow-host (and --allow-url) hosts are reachable; allowed and denied targets are recorded as services. Enables the network. This is the default when --allow-host is set without --disable-network, --trace-http-urls or --sandbox-dry-run.",
     type: "boolean",
   })
   .option("allow-loopback", {
@@ -280,6 +279,18 @@ if (args.help) {
 
 const workingDir = args.workingDir || process.cwd();
 
+const allowHosts = args.allowHost
+  ? args.allowHost.split(",").filter(Boolean)
+  : [];
+// Allowed hosts mean nothing while the network is off, and only the proxy holds
+// a command to host names on every platform.
+const proxyEgress =
+  args.proxyEgress ??
+  (allowHosts.length > 0 &&
+    args.disableNetwork === undefined &&
+    !args.traceHttpUrls &&
+    !args.sandboxDryRun);
+
 const options = {
   traceCmd: args.cmd,
   traceWorkingDir: workingDir,
@@ -296,9 +307,7 @@ const options = {
   traceMaxProcesses: args.maxProcesses,
   traceTimeoutMs: args.timeout,
   traceDisableNetwork:
-    args.traceHttpUrls || args.proxyEgress
-      ? false
-      : (args.disableNetwork ?? true),
+    args.traceHttpUrls || proxyEgress ? false : (args.disableNetwork ?? true),
   traceHTTPURLs: args.traceHttpUrls ?? false,
   tracePeriod: args.tracePeriod,
   traceMaxCPUCores: args.maxCpu,
@@ -312,9 +321,7 @@ const options = {
   traceCryptoProbeMode: args.cryptoProbeMode || "tls-only",
   traceEnableDiff: args.diff ?? false,
   traceStrict: args.strict ?? false,
-  traceAllowHosts: args.allowHost
-    ? args.allowHost.split(",").filter(Boolean)
-    : [],
+  traceAllowHosts: allowHosts,
   traceAllowPorts: args.allowPort
     ? args.allowPort
         .split(",")
@@ -331,7 +338,7 @@ const options = {
     ? args.blockExec.split(",").filter(Boolean)
     : [],
   traceCrypto: args.traceCrypto ?? true,
-  traceProxyEgress: args.proxyEgress ?? false,
+  traceProxyEgress: proxyEgress,
   traceAllowLoopback: args.allowLoopback ?? false,
   traceDryRun: args.sandboxDryRun ?? false,
   tracePolicy: args.policy,

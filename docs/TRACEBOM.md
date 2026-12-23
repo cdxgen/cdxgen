@@ -24,14 +24,14 @@ tracebom --cmd <command> [options]
 | `--max-cpu`                 | number  |,          | Max CPU cores as fractional number (e.g. `0.5` for half a core).                                                                          |
 | `--max-processes`           | number  | `64`       | Max process count for sandbox.                                                                                                            |
 | `--timeout`                 | number  | `60000`    | Trace timeout in milliseconds.                                                                                                            |
-| `--disable-network`         | boolean | `true`     | Disable network inside sandbox. Automatically disabled when `--trace-http-urls` or `--proxy-egress` is set.                               |
+| `--disable-network`         | boolean | `true`    | Disable network inside sandbox. Off when `--trace-http-urls`, `--proxy-egress` or `--allow-host` is set.                                  |
 | `--trace-http-urls`         | boolean | `false`    | Enable eBPF-based HTTP URL tracing (Linux only, kernel >= 5.8). Requires CAP_BPF.                                                         |
 | `--trace-crypto`            | boolean | `true`     | Trace crypto libraries and TLS parameters: eBPF on Linux (kernel >= 5.8), crypto DLLs on Windows, TLS handshakes through the proxy.       |
-| `--crypto-probe-mode`       | string  | `tls-only` | Crypto probe mode controlling tracing depth: `tls-only` (default) or `operations` (digest, encrypt, sign; Linux only).                    |
+| `--crypto-probe-mode`       | string  | `tls-only` | Crypto tracing depth: `tls-only`, or `operations` to also record digest and cipher calls (Linux only).                                    |
 | `--trace-period`            | number  |,          | Stop tracing after N seconds. Useful for tracing long-running or persistent commands.                                                     |
 | `--diff`                    | boolean | `false`    | Enable filesystem mutation diffing. Tracks which files are created, modified, or deleted.                                                 |
 | `--strict`                  | boolean | `false`    | Treat sandbox setup warnings as hard errors: a run the sandbox refuses fails tracebom without writing a BOM. Useful for CI/CD pipelines.  |
-| `--allow-host`              | string  |,          | Comma-separated hostnames to allow network access to (when network is enabled).                                                           |
+| `--allow-host`              | string  | ,         | Comma-separated hostnames to allow network access to. Turns on `--proxy-egress`, see [Sandbox model](#sandbox-model).                     |
 | `--allow-port`              | string  |,          | Comma-separated TCP ports to allow network access to.                                                                                     |
 | `--allow-url`               | string  |,          | Comma-separated URL allow rules for fine-grained HTTP access control (Linux only, requires `--trace-http-urls`).                          |
 | `--allow-envs`              | string  | -          | Comma-separated host environment variables allowed to pass through the sandbox.                                                           |
@@ -74,8 +74,8 @@ tracebom --cmd "node app.js" --max-memory 256 --timeout 30000 --print
 # Collect HTTP URLs as services from a persistent server (stop after 30 seconds)
 tracebom --cmd "node server.js" --trace-http-urls --trace-period 30 -o bom.json
 
-# Trace cryptographic library operations, including digest/encrypt/sign
-tracebom --cmd "node app.js" --trace-crypto --crypto-probe-mode operations -o bom.json
+# Also record digest and cipher calls (Linux only)
+tracebom --cmd "node app.js" --crypto-probe-mode operations -o bom.json
 
 # Trace with a CPU limit
 tracebom --cmd "node app.js" --max-cpu 0.5 -o bom.json
@@ -84,7 +84,7 @@ tracebom --cmd "node app.js" --max-cpu 0.5 -o bom.json
 tracebom --cmd "npm install" --strict --diff --write-paths /tmp/npm-cache -o bom.json
 
 # Trace with network allow-lists and fork protection
-tracebom --cmd "node server.js" --allow-host registry.npmjs.org,api.github.com --block-fork -o bom.json
+NODE_USE_ENV_PROXY=1 tracebom --cmd "node server.js" --allow-host registry.npmjs.org,api.github.com --allow-envs NODE_USE_ENV_PROXY --block-fork -o bom.json
 
 # Allow egress only to the npm registry through the hostname-pinning proxy;
 # every allowed and denied host becomes a service (works on macOS and Linux)
@@ -120,6 +120,10 @@ The sandbox is enforced by `@cdxgen/safer-exec` using OS-level controls:
 
 The sandbox blocks network access by default, restricts write paths to the OS temp directory, and caps memory/process/timeout resources. Read paths can be extended with `--read-paths`. Network access is automatically re-enabled when `--trace-http-urls` is set.
 
+`--allow-host` on its own routes the command through the egress proxy, as if `--proxy-egress` was given: the named hosts are reachable, and every other host is refused and recorded as a denied service. The command has to honour the `HTTPS_PROXY` variables, because direct connections stay blocked. Node.js does so only with `NODE_USE_ENV_PROXY=1`, which has to be let into the sandbox with `--allow-envs NODE_USE_ENV_PROXY`. `--disable-network`, `--trace-http-urls`, `--sandbox-dry-run` and `--no-proxy-egress` switch this off.
+
+`--crypto-probe-mode operations` records every digest and cipher function the process calls, including calls its TLS library makes by itself. Python's `ssl` module, for example, sets up MD5 and SHA-1 when it is loaded, so their presence does not show that the program relies on them.
+
 ## Limitations
 
 - `@cdxgen/safer-exec` must be installed (it is an optional dependency of `@cdxgen/cdxgen`)
@@ -131,7 +135,7 @@ The sandbox blocks network access by default, restricts write paths to the OS te
 
 ## Windows
 
-tracebom uses `@cdxgen/safer-exec` 1.4.1, whose Windows engine runs the command in a Microsoft eXecution Container. The `@cdxgen/safer-exec-windows-amd64` and `-arm64` packages ship the engine together with the MXC executor (`wxc-exec.exe`), and the `tracebom-windows-*.exe` standalone binaries bundle both.
+tracebom uses `@cdxgen/safer-exec` 1.4.3, whose Windows engine runs the command in a Microsoft eXecution Container. The `@cdxgen/safer-exec-windows-amd64` and `-arm64` packages ship the engine together with the MXC executor (`wxc-exec.exe`), and the `tracebom-windows-*.exe` standalone binaries bundle both.
 
 | Requirement      | Details                                                                                                                                                                                                                             |
 | ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -147,7 +151,7 @@ What each kind of evidence needs on Windows:
 | Loaded DLLs                             |        No         |   Yes    | Each process's own executable and the container launcher's loads are left out.                             |
 | Crypto DLLs with file versions          |        No         |   Yes    | Marked with `cdx:dynamic:cryptoLibrary` on the DLL component.                                              |
 | TLS version, cipher suite and group     |        Yes        |   Yes    | Needs `--proxy-egress`; read from the handshake of each connection through the proxy, for any TLS library. |
-| Egress services (`--proxy-egress`)      |        Yes        |   Yes    | Hostnames are enforced at the proxy. Plain `--allow-host` pins addresses instead, so prefer the proxy.     |
+| Egress services (`--proxy-egress`)      |        Yes        |   Yes    | Hostnames are enforced at the proxy, which `--allow-host` turns on.                                        |
 | Filesystem diff (`--diff`)              |        Yes        |   Yes    |                                                                                                            |
 | Dry-run counts (`--sandbox-dry-run`)    |      Partial      | Partial  | MXC's denial capture is best-effort and misses accesses outside every grant.                               |
 | HTTP URLs (`--trace-http-urls`)         |        No         |    No    | eBPF is Linux-only; `--allow-url` is too.                                                                  |
