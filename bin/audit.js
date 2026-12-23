@@ -221,6 +221,10 @@ const args = yargs(hideBin(process.argv))
     "internal-package-detect",
     INTERNAL_PACKAGE_OPTIONS["internal-package-detect"],
   )
+  .option(
+    "internal-registry-only",
+    INTERNAL_PACKAGE_OPTIONS["internal-registry-only"],
+  )
   .option("egress-report", INTERNAL_PACKAGE_OPTIONS["egress-report"])
   .completion("completion", "Generate bash/zsh completion")
   .epilogue("for documentation, visit https://cdxgen.github.io/cdxgen")
@@ -242,6 +246,7 @@ try {
       internalRegistry: args.internalRegistry,
       internalPackagePolicy: args.internalPackagePolicy,
       internalPackageDetect: args.internalPackageDetect,
+      internalRegistryOnly: args.internalRegistryOnly,
       secureMode: true,
     },
   });

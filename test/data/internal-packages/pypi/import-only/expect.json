@@ -15,5 +15,6 @@
   },
   "args": [
     "--deep"
-  ]
+  ],
+  "lookup": false
 }

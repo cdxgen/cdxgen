@@ -11,8 +11,5 @@
   "trustedHosts": [],
   "lookalikes": [],
   "tools": {},
-  "env": {},
-  "lookupEnv": {
-    "CDXGEN_HUGGINGFACE_REMOTE": "true"
-  }
+  "target": "pkg:huggingface/example-org/adapter"
 }

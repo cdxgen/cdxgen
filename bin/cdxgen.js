@@ -31,6 +31,7 @@ import {
   isCbomCommandName,
   isUserProvided,
   markConfigFileTeaTargets,
+  mayUploadBomTo,
   validateSpecVersion,
 } from "../lib/cli/cliOptions.js";
 import { reportOnExit } from "../lib/cli/egressReport.js";
@@ -947,6 +948,10 @@ const args = _yargs
   .option(
     "internal-package-detect",
     INTERNAL_PACKAGE_OPTIONS["internal-package-detect"],
+  )
+  .option(
+    "internal-registry-only",
+    INTERNAL_PACKAGE_OPTIONS["internal-registry-only"],
   )
   .option("egress-report", INTERNAL_PACKAGE_OPTIONS["egress-report"])
   .completion("completion", "Generate bash/zsh completion")
@@ -3034,6 +3039,26 @@ withPackagePolicy(packagePolicy, async () => {
     process.exit(INTROSPECTION_GATE_EXIT_CODE);
   }
   thoughtEnd();
+  // A server that only the scanned project's config file names gets no BOM
+  // holding internal names.
+  for (const [option, key] of [
+    ["server-url", "serverUrl"],
+    ["tea-publish", "teaPublish"],
+  ]) {
+    if (
+      typeof options[key] === "string" &&
+      !mayUploadBomTo(option, options[key], {
+        env: launchEnv,
+        policy: packagePolicy,
+        projectConfig: config,
+      })
+    ) {
+      console.warn(
+        `\x1b[1;35mThe BOM was not uploaded. Only the config file sets '${option}', and the BOM may name internal packages. Pass '--${option}' on the command line, or trust the host with '--internal-registry'.\x1b[0m`,
+      );
+      delete options[key];
+    }
+  }
   // Automatically submit the bom data
   // biome-ignore lint/suspicious/noDoubleEquals: yargs passes true for empty values
   if (options.serverUrl && options.serverUrl != true && options.apiKey) {

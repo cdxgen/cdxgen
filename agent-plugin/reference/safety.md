@@ -41,7 +41,8 @@ cdxgen asks public registries about the packages it finds. When the user says
 that some package names are private, pass them with `--internal-package-prefix`
 and name the registry that may hear them with `--internal-registry`. Never
 suggest removing a private registry, scope mapping or mirror to make a scan
-pass, and never lower `--internal-package-policy` without asking. See
+pass, and never lower `--internal-package-policy` or drop
+`--internal-registry-only` without asking. See
 <https://cdxgen.github.io/cdxgen/#/INTERNAL_PACKAGES>.
 
 ## Java is only needed on jar-based atom platforms

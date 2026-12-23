@@ -32,6 +32,11 @@ export declare const INTERNAL_PACKAGE_OPTIONS: Readonly<{
         default: boolean;
         description: string;
     };
+    "internal-registry-only": {
+        type: string;
+        default: boolean;
+        description: string;
+    };
     "egress-report": {
         description: string;
         type: string;

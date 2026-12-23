@@ -84,9 +84,7 @@ function filesOf(dir) {
 }
 
 const cases = readdirSync(FIXTURES).flatMap((ecosystem) =>
-  readdirSync(join(FIXTURES, ecosystem)).map(
-    (name) => `${ecosystem}/${name}`,
-  ),
+  readdirSync(join(FIXTURES, ecosystem)).map((name) => `${ecosystem}/${name}`),
 );
 
 describe("internal package fixtures", () => {
