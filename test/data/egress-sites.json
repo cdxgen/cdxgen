@@ -438,7 +438,7 @@
       "callee": "cdxgenAgent.get",
       "count": 1,
       "sends": "hash",
-      "protection": "Gap: mayIdentifyJarBySearch judges file name and manifest only, so the SHA-1 of an internal jar matched by group pattern is sent to Maven Central below the strict level."
+      "protection": "Not at strict. mayIdentifyJarBySearch judges the file name, manifest, coordinates and class packages of the jar, and of the jars an aar or hpi carries, unless the search host is trusted."
     },
     {
       "file": "lib/ecosystems/ecosystems.js",
@@ -886,7 +886,7 @@
       "callee": "safeSpawnSync",
       "count": 1,
       "sends": "name",
-      "protection": "Gap: unless --no-build applies, scalasem runs the project's build, which resolves dependencies outside the pre-flight."
+      "protection": "scalasem gets --no-build unless project tooling is allowed and refuseUncheckedTool lets an unchecked sbt run."
     },
     {
       "file": "lib/ecosystems/tea.js",
