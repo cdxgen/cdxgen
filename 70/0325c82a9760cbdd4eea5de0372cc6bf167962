@@ -1,0 +1,21 @@
+.github/workflows/actions.lock
+  s_0006fa0aacffc5::t_b83053b104e83c 27-33
+.github/workflows/cbom-corpus.yml
+  s_0006fa0aacffc5::t_0c22b9a3a2755f 1-114
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "700325c82a9760cbdd4eea5de0372cc6bf167962",
+  "prompts": {},
+  "sessions": {
+    "s_0006fa0aacffc5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d3c4075b-78ba-4fe0-9c8d-5a3ae8ca2085",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
