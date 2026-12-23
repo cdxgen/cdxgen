@@ -1,0 +1,213 @@
+{
+  "id": "ssh-5093",
+  "title": "ML-DSA SSH host keys, authorized_keys and known_hosts (test/data/ssh-mldsa)",
+  "types": [
+    "js"
+  ],
+  "producers": [
+    "certificate-reader"
+  ],
+  "truth": "The keys and files test/data/ssh-mldsa/generator writes with golang.org/x/crypto v0.60.0 (facts.json); the OIDs are those of FIPS 204 in the NIST register and of MLDSA44-Ed25519-SHA512 in draft-ietf-lamps-pq-composite-sigs, which draft-ietf-sshm-composite-sigs maps to SSH.",
+  "variants": [
+    "trustinspector",
+    "certificate-reader"
+  ],
+  "fixture": {
+    "path": "../../../data/ssh-mldsa/rootfs",
+    "include": [
+      "etc/ssh/ssh_host_mldsa44_ed25519_key.pub",
+      "etc/ssh/ssh_known_hosts",
+      "home/builder/.ssh/known_hosts",
+      "root/.ssh/authorized_keys"
+    ]
+  },
+  "labels": [
+    {
+      "id": "key-composite-etc-ssh-ssh-host-mldsa44-ed25519-key-pub",
+      "kind": "key",
+      "name": "MLDSA44-Ed25519-SHA512",
+      "keyType": "public",
+      "file": "etc/ssh/ssh_host_mldsa44_ed25519_key.pub",
+      "quantumVulnerable": false,
+      "note": "A key is named by its algorithm; the SSH key type is ssh-mldsa44-ed25519."
+    },
+    {
+      "id": "alg-composite-etc-ssh-ssh-host-mldsa44-ed25519-key-pub",
+      "kind": "algorithm",
+      "name": "MLDSA44-Ed25519-SHA512",
+      "file": "etc/ssh/ssh_host_mldsa44_ed25519_key.pub",
+      "oid": "1.3.6.1.5.5.7.6.39",
+      "quantumVulnerable": false
+    },
+    {
+      "id": "key-mldsa87-etc-ssh-ssh-known-hosts",
+      "kind": "key",
+      "name": "ML-DSA-87",
+      "keyType": "public",
+      "file": "etc/ssh/ssh_known_hosts",
+      "quantumVulnerable": false
+    },
+    {
+      "id": "alg-mldsa87-etc-ssh-ssh-known-hosts",
+      "kind": "algorithm",
+      "name": "ML-DSA-87",
+      "file": "etc/ssh/ssh_known_hosts",
+      "oid": "2.16.840.1.101.3.4.3.19",
+      "quantumVulnerable": false
+    },
+    {
+      "id": "key-composite-etc-ssh-ssh-known-hosts",
+      "kind": "key",
+      "name": "MLDSA44-Ed25519-SHA512",
+      "keyType": "public",
+      "file": "etc/ssh/ssh_known_hosts",
+      "quantumVulnerable": false,
+      "note": "A key is named by its algorithm; the SSH key type is ssh-mldsa44-ed25519."
+    },
+    {
+      "id": "alg-composite-etc-ssh-ssh-known-hosts",
+      "kind": "algorithm",
+      "name": "MLDSA44-Ed25519-SHA512",
+      "file": "etc/ssh/ssh_known_hosts",
+      "oid": "1.3.6.1.5.5.7.6.39",
+      "quantumVulnerable": false
+    },
+    {
+      "id": "key-mldsa44-home-builder-ssh-known-hosts",
+      "kind": "key",
+      "name": "ML-DSA-44",
+      "keyType": "public",
+      "file": "home/builder/.ssh/known_hosts",
+      "quantumVulnerable": false
+    },
+    {
+      "id": "alg-mldsa44-home-builder-ssh-known-hosts",
+      "kind": "algorithm",
+      "name": "ML-DSA-44",
+      "file": "home/builder/.ssh/known_hosts",
+      "oid": "2.16.840.1.101.3.4.3.17",
+      "quantumVulnerable": false
+    },
+    {
+      "id": "key-composite-home-builder-ssh-known-hosts",
+      "kind": "key",
+      "name": "MLDSA44-Ed25519-SHA512",
+      "keyType": "public",
+      "file": "home/builder/.ssh/known_hosts",
+      "quantumVulnerable": false,
+      "note": "A key is named by its algorithm; the SSH key type is ssh-mldsa44-ed25519."
+    },
+    {
+      "id": "alg-composite-home-builder-ssh-known-hosts",
+      "kind": "algorithm",
+      "name": "MLDSA44-Ed25519-SHA512",
+      "file": "home/builder/.ssh/known_hosts",
+      "oid": "1.3.6.1.5.5.7.6.39",
+      "quantumVulnerable": false
+    },
+    {
+      "id": "key-ed25519-home-builder-ssh-known-hosts",
+      "kind": "key",
+      "name": "Ed25519",
+      "keyType": "public",
+      "file": "home/builder/.ssh/known_hosts",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "alg-ed25519-home-builder-ssh-known-hosts",
+      "kind": "algorithm",
+      "name": "Ed25519",
+      "file": "home/builder/.ssh/known_hosts",
+      "oid": "1.3.101.112",
+      "quantumVulnerable": true,
+      "curve": "Ed25519"
+    },
+    {
+      "id": "key-ecdsa-home-builder-ssh-known-hosts",
+      "kind": "key",
+      "name": "ECDSA-P256",
+      "keyType": "public",
+      "file": "home/builder/.ssh/known_hosts",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "alg-ecdsa-home-builder-ssh-known-hosts",
+      "kind": "algorithm",
+      "name": "ECDSA-P256",
+      "file": "home/builder/.ssh/known_hosts",
+      "oid": "1.2.840.10045.2.1",
+      "quantumVulnerable": true,
+      "curve": "P-256"
+    },
+    {
+      "id": "key-mldsa65-root-ssh-authorized-keys",
+      "kind": "key",
+      "name": "ML-DSA-65",
+      "keyType": "public",
+      "file": "root/.ssh/authorized_keys",
+      "quantumVulnerable": false
+    },
+    {
+      "id": "alg-mldsa65-root-ssh-authorized-keys",
+      "kind": "algorithm",
+      "name": "ML-DSA-65",
+      "file": "root/.ssh/authorized_keys",
+      "oid": "2.16.840.1.101.3.4.3.18",
+      "quantumVulnerable": false
+    }
+  ],
+  "rules": [
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "key-mldsa44-home-builder-ssh-known-hosts"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-mldsa44-home-builder-ssh-known-hosts"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "key-ed25519-home-builder-ssh-known-hosts"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-ed25519-home-builder-ssh-known-hosts"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "key-ecdsa-home-builder-ssh-known-hosts"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-ecdsa-home-builder-ssh-known-hosts"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "key-mldsa65-root-ssh-authorized-keys"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-mldsa65-root-ssh-authorized-keys"
+      ]
+    }
+  ]
+}

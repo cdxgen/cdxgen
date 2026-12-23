@@ -589,7 +589,8 @@ content, whatever its name: PEM `PUBLIC KEY` (SPKI) and `RSA PUBLIC KEY`
 public keys one per line as in `.pub` and `authorized_keys` files (`ssh-rsa`,
 `ssh-dss`, `ecdsa-sha2-nistp256`, `-nistp384`, `-nistp521`, `ssh-ed25519`, and
 the security keys `sk-ssh-ed25519@openssh.com` and
-`sk-ecdsa-sha2-nistp256@openssh.com`; RFC 4253 section 6.6, RFC 5656, RFC 8709),
+`sk-ecdsa-sha2-nistp256@openssh.com`; RFC 4253 section 6.6, RFC 5656, RFC 8709,
+and the post-quantum `ssh-mldsa-44`, `-65`, `-87` and `ssh-mldsa44-ed25519`),
 with the options an `authorized_keys` line may carry, and RFC 4716
 `---- BEGIN SSH2 PUBLIC KEY ----` blocks. `authorized_keys` and
 `authorized_keys2` are read only under a `.ssh` directory and under `etc/ssh`;
@@ -614,7 +615,23 @@ DSA with its parameters), so a key found in a certificate and in a key file, or
 in an SPKI file and an OpenSSH file, is one component with every occurrence.
 OpenSSH security keys have no SPKI equivalent: their bom-ref uses the SHA-256 of
 the key blob in place of the SPKI hash and their names are `sk-ssh-ed25519` and
-`sk-ecdsa-P256`. The reader walks a file line by line and stops at 20,000
+`sk-ecdsa-P256`.
+
+A standalone ML-DSA key has the SPKI of RFC 9881, so it is the same component
+as the key in a certificate. The `ssh-mldsa44-ed25519` composite
+(draft-ietf-sshm-composite-sigs) has no single SPKI and is handled like a
+security key: its name is the key type, its hash is that of the blob, and its
+`algorithmRef` points at `MLDSA44-Ed25519-SHA512`, the composite signature the
+draft maps to SSH, which marks it post-quantum.
+
+`known_hosts`, `known_hosts2`, `ssh_known_hosts` and `ssh_known_hosts2` are
+read wherever they are in a rootfs, image or source directory. Only the key
+type and the key are read: host names, addresses, ports and hashed host fields
+never reach the BOM or the logs. A key of a `@cert-authority` or `@revoked`
+line carries `cdx:crypto:ssh:knownHostsMarker`. Certificate lines such as
+`ssh-ed25519-cert-v01@openssh.com` are not read.
+
+The reader walks a file line by line and stops at 20,000
 lines, 1,000 keys, 32 KiB per line and 16 KiB per key blob; an RFC 4716 block
 larger than any key can be is skipped without being copied. Such a key
 component has `cdx:crypto:sourceType=public-key-file` (alone, or with
