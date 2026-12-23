@@ -355,6 +355,8 @@
       "defaultKex": "mlkem768x25519-sha256",
       "defaultHybridKex": [
         "mlkem768x25519-sha256",
+        "mlkem768nistp256-sha256",
+        "mlkem1024nistp384-sha384",
         "sntrup761x25519-sha512",
         "sntrup761x25519-sha512@openssh.com"
       ],
@@ -382,6 +384,8 @@
       "defaultKex": "mlkem768x25519-sha256",
       "defaultHybridKex": [
         "mlkem768x25519-sha256",
+        "mlkem768nistp256-sha256",
+        "mlkem1024nistp384-sha384",
         "sntrup761x25519-sha512",
         "sntrup761x25519-sha512@openssh.com"
       ],
@@ -487,7 +491,36 @@
       "note": "The default kex list starts with curve25519-sha256, which needs Java 11 or Bouncy Castle. ML-KEM and sntrup761 were added in 0.2.16 and 0.2.22 but were not in the default list. The unmaintained com.jcraft:jsch is another artifact and has no row."
     },
     {
-      "id": "mina-sshd@>=2.13.0",
+      "id": "mina-sshd@>=2.15.0",
+      "implementation": "mina-sshd",
+      "names": [
+        "sshd-core"
+      ],
+      "namespaces": [
+        "org.apache.sshd"
+      ],
+      "ecosystems": [
+        "maven"
+      ],
+      "minVersion": "2.15.0",
+      "maxVersion": null,
+      "defaultKex": "sntrup761x25519-sha512",
+      "defaultHybridKex": [
+        "sntrup761x25519-sha512",
+        "sntrup761x25519-sha512@openssh.com",
+        "mlkem768x25519-sha256",
+        "mlkem1024nistp384-sha384",
+        "mlkem768nistp256-sha256"
+      ],
+      "class": "hybrid-pq",
+      "hybridPqFrom": "2.13.0",
+      "requires": "Bouncy Castle on the class path",
+      "hybridPqFromSource": "mina-sshd@>=2.13.0,<2.15.0",
+      "source": "https://github.com/apache/mina-sshd/blob/sshd-2.15.0/sshd-core/src/main/java/org/apache/sshd/common/BaseBuilder.java",
+      "note": "DEFAULT_KEX_PREFERENCE starts with sntrup761x25519-sha512, with ML-KEM behind it; ML-KEM moved to the front in 3.0.0-M8. The post-quantum methods are implemented with Bouncy Castle and are left out without it."
+    },
+    {
+      "id": "mina-sshd@>=2.13.0,<2.15.0",
       "implementation": "mina-sshd",
       "names": [
         "sshd-core"
@@ -499,19 +532,17 @@
         "maven"
       ],
       "minVersion": "2.13.0",
-      "maxVersion": null,
+      "maxVersion": "2.15.0",
       "defaultKex": "sntrup761x25519-sha512",
       "defaultHybridKex": [
-        "sntrup761x25519-sha512",
-        "sntrup761x25519-sha512@openssh.com",
-        "mlkem768x25519-sha256"
+        "sntrup761x25519-sha512"
       ],
       "class": "hybrid-pq",
       "hybridPqFrom": "2.13.0",
       "requires": "Bouncy Castle on the class path",
-      "hybridPqFromSource": "mina-sshd@>=2.13.0",
+      "hybridPqFromSource": "mina-sshd@>=2.13.0,<2.15.0",
       "source": "https://github.com/apache/mina-sshd/blob/sshd-2.13.0/sshd-core/src/main/java/org/apache/sshd/common/BaseBuilder.java",
-      "note": "DEFAULT_KEX_PREFERENCE starts with sntrup761x25519-sha512; ML-KEM joined behind it in 2.15.0 and moved to the front in 3.0.0-M8. The post-quantum methods are implemented with Bouncy Castle and are left out without it. https://github.com/apache/mina-sshd/blob/sshd-2.21.0/docs/changes/2.13.0.md"
+      "note": "DEFAULT_KEX_PREFERENCE starts with sntrup761x25519-sha512, which is implemented with Bouncy Castle and is left out without it. https://github.com/apache/mina-sshd/blob/sshd-2.21.0/docs/changes/2.13.0.md"
     },
     {
       "id": "mina-sshd@>=2.8.0,<2.13.0",
@@ -531,7 +562,7 @@
       "defaultHybridKex": [],
       "class": "classical",
       "hybridPqFrom": "2.13.0",
-      "hybridPqFromSource": "mina-sshd@>=2.13.0",
+      "hybridPqFromSource": "mina-sshd@>=2.13.0,<2.15.0",
       "source": "https://github.com/apache/mina-sshd/blob/sshd-2.8.0/sshd-core/src/main/java/org/apache/sshd/common/BaseBuilder.java",
       "note": "DEFAULT_KEX_PREFERENCE starts with curve25519-sha256, which needs Java 11 or Bouncy Castle."
     },
@@ -559,6 +590,8 @@
       "defaultKex": "mlkem768x25519-sha256",
       "defaultHybridKex": [
         "mlkem768x25519-sha256",
+        "mlkem768nistp256-sha256",
+        "mlkem1024nistp384-sha384",
         "sntrup761x25519-sha512",
         "sntrup761x25519-sha512@openssh.com"
       ],
@@ -566,7 +599,7 @@
       "hybridPqFrom": "0.12.0",
       "hybridPqFromSource": "libssh@>=0.12.0",
       "source": "https://gitlab.com/libssh/libssh-mirror/-/blob/libssh-0.12.0/src/kex.c",
-      "note": "DEFAULT_KEY_EXCHANGE starts with mlkem768x25519-sha256, which libssh implements itself when the crypto backend has no ML-KEM. CHANGELOG of 0.12.0: https://gitlab.com/libssh/libssh-mirror/-/blob/libssh-0.12.0/CHANGELOG"
+      "note": "DEFAULT_KEY_EXCHANGE starts with mlkem768x25519-sha256, which libssh implements itself when the crypto backend has no ML-KEM; mlkem1024nistp384-sha384 is offered only with a backend that has ML-KEM-1024. CHANGELOG of 0.12.0: https://gitlab.com/libssh/libssh-mirror/-/blob/libssh-0.12.0/CHANGELOG"
     },
     {
       "id": "libssh@>=0.9.0,<0.12.0",
