@@ -1,0 +1,53 @@
+test/cbom-corpus/baseline.json
+  s_0006fa0aacffc5::t_a2fbb5818b0c0d 398
+  s_0006fa0aacffc5::t_8bcd8b055dafef 399
+lib/ecosystems/kosi.js
+  s_0006fa0aacffc5::t_eed03ec23a2b3b 1356-1396,1412-1413,1569-1577,1580,1596
+  s_0006fa0aacffc5::t_a5add5f539bbaf 1435-1437
+  s_0006fa0aacffc5::t_dbb53edf33659b 1293-1314,1409-1411,1441-1446,1454-1456,1458-1462,1464-1466,1521,1526,1578-1579,1581,1601-1605,1608-1609,1648-1667
+lib/inventory/jcaAlgorithms.js
+  s_0006fa0aacffc5::t_dbb53edf33659b 123-129
+lib/inventory/cryptoMerge.js
+  s_0006fa0aacffc5::t_a2fbb5818b0c0d 191,221-237,266-267,282-296,300
+  s_0006fa0aacffc5::t_204698aac9d50f 208-210,264-265,268-281,297-299
+  s_0006fa0aacffc5::t_70d0d49a87c0f6 301
+lib/inventory/cryptoCurveGrid.poku.js
+  s_0006fa0aacffc5::t_650c69dd9b8687 235-239,252,256
+types/lib/inventory/cryptoMerge.d.ts
+  s_0006fa0aacffc5::t_8bcd8b055dafef 39-47
+  s_0006fa0aacffc5::t_ff146f255d4149 38
+lib/inventory/cryptoMerge.poku.js
+  s_0006fa0aacffc5::t_a2fbb5818b0c0d 42-45,65-68
+  s_0006fa0aacffc5::t_557482df7dcbfa 4,37-41,46-64,69-70
+  s_0006fa0aacffc5::t_ee8eb35f521cbb 71-72
+lib/ecosystems/kosi.poku.js
+  s_0006fa0aacffc5::t_204698aac9d50f 1710-1780
+lib/evinser/evinser.js
+  s_0006fa0aacffc5::t_204698aac9d50f 104-106,1431,2323,3922-3923
+  s_0006fa0aacffc5::t_557482df7dcbfa 1391,2147
+  s_0006fa0aacffc5::t_14d5fb6c333245 103
+types/lib/ecosystems/kosi.d.ts.map
+  s_0006fa0aacffc5::t_3f08779826c182 1
+types/lib/evinser/evinser.d.ts.map
+  s_0006fa0aacffc5::t_c8d78f57232f48 1
+types/lib/inventory/cryptoMerge.d.ts.map
+  s_0006fa0aacffc5::t_65f0c74dc03a73 1
+types/lib/inventory/jcaAlgorithms.d.ts.map
+  s_0006fa0aacffc5::t_b005fef4db9fb0 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "ff6859e08057b973d41730c50c5834b8fa30f76a",
+  "prompts": {},
+  "sessions": {
+    "s_0006fa0aacffc5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d3c4075b-78ba-4fe0-9c8d-5a3ae8ca2085",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
