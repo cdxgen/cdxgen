@@ -108,6 +108,31 @@ const jsCases = [
   ];
 });
 
+// Only the scope has a route, in a file that Yarn 1 reads and later ones do not.
+// Those stop at the --ignore-scripts flag cdxgen adds, before they ask anything,
+// so there is no case that runs one.
+const scopeOnly = {
+  ".npmrc": "@cdxcanary:registry=https://npm.corp.invalid/\n",
+  "package.json": JSON.stringify({
+    name: "app",
+    version: "1.0.0",
+    packageManager: "yarn@1.22.22",
+    dependencies: { "@cdxcanary/billing": "1.0.0", "left-pad": "1.3.0" },
+  }),
+};
+const scopeSettings = {
+  patterns: ["@cdxcanary/"],
+  trustedHosts: ["npm.corp.invalid"],
+  names: ["@cdxcanary/billing"],
+  routed: [{ host: /^npm\.corp\.invalid$/ }],
+};
+jsCases.push(
+  written("js", "yarn-scope-only", "js", scopeOnly, {
+    ...scopeSettings,
+    reached: [{ host: /^registry\.yarnpkg\.com$/, path: /left-pad/ }],
+  }),
+);
+
 const PYPI = /^pypi\.org$/;
 const PY_PATTERNS = ["cdxcanary-"];
 const pyproject = (tail = "") => `[project]
