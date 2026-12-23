@@ -1,0 +1,26 @@
+lib/ecosystems/preflight/maven.js
+  s_0006fa0aacffc5::t_4f9ef83f3397aa 766,892-897
+test/internal-packages/hermetic/cases.js
+  s_0006fa0aacffc5::t_e3673a5ae1e886 424-449,451-457
+  s_0006fa0aacffc5::t_d40c9447950c68 450
+docs/INTERNAL_PACKAGES.md
+  s_0006fa0aacffc5::t_3686dc0161879f 125-126,139
+lib/ecosystems/preflight/maven.poku.js
+  s_0006fa0aacffc5::t_7fe61a50b2586d 187-194
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "9e1cf023b39179a5d9ea435f6db675d35a27e96f",
+  "prompts": {},
+  "sessions": {
+    "s_0006fa0aacffc5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d3c4075b-78ba-4fe0-9c8d-5a3ae8ca2085",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
