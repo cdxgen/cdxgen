@@ -73,6 +73,23 @@ RUN node -e 'const fs = require("node:fs"); const path = require("node:path"); \
       for (const [name, file] of Object.entries(bin)) fs.symlinkSync(path.resolve(file), `/usr/local/bin/${name}`);' \
     && cdxgen --version
 
+# The other cdxgen repositories are not enrolled on their own, so their source is added here for the
+# scanner to read. They stay outside /src to keep them out of cdxgen's own tests. Each clone follows
+# the default branch, because that is where a fix would go, and keeps its history and tags so that a
+# report can name the first affected release. The compiled helpers of cdxgen-plugins-bin and
+# safer-exec are in /src/node_modules, from their published packages.
+RUN set -eu; \
+    mkdir /org; \
+    for repo in cdxgen-plugins-bin caxa safer-exec cdx-hbom cdx-purl cdx-proto; do \
+      git clone --quiet "https://github.com/cdxgen/${repo}.git" "/org/${repo}"; \
+    done
+
+# caxa is the only one of them that needs packages and a build step before its command line runs.
+RUN cd /org/caxa && npm ci --ignore-scripts --no-audit --no-fund && npx --no-install tsc
+
+# The tests of cdx-hbom borrow cdxgen's schemas and validator.
+ENV CDX_HBOM_CDXGEN_ROOT=/src
+
 # Run the unit tests while the network is up, so a broken image shows in the build log. Failures are
 # reported, not fatal.
 RUN pnpm test || echo "WARNING: pnpm test reported failures"
