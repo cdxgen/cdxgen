@@ -1,0 +1,434 @@
+lib/inventory/cryptoMerge.js
+  s_965021117f2c93::t_b9b5b2ccfab4f3 191,208-210,221-237,264-300
+  s_965021117f2c93::t_d00942c610d7d2 301
+types/lib/ecosystems/kosi.d.ts
+  s_965021117f2c93::t_b9b5b2ccfab4f3 30-35
+lib/inventory/rootfsCerts.js
+  s_965021117f2c93::t_b9b5b2ccfab4f3 25,602,606-616
+test/cbom-corpus/lib/cases.poku.js
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1-104
+lib/inventory/keyMaterial.poku.js
+  s_965021117f2c93::t_b9b5b2ccfab4f3 554-555,569-640
+test/cbom-corpus/cases/js-5015-issue/files/literal.js
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1-4
+lib/ecosystems/rusi.js
+  s_965021117f2c93::t_b9b5b2ccfab4f3 38-42,425-429,435,439-440,471,491-615,1037-1047,1049-1051
+  s_965021117f2c93::t_19a52466dc6e1b 37
+test/cbom-corpus/cases/cfg-ssh-client/case.json
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1-144
+test/cbom-corpus/cases/planted-tls-hybrid-mlkem-config/files/etc/planted/openssl.cnf
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1-11
+test/cbom-corpus/cases/kotlin-negatives/files/src/main/kotlin/demo/Names.kt
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1-22
+lib/inventory/tlsKeyExchange.js
+  s_965021117f2c93::t_b9b5b2ccfab4f3 59-63,1647-1654
+test/cbom-corpus/cases/fixture-key-bundles/case.json
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1-426
+test/cbom-corpus/cases/qkd-altered/files/d03-mldsa-pk-short.pem
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1-106
+test/cbom-corpus/cases/cfg-openvpn/files/client.ovpn
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1-7
+test/cbom-corpus/cases/go-stdlib/files/sha1/sha1.go
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1-5
+test/cbom-corpus/cases/qkd-good/files/cert/g-ee-mldsa44-by-comp.pem
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1-108
+test/cbom-corpus/cases/qkd-good/files/cert/g-ee-mldsa44.pem
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1-106
+test/cbom-corpus/lib/score.poku.js
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1-184
+test/cbom-corpus/third-party/planted/CHANGES.md
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1-20
+test/cbom-corpus/cases/js-negatives/case.json
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1-109
+test/cbom-corpus/cases/planted-keys-on-disk/case.json
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1-205
+test/cbom-corpus/cases/qkd-good/files/cert/g-ee-mlkem768.pem
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1-104
+test/data/cbom-openpgp-keys/gen-fixture.sh
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1-32
+types/lib/ecosystems/denoutils.d.ts
+  s_965021117f2c93::t_b9b5b2ccfab4f3 50-58,64-65
+test/cbom-corpus/cases/kotlin-negatives/files/settings.gradle.kts
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1
+test/cbom-corpus/cases/js-negatives/files/unknown.js
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1-8
+test/cbom-corpus/cases/planted-keys-on-disk/files/srv/app/keys/ec-p256.sec1.pem
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1-5
+.github/scripts/test-bun-standalone.mjs
+  s_965021117f2c93::t_b9b5b2ccfab4f3 789-801
+test/cbom-corpus/cases/cfg-ingress/files/ingress.yaml
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1-10
+test/cbom-corpus/cases/cfg-nginx/case.json
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1-195
+test/cbom-corpus/cases/kotlin-259/files/src/main/kotlin/demo/Kpg.kt
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1-24
+.gitattributes
+  s_965021117f2c93::t_b9b5b2ccfab4f3 38-42
+test/cbom-corpus/cases/cfg-istio/case.json
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1-22
+types/lib/inventory/certificates.d.ts
+  s_965021117f2c93::t_b9b5b2ccfab4f3 32-33,132-151
+test/cbom-corpus/cases/js-5015-comments/files/helper-return.js
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1-4
+test/cbom-corpus/cases/qkd-altered/files/k04-mlkem768-oid-512-key.pem
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1-96
+test/cbom-corpus/cases/rust-261/files/src/main.rs
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1-20
+test/cbom-corpus/cases/cfg-haproxy/case.json
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1-171
+lib/inventory/jcaAlgorithms.js
+  s_965021117f2c93::t_b9b5b2ccfab4f3 123-129
+test/cbom-corpus/cases/qkd-good/files/csr/g-csr-comp-ec.pem
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1-118
+test/cbom-corpus/lib/normalize.poku.js
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1-154
+test/cbom-corpus/cases/cfg-java-security/case.json
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1-124
+test/cbom-corpus/cases/ts-primitives/files/index.ts
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1-8
+test/cbom-corpus/corpus-manifest.json
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1-408
+lib/inventory/cryptoMerge.poku.js
+  s_965021117f2c93::t_b9b5b2ccfab4f3 4,37-70
+  s_965021117f2c93::t_f72bdc2ef5b555 71-72
+test/cbom-corpus/cases/js-5015-comments/files/webcrypto-default.js
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1-5
+test/cbom-corpus/baseline.json
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1-828
+test/cbom-corpus/cases/js-5015-comments/files/helper-index.js
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1-3
+lib/inventory/sshDefaults.poku.js
+  s_965021117f2c93::t_b9b5b2ccfab4f3 395-444
+test/cbom-corpus/cases/cfg-terraform/files/main.tf
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1-20
+lib/inventory/certificates.js
+  s_965021117f2c93::t_b9b5b2ccfab4f3 53,196-197,220,223-225,264-272,952-958,962-963,965,967,977-996,998,1000,1002-1018,1021-1030,1033-1034,1036,1046-1049,1051-1065,1067-1068,1070,1084-1086,3071
+test/cbom-corpus/cases/cfg-envoy/files/envoy.yaml
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1-16
+lib/core/fs.js
+  s_965021117f2c93::t_b9b5b2ccfab4f3 216
+test/cbom-corpus/cases/py-negatives/files/app.py
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1-21
+test/data/cbom-openpgp-keys/r/etc/apt/sources.list.d/inline.sources
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1-16
+test/cbom-corpus/cases/cfg-sshd/files/etc/ssh/sshd_config
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1-6
+test/cbom-corpus/cases/planted-tls-hybrid-mlkem-config/files/etc/tls/server.crt
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1-11
+.github/workflows/cbom-corpus.yml
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1-114
+lib/inventory/tlsGroupConfig.js
+  s_965021117f2c93::t_b9b5b2ccfab4f3 988-990
+test/cbom-corpus/cases/cfg-ssh-client/files/etc/ssh/ssh_config
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1-5
+test/cbom-corpus/cases/planted-keys-on-disk/files/srv/app/keys/ec-p256.pk8.pem
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1-5
+test/cbom-corpus/cases/js-5015-issue/files/ec.jwk.json
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1
+test/cbom-corpus/cases/planted-keystore-java/case.json
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1-151
+test/cbom-corpus/cases/qkd-good/files/cert/g-root-comp-ec.pem
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1-122
+test/cbom-corpus/lib/match.js
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1-245
+.pokurc.jsonc
+  s_965021117f2c93::t_b9b5b2ccfab4f3 7-8
+test/cbom-corpus/third-party/pqc-qkd-hybridnetwork/NOTICE
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1-576
+test/cbom-corpus/cases/ts-primitives/case.json
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1-161
+test/cbom-corpus/cases/cfg-terraform/case.json
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1-68
+test/cbom-corpus/cases/qkd-altered/files/d05-mldsa44-oid-65-key.pem
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1-119
+test/cbom-corpus/cases/js-negatives/files/crc.js
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1-2
+test/cbom-corpus/lib/names.js
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1-140
+test/cbom-corpus/cases/fixture-key-material/case.json
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1-278
+test/cbom-corpus/third-party/pqc-qkd-hybridnetwork/CHANGES.md
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1-14
+lib/ecosystems/denoutils.poku.js
+  s_965021117f2c93::t_b9b5b2ccfab4f3 321-592
+test/cbom-corpus/cases/js-5015-comments/files/destructure.js
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1-3
+test/cbom-corpus/cases/kotlin-259/case.json
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1-131
+test/cbom-corpus/cases/planted-code-python/files/app.py
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1-31
+test/cbom-corpus/cases/go-stdlib/files/main.go
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1-27
+test/cbom-corpus/cases/qkd-good/files/cert/g-ee-comp-rsa2048.pem
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1-112
+test/cbom-corpus/cases/kotlin-259/files/build.gradle.kts
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1-2
+test/cbom-corpus/cases/planted-code-node/files/package.json
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1-8
+test/cbom-corpus/cases/py-negatives/files/local_keys.py
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1-6
+test/data/cbom-openpgp-keys/r/keys/x25519.pem
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1-3
+test/cbom-corpus/cases/cfg-sshd/case.json
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1-179
+test/cbom-corpus/cases/js-5015-issue/case.json
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1-464
+test/cbom-corpus/cases/js-5015-issue/files/ed25519.jwk.json
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1
+lib/inventory/analyzer.js
+  s_965021117f2c93::t_b9b5b2ccfab4f3 4860-4866,7276-7296,7804-7827,8275-8281,8296,8307,8311-8324,8336-8355,9690-9692,9697-9699,9701-9703,9705,10375,10623-10624,10631,11329,11331-11333,11336-11355,11358,11361-11370,11405-11420,11637-11673,11774-11784
+lib/managers/binary.js
+  s_965021117f2c93::t_b9b5b2ccfab4f3 88,2255,2264-2266,2268-2279,2289-2290,2292-2294,2314-2364,2367-2381,2383,2385-2388,2477,2481,2499,2502-2512,2528-2545,2547-2564,2566,2584-2597,2599-2610,2612,2750-2751,3143-3145,3156-3160,3166-3173,3616,3846-3867
+  s_965021117f2c93::t_a1343f37e90045 3868
+docs/CBOM_CERTIFICATES.md
+  s_965021117f2c93::t_b9b5b2ccfab4f3 517-526
+test/cbom-corpus/third-party/planted/NOTICE
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1-4
+lib/ecosystems/kosi.poku.js
+  s_965021117f2c93::t_b9b5b2ccfab4f3 2-3,6,1404-1537,1710-1779
+  s_965021117f2c93::t_0a3cdecf091f2f 1780
+test/cbom-corpus/cases/qkd-good/files/cert/g-ee-comp-ed25519.pem
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1-107
+docs/CUSTOM_PROPERTIES.md
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1315,1326,2928,2941
+lib/inventory/cryptoFlowFold.poku.js
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1-71
+lib/inventory/keyMaterial.js
+  s_965021117f2c93::t_b9b5b2ccfab4f3 28,760-784,787-788,889-906,908-912,915-918,920,922,924-925,931,935-989,991-1011,1019,1021,1028,1031-1036,1040-1042,1048,1051-1054,1061,1064,1067,1069-1099,1101,1111-1117,1119-1121,1124-1138,1142-1146,1190-1201,1204-1215
+lib/stages/postgen/postgen.js
+  s_965021117f2c93::t_b9b5b2ccfab4f3 164-177
+test/cbom-corpus/cases/cfg-envoy/case.json
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1-160
+test/cbom-corpus/cases/rust-261/files/Cargo.toml
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1-10
+test/cbom-corpus/cases/rust-negatives/case.json
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1-40
+test/cbom-corpus/cases/cfg-apache/files/apache2/apache2.conf
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1-6
+test/cbom-corpus/cases/cfg-istio/files/gateway.yaml
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1-14
+test/cbom-corpus/cases/rust-negatives/files/Cargo.toml
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1-7
+test/cbom-corpus/corpus-manifest.schema.json
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1-55
+test/cbom-corpus/cases/qkd-altered/files/c04-comp-ec-no-trad.pem
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1-120
+test/cbom-corpus/README.md
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1-116
+lib/inventory/cryptoCurveGrid.poku.js
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1-476
+test/cbom-corpus/cases/js-5015-issue/files/settings.json
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1
+test/cbom-corpus/cases/java-jca/files/src/main/java/demo/App.java
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1-35
+test/cbom-corpus/cases/qkd-good/files/cert/g-root-mldsa65.pem
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1-119
+types/lib/core/fs.d.ts
+  s_965021117f2c93::t_b9b5b2ccfab4f3 30-44
+  s_965021117f2c93::t_8ebe681e6366c4 29
+test/cbom-corpus/cases/qkd-good/case.json
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1-604
+test/cbom-corpus/lib/spawnProbe.mjs
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1-59
+test/cbom-corpus/cases/py-negatives/case.json
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1-93
+test/cbom-corpus/run.js
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1-378
+test/data/cbom-openpgp-keys/r/etc/apt/sources.list.d/two.sources
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1-5
+types/lib/inventory/cryptoMerge.d.ts
+  s_965021117f2c93::t_b9b5b2ccfab4f3 39-47
+  s_965021117f2c93::t_39d76dbdc2315e 38
+test/cbom-corpus/cases/js-5015-comments/case.json
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1-446
+test/cbom-corpus/cases/cfg-java-security/files/conf/security/java.security
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1-5
+test/cbom-corpus/third-party/planted/LICENSE
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1-202
+test/cbom-corpus/cases/qkd-altered/files/k02-mlkem-ek-short.pem
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1-103
+test/cbom-corpus/cases/cfg-apache/case.json
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1-79
+test/cbom-corpus/cases/kotlin-259/files/settings.gradle.kts
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1
+test/cbom-corpus/cases/cfg-openvpn/case.json
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1-83
+test/cbom-corpus/cases/js-5015-comments/files/class-field.js
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1-3
+test/cbom-corpus/cases/js-5015-issue/files/from-setting.js
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1-6
+test/cbom-corpus/cases/planted-keys-on-disk/files/srv/app/keys/rsa-4096.pem
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1-52
+test/cbom-corpus/cases/qkd-good/files/cert/g-ee-comp-ec.pem
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1-121
+test/cbom-corpus/cases/rust-261/case.json
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1-199
+test/cbom-corpus/cases/rust-negatives/files/src/main.rs
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1-20
+types/lib/inventory/keyMaterial.d.ts
+  s_965021117f2c93::t_b9b5b2ccfab4f3 77-81,84-95
+test/cbom-corpus/cases/planted-keys-on-disk/files/srv/app/keys/ec-p256.crt
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1-10
+test/cbom-corpus/cases/planted-code-node/case.json
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1-225
+test/cbom-corpus/cases/cfg-ingress/case.json
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1-73
+test/cbom-corpus/cases/go-stdlib/files/go.mod
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1-3
+lib/stages/postgen/relativeSrcFile.poku.js
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1-55
+test/cbom-corpus/cases/cfg-nginx/files/nginx/nginx.conf
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1-11
+package.json
+  s_965021117f2c93::t_b9b5b2ccfab4f3 139
+lib/ecosystems/rusi.poku.js
+  s_965021117f2c93::t_b9b5b2ccfab4f3 401-481
+test/cbom-corpus/lib/tools.js
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1-65
+test/cbom-corpus/lib/score.js
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1-335
+lib/cli/cryptoOpenPgpKeys.poku.js
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1-177
+test/cbom-corpus/case.schema.json
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1-197
+test/data/cbom-openpgp-keys/r/keys/encrypted.pem
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1-30
+test/cbom-corpus/cases/go-stdlib/case.json
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1-182
+test/cbom-corpus/cases/kotlin-negatives/files/build.gradle.kts
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1-2
+test/cbom-corpus/cases/planted-code-python/case.json
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1-223
+lib/evinser/evinser.js
+  s_965021117f2c93::t_b9b5b2ccfab4f3 100,104-107,1407,1447,2166,2343,3829-3840,3940-3941
+lib/managers/binaryRootfsCerts.poku.js
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1180-1210
+test/cbom-corpus/cases/js-5015-issue/files/signing.pem
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1-5
+test/cbom-corpus/lib/cases.js
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1-77
+types/lib/managers/binary.d.ts
+  s_965021117f2c93::t_b9b5b2ccfab4f3 129-140
+test/cbom-corpus/cases/js-negatives/files/index.js
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1-19
+lib/cli/managedBom.js
+  s_965021117f2c93::t_b9b5b2ccfab4f3 174,246,3746-3773,3971-3980,3983,4191-4196,4200-4210,4710-4723,4771,4800-4801,4807-4808,4810-4812
+test/data/cbom-openpgp-keys/README.md
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1-30
+test/cbom-corpus/cases/cfg-wireguard/case.json
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1-111
+lib/ecosystems/denoutils.js
+  s_965021117f2c93::t_b9b5b2ccfab4f3 219-259,460-463,488-489,526,766-774,780-781,805-807,844-912,914-915,920-922,927,931,1003,1007,1018,1020-1029,1033-1040,1083,1086-1091,1094-1100,1103,1105,1108-1114,1184-1199,1201-1216
+test/cbom-corpus/cases/cfg-haproxy/files/haproxy/haproxy.cfg
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1-8
+test/cbom-corpus/cases/kotlin-negatives/case.json
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1-70
+test/cbom-corpus/cases/cfg-strongswan/files/etc/strongswan/ipsec.conf
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1-6
+test/cbom-corpus/cases/qkd-altered/case.json
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1-536
+types/lib/inventory/cbomutils.d.ts
+  s_965021117f2c93::t_b9b5b2ccfab4f3 152-167
+  s_965021117f2c93::t_dff836a9902205 151
+test/cbom-corpus/cases/qkd-good/files/cert/g-ee-comp-rsa3072.pem
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1-128
+test/cbom-corpus/third-party/pqc-qkd-hybridnetwork/LICENSE
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1-202
+test/cbom-corpus/cases/planted-tls-hybrid-mlkem-config/files/etc/tls/server.key
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1-5
+test/cbom-corpus/cases/planted-code-node/files/app.js
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1-30
+docs/EVINSE.md
+  s_965021117f2c93::t_b9b5b2ccfab4f3 79,217-225
+  s_965021117f2c93::t_03cd5050011349 226
+test/cbom-corpus/cases/cfg-strongswan/case.json
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1-101
+docs/THREAT_MODEL.md
+  s_965021117f2c93::t_b9b5b2ccfab4f3 159
+lib/ecosystems/kosi.js
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1-2,12,18,44,350-442,452-457,463-464,507-509,1293-1314,1356-1396,1409-1413,1435-1437,1441-1446,1454-1456,1458-1462,1464-1466,1521,1526,1569-1581,1596,1601-1605,1608-1609,1648-1667
+test/cbom-corpus/cases/planted-tls-hybrid-mlkem-config/case.json
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1-203
+test/cbom-corpus/cases/planted-keys-on-disk/files/srv/app/keys/ed25519.pem
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1-3
+test/cbom-corpus/cases/qkd-good/files/crl/g-crl.pem
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1-76
+test/cbom-corpus/lib/normalize.js
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1-392
+test/cbom-corpus/cases/js-5015-comments/files/flag.js
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1-7
+test/cbom-corpus/cases/java-jca/case.json
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1-156
+test/cbom-corpus/cases/qkd-altered/files/c03-comp-ec-mldsa44-part.pem
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1-108
+test/cbom-corpus/cases/qkd-altered/files/c07-comp-ec-p384-point.pem
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1-122
+test/cbom-corpus/lib/match.poku.js
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1-145
+test/cbom-corpus/cases/cfg-wireguard/files/wireguard/wg0.conf
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1-9
+lib/inventory/cbomutils.js
+  s_965021117f2c93::t_b9b5b2ccfab4f3 3497-3575
+test/cbom-corpus/cases/qkd-good/files/csr/g-csr-mldsa44.pem
+  s_965021117f2c93::t_b9b5b2ccfab4f3 1-83
+.github/workflows/actions.lock
+  s_965021117f2c93::t_c17c1088915bfb 27-33
+test/cbom-corpus/cases/rust-261/files/Cargo.lock
+  s_965021117f2c93::t_972ed691efa84e 1-706
+test/cbom-corpus/cases/rust-negatives/files/Cargo.lock
+  s_965021117f2c93::t_27a40da35a2003 1-197
+test/data/deno-peers/nested.deno.lock
+  s_965021117f2c93::t_965436b072043b 1-928
+test/data/deno-peers/variants.deno.lock
+  s_965021117f2c93::t_1acbeb3b59edd7 1-274
+types/lib/cli/managedBom.d.ts.map
+  s_965021117f2c93::t_4edb827d6a482b 1
+types/lib/core/fs.d.ts.map
+  s_965021117f2c93::t_101e95b04f0802 1
+types/lib/ecosystems/denoutils.d.ts.map
+  s_965021117f2c93::t_760bbde5e43cb7 1
+types/lib/ecosystems/kosi.d.ts.map
+  s_965021117f2c93::t_46c223b8b55d05 1
+types/lib/ecosystems/rusi.d.ts.map
+  s_965021117f2c93::t_2f825a8b2d70b6 1
+types/lib/evinser/evinser.d.ts.map
+  s_965021117f2c93::t_354a1315f1bbc4 1
+types/lib/inventory/analyzer.d.ts.map
+  s_965021117f2c93::t_bacad0b0a7ad31 1
+types/lib/inventory/cbomutils.d.ts.map
+  s_965021117f2c93::t_3c09cf276328e7 1
+types/lib/inventory/certificates.d.ts.map
+  s_965021117f2c93::t_34dc5b1dd9702c 1
+types/lib/inventory/cryptoMerge.d.ts.map
+  s_965021117f2c93::t_e4f04f7d459b2b 1
+types/lib/inventory/jcaAlgorithms.d.ts.map
+  s_965021117f2c93::t_a4290880b8f86d 1
+types/lib/inventory/keyMaterial.d.ts.map
+  s_965021117f2c93::t_ba07de802f5ec6 1
+types/lib/inventory/rootfsCerts.d.ts.map
+  s_965021117f2c93::t_56cf824cf40a69 1
+types/lib/inventory/tlsGroupConfig.d.ts.map
+  s_965021117f2c93::t_c3c9b3cbc3fc6d 1
+types/lib/inventory/tlsKeyExchange.d.ts.map
+  s_965021117f2c93::t_47c8706676b027 1
+types/lib/managers/binary.d.ts.map
+  s_965021117f2c93::t_cc80d5acb1ad46 1
+types/lib/stages/postgen/postgen.d.ts.map
+  s_965021117f2c93::t_f54af52763b93c 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "c159953d3c1840fb2999f9172e2c8a39234be4c6",
+  "prompts": {},
+  "sessions": {
+    "s_965021117f2c93": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1d9d0a60-b00d-4e8a-b40b-5dd40905a130",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
