@@ -1,0 +1,25 @@
+lib/ecosystems/preflight/gradle.js
+  s_0006fa0aacffc5::t_b7f27fb4536b2d 15-16,20-22,24-25,49,124-131,171-178,180-182,189-195,357-363,367,372
+lib/ecosystems/preflight/gradle.poku.js
+  s_0006fa0aacffc5::t_19051a715f1c9f 105,120-123,136-164
+types/lib/ecosystems/preflight/gradle.d.ts
+  s_0006fa0aacffc5::t_95d345bbad46d3 15-16,20-22,24-25,30
+types/lib/ecosystems/preflight/gradle.d.ts.map
+  s_0006fa0aacffc5::t_7b9231f517b364 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "09ba29a7e00444875524fbc625cfce9730101253",
+  "prompts": {},
+  "sessions": {
+    "s_0006fa0aacffc5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d3c4075b-78ba-4fe0-9c8d-5a3ae8ca2085",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
