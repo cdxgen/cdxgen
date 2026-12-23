@@ -82,7 +82,7 @@ keytool, ssh-keygen), never from what cdxgen prints. These are the conventions:
   should fire on under its own description. Both policies are evaluated.
 
 The names of algorithms, curves and groups are compared through the table in
-`lib/names.js`, which is separate from cdxgen's own naming on purpose.
+`names.js` (beside the matcher), which is separate from cdxgen's own naming on purpose.
 
 ## Scores
 

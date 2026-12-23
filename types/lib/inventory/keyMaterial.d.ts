@@ -74,15 +74,25 @@ export declare const KEY_MATERIAL_HEAD_BYTES = 4096;
  */
 export declare function readOpenSshContainer(bytes: Buffer): object;
 /**
- * Read the primary public key of an OpenPGP key, armoured or binary: the
- * algorithm, its size or curve, the key id and fingerprint, the creation
- * time, and the expiry a self-signature states. The body of the key is
- * read only as far as the public numbers reach; no signature, user id or
- * private packet is decoded further than its header.
+ * Read every key of an OpenPGP file, armoured or binary: each primary key
+ * of a keyring and each of its subkeys, with the algorithm, the size or
+ * curve, the key id and fingerprint, the creation time and the expiry the
+ * newest self-signature states. A secret key packet is read only as far as
+ * its public part and the octet that says whether the rest is encrypted.
  *
  * @param {Buffer} bytes file contents (armoured or binary)
- * @returns {object} `{keyAlgorithmOid, keyCurveOid?, keyBits?, keyId?,
- *   fingerprint?, createdAt?, expiresAt?}`, empty when no key packet is read
+ * @returns {object[]} one `{keyAlgorithmOid, keyCurveOid?, keyBits?, keyId?,
+ *   fingerprint?, createdAt?, expiresAt?, secret?, keyEncrypted?, subkey?,
+ *   primaryKeyId?}` per key, in file order; a key of a version other than 4
+ *   carries its `keyVersion` alone
+ */
+export declare function readOpenPgpKeys(bytes: Buffer): object[];
+/**
+ * The facts of the first primary key of an OpenPGP file (see
+ * {@link readOpenPgpKeys}).
+ *
+ * @param {Buffer} bytes file contents (armoured or binary)
+ * @returns {object} the facts, empty when no key packet is read
  */
 export declare function readOpenPgpKey(bytes: Buffer): object;
 //# sourceMappingURL=keyMaterial.d.ts.map

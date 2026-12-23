@@ -29,7 +29,8 @@ export declare function privateKeyPemFormat(text: any): "ENCRYPTED-PKCS8" | "Ope
  * classification names no algorithm with a size: a key the walk could not
  * read states none, and is never given one. The modulus of an RSA or DSA
  * key and the curve of an EC key come from the DER or container walk
- * (keyBits), Ed25519 is 256 and Ed448 is 456 (RFC 8032), and a
+ * (keyBits), Ed25519 is 256 and Ed448 is 456 (RFC 8032), X25519 is 256 and
+ * X448 is 448 (RFC 7748), and a
  * post-quantum key gets the length of its public key encoding in bits
  * (FIPS 204 Table 2, FIPS 203 Table 3, FIPS 205 section 9.1). CycloneDX
  * defines the size of a key as its length, "which correlates to its
@@ -128,12 +129,26 @@ export declare function certRecordUnreadable(certSha256: string, context?: objec
  */
 export declare function certRecordFromDer(der: Buffer, context?: object): object;
 /**
- * Build the component of an OpenPGP key: an armoured or binary public key
- * whose packets the shared reader names. The key id names the component and
- * its fingerprint keys the bom-ref, so the binary and the armoured copy of
- * one key are one component with every path it was read from; a key the
- * packets of which cannot be read stays a component keyed on the digest of
- * its file.
+ * Build the components of the keys an OpenPGP file holds: one per primary
+ * key and per subkey of an armoured or binary key or keyring. The key id
+ * names a component and its fingerprint keys the bom-ref, so the binary and
+ * the armoured copy of one key are one component with every path it was read
+ * from. A secret key is a private-key component described from its public
+ * part. A file whose packets name no key that can be read stays one
+ * component keyed on the digest of the file.
+ *
+ * @param {Buffer} bytes file contents
+ * @param {object} [context] `{location, sourceType, trustDomain}`
+ * @returns {{component: object, identity: object|undefined}[]} components,
+ *   each with the algorithm identity its algorithmRef names
+ */
+export declare function openPgpKeyComponents(bytes: Buffer, context?: object): {
+    component: object;
+    identity: object | undefined;
+}[];
+/**
+ * The component of the first key of an OpenPGP file (see
+ * {@link openPgpKeyComponents}).
  *
  * @param {Buffer} bytes file contents
  * @param {object} [context] `{location, sourceType, trustDomain}`

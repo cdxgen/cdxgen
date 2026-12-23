@@ -27,6 +27,22 @@ export declare function safeStatSync(filePath: string): import("node:fs").Stats 
  */
 export declare function safeIsExecutableSync(filePath: string): boolean;
 /**
+ * Determine whether a path names a standard stream or an open descriptor,
+ * such as /dev/stdout, /dev/null or the /dev/fd entry of a shell process
+ * substitution. These are symbolic links an operator names on purpose, so
+ * they are written through as given.
+ *
+ * Nothing else under /dev or /proc qualifies, and the directory the file is
+ * really in decides, not the spelling of the path. /proc/self/cwd and
+ * /proc/self/root are other names for ordinary directories and /dev/shm is an
+ * ordinary filesystem, so such a path can lead to a link in a scanned tree.
+ *
+ * @param {string} filePath File path to check.
+ * @returns {boolean} True for a standard stream or descriptor path on POSIX
+ *   systems.
+ */
+export declare function isStandardStreamPath(filePath: string): boolean;
+/**
  * Permission- and dry-run-aware wrapper around writeFileSync. Records the
  * activity and returns undefined when blocked.
  *
