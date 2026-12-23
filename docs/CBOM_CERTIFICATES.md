@@ -771,7 +771,7 @@ certificates for these schemes and the pre-hash forms, issued by the
 Bouncy Castle generator `GenStatefulPqCerts.java` that
 `test/data/cbom-certs/gen.sh` drives (OpenSSL issues none of these
 algorithms), and `test/data/cbom-certs/report-stateful-certs.json` is the
-trustinspector 4.5.0 capture over them; the fixture README records the
+trustinspector 4.7.0 capture over them; the fixture README records the
 provenance.
 
 ### Signature verification
