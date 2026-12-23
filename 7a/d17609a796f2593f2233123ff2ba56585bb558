@@ -1,0 +1,27 @@
+test/internal-packages/hermetic/Dockerfile
+  s_0006fa0aacffc5::t_90a5bb87ea5d7e 6-7,49,91
+test/internal-packages/hermetic/cases.js
+  s_0006fa0aacffc5::t_c8f34633e8e460 260,280,289-304
+test/internal-packages/hermetic/fixtures/maven-routes/expect.json
+  s_0006fa0aacffc5::t_b843df158b8f1e 1-9
+test/internal-packages/hermetic/fixtures/maven-routes/pom.xml
+  s_0006fa0aacffc5::t_537ab1b57d5042 1-16
+test/internal-packages/hermetic/responses.js
+  s_0006fa0aacffc5::t_7cb9ba3b5e29ca 257-263,271
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "7ad17609a796f2593f2233123ff2ba56585bb558",
+  "prompts": {},
+  "sessions": {
+    "s_0006fa0aacffc5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d3c4075b-78ba-4fe0-9c8d-5a3ae8ca2085",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
