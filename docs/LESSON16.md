@@ -146,7 +146,7 @@ tracebom --cmd "npm install" --max-cpu 0.5 --allow-envs PATH,NPM_CONFIG_CACHE -o
 tracebom --cmd "npm install" --strict --diff --write-paths /tmp/cache -o bom.json
 
 # Network allow-lists with port and host restrictions
-tracebom --cmd "node server.js" --allow-host registry.npmjs.org --allow-port 443 -o bom.json
+NODE_USE_ENV_PROXY=1 tracebom --cmd "node server.js" --allow-host registry.npmjs.org --allow-port 443 --allow-envs NODE_USE_ENV_PROXY -o bom.json
 
 # Prevent forking and restrict which executables can run
 tracebom --cmd "npm install" --block-fork --allow-exec node,npm --block-exec sh,bash -o bom.json
