@@ -1,0 +1,36 @@
+docs/LESSON34.md
+  s_0006fa0aacffc5::t_4c98800a330237 48-49,60
+bin/tracebom.js
+  s_0006fa0aacffc5::t_8306e2cf6b95a9 128
+  s_0006fa0aacffc5::t_5699f1aafa4199 92,146,282-284,287-290,293,324,341
+  s_0006fa0aacffc5::t_dfcefa4ae298a1 185,285-286,291-292
+  s_0006fa0aacffc5::t_cd978ba18a207a 310
+  s_0006fa0aacffc5::t_bc148dfbc6db60 130
+bin/tracebom.poku.js
+  s_0006fa0aacffc5::t_5855b5b84d0a9d 256-271,459
+  s_0006fa0aacffc5::t_dfcefa4ae298a1 417-458
+  s_0006fa0aacffc5::t_e54e6c8656cdc2 460
+docs/TRACEBOM.md
+  s_0006fa0aacffc5::t_dfcefa4ae298a1 27,30,34,77-78,87,123-125
+  s_0006fa0aacffc5::t_12036bd04c9cd6 138
+  s_0006fa0aacffc5::t_4c98800a330237 154
+  s_0006fa0aacffc5::t_58ee9e16f99afc 126
+docs/LESSON16.md
+  s_0006fa0aacffc5::t_1e74bf845ebfc3 149
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "70116c7ca552bb7d7474277d4641af6383b57853",
+  "prompts": {},
+  "sessions": {
+    "s_0006fa0aacffc5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d3c4075b-78ba-4fe0-9c8d-5a3ae8ca2085",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
