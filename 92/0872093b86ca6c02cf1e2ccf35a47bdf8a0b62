@@ -1,0 +1,25 @@
+lib/cli/jvmBom.js
+  s_0006fa0aacffc5::t_c8a51d833ac671 847,2642-2646
+  s_0006fa0aacffc5::t_d19b88b2781cea 2651
+  s_0006fa0aacffc5::t_dc7ddcc0b56115 2647-2650
+lib/cli/jvmBomBuildRoots.poku.js
+  s_0006fa0aacffc5::t_d19b88b2781cea 1-81
+lib/cli/index.js
+  s_0006fa0aacffc5::t_c8a51d833ac671 2373
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "920872093b86ca6c02cf1e2ccf35a47bdf8a0b62",
+  "prompts": {},
+  "sessions": {
+    "s_0006fa0aacffc5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d3c4075b-78ba-4fe0-9c8d-5a3ae8ca2085",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
