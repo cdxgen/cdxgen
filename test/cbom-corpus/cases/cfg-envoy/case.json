@@ -1,0 +1,160 @@
+{
+  "id": "cfg-envoy",
+  "title": "Envoy tls_params",
+  "types": [
+    "js"
+  ],
+  "producers": [
+    "config"
+  ],
+  "truth": "Envoy TlsParameters; IANA cipher suite registry. Labels written from the file by hand.",
+  "labels": [
+    {
+      "id": "tls-version-1-2-envoy-yaml",
+      "kind": "protocol-setting",
+      "name": "1.2",
+      "protocol": "tls",
+      "setting": "version",
+      "file": "envoy.yaml"
+    },
+    {
+      "id": "tls-cipher-suite-ecdhe-rsa-chacha20-poly1305-envoy-yaml",
+      "kind": "protocol-setting",
+      "name": "ECDHE-RSA-CHACHA20-POLY1305",
+      "protocol": "tls",
+      "setting": "cipher-suite",
+      "file": "envoy.yaml"
+    },
+    {
+      "id": "tls-group-x25519mlkem768-envoy-yaml",
+      "kind": "protocol-setting",
+      "name": "X25519MLKEM768",
+      "protocol": "tls",
+      "setting": "group",
+      "file": "envoy.yaml",
+      "quantumVulnerable": false
+    },
+    {
+      "id": "alg-x25519mlkem768-envoy-yaml",
+      "kind": "algorithm",
+      "name": "X25519MLKEM768",
+      "file": "envoy.yaml",
+      "quantumVulnerable": false,
+      "optional": true
+    },
+    {
+      "id": "tls-group-x25519-envoy-yaml",
+      "kind": "protocol-setting",
+      "name": "x25519",
+      "protocol": "tls",
+      "setting": "group",
+      "file": "envoy.yaml",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "alg-x25519-envoy-yaml",
+      "kind": "algorithm",
+      "name": "X25519",
+      "file": "envoy.yaml",
+      "oid": "1.3.101.110",
+      "curve": "X25519",
+      "quantumVulnerable": true,
+      "optional": true
+    },
+    {
+      "id": "alg-chacha20-poly1305-envoy-yaml",
+      "kind": "algorithm",
+      "name": "ChaCha20-Poly1305",
+      "file": "envoy.yaml",
+      "oid": "1.2.840.113549.1.9.16.3.18",
+      "quantumVulnerable": false
+    },
+    {
+      "id": "alg-ecdh-envoy-yaml",
+      "kind": "algorithm",
+      "name": "ECDH",
+      "file": "envoy.yaml",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "alg-rsa-envoy-yaml",
+      "kind": "algorithm",
+      "name": "RSA",
+      "file": "envoy.yaml",
+      "oid": "1.2.840.113549.1.1.1",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "alg-sha-256-envoy-yaml",
+      "kind": "algorithm",
+      "name": "SHA-256",
+      "file": "envoy.yaml",
+      "oid": "2.16.840.1.101.3.4.2.1",
+      "quantumVulnerable": false,
+      "optional": true
+    }
+  ],
+  "rules": [
+    {
+      "rule": "PQC-001",
+      "labels": [
+        "alg-x25519-envoy-yaml"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-001",
+      "labels": [
+        "alg-ecdh-envoy-yaml"
+      ]
+    },
+    {
+      "rule": "PQC-004",
+      "labels": [
+        "tls-group-x25519mlkem768-envoy-yaml",
+        "tls-group-x25519-envoy-yaml"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-x25519mlkem768-envoy-yaml"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-x25519-envoy-yaml"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-chacha20-poly1305-envoy-yaml"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-ecdh-envoy-yaml"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-rsa-envoy-yaml"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-sha-256-envoy-yaml"
+      ],
+      "optional": true
+    }
+  ]
+}

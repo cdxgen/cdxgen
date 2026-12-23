@@ -1,0 +1,22 @@
+{
+  "id": "cfg-istio",
+  "title": "Istio Gateway minimum TLS version",
+  "types": [
+    "js"
+  ],
+  "producers": [
+    "config"
+  ],
+  "truth": "Istio ServerTLSSettings. Labels written from the file by hand.",
+  "labels": [
+    {
+      "id": "tls-version-1-3-gateway-yaml",
+      "kind": "protocol-setting",
+      "name": "1.3",
+      "protocol": "tls",
+      "setting": "version",
+      "file": "gateway.yaml",
+      "line": 13
+    }
+  ]
+}

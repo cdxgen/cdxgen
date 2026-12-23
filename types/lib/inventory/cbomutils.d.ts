@@ -149,6 +149,23 @@ export declare function flowOperationHints(codes: string[]): Set<string>;
  */
 export declare function attachAlgorithmFlowUsage(component: Object, usage: Object, options?: Object): Object;
 /**
+ * A flow reads an algorithm family from the text of a call, so for a curve or
+ * an RSA size the source scan already named it adds a second entry without
+ * it. Such a sighting is dropped when a component that states the curve or
+ * size covers the same file and line: under the same name, or, for elliptic
+ * curves, for a flow that states nothing but key generation. Sightings that
+ * nothing covers stay.
+ *
+ * @param {Object[]} components Components already in the BOM
+ * @param {Object[]} flowComponents Algorithm components read from data flows
+ * @returns {{components: Object[], replaced: Map<string, string[]>}} The flow
+ *   components to add, and for each one dropped whole the refs that cover it
+ */
+export declare function foldUnsizedFlowAlgorithms(components: Object[], flowComponents: Object[]): {
+    components: Object[];
+    replaced: Map<string, string[]>;
+};
+/**
  * The algorithms one flow node states, parsed candidate by candidate.
  * `Fernet` expands to the two algorithms its format fixes (AES-128-CBC and
  * HMAC-SHA-256). A node that names a fused construction (`PBKDF2HMAC`,

@@ -1,0 +1,156 @@
+{
+  "id": "java-jca",
+  "title": "JCA calls in Java",
+  "types": [
+    "java"
+  ],
+  "producers": [
+    "atom"
+  ],
+  "truth": "JDK 21 standard algorithm names; ML-DSA is a JDK 24 name.",
+  "requires": [
+    "atom"
+  ],
+  "labels": [
+    {
+      "id": "alg-rsa-3072-src-main-java-demo-app-java-11",
+      "kind": "algorithm",
+      "name": "RSA-3072",
+      "file": "src/main/java/demo/App.java",
+      "line": 11,
+      "oid": "1.2.840.113549.1.1.1",
+      "parameterSet": "3072",
+      "function": [
+        "keygen"
+      ],
+      "quantumVulnerable": true
+    },
+    {
+      "id": "key-private-rsa-3072-src-main-java-demo-app-java-13",
+      "kind": "key",
+      "name": "RSA-3072",
+      "keyType": "private",
+      "file": "src/main/java/demo/App.java",
+      "line": 13,
+      "size": 3072,
+      "quantumVulnerable": true
+    },
+    {
+      "id": "alg-ml-dsa-65-src-main-java-demo-app-java-17",
+      "kind": "algorithm",
+      "name": "ML-DSA-65",
+      "file": "src/main/java/demo/App.java",
+      "line": 17,
+      "oid": "2.16.840.1.101.3.4.3.18",
+      "function": [
+        "keygen"
+      ],
+      "quantumVulnerable": false
+    },
+    {
+      "id": "key-private-ml-dsa-65-src-main-java-demo-app-java-18",
+      "kind": "key",
+      "name": "ML-DSA-65",
+      "keyType": "private",
+      "file": "src/main/java/demo/App.java",
+      "line": 18,
+      "quantumVulnerable": false
+    },
+    {
+      "id": "alg-sha-256-src-main-java-demo-app-java-22",
+      "kind": "algorithm",
+      "name": "SHA-256",
+      "file": "src/main/java/demo/App.java",
+      "line": 22,
+      "oid": "2.16.840.1.101.3.4.2.1",
+      "function": [
+        "digest"
+      ],
+      "quantumVulnerable": false
+    },
+    {
+      "id": "alg-aes-gcm-src-main-java-demo-app-java-23",
+      "kind": "algorithm",
+      "name": "AES-GCM",
+      "file": "src/main/java/demo/App.java",
+      "line": 23,
+      "function": [
+        "encrypt"
+      ],
+      "quantumVulnerable": false
+    },
+    {
+      "id": "alg-ecdsa-sha384-src-main-java-demo-app-java-24",
+      "kind": "algorithm",
+      "name": "ECDSA-SHA384",
+      "file": "src/main/java/demo/App.java",
+      "line": 24,
+      "oid": "1.2.840.10045.4.3.3",
+      "function": [
+        "sign",
+        "verify"
+      ],
+      "quantumVulnerable": true
+    },
+    {
+      "id": "alg-hmac-sha-256-src-main-java-demo-app-java-25",
+      "kind": "algorithm",
+      "name": "HMAC-SHA-256",
+      "file": "src/main/java/demo/App.java",
+      "line": 25,
+      "oid": "1.2.840.113549.2.9",
+      "function": [
+        "tag"
+      ],
+      "quantumVulnerable": false
+    }
+  ],
+  "absent": [
+    {
+      "reason": "Only in a comment and a printed message.",
+      "name": "DES"
+    }
+  ],
+  "rules": [
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-ml-dsa-65-src-main-java-demo-app-java-17"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "key-private-ml-dsa-65-src-main-java-demo-app-java-18"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-sha-256-src-main-java-demo-app-java-22"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-aes-gcm-src-main-java-demo-app-java-23"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-ecdsa-sha384-src-main-java-demo-app-java-24"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-hmac-sha-256-src-main-java-demo-app-java-25"
+      ],
+      "optional": true
+    }
+  ]
+}

@@ -47,28 +47,24 @@ export declare function getJsrMetadata(pkgList: Array<object>): Promise<Array<ob
  * and dependency graph in the same shape as the other lockfile parsers.
  *
  * Lock version summary:
- *  - v5 (Deno >= 2.x, current): flat top-level `specifiers`, `jsr`, `npm` and
- *    optional `remote` maps. jsr entries list their own jsr dependencies; npm
- *    entries only carry an integrity hash and DO NOT list their own transitive
- *    npm dependencies (see the limitation note below).
- *  - v2/v3/v4: `npm.specifiers` + `npm.packages` (packages carry a
- *    `dependencies` map of `name` -> `name@version`), optional `jsr` map and
- *    `remote` map.
+ *  - v4 and v5 (Deno 2): flat top-level `specifiers`, `jsr` and `npm` maps. A
+ *    specifier value is the resolved version. An npm entry lists its
+ *    dependencies as `name` (when the lockfile holds one entry of that name),
+ *    `name@version[_peers]` or `alias@npm:name@version[_peers]`, and v5 adds
+ *    `optionalDependencies` in the same form. `optionalPeers` repeats entries
+ *    of those two lists and is not read.
+ *  - v3: the same three maps below `packages`. A specifier value is
+ *    `npm:name@version[_peers]` and the dependencies are a map of name to id.
+ *  - v2: `npm.specifiers` and `npm.packages`, with the same dependency maps.
  *
  * purl mapping:
  *  - `jsr:@scope/name@ver` -> `pkg:npm/@jsr/scope__name@ver` (see
  *    `JSR_NPM_SCOPE` doc comment for the rationale).
  *  - `npm:name@ver` -> `pkg:npm/name@ver` with the sha512 integrity as
- *    `_integrity`.
+ *    `_integrity`. Entries that differ only in the peers deno resolved are one
+ *    package and become one component with the dependencies of all of them.
  *  - `https://...` remote imports -> `pkg:generic/<basename>` with a
  *    `download_url` external reference.
- *
- * v5 npm-transitive limitation: in v5 lockfiles the `npm` map is flat and each
- * npm entry contains only an integrity hash, never a dependencies list. As a
- * result the CycloneDX dependency graph for npm packages under v5 is shallow
- * (only the parent component -> direct npm deps). Resolving the full npm
- * transitive graph would require hitting the npm registry or the deno
- * `node_modules` cache, which cdxgen intentionally does not do by default.
  *
  * @param {string} lockFile Path to the deno.lock file.
  * @param {Object} [options] Parsing options (`parentComponent`, `projectRoot`).

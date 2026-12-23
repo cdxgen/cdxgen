@@ -1,0 +1,131 @@
+{
+  "id": "kotlin-259",
+  "title": "JCA calls that kosi 4.7.0 gives no asset (plugins issue 259)",
+  "types": [
+    "kotlin"
+  ],
+  "producers": [
+    "kosi"
+  ],
+  "truth": "JDK 21 standard algorithm names. https://github.com/cdxgen/cdxgen-plugins-bin/issues/259",
+  "requires": [
+    "kosi"
+  ],
+  "labels": [
+    {
+      "id": "alg-rsa-1024-src-main-kotlin-demo-kpg-kt-9",
+      "kind": "algorithm",
+      "name": "RSA-1024",
+      "file": "src/main/kotlin/demo/Kpg.kt",
+      "line": 9,
+      "oid": "1.2.840.113549.1.1.1",
+      "parameterSet": "1024",
+      "function": [
+        "keygen"
+      ],
+      "quantumVulnerable": true
+    },
+    {
+      "id": "alg-md5-src-main-kotlin-demo-kpg-kt-14",
+      "kind": "algorithm",
+      "name": "MD5",
+      "file": "src/main/kotlin/demo/Kpg.kt",
+      "line": 14,
+      "oid": "1.2.840.113549.2.5",
+      "function": [
+        "digest"
+      ],
+      "quantumVulnerable": false
+    },
+    {
+      "id": "alg-x25519-src-main-kotlin-demo-kpg-kt-16",
+      "kind": "algorithm",
+      "name": "X25519",
+      "file": "src/main/kotlin/demo/Kpg.kt",
+      "line": 16,
+      "oid": "1.3.101.110",
+      "curve": "X25519",
+      "function": [
+        "keyderive"
+      ],
+      "quantumVulnerable": true
+    },
+    {
+      "id": "alg-ecdh-src-main-kotlin-demo-kpg-kt-18",
+      "kind": "algorithm",
+      "name": "ECDH",
+      "file": "src/main/kotlin/demo/Kpg.kt",
+      "line": 18,
+      "function": [
+        "keyderive"
+      ],
+      "quantumVulnerable": true
+    },
+    {
+      "id": "alg-ml-kem-768-src-main-kotlin-demo-kpg-kt-20",
+      "kind": "algorithm",
+      "name": "ML-KEM-768",
+      "file": "src/main/kotlin/demo/Kpg.kt",
+      "line": 20,
+      "oid": "2.16.840.1.101.3.4.4.2",
+      "function": [
+        "keygen",
+        "kem"
+      ],
+      "quantumVulnerable": false
+    },
+    {
+      "id": "alg-ml-kem-src-main-kotlin-demo-kpg-kt-22",
+      "kind": "algorithm",
+      "name": "ML-KEM",
+      "file": "src/main/kotlin/demo/Kpg.kt",
+      "line": 22,
+      "function": [
+        "kem",
+        "encapsulate",
+        "decapsulate"
+      ],
+      "quantumVulnerable": false
+    }
+  ],
+  "rules": [
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-rsa-1024-src-main-kotlin-demo-kpg-kt-9"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-md5-src-main-kotlin-demo-kpg-kt-14"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-x25519-src-main-kotlin-demo-kpg-kt-16"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-ecdh-src-main-kotlin-demo-kpg-kt-18"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-ml-kem-768-src-main-kotlin-demo-kpg-kt-20"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-ml-kem-src-main-kotlin-demo-kpg-kt-22"
+      ],
+      "optional": true
+    }
+  ]
+}

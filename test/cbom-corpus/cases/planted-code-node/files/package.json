@@ -1,0 +1,8 @@
+{
+  "name": "planted-code-node",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Planted case: Node.js source that calls node:crypto",
+  "main": "app.js",
+  "license": "Apache-2.0"
+}

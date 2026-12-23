@@ -1,0 +1,124 @@
+{
+  "id": "cfg-java-security",
+  "title": "java.security named groups and disabled algorithms",
+  "types": [
+    "js"
+  ],
+  "producers": [
+    "config"
+  ],
+  "truth": "JDK jdk.tls.namedGroups; a disabled list names what is not used. Labels written from the file by hand.",
+  "labels": [
+    {
+      "id": "tls-group-x25519mlkem768-conf-security-java-security",
+      "kind": "protocol-setting",
+      "name": "X25519MLKEM768",
+      "protocol": "tls",
+      "setting": "group",
+      "file": "conf/security/java.security",
+      "line": 2,
+      "quantumVulnerable": false
+    },
+    {
+      "id": "alg-x25519mlkem768-conf-security-java-security",
+      "kind": "algorithm",
+      "name": "X25519MLKEM768",
+      "file": "conf/security/java.security",
+      "quantumVulnerable": false,
+      "optional": true
+    },
+    {
+      "id": "tls-group-x25519-conf-security-java-security",
+      "kind": "protocol-setting",
+      "name": "x25519",
+      "protocol": "tls",
+      "setting": "group",
+      "file": "conf/security/java.security",
+      "line": 2,
+      "quantumVulnerable": true
+    },
+    {
+      "id": "alg-x25519-conf-security-java-security",
+      "kind": "algorithm",
+      "name": "X25519",
+      "file": "conf/security/java.security",
+      "oid": "1.3.101.110",
+      "curve": "X25519",
+      "quantumVulnerable": true,
+      "optional": true
+    },
+    {
+      "id": "tls-group-secp256r1-conf-security-java-security",
+      "kind": "protocol-setting",
+      "name": "secp256r1",
+      "protocol": "tls",
+      "setting": "group",
+      "file": "conf/security/java.security",
+      "line": 2,
+      "quantumVulnerable": true
+    },
+    {
+      "id": "alg-ecdh-p256-conf-security-java-security",
+      "kind": "algorithm",
+      "name": "ECDH-P256",
+      "file": "conf/security/java.security",
+      "oid": "1.2.840.10045.2.1",
+      "curve": "P256",
+      "quantumVulnerable": true,
+      "optional": true
+    }
+  ],
+  "absent": [
+    {
+      "reason": "Listed as disabled, so not in use.",
+      "name": "MD5"
+    },
+    {
+      "reason": "Listed as disabled, so not in use.",
+      "name": "RC4"
+    },
+    {
+      "reason": "Listed as disabled, so not in use.",
+      "name": "3DES"
+    },
+    {
+      "reason": "Listed as disabled, so not in use.",
+      "name": "MD2"
+    },
+    {
+      "reason": "Listed as disabled, so not in use.",
+      "name": "DES-EDE3-CBC"
+    }
+  ],
+  "rules": [
+    {
+      "rule": "PQC-004",
+      "labels": [
+        "tls-group-x25519mlkem768-conf-security-java-security",
+        "tls-group-x25519-conf-security-java-security",
+        "tls-group-secp256r1-conf-security-java-security"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-x25519mlkem768-conf-security-java-security"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-x25519-conf-security-java-security"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-ecdh-p256-conf-security-java-security"
+      ],
+      "optional": true
+    }
+  ]
+}

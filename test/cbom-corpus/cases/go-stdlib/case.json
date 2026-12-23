@@ -1,0 +1,182 @@
+{
+  "id": "go-stdlib",
+  "title": "Go standard library, and a local package named sha1",
+  "types": [
+    "go"
+  ],
+  "producers": [
+    "golem"
+  ],
+  "truth": "Go 1.27 standard library documentation; go vet accepts the program.",
+  "requires": [
+    "golem"
+  ],
+  "labels": [
+    {
+      "id": "alg-rsa-2048-main-go-19",
+      "kind": "algorithm",
+      "name": "RSA-2048",
+      "file": "main.go",
+      "line": 19,
+      "oid": "1.2.840.113549.1.1.1",
+      "parameterSet": "2048",
+      "function": [
+        "keygen"
+      ],
+      "quantumVulnerable": true
+    },
+    {
+      "id": "key-private-rsa-2048-main-go-19",
+      "kind": "key",
+      "name": "RSA-2048",
+      "keyType": "private",
+      "file": "main.go",
+      "line": 19,
+      "size": 2048,
+      "quantumVulnerable": true
+    },
+    {
+      "id": "alg-ecdsa-p384-main-go-20",
+      "kind": "algorithm",
+      "name": "ECDSA-P384",
+      "file": "main.go",
+      "line": 20,
+      "oid": "1.2.840.10045.2.1",
+      "curve": "P384",
+      "function": [
+        "keygen",
+        "sign"
+      ],
+      "quantumVulnerable": true
+    },
+    {
+      "id": "key-private-ecdsa-p384-main-go-20",
+      "kind": "key",
+      "name": "ECDSA-P384",
+      "keyType": "private",
+      "file": "main.go",
+      "line": 20,
+      "curve": "P384",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "alg-x25519-main-go-21",
+      "kind": "algorithm",
+      "name": "X25519",
+      "file": "main.go",
+      "line": 21,
+      "oid": "1.3.101.110",
+      "curve": "X25519",
+      "function": [
+        "keygen",
+        "keyderive"
+      ],
+      "quantumVulnerable": true
+    },
+    {
+      "id": "key-private-x25519-main-go-21",
+      "kind": "key",
+      "name": "X25519",
+      "keyType": "private",
+      "file": "main.go",
+      "line": 21,
+      "curve": "X25519",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "alg-ml-kem-768-main-go-22",
+      "kind": "algorithm",
+      "name": "ML-KEM-768",
+      "file": "main.go",
+      "line": 22,
+      "oid": "2.16.840.1.101.3.4.4.2",
+      "function": [
+        "keygen",
+        "kem"
+      ],
+      "quantumVulnerable": false
+    },
+    {
+      "id": "key-private-ml-kem-768-main-go-22",
+      "kind": "key",
+      "name": "ML-KEM-768",
+      "keyType": "private",
+      "file": "main.go",
+      "line": 22,
+      "quantumVulnerable": false
+    },
+    {
+      "id": "alg-sha-256-main-go-23",
+      "kind": "algorithm",
+      "name": "SHA-256",
+      "file": "main.go",
+      "line": 23,
+      "oid": "2.16.840.1.101.3.4.2.1",
+      "function": [
+        "digest"
+      ],
+      "quantumVulnerable": false
+    }
+  ],
+  "absent": [
+    {
+      "reason": "A local package of that name, or only words in a comment and a string.",
+      "name": "SHA-1"
+    },
+    {
+      "reason": "A local package of that name, or only words in a comment and a string.",
+      "name": "MD5"
+    },
+    {
+      "reason": "A local package of that name, or only words in a comment and a string.",
+      "name": "RC4"
+    }
+  ],
+  "rules": [
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-rsa-2048-main-go-19"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "key-private-rsa-2048-main-go-19"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-x25519-main-go-21"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "key-private-x25519-main-go-21"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-ml-kem-768-main-go-22"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "key-private-ml-kem-768-main-go-22"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-sha-256-main-go-23"
+      ]
+    }
+  ]
+}

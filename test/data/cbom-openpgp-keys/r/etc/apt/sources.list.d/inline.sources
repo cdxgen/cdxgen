@@ -1,0 +1,16 @@
+Types: deb
+URIs: http://inline.example.test/debian
+Suites: stable
+Components: main
+Signed-By:
+ -----BEGIN PGP PUBLIC KEY BLOCK-----
+ .
+ mFIEaywbbRMIKoZIzj0DAQcCAwT0PYsCF/rrdKbR/jqwsBPU7lyFmGP/pbpuu9Wf
+ z3U2YiSPIfZ2t4t0BMbIzX+2wuIDEmAxv46YvCIAgI+ip6SFtBxpbmxpbmUgPGlu
+ bGluZUBleGFtcGxlLnRlc3Q+iK8EExMIAFcWIQQUW2DDV8KkCApZphe+8jWYUkxX
+ yQUCaywbbRsUgAAAAAAEAA5tYW51MiwyLjUrMS4xMiwwLDMCGwMFCwkIBwICIgIG
+ FQoJCAsCBBYCAwECHgcCF4AACgkQvvI1mFJMV8lS3AD9F3gl3DWqHDyQjQKNW6I1
+ /QT4J1bbs5ATBWB6aL1YJIMA/12egF7yv7ovPE6MynE+ITulfXoDJAr4rxiDoMtN
+ fN1m
+ =0Fib
+ -----END PGP PUBLIC KEY BLOCK-----

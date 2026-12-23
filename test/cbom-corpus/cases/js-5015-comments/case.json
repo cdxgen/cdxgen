@@ -1,0 +1,446 @@
+{
+  "id": "js-5015-comments",
+  "title": "Shapes reported in the comments of issue 5015",
+  "types": [
+    "js"
+  ],
+  "producers": [
+    "js"
+  ],
+  "truth": "Node.js 26 crypto documentation; each program was run with node to confirm it makes what is labelled. https://github.com/cdxgen/cdxgen/issues/5015",
+  "requires": [
+    "atom"
+  ],
+  "labels": [
+    {
+      "id": "alg-x25519-helper-return-js-3",
+      "kind": "algorithm",
+      "name": "X25519",
+      "file": "helper-return.js",
+      "line": 3,
+      "oid": "1.3.101.110",
+      "curve": "X25519",
+      "function": [
+        "keygen"
+      ],
+      "quantumVulnerable": true
+    },
+    {
+      "id": "key-private-x25519-helper-return-js-3",
+      "kind": "key",
+      "name": "X25519",
+      "keyType": "private",
+      "file": "helper-return.js",
+      "line": 3,
+      "curve": "X25519",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "key-public-x25519-helper-return-js-3",
+      "kind": "key",
+      "name": "X25519",
+      "keyType": "public",
+      "file": "helper-return.js",
+      "line": 3,
+      "curve": "X25519",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "alg-ed448-helper-return-js-4",
+      "kind": "algorithm",
+      "name": "Ed448",
+      "file": "helper-return.js",
+      "line": 4,
+      "oid": "1.3.101.113",
+      "curve": "Ed448",
+      "function": [
+        "keygen"
+      ],
+      "quantumVulnerable": true
+    },
+    {
+      "id": "key-private-ed448-helper-return-js-4",
+      "kind": "key",
+      "name": "Ed448",
+      "keyType": "private",
+      "file": "helper-return.js",
+      "line": 4,
+      "curve": "Ed448",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "key-public-ed448-helper-return-js-4",
+      "kind": "key",
+      "name": "Ed448",
+      "keyType": "public",
+      "file": "helper-return.js",
+      "line": 4,
+      "curve": "Ed448",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "alg-x25519-helper-index-js-3",
+      "kind": "algorithm",
+      "name": "X25519",
+      "file": "helper-index.js",
+      "line": 3,
+      "oid": "1.3.101.110",
+      "curve": "X25519",
+      "function": [
+        "keygen"
+      ],
+      "quantumVulnerable": true
+    },
+    {
+      "id": "key-private-x25519-helper-index-js-3",
+      "kind": "key",
+      "name": "X25519",
+      "keyType": "private",
+      "file": "helper-index.js",
+      "line": 3,
+      "curve": "X25519",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "key-public-x25519-helper-index-js-3",
+      "kind": "key",
+      "name": "X25519",
+      "keyType": "public",
+      "file": "helper-index.js",
+      "line": 3,
+      "curve": "X25519",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "alg-x25519-destructure-js-3",
+      "kind": "algorithm",
+      "name": "X25519",
+      "file": "destructure.js",
+      "line": 3,
+      "oid": "1.3.101.110",
+      "curve": "X25519",
+      "function": [
+        "keygen"
+      ],
+      "quantumVulnerable": true
+    },
+    {
+      "id": "key-private-x25519-destructure-js-3",
+      "kind": "key",
+      "name": "X25519",
+      "keyType": "private",
+      "file": "destructure.js",
+      "line": 3,
+      "curve": "X25519",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "key-public-x25519-destructure-js-3",
+      "kind": "key",
+      "name": "X25519",
+      "keyType": "public",
+      "file": "destructure.js",
+      "line": 3,
+      "curve": "X25519",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "alg-ec-p256-class-field-js-3",
+      "kind": "algorithm",
+      "name": "EC-P256",
+      "file": "class-field.js",
+      "line": 3,
+      "oid": "1.2.840.10045.2.1",
+      "curve": "P256",
+      "function": [
+        "keygen"
+      ],
+      "quantumVulnerable": true
+    },
+    {
+      "id": "key-private-ec-p256-class-field-js-3",
+      "kind": "key",
+      "name": "EC-P256",
+      "keyType": "private",
+      "file": "class-field.js",
+      "line": 3,
+      "curve": "P256",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "key-public-ec-p256-class-field-js-3",
+      "kind": "key",
+      "name": "EC-P256",
+      "keyType": "public",
+      "file": "class-field.js",
+      "line": 3,
+      "curve": "P256",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "alg-ec-p256-webcrypto-default-js-3",
+      "kind": "algorithm",
+      "name": "EC-P256",
+      "file": "webcrypto-default.js",
+      "line": 3,
+      "oid": "1.2.840.10045.2.1",
+      "curve": "P256",
+      "function": [
+        "keygen"
+      ],
+      "quantumVulnerable": true
+    },
+    {
+      "id": "key-private-ec-p256-webcrypto-default-js-3",
+      "kind": "key",
+      "name": "EC-P256",
+      "keyType": "private",
+      "file": "webcrypto-default.js",
+      "line": 3,
+      "curve": "P256",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "key-public-ec-p256-webcrypto-default-js-3",
+      "kind": "key",
+      "name": "EC-P256",
+      "keyType": "public",
+      "file": "webcrypto-default.js",
+      "line": 3,
+      "curve": "P256",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "alg-x25519-flag-js-3",
+      "kind": "algorithm",
+      "name": "X25519",
+      "file": "flag.js",
+      "line": 3,
+      "oid": "1.3.101.110",
+      "curve": "X25519",
+      "function": [
+        "keygen"
+      ],
+      "quantumVulnerable": true
+    },
+    {
+      "id": "key-private-x25519-flag-js-3",
+      "kind": "key",
+      "name": "X25519",
+      "keyType": "private",
+      "file": "flag.js",
+      "line": 3,
+      "curve": "X25519",
+      "quantumVulnerable": true,
+      "optional": true
+    },
+    {
+      "id": "key-public-x25519-flag-js-3",
+      "kind": "key",
+      "name": "X25519",
+      "keyType": "public",
+      "file": "flag.js",
+      "line": 3,
+      "curve": "X25519",
+      "quantumVulnerable": true,
+      "optional": true
+    },
+    {
+      "id": "alg-ed448-flag-js-3",
+      "kind": "algorithm",
+      "name": "Ed448",
+      "file": "flag.js",
+      "line": 3,
+      "oid": "1.3.101.113",
+      "curve": "Ed448",
+      "function": [
+        "keygen"
+      ],
+      "quantumVulnerable": true
+    },
+    {
+      "id": "key-private-ed448-flag-js-3",
+      "kind": "key",
+      "name": "Ed448",
+      "keyType": "private",
+      "file": "flag.js",
+      "line": 3,
+      "curve": "Ed448",
+      "quantumVulnerable": true,
+      "optional": true
+    },
+    {
+      "id": "key-public-ed448-flag-js-3",
+      "kind": "key",
+      "name": "Ed448",
+      "keyType": "public",
+      "file": "flag.js",
+      "line": 3,
+      "curve": "Ed448",
+      "quantumVulnerable": true,
+      "optional": true
+    }
+  ],
+  "rules": [
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-x25519-helper-return-js-3"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "key-private-x25519-helper-return-js-3"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "key-public-x25519-helper-return-js-3"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-ed448-helper-return-js-4"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "key-private-ed448-helper-return-js-4"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "key-public-ed448-helper-return-js-4"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-x25519-helper-index-js-3"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "key-private-x25519-helper-index-js-3"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "key-public-x25519-helper-index-js-3"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-x25519-destructure-js-3"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "key-private-x25519-destructure-js-3"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "key-public-x25519-destructure-js-3"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-ec-p256-class-field-js-3"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "key-private-ec-p256-class-field-js-3"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "key-public-ec-p256-class-field-js-3"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-ec-p256-webcrypto-default-js-3"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "key-private-ec-p256-webcrypto-default-js-3"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "key-public-ec-p256-webcrypto-default-js-3"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-x25519-flag-js-3"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "key-private-x25519-flag-js-3"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "key-public-x25519-flag-js-3"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-ed448-flag-js-3"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "key-private-ed448-flag-js-3"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "key-public-ed448-flag-js-3"
+      ],
+      "optional": true
+    }
+  ]
+}

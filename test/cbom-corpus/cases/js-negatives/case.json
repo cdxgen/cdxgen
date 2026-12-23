@@ -1,0 +1,109 @@
+{
+  "id": "js-negatives",
+  "title": "A cache key is a use; a name that reaches no crypto call is not",
+  "types": [
+    "js"
+  ],
+  "producers": [
+    "js"
+  ],
+  "truth": "Node.js 26 crypto documentation; each program was run with node to confirm it makes what is labelled.",
+  "requires": [
+    "atom"
+  ],
+  "labels": [
+    {
+      "id": "alg-md5-index-js-6",
+      "kind": "algorithm",
+      "name": "MD5",
+      "file": "index.js",
+      "line": 6,
+      "oid": "1.2.840.113549.2.5",
+      "function": [
+        "digest"
+      ],
+      "quantumVulnerable": false
+    },
+    {
+      "id": "alg-rsa-unknown-js-5",
+      "kind": "algorithm",
+      "name": "RSA",
+      "file": "unknown.js",
+      "line": 5,
+      "oid": "1.2.840.113549.1.1.1",
+      "parameterSet": null,
+      "function": [
+        "keygen"
+      ],
+      "quantumVulnerable": true,
+      "note": "The size is an argument of the function, so none may be stated."
+    },
+    {
+      "id": "key-private-rsa-unknown-js-5",
+      "kind": "key",
+      "name": "RSA",
+      "keyType": "private",
+      "file": "unknown.js",
+      "line": 5,
+      "size": null,
+      "quantumVulnerable": true
+    },
+    {
+      "id": "key-public-rsa-unknown-js-5",
+      "kind": "key",
+      "name": "RSA",
+      "keyType": "public",
+      "file": "unknown.js",
+      "line": 5,
+      "size": null,
+      "quantumVulnerable": true
+    }
+  ],
+  "absent": [
+    {
+      "reason": "A string in a list of names.",
+      "name": "RSA-2048"
+    },
+    {
+      "reason": "A string in a list of names.",
+      "name": "AES-256-CBC"
+    },
+    {
+      "reason": "A string in a list of names.",
+      "name": "ECDSA"
+    },
+    {
+      "reason": "Only in a comment, a message and a method of an unrelated object.",
+      "name": "SHA-1"
+    }
+  ],
+  "rules": [
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-md5-index-js-6"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-rsa-unknown-js-5"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "key-private-rsa-unknown-js-5"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "key-public-rsa-unknown-js-5"
+      ],
+      "optional": true
+    }
+  ]
+}

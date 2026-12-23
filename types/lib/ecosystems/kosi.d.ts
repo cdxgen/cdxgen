@@ -27,6 +27,12 @@ export declare function kosiDisabled(): any;
  * Eclipse .classpath or a libs/ directory name are passed on when they
  * resolve into the project or into the local Maven and Gradle caches.
  *
+ * kosi writes its reports into a temporary directory that is removed after
+ * parsing. When `options.semanticsSlicesFile` names a path other than the
+ * default, the report of the `all` pass is kept there, as described at
+ * claimKosiReportPath(), for tools that read the call graph, data-flow slices
+ * and endpoints the BOM carries only in part.
+ *
  * @param {string} src Directory to analyze.
  * @param {Object} options Configuration options.
  * @returns {Object|undefined} { report, reachableReport } or undefined.

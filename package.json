@@ -136,6 +136,7 @@
     "lint:check": "biome check",
     "lint:errors": "biome check --diagnostic-level=error",
     "test": "poku",
+    "test:cbom-corpus": "node test/cbom-corpus/run.js",
     "test:bun": "node contrib/alt-runtime-tests.js bun",
     "test:deno": "deno task test",
     "test:deno:unit": "node contrib/alt-runtime-tests.js deno",

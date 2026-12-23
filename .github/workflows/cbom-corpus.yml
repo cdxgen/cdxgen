@@ -1,0 +1,114 @@
+name: CBOM corpus
+
+# Scores the CBOM of a change against the labelled crypto corpus
+# (test/cbom-corpus). A run fails on anything that is worse than
+# test/cbom-corpus/baseline.json, and on an analyzer that did not run.
+#
+# The `cbom-corpus` job is the one to require. A workflow with a path filter
+# reports nothing when it is skipped, so this one always starts, and the
+# `changes` job decides whether the corpus has to run.
+on:
+  pull_request:
+  merge_group:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+# https://docs.github.com/en/actions/writing-workflows/choosing-what-your-workflow-does/controlling-permissions-for-github_token
+permissions: {}
+
+jobs:
+  changes:
+    runs-on: 'ubuntu-latest'
+    permissions:
+      contents: read
+    outputs:
+      run: ${{ steps.diff.outputs.run }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      # The head of a pull request or merge group build is a merge commit, so
+      # its first parent is what the change is compared with.
+      - id: diff
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          run=true
+          if [ "$EVENT_NAME" = pull_request ] || [ "$EVENT_NAME" = merge_group ]; then
+            changed=$(git diff --name-only HEAD^1 HEAD)
+            if ! grep -qE '^(lib|bin|data|test/cbom-corpus|test/data/cbom-[^/]*)/|^(package\.json|pnpm-lock\.yaml|\.github/workflows/cbom-corpus\.yml)$' <<<"$changed"; then
+              run=false
+            fi
+          fi
+          echo "run=$run" >> "$GITHUB_OUTPUT"
+
+  corpus:
+    needs: [changes]
+    if: needs.changes.outputs.run == 'true'
+    runs-on: 'ubuntu-latest'
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Setup pnpm
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115  # v6.1.1
+      - name: Use Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce  # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - name: Use JDK 21
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880  # v6.3.0
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+      - name: Use Go
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5  # v7.1.0
+        with:
+          go-version: '1.27'
+          cache: false
+      # The runner image ships rustup.
+      - name: Use stable Rust
+        run: rustup default stable && cargo --version
+      - name: Install dependencies
+        run: pnpm install:frozen
+      # The one step that downloads what the scanned programs depend on; the
+      # scans themselves run without the network.
+      - name: Fetch the crates of the Rust cases
+        run: node test/cbom-corpus/run.js --prepare
+      - name: Score the corpus
+        run: node test/cbom-corpus/run.js --json "$RUNNER_TEMP/cbom-corpus.json"
+        env:
+          CI: true
+          CDXGEN_REQUIRE_CBOM_CORPUS: 1
+      - name: Keep the scores
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: cbom-corpus-scores
+          path: ${{ runner.temp }}/cbom-corpus.json
+          if-no-files-found: ignore
+          retention-days: 7
+
+  cbom-corpus:
+    needs: [changes, corpus]
+    if: always()
+    runs-on: 'ubuntu-latest'
+    steps:
+      - name: Check the results
+        env:
+          RUN: ${{ needs.changes.outputs.run }}
+          CHANGES: ${{ needs.changes.result }}
+          CORPUS: ${{ needs.corpus.result }}
+        run: |
+          echo "changes=$CHANGES run=$RUN corpus=$CORPUS"
+          [ "$CHANGES" = success ] || exit 1
+          [ "$RUN" = false ] && exit 0
+          [ "$CORPUS" = success ]

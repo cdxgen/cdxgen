@@ -1,0 +1,278 @@
+{
+  "id": "fixture-key-material",
+  "title": "Modern and encrypted private keys (test/data/cbom-key-material)",
+  "types": [
+    "js"
+  ],
+  "producers": [
+    "trustinspector"
+  ],
+  "truth": "The ground truth table of test/data/cbom-key-material/README.md (openssl, ssh-keygen).",
+  "requires": [
+    "trustinspector"
+  ],
+  "variants": [
+    "trustinspector",
+    "certificate-reader"
+  ],
+  "fixture": {
+    "path": "../../../data/cbom-key-material/r",
+    "include": [
+      "deploy/ed448.pem",
+      "deploy/mldsa65.pem",
+      "deploy/mlkem768.pem",
+      "deploy/ec-sec1.pem",
+      "deploy/enc-pkcs8.key",
+      "home/u/.ssh/id_ed25519",
+      "home/u/.ssh/id_ed25519.pub",
+      "etc/ssh/ssh_host_ecdsa_key"
+    ]
+  },
+  "labels": [
+    {
+      "id": "key-private-ed448-deploy-ed448-pem",
+      "kind": "key",
+      "name": "Ed448",
+      "keyType": "private",
+      "file": "deploy/ed448.pem",
+      "curve": "Ed448",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "alg-ed448-deploy-ed448-pem",
+      "kind": "algorithm",
+      "name": "Ed448",
+      "file": "deploy/ed448.pem",
+      "oid": "1.3.101.113",
+      "curve": "Ed448",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "key-private-ml-dsa-65-deploy-mldsa65-pem",
+      "kind": "key",
+      "name": "ML-DSA-65",
+      "keyType": "private",
+      "file": "deploy/mldsa65.pem",
+      "quantumVulnerable": false
+    },
+    {
+      "id": "alg-ml-dsa-65-deploy-mldsa65-pem",
+      "kind": "algorithm",
+      "name": "ML-DSA-65",
+      "file": "deploy/mldsa65.pem",
+      "oid": "2.16.840.1.101.3.4.3.18",
+      "quantumVulnerable": false
+    },
+    {
+      "id": "key-private-ml-kem-768-deploy-mlkem768-pem",
+      "kind": "key",
+      "name": "ML-KEM-768",
+      "keyType": "private",
+      "file": "deploy/mlkem768.pem",
+      "quantumVulnerable": false
+    },
+    {
+      "id": "alg-ml-kem-768-deploy-mlkem768-pem",
+      "kind": "algorithm",
+      "name": "ML-KEM-768",
+      "file": "deploy/mlkem768.pem",
+      "oid": "2.16.840.1.101.3.4.4.2",
+      "quantumVulnerable": false
+    },
+    {
+      "id": "key-private-ec-p384-deploy-ec-sec1-pem",
+      "kind": "key",
+      "name": "EC-P384",
+      "keyType": "private",
+      "file": "deploy/ec-sec1.pem",
+      "size": 384,
+      "curve": "P384",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "alg-ec-p384-deploy-ec-sec1-pem",
+      "kind": "algorithm",
+      "name": "EC-P384",
+      "file": "deploy/ec-sec1.pem",
+      "oid": "1.2.840.10045.2.1",
+      "curve": "P384",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "key-private-ed25519-home-u-ssh-id-ed25519",
+      "kind": "key",
+      "name": "Ed25519",
+      "keyType": "private",
+      "file": "home/u/.ssh/id_ed25519",
+      "curve": "Ed25519",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "alg-ed25519-home-u-ssh-id-ed25519",
+      "kind": "algorithm",
+      "name": "Ed25519",
+      "file": "home/u/.ssh/id_ed25519",
+      "oid": "1.3.101.112",
+      "curve": "Ed25519",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "key-private-ec-p384-etc-ssh-ssh-host-ecdsa-key",
+      "kind": "key",
+      "name": "EC-P384",
+      "keyType": "private",
+      "file": "etc/ssh/ssh_host_ecdsa_key",
+      "size": 384,
+      "curve": "P384",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "alg-ec-p384-etc-ssh-ssh-host-ecdsa-key",
+      "kind": "algorithm",
+      "name": "EC-P384",
+      "file": "etc/ssh/ssh_host_ecdsa_key",
+      "oid": "1.2.840.10045.2.1",
+      "curve": "P384",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "key-public-ed25519-home-u-ssh-id-ed25519-pub",
+      "kind": "key",
+      "name": "Ed25519",
+      "keyType": "public",
+      "file": "home/u/.ssh/id_ed25519.pub",
+      "curve": "Ed25519",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "alg-ed25519-home-u-ssh-id-ed25519-pub",
+      "kind": "algorithm",
+      "name": "Ed25519",
+      "file": "home/u/.ssh/id_ed25519.pub",
+      "oid": "1.3.101.112",
+      "curve": "Ed25519",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "key-private-deploy-enc-pkcs8-key",
+      "kind": "key",
+      "keyType": "private",
+      "file": "deploy/enc-pkcs8.key",
+      "note": "Encrypted: the key algorithm cannot be read without the password, so none may be named."
+    },
+    {
+      "id": "alg-aes-256-cbc-deploy-enc-pkcs8-key",
+      "kind": "algorithm",
+      "name": "AES-256-CBC",
+      "file": "deploy/enc-pkcs8.key",
+      "oid": "2.16.840.1.101.3.4.1.42",
+      "quantumVulnerable": false,
+      "optional": true
+    },
+    {
+      "id": "alg-pbkdf2-deploy-enc-pkcs8-key",
+      "kind": "algorithm",
+      "name": "PBKDF2",
+      "file": "deploy/enc-pkcs8.key",
+      "quantumVulnerable": false,
+      "optional": true
+    },
+    {
+      "id": "alg-hmac-sha-256-deploy-enc-pkcs8-key",
+      "kind": "algorithm",
+      "name": "HMAC-SHA-256",
+      "file": "deploy/enc-pkcs8.key",
+      "oid": "1.2.840.113549.2.9",
+      "quantumVulnerable": false,
+      "optional": true
+    }
+  ],
+  "rules": [
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "key-private-ed448-deploy-ed448-pem"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-ed448-deploy-ed448-pem"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "key-private-ml-dsa-65-deploy-mldsa65-pem"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-ml-dsa-65-deploy-mldsa65-pem"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "key-private-ml-kem-768-deploy-mlkem768-pem"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-ml-kem-768-deploy-mlkem768-pem"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "key-private-ed25519-home-u-ssh-id-ed25519"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-ed25519-home-u-ssh-id-ed25519"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "key-public-ed25519-home-u-ssh-id-ed25519-pub"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-ed25519-home-u-ssh-id-ed25519-pub"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "key-private-deploy-enc-pkcs8-key"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-pbkdf2-deploy-enc-pkcs8-key"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-hmac-sha-256-deploy-enc-pkcs8-key"
+      ],
+      "optional": true
+    }
+  ]
+}

@@ -1,0 +1,223 @@
+{
+  "id": "planted-code-python",
+  "title": "The Python cryptography package",
+  "types": [
+    "python"
+  ],
+  "producers": [
+    "atom"
+  ],
+  "truth": "Labels and files of bobeleva/planted at 17ff82401baac0b7c7e4f880b3d4912034f7b6ff (Apache-2.0), with the changes named in third-party/planted/CHANGES.md. Checked against the pyca/cryptography documentation.",
+  "requires": [
+    "atom"
+  ],
+  "labels": [
+    {
+      "id": "alg-rsa-2048-app-py-11",
+      "kind": "algorithm",
+      "name": "RSA-2048",
+      "file": "app.py",
+      "line": 11,
+      "oid": "1.2.840.113549.1.1.1",
+      "parameterSet": "2048",
+      "function": [
+        "keygen"
+      ],
+      "quantumVulnerable": true
+    },
+    {
+      "id": "key-private-rsa-2048-app-py-11",
+      "kind": "key",
+      "name": "RSA-2048",
+      "keyType": "private",
+      "file": "app.py",
+      "line": 11,
+      "size": 2048,
+      "quantumVulnerable": true
+    },
+    {
+      "id": "alg-rsa-oaep-app-py-12",
+      "kind": "algorithm",
+      "name": "RSA-OAEP",
+      "file": "app.py",
+      "line": 12,
+      "oid": "1.2.840.113549.1.1.7",
+      "quantumVulnerable": true,
+      "optional": true
+    },
+    {
+      "id": "alg-rsa-oaep-app-py-13",
+      "kind": "algorithm",
+      "name": "RSA-OAEP",
+      "file": "app.py",
+      "line": 13,
+      "oid": "1.2.840.113549.1.1.7",
+      "function": [
+        "encrypt"
+      ],
+      "quantumVulnerable": true
+    },
+    {
+      "id": "alg-sha-256-app-py-12",
+      "kind": "algorithm",
+      "name": "SHA-256",
+      "file": "app.py",
+      "line": 12,
+      "oid": "2.16.840.1.101.3.4.2.1",
+      "function": [
+        "digest"
+      ],
+      "quantumVulnerable": false
+    },
+    {
+      "id": "alg-ec-p256-app-py-17",
+      "kind": "algorithm",
+      "name": "EC-P256",
+      "file": "app.py",
+      "line": 17,
+      "oid": "1.2.840.10045.2.1",
+      "curve": "P256",
+      "function": [
+        "keygen"
+      ],
+      "quantumVulnerable": true
+    },
+    {
+      "id": "key-private-ec-p256-app-py-17",
+      "kind": "key",
+      "name": "EC-P256",
+      "keyType": "private",
+      "file": "app.py",
+      "line": 17,
+      "curve": "P256",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "alg-ecdsa-sha256-app-py-18",
+      "kind": "algorithm",
+      "name": "ECDSA-SHA256",
+      "file": "app.py",
+      "line": 18,
+      "oid": "1.2.840.10045.4.3.2",
+      "function": [
+        "sign"
+      ],
+      "quantumVulnerable": true
+    },
+    {
+      "id": "alg-sha-256-app-py-18",
+      "kind": "algorithm",
+      "name": "SHA-256",
+      "file": "app.py",
+      "line": 18,
+      "oid": "2.16.840.1.101.3.4.2.1",
+      "function": [
+        "digest",
+        "sign"
+      ],
+      "quantumVulnerable": false
+    },
+    {
+      "id": "alg-aes-256-gcm-app-py-22",
+      "kind": "algorithm",
+      "name": "AES-256-GCM",
+      "file": "app.py",
+      "line": 22,
+      "oid": "2.16.840.1.101.3.4.1.46",
+      "function": [
+        "keygen",
+        "encrypt"
+      ],
+      "quantumVulnerable": false
+    },
+    {
+      "id": "alg-aes-256-gcm-app-py-24",
+      "kind": "algorithm",
+      "name": "AES-256-GCM",
+      "file": "app.py",
+      "line": 24,
+      "oid": "2.16.840.1.101.3.4.1.46",
+      "function": [
+        "encrypt"
+      ],
+      "quantumVulnerable": false,
+      "optional": true
+    },
+    {
+      "id": "key-secret-app-py-22",
+      "kind": "key",
+      "keyType": "secret",
+      "file": "app.py",
+      "line": 22,
+      "optional": true
+    }
+  ],
+  "rules": [
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-rsa-2048-app-py-11"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "key-private-rsa-2048-app-py-11"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-rsa-oaep-app-py-12"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-rsa-oaep-app-py-13"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-sha-256-app-py-12"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-ec-p256-app-py-17"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "key-private-ec-p256-app-py-17"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-ecdsa-sha256-app-py-18"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-sha-256-app-py-18"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "key-secret-app-py-22"
+      ],
+      "optional": true
+    }
+  ]
+}

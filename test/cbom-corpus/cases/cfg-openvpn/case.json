@@ -1,0 +1,83 @@
+{
+  "id": "cfg-openvpn",
+  "title": "OpenVPN data channel",
+  "types": [
+    "js"
+  ],
+  "producers": [
+    "config"
+  ],
+  "truth": "OpenVPN 2.6 tls-version-min, data-ciphers and auth. Labels written from the file by hand.",
+  "labels": [
+    {
+      "id": "tls-version-1-2-client-ovpn",
+      "kind": "protocol-setting",
+      "name": "1.2",
+      "protocol": "tls",
+      "setting": "version",
+      "file": "client.ovpn",
+      "line": 4
+    },
+    {
+      "id": "alg-aes-256-gcm-client-ovpn-5",
+      "kind": "algorithm",
+      "name": "AES-256-GCM",
+      "file": "client.ovpn",
+      "line": 5,
+      "oid": "2.16.840.1.101.3.4.1.46",
+      "quantumVulnerable": false
+    },
+    {
+      "id": "alg-chacha20-poly1305-client-ovpn-5",
+      "kind": "algorithm",
+      "name": "ChaCha20-Poly1305",
+      "file": "client.ovpn",
+      "line": 5,
+      "oid": "1.2.840.113549.1.9.16.3.18",
+      "quantumVulnerable": false
+    },
+    {
+      "id": "alg-hmac-sha-512-client-ovpn-6",
+      "kind": "algorithm",
+      "name": "HMAC-SHA-512",
+      "file": "client.ovpn",
+      "line": 6,
+      "oid": "1.2.840.113549.2.11",
+      "quantumVulnerable": false
+    },
+    {
+      "id": "alg-sha-512-client-ovpn",
+      "kind": "algorithm",
+      "name": "SHA-512",
+      "file": "client.ovpn",
+      "oid": "2.16.840.1.101.3.4.2.3",
+      "quantumVulnerable": false,
+      "optional": true
+    }
+  ],
+  "absent": [
+    {
+      "reason": "Commented out.",
+      "name": "Blowfish"
+    },
+    {
+      "reason": "Commented out.",
+      "name": "BF-CBC"
+    }
+  ],
+  "rules": [
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-chacha20-poly1305-client-ovpn-5"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-hmac-sha-512-client-ovpn-6"
+      ],
+      "optional": true
+    }
+  ]
+}

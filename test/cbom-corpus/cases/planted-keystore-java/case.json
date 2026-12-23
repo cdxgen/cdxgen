@@ -1,0 +1,151 @@
+{
+  "id": "planted-keystore-java",
+  "title": "PKCS#12 store with an RSA-3072 and a P-384 key",
+  "types": [
+    "js"
+  ],
+  "producers": [
+    "trustinspector"
+  ],
+  "truth": "Labels and files of bobeleva/planted at 17ff82401baac0b7c7e4f880b3d4912034f7b6ff (Apache-2.0), with the changes named in third-party/planted/CHANGES.md. Checked with keytool -list -v. The store password is the Java default, changeit.",
+  "requires": [
+    "trustinspector"
+  ],
+  "variants": [
+    "trustinspector",
+    "certificate-reader"
+  ],
+  "labels": [
+    {
+      "id": "keystore",
+      "kind": "keystore",
+      "file": "opt/app/conf/keystore.p12"
+    },
+    {
+      "id": "key-private-rsa-3072-opt-app-conf-keystore-p12",
+      "kind": "key",
+      "name": "RSA-3072",
+      "keyType": "private",
+      "file": "opt/app/conf/keystore.p12",
+      "size": 3072,
+      "quantumVulnerable": true
+    },
+    {
+      "id": "cert-planted-keystore-java-opt-app-conf-keystore-p12",
+      "kind": "certificate",
+      "name": "planted-keystore-java",
+      "file": "opt/app/conf/keystore.p12",
+      "subjectKey": "RSA-3072",
+      "signature": "RSA-SHA256",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "key-public-rsa-3072-opt-app-conf-keystore-p12",
+      "kind": "key",
+      "name": "RSA-3072",
+      "keyType": "public",
+      "file": "opt/app/conf/keystore.p12",
+      "size": 3072,
+      "quantumVulnerable": true
+    },
+    {
+      "id": "alg-rsa-3072-opt-app-conf-keystore-p12",
+      "kind": "algorithm",
+      "name": "RSA-3072",
+      "file": "opt/app/conf/keystore.p12",
+      "oid": "1.2.840.113549.1.1.1",
+      "parameterSet": "3072",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "alg-rsa-sha256-opt-app-conf-keystore-p12",
+      "kind": "algorithm",
+      "name": "RSA-SHA256",
+      "file": "opt/app/conf/keystore.p12",
+      "oid": "1.2.840.113549.1.1.11",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "key-private-ec-p384-opt-app-conf-keystore-p12",
+      "kind": "key",
+      "name": "EC-P384",
+      "keyType": "private",
+      "file": "opt/app/conf/keystore.p12",
+      "curve": "P384",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "cert-planted-keystore-java-opt-app-conf-keystore-p12-2",
+      "kind": "certificate",
+      "name": "planted-keystore-java",
+      "file": "opt/app/conf/keystore.p12",
+      "subjectKey": "EC-P384",
+      "signature": "ECDSA-SHA384",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "key-public-ec-p384-opt-app-conf-keystore-p12",
+      "kind": "key",
+      "name": "EC-P384",
+      "keyType": "public",
+      "file": "opt/app/conf/keystore.p12",
+      "size": 384,
+      "curve": "P384",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "alg-ec-p384-opt-app-conf-keystore-p12",
+      "kind": "algorithm",
+      "name": "EC-P384",
+      "file": "opt/app/conf/keystore.p12",
+      "oid": "1.2.840.10045.2.1",
+      "curve": "P384",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "alg-ecdsa-sha384-opt-app-conf-keystore-p12",
+      "kind": "algorithm",
+      "name": "ECDSA-SHA384",
+      "file": "opt/app/conf/keystore.p12",
+      "oid": "1.2.840.10045.4.3.3",
+      "quantumVulnerable": true
+    }
+  ],
+  "rules": [
+    {
+      "rule": "PQC-007",
+      "labels": [
+        "cert-planted-keystore-java-opt-app-conf-keystore-p12"
+      ],
+      "note": "A self-signed leaf certificate that expires in 2036."
+    },
+    {
+      "rule": "PQC-007",
+      "labels": [
+        "cert-planted-keystore-java-opt-app-conf-keystore-p12-2"
+      ],
+      "note": "A self-signed leaf certificate that expires in 2036."
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "keystore"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-rsa-sha256-opt-app-conf-keystore-p12"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-ecdsa-sha384-opt-app-conf-keystore-p12"
+      ],
+      "optional": true
+    }
+  ]
+}

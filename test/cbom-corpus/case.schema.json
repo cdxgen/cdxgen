@@ -1,0 +1,197 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CBOM corpus case",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "title", "types", "producers", "truth", "labels"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+    "title": { "type": "string" },
+    "truth": {
+      "type": "string",
+      "description": "How the labels of this case were established."
+    },
+    "types": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string" },
+      "description": "Values of the cdxgen -t option."
+    },
+    "installDeps": {
+      "type": "boolean",
+      "description": "Run without --no-install-deps. rusi only runs when the project's tooling may run."
+    },
+    "variants": {
+      "type": "array",
+      "items": { "enum": ["trustinspector", "certificate-reader"] },
+      "description": "Runs of the certificate and key reader: with the trustinspector plugin and without it."
+    },
+    "producers": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/producer" },
+      "description": "Analyzers that are expected to find the labels."
+    },
+    "requires": {
+      "type": "array",
+      "items": { "enum": ["atom", "golem", "kosi", "rusi", "trustinspector"] },
+      "description": "Analyzer processes that must run to completion, else the case is NOT RUN."
+    },
+    "fixture": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "include"],
+      "properties": {
+        "path": { "type": "string" },
+        "include": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "labels": { "type": "array", "items": { "$ref": "#/$defs/label" } },
+    "absent": { "type": "array", "items": { "$ref": "#/$defs/absent" } },
+    "rules": { "type": "array", "items": { "$ref": "#/$defs/rule" } }
+  },
+  "$defs": {
+    "producer": {
+      "enum": [
+        "js",
+        "atom",
+        "golem",
+        "rusi",
+        "kosi",
+        "certificate-reader",
+        "trustinspector",
+        "config"
+      ]
+    },
+    "kind": {
+      "enum": [
+        "algorithm",
+        "key",
+        "certificate",
+        "protocol-setting",
+        "keystore"
+      ]
+    },
+    "label": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "kind", "file"],
+      "properties": {
+        "id": { "type": "string" },
+        "kind": { "$ref": "#/$defs/kind" },
+        "name": { "type": "string" },
+        "file": { "type": "string" },
+        "line": { "type": "integer", "minimum": 1 },
+        "enclosing": { "type": "string" },
+        "oid": { "type": "string", "pattern": "^[0-9]+([.][0-9]+)+$" },
+        "parameterSet": { "type": ["string", "null"] },
+        "size": {
+          "type": ["integer", "null"],
+          "minimum": 1,
+          "description": "null states that the size is not known, so a finding must not give one."
+        },
+        "curve": { "type": ["string", "null"] },
+        "function": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "keygen",
+              "sign",
+              "verify",
+              "kem",
+              "encapsulate",
+              "decapsulate",
+              "keyderive",
+              "digest",
+              "tag",
+              "encrypt",
+              "decrypt",
+              "generate",
+              "other"
+            ]
+          }
+        },
+        "keyType": {
+          "enum": ["private", "public", "secret", "shared-secret"]
+        },
+        "subjectKey": { "type": "string" },
+        "signature": { "type": "string" },
+        "protocol": { "enum": ["tls", "ssh", "ike", "ipsec", "wireguard"] },
+        "setting": {
+          "enum": [
+            "group",
+            "version",
+            "cipher-suite",
+            "kex",
+            "cipher",
+            "mac",
+            "hostkey",
+            "ike-proposal",
+            "esp-proposal"
+          ]
+        },
+        "quantumVulnerable": { "type": "boolean" },
+        "optional": {
+          "type": "boolean",
+          "description": "An asset a BOM may list without being wrong, and may leave out without being wrong. It counts neither for recall nor against precision."
+        },
+        "producers": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/producer" }
+        },
+        "note": { "type": "string" }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "kind": { "const": "key" } } },
+          "then": { "required": ["keyType"] }
+        },
+        {
+          "if": { "properties": { "kind": { "const": "protocol-setting" } } },
+          "then": { "required": ["protocol", "setting", "name"] }
+        },
+        {
+          "if": {
+            "properties": { "kind": { "enum": ["algorithm", "certificate"] } }
+          },
+          "then": { "required": ["name"] }
+        }
+      ]
+    },
+    "absent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["reason"],
+      "properties": {
+        "kind": { "$ref": "#/$defs/kind" },
+        "name": { "type": "string" },
+        "file": { "type": "string" },
+        "line": { "type": "integer", "minimum": 1 },
+        "reason": { "type": "string" }
+      }
+    },
+    "rule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["rule", "labels"],
+      "properties": {
+        "rule": { "type": "string", "pattern": "^PQC-[0-9]{3}$" },
+        "labels": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string" },
+          "description": "Ids of the labels whose components the finding may be on."
+        },
+        "optional": {
+          "type": "boolean",
+          "description": "A finding here is neither expected nor wrong."
+        },
+        "note": { "type": "string" }
+      }
+    }
+  }
+}
