@@ -1,0 +1,40 @@
+{
+  "id": "rust-negatives",
+  "title": "A local module named rsa beside a real AES-GCM use",
+  "types": [
+    "rust"
+  ],
+  "producers": [
+    "rusi"
+  ],
+  "truth": "The documentation of aes-gcm 0.10; cargo build accepts the program.",
+  "requires": [
+    "rusi"
+  ],
+  "installDeps": true,
+  "labels": [
+    {
+      "id": "alg-aes-256-gcm-src-main-rs-19",
+      "kind": "algorithm",
+      "name": "AES-256-GCM",
+      "file": "src/main.rs",
+      "line": 19,
+      "oid": "2.16.840.1.101.3.4.1.46",
+      "quantumVulnerable": false
+    }
+  ],
+  "absent": [
+    {
+      "reason": "A module of this crate that makes no key.",
+      "name": "RSA"
+    },
+    {
+      "reason": "A module of this crate that makes no key.",
+      "name": "RSA-512"
+    },
+    {
+      "reason": "Only a word in a message.",
+      "name": "ChaCha20-Poly1305"
+    }
+  ]
+}

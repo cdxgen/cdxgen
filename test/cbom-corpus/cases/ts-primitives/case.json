@@ -1,0 +1,161 @@
+{
+  "id": "ts-primitives",
+  "title": "node:crypto from TypeScript",
+  "types": [
+    "js"
+  ],
+  "producers": [
+    "js"
+  ],
+  "truth": "Node.js 26 crypto documentation; each program was run with node to confirm it makes what is labelled.",
+  "requires": [
+    "atom"
+  ],
+  "labels": [
+    {
+      "id": "alg-rsa-3072-index-ts-4",
+      "kind": "algorithm",
+      "name": "RSA-3072",
+      "file": "index.ts",
+      "line": 4,
+      "oid": "1.2.840.113549.1.1.1",
+      "parameterSet": "3072",
+      "function": [
+        "keygen"
+      ],
+      "quantumVulnerable": true
+    },
+    {
+      "id": "key-private-rsa-3072-index-ts-4",
+      "kind": "key",
+      "name": "RSA-3072",
+      "keyType": "private",
+      "file": "index.ts",
+      "line": 4,
+      "size": 3072,
+      "quantumVulnerable": true
+    },
+    {
+      "id": "key-public-rsa-3072-index-ts-4",
+      "kind": "key",
+      "name": "RSA-3072",
+      "keyType": "public",
+      "file": "index.ts",
+      "line": 4,
+      "size": 3072,
+      "quantumVulnerable": true
+    },
+    {
+      "id": "alg-sha-1-index-ts-5",
+      "kind": "algorithm",
+      "name": "SHA-1",
+      "file": "index.ts",
+      "line": 5,
+      "oid": "1.3.14.3.2.26",
+      "function": [
+        "digest"
+      ],
+      "quantumVulnerable": false
+    },
+    {
+      "id": "alg-hmac-sha-256-index-ts-6",
+      "kind": "algorithm",
+      "name": "HMAC-SHA-256",
+      "file": "index.ts",
+      "line": 6,
+      "oid": "1.2.840.113549.2.9",
+      "function": [
+        "tag"
+      ],
+      "quantumVulnerable": false
+    },
+    {
+      "id": "alg-pbkdf2-index-ts-8",
+      "kind": "algorithm",
+      "name": "PBKDF2",
+      "file": "index.ts",
+      "line": 8,
+      "function": [
+        "keyderive"
+      ],
+      "quantumVulnerable": false
+    },
+    {
+      "id": "alg-sha-512-index-ts",
+      "kind": "algorithm",
+      "name": "SHA-512",
+      "file": "index.ts",
+      "oid": "2.16.840.1.101.3.4.2.3",
+      "quantumVulnerable": false,
+      "optional": true
+    },
+    {
+      "id": "alg-hmac-sha-512-index-ts",
+      "kind": "algorithm",
+      "name": "HMAC-SHA-512",
+      "file": "index.ts",
+      "oid": "1.2.840.113549.2.11",
+      "quantumVulnerable": false,
+      "optional": true
+    },
+    {
+      "id": "alg-sha-256-index-ts",
+      "kind": "algorithm",
+      "name": "SHA-256",
+      "file": "index.ts",
+      "oid": "2.16.840.1.101.3.4.2.1",
+      "quantumVulnerable": false,
+      "optional": true
+    },
+    {
+      "id": "key-secret-index-ts",
+      "kind": "key",
+      "keyType": "secret",
+      "file": "index.ts",
+      "optional": true
+    }
+  ],
+  "rules": [
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-sha-1-index-ts-5"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-hmac-sha-256-index-ts-6"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-pbkdf2-index-ts-8"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-hmac-sha-512-index-ts"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-sha-256-index-ts"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "key-secret-index-ts"
+      ],
+      "optional": true
+    }
+  ]
+}

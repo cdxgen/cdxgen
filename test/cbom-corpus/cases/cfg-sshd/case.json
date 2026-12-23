@@ -1,0 +1,179 @@
+{
+  "id": "cfg-sshd",
+  "title": "sshd_config key exchange, ciphers and host keys",
+  "types": [
+    "js"
+  ],
+  "producers": [
+    "config"
+  ],
+  "truth": "sshd_config(5) and ssh_config(5). Labels written from the file by hand.",
+  "labels": [
+    {
+      "id": "ssh-kex-mlkem768x25519-sha256-etc-ssh-sshd-config",
+      "kind": "protocol-setting",
+      "name": "mlkem768x25519-sha256",
+      "protocol": "ssh",
+      "setting": "kex",
+      "file": "etc/ssh/sshd_config",
+      "line": 3
+    },
+    {
+      "id": "ssh-kex-curve25519-sha256-etc-ssh-sshd-config",
+      "kind": "protocol-setting",
+      "name": "curve25519-sha256",
+      "protocol": "ssh",
+      "setting": "kex",
+      "file": "etc/ssh/sshd_config",
+      "line": 3
+    },
+    {
+      "id": "ssh-cipher-aes256-gcm-openssh-com-etc-ssh-sshd-config",
+      "kind": "protocol-setting",
+      "name": "aes256-gcm@openssh.com",
+      "protocol": "ssh",
+      "setting": "cipher",
+      "file": "etc/ssh/sshd_config",
+      "line": 4
+    },
+    {
+      "id": "ssh-mac-hmac-sha2-256-etc-ssh-sshd-config",
+      "kind": "protocol-setting",
+      "name": "hmac-sha2-256",
+      "protocol": "ssh",
+      "setting": "mac",
+      "file": "etc/ssh/sshd_config",
+      "line": 5
+    },
+    {
+      "id": "ssh-hostkey-ssh-ed25519-etc-ssh-sshd-config",
+      "kind": "protocol-setting",
+      "name": "ssh-ed25519",
+      "protocol": "ssh",
+      "setting": "hostkey",
+      "file": "etc/ssh/sshd_config",
+      "line": 6
+    },
+    {
+      "id": "alg-aes-256-gcm-etc-ssh-sshd-config",
+      "kind": "algorithm",
+      "name": "AES-256-GCM",
+      "file": "etc/ssh/sshd_config",
+      "oid": "2.16.840.1.101.3.4.1.46",
+      "quantumVulnerable": false,
+      "optional": false
+    },
+    {
+      "id": "alg-hmac-sha-256-etc-ssh-sshd-config",
+      "kind": "algorithm",
+      "name": "HMAC-SHA-256",
+      "file": "etc/ssh/sshd_config",
+      "oid": "1.2.840.113549.2.9",
+      "quantumVulnerable": false,
+      "optional": false
+    },
+    {
+      "id": "alg-ed25519-etc-ssh-sshd-config",
+      "kind": "algorithm",
+      "name": "Ed25519",
+      "file": "etc/ssh/sshd_config",
+      "oid": "1.3.101.112",
+      "curve": "Ed25519",
+      "quantumVulnerable": true,
+      "optional": false
+    },
+    {
+      "id": "alg-x25519mlkem768-etc-ssh-sshd-config",
+      "kind": "algorithm",
+      "name": "X25519MLKEM768",
+      "file": "etc/ssh/sshd_config",
+      "quantumVulnerable": false,
+      "optional": true
+    },
+    {
+      "id": "alg-x25519-etc-ssh-sshd-config",
+      "kind": "algorithm",
+      "name": "X25519",
+      "file": "etc/ssh/sshd_config",
+      "oid": "1.3.101.110",
+      "curve": "X25519",
+      "quantumVulnerable": true,
+      "optional": true
+    },
+    {
+      "id": "alg-ml-kem-768-etc-ssh-sshd-config",
+      "kind": "algorithm",
+      "name": "ML-KEM-768",
+      "file": "etc/ssh/sshd_config",
+      "oid": "2.16.840.1.101.3.4.4.2",
+      "quantumVulnerable": false,
+      "optional": true
+    },
+    {
+      "id": "alg-sha-256-etc-ssh-sshd-config",
+      "kind": "algorithm",
+      "name": "SHA-256",
+      "file": "etc/ssh/sshd_config",
+      "oid": "2.16.840.1.101.3.4.2.1",
+      "quantumVulnerable": false,
+      "optional": true
+    }
+  ],
+  "absent": [
+    {
+      "reason": "Commented out.",
+      "name": "3DES-CBC"
+    }
+  ],
+  "rules": [
+    {
+      "rule": "PQC-009",
+      "labels": [
+        "ssh-kex-mlkem768x25519-sha256-etc-ssh-sshd-config",
+        "ssh-kex-curve25519-sha256-etc-ssh-sshd-config",
+        "ssh-hostkey-ssh-ed25519-etc-ssh-sshd-config"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-hmac-sha-256-etc-ssh-sshd-config"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-ed25519-etc-ssh-sshd-config"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-x25519mlkem768-etc-ssh-sshd-config"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-x25519-etc-ssh-sshd-config"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-ml-kem-768-etc-ssh-sshd-config"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-sha-256-etc-ssh-sshd-config"
+      ],
+      "optional": true
+    }
+  ]
+}

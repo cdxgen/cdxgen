@@ -1,0 +1,165 @@
+{
+  "id": "rust-261",
+  "title": "rustls, aws-lc-rs, rsa and aes-gcm (plugins issue 261)",
+  "types": [
+    "rust"
+  ],
+  "producers": [
+    "rusi"
+  ],
+  "truth": "The documentation of rustls 0.23, aws-lc-rs 1, rsa 0.9 and aes-gcm 0.10; cargo build accepts the program. https://github.com/cdxgen/cdxgen-plugins-bin/issues/261",
+  "requires": [
+    "rusi"
+  ],
+  "installDeps": true,
+  "labels": [
+    {
+      "id": "tls-group-x25519mlkem768-src-main-rs",
+      "kind": "protocol-setting",
+      "name": "X25519MLKEM768",
+      "protocol": "tls",
+      "setting": "group",
+      "file": "src/main.rs",
+      "line": 9,
+      "quantumVulnerable": false
+    },
+    {
+      "id": "tls-group-x25519-src-main-rs",
+      "kind": "protocol-setting",
+      "name": "X25519",
+      "protocol": "tls",
+      "setting": "group",
+      "file": "src/main.rs",
+      "line": 9,
+      "quantumVulnerable": true
+    },
+    {
+      "id": "tls-version-1-2-src-main-rs",
+      "kind": "protocol-setting",
+      "name": "1.2",
+      "protocol": "tls",
+      "setting": "version",
+      "file": "src/main.rs",
+      "line": 13
+    },
+    {
+      "id": "alg-x25519-src-main-rs-16",
+      "kind": "algorithm",
+      "name": "X25519",
+      "file": "src/main.rs",
+      "line": 16,
+      "oid": "1.3.101.110",
+      "curve": "X25519",
+      "function": [
+        "keygen",
+        "keyderive"
+      ],
+      "quantumVulnerable": true
+    },
+    {
+      "id": "key-private-x25519-src-main-rs-16",
+      "kind": "key",
+      "name": "X25519",
+      "keyType": "private",
+      "file": "src/main.rs",
+      "line": 16,
+      "curve": "X25519",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "alg-rsa-1024-src-main-rs-18",
+      "kind": "algorithm",
+      "name": "RSA-1024",
+      "file": "src/main.rs",
+      "line": 18,
+      "oid": "1.2.840.113549.1.1.1",
+      "parameterSet": "1024",
+      "function": [
+        "keygen"
+      ],
+      "quantumVulnerable": true
+    },
+    {
+      "id": "key-private-rsa-1024-src-main-rs-18",
+      "kind": "key",
+      "name": "RSA-1024",
+      "keyType": "private",
+      "file": "src/main.rs",
+      "line": 18,
+      "size": 1024,
+      "quantumVulnerable": true
+    },
+    {
+      "id": "alg-aes-128-gcm-src-main-rs-19",
+      "kind": "algorithm",
+      "name": "AES-128-GCM",
+      "file": "src/main.rs",
+      "line": 19,
+      "oid": "2.16.840.1.101.3.4.1.6",
+      "quantumVulnerable": false
+    },
+    {
+      "id": "alg-x25519mlkem768-src-main-rs-9",
+      "kind": "algorithm",
+      "name": "X25519MLKEM768",
+      "file": "src/main.rs",
+      "line": 9,
+      "quantumVulnerable": false,
+      "optional": true
+    }
+  ],
+  "rules": [
+    {
+      "rule": "PQC-001",
+      "labels": [
+        "alg-x25519-src-main-rs-16"
+      ]
+    },
+    {
+      "rule": "PQC-004",
+      "labels": [
+        "tls-group-x25519mlkem768-src-main-rs",
+        "tls-group-x25519-src-main-rs"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-x25519-src-main-rs-16"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "key-private-x25519-src-main-rs-16"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-rsa-1024-src-main-rs-18"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "key-private-rsa-1024-src-main-rs-18"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-aes-128-gcm-src-main-rs-19"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-x25519mlkem768-src-main-rs-9"
+      ],
+      "optional": true
+    }
+  ]
+}

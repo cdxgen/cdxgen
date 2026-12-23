@@ -1,0 +1,6 @@
+Port 22
+# Ciphers 3des-cbc
+KexAlgorithms mlkem768x25519-sha256,curve25519-sha256
+Ciphers aes256-gcm@openssh.com
+MACs hmac-sha2-256
+HostKeyAlgorithms ssh-ed25519

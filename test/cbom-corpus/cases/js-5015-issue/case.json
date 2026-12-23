@@ -1,0 +1,464 @@
+{
+  "id": "js-5015-issue",
+  "title": "Curves named by a literal, a function, a JSON file and a key file (issue 5015)",
+  "types": [
+    "js"
+  ],
+  "producers": [
+    "js"
+  ],
+  "truth": "Node.js 26 crypto documentation; each program was run with node to confirm it makes what is labelled. https://github.com/cdxgen/cdxgen/issues/5015",
+  "requires": [
+    "atom"
+  ],
+  "labels": [
+    {
+      "id": "alg-x25519-literal-js-2",
+      "kind": "algorithm",
+      "name": "X25519",
+      "file": "literal.js",
+      "line": 2,
+      "oid": "1.3.101.110",
+      "curve": "X25519",
+      "function": [
+        "keygen"
+      ],
+      "quantumVulnerable": true
+    },
+    {
+      "id": "key-private-x25519-literal-js-2",
+      "kind": "key",
+      "name": "X25519",
+      "keyType": "private",
+      "file": "literal.js",
+      "line": 2,
+      "curve": "X25519",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "key-public-x25519-literal-js-2",
+      "kind": "key",
+      "name": "X25519",
+      "keyType": "public",
+      "file": "literal.js",
+      "line": 2,
+      "curve": "X25519",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "alg-ed25519-literal-js-3",
+      "kind": "algorithm",
+      "name": "Ed25519",
+      "file": "literal.js",
+      "line": 3,
+      "oid": "1.3.101.112",
+      "curve": "Ed25519",
+      "function": [
+        "keygen"
+      ],
+      "quantumVulnerable": true
+    },
+    {
+      "id": "key-private-ed25519-literal-js-3",
+      "kind": "key",
+      "name": "Ed25519",
+      "keyType": "private",
+      "file": "literal.js",
+      "line": 3,
+      "curve": "Ed25519",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "key-public-ed25519-literal-js-3",
+      "kind": "key",
+      "name": "Ed25519",
+      "keyType": "public",
+      "file": "literal.js",
+      "line": 3,
+      "curve": "Ed25519",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "alg-ec-p256-literal-js-4",
+      "kind": "algorithm",
+      "name": "EC-P256",
+      "file": "literal.js",
+      "line": 4,
+      "oid": "1.2.840.10045.2.1",
+      "curve": "P256",
+      "function": [
+        "keygen"
+      ],
+      "quantumVulnerable": true
+    },
+    {
+      "id": "key-private-ec-p256-literal-js-4",
+      "kind": "key",
+      "name": "EC-P256",
+      "keyType": "private",
+      "file": "literal.js",
+      "line": 4,
+      "curve": "P256",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "key-public-ec-p256-literal-js-4",
+      "kind": "key",
+      "name": "EC-P256",
+      "keyType": "public",
+      "file": "literal.js",
+      "line": 4,
+      "curve": "P256",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "alg-x25519-from-setting-js-4",
+      "kind": "algorithm",
+      "name": "X25519",
+      "file": "from-setting.js",
+      "line": 4,
+      "oid": "1.3.101.110",
+      "curve": "X25519",
+      "function": [
+        "keygen"
+      ],
+      "quantumVulnerable": true
+    },
+    {
+      "id": "key-private-x25519-from-setting-js-4",
+      "kind": "key",
+      "name": "X25519",
+      "keyType": "private",
+      "file": "from-setting.js",
+      "line": 4,
+      "curve": "X25519",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "key-public-x25519-from-setting-js-4",
+      "kind": "key",
+      "name": "X25519",
+      "keyType": "public",
+      "file": "from-setting.js",
+      "line": 4,
+      "curve": "X25519",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "alg-ed25519-from-setting-js-5",
+      "kind": "algorithm",
+      "name": "Ed25519",
+      "file": "from-setting.js",
+      "line": 5,
+      "oid": "1.3.101.112",
+      "curve": "Ed25519",
+      "function": [
+        "keygen"
+      ],
+      "quantumVulnerable": true
+    },
+    {
+      "id": "key-private-ed25519-from-setting-js-5",
+      "kind": "key",
+      "name": "Ed25519",
+      "keyType": "private",
+      "file": "from-setting.js",
+      "line": 5,
+      "curve": "Ed25519",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "key-public-ed25519-from-setting-js-5",
+      "kind": "key",
+      "name": "Ed25519",
+      "keyType": "public",
+      "file": "from-setting.js",
+      "line": 5,
+      "curve": "Ed25519",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "alg-ec-p256-from-setting-js-6",
+      "kind": "algorithm",
+      "name": "EC-P256",
+      "file": "from-setting.js",
+      "line": 6,
+      "oid": "1.2.840.10045.2.1",
+      "curve": "P256",
+      "function": [
+        "keygen"
+      ],
+      "quantumVulnerable": true
+    },
+    {
+      "id": "key-private-ec-p256-from-setting-js-6",
+      "kind": "key",
+      "name": "EC-P256",
+      "keyType": "private",
+      "file": "from-setting.js",
+      "line": 6,
+      "curve": "P256",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "key-public-ec-p256-from-setting-js-6",
+      "kind": "key",
+      "name": "EC-P256",
+      "keyType": "public",
+      "file": "from-setting.js",
+      "line": 6,
+      "curve": "P256",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "alg-ed25519-ed25519-jwk-json",
+      "kind": "algorithm",
+      "name": "Ed25519",
+      "file": "ed25519.jwk.json",
+      "oid": "1.3.101.112",
+      "curve": "Ed25519",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "key-private-ed25519-ed25519-jwk-json",
+      "kind": "key",
+      "name": "Ed25519",
+      "keyType": "private",
+      "file": "ed25519.jwk.json",
+      "curve": "Ed25519",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "key-public-ed25519-ed25519-jwk-json",
+      "kind": "key",
+      "name": "Ed25519",
+      "keyType": "public",
+      "file": "ed25519.jwk.json",
+      "curve": "Ed25519",
+      "quantumVulnerable": true,
+      "optional": true
+    },
+    {
+      "id": "alg-ec-p256-ec-jwk-json",
+      "kind": "algorithm",
+      "name": "EC-P256",
+      "file": "ec.jwk.json",
+      "oid": "1.2.840.10045.2.1",
+      "curve": "P256",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "key-private-ec-p256-ec-jwk-json",
+      "kind": "key",
+      "name": "EC-P256",
+      "keyType": "private",
+      "file": "ec.jwk.json",
+      "curve": "P256",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "key-public-ec-p256-ec-jwk-json",
+      "kind": "key",
+      "name": "EC-P256",
+      "keyType": "public",
+      "file": "ec.jwk.json",
+      "curve": "P256",
+      "quantumVulnerable": true,
+      "optional": true
+    },
+    {
+      "id": "alg-ec-p256-signing-pem",
+      "kind": "algorithm",
+      "name": "EC-P256",
+      "file": "signing.pem",
+      "oid": "1.2.840.10045.2.1",
+      "curve": "P256",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "key-private-ec-p256-signing-pem",
+      "kind": "key",
+      "name": "EC-P256",
+      "keyType": "private",
+      "file": "signing.pem",
+      "size": 256,
+      "curve": "P256",
+      "quantumVulnerable": true
+    }
+  ],
+  "rules": [
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-x25519-literal-js-2"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "key-private-x25519-literal-js-2"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "key-public-x25519-literal-js-2"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-ed25519-literal-js-3"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "key-private-ed25519-literal-js-3"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "key-public-ed25519-literal-js-3"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-ec-p256-literal-js-4"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "key-private-ec-p256-literal-js-4"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "key-public-ec-p256-literal-js-4"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-x25519-from-setting-js-4"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "key-private-x25519-from-setting-js-4"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "key-public-x25519-from-setting-js-4"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-ed25519-from-setting-js-5"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "key-private-ed25519-from-setting-js-5"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "key-public-ed25519-from-setting-js-5"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-ec-p256-from-setting-js-6"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "key-private-ec-p256-from-setting-js-6"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "key-public-ec-p256-from-setting-js-6"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-ed25519-ed25519-jwk-json"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "key-private-ed25519-ed25519-jwk-json"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "key-public-ed25519-ed25519-jwk-json"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-ec-p256-ec-jwk-json"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "key-private-ec-p256-ec-jwk-json"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "key-public-ec-p256-ec-jwk-json"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-ec-p256-signing-pem"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "key-private-ec-p256-signing-pem"
+      ],
+      "optional": true
+    }
+  ]
+}

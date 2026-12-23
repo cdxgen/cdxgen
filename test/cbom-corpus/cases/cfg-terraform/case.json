@@ -1,0 +1,68 @@
+{
+  "id": "cfg-terraform",
+  "title": "Terraform key resources",
+  "types": [
+    "js"
+  ],
+  "producers": [
+    "config"
+  ],
+  "truth": "hashicorp/tls and hashicorp/aws provider documentation. Labels written from the file by hand.",
+  "labels": [
+    {
+      "id": "alg-rsa-3072-main-tf",
+      "kind": "algorithm",
+      "name": "RSA-3072",
+      "file": "main.tf",
+      "oid": "1.2.840.113549.1.1.1",
+      "parameterSet": "3072",
+      "function": [
+        "keygen"
+      ],
+      "quantumVulnerable": true
+    },
+    {
+      "id": "alg-ecdsa-p384-main-tf",
+      "kind": "algorithm",
+      "name": "ECDSA-P384",
+      "file": "main.tf",
+      "oid": "1.2.840.10045.2.1",
+      "curve": "P384",
+      "function": [
+        "keygen",
+        "sign"
+      ],
+      "quantumVulnerable": true
+    },
+    {
+      "id": "alg-ml-dsa-65-main-tf",
+      "kind": "algorithm",
+      "name": "ML-DSA-65",
+      "file": "main.tf",
+      "oid": "2.16.840.1.101.3.4.3.18",
+      "function": [
+        "keygen",
+        "sign"
+      ],
+      "quantumVulnerable": false
+    }
+  ],
+  "absent": [
+    {
+      "reason": "Commented out.",
+      "name": "RSA-2048"
+    },
+    {
+      "reason": "A variable default, used by no resource.",
+      "name": "RSA-4096"
+    }
+  ],
+  "rules": [
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-ml-dsa-65-main-tf"
+      ]
+    }
+  ]
+}
