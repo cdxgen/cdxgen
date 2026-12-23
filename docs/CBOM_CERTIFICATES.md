@@ -209,7 +209,27 @@ The sizes are in `data/cryptography-order-bits.json`, keyed by the registry's
 `ellipticCurve` value, with the source document of each entry. The file lies
 beside `data/cryptography-defs.json`, which stays a verbatim copy of the
 upstream registry, and a test fails when a refresh of the registry adds a
-curve that has no entry.
+curve that has no entry. Each entry lists how its value was checked
+(`verified`): read from OpenSSL, stated by the cited document, proven by
+multiplying a point of the curve by n, or evaluated from the BN or BLS family
+polynomial. Each source says whether the document was read.
+
+### Curve names
+
+`ellipticCurve` is filled from any spelling the registry has for a curve: the
+`category/name` value, the name, an alias or the OID, with or without
+punctuation (`P256`, `nistp256`, `sect571k1`, `1.3.132.0.38`). A curve's own
+name wins over another curve's alias of it, and curves that share an OID are
+named by the first one the registry lists (`nist/P-256` for
+1.2.840.10045.3.1.7). The bare names `gost256` and `gost512` stay free text:
+they are the registry's names for two test-example curves of GOST R 34.10 and
+read as any GOST algorithm of that size. A name outside the registry, such as
+OpenSSL's `c2pnb176v1`, stays in the free-text `curve`. At CycloneDX 1.6 the
+enum value is written to `curve` without its category.
+
+`wap-wsg-idm-ecid-wtls7` is kept as its own curve. WAP-261 gives curve 7 the
+parameters and the OID of secp160r1, while OpenSSL reads the name as
+secp160r2; both orders are 161 bits.
 
 ### The vendored cryptography defs
 
