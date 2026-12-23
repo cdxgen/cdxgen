@@ -1,0 +1,51 @@
+test/cbom-corpus/baseline.json
+  s_99149a04ea4a5d::t_9a64e597feb415 22
+test/cbom-corpus/cases/cfg-apache/case.json
+  s_0006fa0aacffc5::t_2b3b82a08cdee7 55-71,94-111
+test/cbom-corpus/cases/cfg-envoy/case.json
+  s_0006fa0aacffc5::t_3476e3dfb00605 95-102,166-171
+test/cbom-corpus/cases/cfg-haproxy/case.json
+  s_0006fa0aacffc5::t_7368d93ed0257d 101-108,177-182
+test/cbom-corpus/cases/cfg-java-security/case.json
+  s_0006fa0aacffc5::t_9975ac6e2ae8d4 69-76,130-147
+test/cbom-corpus/cases/cfg-nginx/case.json
+  s_0006fa0aacffc5::t_b4329dce3759ee 121-128,201-206
+test/cbom-corpus/cases/js-4962-options/case.json
+  s_0006fa0aacffc5::t_b1e6c37059ea2c 1-103
+test/cbom-corpus/cases/js-4962-options/files/client.js
+  s_0006fa0aacffc5::t_4b691cb4f7386d 1-7
+test/cbom-corpus/cases/js-4962-options/files/hybrid.js
+  s_0006fa0aacffc5::t_70ae4cadf36159 1-3
+test/cbom-corpus/cases/js-4962-options/files/package.json
+  s_0006fa0aacffc5::t_da257b225ffb8e 1
+test/cbom-corpus/cases/js-4962-options/files/server.js
+  s_0006fa0aacffc5::t_ecc14aff2079f4 1-10
+test/cbom-corpus/cases/js-4962/case.json
+  s_0006fa0aacffc5::t_8dd084f7f5115f 196-212,268-273
+test/cbom-corpus/cases/planted-tls-hybrid-mlkem-config/case.json
+  s_0006fa0aacffc5::t_f5ff56777af294 130-137,209-220
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "328135da906ed1b9a810cb0f7a5f244ccc1d6b1e",
+  "prompts": {},
+  "sessions": {
+    "s_0006fa0aacffc5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d3c4075b-78ba-4fe0-9c8d-5a3ae8ca2085",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    },
+    "s_99149a04ea4a5d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "bfd92bf7-6870-4f5d-9af3-4a95fa8b58c7",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
