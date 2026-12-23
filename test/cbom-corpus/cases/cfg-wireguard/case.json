@@ -1,0 +1,111 @@
+{
+  "id": "cfg-wireguard",
+  "title": "WireGuard interface and peer",
+  "types": [
+    "js"
+  ],
+  "producers": [
+    "config"
+  ],
+  "truth": "The WireGuard protocol: Curve25519 keys. The keys are throwaway keys made for this corpus. Labels written from the file by hand.",
+  "labels": [
+    {
+      "id": "alg-x25519-wireguard-wg0-conf",
+      "kind": "algorithm",
+      "name": "X25519",
+      "file": "wireguard/wg0.conf",
+      "oid": "1.3.101.110",
+      "curve": "X25519",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "key-private-x25519-wireguard-wg0-conf-3",
+      "kind": "key",
+      "name": "X25519",
+      "keyType": "private",
+      "file": "wireguard/wg0.conf",
+      "line": 3,
+      "curve": "X25519",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "key-public-x25519-wireguard-wg0-conf-7",
+      "kind": "key",
+      "name": "X25519",
+      "keyType": "public",
+      "file": "wireguard/wg0.conf",
+      "line": 7,
+      "curve": "X25519",
+      "quantumVulnerable": true,
+      "optional": true
+    },
+    {
+      "id": "key-secret-wireguard-wg0-conf-8",
+      "kind": "key",
+      "keyType": "secret",
+      "file": "wireguard/wg0.conf",
+      "line": 8,
+      "optional": true
+    },
+    {
+      "id": "alg-chacha20-poly1305-wireguard-wg0-conf",
+      "kind": "algorithm",
+      "name": "ChaCha20-Poly1305",
+      "file": "wireguard/wg0.conf",
+      "oid": "1.2.840.113549.1.9.16.3.18",
+      "quantumVulnerable": false,
+      "optional": true
+    },
+    {
+      "id": "alg-blake2s-wireguard-wg0-conf",
+      "kind": "algorithm",
+      "name": "BLAKE2s",
+      "file": "wireguard/wg0.conf",
+      "quantumVulnerable": false,
+      "optional": true
+    }
+  ],
+  "rules": [
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-x25519-wireguard-wg0-conf"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "key-private-x25519-wireguard-wg0-conf-3"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "key-public-x25519-wireguard-wg0-conf-7"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "key-secret-wireguard-wg0-conf-8"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-chacha20-poly1305-wireguard-wg0-conf"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-blake2s-wireguard-wg0-conf"
+      ],
+      "optional": true
+    }
+  ]
+}

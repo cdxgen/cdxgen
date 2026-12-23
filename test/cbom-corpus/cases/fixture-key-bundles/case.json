@@ -1,0 +1,426 @@
+{
+  "id": "fixture-key-bundles",
+  "title": "Key bundles and extensionless DER keys (test/data/cbom-key-bundles)",
+  "types": [
+    "js"
+  ],
+  "producers": [
+    "trustinspector"
+  ],
+  "truth": "test/data/cbom-key-bundles/README.md, which records openssl output for each file.",
+  "requires": [
+    "trustinspector"
+  ],
+  "variants": [
+    "trustinspector",
+    "certificate-reader"
+  ],
+  "fixture": {
+    "path": "../../../data/cbom-key-bundles",
+    "include": [
+      "deploy/control-pkcs8.pem",
+      "deploy/priv-then-validcert.pem",
+      "deploy/priv-then-badcert.pem",
+      "deploy/badcert-then-priv.pem",
+      "deploy/der-pkcs8-noext",
+      "deploy/der-pkcs8.der",
+      "deploy/der-pkcs1-noext",
+      "deploy/der-sec1-noext",
+      "deploy/spki-noext",
+      "deploy/spki.der",
+      "deploy/spki.pem"
+    ]
+  },
+  "labels": [
+    {
+      "id": "key-private-rsa-2048-deploy-control-pkcs8-pem",
+      "kind": "key",
+      "name": "RSA-2048",
+      "keyType": "private",
+      "file": "deploy/control-pkcs8.pem",
+      "size": 2048,
+      "quantumVulnerable": true
+    },
+    {
+      "id": "alg-rsa-2048-deploy-control-pkcs8-pem",
+      "kind": "algorithm",
+      "name": "RSA-2048",
+      "file": "deploy/control-pkcs8.pem",
+      "oid": "1.2.840.113549.1.1.1",
+      "parameterSet": "2048",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "key-private-rsa-2048-deploy-priv-then-validcert-pem",
+      "kind": "key",
+      "name": "RSA-2048",
+      "keyType": "private",
+      "file": "deploy/priv-then-validcert.pem",
+      "size": 2048,
+      "quantumVulnerable": true
+    },
+    {
+      "id": "alg-rsa-2048-deploy-priv-then-validcert-pem",
+      "kind": "algorithm",
+      "name": "RSA-2048",
+      "file": "deploy/priv-then-validcert.pem",
+      "oid": "1.2.840.113549.1.1.1",
+      "parameterSet": "2048",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "key-private-rsa-2048-deploy-priv-then-badcert-pem",
+      "kind": "key",
+      "name": "RSA-2048",
+      "keyType": "private",
+      "file": "deploy/priv-then-badcert.pem",
+      "size": 2048,
+      "quantumVulnerable": true
+    },
+    {
+      "id": "alg-rsa-2048-deploy-priv-then-badcert-pem",
+      "kind": "algorithm",
+      "name": "RSA-2048",
+      "file": "deploy/priv-then-badcert.pem",
+      "oid": "1.2.840.113549.1.1.1",
+      "parameterSet": "2048",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "key-private-rsa-2048-deploy-badcert-then-priv-pem",
+      "kind": "key",
+      "name": "RSA-2048",
+      "keyType": "private",
+      "file": "deploy/badcert-then-priv.pem",
+      "size": 2048,
+      "quantumVulnerable": true
+    },
+    {
+      "id": "alg-rsa-2048-deploy-badcert-then-priv-pem",
+      "kind": "algorithm",
+      "name": "RSA-2048",
+      "file": "deploy/badcert-then-priv.pem",
+      "oid": "1.2.840.113549.1.1.1",
+      "parameterSet": "2048",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "key-private-rsa-2048-deploy-der-pkcs8-noext",
+      "kind": "key",
+      "name": "RSA-2048",
+      "keyType": "private",
+      "file": "deploy/der-pkcs8-noext",
+      "size": 2048,
+      "quantumVulnerable": true
+    },
+    {
+      "id": "alg-rsa-2048-deploy-der-pkcs8-noext",
+      "kind": "algorithm",
+      "name": "RSA-2048",
+      "file": "deploy/der-pkcs8-noext",
+      "oid": "1.2.840.113549.1.1.1",
+      "parameterSet": "2048",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "key-private-rsa-2048-deploy-der-pkcs8-der",
+      "kind": "key",
+      "name": "RSA-2048",
+      "keyType": "private",
+      "file": "deploy/der-pkcs8.der",
+      "size": 2048,
+      "quantumVulnerable": true
+    },
+    {
+      "id": "alg-rsa-2048-deploy-der-pkcs8-der",
+      "kind": "algorithm",
+      "name": "RSA-2048",
+      "file": "deploy/der-pkcs8.der",
+      "oid": "1.2.840.113549.1.1.1",
+      "parameterSet": "2048",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "key-private-rsa-2048-deploy-der-pkcs1-noext",
+      "kind": "key",
+      "name": "RSA-2048",
+      "keyType": "private",
+      "file": "deploy/der-pkcs1-noext",
+      "size": 2048,
+      "quantumVulnerable": true
+    },
+    {
+      "id": "alg-rsa-2048-deploy-der-pkcs1-noext",
+      "kind": "algorithm",
+      "name": "RSA-2048",
+      "file": "deploy/der-pkcs1-noext",
+      "oid": "1.2.840.113549.1.1.1",
+      "parameterSet": "2048",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "key-private-ec-p384-deploy-der-sec1-noext",
+      "kind": "key",
+      "name": "EC-P384",
+      "keyType": "private",
+      "file": "deploy/der-sec1-noext",
+      "size": 384,
+      "curve": "P384",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "alg-ec-p384-deploy-der-sec1-noext",
+      "kind": "algorithm",
+      "name": "EC-P384",
+      "file": "deploy/der-sec1-noext",
+      "oid": "1.2.840.10045.2.1",
+      "curve": "P384",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "key-public-rsa-2048-deploy-spki-noext",
+      "kind": "key",
+      "name": "RSA-2048",
+      "keyType": "public",
+      "file": "deploy/spki-noext",
+      "size": 2048,
+      "quantumVulnerable": true
+    },
+    {
+      "id": "alg-rsa-2048-deploy-spki-noext",
+      "kind": "algorithm",
+      "name": "RSA-2048",
+      "file": "deploy/spki-noext",
+      "oid": "1.2.840.113549.1.1.1",
+      "parameterSet": "2048",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "key-public-rsa-2048-deploy-spki-der",
+      "kind": "key",
+      "name": "RSA-2048",
+      "keyType": "public",
+      "file": "deploy/spki.der",
+      "size": 2048,
+      "quantumVulnerable": true
+    },
+    {
+      "id": "alg-rsa-2048-deploy-spki-der",
+      "kind": "algorithm",
+      "name": "RSA-2048",
+      "file": "deploy/spki.der",
+      "oid": "1.2.840.113549.1.1.1",
+      "parameterSet": "2048",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "key-public-rsa-2048-deploy-spki-pem",
+      "kind": "key",
+      "name": "RSA-2048",
+      "keyType": "public",
+      "file": "deploy/spki.pem",
+      "size": 2048,
+      "quantumVulnerable": true
+    },
+    {
+      "id": "alg-rsa-2048-deploy-spki-pem",
+      "kind": "algorithm",
+      "name": "RSA-2048",
+      "file": "deploy/spki.pem",
+      "oid": "1.2.840.113549.1.1.1",
+      "parameterSet": "2048",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "cert-adv-deploy-priv-then-validcert-pem",
+      "kind": "certificate",
+      "name": "adv",
+      "file": "deploy/priv-then-validcert.pem",
+      "subjectKey": "RSA-2048",
+      "signature": "RSA-SHA256",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "key-public-rsa-2048-deploy-priv-then-validcert-pem",
+      "kind": "key",
+      "name": "RSA-2048",
+      "keyType": "public",
+      "file": "deploy/priv-then-validcert.pem",
+      "size": 2048,
+      "quantumVulnerable": true
+    },
+    {
+      "id": "alg-rsa-sha256-deploy-priv-then-validcert-pem",
+      "kind": "algorithm",
+      "name": "RSA-SHA256",
+      "file": "deploy/priv-then-validcert.pem",
+      "oid": "1.2.840.113549.1.1.11",
+      "quantumVulnerable": true
+    }
+  ],
+  "absent": [
+    {
+      "reason": "The certificate block is truncated and holds no certificate.",
+      "kind": "certificate",
+      "file": "deploy/priv-then-badcert.pem"
+    },
+    {
+      "reason": "The certificate block is truncated and holds no certificate.",
+      "kind": "certificate",
+      "file": "deploy/badcert-then-priv.pem"
+    }
+  ],
+  "rules": [
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "key-private-rsa-2048-deploy-control-pkcs8-pem"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-rsa-2048-deploy-control-pkcs8-pem"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "key-private-rsa-2048-deploy-priv-then-validcert-pem"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-rsa-2048-deploy-priv-then-validcert-pem"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "key-private-rsa-2048-deploy-priv-then-badcert-pem"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-rsa-2048-deploy-priv-then-badcert-pem"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "key-private-rsa-2048-deploy-badcert-then-priv-pem"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-rsa-2048-deploy-badcert-then-priv-pem"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "key-private-rsa-2048-deploy-der-pkcs8-noext"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-rsa-2048-deploy-der-pkcs8-noext"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "key-private-rsa-2048-deploy-der-pkcs8-der"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-rsa-2048-deploy-der-pkcs8-der"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "key-private-rsa-2048-deploy-der-pkcs1-noext"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-rsa-2048-deploy-der-pkcs1-noext"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "key-public-rsa-2048-deploy-spki-noext"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-rsa-2048-deploy-spki-noext"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "key-public-rsa-2048-deploy-spki-der"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-rsa-2048-deploy-spki-der"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "key-public-rsa-2048-deploy-spki-pem"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-rsa-2048-deploy-spki-pem"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "cert-adv-deploy-priv-then-validcert-pem"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "key-public-rsa-2048-deploy-priv-then-validcert-pem"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-rsa-sha256-deploy-priv-then-validcert-pem"
+      ],
+      "optional": true
+    }
+  ]
+}

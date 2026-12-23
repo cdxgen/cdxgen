@@ -1,0 +1,205 @@
+{
+  "id": "planted-keys-on-disk",
+  "title": "Private keys and a certificate left on disk",
+  "types": [
+    "js"
+  ],
+  "producers": [
+    "trustinspector"
+  ],
+  "truth": "Labels and files of bobeleva/planted at 17ff82401baac0b7c7e4f880b3d4912034f7b6ff (Apache-2.0), with the changes named in third-party/planted/CHANGES.md. Checked with openssl pkey -text and openssl x509 -text.",
+  "requires": [
+    "trustinspector"
+  ],
+  "variants": [
+    "trustinspector",
+    "certificate-reader"
+  ],
+  "labels": [
+    {
+      "id": "key-private-ec-p256-srv-app-keys-ec-p256-pk8-pem",
+      "kind": "key",
+      "name": "EC-P256",
+      "keyType": "private",
+      "file": "srv/app/keys/ec-p256.pk8.pem",
+      "size": 256,
+      "curve": "P256",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "alg-ec-p256-srv-app-keys-ec-p256-pk8-pem",
+      "kind": "algorithm",
+      "name": "EC-P256",
+      "file": "srv/app/keys/ec-p256.pk8.pem",
+      "oid": "1.2.840.10045.2.1",
+      "curve": "P256",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "key-private-ec-p256-srv-app-keys-ec-p256-sec1-pem",
+      "kind": "key",
+      "name": "EC-P256",
+      "keyType": "private",
+      "file": "srv/app/keys/ec-p256.sec1.pem",
+      "size": 256,
+      "curve": "P256",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "alg-ec-p256-srv-app-keys-ec-p256-sec1-pem",
+      "kind": "algorithm",
+      "name": "EC-P256",
+      "file": "srv/app/keys/ec-p256.sec1.pem",
+      "oid": "1.2.840.10045.2.1",
+      "curve": "P256",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "key-private-ed25519-srv-app-keys-ed25519-pem",
+      "kind": "key",
+      "name": "Ed25519",
+      "keyType": "private",
+      "file": "srv/app/keys/ed25519.pem",
+      "curve": "Ed25519",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "alg-ed25519-srv-app-keys-ed25519-pem",
+      "kind": "algorithm",
+      "name": "Ed25519",
+      "file": "srv/app/keys/ed25519.pem",
+      "oid": "1.3.101.112",
+      "curve": "Ed25519",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "key-private-rsa-4096-srv-app-keys-rsa-4096-pem",
+      "kind": "key",
+      "name": "RSA-4096",
+      "keyType": "private",
+      "file": "srv/app/keys/rsa-4096.pem",
+      "size": 4096,
+      "quantumVulnerable": true
+    },
+    {
+      "id": "alg-rsa-4096-srv-app-keys-rsa-4096-pem",
+      "kind": "algorithm",
+      "name": "RSA-4096",
+      "file": "srv/app/keys/rsa-4096.pem",
+      "oid": "1.2.840.113549.1.1.1",
+      "parameterSet": "4096",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "cert-planted-keys-on-disk-srv-app-keys-ec-p256-crt",
+      "kind": "certificate",
+      "name": "planted-keys-on-disk",
+      "file": "srv/app/keys/ec-p256.crt",
+      "subjectKey": "EC-P256",
+      "signature": "ECDSA-SHA384",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "key-public-ec-p256-srv-app-keys-ec-p256-crt",
+      "kind": "key",
+      "name": "EC-P256",
+      "keyType": "public",
+      "file": "srv/app/keys/ec-p256.crt",
+      "size": 256,
+      "curve": "P256",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "alg-ec-p256-srv-app-keys-ec-p256-crt",
+      "kind": "algorithm",
+      "name": "EC-P256",
+      "file": "srv/app/keys/ec-p256.crt",
+      "oid": "1.2.840.10045.2.1",
+      "curve": "P256",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "alg-ecdsa-sha384-srv-app-keys-ec-p256-crt",
+      "kind": "algorithm",
+      "name": "ECDSA-SHA384",
+      "file": "srv/app/keys/ec-p256.crt",
+      "oid": "1.2.840.10045.4.3.3",
+      "quantumVulnerable": true
+    }
+  ],
+  "rules": [
+    {
+      "rule": "PQC-006",
+      "labels": [
+        "cert-planted-keys-on-disk-srv-app-keys-ec-p256-crt"
+      ],
+      "note": "openssl req -x509 makes a CA certificate with a P-256 key that expires in 2036."
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "key-private-ec-p256-srv-app-keys-ec-p256-pk8-pem"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-ec-p256-srv-app-keys-ec-p256-pk8-pem"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "key-private-ec-p256-srv-app-keys-ec-p256-sec1-pem"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-ec-p256-srv-app-keys-ec-p256-sec1-pem"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "key-private-ed25519-srv-app-keys-ed25519-pem"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-ed25519-srv-app-keys-ed25519-pem"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "cert-planted-keys-on-disk-srv-app-keys-ec-p256-crt"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "key-public-ec-p256-srv-app-keys-ec-p256-crt"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-ec-p256-srv-app-keys-ec-p256-crt"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-ecdsa-sha384-srv-app-keys-ec-p256-crt"
+      ],
+      "optional": true
+    }
+  ]
+}

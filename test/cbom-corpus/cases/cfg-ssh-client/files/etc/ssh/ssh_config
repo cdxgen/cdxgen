@@ -1,0 +1,5 @@
+Host *
+    KexAlgorithms diffie-hellman-group14-sha256
+    Ciphers aes128-ctr
+    MACs hmac-sha1
+    HostKeyAlgorithms rsa-sha2-512

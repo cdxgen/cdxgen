@@ -1,0 +1,70 @@
+{
+  "id": "kotlin-negatives",
+  "title": "The same method name on a local object, and a transformation that is not constant",
+  "types": [
+    "kotlin"
+  ],
+  "producers": [
+    "kosi"
+  ],
+  "truth": "JDK 21 standard algorithm names.",
+  "requires": [
+    "kosi"
+  ],
+  "labels": [
+    {
+      "id": "alg-sha-256-src-main-kotlin-demo-names-kt-16",
+      "kind": "algorithm",
+      "name": "SHA-256",
+      "file": "src/main/kotlin/demo/Names.kt",
+      "line": 16,
+      "oid": "2.16.840.1.101.3.4.2.1",
+      "function": [
+        "digest"
+      ],
+      "quantumVulnerable": false
+    },
+    {
+      "id": "alg-aes-gcm-src-main-kotlin-demo-names-kt-20",
+      "kind": "algorithm",
+      "name": "AES-GCM",
+      "file": "src/main/kotlin/demo/Names.kt",
+      "line": 20,
+      "parameterSet": null,
+      "size": null,
+      "function": [
+        "encrypt"
+      ],
+      "quantumVulnerable": false
+    }
+  ],
+  "absent": [
+    {
+      "reason": "A call on a local object, or a word in a list.",
+      "name": "Blowfish"
+    },
+    {
+      "reason": "A call on a local object, or a word in a list.",
+      "name": "DES"
+    },
+    {
+      "reason": "A call on a local object, or a word in a list.",
+      "name": "RSA"
+    }
+  ],
+  "rules": [
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-sha-256-src-main-kotlin-demo-names-kt-16"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-aes-gcm-src-main-kotlin-demo-names-kt-20"
+      ],
+      "optional": true
+    }
+  ]
+}

@@ -1,0 +1,225 @@
+{
+  "id": "planted-code-node",
+  "title": "node:crypto calls",
+  "types": [
+    "js"
+  ],
+  "producers": [
+    "js"
+  ],
+  "truth": "Labels and files of bobeleva/planted at 17ff82401baac0b7c7e4f880b3d4912034f7b6ff (Apache-2.0), with the changes named in third-party/planted/CHANGES.md. Checked against the Node.js crypto documentation.",
+  "requires": [
+    "atom"
+  ],
+  "labels": [
+    {
+      "id": "alg-rsa-2048-app-js-8",
+      "kind": "algorithm",
+      "name": "RSA-2048",
+      "file": "app.js",
+      "line": 8,
+      "oid": "1.2.840.113549.1.1.1",
+      "parameterSet": "2048",
+      "function": [
+        "keygen"
+      ],
+      "quantumVulnerable": true
+    },
+    {
+      "id": "key-private-rsa-2048-app-js-8",
+      "kind": "key",
+      "name": "RSA-2048",
+      "keyType": "private",
+      "file": "app.js",
+      "line": 8,
+      "size": 2048,
+      "quantumVulnerable": true
+    },
+    {
+      "id": "key-public-rsa-2048-app-js-8",
+      "kind": "key",
+      "name": "RSA-2048",
+      "keyType": "public",
+      "file": "app.js",
+      "line": 8,
+      "size": 2048,
+      "quantumVulnerable": true
+    },
+    {
+      "id": "alg-rsa-oaep-app-js-9",
+      "kind": "algorithm",
+      "name": "RSA-OAEP",
+      "file": "app.js",
+      "line": 9,
+      "oid": "1.2.840.113549.1.1.7",
+      "function": [
+        "encrypt"
+      ],
+      "quantumVulnerable": true
+    },
+    {
+      "id": "alg-sha-256-app-js-9",
+      "kind": "algorithm",
+      "name": "SHA-256",
+      "file": "app.js",
+      "line": 9,
+      "oid": "2.16.840.1.101.3.4.2.1",
+      "function": [
+        "digest"
+      ],
+      "quantumVulnerable": false
+    },
+    {
+      "id": "alg-ec-p256-app-js-13",
+      "kind": "algorithm",
+      "name": "EC-P256",
+      "file": "app.js",
+      "line": 13,
+      "oid": "1.2.840.10045.2.1",
+      "curve": "P256",
+      "function": [
+        "keygen"
+      ],
+      "quantumVulnerable": true
+    },
+    {
+      "id": "key-private-ec-p256-app-js-13",
+      "kind": "key",
+      "name": "EC-P256",
+      "keyType": "private",
+      "file": "app.js",
+      "line": 13,
+      "curve": "P256",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "key-public-ec-p256-app-js-13",
+      "kind": "key",
+      "name": "EC-P256",
+      "keyType": "public",
+      "file": "app.js",
+      "line": 13,
+      "curve": "P256",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "alg-ecdsa-sha256-app-js-14",
+      "kind": "algorithm",
+      "name": "ECDSA-SHA256",
+      "file": "app.js",
+      "line": 14,
+      "oid": "1.2.840.10045.4.3.2",
+      "function": [
+        "sign"
+      ],
+      "quantumVulnerable": true
+    },
+    {
+      "id": "alg-sha-256-app-js-14",
+      "kind": "algorithm",
+      "name": "SHA-256",
+      "file": "app.js",
+      "line": 14,
+      "oid": "2.16.840.1.101.3.4.2.1",
+      "function": [
+        "digest"
+      ],
+      "quantumVulnerable": false
+    },
+    {
+      "id": "alg-aes-256-gcm-app-js-20",
+      "kind": "algorithm",
+      "name": "AES-256-GCM",
+      "file": "app.js",
+      "line": 20,
+      "oid": "2.16.840.1.101.3.4.1.46",
+      "function": [
+        "encrypt"
+      ],
+      "quantumVulnerable": false
+    },
+    {
+      "id": "key-secret-app-js-18",
+      "kind": "key",
+      "keyType": "secret",
+      "file": "app.js",
+      "line": 18,
+      "optional": true
+    }
+  ],
+  "rules": [
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-rsa-2048-app-js-8"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "key-private-rsa-2048-app-js-8"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "key-public-rsa-2048-app-js-8"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-rsa-oaep-app-js-9"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-sha-256-app-js-9"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-ec-p256-app-js-13"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "key-private-ec-p256-app-js-13"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "key-public-ec-p256-app-js-13"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-ecdsa-sha256-app-js-14"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-sha-256-app-js-14"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "key-secret-app-js-18"
+      ],
+      "optional": true
+    }
+  ]
+}

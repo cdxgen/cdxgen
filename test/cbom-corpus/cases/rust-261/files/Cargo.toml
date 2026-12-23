@@ -1,0 +1,10 @@
+[package]
+name = "rustpq"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+rustls = { version = "0.23", default-features = false, features = ["aws_lc_rs", "std", "tls12", "prefer-post-quantum"] }
+aws-lc-rs = "1"
+rsa = "0.9"
+aes-gcm = "0.10"

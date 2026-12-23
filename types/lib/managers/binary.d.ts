@@ -126,6 +126,18 @@ export declare function parseOrganizationalContact(value: string): {
     name: string;
     email?: string;
 } | undefined;
+/**
+ * The keys that apt sources carry inline in `Signed-By`, as components with
+ * the algorithm components their references name.
+ *
+ * @param {Object[]} entries repository entries
+ * @returns {{components: Object[], refsByEntry: Map<Object, string[]>}} the
+ *   components and, per entry, the primary keys it is verified by
+ */
+export declare function inlineRepositoryKeyComponents(entries: Object[]): {
+    components: Object[];
+    refsByEntry: Map<Object, string[]>;
+};
 export declare function parseAptRepositorySources(basePath: any): {
     name: any;
     path: any;

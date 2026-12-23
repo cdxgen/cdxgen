@@ -1,0 +1,828 @@
+{
+  "entries": [
+    {
+      "case": "cfg-envoy",
+      "variant": "default",
+      "type": "missed",
+      "key": "alg-rsa-envoy-yaml",
+      "reason": "The algorithms derived from a cipher suite leave out its authentication algorithm."
+    },
+    {
+      "case": "cfg-haproxy",
+      "variant": "default",
+      "type": "missed",
+      "key": "alg-ecdsa-haproxy-haproxy-cfg",
+      "reason": "The algorithms derived from a cipher suite leave out its authentication algorithm."
+    },
+    {
+      "case": "cfg-haproxy",
+      "variant": "default",
+      "type": "missed",
+      "key": "tls-group-x25519-haproxy-haproxy-cfg",
+      "reason": "The HAProxy reader reads neither ssl-default-bind-curves nor ssl-max-ver."
+    },
+    {
+      "case": "cfg-haproxy",
+      "variant": "default",
+      "type": "missed",
+      "key": "tls-group-x25519mlkem768-haproxy-haproxy-cfg",
+      "reason": "The HAProxy reader reads neither ssl-default-bind-curves nor ssl-max-ver."
+    },
+    {
+      "case": "cfg-haproxy",
+      "variant": "default",
+      "type": "missed",
+      "key": "tls-version-1-3-haproxy-haproxy-cfg",
+      "reason": "The HAProxy reader reads neither ssl-default-bind-curves nor ssl-max-ver."
+    },
+    {
+      "case": "cfg-haproxy",
+      "variant": "default",
+      "type": "rule-missed",
+      "key": "PQC-004|tls-group-x25519mlkem768-haproxy-haproxy-cfg,tls-group-x25519-haproxy-haproxy-cfg",
+      "reason": "The HAProxy reader reads neither ssl-default-bind-curves nor ssl-max-ver."
+    },
+    {
+      "case": "cfg-ingress",
+      "variant": "default",
+      "type": "missed",
+      "key": "alg-ecdsa-ingress-yaml",
+      "reason": "The algorithms derived from a cipher suite leave out its authentication algorithm."
+    },
+    {
+      "case": "cfg-istio",
+      "variant": "default",
+      "type": "partial",
+      "key": "tls-version-1-3-gateway-yaml",
+      "detail": "line: expected 13, found 1",
+      "reason": "The YAML reader states line 1 for every setting."
+    },
+    {
+      "case": "cfg-nginx",
+      "variant": "default",
+      "type": "missed",
+      "key": "alg-rsa-nginx-nginx-conf",
+      "reason": "The algorithms derived from a cipher suite leave out its authentication algorithm."
+    },
+    {
+      "case": "cfg-openvpn",
+      "variant": "default",
+      "type": "missed",
+      "key": "alg-hmac-sha-512-client-ovpn-6",
+      "reason": "The auth digest is kept as a property and gives no algorithm asset."
+    },
+    {
+      "case": "cfg-ssh-client",
+      "variant": "default",
+      "type": "missed",
+      "key": "alg-aes-128-ctr-etc-ssh-ssh-config",
+      "reason": "AES-128-CTR has no OID in cdxgen's table, so no algorithm asset is made for it."
+    },
+    {
+      "case": "cfg-ssh-client",
+      "variant": "default",
+      "type": "partial",
+      "key": "ssh-cipher-aes128-ctr-etc-ssh-ssh-config",
+      "detail": "line: expected 3, found 2",
+      "reason": "A protocol component has one source line, that of its first directive."
+    },
+    {
+      "case": "cfg-ssh-client",
+      "variant": "default",
+      "type": "partial",
+      "key": "ssh-hostkey-rsa-sha2-512-etc-ssh-ssh-config",
+      "detail": "line: expected 5, found 2",
+      "reason": "A protocol component has one source line, that of its first directive."
+    },
+    {
+      "case": "cfg-ssh-client",
+      "variant": "default",
+      "type": "partial",
+      "key": "ssh-mac-hmac-sha1-etc-ssh-ssh-config",
+      "detail": "line: expected 4, found 2",
+      "reason": "A protocol component has one source line, that of its first directive."
+    },
+    {
+      "case": "cfg-ssh-client",
+      "variant": "default",
+      "type": "rule-missed",
+      "key": "PQC-010|alg-aes-128-ctr-etc-ssh-ssh-config",
+      "reason": "AES-128-CTR has no OID in cdxgen's table, so no algorithm asset is made for it. The rule has no component to fire on."
+    },
+    {
+      "case": "cfg-sshd",
+      "variant": "default",
+      "type": "partial",
+      "key": "alg-ed25519-etc-ssh-sshd-config",
+      "detail": "curve: expected ED25519, found none",
+      "reason": "The Ed25519 component of a configuration has no curve."
+    },
+    {
+      "case": "cfg-sshd",
+      "variant": "default",
+      "type": "partial",
+      "key": "ssh-cipher-aes256-gcm-openssh-com-etc-ssh-sshd-config",
+      "detail": "line: expected 4, found 3",
+      "reason": "A protocol component has one source line, that of its first directive."
+    },
+    {
+      "case": "cfg-sshd",
+      "variant": "default",
+      "type": "partial",
+      "key": "ssh-hostkey-ssh-ed25519-etc-ssh-sshd-config",
+      "detail": "line: expected 6, found 3",
+      "reason": "A protocol component has one source line, that of its first directive."
+    },
+    {
+      "case": "cfg-sshd",
+      "variant": "default",
+      "type": "partial",
+      "key": "ssh-mac-hmac-sha2-256-etc-ssh-sshd-config",
+      "detail": "line: expected 5, found 3",
+      "reason": "A protocol component has one source line, that of its first directive."
+    },
+    {
+      "case": "cfg-strongswan",
+      "variant": "default",
+      "type": "partial",
+      "key": "ipsec-esp-proposal-aes128gcm16-etc-strongswan-ipsec-conf",
+      "detail": "line: expected 4, found 3",
+      "reason": "A protocol component has one source line, that of its first proposal."
+    },
+    {
+      "case": "cfg-wireguard",
+      "variant": "default",
+      "type": "missed",
+      "key": "key-private-x25519-wireguard-wg0-conf-3",
+      "reason": "The WireGuard reader lists the X25519 algorithm and no private key asset."
+    },
+    {
+      "case": "cfg-wireguard",
+      "variant": "default",
+      "type": "partial",
+      "key": "alg-x25519-wireguard-wg0-conf",
+      "detail": "curve: expected CURVE25519, found none",
+      "reason": "The x25519 component of the WireGuard reader has no curve."
+    },
+    {
+      "case": "fixture-key-bundles",
+      "variant": "trustinspector",
+      "type": "false-positive",
+      "key": "certificate|badcert-then-priv.pem#1|deploy/badcert-then-priv.pem",
+      "detail": "must be absent: The certificate block is truncated and holds no certificate.",
+      "reason": "With trustinspector, the truncated certificate block of two files becomes one unreadable certificate, against the README of the fixture."
+    },
+    {
+      "case": "fixture-key-bundles",
+      "variant": "trustinspector",
+      "type": "false-positive",
+      "key": "certificate|badcert-then-priv.pem#1|deploy/priv-then-badcert.pem",
+      "detail": "must be absent: The certificate block is truncated and holds no certificate.",
+      "reason": "With trustinspector, the truncated certificate block of two files becomes one unreadable certificate, against the README of the fixture."
+    },
+    {
+      "case": "go-stdlib",
+      "variant": "default",
+      "type": "false-positive",
+      "key": "key|unknown|shared-secret|main.go|21",
+      "reason": "golem records the key that ecdh.X25519().GenerateKey returns as a shared secret."
+    },
+    {
+      "case": "go-stdlib",
+      "variant": "default",
+      "type": "missed",
+      "key": "key-private-x25519-main-go-21",
+      "reason": "golem records the X25519 private key as a shared secret."
+    },
+    {
+      "case": "go-stdlib",
+      "variant": "default",
+      "type": "partial",
+      "key": "alg-ecdsa-p384-main-go-20",
+      "detail": "curve: expected P384, found none; name: expected ECDSAP384, found ECDSA",
+      "reason": "golem records neither the key size nor the curve, and its key component names no algorithm."
+    },
+    {
+      "case": "go-stdlib",
+      "variant": "default",
+      "type": "partial",
+      "key": "alg-rsa-2048-main-go-19",
+      "detail": "name: expected RSA2048, found RSA; parameterSet: expected 2048, found none",
+      "reason": "golem records neither the key size nor the curve, and its key component names no algorithm."
+    },
+    {
+      "case": "go-stdlib",
+      "variant": "default",
+      "type": "partial",
+      "key": "alg-x25519-main-go-21",
+      "detail": "curve: expected CURVE25519, found none",
+      "reason": "golem records neither the key size nor the curve, and its key component names no algorithm."
+    },
+    {
+      "case": "go-stdlib",
+      "variant": "default",
+      "type": "partial",
+      "key": "key-private-ecdsa-p384-main-go-20",
+      "detail": "curve: expected P384, found none; name: expected ECDSAP384, found none",
+      "reason": "golem records neither the key size nor the curve, and its key component names no algorithm."
+    },
+    {
+      "case": "go-stdlib",
+      "variant": "default",
+      "type": "partial",
+      "key": "key-private-ml-kem-768-main-go-22",
+      "detail": "name: expected MLKEM768, found none",
+      "reason": "golem records neither the key size nor the curve, and its key component names no algorithm."
+    },
+    {
+      "case": "go-stdlib",
+      "variant": "default",
+      "type": "partial",
+      "key": "key-private-rsa-2048-main-go-19",
+      "detail": "name: expected RSA2048, found none; size: expected 2048, found none",
+      "reason": "golem records neither the key size nor the curve, and its key component names no algorithm."
+    },
+    {
+      "case": "go-stdlib",
+      "variant": "default",
+      "type": "rule-missed",
+      "key": "PQC-010|alg-rsa-2048-main-go-19",
+      "reason": "The RSA component has no size, so it carries no CNSA status."
+    },
+    {
+      "case": "java-jca",
+      "variant": "default",
+      "type": "false-positive",
+      "key": "algorithm|DSA|src/main/java/demo/App.java|17",
+      "reason": "getInstance(\"ML-DSA-65\") is reported as DSA."
+    },
+    {
+      "case": "java-jca",
+      "variant": "default",
+      "type": "missed",
+      "key": "alg-aes-gcm-src-main-java-demo-app-java-23",
+      "reason": "atom's crypto flows give no asset for this call; only key pair generators are reported."
+    },
+    {
+      "case": "java-jca",
+      "variant": "default",
+      "type": "missed",
+      "key": "alg-ecdsa-sha384-src-main-java-demo-app-java-24",
+      "reason": "atom's crypto flows give no asset for this call; only key pair generators are reported."
+    },
+    {
+      "case": "java-jca",
+      "variant": "default",
+      "type": "missed",
+      "key": "alg-hmac-sha-256-src-main-java-demo-app-java-25",
+      "reason": "atom's crypto flows give no asset for this call; only key pair generators are reported."
+    },
+    {
+      "case": "java-jca",
+      "variant": "default",
+      "type": "missed",
+      "key": "alg-ml-dsa-65-src-main-java-demo-app-java-17",
+      "reason": "The ML-DSA-65 generator is reported as DSA and its key is not listed."
+    },
+    {
+      "case": "java-jca",
+      "variant": "default",
+      "type": "missed",
+      "key": "alg-sha-256-src-main-java-demo-app-java-22",
+      "reason": "atom's crypto flows give no asset for this call; only key pair generators are reported."
+    },
+    {
+      "case": "java-jca",
+      "variant": "default",
+      "type": "missed",
+      "key": "key-private-ml-dsa-65-src-main-java-demo-app-java-18",
+      "reason": "The ML-DSA-65 generator is reported as DSA and its key is not listed."
+    },
+    {
+      "case": "java-jca",
+      "variant": "default",
+      "type": "missed",
+      "key": "key-private-rsa-3072-src-main-java-demo-app-java-13",
+      "reason": "atom's crypto flows give no asset for this call; only key pair generators are reported."
+    },
+    {
+      "case": "java-jca",
+      "variant": "default",
+      "type": "rule-false-positive",
+      "key": "PQC-010|DSA|src/main/java/demo/App.java",
+      "reason": "getInstance(\"ML-DSA-65\") is reported as DSA."
+    },
+    {
+      "case": "java-jca",
+      "variant": "default",
+      "type": "rule-missed",
+      "key": "PQC-010|alg-ml-dsa-65-src-main-java-demo-app-java-17",
+      "reason": "The algorithm is not in the BOM, so the rule has no component to fire on."
+    },
+    {
+      "case": "java-jca",
+      "variant": "default",
+      "type": "rule-missed",
+      "key": "PQC-010|alg-sha-256-src-main-java-demo-app-java-22",
+      "reason": "The algorithm is not in the BOM, so the rule has no component to fire on."
+    },
+    {
+      "case": "kotlin-259",
+      "variant": "default",
+      "type": "missed",
+      "key": "alg-ecdh-src-main-kotlin-demo-kpg-kt-18",
+      "reason": "kosi 4.7.0 gives no asset for KeyPairGenerator, KeyAgreement and KEM calls.",
+      "issue": "https://github.com/cdxgen/cdxgen-plugins-bin/issues/259"
+    },
+    {
+      "case": "kotlin-259",
+      "variant": "default",
+      "type": "missed",
+      "key": "alg-ml-kem-768-src-main-kotlin-demo-kpg-kt-20",
+      "reason": "kosi 4.7.0 gives no asset for KeyPairGenerator, KeyAgreement and KEM calls.",
+      "issue": "https://github.com/cdxgen/cdxgen-plugins-bin/issues/259"
+    },
+    {
+      "case": "kotlin-259",
+      "variant": "default",
+      "type": "missed",
+      "key": "alg-ml-kem-src-main-kotlin-demo-kpg-kt-22",
+      "reason": "kosi 4.7.0 gives no asset for KeyPairGenerator, KeyAgreement and KEM calls.",
+      "issue": "https://github.com/cdxgen/cdxgen-plugins-bin/issues/259"
+    },
+    {
+      "case": "kotlin-259",
+      "variant": "default",
+      "type": "missed",
+      "key": "alg-rsa-1024-src-main-kotlin-demo-kpg-kt-9",
+      "reason": "kosi 4.7.0 gives no asset for KeyPairGenerator, KeyAgreement and KEM calls.",
+      "issue": "https://github.com/cdxgen/cdxgen-plugins-bin/issues/259"
+    },
+    {
+      "case": "kotlin-259",
+      "variant": "default",
+      "type": "missed",
+      "key": "alg-x25519-src-main-kotlin-demo-kpg-kt-16",
+      "reason": "kosi 4.7.0 gives no asset for KeyPairGenerator, KeyAgreement and KEM calls.",
+      "issue": "https://github.com/cdxgen/cdxgen-plugins-bin/issues/259"
+    },
+    {
+      "case": "kotlin-259",
+      "variant": "default",
+      "type": "rule-missed",
+      "key": "PQC-010|alg-ml-kem-768-src-main-kotlin-demo-kpg-kt-20",
+      "reason": "kosi 4.7.0 gives no asset for KeyPairGenerator, KeyAgreement and KEM calls. The rule has no component to fire on.",
+      "issue": "https://github.com/cdxgen/cdxgen-plugins-bin/issues/259"
+    },
+    {
+      "case": "kotlin-259",
+      "variant": "default",
+      "type": "rule-missed",
+      "key": "PQC-010|alg-rsa-1024-src-main-kotlin-demo-kpg-kt-9",
+      "reason": "kosi 4.7.0 gives no asset for KeyPairGenerator, KeyAgreement and KEM calls. The rule has no component to fire on.",
+      "issue": "https://github.com/cdxgen/cdxgen-plugins-bin/issues/259"
+    },
+    {
+      "case": "kotlin-259",
+      "variant": "default",
+      "type": "rule-missed",
+      "key": "PQC-010|alg-x25519-src-main-kotlin-demo-kpg-kt-16",
+      "reason": "kosi 4.7.0 gives no asset for KeyPairGenerator, KeyAgreement and KEM calls. The rule has no component to fire on.",
+      "issue": "https://github.com/cdxgen/cdxgen-plugins-bin/issues/259"
+    },
+    {
+      "case": "kotlin-negatives",
+      "variant": "default",
+      "type": "partial",
+      "key": "alg-aes-gcm-src-main-kotlin-demo-names-kt-20",
+      "detail": "name: expected AESGCM, found AES",
+      "reason": "The component keeps the GCM mode apart from the name."
+    },
+    {
+      "case": "planted-code-python",
+      "variant": "default",
+      "type": "false-positive",
+      "key": "algorithm|ECDSA|app.py|18",
+      "reason": "The signature is listed a second time as ECDSA without its hash."
+    },
+    {
+      "case": "planted-code-python",
+      "variant": "default",
+      "type": "missed",
+      "key": "alg-aes-256-gcm-app-py-22",
+      "reason": "atom's crypto flows give no asset for this use."
+    },
+    {
+      "case": "planted-code-python",
+      "variant": "default",
+      "type": "missed",
+      "key": "alg-ecdsa-sha256-app-py-18",
+      "reason": "atom's crypto flows give no asset for this use."
+    },
+    {
+      "case": "planted-code-python",
+      "variant": "default",
+      "type": "missed",
+      "key": "alg-rsa-2048-app-py-11",
+      "reason": "atom's crypto flows give no asset for this use."
+    },
+    {
+      "case": "planted-code-python",
+      "variant": "default",
+      "type": "missed",
+      "key": "alg-rsa-oaep-app-py-13",
+      "reason": "atom's crypto flows give no asset for this use."
+    },
+    {
+      "case": "planted-code-python",
+      "variant": "default",
+      "type": "missed",
+      "key": "key-private-ec-p256-app-py-17",
+      "reason": "atom's crypto flows give no asset for this use."
+    },
+    {
+      "case": "planted-code-python",
+      "variant": "default",
+      "type": "missed",
+      "key": "key-private-rsa-2048-app-py-11",
+      "reason": "atom's crypto flows give no asset for this use."
+    },
+    {
+      "case": "planted-code-python",
+      "variant": "default",
+      "type": "partial",
+      "key": "alg-ec-p256-app-py-17",
+      "detail": "curve: expected P256, found none; oid: expected 1.2.840.10045.2.1, found 1.2.840.10045.3.1.7",
+      "reason": "The EC key carries the OID of the curve instead of id-ecPublicKey, and no curve field."
+    },
+    {
+      "case": "planted-code-python",
+      "variant": "default",
+      "type": "partial",
+      "key": "alg-sha-256-app-py-12",
+      "detail": "function: expected digest, found sign",
+      "reason": "atom merges the functions of every use of SHA-256, so the digest reads as a signature."
+    },
+    {
+      "case": "planted-code-python",
+      "variant": "default",
+      "type": "rule-missed",
+      "key": "PQC-010|alg-rsa-2048-app-py-11",
+      "reason": "atom's crypto flows give no asset for this use. The rule has no component to fire on."
+    },
+    {
+      "case": "planted-keystore-java",
+      "variant": "certificate-reader",
+      "type": "missed",
+      "key": "alg-ec-p384-opt-app-conf-keystore-p12",
+      "reason": "Without trustinspector the store is not opened, so only the file is listed."
+    },
+    {
+      "case": "planted-keystore-java",
+      "variant": "certificate-reader",
+      "type": "missed",
+      "key": "alg-ecdsa-sha384-opt-app-conf-keystore-p12",
+      "reason": "Without trustinspector the store is not opened, so only the file is listed."
+    },
+    {
+      "case": "planted-keystore-java",
+      "variant": "certificate-reader",
+      "type": "missed",
+      "key": "alg-rsa-3072-opt-app-conf-keystore-p12",
+      "reason": "Without trustinspector the store is not opened, so only the file is listed."
+    },
+    {
+      "case": "planted-keystore-java",
+      "variant": "certificate-reader",
+      "type": "missed",
+      "key": "alg-rsa-sha256-opt-app-conf-keystore-p12",
+      "reason": "Without trustinspector the store is not opened, so only the file is listed."
+    },
+    {
+      "case": "planted-keystore-java",
+      "variant": "certificate-reader",
+      "type": "missed",
+      "key": "cert-planted-keystore-java-opt-app-conf-keystore-p12",
+      "reason": "Without trustinspector the store is not opened, so only the file is listed."
+    },
+    {
+      "case": "planted-keystore-java",
+      "variant": "certificate-reader",
+      "type": "missed",
+      "key": "cert-planted-keystore-java-opt-app-conf-keystore-p12-2",
+      "reason": "Without trustinspector the store is not opened, so only the file is listed."
+    },
+    {
+      "case": "planted-keystore-java",
+      "variant": "certificate-reader",
+      "type": "missed",
+      "key": "key-private-ec-p384-opt-app-conf-keystore-p12",
+      "reason": "Without trustinspector the store is not opened, so only the file is listed."
+    },
+    {
+      "case": "planted-keystore-java",
+      "variant": "certificate-reader",
+      "type": "missed",
+      "key": "key-private-rsa-3072-opt-app-conf-keystore-p12",
+      "reason": "Without trustinspector the store is not opened, so only the file is listed."
+    },
+    {
+      "case": "planted-keystore-java",
+      "variant": "certificate-reader",
+      "type": "missed",
+      "key": "key-public-ec-p384-opt-app-conf-keystore-p12",
+      "reason": "Without trustinspector the store is not opened, so only the file is listed."
+    },
+    {
+      "case": "planted-keystore-java",
+      "variant": "certificate-reader",
+      "type": "missed",
+      "key": "key-public-rsa-3072-opt-app-conf-keystore-p12",
+      "reason": "Without trustinspector the store is not opened, so only the file is listed."
+    },
+    {
+      "case": "planted-keystore-java",
+      "variant": "certificate-reader",
+      "type": "rule-missed",
+      "key": "PQC-007|cert-planted-keystore-java-opt-app-conf-keystore-p12",
+      "reason": "Without trustinspector the store is not opened, so only the file is listed. The rule has no certificate to fire on."
+    },
+    {
+      "case": "planted-keystore-java",
+      "variant": "certificate-reader",
+      "type": "rule-missed",
+      "key": "PQC-007|cert-planted-keystore-java-opt-app-conf-keystore-p12-2",
+      "reason": "Without trustinspector the store is not opened, so only the file is listed. The rule has no certificate to fire on."
+    },
+    {
+      "case": "planted-keystore-java",
+      "variant": "trustinspector",
+      "type": "missed",
+      "key": "key-private-ec-p384-opt-app-conf-keystore-p12",
+      "reason": "The private keys of a keystore are counted in properties of the store and are not listed as key assets."
+    },
+    {
+      "case": "planted-keystore-java",
+      "variant": "trustinspector",
+      "type": "missed",
+      "key": "key-private-rsa-3072-opt-app-conf-keystore-p12",
+      "reason": "The private keys of a keystore are counted in properties of the store and are not listed as key assets."
+    },
+    {
+      "case": "planted-tls-hybrid-mlkem-config",
+      "variant": "certificate-reader",
+      "type": "partial",
+      "key": "tls-version-1-3-etc-planted-openssl-cnf",
+      "detail": "line: expected 10, found 11",
+      "reason": "A protocol component has one source line, so MinProtocol is located at the Groups line."
+    },
+    {
+      "case": "planted-tls-hybrid-mlkem-config",
+      "variant": "trustinspector",
+      "type": "partial",
+      "key": "tls-version-1-3-etc-planted-openssl-cnf",
+      "detail": "line: expected 10, found 11",
+      "reason": "A protocol component has one source line, so MinProtocol is located at the Groups line."
+    },
+    {
+      "case": "py-negatives",
+      "variant": "default",
+      "type": "missed",
+      "key": "alg-md5-app-py-8",
+      "reason": "atom's crypto flows give no asset for this use."
+    },
+    {
+      "case": "py-negatives",
+      "variant": "default",
+      "type": "missed",
+      "key": "alg-pbkdf2-app-py-12",
+      "reason": "atom's crypto flows give no asset for this use."
+    },
+    {
+      "case": "py-negatives",
+      "variant": "default",
+      "type": "rule-missed",
+      "key": "PQC-010|alg-md5-app-py-8",
+      "reason": "atom's crypto flows give no asset for this use. The rule has no component to fire on."
+    },
+    {
+      "case": "qkd-good",
+      "variant": "certificate-reader",
+      "type": "missed",
+      "key": "alg-ml-dsa-44-csr-g-csr-mldsa44-pem",
+      "reason": "Certificate requests and CRLs are not read, so their keys and algorithms are missing."
+    },
+    {
+      "case": "qkd-good",
+      "variant": "certificate-reader",
+      "type": "missed",
+      "key": "alg-ml-dsa-65-crl-g-crl-pem",
+      "reason": "Certificate requests and CRLs are not read, so their keys and algorithms are missing."
+    },
+    {
+      "case": "qkd-good",
+      "variant": "certificate-reader",
+      "type": "missed",
+      "key": "alg-mldsa65-ecdsa-p256-sha512-csr-g-csr-comp-ec-pem",
+      "reason": "Certificate requests and CRLs are not read, so their keys and algorithms are missing."
+    },
+    {
+      "case": "qkd-good",
+      "variant": "certificate-reader",
+      "type": "missed",
+      "key": "key-public-ml-dsa-44-csr-g-csr-mldsa44-pem",
+      "reason": "Certificate requests and CRLs are not read, so their keys and algorithms are missing."
+    },
+    {
+      "case": "qkd-good",
+      "variant": "certificate-reader",
+      "type": "missed",
+      "key": "key-public-mldsa65-ecdsa-p256-sha512-csr-g-csr-comp-ec-pem",
+      "reason": "Certificate requests and CRLs are not read, so their keys and algorithms are missing."
+    },
+    {
+      "case": "qkd-good",
+      "variant": "certificate-reader",
+      "type": "rule-missed",
+      "key": "PQC-010|alg-ml-dsa-44-csr-g-csr-mldsa44-pem",
+      "reason": "Certificate requests and CRLs are not read, so their keys and algorithms are missing. The rule has no component to fire on."
+    },
+    {
+      "case": "qkd-good",
+      "variant": "certificate-reader",
+      "type": "rule-missed",
+      "key": "PQC-010|alg-ml-dsa-65-crl-g-crl-pem",
+      "reason": "Certificate requests and CRLs are not read, so their keys and algorithms are missing. The rule has no component to fire on."
+    },
+    {
+      "case": "qkd-good",
+      "variant": "trustinspector",
+      "type": "missed",
+      "key": "alg-ml-dsa-44-csr-g-csr-mldsa44-pem",
+      "reason": "Certificate requests and CRLs are not read, so their keys and algorithms are missing."
+    },
+    {
+      "case": "qkd-good",
+      "variant": "trustinspector",
+      "type": "missed",
+      "key": "alg-ml-dsa-65-crl-g-crl-pem",
+      "reason": "Certificate requests and CRLs are not read, so their keys and algorithms are missing."
+    },
+    {
+      "case": "qkd-good",
+      "variant": "trustinspector",
+      "type": "missed",
+      "key": "alg-mldsa65-ecdsa-p256-sha512-csr-g-csr-comp-ec-pem",
+      "reason": "Certificate requests and CRLs are not read, so their keys and algorithms are missing."
+    },
+    {
+      "case": "qkd-good",
+      "variant": "trustinspector",
+      "type": "missed",
+      "key": "key-public-ml-dsa-44-csr-g-csr-mldsa44-pem",
+      "reason": "Certificate requests and CRLs are not read, so their keys and algorithms are missing."
+    },
+    {
+      "case": "qkd-good",
+      "variant": "trustinspector",
+      "type": "missed",
+      "key": "key-public-mldsa65-ecdsa-p256-sha512-csr-g-csr-comp-ec-pem",
+      "reason": "Certificate requests and CRLs are not read, so their keys and algorithms are missing."
+    },
+    {
+      "case": "qkd-good",
+      "variant": "trustinspector",
+      "type": "rule-missed",
+      "key": "PQC-010|alg-ml-dsa-44-csr-g-csr-mldsa44-pem",
+      "reason": "Certificate requests and CRLs are not read, so their keys and algorithms are missing. The rule has no component to fire on."
+    },
+    {
+      "case": "qkd-good",
+      "variant": "trustinspector",
+      "type": "rule-missed",
+      "key": "PQC-010|alg-ml-dsa-65-crl-g-crl-pem",
+      "reason": "Certificate requests and CRLs are not read, so their keys and algorithms are missing. The rule has no component to fire on."
+    },
+    {
+      "case": "rust-261",
+      "variant": "default",
+      "type": "missed",
+      "key": "alg-aes-128-gcm-src-main-rs-19",
+      "reason": "rusi 4.7.0 reports only the RSA call, and without its key size.",
+      "issue": "https://github.com/cdxgen/cdxgen-plugins-bin/issues/261"
+    },
+    {
+      "case": "rust-261",
+      "variant": "default",
+      "type": "missed",
+      "key": "alg-x25519-src-main-rs-16",
+      "reason": "rusi 4.7.0 reports only the RSA call, and without its key size.",
+      "issue": "https://github.com/cdxgen/cdxgen-plugins-bin/issues/261"
+    },
+    {
+      "case": "rust-261",
+      "variant": "default",
+      "type": "missed",
+      "key": "key-private-rsa-1024-src-main-rs-18",
+      "reason": "rusi 4.7.0 reports only the RSA call, and without its key size.",
+      "issue": "https://github.com/cdxgen/cdxgen-plugins-bin/issues/261"
+    },
+    {
+      "case": "rust-261",
+      "variant": "default",
+      "type": "missed",
+      "key": "key-private-x25519-src-main-rs-16",
+      "reason": "rusi 4.7.0 reports only the RSA call, and without its key size.",
+      "issue": "https://github.com/cdxgen/cdxgen-plugins-bin/issues/261"
+    },
+    {
+      "case": "rust-261",
+      "variant": "default",
+      "type": "missed",
+      "key": "tls-group-x25519-src-main-rs",
+      "reason": "rusi 4.7.0 reports only the RSA call, and without its key size.",
+      "issue": "https://github.com/cdxgen/cdxgen-plugins-bin/issues/261"
+    },
+    {
+      "case": "rust-261",
+      "variant": "default",
+      "type": "missed",
+      "key": "tls-group-x25519mlkem768-src-main-rs",
+      "reason": "rusi 4.7.0 reports only the RSA call, and without its key size.",
+      "issue": "https://github.com/cdxgen/cdxgen-plugins-bin/issues/261"
+    },
+    {
+      "case": "rust-261",
+      "variant": "default",
+      "type": "missed",
+      "key": "tls-version-1-2-src-main-rs",
+      "reason": "rusi 4.7.0 reports only the RSA call, and without its key size.",
+      "issue": "https://github.com/cdxgen/cdxgen-plugins-bin/issues/261"
+    },
+    {
+      "case": "rust-261",
+      "variant": "default",
+      "type": "partial",
+      "key": "alg-rsa-1024-src-main-rs-18",
+      "detail": "name: expected RSA1024, found RSA; parameterSet: expected 1024, found none",
+      "reason": "rusi 4.7.0 reports only the RSA call, and without its key size.",
+      "issue": "https://github.com/cdxgen/cdxgen-plugins-bin/issues/261"
+    },
+    {
+      "case": "rust-261",
+      "variant": "default",
+      "type": "rule-missed",
+      "key": "PQC-001|alg-x25519-src-main-rs-16",
+      "reason": "rusi 4.7.0 reports only the RSA call, and without its key size. The rule has no component or property to fire on.",
+      "issue": "https://github.com/cdxgen/cdxgen-plugins-bin/issues/261"
+    },
+    {
+      "case": "rust-261",
+      "variant": "default",
+      "type": "rule-missed",
+      "key": "PQC-004|tls-group-x25519mlkem768-src-main-rs,tls-group-x25519-src-main-rs",
+      "reason": "rusi 4.7.0 reports only the RSA call, and without its key size. The rule has no component or property to fire on.",
+      "issue": "https://github.com/cdxgen/cdxgen-plugins-bin/issues/261"
+    },
+    {
+      "case": "rust-261",
+      "variant": "default",
+      "type": "rule-missed",
+      "key": "PQC-010|alg-aes-128-gcm-src-main-rs-19",
+      "reason": "rusi 4.7.0 reports only the RSA call, and without its key size. The rule has no component or property to fire on.",
+      "issue": "https://github.com/cdxgen/cdxgen-plugins-bin/issues/261"
+    },
+    {
+      "case": "rust-261",
+      "variant": "default",
+      "type": "rule-missed",
+      "key": "PQC-010|alg-rsa-1024-src-main-rs-18",
+      "reason": "rusi 4.7.0 reports only the RSA call, and without its key size. The rule has no component or property to fire on.",
+      "issue": "https://github.com/cdxgen/cdxgen-plugins-bin/issues/261"
+    },
+    {
+      "case": "rust-261",
+      "variant": "default",
+      "type": "rule-missed",
+      "key": "PQC-010|alg-x25519-src-main-rs-16",
+      "reason": "rusi 4.7.0 reports only the RSA call, and without its key size. The rule has no component or property to fire on.",
+      "issue": "https://github.com/cdxgen/cdxgen-plugins-bin/issues/261"
+    },
+    {
+      "case": "rust-negatives",
+      "variant": "default",
+      "type": "false-positive",
+      "key": "algorithm|RSA|src/main.rs|18",
+      "detail": "must be absent: A module of this crate that makes no key.",
+      "reason": "rusi 4.7.0 takes a module of the scanned crate named rsa for the rsa crate."
+    },
+    {
+      "case": "rust-negatives",
+      "variant": "default",
+      "type": "missed",
+      "key": "alg-aes-256-gcm-src-main-rs-19",
+      "reason": "rusi 4.7.0 does not report Aes256Gcm::new_from_slice.",
+      "issue": "https://github.com/cdxgen/cdxgen-plugins-bin/issues/261"
+    }
+  ]
+}

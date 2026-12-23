@@ -1,0 +1,93 @@
+{
+  "id": "py-negatives",
+  "title": "hashlib uses beside names that are not uses",
+  "types": [
+    "python"
+  ],
+  "producers": [
+    "atom"
+  ],
+  "truth": "Python hashlib documentation.",
+  "requires": [
+    "atom"
+  ],
+  "labels": [
+    {
+      "id": "alg-md5-app-py-8",
+      "kind": "algorithm",
+      "name": "MD5",
+      "file": "app.py",
+      "line": 8,
+      "oid": "1.2.840.113549.2.5",
+      "function": [
+        "digest"
+      ],
+      "quantumVulnerable": false
+    },
+    {
+      "id": "alg-pbkdf2-app-py-12",
+      "kind": "algorithm",
+      "name": "PBKDF2",
+      "file": "app.py",
+      "line": 12,
+      "function": [
+        "keyderive"
+      ],
+      "quantumVulnerable": false
+    },
+    {
+      "id": "alg-sha-512-app-py",
+      "kind": "algorithm",
+      "name": "SHA-512",
+      "file": "app.py",
+      "oid": "2.16.840.1.101.3.4.2.3",
+      "quantumVulnerable": false,
+      "optional": true
+    },
+    {
+      "id": "alg-hmac-sha-512-app-py",
+      "kind": "algorithm",
+      "name": "HMAC-SHA-512",
+      "file": "app.py",
+      "oid": "1.2.840.113549.2.11",
+      "quantumVulnerable": false,
+      "optional": true
+    }
+  ],
+  "absent": [
+    {
+      "reason": "A string in a list of names.",
+      "name": "SHA-1"
+    },
+    {
+      "reason": "A string, or a call into a module of the project that makes no key.",
+      "name": "RSA"
+    },
+    {
+      "reason": "A string, or a call into a module of the project that makes no key.",
+      "name": "RSA-1024"
+    }
+  ],
+  "rules": [
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-md5-app-py-8"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-pbkdf2-app-py-12"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-hmac-sha-512-app-py"
+      ],
+      "optional": true
+    }
+  ]
+}

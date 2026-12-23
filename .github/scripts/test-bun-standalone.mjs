@@ -786,5 +786,17 @@ try {
   );
   console.log(`${target}: all Bun standalone checks passed.`);
 } finally {
-  rmSync(work, { recursive: true, force: true });
+  // Windows can hold a binary that just ended for a moment longer. A folder
+  // left behind says nothing about the binary, and an error thrown here would
+  // hide the one of a failed check.
+  try {
+    rmSync(work, {
+      recursive: true,
+      force: true,
+      maxRetries: 10,
+      retryDelay: 200,
+    });
+  } catch (error) {
+    console.warn(`Could not remove ${work}: ${error.message}`);
+  }
 }

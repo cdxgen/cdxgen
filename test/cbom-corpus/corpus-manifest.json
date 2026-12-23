@@ -1,0 +1,408 @@
+{
+  "plan": "cdxgen-pqc-transition.md",
+  "items": [
+    {
+      "name": "planted-code-node/app.js",
+      "description": "Copied unchanged.",
+      "source": "https://github.com/bobeleva/planted/tree/17ff82401baac0b7c7e4f880b3d4912034f7b6ff/cases/code-node",
+      "sha256": "58b4f4990f4c5e2828de1b45cbf68981f58b252d3dffa32e8e6381a3acc19410",
+      "sizeBytes": 1134,
+      "license": "Apache-2.0",
+      "storage": {
+        "kind": "repository",
+        "location": "test/cbom-corpus/cases/planted-code-node/files/app.js"
+      },
+      "containsPersonalData": false
+    },
+    {
+      "name": "planted-code-node/package.json",
+      "description": "Copied unchanged.",
+      "source": "https://github.com/bobeleva/planted/tree/17ff82401baac0b7c7e4f880b3d4912034f7b6ff/cases/code-node",
+      "sha256": "db7d4796a92050c90af53dce20b151bd877687714d9ac4c445d117a5c8c8a438",
+      "sizeBytes": 194,
+      "license": "Apache-2.0",
+      "storage": {
+        "kind": "repository",
+        "location": "test/cbom-corpus/cases/planted-code-node/files/package.json"
+      },
+      "containsPersonalData": false
+    },
+    {
+      "name": "planted-code-python/app.py",
+      "description": "Copied unchanged.",
+      "source": "https://github.com/bobeleva/planted/tree/17ff82401baac0b7c7e4f880b3d4912034f7b6ff/cases/code-python",
+      "sha256": "a824745b7c3f0f621d9650437f99291d26fea4cbde5b80dabce6038f75824800",
+      "sizeBytes": 1130,
+      "license": "Apache-2.0",
+      "storage": {
+        "kind": "repository",
+        "location": "test/cbom-corpus/cases/planted-code-python/files/app.py"
+      },
+      "containsPersonalData": false
+    },
+    {
+      "name": "planted-keys-on-disk/srv/app/keys/ec-p256.crt",
+      "description": "A throwaway key, certificate or store made for this corpus.",
+      "source": "Generated for this corpus with the commands of https://github.com/bobeleva/planted/tree/17ff82401baac0b7c7e4f880b3d4912034f7b6ff/cases/keys-on-disk/build.sh, run with OpenSSL 4.1.1 or keytool outside a container.",
+      "sha256": "9bbed816bcd7bd56ff91b385cc94d5815210d720bc442073e1da93d5ed37e564",
+      "sizeBytes": 562,
+      "license": "Apache-2.0",
+      "storage": {
+        "kind": "repository",
+        "location": "test/cbom-corpus/cases/planted-keys-on-disk/files/srv/app/keys/ec-p256.crt"
+      },
+      "containsPersonalData": false
+    },
+    {
+      "name": "planted-keys-on-disk/srv/app/keys/ec-p256.pk8.pem",
+      "description": "A throwaway key, certificate or store made for this corpus.",
+      "source": "Generated for this corpus with the commands of https://github.com/bobeleva/planted/tree/17ff82401baac0b7c7e4f880b3d4912034f7b6ff/cases/keys-on-disk/build.sh, run with OpenSSL 4.1.1 or keytool outside a container.",
+      "sha256": "da2cb94ce01c562901bbdaad2dbb486888be9238c52f2f1a545b6278f9134eb5",
+      "sizeBytes": 241,
+      "license": "Apache-2.0",
+      "storage": {
+        "kind": "repository",
+        "location": "test/cbom-corpus/cases/planted-keys-on-disk/files/srv/app/keys/ec-p256.pk8.pem"
+      },
+      "containsPersonalData": false
+    },
+    {
+      "name": "planted-keys-on-disk/srv/app/keys/ec-p256.sec1.pem",
+      "description": "A throwaway key, certificate or store made for this corpus.",
+      "source": "Generated for this corpus with the commands of https://github.com/bobeleva/planted/tree/17ff82401baac0b7c7e4f880b3d4912034f7b6ff/cases/keys-on-disk/build.sh, run with OpenSSL 4.1.1 or keytool outside a container.",
+      "sha256": "cfc00128e9043f8c3d6dd0c37e29458cb62440b835b511af406b6107a75ec0ca",
+      "sizeBytes": 227,
+      "license": "Apache-2.0",
+      "storage": {
+        "kind": "repository",
+        "location": "test/cbom-corpus/cases/planted-keys-on-disk/files/srv/app/keys/ec-p256.sec1.pem"
+      },
+      "containsPersonalData": false
+    },
+    {
+      "name": "planted-keys-on-disk/srv/app/keys/ed25519.pem",
+      "description": "A throwaway key, certificate or store made for this corpus.",
+      "source": "Generated for this corpus with the commands of https://github.com/bobeleva/planted/tree/17ff82401baac0b7c7e4f880b3d4912034f7b6ff/cases/keys-on-disk/build.sh, run with OpenSSL 4.1.1 or keytool outside a container.",
+      "sha256": "4c906a674a34e2510606fca9fcb93b4192331fba63bd1f3948d16c9fda9bf239",
+      "sizeBytes": 119,
+      "license": "Apache-2.0",
+      "storage": {
+        "kind": "repository",
+        "location": "test/cbom-corpus/cases/planted-keys-on-disk/files/srv/app/keys/ed25519.pem"
+      },
+      "containsPersonalData": false
+    },
+    {
+      "name": "planted-keys-on-disk/srv/app/keys/rsa-4096.pem",
+      "description": "A throwaway key, certificate or store made for this corpus.",
+      "source": "Generated for this corpus with the commands of https://github.com/bobeleva/planted/tree/17ff82401baac0b7c7e4f880b3d4912034f7b6ff/cases/keys-on-disk/build.sh, run with OpenSSL 4.1.1 or keytool outside a container.",
+      "sha256": "ee1836130d58d2d0b60232377b0a0e9742f62ea2700f7f9f89f249ec2a4225e1",
+      "sizeBytes": 3272,
+      "license": "Apache-2.0",
+      "storage": {
+        "kind": "repository",
+        "location": "test/cbom-corpus/cases/planted-keys-on-disk/files/srv/app/keys/rsa-4096.pem"
+      },
+      "containsPersonalData": false
+    },
+    {
+      "name": "planted-keystore-java/opt/app/conf/keystore.p12",
+      "description": "A throwaway key, certificate or store made for this corpus.",
+      "source": "Generated for this corpus with the commands of https://github.com/bobeleva/planted/tree/17ff82401baac0b7c7e4f880b3d4912034f7b6ff/cases/keystore-java/build.sh, run with OpenSSL 4.1.1 or keytool outside a container.",
+      "sha256": "84771ddce345909470b6cfccf781a19b7229ed4cab4144f11d44ffa1b2df2cde",
+      "sizeBytes": 4237,
+      "license": "Apache-2.0",
+      "storage": {
+        "kind": "repository",
+        "location": "test/cbom-corpus/cases/planted-keystore-java/files/opt/app/conf/keystore.p12"
+      },
+      "containsPersonalData": false
+    },
+    {
+      "name": "planted-tls-hybrid-mlkem-config/etc/planted/openssl.cnf",
+      "description": "Copied unchanged.",
+      "source": "https://github.com/bobeleva/planted/tree/17ff82401baac0b7c7e4f880b3d4912034f7b6ff/cases/tls-hybrid-mlkem-config",
+      "sha256": "c79df47e55efe76c2fbaae7c6aefee8e2d1b4526fec64e4d61f8236d54fb09c0",
+      "sizeBytes": 189,
+      "license": "Apache-2.0",
+      "storage": {
+        "kind": "repository",
+        "location": "test/cbom-corpus/cases/planted-tls-hybrid-mlkem-config/files/etc/planted/openssl.cnf"
+      },
+      "containsPersonalData": false
+    },
+    {
+      "name": "planted-tls-hybrid-mlkem-config/etc/tls/server.crt",
+      "description": "A throwaway key, certificate or store made for this corpus.",
+      "source": "Generated for this corpus with the commands of https://github.com/bobeleva/planted/tree/17ff82401baac0b7c7e4f880b3d4912034f7b6ff/cases/tls-hybrid-mlkem-config/build.sh, run with OpenSSL 4.1.1 or keytool outside a container.",
+      "sha256": "fbb9a53ad45d08138676a3e3d2ea66a9e33b1101bf6b1798924e0637d3b38ddc",
+      "sizeBytes": 591,
+      "license": "Apache-2.0",
+      "storage": {
+        "kind": "repository",
+        "location": "test/cbom-corpus/cases/planted-tls-hybrid-mlkem-config/files/etc/tls/server.crt"
+      },
+      "containsPersonalData": false
+    },
+    {
+      "name": "planted-tls-hybrid-mlkem-config/etc/tls/server.key",
+      "description": "A throwaway key, certificate or store made for this corpus.",
+      "source": "Generated for this corpus with the commands of https://github.com/bobeleva/planted/tree/17ff82401baac0b7c7e4f880b3d4912034f7b6ff/cases/tls-hybrid-mlkem-config/build.sh, run with OpenSSL 4.1.1 or keytool outside a container.",
+      "sha256": "db6273e8285b526063c7f8392859ffbb4d4515709c03bca9069fb94e1d6a1123",
+      "sizeBytes": 241,
+      "license": "Apache-2.0",
+      "storage": {
+        "kind": "repository",
+        "location": "test/cbom-corpus/cases/planted-tls-hybrid-mlkem-config/files/etc/tls/server.key"
+      },
+      "containsPersonalData": false
+    },
+    {
+      "name": "qkd-altered/c03-comp-ec-mldsa44-part.pem",
+      "description": "Copied unchanged.",
+      "source": "https://github.com/thedaemon-wizard/pqc-qkd-HybridNetwork/tree/b8a4e2a16d591d5262730962724735dfbae5cc6f/services/webui-frontend/src/lib/pki/fixtures/negative-corpus-20261201/cert/c03-comp-ec-mldsa44-part.pem",
+      "sha256": "83e2184e1fb7aba7dcef667b148ada85f6e5bc49e141542f6ae90ca90dcf1f76",
+      "sizeBytes": 6892,
+      "license": "Apache-2.0",
+      "storage": {
+        "kind": "repository",
+        "location": "test/cbom-corpus/cases/qkd-altered/files/c03-comp-ec-mldsa44-part.pem"
+      },
+      "containsPersonalData": false
+    },
+    {
+      "name": "qkd-altered/c04-comp-ec-no-trad.pem",
+      "description": "Copied unchanged.",
+      "source": "https://github.com/thedaemon-wizard/pqc-qkd-HybridNetwork/tree/b8a4e2a16d591d5262730962724735dfbae5cc6f/services/webui-frontend/src/lib/pki/fixtures/negative-corpus-20261201/cert/c04-comp-ec-no-trad.pem",
+      "sha256": "ff2049f93d4ff09e4cbe4d0051c8e6e0c12cf911ddae8a1141df5d714f9bdb72",
+      "sizeBytes": 7672,
+      "license": "Apache-2.0",
+      "storage": {
+        "kind": "repository",
+        "location": "test/cbom-corpus/cases/qkd-altered/files/c04-comp-ec-no-trad.pem"
+      },
+      "containsPersonalData": false
+    },
+    {
+      "name": "qkd-altered/c07-comp-ec-p384-point.pem",
+      "description": "Copied unchanged.",
+      "source": "https://github.com/thedaemon-wizard/pqc-qkd-HybridNetwork/tree/b8a4e2a16d591d5262730962724735dfbae5cc6f/services/webui-frontend/src/lib/pki/fixtures/negative-corpus-20261201/cert/c07-comp-ec-p384-point.pem",
+      "sha256": "8639caccf41723788bb7c8a68f0ed7ef5bf5a7ba0b0000871e4380f819876338",
+      "sizeBytes": 7802,
+      "license": "Apache-2.0",
+      "storage": {
+        "kind": "repository",
+        "location": "test/cbom-corpus/cases/qkd-altered/files/c07-comp-ec-p384-point.pem"
+      },
+      "containsPersonalData": false
+    },
+    {
+      "name": "qkd-altered/d03-mldsa-pk-short.pem",
+      "description": "Copied unchanged.",
+      "source": "https://github.com/thedaemon-wizard/pqc-qkd-HybridNetwork/tree/b8a4e2a16d591d5262730962724735dfbae5cc6f/services/webui-frontend/src/lib/pki/fixtures/negative-corpus-20261201/cert/d03-mldsa-pk-short.pem",
+      "sha256": "7f8d0ba2a5eb1f62674942cf26b50be2dc59e8b752e646fbb7b8b03bc6fde927",
+      "sizeBytes": 6794,
+      "license": "Apache-2.0",
+      "storage": {
+        "kind": "repository",
+        "location": "test/cbom-corpus/cases/qkd-altered/files/d03-mldsa-pk-short.pem"
+      },
+      "containsPersonalData": false
+    },
+    {
+      "name": "qkd-altered/d05-mldsa44-oid-65-key.pem",
+      "description": "Copied unchanged.",
+      "source": "https://github.com/thedaemon-wizard/pqc-qkd-HybridNetwork/tree/b8a4e2a16d591d5262730962724735dfbae5cc6f/services/webui-frontend/src/lib/pki/fixtures/negative-corpus-20261201/cert/d05-mldsa44-oid-65-key.pem",
+      "sha256": "6cefbb262974d07e1b750947c7a4241bc5e5976a84e5488b511db67428568fdf",
+      "sizeBytes": 7659,
+      "license": "Apache-2.0",
+      "storage": {
+        "kind": "repository",
+        "location": "test/cbom-corpus/cases/qkd-altered/files/d05-mldsa44-oid-65-key.pem"
+      },
+      "containsPersonalData": false
+    },
+    {
+      "name": "qkd-altered/k02-mlkem-ek-short.pem",
+      "description": "Copied unchanged.",
+      "source": "https://github.com/thedaemon-wizard/pqc-qkd-HybridNetwork/tree/b8a4e2a16d591d5262730962724735dfbae5cc6f/services/webui-frontend/src/lib/pki/fixtures/negative-corpus-20261201/cert/k02-mlkem-ek-short.pem",
+      "sha256": "a80b735dbba65ebe643f00301b2d3346426cad52d79c803fc8969b12c5d95bfe",
+      "sizeBytes": 6619,
+      "license": "Apache-2.0",
+      "storage": {
+        "kind": "repository",
+        "location": "test/cbom-corpus/cases/qkd-altered/files/k02-mlkem-ek-short.pem"
+      },
+      "containsPersonalData": false
+    },
+    {
+      "name": "qkd-altered/k04-mlkem768-oid-512-key.pem",
+      "description": "Copied unchanged.",
+      "source": "https://github.com/thedaemon-wizard/pqc-qkd-HybridNetwork/tree/b8a4e2a16d591d5262730962724735dfbae5cc6f/services/webui-frontend/src/lib/pki/fixtures/negative-corpus-20261201/cert/k04-mlkem768-oid-512-key.pem",
+      "sha256": "d4d4e3d8f160ef5ecae8e79b26038a713226e1399230eb57761071aab5927c67",
+      "sizeBytes": 6104,
+      "license": "Apache-2.0",
+      "storage": {
+        "kind": "repository",
+        "location": "test/cbom-corpus/cases/qkd-altered/files/k04-mlkem768-oid-512-key.pem"
+      },
+      "containsPersonalData": false
+    },
+    {
+      "name": "qkd-good/cert/g-ee-comp-ec.pem",
+      "description": "Copied unchanged.",
+      "source": "https://github.com/thedaemon-wizard/pqc-qkd-HybridNetwork/tree/b8a4e2a16d591d5262730962724735dfbae5cc6f/services/webui-frontend/src/lib/pki/fixtures/negative-corpus-20261201/cert/g-ee-comp-ec.pem",
+      "sha256": "b42d4014f22db01a326937887950c7244ee50831888cf9058c568e090d11e79b",
+      "sizeBytes": 7761,
+      "license": "Apache-2.0",
+      "storage": {
+        "kind": "repository",
+        "location": "test/cbom-corpus/cases/qkd-good/files/cert/g-ee-comp-ec.pem"
+      },
+      "containsPersonalData": false
+    },
+    {
+      "name": "qkd-good/cert/g-ee-comp-ed25519.pem",
+      "description": "Copied unchanged.",
+      "source": "https://github.com/thedaemon-wizard/pqc-qkd-HybridNetwork/tree/b8a4e2a16d591d5262730962724735dfbae5cc6f/services/webui-frontend/src/lib/pki/fixtures/negative-corpus-20261201/cert/g-ee-comp-ed25519.pem",
+      "sha256": "72f5de0f0f17067a28e5162430557e0a653cb4f752db618440018fd19b218be3",
+      "sizeBytes": 6843,
+      "license": "Apache-2.0",
+      "storage": {
+        "kind": "repository",
+        "location": "test/cbom-corpus/cases/qkd-good/files/cert/g-ee-comp-ed25519.pem"
+      },
+      "containsPersonalData": false
+    },
+    {
+      "name": "qkd-good/cert/g-ee-comp-rsa2048.pem",
+      "description": "Copied unchanged.",
+      "source": "https://github.com/thedaemon-wizard/pqc-qkd-HybridNetwork/tree/b8a4e2a16d591d5262730962724735dfbae5cc6f/services/webui-frontend/src/lib/pki/fixtures/negative-corpus-20261201/cert/g-ee-comp-rsa2048.pem",
+      "sha256": "d7522892d12a549c747549763b7267b21eac29eaf717a4f07c92aaa62d4c405f",
+      "sizeBytes": 7172,
+      "license": "Apache-2.0",
+      "storage": {
+        "kind": "repository",
+        "location": "test/cbom-corpus/cases/qkd-good/files/cert/g-ee-comp-rsa2048.pem"
+      },
+      "containsPersonalData": false
+    },
+    {
+      "name": "qkd-good/cert/g-ee-comp-rsa3072.pem",
+      "description": "Copied unchanged.",
+      "source": "https://github.com/thedaemon-wizard/pqc-qkd-HybridNetwork/tree/b8a4e2a16d591d5262730962724735dfbae5cc6f/services/webui-frontend/src/lib/pki/fixtures/negative-corpus-20261201/cert/g-ee-comp-rsa3072.pem",
+      "sha256": "3fec724f84bfe1ab4d7493887ac30f2510f140947a485f5f70be960bb1a53e06",
+      "sizeBytes": 8216,
+      "license": "Apache-2.0",
+      "storage": {
+        "kind": "repository",
+        "location": "test/cbom-corpus/cases/qkd-good/files/cert/g-ee-comp-rsa3072.pem"
+      },
+      "containsPersonalData": false
+    },
+    {
+      "name": "qkd-good/cert/g-ee-mldsa44-by-comp.pem",
+      "description": "Copied unchanged.",
+      "source": "https://github.com/thedaemon-wizard/pqc-qkd-HybridNetwork/tree/b8a4e2a16d591d5262730962724735dfbae5cc6f/services/webui-frontend/src/lib/pki/fixtures/negative-corpus-20261201/cert/g-ee-mldsa44-by-comp.pem",
+      "sha256": "34eac4cbbfbfbbc46e533927bf20879deae88e66725dfe5e3f4006112ddaa46e",
+      "sizeBytes": 6900,
+      "license": "Apache-2.0",
+      "storage": {
+        "kind": "repository",
+        "location": "test/cbom-corpus/cases/qkd-good/files/cert/g-ee-mldsa44-by-comp.pem"
+      },
+      "containsPersonalData": false
+    },
+    {
+      "name": "qkd-good/cert/g-ee-mldsa44.pem",
+      "description": "Copied unchanged.",
+      "source": "https://github.com/thedaemon-wizard/pqc-qkd-HybridNetwork/tree/b8a4e2a16d591d5262730962724735dfbae5cc6f/services/webui-frontend/src/lib/pki/fixtures/negative-corpus-20261201/cert/g-ee-mldsa44.pem",
+      "sha256": "0f7116802c82af3344f7e95919cd24e18c72b1ebea30cad2c7e6f7c50949c641",
+      "sizeBytes": 6794,
+      "license": "Apache-2.0",
+      "storage": {
+        "kind": "repository",
+        "location": "test/cbom-corpus/cases/qkd-good/files/cert/g-ee-mldsa44.pem"
+      },
+      "containsPersonalData": false
+    },
+    {
+      "name": "qkd-good/cert/g-ee-mlkem768.pem",
+      "description": "Copied unchanged.",
+      "source": "https://github.com/thedaemon-wizard/pqc-qkd-HybridNetwork/tree/b8a4e2a16d591d5262730962724735dfbae5cc6f/services/webui-frontend/src/lib/pki/fixtures/negative-corpus-20261201/cert/g-ee-mlkem768.pem",
+      "sha256": "05f582fcbd54260589e56d3021382cd8505a63aa2ee0710a6ddce87e93f19d33",
+      "sizeBytes": 6624,
+      "license": "Apache-2.0",
+      "storage": {
+        "kind": "repository",
+        "location": "test/cbom-corpus/cases/qkd-good/files/cert/g-ee-mlkem768.pem"
+      },
+      "containsPersonalData": false
+    },
+    {
+      "name": "qkd-good/cert/g-root-comp-ec.pem",
+      "description": "Copied unchanged.",
+      "source": "https://github.com/thedaemon-wizard/pqc-qkd-HybridNetwork/tree/b8a4e2a16d591d5262730962724735dfbae5cc6f/services/webui-frontend/src/lib/pki/fixtures/negative-corpus-20261201/cert/g-root-comp-ec.pem",
+      "sha256": "ab54f42a44d30078fc350acd1135223f6b98e36d72ebb10aa351c3669c0c727d",
+      "sizeBytes": 7822,
+      "license": "Apache-2.0",
+      "storage": {
+        "kind": "repository",
+        "location": "test/cbom-corpus/cases/qkd-good/files/cert/g-root-comp-ec.pem"
+      },
+      "containsPersonalData": false
+    },
+    {
+      "name": "qkd-good/cert/g-root-mldsa65.pem",
+      "description": "Copied unchanged.",
+      "source": "https://github.com/thedaemon-wizard/pqc-qkd-HybridNetwork/tree/b8a4e2a16d591d5262730962724735dfbae5cc6f/services/webui-frontend/src/lib/pki/fixtures/negative-corpus-20261201/cert/g-root-mldsa65.pem",
+      "sha256": "95c5b881d5cca6e235235feeb2648fe4bf32b1ae72bbbd424b01887d0b94f58a",
+      "sizeBytes": 7619,
+      "license": "Apache-2.0",
+      "storage": {
+        "kind": "repository",
+        "location": "test/cbom-corpus/cases/qkd-good/files/cert/g-root-mldsa65.pem"
+      },
+      "containsPersonalData": false
+    },
+    {
+      "name": "qkd-good/crl/g-crl.pem",
+      "description": "Copied unchanged.",
+      "source": "https://github.com/thedaemon-wizard/pqc-qkd-HybridNetwork/tree/b8a4e2a16d591d5262730962724735dfbae5cc6f/services/webui-frontend/src/lib/pki/fixtures/negative-corpus-20261201/crl/g-crl.pem",
+      "sha256": "5cfff3a8d84520f9ab784a1b49f9b54d8be7ef09cf06d5ecb9cccad8518cd4d3",
+      "sizeBytes": 4858,
+      "license": "Apache-2.0",
+      "storage": {
+        "kind": "repository",
+        "location": "test/cbom-corpus/cases/qkd-good/files/crl/g-crl.pem"
+      },
+      "containsPersonalData": false
+    },
+    {
+      "name": "qkd-good/csr/g-csr-comp-ec.pem",
+      "description": "Copied unchanged.",
+      "source": "https://github.com/thedaemon-wizard/pqc-qkd-HybridNetwork/tree/b8a4e2a16d591d5262730962724735dfbae5cc6f/services/webui-frontend/src/lib/pki/fixtures/negative-corpus-20261201/csr/g-csr-comp-ec.pem",
+      "sha256": "1777009ca765ec0ad1a58d5bf58e9a6f790eb9554150a15b5fabf181e05e3287",
+      "sizeBytes": 7558,
+      "license": "Apache-2.0",
+      "storage": {
+        "kind": "repository",
+        "location": "test/cbom-corpus/cases/qkd-good/files/csr/g-csr-comp-ec.pem"
+      },
+      "containsPersonalData": false
+    },
+    {
+      "name": "qkd-good/csr/g-csr-mldsa44.pem",
+      "description": "Copied unchanged.",
+      "source": "https://github.com/thedaemon-wizard/pqc-qkd-HybridNetwork/tree/b8a4e2a16d591d5262730962724735dfbae5cc6f/services/webui-frontend/src/lib/pki/fixtures/negative-corpus-20261201/csr/g-csr-mldsa44.pem",
+      "sha256": "b48bcf24039770e0ebebd0ca84596635961e8eac263e27bf56a30535cae011b0",
+      "sizeBytes": 5295,
+      "license": "Apache-2.0",
+      "storage": {
+        "kind": "repository",
+        "location": "test/cbom-corpus/cases/qkd-good/files/csr/g-csr-mldsa44.pem"
+      },
+      "containsPersonalData": false
+    }
+  ]
+}

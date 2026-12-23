@@ -1,0 +1,144 @@
+{
+  "id": "cfg-ssh-client",
+  "title": "ssh_config with classical algorithms",
+  "types": [
+    "js"
+  ],
+  "producers": [
+    "config"
+  ],
+  "truth": "sshd_config(5) and ssh_config(5). Labels written from the file by hand.",
+  "labels": [
+    {
+      "id": "ssh-kex-diffie-hellman-group14-sha256-etc-ssh-ssh-config",
+      "kind": "protocol-setting",
+      "name": "diffie-hellman-group14-sha256",
+      "protocol": "ssh",
+      "setting": "kex",
+      "file": "etc/ssh/ssh_config",
+      "line": 2
+    },
+    {
+      "id": "ssh-cipher-aes128-ctr-etc-ssh-ssh-config",
+      "kind": "protocol-setting",
+      "name": "aes128-ctr",
+      "protocol": "ssh",
+      "setting": "cipher",
+      "file": "etc/ssh/ssh_config",
+      "line": 3
+    },
+    {
+      "id": "ssh-mac-hmac-sha1-etc-ssh-ssh-config",
+      "kind": "protocol-setting",
+      "name": "hmac-sha1",
+      "protocol": "ssh",
+      "setting": "mac",
+      "file": "etc/ssh/ssh_config",
+      "line": 4
+    },
+    {
+      "id": "ssh-hostkey-rsa-sha2-512-etc-ssh-ssh-config",
+      "kind": "protocol-setting",
+      "name": "rsa-sha2-512",
+      "protocol": "ssh",
+      "setting": "hostkey",
+      "file": "etc/ssh/ssh_config",
+      "line": 5
+    },
+    {
+      "id": "alg-aes-128-ctr-etc-ssh-ssh-config",
+      "kind": "algorithm",
+      "name": "AES-128-CTR",
+      "file": "etc/ssh/ssh_config",
+      "quantumVulnerable": false,
+      "optional": false
+    },
+    {
+      "id": "alg-hmac-sha-1-etc-ssh-ssh-config",
+      "kind": "algorithm",
+      "name": "HMAC-SHA-1",
+      "file": "etc/ssh/ssh_config",
+      "oid": "1.2.840.113549.2.7",
+      "quantumVulnerable": false,
+      "optional": false
+    },
+    {
+      "id": "alg-rsa-etc-ssh-ssh-config",
+      "kind": "algorithm",
+      "name": "RSA",
+      "file": "etc/ssh/ssh_config",
+      "oid": "1.2.840.113549.1.1.1",
+      "quantumVulnerable": true,
+      "optional": false
+    },
+    {
+      "id": "alg-sha-512-etc-ssh-ssh-config",
+      "kind": "algorithm",
+      "name": "SHA-512",
+      "file": "etc/ssh/ssh_config",
+      "oid": "2.16.840.1.101.3.4.2.3",
+      "quantumVulnerable": false,
+      "optional": true
+    },
+    {
+      "id": "alg-ffdh-2048-etc-ssh-ssh-config",
+      "kind": "algorithm",
+      "name": "FFDH-2048",
+      "file": "etc/ssh/ssh_config",
+      "quantumVulnerable": true,
+      "optional": true
+    },
+    {
+      "id": "alg-sha-256-etc-ssh-ssh-config",
+      "kind": "algorithm",
+      "name": "SHA-256",
+      "file": "etc/ssh/ssh_config",
+      "oid": "2.16.840.1.101.3.4.2.1",
+      "quantumVulnerable": false,
+      "optional": true
+    }
+  ],
+  "rules": [
+    {
+      "rule": "PQC-009",
+      "labels": [
+        "ssh-kex-diffie-hellman-group14-sha256-etc-ssh-ssh-config",
+        "ssh-hostkey-rsa-sha2-512-etc-ssh-ssh-config"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-aes-128-ctr-etc-ssh-ssh-config"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-hmac-sha-1-etc-ssh-ssh-config"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-rsa-etc-ssh-ssh-config"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-ffdh-2048-etc-ssh-ssh-config"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-sha-256-etc-ssh-ssh-config"
+      ],
+      "optional": true
+    }
+  ]
+}

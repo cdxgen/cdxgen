@@ -1,0 +1,79 @@
+{
+  "id": "cfg-apache",
+  "title": "Apache TLS directives",
+  "types": [
+    "js"
+  ],
+  "producers": [
+    "config"
+  ],
+  "truth": "mod_ssl SSLProtocol and SSLOpenSSLConfCmd. Labels written from the file by hand.",
+  "labels": [
+    {
+      "id": "tls-version-1-3-apache2-apache2-conf",
+      "kind": "protocol-setting",
+      "name": "1.3",
+      "protocol": "tls",
+      "setting": "version",
+      "file": "apache2/apache2.conf"
+    },
+    {
+      "id": "tls-group-x25519mlkem768-apache2-apache2-conf",
+      "kind": "protocol-setting",
+      "name": "X25519MLKEM768",
+      "protocol": "tls",
+      "setting": "group",
+      "file": "apache2/apache2.conf",
+      "quantumVulnerable": false
+    },
+    {
+      "id": "alg-x25519mlkem768-apache2-apache2-conf",
+      "kind": "algorithm",
+      "name": "X25519MLKEM768",
+      "file": "apache2/apache2.conf",
+      "quantumVulnerable": false,
+      "optional": true
+    },
+    {
+      "id": "tls-group-secp384r1-apache2-apache2-conf",
+      "kind": "protocol-setting",
+      "name": "secp384r1",
+      "protocol": "tls",
+      "setting": "group",
+      "file": "apache2/apache2.conf",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "alg-ecdh-p384-apache2-apache2-conf",
+      "kind": "algorithm",
+      "name": "ECDH-P384",
+      "file": "apache2/apache2.conf",
+      "oid": "1.2.840.10045.2.1",
+      "curve": "P384",
+      "quantumVulnerable": true,
+      "optional": true
+    }
+  ],
+  "absent": [
+    {
+      "reason": "SSLProtocol +SSLv3 is commented out.",
+      "name": "SSLv3"
+    }
+  ],
+  "rules": [
+    {
+      "rule": "PQC-004",
+      "labels": [
+        "tls-group-x25519mlkem768-apache2-apache2-conf",
+        "tls-group-secp384r1-apache2-apache2-conf"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-x25519mlkem768-apache2-apache2-conf"
+      ],
+      "optional": true
+    }
+  ]
+}

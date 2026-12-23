@@ -1,0 +1,576 @@
+PQC-QKD Hybrid Security Layer PoC
+
+This repository's own code is licensed under the Apache License, Version 2.0;
+the full text is in LICENSE. This file carries the notices that accompany it.
+
+Non-software content
+--------------------
+
+  * references/PQC-Enhanced_QKD_Networks_A_Layered_Approach.pdf
+      P. Spooren, A. Neuhold, S. Ramacher, T. Hühn, "PQC-Enhanced QKD
+      Networks: A Layered Approach", arXiv:2604.05599 (v1). Licensed CC BY 4.0
+      (https://creativecommons.org/licenses/by/4.0/) and redistributed here as
+      obtained from arXiv, without modification. It is not covered by the
+      Apache-2.0 grant in LICENSE.
+
+  * docs/pqcmm/pqcmm-model-1.1.0.yaml
+      The PKI Consortium's PQC Maturity Model, version 1.1.0, copied unchanged
+      from the release v1.1.0 of https://github.com/pkic/pqcmm (SHA-256
+      c1fa85dd27b50a4a069da67bdfac2681a296d62c315f4aca62de6282284ed8c9).
+      Copyright (c) 2022 PKI Consortium. Licensed under the MIT License, whose
+      text is docs/pqcmm/LICENSE. docs/pqcmm-evidence-map.md cites its
+      questions; it is not covered by the Apache-2.0 grant in LICENSE.
+
+  * services/webui-frontend/src/lib/sim/cvqkdReportedData.json
+      A few numbers of two published data sets, which /cv-qkd shows as their
+      authors report them and does not reproduce; the file gives each set's
+      title, creators, source and licence, and says what was changed.
+      (1) N. Jain, T. Gehring, H.-M. Chin, H. Mani, C. Lupo, D. S. Nikolic,
+      A. Kordts, T. B. Pedersen, S. Pirandola, C. Pacher and U. L. Andersen,
+      "Raw data used in Figure 3 of practical continuous-variable quantum key
+      distribution with composable security", Technical University of Denmark
+      (2022), https://doi.org/10.11583/DTU.20198891.v1: five of the 25
+      experimental points of each of two files, the one value of a third and
+      the one point of a fourth, the numbers unchanged.
+      (2) I. Derkach and A. Hajomer, 'Data summary for "Chip-based 16 GBaud
+      Continuous-Variable Quantum Key Distribution"', Zenodo (2026),
+      https://doi.org/10.5281/zenodo.19698433: seven of the 13 columns of
+      its 37 rows, the numbers unchanged.
+      Both are licensed CC BY 4.0
+      (https://creativecommons.org/licenses/by/4.0/). The file is in the
+      page's bundle and is not covered by the Apache-2.0 grant in LICENSE.
+
+  * docs/cards/
+      This repository's verification cards, each a dated record of how one
+      release of one implementation agreed with the labs in this
+      repository's CI (docs/cards/README.md says what a card is). Licensed
+      CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); they are
+      not covered by the Apache-2.0 grant in LICENSE, which still covers
+      the code they describe.
+
+Code Components copied from IETF RFCs and Internet-Drafts
+---------------------------------------------------------
+
+  * services/webui-frontend/src/lib/pki/vectors/rfc9881AppendixC.ts
+      The examples of RFC 9881, Appendix C (private keys, public keys and
+      certificates), as test vectors: the base64 of each copied unchanged,
+      the PEM armour lines left out.
+      Copyright (c) 2025 IETF Trust and the persons identified as authors of
+      the code. Licensed under the Revised BSD License of the IETF Trust Legal
+      Provisions 5.0, section 4.c, whose full text the file carries. Only the
+      tests import it; it is not part of the page and not covered by the
+      Apache-2.0 grant in LICENSE.
+
+  * services/webui-frontend/src/lib/pki/vectors/rfc9935AppendixC.ts
+      The examples of RFC 9935, Appendix C (ML-KEM private keys in their
+      three formats, public keys, certificates and four inconsistent private
+      keys), as test vectors: the base64 of each copied unchanged, the PEM
+      armour lines left out.
+      Copyright (c) 2026 IETF Trust and the persons identified as authors of
+      the code. Licensed under the Revised BSD License of the IETF Trust Legal
+      Provisions 5.0, section 4.c, whose full text the file carries. Only the
+      tests import it; it is not part of the page and not covered by the
+      Apache-2.0 grant in LICENSE.
+
+  * services/webui-frontend/src/lib/pki/vectors/rfc9936AppendixC.ts
+      The example of RFC 9936, Appendix C (an AuthEnvelopedData whose key
+      travels in a KEMRecipientInfo for ML-KEM-512, with the values between),
+      as test vectors: the base64 and hex copied unchanged, the PEM armour
+      lines left out.
+      Copyright (c) 2026 IETF Trust and the persons identified as authors of
+      the code. Licensed under the Revised BSD License of the IETF Trust Legal
+      Provisions 5.0, section 4.c, whose full text the file carries. Only the
+      tests import it; it is not part of the page and not covered by the
+      Apache-2.0 grant in LICENSE.
+
+  * services/webui-frontend/src/lib/pki/vectors/rfc10073Appendices.ts
+      The two message representatives of RFC 10073, Appendix D, and its test
+      vectors, Appendix E (for each of the 18 composite algorithms and each
+      ML-DSA parameter set alone: a public key, a self-signed certificate, a
+      private key and two signatures), as test vectors: the hex and base64
+      copied unchanged.
+      Copyright (c) 2026 IETF Trust and the persons identified as authors of
+      the code. Licensed under the Revised BSD License of the IETF Trust Legal
+      Provisions 5.0, section 4.c, whose full text the file carries. Only the
+      tests import it; it is not part of the page and not covered by the
+      Apache-2.0 grant in LICENSE.
+
+  * services/webui-frontend/src/lib/pki/vectors/rfc10082AppendixB.ts
+      The example of RFC 10082, Appendix B (a SignedData with one
+      id-MLDSA65-ECDSA-P256-SHA512 signer and signed attributes, which
+      verifies with RFC 10073 Appendix E's certificate for that algorithm), as
+      a test vector: the base64 copied unchanged, the PEM armour lines left
+      out.
+      Copyright (c) 2026 IETF Trust and the persons identified as authors of
+      the code. Licensed under the Revised BSD License of the IETF Trust Legal
+      Provisions 5.0, section 4.c, whose full text the file carries. Only the
+      tests import it; it is not part of the page and not covered by the
+      Apache-2.0 grant in LICENSE.
+
+  * services/webui-frontend/src/lib/pki/vectors/rfc7515AppendixA3.ts
+      The example of RFC 7515, Appendix A.3 (a JWS signed with ES256: the
+      P-256 key in JWK form and the JWS in the compact serialization), as a
+      test vector: the JSON and base64url copied unchanged.
+      Copyright (c) 2015 IETF Trust and the persons identified as authors of
+      the code. Licensed under the Revised BSD License of the IETF Trust Legal
+      Provisions 5.0, section 4.c, whose full text the file carries. Only the
+      tests import it; it is not part of the page and not covered by the
+      Apache-2.0 grant in LICENSE.
+
+  * services/webui-frontend/src/lib/pki/vectors/rfc9654Section2.ts
+      The example of RFC 9654, section 2.1 (an encoded OCSP Nonce extension
+      with a 32-octet nonce), as a test vector: the hex copied unchanged.
+      Copyright (c) 2024 IETF Trust and the persons identified as authors of
+      the code. Licensed under the Revised BSD License of the IETF Trust Legal
+      Provisions 5.0, section 4.c, whose full text the file carries. Only the
+      tests import it; it is not part of the page and not covered by the
+      Apache-2.0 grant in LICENSE.
+
+  * services/webui-frontend/src/lib/pki/vectors/rfc9964AppendixA.ts
+      The three JOSE examples of RFC 9964, Appendix A.1 (for ML-DSA-44, -65
+      and -87: the seed, the AKP JWK made from it, a JWS signed with it, and
+      in hex its signing input, signature and public key), as test vectors:
+      the JSON copied unchanged, its wrapped lines joined.
+      Copyright (c) 2026 IETF Trust and the persons identified as authors of
+      the code. Licensed under the Revised BSD License of the IETF Trust Legal
+      Provisions 5.0, section 4.c, whose full text the file carries. Only the
+      tests import it; it is not part of the page and not covered by the
+      Apache-2.0 grant in LICENSE.
+
+  * services/webui-frontend/src/lib/pki/vectors/mtcDraft09AppendixC.ts
+      Test vectors of the Internet-Draft draft-ietf-plants-merkle-tree-certs-09,
+      Appendix C (the four accumulated hashes of C.1, the 12 intervals of
+      C.2.1 and the 15 ranges of C.2.4), copied unchanged (first from -08,
+      whose Appendix C is the same); a draft is work in progress, so the file
+      is named after the version it follows.
+      Copyright (c) 2026 IETF Trust and the persons identified as authors of
+      the code. Licensed under the Revised BSD License of the IETF Trust Legal
+      Provisions 5.0, section 4.c, whose full text the file carries. Only the
+      tests import it; it is not part of the page and not covered by the
+      Apache-2.0 grant in LICENSE.
+
+  * services/webui-frontend/src/lib/pki/vectors/taiDraft08.ts
+      Known answers of the Internet-Draft draft-ietf-tls-trust-anchor-ids-08
+      (the example ID of section 4 and its name in section 4.1, the pattern
+      example of section 5.3.1, the CERTIFICATE PROPERTIES blocks of section
+      7.3's example and of its empty list, and the test vectors of Appendix B
+      and B.1), copied unchanged; the file is named after the version it
+      follows.
+      Copyright (c) 2026 IETF Trust and the persons identified as authors of
+      the code. Licensed under the Revised BSD License of the IETF Trust Legal
+      Provisions 5.0, section 4.c, whose full text the file carries. Only the
+      tests import it; it is not part of the page and not covered by the
+      Apache-2.0 grant in LICENSE.
+
+  * services/webui-frontend/src/lib/pki/vectors/c2spMtcTlogV020.ts
+      The example landmarks document of C2SP's "Merkle Tree Certificates With
+      Tiled Transparency Logs" (c2sp.org/mtc-tlog), version v0.2.0 (the tag
+      mtc-tlog/v0.2.0, 2026-12-04), section "Landmarks", and the time it is
+      published at, copied unchanged.
+      C2SP specifications are licensed under the Creative Commons Attribution
+      4.0 International License (CC BY 4.0); the file names its source. Only
+      the tests import it; it is not part of the page and not covered by the
+      Apache-2.0 grant in LICENSE.
+
+  * services/webui-frontend/src/lib/pgp/vectors/rfc9580AppendixA10.ts
+      The AEAD-OCB sample of RFC 9580, Appendix A.10 (the v6 SKESK packet,
+      the HKDF output, nonce and data that decrypt its session key, and the
+      v2 SEIPD packet with the message key, IV, nonces, data and plaintext of
+      its chunk and final tag), as test vectors: the hex copied unchanged.
+      Copyright (c) 2024 IETF Trust and the persons identified as authors of
+      the code. Licensed under the Revised BSD License of the IETF Trust Legal
+      Provisions 5.0, section 4.c, whose full text the file carries. Only the
+      tests import it; it is not part of the page and not covered by the
+      Apache-2.0 grant in LICENSE.
+
+  * services/webui-frontend/src/lib/pgp/vectors/rfc9980AppendixA.ts
+      The samples of RFC 9980, Appendices A.3 and A.4 (for ML-DSA-65+Ed25519
+      with ML-KEM-768+X25519 and ML-DSA-87+Ed448 with ML-KEM-1024+X448: the
+      transferable secret key, the certificate, the encrypted and signed
+      message and the detached signature as the base64 of their armor, the
+      fingerprints, and the key shares, KEK and session key in hex), as test
+      vectors: copied unchanged, the base64 wrapped.
+      Copyright (c) 2026 IETF Trust and the persons identified as authors of
+      the code. Licensed under the Revised BSD License of the IETF Trust Legal
+      Provisions 5.0, section 4.c, whose full text the file carries. Only the
+      tests import it; it is not part of the page and not covered by the
+      Apache-2.0 grant in LICENSE.
+
+  * services/webui-frontend/src/lib/dnssec/vectors/rfc5702Section6.ts
+      The RSA/SHA-256 example of RFC 5702, section 6.1 (the private key's
+      values, the DNSKEY, the A record and its RRSIG), as a test vector: the
+      base64 copied unchanged, the record's address as its four octets.
+      Copyright (c) 2009 IETF Trust and the persons identified as authors of
+      the code. Licensed under the Revised BSD License of the IETF Trust Legal
+      Provisions 5.0, section 4.c, whose full text the file carries (the RFC
+      calls it the Simplified BSD License, a name the Trust corrected in
+      2021). Only the tests import it; it is not part of the page and not
+      covered by the Apache-2.0 grant in LICENSE.
+
+  * services/webui-frontend/src/lib/dnssec/vectors/rfc6605Section6.ts
+      The P-256 example of RFC 6605, section 6.1 (the private key, the DNSKEY,
+      the DS, the A record and its RRSIG), as a test vector: the base64 and hex
+      copied unchanged, the record's address as its four octets.
+      Copyright (c) 2012 IETF Trust and the persons identified as authors of
+      the code. Licensed under the Revised BSD License of the IETF Trust Legal
+      Provisions 5.0, section 4.c, whose full text the file carries (the RFC
+      calls it the Simplified BSD License, a name the Trust corrected in
+      2021). Only the tests import it; it is not part of the page and not
+      covered by the Apache-2.0 grant in LICENSE.
+
+  * services/webui-frontend/src/lib/dnssec/vectors/rfc8080Section6.ts
+      The two Ed25519 examples of RFC 8080, section 6.1, as its Verified
+      Erratum 4935 corrects them (the seeds, DNSKEYs, DS records, the MX record
+      and its RRSIGs), with the signatures the RFC printed before the
+      erratum, as test vectors: the base64 and hex copied unchanged.
+      Copyright (c) 2017 IETF Trust and the persons identified as authors of
+      the code. Licensed under the Revised BSD License of the IETF Trust Legal
+      Provisions 5.0, section 4.c, whose full text the file carries (the RFC
+      calls it the Simplified BSD License, a name the Trust corrected in
+      2021). Only the tests import it; it is not part of the page and not
+      covered by the Apache-2.0 grant in LICENSE.
+
+  * services/webui-frontend/src/lib/dnssec/vectors/mldsaDraft04Section6.ts
+      The ML-DSA-44 example of draft-westerbaan-dnssec-mldsa-04, section 6 (the
+      seed, the DNSKEY, the DS, the MX record and its RRSIG), as a test vector:
+      the base64 and hex copied unchanged.
+      Copyright (c) 2026 IETF Trust and the persons identified as authors of
+      the code. Licensed under the Revised BSD License of the IETF Trust Legal
+      Provisions 5.0, section 4.c, whose full text the file carries. Only the
+      tests import it; it is not part of the page and not covered by the
+      Apache-2.0 grant in LICENSE.
+
+  * services/webui-frontend/src/lib/tls/vectors/rfc8448Section3.ts
+      The trace of RFC 8448, Section 3 ("Simple 1-RTT Handshake"): its X25519
+      key pairs, handshake messages (its NewSessionTicket included), secrets,
+      traffic keys and IVs and Finished values, as test vectors: the hex copied
+      unchanged.
+      Copyright (c) 2019 IETF Trust and the persons identified as authors of
+      the code. Licensed under the Revised BSD License of the IETF Trust Legal
+      Provisions 5.0, section 4.c, whose full text the file carries (RFC 8448
+      calls it the Simplified BSD License, a name the Trust corrected in
+      2021). Only the tests import it; it is not part of the page and not
+      covered by the Apache-2.0 grant in LICENSE.
+
+  * services/webui-frontend/src/lib/tls/vectors/rfc8448Section4.ts
+      The trace of RFC 8448, Section 4 ("Resumed 0-RTT Handshake"): its X25519
+      key pairs, the PSK, the ClientHello before and after its binder, the
+      binder, the ServerHello, EncryptedExtensions, EndOfEarlyData and Finished
+      messages and every secret of the schedule, as test vectors: the hex
+      copied unchanged.
+      Copyright (c) 2019 IETF Trust and the persons identified as authors of
+      the code. Licensed under the Revised BSD License of the IETF Trust Legal
+      Provisions 5.0, section 4.c, whose full text the file carries (RFC 8448
+      calls it the Simplified BSD License, a name the Trust corrected in
+      2021). Only the tests import it; it is not part of the page and not
+      covered by the Apache-2.0 grant in LICENSE.
+
+  * services/webui-frontend/src/lib/tls/vectors/rfc8448Section5.ts
+      The trace of RFC 8448, Section 5 ("HelloRetryRequest"): the client's
+      X25519 key pair, both ClientHellos, the HelloRetryRequest with its
+      cookie, the two P-256 key pairs, the ServerHello, EncryptedExtensions,
+      Certificate, CertificateVerify and Finished messages, and every secret,
+      traffic key and IV of the schedule, as test vectors: the hex copied
+      unchanged.
+      Copyright (c) 2019 IETF Trust and the persons identified as authors of
+      the code. Licensed under the Revised BSD License of the IETF Trust Legal
+      Provisions 5.0, section 4.c, whose full text the file carries (RFC 8448
+      calls it the Simplified BSD License, a name the Trust corrected in
+      2021). Only the tests import it; it is not part of the page and not
+      covered by the Apache-2.0 grant in LICENSE.
+
+Third-party software incorporated by reference (git submodules)
+---------------------------------------------------------------
+
+The Apache-2.0 grant in LICENSE covers THIS repository's own code only. The
+submodules are separate works under their own terms, and all of them are
+listed below.
+
+Permissive:
+  * arnika           — Apache-2.0        © 2024-2025 CANCOM Converged Services GmbH;
+                                         © 2025-2026 XBC-Digital GmbH, The Arnika
+                                           Project contributors (see upstream git
+                                           history). Its NOTICE file is reproduced
+                                           below, as Apache-2.0 section 4(d) asks.
+  * bc-java          — MIT               © The Legion of the Bouncy Castle Inc.
+      Built only by the CI job enterprise-pki (its provider, utility, PKIX and
+      OpenPGP jars), whose checkers verify with it what /ca and /pgp make and the
+      samples of RFC 10073; nothing of it is built into an image or the page.
+  * cfssl            — BSD-2-Clause      © 2014 CloudFlare Inc.
+      Built only by the CI job enterprise-pki (cfssl and cfssljson), with its Go
+      modules, to make an ML-DSA hierarchy and CRLs for /ca's checks; nothing of
+      it is built into an image or the page.
+  * kryoptic         — Apache-2.0        © 2023-2026 Simo Sorce; Jakub Jelen and other
+                                         contributors (each source file's header)
+      Built only by the CI job enterprise-pki, from its own source with its crates
+      pinned by tools/enterprise-pki/kryoptic/Cargo.lock, as the PKCS#11 3.2 token
+      /ca's model of a CA key in a token is held to; nothing of it is built into an
+      image or the page, and its source is not changed.
+  * lego             — MIT               © 2017-2024 Ludovic Fernandez; © 2015-2017 Sebastian Erhart
+      Built only by the CI job enterprise-pki, from its own source with its Go
+      modules, to get certificates from /ca's ACME server model; nothing of it is
+      built into an image or the page, and its source is not changed.
+  * pebble           — MPL-2.0           the letsencrypt/pebble contributors
+      Built only by the CI job enterprise-pki, from its own source and vendored Go
+      modules, to serve /ca's ACME client; nothing of it is built into an image or
+      the page, and its source is not changed.
+  * pkilint          — MIT               © 2020-2026 DigiCert, Inc.
+      Installed only by the CI job enterprise-pki, with its dependencies from PyPI,
+      to lint what /ca makes; nothing of it is built into an image or the page.
+  * cyclonedx-specification
+                     — Apache-2.0        © OWASP Foundation
+      Read by the WebUI's unit tests only, which validate the CBOMs /pki and
+      /tls save against its JSON schema and Cryptography Registry; nothing of
+      it is built into an image or the page.
+  * wycheproof       — Apache-2.0        Project Wycheproof, community-managed by C2SP
+                                         (the repository names no copyright holder)
+      Read by the WebUI's unit tests only, which run its ECDH, X25519, ML-KEM,
+      ML-DSA, EdDSA, ECDSA and RSA test vectors through /tls's key-share checks
+      and /pki's and /ca's checks; nothing of it is built into an image or the
+      page.
+  * boulder          — MPL-2.0           © 2016 Internet Security Research Group
+      Built only by the CI job boulder, from its own source, to run Let's
+      Encrypt's CA software against /ca's ACME client and to verify /ca's Merkle
+      Tree certificates; nothing of it is built into an image or the page, and
+      its source is not changed.
+  * step-ca          — Apache-2.0        © 2020 Smallstep Labs, Inc.
+      Built only by the CI job step-ca, from its own source with its Go
+      modules, to serve /ca's ACME client from a CA its pki package makes
+      (tools/stepca builds that package from the same source); nothing of it
+      is built into an image or the page, and its source is not changed.
+  * botan            — BSD-2-Clause      © 1999-2026 The Botan Authors
+      Built only by the CI job enterprise-pki, as a minimal static library and a
+      small TLS server, to check /tls's handshake; nothing of it is built into an
+      image or the page.
+  * go-crypto        — BSD-3-Clause      © 2009 The Go Authors
+      Built only by the CI job enterprise-pki, to read and write OpenPGP data with
+      /pgp; nothing of it is built into an image or the page.
+  * HDirac           — MIT               © 2026 Exail - Sorbonne Université
+      Built only by the CI job cv-reconciliation, from its own source with its
+      two submodules, AFF3CT (MIT, © 2017-2026 aff3ct) and Eigen (MPL-2.0), and
+      AFF3CT's own (MIT, and rang, public domain by the Unlicense), to run its
+      own regression, whose points /cv-qkd's reconciliation table shows from a
+      JSON file this repository writes; nothing of it is built into an image or
+      the page, and its source is not changed. The matrix it decodes is in its
+      repository; its documentation says its examples' codes are those of Çil
+      and Schmalen's IR_for_CVQKD (GPL-3.0): read in that job only, not copied.
+  * mldsa-native     — Apache-2.0 OR ISC OR MIT
+                                         © The mldsa-native project authors
+                                           (each file's header names its holders)
+      Built only by the CI job enterprise-pki, to check /pki's ML-DSA against
+      it; nothing of it is built into an image or the page.
+  * mlkem-native     — Apache-2.0 OR ISC OR MIT
+                                         © The mlkem-native project authors
+                                           (each file's header names its holders)
+      Built only by the CI job enterprise-pki, to check /tls's ML-KEM against
+      it; nothing of it is built into an image or the page.
+  * pkcs11-provider  — Apache-2.0        © 2022 Simo Sorce
+      Built only by the CI job enterprise-pki, so that OpenSSL 4.1.1 signs and
+      decrypts with keys held in Kryoptic for /ca's checks; nothing of it is
+      built into an image or the page.
+  * rpgp             — MIT OR Apache-2.0 the rPGP contributors (its licence files
+                                         name no copyright holder)
+      Built only by the CI job enterprise-pki, with crates pinned by
+      tools/rpgp/Cargo.lock, to read and write OpenPGP data with /pgp; nothing
+      of it is built into an image or the page.
+  * s2n-tls          — Apache-2.0        © 2014-2015 Amazon.com, Inc. or its affiliates
+      Built only by the CI job tls-demo, with AWS-LC pinned by commit, as a TLS
+      1.3 client and server for /tls's checks; nothing of it is built into an
+      image or the page.
+  * softhsmv2        — BSD-2-Clause      © 2010 .SE, The Internet Infrastructure Foundation;
+                                         © 2010 SURFnet bv
+      Built only by the CI job enterprise-pki, as a second PKCS#11 token for
+      /ca's model of a CA key in a token; nothing of it is built into an image or
+      the page.
+  * zlint            — Apache-2.0        © 2026 Regents of the University of Michigan
+      Built only by the CI job enterprise-pki, to lint /ca's certificates and
+      CRLs; nothing of it is built into an image or the page.
+  * SymCrypt         — MIT               © Microsoft Corporation (its NOTICE.txt
+                                           names FreeBSD's elfdefinitions.h, BSD-2-Clause,
+                                           © 2010 Joseph Koshy)
+  * SymCrypt-OpenSSL — MIT               © Microsoft Corporation
+      Both built only by the CI job symcrypt, SymCrypt's Linux module and the
+      SymCrypt provider for OpenSSL 3, against an OpenSSL 3.5.10 built from its
+      release tarball, to check /pki's ML-DSA and composite signatures and
+      /tls's handshakes and group choice against them; nothing of either is
+      built into an image or the page, and their sources are not changed.
+  * strawberryfields — Apache-2.0        © Xanadu Quantum Technologies
+  * tno-qkd-key-rate — Apache-2.0        © TNO
+  * liboqs           — MIT               © Open Quantum Safe project
+  * oqs-provider     — MIT               © Open Quantum Safe project
+  * openQKDsecurity  — MIT               © Optical Quantum Communication Theory group
+  * qkd_kme_server   — MIT               © Thomas Prévost
+  * rosenpass        — MIT OR Apache-2.0 © Rosenpass project
+  * qfabric          — Apache-2.0        © 2026 Komal Thareja
+      A CI-only submodule kept for reference and not run (it needs a FABRIC
+      testbed slice); the CI's guard reads its README and licence; nothing of
+      it is built into an image or the page.
+  * qkd-kem-provider — MIT                © 2024-2026 Javier Blanco-Romero (UC3M, QURSA project);
+                                         © 2016-2024 The Open Quantum Safe project authors
+      A CI-only submodule read as source only, at tag 0.2.0, not built or run:
+      tests/test_qursa_source_facts.py reads its README, protocol notes and
+      algorithm table; nothing of it is built into an image or the page, and
+      its source is not changed.
+  * qkd-etsi-api-c-wrapper
+                     — MIT                © 2024 QURSA Project (Universidad Carlos III
+                                           de Madrid and Universidade de Vigo)
+      A CI-only submodule read as source only, at tag 0.1.1, not built or run:
+      its LICENSE.txt is MIT (GitHub's detector reports NOASSERTION), and
+      tests/test_qursa_source_facts.py reads its key constants and simulated
+      backend notes; nothing of it is built into an image or the page, and its
+      source is not changed.
+  * SeQUeNCe         — BSD-3-clause-style open-source licence
+                                         © UChicago Argonne, LLC
+
+Copyleft — these carry obligations when a combined work is redistributed:
+  * SimQN            — GPL-3.0           © QNLab, USTC
+  * wgephemeralpeer  — GPL-3.0           © Mullvad VPN AB
+  * qkdnetsim        — GPL-2.0-only      © QKDNetSim authors
+  * strongswan       — GPL-2.0-or-later, with an OpenSSL linking exception
+                                         © strongSwan project
+  * sequoia-sq       — LGPL-2.0-or-later © the Sequoia PGP authors (see upstream git history)
+      Built only by the CI job sequoia (sq, with sequoia-openpgp 2.5.0 from
+      crates.io, also LGPL-2.0-or-later), whose checker reads with it what /pgp
+      makes and has it make keys, messages and signatures for /pgp to read;
+      nothing of it is built into an image or the page, and its source is not
+      changed.
+
+Unstated:
+  * qkd-pqc-paper-supplementary
+                     — no licence file of any kind. Reference only: not
+                       redistributed, not built into any image, and not to be
+                       vendored into a derived work without the authors'
+                       permission.
+
+Third-party code compiled into the images but not vendored as a submodule
+-------------------------------------------------------------------------
+
+  * oqs-sys 0.8.0    — MIT OR Apache-2.0 © Open Quantum Safe project
+      Vendors liboqs 0.8.0 (MIT, with per-component public-domain, CC0,
+      Apache-2.0 and BSD-style terms), statically linked into the rosenpass
+      binary in the node-alice image.
+  * govici           — MIT               © strongSwan project
+      Compiled into the arnika binary in the strongSwan node image.
+  * gmpy2            — LGPL-3.0-or-later © gmpy2 developers
+      In the bb84-kme image; bundles GMP (LGPL-3.0-or-later or
+      GPL-2.0-or-later), MPFR and MPC (LGPL-3.0-or-later) as shared objects.
+  * ns-3             — GPL-2.0-only      © ns-3 project (nsnam)
+      Cloned at build time by services/qkdnetsim-kme/Dockerfile and compiled
+      with qkdnetsim.
+  * antlr4-python3-runtime 4.9.2
+                     — BSD-3-Clause      © 2012-2017 The ANTLR Project
+      In the bb84-kme image, required by quantum-blackbird, which Strawberry
+      Fields requires. Its PyPI distribution carries no licence file, so the
+      image copies licenses/antlr4-python3-runtime/LICENSE.txt, upstream's at
+      the tag 4.9.2.
+
+NOTICE file of arnika (submodules/arnika/NOTICE, at the pinned v2.0.0)
+-----------------------------------------------------------------------
+
+    Arnika
+    Copyright 2024-2025 CANCOM Converged Services GmbH
+    Copyright 2025-2026 XBC-Digital GmbH, The Arnika Project contributors (see git history)
+
+    Arnika is part of the Arnika Project (https://github.com/arnika-project).
+
+    Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+    The XBC name and logo and the XBC corporate design of the PDF manuals are
+    Copyright 2026 XBC-Digital GmbH, all rights reserved. They are not part of
+    this repository and are not licensed under the Apache License 2.0.
+
+The strongSwan node image and the node-alice image, which carry the arnika
+binary, also carry this NOTICE and arnika's LICENSE under
+/usr/share/licenses/arnika/.
+
+docs/THIRD_PARTY_NOTICES.md lists these with their versions, together with the
+Go modules linked into the arnika binaries and the PyPI and npm packages.
+
+Licence files in the images
+---------------------------
+
+Each image this repository builds carries, under /usr/share/licenses/, the
+licence files of the third-party code it contains as a binary built from
+source, a vendored copy or a module linked into a binary
+(tests/test_images_carry_their_licences.py checks each Dockerfile for them):
+
+  * node-alice       arnika/ (its LICENSE and the NOTICE above);
+                     arnika/go-modules/ (the Go modules and the Go standard
+                     library linked into the arnika binary); rosenpass/ (both
+                     its licence texts); rosenpass/crates/ (the crates, the
+                     liboqs 0.8.0 that oqs-sys vendors, and the Rust standard
+                     library compiled into the rosenpass binary)
+  * strongSwan node  strongswan/ (LICENSE and COPYING); arnika/;
+                     arnika/go-modules/
+  * pqc-validator    liboqs/
+  * pqc-tls-demo, the oqs-provider lane
+                     liboqs/; oqs-provider/
+  * bb84-kme         simqn/; sequence/; strawberryfields/; tno-qkd-key-rate/;
+                     antlr4-python3-runtime/. Every other Python package
+                     carries its own in its .dist-info, and the build fails if
+                     one does not.
+  * qkdnetsim-kme    ns-3/; qkdnetsim/
+  * webui-frontend   npm/ (the npm packages whose code is in the bundle)
+  * the zone checkers' image of the CI job dnssec (tools/dnssec)
+                     ldns/
+  * Knot DNS's image of the CI job knot-dnssec (tools/dnssec/knot)
+                     knot/ (Knot DNS's COPYING, GPL-2.0-or-later; Knot runs
+                     in CI only, as separate programs)
+
+The Go, Rust and npm sets are gathered at build time, by tools/licences/ and
+services/webui-frontend/thirdPartyLicences.ts, from what the build linked; the
+lists they were gathered from are MODULES, CRATES and PACKAGES beside them.
+liboqs's set is its LICENSE.txt, each third-party subfolder's licence, its
+README's list of file-level terms and the header notices of the files that
+state their own. Packages apt installs carry /usr/share/doc/<package>/copyright.
+stack-status, webui-backend and the native pqc-tls-demo lane contain no
+third-party code but apt and pip packages.
+
+Where the copyleft code runs
+----------------------------
+
+Copyleft components run as separate processes or containers, with two
+exceptions, both inside the bb84-kme service's own Python process, that a
+redistributor has to know about:
+
+  * SimQN (GPL-3.0) is imported into that process.
+      - services/bb84-kme/Dockerfile runs
+        `pip install -c constraints.txt -e /opt/SimQN`, so it is baked into the
+        image;
+      - services/bb84-kme/app/backends/simqn_backend.py imports `qns` and
+        `qns.entity.QNode` and runs them in-process, not over a socket;
+      - config/qkd_params.yaml sets `backend: "simqn"` as the DEFAULT, so the
+        default build exercises it.
+    Treat services/bb84-kme as a GPL-3.0 sub-component and be prepared to make
+    the corresponding source offer if you hand that image to a third party.
+    Selecting SIMULATOR_BACKEND=cvqkd or qutip stops SimQN being INVOKED; it
+    does not remove it from an image already built.
+
+  * gmpy2 (LGPL-3.0-or-later) is imported into that process by SeQUeNCe.
+    Redistributing the image means carrying the LGPL texts and a source offer
+    for the bundled GMP, MPFR and MPC libraries; because they are shared
+    objects, the relinking condition is met.
+
+qkdnetsim and ns-3 (both GPL-2.0-only) are compiled by
+services/qkdnetsim-kme/Dockerfile into an optional image but never executed,
+and the strongSwan lane runs in its own containers. That separation is what
+keeps the rest of the combination distributable, so it is a constraint on how
+this project may be integrated rather than a footnote: GPL-2.0-only code cannot
+be combined into one work with the GPL-3.0 SimQN or with the Apache-2.0 code.
+See docs/THIRD_PARTY_NOTICES.md for per-dependency detail, including the npm
+packages.
+
+This repository re-distributes cryptographic implementations. Users must
+verify their jurisdiction's export-control regulations (e.g. US ECCN 5D002)
+before public deployment.
+
+Trademarks
+----------
+
+"WireGuard" and the "WireGuard" logo are registered trademarks of Jason A.
+Donenfeld. This project uses the word to name the protocol and the kernel
+module it runs (https://www.wireguard.com/); it is not affiliated with,
+sponsored by, or endorsed by the WireGuard project, and it uses no WireGuard
+logo. The acknowledgment above is the one the WireGuard trademark policy asks
+every use of the mark to carry (https://www.wireguard.com/trademark-policy/,
+section C.i, read 2026-09-25).

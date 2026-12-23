@@ -35,3 +35,8 @@ test/data/aibom-defects/** -text
 # byte into image archives. A CRLF checkout would join every dpkg paragraph
 # into one package, so they keep LF on every platform.
 test/data/crypto-pq-readiness/** text eol=lf
+test/data/cbom-openpgp-keys/** -text
+
+# The crypto corpus states the digest and size of every file it copied from
+# elsewhere, and its labels name lines, so its files keep their bytes.
+test/cbom-corpus/cases/** -text

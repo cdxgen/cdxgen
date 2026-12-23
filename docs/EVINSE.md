@@ -76,7 +76,7 @@ evinse -i bom.json -o bom.evinse.json -l java --with-data-flow .
 | `--callsites-slices-file`        | none                     | Reuse an existing callsites slice file; one is written for every language atom covers when the usages slice is generated |
 | `--data-flow-slices-file`        | `data-flow.slices.json`  | Reuse an existing data-flow slice file                                                                               |
 | `--reachables-slices-file`       | `reachables.slices.json` | Reuse an existing reachables slice file and its `_1.json`, `_2.json`, ... chunks                                     |
-| `--semantics-slices-file`        | `semantics.slices.json`  | Reuse an existing semantics slice file                                                                               |
+| `--semantics-slices-file`        | `semantics.slices.json`  | Reuse an existing semantics slice file, or keep the golem, rusi, dosai or kosi report                                |
 | `--openapi-spec-file`            | `openapi.json`           | Reuse an existing OpenAPI spec file                                                                                  |
 | `-p, --print`                    | off                      | Print evidence tables after generation                                                                               |
 
@@ -213,6 +213,16 @@ and secure mode disable the cache for the run, and a rusi without
 `--no-cache` support gets `--deps` alone and no cache variables. The
 compiler backend (`--rusi-backend compiler`) keeps its per-crate outputs in
 the same cache directory, with or without `--rusi-deps`.
+
+### Keeping the Kotlin report of kosi
+
+For Kotlin projects, `evinse -l kotlin` and `cdxgen -t kotlin --evidence` run `kosi` and remove its report after reading it. Pass `--semantics-slices-file` with a path other than the default `semantics.slices.json` (for example `./semantics.slices.json` or an absolute path) to keep the report of the full analysis there, with its call graph, data-flow slices and endpoints. A run without the option leaves no file behind.
+
+```shell
+cdxgen -t kotlin --evidence --semantics-slices-file "$(pwd)/kotlin-semantics.slices.json" -o bom.json .
+```
+
+A file at that path that kosi did not write, such as a golem or rusi report or an atom slice, is left alone, and the report goes beside it as `kotlin-<file name>`; when that name holds another file too, the report is not kept and cdxgen says so. A kosi report an earlier run left at either path is removed when a run starts, so a failed or disabled run leaves none. The golem, rusi and dosai reports are written to the named path whatever it holds, so give each analyzer of a repository its own path.
 
 ### Memory-safety findings
 

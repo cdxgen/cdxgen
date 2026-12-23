@@ -1,0 +1,101 @@
+{
+  "id": "cfg-strongswan",
+  "title": "strongSwan IKE and ESP proposals",
+  "types": [
+    "js"
+  ],
+  "producers": [
+    "config"
+  ],
+  "truth": "strongSwan proposal keywords. Labels written from the file by hand.",
+  "labels": [
+    {
+      "id": "ipsec-ike-proposal-aes256-sha384-ecp384-etc-strongswan-ipsec-conf",
+      "kind": "protocol-setting",
+      "name": "aes256-sha384-ecp384",
+      "protocol": "ipsec",
+      "setting": "ike-proposal",
+      "file": "etc/strongswan/ipsec.conf",
+      "line": 3
+    },
+    {
+      "id": "ipsec-esp-proposal-aes128gcm16-etc-strongswan-ipsec-conf",
+      "kind": "protocol-setting",
+      "name": "aes128gcm16",
+      "protocol": "ipsec",
+      "setting": "esp-proposal",
+      "file": "etc/strongswan/ipsec.conf",
+      "line": 4
+    },
+    {
+      "id": "alg-aes-256-cbc-etc-strongswan-ipsec-conf",
+      "kind": "algorithm",
+      "name": "AES-256-CBC",
+      "file": "etc/strongswan/ipsec.conf",
+      "oid": "2.16.840.1.101.3.4.1.42",
+      "quantumVulnerable": false,
+      "optional": false
+    },
+    {
+      "id": "alg-hmac-sha-384-etc-strongswan-ipsec-conf",
+      "kind": "algorithm",
+      "name": "HMAC-SHA-384",
+      "file": "etc/strongswan/ipsec.conf",
+      "oid": "1.2.840.113549.2.10",
+      "quantumVulnerable": false,
+      "optional": false
+    },
+    {
+      "id": "alg-aes-128-gcm-etc-strongswan-ipsec-conf",
+      "kind": "algorithm",
+      "name": "AES-128-GCM",
+      "file": "etc/strongswan/ipsec.conf",
+      "oid": "2.16.840.1.101.3.4.1.6",
+      "quantumVulnerable": false,
+      "optional": false
+    },
+    {
+      "id": "alg-ecdh-p384-etc-strongswan-ipsec-conf",
+      "kind": "algorithm",
+      "name": "ECDH-P384",
+      "file": "etc/strongswan/ipsec.conf",
+      "oid": "1.2.840.10045.2.1",
+      "curve": "P384",
+      "quantumVulnerable": true,
+      "optional": true
+    }
+  ],
+  "absent": [
+    {
+      "reason": "Only in a commented proposal.",
+      "name": "3DES-CBC"
+    },
+    {
+      "reason": "Only in a commented proposal.",
+      "name": "MD5"
+    },
+    {
+      "reason": "Only in a commented proposal.",
+      "name": "HMAC-MD5"
+    },
+    {
+      "reason": "Only in a commented proposal.",
+      "name": "FFDH-768"
+    }
+  ],
+  "rules": [
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-hmac-sha-384-etc-strongswan-ipsec-conf"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-aes-128-gcm-etc-strongswan-ipsec-conf"
+      ]
+    }
+  ]
+}

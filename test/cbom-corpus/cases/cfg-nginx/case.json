@@ -1,0 +1,195 @@
+{
+  "id": "cfg-nginx",
+  "title": "nginx TLS directives",
+  "types": [
+    "js"
+  ],
+  "producers": [
+    "config"
+  ],
+  "truth": "nginx ssl_protocols, ssl_ciphers and ssl_ecdh_curve; IANA cipher suite registry. Labels written from the file by hand.",
+  "labels": [
+    {
+      "id": "tls-version-1-2-nginx-nginx-conf",
+      "kind": "protocol-setting",
+      "name": "1.2",
+      "protocol": "tls",
+      "setting": "version",
+      "file": "nginx/nginx.conf"
+    },
+    {
+      "id": "tls-version-1-3-nginx-nginx-conf",
+      "kind": "protocol-setting",
+      "name": "1.3",
+      "protocol": "tls",
+      "setting": "version",
+      "file": "nginx/nginx.conf"
+    },
+    {
+      "id": "tls-cipher-suite-ecdhe-rsa-aes256-gcm-sha384-nginx-nginx-conf",
+      "kind": "protocol-setting",
+      "name": "ECDHE-RSA-AES256-GCM-SHA384",
+      "protocol": "tls",
+      "setting": "cipher-suite",
+      "file": "nginx/nginx.conf"
+    },
+    {
+      "id": "tls-group-x25519mlkem768-nginx-nginx-conf",
+      "kind": "protocol-setting",
+      "name": "X25519MLKEM768",
+      "protocol": "tls",
+      "setting": "group",
+      "file": "nginx/nginx.conf",
+      "quantumVulnerable": false
+    },
+    {
+      "id": "alg-x25519mlkem768-nginx-nginx-conf",
+      "kind": "algorithm",
+      "name": "X25519MLKEM768",
+      "file": "nginx/nginx.conf",
+      "quantumVulnerable": false,
+      "optional": true
+    },
+    {
+      "id": "tls-group-x25519-nginx-nginx-conf",
+      "kind": "protocol-setting",
+      "name": "x25519",
+      "protocol": "tls",
+      "setting": "group",
+      "file": "nginx/nginx.conf",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "alg-x25519-nginx-nginx-conf",
+      "kind": "algorithm",
+      "name": "X25519",
+      "file": "nginx/nginx.conf",
+      "oid": "1.3.101.110",
+      "curve": "X25519",
+      "quantumVulnerable": true,
+      "optional": true
+    },
+    {
+      "id": "tls-group-secp256r1-nginx-nginx-conf",
+      "kind": "protocol-setting",
+      "name": "secp256r1",
+      "protocol": "tls",
+      "setting": "group",
+      "file": "nginx/nginx.conf",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "alg-ecdh-p256-nginx-nginx-conf",
+      "kind": "algorithm",
+      "name": "ECDH-P256",
+      "file": "nginx/nginx.conf",
+      "oid": "1.2.840.10045.2.1",
+      "curve": "P256",
+      "quantumVulnerable": true,
+      "optional": true
+    },
+    {
+      "id": "alg-aes-256-gcm-nginx-nginx-conf",
+      "kind": "algorithm",
+      "name": "AES-256-GCM",
+      "file": "nginx/nginx.conf",
+      "oid": "2.16.840.1.101.3.4.1.46",
+      "quantumVulnerable": false
+    },
+    {
+      "id": "alg-sha-384-nginx-nginx-conf",
+      "kind": "algorithm",
+      "name": "SHA-384",
+      "file": "nginx/nginx.conf",
+      "oid": "2.16.840.1.101.3.4.2.2",
+      "quantumVulnerable": false
+    },
+    {
+      "id": "alg-ecdh-nginx-nginx-conf",
+      "kind": "algorithm",
+      "name": "ECDH",
+      "file": "nginx/nginx.conf",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "alg-rsa-nginx-nginx-conf",
+      "kind": "algorithm",
+      "name": "RSA",
+      "file": "nginx/nginx.conf",
+      "oid": "1.2.840.113549.1.1.1",
+      "quantumVulnerable": true
+    }
+  ],
+  "absent": [
+    {
+      "reason": "Only named in a comment.",
+      "kind": "protocol-setting",
+      "name": "1"
+    }
+  ],
+  "rules": [
+    {
+      "rule": "PQC-001",
+      "labels": [
+        "alg-x25519-nginx-nginx-conf"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-001",
+      "labels": [
+        "alg-ecdh-p256-nginx-nginx-conf"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-001",
+      "labels": [
+        "alg-ecdh-nginx-nginx-conf"
+      ]
+    },
+    {
+      "rule": "PQC-004",
+      "labels": [
+        "tls-group-x25519mlkem768-nginx-nginx-conf",
+        "tls-group-x25519-nginx-nginx-conf",
+        "tls-group-secp256r1-nginx-nginx-conf"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-x25519mlkem768-nginx-nginx-conf"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-x25519-nginx-nginx-conf"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-ecdh-p256-nginx-nginx-conf"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-ecdh-nginx-nginx-conf"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-rsa-nginx-nginx-conf"
+      ],
+      "optional": true
+    }
+  ]
+}

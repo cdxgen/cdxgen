@@ -1,0 +1,604 @@
+{
+  "id": "qkd-good",
+  "title": "Valid ML-DSA, ML-KEM and composite certificates, a CRL and two requests",
+  "types": [
+    "js"
+  ],
+  "producers": [
+    "trustinspector"
+  ],
+  "truth": "Files of thedaemon-wizard/pqc-qkd-HybridNetwork at b8a4e2a16d591d5262730962724735dfbae5cc6f (Apache-2.0). Algorithms checked with openssl x509, crl and req -text (OpenSSL 4.1.1) and the OIDs of RFC 9881, RFC 9935 and RFC 10073.",
+  "requires": [
+    "trustinspector"
+  ],
+  "variants": [
+    "trustinspector",
+    "certificate-reader"
+  ],
+  "labels": [
+    {
+      "id": "cert-t3-test-root-ml-dsa-65-cert-g-root-mldsa65-pem",
+      "kind": "certificate",
+      "name": "T3 test root (ML-DSA-65)",
+      "file": "cert/g-root-mldsa65.pem",
+      "subjectKey": "ML-DSA-65",
+      "signature": "ML-DSA-65",
+      "quantumVulnerable": false
+    },
+    {
+      "id": "key-public-ml-dsa-65-cert-g-root-mldsa65-pem",
+      "kind": "key",
+      "name": "ML-DSA-65",
+      "keyType": "public",
+      "file": "cert/g-root-mldsa65.pem",
+      "quantumVulnerable": false
+    },
+    {
+      "id": "alg-ml-dsa-65-cert-g-root-mldsa65-pem",
+      "kind": "algorithm",
+      "name": "ML-DSA-65",
+      "file": "cert/g-root-mldsa65.pem",
+      "oid": "2.16.840.1.101.3.4.3.18",
+      "quantumVulnerable": false
+    },
+    {
+      "id": "cert-t3-end-entity-ml-dsa-44-cert-g-ee-mldsa44-pem",
+      "kind": "certificate",
+      "name": "T3 end entity (ML-DSA-44)",
+      "file": "cert/g-ee-mldsa44.pem",
+      "subjectKey": "ML-DSA-44",
+      "signature": "ML-DSA-65",
+      "quantumVulnerable": false
+    },
+    {
+      "id": "key-public-ml-dsa-44-cert-g-ee-mldsa44-pem",
+      "kind": "key",
+      "name": "ML-DSA-44",
+      "keyType": "public",
+      "file": "cert/g-ee-mldsa44.pem",
+      "quantumVulnerable": false
+    },
+    {
+      "id": "alg-ml-dsa-44-cert-g-ee-mldsa44-pem",
+      "kind": "algorithm",
+      "name": "ML-DSA-44",
+      "file": "cert/g-ee-mldsa44.pem",
+      "oid": "2.16.840.1.101.3.4.3.17",
+      "quantumVulnerable": false
+    },
+    {
+      "id": "alg-ml-dsa-65-cert-g-ee-mldsa44-pem",
+      "kind": "algorithm",
+      "name": "ML-DSA-65",
+      "file": "cert/g-ee-mldsa44.pem",
+      "oid": "2.16.840.1.101.3.4.3.18",
+      "quantumVulnerable": false
+    },
+    {
+      "id": "cert-t3-end-entity-mldsa65-ecdsa-p256-cert-g-ee-comp-ec-pem",
+      "kind": "certificate",
+      "name": "T3 end entity (MLDSA65-ECDSA-P256)",
+      "file": "cert/g-ee-comp-ec.pem",
+      "subjectKey": "MLDSA65-ECDSA-P256-SHA512",
+      "signature": "ML-DSA-65",
+      "quantumVulnerable": false
+    },
+    {
+      "id": "key-public-mldsa65-ecdsa-p256-sha512-cert-g-ee-comp-ec-pem",
+      "kind": "key",
+      "name": "MLDSA65-ECDSA-P256-SHA512",
+      "keyType": "public",
+      "file": "cert/g-ee-comp-ec.pem",
+      "quantumVulnerable": false
+    },
+    {
+      "id": "alg-mldsa65-ecdsa-p256-sha512-cert-g-ee-comp-ec-pem",
+      "kind": "algorithm",
+      "name": "MLDSA65-ECDSA-P256-SHA512",
+      "file": "cert/g-ee-comp-ec.pem",
+      "oid": "1.3.6.1.5.5.7.6.45",
+      "quantumVulnerable": false
+    },
+    {
+      "id": "alg-ml-dsa-65-cert-g-ee-comp-ec-pem",
+      "kind": "algorithm",
+      "name": "ML-DSA-65",
+      "file": "cert/g-ee-comp-ec.pem",
+      "oid": "2.16.840.1.101.3.4.3.18",
+      "quantumVulnerable": false
+    },
+    {
+      "id": "cert-t3-end-entity-mldsa44-ed25519-cert-g-ee-comp-ed25519-pem",
+      "kind": "certificate",
+      "name": "T3 end entity (MLDSA44-Ed25519)",
+      "file": "cert/g-ee-comp-ed25519.pem",
+      "subjectKey": "MLDSA44-Ed25519-SHA512",
+      "signature": "ML-DSA-65",
+      "quantumVulnerable": false
+    },
+    {
+      "id": "key-public-mldsa44-ed25519-sha512-cert-g-ee-comp-ed25519-pem",
+      "kind": "key",
+      "name": "MLDSA44-Ed25519-SHA512",
+      "keyType": "public",
+      "file": "cert/g-ee-comp-ed25519.pem",
+      "quantumVulnerable": false
+    },
+    {
+      "id": "alg-mldsa44-ed25519-sha512-cert-g-ee-comp-ed25519-pem",
+      "kind": "algorithm",
+      "name": "MLDSA44-Ed25519-SHA512",
+      "file": "cert/g-ee-comp-ed25519.pem",
+      "oid": "1.3.6.1.5.5.7.6.39",
+      "quantumVulnerable": false
+    },
+    {
+      "id": "alg-ml-dsa-65-cert-g-ee-comp-ed25519-pem",
+      "kind": "algorithm",
+      "name": "ML-DSA-65",
+      "file": "cert/g-ee-comp-ed25519.pem",
+      "oid": "2.16.840.1.101.3.4.3.18",
+      "quantumVulnerable": false
+    },
+    {
+      "id": "cert-t3-end-entity-mldsa44-rsa2048-pss-cert-g-ee-comp-rsa2048-pem",
+      "kind": "certificate",
+      "name": "T3 end entity (MLDSA44-RSA2048-PSS)",
+      "file": "cert/g-ee-comp-rsa2048.pem",
+      "subjectKey": "MLDSA44-RSA2048-PSS-SHA256",
+      "signature": "ML-DSA-65",
+      "quantumVulnerable": false
+    },
+    {
+      "id": "key-public-mldsa44-rsa2048-pss-sha256-cert-g-ee-comp-rsa2048-pem",
+      "kind": "key",
+      "name": "MLDSA44-RSA2048-PSS-SHA256",
+      "keyType": "public",
+      "file": "cert/g-ee-comp-rsa2048.pem",
+      "quantumVulnerable": false
+    },
+    {
+      "id": "alg-mldsa44-rsa2048-pss-sha256-cert-g-ee-comp-rsa2048-pem",
+      "kind": "algorithm",
+      "name": "MLDSA44-RSA2048-PSS-SHA256",
+      "file": "cert/g-ee-comp-rsa2048.pem",
+      "oid": "1.3.6.1.5.5.7.6.37",
+      "quantumVulnerable": false
+    },
+    {
+      "id": "alg-ml-dsa-65-cert-g-ee-comp-rsa2048-pem",
+      "kind": "algorithm",
+      "name": "ML-DSA-65",
+      "file": "cert/g-ee-comp-rsa2048.pem",
+      "oid": "2.16.840.1.101.3.4.3.18",
+      "quantumVulnerable": false
+    },
+    {
+      "id": "cert-t3-end-entity-mldsa65-rsa3072-pkcs15-cert-g-ee-comp-rsa3072-pem",
+      "kind": "certificate",
+      "name": "T3 end entity (MLDSA65-RSA3072-PKCS15)",
+      "file": "cert/g-ee-comp-rsa3072.pem",
+      "subjectKey": "MLDSA65-RSA3072-PKCS15-SHA512",
+      "signature": "ML-DSA-65",
+      "quantumVulnerable": false
+    },
+    {
+      "id": "key-public-mldsa65-rsa3072-pkcs15-sha512-cert-g-ee-comp-rsa3072-pem",
+      "kind": "key",
+      "name": "MLDSA65-RSA3072-PKCS15-SHA512",
+      "keyType": "public",
+      "file": "cert/g-ee-comp-rsa3072.pem",
+      "quantumVulnerable": false
+    },
+    {
+      "id": "alg-mldsa65-rsa3072-pkcs15-sha512-cert-g-ee-comp-rsa3072-pem",
+      "kind": "algorithm",
+      "name": "MLDSA65-RSA3072-PKCS15-SHA512",
+      "file": "cert/g-ee-comp-rsa3072.pem",
+      "oid": "1.3.6.1.5.5.7.6.42",
+      "quantumVulnerable": false
+    },
+    {
+      "id": "alg-ml-dsa-65-cert-g-ee-comp-rsa3072-pem",
+      "kind": "algorithm",
+      "name": "ML-DSA-65",
+      "file": "cert/g-ee-comp-rsa3072.pem",
+      "oid": "2.16.840.1.101.3.4.3.18",
+      "quantumVulnerable": false
+    },
+    {
+      "id": "cert-t3-end-entity-ml-kem-768-cert-g-ee-mlkem768-pem",
+      "kind": "certificate",
+      "name": "T3 end entity (ML-KEM-768)",
+      "file": "cert/g-ee-mlkem768.pem",
+      "subjectKey": "ML-KEM-768",
+      "signature": "ML-DSA-65",
+      "quantumVulnerable": false
+    },
+    {
+      "id": "key-public-ml-kem-768-cert-g-ee-mlkem768-pem",
+      "kind": "key",
+      "name": "ML-KEM-768",
+      "keyType": "public",
+      "file": "cert/g-ee-mlkem768.pem",
+      "quantumVulnerable": false
+    },
+    {
+      "id": "alg-ml-kem-768-cert-g-ee-mlkem768-pem",
+      "kind": "algorithm",
+      "name": "ML-KEM-768",
+      "file": "cert/g-ee-mlkem768.pem",
+      "oid": "2.16.840.1.101.3.4.4.2",
+      "quantumVulnerable": false
+    },
+    {
+      "id": "alg-ml-dsa-65-cert-g-ee-mlkem768-pem",
+      "kind": "algorithm",
+      "name": "ML-DSA-65",
+      "file": "cert/g-ee-mlkem768.pem",
+      "oid": "2.16.840.1.101.3.4.3.18",
+      "quantumVulnerable": false
+    },
+    {
+      "id": "cert-t3-test-root-mldsa65-ecdsa-p256-cert-g-root-comp-ec-pem",
+      "kind": "certificate",
+      "name": "T3 test root (MLDSA65-ECDSA-P256)",
+      "file": "cert/g-root-comp-ec.pem",
+      "subjectKey": "MLDSA65-ECDSA-P256-SHA512",
+      "signature": "MLDSA65-ECDSA-P256-SHA512",
+      "quantumVulnerable": false
+    },
+    {
+      "id": "key-public-mldsa65-ecdsa-p256-sha512-cert-g-root-comp-ec-pem",
+      "kind": "key",
+      "name": "MLDSA65-ECDSA-P256-SHA512",
+      "keyType": "public",
+      "file": "cert/g-root-comp-ec.pem",
+      "quantumVulnerable": false
+    },
+    {
+      "id": "alg-mldsa65-ecdsa-p256-sha512-cert-g-root-comp-ec-pem",
+      "kind": "algorithm",
+      "name": "MLDSA65-ECDSA-P256-SHA512",
+      "file": "cert/g-root-comp-ec.pem",
+      "oid": "1.3.6.1.5.5.7.6.45",
+      "quantumVulnerable": false
+    },
+    {
+      "id": "cert-t3-end-entity-ml-dsa-44-cert-g-ee-mldsa44-by-comp-pem",
+      "kind": "certificate",
+      "name": "T3 end entity (ML-DSA-44)",
+      "file": "cert/g-ee-mldsa44-by-comp.pem",
+      "subjectKey": "ML-DSA-44",
+      "signature": "MLDSA65-ECDSA-P256-SHA512",
+      "quantumVulnerable": false
+    },
+    {
+      "id": "key-public-ml-dsa-44-cert-g-ee-mldsa44-by-comp-pem",
+      "kind": "key",
+      "name": "ML-DSA-44",
+      "keyType": "public",
+      "file": "cert/g-ee-mldsa44-by-comp.pem",
+      "quantumVulnerable": false
+    },
+    {
+      "id": "alg-ml-dsa-44-cert-g-ee-mldsa44-by-comp-pem",
+      "kind": "algorithm",
+      "name": "ML-DSA-44",
+      "file": "cert/g-ee-mldsa44-by-comp.pem",
+      "oid": "2.16.840.1.101.3.4.3.17",
+      "quantumVulnerable": false
+    },
+    {
+      "id": "alg-mldsa65-ecdsa-p256-sha512-cert-g-ee-mldsa44-by-comp-pem",
+      "kind": "algorithm",
+      "name": "MLDSA65-ECDSA-P256-SHA512",
+      "file": "cert/g-ee-mldsa44-by-comp.pem",
+      "oid": "1.3.6.1.5.5.7.6.45",
+      "quantumVulnerable": false
+    },
+    {
+      "id": "alg-ml-dsa-65-crl-g-crl-pem",
+      "kind": "algorithm",
+      "name": "ML-DSA-65",
+      "file": "crl/g-crl.pem",
+      "oid": "2.16.840.1.101.3.4.3.18",
+      "quantumVulnerable": false
+    },
+    {
+      "id": "key-public-ml-dsa-44-csr-g-csr-mldsa44-pem",
+      "kind": "key",
+      "name": "ML-DSA-44",
+      "keyType": "public",
+      "file": "csr/g-csr-mldsa44.pem",
+      "quantumVulnerable": false
+    },
+    {
+      "id": "alg-ml-dsa-44-csr-g-csr-mldsa44-pem",
+      "kind": "algorithm",
+      "name": "ML-DSA-44",
+      "file": "csr/g-csr-mldsa44.pem",
+      "oid": "2.16.840.1.101.3.4.3.17",
+      "quantumVulnerable": false
+    },
+    {
+      "id": "key-public-mldsa65-ecdsa-p256-sha512-csr-g-csr-comp-ec-pem",
+      "kind": "key",
+      "name": "MLDSA65-ECDSA-P256-SHA512",
+      "keyType": "public",
+      "file": "csr/g-csr-comp-ec.pem",
+      "quantumVulnerable": false
+    },
+    {
+      "id": "alg-mldsa65-ecdsa-p256-sha512-csr-g-csr-comp-ec-pem",
+      "kind": "algorithm",
+      "name": "MLDSA65-ECDSA-P256-SHA512",
+      "file": "csr/g-csr-comp-ec.pem",
+      "oid": "1.3.6.1.5.5.7.6.45",
+      "quantumVulnerable": false
+    }
+  ],
+  "rules": [
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "cert-t3-test-root-ml-dsa-65-cert-g-root-mldsa65-pem"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "key-public-ml-dsa-65-cert-g-root-mldsa65-pem"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-ml-dsa-65-cert-g-root-mldsa65-pem"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "cert-t3-end-entity-ml-dsa-44-cert-g-ee-mldsa44-pem"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "key-public-ml-dsa-44-cert-g-ee-mldsa44-pem"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-ml-dsa-44-cert-g-ee-mldsa44-pem"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-ml-dsa-65-cert-g-ee-mldsa44-pem"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "cert-t3-end-entity-mldsa65-ecdsa-p256-cert-g-ee-comp-ec-pem"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "key-public-mldsa65-ecdsa-p256-sha512-cert-g-ee-comp-ec-pem"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-mldsa65-ecdsa-p256-sha512-cert-g-ee-comp-ec-pem"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-ml-dsa-65-cert-g-ee-comp-ec-pem"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "cert-t3-end-entity-mldsa44-ed25519-cert-g-ee-comp-ed25519-pem"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "key-public-mldsa44-ed25519-sha512-cert-g-ee-comp-ed25519-pem"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-mldsa44-ed25519-sha512-cert-g-ee-comp-ed25519-pem"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-ml-dsa-65-cert-g-ee-comp-ed25519-pem"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "cert-t3-end-entity-mldsa44-rsa2048-pss-cert-g-ee-comp-rsa2048-pem"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "key-public-mldsa44-rsa2048-pss-sha256-cert-g-ee-comp-rsa2048-pem"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-mldsa44-rsa2048-pss-sha256-cert-g-ee-comp-rsa2048-pem"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-ml-dsa-65-cert-g-ee-comp-rsa2048-pem"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "cert-t3-end-entity-mldsa65-rsa3072-pkcs15-cert-g-ee-comp-rsa3072-pem"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "key-public-mldsa65-rsa3072-pkcs15-sha512-cert-g-ee-comp-rsa3072-pem"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-mldsa65-rsa3072-pkcs15-sha512-cert-g-ee-comp-rsa3072-pem"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-ml-dsa-65-cert-g-ee-comp-rsa3072-pem"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "cert-t3-end-entity-ml-kem-768-cert-g-ee-mlkem768-pem"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "key-public-ml-kem-768-cert-g-ee-mlkem768-pem"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-ml-kem-768-cert-g-ee-mlkem768-pem"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-ml-dsa-65-cert-g-ee-mlkem768-pem"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "cert-t3-test-root-mldsa65-ecdsa-p256-cert-g-root-comp-ec-pem"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "key-public-mldsa65-ecdsa-p256-sha512-cert-g-root-comp-ec-pem"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-mldsa65-ecdsa-p256-sha512-cert-g-root-comp-ec-pem"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "cert-t3-end-entity-ml-dsa-44-cert-g-ee-mldsa44-by-comp-pem"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "key-public-ml-dsa-44-cert-g-ee-mldsa44-by-comp-pem"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-ml-dsa-44-cert-g-ee-mldsa44-by-comp-pem"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-mldsa65-ecdsa-p256-sha512-cert-g-ee-mldsa44-by-comp-pem"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-ml-dsa-65-crl-g-crl-pem"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "key-public-ml-dsa-44-csr-g-csr-mldsa44-pem"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-ml-dsa-44-csr-g-csr-mldsa44-pem"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "key-public-mldsa65-ecdsa-p256-sha512-csr-g-csr-comp-ec-pem"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-mldsa65-ecdsa-p256-sha512-csr-g-csr-comp-ec-pem"
+      ],
+      "optional": true
+    }
+  ]
+}
