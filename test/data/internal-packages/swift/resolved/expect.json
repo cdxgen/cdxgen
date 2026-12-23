@@ -6,7 +6,8 @@
     "cdxcanary-kit"
   ],
   "patterns": [
-    "cdxcanary"
+    "cdxcanary",
+    "pkg:swift/github.com/cdxcanary-org/"
   ],
   "trustedHosts": [],
   "lookalikes": [],

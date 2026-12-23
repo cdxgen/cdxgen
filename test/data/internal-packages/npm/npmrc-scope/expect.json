@@ -13,5 +13,8 @@
   "tools": {
     "npm": "unsafe"
   },
-  "detection": "npmrc-scope"
+  "detection": "npmrc-scope",
+  "controlRemoves": [
+    ".npmrc"
+  ]
 }

@@ -1,0 +1,29 @@
+[
+  {
+    "url": "https://huggingface.co/api/models/example-org/adapter/revision/HEAD",
+    "status": 200,
+    "body": {
+      "id": "example-org/adapter",
+      "sha": "dddddddddddddddddddddddddddddddddddddddd",
+      "private": false,
+      "tags": [],
+      "cardData": {
+        "license": "mit",
+        "base_model": "cdxcanary/model"
+      }
+    }
+  },
+  {
+    "url": "https://huggingface.co/api/models/cdxcanary/model/revision/HEAD",
+    "status": 200,
+    "body": {
+      "id": "cdxcanary/model",
+      "sha": "dddddddddddddddddddddddddddddddddddddddd",
+      "private": false,
+      "tags": [],
+      "cardData": {
+        "license": "mit"
+      }
+    }
+  }
+]

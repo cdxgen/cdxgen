@@ -1,1 +1,1 @@
-A model card whose base model is an internal Hugging Face repository.
+A public model whose card names an internal base model. cdxgen follows the card, which would ask Hugging Face about the internal repository.
