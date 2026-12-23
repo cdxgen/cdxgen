@@ -1,0 +1,19 @@
+lib/cli/emptyBomOutput.poku.js
+  s_7e95b89f0c700b::t_8a78deb0359b42 330-334,513-516
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "27ab9ebb1811b9c36d760e91512ca611e9a95a17",
+  "prompts": {},
+  "sessions": {
+    "s_7e95b89f0c700b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "42f18b65-d77d-4243-8522-34180893d180",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
