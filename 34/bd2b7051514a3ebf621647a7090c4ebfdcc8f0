@@ -1,0 +1,23 @@
+lib/ecosystems/scalasem.js
+  s_0006fa0aacffc5::t_215e74aa1799c9 25,289,296-303,338,415-416,427,456,473-480,508,523,550-554
+lib/ecosystems/scalasem.poku.js
+  s_0006fa0aacffc5::t_63f008f4d9b6fa 24-27,2371-2374,2378-2422
+  s_0006fa0aacffc5::t_67202e16d0942d 2375-2377
+  s_0006fa0aacffc5::t_7ac8219b44b963 2423
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "34bd2b7051514a3ebf621647a7090c4ebfdcc8f0",
+  "prompts": {},
+  "sessions": {
+    "s_0006fa0aacffc5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d3c4075b-78ba-4fe0-9c8d-5a3ae8ca2085",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
