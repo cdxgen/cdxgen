@@ -61,6 +61,14 @@ SM3-with-RSA root with the lightweight `RSADigestSigner` over SM3,
 since BC registers no JCA name for it. Roots are notBefore 2026-12-10,
 notAfter 2040-06-30; leaves notAfter 2032-12-31.
 
+`hashmldsa65-root.pem` and `hashmldsa65-mldsa65-leaf.pem` are negative
+fixtures. RFC 9881 section 8.3 forbids HashML-DSA keys in certificates, so no
+conforming authority issues these two. They check that cdxgen still
+inventories such a certificate, that the root carries the parse issue
+`hash-ml-dsa-key-in-certificate` and is reported by CBC-010, and that no
+reader reports its signature as verified. No test or corpus case treats them
+as valid certificates.
+
 Provenance of the committed JSON:
 
 - `report-2-rootfs.json`, `report-2-certs.json`: trustinspector `rootfs` and
