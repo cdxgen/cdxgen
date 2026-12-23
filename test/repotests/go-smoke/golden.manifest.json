@@ -3,7 +3,7 @@
     {
       "name": "default",
       "projectType": ["go"],
-      "options": {}
+      "options": { "featureFlags": ["go-mod-only"] }
     }
   ]
 }

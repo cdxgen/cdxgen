@@ -17,6 +17,8 @@ require github.com/pkg/errors v0.9.1
 
 require (
 	github.com/google/uuid v1.6.0
+	github.com/mholt/archiver/v3 v3.5.1
+	github.com/rcrowley/go-metrics v0.0.0-20190826022208-cac0b30c2563
 	github.com/uber/prototool v1.10.0
 	golang.org/x/net v0.33.0 // pinned (CVE-2024-45338)
 	golang.org/x/text v0.21.0 // indirect

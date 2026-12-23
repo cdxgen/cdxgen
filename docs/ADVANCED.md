@@ -303,6 +303,20 @@ The generated BOM is published as a TEA Artifact in a Collection via the draft p
 - Credentials (`--tea-token` or `TEA_TOKEN`) are sent only as an `Authorization: Bearer` header, are never logged, and never reach the BOM. When `--tea-publish` comes from a config file in the working directory, the publish request is sent without the token.
 - `--tea-artifact-url` must be reachable by the TEA server; by default cdxgen uses the local output path, which most servers cannot fetch.
 
+## Go dependency sources
+
+cdxgen resolves every `go.mod` of a project on its own with `go list -deps`, which lists the modules whose packages the build of that module imports. When `go list` fails for a module, for example without a network or with a cold module cache, that module alone is read from its `go.mod`, together with `go mod graph` when that command works. The `cdx:go:dependencySource` property on the component of each module says which of the two answered.
+
+`go list` answers for the GOOS, GOARCH and build tags of the host that runs the scan, so one commit can give different components on Linux and on macOS. A dependency that only a `linux` file imports is absent from a scan made on macOS. A module whose Go files are all excluded for the host is listed with no dependencies, and cdxgen prints a warning that names it. A module without any Go file, as when only the manifests were checked out, is read from its `go.mod`. Set `GOOS`, `GOARCH` or `GOFLAGS=-tags=...` to scan for another target.
+
+For components that depend on the repository alone, use the `go-mod-only` feature flag:
+
+```shell
+cdxgen -t go --feature-flags go-mod-only /src
+```
+
+The `GO_MOD_ONLY` environment variable set to `true` is the same switch. cdxgen then starts no go process to read the project, takes the requirements each `go.mod` declares, direct and indirect, and ignores `USE_GOSUM`. The requirement list of a module with `go 1.17` or later holds every module of its build, including the ones only tests or other platforms use. An older `go.mod` lists only some of them. Other features that run go, such as `--include-formulation` and Evinse, are not affected by the flag.
+
 ## Go Evinse data-flow and crypto-flow evidence
 
 For Go projects, generate the base SBOM first and then enrich it with `evinse -l go`. The Go Evinse path uses the optional `golem` helper from `@cdxgen/cdxgen-plugins-bin` to attach occurrence evidence, call-stack frames, usage scopes, security signals, crypto components, and data-flow/crypto-flow properties.

@@ -58,6 +58,10 @@ export declare function runGolemAnalysis(src: string, outputFile: string, option
 /**
  * Orchestrate a full golem run: execute the analyzer, read the report, and clean up.
  *
+ * A project with several modules gets one golem run per module and one merged
+ * report, unless `options.golemPatterns` is given: patterns are relative to the
+ * analyzed directory.
+ *
  * golem writes the report to a temporary directory that is removed after
  * parsing. When `options.semanticsSlicesFile` is set a copy is persisted there.
  *

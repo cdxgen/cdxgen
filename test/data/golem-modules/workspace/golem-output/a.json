@@ -1,0 +1,153 @@
+{
+  "tool": {
+    "name": "golem",
+    "version": "2.5.1"
+  },
+  "runtime": {
+    "workingDir": "__ROOT__/a"
+  },
+  "options": {
+    "directory": "__ROOT__/a"
+  },
+  "rootModules": [
+    {
+      "path": "example.com/a",
+      "dir": "__ROOT__/a",
+      "purl": "pkg:golang/example.com/a",
+      "main": true
+    }
+  ],
+  "modules": [
+    {
+      "path": "example.com/a",
+      "dir": "__ROOT__/a",
+      "purl": "pkg:golang/example.com/a",
+      "main": true
+    },
+    {
+      "path": "github.com/google/uuid",
+      "version": "v1.6.0",
+      "dir": "__CACHE__/github.com/google/uuid@v1.6.0",
+      "purl": "pkg:golang/github.com/google/uuid@v1.6.0"
+    }
+  ],
+  "packages": [
+    {
+      "id": "example.com/a",
+      "packagePath": "example.com/a",
+      "module": {
+        "path": "example.com/a",
+        "dir": "__ROOT__/a",
+        "purl": "pkg:golang/example.com/a",
+        "main": true
+      }
+    }
+  ],
+  "files": [
+    {
+      "path": "__ROOT__/a/main.go"
+    }
+  ],
+  "usages": [
+    {
+      "id": "example.com/a|github.com/google/uuid.Parse",
+      "kind": "selector",
+      "name": "Parse",
+      "packagePath": "github.com/google/uuid",
+      "module": {
+        "path": "github.com/google/uuid",
+        "version": "v1.6.0",
+        "dir": "__CACHE__/github.com/google/uuid@v1.6.0",
+        "purl": "pkg:golang/github.com/google/uuid@v1.6.0"
+      },
+      "call": true,
+      "range": {
+        "start": {
+          "filename": "__ROOT__/a/main.go",
+          "line": 3,
+          "column": 2
+        },
+        "end": {
+          "filename": "__ROOT__/a/main.go",
+          "line": 3,
+          "column": 2
+        }
+      },
+      "enclosing": {
+        "id": "example.com/a",
+        "name": "main",
+        "kind": "function"
+      }
+    }
+  ],
+  "callGraph": {
+    "mode": "static",
+    "nodes": [
+      {
+        "id": "github.com/google/uuid.Parse",
+        "name": "Parse",
+        "packagePath": "github.com/google/uuid",
+        "purl": "pkg:golang/github.com/google/uuid@v1.6.0",
+        "position": {
+          "filename": "__CACHE__/github.com/google/uuid@v1.6.0/flag.go",
+          "line": 10,
+          "column": 1
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "example.com/a.main|github.com/google/uuid.Parse|__ROOT__/a",
+        "sourceId": "example.com/a.main",
+        "targetId": "github.com/google/uuid.Parse",
+        "sourcePurl": "pkg:golang/example.com/a",
+        "sinkPurl": "pkg:golang/github.com/google/uuid@v1.6.0",
+        "purls": [
+          "pkg:golang/example.com/a",
+          "pkg:golang/github.com/google/uuid@v1.6.0"
+        ],
+        "position": {
+          "filename": "__ROOT__/a/main.go",
+          "line": 3,
+          "column": 2
+        }
+      }
+    ],
+    "stats": {
+      "nodeCount": 1,
+      "edgeCount": 1
+    }
+  },
+  "stats": {
+    "packageCount": 1,
+    "moduleCount": 2,
+    "fileCount": 1,
+    "usageCount": 1,
+    "securitySignalCount": 1
+  },
+  "securitySignals": [
+    {
+      "id": "example.com/a|process-execution",
+      "category": "process-execution",
+      "severity": "high",
+      "packagePath": "example.com/a"
+    }
+  ],
+  "memorySafetyFindings": [
+    {
+      "tool": "golem",
+      "ruleId": "GO-MEM-001",
+      "file": "main.go",
+      "line": 7,
+      "column": 2,
+      "cwe": 119,
+      "fingerprint": "example.com/a",
+      "flow": [
+        {
+          "file": "main.go",
+          "line": 8
+        }
+      ]
+    }
+  ]
+}

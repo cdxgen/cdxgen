@@ -1,0 +1,153 @@
+{
+  "tool": {
+    "name": "golem",
+    "version": "2.5.1"
+  },
+  "runtime": {
+    "workingDir": "__ROOT__"
+  },
+  "options": {
+    "directory": "__ROOT__"
+  },
+  "rootModules": [
+    {
+      "path": "example.com/m",
+      "dir": "__ROOT__",
+      "purl": "pkg:golang/example.com/m",
+      "main": true
+    }
+  ],
+  "modules": [
+    {
+      "path": "example.com/m",
+      "dir": "__ROOT__",
+      "purl": "pkg:golang/example.com/m",
+      "main": true
+    },
+    {
+      "path": "github.com/spf13/pflag",
+      "version": "v1.0.5",
+      "dir": "__CACHE__/github.com/spf13/pflag@v1.0.5",
+      "purl": "pkg:golang/github.com/spf13/pflag@v1.0.5"
+    }
+  ],
+  "packages": [
+    {
+      "id": "example.com/m",
+      "packagePath": "example.com/m",
+      "module": {
+        "path": "example.com/m",
+        "dir": "__ROOT__",
+        "purl": "pkg:golang/example.com/m",
+        "main": true
+      }
+    }
+  ],
+  "files": [
+    {
+      "path": "__ROOT__/main.go"
+    }
+  ],
+  "usages": [
+    {
+      "id": "example.com/m|github.com/spf13/pflag.Parse",
+      "kind": "selector",
+      "name": "Parse",
+      "packagePath": "github.com/spf13/pflag",
+      "module": {
+        "path": "github.com/spf13/pflag",
+        "version": "v1.0.5",
+        "dir": "__CACHE__/github.com/spf13/pflag@v1.0.5",
+        "purl": "pkg:golang/github.com/spf13/pflag@v1.0.5"
+      },
+      "call": true,
+      "range": {
+        "start": {
+          "filename": "__ROOT__/main.go",
+          "line": 5,
+          "column": 2
+        },
+        "end": {
+          "filename": "__ROOT__/main.go",
+          "line": 5,
+          "column": 2
+        }
+      },
+      "enclosing": {
+        "id": "example.com/m",
+        "name": "main",
+        "kind": "function"
+      }
+    }
+  ],
+  "callGraph": {
+    "mode": "static",
+    "nodes": [
+      {
+        "id": "github.com/spf13/pflag.Parse",
+        "name": "Parse",
+        "packagePath": "github.com/spf13/pflag",
+        "purl": "pkg:golang/github.com/spf13/pflag@v1.0.5",
+        "position": {
+          "filename": "__CACHE__/github.com/spf13/pflag@v1.0.5/flag.go",
+          "line": 10,
+          "column": 1
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "example.com/m.main|github.com/spf13/pflag.Parse|__ROOT__",
+        "sourceId": "example.com/m.main",
+        "targetId": "github.com/spf13/pflag.Parse",
+        "sourcePurl": "pkg:golang/example.com/m",
+        "sinkPurl": "pkg:golang/github.com/spf13/pflag@v1.0.5",
+        "purls": [
+          "pkg:golang/example.com/m",
+          "pkg:golang/github.com/spf13/pflag@v1.0.5"
+        ],
+        "position": {
+          "filename": "__ROOT__/main.go",
+          "line": 5,
+          "column": 2
+        }
+      }
+    ],
+    "stats": {
+      "nodeCount": 1,
+      "edgeCount": 1
+    }
+  },
+  "stats": {
+    "packageCount": 1,
+    "moduleCount": 2,
+    "fileCount": 1,
+    "usageCount": 1,
+    "securitySignalCount": 1
+  },
+  "securitySignals": [
+    {
+      "id": "example.com/m|process-execution",
+      "category": "process-execution",
+      "severity": "high",
+      "packagePath": "example.com/m"
+    }
+  ],
+  "memorySafetyFindings": [
+    {
+      "tool": "golem",
+      "ruleId": "GO-MEM-001",
+      "file": "main.go",
+      "line": 7,
+      "column": 2,
+      "cwe": 119,
+      "fingerprint": "example.com/m",
+      "flow": [
+        {
+          "file": "main.go",
+          "line": 8
+        }
+      ]
+    }
+  ]
+}

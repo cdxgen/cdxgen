@@ -90,13 +90,45 @@ export declare function getGoPkgComponent(group: string, name: string, version: 
 /**
  * Method to parse go.mod files
  *
+ * The packages are the modules go.mod requires, each as Go builds it: a
+ * replace directive that applies to a required module puts the replacement in
+ * its place, and any other replace directive names no dependency.
+ *
  * @param {String} goModData Contents of go.mod file
  * @param {Object} gosumMap Data from go.sum files
  *
- * @returns {Object} Object containing parent component, rootList, packages
- *   list, and the replace directives as `replacements`
+ * @returns {Object} Object containing parent component, rootList (the direct
+ *   requirements), packages list, and the replace directives as
+ *   `replacements`
  */
 export declare function parseGoModData(goModData: string, gosumMap: Object): Object;
+/**
+ * Read one module's go.mod, and optionally its requirement graph, without
+ * `go list`.
+ *
+ * The components are the modules go.mod requires, with replace directives
+ * applied. A module whose `go` directive is 1.17 or later lists every module
+ * of its build there. An older or missing directive lists only some, so the
+ * other modules of the graph are added, at their selected version, as
+ * indirect.
+ *
+ * @param {string} goModFile Path of the go.mod file
+ * @param {Object} [gosumMap] go.sum hashes keyed by `path@version`
+ * @param {Object} [options] Options
+ * @param {string} [options.graphOutput] Output of `go mod graph` run for this
+ *   module
+ * @returns {Promise<{parentComponent: Object, pkgList: Object[], dependenciesList: Object[], source: string}>}
+ *   The module, its dependency modules, the edges between them, and `source`:
+ *   `go-mod-graph` when the graph was used, `go-mod` otherwise
+ */
+export declare function parseGoModFile(goModFile: string, gosumMap?: Object, { graphOutput }?: {
+    graphOutput?: string;
+}): Promise<{
+    parentComponent: Object;
+    pkgList: Object[];
+    dependenciesList: Object[];
+    source: string;
+}>;
 /**
  * Read the `go` and `toolchain` directives of a go.mod, and the settings of
  * its `godebug` block. `go list` names none of them in its module rows, so

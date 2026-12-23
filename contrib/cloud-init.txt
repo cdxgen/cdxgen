@@ -105,7 +105,7 @@ packages:
   - build-essential
   - cargo-1.81
   - rust-1.81-all
-  - golang-1.23
+  - golang-1.26
   - software-properties-common
   - ruby-full
   - ruby-bundler
