@@ -1,0 +1,377 @@
+.gitattributes
+  s_0006fa0aacffc5::t_03a3ec41dcc376 43-46
+data/cryptography-order-bits.json
+  s_0006fa0aacffc5::t_fb41b390c72b6d 4,8-9,13-14,18-19,21-24,28-29,33-34,38-39,43-44,48-49,53-54,58-59,63-64,68-69,73-74,78-79,83-84,88-89,93-94,98-99,103-104,108-109,113-114,118-119,123-124,128-129,133-139,143-144,146-149,153-154,158-159,163-164,168-174,178-179,183-184,188-189,193-194,198-199,205-209,213-218,222-227,231-236,240-245,249-254,258-262,266-269,273-277,281-285,289-293,297-302,306-310,314-318,322-326,330-334,338-342,346-351,355-359,363-367,371-375,379-383,387-391,395-400,404-408,412-416,420-424,428-432,436-440,444-448,452-456,460-464,468-472,476-480,484-488,492-496,500-504,508-512,516-520,524-527,531-535,539-543,547-551,555-559,563-567,571-575,579-583,587-590,594-597,601-604,608-611,615-618,622-625,629-632,636-639,643-646,650-653,657-661,665-669,673-677,681-685,689-693,697-701,705-709,713-717,721-725,729-733,737-741,745-749,753-757,761-765,769-773,777-780,784-787,791-794,798-801,805-808,812-815,819-822,826-829,833-836,840-844,848-852,856-860,864-868,872-876,880-884,888-891,895-898,902-905,909-912,916-919,923-926,930-933,937-940,944-947,951-955,959-963,967-971,975-979,983-987,991-995,999-1003,1007-1011,1015-1018,1022-1025,1029-1032,1036-1039,1043-1046,1050-1053,1057-1061,1065-1069,1073-1077,1081-1085,1089-1093,1097-1101,1105-1109,1113-1117,1121-1125,1129-1133,1137-1141,1145-1149,1153-1157,1161-1165,1169-1173,1177-1181,1185-1189,1193-1198,1202-1205,1209-1213,1217-1221,1225-1229,1233-1237,1241-1245,1249-1253,1257-1261,1265-1268,1272-1276,1280-1284,1288-1292,1296-1300,1304-1308,1312-1316,1320-1324,1328-1332,1336-1340,1344-1348,1352-1356,1360-1364,1368-1372,1376-1380,1384-1388,1392-1396,1400-1404,1408-1412,1416-1420,1424-1428,1432-1436,1440-1444,1448-1452,1456-1460,1464-1468,1472-1476,1480-1484,1488-1492,1496-1500,1504-1508,1512-1516,1520-1524,1528-1532,1536-1540,1544-1548,1552-1556,1560-1564,1568-1572,1576-1580,1584-1588,1592-1596,1600-1604,1608-1612,1616-1620,1624-1628,1632-1636,1640-1644,1648-1652,1656-1660,1664-1668,1672-1676,1680-1684,1688-1692,1696-1700,1704-1708,1712-1716,1720-1724,1728-1732,1736-1740,1744-1747,1751-1754,1758-1761,1765-1768,1772-1776,1780-1783,1787-1790,1794-1797,1801-1804,1808-1811,1815-1818,1822-1825,1829-1832,1836-1839,1843-1846,1850-1853,1857-1860,1864-1867,1871-1874,1878-1881,1885-1889,1893-1896,1900-1903,1907-1910,1914-1917,1921-1924,1928-1932,1936-1940,1944-1948,1952-1956,1960-1964,1968-1972,1976-1980,1984-1988,1992-1996,2000-2004,2008-2012,2016-2020,2024-2028,2032-2036,2040-2044,2048-2052,2056-2060,2064-2068,2072-2076,2080-2084,2088-2092,2096-2100,2104-2108,2112-2116,2122-2126,2130-2134,2138-2142,2146-2150,2154-2158,2166-2169,2178-2181,2190-2193,2202-2204,2213-2215,2224-2226,2235-2237,2246-2248,2256-2258,2266-2268,2276-2278
+data/cryptography-order-bits.schema.json
+  s_0006fa0aacffc5::t_81356082e1fa3d 17,19-22,43,55-70
+data/rules/cbom-pqc.yaml
+  s_0006fa0aacffc5::t_37a092bfd84b52 276,308-314
+data/rules/cbom-security.yaml
+  s_0006fa0aacffc5::t_7e78631bb83215 944,961-973,981
+data/ssh-key-exchange-defaults.json
+  s_0006fa0aacffc5::t_161d30da06fa69 2,317-325,347-355,384-392,421-429,454-462,484-492,517-522,544-549,578-583,608-613,635-640,648-649,684-685,737-745,772-780,804-809,831-836
+data/tls-cipher-suites.json
+  s_0006fa0aacffc5::t_eff7d2bd69fd4a 2,4-254
+docs/CBOM_CERTIFICATES.md
+  s_0006fa0aacffc5::t_03a0496ba66312 110,213-233,656-698,711-716
+docs/CLI.md
+  s_0006fa0aacffc5::t_a73ddc8609a00e 43-44
+docs/CUSTOM_PROPERTIES.md
+  s_0006fa0aacffc5::t_8727cb881d95c7 2275-2277,2939,2948-2951,2953
+lib/cli/cliOptions.js
+  s_0006fa0aacffc5::t_1f7de6cb68480a 889-897,972-982
+lib/cli/cliOptions.poku.js
+  s_0006fa0aacffc5::t_a6312fcc926502 324-350
+lib/cli/cryptoTlsGroups.poku.js
+  s_0006fa0aacffc5::t_05df2981ac8641 1-8,14-15,37-40,147-157,162-171,217-222,227-324
+lib/cli/managedBom.js
+  s_0006fa0aacffc5::t_45ab57cdfd1019 222-226,229,236,3736-3764,4051-4055,4294-4299,4379-4380,4387,4402-4404,4592
+lib/inventory/analyzer.js
+  s_0006fa0aacffc5::t_28e67db98b6587 63,7018,11624-11625,11645-11647,11650-11654,11661-11664,11954-11956,11960
+lib/inventory/atomTlsRecords.js
+  s_0006fa0aacffc5::t_f394bce43e7b32 9-10,158
+lib/inventory/cbomutils.js
+  s_0006fa0aacffc5::t_b0cce944ce6075 39,47,1580-1584,1620,1651,1673-1690,1697,1716,1736-1737
+lib/inventory/certificateParse.js
+  s_0006fa0aacffc5::t_3162c1d431229a 88-138,1304
+lib/inventory/certificateSignatureNames.poku.js
+  s_0006fa0aacffc5::t_d2f52e23e27621 1-153
+lib/inventory/certificates.js
+  s_0006fa0aacffc5::t_697610a29b05fb 9,650-653,807-814,913-915,1121,1124,1229-1232,1467-1470,1510-1515,1711-1727,1841,2086-2088,2349-2366,2375-2377,2383-2386,2563-2571,3202,3204-3211,3223-3286,3320-3321
+lib/inventory/cryptoAlgorithmFamily.js
+  s_0006fa0aacffc5::t_5416fbb1f7d7f3 4-5,283-289,295-355,363-385,501-504,514-517,1002,1004-1010
+lib/inventory/cryptoCurveNames.poku.js
+  s_0006fa0aacffc5::t_7aff871cf22ca3 1-190
+lib/inventory/cryptoIdentity.js
+  s_0006fa0aacffc5::t_8a125a9ade1e35 280-284,510,542-548,554-555,565-570
+lib/inventory/cryptoOrderBits.js
+  s_0006fa0aacffc5::t_5733a25450143b 3-4,34-39,46,58-59,117
+lib/inventory/depsUtils.js
+  s_0006fa0aacffc5::t_116c583c6344c9 1136-1138
+lib/inventory/fetchBatch.circuit.poku.js
+  s_0006fa0aacffc5::t_a801f11dc531c4 1-3,7,10-18
+lib/inventory/fetchBatch.overrides.poku.js
+  s_0006fa0aacffc5::t_c58ffb91f74a7c 25-27,31,34-42
+lib/inventory/fetchBatch.routing.poku.js
+  s_0006fa0aacffc5::t_7af347b9863f93 14,16-17,21-30
+lib/inventory/infraCryptoConfig.js
+  s_0006fa0aacffc5::t_4779cc4ddea93b 29-30,33-34,528,556-569,671,718-911,924-938,951,994,1072-1074,1080-1084,1129-1132,1150,1155-1162,1166-1167,1169,1175-1190,1248-1253,1288,1294-1295
+lib/inventory/keyMaterial.js
+  s_0006fa0aacffc5::t_60d91437c7e760 30,336-341,344,356-360,557-560,577-593,694-695,726-727,746
+lib/inventory/opensslCipherString.js
+  s_0006fa0aacffc5::t_a07a39efa1b2f4 1-100
+lib/inventory/opensslCipherString.poku.js
+  s_0006fa0aacffc5::t_56628f8271dc9c 1-126
+lib/inventory/pqcMigration.js
+  s_0006fa0aacffc5::t_fa7deb4d41234a 51-54,57,244-247,930-934,951-952,967-983
+lib/inventory/publicKeys.js
+  s_0006fa0aacffc5::t_f1f9f55652e705 19-24,31,68-149,390-398,404-405,407-416,484-490,498-509,538-699,826,830-847,859-860,931-934,1030-1031
+lib/inventory/rootfsCerts.js
+  s_0006fa0aacffc5::t_e9a7fac6d6ce81 39-42,272-274,283,347,602-606,691-704,730-743
+lib/inventory/sshCertificates.poku.js
+  s_0006fa0aacffc5::t_d861aeb6da8ed7 1-575
+lib/inventory/sshDefaults.js
+  s_0006fa0aacffc5::t_a23162ecc4d488 36-37,45-47,89-138,211,214-216
+lib/inventory/sshDefaults.poku.js
+  s_0006fa0aacffc5::t_e12731c98bdc22 1109-1177
+lib/inventory/sshMldsaKeys.poku.js
+  s_0006fa0aacffc5::t_91f4d3ead85393 27-31,424-561
+lib/inventory/sshRevokedKeys.js
+  s_0006fa0aacffc5::t_8f842edaae7a47 1-65
+lib/inventory/sshRevokedKeys.poku.js
+  s_0006fa0aacffc5::t_0a713fd336daee 1-156
+lib/inventory/tlsConfigParsing.poku.js
+  s_0006fa0aacffc5::t_ca7c239b7d2772 1-519
+lib/inventory/tlsGroupConfig.js
+  s_0006fa0aacffc5::t_1d6e1d7c2ab07f 59-60,598,600-601,608,616-624,626-647,651-653,655-656,658,660-661,682-685,687,709,787-791,793,798-799,801-804,806-818,821,825,914-920,951-955,1030-1079,1100-1101,1109,1111-1126,1164-1171,1173-1185,1187-1189,1191-1196,1199,1202-1246,1249-1268,1270-1434,1456-1469,1471-1477,1479,1487-1500,1508-1562,1565-1576,1579-1598,1603,1605-1606,1608-1644,1659-1669,1687-1688,1692,1696-1704,1737-1742,2034-2036,2056-2074,2105-2117,2121-2142,2191-2193,2209-2213,2380-2381,2398-2434,2442,2445-2474,2547-2549,2554,2661-2679,2805-2810
+lib/inventory/tlsGroupConfig.poku.js
+  s_0006fa0aacffc5::t_6186fa039f5564 456-461,511
+lib/inventory/tlsKeyExchange.js
+  s_0006fa0aacffc5::t_b54a9aabd52c14 60,1649
+lib/inventory/tlsProjectImports.js
+  s_0006fa0aacffc5::t_1e042fcf6c7c4c 1-220
+lib/inventory/tlsSourceOptions.poku.js
+  s_0006fa0aacffc5::t_4604975343c9de 1-679
+lib/inventory/tlsSourceSettings.js
+  s_0006fa0aacffc5::t_0c2332c712883c 9-11,15,21,29,44-49,67-68,71-91,223-238,242,427-433,437-445,535,559-580,588,633-635,918,962,967-970,976,981,992-997,1006-1558,1595-1606,1619-1623,1662,1665-1668,1769-1778,1780,1885-1941,1947,1949,1952,1956-1957,1962,1965-1970,1972,1975-1986,1988,1992-2002,2004,2006-2009,2011,2014,2016-2059,2067-2080,2093-2110,2112-2132,2140,2143,2180,2192-2209,2240,2242,2278-2342,2349-2350,2353-2355,2358,2361-2409,2412-2417,2420-2438,2442-2484,2487,2491,2496,2498-2539
+lib/managers/binary.js
+  s_0006fa0aacffc5::t_189e61b44689d4 115,175-178,2187-2190,2310
+lib/stages/postgen/auditBomPqc.poku.js
+  s_0006fa0aacffc5::t_11b7c71a52e2a3 2075-2095
+lib/stages/postgen/rulePropertyAudit.poku.js
+  s_0006fa0aacffc5::t_5fd26bb32d2e6d 127-138
+lib/stages/postgen/specVersionCompat.js
+  s_0006fa0aacffc5::t_a72027c1479c52 696-698
+lib/validator/cbomInvariants.js
+  s_0006fa0aacffc5::t_5063fef2f5ee8f 27,233-240
+test/cbom-corpus/cases/cfg-apache/case.json
+  s_0006fa0aacffc5::t_88fe6fe683e94b 55-71,94-111
+test/cbom-corpus/cases/cfg-envoy/case.json
+  s_0006fa0aacffc5::t_cfc328ae169214 95-102,166-171
+test/cbom-corpus/cases/cfg-haproxy/case.json
+  s_0006fa0aacffc5::t_9b1cf43cab49df 101-108,177-182
+test/cbom-corpus/cases/cfg-java-security/case.json
+  s_0006fa0aacffc5::t_93caa354c2341f 69-76,130-147
+test/cbom-corpus/cases/cfg-lines-4962/case.json
+  s_0006fa0aacffc5::t_a48d05bf40a9b0 1-79
+test/cbom-corpus/cases/cfg-lines-4962/files/deploy/haproxy.cfg
+  s_0006fa0aacffc5::t_cd4ed66a9803a6 1-2
+test/cbom-corpus/cases/cfg-lines-4962/files/nginx/site.conf
+  s_0006fa0aacffc5::t_0c582cb8f5dcea 1-5
+test/cbom-corpus/cases/cfg-nginx/case.json
+  s_0006fa0aacffc5::t_d78e9f1218e56c 121-128,201-206
+test/cbom-corpus/cases/js-4962-callers/case.json
+  s_0006fa0aacffc5::t_5da44101ad6746 1-62
+test/cbom-corpus/cases/js-4962-callers/files/client.js
+  s_0006fa0aacffc5::t_0e39027a78ab99 1-3
+test/cbom-corpus/cases/js-4962-callers/files/gateway.js
+  s_0006fa0aacffc5::t_79f1080e657abe 1-9
+test/cbom-corpus/cases/js-4962-callers/files/listener.js
+  s_0006fa0aacffc5::t_2570408e0d8091 1-5
+test/cbom-corpus/cases/js-4962-callers/files/main.js
+  s_0006fa0aacffc5::t_f3a33d58a5dd90 1-3
+test/cbom-corpus/cases/js-4962-callers/files/package.json
+  s_0006fa0aacffc5::t_df12ab610dc812 1-5
+test/cbom-corpus/cases/js-4962-options/case.json
+  s_0006fa0aacffc5::t_ca42e78b16f30f 1-103
+test/cbom-corpus/cases/js-4962-options/files/client.js
+  s_0006fa0aacffc5::t_142e8a05347f7e 1-7
+test/cbom-corpus/cases/js-4962-options/files/hybrid.js
+  s_0006fa0aacffc5::t_39b4653c384138 1-3
+test/cbom-corpus/cases/js-4962-options/files/package.json
+  s_0006fa0aacffc5::t_486e2e1089329c 1
+test/cbom-corpus/cases/js-4962-options/files/server.js
+  s_0006fa0aacffc5::t_8f0f48c2729723 1-10
+test/cbom-corpus/cases/js-4962/case.json
+  s_0006fa0aacffc5::t_c2880d0b4e944c 196-212,268-273
+test/cbom-corpus/cases/planted-tls-hybrid-mlkem-config/case.json
+  s_0006fa0aacffc5::t_276625d4607b60 130-137,209-220
+test/cbom-corpus/cases/ssh-certs/case.json
+  s_0006fa0aacffc5::t_4a5dc2358d4c02 1-1017
+test/data/cbom-certs/GenStatefulPqCerts.java
+  s_0006fa0aacffc5::t_d35e8e35e0ce92 10,13-15
+test/data/cbom-certs/README.md
+  s_0006fa0aacffc5::t_9c0697adddf169 64-71
+test/data/ssh-certs/README.md
+  s_0006fa0aacffc5::t_dfc30245d83f8f 1-27
+test/data/ssh-certs/ca/dsa.pub
+  s_0006fa0aacffc5::t_01e9ec8aef9df0 1
+test/data/ssh-certs/ca/ed25519.pub
+  s_0006fa0aacffc5::t_2f239a2340d5cf 1
+test/data/ssh-certs/ca/p256.pub
+  s_0006fa0aacffc5::t_2b26d1d815ce0b 1
+test/data/ssh-certs/ca/p384.pub
+  s_0006fa0aacffc5::t_c85ebef12b4cb5 1
+test/data/ssh-certs/ca/p521.pub
+  s_0006fa0aacffc5::t_60ce2ecae05ea9 1
+test/data/ssh-certs/ca/rsa.pub
+  s_0006fa0aacffc5::t_08d9686c8db371 1
+test/data/ssh-certs/certs/dsa-user-cert.pub
+  s_0006fa0aacffc5::t_f12b7a50c7ce51 1
+test/data/ssh-certs/certs/dsa-user.pub
+  s_0006fa0aacffc5::t_7137e5f7314099 1
+test/data/ssh-certs/certs/ecdsa-p256-cert.pub
+  s_0006fa0aacffc5::t_92ff7f23276880 1
+test/data/ssh-certs/certs/ecdsa-p256.pub
+  s_0006fa0aacffc5::t_a8240bfdc1cef3 1
+test/data/ssh-certs/certs/ecdsa-p384-cert.pub
+  s_0006fa0aacffc5::t_ee6d793da55be1 1
+test/data/ssh-certs/certs/ecdsa-p384.pub
+  s_0006fa0aacffc5::t_c32028e3452081 1
+test/data/ssh-certs/certs/ecdsa-p521-cert.pub
+  s_0006fa0aacffc5::t_8e9802a546057a 1
+test/data/ssh-certs/certs/ecdsa-p521.pub
+  s_0006fa0aacffc5::t_5af75b68f9e44d 1
+test/data/ssh-certs/certs/host-forever-cert.pub
+  s_0006fa0aacffc5::t_5c22f07320ace0 1
+test/data/ssh-certs/certs/host-forever.pub
+  s_0006fa0aacffc5::t_180b0516a52f2f 1
+test/data/ssh-certs/certs/rsa-sha1-cert.pub
+  s_0006fa0aacffc5::t_8be02ed526b9bb 1
+test/data/ssh-certs/certs/rsa-sha1.pub
+  s_0006fa0aacffc5::t_b91e29369bc5c2 1
+test/data/ssh-certs/certs/rsa-sha256-cert.pub
+  s_0006fa0aacffc5::t_8fd8c0820b79d2 1
+test/data/ssh-certs/certs/rsa-sha256.pub
+  s_0006fa0aacffc5::t_b70375fbc28531 1
+test/data/ssh-certs/certs/rsa-sha512-cert.pub
+  s_0006fa0aacffc5::t_f6dec9ee0dca30 1
+test/data/ssh-certs/certs/rsa-sha512.pub
+  s_0006fa0aacffc5::t_99299204f61708 1
+test/data/ssh-certs/certs/user-expired-cert.pub
+  s_0006fa0aacffc5::t_307cd233d6a4aa 1
+test/data/ssh-certs/certs/user-expired.pub
+  s_0006fa0aacffc5::t_fc6f3f742a4a46 1
+test/data/ssh-certs/certs/user-forever-cert.pub
+  s_0006fa0aacffc5::t_1531a65dcdf3f2 1
+test/data/ssh-certs/certs/user-forever.pub
+  s_0006fa0aacffc5::t_ed77be340002c6 1
+test/data/ssh-certs/certs/user-from-only-cert.pub
+  s_0006fa0aacffc5::t_a8e661d0e220d8 1
+test/data/ssh-certs/certs/user-from-only.pub
+  s_0006fa0aacffc5::t_c24287d0fa2ede 1
+test/data/ssh-certs/certs/user-future-cert.pub
+  s_0006fa0aacffc5::t_8e434718e04a63 1
+test/data/ssh-certs/certs/user-future.pub
+  s_0006fa0aacffc5::t_1fbb7e8775d9d1 1
+test/data/ssh-certs/certs/user-until-only-cert.pub
+  s_0006fa0aacffc5::t_c0de9bf439d54c 1
+test/data/ssh-certs/certs/user-until-only.pub
+  s_0006fa0aacffc5::t_9556a0ce85b5dd 1
+test/data/ssh-certs/certs/user-valid-cert.pub
+  s_0006fa0aacffc5::t_d50e4aba63a693 1
+test/data/ssh-certs/certs/user-valid.pub
+  s_0006fa0aacffc5::t_da6254a3fad96f 1
+test/data/ssh-certs/encrypted/id_ecdsa_sk
+  s_0006fa0aacffc5::t_8725df3e9d442a 1-12
+test/data/ssh-certs/encrypted/id_ecdsa_sk.pub
+  s_0006fa0aacffc5::t_d067d653e3858d 1
+test/data/ssh-certs/encrypted/id_ed25519
+  s_0006fa0aacffc5::t_c9add29775aefa 1-8
+test/data/ssh-certs/encrypted/id_ed25519.pub
+  s_0006fa0aacffc5::t_8cc595c06281b2 1
+test/data/ssh-certs/encrypted/id_ed25519_sk
+  s_0006fa0aacffc5::t_320b6fcf2adc24 1-11
+test/data/ssh-certs/encrypted/id_ed25519_sk.pub
+  s_0006fa0aacffc5::t_a4823b72771bfc 1
+test/data/ssh-certs/encrypted/id_mldsa44
+  s_0006fa0aacffc5::t_d6aa3ed8a1310a 1-36
+test/data/ssh-certs/encrypted/id_mldsa44.pub
+  s_0006fa0aacffc5::t_3fc883f7aaf797 1
+test/data/ssh-certs/encrypted/id_mldsa44_ed25519
+  s_0006fa0aacffc5::t_2f8a0fa5a84804 1-63
+test/data/ssh-certs/encrypted/id_mldsa44_ed25519.pub
+  s_0006fa0aacffc5::t_6e2058d6847e15 1
+test/data/ssh-certs/encrypted/id_mldsa65
+  s_0006fa0aacffc5::t_7de169c3034640 1-49
+test/data/ssh-certs/encrypted/id_mldsa65.pub
+  s_0006fa0aacffc5::t_fbfd49c53d8fce 1
+test/data/ssh-certs/encrypted/id_mldsa87
+  s_0006fa0aacffc5::t_52475eaaa14f84 1-63
+test/data/ssh-certs/encrypted/id_mldsa87.pub
+  s_0006fa0aacffc5::t_d20664efbf5f78 1
+test/data/ssh-certs/encrypted/id_rsa
+  s_0006fa0aacffc5::t_51383d98b301af 1-42
+test/data/ssh-certs/encrypted/id_rsa.pub
+  s_0006fa0aacffc5::t_fce10a7e7b05e3 1
+test/data/ssh-certs/facts.json
+  s_0006fa0aacffc5::t_08b0b63b2e7374 1-82
+test/data/ssh-certs/fingerprints.txt
+  s_0006fa0aacffc5::t_70fb612fdbab3d 1-20
+test/data/ssh-certs/generator/generate.sh
+  s_0006fa0aacffc5::t_2a46ad376effe9 1-73
+test/data/ssh-certs/generator/go.mod
+  s_0006fa0aacffc5::t_c2b8004e98529b 1-7
+test/data/ssh-certs/generator/go.sum
+  s_0006fa0aacffc5::t_5fd19ec34fe009 1-6
+test/data/ssh-certs/generator/main.go
+  s_0006fa0aacffc5::t_85d1704a82c794 1-286
+test/data/ssh-certs/rootfs/etc/pki/hostcerts/web01
+  s_0006fa0aacffc5::t_6ba73376f43c85 1
+test/data/ssh-certs/rootfs/etc/ssh/ssh_host_ed25519_key-cert.pub
+  s_0006fa0aacffc5::t_dce567a47ee0aa 1
+test/data/ssh-certs/rootfs/etc/ssh/ssh_host_ed25519_key.pub
+  s_0006fa0aacffc5::t_67aa6514678872 1
+test/data/ssh-certs/rootfs/etc/ssh/ssh_known_hosts
+  s_0006fa0aacffc5::t_09f0b7986e51e1 1-2
+test/data/ssh-certs/rootfs/etc/ssh/sshd_config
+  s_0006fa0aacffc5::t_8d4ed9a560540e 1-2
+test/data/ssh-certs/rootfs/home/dev/.ssh/id_ecdsa_sk
+  s_0006fa0aacffc5::t_065dc1bb80bb7e 1-11
+test/data/ssh-certs/rootfs/home/dev/.ssh/id_ecdsa_sk.pub
+  s_0006fa0aacffc5::t_e1e80da768a04a 1
+test/data/ssh-certs/rootfs/home/dev/.ssh/id_ed25519
+  s_0006fa0aacffc5::t_65067378901dd2 1-8
+test/data/ssh-certs/rootfs/home/dev/.ssh/id_ed25519.pub
+  s_0006fa0aacffc5::t_994c7edc1de8ee 1
+test/data/ssh-certs/rootfs/home/dev/.ssh/id_ed25519_sk
+  s_0006fa0aacffc5::t_1f08ddabf28480 1-10
+test/data/ssh-certs/rootfs/home/dev/.ssh/id_ed25519_sk.pub
+  s_0006fa0aacffc5::t_d6650d5e909e5b 1
+test/data/ssh-certs/rootfs/home/dev/.ssh/id_mldsa44
+  s_0006fa0aacffc5::t_15c1631cca5095 1-61
+test/data/ssh-certs/rootfs/home/dev/.ssh/id_mldsa44.pub
+  s_0006fa0aacffc5::t_22de6c84148b8b 1
+test/data/ssh-certs/rootfs/home/dev/.ssh/id_mldsa44_ed25519
+  s_0006fa0aacffc5::t_5eee3b848aa4fb 1-63
+test/data/ssh-certs/rootfs/home/dev/.ssh/id_mldsa44_ed25519.pub
+  s_0006fa0aacffc5::t_fe6498575d543d 1
+test/data/ssh-certs/rootfs/home/dev/.ssh/id_mldsa65
+  s_0006fa0aacffc5::t_cb449fb20ee917 1-87
+test/data/ssh-certs/rootfs/home/dev/.ssh/id_mldsa65.pub
+  s_0006fa0aacffc5::t_110f33c4e3e178 1
+test/data/ssh-certs/rootfs/home/dev/.ssh/id_mldsa87
+  s_0006fa0aacffc5::t_82b9b0dd29f2e4 1-114
+test/data/ssh-certs/rootfs/home/dev/.ssh/id_mldsa87.pub
+  s_0006fa0aacffc5::t_2f3ada45936065 1
+test/data/ssh-certs/rootfs/home/dev/.ssh/id_rsa
+  s_0006fa0aacffc5::t_26c5e1ac6fafdc 1-42
+test/data/ssh-certs/rootfs/home/dev/.ssh/id_rsa.pub
+  s_0006fa0aacffc5::t_53c13210b164c9 1
+test/data/ssh-certs/rootfs/root/.ssh/authorized_keys
+  s_0006fa0aacffc5::t_437177b00c647a 1
+test/data/ssh-certs/ssh-keygen-L.txt
+  s_0006fa0aacffc5::t_4afd70da98a964 1-236
+test/data/ssh-certs/xcrypto/composite-by-ed25519-cert.pub
+  s_0006fa0aacffc5::t_469d75dc54c3d1 1
+test/data/ssh-certs/xcrypto/ed25519-by-composite-cert.pub
+  s_0006fa0aacffc5::t_de0201865e3c5a 1
+test/data/ssh-certs/xcrypto/mldsa44-by-mldsa87-cert.pub
+  s_0006fa0aacffc5::t_7addcf7eb8d867 1
+test/data/ssh-certs/xcrypto/mldsa65-by-mldsa65-cert.pub
+  s_0006fa0aacffc5::t_f3d838a025a390 1
+test/data/ssh-certs/xcrypto/mldsa87-by-ed25519-cert.pub
+  s_0006fa0aacffc5::t_3e24936ddeccda 1
+test/data/ssh-certs/xcrypto/sk-ecdsa-by-sk-ed25519-cert.pub
+  s_0006fa0aacffc5::t_54ec7cd43c6e1b 1
+test/data/ssh-certs/xcrypto/sk-ed25519-by-sk-ecdsa-cert.pub
+  s_0006fa0aacffc5::t_65d8628f13ad16 1
+test/data/x509-signature-names/README.md
+  s_0006fa0aacffc5::t_f5d5ec086e34d5 1-11
+test/data/x509-signature-names/dsa-sha384.crt
+  s_0006fa0aacffc5::t_ab5cb116748871 1-25
+test/data/x509-signature-names/ecdsa-sha224.crt
+  s_0006fa0aacffc5::t_bcbe93d934f3d7 1-10
+test/data/x509-signature-names/ed25519.crt
+  s_0006fa0aacffc5::t_fc9499af9b4bf6 1-8
+test/data/x509-signature-names/ed448.crt
+  s_0006fa0aacffc5::t_7f2dd61c5162df 1-10
+test/data/x509-signature-names/key-x25519.crt
+  s_0006fa0aacffc5::t_3103e00160d2de 1-9
+test/data/x509-signature-names/key-x448.crt
+  s_0006fa0aacffc5::t_63e8cc5232c0ca 1-9
+test/data/x509-signature-names/pss-maxsalt.crt
+  s_0006fa0aacffc5::t_1f87d3f4292dbe 1-20
+test/data/x509-signature-names/pss-mgf.crt
+  s_0006fa0aacffc5::t_f66271712e1b5a 1-20
+test/data/x509-signature-names/pss-sha1.crt
+  s_0006fa0aacffc5::t_f312631317f5c2 1-18
+test/data/x509-signature-names/pss-sha256.crt
+  s_0006fa0aacffc5::t_7a740b74dca968 1-20
+test/data/x509-signature-names/pss-sha384.crt
+  s_0006fa0aacffc5::t_3a2934ed32e90a 1-20
+test/data/x509-signature-names/pss-sha512.crt
+  s_0006fa0aacffc5::t_7b99d2771e90d1 1-20
+test/data/x509-signature-names/rsa-sha224.crt
+  s_0006fa0aacffc5::t_cc413073aaf928 1-18
+test/data/x509-signature-names/rsa-sha3-256.crt
+  s_0006fa0aacffc5::t_d2b49cd75a91e5 1-18
+test/data/x509-signature-names/rsa-sha512-256.crt
+  s_0006fa0aacffc5::t_3db5d1abec7086 1-18
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "8afa26b933e2c273254a874e85b45baa4c07a83d",
+  "prompts": {},
+  "sessions": {
+    "s_0006fa0aacffc5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d3c4075b-78ba-4fe0-9c8d-5a3ae8ca2085",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
