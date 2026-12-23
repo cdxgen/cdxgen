@@ -1,0 +1,36 @@
+types/lib/ecosystems/composerVendor.d.ts
+  s_965021117f2c93::t_5c87f4b85c6d6c 1,30-53
+lib/ecosystems/parsers-misc.js
+  s_965021117f2c93::t_c69124c98a41b4 24,7589,7591,7609,7613
+  s_965021117f2c93::t_5c87f4b85c6d6c 94-97,7610
+lib/ecosystems/composerAutoload.js
+  s_965021117f2c93::t_c69124c98a41b4 8,122-134
+  s_965021117f2c93::t_5c87f4b85c6d6c 9-12
+lib/ecosystems/composerVendor.js
+  s_965021117f2c93::t_c69124c98a41b4 12-15,39-47,66-89
+  s_965021117f2c93::t_7970cb66acefa7 90-91
+types/lib/ecosystems/composerAutoload.d.ts.map
+  s_965021117f2c93::t_e702942892fa3f 1
+types/lib/ecosystems/composerVendor.d.ts.map
+  s_965021117f2c93::t_bdc3f3ae296fca 1
+types/lib/ecosystems/parsers-misc.d.ts.map
+  s_965021117f2c93::t_39bd613c93433b 1
+types/lib/evinser/evinser.d.ts.map
+  s_965021117f2c93::t_6df46b263ee0e0 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "4abd34292a8c9a5204ff1b0bc7be6d8c9d9ad2a2",
+  "prompts": {},
+  "sessions": {
+    "s_965021117f2c93": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1d9d0a60-b00d-4e8a-b40b-5dd40905a130",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
