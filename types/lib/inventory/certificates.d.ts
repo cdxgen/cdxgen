@@ -319,7 +319,34 @@ export declare function mergeCryptoComponentInto(existing: object, component: ob
  * @returns {object[]} component list with certificate duplicates merged
  */
 export declare function mergeDuplicateCryptoComponents(components: object[]): object[];
-export declare function kubernetesTlsSecretRecords(yamlText: any, { file }?: {}): object[];
+/**
+ * The certificate records of the kubernetes.io/tls Secrets in a manifest.
+ *
+ * @param {string} text manifest text, YAML or, for a `.json` file, JSON
+ * @param {object} [options] `{file?: string}` location of the manifest
+ * @returns {object[]} certificate records with their `k8sSecretName`
+ */
+export declare function kubernetesTlsSecretRecords(text: string, { file }?: object): object[];
+/**
+ * Whether a file is to be read for Kubernetes TLS Secrets: any YAML file, and
+ * a JSON file whose first bytes look like a Kubernetes object, as JSON files
+ * are many and large.
+ *
+ * @param {string} file path of the file
+ * @param {object} [options] `{knownRegular?: boolean}` when the caller has
+ *   seen from the directory entry that the file is a regular one
+ * @returns {boolean} whether to read the file
+ */
+export declare function isKubernetesManifestFile(file: string, { knownRegular }?: object): boolean;
+/**
+ * {@link kubernetesTlsSecretRecords} of the bytes of a manifest, in UTF-8 or
+ * UTF-16.
+ *
+ * @param {Buffer} bytes file content, left unchanged
+ * @param {object} [options] `{file?: string}` location of the manifest
+ * @returns {object[]} certificate records
+ */
+export declare function kubernetesTlsSecretRecordsFromBytes(bytes: Buffer, options?: object): object[];
 export declare function androidNetworkSecurityConfigPins(xmlText: any, { file }?: {}): any[];
 /**
  * Classify a matched file by its content: certificates (PEM bundle or DER),

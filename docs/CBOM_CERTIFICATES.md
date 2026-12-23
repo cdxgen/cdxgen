@@ -514,13 +514,18 @@ does not report the pairing (cdxgen-plugins-bin 4.5.0 and older) leaves a
 PKCS#12 store with `cdx:crypto:privateKeyEntries` only, in both kinds of scan.
 Passwords and keystore contents are never written to the BOM.
 
-**Kubernetes secrets.** `kubernetes.io/tls` secrets are read from `data`
-(base64) and `stringData` (plain PEM); `stringData` wins when both define a
-key, as in Kubernetes. Each key has its own occurrence
-(`<file>#data.tls.crt`, `<file>#stringData.ca.crt`); `internal:SrcFile` keeps
-the file path and `cdx:crypto:k8sSecretName` the secret's name. `tls.key` is
-never read. A malformed document in a multi-document file does not hide the
-others.
+**Kubernetes secrets.** `kubernetes.io/tls` secrets are read from YAML files
+and from `.json` files that start like a Kubernetes object, in UTF-8 or in
+UTF-16 with a byte order mark. A secret can be a document of its own or an
+item of a `List` or `SecretList`, as `kubectl get -o yaml` and `-o json` write
+them. Certificates come from `data` (base64) and `stringData` (plain PEM);
+`stringData` wins when both define a key, as in Kubernetes. Each key has its
+own occurrence (`<file>#data.tls.crt`, `<file>#stringData.ca.crt`);
+`internal:SrcFile` keeps the file path, and `cdx:crypto:k8sSecretName` is
+repeated, once for the name of each secret that holds the certificate.
+`tls.key` is never read. A malformed document in a multi-document file does not
+hide the others. A file over 16 MiB is not read: a rootfs scan warns about it,
+and a directory scan names it in debug mode.
 
 **The Node reader.** It reads PEM bundles with `CERTIFICATE`, `X509 CERTIFICATE`
 and `TRUSTED CERTIFICATE` blocks (the trust and reject purposes of the latter
