@@ -109,7 +109,9 @@ build file:
   the ones the normal build writes.
 
 With `--no-install-deps` cdxgen passes `--no-build`, so no build tool runs at all and
-only what a previous build left on disk is read. `SCALASEM_SEMANTICDB=never` turns the
+only what a previous build left on disk is read. It does the same when [internal package
+patterns](INTERNAL_PACKAGES.md) are set and concern the project, because scalasem starts the
+build tool where cdxgen cannot check its registries. `SCALASEM_SEMANTICDB=never` turns the
 SemanticDB reader off.
 
 ## Options
