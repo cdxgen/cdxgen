@@ -1,0 +1,1748 @@
+{
+  "sites": [
+    {
+      "file": "bin/cdxgen.js",
+      "function": "<module>",
+      "callee": "findGitRefForPurlVersion",
+      "count": 1,
+      "sends": "repository",
+      "protection": "Clones or lists the source the operator asked for, or the repository resolved for their purl; a resolved repository is screened by mayContactRepository."
+    },
+    {
+      "file": "bin/cdxgen.js",
+      "function": "<module>",
+      "callee": "gitClone",
+      "count": 1,
+      "sends": "repository",
+      "protection": "Clones or lists the source the operator asked for, or the repository resolved for their purl; a resolved repository is screened by mayContactRepository."
+    },
+    {
+      "file": "bin/cdxgen.js",
+      "function": "<module>",
+      "callee": "http.Agent",
+      "count": 1,
+      "sends": "none",
+      "protection": "Proxy setup for the Node global agents; sends no request of its own."
+    },
+    {
+      "file": "bin/cdxgen.js",
+      "function": "<module>",
+      "callee": "http.globalAgent (value)",
+      "count": 1,
+      "sends": "none",
+      "protection": "Proxy setup for the Node global agents; sends no request of its own."
+    },
+    {
+      "file": "bin/cdxgen.js",
+      "function": "<module>",
+      "callee": "https.Agent",
+      "count": 1,
+      "sends": "none",
+      "protection": "Proxy setup for the Node global agents; sends no request of its own."
+    },
+    {
+      "file": "bin/cdxgen.js",
+      "function": "<module>",
+      "callee": "https.globalAgent (value)",
+      "count": 1,
+      "sends": "none",
+      "protection": "Proxy setup for the Node global agents; sends no request of its own."
+    },
+    {
+      "file": "bin/cdxgen.js",
+      "function": "<module>",
+      "callee": "safeSpawnSync",
+      "count": 1,
+      "sends": "none",
+      "protection": "Runs the bundled cdxui viewer on a local BOM file."
+    },
+    {
+      "file": "lib/audit/index.js",
+      "function": "auditTarget",
+      "callee": "findGitRefForPurlVersion",
+      "count": 1,
+      "sends": "repository",
+      "protection": "Clones or lists the source the operator asked for, or the repository resolved for their purl; a resolved repository is screened by mayContactRepository."
+    },
+    {
+      "file": "lib/audit/index.js",
+      "function": "cloneRepositoryToDir",
+      "callee": "hardenedGitCommand",
+      "count": 1,
+      "sends": "repository",
+      "protection": "Clones the repository resolved for an audit target; internal targets are screened in lib/audit/targets.js."
+    },
+    {
+      "file": "lib/audit/targets.js",
+      "function": "checkPrivateNamesOnPublicRegistry",
+      "callee": "gatedGet",
+      "count": 1,
+      "sends": "purl",
+      "protection": "Opt-in check of private names against the public registry. Names the policy marks internal are refused by gatedGet and prefetchJson; other private-looking names are sent on purpose."
+    },
+    {
+      "file": "lib/audit/targets.js",
+      "function": "checkPrivateNamesOnPublicRegistry",
+      "callee": "prefetchJson",
+      "count": 1,
+      "sends": "purl",
+      "protection": "Opt-in check of private names against the public registry. Names the policy marks internal are refused by gatedGet and prefetchJson; other private-looking names are sent on purpose."
+    },
+    {
+      "file": "lib/cli/index.js",
+      "function": "submitBom",
+      "callee": "cdxgenAgent",
+      "count": 1,
+      "sends": "name",
+      "protection": "Uploads the whole BOM to the Dependency-Track server the operator or config file names. The guard checks the URL only; the body is not inspected."
+    },
+    {
+      "file": "lib/cli/jsBom.js",
+      "function": "createNodejsBom",
+      "callee": "safeSpawnSync",
+      "count": 2,
+      "sends": "name",
+      "protection": "Package tool: safeSpawnSync asks the pre-flight of lib/core/packageTools.js before it runs."
+    },
+    {
+      "file": "lib/cli/jvmBom.js",
+      "function": "createJavaBom",
+      "callee": "safeSpawnSync",
+      "count": 12,
+      "sends": "name",
+      "protection": "Package tool: safeSpawnSync asks the pre-flight of lib/core/packageTools.js before it runs."
+    },
+    {
+      "file": "lib/cli/managedBom.js",
+      "function": "createCsharpBom",
+      "callee": "safeSpawnSync",
+      "count": 2,
+      "sends": "name",
+      "protection": "Package tool: safeSpawnSync asks the pre-flight of lib/core/packageTools.js before it runs."
+    },
+    {
+      "file": "lib/cli/managedBom.js",
+      "function": "createPHPBom",
+      "callee": "safeSpawnSync",
+      "count": 2,
+      "sends": "name",
+      "protection": "Package tool: safeSpawnSync asks the pre-flight of lib/core/packageTools.js before it runs."
+    },
+    {
+      "file": "lib/cli/managedBom.js",
+      "function": "createPythonBom",
+      "callee": "safeSpawnSync",
+      "count": 3,
+      "sends": "name",
+      "protection": "Package tool: safeSpawnSync asks the pre-flight of lib/core/packageTools.js before it runs."
+    },
+    {
+      "file": "lib/cli/managedBom.js",
+      "function": "createRubyBom",
+      "callee": "safeSpawnSync",
+      "count": 1,
+      "sends": "name",
+      "protection": "Package tool: safeSpawnSync asks the pre-flight of lib/core/packageTools.js before it runs."
+    },
+    {
+      "file": "lib/cli/managedBom.js",
+      "function": "renderHelmChart",
+      "callee": "safeSpawnSync",
+      "count": 1,
+      "sends": "name",
+      "protection": "Package tool: safeSpawnSync asks the pre-flight of lib/core/packageTools.js before it runs."
+    },
+    {
+      "file": "lib/cli/managedBom.js",
+      "function": "runTrustInspectorCertsMode",
+      "callee": "safeSpawnSync",
+      "count": 1,
+      "sends": "none",
+      "protection": "Analyzer program over local files. Its own network traffic is outside the package policy."
+    },
+    {
+      "file": "lib/cli/nativeBom.js",
+      "function": "activeGoWorkFile",
+      "callee": "safeSpawnSync",
+      "count": 1,
+      "sends": "name",
+      "protection": "Package tool: safeSpawnSync asks the pre-flight of lib/core/packageTools.js before it runs."
+    },
+    {
+      "file": "lib/cli/nativeBom.js",
+      "function": "cargoAnswersVersion",
+      "callee": "safeSpawnSync",
+      "count": 1,
+      "sends": "name",
+      "protection": "Package tool: safeSpawnSync asks the pre-flight of lib/core/packageTools.js before it runs."
+    },
+    {
+      "file": "lib/cli/nativeBom.js",
+      "function": "classifyScopes",
+      "callee": "safeSpawnSync",
+      "count": 1,
+      "sends": "name",
+      "protection": "Package tool: safeSpawnSync asks the pre-flight of lib/core/packageTools.js before it runs."
+    },
+    {
+      "file": "lib/cli/nativeBom.js",
+      "function": "createClojureBom",
+      "callee": "safeSpawnSync",
+      "count": 2,
+      "sends": "name",
+      "protection": "Package tool: safeSpawnSync asks the pre-flight of lib/core/packageTools.js before it runs."
+    },
+    {
+      "file": "lib/cli/nativeBom.js",
+      "function": "createGoBom",
+      "callee": "safeSpawnSync",
+      "count": 1,
+      "sends": "name",
+      "protection": "Package tool: safeSpawnSync asks the pre-flight of lib/core/packageTools.js before it runs."
+    },
+    {
+      "file": "lib/cli/nativeBom.js",
+      "function": "createRustBom",
+      "callee": "safeSpawnSync",
+      "count": 1,
+      "sends": "name",
+      "protection": "Package tool: safeSpawnSync asks the pre-flight of lib/core/packageTools.js before it runs."
+    },
+    {
+      "file": "lib/cli/nativeBom.js",
+      "function": "createSwiftBom",
+      "callee": "safeSpawnSync",
+      "count": 1,
+      "sends": "name",
+      "protection": "Package tool: safeSpawnSync asks the pre-flight of lib/core/packageTools.js before it runs."
+    },
+    {
+      "file": "lib/cli/nativeBom.js",
+      "function": "resolvedGoVersion",
+      "callee": "safeSpawnSync",
+      "count": 1,
+      "sends": "name",
+      "protection": "Package tool: safeSpawnSync asks the pre-flight of lib/core/packageTools.js before it runs."
+    },
+    {
+      "file": "lib/cli/nativeBom.js",
+      "function": "runCargoMetadata",
+      "callee": "safeSpawnSync",
+      "count": 1,
+      "sends": "name",
+      "protection": "Package tool: safeSpawnSync asks the pre-flight of lib/core/packageTools.js before it runs."
+    },
+    {
+      "file": "lib/cli/nativeBom.js",
+      "function": "runGoListDeps",
+      "callee": "safeSpawnSync",
+      "count": 2,
+      "sends": "name",
+      "protection": "Package tool: safeSpawnSync asks the pre-flight of lib/core/packageTools.js before it runs."
+    },
+    {
+      "file": "lib/cli/nativeBom.js",
+      "function": "runGoModGraph",
+      "callee": "safeSpawnSync",
+      "count": 1,
+      "sends": "name",
+      "protection": "Package tool: safeSpawnSync asks the pre-flight of lib/core/packageTools.js before it runs."
+    },
+    {
+      "file": "lib/core/activity.js",
+      "function": "<module>",
+      "callee": "createHttpClient",
+      "count": 1,
+      "sends": "none",
+      "protection": "Builds cdxgenAgent, whose beforeRequest hook applies the package policy to the URL of every hop."
+    },
+    {
+      "file": "lib/core/fs.js",
+      "function": "denoClearEnvSpawnSync",
+      "callee": "child_process.spawnSync",
+      "count": 1,
+      "sends": "none",
+      "protection": "Spawn plumbing under safeSpawnSync and safeSpawn, where the pre-flight runs."
+    },
+    {
+      "file": "lib/core/fs.js",
+      "function": "spawnBuffered",
+      "callee": "child_process.spawn",
+      "count": 1,
+      "sends": "none",
+      "protection": "Spawn plumbing under safeSpawnSync and safeSpawn, where the pre-flight runs."
+    },
+    {
+      "file": "lib/core/fs.js",
+      "function": "spawnBufferedForRuntime",
+      "callee": "denoClearEnvSpawnSync",
+      "count": 1,
+      "sends": "none",
+      "protection": "Spawn plumbing under safeSpawnSync and safeSpawn, where the pre-flight runs."
+    },
+    {
+      "file": "lib/core/fs.js",
+      "function": "spawnSyncForRuntime",
+      "callee": "child_process.spawnSync",
+      "count": 1,
+      "sends": "none",
+      "protection": "Spawn plumbing under safeSpawnSync and safeSpawn, where the pre-flight runs."
+    },
+    {
+      "file": "lib/core/fs.js",
+      "function": "spawnSyncForRuntime",
+      "callee": "denoClearEnvSpawnSync",
+      "count": 1,
+      "sends": "none",
+      "protection": "Spawn plumbing under safeSpawnSync and safeSpawn, where the pre-flight runs."
+    },
+    {
+      "file": "lib/core/httpClient.js",
+      "function": "createBaseAgent",
+      "callee": "undici.Agent",
+      "count": 1,
+      "sends": "none",
+      "protection": "The HTTP client itself. It sends what a caller gives it; callers are classified where they call."
+    },
+    {
+      "file": "lib/core/httpClient.js",
+      "function": "createBaseAgent",
+      "callee": "undici.EnvHttpProxyAgent",
+      "count": 1,
+      "sends": "none",
+      "protection": "The HTTP client itself. It sends what a caller gives it; callers are classified where they call."
+    },
+    {
+      "file": "lib/core/httpClient.js",
+      "function": "createBaseAgent",
+      "callee": "undici.EnvHttpProxyAgent (value)",
+      "count": 1,
+      "sends": "none",
+      "protection": "The HTTP client itself. It sends what a caller gives it; callers are classified where they call."
+    },
+    {
+      "file": "lib/core/httpClient.js",
+      "function": "createHttpClient",
+      "callee": "createHttpClient",
+      "count": 1,
+      "sends": "none",
+      "protection": "The HTTP client itself. It sends what a caller gives it; callers are classified where they call."
+    },
+    {
+      "file": "lib/core/httpClient.js",
+      "function": "requestWithRedirects",
+      "callee": "undici.request",
+      "count": 2,
+      "sends": "none",
+      "protection": "The HTTP client itself. It sends what a caller gives it; callers are classified where they call."
+    },
+    {
+      "file": "lib/core/processTree.js",
+      "function": "reapProcessTree",
+      "callee": "safeSpawnSync",
+      "count": 1,
+      "sends": "none",
+      "protection": "Stops local child processes."
+    },
+    {
+      "file": "lib/ecosystems/bunLockGeneration.js",
+      "function": "convertBunBinaryLockfile",
+      "callee": "safeSpawnSync",
+      "count": 1,
+      "sends": "name",
+      "protection": "Package tool: safeSpawnSync asks the pre-flight of lib/core/packageTools.js before it runs."
+    },
+    {
+      "file": "lib/ecosystems/bunLockGeneration.js",
+      "function": "findBun",
+      "callee": "safeSpawnSync",
+      "count": 1,
+      "sends": "none",
+      "protection": "Version or help probe that names no package."
+    },
+    {
+      "file": "lib/ecosystems/bunLockGeneration.js",
+      "function": "generateBunLockfile",
+      "callee": "safeSpawnSync",
+      "count": 1,
+      "sends": "name",
+      "protection": "Package tool: safeSpawnSync asks the pre-flight of lib/core/packageTools.js before it runs."
+    },
+    {
+      "file": "lib/ecosystems/cmakeResolver.js",
+      "function": "collectSubmoduleStatus",
+      "callee": "execGitCommand",
+      "count": 1,
+      "sends": "none",
+      "protection": "git reads the local repository only."
+    },
+    {
+      "file": "lib/ecosystems/cmakeResolver.js",
+      "function": "describeSubmoduleCommit",
+      "callee": "execGitCommand",
+      "count": 1,
+      "sends": "none",
+      "protection": "git reads the local repository only."
+    },
+    {
+      "file": "lib/ecosystems/cmakeResolver.js",
+      "function": "submoduleHead",
+      "callee": "execGitCommand",
+      "count": 1,
+      "sends": "none",
+      "protection": "git reads the local repository only."
+    },
+    {
+      "file": "lib/ecosystems/cppBuildContext.js",
+      "function": "queryCompilerBanner",
+      "callee": "safeSpawnSync",
+      "count": 1,
+      "sends": "none",
+      "protection": "Version or help probe that names no package."
+    },
+    {
+      "file": "lib/ecosystems/denoutils.js",
+      "function": "getJsrMetadata",
+      "callee": "gatedGet",
+      "count": 2,
+      "sends": "purl",
+      "protection": "mayRequest over the npm and jsr identifiers before the request, and the identifier is passed to the gate."
+    },
+    {
+      "file": "lib/ecosystems/denoutils.js",
+      "function": "getJsrMetadata",
+      "callee": "prefetchJson",
+      "count": 1,
+      "sends": "purl",
+      "protection": "mayRequest over the npm and jsr identifiers before the request, and the identifier is passed to the gate."
+    },
+    {
+      "file": "lib/ecosystems/ecosystems.js",
+      "function": "batchedJsonDocument",
+      "callee": "gatedGet",
+      "count": 1,
+      "sends": "purl",
+      "protection": "Identifier of each coordinate, parents included, passed to the gate."
+    },
+    {
+      "file": "lib/ecosystems/ecosystems.js",
+      "function": "batchedJsonDocument",
+      "callee": "prefetchJson",
+      "count": 1,
+      "sends": "purl",
+      "protection": "Identifier of each coordinate, parents included, passed to the gate."
+    },
+    {
+      "file": "lib/ecosystems/ecosystems.js",
+      "function": "extractJarArchive",
+      "callee": "cdxgenAgent.get",
+      "count": 1,
+      "sends": "hash",
+      "protection": "Gap: mayIdentifyJarBySearch judges file name and manifest only, so the SHA-1 of an internal jar matched by group pattern is sent to Maven Central below the strict level."
+    },
+    {
+      "file": "lib/ecosystems/ecosystems.js",
+      "function": "fetchRemotePomXml",
+      "callee": "pooledDocument",
+      "count": 1,
+      "sends": "purl",
+      "protection": "Identifier of each coordinate, parents included, passed to the gate."
+    },
+    {
+      "file": "lib/ecosystems/ecosystems.js",
+      "function": "getCratesMetadata",
+      "callee": "gatedGet",
+      "count": 2,
+      "sends": "purl",
+      "protection": "Package identifier checked by mayLookup or passed to the gate before the request."
+    },
+    {
+      "file": "lib/ecosystems/ecosystems.js",
+      "function": "getCratesMetadata",
+      "callee": "prefetchJson",
+      "count": 1,
+      "sends": "purl",
+      "protection": "Package identifier checked by mayLookup or passed to the gate before the request."
+    },
+    {
+      "file": "lib/ecosystems/ecosystems.js",
+      "function": "getDartMetadata",
+      "callee": "gatedGet",
+      "count": 2,
+      "sends": "purl",
+      "protection": "Package identifier checked by mayLookup or passed to the gate before the request."
+    },
+    {
+      "file": "lib/ecosystems/ecosystems.js",
+      "function": "getDartMetadata",
+      "callee": "prefetchJson",
+      "count": 1,
+      "sends": "purl",
+      "protection": "Package identifier checked by mayLookup or passed to the gate before the request."
+    },
+    {
+      "file": "lib/ecosystems/ecosystems.js",
+      "function": "getGoPkgLicense",
+      "callee": "gatedGet",
+      "count": 1,
+      "sends": "name",
+      "protection": "mayAskGoPkg and isPrivateGoModule with the Go identifier before the request."
+    },
+    {
+      "file": "lib/ecosystems/ecosystems.js",
+      "function": "getGoPkgVCSUrl",
+      "callee": "gatedGet",
+      "count": 1,
+      "sends": "name",
+      "protection": "mayAskGoPkg and isPrivateGoModule with the Go identifier before the request."
+    },
+    {
+      "file": "lib/ecosystems/ecosystems.js",
+      "function": "getMvnMetadata",
+      "callee": "prefetchJson",
+      "count": 1,
+      "sends": "purl",
+      "protection": "Identifier of each coordinate, parents included, passed to the gate."
+    },
+    {
+      "file": "lib/ecosystems/ecosystems.js",
+      "function": "getNpmMetadata",
+      "callee": "gatedGet",
+      "count": 1,
+      "sends": "purl",
+      "protection": "mayLookup over every npm identifier, aliases included, before the URL is built."
+    },
+    {
+      "file": "lib/ecosystems/ecosystems.js",
+      "function": "getNpmMetadata",
+      "callee": "prefetchJson",
+      "count": 1,
+      "sends": "purl",
+      "protection": "mayLookup over every npm identifier, aliases included, before the URL is built."
+    },
+    {
+      "file": "lib/ecosystems/ecosystems.js",
+      "function": "getNugetMetadata",
+      "callee": "prefetchJson",
+      "count": 1,
+      "sends": "purl",
+      "protection": "Package identifier checked by mayLookup or passed to the gate before the request."
+    },
+    {
+      "file": "lib/ecosystems/ecosystems.js",
+      "function": "getPyMetadata",
+      "callee": "prefetchJson",
+      "count": 1,
+      "sends": "purl",
+      "protection": "Package identifier checked by mayLookup or passed to the gate before the request."
+    },
+    {
+      "file": "lib/ecosystems/ecosystems.js",
+      "function": "getPypiDocument",
+      "callee": "gatedGet",
+      "count": 1,
+      "sends": "purl",
+      "protection": "Package identifier checked by mayLookup or passed to the gate before the request."
+    },
+    {
+      "file": "lib/ecosystems/ecosystems.js",
+      "function": "getRepoLicense",
+      "callee": "gatedGet",
+      "count": 1,
+      "sends": "repository",
+      "protection": "Repository identifier at the gate; callers apply the package level check before passing the URL."
+    },
+    {
+      "file": "lib/ecosystems/ecosystems.js",
+      "function": "pooledDocument",
+      "callee": "gatedGet",
+      "count": 1,
+      "sends": "purl",
+      "protection": "Identifier of each coordinate, parents included, passed to the gate."
+    },
+    {
+      "file": "lib/ecosystems/ecosystems.js",
+      "function": "pooledDocument",
+      "callee": "prefetchJson",
+      "count": 1,
+      "sends": "purl",
+      "protection": "Identifier of each coordinate, parents included, passed to the gate."
+    },
+    {
+      "file": "lib/ecosystems/ecosystems.js",
+      "function": "prefetchGoPkgMetadata",
+      "callee": "prefetchJson",
+      "count": 1,
+      "sends": "name",
+      "protection": "mayAskGoPkg and isPrivateGoModule with the Go identifier before the request."
+    },
+    {
+      "file": "lib/ecosystems/ecosystems.js",
+      "function": "prefetchRepoLicenses",
+      "callee": "prefetchJson",
+      "count": 1,
+      "sends": "repository",
+      "protection": "Repository identifier at the gate; callers apply the package level check before passing the URL."
+    },
+    {
+      "file": "lib/ecosystems/golem.js",
+      "function": "golemHelpText",
+      "callee": "safeSpawnSync",
+      "count": 1,
+      "sends": "none",
+      "protection": "Version or help probe that names no package."
+    },
+    {
+      "file": "lib/ecosystems/golem.js",
+      "function": "spawnGolem",
+      "callee": "safeSpawnSync",
+      "count": 1,
+      "sends": "name",
+      "protection": "golem loads Go packages; safeSpawnSync asks its pre-flight first."
+    },
+    {
+      "file": "lib/ecosystems/gradleutils.js",
+      "function": "executeParallelGradleProperties",
+      "callee": "safeSpawnSync",
+      "count": 1,
+      "sends": "name",
+      "protection": "Package tool: safeSpawnSync asks the pre-flight of lib/core/packageTools.js before it runs."
+    },
+    {
+      "file": "lib/ecosystems/gradleutils.js",
+      "function": "getMavenCommand",
+      "callee": "safeSpawnSync",
+      "count": 1,
+      "sends": "none",
+      "protection": "Version or help probe that names no package."
+    },
+    {
+      "file": "lib/ecosystems/gradleutils.js",
+      "function": "getMillVersion",
+      "callee": "safeSpawnSync",
+      "count": 1,
+      "sends": "none",
+      "protection": "Version or help probe that names no package."
+    },
+    {
+      "file": "lib/ecosystems/gradleutils.js",
+      "function": "stopMillDaemons",
+      "callee": "safeSpawnSync",
+      "count": 1,
+      "sends": "none",
+      "protection": "Version or help probe that names no package."
+    },
+    {
+      "file": "lib/ecosystems/kosi.js",
+      "function": "runKosi",
+      "callee": "safeSpawnSync",
+      "count": 1,
+      "sends": "none",
+      "protection": "Analyzer program over local files. Its own network traffic is outside the package policy."
+    },
+    {
+      "file": "lib/ecosystems/parsers-dotnet.js",
+      "function": "evaluateMsbuildProperties",
+      "callee": "safeSpawnSync",
+      "count": 1,
+      "sends": "name",
+      "protection": "Package tool: safeSpawnSync asks the pre-flight of lib/core/packageTools.js before it runs."
+    },
+    {
+      "file": "lib/ecosystems/parsers-elm.js",
+      "function": "fetchJson",
+      "callee": "gatedGet",
+      "count": 1,
+      "sends": "name",
+      "protection": "mayLookup on the Elm identifier, which is also passed to the gate."
+    },
+    {
+      "file": "lib/ecosystems/parsers-elm.js",
+      "function": "getElmMetadata",
+      "callee": "fetchJson",
+      "count": 2,
+      "sends": "name",
+      "protection": "mayLookup on the Elm identifier, which is also passed to the gate."
+    },
+    {
+      "file": "lib/ecosystems/parsers-elm.js",
+      "function": "getElmMetadata",
+      "callee": "prefetchJson",
+      "count": 1,
+      "sends": "name",
+      "protection": "mayLookup on the Elm identifier, which is also passed to the gate."
+    },
+    {
+      "file": "lib/ecosystems/parsers-misc.js",
+      "function": "executeAlpmList",
+      "callee": "safeSpawnSync",
+      "count": 1,
+      "sends": "none",
+      "protection": "Reads the package database of the host."
+    },
+    {
+      "file": "lib/ecosystems/parsers-misc.js",
+      "function": "executeApkList",
+      "callee": "safeSpawnSync",
+      "count": 1,
+      "sends": "none",
+      "protection": "Reads the package database of the host."
+    },
+    {
+      "file": "lib/ecosystems/parsers-misc.js",
+      "function": "executeDpkgList",
+      "callee": "safeSpawnSync",
+      "count": 1,
+      "sends": "none",
+      "protection": "Reads the package database of the host."
+    },
+    {
+      "file": "lib/ecosystems/parsers-misc.js",
+      "function": "executeEqueryList",
+      "callee": "safeSpawnSync",
+      "count": 1,
+      "sends": "none",
+      "protection": "Reads the package database of the host."
+    },
+    {
+      "file": "lib/ecosystems/parsers-misc.js",
+      "function": "executePodCommand",
+      "callee": "safeSpawnSync",
+      "count": 1,
+      "sends": "name",
+      "protection": "Package tool: safeSpawnSync asks the pre-flight of lib/core/packageTools.js before it runs."
+    },
+    {
+      "file": "lib/ecosystems/parsers-misc.js",
+      "function": "executeRpmList",
+      "callee": "safeSpawnSync",
+      "count": 2,
+      "sends": "none",
+      "protection": "Reads the package database of the host."
+    },
+    {
+      "file": "lib/ecosystems/parsers-misc.js",
+      "function": "fullScanCocoaPod",
+      "callee": "gatedGet",
+      "count": 1,
+      "sends": "name",
+      "protection": "findRefusedLookup over the candidate URLs before they are requested or prefetched."
+    },
+    {
+      "file": "lib/ecosystems/parsers-misc.js",
+      "function": "prefetchCocoaPodspecs",
+      "callee": "prefetchJson",
+      "count": 1,
+      "sends": "name",
+      "protection": "findRefusedLookup over the candidate URLs before they are requested or prefetched."
+    },
+    {
+      "file": "lib/ecosystems/parsers-python.js",
+      "function": "generatePixiLockFile",
+      "callee": "safeSpawnSync",
+      "count": 1,
+      "sends": "name",
+      "protection": "Package tool: safeSpawnSync asks the pre-flight of lib/core/packageTools.js before it runs."
+    },
+    {
+      "file": "lib/ecosystems/preflight/cargo.js",
+      "function": "rusiHasOffline",
+      "callee": "safeSpawnSync",
+      "count": 1,
+      "sends": "none",
+      "protection": "Version or help probe that names no package."
+    },
+    {
+      "file": "lib/ecosystems/preflight/go.js",
+      "function": "golemHasOffline",
+      "callee": "safeSpawnSync",
+      "count": 1,
+      "sends": "none",
+      "protection": "Version or help probe that names no package."
+    },
+    {
+      "file": "lib/ecosystems/pythonutils.js",
+      "function": "createUVLock",
+      "callee": "safeSpawnSync",
+      "count": 2,
+      "sends": "name",
+      "protection": "Package tool: safeSpawnSync asks the pre-flight of lib/core/packageTools.js before it runs."
+    },
+    {
+      "file": "lib/ecosystems/pythonutils.js",
+      "function": "getPipFrozenTree",
+      "callee": "safeSpawnSync",
+      "count": 13,
+      "sends": "name",
+      "protection": "Package tool: safeSpawnSync asks the pre-flight of lib/core/packageTools.js before it runs."
+    },
+    {
+      "file": "lib/ecosystems/pythonutils.js",
+      "function": "getPipTreeForPackages",
+      "callee": "safeSpawnSync",
+      "count": 4,
+      "sends": "name",
+      "protection": "Package tool: safeSpawnSync asks the pre-flight of lib/core/packageTools.js before it runs."
+    },
+    {
+      "file": "lib/ecosystems/remote/huggingface.js",
+      "function": "fetchHuggingFacePayload",
+      "callee": "cdxgenAgent.get",
+      "count": 1,
+      "sends": "name",
+      "protection": "mayAskHuggingFace in the caller decides huggingFaceLookupAllowed."
+    },
+    {
+      "file": "lib/ecosystems/rubyutils.js",
+      "function": "collectGemModuleNames",
+      "callee": "safeSpawnSync",
+      "count": 1,
+      "sends": "none",
+      "protection": "Requires an installed gem in a local ruby process."
+    },
+    {
+      "file": "lib/ecosystems/rubyutils.js",
+      "function": "enrichGemFromVersionEndpoint",
+      "callee": "gatedGet",
+      "count": 1,
+      "sends": "purl",
+      "protection": "mayRequest per gem and the identifier passed to the gate."
+    },
+    {
+      "file": "lib/ecosystems/rubyutils.js",
+      "function": "getRubyGemsMetadata",
+      "callee": "gatedGet",
+      "count": 1,
+      "sends": "purl",
+      "protection": "mayRequest per gem and the identifier passed to the gate."
+    },
+    {
+      "file": "lib/ecosystems/rubyutils.js",
+      "function": "getRubyGemsMetadata",
+      "callee": "prefetchJson",
+      "count": 1,
+      "sends": "purl",
+      "protection": "mayRequest per gem and the identifier passed to the gate."
+    },
+    {
+      "file": "lib/ecosystems/rusi.js",
+      "function": "runRusiAnalysis",
+      "callee": "safeSpawnSync",
+      "count": 1,
+      "sends": "name",
+      "protection": "rusi drives cargo; safeSpawnSync asks its pre-flight first."
+    },
+    {
+      "file": "lib/ecosystems/rusi.js",
+      "function": "runRusiMemorySafetyPass",
+      "callee": "safeSpawnSync",
+      "count": 1,
+      "sends": "name",
+      "protection": "rusi drives cargo; safeSpawnSync asks its pre-flight first."
+    },
+    {
+      "file": "lib/ecosystems/rusi.js",
+      "function": "rusiHelpText",
+      "callee": "safeSpawnSync",
+      "count": 1,
+      "sends": "none",
+      "protection": "Version or help probe that names no package."
+    },
+    {
+      "file": "lib/ecosystems/sbtutils.js",
+      "function": "sbtSpawnSync",
+      "callee": "safeSpawnSync",
+      "count": 2,
+      "sends": "name",
+      "protection": "Package tool: safeSpawnSync asks the pre-flight of lib/core/packageTools.js before it runs."
+    },
+    {
+      "file": "lib/ecosystems/sbtutils.js",
+      "function": "testUrlExists",
+      "callee": "cdxgenAgent.head",
+      "count": 1,
+      "sends": "name",
+      "protection": "mayRequest on the URL only, with no identifier. The function is exported but has no caller."
+    },
+    {
+      "file": "lib/ecosystems/scalacliutils.js",
+      "function": "collectScalaCliComponents",
+      "callee": "safeSpawnSync",
+      "count": 1,
+      "sends": "name",
+      "protection": "Package tool: safeSpawnSync asks the pre-flight of lib/core/packageTools.js before it runs."
+    },
+    {
+      "file": "lib/ecosystems/scalacliutils.js",
+      "function": "scalaCliCommandArgs",
+      "callee": "safeSpawnSync",
+      "count": 1,
+      "sends": "name",
+      "protection": "Package tool: safeSpawnSync asks the pre-flight of lib/core/packageTools.js before it runs."
+    },
+    {
+      "file": "lib/ecosystems/scalasem.js",
+      "function": "runScalasemIn",
+      "callee": "safeSpawnSync",
+      "count": 1,
+      "sends": "name",
+      "protection": "Gap: unless --no-build applies, scalasem runs the project's build, which resolves dependencies outside the pre-flight."
+    },
+    {
+      "file": "lib/ecosystems/tea.js",
+      "function": "fetchBomArtifacts",
+      "callee": "cdxgenAgent",
+      "count": 1,
+      "sends": "name",
+      "protection": "TEA server from the operator's identifier or the one it answers with; the guard checks each URL."
+    },
+    {
+      "file": "lib/ecosystems/tea.js",
+      "function": "publishTeaCollection",
+      "callee": "cdxgenAgent",
+      "count": 1,
+      "sends": "name",
+      "protection": "Publishes project name, version and checksum to the tea-publish server, which a config file may name. Only the URL is checked."
+    },
+    {
+      "file": "lib/ecosystems/tea.js",
+      "function": "teaJsonGet",
+      "callee": "cdxgenAgent",
+      "count": 1,
+      "sends": "name",
+      "protection": "TEA server from the operator's identifier or the one it answers with; the guard checks each URL."
+    },
+    {
+      "file": "lib/ecosystems/terraformRegistry.js",
+      "function": "factsOf",
+      "callee": "fetchJson",
+      "count": 1,
+      "sends": "name",
+      "protection": "mayAsk over every identifier of the component before the request or prefetch."
+    },
+    {
+      "file": "lib/ecosystems/terraformRegistry.js",
+      "function": "fetchJson",
+      "callee": "gatedGet",
+      "count": 1,
+      "sends": "name",
+      "protection": "mayAsk over every identifier of the component before the request or prefetch."
+    },
+    {
+      "file": "lib/ecosystems/terraformRegistry.js",
+      "function": "getTerraformRegistryMetadata",
+      "callee": "prefetchJson",
+      "count": 1,
+      "sends": "name",
+      "protection": "mayAsk over every identifier of the component before the request or prefetch."
+    },
+    {
+      "file": "lib/ecosystems/utils.js",
+      "function": "<module>",
+      "callee": "cdxgenAgent (re-export)",
+      "count": 1,
+      "sends": "none",
+      "protection": "Re-export; the call sites of the name are listed where they are."
+    },
+    {
+      "file": "lib/ecosystems/utils.js",
+      "function": "<module>",
+      "callee": "safeSpawnSync (re-export)",
+      "count": 1,
+      "sends": "none",
+      "protection": "Re-export; the call sites of the name are listed where they are."
+    },
+    {
+      "file": "lib/evinser/swiftsem.js",
+      "function": "spawnSwift",
+      "callee": "safeSpawnSync",
+      "count": 1,
+      "sends": "name",
+      "protection": "Package tool: safeSpawnSync asks the pre-flight of lib/core/packageTools.js before it runs."
+    },
+    {
+      "file": "lib/evinser/swiftsem.js",
+      "function": "verboseBuild",
+      "callee": "runSwiftCommand",
+      "count": 2,
+      "sends": "name",
+      "protection": "Package tool: safeSpawnSync asks the pre-flight of lib/core/packageTools.js before it runs."
+    },
+    {
+      "file": "lib/inventory/atomUtils.js",
+      "function": "executeAtomDetailed",
+      "callee": "safeSpawnSync",
+      "count": 1,
+      "sends": "none",
+      "protection": "Analyzer program over local files. Its own network traffic is outside the package policy."
+    },
+    {
+      "file": "lib/inventory/cdxrs.js",
+      "function": "cdxrsCapabilities",
+      "callee": "child_process.spawnSync",
+      "count": 1,
+      "sends": "none",
+      "protection": "Version or help probe that names no package."
+    },
+    {
+      "file": "lib/inventory/cdxrs.js",
+      "function": "probeVersion",
+      "callee": "child_process.spawnSync",
+      "count": 1,
+      "sends": "none",
+      "protection": "Version or help probe that names no package."
+    },
+    {
+      "file": "lib/inventory/cdxrs.js",
+      "function": "runCdxrs",
+      "callee": "child_process.spawn",
+      "count": 1,
+      "sends": "none",
+      "protection": "Starts cdxrs; a fetch job is filtered by its caller and given the policy as hashed tokens."
+    },
+    {
+      "file": "lib/inventory/deps.js",
+      "function": "collectMvnDependencies",
+      "callee": "safeSpawnSync",
+      "count": 1,
+      "sends": "name",
+      "protection": "Package tool: safeSpawnSync asks the pre-flight of lib/core/packageTools.js before it runs."
+    },
+    {
+      "file": "lib/inventory/deps.js",
+      "function": "getJarClasses",
+      "callee": "safeSpawnSync",
+      "count": 1,
+      "sends": "none",
+      "protection": "Lists the entries of a local jar."
+    },
+    {
+      "file": "lib/inventory/dosai.js",
+      "function": "dosaiExecutableVersion",
+      "callee": "safeSpawnSync",
+      "count": 1,
+      "sends": "none",
+      "protection": "Version or help probe that names no package."
+    },
+    {
+      "file": "lib/inventory/dosai.js",
+      "function": "runDosaiCommand",
+      "callee": "safeSpawnSync",
+      "count": 2,
+      "sends": "none",
+      "protection": "Analyzer program over local files. Its own network traffic is outside the package policy."
+    },
+    {
+      "file": "lib/inventory/envcontext.js",
+      "function": "bundleInstallWithDocker",
+      "callee": "safeSpawnSync",
+      "count": 1,
+      "sends": "name",
+      "protection": "Package tool: safeSpawnSync asks the pre-flight of lib/core/packageTools.js before it runs."
+    },
+    {
+      "file": "lib/inventory/envcontext.js",
+      "function": "getBranch",
+      "callee": "execGitCommand",
+      "count": 1,
+      "sends": "none",
+      "protection": "git reads the local repository only."
+    },
+    {
+      "file": "lib/inventory/envcontext.js",
+      "function": "getCommandOutput",
+      "callee": "safeSpawnSync",
+      "count": 1,
+      "sends": "none",
+      "protection": "Runs git and version probes for this module."
+    },
+    {
+      "file": "lib/inventory/envcontext.js",
+      "function": "getGitConfig",
+      "callee": "execGitCommand",
+      "count": 1,
+      "sends": "none",
+      "protection": "git reads the local repository only."
+    },
+    {
+      "file": "lib/inventory/envcontext.js",
+      "function": "getNvmToolDirectory",
+      "callee": "safeSpawnSync",
+      "count": 1,
+      "sends": "none",
+      "protection": "Version or help probe that names no package."
+    },
+    {
+      "file": "lib/inventory/envcontext.js",
+      "function": "getOrInstallNvmTool",
+      "callee": "safeSpawnSync",
+      "count": 1,
+      "sends": "none",
+      "protection": "Downloads a toolchain version; no package name is sent."
+    },
+    {
+      "file": "lib/inventory/envcontext.js",
+      "function": "gitAiNotes",
+      "callee": "execGitCommand",
+      "count": 1,
+      "sends": "none",
+      "protection": "git reads the local repository only."
+    },
+    {
+      "file": "lib/inventory/envcontext.js",
+      "function": "gitCommitDiffAnalysis",
+      "callee": "execGitCommand",
+      "count": 1,
+      "sends": "none",
+      "protection": "git reads the local repository only."
+    },
+    {
+      "file": "lib/inventory/envcontext.js",
+      "function": "gitLogAuthors",
+      "callee": "execGitCommand",
+      "count": 1,
+      "sends": "none",
+      "protection": "git reads the local repository only."
+    },
+    {
+      "file": "lib/inventory/envcontext.js",
+      "function": "gitLogCommitsDetailed",
+      "callee": "execGitCommand",
+      "count": 1,
+      "sends": "none",
+      "protection": "git reads the local repository only."
+    },
+    {
+      "file": "lib/inventory/envcontext.js",
+      "function": "gitLogTrailers",
+      "callee": "execGitCommand",
+      "count": 1,
+      "sends": "none",
+      "protection": "git reads the local repository only."
+    },
+    {
+      "file": "lib/inventory/envcontext.js",
+      "function": "gitRevertsAndHotfixes",
+      "callee": "execGitCommand",
+      "count": 1,
+      "sends": "none",
+      "protection": "git reads the local repository only."
+    },
+    {
+      "file": "lib/inventory/envcontext.js",
+      "function": "gitTreeHashes",
+      "callee": "execGitCommand",
+      "count": 1,
+      "sends": "none",
+      "protection": "git reads the local repository only."
+    },
+    {
+      "file": "lib/inventory/envcontext.js",
+      "function": "installIntoSdkmanOverlay",
+      "callee": "safeSpawnSync",
+      "count": 1,
+      "sends": "none",
+      "protection": "Downloads a toolchain version; no package name is sent."
+    },
+    {
+      "file": "lib/inventory/envcontext.js",
+      "function": "installRubyBundler",
+      "callee": "safeSpawnSync",
+      "count": 1,
+      "sends": "none",
+      "protection": "Installs bundler, a fixed public gem; gem is covered by the pre-flight."
+    },
+    {
+      "file": "lib/inventory/envcontext.js",
+      "function": "installRubyVersion",
+      "callee": "safeSpawnSync",
+      "count": 2,
+      "sends": "none",
+      "protection": "Downloads a toolchain version; no package name is sent."
+    },
+    {
+      "file": "lib/inventory/envcontext.js",
+      "function": "installSdkmanTool",
+      "callee": "safeSpawnSync",
+      "count": 1,
+      "sends": "none",
+      "protection": "Downloads a toolchain version; no package name is sent."
+    },
+    {
+      "file": "lib/inventory/envcontext.js",
+      "function": "isNvmAvailable",
+      "callee": "safeSpawnSync",
+      "count": 1,
+      "sends": "none",
+      "protection": "Version or help probe that names no package."
+    },
+    {
+      "file": "lib/inventory/envcontext.js",
+      "function": "isRbenvAvailable",
+      "callee": "safeSpawnSync",
+      "count": 2,
+      "sends": "none",
+      "protection": "Version or help probe that names no package."
+    },
+    {
+      "file": "lib/inventory/envcontext.js",
+      "function": "listFiles",
+      "callee": "execGitCommand",
+      "count": 1,
+      "sends": "none",
+      "protection": "git reads the local repository only."
+    },
+    {
+      "file": "lib/inventory/envcontext.js",
+      "function": "performBundleInstall",
+      "callee": "safeSpawnSync",
+      "count": 2,
+      "sends": "name",
+      "protection": "Package tool: safeSpawnSync asks the pre-flight of lib/core/packageTools.js before it runs."
+    },
+    {
+      "file": "lib/inventory/fetchBatch.js",
+      "function": "gatedGet",
+      "callee": "cdxgenAgent.get",
+      "count": 1,
+      "sends": "purl",
+      "protection": "Internal requests are removed by findInternalRequest before the cache and transport; retries repeat the same checked URL and redirects are checked by URL."
+    },
+    {
+      "file": "lib/inventory/fetchBatch.js",
+      "function": "issueWithRetries",
+      "callee": "cdxgenAgent.get",
+      "count": 1,
+      "sends": "purl",
+      "protection": "Internal requests are removed by findInternalRequest before the cache and transport; retries repeat the same checked URL and redirects are checked by URL."
+    },
+    {
+      "file": "lib/inventory/fetchBatch.js",
+      "function": "rustFetchChunk",
+      "callee": "runCdxrs",
+      "count": 1,
+      "sends": "none",
+      "protection": "cdxrs receives URLs already filtered, and the policy as hashed tokens."
+    },
+    {
+      "file": "lib/inventory/forgeEnricher.js",
+      "function": "enrichFromForge",
+      "callee": "cdxgenAgent.get",
+      "count": 4,
+      "sends": "repository",
+      "protection": "mayRequest with the forge repository identifier before the prefetch and the direct requests."
+    },
+    {
+      "file": "lib/inventory/forgeEnricher.js",
+      "function": "prefetchCommitLookups",
+      "callee": "prefetchJson",
+      "count": 1,
+      "sends": "repository",
+      "protection": "mayRequest with the forge repository identifier before the prefetch and the direct requests."
+    },
+    {
+      "file": "lib/inventory/hbomLoader.js",
+      "function": "importHbomModule",
+      "callee": "import(<expression>)",
+      "count": 1,
+      "sends": "none",
+      "protection": "Loads an optional local module chosen at run time; no package name is sent."
+    },
+    {
+      "file": "lib/inventory/hbomLoader.js",
+      "function": "loadHardwareMapper",
+      "callee": "import(<expression>)",
+      "count": 1,
+      "sends": "none",
+      "protection": "Loads an optional local module chosen at run time; no package name is sent."
+    },
+    {
+      "file": "lib/inventory/osPackageResolver.js",
+      "function": "_resolveLinux",
+      "callee": "safeSpawnSync",
+      "count": 4,
+      "sends": "none",
+      "protection": "Reads the package database of the host."
+    },
+    {
+      "file": "lib/inventory/plugins.js",
+      "function": "isMusl",
+      "callee": "safeSpawnSync",
+      "count": 1,
+      "sends": "none",
+      "protection": "Version or help probe that names no package."
+    },
+    {
+      "file": "lib/inventory/plugins.js",
+      "function": "resolveCdxgenPlugins",
+      "callee": "safeSpawnSync",
+      "count": 1,
+      "sends": "none",
+      "protection": "Version or help probe that names no package."
+    },
+    {
+      "file": "lib/inventory/purlArtifacts.js",
+      "function": "downloadArtifactBytes",
+      "callee": "gatedGet",
+      "count": 1,
+      "sends": "purl",
+      "protection": "validatePurlSource refuses an internal purl first; these requests pass no identifier and rely on the URL decoder."
+    },
+    {
+      "file": "lib/inventory/purlArtifacts.js",
+      "function": "fetchMavenDigests",
+      "callee": "gatedGet",
+      "count": 1,
+      "sends": "purl",
+      "protection": "validatePurlSource refuses an internal purl first; these requests pass no identifier and rely on the URL decoder."
+    },
+    {
+      "file": "lib/inventory/purlArtifacts.js",
+      "function": "latest",
+      "callee": "gatedGet",
+      "count": 1,
+      "sends": "purl",
+      "protection": "validatePurlSource refuses an internal purl first; these requests pass no identifier and rely on the URL decoder."
+    },
+    {
+      "file": "lib/inventory/source.js",
+      "function": "buildReleaseNotesFromGit",
+      "callee": "hardenedGitCommand",
+      "count": 6,
+      "sends": "repository",
+      "protection": "git against the source the operator asked for; remotes taken from registry metadata are screened by mayContactRepository before git runs."
+    },
+    {
+      "file": "lib/inventory/source.js",
+      "function": "checkoutClonedRepository",
+      "callee": "hardenedGitCommand",
+      "count": 3,
+      "sends": "repository",
+      "protection": "git against the source the operator asked for; remotes taken from registry metadata are screened by mayContactRepository before git runs."
+    },
+    {
+      "file": "lib/inventory/source.js",
+      "function": "fetchRegistryDocument",
+      "callee": "gatedGet",
+      "count": 1,
+      "sends": "purl",
+      "protection": "validatePurlSource first, and the purl identifier passed to the gate."
+    },
+    {
+      "file": "lib/inventory/source.js",
+      "function": "findGitRefForPurlVersion",
+      "callee": "hardenedGitCommand (value)",
+      "count": 1,
+      "sends": "repository",
+      "protection": "Passes the git runner on; the remote is screened where the runner is used."
+    },
+    {
+      "file": "lib/inventory/source.js",
+      "function": "findGitRefForPurlVersionAsync",
+      "callee": "hardenedGitCommandAsync (value)",
+      "count": 1,
+      "sends": "repository",
+      "protection": "Passes the git runner on; the remote is screened where the runner is used."
+    },
+    {
+      "file": "lib/inventory/source.js",
+      "function": "finish",
+      "callee": "hardenedGitCommandAsync (value)",
+      "count": 1,
+      "sends": "repository",
+      "protection": "Passes the git runner on; the remote is screened where the runner is used."
+    },
+    {
+      "file": "lib/inventory/source.js",
+      "function": "gitClone",
+      "callee": "hardenedGitCommand (value)",
+      "count": 1,
+      "sends": "repository",
+      "protection": "Passes the git runner on; the remote is screened where the runner is used."
+    },
+    {
+      "file": "lib/inventory/source.js",
+      "function": "gitCloneAsync",
+      "callee": "hardenedGitCommandAsync (value)",
+      "count": 1,
+      "sends": "repository",
+      "protection": "Passes the git runner on; the remote is screened where the runner is used."
+    },
+    {
+      "file": "lib/inventory/source.js",
+      "function": "golangRepoFromGoImport",
+      "callee": "gatedGet",
+      "count": 1,
+      "sends": "purl",
+      "protection": "validatePurlSource first, and the purl identifier passed to the gate."
+    },
+    {
+      "file": "lib/inventory/source.js",
+      "function": "golangRepoFromProxy",
+      "callee": "gatedGet",
+      "count": 1,
+      "sends": "purl",
+      "protection": "validatePurlSource first, and the purl identifier passed to the gate."
+    },
+    {
+      "file": "lib/inventory/source.js",
+      "function": "hardenedGitCommand",
+      "callee": "safeSpawnSync (value)",
+      "count": 1,
+      "sends": "repository",
+      "protection": "The git runner itself; callers decide which remote it may contact."
+    },
+    {
+      "file": "lib/inventory/source.js",
+      "function": "hardenedGitCommandAsync",
+      "callee": "safeSpawn (value)",
+      "count": 1,
+      "sends": "repository",
+      "protection": "The git runner itself; callers decide which remote it may contact."
+    },
+    {
+      "file": "lib/inventory/source.js",
+      "function": "prefetchGitUrlSources",
+      "callee": "prefetchJson",
+      "count": 1,
+      "sends": "purl",
+      "protection": "Registry URLs filtered by prefetchJson for targets already screened with isUntrustedInternalPurl."
+    },
+    {
+      "file": "lib/inventory/svelteUtils.js",
+      "function": "primeSvelteParser",
+      "callee": "import(<expression>)",
+      "count": 1,
+      "sends": "none",
+      "protection": "Loads an optional local module chosen at run time; no package name is sent."
+    },
+    {
+      "file": "lib/inventory/svelteUtils.js",
+      "function": "resolveSvelteTemplateParserSync",
+      "callee": "import(<expression>)",
+      "count": 1,
+      "sends": "none",
+      "protection": "Loads an optional local module chosen at run time; no package name is sent."
+    },
+    {
+      "file": "lib/inventory/traceRunner.js",
+      "function": "<module>",
+      "callee": "@cdxgen/safer-exec.* (value)",
+      "count": 1,
+      "sends": "name",
+      "protection": "Traces a command in a sandbox. refuseUncheckedTool stops an unchecked package tool with network access."
+    },
+    {
+      "file": "lib/managers/binary.js",
+      "function": "executeOsQuery",
+      "callee": "safeSpawnSync",
+      "count": 1,
+      "sends": "none",
+      "protection": "Analyzer program over local files. Its own network traffic is outside the package policy."
+    },
+    {
+      "file": "lib/managers/binary.js",
+      "function": "executeSourcekitten",
+      "callee": "safeSpawnSync",
+      "count": 1,
+      "sends": "name",
+      "protection": "Package tool: safeSpawnSync asks the pre-flight of lib/core/packageTools.js before it runs."
+    },
+    {
+      "file": "lib/managers/binary.js",
+      "function": "executeTrustInspector",
+      "callee": "safeSpawnSync",
+      "count": 1,
+      "sends": "none",
+      "protection": "Analyzer program over local files. Its own network traffic is outside the package policy."
+    },
+    {
+      "file": "lib/managers/binary.js",
+      "function": "getBinaryBom",
+      "callee": "safeSpawnSync",
+      "count": 1,
+      "sends": "none",
+      "protection": "Analyzer program over local files. Its own network traffic is outside the package policy."
+    },
+    {
+      "file": "lib/managers/binary.js",
+      "function": "getCargoAuditableInfo",
+      "callee": "safeSpawnSync",
+      "count": 1,
+      "sends": "none",
+      "protection": "Reads local input only."
+    },
+    {
+      "file": "lib/managers/binary.js",
+      "function": "getDotnetSlices",
+      "callee": "safeSpawnSync",
+      "count": 1,
+      "sends": "none",
+      "protection": "Analyzer program over local files. Its own network traffic is outside the package policy."
+    },
+    {
+      "file": "lib/managers/binary.js",
+      "function": "getOSPackages",
+      "callee": "safeSpawnSync",
+      "count": 1,
+      "sends": "none",
+      "protection": "Analyzer program over local files. Its own network traffic is outside the package policy."
+    },
+    {
+      "file": "lib/managers/binary.js",
+      "function": "probeSourcekitten",
+      "callee": "safeSpawnSync",
+      "count": 1,
+      "sends": "none",
+      "protection": "Reads local input only."
+    },
+    {
+      "file": "lib/managers/docker.js",
+      "function": "detectColima",
+      "callee": "safeSpawnSync",
+      "count": 1,
+      "sends": "none",
+      "protection": "Version or help probe that names no package."
+    },
+    {
+      "file": "lib/managers/docker.js",
+      "function": "detectRancherDesktop",
+      "callee": "safeSpawnSync",
+      "count": 1,
+      "sends": "none",
+      "protection": "Version or help probe that names no package."
+    },
+    {
+      "file": "lib/managers/docker.js",
+      "function": "exportImage",
+      "callee": "safeSpawnSync",
+      "count": 1,
+      "sends": "name",
+      "protection": "Container CLI: the pre-flight judges the image reference of a pull; inspect and save are local."
+    },
+    {
+      "file": "lib/managers/docker.js",
+      "function": "getCredsFromHelper",
+      "callee": "safeSpawnSync",
+      "count": 1,
+      "sends": "none",
+      "protection": "Asks the local credential helper about a registry address."
+    },
+    {
+      "file": "lib/managers/docker.js",
+      "function": "getImage",
+      "callee": "safeSpawnSync",
+      "count": 3,
+      "sends": "name",
+      "protection": "Container CLI: the pre-flight judges the image reference of a pull; inspect and save are local."
+    },
+    {
+      "file": "lib/managers/docker.js",
+      "function": "isDockerCliInstalled",
+      "callee": "safeSpawnSync",
+      "count": 1,
+      "sends": "none",
+      "protection": "Version or help probe that names no package."
+    },
+    {
+      "file": "lib/managers/docker.js",
+      "function": "isWslcInstalled",
+      "callee": "safeSpawnSync",
+      "count": 1,
+      "sends": "none",
+      "protection": "Version or help probe that names no package."
+    },
+    {
+      "file": "lib/managers/dockerConnection.js",
+      "function": "createDaemonConnection",
+      "callee": "undici.Pool",
+      "count": 1,
+      "sends": "none",
+      "protection": "Connection pool for the container daemon."
+    },
+    {
+      "file": "lib/managers/dockerConnection.js",
+      "function": "request",
+      "callee": "undici.request",
+      "count": 1,
+      "sends": "name",
+      "protection": "Daemon API, which pulls from the registry for images/create. No guard or pre-flight here: images named by a manifest pass isFollowableManifestImage in lib/cli, and daemon registry mirrors are not checked."
+    },
+    {
+      "file": "lib/managers/dockerConnection.js",
+      "function": "stream",
+      "callee": "undici.request",
+      "count": 1,
+      "sends": "name",
+      "protection": "Daemon API, which pulls from the registry for images/create. No guard or pre-flight here: images named by a manifest pass isFollowableManifestImage in lib/cli, and daemon registry mirrors are not checked."
+    },
+    {
+      "file": "lib/managers/oci.js",
+      "function": "attachBomNative",
+      "callee": "cdxgenAgent.get",
+      "count": 2,
+      "sends": "name",
+      "protection": "Uploads to the registry of the image the operator names; the guard checks the URL only."
+    },
+    {
+      "file": "lib/managers/oci.js",
+      "function": "attachBomNative",
+      "callee": "cdxgenAgent.put",
+      "count": 1,
+      "sends": "name",
+      "protection": "Uploads to the registry of the image the operator names; the guard checks the URL only."
+    },
+    {
+      "file": "lib/managers/oci.js",
+      "function": "discoverReferrers",
+      "callee": "fetchJson",
+      "count": 1,
+      "sends": "name",
+      "protection": "Image repository in the URL or token scope, judged by the URL guard. Registries that are not known public hosts are treated as the address of the image."
+    },
+    {
+      "file": "lib/managers/oci.js",
+      "function": "fetchJson",
+      "callee": "cdxgenAgent.get",
+      "count": 1,
+      "sends": "name",
+      "protection": "Image repository in the URL or token scope, judged by the URL guard. Registries that are not known public hosts are treated as the address of the image."
+    },
+    {
+      "file": "lib/managers/oci.js",
+      "function": "fetchManifest",
+      "callee": "fetchJson",
+      "count": 1,
+      "sends": "name",
+      "protection": "Image repository in the URL or token scope, judged by the URL guard. Registries that are not known public hosts are treated as the address of the image."
+    },
+    {
+      "file": "lib/managers/oci.js",
+      "function": "getBomWithOras",
+      "callee": "fetchJson",
+      "count": 2,
+      "sends": "name",
+      "protection": "Image repository in the URL or token scope, judged by the URL guard. Registries that are not known public hosts are treated as the address of the image."
+    },
+    {
+      "file": "lib/managers/oci.js",
+      "function": "getOciToken",
+      "callee": "cdxgenAgent.get",
+      "count": 2,
+      "sends": "name",
+      "protection": "Image repository in the URL or token scope, judged by the URL guard. Registries that are not known public hosts are treated as the address of the image."
+    },
+    {
+      "file": "lib/managers/oci.js",
+      "function": "pullBlob",
+      "callee": "cdxgenAgent.get",
+      "count": 1,
+      "sends": "name",
+      "protection": "Image repository in the URL or token scope, judged by the URL guard. Registries that are not known public hosts are treated as the address of the image."
+    },
+    {
+      "file": "lib/managers/oci.js",
+      "function": "pushBlob",
+      "callee": "cdxgenAgent.post",
+      "count": 1,
+      "sends": "name",
+      "protection": "Uploads to the registry of the image the operator names; the guard checks the URL only."
+    },
+    {
+      "file": "lib/managers/oci.js",
+      "function": "pushBlob",
+      "callee": "cdxgenAgent.put",
+      "count": 1,
+      "sends": "name",
+      "protection": "Uploads to the registry of the image the operator names; the guard checks the URL only."
+    },
+    {
+      "file": "lib/managers/oci.js",
+      "function": "pushManifest",
+      "callee": "cdxgenAgent.put",
+      "count": 1,
+      "sends": "name",
+      "protection": "Uploads to the registry of the image the operator names; the guard checks the URL only."
+    },
+    {
+      "file": "lib/managers/piptree.js",
+      "function": "getTreeWithPlugin",
+      "callee": "safeSpawnSync",
+      "count": 1,
+      "sends": "name",
+      "protection": "Package tool: safeSpawnSync asks the pre-flight of lib/core/packageTools.js before it runs."
+    },
+    {
+      "file": "lib/parsers/npmrc.js",
+      "function": "defaultCaCertificates",
+      "callee": "tls.* (value)",
+      "count": 1,
+      "sends": "none",
+      "protection": "Reads the built-in CA certificates."
+    },
+    {
+      "file": "lib/server/server.js",
+      "function": "generateSbom",
+      "callee": "findGitRefForPurlVersionAsync",
+      "count": 1,
+      "sends": "repository",
+      "protection": "Clones or lists the source the operator asked for, or the repository resolved for their purl; a resolved repository is screened by mayContactRepository."
+    },
+    {
+      "file": "lib/server/server.js",
+      "function": "generateSbom",
+      "callee": "gitCloneAsync",
+      "count": 1,
+      "sends": "repository",
+      "protection": "Clones or lists the source the operator asked for, or the repository resolved for their purl; a resolved repository is screened by mayContactRepository."
+    },
+    {
+      "file": "lib/stages/pregen/pregen.js",
+      "function": "doNpmInstall",
+      "callee": "safeSpawnSync",
+      "count": 1,
+      "sends": "name",
+      "protection": "Package tool: safeSpawnSync asks the pre-flight of lib/core/packageTools.js before it runs."
+    },
+    {
+      "file": "lib/stages/pregen/pregen.js",
+      "function": "fetchSdkmanVersionList",
+      "callee": "safeSpawnSync",
+      "count": 1,
+      "sends": "none",
+      "protection": "Lists or downloads toolchain versions; no package name is sent."
+    },
+    {
+      "file": "lib/stages/pregen/pregen.js",
+      "function": "isJvmToolUsable",
+      "callee": "safeSpawnSync",
+      "count": 1,
+      "sends": "none",
+      "protection": "Version or help probe that names no package."
+    },
+    {
+      "file": "lib/stages/pregen/pregen.js",
+      "function": "prepareDotnetEnv",
+      "callee": "safeSpawnSync",
+      "count": 1,
+      "sends": "none",
+      "protection": "Version or help probe that names no package."
+    },
+    {
+      "file": "lib/stages/pregen/pregen.js",
+      "function": "prepareSwiftEnv",
+      "callee": "runSwiftCommand",
+      "count": 1,
+      "sends": "name",
+      "protection": "Package tool: safeSpawnSync asks the pre-flight of lib/core/packageTools.js before it runs."
+    },
+    {
+      "file": "lib/stages/pregen/pregen.js",
+      "function": "tryLoadNvmAndInstallTool",
+      "callee": "safeSpawnSync",
+      "count": 1,
+      "sends": "none",
+      "protection": "Lists or downloads toolchain versions; no package name is sent."
+    }
+  ]
+}
