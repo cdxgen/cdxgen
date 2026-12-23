@@ -1,0 +1,9 @@
+{
+  "projectType": ["java"],
+  "internal": [
+    "io.cdxcanary.internal:lib-declares-repository",
+    "io.cdxcanary.internal:transitive-lib"
+  ],
+  "patterns": ["pkg:maven/io.cdxcanary."],
+  "trustedHosts": ["maven.corp.invalid"]
+}

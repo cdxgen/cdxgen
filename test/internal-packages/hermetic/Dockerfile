@@ -3,7 +3,8 @@
 # tests. Containers of this image run without a network; see run.js.
 FROM maven:3.8.8-eclipse-temurin-17@sha256:40fcff4c4043d6adc90286c2e38ec70950f34f6dd5784f7e524866c66520cc23 AS maven38
 FROM maven:3.9.12-eclipse-temurin-21@sha256:c3c9d3ac4ce8431a3995c0318b8d390f448e693dd4fabc16e9b68d2e1f3d7b46 AS maven39
-FROM maven:4.0.0-rc-5-eclipse-temurin-21@sha256:f37de24d5ee90469bca59ef4b8f35bbc0df5e751e0d850bb375e327d747d5072 AS maven40
+FROM maven:3.10.2-eclipse-temurin-21@sha256:3bce97b722c0337326c80e8ffa3661190fe4dfb9c66a44dd17b95ab1d7ce1712 AS maven310
+FROM maven:4.0.0-rc-7-eclipse-temurin-21@sha256:e4fe5907a295bc3879293f02285111728b33a7881051c7b3bb812bec968e5cc8 AS maven40
 FROM gradle:8.14.8-jdk21@sha256:0e135e8bed414358490af1b62ebc251d9608e8824798e40118cbc47f0f3dc016 AS gradle8
 FROM gradle:9.9.3-jdk21@sha256:6ff88c00498d0330eb2b2c23087cbcff90b12a2c5ac07c80ad55c1fe4de0d36a AS gradle9
 FROM eclipse-temurin:21-jdk@sha256:a23dfdaf46f0fed2a5332565fe504fc02cfe0149ca68f6a58722ab96020cf68d AS jdk
@@ -45,6 +46,7 @@ RUN apt-get update \
 COPY --from=jdk /opt/java/openjdk /opt/java
 COPY --from=maven38 /usr/share/maven /opt/maven-3.8
 COPY --from=maven39 /usr/share/maven /opt/maven-3.9
+COPY --from=maven310 /usr/share/maven /opt/maven-3.10
 COPY --from=maven40 /usr/share/maven /opt/maven-4.0
 COPY --from=gradle8 /opt/gradle /opt/gradle-8
 COPY --from=gradle9 /opt/gradle /opt/gradle-9
@@ -86,7 +88,7 @@ RUN gem install --no-document "bundler:${BUNDLER_VERSION}" "cocoapods:${COCOAPOD
 USER node
 RUN mkdir -p /tmp/prewarm/maven && cd /tmp/prewarm/maven \
     && printf '%s' '<project xmlns="http://maven.apache.org/POM/4.0.0"><modelVersion>4.0.0</modelVersion><groupId>x</groupId><artifactId>prewarm</artifactId><version>1</version></project>' > pom.xml \
-    && for home in /opt/maven-3.8 /opt/maven-3.9 /opt/maven-4.0; do \
+    && for home in /opt/maven-3.8 /opt/maven-3.9 /opt/maven-3.10 /opt/maven-4.0; do \
         "$home/bin/mvn" -B -q org.cyclonedx:cyclonedx-maven-plugin:2.9.1:makeAggregateBom \
         && "$home/bin/mvn" -B -q dependency:tree -DoutputFile=tree.txt \
         && "$home/bin/mvn" -B -q dependency:copy-dependencies \

@@ -257,6 +257,7 @@ const MAVEN_CENTRAL = /^repo1?\.(maven\.apache|maven)\.org$|^repo\.maven\.apache
 const MAVEN_HOMES = {
   3.8: "/opt/maven-3.8",
   3.9: "/opt/maven-3.9",
+  "3.10": "/opt/maven-3.10",
   "4.0": "/opt/maven-4.0",
 };
 const mavenSettings = (mirrorOf) => ({
@@ -276,6 +277,7 @@ const mavenCases = Object.entries(MAVEN_HOMES).flatMap(([version, home]) => {
   const env = { MVN_CMD: `${home}/bin/mvn`, MAVEN_HOME: home };
   const fixture = "data:maven/parent-and-bom";
   return [
+    // 3.8 and 3.9 are skipped; 3.10 and 4 run with a repository filter.
     {
       family: "maven",
       name: `maven-${version}-no-mirror`,
@@ -283,6 +285,22 @@ const mavenCases = Object.entries(MAVEN_HOMES).flatMap(([version, home]) => {
       env,
       control: [{ host: MAVEN_CENTRAL, path: /cdxcanary/, client: /Maven/ }],
       controlMayFail: true,
+    },
+    // Two repositories of the project, and one that a library declares.
+    {
+      family: "maven",
+      name: `maven-${version}-repositories`,
+      fixture: "hermetic:maven-routes",
+      env,
+      control: [
+        { host: MAVEN_CENTRAL, path: /lib-declares-repository/, client: /Maven/ },
+        { path: /transitive-lib/, client: /Maven/ },
+      ],
+      controlMayFail: true,
+      ...(["3.10", "4.0"].includes(version) && {
+        routed: [{ host: /^maven\.corp\.invalid$/, client: /Maven/ }],
+        reached: [{ host: MAVEN_CENTRAL, path: /junit/, client: /Maven/ }],
+      }),
     },
     {
       family: "maven",

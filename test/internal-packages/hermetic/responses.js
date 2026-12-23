@@ -254,6 +254,13 @@ function maven(path) {
       const marker = artifact.endsWith(".gradle.plugin");
       const pom =
         marker || /(parent|platform|bom|dependencies)$/.test(artifact);
+      // A library can bring a repository of its own that no configuration of
+      // the project names.
+      const declares = artifact.endsWith("-declares-repository")
+        ? `  <repositories><repository><id>undeclared</id><url>https://undeclared.example.com/maven2</url></repository></repositories>
+  <dependencies><dependency><groupId>${group}</groupId><artifactId>transitive-lib</artifactId><version>${version}</version></dependency></dependencies>
+`
+        : "";
       content = `<?xml version="1.0" encoding="UTF-8"?>
 <project xmlns="http://maven.apache.org/POM/4.0.0">
   <modelVersion>4.0.0</modelVersion>
@@ -261,7 +268,7 @@ function maven(path) {
   <artifactId>${artifact}</artifactId>
   <version>${version}</version>
   <packaging>${pom ? "pom" : "jar"}</packaging>
-${!pom && group.endsWith(".internal") ? `  <parent><groupId>${group}</groupId><artifactId>parent</artifactId><version>${version}</version></parent>\n` : ""}${marker ? `  <dependencies><dependency><groupId>${group}</groupId><artifactId>plugin-impl</artifactId><version>${version}</version></dependency></dependencies>\n` : ""}</project>
+${!pom && group.endsWith(".internal") ? `  <parent><groupId>${group}</groupId><artifactId>parent</artifactId><version>${version}</version></parent>\n` : ""}${declares}${marker ? `  <dependencies><dependency><groupId>${group}</groupId><artifactId>plugin-impl</artifactId><version>${version}</version></dependency></dependencies>\n` : ""}</project>
 `;
     } else if (file.endsWith(".jar")) {
       content = zip({ "META-INF/MANIFEST.MF": "Manifest-Version: 1.0\n" });
