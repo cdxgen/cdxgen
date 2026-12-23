@@ -30,9 +30,14 @@ const SETTING_PROPERTIES = [
   ["cdx:crypto:ipsec:espProposals", "esp-proposal"],
 ];
 
-/** @returns {string} the scan-relative part of a BOM location */
+/**
+ * A BOM location without a leading `./` or `/`. A `../` stays: it points
+ * outside the scanned directory, so it is a wrong location and must not match.
+ *
+ * @returns {string}
+ */
 const cleanPath = (location) =>
-  String(location ?? "").replace(/^(\.\.?\/)+/u, "");
+  String(location ?? "").replace(/^(?:\.?\/)+/u, "");
 
 /** Reads `path:line[:column]` without a pattern that could backtrack. */
 function parseSourceLocation(value) {
