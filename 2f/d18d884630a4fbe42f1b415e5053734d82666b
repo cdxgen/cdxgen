@@ -1,0 +1,42 @@
+lib/ecosystems/preflight/nativeShared.js
+  s_0006fa0aacffc5::t_25d77d4e14c365 15,214-215
+lib/parsers/internalRoutes.js
+  s_0006fa0aacffc5::t_25d77d4e14c365 40,1353,1416
+lib/ecosystems/preflight/cargo.js
+  s_0006fa0aacffc5::t_25d77d4e14c365 18,85
+lib/cli/packageRun.poku.js
+  s_0006fa0aacffc5::t_986dbf6113f3fb 60,171-177
+  s_0006fa0aacffc5::t_dd64974889d48f 178
+lib/ecosystems/preflight/python.js
+  s_0006fa0aacffc5::t_25d77d4e14c365 20,1282
+lib/cli/packageRun.js
+  s_0006fa0aacffc5::t_25d77d4e14c365 12,110-114
+lib/ecosystems/preflight/ruby.js
+  s_0006fa0aacffc5::t_25d77d4e14c365 20,85-86
+lib/ecosystems/preflight/cocoapods.js
+  s_0006fa0aacffc5::t_25d77d4e14c365 15,40-41
+lib/core/packageTools.js
+  s_0006fa0aacffc5::t_25d77d4e14c365 791
+types/lib/cli/packageRun.d.ts.map
+  s_0006fa0aacffc5::t_5bf3fd6dff479a 1
+types/lib/ecosystems/preflight/nativeShared.d.ts.map
+  s_0006fa0aacffc5::t_b3e0437d8d3ecb 1
+types/lib/parsers/internalRoutes.d.ts.map
+  s_0006fa0aacffc5::t_d761caf072dd27 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "2fd18d884630a4fbe42f1b415e5053734d82666b",
+  "prompts": {},
+  "sessions": {
+    "s_0006fa0aacffc5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d3c4075b-78ba-4fe0-9c8d-5a3ae8ca2085",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
