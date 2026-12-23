@@ -1,0 +1,236 @@
+certs/dsa-user-cert.pub:
+        Type: ssh-dss-cert-v01@openssh.com user certificate
+        Public key: DSA-CERT SHA256:RciwXsb3S0vMhlAmXcDdKm7J+8DmCwMfu/vZCSFadbY
+        Signing CA: DSA SHA256:d4WBFPySzk9EzraUPZijwOaqxNpSy2N5p7YKQfyEp3M (using ssh-dss)
+        Key ID: "keyid-sentinel-dsa-user"
+        Serial: 424200014
+        Valid: from 2026-01-01T00:00:00 to 2099-01-01T00:00:00
+        Principals: 
+                principal-sentinel-dsa-user
+                bastion.principal-sentinel.example.test
+        Critical Options: (none)
+        Extensions: 
+                permit-X11-forwarding
+                permit-agent-forwarding
+                permit-port-forwarding
+                permit-pty
+                permit-user-rc
+certs/ecdsa-p256-cert.pub:
+        Type: ecdsa-sha2-nistp256-cert-v01@openssh.com user certificate
+        Public key: ECDSA-CERT SHA256:bS2v9vOCTtf8n2Bumdk4mjEzoB/1rZeurL3CTbqVPBs
+        Signing CA: ECDSA SHA256:svjohoMtuswDMK7Vmos/niqB5aiUWgV5atIdyXb8DXI (using ecdsa-sha2-nistp256)
+        Key ID: "keyid-sentinel-ecdsa-p256"
+        Serial: 424200011
+        Valid: from 2026-01-01T00:00:00 to 2099-01-01T00:00:00
+        Principals: 
+                principal-sentinel-ecdsa-p256
+                bastion.principal-sentinel.example.test
+        Critical Options: (none)
+        Extensions: 
+                permit-X11-forwarding
+                permit-agent-forwarding
+                permit-port-forwarding
+                permit-pty
+                permit-user-rc
+certs/ecdsa-p384-cert.pub:
+        Type: ecdsa-sha2-nistp384-cert-v01@openssh.com user certificate
+        Public key: ECDSA-CERT SHA256:mwVgkEz/BEIXaU+6GqdEoqcP9wZJhSPh3yg4+zP3vEo
+        Signing CA: ECDSA SHA256:0Vgq0KInvBcoQrDr5Bi0kFpsZTFAMWXLWGg3sIhv1T8 (using ecdsa-sha2-nistp384)
+        Key ID: "keyid-sentinel-ecdsa-p384"
+        Serial: 424200012
+        Valid: from 2026-01-01T00:00:00 to 2099-01-01T00:00:00
+        Principals: 
+                principal-sentinel-ecdsa-p384
+                bastion.principal-sentinel.example.test
+        Critical Options: (none)
+        Extensions: 
+                permit-X11-forwarding
+                permit-agent-forwarding
+                permit-port-forwarding
+                permit-pty
+                permit-user-rc
+certs/ecdsa-p521-cert.pub:
+        Type: ecdsa-sha2-nistp521-cert-v01@openssh.com user certificate
+        Public key: ECDSA-CERT SHA256:IU27gEJlS0UrTORnTbSsZ5e5Oixb4yyNddrt/jKcj+s
+        Signing CA: ECDSA SHA256:GMdbYE14qQRcnn4wPMipkkEWcG4dqiiMUX2h/7E+EWs (using ecdsa-sha2-nistp521)
+        Key ID: "keyid-sentinel-ecdsa-p521"
+        Serial: 424200013
+        Valid: from 2026-01-01T00:00:00 to 2099-01-01T00:00:00
+        Principals: 
+                principal-sentinel-ecdsa-p521
+                bastion.principal-sentinel.example.test
+        Critical Options: (none)
+        Extensions: 
+                permit-X11-forwarding
+                permit-agent-forwarding
+                permit-port-forwarding
+                permit-pty
+                permit-user-rc
+certs/host-forever-cert.pub:
+        Type: ssh-ed25519-cert-v01@openssh.com host certificate
+        Public key: ED25519-CERT SHA256:XuVgxtGoE3W+bR4J5PbJ0JZnD3XM7TZdGlQ+IAQ0BEw
+        Signing CA: ED25519 SHA256:ETn9c+Dz9MDwyUS5Jds6xG70g2Eq++p+Ibgej+WR8gI (using ssh-ed25519)
+        Key ID: "keyid-sentinel-host-forever"
+        Serial: 424200007
+        Valid: forever
+        Principals: 
+                principal-sentinel-host-forever
+                bastion.principal-sentinel.example.test
+        Critical Options: (none)
+        Extensions: (none)
+certs/rsa-sha1-cert.pub:
+        Type: ssh-rsa-cert-v01@openssh.com user certificate
+        Public key: RSA-CERT SHA256:C41ARJMC5I6z1KaIvdmr/opjVtpY2f4NiEoG6TAL73s
+        Signing CA: RSA SHA256:xOHS7KB52aP84fz6TxncZyXGcuWmiRmwLF5Sk9SDGNs (using ssh-rsa)
+        Key ID: "keyid-sentinel-rsa-sha1"
+        Serial: 424200010
+        Valid: from 2026-01-01T00:00:00 to 2099-01-01T00:00:00
+        Principals: 
+                principal-sentinel-rsa-sha1
+                bastion.principal-sentinel.example.test
+        Critical Options: (none)
+        Extensions: 
+                permit-X11-forwarding
+                permit-agent-forwarding
+                permit-port-forwarding
+                permit-pty
+                permit-user-rc
+certs/rsa-sha256-cert.pub:
+        Type: ssh-rsa-cert-v01@openssh.com user certificate
+        Public key: RSA-CERT SHA256:AFJbNESfyboOm2k1hdRziGneneBbH+R2wg8y4Twjw5E
+        Signing CA: RSA SHA256:xOHS7KB52aP84fz6TxncZyXGcuWmiRmwLF5Sk9SDGNs (using rsa-sha2-256)
+        Key ID: "keyid-sentinel-rsa-sha256"
+        Serial: 424200009
+        Valid: from 2026-01-01T00:00:00 to 2099-01-01T00:00:00
+        Principals: 
+                principal-sentinel-rsa-sha256
+                bastion.principal-sentinel.example.test
+        Critical Options: (none)
+        Extensions: 
+                permit-X11-forwarding
+                permit-agent-forwarding
+                permit-port-forwarding
+                permit-pty
+                permit-user-rc
+certs/rsa-sha512-cert.pub:
+        Type: ssh-rsa-cert-v01@openssh.com user certificate
+        Public key: RSA-CERT SHA256:2ue00KAisaF4qUHBG4Ug2DgDpUGcF7FgSZ25vzXx30M
+        Signing CA: RSA SHA256:xOHS7KB52aP84fz6TxncZyXGcuWmiRmwLF5Sk9SDGNs (using rsa-sha2-512)
+        Key ID: "keyid-sentinel-rsa-sha512"
+        Serial: 424200008
+        Valid: from 2026-01-01T00:00:00 to 2099-01-01T00:00:00
+        Principals: 
+                principal-sentinel-rsa-sha512
+                bastion.principal-sentinel.example.test
+        Critical Options: (none)
+        Extensions: 
+                permit-X11-forwarding
+                permit-agent-forwarding
+                permit-port-forwarding
+                permit-pty
+                permit-user-rc
+certs/user-expired-cert.pub:
+        Type: ssh-ed25519-cert-v01@openssh.com user certificate
+        Public key: ED25519-CERT SHA256:YNOICdlc7XFHT7ABdloZAFon93Nd5Sll+w7EcGR3VMs
+        Signing CA: ED25519 SHA256:ETn9c+Dz9MDwyUS5Jds6xG70g2Eq++p+Ibgej+WR8gI (using ssh-ed25519)
+        Key ID: "keyid-sentinel-user-expired"
+        Serial: 424200002
+        Valid: from 2020-01-01T00:00:00 to 2021-01-01T00:00:00
+        Principals: 
+                principal-sentinel-user-expired
+                bastion.principal-sentinel.example.test
+        Critical Options: (none)
+        Extensions: 
+                permit-X11-forwarding
+                permit-agent-forwarding
+                permit-port-forwarding
+                permit-pty
+                permit-user-rc
+certs/user-forever-cert.pub:
+        Type: ssh-ed25519-cert-v01@openssh.com user certificate
+        Public key: ED25519-CERT SHA256:1IOnXzmejlYqPCwFJ9zPPNP3/JqywRWjVM2MInma/EA
+        Signing CA: ED25519 SHA256:ETn9c+Dz9MDwyUS5Jds6xG70g2Eq++p+Ibgej+WR8gI (using ssh-ed25519)
+        Key ID: "keyid-sentinel-user-forever"
+        Serial: 424200004
+        Valid: forever
+        Principals: 
+                principal-sentinel-user-forever
+                bastion.principal-sentinel.example.test
+        Critical Options: (none)
+        Extensions: 
+                permit-X11-forwarding
+                permit-agent-forwarding
+                permit-port-forwarding
+                permit-pty
+                permit-user-rc
+certs/user-from-only-cert.pub:
+        Type: ssh-ed25519-cert-v01@openssh.com user certificate
+        Public key: ED25519-CERT SHA256:JLUWX9bBIgLrWxaRVQdNj/HVD/DkKXWRi5BFZ0r3TkA
+        Signing CA: ED25519 SHA256:ETn9c+Dz9MDwyUS5Jds6xG70g2Eq++p+Ibgej+WR8gI (using ssh-ed25519)
+        Key ID: "keyid-sentinel-user-from-only"
+        Serial: 424200005
+        Valid: after 2026-01-01T00:00:00
+        Principals: 
+                principal-sentinel-user-from-only
+                bastion.principal-sentinel.example.test
+        Critical Options: (none)
+        Extensions: 
+                permit-X11-forwarding
+                permit-agent-forwarding
+                permit-port-forwarding
+                permit-pty
+                permit-user-rc
+certs/user-future-cert.pub:
+        Type: ssh-ed25519-cert-v01@openssh.com user certificate
+        Public key: ED25519-CERT SHA256:7OEoB2HvelmfNRKH1D24fmJjl0vX/3t8N+opuPrr2t8
+        Signing CA: ED25519 SHA256:ETn9c+Dz9MDwyUS5Jds6xG70g2Eq++p+Ibgej+WR8gI (using ssh-ed25519)
+        Key ID: "keyid-sentinel-user-future"
+        Serial: 424200003
+        Valid: from 2098-01-01T00:00:00 to 2099-01-01T00:00:00
+        Principals: 
+                principal-sentinel-user-future
+                bastion.principal-sentinel.example.test
+        Critical Options: (none)
+        Extensions: 
+                permit-X11-forwarding
+                permit-agent-forwarding
+                permit-port-forwarding
+                permit-pty
+                permit-user-rc
+certs/user-until-only-cert.pub:
+        Type: ssh-ed25519-cert-v01@openssh.com user certificate
+        Public key: ED25519-CERT SHA256:UeZAZOJyNId1P2YWvaeCkU2RZ92nivR4wp2bn2bJUVk
+        Signing CA: ED25519 SHA256:ETn9c+Dz9MDwyUS5Jds6xG70g2Eq++p+Ibgej+WR8gI (using ssh-ed25519)
+        Key ID: "keyid-sentinel-user-until-only"
+        Serial: 424200006
+        Valid: before 2099-01-01T00:00:00
+        Principals: 
+                principal-sentinel-user-until-only
+                bastion.principal-sentinel.example.test
+        Critical Options: (none)
+        Extensions: 
+                permit-X11-forwarding
+                permit-agent-forwarding
+                permit-port-forwarding
+                permit-pty
+                permit-user-rc
+certs/user-valid-cert.pub:
+        Type: ssh-ed25519-cert-v01@openssh.com user certificate
+        Public key: ED25519-CERT SHA256:I1+Enb1qpgMrRninRHADD2hubTWK8JmYW9IuQahnYVg
+        Signing CA: ED25519 SHA256:ETn9c+Dz9MDwyUS5Jds6xG70g2Eq++p+Ibgej+WR8gI (using ssh-ed25519)
+        Key ID: "keyid-sentinel-user-valid"
+        Serial: 424200001
+        Valid: from 2026-01-01T00:00:00 to 2099-01-01T00:00:00
+        Principals: 
+                principal-sentinel-user-valid
+                bastion.principal-sentinel.example.test
+        Critical Options: 
+                force-command /usr/bin/forced-sentinel
+                source-address 203.0.113.77/32
+        Extensions: 
+                permit-X11-forwarding
+                permit-agent-forwarding
+                permit-port-forwarding
+                permit-pty
+                permit-user-rc
+                sentinel-extension@example.test UNKNOWN OPTION: 00000018657874656e73696f6e2d73656e74696e656c2d76616c7565 (len 28)

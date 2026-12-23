@@ -1,0 +1,73 @@
+{
+  "keys": {
+    "ca-ed25519": {
+      "blobSha256": "0c1fd301534c1f00a7e9ddae29e3af09bd736e9a5d8fc29476ca56d4e8076d0a",
+      "spkiSha256": "a221c4f09736df42914348aad0f85e73c60086f00f215bb1aed38c5136c26c94"
+    },
+    "cert:composite-by-ed25519": {
+      "blobSha256": "7edfed3ce58477d209d9e5fe75668e67648544b077ada54313944f9cf4e82040"
+    },
+    "cert:ed25519-by-composite": {
+      "blobSha256": "98fdb775f383fb81b34b4b7f06bf54753646258508370636a5bc278a72888a01"
+    },
+    "cert:mldsa44-by-mldsa87": {
+      "blobSha256": "6483880f42a03675e2e7462e106510bd3c6c744e66fa560e5fc4a91835c1fdee"
+    },
+    "cert:mldsa65-by-mldsa65": {
+      "blobSha256": "ce9ec337fae5e67c0e28fbbe814668738128d7200788c99b43579dcfdac5083f"
+    },
+    "cert:mldsa87-by-ed25519": {
+      "blobSha256": "433d38d4fe8dcc96f85745c9017cc41f08e56bcfddef817eb8ed90fe6614686e"
+    },
+    "cert:sk-ecdsa-by-sk-ed25519": {
+      "blobSha256": "8a5f7cf533ea37cf473c947807fa44ea2f01b564221e276db11b55faa5e8f252"
+    },
+    "cert:sk-ed25519-by-sk-ecdsa": {
+      "blobSha256": "84e88f2bfc84b56118ec8fa841c549f6e9766358ec75bce8842b4594b9ebf691"
+    },
+    "id_ecdsa_sk": {
+      "blobSha256": "72a7eb67efb1f2fd43b2096b9c58f0f87e197bcd1019fadd3fdbdcb76c4492a7"
+    },
+    "id_ed25519": {
+      "blobSha256": "d9989b3fc2dd59f980fc11ceec7faa076391101217695a0a2c3dd7057bed4ad7",
+      "spkiSha256": "762e75bb3cd8b5ad422acc73e827c9bc4cf7358330df7341a307cce98eb62457"
+    },
+    "id_ed25519_sk": {
+      "blobSha256": "0898d19ff3e1b0318f1bbe027b4a34a97998db16a5ed7730a336b54dec524688"
+    },
+    "id_mldsa44": {
+      "blobSha256": "c82e554dcce3d66ae6d1af3b1f148133f12bad284c353146636e7eb7d0743446",
+      "spkiSha256": "4942d31f12cef1264c7727d5cef64b8b2656351e1e1d69a303ebf3ccff054057"
+    },
+    "id_mldsa44_ed25519": {
+      "blobSha256": "2f0bbba8bc1eab44987ff35d8d09bac595aa2e0c07b52305114b9c10de2bb528"
+    },
+    "id_mldsa65": {
+      "blobSha256": "1cc21472d6ec2677a7a5bc63d3aec4ddcb69cbbcc45a69bba3335bd87a38c177",
+      "spkiSha256": "4843707af129ce4aa60704f476e9958bad56804bf41fd463b0caef72a271bdd0"
+    },
+    "id_mldsa87": {
+      "blobSha256": "27d9277689a95a600b6a153fde7c1f1045695b8a2a34478a79b9f8bc7cc7c181",
+      "spkiSha256": "44b9ddbedea26656907982640027bcc91f161ef9ced7f9b54150a6833f16739c"
+    },
+    "id_rsa": {
+      "blobSha256": "158d03883d5e368f6e3b1bef5ee0d19bcbc6bd5faacde65d6d3989b1f343a6d0",
+      "spkiSha256": "de94a3fc009efdbb68d48ca82b6cc97e2502b19bf7901e82dc79bbe797560d14"
+    }
+  },
+  "secrets": [
+    "principal-sentinel",
+    "keyid-sentinel",
+    "extension-sentinel",
+    "sentinel-extension",
+    "forced-sentinel",
+    "203.0.113.77",
+    "application-sentinel",
+    "private-section-sentinel",
+    "comment-",
+    "fixture-passphrase",
+    "xAKuJanrHAZmQpbpuz3dvrM8Q+3kNnl+8W43QYKEXABgb1/ZCTQUAAAAGmRldkBj",
+    "+uwemIbTEcooNAFkg8Lb5GaP4WQsWsPmd73gnUayjr1OaTsjKmB/VEcAAAAaZGV2",
+    "DxUnOnfsG8DGP8RKN/d3LX/n0S59sWHvCPpdhBHznwcFADqW9Gc6AAAAGmRldkBj"
+  ]
+}
