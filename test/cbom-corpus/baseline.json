@@ -369,15 +369,6 @@
     {
       "case": "kotlin-259",
       "variant": "default",
-      "type": "partial",
-      "key": "alg-md5-src-main-kotlin-demo-kpg-kt-14",
-      "detail": "file: expected src/main/kotlin/demo/Kpg.kt, found none; line: expected 14, found none",
-      "reason": "kosi records no occurrence for MD5, so the finding has no file or line.",
-      "issue": "https://github.com/cdxgen/cdxgen-plugins-bin/issues/259"
-    },
-    {
-      "case": "kotlin-259",
-      "variant": "default",
       "type": "rule-missed",
       "key": "PQC-010|alg-ml-kem-768-src-main-kotlin-demo-kpg-kt-20",
       "reason": "kosi 4.7.0 gives no asset for KeyPairGenerator, KeyAgreement and KEM calls. The rule has no component to fire on.",
@@ -404,16 +395,8 @@
       "variant": "default",
       "type": "partial",
       "key": "alg-aes-gcm-src-main-kotlin-demo-names-kt-20",
-      "detail": "file: expected src/main/kotlin/demo/Names.kt, found none; line: expected 20, found none; name: expected AESGCM, found AES",
-      "reason": "kosi findings carry no occurrence, so there is no file or line, and the GCM mode is left out of the name."
-    },
-    {
-      "case": "kotlin-negatives",
-      "variant": "default",
-      "type": "partial",
-      "key": "alg-sha-256-src-main-kotlin-demo-names-kt-16",
-      "detail": "file: expected src/main/kotlin/demo/Names.kt, found none; line: expected 16, found none",
-      "reason": "kosi findings carry no occurrence, so there is no file or line."
+      "detail": "name: expected AESGCM, found AES",
+      "reason": "The component keeps the GCM mode apart from the name."
     },
     {
       "case": "planted-code-python",

@@ -36,6 +36,16 @@ export declare function downgradeTagverFunctions(cryptoFunctions: string[]): {
  */
 export declare function unionOccurrences(occurrences: Object[]): Object[];
 /**
+ * Add the crypto components one analyzer found to those already known. An
+ * asset both name keeps one component, with the lines and the properties of
+ * both. What is known about the algorithm, and about a line, stays as it is.
+ *
+ * @param {object[]} known components, changed in place
+ * @param {object[]} found components to add
+ * @returns {object[]} known
+ */
+export declare function addCryptoComponents(known: object[], found: object[]): object[];
+/**
  * Rewrite every reference through the alias map. Exported for
  * trimComponents' alias safety net: a merge that drops a bom-ref (two
  * sightings of one package spelling their refs differently) must not leave
