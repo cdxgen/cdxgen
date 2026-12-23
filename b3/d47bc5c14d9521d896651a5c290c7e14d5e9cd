@@ -1,0 +1,29 @@
+docs/CBOM_CERTIFICATES.md
+  s_0006fa0aacffc5::t_7ec2df6c3606d2 212-232
+lib/inventory/cryptoAlgorithmFamily.js
+  s_0006fa0aacffc5::t_5b1b300a949806 4-5,283-289,295-355,363-385,501-504,514-517,1002,1004-1010
+lib/inventory/cryptoCurveNames.poku.js
+  s_0006fa0aacffc5::t_ba492d215d6caf 1-190
+lib/inventory/cryptoOrderBits.js
+  s_0006fa0aacffc5::t_09f2a39826eaae 3-4,34-39,46,58-59,117
+lib/inventory/pqcMigration.js
+  s_0006fa0aacffc5::t_c7b1b8d0d58cb3 51-54,243-246
+lib/stages/postgen/specVersionCompat.js
+  s_0006fa0aacffc5::t_2ad7d2add67eb8 696-698
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "b3d47bc5c14d9521d896651a5c290c7e14d5e9cd",
+  "prompts": {},
+  "sessions": {
+    "s_0006fa0aacffc5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d3c4075b-78ba-4fe0-9c8d-5a3ae8ca2085",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
