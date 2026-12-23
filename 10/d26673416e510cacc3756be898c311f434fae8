@@ -1,0 +1,24 @@
+lib/ecosystems/parsers-misc.poku.js
+  s_60fae8e9ad6def::t_24a1b64ebf0131 7012-7034,7036-7037
+  s_60fae8e9ad6def::t_24a8fe1f80573e 7035
+lib/ecosystems/parsers-misc.js
+  s_60fae8e9ad6def::t_a237f82da564e6 2319-2321,2330-2336,2339,2341-2345
+types/lib/ecosystems/parsers-misc.d.ts.map
+  s_60fae8e9ad6def::t_3896c66ab691c3 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "10d26673416e510cacc3756be898c311f434fae8",
+  "prompts": {},
+  "sessions": {
+    "s_60fae8e9ad6def": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4ba37edc-8fe6-42ca-add6-d3ffdcd2cd68",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
