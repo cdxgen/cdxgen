@@ -27,6 +27,8 @@ const KNOWN_GAPS = {
   bun: {
     "lib/cli/asar.poku.js": "asar extraction differs under bun",
     "lib/cli/degradation.poku.js": "spawns the node CLI directly",
+    "lib/cli/internalEgress.poku.js":
+      "records the requests of the node CLI through node's undici",
     "lib/core/parallel.poku.js":
       "worker threads are disabled outside node, so the fan-out assertions cannot hold",
     "lib/ecosystems/parsers-misc.poku.js": "parser output differs under bun",
@@ -48,9 +50,15 @@ const KNOWN_GAPS = {
       "spawns process.execPath directly, which under deno needs a run subcommand and permission flags",
     "bin/commands.poku.js":
       "spawns process.argv0 directly, which under deno needs a run subcommand and permission flags",
+    "bin/internalPackageEntryPoints.poku.js":
+      "spawns process.execPath directly, which under deno needs a run subcommand and permission flags",
     "bin/tracebom.poku.js":
       "spawns process.argv0 directly, which under deno needs a run subcommand and permission flags",
     "lib/cli/degradation.poku.js": "spawns the node CLI directly",
+    "lib/cli/egressReport.poku.js":
+      "spawns process.execPath directly, which under deno needs a run subcommand and permission flags",
+    "lib/cli/internalEgress.poku.js":
+      "records the requests of the node CLI through node's undici",
     "lib/core/parallel.poku.js":
       "worker threads are disabled outside node, so the fan-out assertions cannot hold",
     "lib/inventory/analyzer.poku.js":
