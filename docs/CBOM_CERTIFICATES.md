@@ -708,7 +708,12 @@ draft maps to SSH, which marks it post-quantum.
 read wherever they are in a rootfs, image or source directory. Only the key
 type and the key are read: host names, addresses, ports and hashed host fields
 never reach the BOM or the logs. A key of a `@cert-authority` or `@revoked`
-line carries `cdx:crypto:ssh:knownHostsMarker`. Certificate lines such as
+line carries `cdx:crypto:ssh:knownHostsMarker`. So does every key and
+certificate of a revoked-key file, marked `revoked`: a file named
+`revoked_keys`, or one that `RevokedKeys` in an `sshd_config` or
+`RevokedHostKeys` in an `ssh_config` names. A key that is also trusted
+elsewhere stays one component, with both places as occurrences and the marker.
+A binary key revocation list is not read. Certificate lines such as
 `ssh-ed25519-cert-v01@openssh.com` are not read.
 
 The reader walks a file line by line and stops at 20,000
