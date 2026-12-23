@@ -1,0 +1,203 @@
+{
+  "id": "planted-tls-hybrid-mlkem-config",
+  "title": "Hybrid ML-KEM key exchange chosen in openssl.cnf",
+  "types": [
+    "js"
+  ],
+  "producers": [
+    "config",
+    "trustinspector"
+  ],
+  "truth": "Labels and files of bobeleva/planted at 17ff82401baac0b7c7e4f880b3d4912034f7b6ff (Apache-2.0), with the changes named in third-party/planted/CHANGES.md. Checked with openssl pkey -text, openssl x509 -text and config(5).",
+  "requires": [
+    "trustinspector"
+  ],
+  "variants": [
+    "trustinspector",
+    "certificate-reader"
+  ],
+  "labels": [
+    {
+      "id": "tls-group-x25519mlkem768-etc-planted-openssl-cnf",
+      "kind": "protocol-setting",
+      "name": "X25519MLKEM768",
+      "protocol": "tls",
+      "setting": "group",
+      "file": "etc/planted/openssl.cnf",
+      "line": 11,
+      "quantumVulnerable": false,
+      "producers": [
+        "config"
+      ]
+    },
+    {
+      "id": "tls-group-x25519-etc-planted-openssl-cnf",
+      "kind": "protocol-setting",
+      "name": "X25519",
+      "protocol": "tls",
+      "setting": "group",
+      "file": "etc/planted/openssl.cnf",
+      "line": 11,
+      "quantumVulnerable": true,
+      "producers": [
+        "config"
+      ]
+    },
+    {
+      "id": "tls-version-1-3-etc-planted-openssl-cnf",
+      "kind": "protocol-setting",
+      "name": "1.3",
+      "protocol": "tls",
+      "setting": "version",
+      "file": "etc/planted/openssl.cnf",
+      "line": 10,
+      "producers": [
+        "config"
+      ]
+    },
+    {
+      "id": "alg-x25519mlkem768-etc-planted-openssl-cnf",
+      "kind": "algorithm",
+      "name": "X25519MLKEM768",
+      "file": "etc/planted/openssl.cnf",
+      "quantumVulnerable": false,
+      "optional": true
+    },
+    {
+      "id": "alg-x25519-etc-planted-openssl-cnf",
+      "kind": "algorithm",
+      "name": "X25519",
+      "file": "etc/planted/openssl.cnf",
+      "oid": "1.3.101.110",
+      "curve": "X25519",
+      "quantumVulnerable": true,
+      "optional": true
+    },
+    {
+      "id": "key-private-ec-p256-etc-tls-server-key",
+      "kind": "key",
+      "name": "EC-P256",
+      "keyType": "private",
+      "file": "etc/tls/server.key",
+      "size": 256,
+      "curve": "P256",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "alg-ec-p256-etc-tls-server-key",
+      "kind": "algorithm",
+      "name": "EC-P256",
+      "file": "etc/tls/server.key",
+      "oid": "1.2.840.10045.2.1",
+      "curve": "P256",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "cert-planted-tls-hybrid-mlkem-config-etc-tls-server-crt",
+      "kind": "certificate",
+      "name": "planted-tls-hybrid-mlkem-config",
+      "file": "etc/tls/server.crt",
+      "subjectKey": "EC-P256",
+      "signature": "ECDSA-SHA256",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "key-public-ec-p256-etc-tls-server-crt",
+      "kind": "key",
+      "name": "EC-P256",
+      "keyType": "public",
+      "file": "etc/tls/server.crt",
+      "size": 256,
+      "curve": "P256",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "alg-ec-p256-etc-tls-server-crt",
+      "kind": "algorithm",
+      "name": "EC-P256",
+      "file": "etc/tls/server.crt",
+      "oid": "1.2.840.10045.2.1",
+      "curve": "P256",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "alg-ecdsa-sha256-etc-tls-server-crt",
+      "kind": "algorithm",
+      "name": "ECDSA-SHA256",
+      "file": "etc/tls/server.crt",
+      "oid": "1.2.840.10045.4.3.2",
+      "quantumVulnerable": true
+    }
+  ],
+  "rules": [
+    {
+      "rule": "PQC-004",
+      "labels": [
+        "tls-group-x25519mlkem768-etc-planted-openssl-cnf",
+        "tls-group-x25519-etc-planted-openssl-cnf"
+      ],
+      "note": "X25519 stays beside the hybrid group."
+    },
+    {
+      "rule": "PQC-006",
+      "labels": [
+        "cert-planted-tls-hybrid-mlkem-config-etc-tls-server-crt"
+      ],
+      "note": "A CA certificate with a P-256 key that expires in 2036."
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-x25519mlkem768-etc-planted-openssl-cnf"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-x25519-etc-planted-openssl-cnf"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "key-private-ec-p256-etc-tls-server-key"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-ec-p256-etc-tls-server-key"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "cert-planted-tls-hybrid-mlkem-config-etc-tls-server-crt"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "key-public-ec-p256-etc-tls-server-crt"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-ec-p256-etc-tls-server-crt"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-ecdsa-sha256-etc-tls-server-crt"
+      ],
+      "optional": true
+    }
+  ]
+}
