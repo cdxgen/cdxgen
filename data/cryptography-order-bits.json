@@ -1,0 +1,1268 @@
+{
+  "$schema": "./cryptography-order-bits.schema.json",
+  "lastUpdated": "2026-12-23",
+  "$comment": "The order size in bits of the curves of cryptography-defs.json and of the named finite-field Diffie-Hellman groups (cdxgen/cdxgen#5065). This file lies beside cryptography-defs.json because that file is a verbatim copy of the CycloneDX registry. orderBits is the bit length of n, the prime order of the subgroup the base point generates (n in SEC 1, L in RFC 8032, q for a finite-field group), which is the modulus of signature scalar arithmetic. For a curve with cofactor h it is not the size of the whole group, whose order is h times n: Ed25519 and Curve25519 are 253. Curves that OpenSSL carries were read from OpenSSL. The other curve values were transcribed from the Standard curve database (https://neuromancer.sk/std/, MIT licence, commit f2611a6b5ea7f0cd30fa804a94e56f83848b3880) of the named source document, after checking that n is prime and that h times n lies within the Hasse bound of the field. A group or curve with no published order is left out.",
+  "sources": {
+    "Aranha-2011": {
+      "document": "Faster Explicit Formulas for Computing Pairings over Ordinary Curves",
+      "url": "https://www.iacr.org/archive/eurocrypt2011/66320047/66320047.pdf"
+    },
+    "BADA55": {
+      "document": "How to manipulate curve standards: a white paper for the black hat",
+      "url": "https://bada55.cr.yp.to/bada55-20150927.pdf"
+    },
+    "Bandersnatch-post": {
+      "document": "Introducing Bandersnatch, a fast elliptic curve built over the BLS12-381 scalar field",
+      "url": "https://ethresear.ch/t/introducing-bandersnatch-a-fast-elliptic-curve-built-over-the-bls12-381-scalar-field/9957"
+    },
+    "Curve41417-slides": {
+      "document": "Security dangers of the NIST curves",
+      "url": "https://cr.yp.to/talks/2013.09.16/slides-djb-20130916-a4.pdf"
+    },
+    "FIPS186-4": {
+      "document": "FIPS 186-4, Appendix D",
+      "url": "https://doi.org/10.6028/NIST.FIPS.186-4"
+    },
+    "GOST-R-34.10-2012": {
+      "document": "GOST R 34.10-2012, Appendix A, second example, as transcribed by the Standard curve database",
+      "url": "https://github.com/J08nY/std-curves/blob/f2611a6b5ea7f0cd30fa804a94e56f83848b3880/gost/curves.json"
+    },
+    "ISO-IEC-15946-5": {
+      "document": "ISO/IEC 15946-5:2013 - Information technology \u2014 Security techniques \u2014 Cryptographic techniques based on elliptic curves \u2014 Part 5: Elliptic curve generation",
+      "url": "https://www.iso.org/standard/80241.html"
+    },
+    "JORF-FRP256v1": {
+      "document": "Avis relatif aux param\u00e8tres de courbes elliptiques d\u00e9finis par l'Etat fran\u00e7ais",
+      "url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000024668816"
+    },
+    "JubJub-Zcash": {
+      "document": "Zcash",
+      "url": "https://z.cash/technology/jubjub/"
+    },
+    "MIRACL": {
+      "document": "MIRACL Standard Curves",
+      "url": "https://github.com/miracl/MIRACL/blob/master/docs/miracl-explained/miracl-standard-curves.md"
+    },
+    "MNT-examples": {
+      "document": "New explicit conditions of elliptic curve traces for FR-reduction",
+      "url": "https://dspace.jaist.ac.jp/dspace/bitstream/10119/4432/1/73-48.pdf"
+    },
+    "Million-Dollar-Curve": {
+      "document": "Trap Me If You Can: Million Dollar Curve",
+      "url": "https://cryptoexperts.github.io/million-dollar-curve/specifications/2016-02-01_trap-me-if-you-can.pdf"
+    },
+    "Pasta-curves": {
+      "document": "The Pasta Curves for Halo 2 and Beyond",
+      "url": "https://electriccoin.co/blog/the-pasta-curves-for-halo-2-and-beyond/"
+    },
+    "RELIC": {
+      "document": "RELIC: Efficient LIbrary for Cryptography",
+      "url": "https://github.com/relic-toolkit/relic"
+    },
+    "RFC2409": {
+      "document": "RFC 2409, section 6 (the RFC states the order of the whole group; the order of the prime subgroup is that order divided by the cofactor, as OpenSSL carries it)",
+      "url": "https://www.rfc-editor.org/rfc/rfc2409"
+    },
+    "RFC2412": {
+      "document": "RFC 2412, Appendix E (safe primes, q = (p - 1) / 2)",
+      "url": "https://www.rfc-editor.org/rfc/rfc2412"
+    },
+    "RFC4357": {
+      "document": "RFC 4357, section 11.4",
+      "url": "https://www.rfc-editor.org/rfc/rfc4357"
+    },
+    "RFC5114": {
+      "document": "RFC 5114, section 2",
+      "url": "https://www.rfc-editor.org/rfc/rfc5114"
+    },
+    "RFC5639": {
+      "document": "RFC 5639",
+      "url": "https://www.rfc-editor.org/rfc/rfc5639"
+    },
+    "RFC5832": {
+      "document": "RFC 5832, section 7.1",
+      "url": "https://www.rfc-editor.org/rfc/rfc5832"
+    },
+    "RFC7748": {
+      "document": "RFC 7748, section 4",
+      "url": "https://www.rfc-editor.org/rfc/rfc7748"
+    },
+    "RFC7836": {
+      "document": "RFC 7836, Appendix A",
+      "url": "https://www.rfc-editor.org/rfc/rfc7836"
+    },
+    "RFC7919": {
+      "document": "RFC 7919, Appendix A (q = (p - 1) / 2)",
+      "url": "https://www.rfc-editor.org/rfc/rfc7919"
+    },
+    "RFC8032": {
+      "document": "RFC 8032, section 5",
+      "url": "https://www.rfc-editor.org/rfc/rfc8032"
+    },
+    "SEC2-v1": {
+      "document": "SEC 2: Recommended Elliptic Curve Domain Parameters, version 1.0",
+      "url": "https://www.secg.org/SEC2-Ver-1.0.pdf"
+    },
+    "SEC2-v2": {
+      "document": "SEC 2: Recommended Elliptic Curve Domain Parameters, version 2.0",
+      "url": "https://www.secg.org/sec2-v2.pdf"
+    },
+    "SP800-56A": {
+      "document": "NIST SP 800-56A Rev. 3, Appendix D (safe-prime groups, q = (p - 1) / 2)",
+      "url": "https://doi.org/10.6028/NIST.SP.800-56Ar3"
+    },
+    "Tweedle": {
+      "document": "Tweedledum/Tweedledee supporting evidence",
+      "url": "https://github.com/daira/tweedle"
+    },
+    "Wireless-Application-Protocol-Wireless-Transport-Layer-Security-Specification": {
+      "document": "Wireless Application Protocol Wireless Transport Layer Security Specification",
+      "url": "https://www.wapforum.org/tech/documents/WAP-199-WTLS-20000218-a.pdf"
+    },
+    "X9.62": {
+      "document": "ANSI X9.62-1998, example curves",
+      "url": "https://webstore.ansi.org/standards/ascx9/ansix9621998"
+    },
+    "X9.63": {
+      "document": "ANSI X9.63, example curves",
+      "url": "https://webstore.ansi.org/standards/ascx9/ansix9632011r2017"
+    },
+    "ZCash-protocol": {
+      "document": "ZCash Protocol Specification",
+      "url": "https://zips.z.cash/protocol/protocol.pdf"
+    },
+    "draft-black-numscurves-02": {
+      "document": "Elliptic Curve Cryptography (ECC) Nothing Up My Sleeve (NUMS) Curves and Curve Generation",
+      "url": "https://tools.ietf.org/html/draft-black-numscurves-02"
+    },
+    "draft-shen-sm2-ecdsa-02": {
+      "document": "SM2 Digital Signature Algorithm",
+      "url": "https://datatracker.ietf.org/doc/html/draft-shen-sm2-ecdsa-02"
+    },
+    "ePrint-2010/354": {
+      "document": "High-Speed Software Implementation of the Optimal Ate Pairing over Barreto\u2013Naehrig Curves",
+      "url": "https://eprint.iacr.org/2010/354"
+    },
+    "ePrint-2010/429": {
+      "document": "A Family of Implementation-Friendly BN Elliptic Curves",
+      "url": "https://eprint.iacr.org/2010/429"
+    },
+    "ePrint-2013/325": {
+      "document": "Elligator: Elliptic-curve points indistinguishable from uniform random strings",
+      "url": "https://eprint.iacr.org/2013/325"
+    },
+    "ePrint-2013/647": {
+      "document": "A note on high-security general-purpose elliptic curves",
+      "url": "https://eprint.iacr.org/2013/647"
+    },
+    "ePrint-2014/130": {
+      "document": "Selecting Elliptic Curves for Cryptography: An Efficiency and Security Analysis",
+      "url": "https://eprint.iacr.org/2014/130"
+    },
+    "ePrint-2015/565": {
+      "document": "FourQ: four-dimensional decompositions on a Q-curve over the Mersenne prime",
+      "url": "https://eprint.iacr.org/2015/565"
+    },
+    "ePrint-2018/962": {
+      "document": "Zexe: Enabling Decentralized Private Computation",
+      "url": "https://eprint.iacr.org/2018/962"
+    },
+    "ePrint-2021/1183": {
+      "document": "ZKAttest: Ring and Group Signatures for existing ECDSA keys",
+      "url": "https://eprint.iacr.org/2021/1183"
+    }
+  },
+  "ellipticCurves": {
+    "anssi/FRP256v1": {
+      "orderBits": 256,
+      "source": "JORF-FRP256v1"
+    },
+    "bls/BLS12-377": {
+      "orderBits": 253,
+      "source": "ePrint-2018/962"
+    },
+    "bls/BLS12-381": {
+      "orderBits": 255,
+      "source": "ZCash-protocol"
+    },
+    "bls/BLS12-446": {
+      "orderBits": 299,
+      "source": "RELIC"
+    },
+    "bls/BLS12-455": {
+      "orderBits": 305,
+      "source": "RELIC"
+    },
+    "bls/BLS12-638": {
+      "orderBits": 427,
+      "source": "RELIC"
+    },
+    "bls/BLS24-477": {
+      "orderBits": 383,
+      "source": "RELIC"
+    },
+    "bls/Bandersnatch": {
+      "orderBits": 253,
+      "source": "Bandersnatch-post"
+    },
+    "bn/bn158": {
+      "orderBits": 158,
+      "source": "ePrint-2010/429"
+    },
+    "bn/bn190": {
+      "orderBits": 190,
+      "source": "ePrint-2010/429"
+    },
+    "bn/bn222": {
+      "orderBits": 222,
+      "source": "ePrint-2010/429"
+    },
+    "bn/bn254": {
+      "orderBits": 254,
+      "source": "ePrint-2010/429"
+    },
+    "bn/bn286": {
+      "orderBits": 286,
+      "source": "ePrint-2010/429"
+    },
+    "bn/bn318": {
+      "orderBits": 318,
+      "source": "ePrint-2010/429"
+    },
+    "bn/bn350": {
+      "orderBits": 350,
+      "source": "ePrint-2010/429"
+    },
+    "bn/bn382": {
+      "orderBits": 382,
+      "source": "ePrint-2010/429"
+    },
+    "bn/bn414": {
+      "orderBits": 414,
+      "source": "ePrint-2010/429"
+    },
+    "bn/bn446": {
+      "orderBits": 446,
+      "source": "ePrint-2010/429"
+    },
+    "bn/bn478": {
+      "orderBits": 478,
+      "source": "ePrint-2010/429"
+    },
+    "bn/bn510": {
+      "orderBits": 510,
+      "source": "ePrint-2010/429"
+    },
+    "bn/bn542": {
+      "orderBits": 542,
+      "source": "ePrint-2010/429"
+    },
+    "bn/bn574": {
+      "orderBits": 574,
+      "source": "ePrint-2010/429"
+    },
+    "bn/bn606": {
+      "orderBits": 606,
+      "source": "ePrint-2010/429"
+    },
+    "bn/bn638": {
+      "orderBits": 638,
+      "source": "ePrint-2010/429"
+    },
+    "brainpool/brainpoolP160r1": {
+      "orderBits": 160,
+      "source": "RFC5639"
+    },
+    "brainpool/brainpoolP160t1": {
+      "orderBits": 160,
+      "source": "RFC5639"
+    },
+    "brainpool/brainpoolP192r1": {
+      "orderBits": 192,
+      "source": "RFC5639"
+    },
+    "brainpool/brainpoolP192t1": {
+      "orderBits": 192,
+      "source": "RFC5639"
+    },
+    "brainpool/brainpoolP224r1": {
+      "orderBits": 224,
+      "source": "RFC5639"
+    },
+    "brainpool/brainpoolP224t1": {
+      "orderBits": 224,
+      "source": "RFC5639"
+    },
+    "brainpool/brainpoolP256r1": {
+      "orderBits": 256,
+      "source": "RFC5639"
+    },
+    "brainpool/brainpoolP256t1": {
+      "orderBits": 256,
+      "source": "RFC5639"
+    },
+    "brainpool/brainpoolP320r1": {
+      "orderBits": 320,
+      "source": "RFC5639"
+    },
+    "brainpool/brainpoolP320t1": {
+      "orderBits": 320,
+      "source": "RFC5639"
+    },
+    "brainpool/brainpoolP384r1": {
+      "orderBits": 384,
+      "source": "RFC5639"
+    },
+    "brainpool/brainpoolP384t1": {
+      "orderBits": 384,
+      "source": "RFC5639"
+    },
+    "brainpool/brainpoolP512r1": {
+      "orderBits": 512,
+      "source": "RFC5639"
+    },
+    "brainpool/brainpoolP512t1": {
+      "orderBits": 512,
+      "source": "RFC5639"
+    },
+    "gost/gost256": {
+      "orderBits": 256,
+      "source": "RFC5832"
+    },
+    "gost/gost512": {
+      "orderBits": 511,
+      "source": "GOST-R-34.10-2012"
+    },
+    "gost/id-GostR3410-2001-CryptoPro-A-ParamSet": {
+      "orderBits": 256,
+      "source": "RFC4357"
+    },
+    "gost/id-GostR3410-2001-CryptoPro-B-ParamSet": {
+      "orderBits": 256,
+      "source": "RFC4357"
+    },
+    "gost/id-GostR3410-2001-CryptoPro-C-ParamSet": {
+      "orderBits": 256,
+      "source": "RFC4357"
+    },
+    "gost/id-tc26-gost-3410-12-512-paramSetA": {
+      "orderBits": 512,
+      "source": "RFC7836"
+    },
+    "gost/id-tc26-gost-3410-12-512-paramSetB": {
+      "orderBits": 512,
+      "source": "RFC7836"
+    },
+    "gost/id-tc26-gost-3410-2012-256-paramSetA": {
+      "orderBits": 255,
+      "source": "RFC7836"
+    },
+    "gost/id-tc26-gost-3410-2012-512-paramSetC": {
+      "orderBits": 510,
+      "source": "RFC7836"
+    },
+    "mnt/mnt1": {
+      "orderBits": 156,
+      "source": "MNT-examples"
+    },
+    "mnt/mnt2/1": {
+      "orderBits": 159,
+      "source": "MNT-examples"
+    },
+    "mnt/mnt2/2": {
+      "orderBits": 159,
+      "source": "MNT-examples"
+    },
+    "mnt/mnt3/1": {
+      "orderBits": 160,
+      "source": "MNT-examples"
+    },
+    "mnt/mnt3/2": {
+      "orderBits": 160,
+      "source": "MNT-examples"
+    },
+    "mnt/mnt3/3": {
+      "orderBits": 160,
+      "source": "MNT-examples"
+    },
+    "mnt/mnt4": {
+      "orderBits": 240,
+      "source": "MNT-examples"
+    },
+    "mnt/mnt5/1": {
+      "orderBits": 240,
+      "source": "MNT-examples"
+    },
+    "mnt/mnt5/2": {
+      "orderBits": 240,
+      "source": "MNT-examples"
+    },
+    "mnt/mnt5/3": {
+      "orderBits": 240,
+      "source": "MNT-examples"
+    },
+    "nist/B-163": {
+      "orderBits": 163,
+      "source": "FIPS186-4"
+    },
+    "nist/B-233": {
+      "orderBits": 233,
+      "source": "FIPS186-4"
+    },
+    "nist/B-283": {
+      "orderBits": 282,
+      "source": "FIPS186-4"
+    },
+    "nist/B-409": {
+      "orderBits": 409,
+      "source": "FIPS186-4"
+    },
+    "nist/B-571": {
+      "orderBits": 570,
+      "source": "FIPS186-4"
+    },
+    "nist/K-163": {
+      "orderBits": 163,
+      "source": "FIPS186-4"
+    },
+    "nist/K-233": {
+      "orderBits": 232,
+      "source": "FIPS186-4"
+    },
+    "nist/K-283": {
+      "orderBits": 281,
+      "source": "FIPS186-4"
+    },
+    "nist/K-409": {
+      "orderBits": 407,
+      "source": "FIPS186-4"
+    },
+    "nist/K-571": {
+      "orderBits": 570,
+      "source": "FIPS186-4"
+    },
+    "nist/P-192": {
+      "orderBits": 192,
+      "source": "FIPS186-4"
+    },
+    "nist/P-224": {
+      "orderBits": 224,
+      "source": "FIPS186-4"
+    },
+    "nist/P-256": {
+      "orderBits": 256,
+      "source": "FIPS186-4"
+    },
+    "nist/P-384": {
+      "orderBits": 384,
+      "source": "FIPS186-4"
+    },
+    "nist/P-521": {
+      "orderBits": 521,
+      "source": "FIPS186-4"
+    },
+    "nums/ed-254-mont": {
+      "orderBits": 252,
+      "source": "ePrint-2014/130"
+    },
+    "nums/ed-255-mers": {
+      "orderBits": 253,
+      "source": "ePrint-2014/130"
+    },
+    "nums/ed-256-mont": {
+      "orderBits": 254,
+      "source": "ePrint-2014/130"
+    },
+    "nums/ed-382-mont": {
+      "orderBits": 380,
+      "source": "ePrint-2014/130"
+    },
+    "nums/ed-383-mers": {
+      "orderBits": 381,
+      "source": "ePrint-2014/130"
+    },
+    "nums/ed-384-mont": {
+      "orderBits": 382,
+      "source": "ePrint-2014/130"
+    },
+    "nums/ed-510-mont": {
+      "orderBits": 508,
+      "source": "ePrint-2014/130"
+    },
+    "nums/ed-511-mers": {
+      "orderBits": 509,
+      "source": "ePrint-2014/130"
+    },
+    "nums/ed-512-mont": {
+      "orderBits": 510,
+      "source": "ePrint-2014/130"
+    },
+    "nums/numsp256d1": {
+      "orderBits": 256,
+      "source": "draft-black-numscurves-02"
+    },
+    "nums/numsp256t1": {
+      "orderBits": 254,
+      "source": "draft-black-numscurves-02"
+    },
+    "nums/numsp384d1": {
+      "orderBits": 384,
+      "source": "draft-black-numscurves-02"
+    },
+    "nums/numsp384t1": {
+      "orderBits": 382,
+      "source": "draft-black-numscurves-02"
+    },
+    "nums/numsp512d1": {
+      "orderBits": 512,
+      "source": "draft-black-numscurves-02"
+    },
+    "nums/numsp512t1": {
+      "orderBits": 510,
+      "source": "draft-black-numscurves-02"
+    },
+    "nums/w-254-mont": {
+      "orderBits": 254,
+      "source": "ePrint-2014/130"
+    },
+    "nums/w-255-mers": {
+      "orderBits": 255,
+      "source": "ePrint-2014/130"
+    },
+    "nums/w-256-mont": {
+      "orderBits": 256,
+      "source": "ePrint-2014/130"
+    },
+    "nums/w-382-mont": {
+      "orderBits": 382,
+      "source": "ePrint-2014/130"
+    },
+    "nums/w-383-mers": {
+      "orderBits": 383,
+      "source": "ePrint-2014/130"
+    },
+    "nums/w-384-mont": {
+      "orderBits": 384,
+      "source": "ePrint-2014/130"
+    },
+    "nums/w-510-mont": {
+      "orderBits": 510,
+      "source": "ePrint-2014/130"
+    },
+    "nums/w-511-mers": {
+      "orderBits": 511,
+      "source": "ePrint-2014/130"
+    },
+    "nums/w-512-mont": {
+      "orderBits": 512,
+      "source": "ePrint-2014/130"
+    },
+    "oakley/192-bit Random ECP Group": {
+      "orderBits": 192,
+      "source": "RFC5114"
+    },
+    "oakley/224-bit Random ECP Group": {
+      "orderBits": 224,
+      "source": "RFC5114"
+    },
+    "oakley/256-bit Random ECP Group": {
+      "orderBits": 256,
+      "source": "RFC5114"
+    },
+    "oakley/384-bit Random ECP Group": {
+      "orderBits": 384,
+      "source": "RFC5114"
+    },
+    "oakley/521-bit Random ECP Group": {
+      "orderBits": 521,
+      "source": "RFC5114"
+    },
+    "oakley/Oakley Group 3": {
+      "orderBits": 154,
+      "source": "RFC2409"
+    },
+    "oakley/Oakley Group 4": {
+      "orderBits": 184,
+      "source": "RFC2409"
+    },
+    "oscaa/SM2": {
+      "orderBits": 256,
+      "source": "draft-shen-sm2-ecdsa-02"
+    },
+    "other/BADA55-R-256": {
+      "orderBits": 256,
+      "source": "BADA55"
+    },
+    "other/BADA55-VPR-224": {
+      "orderBits": 224,
+      "source": "BADA55"
+    },
+    "other/BADA55-VPR2-224": {
+      "orderBits": 224,
+      "source": "BADA55"
+    },
+    "other/BADA55-VR-224": {
+      "orderBits": 224,
+      "source": "BADA55"
+    },
+    "other/BADA55-VR-256": {
+      "orderBits": 256,
+      "source": "BADA55"
+    },
+    "other/BADA55-VR-384": {
+      "orderBits": 384,
+      "source": "BADA55"
+    },
+    "other/Curve1174": {
+      "orderBits": 249,
+      "source": "ePrint-2013/325"
+    },
+    "other/Curve22103": {
+      "orderBits": 218,
+      "source": "RELIC"
+    },
+    "other/Curve25519": {
+      "orderBits": 253,
+      "source": "RFC7748"
+    },
+    "other/Curve383187": {
+      "orderBits": 381,
+      "source": "ePrint-2013/647"
+    },
+    "other/Curve41417": {
+      "orderBits": 411,
+      "source": "Curve41417-slides"
+    },
+    "other/Curve4417": {
+      "orderBits": 224,
+      "source": "RELIC"
+    },
+    "other/Curve448": {
+      "orderBits": 446,
+      "source": "RFC7748"
+    },
+    "other/Curve67254": {
+      "orderBits": 380,
+      "source": "RELIC"
+    },
+    "other/E-222": {
+      "orderBits": 220,
+      "source": "ePrint-2013/647"
+    },
+    "other/E-382": {
+      "orderBits": 380,
+      "source": "ePrint-2013/647"
+    },
+    "other/E-521": {
+      "orderBits": 519,
+      "source": "ePrint-2013/647"
+    },
+    "other/Ed25519": {
+      "orderBits": 253,
+      "source": "RFC8032"
+    },
+    "other/Ed448": {
+      "orderBits": 446,
+      "source": "RFC8032"
+    },
+    "other/Ed448-Goldilocks": {
+      "orderBits": 446,
+      "source": "RFC7748"
+    },
+    "other/FourQ": {
+      "orderBits": 246,
+      "source": "ePrint-2015/565"
+    },
+    "other/Fp224BN": {
+      "orderBits": 224,
+      "source": "ISO-IEC-15946-5"
+    },
+    "other/Fp254BNa": {
+      "orderBits": 254,
+      "source": "ePrint-2010/354"
+    },
+    "other/Fp254BNb": {
+      "orderBits": 254,
+      "source": "Aranha-2011"
+    },
+    "other/Fp254n2BNa": {
+      "orderBits": 254,
+      "source": "ePrint-2010/354"
+    },
+    "other/Fp256BN": {
+      "orderBits": 256,
+      "source": "ISO-IEC-15946-5"
+    },
+    "other/Fp384BN": {
+      "orderBits": 384,
+      "source": "ISO-IEC-15946-5"
+    },
+    "other/Fp512BN": {
+      "orderBits": 512,
+      "source": "ISO-IEC-15946-5"
+    },
+    "other/JubJub": {
+      "orderBits": 252,
+      "source": "JubJub-Zcash"
+    },
+    "other/M-221": {
+      "orderBits": 219,
+      "source": "ePrint-2013/647"
+    },
+    "other/M-383": {
+      "orderBits": 381,
+      "source": "ePrint-2013/647"
+    },
+    "other/M-511": {
+      "orderBits": 509,
+      "source": "ePrint-2013/647"
+    },
+    "other/MDC201601": {
+      "orderBits": 254,
+      "source": "Million-Dollar-Curve"
+    },
+    "other/Pallas": {
+      "orderBits": 255,
+      "source": "Pasta-curves"
+    },
+    "other/Tom-256": {
+      "orderBits": 256,
+      "source": "ePrint-2021/1183"
+    },
+    "other/Tom-384": {
+      "orderBits": 384,
+      "source": "ePrint-2021/1183"
+    },
+    "other/Tom-521": {
+      "orderBits": 521,
+      "source": "ePrint-2021/1183"
+    },
+    "other/Tweedledee": {
+      "orderBits": 255,
+      "source": "Tweedle"
+    },
+    "other/Tweedledum": {
+      "orderBits": 255,
+      "source": "Tweedle"
+    },
+    "other/Vesta": {
+      "orderBits": 255,
+      "source": "Pasta-curves"
+    },
+    "other/ssc-160": {
+      "orderBits": 160,
+      "source": "MIRACL"
+    },
+    "other/ssc-192": {
+      "orderBits": 192,
+      "source": "MIRACL"
+    },
+    "other/ssc-224": {
+      "orderBits": 224,
+      "source": "MIRACL"
+    },
+    "other/ssc-256": {
+      "orderBits": 256,
+      "source": "MIRACL"
+    },
+    "other/ssc-288": {
+      "orderBits": 288,
+      "source": "MIRACL"
+    },
+    "other/ssc-320": {
+      "orderBits": 320,
+      "source": "MIRACL"
+    },
+    "other/ssc-384": {
+      "orderBits": 384,
+      "source": "MIRACL"
+    },
+    "other/ssc-512": {
+      "orderBits": 512,
+      "source": "MIRACL"
+    },
+    "secg/secp112r1": {
+      "orderBits": 112,
+      "source": "SEC2-v1"
+    },
+    "secg/secp112r2": {
+      "orderBits": 110,
+      "source": "SEC2-v1"
+    },
+    "secg/secp128r1": {
+      "orderBits": 128,
+      "source": "SEC2-v1"
+    },
+    "secg/secp128r2": {
+      "orderBits": 126,
+      "source": "SEC2-v1"
+    },
+    "secg/secp160k1": {
+      "orderBits": 161,
+      "source": "SEC2-v1"
+    },
+    "secg/secp160r1": {
+      "orderBits": 161,
+      "source": "SEC2-v1"
+    },
+    "secg/secp160r2": {
+      "orderBits": 161,
+      "source": "SEC2-v1"
+    },
+    "secg/secp192k1": {
+      "orderBits": 192,
+      "source": "SEC2-v2"
+    },
+    "secg/secp192r1": {
+      "orderBits": 192,
+      "source": "SEC2-v2"
+    },
+    "secg/secp224k1": {
+      "orderBits": 225,
+      "source": "SEC2-v2"
+    },
+    "secg/secp224r1": {
+      "orderBits": 224,
+      "source": "SEC2-v2"
+    },
+    "secg/secp256k1": {
+      "orderBits": 256,
+      "source": "SEC2-v2"
+    },
+    "secg/secp256r1": {
+      "orderBits": 256,
+      "source": "SEC2-v2"
+    },
+    "secg/secp384r1": {
+      "orderBits": 384,
+      "source": "SEC2-v2"
+    },
+    "secg/secp521r1": {
+      "orderBits": 521,
+      "source": "SEC2-v2"
+    },
+    "secg/sect113r1": {
+      "orderBits": 113,
+      "source": "SEC2-v1"
+    },
+    "secg/sect113r2": {
+      "orderBits": 113,
+      "source": "SEC2-v1"
+    },
+    "secg/sect131r1": {
+      "orderBits": 131,
+      "source": "SEC2-v1"
+    },
+    "secg/sect131r2": {
+      "orderBits": 131,
+      "source": "SEC2-v1"
+    },
+    "secg/sect163k1": {
+      "orderBits": 163,
+      "source": "SEC2-v2"
+    },
+    "secg/sect163r1": {
+      "orderBits": 162,
+      "source": "SEC2-v2"
+    },
+    "secg/sect163r2": {
+      "orderBits": 163,
+      "source": "SEC2-v2"
+    },
+    "secg/sect193r1": {
+      "orderBits": 193,
+      "source": "SEC2-v1"
+    },
+    "secg/sect193r2": {
+      "orderBits": 193,
+      "source": "SEC2-v1"
+    },
+    "secg/sect233k1": {
+      "orderBits": 232,
+      "source": "SEC2-v2"
+    },
+    "secg/sect233r1": {
+      "orderBits": 233,
+      "source": "SEC2-v2"
+    },
+    "secg/sect239k1": {
+      "orderBits": 238,
+      "source": "SEC2-v2"
+    },
+    "secg/sect283k1": {
+      "orderBits": 281,
+      "source": "SEC2-v2"
+    },
+    "secg/sect283r1": {
+      "orderBits": 282,
+      "source": "SEC2-v2"
+    },
+    "secg/sect409k1": {
+      "orderBits": 407,
+      "source": "SEC2-v2"
+    },
+    "secg/sect409r1": {
+      "orderBits": 409,
+      "source": "SEC2-v2"
+    },
+    "secg/sect571k1": {
+      "orderBits": 570,
+      "source": "SEC2-v2"
+    },
+    "secg/sect571r1": {
+      "orderBits": 570,
+      "source": "SEC2-v2"
+    },
+    "wtls/wap-wsg-idm-ecid-wtls1": {
+      "orderBits": 112,
+      "source": "Wireless-Application-Protocol-Wireless-Transport-Layer-Security-Specification"
+    },
+    "wtls/wap-wsg-idm-ecid-wtls10": {
+      "orderBits": 232,
+      "source": "Wireless-Application-Protocol-Wireless-Transport-Layer-Security-Specification"
+    },
+    "wtls/wap-wsg-idm-ecid-wtls11": {
+      "orderBits": 233,
+      "source": "Wireless-Application-Protocol-Wireless-Transport-Layer-Security-Specification"
+    },
+    "wtls/wap-wsg-idm-ecid-wtls12": {
+      "orderBits": 224,
+      "source": "Wireless-Application-Protocol-Wireless-Transport-Layer-Security-Specification"
+    },
+    "wtls/wap-wsg-idm-ecid-wtls3": {
+      "orderBits": 163,
+      "source": "Wireless-Application-Protocol-Wireless-Transport-Layer-Security-Specification"
+    },
+    "wtls/wap-wsg-idm-ecid-wtls4": {
+      "orderBits": 113,
+      "source": "Wireless-Application-Protocol-Wireless-Transport-Layer-Security-Specification"
+    },
+    "wtls/wap-wsg-idm-ecid-wtls5": {
+      "orderBits": 163,
+      "source": "Wireless-Application-Protocol-Wireless-Transport-Layer-Security-Specification"
+    },
+    "wtls/wap-wsg-idm-ecid-wtls6": {
+      "orderBits": 112,
+      "source": "Wireless-Application-Protocol-Wireless-Transport-Layer-Security-Specification"
+    },
+    "wtls/wap-wsg-idm-ecid-wtls7": {
+      "orderBits": 161,
+      "source": "Wireless-Application-Protocol-Wireless-Transport-Layer-Security-Specification"
+    },
+    "wtls/wap-wsg-idm-ecid-wtls8": {
+      "orderBits": 113,
+      "source": "Wireless-Application-Protocol-Wireless-Transport-Layer-Security-Specification"
+    },
+    "wtls/wap-wsg-idm-ecid-wtls9": {
+      "orderBits": 161,
+      "source": "Wireless-Application-Protocol-Wireless-Transport-Layer-Security-Specification"
+    },
+    "x962/c2onb191v4": {
+      "orderBits": 191,
+      "source": "X9.62"
+    },
+    "x962/c2onb191v5": {
+      "orderBits": 188,
+      "source": "X9.62"
+    },
+    "x962/c2onb239v4": {
+      "orderBits": 238,
+      "source": "X9.62"
+    },
+    "x962/c2onb239v5": {
+      "orderBits": 237,
+      "source": "X9.62"
+    },
+    "x962/c2pnb163v1": {
+      "orderBits": 163,
+      "source": "X9.62"
+    },
+    "x962/c2pnb163v2": {
+      "orderBits": 162,
+      "source": "X9.62"
+    },
+    "x962/c2pnb163v3": {
+      "orderBits": 162,
+      "source": "X9.62"
+    },
+    "x962/c2pnb176w1": {
+      "orderBits": 161,
+      "source": "X9.62"
+    },
+    "x962/c2pnb208w1": {
+      "orderBits": 193,
+      "source": "X9.62"
+    },
+    "x962/c2pnb272w1": {
+      "orderBits": 257,
+      "source": "X9.62"
+    },
+    "x962/c2pnb304w1": {
+      "orderBits": 289,
+      "source": "X9.62"
+    },
+    "x962/c2pnb368w1": {
+      "orderBits": 353,
+      "source": "X9.62"
+    },
+    "x962/c2tnb191v1": {
+      "orderBits": 191,
+      "source": "X9.62"
+    },
+    "x962/c2tnb191v2": {
+      "orderBits": 190,
+      "source": "X9.62"
+    },
+    "x962/c2tnb191v3": {
+      "orderBits": 189,
+      "source": "X9.62"
+    },
+    "x962/c2tnb239v1": {
+      "orderBits": 238,
+      "source": "X9.62"
+    },
+    "x962/c2tnb239v2": {
+      "orderBits": 237,
+      "source": "X9.62"
+    },
+    "x962/c2tnb239v3": {
+      "orderBits": 236,
+      "source": "X9.62"
+    },
+    "x962/c2tnb359v1": {
+      "orderBits": 353,
+      "source": "X9.62"
+    },
+    "x962/c2tnb431r1": {
+      "orderBits": 418,
+      "source": "X9.62"
+    },
+    "x962/prime192v1": {
+      "orderBits": 192,
+      "source": "X9.62"
+    },
+    "x962/prime192v2": {
+      "orderBits": 192,
+      "source": "X9.62"
+    },
+    "x962/prime192v3": {
+      "orderBits": 192,
+      "source": "X9.62"
+    },
+    "x962/prime239v1": {
+      "orderBits": 239,
+      "source": "X9.62"
+    },
+    "x962/prime239v2": {
+      "orderBits": 239,
+      "source": "X9.62"
+    },
+    "x962/prime239v3": {
+      "orderBits": 239,
+      "source": "X9.62"
+    },
+    "x962/prime256v1": {
+      "orderBits": 256,
+      "source": "X9.62"
+    },
+    "x963/ansip160k1": {
+      "orderBits": 161,
+      "source": "X9.63"
+    },
+    "x963/ansip160r1": {
+      "orderBits": 161,
+      "source": "X9.63"
+    },
+    "x963/ansip160r2": {
+      "orderBits": 161,
+      "source": "X9.63"
+    },
+    "x963/ansip192k1": {
+      "orderBits": 192,
+      "source": "X9.63"
+    },
+    "x963/ansip224k1": {
+      "orderBits": 225,
+      "source": "X9.63"
+    },
+    "x963/ansip224r1": {
+      "orderBits": 224,
+      "source": "X9.63"
+    },
+    "x963/ansip256k1": {
+      "orderBits": 256,
+      "source": "X9.63"
+    },
+    "x963/ansip384r1": {
+      "orderBits": 384,
+      "source": "X9.63"
+    },
+    "x963/ansip521r1": {
+      "orderBits": 521,
+      "source": "X9.63"
+    },
+    "x963/ansit163k1": {
+      "orderBits": 163,
+      "source": "X9.63"
+    },
+    "x963/ansit163r1": {
+      "orderBits": 162,
+      "source": "X9.63"
+    },
+    "x963/ansit163r2": {
+      "orderBits": 163,
+      "source": "X9.63"
+    },
+    "x963/ansit193r1": {
+      "orderBits": 193,
+      "source": "X9.63"
+    },
+    "x963/ansit193r2": {
+      "orderBits": 193,
+      "source": "X9.63"
+    },
+    "x963/ansit233k1": {
+      "orderBits": 232,
+      "source": "X9.63"
+    },
+    "x963/ansit233r1": {
+      "orderBits": 233,
+      "source": "X9.63"
+    },
+    "x963/ansit239k1": {
+      "orderBits": 238,
+      "source": "X9.63"
+    },
+    "x963/ansit283k1": {
+      "orderBits": 281,
+      "source": "X9.63"
+    },
+    "x963/ansit283r1": {
+      "orderBits": 282,
+      "source": "X9.63"
+    },
+    "x963/ansit409k1": {
+      "orderBits": 407,
+      "source": "X9.63"
+    },
+    "x963/ansit409r1": {
+      "orderBits": 409,
+      "source": "X9.63"
+    },
+    "x963/ansit571k1": {
+      "orderBits": 570,
+      "source": "X9.63"
+    },
+    "x963/ansit571r1": {
+      "orderBits": 570,
+      "source": "X9.63"
+    }
+  },
+  "namedGroups": {
+    "ffdhe2048": {
+      "orderBits": 2047,
+      "source": "RFC7919"
+    },
+    "ffdhe3072": {
+      "orderBits": 3071,
+      "source": "RFC7919"
+    },
+    "ffdhe4096": {
+      "orderBits": 4095,
+      "source": "RFC7919"
+    },
+    "ffdhe6144": {
+      "orderBits": 6143,
+      "source": "RFC7919"
+    },
+    "ffdhe8192": {
+      "orderBits": 8191,
+      "source": "RFC7919"
+    },
+    "modp1": {
+      "orderBits": 767,
+      "source": "RFC2412",
+      "aliases": [
+        "modp_768",
+        "modp768"
+      ]
+    },
+    "modp2": {
+      "orderBits": 1023,
+      "source": "RFC2412",
+      "aliases": [
+        "modp_1024",
+        "modp1024"
+      ]
+    },
+    "modp5": {
+      "orderBits": 1535,
+      "source": "RFC2412",
+      "aliases": [
+        "modp_1536",
+        "modp1536"
+      ]
+    },
+    "modp14": {
+      "orderBits": 2047,
+      "source": "SP800-56A",
+      "aliases": [
+        "modp_2048",
+        "modp2048"
+      ]
+    },
+    "modp15": {
+      "orderBits": 3071,
+      "source": "SP800-56A",
+      "aliases": [
+        "modp_3072",
+        "modp3072"
+      ]
+    },
+    "modp16": {
+      "orderBits": 4095,
+      "source": "SP800-56A",
+      "aliases": [
+        "modp_4096",
+        "modp4096"
+      ]
+    },
+    "modp17": {
+      "orderBits": 6143,
+      "source": "SP800-56A",
+      "aliases": [
+        "modp_6144",
+        "modp6144"
+      ]
+    },
+    "modp18": {
+      "orderBits": 8191,
+      "source": "SP800-56A",
+      "aliases": [
+        "modp_8192",
+        "modp8192"
+      ]
+    },
+    "modp22": {
+      "orderBits": 160,
+      "source": "RFC5114",
+      "aliases": [
+        "dh_1024_160"
+      ]
+    },
+    "modp23": {
+      "orderBits": 224,
+      "source": "RFC5114",
+      "aliases": [
+        "dh_2048_224"
+      ]
+    },
+    "modp24": {
+      "orderBits": 256,
+      "source": "RFC5114",
+      "aliases": [
+        "dh_2048_256"
+      ]
+    }
+  }
+}

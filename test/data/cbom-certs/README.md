@@ -6,7 +6,7 @@ produced by `gen.sh` — do not edit by hand. Regenerate with:
 ```bash
 TRUSTINSPECTOR_R1=<path to a report-1 trustinspector build> \
 TRUSTINSPECTOR_R2=<path to a report-2 trustinspector build> \
-TRUSTINSPECTOR_STATEFUL=<path to a 4.5.0-or-newer trustinspector build> \
+TRUSTINSPECTOR_STATEFUL=<path to a 4.7.0-or-newer trustinspector> \
 OPENSSL_BIN=/opt/homebrew/bin/openssl \
   test/data/cbom-certs/gen.sh
 ```
@@ -70,16 +70,16 @@ Provenance of the committed JSON:
 - `report-1-rootfs.json`: the pre-change trustinspector (schema
   `trustinspector/report-1`), built from commit `bc4d5b27`, over the same
   rootfs.
-- `report-stateful-certs.json`: the `certs` mode of a trustinspector built
-  from cdxgen-plugins-bin `main` @ `a62dc65b` (schema
-  `trustinspector/report-2`, toolVersion 4.6.0.dev, #5047) over the
-  eighteen committed issue 5040 certificates in a scratch rootfs; it is
-  the capture that carries the signature verdicts and the stateful key
-  parameter sets the certificate tests assert on. The HashML-DSA root
-  reports `selfSignedUnverified` and its leaf `issuersUnverified` by
-  design (RFC 9881 section 8.3 forbids HashML-DSA in certificates); every
-  other root verifies. Recapture without regenerating certificates by
-  running the `certs` command of gen.sh lines 349-368 over `generated/`.
+- `report-stateful-certs.json`: the `certs` mode of the trustinspector of
+  cdxgen-plugins-bin 4.7.0 (schema `trustinspector/report-2`,
+  toolVersion 4.7.0, #5047) over the eighteen committed issue 5040 and 5043
+  certificates in a scratch rootfs; it is the capture that carries the
+  signature verdicts and the stateful key parameter sets the certificate
+  tests assert on. The HashML-DSA root reports `selfSignedUnverified` and its
+  leaf `issuersUnverified` by design (RFC 9881 section 8.3 forbids
+  HashML-DSA in certificates); every other root verifies. Recapture without
+  regenerating certificates by running the `certs` command of gen.sh over
+  `generated/`.
 
 The generated certificates are re-created with fresh keys and serials on
 every run, so tests must compute the expected hashes from the committed

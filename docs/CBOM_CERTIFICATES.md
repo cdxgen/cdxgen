@@ -193,6 +193,24 @@ signature algorithms keep the names Go prints (`SHA256-RSA`,
 to the EC public key with the curve set, and the X.500 `rsa` algorithm
 (`2.5.8.1.1`) resolves to the RSA key.
 
+### Order sizes
+
+Every algorithm asset that names a curve or a named finite-field group
+carries `cdx:crypto:orderBits`, the bit length of the prime order n of the
+subgroup the base point or generator spans. That is the modulus of signature
+scalar arithmetic. For a curve with a cofactor h it is smaller than the
+whole group, whose order is h times n, so Ed25519 and Curve25519 are 253 and
+Ed448 and Curve448 are 446. For the ffdhe and MODP safe-prime groups q is
+(p - 1) / 2, one bit shorter than the prime, and for the RFC 5114 groups it
+is the 160, 224 or 256 bits the RFC states. A group that only has a size,
+such as `FFDH-2048`, names no published group and carries no property.
+
+The sizes are in `data/cryptography-order-bits.json`, keyed by the registry's
+`ellipticCurve` value, with the source document of each entry. The file lies
+beside `data/cryptography-defs.json`, which stays a verbatim copy of the
+upstream registry, and a test fails when a refresh of the registry adds a
+curve that has no entry.
+
 ### The vendored cryptography defs
 
 The three vendored files do not agree with each other, because upstream
@@ -753,7 +771,7 @@ certificates for these schemes and the pre-hash forms, issued by the
 Bouncy Castle generator `GenStatefulPqCerts.java` that
 `test/data/cbom-certs/gen.sh` drives (OpenSSL issues none of these
 algorithms), and `test/data/cbom-certs/report-stateful-certs.json` is the
-trustinspector 4.5.0 capture over them; the fixture README records the
+trustinspector 4.7.0 capture over them; the fixture README records the
 provenance.
 
 ### Signature verification
