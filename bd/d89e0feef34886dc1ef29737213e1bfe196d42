@@ -1,0 +1,70 @@
+lib/cli/managedBom.js
+  s_0006fa0aacffc5::t_f29eecffbf10c9 56
+  s_0006fa0aacffc5::t_cc521298ad3597 3992,4722-4725,4729-4731
+lib/inventory/certificateEntries.poku.js
+  s_0006fa0aacffc5::t_64029428e74741 592-650
+types/lib/inventory/rootfsCerts.d.ts
+  s_0006fa0aacffc5::t_64029428e74741 6,66-70,76-79,81
+lib/inventory/rootfsCerts.poku.js
+  s_0006fa0aacffc5::t_7ad63d5b89e762 282-289
+lib/inventory/certificates.js
+  s_0006fa0aacffc5::t_64029428e74741 2540-2580,2590
+lib/inventory/certificates.poku.js
+  s_0006fa0aacffc5::t_64029428e74741 4239-4339
+types/lib/inventory/keyMaterial.d.ts
+  s_0006fa0aacffc5::t_64029428e74741 23-25
+lib/inventory/rootfsCertsSweep.poku.js
+  s_0006fa0aacffc5::t_5b7fc530c43ae7 1-249
+lib/managers/binary.js
+  s_0006fa0aacffc5::t_7ad63d5b89e762 3129
+  s_0006fa0aacffc5::t_9ae1ba04515b9e 64,2180-2183,2205-2217,2893-2901,2935-2940,2969-2971,2978,2989-3004,3007-3008,3122-3123,3126-3128,3130-3134,3204,3220-3299,3305,3308-3313,3315-3328,3334-3339,3343-3346,3353-3359,3371,3376
+types/lib/inventory/certificateEntries.d.ts
+  s_0006fa0aacffc5::t_64029428e74741 65-74,78-80,89-92
+  s_0006fa0aacffc5::t_f0527c70d2f865 64
+lib/inventory/keyMaterial.js
+  s_0006fa0aacffc5::t_64029428e74741 22,334-336,359-361
+lib/inventory/keyMaterial.poku.js
+  s_0006fa0aacffc5::t_64029428e74741 9,698-766
+  s_0006fa0aacffc5::t_4f4c8f5fd8add0 767
+lib/inventory/rootfsCerts.js
+  s_0006fa0aacffc5::t_7ad63d5b89e762 395-398,404-407,409,414-422,427,436-438,459,487,494-495,498-503
+  s_0006fa0aacffc5::t_6a21d99c8d379b 38-41,47,50-51,75-76,257-260,327-361,394,522,529,541,556,559-561,675,681,708-710,712-713,718-725,728-731,734-739,741-752,755-760,762,764-779,798-801,805
+lib/inventory/certificateEntries.js
+  s_0006fa0aacffc5::t_64029428e74741 321-433,437-439,446,474-477,492-498
+lib/cli/cryptoKeyMaterial.poku.js
+  s_0006fa0aacffc5::t_7d254c1ac5ef6b 1096-1098
+  s_0006fa0aacffc5::t_f29eecffbf10c9 8,724,759-761,766,769,771-773,1035-1095,1099-1110
+  s_0006fa0aacffc5::t_868652505b0c68 1111-1112
+docs/CBOM_CERTIFICATES.md
+  s_0006fa0aacffc5::t_f7b778888b31bf 461-466,531-556,602,873-874
+lib/managers/binaryRootfsCerts.poku.js
+  s_0006fa0aacffc5::t_a2db3cd5286011 2,47-54,71-75,84-91,94-95,114-117,123-186,372-395,398-480,483,485-599,636-637,642,885-918
+types/lib/cli/managedBom.d.ts.map
+  s_0006fa0aacffc5::t_2dab5d43cd71a1 1
+types/lib/inventory/certificateEntries.d.ts.map
+  s_0006fa0aacffc5::t_dca52b312ece92 1
+types/lib/inventory/certificates.d.ts.map
+  s_0006fa0aacffc5::t_bfde55fa12b468 1
+types/lib/inventory/keyMaterial.d.ts.map
+  s_0006fa0aacffc5::t_5f0b1af4278d82 1
+types/lib/inventory/rootfsCerts.d.ts.map
+  s_0006fa0aacffc5::t_59f41062940978 1
+types/lib/managers/binary.d.ts.map
+  s_0006fa0aacffc5::t_27697c6d8b301c 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "bdd89e0feef34886dc1ef29737213e1bfe196d42",
+  "prompts": {},
+  "sessions": {
+    "s_0006fa0aacffc5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d3c4075b-78ba-4fe0-9c8d-5a3ae8ca2085",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
