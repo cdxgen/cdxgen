@@ -1,0 +1,23 @@
+lib/stages/postgen/auditBomPqc.poku.js
+  s_0006fa0aacffc5::t_7110debf588a32 2075-2095
+test/data/cbom-certs/GenStatefulPqCerts.java
+  s_0006fa0aacffc5::t_e07661f3261c15 10,13-15
+test/data/cbom-certs/README.md
+  s_0006fa0aacffc5::t_d2a132dfc96c52 64-71
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "eac1a836fce9866fdbb7efcb69fe6f5ef9f73634",
+  "prompts": {},
+  "sessions": {
+    "s_0006fa0aacffc5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d3c4075b-78ba-4fe0-9c8d-5a3ae8ca2085",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
