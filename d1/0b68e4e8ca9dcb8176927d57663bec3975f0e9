@@ -1,0 +1,26 @@
+test/internal-packages/lookups.poku.js
+  s_0006fa0aacffc5::t_c6e3b447a7bcfd 137-144,147,160,174,196,204-205,214-215,227
+  s_0006fa0aacffc5::t_296613ec7d60d6 1-136,145-146,148-159,161-173,175-195,197-203,206-213,216-226,228-257
+test/internal-packages/authority.js
+  s_0006fa0aacffc5::t_8f52b3259ed99b 1-122
+test/internal-packages/preload.js
+  s_0006fa0aacffc5::t_99f10fb7308653 1-42
+test/internal-packages/recorder.js
+  s_0006fa0aacffc5::t_c4796a91e6ba35 1-451
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "d10b68e4e8ca9dcb8176927d57663bec3975f0e9",
+  "prompts": {},
+  "sessions": {
+    "s_0006fa0aacffc5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d3c4075b-78ba-4fe0-9c8d-5a3ae8ca2085",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
