@@ -18,6 +18,7 @@
  * the properties, and the filter of Maven 3.9 has no deny rules and asks every
  * repository without a file about everything.
  */
+import "../../core/directoryOrder.js";
 /** Properties that can switch the filter off or change the names of its files. */
 export declare const FILTER_PROPERTY: RegExp;
 /**

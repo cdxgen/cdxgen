@@ -8,5 +8,5 @@
  * are what runs inside the sandbox. The tool's stdout, stderr and exit status
  * pass through unchanged. What the proxy refused goes to the report file.
  */
-export {};
+import "../core/directoryOrder.js";
 //# sourceMappingURL=confinedRunner.d.ts.map
