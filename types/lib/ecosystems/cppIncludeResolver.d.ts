@@ -11,6 +11,7 @@
  * OS package manager about a file (`dpkg-query -S`, `rpm -qf`, `apk info -W`,
  * or the Homebrew Cellar path).
  */
+import "../core/directoryOrder.js";
 /**
  * The include slices of an atom C/C++ usages report: for each header as
  * written, the files it resolved to, whether it was written as a system

@@ -1,3 +1,4 @@
+import "../core/directoryOrder.js";
 /**
  * Find the virtual environments and pyenv interpreters under the fixed
  * places of a root.

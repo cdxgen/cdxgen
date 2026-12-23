@@ -1,4 +1,5 @@
 import "../core/directoryOrder.js";
+import "../ecosystems/preflight/index.js";
 export { summarizeAiInventory } from "../inventory/aiInventory.js";
 export { createAndroidBom, createBinaryBom, dedupeBom, listComponents, } from "./bomAssembly.js";
 export { createAsarBom, createCaxaBom, createChromeExtensionBom, createNodejsBom, createVscodeExtensionBom, } from "./jsBom.js";

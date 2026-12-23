@@ -69,6 +69,14 @@ export declare function cdxrsCapabilities(subcommand?: string): Set<string>;
  */
 export declare function resetCdxrsCapabilities(): void;
 /**
+ * Whether the cdxrs binary applies the `policy` object of a fetch batch. A
+ * binary that does not would ignore it, so with internal package patterns the
+ * requests of such a binary stay on the JS pool.
+ *
+ * @returns {boolean}
+ */
+export declare function cdxrsSupportsFetchPolicy(): boolean;
+/**
  * Spawn the cdxrs binary, collect stdout/stderr, enforce a timeout, and
  * kill the process group if the child hangs.
  *

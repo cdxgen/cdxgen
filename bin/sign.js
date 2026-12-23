@@ -9,6 +9,7 @@ import process from "node:process";
 import yargs from "yargs";
 import { hideBin } from "yargs/helpers";
 
+import { startEnvironmentRun } from "../lib/cli/egressReport.js";
 import { escapeControlCharacters } from "../lib/core/text.js";
 import {
   readEnvironmentVariable,
@@ -34,6 +35,7 @@ import {
   isCycloneDx20SpecVersion,
   isCycloneDxBom,
 } from "../lib/inventory/bomUtils.js";
+import { addImageScanTarget } from "../lib/managers/docker.js";
 import { parseStrictJson } from "../lib/parsers/strictJson.js";
 
 const _yargs = yargs(hideBin(process.argv));
@@ -114,6 +116,13 @@ const args = _yargs
   .version(retrieveCdxgenVersion())
   .help()
   .wrap(Math.min(120, yargs().terminalWidth())).argv;
+
+// The policy of the environment applies, and the registry of an image the
+// operator names may be asked about that image.
+const packagePolicy = startEnvironmentRun("cdx-sign");
+if (typeof args.attach === "string") {
+  addImageScanTarget(args.attach, packagePolicy);
+}
 
 if (!safeExistsSync(args.input)) {
   console.error(`Input file '${args.input}' not found.`);

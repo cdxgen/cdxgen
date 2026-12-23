@@ -1,3 +1,4 @@
+import "../core/directoryOrder.js";
 /**
  * Resolved path to the Gradle modules cache directory, derived from
  * `GRADLE_CACHE_DIR`, `GRADLE_USER_HOME`, or `~/.gradle/caches/modules-2/files-2.1`.

@@ -404,6 +404,20 @@ These variables control the diagnostic log stream and the live progress region w
 | CDXGEN_NO_PROGRESS | Set to `true` or `1` to disable the live progress region. Also forced when `CI=true` or by `--no-progress`.                                                                                                                                 |
 | CDXGEN_UNICODE     | Force the glyph set used by the live region. `true` or `1` for unicode (braille spinner, check marks), `false` or `0` for ASCII. When unset, cdxgen guesses: unicode on except on legacy Windows consoles.                                  |
 
+## Internal package names
+
+See [Internal package names](CLI.md#internal-package-names) for the patterns and
+levels.
+
+| Variable                          | Description                                                                                             |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| `CDXGEN_INTERNAL_PACKAGE_PREFIX`  | Internal package patterns, separated by commas or new lines. Added to `--internal-package-prefix`.       |
+| `CDXGEN_INTERNAL_PACKAGE_PREFIX_FILE` | File with one pattern per line, as `--internal-package-prefix-file`.                                 |
+| `CDXGEN_INTERNAL_REGISTRY`        | Registries that may receive internal names, separated by commas. Added to `--internal-registry`.        |
+| `CDXGEN_INTERNAL_PACKAGE_POLICY`  | `metadata-only`, `safe` or `strict`. The stricter of this and `--internal-package-policy` applies.      |
+| `CDXGEN_INTERNAL_PACKAGE_DETECT`  | `false` to stop deriving internal names from registry configuration, as `--no-internal-package-detect`. |
+| `CDXGEN_EGRESS_REPORT`            | File for the egress report, as `--egress-report`. See [Internal package names](INTERNAL_PACKAGES.md). |
+
 ## Secure mode allow-lists
 
 In secure mode (`CDXGEN_SECURE_MODE=true` or Node.js `--permission`) cdxgen restricts git hosts, git protocols, and local paths to configured allow-lists.

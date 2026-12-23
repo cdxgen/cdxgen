@@ -87,9 +87,12 @@ export declare function registryCoverage(bomJson: object, options?: {
  * With a `deadline` (epoch milliseconds), the lookups run in chunks and stop
  * once it passes; the components left without a lookup are returned.
  *
+ * Packages that `allowlistFile` lists are not looked up, since the predictive
+ * audit makes no target of them.
+ *
  * @param {{ source: string, bomJson: object }[]} inputBoms loaded input BOMs
- * @param {{ deadline?: number, forDirectAudit?: boolean }} [options] what to
- *   copy back, and when to stop
+ * @param {{ allowlistFile?: string, deadline?: number, forDirectAudit?: boolean }} [options]
+ *   what to look up and copy back, and when to stop
  * @returns {Promise<{ lookedUp: number, skippedByTimeBudget: Set<object> }>}
  *   how many distinct package versions were looked up, and the components a
  *   spent time budget left without a lookup
@@ -97,7 +100,8 @@ export declare function registryCoverage(bomJson: object, options?: {
 export declare function enrichInputBomsWithRegistryMetadata(inputBoms: {
     source: string;
     bomJson: object;
-}[], { deadline, forDirectAudit }?: {
+}[], { allowlistFile, deadline, forDirectAudit }?: {
+    allowlistFile?: string;
     deadline?: number;
     forDirectAudit?: boolean;
 }): Promise<{

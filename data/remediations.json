@@ -2090,5 +2090,341 @@
       ]
     },
     "docs": "https://cyclonedx.github.io/cdxgen/#/EVINSE"
+  },
+  "internal.js.configure-route": {
+    "ecosystem": "npm",
+    "kind": "fallback.engaged",
+    "impact": "transitive-deps",
+    "title": "A package tool was skipped so that internal package names are not sent to an untrusted registry",
+    "targetTier": "lockfile",
+    "actions": [
+      {
+        "kind": "config",
+        "command": "Map the internal npm scopes to the internal registry in .npmrc (@scope:registry=), then run cdxgen again with --internal-registry"
+      },
+      {
+        "kind": "rerun"
+      }
+    ],
+    "verify": {
+      "rules": [],
+      "expectTier": "lockfile",
+      "eventsCleared": [
+        "internal.js.configure-route"
+      ]
+    },
+    "docs": "https://cyclonedx.github.io/cdxgen/#/INTERNAL_PACKAGES"
+  },
+  "internal.python.configure-route": {
+    "ecosystem": "python",
+    "kind": "fallback.engaged",
+    "impact": "transitive-deps",
+    "title": "A package tool was skipped so that internal package names are not sent to an untrusted registry",
+    "targetTier": "lockfile",
+    "actions": [
+      {
+        "kind": "config",
+        "command": "Declare the internal index for the internal projects (uv explicit index, Poetry explicit source, or one index-url that serves all), then run cdxgen again with --internal-registry"
+      },
+      {
+        "kind": "rerun"
+      }
+    ],
+    "verify": {
+      "rules": [],
+      "expectTier": "lockfile",
+      "eventsCleared": [
+        "internal.python.configure-route"
+      ]
+    },
+    "docs": "https://cyclonedx.github.io/cdxgen/#/INTERNAL_PACKAGES"
+  },
+  "internal.maven.configure-route": {
+    "ecosystem": "java",
+    "kind": "fallback.engaged",
+    "impact": "transitive-deps",
+    "title": "A package tool was skipped so that internal package names are not sent to an untrusted registry",
+    "targetTier": "resolved",
+    "actions": [
+      {
+        "kind": "config",
+        "command": "Route Maven through the internal repository manager with a mirror of * in settings.xml, then run cdxgen again with --internal-registry"
+      },
+      {
+        "kind": "rerun"
+      }
+    ],
+    "verify": {
+      "rules": [],
+      "expectTier": "resolved",
+      "eventsCleared": [
+        "internal.maven.configure-route"
+      ]
+    },
+    "docs": "https://cyclonedx.github.io/cdxgen/#/INTERNAL_PACKAGES"
+  },
+  "internal.gradle.configure-route": {
+    "ecosystem": "java",
+    "kind": "fallback.engaged",
+    "impact": "transitive-deps",
+    "title": "A package tool was skipped so that internal package names are not sent to an untrusted registry",
+    "targetTier": "resolved",
+    "actions": [
+      {
+        "kind": "config",
+        "command": "Name the internal groups with patterns that start with their group id, keep proxy settings out of the gradle.properties of the project, then run cdxgen again with --internal-registry"
+      },
+      {
+        "kind": "rerun"
+      }
+    ],
+    "verify": {
+      "rules": [],
+      "expectTier": "resolved",
+      "eventsCleared": [
+        "internal.gradle.configure-route"
+      ]
+    },
+    "docs": "https://cyclonedx.github.io/cdxgen/#/INTERNAL_PACKAGES"
+  },
+  "internal.jvm-other.configure-route": {
+    "ecosystem": "java",
+    "kind": "fallback.engaged",
+    "impact": "transitive-deps",
+    "title": "A package tool was skipped so that internal package names are not sent to an untrusted registry",
+    "targetTier": "resolved",
+    "actions": [
+      {
+        "kind": "config",
+        "command": "Point the build tool's repositories at the internal repository manager, then run cdxgen again with --internal-registry"
+      },
+      {
+        "kind": "rerun"
+      }
+    ],
+    "verify": {
+      "rules": [],
+      "expectTier": "resolved",
+      "eventsCleared": [
+        "internal.jvm-other.configure-route"
+      ]
+    },
+    "docs": "https://cyclonedx.github.io/cdxgen/#/INTERNAL_PACKAGES"
+  },
+  "internal.go.configure-route": {
+    "ecosystem": "go",
+    "kind": "fallback.engaged",
+    "impact": "transitive-deps",
+    "title": "A package tool was skipped so that internal package names are not sent to an untrusted registry",
+    "targetTier": "resolved",
+    "actions": [
+      {
+        "kind": "config",
+        "command": "Set GOPROXY to the internal module proxy and list the internal module paths in GOPRIVATE, then run cdxgen again with --internal-registry"
+      },
+      {
+        "kind": "rerun"
+      }
+    ],
+    "verify": {
+      "rules": [],
+      "expectTier": "resolved",
+      "eventsCleared": [
+        "internal.go.configure-route"
+      ]
+    },
+    "docs": "https://cyclonedx.github.io/cdxgen/#/INTERNAL_PACKAGES"
+  },
+  "internal.cargo.configure-route": {
+    "ecosystem": "rust",
+    "kind": "fallback.engaged",
+    "impact": "transitive-deps",
+    "title": "A package tool was skipped so that internal package names are not sent to an untrusted registry",
+    "targetTier": "lockfile",
+    "actions": [
+      {
+        "kind": "config",
+        "command": "Declare the internal registry in .cargo/config.toml and name it on each internal dependency, or replace crates.io with an internal mirror, then run cdxgen again with --internal-registry"
+      },
+      {
+        "kind": "rerun"
+      }
+    ],
+    "verify": {
+      "rules": [],
+      "expectTier": "lockfile",
+      "eventsCleared": [
+        "internal.cargo.configure-route"
+      ]
+    },
+    "docs": "https://cyclonedx.github.io/cdxgen/#/INTERNAL_PACKAGES"
+  },
+  "internal.dotnet.configure-route": {
+    "ecosystem": "csharp",
+    "kind": "fallback.engaged",
+    "impact": "transitive-deps",
+    "title": "A package tool was skipped so that internal package names are not sent to an untrusted registry",
+    "targetTier": "resolved",
+    "actions": [
+      {
+        "kind": "config",
+        "command": "Map the internal package IDs to the internal source with packageSourceMapping in nuget.config, then run cdxgen again with --internal-registry"
+      },
+      {
+        "kind": "rerun"
+      }
+    ],
+    "verify": {
+      "rules": [],
+      "expectTier": "resolved",
+      "eventsCleared": [
+        "internal.dotnet.configure-route"
+      ]
+    },
+    "docs": "https://cyclonedx.github.io/cdxgen/#/INTERNAL_PACKAGES"
+  },
+  "internal.ruby.configure-route": {
+    "ecosystem": "ruby",
+    "kind": "fallback.engaged",
+    "impact": "transitive-deps",
+    "title": "A package tool was skipped so that internal package names are not sent to an untrusted registry",
+    "targetTier": "resolved",
+    "actions": [
+      {
+        "kind": "config",
+        "command": "Configure a bundle mirror to the internal gem server for every source of the Gemfile, or commit a Gemfile.lock that lists every gem, then run cdxgen again with --internal-registry"
+      },
+      {
+        "kind": "rerun"
+      }
+    ],
+    "verify": {
+      "rules": [],
+      "expectTier": "resolved",
+      "eventsCleared": [
+        "internal.ruby.configure-route"
+      ]
+    },
+    "docs": "https://cyclonedx.github.io/cdxgen/#/INTERNAL_PACKAGES"
+  },
+  "internal.php.configure-route": {
+    "ecosystem": "php",
+    "kind": "fallback.engaged",
+    "impact": "transitive-deps",
+    "title": "A package tool was skipped so that internal package names are not sent to an untrusted registry",
+    "targetTier": "resolved",
+    "actions": [
+      {
+        "kind": "config",
+        "command": "Declare the internal Composer repository, and exclude the internal packages from every public repository, packagist.org included, then run cdxgen again with --internal-registry"
+      },
+      {
+        "kind": "rerun"
+      }
+    ],
+    "verify": {
+      "rules": [],
+      "expectTier": "resolved",
+      "eventsCleared": [
+        "internal.php.configure-route"
+      ]
+    },
+    "docs": "https://cyclonedx.github.io/cdxgen/#/INTERNAL_PACKAGES"
+  },
+  "internal.swift.configure-route": {
+    "ecosystem": "swift",
+    "kind": "fallback.engaged",
+    "impact": "transitive-deps",
+    "title": "A package tool was skipped so that internal package names are not sent to an untrusted registry",
+    "targetTier": "lockfile",
+    "actions": [
+      {
+        "kind": "config",
+        "command": "Fetch the internal Swift packages from the internal forge or registry with a configured mirror, then run cdxgen again with --internal-registry"
+      },
+      {
+        "kind": "rerun"
+      }
+    ],
+    "verify": {
+      "rules": [],
+      "expectTier": "lockfile",
+      "eventsCleared": [
+        "internal.swift.configure-route"
+      ]
+    },
+    "docs": "https://cyclonedx.github.io/cdxgen/#/INTERNAL_PACKAGES"
+  },
+  "internal.cocoapods.configure-route": {
+    "ecosystem": "cocoa",
+    "kind": "fallback.engaged",
+    "impact": "transitive-deps",
+    "title": "A package tool was skipped so that internal package names are not sent to an untrusted registry",
+    "targetTier": "resolved",
+    "actions": [
+      {
+        "kind": "config",
+        "command": "Take the internal pods from the internal specs repository, then run cdxgen again with --internal-registry"
+      },
+      {
+        "kind": "rerun"
+      }
+    ],
+    "verify": {
+      "rules": [],
+      "expectTier": "resolved",
+      "eventsCleared": [
+        "internal.cocoapods.configure-route"
+      ]
+    },
+    "docs": "https://cyclonedx.github.io/cdxgen/#/INTERNAL_PACKAGES"
+  },
+  "internal.containers.configure-route": {
+    "ecosystem": "generic",
+    "kind": "fallback.engaged",
+    "impact": "transitive-deps",
+    "title": "A package tool was skipped so that internal package names are not sent to an untrusted registry",
+    "targetTier": "resolved",
+    "actions": [
+      {
+        "kind": "config",
+        "command": "Name internal images with the internal registry host, or configure that registry as the mirror, then run cdxgen again with --internal-registry"
+      },
+      {
+        "kind": "rerun"
+      }
+    ],
+    "verify": {
+      "rules": [],
+      "expectTier": "resolved",
+      "eventsCleared": [
+        "internal.containers.configure-route"
+      ]
+    },
+    "docs": "https://cyclonedx.github.io/cdxgen/#/INTERNAL_PACKAGES"
+  },
+  "internal.other.configure-route": {
+    "ecosystem": "generic",
+    "kind": "fallback.engaged",
+    "impact": "transitive-deps",
+    "title": "A package tool was skipped so that internal package names are not sent to an untrusted registry",
+    "targetTier": "resolved",
+    "actions": [
+      {
+        "kind": "config",
+        "command": "Configure the tool to fetch internal packages from the internal registry only, then run cdxgen again with --internal-registry"
+      },
+      {
+        "kind": "rerun"
+      }
+    ],
+    "verify": {
+      "rules": [],
+      "expectTier": "resolved",
+      "eventsCleared": [
+        "internal.other.configure-route"
+      ]
+    },
+    "docs": "https://cyclonedx.github.io/cdxgen/#/INTERNAL_PACKAGES"
   }
 }

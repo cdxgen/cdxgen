@@ -1,3 +1,4 @@
+import "../core/directoryOrder.js";
 /**
  * Returns a default location of the plugins file.
  *

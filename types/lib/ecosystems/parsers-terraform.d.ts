@@ -1,3 +1,4 @@
+import "../core/directoryOrder.js";
 /**
  * Whether a path holds any Terraform or OpenTofu configuration or lock file
  * the workspace assembly would consider; used by project-type autodetection.

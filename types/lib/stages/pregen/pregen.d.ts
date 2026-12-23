@@ -1,3 +1,4 @@
+import "../../core/directoryOrder.js";
 /**
  * Method to prepare the build environment for BOM generation purposes.
  *

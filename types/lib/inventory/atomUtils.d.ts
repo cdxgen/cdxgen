@@ -1,3 +1,4 @@
+import "../core/directoryOrder.js";
 export declare const ATOM_JS_LANGUAGES: Set<string>;
 /**
  * The atom language an alias project type analyses as.

@@ -1,3 +1,4 @@
+import "../core/directoryOrder.js";
 /**
  * Parse pom file
  *

@@ -1,3 +1,4 @@
+import "../core/directoryOrder.js";
 /**
  * Is the given string a `Gem::Platform` such as `x86_64-linux` or `java`?
  * The cpu component is an open token in RubyGems, so we validate by looking

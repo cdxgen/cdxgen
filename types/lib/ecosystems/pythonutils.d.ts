@@ -1,3 +1,4 @@
+import "../core/directoryOrder.js";
 /**
  * Universal virtual environment metadata detector
  * @param {Object} env - Environment variables (defaults to process.env)

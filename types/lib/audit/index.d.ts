@@ -1,3 +1,4 @@
+import "../core/directoryOrder.js";
 /** Default predictive audit category list applied when none are explicitly requested. */
 export declare const DEFAULT_AUDIT_CATEGORIES: string[];
 /**

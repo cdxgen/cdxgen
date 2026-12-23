@@ -1,3 +1,4 @@
+import "../core/directoryOrder.js";
 /**
  * Method to parse pubspec.lock files.
  *

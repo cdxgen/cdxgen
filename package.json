@@ -146,7 +146,7 @@
   "dependencies": {
     "@babel/parser": "8.1.9",
     "@babel/traverse": "8.1.8",
-    "@cdxgen/cdx-purl": "0.0.6",
+    "@cdxgen/cdx-purl": "0.0.7",
     "@isaacs/string-locale-compare": "1.1.0",
     "@npmcli/fs": "6.0.0",
     "@npmcli/map-workspaces": "6.0.1",

@@ -1,4 +1,9 @@
 /**
+ * JSONata-powered rule engine for audits
+ * Loads YAML rules and evaluates them against CycloneDX BOMs
+ */
+import "../../core/directoryOrder.js";
+/**
  * Turn the approved agent marketplace sources into a clean list: an array or
  * a comma-separated string, trimmed, lowercased and without empty entries.
  * When the caller passes nothing, CDXGEN_ALLOWED_AGENT_MARKETPLACES is read,

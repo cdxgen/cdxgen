@@ -15,6 +15,7 @@
  * because tier assignment never relies on markers alone when the BOM already
  * carries the ecosystem's components.
  */
+import "../../../core/directoryOrder.js";
 /**
  * Marker table: ecosystem → manifest and lockfile names that indicate the
  * ecosystem is part of the project. Entries are either exact file names or

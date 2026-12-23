@@ -1,3 +1,4 @@
+import "../core/directoryOrder.js";
 /**
  * Method to get all dirs matching a name
  *

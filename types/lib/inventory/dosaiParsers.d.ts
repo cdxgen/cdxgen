@@ -1,3 +1,4 @@
+import "../core/directoryOrder.js";
 /**
  * Build a lowercase type/namespace/name lookup key for a purl.
  *

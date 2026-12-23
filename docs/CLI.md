@@ -570,6 +570,18 @@ Options:
                                   this run; answers are still remembered within the run.       [boolean] [default: true]
       --cache-ttl                 Override the metadata cache TTL in seconds. 0 means never expire. Default: 86400
                                   (24h).                                                                        [number]
+      --internal-package-prefix   Package names that are internal, such as @acme/, pkg:maven/com.acme or acme-*.
+                                  Internal names are sent only to --internal-registry hosts. Repeat the flag for
+                                  several patterns.                                                              [array]
+      --internal-package-prefix-file  File with one internal package pattern per line.                           [array]
+      --internal-registry         URL or host of a registry, mirror or forge that may receive internal package names.
+                                  Repeat the flag for several.                                                   [array]
+      --internal-package-policy   How much a run gives up to keep internal names in: metadata-only, safe (default) or
+                                  strict.                                                                       [string]
+      --internal-package-detect   Treat names that the configuration routes only to another registry as internal. Pass
+                                  --no-internal-package-detect to turn this off.              [boolean] [default: true]
+      --egress-report             Write a report of the hosts contacted and the requests withheld to this file.
+                                                                                                                [string]
 
 Examples:
   cdxgen -t java .                       Generate a Java SBOM for the current directory
@@ -582,6 +594,46 @@ for documentation, visit https://cdxgen.github.io/cdxgen
 ```
 
 All boolean arguments accept `--no` prefix to toggle the behavior.
+
+## Internal package names
+
+Looking a package up on a public registry tells that registry its name. For the
+packages of your organisation, name them with `--internal-package-prefix` and
+list the registries that may see them with `--internal-registry`:
+
+```shell
+cdxgen -t js --internal-package-prefix @acme/ \
+  --internal-registry https://npm.corp.example/ -o bom.json .
+```
+
+A pattern is a name prefix (`acme-`), a name with `*` wildcards (`*acme*`), or
+either of them limited to one purl type (`pkg:maven/com.acme`). A pattern file
+holds one pattern per line; empty lines and lines that start with `#` are
+skipped. A mistake in an operator's pattern ends the run before anything is
+asked of a registry.
+
+cdxgen does not send a request that names an internal package to a host that is
+not trusted, redirects included. The trusted hosts are those of
+`--internal-registry` and those a registry base URL variable such as `NPM_URL`
+points at when it is not a public registry. The Go variables `GOPRIVATE`,
+`GONOPROXY` and `GONOSUMDB` count as patterns for Go modules.
+
+`--internal-package-policy` says what happens to a package tool (Maven, npm, pip
+and so on) that could ask an untrusted registry for an internal name.
+
+| Level           | Effect                                                             |
+| --------------- | ------------------------------------------------------------------ |
+| `metadata-only` | cdxgen's own requests are withheld; a package tool runs, with a warning |
+| `safe`          | The default. Such a package tool is skipped                        |
+| `strict`        | As `safe`, and a registry URL cdxgen cannot read is withheld, no names are guessed for lookups, and the exit status is 6 if a tool was skipped or a request refused |
+
+A configuration file in the scanned project may add patterns and raise the
+level. It can neither remove the operator's patterns nor lower the level, and it
+cannot name trusted registries.
+
+`--egress-report <file>` writes what was contacted and what was withheld. See
+[Internal package names](INTERNAL_PACKAGES.md) for what is protected, the
+limits, detection and the settings each ecosystem needs.
 
 ## Source input examples
 

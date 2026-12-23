@@ -35,6 +35,15 @@ package manager. Never auto-enable it in CI, containers, or air-gapped
 environments. Use `--no-install-deps` or `--lifecycle pre-build` instead, and
 tell the user when a scan would otherwise install packages.
 
+## Internal package names
+
+cdxgen asks public registries about the packages it finds. When the user says
+that some package names are private, pass them with `--internal-package-prefix`
+and name the registry that may hear them with `--internal-registry`. Never
+suggest removing a private registry, scope mapping or mirror to make a scan
+pass, and never lower `--internal-package-policy` without asking. See
+<https://cdxgen.github.io/cdxgen/#/INTERNAL_PACKAGES>.
+
 ## Java is only needed on jar-based atom platforms
 
 C, C++, Python, and CBOM source analysis uses the atom companion, which ships

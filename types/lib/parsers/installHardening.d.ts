@@ -1,3 +1,4 @@
+import "../core/directoryOrder.js";
 /**
  * Hardening for the package managers that cdxgen runs on a scanned project.
  *

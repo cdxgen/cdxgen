@@ -62,10 +62,22 @@ export declare function readPkcs7Entries(bytes: Buffer): object[] | undefined;
  */
 export declare function pemEntries(text: string): object[];
 /**
+ * Whether the first bytes of a file are those of a DER or BER certificate:
+ * SEQUENCE { SEQUENCE { [0] version OPTIONAL, serial INTEGER, signature
+ * AlgorithmIdentifier, issuer Name, validity SEQUENCE { Time. The head may
+ * end before the certificate does. An issuer that runs past the head is
+ * accepted when it starts like a name.
+ *
+ * @param {Buffer} head first bytes of a file
+ * @returns {boolean} true when the head is that of a certificate
+ */
+export declare function looksLikeCertificateHead(head: Buffer): boolean;
+/**
  * Whether bytes begin like a Certificate: SEQUENCE { SEQUENCE { [0] version
  * or INTEGER serial, SEQUENCE { OID ... That tells a damaged certificate
- * from a private key, a CSR or any other SEQUENCE, and it reads element
- * headers only, so a private key body is never decoded.
+ * from a private key, a CSR, a certificate revocation list or any other
+ * SEQUENCE, and it reads element headers only, so a private key body is never
+ * decoded.
  *
  * @param {Buffer} data bytes at the start of a DER element
  * @returns {boolean} true when the prefix is shaped like a certificate
@@ -74,9 +86,10 @@ export declare function looksLikeCertificatePrefix(data: Buffer): boolean;
 /**
  * Certificate entries of a DER file: every top-level element that is shaped
  * like a certificate, walked on its own so one bad element does not hide the
- * others. The walk stops at the first element that is not shaped like a
- * certificate (a private key, a CSR, a trailing newline or padding), so what
- * follows is neither read nor hashed. An element that is cut short but
+ * others. A certificate revocation list is passed over. The walk stops at
+ * the first other element that is not shaped like a certificate (a private
+ * key, a CSR, a trailing newline or padding), so what follows is neither read
+ * nor hashed. An element that is cut short but
  * begins like a certificate is one unreadable entry.
  *
  * @param {Buffer} bytes file contents

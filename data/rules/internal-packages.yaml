@@ -1,0 +1,92 @@
+# Internal Package Rules
+# Category: internal-packages
+# Finds dependency confusion exposure of internal package names from what the
+# BOM already holds. No rule contacts a registry. The cdx:pkg:* properties are
+# written only when the run has internal package patterns, or read from a BOM
+# that was made with them.
+
+- id: IPK-001
+  name: "Internal package resolved from a public registry"
+  description: "The lock file or manifest says an internal package was downloaded from a public registry, so the build installed whatever is published there under the name"
+  severity: high
+  category: internal-packages
+  dry-run-support: full
+  condition: |
+    components[
+      $prop($, 'cdx:pkg:internal') = 'true'
+      and $hasProp($, 'cdx:pkg:resolvedPublicRegistry')
+    ]
+  location: |
+    { "bomRef": $."bom-ref", "purl": purl }
+  message: "Internal package '{{ name }}@{{ version }}' was resolved from the public registry {{ $prop($, 'cdx:pkg:resolvedPublicRegistry') }}"
+  mitigation: "Check the installed artifact against the one your organization built. Route the name to your own registry only, then regenerate the lock file"
+  evidence: |
+    {
+      "registry": $prop($, 'cdx:pkg:resolvedPublicRegistry'),
+      "internalSource": $prop($, 'cdx:pkg:internalSource')
+    }
+
+- id: IPK-002
+  name: "Internal npm package without a scope"
+  description: "npm chooses a registry by scope, so an unscoped internal name is asked of the default registry and can be answered by a public package"
+  severity: medium
+  category: internal-packages
+  dry-run-support: full
+  condition: |
+    components[
+      $prop($, 'cdx:pkg:internal') = 'true'
+      and $startsWith(purl, 'pkg:npm/')
+      and $not($startsWith(purl, 'pkg:npm/%40'))
+      and $not($startsWith(purl, 'pkg:npm/@'))
+      and $not($hasProp($, 'cdx:pkg:resolvedPublicRegistry'))
+      and $prop($, 'cdx:npm:isRegistryDependency') != 'false'
+      and $not($hasProp($, 'cdx:npm:manifestSourceType'))
+      and $not($hasProp($, 'internal:is_workspace'))
+    ]
+  location: |
+    { "bomRef": $."bom-ref", "purl": purl }
+  message: "Internal npm package '{{ name }}@{{ version }}' has no scope, so no registry setting can route it on its own"
+  mitigation: "Publish the package under a scope that .npmrc routes to your registry, or make sure the default registry never asks a public upstream for this name"
+  evidence: |
+    {
+      "internalSource": $prop($, 'cdx:pkg:internalSource')
+    }
+
+- id: IPK-003
+  name: "Package name looks like an internal one"
+  description: "A package that is not internal has a name that differs from an internal name only by separators or look-alike characters"
+  severity: low
+  category: internal-packages
+  dry-run-support: full
+  condition: |
+    components[
+      $prop($, 'cdx:pkg:lookalikeOfInternal') = 'true'
+    ]
+  location: |
+    { "bomRef": $."bom-ref", "purl": purl }
+  message: "Package '{{ name }}@{{ version }}' looks like an internal name. Review where it comes from"
+  mitigation: "Confirm the dependency is the package you meant. Replace it with the internal name if it was mistyped or planted"
+  evidence: |
+    {
+      "purl": purl
+    }
+
+- id: IPK-004
+  name: "Internal Python package with a public extra index"
+  description: "A requirements file gives pip both a public index and another one. pip asks each of them and installs the highest version found on either"
+  severity: high
+  category: internal-packages
+  dry-run-support: full
+  condition: |
+    components[
+      $prop($, 'cdx:pkg:internal') = 'true'
+      and $prop($, 'cdx:pkg:publicExtraIndex') = 'true'
+    ]
+  location: |
+    { "bomRef": $."bom-ref", "purl": purl }
+  message: "Internal Python package '{{ name }}@{{ version }}' is installed from a requirements file that offers both a public and another index"
+  mitigation: "Use a single --index-url that serves your packages and mirrors the public ones, without an --extra-index-url, or pin the hashes of your own artifacts"
+  evidence: |
+    {
+      "internalSource": $prop($, 'cdx:pkg:internalSource')
+    }

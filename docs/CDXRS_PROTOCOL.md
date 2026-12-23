@@ -364,6 +364,58 @@ remembered as a missing document, so a later batch in the same run asks cdxrs
 again. Older cdxrs builds never send the field, and their status-less failures
 are retried as before.
 
+## Internal package policy
+
+When a run has [internal package patterns](CLI.md), a fetch batch carries a
+`policy` object next to `requests`. A batch of a run without patterns has no
+such field and is otherwise the same as before.
+
+```json
+{
+  "requests": [{ "id": "a", "url": "https://registry.npmjs.org/lodash" }],
+  "policy": {
+    "trustedHosts": ["npm.corp.invalid", "go.corp.invalid:8443"],
+    "internalTokens": [
+      { "text": "@acme/", "anchored": true },
+      { "text": "com/acme", "anchored": true, "hosts": ["repo1.maven.org"] }
+    ]
+  }
+}
+```
+
+`trustedHosts` lists hosts, each with an optional port, that may receive any
+name. Each entry of `internalTokens` has a `text`, already folded and in lower
+case; `anchored`, which says whether the text must start at the beginning of a
+path segment or a query value; and optionally `hosts`, without which the token
+applies to every host that is not trusted. A token never matches more than the
+pattern it comes from. cdxgen leaves out a pattern that cannot be written that
+way, and keeps a batch that names such a package on the JS pool. cdxrs does not
+treat separators as equal, so for names that do (PyPI, Cargo, pub and Hackage)
+cdxgen sends one token for each uniform spelling.
+
+cdxrs compares the path and query of a URL after decoding percent escapes once,
+lowercasing, removing the `!` of Go module case escapes and folding repeated
+slashes. A request that matches is not sent, and is neither read from nor
+written to the cache. Every redirect target is checked the same way before it
+is followed. Its result is
+
+```json
+{ "id": "a", "ok": false, "status": "refused-internal", "error": "refused-internal" }
+```
+
+and the envelope statistics count such requests in `refusedInternal`. cdxgen
+treats the result as final and does not retry it on the JS pool.
+
+A helper applies the policy when `capabilities` in `cdxrs schema-version` lists
+`fetch-internal-policy`. With any other helper a run with patterns uses the JS
+pool. An invalid policy (an unknown field, an empty `text`, an empty `hosts`)
+makes cdxrs exit 1 without sending anything, and the JS pool, which applies its
+own check, takes the batch. A batch with a policy is only ever written to the
+pipe, never to a temporary file.
+
+`CDXRS_EXTRA_CA_FILE` names a PEM file of certificate authorities that cdxrs
+trusts in addition to those of the platform.
+
 ## Metadata cache
 
 `cdxrs fetch` writes an on-disk conditional cache under

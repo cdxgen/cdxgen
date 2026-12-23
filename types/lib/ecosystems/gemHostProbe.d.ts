@@ -1,3 +1,4 @@
+import "../core/directoryOrder.js";
 /**
  * The gem homes of a host, each a directory with a `specifications` directory.
  *

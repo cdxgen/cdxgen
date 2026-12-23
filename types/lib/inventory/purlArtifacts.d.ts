@@ -26,6 +26,7 @@
  * modes: {@link resolvePurlArtifact} answers undefined for them and the
  * callers fall back to their repository resolution.
  */
+import "../core/directoryOrder.js";
 /**
  * Read a digest from the text of a sibling checksum file, such as the
  * `<artifact>.sha1` Maven repositories publish. The file holds the hex digest

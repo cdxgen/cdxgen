@@ -1,3 +1,4 @@
+import "../core/directoryOrder.js";
 /**
  * The version a path names: the directory under `candidates/<tool>` of
  * sdkman, `Cellar/<tool>` of Homebrew, or a directory named like the

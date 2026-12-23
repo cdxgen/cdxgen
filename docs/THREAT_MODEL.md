@@ -606,6 +606,8 @@ _TB = Trust Boundary (see Trust Boundaries section above)_
 | Non-root container                 | `USER cyclonedx` in Dockerfile-secure                                                                                                                       | T5.1                         |
 | Request limits                     | Body parser 1MB limit, server timeout, spawn timeout, max buffer                                                                                            | T2.4                         |
 
+Package names can be disclosed to public registries by lookups and package tools. [Internal package names](INTERNAL_PACKAGES.md) describes the control for this and its limits, among them that build and lifecycle scripts can open their own connections.
+
 ## Recommendations for Deployers
 
 1. **Use secure mode**, Set `CDXGEN_SECURE_MODE=true` and configure `NODE_OPTIONS` with the Node.js permission model, or use the `ghcr.io/cdxgen/cdxgen-secure` container image.

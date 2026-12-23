@@ -38,7 +38,8 @@ Self-signed means the signature was verified; when the runtime cannot check
 the algorithm, a self-issued certificate still counts and carries
 `cdx:crypto:selfSignedUnverified`.
 
-Private keys are classified from their PEM header only and never decoded.
+The algorithm, the size and the public key of a private key are read from its
+file; the private value is skipped by its length and never reported.
 Keystore passwords are never tried beyond the JDK defaults, and unreadable
 keystores appear as `cdx:crypto:keystoreReadable=false`/`partial`. The one
 exception is the list in `CDXGEN_KEYSTORE_PASSWORDS`, which the `trustinspector`
@@ -361,6 +362,16 @@ generation algorithm first, then the algorithms of the operations the
 half flows into, then the other half of a pair. A CycloneDX 1.6 BOM folds
 that list into `algorithmRef`, which carries the first algorithm link.
 
+A private key read from a file depends on every certificate and on the
+public-key component with the same `cdx:crypto:spkiSha256`, wherever in the
+scan each was read, so the BOM shows which certificates a key belongs to. At
+most 100 certificates are listed for one key; the public-key component links
+the rest. RSA, DSA and OpenSSH files always state the public key and EC files
+usually do. An Ed25519, Ed448, X25519 or X448 key as OpenSSL writes it (RFC
+5208) does not, nor does an encrypted PKCS#8 file, and such a key has no hash
+and no link, because the public key would have to be computed from the private
+one.
+
 A component from a JWK file names where it came from the way the source
 analysis does, with `cdx:crypto:sourceType=jwk-file` and the file and
 line in `cdx:crypto:sourceLocation`; a JWK file is a file the scan read,
@@ -458,12 +469,12 @@ or with cdxi: `.certs` lists every certificate with its occurrence count;
 
 ## Where certificates are found
 
-| Producer                                         | Covers                                                                                                                          | Notes                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| ------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Source scan (`createCryptoCertsBom`)             | certificate, key and keystore files under the scanned paths, Kubernetes TLS secrets, Android `network_security_config.xml` pins | The Node reader classifies every candidate file. With the trustinspector plugin (report-2) the plugin's certificates come first and the Node reader adds each certificate (by SHA-256) the plugin did not list for that file, so a 4.4.0 plugin, which drops what Go refuses, still gives a complete inventory; with a plugin that reports `certificate-parse-issues` it adds nothing                                                                                    |
-| trustinspector `rootfs`                          | CA stores, blocklists, server configs, Java truststores, language bundles of a rootfs or container                              | Plugin only                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-| Rootfs fallback (`lib/inventory/rootfsCerts.js`) | the same locations as the plugin, plus Kubernetes secrets and Android pins                                                      | Runs for `-t rootfs` and container scans when no plugin is available, or when the plugin's report lacks the `certificate-parse-issues` feature; it then adds only the certificates the plugin did not report, so nothing is counted twice. Symlinks are skipped, only regular files are opened, files over 16 MiB are skipped, and a walk stops at 20,000 files, 500,000 entries or depth 12. Does not read `etc/ca-certificates.conf` (`ca-deselected`) or GPG keyrings |
-| Observed TLS (tracebom)                          | chains a server presented                                                                                                       | see Q3                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| Producer                                            | Covers                                                                                                                                        | Notes                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| --------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Source scan (`createCryptoCertsBom`)                | certificate, key and keystore files under the scanned paths, Kubernetes TLS secrets, Android `network_security_config.xml` pins               | The Node reader classifies every candidate file. With the trustinspector plugin (report-2) the plugin's certificates come first and the Node reader adds each certificate (by SHA-256) the plugin did not list for that file, so a 4.4.0 plugin, which drops what Go refuses, still gives a complete inventory; with a plugin that reports `certificate-parse-issues` it adds nothing                                                                                                                                                             |
+| trustinspector `rootfs`                             | CA stores, blocklists, server configs, Java truststores, language bundles of a rootfs or container                                            | Plugin only. It lists the certificates of the directories in its own table, so cdxgen always runs the Node reader beside it                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| Rootfs Node reader (`lib/inventory/rootfsCerts.js`) | the plugin's locations, and certificates, keys and keystores in the rest of the tree, plus Kubernetes secrets and Android pins anywhere in it, except `proc` and `sys` at the root | Runs for every `-t rootfs` and container scan, with or without the plugin, and its findings are merged into the plugin's. Symlinks are skipped and only regular files are opened. Files over 16 MiB are skipped. A walk stops at 500,000 entries, at depth 12 below a listed directory and at depth 64 in the walk of the whole tree. At most 20,000 certificate and key files are read, and at most 20,000 YAML and Android XML files. A scan that reaches a limit may be incomplete. Does not read `etc/ca-certificates.conf` (`ca-deselected`) |
+| Observed TLS (tracebom)                             | chains a server presented                                                                                                                     | see Q3                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
 
 A certificate read from a CA store carries
 `cdx:crypto:sourceType=ca-store` (or `cdx:crypto:trustDomain=ca-store`
@@ -518,7 +529,9 @@ PKCS#7 SignedData in DER and in PEM (`PKCS7`, `CMS`), every certificate of a DER
 file that holds several, and the trusted entries and private-key chains of JKS
 and JCEKS keystores. A DER private key (PKCS#1, SEC 1, PKCS#8, encrypted PKCS#8)
 is classified as a `private-key` from the tags of its outer elements, with the
-same format names as the PEM path. The keyUsage and extendedKeyUsage of a
+same format names as the PEM path. A private key gets the
+`cdx:crypto:spkiSha256` of its public key when the file states that key. The
+keyUsage and extendedKeyUsage of a
 certificate are read from the walk itself (RFC 5280 sections 4.2.1.3 and
 4.2.1.12), so a certificate a strict parser refuses, a secp256k1 key for
 instance, keeps them. PKCS#12 stays unreadable to it
@@ -528,19 +541,32 @@ distributions that keep trust stores as `TRUSTED CERTIFICATE` files
 `/etc/pki/ca-trust/extracted/openssl/ca-bundle.trust.crt` on UBI) are read in
 full.
 
-**Merging the two readers.** For a file given to the plugin, the Node reader's
-certificate is added when its `certSha256` is not among the plugin's certificate
-materials for that location, and its keystore or private-key component is added
-when the plugin reported none for the file. The collector keys on `certSha256`,
-so a certificate both readers list is one component. In a container scan, where
-the Node reader runs next to a plugin that lacks the `certificate-parse-issues`
-feature, a certificate the plugin already has keeps its component and gains the
-occurrences and properties the Node reader found in other files, and the Node
-reader's dependency edges (a keystore to its certificates, a certificate to its
-issuer) are merged into the plugin's entries. With `DEBUG_MODE` cdxgen
-prints the plugin's warnings, each candidate file that gave no component from
-either reader and each certificate the Node reader added; the last two also
-appear as thought-log lines without debug mode.
+**Merging the two readers.** For a file given to the plugin in a source scan,
+the Node reader's certificate is added when its `certSha256` is not among the
+plugin's certificate materials for that location, and its keystore or
+private-key component is added when the plugin reported none for the file. The
+collector keys on `certSha256`, so a certificate both readers list is one
+component.
+
+A rootfs or container scan runs both readers over the tree and lists with the
+plugin whatever it lists without it. An asset both readers found is one
+component with the locations of both: a certificate is known by its
+`certSha256`, a public key by its SPKI hash and anything else by its bom-ref,
+the shared algorithm components included. The component keeps every fact the
+plugin gave and gains those it lacks, such as the size and algorithm of a
+private key. The plugin's answer about a keystore it read stands, so a PKCS#12
+store whose certificates it lists has no `keystoreReadable=false` from the Node
+reader. The dependency edges of the Node reader (a keystore to its
+certificates, a certificate to its issuer) are merged into the plugin's
+entries.
+
+With `DEBUG_MODE` cdxgen prints the plugin's warnings. A source scan also prints
+each candidate file that gave no component from either reader and each
+certificate the Node reader added; these two also appear as thought-log lines
+without debug mode. A rootfs or container scan prints the Node reader's
+warnings, which name the limit that was reached, and writes a thought-log line
+saying that the certificate inventory may be incomplete. Control characters in
+the file names of a warning are escaped.
 
 **Standalone public keys.** The Node reader recognises a public key file by its
 content, whatever its name: PEM `PUBLIC KEY` (SPKI) and `RSA PUBLIC KEY`
@@ -586,7 +612,7 @@ checked first: a number that is not a minimal INTEGER (X.690 8.3.2), or an
 OpenSSH mpint with an unnecessary leading byte (RFC 4251 section 5), gives
 `invalid-public-key`, and a modulus or exponent that is not positive gives
 `rsa-modulus-not-positive` or `rsa-exponent-not-positive`, as in a
-certificate. A file or key that does not parse as a key gives no component and a file or key that does not parse as a key gives no component
+certificate. A file or key that does not parse as a key gives no component
 (a PEM `PUBLIC KEY` block that does not parse stays a file-level component).
 This changes the bom-ref of a standalone public key from
 `crypto/related-crypto-material/public-key/<file>@sha256:<file hash>` to the
@@ -857,8 +883,8 @@ list is widened.
 - **DER-embedded certificates are out of scope.** PEM blocks embedded in
   binaries are found by trustinspector's opt-in `--embedded` scan; raw DER
   blobs are not.
-- **The Node reader** (used when the trustinspector plugin is absent, predates
-  report-2 or lacks `certificate-parse-issues`) derives subject, issuer,
+- **The Node reader** (which supplies whatever the trustinspector plugin does
+  not list) derives subject, issuer,
   validity, serial, SPKI hash, signature/key OIDs, SKI/AKI, basic constraints and
   DNS names from a bounded structural walk, but does not emit key-usage bits or
   EKU names, and cannot open PKCS#12 stores (they appear as

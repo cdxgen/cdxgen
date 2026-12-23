@@ -1,3 +1,4 @@
+import "../core/directoryOrder.js";
 /**
  * Read the runtime pack a shared framework's deps.json was built from.
  *

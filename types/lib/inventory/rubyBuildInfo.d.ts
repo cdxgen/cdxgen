@@ -1,3 +1,4 @@
+import "../core/directoryOrder.js";
 /**
  * The most Ruby-named files one scan opens in search of a build version.
  *

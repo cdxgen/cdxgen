@@ -45,6 +45,8 @@ Registry metadata lookups (`FETCH_LICENSE`, `CDXGEN_FETCH_PKG_METADATA`, `--bom-
 
 > Try to avoid using broader shell and runtime commands such as bash, zsh, java, node, etc. If this is unavoidable, carefully evaluate the arguments and the underlying scripts and configuration that might get used for execution.
 
+A host allowlist limits where cdxgen connects, not which package names it sends there. For that, see [Internal package names](INTERNAL_PACKAGES.md).
+
 ## HBOM secure-mode review
 
 HBOM is special because the optional `@cdxgen/cdx-hbom` collector can declare its planned commands and local file reads during `hbom --dry-run`.

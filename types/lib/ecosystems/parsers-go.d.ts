@@ -1,3 +1,4 @@
+import "../core/directoryOrder.js";
 /**
  * The licence notices of a module that is already on this machine, from the
  * directory `go list` reported, from the project's `vendor/` tree, or from the
