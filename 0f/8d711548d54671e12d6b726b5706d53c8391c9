@@ -1,0 +1,55 @@
+test/cbom-corpus/cases/planted-code-node/case.json
+  s_0006fa0aacffc5::t_19c12846bbbd28 1-225
+test/cbom-corpus/cases/planted-code-node/files/app.js
+  s_0006fa0aacffc5::t_28cea218079669 1-30
+test/cbom-corpus/cases/planted-code-node/files/package.json
+  s_0006fa0aacffc5::t_fbde817d9e5afa 1-8
+test/cbom-corpus/cases/planted-code-python/case.json
+  s_0006fa0aacffc5::t_384f81bf5226da 1-223
+test/cbom-corpus/cases/planted-code-python/files/app.py
+  s_0006fa0aacffc5::t_f91825fafa5eca 1-31
+test/cbom-corpus/cases/planted-keys-on-disk/case.json
+  s_0006fa0aacffc5::t_7325d28759f707 1-205
+test/cbom-corpus/cases/planted-keys-on-disk/files/srv/app/keys/ec-p256.crt
+  s_0006fa0aacffc5::t_bdcd5874ed048c 1-10
+test/cbom-corpus/cases/planted-keys-on-disk/files/srv/app/keys/ec-p256.pk8.pem
+  s_0006fa0aacffc5::t_8f1859a276918f 1-5
+test/cbom-corpus/cases/planted-keys-on-disk/files/srv/app/keys/ec-p256.sec1.pem
+  s_0006fa0aacffc5::t_973e83f20fb5de 1-5
+test/cbom-corpus/cases/planted-keys-on-disk/files/srv/app/keys/ed25519.pem
+  s_0006fa0aacffc5::t_19605810ca0f55 1-3
+test/cbom-corpus/cases/planted-keys-on-disk/files/srv/app/keys/rsa-4096.pem
+  s_0006fa0aacffc5::t_71309b4db8b8d7 1-52
+test/cbom-corpus/cases/planted-keystore-java/case.json
+  s_0006fa0aacffc5::t_73f3d11a9e49a2 1-151
+test/cbom-corpus/cases/planted-tls-hybrid-mlkem-config/case.json
+  s_0006fa0aacffc5::t_41c19514ab00f3 1-203
+test/cbom-corpus/cases/planted-tls-hybrid-mlkem-config/files/etc/planted/openssl.cnf
+  s_0006fa0aacffc5::t_f2f91886257631 1-11
+test/cbom-corpus/cases/planted-tls-hybrid-mlkem-config/files/etc/tls/server.crt
+  s_0006fa0aacffc5::t_275aaf630e605b 1-11
+test/cbom-corpus/cases/planted-tls-hybrid-mlkem-config/files/etc/tls/server.key
+  s_0006fa0aacffc5::t_eb56c76a2a777e 1-5
+test/cbom-corpus/third-party/planted/CHANGES.md
+  s_0006fa0aacffc5::t_c82fb2af76afca 1-20
+test/cbom-corpus/third-party/planted/LICENSE
+  s_0006fa0aacffc5::t_edfbe47d0dda2b 1-202
+test/cbom-corpus/third-party/planted/NOTICE
+  s_0006fa0aacffc5::t_aa4ba52cbab42d 1-4
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "0f8d711548d54671e12d6b726b5706d53c8391c9",
+  "prompts": {},
+  "sessions": {
+    "s_0006fa0aacffc5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d3c4075b-78ba-4fe0-9c8d-5a3ae8ca2085",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
