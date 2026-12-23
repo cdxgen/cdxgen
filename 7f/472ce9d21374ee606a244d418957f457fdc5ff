@@ -1,0 +1,21 @@
+lib/egressSites.poku.js
+  s_0006fa0aacffc5::t_f04e2cc14e3027 12,491
+test/data/egress-sites.json
+  s_0006fa0aacffc5::t_1076927f9f1185 441,889
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "7f472ce9d21374ee606a244d418957f457fdc5ff",
+  "prompts": {},
+  "sessions": {
+    "s_0006fa0aacffc5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d3c4075b-78ba-4fe0-9c8d-5a3ae8ca2085",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
