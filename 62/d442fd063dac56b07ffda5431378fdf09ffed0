@@ -1,0 +1,23 @@
+.pokurc.jsonc
+  s_0006fa0aacffc5::t_1998a2d7eeb82e 3-8
+test/internal-packages/scanner.js
+  s_0006fa0aacffc5::t_0218aefc7a406c 1-226
+test/internal-packages/scanner.poku.js
+  s_0006fa0aacffc5::t_214b45db355a67 1-137
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "62d442fd063dac56b07ffda5431378fdf09ffed0",
+  "prompts": {},
+  "sessions": {
+    "s_0006fa0aacffc5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d3c4075b-78ba-4fe0-9c8d-5a3ae8ca2085",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
