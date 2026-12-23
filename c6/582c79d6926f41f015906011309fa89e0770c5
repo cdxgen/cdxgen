@@ -1,0 +1,22 @@
+lib/inventory/cryptoCurveGrid.poku.js
+  s_0006fa0aacffc5::t_a9ff9ee553062b 1-352
+  s_0006fa0aacffc5::t_39edae476f2f8d 353-471
+lib/inventory/analyzer.js
+  s_0006fa0aacffc5::t_ff31bbd24b4f44 4880-4886,7276-7283,7799-7822,8270-8276,8291,8302,8306-8319,8331-8350,9685-9687,9692-9694,9696-9698,9700,10370,10618-10619,10626,11324,11326-11328,11331-11350,11353,11356-11365,11400-11415,11632-11668,11769-11779
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "c6582c79d6926f41f015906011309fa89e0770c5",
+  "prompts": {},
+  "sessions": {
+    "s_0006fa0aacffc5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d3c4075b-78ba-4fe0-9c8d-5a3ae8ca2085",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
