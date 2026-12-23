@@ -59,6 +59,16 @@ The integration keeps source evidence compact. It records file names, line numbe
 
 golem reports every file by its absolute path on the scanning host. The evidence names a file below the analyzed directory relative to it (`cmd/main.go`), a file of another module, such as a dependency in the module cache, as `<module path>@<version>/<path in the module>`, and any other file, such as one of the standard library, by its base name. Occurrence locations, call-stack frames and `cdx:golem:crypto:sourceLocation` follow the same rule, so two scans of one commit on different hosts name the same files.
 
+## Projects with several modules
+
+golem analyzes one module per run when the directory it is given holds a `go.mod` or a `go.work`. cdxgen therefore looks for the `go.mod` files of the project, leaving out excluded paths and the `vendor`, `testdata`, `build`, `test-fixtures` and `_`-prefixed directories, and runs golem once in each module directory, one after the other. It prints how many modules it analyzes and merges the reports into one, whose directory is the scanned one. Evidence, services, the memory-safety SARIF document and the report kept with `--semantics-slices-file` all come from that merged report. A directory without a `go.mod` or `go.work` that holds two or more modules is handled the same way, and a project with a single module at its root gets a single run.
+
+golem exits successfully with an empty report when it cannot load anything, for example when the `vendor` directory disagrees with `go.mod`. cdxgen treats a report without a main module that carries a diagnostic as a failed analysis, prints the first diagnostic, and fails the run under `--fail-on-error`. A module that the `go.work` in effect does not list fails this way, so cdxgen first runs golem for it again with `GOWORK=off`. A module without Go files for the platform is not a failure. The evidence of the other modules is kept when one fails. `--golem-patterns` are relative to the scanned directory, so with them golem runs once, there. The data-flow limits such as `--golem-dataflow-max-slices` and `--golem-memory-limit` apply to each run.
+
+## Which component gets the evidence
+
+A package belongs to the module with the longest path above it, and the version is the one the using module selects: two modules of a project may require different versions of one dependency, and each use is recorded on the version it was compiled against. When golem names a version that the BOM does not have, the evidence goes to the module's component if the BOM holds exactly one version of it, and is left out if it holds several.
+
 ## CLI options
 
 These options are accepted by `evinse` when `--language go` or `--language golang` is used.

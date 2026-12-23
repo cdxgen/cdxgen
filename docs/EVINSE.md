@@ -152,6 +152,8 @@ Use `--with-data-flow` when you need deeper call-stack evidence and are willing 
 
 For Go projects, `evinse -l go` uses the bundled `golem` helper from `@cdxgen/cdxgen-plugins-bin` when available. Golem maps Go modules to semantic source evidence and emits occurrence, call-stack, usage-scope, build, native-artifact, security-signal, crypto, and data-flow context.
 
+A project with several Go modules, with or without a `go.work`, gets one golem run per module and one merged set of evidence, so a dependency used only by a nested module has occurrences and call stacks too. See [Projects with several modules](GO_EVINSE_GOLEM.md#projects-with-several-modules).
+
 ```shell
 cdxgen -t go -o bom.json /absolute/path/to/go/project
 evinse -i bom.json -o bom.evinse.json -l go --golem-callgraph static /absolute/path/to/go/project

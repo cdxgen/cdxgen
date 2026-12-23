@@ -1,0 +1,153 @@
+{
+  "tool": {
+    "name": "golem",
+    "version": "2.5.1"
+  },
+  "runtime": {
+    "workingDir": "__ROOT__/tools"
+  },
+  "options": {
+    "directory": "__ROOT__/tools"
+  },
+  "rootModules": [
+    {
+      "path": "example.com/tools",
+      "dir": "__ROOT__/tools",
+      "purl": "pkg:golang/example.com/tools",
+      "main": true
+    }
+  ],
+  "modules": [
+    {
+      "path": "example.com/tools",
+      "dir": "__ROOT__/tools",
+      "purl": "pkg:golang/example.com/tools",
+      "main": true
+    },
+    {
+      "path": "github.com/spf13/cobra",
+      "version": "v1.8.0",
+      "dir": "__CACHE__/github.com/spf13/cobra@v1.8.0",
+      "purl": "pkg:golang/github.com/spf13/cobra@v1.8.0"
+    }
+  ],
+  "packages": [
+    {
+      "id": "example.com/tools",
+      "packagePath": "example.com/tools",
+      "module": {
+        "path": "example.com/tools",
+        "dir": "__ROOT__/tools",
+        "purl": "pkg:golang/example.com/tools",
+        "main": true
+      }
+    }
+  ],
+  "files": [
+    {
+      "path": "__ROOT__/tools/main.go"
+    }
+  ],
+  "usages": [
+    {
+      "id": "example.com/tools|github.com/spf13/cobra.Parse",
+      "kind": "selector",
+      "name": "Parse",
+      "packagePath": "github.com/spf13/cobra",
+      "module": {
+        "path": "github.com/spf13/cobra",
+        "version": "v1.8.0",
+        "dir": "__CACHE__/github.com/spf13/cobra@v1.8.0",
+        "purl": "pkg:golang/github.com/spf13/cobra@v1.8.0"
+      },
+      "call": true,
+      "range": {
+        "start": {
+          "filename": "__ROOT__/tools/main.go",
+          "line": 4,
+          "column": 2
+        },
+        "end": {
+          "filename": "__ROOT__/tools/main.go",
+          "line": 4,
+          "column": 2
+        }
+      },
+      "enclosing": {
+        "id": "example.com/tools",
+        "name": "main",
+        "kind": "function"
+      }
+    }
+  ],
+  "callGraph": {
+    "mode": "static",
+    "nodes": [
+      {
+        "id": "github.com/spf13/cobra.Parse",
+        "name": "Parse",
+        "packagePath": "github.com/spf13/cobra",
+        "purl": "pkg:golang/github.com/spf13/cobra@v1.8.0",
+        "position": {
+          "filename": "__CACHE__/github.com/spf13/cobra@v1.8.0/flag.go",
+          "line": 10,
+          "column": 1
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "example.com/tools.main|github.com/spf13/cobra.Parse|__ROOT__/tools",
+        "sourceId": "example.com/tools.main",
+        "targetId": "github.com/spf13/cobra.Parse",
+        "sourcePurl": "pkg:golang/example.com/tools",
+        "sinkPurl": "pkg:golang/github.com/spf13/cobra@v1.8.0",
+        "purls": [
+          "pkg:golang/example.com/tools",
+          "pkg:golang/github.com/spf13/cobra@v1.8.0"
+        ],
+        "position": {
+          "filename": "__ROOT__/tools/main.go",
+          "line": 4,
+          "column": 2
+        }
+      }
+    ],
+    "stats": {
+      "nodeCount": 1,
+      "edgeCount": 1
+    }
+  },
+  "stats": {
+    "packageCount": 1,
+    "moduleCount": 2,
+    "fileCount": 1,
+    "usageCount": 1,
+    "securitySignalCount": 1
+  },
+  "securitySignals": [
+    {
+      "id": "example.com/tools|process-execution",
+      "category": "process-execution",
+      "severity": "high",
+      "packagePath": "example.com/tools"
+    }
+  ],
+  "memorySafetyFindings": [
+    {
+      "tool": "golem",
+      "ruleId": "GO-MEM-001",
+      "file": "main.go",
+      "line": 7,
+      "column": 2,
+      "cwe": 119,
+      "fingerprint": "example.com/tools",
+      "flow": [
+        {
+          "file": "main.go",
+          "line": 8
+        }
+      ]
+    }
+  ]
+}

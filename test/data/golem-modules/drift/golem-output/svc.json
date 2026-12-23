@@ -1,0 +1,153 @@
+{
+  "tool": {
+    "name": "golem",
+    "version": "2.5.1"
+  },
+  "runtime": {
+    "workingDir": "__ROOT__/svc"
+  },
+  "options": {
+    "directory": "__ROOT__/svc"
+  },
+  "rootModules": [
+    {
+      "path": "example.com/m/svc",
+      "dir": "__ROOT__/svc",
+      "purl": "pkg:golang/example.com/m/svc",
+      "main": true
+    }
+  ],
+  "modules": [
+    {
+      "path": "example.com/m/svc",
+      "dir": "__ROOT__/svc",
+      "purl": "pkg:golang/example.com/m/svc",
+      "main": true
+    },
+    {
+      "path": "github.com/spf13/pflag",
+      "version": "v1.1.0",
+      "dir": "__CACHE__/github.com/spf13/pflag@v1.1.0",
+      "purl": "pkg:golang/github.com/spf13/pflag@v1.1.0"
+    }
+  ],
+  "packages": [
+    {
+      "id": "example.com/m/svc",
+      "packagePath": "example.com/m/svc",
+      "module": {
+        "path": "example.com/m/svc",
+        "dir": "__ROOT__/svc",
+        "purl": "pkg:golang/example.com/m/svc",
+        "main": true
+      }
+    }
+  ],
+  "files": [
+    {
+      "path": "__ROOT__/svc/main.go"
+    }
+  ],
+  "usages": [
+    {
+      "id": "example.com/m/svc|github.com/spf13/pflag.Parse",
+      "kind": "selector",
+      "name": "Parse",
+      "packagePath": "github.com/spf13/pflag",
+      "module": {
+        "path": "github.com/spf13/pflag",
+        "version": "v1.1.0",
+        "dir": "__CACHE__/github.com/spf13/pflag@v1.1.0",
+        "purl": "pkg:golang/github.com/spf13/pflag@v1.1.0"
+      },
+      "call": true,
+      "range": {
+        "start": {
+          "filename": "__ROOT__/svc/main.go",
+          "line": 9,
+          "column": 2
+        },
+        "end": {
+          "filename": "__ROOT__/svc/main.go",
+          "line": 9,
+          "column": 2
+        }
+      },
+      "enclosing": {
+        "id": "example.com/m/svc",
+        "name": "main",
+        "kind": "function"
+      }
+    }
+  ],
+  "callGraph": {
+    "mode": "static",
+    "nodes": [
+      {
+        "id": "github.com/spf13/pflag.Parse",
+        "name": "Parse",
+        "packagePath": "github.com/spf13/pflag",
+        "purl": "pkg:golang/github.com/spf13/pflag@v1.1.0",
+        "position": {
+          "filename": "__CACHE__/github.com/spf13/pflag@v1.1.0/flag.go",
+          "line": 10,
+          "column": 1
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "example.com/m/svc.main|github.com/spf13/pflag.Parse|__ROOT__/svc",
+        "sourceId": "example.com/m/svc.main",
+        "targetId": "github.com/spf13/pflag.Parse",
+        "sourcePurl": "pkg:golang/example.com/m/svc",
+        "sinkPurl": "pkg:golang/github.com/spf13/pflag@v1.1.0",
+        "purls": [
+          "pkg:golang/example.com/m/svc",
+          "pkg:golang/github.com/spf13/pflag@v1.1.0"
+        ],
+        "position": {
+          "filename": "__ROOT__/svc/main.go",
+          "line": 9,
+          "column": 2
+        }
+      }
+    ],
+    "stats": {
+      "nodeCount": 1,
+      "edgeCount": 1
+    }
+  },
+  "stats": {
+    "packageCount": 1,
+    "moduleCount": 2,
+    "fileCount": 1,
+    "usageCount": 1,
+    "securitySignalCount": 1
+  },
+  "securitySignals": [
+    {
+      "id": "example.com/m/svc|process-execution",
+      "category": "process-execution",
+      "severity": "high",
+      "packagePath": "example.com/m/svc"
+    }
+  ],
+  "memorySafetyFindings": [
+    {
+      "tool": "golem",
+      "ruleId": "GO-MEM-001",
+      "file": "main.go",
+      "line": 7,
+      "column": 2,
+      "cwe": 119,
+      "fingerprint": "example.com/m/svc",
+      "flow": [
+        {
+          "file": "main.go",
+          "line": 8
+        }
+      ]
+    }
+  ]
+}
