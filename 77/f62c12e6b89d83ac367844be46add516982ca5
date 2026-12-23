@@ -1,0 +1,65 @@
+test/cbom-corpus/cases/qkd-altered/case.json
+  s_0006fa0aacffc5::t_5ef67c9c9ff3b2 1-536
+test/cbom-corpus/cases/qkd-altered/files/c03-comp-ec-mldsa44-part.pem
+  s_0006fa0aacffc5::t_ffeb2bdc1d6329 1-108
+test/cbom-corpus/cases/qkd-altered/files/c04-comp-ec-no-trad.pem
+  s_0006fa0aacffc5::t_2810fe4e6ac31b 1-120
+test/cbom-corpus/cases/qkd-altered/files/c07-comp-ec-p384-point.pem
+  s_0006fa0aacffc5::t_66caee2bb85c0f 1-122
+test/cbom-corpus/cases/qkd-altered/files/d03-mldsa-pk-short.pem
+  s_0006fa0aacffc5::t_cea15b5ab69bab 1-106
+test/cbom-corpus/cases/qkd-altered/files/d05-mldsa44-oid-65-key.pem
+  s_0006fa0aacffc5::t_a247c4f450b585 1-119
+test/cbom-corpus/cases/qkd-altered/files/k02-mlkem-ek-short.pem
+  s_0006fa0aacffc5::t_3ea1a771bd6898 1-103
+test/cbom-corpus/cases/qkd-altered/files/k04-mlkem768-oid-512-key.pem
+  s_0006fa0aacffc5::t_99ea9feda47353 1-96
+test/cbom-corpus/cases/qkd-good/case.json
+  s_0006fa0aacffc5::t_e075a0fb21c265 1-604
+test/cbom-corpus/cases/qkd-good/files/cert/g-ee-comp-ec.pem
+  s_0006fa0aacffc5::t_57d30a42d56375 1-121
+test/cbom-corpus/cases/qkd-good/files/cert/g-ee-comp-ed25519.pem
+  s_0006fa0aacffc5::t_b3acd2f6cfd531 1-107
+test/cbom-corpus/cases/qkd-good/files/cert/g-ee-comp-rsa2048.pem
+  s_0006fa0aacffc5::t_8a39b8e55f6ab8 1-112
+test/cbom-corpus/cases/qkd-good/files/cert/g-ee-comp-rsa3072.pem
+  s_0006fa0aacffc5::t_685198a0fa77e2 1-128
+test/cbom-corpus/cases/qkd-good/files/cert/g-ee-mldsa44-by-comp.pem
+  s_0006fa0aacffc5::t_2b25869ec195bc 1-108
+test/cbom-corpus/cases/qkd-good/files/cert/g-ee-mldsa44.pem
+  s_0006fa0aacffc5::t_e60d227ded65ab 1-106
+test/cbom-corpus/cases/qkd-good/files/cert/g-ee-mlkem768.pem
+  s_0006fa0aacffc5::t_06f8f140a7091f 1-104
+test/cbom-corpus/cases/qkd-good/files/cert/g-root-comp-ec.pem
+  s_0006fa0aacffc5::t_0b1c6360a15648 1-122
+test/cbom-corpus/cases/qkd-good/files/cert/g-root-mldsa65.pem
+  s_0006fa0aacffc5::t_8aac5c1d838770 1-119
+test/cbom-corpus/cases/qkd-good/files/crl/g-crl.pem
+  s_0006fa0aacffc5::t_ccbdc2d2abac99 1-76
+test/cbom-corpus/cases/qkd-good/files/csr/g-csr-comp-ec.pem
+  s_0006fa0aacffc5::t_3f1894bfc948ee 1-118
+test/cbom-corpus/cases/qkd-good/files/csr/g-csr-mldsa44.pem
+  s_0006fa0aacffc5::t_d18109839b35ba 1-83
+test/cbom-corpus/third-party/pqc-qkd-hybridnetwork/CHANGES.md
+  s_0006fa0aacffc5::t_5b2713d619bbf1 1-14
+test/cbom-corpus/third-party/pqc-qkd-hybridnetwork/LICENSE
+  s_0006fa0aacffc5::t_554793b08b9689 1-202
+test/cbom-corpus/third-party/pqc-qkd-hybridnetwork/NOTICE
+  s_0006fa0aacffc5::t_d5a5b08ac80c07 1-576
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "77f62c12e6b89d83ac367844be46add516982ca5",
+  "prompts": {},
+  "sessions": {
+    "s_0006fa0aacffc5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d3c4075b-78ba-4fe0-9c8d-5a3ae8ca2085",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
