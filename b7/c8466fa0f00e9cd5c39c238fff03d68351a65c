@@ -1,0 +1,45 @@
+docs/EVINSE.md
+  s_965021117f2c93::t_9ca36306767b63 130-144
+lib/ecosystems/composerAutoload.js
+  s_965021117f2c93::t_19f8027a23a582 1-193
+lib/ecosystems/composerAutoload.poku.js
+  s_965021117f2c93::t_cef8bd340d42b6 1-113
+lib/evinser/callsites.poku.js
+  s_3e1709ebd3e8c3::t_1e98ecb7f957ee 9,949-1030
+lib/evinser/evinser.js
+  s_965021117f2c93::t_3c4995fd716f58 33,1163-1177,1210,1216,2284,2612,2649,2677,2687,2764,2838,2874-2875,2877,4873,4953-4955,4987-5080,5082,5085-5086,5088-5098,5100-5118,5120-5158,5160-5163,5165-5184,5186-5195,5197,5405-5407,5430-5434,5441-5443,5453-5454,5457-5466,5468-5469,5623-5625,5627,5630,5633,5640-5649,5695-5699,5701-5708,5721
+lib/evinser/evinser.poku.js
+  s_965021117f2c93::t_6c9499ce67c0e6 1695-1818,1821
+types/lib/ecosystems/composerAutoload.d.ts
+  s_965021117f2c93::t_dfa8da6809ed16 1-12
+types/lib/ecosystems/composerAutoload.d.ts.map
+  s_965021117f2c93::t_e83dada1add635 1
+types/lib/evinser/evinser.d.ts
+  s_965021117f2c93::t_0cc95581553c41 517,528,531
+types/lib/evinser/evinser.d.ts.map
+  s_965021117f2c93::t_ed91fe85a6eac6 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "b7c8466fa0f00e9cd5c39c238fff03d68351a65c",
+  "prompts": {},
+  "sessions": {
+    "s_3e1709ebd3e8c3": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "cadd2321-f22e-4a81-9937-549bc027ffca",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    },
+    "s_965021117f2c93": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1d9d0a60-b00d-4e8a-b40b-5dd40905a130",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}

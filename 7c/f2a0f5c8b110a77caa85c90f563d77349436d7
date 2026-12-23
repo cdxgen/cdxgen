@@ -1,0 +1,29 @@
+lib/evinser/evinser.js
+  s_965021117f2c93::t_0f817d4ce8cb80 2889,4362,5458-5482
+lib/evinser/evinser.poku.js
+  s_965021117f2c93::t_9a5cb8fc7c69e9 3621-3630,3645-3680
+lib/evinser/scalasem.js
+  s_965021117f2c93::t_7ea373753afa74 26-29
+lib/evinser/scalasem.poku.js
+  s_965021117f2c93::t_11ed5f81aecced 464-476
+types/lib/evinser/evinser.d.ts.map
+  s_965021117f2c93::t_0b4d83bdc58591 1
+types/lib/evinser/scalasem.d.ts.map
+  s_965021117f2c93::t_aabac7db34db3f 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "7cf2a0f5c8b110a77caa85c90f563d77349436d7",
+  "prompts": {},
+  "sessions": {
+    "s_965021117f2c93": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1d9d0a60-b00d-4e8a-b40b-5dd40905a130",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
