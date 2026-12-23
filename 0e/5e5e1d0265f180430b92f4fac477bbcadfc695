@@ -1,0 +1,45 @@
+.pokurc.jsonc
+  s_0006fa0aacffc5::t_229f651157b38a 7-8
+package.json
+  s_0006fa0aacffc5::t_8f52a022bae9f3 139
+test/cbom-corpus/case.schema.json
+  s_0006fa0aacffc5::t_b707714f11558b 1-197
+test/cbom-corpus/lib/cases.js
+  s_0006fa0aacffc5::t_72e822eda432e6 1-77
+test/cbom-corpus/lib/match.js
+  s_0006fa0aacffc5::t_5fa0e9533d4f6d 1-245
+test/cbom-corpus/lib/match.poku.js
+  s_0006fa0aacffc5::t_d232160feb10f3 1-145
+test/cbom-corpus/lib/names.js
+  s_0006fa0aacffc5::t_8ff5ddf1383cb5 1-140
+test/cbom-corpus/lib/normalize.js
+  s_0006fa0aacffc5::t_37d9087d5f09d1 1-387
+test/cbom-corpus/lib/normalize.poku.js
+  s_0006fa0aacffc5::t_9273bd2c01ba3d 1-140
+test/cbom-corpus/lib/score.js
+  s_0006fa0aacffc5::t_7ccf4a12811f23 1-335
+test/cbom-corpus/lib/score.poku.js
+  s_0006fa0aacffc5::t_a6b91daad9d6fe 1-184
+test/cbom-corpus/lib/spawnProbe.mjs
+  s_0006fa0aacffc5::t_77734731029a98 1-59
+test/cbom-corpus/lib/tools.js
+  s_0006fa0aacffc5::t_12271f5e94c022 1-65
+test/cbom-corpus/run.js
+  s_0006fa0aacffc5::t_2a166c5c1e780e 1-377
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "0e5e5e1d0265f180430b92f4fac477bbcadfc695",
+  "prompts": {},
+  "sessions": {
+    "s_0006fa0aacffc5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d3c4075b-78ba-4fe0-9c8d-5a3ae8ca2085",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
