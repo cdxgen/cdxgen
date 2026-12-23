@@ -1,0 +1,21 @@
+lib/ecosystems/kosi.poku.js
+  s_0006fa0aacffc5::t_61715372f3c97a 1460-1461,1465-1473
+test/cbom-corpus/README.md
+  s_0006fa0aacffc5::t_cd6c7adb896fa4 85
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "521887771a1647d38f2df51dacf051721cf4959f",
+  "prompts": {},
+  "sessions": {
+    "s_0006fa0aacffc5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d3c4075b-78ba-4fe0-9c8d-5a3ae8ca2085",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
