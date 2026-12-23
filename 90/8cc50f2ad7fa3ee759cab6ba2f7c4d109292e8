@@ -1,0 +1,31 @@
+docs/CUSTOM_PROPERTIES.md
+  s_0006fa0aacffc5::t_3b61f47f92ce53 2943
+lib/evinser/evinser.js
+  s_0006fa0aacffc5::t_36d513b766748b 64,78,1434-1439,2159-2166
+lib/inventory/atomTlsRecords.js
+  s_0006fa0aacffc5::t_3d2b113e009af4 1-306
+lib/inventory/atomTlsRecords.poku.js
+  s_0006fa0aacffc5::t_bd158e827c4761 1-178
+lib/inventory/atomUtils.js
+  s_0006fa0aacffc5::t_9da8f7d8518cff 1998-2012,2024
+lib/inventory/cbomutils.js
+  s_0006fa0aacffc5::t_377c22473dfff5 1592-1593,1597-1601,1616-1619,1640,1650,1680,1683,1685-1686,1688,1694-1698,1701,1704,1706-1708,1717-1719,1731,1748-1754,1760-1764,1766,1772,1805
+lib/inventory/tlsSourceSettings.js
+  s_0006fa0aacffc5::t_cbf889eb8ad2f8 1284,1295
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "908cc50f2ad7fa3ee759cab6ba2f7c4d109292e8",
+  "prompts": {},
+  "sessions": {
+    "s_0006fa0aacffc5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d3c4075b-78ba-4fe0-9c8d-5a3ae8ca2085",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
