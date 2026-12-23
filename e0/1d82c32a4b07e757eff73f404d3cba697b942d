@@ -1,0 +1,77 @@
+.agents/skills/sbom-fidelity-loop/SKILL.md
+  s_3e1709ebd3e8c3::t_6e21e07f034ce5 26
+.github/workflows/repotests.yml
+  s_965021117f2c93::t_017c9b3bd75450 52,1619-1631
+agent-plugin/skills/sbom-fidelity-loop/SKILL.md
+  s_3e1709ebd3e8c3::t_335535b1dd7ff2 26
+data/remediations.json
+  s_965021117f2c93::t_8831a26cf08a0a 1413-1436
+docs/INTROSPECTION.md
+  s_3e1709ebd3e8c3::t_9985c4d8d02b92 107
+docs/PROJECT_TYPES.md
+  s_965021117f2c93::t_3206b771b27802 39,118
+lib/cli/composerVendor.poku.js
+  s_965021117f2c93::t_26c948e3fbe984 1-326
+lib/cli/index.js
+  s_965021117f2c93::t_99d4365f6c8bee 56,2463
+lib/cli/managedBom.js
+  s_965021117f2c93::t_be5b0ba4614fea 57,84,1821-1951,1978-1994,1996-2033,2041-2054,2075-2080,2084-2086,2091-2115,2168,2199-2212,2223-2228,2246,2252,2255-2264,2303-2306,2378-2386,2388,2398,2419
+lib/ecosystems/caxa.js
+  s_965021117f2c93::t_efb1104ed2cdac 14,17-21,449,466-489
+lib/ecosystems/caxa.poku.js
+  s_965021117f2c93::t_dac3e435a60baf 432-460
+lib/ecosystems/composerVendor.js
+  s_965021117f2c93::t_10c774110ffe40 1-94
+lib/ecosystems/parsers-misc.js
+  s_965021117f2c93::t_02d7f3767654e7 24,7297-7508,7525,7534-7546,7549-7601,7603-7623,7626-7627
+lib/ecosystems/parsers-misc.poku.js
+  s_965021117f2c93::t_7b969f96dc1b3c 7038-7130
+lib/managers/docker.js
+  s_965021117f2c93::t_73eaa579b7b689 3910-3914
+test/data/composer-vendor-repotest/wp-content/plugins/demo-forms/demo-forms.php
+  s_965021117f2c93::t_b35b5b5bd5f4cd 1-5
+test/data/composer-vendor-repotest/wp-content/plugins/demo-forms/vendor/composer/installed.json
+  s_965021117f2c93::t_d51d59fa4b9332 1-14
+test/data/composer-vendor-repotest/wp-content/plugins/demo-forms/vendor/psr/log/composer.json
+  s_965021117f2c93::t_f76fae4547c73d 1
+types/lib/cli/index.d.ts.map
+  s_965021117f2c93::t_02ea10f8ae1377 1
+types/lib/cli/managedBom.d.ts.map
+  s_965021117f2c93::t_dd80338c8a60e2 1
+types/lib/ecosystems/caxa.d.ts.map
+  s_965021117f2c93::t_8fc86a4b706f6a 1
+types/lib/ecosystems/composerVendor.d.ts
+  s_965021117f2c93::t_4d78938610339b 1-38
+types/lib/ecosystems/composerVendor.d.ts.map
+  s_965021117f2c93::t_a3c0374b70f18a 1
+types/lib/ecosystems/parsers-misc.d.ts
+  s_965021117f2c93::t_8547d82b587f94 391-415
+types/lib/ecosystems/parsers-misc.d.ts.map
+  s_965021117f2c93::t_0c7f10367bcd0a 1
+types/lib/managers/docker.d.ts.map
+  s_965021117f2c93::t_bc3c1c4687227f 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "e01d82c32a4b07e757eff73f404d3cba697b942d",
+  "prompts": {},
+  "sessions": {
+    "s_3e1709ebd3e8c3": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "cadd2321-f22e-4a81-9937-549bc027ffca",
+        "model": "unknown"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    },
+    "s_965021117f2c93": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1d9d0a60-b00d-4e8a-b40b-5dd40905a130",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
