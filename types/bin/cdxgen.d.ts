@@ -1,3 +1,3 @@
 #!/usr/bin/env node
-export {};
+import "../lib/core/directoryOrder.js";
 //# sourceMappingURL=cdxgen.d.ts.map

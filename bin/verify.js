@@ -1,5 +1,7 @@
 #!/usr/bin/env node
 
+import "../lib/core/directoryOrder.js";
+
 import fs from "node:fs";
 import { join } from "node:path";
 import process from "node:process";

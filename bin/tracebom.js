@@ -1,4 +1,6 @@
 #!/usr/bin/env node
+import "../lib/core/directoryOrder.js";
+
 import { basename, resolve } from "node:path";
 import process from "node:process";
 

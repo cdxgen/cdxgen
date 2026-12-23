@@ -1,5 +1,7 @@
 #!/usr/bin/env node
 
+import "../lib/core/directoryOrder.js";
+
 import { readFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { join } from "node:path";

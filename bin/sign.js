@@ -1,5 +1,7 @@
 #!/usr/bin/env node
 
+import "../lib/core/directoryOrder.js";
+
 import crypto from "node:crypto";
 import fs from "node:fs";
 import process from "node:process";

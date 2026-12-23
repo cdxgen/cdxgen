@@ -1,4 +1,6 @@
 #!/usr/bin/env node
+import "../lib/core/directoryOrder.js";
+
 import { Buffer } from "node:buffer";
 import crypto from "node:crypto";
 import fs from "node:fs";
