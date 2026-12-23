@@ -70,14 +70,21 @@ jobs:
         with:
           node-version-file: .nvmrc
           package-manager-cache: false
+      # The sandbox needs user namespaces, and admits registries on port 80 or
+      # 443 only, so its test has to listen on one of them.
+      - name: Let the sandbox tests run
+        if: runner.os == 'Linux'
+        run: sudo sysctl -w net.ipv4.ip_unprivileged_port_start=80 kernel.apparmor_restrict_unprivileged_userns=0
       - name: pnpm install and test
         run: |
           pnpm install:frozen
-          pnpm exec poku test/internal-packages lib/ecosystems/preflight lib/core/packagePolicy.poku.js lib/core/packagePolicyGuard.poku.js lib/core/packageTools.poku.js lib/stages/postgen/internalPackages.poku.js
+          pnpm exec poku test/internal-packages lib/ecosystems/preflight lib/core/packagePolicy.poku.js lib/core/packagePolicyGuard.poku.js lib/core/packageTools.poku.js lib/core/toolConfinement.poku.js lib/stages/postgen/internalPackages.poku.js
         env:
           CI: true
           # Without cdxrs its transport would be skipped, so fail instead.
           CDXGEN_REQUIRE_CDXRS: 1
+          # Confinement does not exist on Windows.
+          CDXGEN_REQUIRE_CONFINEMENT: ${{ runner.os != 'Windows' && '1' || '' }}
 
   hermetic:
     needs: [changes]
