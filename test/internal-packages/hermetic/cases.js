@@ -677,6 +677,53 @@ const monorepoCases = [
   },
 ];
 
+
+// golem and rusi through evinse, on an empty BOM so that only the analyzer
+// runs. golem gets the Go privacy variables and rusi runs offline.
+const EMPTY_BOM = JSON.stringify({
+  bomFormat: "CycloneDX",
+  specVersion: "1.6",
+  version: 1,
+  metadata: { component: { type: "application", name: "app" } },
+  components: [],
+});
+const evinse = (language) => ({
+  commands: ({ policy }) => [
+    [
+      "node",
+      "/opt/cdxgen/bin/evinse.js",
+      "-l",
+      language,
+      "-i",
+      "{project}/bom.json",
+      "-o",
+      "{out}/bom.json",
+      ...policy,
+      "{project}",
+    ],
+  ],
+});
+const evinseCases = [
+  {
+    ...goCase("evinse-golem", "private-module", {
+      // Without go.sum, `go list` asks for nothing unless it may write it.
+      env: { GOFLAGS: "-mod=mod" },
+      write: { ...GO_SOURCES, "bom.json": EMPTY_BOM },
+      control: [GO_PROXY, GO_SUMDB],
+      controlMayFail: true,
+    }),
+    ...evinse("go"),
+  },
+  {
+    ...cargoCases.find((testCase) => testCase.name === "cargo-lockfile"),
+    family: "cargo",
+    name: "evinse-rusi",
+    write: { "src/main.rs": "fn main() {}\n", "bom.json": EMPTY_BOM },
+    control: [{ host: CRATES, path: /cdxcanary/ }],
+    ...evinse("rust"),
+  },
+];
+
 export const CASES = [
   goCase("go-patterns", "private-module", { control: [GO_PROXY, GO_SUMDB] }),
   goCase("go-patterns-mod-mod", "private-module", {
@@ -732,6 +779,7 @@ export const CASES = [
   ...stubCases,
   ...containerCases,
   ...monorepoCases,
+  ...evinseCases,
 ];
 
 CASES.push(
