@@ -1,0 +1,55 @@
+docs/CUSTOM_PROPERTIES.md
+  s_0006fa0aacffc5::t_fd0936ab2cb4e6 2944-2945
+lib/ecosystems/golem.js
+  s_0006fa0aacffc5::t_6a1a02361635dc 35,69-74,561-583,590-592,631-633,898-900,902-905,908-909,914-918,1692-1704,1719,1730-1756,1758-1775,1777-1779,1781-1786,1788-1793,1862-1904
+lib/ecosystems/golemCrypto.poku.js
+  s_0006fa0aacffc5::t_4fd39504b9c9e1 1-170
+lib/ecosystems/golemCryptoReach.js
+  s_0006fa0aacffc5::t_add9c6e828bc93 1-239
+lib/inventory/cryptoMerge.js
+  s_965021117f2c93::t_f54ede105e229e 237-243,303-308
+test/cbom-corpus/baseline.json
+  s_0006fa0aacffc5::t_bf9073ce445fc0 184,186-188,191,194-195,198-212,215-217,220,223-232,238-240,246-248,254-256,263-264,271
+test/cbom-corpus/cases/go-negatives/case.json
+  s_0006fa0aacffc5::t_49ddb678c1c8f7 1-128
+test/cbom-corpus/cases/go-negatives/files/go.mod
+  s_0006fa0aacffc5::t_1c1b2c6f3013e4 1-3
+test/cbom-corpus/cases/go-negatives/files/main.go
+  s_0006fa0aacffc5::t_ae46e01340ef78 1-66
+test/data/golem-crypto/README.md
+  s_0006fa0aacffc5::t_593cd4b5935e8c 1-15
+test/data/golem-crypto/golem-report-4.7.0.json
+  s_0006fa0aacffc5::t_31ab7db5b77a0b 1-1527
+test/data/golem-crypto/golem-report.json
+  s_0006fa0aacffc5::t_959de891c6bdbe 1-1652
+test/data/golem-crypto/src/go.mod
+  s_0006fa0aacffc5::t_13d5a0be86a16a 1-5
+test/data/golem-crypto/src/go.sum
+  s_0006fa0aacffc5::t_fbc47c3e107a2e 1-2
+test/data/golem-crypto/src/main.go
+  s_0006fa0aacffc5::t_64f77c8dece515 1-52
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "958ff8a8efc818faac3b5c0ca7def564366a805a",
+  "prompts": {},
+  "sessions": {
+    "s_0006fa0aacffc5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d3c4075b-78ba-4fe0-9c8d-5a3ae8ca2085",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    },
+    "s_965021117f2c93": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1d9d0a60-b00d-4e8a-b40b-5dd40905a130",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
