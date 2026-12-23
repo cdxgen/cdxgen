@@ -1,0 +1,33 @@
+data/tls-cipher-suites.json
+  s_0006fa0aacffc5::t_97ae5924608cb9 2,255-436
+docs/CUSTOM_PROPERTIES.md
+  s_0006fa0aacffc5::t_b051e96ba06d3e 2946-2950
+lib/evinser/evinser.js
+  s_0006fa0aacffc5::t_6af400093d8207 77,1434-1436,2160-2167
+lib/inventory/atomTlsRecords.js
+  s_0006fa0aacffc5::t_7e92adebea384b 5-8,12-19,71-72,74,80,87,98-105,115-147,150,153-156,158-159,166-181,183-199,203-214,216-239,241-251,253,276-277,288-291,299-377,380-381,384-385,405,412-413,415,418-437,439-442,450-452,456,458,460-468,470-473
+lib/inventory/atomTlsRecords.poku.js
+  s_0006fa0aacffc5::t_6dee1fbeaa1f91 8,68,121,130-279,284,295,324
+lib/inventory/cbomutils.js
+  s_0006fa0aacffc5::t_9493103a508822 39-42,1596-1600,1627,1720-1724,1726,1746
+lib/inventory/opensslCipherString.js
+  s_0006fa0aacffc5::t_95ee39d57d0b83 23-28
+lib/inventory/tlsSourceSettings.js
+  s_0006fa0aacffc5::t_03bea747112f7e 2095-2119,2123,2139-2144
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "88c4ff21f6206869bcfad740ca13ec52780e6dd5",
+  "prompts": {},
+  "sessions": {
+    "s_0006fa0aacffc5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d3c4075b-78ba-4fe0-9c8d-5a3ae8ca2085",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
