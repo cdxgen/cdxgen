@@ -1,0 +1,23 @@
+lib/evinser/evinser.js
+  s_0006fa0aacffc5::t_eca51cf42b4ff4 99,3824-3835,3936,3941-3943
+lib/inventory/cbomutils.js
+  s_0006fa0aacffc5::t_4b40c13a447ae3 3497-3565
+lib/inventory/cryptoFlowFold.poku.js
+  s_0006fa0aacffc5::t_d7f348d6474d66 1-54
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "adddd83ffe895059aa64e2ebfd60370a7aef721f",
+  "prompts": {},
+  "sessions": {
+    "s_0006fa0aacffc5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d3c4075b-78ba-4fe0-9c8d-5a3ae8ca2085",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
