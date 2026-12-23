@@ -1,0 +1,64 @@
+lib/ecosystems/golemModules.js
+  s_77a8f913fe67d2::t_25834e0983cd78 65-67,70,72-76,236-240
+  s_77a8f913fe67d2::t_d875eb27e28640 1-64,68-69,71,77-235,241-246
+types/lib/ecosystems/golem.d.ts
+  s_77a8f913fe67d2::t_a034b499a2310d 61-64
+docs/GO_EVINSE_GOLEM.md
+  s_77a8f913fe67d2::t_25834e0983cd78 66
+  s_77a8f913fe67d2::t_f0eb0c3c9f80e4 62-65,67-71
+test/data/golem-modules/workspace/project/tools/go.mod
+  s_77a8f913fe67d2::t_98bb39534cbb23 1-3
+types/lib/ecosystems/golemModules.d.ts
+  s_77a8f913fe67d2::t_a034b499a2310d 1-51
+test/data/golem-modules/drift/project/svc/go.mod
+  s_77a8f913fe67d2::t_98bb39534cbb23 1-5
+test/data/golem-modules/workspace/project/a/go.mod
+  s_77a8f913fe67d2::t_98bb39534cbb23 1-3
+lib/ecosystems/golem.js
+  s_77a8f913fe67d2::t_25834e0983cd78 16,38,2374-2376,2380-2385,2408,2463-2475,2480-2491,2498-2508,2512-2516,2519-2522,2524-2525,2531-2532,2550-2556,2612-2613,2615-2620,2629
+  s_77a8f913fe67d2::t_5a8faec730a0ef 36-37,39-40,221,233-243,285-289,291-294,302-310,319-322,325-326,1470,1475-1477,1766-1777,2170-2171,2198-2201,2224-2225,2360-2373,2377-2379,2388,2445,2448-2462,2527-2530,2533-2545,2547-2549,2558-2573,2579-2582,2608-2611,2614,2627-2628,2630
+  s_77a8f913fe67d2::t_dba11eb3e68bb8 2476-2479,2492-2497,2509-2511,2526,2557,2621-2622
+  s_77a8f913fe67d2::t_03ec5b48d57114 35
+test/data/golem-modules/workspace/project/go.work
+  s_77a8f913fe67d2::t_98bb39534cbb23 1-5
+lib/ecosystems/golemModules.poku.js
+  s_77a8f913fe67d2::t_dba11eb3e68bb8 157-176
+  s_77a8f913fe67d2::t_25834e0983cd78 26-27,33-34,50-52,208-254
+  s_77a8f913fe67d2::t_15fb77af208e64 1-25,28-32,35-49,53-156,177-207,255-427
+test/data/golem-modules/drift/project/testdata/fixture/go.mod
+  s_77a8f913fe67d2::t_98bb39534cbb23 1-3
+test/data/golem-modules/drift/project/go.mod
+  s_77a8f913fe67d2::t_98bb39534cbb23 1-5
+docs/EVINSE.md
+  s_77a8f913fe67d2::t_7051cc637ba3bd 155-156
+test/data/golem-modules/drift/golem-output/root.json
+  s_77a8f913fe67d2::t_a4666a4a0146a1 1-153
+test/data/golem-modules/drift/golem-output/svc.json
+  s_77a8f913fe67d2::t_7568ffda8b60d0 1-153
+test/data/golem-modules/drift/golem-output/unreadable.json
+  s_77a8f913fe67d2::t_1e9a0ffd8134fb 1
+test/data/golem-modules/workspace/golem-output/a.json
+  s_77a8f913fe67d2::t_819c9025b5b09b 1-153
+test/data/golem-modules/workspace/golem-output/tools.json
+  s_77a8f913fe67d2::t_3b37babafb405e 1-153
+types/lib/ecosystems/golem.d.ts.map
+  s_77a8f913fe67d2::t_2877ab90928894 1
+types/lib/ecosystems/golemModules.d.ts.map
+  s_77a8f913fe67d2::t_bbd68646607878 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "fdcb259c7657db14aac1dec5688b22d2064c731a",
+  "prompts": {},
+  "sessions": {
+    "s_77a8f913fe67d2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e04668c2-602b-457d-afcc-76e03dbc6b58",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
