@@ -123,6 +123,61 @@ url = "https://pypi.corp.invalid/simple"
 default = true
 `;
 
+// cdxgen looks for nvm in an interactive shell, so a .bashrc of the user can
+// stand in for it. Its npm function shows that this shell ran npm.
+const NVM_SHELL = `nvm() { if [ "$1" = which ]; then echo /usr/local/bin/node; fi; }
+npm() { curl -s -o /dev/null https://stub.example.com/nvm-shell-npm; command npm "$@"; }
+`;
+const nodeVersion = (name, settings) =>
+  written(
+    "js",
+    name,
+    "js",
+    { "package.json": manifest() },
+    {
+      projectType: ["node20", "js"],
+      home: { ".bashrc": NVM_SHELL },
+      patterns: JS_PATTERNS,
+      ...settings,
+    },
+  );
+const YARN_DOWNLOAD = "https://stub.example.com/cdxcanary-yarn.js";
+
+const toolVersionCases = [
+  nodeVersion("node-version-unmapped", {
+    control: [{ host: NPM_REGISTRY, path: /cdxcanary/ }],
+  }),
+  nodeVersion("node-version-routed", {
+    write: {
+      "package.json": manifest(),
+      ".npmrc": "registry=https://npm.corp.invalid/\n",
+    },
+    trustedHosts: ["npm.corp.invalid"],
+    routed: [{ host: /^npm\.corp\.invalid$/ }],
+    reached: [{ path: /nvm-shell-npm/ }],
+  }),
+  // Corepack must not download the Yarn a project names. Without the settings
+  // of cdxgen it does, which the control shows.
+  written(
+    "js",
+    "corepack-download",
+    "js",
+    {
+      "package.json": manifest({ packageManager: `yarn@${YARN_DOWNLOAD}` }),
+      ".npmrc": "registry=https://npm.corp.invalid/\n",
+    },
+    {
+      patterns: JS_PATTERNS,
+      trustedHosts: ["npm.corp.invalid"],
+      routed: [{ host: /^npm\.corp\.invalid$/, client: /^yarn\// }],
+      env: { COREPACK_ENABLE_UNSAFE_CUSTOM_URLS: "1" },
+      control: [{ host: /^stub\.example\.com$/, path: /cdxcanary-yarn/ }],
+      controlCommands: [["yarn", "--version"]],
+      controlMayFail: true,
+    },
+  ),
+];
+
 const pythonCases = [
   written(
     "python",
@@ -130,6 +185,20 @@ const pythonCases = [
     "python",
     { "requirements.txt": "cdxcanary_billing==1.0.0\nrequests==2.31.0\n" },
     {
+      patterns: PY_PATTERNS,
+      control: [{ host: PYPI, path: /cdxcanary/, client: /^pip\/|^uv\// }],
+    },
+  ),
+  // The dependency tree of a failed install is recovered one package at a time.
+  written(
+    "python",
+    "pip-per-package",
+    "python",
+    {
+      "requirements.txt": "cdxcanary_billing==1.0.0\nrequests==999.0.0\n",
+    },
+    {
+      args: ["--feature-flags", "safe-pip-install"],
       patterns: PY_PATTERNS,
       control: [{ host: PYPI, path: /cdxcanary/, client: /^pip\/|^uv\// }],
     },
@@ -767,6 +836,7 @@ export const CASES = [
     control: [{ path: /cdxcanary/, host: /golang\.org$/ }],
   },
   ...jsCases,
+  ...toolVersionCases,
   ...pythonCases,
   ...mavenCases,
   ...gradleCases,
