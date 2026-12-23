@@ -1,0 +1,33 @@
+lib/cli/managedBom.js
+  s_0006fa0aacffc5::t_0aa1e8782e8a0d 4341-4342,4349,4364-4366
+lib/inventory/infraCryptoConfig.js
+  s_0006fa0aacffc5::t_80cf047f474d45 32,701-888,1114,1119-1126,1130,1132,1138-1152
+lib/inventory/tlsConfigParsing.poku.js
+  s_0006fa0aacffc5::t_0769e9811ce0ef 1-331
+lib/inventory/tlsGroupConfig.js
+  s_0006fa0aacffc5::t_4b54d745da1276 598,600-601,608,616-624,626-645,649-651,653-654,656,658-659,680-683,685,707,785-789,791,796-797,799-802,804-816,819,823,1106-1113,1115-1127,1129-1131,1133-1138,1141,1144-1188,1191-1195,1197-1337,1359-1374,1377-1381,1383,1391-1404,1414-1415,1438,1446,1488-1489,1493,1497,2417-2435
+lib/managers/binary.js
+  s_0006fa0aacffc5::t_16134bdecb8655 115,2187-2190
+test/cbom-corpus/cases/cfg-lines-4962/case.json
+  s_0006fa0aacffc5::t_f2302d92a60687 1-79
+test/cbom-corpus/cases/cfg-lines-4962/files/deploy/haproxy.cfg
+  s_0006fa0aacffc5::t_50b66d7445094f 1-2
+test/cbom-corpus/cases/cfg-lines-4962/files/nginx/site.conf
+  s_0006fa0aacffc5::t_4a96930391b807 1-5
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "8e1d69373ba7ccd19dfd04eb86d4ed1e42d87eb8",
+  "prompts": {},
+  "sessions": {
+    "s_0006fa0aacffc5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d3c4075b-78ba-4fe0-9c8d-5a3ae8ca2085",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
