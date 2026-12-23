@@ -20,6 +20,7 @@ import {
   mkdirSync,
   mkdtempSync,
   readFileSync,
+  rmSync,
   writeFileSync,
 } from "node:fs";
 import { tmpdir } from "node:os";
@@ -136,6 +137,8 @@ async function runOnce(image, testCase, mode, directory) {
     ? JSON.parse(readFileSync(expectFile, "utf-8"))
     : {};
   const out = join(directory, testCase.name, mode);
+  // Nothing of an earlier run may count for this one.
+  rmSync(out, { recursive: true, force: true });
   mkdirSync(out, { recursive: true });
   writeFileSync(
     join(out, "spec.json"),
@@ -143,6 +146,7 @@ async function runOnce(image, testCase, mode, directory) {
       fixture: `/opt/cdxgen/${fixture}`,
       drop: testCase.drop,
       write: testCase.write,
+      home: testCase.home,
       env: { ...expect.env, ...testCase.env },
       names: testCase.names ?? expect.internal,
       commands: commands(testCase, expect, mode),

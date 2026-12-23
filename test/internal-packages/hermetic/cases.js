@@ -8,8 +8,6 @@
  * host.
  */
 
-const NPM_CLIENT = /^npm\//;
-
 /** The Go fixtures hold module names only; these make `go` load them. */
 const GO_SOURCES = {
   "go.mod": `module example.com/app
@@ -46,6 +44,353 @@ const goCase = (name, fixture, settings) => ({
   write: GO_SOURCES,
   ...settings,
 });
+
+
+const NPM_REGISTRY = /^registry\.npmjs\.org$/;
+const JS_PATTERNS = ["@cdxcanary/", "cdxcanary-"];
+const manifest = (extra = {}) =>
+  JSON.stringify({
+    name: "app",
+    version: "1.0.0",
+    dependencies: {
+      "@cdxcanary/billing": "1.0.0",
+      "cdxcanary-utils": "1.0.0",
+      "left-pad": "1.3.0",
+    },
+    ...extra,
+  });
+
+/** A case on files written by the case itself. */
+const written = (family, name, type, write, settings) => ({
+  family,
+  name,
+  fixture: "hermetic:empty",
+  projectType: [type],
+  write,
+  drop: ["README.md"],
+  ...settings,
+});
+
+const jsCases = [
+  ["npm", {}, /^npm\//],
+  ["pnpm", { packageManager: "pnpm@12.29.0" }, /^pnpm\//],
+  ["yarn", { packageManager: "yarn@1.22.22" }, /^yarn\//],
+  ["yarn-berry", { packageManager: "yarn@4.19.0" }, /^$|^yarn|^node|^undici/],
+  ["bun", { packageManager: "bun@1.5.0" }, /^Bun\//i],
+].flatMap(([tool, extra, client]) => {
+  const files = { "package.json": manifest(extra) };
+  const routes = {
+    npm: { ".npmrc": "registry=https://npm.corp.invalid/\n" },
+    pnpm: { ".npmrc": "registry=https://npm.corp.invalid/\n" },
+    yarn: { ".npmrc": "registry=https://npm.corp.invalid/\n" },
+    "yarn-berry": {
+      ".yarnrc.yml": 'npmRegistryServer: "https://npm.corp.invalid"\n',
+    },
+    bun: {
+      "bunfig.toml": '[install]\nregistry = "https://npm.corp.invalid/"\n',
+    },
+  }[tool];
+  return [
+    written("js", `${tool}-unmapped`, "js", files, {
+      patterns: JS_PATTERNS,
+      names: ["cdxcanary-utils"],
+      control: [{ client }],
+    }),
+    // cdxgen refuses a project's .yarnrc.yml that names a registry, so that
+    // one is the user's.
+    written("js", `${tool}-routed`, "js", tool === "yarn-berry" ? files : { ...files, ...routes }, {
+      ...(tool === "yarn-berry" && { home: routes }),
+      patterns: JS_PATTERNS,
+      trustedHosts: ["npm.corp.invalid"],
+      names: ["cdxcanary-utils"],
+      routed: [{ host: /^npm\.corp\.invalid$/ }],
+    }),
+  ];
+});
+
+const PYPI = /^pypi\.org$/;
+const PY_PATTERNS = ["cdxcanary-"];
+const pyproject = (tail = "") => `[project]
+name = "app"
+version = "1.0.0"
+requires-python = ">=3.11"
+dependencies = ["cdxcanary-billing==1.0.0", "requests==2.31.0"]
+${tail}`;
+const corpIndex = `
+[[tool.uv.index]]
+name = "corp"
+url = "https://pypi.corp.invalid/simple"
+default = true
+`;
+
+const pythonCases = [
+  written(
+    "python",
+    "pip-unsafe",
+    "python",
+    { "requirements.txt": "cdxcanary_billing==1.0.0\nrequests==2.31.0\n" },
+    {
+      patterns: PY_PATTERNS,
+      control: [{ host: PYPI, path: /cdxcanary/, client: /^pip\/|^uv\// }],
+    },
+  ),
+  written(
+    "python",
+    "pip-routed",
+    "python",
+    {
+      "requirements.txt":
+        "--index-url https://pypi.corp.invalid/simple\ncdxcanary_billing==1.0.0\n",
+    },
+    {
+      patterns: PY_PATTERNS,
+      trustedHosts: ["pypi.corp.invalid"],
+      routed: [{ host: /^pypi\.corp\.invalid$/, client: /^pip\/|^uv\// }],
+    },
+  ),
+  written(
+    "python",
+    "uv-unsafe",
+    "python",
+    { "pyproject.toml": pyproject("\n[tool.uv]\n") },
+    {
+      patterns: PY_PATTERNS,
+      control: [{ host: PYPI, path: /cdxcanary/, client: /^uv\// }],
+    },
+  ),
+  written(
+    "python",
+    "uv-routed",
+    "python",
+    { "pyproject.toml": pyproject(corpIndex) },
+    {
+      patterns: PY_PATTERNS,
+      trustedHosts: ["pypi.corp.invalid"],
+      routed: [{ host: /^pypi\.corp\.invalid$/, client: /^uv\// }],
+    },
+  ),
+  written(
+    "python",
+    "poetry-unsafe",
+    "python",
+    {
+      "pyproject.toml": `[tool.poetry]
+name = "app"
+version = "1.0.0"
+description = ""
+authors = []
+
+[tool.poetry.dependencies]
+python = "^3.11"
+cdxcanary-billing = "1.0.0"
+`,
+      "poetry.lock": `[[package]]
+name = "cdxcanary-billing"
+version = "1.0.0"
+description = ""
+optional = false
+python-versions = "*"
+groups = ["main"]
+files = []
+
+[metadata]
+lock-version = "2.1"
+python-versions = "^3.11"
+content-hash = "5d76e0756118320ae91a7f2c1569ba6edc3ee222cffce1c36425a9ccfc4eb15f"
+`,
+    },
+    {
+      patterns: PY_PATTERNS,
+      args: ["--deep"],
+      drop: ["README.md"],
+      control: [{ host: PYPI, path: /cdxcanary/, client: /poetry/i }],
+    },
+  ),
+  written(
+    "python",
+    "pdm-unsafe",
+    "python",
+    {
+      "pyproject.toml": pyproject("\n[tool.pdm]\ndistribution = false\n"),
+      "pdm.lock": `[metadata]
+groups = ["default"]
+strategy = []
+lock_version = "4.5.0"
+content_hash = "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+
+[[package]]
+name = "cdxcanary-billing"
+version = "1.0.0"
+groups = ["default"]
+files = []
+`,
+    },
+    {
+      patterns: PY_PATTERNS,
+      args: ["--deep"],
+      control: [{ host: PYPI, path: /cdxcanary/, client: /pdm|unearth/i }],
+    },
+  ),
+  written(
+    "python",
+    "pipenv-unsafe",
+    "python",
+    {
+      Pipfile: `[[source]]
+url = "https://pypi.org/simple"
+verify_ssl = true
+name = "pypi"
+
+[packages]
+cdxcanary-billing = "==1.0.0"
+`,
+    },
+    {
+      patterns: PY_PATTERNS,
+      control: [{ host: PYPI, path: /cdxcanary/ }],
+    },
+  ),
+];
+
+
+const MAVEN_CENTRAL = /^repo1?\.(maven\.apache|maven)\.org$|^repo\.maven\.apache\.org$/;
+const MAVEN_HOMES = {
+  3.8: "/opt/maven-3.8",
+  3.9: "/opt/maven-3.9",
+  "4.0": "/opt/maven-4.0",
+};
+const mavenSettings = (mirrorOf) => ({
+  ".m2/settings.xml": `<settings>
+  <mirrors>
+    <mirror>
+      <id>corp</id>
+      <mirrorOf>${mirrorOf}</mirrorOf>
+      <url>https://maven.corp.invalid/maven2/</url>
+    </mirror>
+  </mirrors>
+</settings>
+`,
+});
+
+const mavenCases = Object.entries(MAVEN_HOMES).flatMap(([version, home]) => {
+  const env = { MVN_CMD: `${home}/bin/mvn`, MAVEN_HOME: home };
+  const fixture = "data:maven/parent-and-bom";
+  return [
+    {
+      family: "maven",
+      name: `maven-${version}-no-mirror`,
+      fixture,
+      env,
+      control: [{ host: MAVEN_CENTRAL, path: /cdxcanary/, client: /Maven/ }],
+      controlMayFail: true,
+    },
+    {
+      family: "maven",
+      name: `maven-${version}-mirror-all`,
+      fixture,
+      env,
+      home: mavenSettings("*"),
+      trustedHosts: ["maven.corp.invalid"],
+      routed: [{ host: /^maven\.corp\.invalid$/, client: /Maven/ }],
+    },
+    // The environment names a mirror of Central, and cdxgen widens it to
+    // everything.
+    {
+      family: "maven",
+      name: `maven-${version}-central-mirror-variable`,
+      fixture,
+      env: {
+        ...env,
+        MAVEN_CENTRAL_MIRROR: "https://maven.corp.invalid/maven2/",
+      },
+      trustedHosts: ["maven.corp.invalid"],
+      routed: [{ host: /^maven\.corp\.invalid$/, client: /Maven/ }],
+    },
+  ];
+});
+
+const PORTAL = /^plugins\.gradle\.org$/;
+const gradleCases = [8, 9].flatMap((version) => {
+  const env = { GRADLE_CMD: `/opt/gradle-${version}/bin/gradle` };
+  const client = /^Gradle\//;
+  return [
+    {
+      family: "gradle",
+      name: `gradle-${version}-plugin`,
+      fixture: "data:maven/gradle-plugin",
+      env,
+      control: [{ host: PORTAL, path: /cdxcanary/, client }],
+      controlMayFail: true,
+    },
+    // Internal plugins in pluginManagement and settings repositories, a
+    // parent POM, a plugin marker, buildSrc and a script of its own.
+    {
+      family: "gradle",
+      name: `gradle-${version}-settings`,
+      fixture: "hermetic:gradle-settings",
+      env,
+      control: [
+        { host: PORTAL, path: /settings-conventions/, client },
+        { host: MAVEN_CENTRAL, path: /billing-core/, client },
+        { host: MAVEN_CENTRAL, path: /internal\/parent/, client },
+        { host: PORTAL, path: /build-logic/, client },
+        { host: MAVEN_CENTRAL, path: /script-helper/, client },
+      ],
+      controlMayFail: true,
+    },
+  ];
+});
+
+const skipped = (name, fixture, control, settings = {}) => ({
+  family: "jvm-other",
+  name,
+  fixture,
+  control: [control],
+  controlMayFail: true,
+  ...settings,
+});
+const STUB = /^stub\.example\.com$/;
+const jvmOtherCases = [
+  // The sbt version the image holds, so that sbt itself needs no download.
+  skipped(
+    "sbt",
+    "data:jvm-other/sbt",
+    { host: MAVEN_CENTRAL, path: /cdxcanary/ },
+    {
+      write: {
+        "project/build.properties": "sbt.version=1.11.7\n",
+        "build.sbt": `scalaVersion := "3.7.3"
+libraryDependencies += "io.cdxcanary" %% "billing" % "1.0.0"
+`,
+      },
+    },
+  ),
+  // cdxgen looks for build.mill, the name Mill 1.0 uses.
+  skipped(
+    "mill",
+    "data:jvm-other/mill",
+    { host: STUB, path: /cdxcanary-mill/ },
+    { write: { "build.mill": "package build\n" }, drop: ["build.sc"] },
+  ),
+  skipped("clojure", "data:jvm-other/clojure", {
+    host: STUB,
+    path: /cdxcanary-clj/,
+  }),
+  skipped(
+    "lein",
+    "hermetic:empty",
+    { host: STUB, path: /cdxcanary-lein/ },
+    {
+      projectType: ["clojure"],
+      patterns: ["cdxcanary"],
+      write: {
+        "project.clj":
+          '(defproject app "1.0.0" :dependencies [[cdxcanary/billing "1.0.0"]])\n',
+      },
+      drop: ["README.md"],
+    },
+  ),
+];
 
 export const CASES = [
   goCase("go-patterns", "private-module", { control: [GO_PROXY, GO_SUMDB] }),
@@ -89,4 +434,9 @@ export const CASES = [
     env: { USE_GOSUM: "true" },
     control: [{ path: /cdxcanary/, host: /golang\.org$/ }],
   },
+  ...jsCases,
+  ...pythonCases,
+  ...mavenCases,
+  ...gradleCases,
+  ...jvmOtherCases,
 ];

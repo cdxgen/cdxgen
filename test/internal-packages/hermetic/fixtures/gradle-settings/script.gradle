@@ -1,0 +1,9 @@
+// A script applied this way has build script repositories of its own.
+buildscript {
+  repositories {
+    mavenCentral()
+  }
+  dependencies {
+    classpath "io.cdxcanary.internal:script-helper:1.0.0"
+  }
+}

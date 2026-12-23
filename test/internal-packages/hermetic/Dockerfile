@@ -79,19 +79,10 @@ RUN python3 -m venv /opt/py \
 RUN gem install --no-document "bundler:${BUNDLER_VERSION}" "cocoapods:${COCOAPODS_VERSION}" \
     && rm -rf /root/.gem /var/lib/gems/*/cache
 
-# Tools that are too large for the image, or that cdxgen never runs when names
-# are internal. A stub asks for a canary when it is run, so a control shows
-# that cdxgen ran it and a protected run shows that it did not.
-RUN mkdir -p /opt/stubs \
-    && printf '%s\n' '#!/bin/sh' \
-        'case "$*" in ""|*--version*|*-version*|*--help*) echo "stub 1.0.0"; exit 0;; esac' \
-        'curl -s -o /dev/null "https://stub.example.com/cdxcanary-$(basename "$0")"' \
-        'exit 1' > /opt/stubs/.stub \
-    && chmod 755 /opt/stubs/.stub \
-    && for tool in bazel clj clojure lein mill scala-cli swift; do ln -s .stub "/opt/stubs/$tool"; done
-
 # Maven resolves its own plugins from Central, which a run without a network
-# cannot reach, so each version fetches what cdxgen's commands need here.
+# cannot reach, so each version fetches what cdxgen's commands need here. The
+# lists of what Central publishes are removed again: with them Maven 4 does not
+# ask Central for other groups, and a control would see nothing.
 USER node
 RUN mkdir -p /tmp/prewarm/maven && cd /tmp/prewarm/maven \
     && printf '%s' '<project xmlns="http://maven.apache.org/POM/4.0.0"><modelVersion>4.0.0</modelVersion><groupId>x</groupId><artifactId>prewarm</artifactId><version>1</version></project>' > pom.xml \
@@ -100,7 +91,8 @@ RUN mkdir -p /tmp/prewarm/maven && cd /tmp/prewarm/maven \
         && "$home/bin/mvn" -B -q dependency:tree -DoutputFile=tree.txt \
         && "$home/bin/mvn" -B -q dependency:copy-dependencies \
         && "$home/bin/mvn" -B -q package || exit 1; \
-    done
+    done \
+    && rm -rf /home/node/.m2/repository/.meta
 RUN mkdir -p /tmp/prewarm/sbt/project && cd /tmp/prewarm/sbt \
     && echo 'sbt.version=1.11.7' > project/build.properties \
     && echo 'scalaVersion := "3.7.3"' > build.sbt \
@@ -112,3 +104,14 @@ WORKDIR /opt/cdxgen
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml .pnpmfile.cjs ./
 RUN pnpm install --prod --frozen-lockfile --ignore-scripts \
     && rm -rf /root/.local/share/pnpm /root/.cache
+
+# Tools that are too large for the image, or that need a daemon. A stub sends
+# its name and arguments when it is run, so a control shows that cdxgen ran it
+# and a protected run shows that it did not.
+RUN mkdir -p /opt/stubs \
+    && printf '%s\n' '#!/bin/sh' \
+        'case "$*" in ""|*--version*|*-version*|*--help*) echo "stub 1.0.0"; exit 0;; esac' \
+        'curl -s -o /dev/null -G --data-urlencode "args=$*" "https://stub.example.com/cdxcanary-$(basename "$0")"' \
+        'exit 1' > /opt/stubs/.stub \
+    && chmod 755 /opt/stubs/.stub \
+    && for tool in bazel clj clojure docker lein mill nerdctl podman scala-cli swift; do ln -s .stub "/opt/stubs/$tool"; done

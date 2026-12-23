@@ -1,0 +1,11 @@
+plugins {
+  id "java"
+}
+
+repositories {
+  gradlePluginPortal()
+}
+
+dependencies {
+  implementation "io.cdxcanary.internal:build-logic:1.0.0"
+}

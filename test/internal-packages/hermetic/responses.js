@@ -227,7 +227,7 @@ function maven(path) {
   const checksum = /\.(sha1|md5|sha256|sha512)$/.exec(path)?.[1];
   const plain = checksum ? path.slice(0, -checksum.length - 1) : path;
   const found =
-    /^\/(?:.*?(?:maven2|\/m2|\/maven|repository\/[^/]+)\/)?(.+)\/([^/]+)$/.exec(
+    /^\/(?:(?:.*?\/)?(?:maven2|m2|maven|repository\/[^/]+)\/)?(.+)\/([^/]+)$/.exec(
       plain,
     );
   if (!found) {
@@ -261,7 +261,7 @@ function maven(path) {
   <artifactId>${artifact}</artifactId>
   <version>${version}</version>
   <packaging>${pom ? "pom" : "jar"}</packaging>
-${marker ? `  <dependencies><dependency><groupId>${group}</groupId><artifactId>plugin-impl</artifactId><version>${version}</version></dependency></dependencies>\n` : ""}</project>
+${!pom && group.endsWith(".internal") ? `  <parent><groupId>${group}</groupId><artifactId>parent</artifactId><version>${version}</version></parent>\n` : ""}${marker ? `  <dependencies><dependency><groupId>${group}</groupId><artifactId>plugin-impl</artifactId><version>${version}</version></dependency></dependencies>\n` : ""}</project>
 `;
     } else if (file.endsWith(".jar")) {
       content = zip({ "META-INF/MANIFEST.MF": "Manifest-Version: 1.0\n" });
@@ -461,6 +461,10 @@ export function answer({ host, request, catalog }) {
   }
   if (/(^|\.)cocoapods\.org$/.test(host) || host.startsWith("pods.")) {
     return cocoapods(path, names);
+  }
+  // A private feed that is down.
+  if (host.startsWith("down.")) {
+    return { status: 503, headers: {}, content: "unavailable\n" };
   }
   if (request.url.includes("go-get=1")) {
     return goImport(host, path);

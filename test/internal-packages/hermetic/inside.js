@@ -17,14 +17,15 @@ import {
   writeFileSync,
 } from "node:fs";
 import { connect } from "node:net";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 
 import { createAuthority } from "./certs.js";
 import { startDns } from "./dns.js";
 import { startRecorder } from "./recorder.js";
 
 const OUT = "/out";
-const PROJECT = "/tmp/project";
+// Not a directory called `project`, which in an sbt build is not a root.
+const PROJECT = "/tmp/scan/app";
 const USER = { uid: 1000, gid: 1000 };
 const spec = JSON.parse(readFileSync(join(OUT, "spec.json"), "utf-8"));
 
@@ -88,13 +89,21 @@ await startRecorder({
   catalog: { names: spec.names || [] },
 });
 
+mkdirSync(dirname(PROJECT), { recursive: true });
 cpSync(spec.fixture, PROJECT, { recursive: true });
 for (const file of spec.drop || []) {
   rmSync(join(PROJECT, file), { recursive: true, force: true });
 }
-for (const [file, content] of Object.entries(spec.write || {})) {
-  writeFileSync(join(PROJECT, file), content);
-}
+const writeFiles = (root, files) => {
+  for (const [file, content] of Object.entries(files || {})) {
+    mkdirSync(dirname(join(root, file)), { recursive: true });
+    writeFileSync(join(root, file), content);
+  }
+};
+writeFiles(PROJECT, spec.write);
+// Configuration of the user, such as settings.xml.
+writeFiles("/home/node", spec.home);
+execFileSync("chown", ["-R", `${USER.uid}:${USER.gid}`, "/home/node"]);
 execFileSync("chown", ["-R", `${USER.uid}:${USER.gid}`, PROJECT]);
 chmodSync(OUT, 0o777);
 chmodSync(records, 0o666);
