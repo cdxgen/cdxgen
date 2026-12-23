@@ -81,6 +81,7 @@
     "anime.js": "animejs",
     "bootbox.js": "bootbox",
     "browser bundle of nunjucks": "nunjucks",
+    "c3.js": "c3",
     "chartist.js": "chartist",
     "chosen": "chosen-js",
     "clipboard.js": "clipboard",
@@ -96,6 +97,7 @@
     "flickity asnavfor": "flickity-as-nav-for",
     "flickity packaged": "flickity",
     "font awesome free": "@fortawesome/fontawesome-free",
+    "froala_editor": "froala-editor",
     "fullcalendar standard bundle": "fullcalendar",
     "fullpage": "fullpage.js",
     "getsize": "get-size",
@@ -112,6 +114,7 @@
     "jquery form plugin": "jquery-form",
     "jquery javascript library": "jquery",
     "jquery validation plugin": "jquery-validation",
+    "konva javascript framework": "konva",
     "lightbox": {
       "majors": {
         "2": "lightbox2"
@@ -128,6 +131,7 @@
     "papa parse": "papaparse",
     "push": "push.js",
     "quill editor": "quill",
+    "raven.js": "raven-js",
     "react": {
       "files": {
         "react": "react",
