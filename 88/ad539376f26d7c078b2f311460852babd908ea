@@ -1,0 +1,51 @@
+data/egress-report.schema.json
+  s_0006fa0aacffc5::t_4aadbdf735015c 39-40,82,84
+data/remediations.json
+  s_0006fa0aacffc5::t_7f21ddfd00a91d 2094-2117
+lib/cli/egressReport.js
+  s_0006fa0aacffc5::t_48ccd244478236 65,70,105-112,143,176-178,197-198,260
+lib/core/packagePolicy.js
+  s_0006fa0aacffc5::t_6adff4c73334ae 93,608-619,652-654,780-781,783,785,797,809-812,895-908,1196-1197,1222,1234-1241
+lib/core/packageTools.js
+  s_0006fa0aacffc5::t_a1ee1fe3a67b76 623-631,645-653,744,750,760,814-818,830-859
+lib/core/toolConfinement.js
+  s_0006fa0aacffc5::t_befcaa62d8c352 1-322
+lib/inventory/confinedRunner.js
+  s_0006fa0aacffc5::t_783c65a5416929 1-234
+lib/stages/postgen/internalPackages.js
+  s_0006fa0aacffc5::t_71772dc9185fa9 426-428,430-434
+types/lib/cli/egressReport.d.ts.map
+  s_0006fa0aacffc5::t_c7cd0c4770d081 1
+types/lib/core/packagePolicy.d.ts.map
+  s_0006fa0aacffc5::t_49c511ab99a3f7 1
+types/lib/core/packageTools.d.ts
+  s_0006fa0aacffc5::t_d901e31d1b6fcc 55-76,97-105
+types/lib/core/packageTools.d.ts.map
+  s_0006fa0aacffc5::t_d6ad093ccd33e2 1
+types/lib/core/toolConfinement.d.ts
+  s_0006fa0aacffc5::t_bcb07fc6d82a46 1-58
+types/lib/core/toolConfinement.d.ts.map
+  s_0006fa0aacffc5::t_07a74ac04ef8be 1
+types/lib/inventory/confinedRunner.d.ts
+  s_0006fa0aacffc5::t_961226abd7aabd 1-12
+types/lib/inventory/confinedRunner.d.ts.map
+  s_0006fa0aacffc5::t_7801fb578b9963 1
+types/lib/stages/postgen/internalPackages.d.ts.map
+  s_0006fa0aacffc5::t_7f9958e84af185 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "88ad539376f26d7c078b2f311460852babd908ea",
+  "prompts": {},
+  "sessions": {
+    "s_0006fa0aacffc5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d3c4075b-78ba-4fe0-9c8d-5a3ae8ca2085",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
