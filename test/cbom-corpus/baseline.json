@@ -327,40 +327,6 @@
       "reason": "The algorithm is not in the BOM, so the rule has no component to fire on."
     },
     {
-      "case": "js-5015-comments",
-      "variant": "default",
-      "type": "false-positive",
-      "key": "algorithm|ECDSA|class-field.js|3",
-      "reason": "atom adds a second algorithm entry, ECDSA without a curve, beside the one the JavaScript analyzer names.",
-      "issue": "https://github.com/cdxgen/cdxgen/issues/5015"
-    },
-    {
-      "case": "js-5015-comments",
-      "variant": "default",
-      "type": "partial",
-      "key": "key-private-ec-p256-webcrypto-default-js-3",
-      "detail": "curve: expected P256, found none; name: expected ECP256, found none",
-      "reason": "The curve from a parameter default of a WebCrypto call is not resolved, so the key names no algorithm.",
-      "issue": "https://github.com/cdxgen/cdxgen/issues/5015"
-    },
-    {
-      "case": "js-5015-comments",
-      "variant": "default",
-      "type": "partial",
-      "key": "key-public-ec-p256-webcrypto-default-js-3",
-      "detail": "curve: expected P256, found none; name: expected ECP256, found none",
-      "reason": "The curve from a parameter default of a WebCrypto call is not resolved, so the key names no algorithm.",
-      "issue": "https://github.com/cdxgen/cdxgen/issues/5015"
-    },
-    {
-      "case": "js-5015-issue",
-      "variant": "default",
-      "type": "false-positive",
-      "key": "algorithm|ECDSA|from-setting.js|6",
-      "reason": "atom adds a second algorithm entry, ECDSA without a curve, beside the one the JavaScript analyzer names.",
-      "issue": "https://github.com/cdxgen/cdxgen/issues/5015"
-    },
-    {
       "case": "kotlin-259",
       "variant": "default",
       "type": "missed",
@@ -448,13 +414,6 @@
       "key": "alg-sha-256-src-main-kotlin-demo-names-kt-16",
       "detail": "file: expected src/main/kotlin/demo/Names.kt, found none; line: expected 16, found none",
       "reason": "kosi findings carry no occurrence, so there is no file or line."
-    },
-    {
-      "case": "planted-code-node",
-      "variant": "default",
-      "type": "false-positive",
-      "key": "algorithm|RSA|app.js|8",
-      "reason": "atom lists RSA without a size beside the RSA-2048 entry of the JavaScript analyzer."
     },
     {
       "case": "planted-code-python",

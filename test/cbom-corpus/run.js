@@ -163,7 +163,8 @@ async function scan(testCase, variant) {
       variant,
       findings: normalizeBom(bom, {
         certificateProducer,
-        defaultProducer: testCase.producers[0],
+        // In a run without the plugin nothing can come from the plugin.
+        defaultProducer: testCase.variants ? variant : testCase.producers[0],
       }),
       ruleFindings: await ruleFindingsOf(bom),
     };
