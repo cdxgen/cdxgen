@@ -1,0 +1,53 @@
+test/cbom-corpus/README.md
+  s_0006fa0aacffc5::t_f7e1361bcba8ac 8-10
+test/cbom-corpus/baseline.json
+  s_0006fa0aacffc5::t_e2dbf44f2f6d5d 798-1581
+test/cbom-corpus/cases/tls-c/case.json
+  s_0006fa0aacffc5::t_37d8eefb432559 1-204
+test/cbom-corpus/cases/tls-c/files/legacy.c
+  s_0006fa0aacffc5::t_a03f64f13f9b7f 1-7
+test/cbom-corpus/cases/tls-c/files/modern.c
+  s_0006fa0aacffc5::t_5a99a8e83f54a3 1-10
+test/cbom-corpus/cases/tls-java/case.json
+  s_0006fa0aacffc5::t_219bedc14d9b9e 1-231
+test/cbom-corpus/cases/tls-java/files/src/main/java/demo/Legacy.java
+  s_0006fa0aacffc5::t_26ce5f2670d7b0 1-18
+test/cbom-corpus/cases/tls-java/files/src/main/java/demo/Modern.java
+  s_0006fa0aacffc5::t_0ff5b649f6851f 1-14
+test/cbom-corpus/cases/tls-php/case.json
+  s_0006fa0aacffc5::t_f11a95e3f35e77 1-144
+test/cbom-corpus/cases/tls-php/files/legacy.php
+  s_0006fa0aacffc5::t_604ccc843e9a1c 1-7
+test/cbom-corpus/cases/tls-php/files/modern.php
+  s_0006fa0aacffc5::t_4e451cff88fa67 1-6
+test/cbom-corpus/cases/tls-python/case.json
+  s_0006fa0aacffc5::t_e7b9f772d66d6a 1-218
+test/cbom-corpus/cases/tls-python/files/legacy.py
+  s_0006fa0aacffc5::t_491e07caebd7c5 1-16
+test/cbom-corpus/cases/tls-python/files/modern.py
+  s_0006fa0aacffc5::t_7c0547269bbd3b 1-11
+test/cbom-corpus/cases/tls-ruby/case.json
+  s_0006fa0aacffc5::t_a6e3369dbd504d 1-135
+test/cbom-corpus/cases/tls-ruby/files/legacy.rb
+  s_0006fa0aacffc5::t_42600ce70060c8 1-9
+test/cbom-corpus/cases/tls-ruby/files/modern.rb
+  s_0006fa0aacffc5::t_0ab37764795afa 1-8
+test/cbom-corpus/lib/normalize.js
+  s_0006fa0aacffc5::t_e11006fbe62c87 74-77
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "b0163b69d7b9537256c4f0b436355befb80a3841",
+  "prompts": {},
+  "sessions": {
+    "s_0006fa0aacffc5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d3c4075b-78ba-4fe0-9c8d-5a3ae8ca2085",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
