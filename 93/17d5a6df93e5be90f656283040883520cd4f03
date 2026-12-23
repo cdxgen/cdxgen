@@ -1,0 +1,29 @@
+test/cbom-corpus/baseline.json
+  s_0006fa0aacffc5::t_808125a67b5367 795-808,937-943,984-997,1158-1164,1189-1202,1299-1305,1346-1359,1504-1510,1535-1548,1637-1643
+test/cbom-corpus/cases/tls-c/case.json
+  s_0006fa0aacffc5::t_084be79496847d 10,146-192,249-255
+test/cbom-corpus/cases/tls-java/case.json
+  s_0006fa0aacffc5::t_7956d2f373ce84 10,182-228,276-282
+test/cbom-corpus/cases/tls-php/case.json
+  s_0006fa0aacffc5::t_67592aaa9ff3f9 10,108-154,189-195
+test/cbom-corpus/cases/tls-python/case.json
+  s_0006fa0aacffc5::t_ad70fc74ab94a9 10,155-201,263-269
+test/cbom-corpus/cases/tls-ruby/case.json
+  s_0006fa0aacffc5::t_33139ed9108025 10,99-145,180-186
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "9317d5a6df93e5be90f656283040883520cd4f03",
+  "prompts": {},
+  "sessions": {
+    "s_0006fa0aacffc5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d3c4075b-78ba-4fe0-9c8d-5a3ae8ca2085",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
