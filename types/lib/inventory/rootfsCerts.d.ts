@@ -3,6 +3,7 @@ export declare const ROOTFS_CERT_LIMITS: Readonly<{
     maxFiles: 20000;
     maxEntries: 500000;
     maxDepth: 12;
+    maxSweepDepth: 64;
 }>;
 /**
  * True when the path contains the given name as a whole directory: with
@@ -62,21 +63,22 @@ export declare function isSystemCaStorePath(filePath: string): boolean;
 export declare function deriveCryptoSourceType(filePath: string): string;
 /**
  * Pure-JS inventory of the certificate locations trustinspector's rootfs
- * mode covers, plus Kubernetes TLS secrets and Android pins. Used when the
- * plugin is not available. Produces components through the shared
- * CertificateCollector, so bom-refs, names and deduplication match the other
- * producers; locations are root-relative ("/etc/ssl/certs/x.crt").
+ * mode covers, of the certificates and keys found anywhere else in the tree,
+ * and of the Kubernetes TLS secrets and Android pins. Produces components
+ * through the shared CertificateCollector, so bom-refs, names and
+ * deduplication match the other producers; locations are root-relative
+ * ("/etc/ssl/certs/x.crt").
  *
  * Every access stays inside the root: symlinks (files or directories) are
  * skipped, only regular files are opened, and the walk is bounded by entry,
  * file, size and depth limits.
  *
+ * Each warning is returned once and at most 100 are returned, the last of
+ * them saying that further ones were left out. Warnings hold paths taken from
+ * the tree, so a caller that prints them must escape them.
+ *
  * @param {string} rootDir extracted root filesystem
- * @param {object} [limits] overrides for ROOTFS_CERT_LIMITS (tests);
- *   `publicKeysOnly: true` skips the certificate locations and the
- *   certificates the content sweep finds, and keeps the ssh locations and
- *   the private keys, OpenSSH containers, OpenPGP keys and keystores of the
- *   sweep, for a caller whose other producer already lists the certificates
+ * @param {object} [limits] overrides for ROOTFS_CERT_LIMITS (tests)
  * @returns {{components: object[], dependencies: object[], warnings: string[]}}
  */
 export declare function collectRootfsCertificates(rootDir: string, limits?: object): {
