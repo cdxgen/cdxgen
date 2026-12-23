@@ -1,0 +1,65 @@
+lib/inventory/certificateEntries.poku.js
+  s_0006fa0aacffc5::t_e8b268500a98c9 2,51-57,61,65,67
+lib/inventory/certificates.poku.js
+  s_0006fa0aacffc5::t_e8b268500a98c9 1-6,1740-1742
+lib/inventory/privateKeyLinks.poku.js
+  s_0006fa0aacffc5::t_e5c89115f1b758 1-69,76,78-130,133-210
+  s_0006fa0aacffc5::t_e8b268500a98c9 70-75,77
+  s_0006fa0aacffc5::t_59aaa58f3dfee2 131-132
+docs/CBOM_CERTIFICATES.md
+  s_0006fa0aacffc5::t_e5c89115f1b758 41-42,365-374,532-534
+lib/inventory/publicKeys.js
+  s_0006fa0aacffc5::t_4e3cca262047d8 36,352-480
+  s_0006fa0aacffc5::t_322091c19b025d 481
+lib/inventory/keyMaterial.js
+  s_0006fa0aacffc5::t_4e3cca262047d8 29,714,717
+lib/managers/binary.js
+  s_0006fa0aacffc5::t_ca2e7783e7815a 2842-2845,2851,2863,2872-2880
+  s_0006fa0aacffc5::t_bb830590a6eefa 87,89
+lib/inventory/certificates.js
+  s_0006fa0aacffc5::t_4e3cca262047d8 55,296,298-299,1059,1067
+  s_0006fa0aacffc5::t_ca2e7783e7815a 1060-1063,1065,2381-2458
+  s_0006fa0aacffc5::t_25201c9a59cfd8 2459-2460
+lib/stages/postgen/postgen.js
+  s_0006fa0aacffc5::t_ca2e7783e7815a 750-752
+  s_0006fa0aacffc5::t_56905e02f61d65 38
+lib/cli/cryptoKeyMaterial.poku.js
+  s_0006fa0aacffc5::t_c9a31966fbc94a 26,80,83-85,87,95,97-120
+  s_0006fa0aacffc5::t_734671a7aad273 81-82,96
+  s_0006fa0aacffc5::t_acccb5ccf5a6cb 86,88-94
+  s_0006fa0aacffc5::t_75028ad1b0ae0c 121
+docs/CUSTOM_PROPERTIES.md
+  s_0006fa0aacffc5::t_04bd0b3caba066 2929
+lib/inventory/certificateEntries.js
+  s_0006fa0aacffc5::t_9bc27d3c9ad53a 675
+types/lib/inventory/certificates.d.ts
+  s_0006fa0aacffc5::t_61faa1b90dbbb5 277-289
+types/lib/inventory/certificates.d.ts.map
+  s_0006fa0aacffc5::t_72ec89d745755a 1
+types/lib/inventory/keyMaterial.d.ts.map
+  s_0006fa0aacffc5::t_adb1a44b47031b 1
+types/lib/inventory/publicKeys.d.ts
+  s_0006fa0aacffc5::t_14226af9fddd6f 1-22
+types/lib/inventory/publicKeys.d.ts.map
+  s_0006fa0aacffc5::t_994f59b371976a 1
+types/lib/managers/binary.d.ts.map
+  s_0006fa0aacffc5::t_dc1a6c2662d4c1 1
+types/lib/stages/postgen/postgen.d.ts.map
+  s_0006fa0aacffc5::t_6e070706767871 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "d5eb0505534abe3eade32191f2237916b39b2bc4",
+  "prompts": {},
+  "sessions": {
+    "s_0006fa0aacffc5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d3c4075b-78ba-4fe0-9c8d-5a3ae8ca2085",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
