@@ -1,0 +1,135 @@
+{
+  "id": "tls-ruby",
+  "title": "TLS settings written in Ruby (issue 4962)",
+  "types": [
+    "ruby"
+  ],
+  "producers": [
+    "atom"
+  ],
+  "truth": "Ruby OpenSSL::SSL::SSLContext documentation of min_version, ciphers and ecdh_curves. IANA registries. A component is located at the first line that states a setting of its object. Labels written from the source by hand. https://github.com/cdxgen/cdxgen/issues/4962",
+  "requires": [
+    "atom"
+  ],
+  "labels": [
+    {
+      "id": "tls-version-1-0-legacy-5",
+      "kind": "protocol-setting",
+      "name": "1.0",
+      "protocol": "tls",
+      "setting": "version",
+      "file": "legacy.rb",
+      "line": 5
+    },
+    {
+      "id": "tls-suite-des-cbc3-sha-legacy-5",
+      "kind": "protocol-setting",
+      "name": "DES-CBC3-SHA",
+      "protocol": "tls",
+      "setting": "cipher-suite",
+      "file": "legacy.rb",
+      "line": 5
+    },
+    {
+      "id": "tls-group-x25519mlkem768-legacy-5",
+      "kind": "protocol-setting",
+      "name": "X25519MLKEM768",
+      "protocol": "tls",
+      "setting": "group",
+      "file": "legacy.rb",
+      "line": 5,
+      "quantumVulnerable": false
+    },
+    {
+      "id": "tls-group-x25519-legacy-5",
+      "kind": "protocol-setting",
+      "name": "x25519",
+      "protocol": "tls",
+      "setting": "group",
+      "file": "legacy.rb",
+      "line": 5,
+      "quantumVulnerable": true
+    },
+    {
+      "id": "tls-version-1-3-modern-5",
+      "kind": "protocol-setting",
+      "name": "1.3",
+      "protocol": "tls",
+      "setting": "version",
+      "file": "modern.rb",
+      "line": 5
+    },
+    {
+      "id": "tls-group-x25519mlkem768-modern-5",
+      "kind": "protocol-setting",
+      "name": "X25519MLKEM768",
+      "protocol": "tls",
+      "setting": "group",
+      "file": "modern.rb",
+      "line": 5,
+      "quantumVulnerable": false
+    },
+    {
+      "id": "alg-3des-cbc-legacy-6",
+      "kind": "algorithm",
+      "name": "3DES-CBC",
+      "file": "legacy.rb",
+      "line": 6,
+      "oid": "1.2.840.113549.3.7",
+      "quantumVulnerable": false
+    },
+    {
+      "id": "alg-sha-1-legacy-6",
+      "kind": "algorithm",
+      "name": "SHA-1",
+      "file": "legacy.rb",
+      "line": 6,
+      "oid": "1.3.14.3.2.26",
+      "quantumVulnerable": false
+    },
+    {
+      "id": "alg-x25519-legacy-7",
+      "kind": "algorithm",
+      "name": "X25519",
+      "file": "legacy.rb",
+      "line": 7,
+      "oid": "1.3.101.110",
+      "quantumVulnerable": true,
+      "curve": "X25519"
+    }
+  ],
+  "absent": [],
+  "rules": [
+    {
+      "rule": "PQC-001",
+      "labels": [
+        "alg-x25519-legacy-7"
+      ]
+    },
+    {
+      "rule": "PQC-004",
+      "labels": [
+        "tls-group-x25519mlkem768-legacy-5",
+        "tls-group-x25519-legacy-5"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-3des-cbc-legacy-6"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-sha-1-legacy-6"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-x25519-legacy-7"
+      ]
+    }
+  ]
+}

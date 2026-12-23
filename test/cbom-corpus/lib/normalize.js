@@ -71,8 +71,10 @@ function producersOf(component) {
       }
     }
     if (property.name === "cdx:crypto:tls:configSource") {
-      // `js-ast` marks a setting the JavaScript analyzer read from code.
-      producers.add(property.value === "js-ast" ? "js" : "config");
+      // `js-ast` marks a setting the JavaScript analyzer read from code, and
+      // `atom` one read from the records atom writes for other languages.
+      const reader = { "js-ast": "js", atom: "atom" }[property.value];
+      producers.add(reader ?? "config");
     }
   }
   return producers;

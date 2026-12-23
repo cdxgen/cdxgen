@@ -1,0 +1,218 @@
+{
+  "id": "tls-python",
+  "title": "TLS settings written in Python (issue 4962)",
+  "types": [
+    "python"
+  ],
+  "producers": [
+    "atom"
+  ],
+  "truth": "Python ssl documentation; the calls run in Python 3.15 for the accepted versions and group names. IANA TLS cipher suite registry and the OpenSSL ciphers manual. A component is located at the first line that states a setting of its object. Labels written from the source by hand. https://github.com/cdxgen/cdxgen/issues/4962",
+  "requires": [
+    "atom"
+  ],
+  "labels": [
+    {
+      "id": "tls-version-1-0-legacy-6",
+      "kind": "protocol-setting",
+      "name": "1.0",
+      "protocol": "tls",
+      "setting": "version",
+      "file": "legacy.py",
+      "line": 6
+    },
+    {
+      "id": "tls-version-1-1-legacy-6",
+      "kind": "protocol-setting",
+      "name": "1.1",
+      "protocol": "tls",
+      "setting": "version",
+      "file": "legacy.py",
+      "line": 6
+    },
+    {
+      "id": "tls-version-1-2-legacy-6",
+      "kind": "protocol-setting",
+      "name": "1.2",
+      "protocol": "tls",
+      "setting": "version",
+      "file": "legacy.py",
+      "line": 6
+    },
+    {
+      "id": "tls-suite-des-cbc3-sha-legacy-6",
+      "kind": "protocol-setting",
+      "name": "DES-CBC3-SHA",
+      "protocol": "tls",
+      "setting": "cipher-suite",
+      "file": "legacy.py",
+      "line": 6
+    },
+    {
+      "id": "tls-suite-aes128-sha-legacy-6",
+      "kind": "protocol-setting",
+      "name": "AES128-SHA",
+      "protocol": "tls",
+      "setting": "cipher-suite",
+      "file": "legacy.py",
+      "line": 6
+    },
+    {
+      "id": "tls-group-secp256r1-legacy-6",
+      "kind": "protocol-setting",
+      "name": "secp256r1",
+      "protocol": "tls",
+      "setting": "group",
+      "file": "legacy.py",
+      "line": 6,
+      "quantumVulnerable": true
+    },
+    {
+      "id": "tls-group-x25519mlkem768-legacy-15",
+      "kind": "protocol-setting",
+      "name": "X25519MLKEM768",
+      "protocol": "tls",
+      "setting": "group",
+      "file": "legacy.py",
+      "line": 15,
+      "quantumVulnerable": false
+    },
+    {
+      "id": "tls-group-x25519-legacy-15",
+      "kind": "protocol-setting",
+      "name": "x25519",
+      "protocol": "tls",
+      "setting": "group",
+      "file": "legacy.py",
+      "line": 15,
+      "quantumVulnerable": true
+    },
+    {
+      "id": "tls-version-1-3-modern-6",
+      "kind": "protocol-setting",
+      "name": "1.3",
+      "protocol": "tls",
+      "setting": "version",
+      "file": "modern.py",
+      "line": 6
+    },
+    {
+      "id": "tls-group-x25519mlkem768-modern-6",
+      "kind": "protocol-setting",
+      "name": "X25519MLKEM768",
+      "protocol": "tls",
+      "setting": "group",
+      "file": "modern.py",
+      "line": 6,
+      "quantumVulnerable": false
+    },
+    {
+      "id": "alg-3des-cbc-legacy-8",
+      "kind": "algorithm",
+      "name": "3DES-CBC",
+      "file": "legacy.py",
+      "line": 8,
+      "oid": "1.2.840.113549.3.7",
+      "quantumVulnerable": false
+    },
+    {
+      "id": "alg-sha-1-legacy-8",
+      "kind": "algorithm",
+      "name": "SHA-1",
+      "file": "legacy.py",
+      "line": 8,
+      "oid": "1.3.14.3.2.26",
+      "quantumVulnerable": false
+    },
+    {
+      "id": "alg-aes-128-cbc-legacy-8",
+      "kind": "algorithm",
+      "name": "AES-128-CBC",
+      "file": "legacy.py",
+      "line": 8,
+      "oid": "2.16.840.1.101.3.4.1.2",
+      "quantumVulnerable": false
+    },
+    {
+      "id": "alg-ecdh-p256-legacy-9",
+      "kind": "algorithm",
+      "name": "ECDH-P256",
+      "file": "legacy.py",
+      "line": 9,
+      "oid": "1.3.132.1.12",
+      "quantumVulnerable": true,
+      "curve": "P-256"
+    },
+    {
+      "id": "alg-x25519-legacy-15",
+      "kind": "algorithm",
+      "name": "X25519",
+      "file": "legacy.py",
+      "line": 15,
+      "oid": "1.3.101.110",
+      "quantumVulnerable": true,
+      "curve": "X25519"
+    }
+  ],
+  "absent": [
+    {
+      "reason": "RC4 is only named in a comment and in a string.",
+      "name": "RC4"
+    },
+    {
+      "reason": "RC4 is only named in a comment and in a string.",
+      "name": "RC4-SHA"
+    }
+  ],
+  "rules": [
+    {
+      "rule": "PQC-001",
+      "labels": [
+        "alg-x25519-legacy-15"
+      ]
+    },
+    {
+      "rule": "PQC-001",
+      "labels": [
+        "alg-ecdh-p256-legacy-9"
+      ]
+    },
+    {
+      "rule": "PQC-004",
+      "labels": [
+        "tls-group-x25519mlkem768-legacy-15",
+        "tls-group-x25519-legacy-15"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-3des-cbc-legacy-8"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-sha-1-legacy-8"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-aes-128-cbc-legacy-8"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-ecdh-p256-legacy-9"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-x25519-legacy-15"
+      ]
+    }
+  ]
+}

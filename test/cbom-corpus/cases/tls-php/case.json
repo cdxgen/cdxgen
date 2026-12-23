@@ -1,0 +1,144 @@
+{
+  "id": "tls-php",
+  "title": "TLS settings written in PHP (issue 4962)",
+  "types": [
+    "php"
+  ],
+  "producers": [
+    "atom"
+  ],
+  "truth": "PHP manual of the ssl stream context options and curl_setopt, libcurl CURLOPT_SSLVERSION (a minimum version) and CURLOPT_SSL_EC_CURVES; the constants resolved with PHP 8. IANA registries. A component is located at the first line that states a setting of its object. Labels written from the source by hand. https://github.com/cdxgen/cdxgen/issues/4962",
+  "requires": [
+    "atom"
+  ],
+  "labels": [
+    {
+      "id": "tls-version-1-0-legacy-3",
+      "kind": "protocol-setting",
+      "name": "1.0",
+      "protocol": "tls",
+      "setting": "version",
+      "file": "legacy.php",
+      "line": 3
+    },
+    {
+      "id": "tls-suite-des-cbc3-sha-legacy-3",
+      "kind": "protocol-setting",
+      "name": "DES-CBC3-SHA",
+      "protocol": "tls",
+      "setting": "cipher-suite",
+      "file": "legacy.php",
+      "line": 3
+    },
+    {
+      "id": "tls-version-1-1-legacy-5",
+      "kind": "protocol-setting",
+      "name": "1.1",
+      "protocol": "tls",
+      "setting": "version",
+      "file": "legacy.php",
+      "line": 5
+    },
+    {
+      "id": "tls-group-x25519mlkem768-legacy-5",
+      "kind": "protocol-setting",
+      "name": "X25519MLKEM768",
+      "protocol": "tls",
+      "setting": "group",
+      "file": "legacy.php",
+      "line": 5,
+      "quantumVulnerable": false
+    },
+    {
+      "id": "tls-group-x25519-legacy-5",
+      "kind": "protocol-setting",
+      "name": "x25519",
+      "protocol": "tls",
+      "setting": "group",
+      "file": "legacy.php",
+      "line": 5,
+      "quantumVulnerable": true
+    },
+    {
+      "id": "tls-version-1-3-modern-4",
+      "kind": "protocol-setting",
+      "name": "1.3",
+      "protocol": "tls",
+      "setting": "version",
+      "file": "modern.php",
+      "line": 4
+    },
+    {
+      "id": "tls-group-x25519mlkem768-modern-4",
+      "kind": "protocol-setting",
+      "name": "X25519MLKEM768",
+      "protocol": "tls",
+      "setting": "group",
+      "file": "modern.php",
+      "line": 4,
+      "quantumVulnerable": false
+    },
+    {
+      "id": "alg-3des-cbc-legacy-3",
+      "kind": "algorithm",
+      "name": "3DES-CBC",
+      "file": "legacy.php",
+      "line": 3,
+      "oid": "1.2.840.113549.3.7",
+      "quantumVulnerable": false
+    },
+    {
+      "id": "alg-sha-1-legacy-3",
+      "kind": "algorithm",
+      "name": "SHA-1",
+      "file": "legacy.php",
+      "line": 3,
+      "oid": "1.3.14.3.2.26",
+      "quantumVulnerable": false
+    },
+    {
+      "id": "alg-x25519-legacy-6",
+      "kind": "algorithm",
+      "name": "X25519",
+      "file": "legacy.php",
+      "line": 6,
+      "oid": "1.3.101.110",
+      "quantumVulnerable": true,
+      "curve": "X25519"
+    }
+  ],
+  "absent": [],
+  "rules": [
+    {
+      "rule": "PQC-001",
+      "labels": [
+        "alg-x25519-legacy-6"
+      ]
+    },
+    {
+      "rule": "PQC-004",
+      "labels": [
+        "tls-group-x25519mlkem768-legacy-5",
+        "tls-group-x25519-legacy-5"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-3des-cbc-legacy-3"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-sha-1-legacy-3"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-x25519-legacy-6"
+      ]
+    }
+  ]
+}
