@@ -1,0 +1,1017 @@
+{
+  "id": "ssh-certs",
+  "title": "OpenSSH certificates (test/data/ssh-certs)",
+  "types": [
+    "js"
+  ],
+  "producers": [
+    "certificate-reader"
+  ],
+  "truth": "What ssh-keygen -L and ssh-keygen -l read from the certificates ssh-keygen -s signed (ssh-keygen-L.txt, fingerprints.txt), the key sizes generator/generate.sh asks for, and for the ML-DSA and composite certificates what generator/main.go signs with golang.org/x/crypto v0.60.0.",
+  "variants": [
+    "trustinspector",
+    "certificate-reader"
+  ],
+  "fixture": {
+    "path": "../../../data/ssh-certs",
+    "include": [
+      "certs/dsa-user-cert.pub",
+      "certs/ecdsa-p256-cert.pub",
+      "certs/ecdsa-p384-cert.pub",
+      "certs/ecdsa-p521-cert.pub",
+      "certs/host-forever-cert.pub",
+      "certs/rsa-sha1-cert.pub",
+      "certs/rsa-sha256-cert.pub",
+      "certs/rsa-sha512-cert.pub",
+      "certs/user-expired-cert.pub",
+      "certs/user-forever-cert.pub",
+      "certs/user-from-only-cert.pub",
+      "certs/user-future-cert.pub",
+      "certs/user-until-only-cert.pub",
+      "certs/user-valid-cert.pub",
+      "xcrypto/mldsa44-by-mldsa87-cert.pub",
+      "xcrypto/composite-by-ed25519-cert.pub"
+    ]
+  },
+  "labels": [
+    {
+      "id": "cert-dsa-user",
+      "kind": "certificate",
+      "name": "ssh-dss-cert-v01@openssh.com",
+      "file": "certs/dsa-user-cert.pub",
+      "subjectKey": "DSA-1024",
+      "signature": "DSA-SHA1",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "key-subject-dsa-user",
+      "kind": "key",
+      "name": "DSA-1024",
+      "keyType": "public",
+      "file": "certs/dsa-user-cert.pub",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "key-ca-dsa-user",
+      "kind": "key",
+      "name": "DSA-1024",
+      "keyType": "public",
+      "file": "certs/dsa-user-cert.pub",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "alg-subject-dsa-user",
+      "kind": "algorithm",
+      "name": "DSA-1024",
+      "file": "certs/dsa-user-cert.pub",
+      "oid": "1.2.840.10040.4.1",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "alg-signature-dsa-user",
+      "kind": "algorithm",
+      "name": "DSA-SHA1",
+      "file": "certs/dsa-user-cert.pub",
+      "oid": "1.2.840.10040.4.3",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "cert-ecdsa-p256",
+      "kind": "certificate",
+      "name": "ecdsa-sha2-nistp256-cert-v01@openssh.com",
+      "file": "certs/ecdsa-p256-cert.pub",
+      "subjectKey": "ECDSA-P256",
+      "signature": "ECDSA-SHA256",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "key-subject-ecdsa-p256",
+      "kind": "key",
+      "name": "ECDSA-P256",
+      "keyType": "public",
+      "file": "certs/ecdsa-p256-cert.pub",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "key-ca-ecdsa-p256",
+      "kind": "key",
+      "name": "ECDSA-P256",
+      "keyType": "public",
+      "file": "certs/ecdsa-p256-cert.pub",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "alg-subject-ecdsa-p256",
+      "kind": "algorithm",
+      "name": "ECDSA-P256",
+      "file": "certs/ecdsa-p256-cert.pub",
+      "oid": "1.2.840.10045.2.1",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "alg-signature-ecdsa-p256",
+      "kind": "algorithm",
+      "name": "ECDSA-SHA256",
+      "file": "certs/ecdsa-p256-cert.pub",
+      "oid": "1.2.840.10045.4.3.2",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "cert-ecdsa-p384",
+      "kind": "certificate",
+      "name": "ecdsa-sha2-nistp384-cert-v01@openssh.com",
+      "file": "certs/ecdsa-p384-cert.pub",
+      "subjectKey": "ECDSA-P384",
+      "signature": "ECDSA-SHA384",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "key-subject-ecdsa-p384",
+      "kind": "key",
+      "name": "ECDSA-P384",
+      "keyType": "public",
+      "file": "certs/ecdsa-p384-cert.pub",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "key-ca-ecdsa-p384",
+      "kind": "key",
+      "name": "ECDSA-P384",
+      "keyType": "public",
+      "file": "certs/ecdsa-p384-cert.pub",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "alg-subject-ecdsa-p384",
+      "kind": "algorithm",
+      "name": "ECDSA-P384",
+      "file": "certs/ecdsa-p384-cert.pub",
+      "oid": "1.2.840.10045.2.1",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "alg-signature-ecdsa-p384",
+      "kind": "algorithm",
+      "name": "ECDSA-SHA384",
+      "file": "certs/ecdsa-p384-cert.pub",
+      "oid": "1.2.840.10045.4.3.3",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "cert-ecdsa-p521",
+      "kind": "certificate",
+      "name": "ecdsa-sha2-nistp521-cert-v01@openssh.com",
+      "file": "certs/ecdsa-p521-cert.pub",
+      "subjectKey": "ECDSA-P521",
+      "signature": "ECDSA-SHA512",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "key-subject-ecdsa-p521",
+      "kind": "key",
+      "name": "ECDSA-P521",
+      "keyType": "public",
+      "file": "certs/ecdsa-p521-cert.pub",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "key-ca-ecdsa-p521",
+      "kind": "key",
+      "name": "ECDSA-P521",
+      "keyType": "public",
+      "file": "certs/ecdsa-p521-cert.pub",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "alg-subject-ecdsa-p521",
+      "kind": "algorithm",
+      "name": "ECDSA-P521",
+      "file": "certs/ecdsa-p521-cert.pub",
+      "oid": "1.2.840.10045.2.1",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "alg-signature-ecdsa-p521",
+      "kind": "algorithm",
+      "name": "ECDSA-SHA512",
+      "file": "certs/ecdsa-p521-cert.pub",
+      "oid": "1.2.840.10045.4.3.4",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "cert-host-forever",
+      "kind": "certificate",
+      "name": "ssh-ed25519-cert-v01@openssh.com",
+      "file": "certs/host-forever-cert.pub",
+      "subjectKey": "Ed25519",
+      "signature": "Ed25519",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "key-subject-host-forever",
+      "kind": "key",
+      "name": "Ed25519",
+      "keyType": "public",
+      "file": "certs/host-forever-cert.pub",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "key-ca-host-forever",
+      "kind": "key",
+      "name": "Ed25519",
+      "keyType": "public",
+      "file": "certs/host-forever-cert.pub",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "alg-subject-host-forever",
+      "kind": "algorithm",
+      "name": "Ed25519",
+      "file": "certs/host-forever-cert.pub",
+      "oid": "1.3.101.112",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "cert-rsa-sha1",
+      "kind": "certificate",
+      "name": "ssh-rsa-cert-v01@openssh.com",
+      "file": "certs/rsa-sha1-cert.pub",
+      "subjectKey": "RSA-2048",
+      "signature": "SHA1-RSA",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "key-subject-rsa-sha1",
+      "kind": "key",
+      "name": "RSA-2048",
+      "keyType": "public",
+      "file": "certs/rsa-sha1-cert.pub",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "key-ca-rsa-sha1",
+      "kind": "key",
+      "name": "RSA-3072",
+      "keyType": "public",
+      "file": "certs/rsa-sha1-cert.pub",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "alg-subject-rsa-sha1",
+      "kind": "algorithm",
+      "name": "RSA-2048",
+      "file": "certs/rsa-sha1-cert.pub",
+      "oid": "1.2.840.113549.1.1.1",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "alg-ca-rsa-sha1",
+      "kind": "algorithm",
+      "name": "RSA-3072",
+      "file": "certs/rsa-sha1-cert.pub",
+      "oid": "1.2.840.113549.1.1.1",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "alg-signature-rsa-sha1",
+      "kind": "algorithm",
+      "name": "SHA1-RSA",
+      "file": "certs/rsa-sha1-cert.pub",
+      "oid": "1.2.840.113549.1.1.5",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "cert-rsa-sha256",
+      "kind": "certificate",
+      "name": "ssh-rsa-cert-v01@openssh.com",
+      "file": "certs/rsa-sha256-cert.pub",
+      "subjectKey": "RSA-2048",
+      "signature": "SHA256-RSA",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "key-subject-rsa-sha256",
+      "kind": "key",
+      "name": "RSA-2048",
+      "keyType": "public",
+      "file": "certs/rsa-sha256-cert.pub",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "key-ca-rsa-sha256",
+      "kind": "key",
+      "name": "RSA-3072",
+      "keyType": "public",
+      "file": "certs/rsa-sha256-cert.pub",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "alg-subject-rsa-sha256",
+      "kind": "algorithm",
+      "name": "RSA-2048",
+      "file": "certs/rsa-sha256-cert.pub",
+      "oid": "1.2.840.113549.1.1.1",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "alg-ca-rsa-sha256",
+      "kind": "algorithm",
+      "name": "RSA-3072",
+      "file": "certs/rsa-sha256-cert.pub",
+      "oid": "1.2.840.113549.1.1.1",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "alg-signature-rsa-sha256",
+      "kind": "algorithm",
+      "name": "SHA256-RSA",
+      "file": "certs/rsa-sha256-cert.pub",
+      "oid": "1.2.840.113549.1.1.11",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "cert-rsa-sha512",
+      "kind": "certificate",
+      "name": "ssh-rsa-cert-v01@openssh.com",
+      "file": "certs/rsa-sha512-cert.pub",
+      "subjectKey": "RSA-2048",
+      "signature": "SHA512-RSA",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "key-subject-rsa-sha512",
+      "kind": "key",
+      "name": "RSA-2048",
+      "keyType": "public",
+      "file": "certs/rsa-sha512-cert.pub",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "key-ca-rsa-sha512",
+      "kind": "key",
+      "name": "RSA-3072",
+      "keyType": "public",
+      "file": "certs/rsa-sha512-cert.pub",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "alg-subject-rsa-sha512",
+      "kind": "algorithm",
+      "name": "RSA-2048",
+      "file": "certs/rsa-sha512-cert.pub",
+      "oid": "1.2.840.113549.1.1.1",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "alg-ca-rsa-sha512",
+      "kind": "algorithm",
+      "name": "RSA-3072",
+      "file": "certs/rsa-sha512-cert.pub",
+      "oid": "1.2.840.113549.1.1.1",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "alg-signature-rsa-sha512",
+      "kind": "algorithm",
+      "name": "SHA512-RSA",
+      "file": "certs/rsa-sha512-cert.pub",
+      "oid": "1.2.840.113549.1.1.13",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "cert-user-expired",
+      "kind": "certificate",
+      "name": "ssh-ed25519-cert-v01@openssh.com",
+      "file": "certs/user-expired-cert.pub",
+      "subjectKey": "Ed25519",
+      "signature": "Ed25519",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "key-subject-user-expired",
+      "kind": "key",
+      "name": "Ed25519",
+      "keyType": "public",
+      "file": "certs/user-expired-cert.pub",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "key-ca-user-expired",
+      "kind": "key",
+      "name": "Ed25519",
+      "keyType": "public",
+      "file": "certs/user-expired-cert.pub",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "alg-subject-user-expired",
+      "kind": "algorithm",
+      "name": "Ed25519",
+      "file": "certs/user-expired-cert.pub",
+      "oid": "1.3.101.112",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "cert-user-forever",
+      "kind": "certificate",
+      "name": "ssh-ed25519-cert-v01@openssh.com",
+      "file": "certs/user-forever-cert.pub",
+      "subjectKey": "Ed25519",
+      "signature": "Ed25519",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "key-subject-user-forever",
+      "kind": "key",
+      "name": "Ed25519",
+      "keyType": "public",
+      "file": "certs/user-forever-cert.pub",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "key-ca-user-forever",
+      "kind": "key",
+      "name": "Ed25519",
+      "keyType": "public",
+      "file": "certs/user-forever-cert.pub",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "alg-subject-user-forever",
+      "kind": "algorithm",
+      "name": "Ed25519",
+      "file": "certs/user-forever-cert.pub",
+      "oid": "1.3.101.112",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "cert-user-from-only",
+      "kind": "certificate",
+      "name": "ssh-ed25519-cert-v01@openssh.com",
+      "file": "certs/user-from-only-cert.pub",
+      "subjectKey": "Ed25519",
+      "signature": "Ed25519",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "key-subject-user-from-only",
+      "kind": "key",
+      "name": "Ed25519",
+      "keyType": "public",
+      "file": "certs/user-from-only-cert.pub",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "key-ca-user-from-only",
+      "kind": "key",
+      "name": "Ed25519",
+      "keyType": "public",
+      "file": "certs/user-from-only-cert.pub",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "alg-subject-user-from-only",
+      "kind": "algorithm",
+      "name": "Ed25519",
+      "file": "certs/user-from-only-cert.pub",
+      "oid": "1.3.101.112",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "cert-user-future",
+      "kind": "certificate",
+      "name": "ssh-ed25519-cert-v01@openssh.com",
+      "file": "certs/user-future-cert.pub",
+      "subjectKey": "Ed25519",
+      "signature": "Ed25519",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "key-subject-user-future",
+      "kind": "key",
+      "name": "Ed25519",
+      "keyType": "public",
+      "file": "certs/user-future-cert.pub",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "key-ca-user-future",
+      "kind": "key",
+      "name": "Ed25519",
+      "keyType": "public",
+      "file": "certs/user-future-cert.pub",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "alg-subject-user-future",
+      "kind": "algorithm",
+      "name": "Ed25519",
+      "file": "certs/user-future-cert.pub",
+      "oid": "1.3.101.112",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "cert-user-until-only",
+      "kind": "certificate",
+      "name": "ssh-ed25519-cert-v01@openssh.com",
+      "file": "certs/user-until-only-cert.pub",
+      "subjectKey": "Ed25519",
+      "signature": "Ed25519",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "key-subject-user-until-only",
+      "kind": "key",
+      "name": "Ed25519",
+      "keyType": "public",
+      "file": "certs/user-until-only-cert.pub",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "key-ca-user-until-only",
+      "kind": "key",
+      "name": "Ed25519",
+      "keyType": "public",
+      "file": "certs/user-until-only-cert.pub",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "alg-subject-user-until-only",
+      "kind": "algorithm",
+      "name": "Ed25519",
+      "file": "certs/user-until-only-cert.pub",
+      "oid": "1.3.101.112",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "cert-user-valid",
+      "kind": "certificate",
+      "name": "ssh-ed25519-cert-v01@openssh.com",
+      "file": "certs/user-valid-cert.pub",
+      "subjectKey": "Ed25519",
+      "signature": "Ed25519",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "key-subject-user-valid",
+      "kind": "key",
+      "name": "Ed25519",
+      "keyType": "public",
+      "file": "certs/user-valid-cert.pub",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "key-ca-user-valid",
+      "kind": "key",
+      "name": "Ed25519",
+      "keyType": "public",
+      "file": "certs/user-valid-cert.pub",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "alg-subject-user-valid",
+      "kind": "algorithm",
+      "name": "Ed25519",
+      "file": "certs/user-valid-cert.pub",
+      "oid": "1.3.101.112",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "cert-mldsa44-by-mldsa87",
+      "kind": "certificate",
+      "name": "ssh-mldsa-44-cert-v01@golang.org",
+      "file": "xcrypto/mldsa44-by-mldsa87-cert.pub",
+      "subjectKey": "ML-DSA-44",
+      "signature": "ML-DSA-87",
+      "quantumVulnerable": false
+    },
+    {
+      "id": "key-subject-mldsa44-by-mldsa87",
+      "kind": "key",
+      "name": "ML-DSA-44",
+      "keyType": "public",
+      "file": "xcrypto/mldsa44-by-mldsa87-cert.pub",
+      "quantumVulnerable": false
+    },
+    {
+      "id": "key-ca-mldsa44-by-mldsa87",
+      "kind": "key",
+      "name": "ML-DSA-87",
+      "keyType": "public",
+      "file": "xcrypto/mldsa44-by-mldsa87-cert.pub",
+      "quantumVulnerable": false
+    },
+    {
+      "id": "alg-subject-mldsa44-by-mldsa87",
+      "kind": "algorithm",
+      "name": "ML-DSA-44",
+      "file": "xcrypto/mldsa44-by-mldsa87-cert.pub",
+      "oid": "2.16.840.1.101.3.4.3.17",
+      "quantumVulnerable": false
+    },
+    {
+      "id": "alg-ca-mldsa44-by-mldsa87",
+      "kind": "algorithm",
+      "name": "ML-DSA-87",
+      "file": "xcrypto/mldsa44-by-mldsa87-cert.pub",
+      "oid": "2.16.840.1.101.3.4.3.19",
+      "quantumVulnerable": false
+    },
+    {
+      "id": "cert-composite-by-ed25519",
+      "kind": "certificate",
+      "name": "ssh-mldsa44-ed25519-cert",
+      "file": "xcrypto/composite-by-ed25519-cert.pub",
+      "subjectKey": "MLDSA44-Ed25519-SHA512",
+      "signature": "Ed25519",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "key-subject-composite-by-ed25519",
+      "kind": "key",
+      "name": "MLDSA44-Ed25519-SHA512",
+      "keyType": "public",
+      "file": "xcrypto/composite-by-ed25519-cert.pub",
+      "quantumVulnerable": false
+    },
+    {
+      "id": "key-ca-composite-by-ed25519",
+      "kind": "key",
+      "name": "Ed25519",
+      "keyType": "public",
+      "file": "xcrypto/composite-by-ed25519-cert.pub",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "alg-subject-composite-by-ed25519",
+      "kind": "algorithm",
+      "name": "MLDSA44-Ed25519-SHA512",
+      "file": "xcrypto/composite-by-ed25519-cert.pub",
+      "oid": "1.3.6.1.5.5.7.6.39",
+      "quantumVulnerable": false
+    },
+    {
+      "id": "alg-ca-composite-by-ed25519",
+      "kind": "algorithm",
+      "name": "Ed25519",
+      "file": "xcrypto/composite-by-ed25519-cert.pub",
+      "oid": "1.3.101.112",
+      "quantumVulnerable": true
+    }
+  ],
+  "rules": [
+    {
+      "rule": "PQC-007",
+      "labels": [
+        "cert-dsa-user"
+      ]
+    },
+    {
+      "rule": "PQC-007",
+      "labels": [
+        "cert-ecdsa-p256"
+      ]
+    },
+    {
+      "rule": "PQC-007",
+      "labels": [
+        "cert-ecdsa-p384"
+      ]
+    },
+    {
+      "rule": "PQC-007",
+      "labels": [
+        "cert-ecdsa-p521"
+      ]
+    },
+    {
+      "rule": "PQC-007",
+      "labels": [
+        "cert-host-forever"
+      ]
+    },
+    {
+      "rule": "PQC-007",
+      "labels": [
+        "cert-rsa-sha1"
+      ]
+    },
+    {
+      "rule": "PQC-007",
+      "labels": [
+        "cert-rsa-sha256"
+      ]
+    },
+    {
+      "rule": "PQC-007",
+      "labels": [
+        "cert-rsa-sha512"
+      ]
+    },
+    {
+      "rule": "PQC-007",
+      "labels": [
+        "cert-user-forever"
+      ]
+    },
+    {
+      "rule": "PQC-007",
+      "labels": [
+        "cert-user-from-only"
+      ]
+    },
+    {
+      "rule": "PQC-007",
+      "labels": [
+        "cert-user-future"
+      ]
+    },
+    {
+      "rule": "PQC-007",
+      "labels": [
+        "cert-user-until-only"
+      ]
+    },
+    {
+      "rule": "PQC-007",
+      "labels": [
+        "cert-user-valid"
+      ]
+    },
+    {
+      "rule": "PQC-007",
+      "labels": [
+        "cert-composite-by-ed25519"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "key-subject-dsa-user"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "key-ca-dsa-user"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-subject-dsa-user"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-signature-dsa-user"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "key-subject-ecdsa-p256"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "key-ca-ecdsa-p256"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-subject-ecdsa-p256"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-signature-ecdsa-p256"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "key-subject-host-forever"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "key-ca-host-forever"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-subject-host-forever"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "key-subject-rsa-sha1"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-subject-rsa-sha1"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-signature-rsa-sha1"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "key-subject-rsa-sha256"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-subject-rsa-sha256"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-signature-rsa-sha256"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "key-subject-rsa-sha512"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-subject-rsa-sha512"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "key-subject-user-expired"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "key-ca-user-expired"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-subject-user-expired"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "key-subject-user-forever"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "key-ca-user-forever"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-subject-user-forever"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "key-subject-user-from-only"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "key-ca-user-from-only"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-subject-user-from-only"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "key-subject-user-future"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "key-ca-user-future"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-subject-user-future"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "key-subject-user-until-only"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "key-ca-user-until-only"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-subject-user-until-only"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "key-subject-user-valid"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "key-ca-user-valid"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-subject-user-valid"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "key-subject-mldsa44-by-mldsa87"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-subject-mldsa44-by-mldsa87"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "key-ca-composite-by-ed25519"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-ca-composite-by-ed25519"
+      ]
+    }
+  ]
+}
