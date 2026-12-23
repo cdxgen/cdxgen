@@ -168,6 +168,8 @@ function normalize(value) {
           "*",
         )
         .replaceAll(/\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d+)?Z/g, "*")
+        // The summary spells the date out, and a build can run past midnight.
+        .replaceAll(/created on [A-Z][a-z]+, [A-Z][a-z]+ \d+, \d{4}/g, "*")
     );
   }
   return value;
