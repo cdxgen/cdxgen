@@ -1,0 +1,31 @@
+lib/core/toolConfinement.js
+  s_0006fa0aacffc5::t_5e720e19993e35 24,26
+lib/inventory/confinedRunner.js
+  s_0006fa0aacffc5::t_1732b7c9427ef8 19-20
+types/lib/core/toolConfinement.d.ts.map
+  s_94c59ac36258a8::t_f384e2f31398fc 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "8110f847ab1d184dd7242c92222831dba6f3bfac",
+  "prompts": {},
+  "sessions": {
+    "s_0006fa0aacffc5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d3c4075b-78ba-4fe0-9c8d-5a3ae8ca2085",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    },
+    "s_94c59ac36258a8": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-aa9fc066c57f885f3",
+        "model": "unknown"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
