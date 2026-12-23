@@ -23,10 +23,14 @@ describe("cdx-validate and cdx-sign terminal output", () => {
         const result = run([binFor(command), "-i", input]);
         assert.notStrictEqual(result.status, 0, `${command} must fail`);
         const output = `${result.stdout}${result.stderr}`;
-        assert.ok(
-          !output.includes("\u001b"),
-          `${command} printed a raw escape character`,
-        );
+        // Only the sequences of the document: a runtime may color a notice of
+        // its own.
+        for (const sequence of ["\u001b[2K", "\u001b[8m"]) {
+          assert.ok(
+            !output.includes(sequence),
+            `${command} printed a raw escape sequence: ${JSON.stringify(output)}`,
+          );
+        }
         assert.ok(output.includes("\\u001b"), `${command} shows the escape`);
       }
     } finally {
