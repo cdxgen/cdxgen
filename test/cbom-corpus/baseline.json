@@ -273,13 +273,6 @@
     {
       "case": "java-jca",
       "variant": "default",
-      "type": "false-positive",
-      "key": "algorithm|DSA|src/main/java/demo/App.java|17",
-      "reason": "getInstance(\"ML-DSA-65\") is reported as DSA."
-    },
-    {
-      "case": "java-jca",
-      "variant": "default",
       "type": "missed",
       "key": "alg-aes-gcm-src-main-java-demo-app-java-23",
       "reason": "atom's crypto flows give no asset for this call; only key pair generators are reported."
@@ -302,13 +295,6 @@
       "case": "java-jca",
       "variant": "default",
       "type": "missed",
-      "key": "alg-ml-dsa-65-src-main-java-demo-app-java-17",
-      "reason": "The ML-DSA-65 generator is reported as DSA and its key is not listed."
-    },
-    {
-      "case": "java-jca",
-      "variant": "default",
-      "type": "missed",
       "key": "alg-sha-256-src-main-java-demo-app-java-22",
       "reason": "atom's crypto flows give no asset for this call; only key pair generators are reported."
     },
@@ -317,7 +303,7 @@
       "variant": "default",
       "type": "missed",
       "key": "key-private-ml-dsa-65-src-main-java-demo-app-java-18",
-      "reason": "The ML-DSA-65 generator is reported as DSA and its key is not listed."
+      "reason": "The algorithm of the generator is listed, but not its key."
     },
     {
       "case": "java-jca",
@@ -325,20 +311,6 @@
       "type": "missed",
       "key": "key-private-rsa-3072-src-main-java-demo-app-java-13",
       "reason": "atom's crypto flows give no asset for this call; only key pair generators are reported."
-    },
-    {
-      "case": "java-jca",
-      "variant": "default",
-      "type": "rule-false-positive",
-      "key": "PQC-010|DSA|src/main/java/demo/App.java",
-      "reason": "getInstance(\"ML-DSA-65\") is reported as DSA."
-    },
-    {
-      "case": "java-jca",
-      "variant": "default",
-      "type": "rule-missed",
-      "key": "PQC-010|alg-ml-dsa-65-src-main-java-demo-app-java-17",
-      "reason": "The algorithm is not in the BOM, so the rule has no component to fire on."
     },
     {
       "case": "java-jca",

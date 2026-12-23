@@ -1,5 +1,5 @@
 {
-  "$comment": "Default SSH key-exchange algorithm by implementation and version (#5007). One row per implementation version range whose first-preference default is documented in the cited source; an implementation or range with no row claims nothing rather than guessing. defaultHybridKex lists every hybrid post-quantum algorithm the version offers by default, so a KexAlgorithms list that removes names from the default (-name) or adds to it (+name, ^name) resolves to an effective class. ecosystems keeps each row to the purl types it decides: the operating-system package types cdxgen builds (deb, rpm, apk, alpm, brew, macports, snap, flatpak) for the OpenSSH rows, with the upstream identity (a purl in the openssh namespace, or a generic or source-host openssh-portable release) matched beside them, and golang for the module-path rows. OpenSSH bands, each cited to the release that set the preference and checked against the KEX_SERVER_KEX list of myproposal.h at the release tags of openssh/openssh-portable: 6.5 put curve25519-sha256@libssh.org first and it stayed first through 7.3 (https://www.openssh.com/txt/release-6.5); 7.4 added the standard name curve25519-sha256 and put it first (https://www.openssh.com/txt/release-7.4); 8.9 added sntrup761x25519-sha512@openssh.com to the default list behind the ECDH methods without changing the first entry, so 8.9 has its own row: its default stays classical (curve25519-sha256 first) but the hybrid remains offered, which a -curve25519-sha256 modifier list resolves against (https://www.openssh.com/txt/release-8.9); 9.0 made sntrup761x25519-sha512@openssh.com the default (https://www.openssh.com/txt/release-9.0, https://www.openssh.com/pq.html); 9.9 put the standard name sntrup761x25519-sha512 first and added mlkem768x25519-sha256 to the list (https://www.openssh.com/txt/release-9.9); 10.0 made mlkem768x25519-sha256 the default (https://www.openssh.com/txt/release-10.0, https://www.openssh.com/pq.html). The range 5.7 to 6.4 prefers ecdh-sha2-nistp256 (https://www.openssh.com/txt/release-5.7: ECDH in a 256 bit curve is the preferred key agreement); releases below 5.7 have no row because their per-release preference lists name no single documented default. golang.org/x/crypto/ssh: curve25519-sha256 heads the default preference list (preferredKexAlgos in ssh/common.go) before v0.38.0; mlkem768x25519-sha256 is supported from v0.38.0 and enabled by default unless the application configures its own KEX list without it (golang/crypto commit c96bba2ced58241e913463bed27fdb1f43ef21f4, reported on golang/go#76281). From v0.62.0 the package prefers post-quantum, P-384 and P-521 key exchanges over curve25519-sha256 and ecdh-sha2-nistp256 (golang/crypto commit e051483b303a6d3aec9e50d50ccae8d4e4588a39, https://go.dev/blog/go-256ecc-pqc); no field of the >=0.38.0 row changes, so the fact lives in that row's note rather than in a row of its own. The hybrid is built only with Go 1.24 or later, so the >=0.38.0 row carries minGoToolchain and the enrichment claims nothing while the BOM's toolchain facts leave the build toolchain unknown. hybridPqFrom is the first version of the implementation whose default key exchange is a hybrid post-quantum one (OpenSSH 9.0 for sntrup761x25519-sha512@openssh.com, 9.9 for the mlkem768x25519-sha256 spelling, both verified against the release notes) and hybridPqFromSource names the row that records it. Releases before v0.1.0 are pseudo-versions and get no row. The implementation column says whose default a row states: openssh rows describe what sshd and ssh negotiate and may decide an sshd_config or ssh_config; x/crypto rows describe a Go library and never decide a configuration file. The hybridPqFromSource column is written as the cdx:crypto:ssh:hybridPqSource property, the same short spelling the TLS table uses. The hybridPqFrom version of a classical OpenSSH row is 9.0, where sntrup761x25519-sha512@openssh.com became the first preference; the 5.7 to 6.4 band assumes an OpenSSL build with ECC support, as every distribution package of that era had, and an OpenSSL without it offers diffie-hellman first. Red Hat, Fedora and CentOS Stream packages take KexAlgorithms from the system crypto policy (/etc/crypto-policies/back-ends/opensshserver.config), which replaces the upstream order above; the rpm components carry cdx:crypto:ssh:cryptoPolicyMayOverride and the upstream default is not used as an effective value for them.",
+  "$comment": "Default SSH key-exchange algorithm by implementation and version (#5007). One row per implementation version range whose first-preference default is documented in the cited source; an implementation or range with no row claims nothing rather than guessing. defaultHybridKex lists every hybrid post-quantum algorithm the version offers by default, so a KexAlgorithms list that removes names from the default (-name) or adds to it (+name, ^name) resolves to an effective class. ecosystems keeps each row to the purl types it decides: the operating-system package types cdxgen builds (deb, rpm, apk, alpm, brew, macports, snap, flatpak) for the OpenSSH rows, with the upstream identity (a purl in the openssh namespace, or a generic or source-host openssh-portable release) matched beside them, and golang for the module-path rows. OpenSSH bands, each cited to the release that set the preference and checked against the KEX_SERVER_KEX list of myproposal.h at the release tags of openssh/openssh-portable: 6.5 put curve25519-sha256@libssh.org first and it stayed first through 7.3 (https://www.openssh.com/txt/release-6.5); 7.4 added the standard name curve25519-sha256 and put it first (https://www.openssh.com/txt/release-7.4); 8.9 added sntrup761x25519-sha512@openssh.com to the default list behind the ECDH methods without changing the first entry, so 8.9 has its own row: its default stays classical (curve25519-sha256 first) but the hybrid remains offered, which a -curve25519-sha256 modifier list resolves against (https://www.openssh.com/txt/release-8.9); 9.0 made sntrup761x25519-sha512@openssh.com the default (https://www.openssh.com/txt/release-9.0, https://www.openssh.com/pq.html); 9.9 put the standard name sntrup761x25519-sha512 first and added mlkem768x25519-sha256 to the list (https://www.openssh.com/txt/release-9.9); 10.0 made mlkem768x25519-sha256 the default (https://www.openssh.com/txt/release-10.0, https://www.openssh.com/pq.html). The range 5.7 to 6.4 prefers ecdh-sha2-nistp256 (https://www.openssh.com/txt/release-5.7: ECDH in a 256 bit curve is the preferred key agreement); releases below 5.7 have no row because their per-release preference lists name no single documented default. golang.org/x/crypto/ssh: curve25519-sha256 heads the default preference list (preferredKexAlgos in ssh/common.go) before v0.38.0; mlkem768x25519-sha256 is supported from v0.38.0 and enabled by default unless the application configures its own KEX list without it (golang/crypto commit c96bba2ced58241e913463bed27fdb1f43ef21f4, reported on golang/go#76281). From v0.62.0 the package prefers post-quantum, P-384 and P-521 key exchanges over curve25519-sha256 and ecdh-sha2-nistp256 (golang/crypto commit e051483b303a6d3aec9e50d50ccae8d4e4588a39, https://go.dev/blog/go-256ecc-pqc); no field of the >=0.38.0 row changes, so the fact lives in that row's note rather than in a row of its own. The hybrid is built only with Go 1.24 or later, so the >=0.38.0 row carries minGoToolchain and the enrichment claims nothing while the BOM's toolchain facts leave the build toolchain unknown. hybridPqFrom is the first version of the implementation whose default key exchange is a hybrid post-quantum one (OpenSSH 9.0 for sntrup761x25519-sha512@openssh.com, 9.9 for the mlkem768x25519-sha256 spelling, both verified against the release notes) and hybridPqFromSource names the row that records it. Releases before v0.1.0 are pseudo-versions and get no row. The implementation column says whose default a row states: openssh rows describe what sshd and ssh negotiate and may decide an sshd_config or ssh_config; x/crypto rows describe a Go library and never decide a configuration file. The hybridPqFromSource column is written as the cdx:crypto:ssh:hybridPqSource property, the same short spelling the TLS table uses. The hybridPqFrom version of a classical OpenSSH row is 9.0, where sntrup761x25519-sha512@openssh.com became the first preference; the 5.7 to 6.4 band assumes an OpenSSL build with ECC support, as every distribution package of that era had, and an OpenSSL without it offers diffie-hellman first. Red Hat, Fedora and CentOS Stream packages take KexAlgorithms from the system crypto policy (/etc/crypto-policies/back-ends/opensshserver.config), which replaces the upstream order above; the rpm components carry cdx:crypto:ssh:cryptoPolicyMayOverride and the upstream default is not used as an effective value for them. The paramiko, asyncssh, jsch, mina-sshd, libssh, dropbear, russh and ssh2 rows (#5054) are each cited to the tagged source file that holds the default proposal list, which the client and the server of the library share, and to the changelog where one says more. A hybrid that is only offered behind a classical first preference does not count. A row with a requires field states a hybrid default that exists only when the named run-time provider is present; the BOM cannot show that, so the enrichment writes the requirement and claims no default for it. namespaces keeps a row to the package namespaces it lists (an empty string is no namespace), which keeps com.jcraft:jsch and a scoped npm package named ssh2 apart. Releases older than the first row of an implementation claim nothing.",
   "libraries": [
     {
       "id": "openssh@>=10.0",
@@ -290,6 +290,496 @@
       "hybridPqFrom": "0.38.0",
       "hybridPqFromSource": "x/crypto/ssh@>=0.38.0",
       "source": "https://github.com/golang/crypto/blob/v0.37.0/ssh/common.go"
+    },
+    {
+      "id": "paramiko@>=5.1.0",
+      "implementation": "paramiko",
+      "names": [
+        "paramiko"
+      ],
+      "namespaces": [
+        ""
+      ],
+      "ecosystems": [
+        "pypi"
+      ],
+      "minVersion": "5.1.0",
+      "maxVersion": null,
+      "defaultKex": "mlkem768x25519-sha256",
+      "defaultHybridKex": [
+        "mlkem768x25519-sha256"
+      ],
+      "class": "hybrid-pq",
+      "hybridPqFrom": "5.1.0",
+      "requires": "a cryptography package with ML-KEM support (built on OpenSSL 3.5 or later, AWS-LC or BoringSSL)",
+      "hybridPqFromSource": "paramiko@>=5.1.0",
+      "source": "https://github.com/paramiko/paramiko/blob/5.1.0/paramiko/transport.py",
+      "note": "mlkem768x25519-sha256 heads _preferred_kex only when KexMLKEM768X25519.is_available() (paramiko/kex_mlkem.py); otherwise curve25519-sha256@libssh.org stays first. Changelog: https://github.com/paramiko/paramiko/blob/5.1.0/sites/www/changelog.rst"
+    },
+    {
+      "id": "paramiko@>=2.5.0,<5.1.0",
+      "implementation": "paramiko",
+      "names": [
+        "paramiko"
+      ],
+      "namespaces": [
+        ""
+      ],
+      "ecosystems": [
+        "pypi"
+      ],
+      "minVersion": "2.5.0",
+      "maxVersion": "5.1.0",
+      "defaultKex": "curve25519-sha256@libssh.org",
+      "defaultHybridKex": [],
+      "class": "classical",
+      "hybridPqFrom": "5.1.0",
+      "hybridPqFromSource": "paramiko@>=5.1.0",
+      "source": "https://github.com/paramiko/paramiko/blob/2.5.0/paramiko/transport.py",
+      "note": "Transport._preferred_kex puts curve25519-sha256@libssh.org first; the list is the same through 5.0.1. GSSAPI methods, when an application turns them on, go before it."
+    },
+    {
+      "id": "asyncssh@>=2.24.0",
+      "implementation": "asyncssh",
+      "names": [
+        "asyncssh"
+      ],
+      "namespaces": [
+        ""
+      ],
+      "ecosystems": [
+        "pypi"
+      ],
+      "minVersion": "2.24.0",
+      "maxVersion": null,
+      "defaultKex": "mlkem768x25519-sha256",
+      "defaultHybridKex": [
+        "mlkem768x25519-sha256",
+        "mlkem768nistp256-sha256",
+        "mlkem1024nistp384-sha384",
+        "sntrup761x25519-sha512",
+        "sntrup761x25519-sha512@openssh.com"
+      ],
+      "class": "hybrid-pq",
+      "hybridPqFrom": "2.12.0",
+      "requires": "a cryptography package with ML-KEM support, or the liboqs library",
+      "hybridPqFromSource": "asyncssh@>=2.24.0",
+      "source": "https://github.com/ronf/asyncssh/blob/v2.24.0/asyncssh/kex_dh.py",
+      "note": "Release 2.24.0 takes ML-KEM from the PyCA cryptography package when it has it; sntrup761 still needs liboqs (asyncssh/crypto/pq.py). https://github.com/ronf/asyncssh/blob/v2.25.0/docs/changes.rst"
+    },
+    {
+      "id": "asyncssh@>=2.18.0,<2.24.0",
+      "implementation": "asyncssh",
+      "names": [
+        "asyncssh"
+      ],
+      "namespaces": [
+        ""
+      ],
+      "ecosystems": [
+        "pypi"
+      ],
+      "minVersion": "2.18.0",
+      "maxVersion": "2.24.0",
+      "defaultKex": "mlkem768x25519-sha256",
+      "defaultHybridKex": [
+        "mlkem768x25519-sha256",
+        "mlkem768nistp256-sha256",
+        "mlkem1024nistp384-sha384",
+        "sntrup761x25519-sha512",
+        "sntrup761x25519-sha512@openssh.com"
+      ],
+      "class": "hybrid-pq",
+      "hybridPqFrom": "2.12.0",
+      "requires": "the liboqs library",
+      "hybridPqFromSource": "asyncssh@>=2.18.0,<2.24.0",
+      "source": "https://github.com/ronf/asyncssh/blob/v2.18.0/asyncssh/kex_dh.py",
+      "note": "Release 2.18.0 added ML-KEM, registered ahead of sntrup761 and curve25519. Both post-quantum parts come from liboqs; without it the default stays classical. https://github.com/ronf/asyncssh/blob/v2.25.0/docs/changes.rst"
+    },
+    {
+      "id": "asyncssh@>=2.12.0,<2.18.0",
+      "implementation": "asyncssh",
+      "names": [
+        "asyncssh"
+      ],
+      "namespaces": [
+        ""
+      ],
+      "ecosystems": [
+        "pypi"
+      ],
+      "minVersion": "2.12.0",
+      "maxVersion": "2.18.0",
+      "defaultKex": "sntrup761x25519-sha512@openssh.com",
+      "defaultHybridKex": [
+        "sntrup761x25519-sha512@openssh.com"
+      ],
+      "class": "hybrid-pq",
+      "hybridPqFrom": "2.12.0",
+      "requires": "the liboqs library (sntrup761)",
+      "hybridPqFromSource": "asyncssh@>=2.12.0,<2.18.0",
+      "source": "https://github.com/ronf/asyncssh/blob/v2.12.0/asyncssh/kex_dh.py",
+      "note": "Release 2.12.0 of docs/changes.rst added sntrup761x25519-sha512@openssh.com, registered ahead of curve25519-sha256 when liboqs is installed. Without it the default stays classical. https://github.com/ronf/asyncssh/blob/v2.25.0/docs/changes.rst"
+    },
+    {
+      "id": "asyncssh@>=2.7.0,<2.12.0",
+      "implementation": "asyncssh",
+      "names": [
+        "asyncssh"
+      ],
+      "namespaces": [
+        ""
+      ],
+      "ecosystems": [
+        "pypi"
+      ],
+      "minVersion": "2.7.0",
+      "maxVersion": "2.12.0",
+      "defaultKex": "curve25519-sha256",
+      "defaultHybridKex": [],
+      "class": "classical",
+      "hybridPqFrom": "2.12.0",
+      "hybridPqFromSource": "asyncssh@>=2.12.0,<2.18.0",
+      "source": "https://github.com/ronf/asyncssh/blob/v2.7.0/asyncssh/kex_dh.py",
+      "note": "The first key exchange registered as a default is curve25519-sha256."
+    },
+    {
+      "id": "jsch@>=0.2.25",
+      "implementation": "jsch",
+      "names": [
+        "jsch"
+      ],
+      "namespaces": [
+        "com.github.mwiede"
+      ],
+      "ecosystems": [
+        "maven"
+      ],
+      "minVersion": "0.2.25",
+      "maxVersion": null,
+      "defaultKex": "mlkem768x25519-sha256",
+      "defaultHybridKex": [
+        "mlkem768x25519-sha256"
+      ],
+      "class": "hybrid-pq",
+      "hybridPqFrom": "0.2.25",
+      "requires": "Java 24 or later, or Bouncy Castle (X25519 needs Java 11 or later, or Bouncy Castle)",
+      "hybridPqFromSource": "jsch@>=0.2.25",
+      "source": "https://github.com/mwiede/jsch/blob/jsch-0.2.25/src/main/java/com/jcraft/jsch/JSch.java",
+      "note": "mlkem768x25519-sha256 heads the default kex list; JSch drops it from the proposal when it cannot run it (CheckKexes). The jsch.kex system property replaces the list. ChangeLog: https://github.com/mwiede/jsch/blob/jsch-0.2.26/ChangeLog.md"
+    },
+    {
+      "id": "jsch@>=0.1.61,<0.2.25",
+      "implementation": "jsch",
+      "names": [
+        "jsch"
+      ],
+      "namespaces": [
+        "com.github.mwiede"
+      ],
+      "ecosystems": [
+        "maven"
+      ],
+      "minVersion": "0.1.61",
+      "maxVersion": "0.2.25",
+      "defaultKex": "curve25519-sha256",
+      "defaultHybridKex": [],
+      "class": "classical",
+      "hybridPqFrom": "0.2.25",
+      "hybridPqFromSource": "jsch@>=0.2.25",
+      "source": "https://github.com/mwiede/jsch/blob/jsch-0.1.61/src/main/java/com/jcraft/jsch/JSch.java",
+      "note": "The default kex list starts with curve25519-sha256, which needs Java 11 or Bouncy Castle. ML-KEM and sntrup761 were added in 0.2.16 and 0.2.22 but were not in the default list. The unmaintained com.jcraft:jsch is another artifact and has no row."
+    },
+    {
+      "id": "mina-sshd@>=2.15.0",
+      "implementation": "mina-sshd",
+      "names": [
+        "sshd-core"
+      ],
+      "namespaces": [
+        "org.apache.sshd"
+      ],
+      "ecosystems": [
+        "maven"
+      ],
+      "minVersion": "2.15.0",
+      "maxVersion": null,
+      "defaultKex": "sntrup761x25519-sha512",
+      "defaultHybridKex": [
+        "sntrup761x25519-sha512",
+        "sntrup761x25519-sha512@openssh.com",
+        "mlkem768x25519-sha256",
+        "mlkem1024nistp384-sha384",
+        "mlkem768nistp256-sha256"
+      ],
+      "class": "hybrid-pq",
+      "hybridPqFrom": "2.13.0",
+      "requires": "Bouncy Castle on the class path",
+      "hybridPqFromSource": "mina-sshd@>=2.13.0,<2.15.0",
+      "source": "https://github.com/apache/mina-sshd/blob/sshd-2.15.0/sshd-core/src/main/java/org/apache/sshd/common/BaseBuilder.java",
+      "note": "DEFAULT_KEX_PREFERENCE starts with sntrup761x25519-sha512, with ML-KEM behind it; ML-KEM moved to the front in 3.0.0-M8. The post-quantum methods are implemented with Bouncy Castle and are left out without it."
+    },
+    {
+      "id": "mina-sshd@>=2.13.0,<2.15.0",
+      "implementation": "mina-sshd",
+      "names": [
+        "sshd-core"
+      ],
+      "namespaces": [
+        "org.apache.sshd"
+      ],
+      "ecosystems": [
+        "maven"
+      ],
+      "minVersion": "2.13.0",
+      "maxVersion": "2.15.0",
+      "defaultKex": "sntrup761x25519-sha512",
+      "defaultHybridKex": [
+        "sntrup761x25519-sha512"
+      ],
+      "class": "hybrid-pq",
+      "hybridPqFrom": "2.13.0",
+      "requires": "Bouncy Castle on the class path",
+      "hybridPqFromSource": "mina-sshd@>=2.13.0,<2.15.0",
+      "source": "https://github.com/apache/mina-sshd/blob/sshd-2.13.0/sshd-core/src/main/java/org/apache/sshd/common/BaseBuilder.java",
+      "note": "DEFAULT_KEX_PREFERENCE starts with sntrup761x25519-sha512, which is implemented with Bouncy Castle and is left out without it. https://github.com/apache/mina-sshd/blob/sshd-2.21.0/docs/changes/2.13.0.md"
+    },
+    {
+      "id": "mina-sshd@>=2.8.0,<2.13.0",
+      "implementation": "mina-sshd",
+      "names": [
+        "sshd-core"
+      ],
+      "namespaces": [
+        "org.apache.sshd"
+      ],
+      "ecosystems": [
+        "maven"
+      ],
+      "minVersion": "2.8.0",
+      "maxVersion": "2.13.0",
+      "defaultKex": "curve25519-sha256",
+      "defaultHybridKex": [],
+      "class": "classical",
+      "hybridPqFrom": "2.13.0",
+      "hybridPqFromSource": "mina-sshd@>=2.13.0,<2.15.0",
+      "source": "https://github.com/apache/mina-sshd/blob/sshd-2.8.0/sshd-core/src/main/java/org/apache/sshd/common/BaseBuilder.java",
+      "note": "DEFAULT_KEX_PREFERENCE starts with curve25519-sha256, which needs Java 11 or Bouncy Castle."
+    },
+    {
+      "id": "libssh@>=0.12.0",
+      "implementation": "libssh",
+      "names": [
+        "libssh",
+        "libssh-4",
+        "libssh-gcrypt-4"
+      ],
+      "ecosystems": [
+        "deb",
+        "rpm",
+        "apk",
+        "alpm",
+        "brew",
+        "macports",
+        "snap",
+        "flatpak",
+        "generic"
+      ],
+      "minVersion": "0.12.0",
+      "maxVersion": null,
+      "defaultKex": "mlkem768x25519-sha256",
+      "defaultHybridKex": [
+        "mlkem768x25519-sha256",
+        "mlkem768nistp256-sha256",
+        "mlkem1024nistp384-sha384",
+        "sntrup761x25519-sha512",
+        "sntrup761x25519-sha512@openssh.com"
+      ],
+      "class": "hybrid-pq",
+      "hybridPqFrom": "0.12.0",
+      "hybridPqFromSource": "libssh@>=0.12.0",
+      "source": "https://gitlab.com/libssh/libssh-mirror/-/blob/libssh-0.12.0/src/kex.c",
+      "note": "DEFAULT_KEY_EXCHANGE starts with mlkem768x25519-sha256, which libssh implements itself when the crypto backend has no ML-KEM; mlkem1024nistp384-sha384 is offered only with a backend that has ML-KEM-1024. CHANGELOG of 0.12.0: https://gitlab.com/libssh/libssh-mirror/-/blob/libssh-0.12.0/CHANGELOG"
+    },
+    {
+      "id": "libssh@>=0.9.0,<0.12.0",
+      "implementation": "libssh",
+      "names": [
+        "libssh",
+        "libssh-4",
+        "libssh-gcrypt-4"
+      ],
+      "ecosystems": [
+        "deb",
+        "rpm",
+        "apk",
+        "alpm",
+        "brew",
+        "macports",
+        "snap",
+        "flatpak",
+        "generic"
+      ],
+      "minVersion": "0.9.0",
+      "maxVersion": "0.12.0",
+      "defaultKex": "curve25519-sha256",
+      "defaultHybridKex": [],
+      "class": "classical",
+      "hybridPqFrom": "0.12.0",
+      "hybridPqFromSource": "libssh@>=0.12.0",
+      "source": "https://gitlab.com/libssh/libssh-mirror/-/blob/libssh-0.9.0/src/kex.c",
+      "note": "The default key exchange list starts with curve25519-sha256; 0.11 has sntrup761 code but does not offer it by default."
+    },
+    {
+      "id": "dropbear@>=2025.87",
+      "implementation": "dropbear",
+      "names": [
+        "dropbear",
+        "dropbear-bin"
+      ],
+      "ecosystems": [
+        "deb",
+        "rpm",
+        "apk",
+        "alpm",
+        "brew",
+        "macports",
+        "snap",
+        "flatpak"
+      ],
+      "minVersion": "2025.87",
+      "maxVersion": null,
+      "defaultKex": "sntrup761x25519-sha512",
+      "defaultHybridKex": [
+        "sntrup761x25519-sha512",
+        "sntrup761x25519-sha512@openssh.com",
+        "mlkem768x25519-sha256"
+      ],
+      "class": "hybrid-pq",
+      "hybridPqFrom": "2025.87",
+      "hybridPqFromSource": "dropbear@>=2025.87",
+      "source": "https://github.com/mkj/dropbear/blob/DROPBEAR_2025.87/src/common-algo.c",
+      "note": "sshkex starts with sntrup761x25519-sha512, then ML-KEM; both are on in default_options.h, and a build may turn them off. CHANGES of 2025.87: https://github.com/mkj/dropbear/blob/DROPBEAR_2025.89/CHANGES"
+    },
+    {
+      "id": "dropbear@>=2018.76,<2025.87",
+      "implementation": "dropbear",
+      "names": [
+        "dropbear",
+        "dropbear-bin"
+      ],
+      "ecosystems": [
+        "deb",
+        "rpm",
+        "apk",
+        "alpm",
+        "brew",
+        "macports",
+        "snap",
+        "flatpak"
+      ],
+      "minVersion": "2018.76",
+      "maxVersion": "2025.87",
+      "defaultKex": "curve25519-sha256",
+      "defaultHybridKex": [],
+      "class": "classical",
+      "hybridPqFrom": "2025.87",
+      "hybridPqFromSource": "dropbear@>=2025.87",
+      "source": "https://github.com/mkj/dropbear/blob/DROPBEAR_2018.76/common-algo.c",
+      "note": "sshkex starts with curve25519-sha256."
+    },
+    {
+      "id": "russh@>=0.54.6",
+      "implementation": "russh",
+      "names": [
+        "russh"
+      ],
+      "namespaces": [
+        ""
+      ],
+      "ecosystems": [
+        "cargo"
+      ],
+      "minVersion": "0.54.6",
+      "maxVersion": null,
+      "defaultKex": "mlkem768x25519-sha256",
+      "defaultHybridKex": [
+        "mlkem768x25519-sha256"
+      ],
+      "class": "hybrid-pq",
+      "hybridPqFrom": "0.54.6",
+      "hybridPqFromSource": "russh@>=0.54.6",
+      "source": "https://github.com/Eugeny/russh/blob/v0.54.6/russh/src/negotiation.rs",
+      "note": "SAFE_KEX_ORDER starts with mlkem768x25519-sha256. From 0.66.0 the method is the kex-mlkem cargo feature, on by default; a build with default features turned off may leave it out."
+    },
+    {
+      "id": "russh@>=0.45.0,<0.54.6",
+      "implementation": "russh",
+      "names": [
+        "russh"
+      ],
+      "namespaces": [
+        ""
+      ],
+      "ecosystems": [
+        "cargo"
+      ],
+      "minVersion": "0.45.0",
+      "maxVersion": "0.54.6",
+      "defaultKex": "curve25519-sha256",
+      "defaultHybridKex": [],
+      "class": "classical",
+      "hybridPqFrom": "0.54.6",
+      "hybridPqFromSource": "russh@>=0.54.6",
+      "source": "https://github.com/Eugeny/russh/blob/v0.45.0/russh/src/negotiation.rs",
+      "note": "SAFE_KEX_ORDER, the default of Preferred, starts with curve25519-sha256."
+    },
+    {
+      "id": "ssh2@>=2.0.0",
+      "implementation": "ssh2",
+      "names": [
+        "ssh2"
+      ],
+      "namespaces": [
+        ""
+      ],
+      "ecosystems": [
+        "npm"
+      ],
+      "minVersion": "2.0.0",
+      "maxVersion": null,
+      "defaultKex": "mlkem768x25519-sha256",
+      "defaultHybridKex": [
+        "mlkem768x25519-sha256"
+      ],
+      "class": "hybrid-pq",
+      "hybridPqFrom": "2.0.0",
+      "requires": "Node.js 24.7.0 or later",
+      "hybridPqFromSource": "ssh2@>=2.0.0",
+      "source": "https://github.com/mscdex/ssh2/blob/v2.0.0/lib/protocol/constants.js",
+      "note": "mlkem768x25519-sha256 heads DEFAULT_KEX only when the Node.js runtime can generate ML-KEM-768 keys."
+    },
+    {
+      "id": "ssh2@>=1.0.0,<2.0.0",
+      "implementation": "ssh2",
+      "names": [
+        "ssh2"
+      ],
+      "namespaces": [
+        ""
+      ],
+      "ecosystems": [
+        "npm"
+      ],
+      "minVersion": "1.0.0",
+      "maxVersion": "2.0.0",
+      "defaultKex": "curve25519-sha256@libssh.org",
+      "defaultHybridKex": [],
+      "class": "classical",
+      "hybridPqFrom": "2.0.0",
+      "hybridPqFromSource": "ssh2@>=2.0.0",
+      "source": "https://github.com/mscdex/ssh2/blob/v1.0.0/lib/protocol/constants.js",
+      "note": "DEFAULT_KEX starts with curve25519-sha256@libssh.org when Node.js has X25519 (14 or later)."
     }
   ]
 }

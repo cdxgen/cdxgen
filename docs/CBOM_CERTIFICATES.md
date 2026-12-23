@@ -193,6 +193,44 @@ signature algorithms keep the names Go prints (`SHA256-RSA`,
 to the EC public key with the curve set, and the X.500 `rsa` algorithm
 (`2.5.8.1.1`) resolves to the RSA key.
 
+### Order sizes
+
+Every algorithm asset that names a curve or a named finite-field group
+carries `cdx:crypto:orderBits`, the bit length of the prime order n of the
+subgroup the base point or generator spans. That is the modulus of signature
+scalar arithmetic. For a curve with a cofactor h it is smaller than the
+whole group, whose order is h times n, so Ed25519 and Curve25519 are 253 and
+Ed448 and Curve448 are 446. For the ffdhe and MODP safe-prime groups q is
+(p - 1) / 2, one bit shorter than the prime, and for the RFC 5114 groups it
+is the 160, 224 or 256 bits the RFC states. A group that only has a size,
+such as `FFDH-2048`, names no published group and carries no property.
+
+The sizes are in `data/cryptography-order-bits.json`, keyed by the registry's
+`ellipticCurve` value, with the source document of each entry. The file lies
+beside `data/cryptography-defs.json`, which stays a verbatim copy of the
+upstream registry, and a test fails when a refresh of the registry adds a
+curve that has no entry. Each entry lists how its value was checked
+(`verified`): read from OpenSSL, stated by the cited document, proven by
+multiplying a point of the curve by n, or evaluated from the BN or BLS family
+polynomial. Each source says whether the document was read.
+
+### Curve names
+
+`ellipticCurve` is filled from any spelling the registry has for a curve: the
+`category/name` value, the name, an alias or the OID, with or without
+punctuation (`P256`, `nistp256`, `sect571k1`, `1.3.132.0.38`). A curve's own
+name wins over another curve's alias of it, and curves that share an OID are
+named by the first one the registry lists (`nist/P-256` for
+1.2.840.10045.3.1.7). The bare names `gost256` and `gost512` stay free text:
+they are the registry's names for two test-example curves of GOST R 34.10 and
+read as any GOST algorithm of that size. A name outside the registry, such as
+OpenSSL's `c2pnb176v1`, stays in the free-text `curve`. At CycloneDX 1.6 the
+enum value is written to `curve` without its category.
+
+`wap-wsg-idm-ecid-wtls7` is kept as its own curve. WAP-261 gives curve 7 the
+parameters and the OID of secp160r1, while OpenSSL reads the name as
+secp160r2; both orders are 161 bits.
+
 ### The vendored cryptography defs
 
 The three vendored files do not agree with each other, because upstream
@@ -589,7 +627,8 @@ content, whatever its name: PEM `PUBLIC KEY` (SPKI) and `RSA PUBLIC KEY`
 public keys one per line as in `.pub` and `authorized_keys` files (`ssh-rsa`,
 `ssh-dss`, `ecdsa-sha2-nistp256`, `-nistp384`, `-nistp521`, `ssh-ed25519`, and
 the security keys `sk-ssh-ed25519@openssh.com` and
-`sk-ecdsa-sha2-nistp256@openssh.com`; RFC 4253 section 6.6, RFC 5656, RFC 8709),
+`sk-ecdsa-sha2-nistp256@openssh.com`; RFC 4253 section 6.6, RFC 5656, RFC 8709,
+and the post-quantum `ssh-mldsa-44`, `-65`, `-87` and `ssh-mldsa44-ed25519`),
 with the options an `authorized_keys` line may carry, and RFC 4716
 `---- BEGIN SSH2 PUBLIC KEY ----` blocks. `authorized_keys` and
 `authorized_keys2` are read only under a `.ssh` directory and under `etc/ssh`;
@@ -614,7 +653,23 @@ DSA with its parameters), so a key found in a certificate and in a key file, or
 in an SPKI file and an OpenSSH file, is one component with every occurrence.
 OpenSSH security keys have no SPKI equivalent: their bom-ref uses the SHA-256 of
 the key blob in place of the SPKI hash and their names are `sk-ssh-ed25519` and
-`sk-ecdsa-P256`. The reader walks a file line by line and stops at 20,000
+`sk-ecdsa-P256`.
+
+A standalone ML-DSA key has the SPKI of RFC 9881, so it is the same component
+as the key in a certificate. The `ssh-mldsa44-ed25519` composite
+(draft-ietf-sshm-composite-sigs) has no single SPKI and is handled like a
+security key: its name is the key type, its hash is that of the blob, and its
+`algorithmRef` points at `MLDSA44-Ed25519-SHA512`, the composite signature the
+draft maps to SSH, which marks it post-quantum.
+
+`known_hosts`, `known_hosts2`, `ssh_known_hosts` and `ssh_known_hosts2` are
+read wherever they are in a rootfs, image or source directory. Only the key
+type and the key are read: host names, addresses, ports and hashed host fields
+never reach the BOM or the logs. A key of a `@cert-authority` or `@revoked`
+line carries `cdx:crypto:ssh:knownHostsMarker`. Certificate lines such as
+`ssh-ed25519-cert-v01@openssh.com` are not read.
+
+The reader walks a file line by line and stops at 20,000
 lines, 1,000 keys, 32 KiB per line and 16 KiB per key blob; an RFC 4716 block
 larger than any key can be is skipped without being copied. Such a key
 component has `cdx:crypto:sourceType=public-key-file` (alone, or with
@@ -753,7 +808,7 @@ certificates for these schemes and the pre-hash forms, issued by the
 Bouncy Castle generator `GenStatefulPqCerts.java` that
 `test/data/cbom-certs/gen.sh` drives (OpenSSL issues none of these
 algorithms), and `test/data/cbom-certs/report-stateful-certs.json` is the
-trustinspector 4.5.0 capture over them; the fixture README records the
+trustinspector 4.7.0 capture over them; the fixture README records the
 provenance.
 
 ### Signature verification
