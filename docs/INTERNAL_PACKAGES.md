@@ -122,6 +122,8 @@ A skipped tool usually means a less complete dependency tree. The [build introsp
 
 For Yarn, the settings of Yarn 1 (`.npmrc` and `.yarnrc`) and of Yarn 2 and later (`.yarnrc.yml`) are both checked, whatever `packageManager` or `devEngines.packageManager` says. cdxgen tells Corepack to ignore those fields, and a Yarn installed without Corepack does not read them, so either generation may be the one that runs. A registry that only one of them is configured with is given to the other for the run (`npm_config_registry` and the scope variables, or `YARN_NPM_REGISTRY_SERVER`). Yarn 2 and later has no variable for the registry of a scope. When only the internal scopes are mapped, in `.npmrc` or `.yarnrc`, it is given the registry of a scope as its default and asks that registry for public packages too.
 
+Maven 4 also reads `maven.properties`, `maven-user.properties` and `maven-system.properties` from the `.mvn` directory of the project, where they can name another `settings.xml`. A project with one of these files is skipped, with a mirror too.
+
 ### Maven repository filtering
 
 Without a mirror on a trusted host, Maven 3.10 and Maven 4.0.0-rc-7 can still be made safe. cdxgen turns on Maven's remote repository filtering for the run, with rule files in a temporary directory:
@@ -134,7 +136,7 @@ This needs all of the following, and the run is skipped otherwise:
 
 - Every Maven pattern ends where a part of the group ends: `pkg:maven/com.acme.` (groups below `com.acme`), `pkg:maven/com.acme/` (the group `com.acme` itself) or `pkg:maven/com.acme:core`. Give the first two to cover a group and everything below it. `pkg:maven/com.acme` also matches `com.acmeinc`, which Maven's filter cannot express. A group may have at most 16 letters, because every spelling in upper and lower case is listed.
 - cdxgen runs `mvn` from an installed Maven, not the wrapper or the daemon. cdxgen prefers the `mvnw` of a project that has one, so such a project needs a mirror.
-- No setting, property file, variable or argument mentions `aether.remoteRepositoryFilter` or the repository key functions, since a profile in `settings.xml` can switch the filter off for one repository. There is no `.mvn/maven.properties` and no `mavenrc` file with content.
+- No setting, property file, variable or argument mentions `aether.remoteRepositoryFilter` or the repository key functions, since a profile in `settings.xml` can switch the filter off for one repository. No `mavenrc` file has content.
 - Your local repository has no `groupId-*.txt` filter files in `.remoteRepositoryFilters`. Your prefix filter files keep working.
 - The system is not Windows.
 

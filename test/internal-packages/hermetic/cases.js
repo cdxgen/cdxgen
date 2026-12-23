@@ -421,6 +421,40 @@ const mavenCases = Object.entries(MAVEN_HOMES).flatMap(([version, home]) => {
   ];
 });
 
+// Maven 4 reads this file of the project, which here takes the mirror away.
+mavenCases.push(
+  written(
+    "maven",
+    "maven-4.0-project-properties",
+    "maven",
+    {
+      ".mvn/maven.properties": "maven.user.settings=/tmp/none.xml\n",
+      "pom.xml": `<project>
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>com.example</groupId>
+  <artifactId>app</artifactId>
+  <version>1.0.0</version>
+  <dependencies>
+    <dependency>
+      <groupId>io.cdxcanary</groupId>
+      <artifactId>billing</artifactId>
+      <version>1.0.0</version>
+    </dependency>
+  </dependencies>
+</project>
+`,
+    },
+    {
+      env: { MVN_CMD: "/opt/maven-4.0/bin/mvn", MAVEN_HOME: "/opt/maven-4.0" },
+      home: mavenSettings("*"),
+      patterns: ["cdxcanary", "cdxcanary/", "pkg:maven/io.cdxcanary"],
+      trustedHosts: ["maven.corp.invalid"],
+      control: [{ host: MAVEN_CENTRAL, path: /cdxcanary/, client: /Maven/ }],
+      controlMayFail: true,
+    },
+  ),
+);
+
 const PORTAL = /^plugins\.gradle\.org$/;
 const gradleCases = [8, 9].flatMap((version) => {
   const env = { GRADLE_CMD: `/opt/gradle-${version}/bin/gradle` };
