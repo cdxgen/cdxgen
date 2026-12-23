@@ -6,8 +6,11 @@
 // process.argv[1], but bun reports the real file behind a symlink there and
 // the npm shims on Windows always name bin/cdxgen.js, so in both cases a
 // `cdxgen-secure` that pointed at bin/cdxgen.js ran as plain cdxgen. Turning
-// secure mode on here, before any cdxgen module loads, also means the modules
-// that read CDXGEN_SECURE_MODE once at import see it.
+// secure mode on here, before cdxgen itself loads, also means the modules that
+// read CDXGEN_SECURE_MODE once at import see it.
+
+import "../lib/core/directoryOrder.js";
+
 import process from "node:process";
 
 process.env.CDXGEN_SECURE_MODE = "true";

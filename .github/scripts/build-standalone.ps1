@@ -24,6 +24,23 @@ $defaultTargets = @(
   "tracebom"
 )
 
+# See STANDALONE_RUNTIME in build-standalone.sh.
+$standaloneRuntime = if ($env:STANDALONE_RUNTIME) { $env:STANDALONE_RUNTIME } else { "node" }
+$bunTargets = @(
+  "aibom",
+  "cdxgen-slim",
+  "cdx-audit",
+  "cdx-verify",
+  "cdx-sign",
+  "cdx-validate",
+  "cdx-convert",
+  "hbom-slim"
+)
+$standaloneBun = if ($env:STANDALONE_BUN) { $env:STANDALONE_BUN } else { "bun" }
+if ($standaloneRuntime -cnotin @("node", "bun")) {
+  throw "STANDALONE_RUNTIME must be node or bun, not '$standaloneRuntime'."
+}
+
 # See COMMON_SBOM_ARGS and write_postbuild_sbom in build-standalone.sh.
 $commonSbomArgs = @(
   "-t",
@@ -39,7 +56,7 @@ $commonSbomArgs = @(
 # Unlike build-standalone.sh, no --lazy-auto: a running Windows exe cannot be
 # replaced in place, so caxa extracts lazy members eagerly on Windows and the
 # flag would only reorder the payload.
-$caxaPackage = if ($env:CAXA_PACKAGE) { $env:CAXA_PACKAGE } else { "@cdxgen/caxa@^4.0.0" }
+$caxaPackage = if ($env:CAXA_PACKAGE) { $env:CAXA_PACKAGE } elseif ($standaloneRuntime -eq "bun") { "@cdxgen/caxa@^5.0.1" } else { "@cdxgen/caxa@^4.0.0" }
 $stagingDirs = [System.Collections.Generic.List[string]]::new()
 $sharedPnpmStore = if ($env:STANDALONE_PNPM_STORE) { $env:STANDALONE_PNPM_STORE } else { Join-Path ([System.IO.Path]::GetTempPath()) "cdxgen-standalone-pnpm-store-$PID" }
 $slimMaxBytes = if ($env:STANDALONE_SLIM_MAX_BYTES) { [int64]$env:STANDALONE_SLIM_MAX_BYTES } else { 104857600 }
@@ -62,7 +79,7 @@ function Assert-BinarySizeLimit {
     [string]$Output
   )
 
-  $maxBytes = if ($Output.EndsWith("-slim")) { $slimMaxBytes } else { $fatMaxBytes }
+  $maxBytes = if ($Output.EndsWith("-slim") -or $Output.EndsWith("-slim-bun")) { $slimMaxBytes } else { $fatMaxBytes }
   $outputFile = "$Output.exe"
   $sizeBytes = (Get-Item -Path $outputFile).Length
   if ($sizeBytes -gt $maxBytes) {
@@ -124,6 +141,30 @@ function Invoke-BinaryBuildFromStage {
     Invoke-HbomSmokeTest -Output $Output
   }
   Assert-BinarySizeLimit -Output $Output
+}
+
+# See run_bun_binary_build in build-standalone.sh.
+function Invoke-BunBinaryBuildFromStage {
+  param(
+    [Parameter(Mandatory = $true)]
+    [string]$StagingDir,
+    [Parameter(Mandatory = $true)]
+    [string]$Output,
+    [Parameter(Mandatory = $true)]
+    [string]$MetadataFile,
+    [Parameter(Mandatory = $true)]
+    [string]$EntryPoint,
+    [Parameter(Mandatory = $true)]
+    [string]$Target
+  )
+
+  node .github/scripts/bun-standalone-stubs.mjs $StagingDir $EntryPoint $standaloneBun
+  pnpm --package=$caxaPackage dlx caxa --input $StagingDir --metadata-file $MetadataFile --output "$Output.exe" --runtime bun --bun-mode aot --bun $standaloneBun --entry $EntryPoint "--bun-build-arg=--root=." "--bun-build-arg=--asset=data" "--bun-build-arg=--asset=package.json" --exclude "**"
+  node (Join-Path $StagingDir "bin/cdxgen.js") @commonSbomArgs --include-regex $MetadataFile -o ".${Output}-postbuild.cdx.json"
+  & ".\$Output.exe" --version
+  & ".\$Output.exe" --help
+  Assert-BinarySizeLimit -Output $Output
+  node .github/scripts/test-bun-standalone.mjs --target $Target --binary "$Output.exe" --reference $StagingDir --bun $standaloneBun --sbom ".$Output-postbuild.cdx.json" --metadata $metadataFile
 }
 
 # See the run_atom_smoke_test comment in build-standalone.sh for why this
@@ -756,6 +797,9 @@ function Get-TargetProfile {
 
 function Get-SelectedTargets {
   if (-not $env:STANDALONE_TARGETS) {
+    if ($standaloneRuntime -eq "bun") {
+      return $bunTargets
+    }
     return $defaultTargets
   }
   return $env:STANDALONE_TARGETS -split '[,\s]+' | Where-Object { $_ }
@@ -772,13 +816,39 @@ function Invoke-StandaloneTargetBuild {
   Copy-RuntimeSources -StagingDir $stagingDir
   Install-ProfileDependencies -StagingDir $stagingDir -Profile $profile
   Invoke-ProfilePruningAndPreflight -StagingDir $stagingDir -Profile $profile
-  Invoke-BinaryBuildFromStage -StagingDir $stagingDir -Output $Target -MetadataFile ".$Target-metadata.json" -EntryPoint $entryPoint
+  if ($standaloneRuntime -eq "bun") {
+    Invoke-BunBinaryBuildFromStage -StagingDir $stagingDir -Output "$Target-bun" -MetadataFile ".$Target-bun-metadata.json" -EntryPoint $entryPoint -Target $Target
+  } else {
+    Invoke-BinaryBuildFromStage -StagingDir $stagingDir -Output $Target -MetadataFile ".$Target-metadata.json" -EntryPoint $entryPoint
+  }
   Remove-Item -Path $stagingDir -Force -Recurse -ErrorAction SilentlyContinue
 }
 
+# Fail before building anything when a target or the Bun to build it with is
+# not usable.
+function Assert-BunBuild {
+  foreach ($target in Get-SelectedTargets) {
+    if ($target -cnotin $bunTargets) {
+      throw "No Bun binary can be built for '$target': it needs atom or native plugins, which only the Node binaries carry. STANDALONE_RUNTIME=bun builds: $($bunTargets -join ' ')."
+    }
+  }
+  $pinned = (Get-Content -Path .bun-version -Raw).Trim()
+  $actual = & $standaloneBun --version
+  if ($actual -ne $pinned) {
+    throw "STANDALONE_RUNTIME=bun needs Bun $pinned, but '$standaloneBun' is $actual. Get it with .github/scripts/setup-bun-standalone.mjs."
+  }
+}
+
 try {
-  Remove-Item -Path aibom.exe, cdxgen.exe, cdxgen-slim.exe, cbom.exe, obom.exe, saasbom.exe, cdx-audit.exe, cdx-verify.exe, cdx-sign.exe, cdx-validate.exe, cdx-convert.exe, hbom.exe, hbom-slim.exe, tracebom.exe -Force -ErrorAction SilentlyContinue
-  Remove-Item -Path .aibom-postbuild.cdx.json, .cdxgen-postbuild.cdx.json, .cdxgen-slim-postbuild.cdx.json, .cbom-postbuild.cdx.json, .obom-postbuild.cdx.json, .saasbom-postbuild.cdx.json, .cdx-audit-postbuild.cdx.json, .cdx-verify-postbuild.cdx.json, .cdx-sign-postbuild.cdx.json, .cdx-validate-postbuild.cdx.json, .cdx-convert-postbuild.cdx.json, .hbom-postbuild.cdx.json, .hbom-slim-postbuild.cdx.json, .tracebom-postbuild.cdx.json -Force -ErrorAction SilentlyContinue
+  if ($standaloneRuntime -eq "bun") {
+    Assert-BunBuild
+    foreach ($target in Get-SelectedTargets) {
+      Remove-Item -Path "$target-bun.exe", ".$target-bun-postbuild.cdx.json" -Force -ErrorAction SilentlyContinue
+    }
+  } else {
+    Remove-Item -Path aibom.exe, cdxgen.exe, cdxgen-slim.exe, cbom.exe, obom.exe, saasbom.exe, cdx-audit.exe, cdx-verify.exe, cdx-sign.exe, cdx-validate.exe, cdx-convert.exe, hbom.exe, hbom-slim.exe, tracebom.exe -Force -ErrorAction SilentlyContinue
+    Remove-Item -Path .aibom-postbuild.cdx.json, .cdxgen-postbuild.cdx.json, .cdxgen-slim-postbuild.cdx.json, .cbom-postbuild.cdx.json, .obom-postbuild.cdx.json, .saasbom-postbuild.cdx.json, .cdx-audit-postbuild.cdx.json, .cdx-verify-postbuild.cdx.json, .cdx-sign-postbuild.cdx.json, .cdx-validate-postbuild.cdx.json, .cdx-convert-postbuild.cdx.json, .hbom-postbuild.cdx.json, .hbom-slim-postbuild.cdx.json, .tracebom-postbuild.cdx.json -Force -ErrorAction SilentlyContinue
+  }
   foreach ($target in Get-SelectedTargets) {
     Invoke-StandaloneTargetBuild -Target $target
   }

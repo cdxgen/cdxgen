@@ -30,6 +30,8 @@
     "SKILL.md",
     "MIGRATING-TO-V13.md",
     "data/README.md",
+    "data/bom-1.4.schema.json",
+    "data/bom-1.5.schema.json",
     "lib/third-party/arborist/README.md",
     "lib/third-party/arborist/snapshots/"
   ]

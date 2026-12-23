@@ -194,11 +194,11 @@ importers:
   .:
     dependencies:
       '@babel/parser':
-        specifier: 8.1.7
-        version: 8.1.7
+        specifier: 8.1.9
+        version: 8.1.9
       '@babel/traverse':
-        specifier: 8.1.7
-        version: 8.1.7
+        specifier: 8.1.8
+        version: 8.1.8
       '@cdxgen/cdx-purl':
         specifier: 0.0.6
         version: 0.0.6
@@ -224,8 +224,8 @@ importers:
         specifier: 1.3.0
         version: 1.3.0
       glob:
-        specifier: 14.0.7
-        version: 14.0.7
+        specifier: 15.0.9
+        version: 15.0.9
       node-stream-zip:
         specifier: 1.17.0
         version: 1.17.0
@@ -242,8 +242,8 @@ importers:
         specifier: 1.9.1
         version: 1.9.1
       tar:
-        specifier: 8.1.8
-        version: 8.1.8
+        specifier: 8.1.10
+        version: 8.1.10
       treeverse:
         specifier: 3.0.0
         version: 3.0.0
@@ -286,8 +286,8 @@ importers:
         specifier: 4.0.9
         version: 4.0.9
       '@appthreat/atom-parsetools':
-        specifier: 2.0.7
-        version: 2.0.7
+        specifier: 2.0.8
+        version: 2.0.8
       '@cdxgen/cdx-hbom':
         specifier: 0.8.0
         version: 0.8.0
@@ -385,8 +385,8 @@ packages:
     os: [linux]
     libc: [glibc]
 
-  '@appthreat/atom-parsetools@2.0.7':
-    resolution: {integrity: sha512-cLFCDrUh27b8CESC5T5gX23ylh7lZR7UC8LopcdEvy19jKpqTot1kIo4emPyL3bN3pQKIyeodtLo7E3bTVoP2A==, tarball: https://registry.npmjs.org/@appthreat/atom-parsetools/-/atom-parsetools-2.0.7.tgz}
+  '@appthreat/atom-parsetools@2.0.8':
+    resolution: {integrity: sha512-mJBKaECx/veuI8kxDuCnEMZBLvPFGWTJW+rWmkXckPYdnKciRHX9Z88Up2bKwCqPhLI0s4U101xuGxmrCCWLHA==, tarball: https://registry.npmjs.org/@appthreat/atom-parsetools/-/atom-parsetools-2.0.8.tgz}
     engines: {node: '>=22.0.0'}
     hasBin: true
 
@@ -405,53 +405,53 @@ packages:
     engines: {node: '>=18'}
     hasBin: true
 
-  '@appthreat/parsa-darwin-arm64@2.0.7':
-    resolution: {integrity: sha512-k5Xm7cxrEf4YS/EL0XihVSV3anq2g46Db4sziSmTUFSYzfhTtR9X48xy7SgP+5RZV89L4s0LDW2cT7pCcJCQMA==, tarball: https://registry.npmjs.org/@appthreat/parsa-darwin-arm64/-/parsa-darwin-arm64-2.0.7.tgz}
+  '@appthreat/parsa-darwin-arm64@2.0.8':
+    resolution: {integrity: sha512-6z5pZ5fwnADS5zMznGM9YjjsEByDf37NCERZmQRIVcEcUqTqcfRJ+CikiF4/hD3/l9D61n+8sbDse0sNLxnICw==, tarball: https://registry.npmjs.org/@appthreat/parsa-darwin-arm64/-/parsa-darwin-arm64-2.0.8.tgz}
     cpu: [arm64]
     os: [darwin]
 
-  '@appthreat/parsa-linux-arm64@2.0.7':
-    resolution: {integrity: sha512-S78TnK5c3gwJVs6JQrVOqF+nAspot4citOtb5fKqXvEH6Ivf0SUk1zAiDCUXuwT/OooGbtj4nAT7vM0mcTTJqg==, tarball: https://registry.npmjs.org/@appthreat/parsa-linux-arm64/-/parsa-linux-arm64-2.0.7.tgz}
+  '@appthreat/parsa-linux-arm64@2.0.8':
+    resolution: {integrity: sha512-ZGjuJaoad/TMOzCmBmKQc8LSv/r6T87Y2iDmg7izE/wUZTTJGF7gEl2pNn3pT4EShuFxEtBuVIOjdm7B2UUMtw==, tarball: https://registry.npmjs.org/@appthreat/parsa-linux-arm64/-/parsa-linux-arm64-2.0.8.tgz}
     cpu: [arm64]
     os: [linux]
 
-  '@appthreat/parsa-linux-x64@2.0.7':
-    resolution: {integrity: sha512-1FmPhgcpCiA4FDtK9qz9OXMEeihq2zHgwkCPBhXJo8BeibXZZTM0UQM+SafpItMkoJbGjIsONTx/wI+4WS0uSA==, tarball: https://registry.npmjs.org/@appthreat/parsa-linux-x64/-/parsa-linux-x64-2.0.7.tgz}
+  '@appthreat/parsa-linux-x64@2.0.8':
+    resolution: {integrity: sha512-r3zjnc/SVyLfTo7VRcMp+a6IVcJ1+x0ryvTzZd5hp83TfBdUmcti7Mx5luh05Of8crdLeOSnMCuiPk1NPwbB1w==, tarball: https://registry.npmjs.org/@appthreat/parsa-linux-x64/-/parsa-linux-x64-2.0.8.tgz}
     cpu: [x64]
     os: [linux]
 
-  '@appthreat/parsa-win32-arm64@2.0.7':
-    resolution: {integrity: sha512-1OQ3KbD669mw+RQdUEPQe2LlxkmW8vwEG5rgoxw1TmMpII5hRYMoN2DkmOZivZENDJXR4Abp/HB9u3a/47jSDQ==, tarball: https://registry.npmjs.org/@appthreat/parsa-win32-arm64/-/parsa-win32-arm64-2.0.7.tgz}
+  '@appthreat/parsa-win32-arm64@2.0.8':
+    resolution: {integrity: sha512-sCzU4wqp+J9s6GU0TIVhA/2IO36orID42tQNGanl3uH9oaMzkAImSkgwI3ilK7ZUE8yQnDF2Qas5cT7H9V9tMw==, tarball: https://registry.npmjs.org/@appthreat/parsa-win32-arm64/-/parsa-win32-arm64-2.0.8.tgz}
     cpu: [arm64]
     os: [win32]
 
-  '@appthreat/parsa-win32-x64@2.0.7':
-    resolution: {integrity: sha512-bRnN5zbVFEBcqygZEHMjLG/dGc5wjtVpyEPOcucv0qcdMxeBzy5XgZE4VaiomqcGDNkh3Rvyz3nxw8luRSM+SA==, tarball: https://registry.npmjs.org/@appthreat/parsa-win32-x64/-/parsa-win32-x64-2.0.7.tgz}
+  '@appthreat/parsa-win32-x64@2.0.8':
+    resolution: {integrity: sha512-KtvkVZY3W8exSAM+tpKSj94ZdhaRFaWokTkcW2w24g5Yxij6cTtxiB7APOROGJug88iid8Xfp5idul+0Vxr6Lg==, tarball: https://registry.npmjs.org/@appthreat/parsa-win32-x64/-/parsa-win32-x64-2.0.8.tgz}
     cpu: [x64]
     os: [win32]
 
-  '@babel/code-frame@8.1.5':
-    resolution: {integrity: sha512-17l1zOyhEd2QopJWkvr3vhg0r5ocqchm3vGfSYx2ehswZe3TWPwggvv/5YymwNWi5ZXwq/9R/PisbCtQDY9v+A==, tarball: https://registry.npmjs.org/@babel/code-frame/-/code-frame-8.1.5.tgz}
+  '@babel/code-frame@8.1.8':
+    resolution: {integrity: sha512-hGrKOLATDcAKhbZEZOvVCXmdPaDKNoD415hYBRtZ8uzfDmibQ9kYYOnemmQ/jQMrcocBrZc2cXuSyEjQB3+6nw==, tarball: https://registry.npmjs.org/@babel/code-frame/-/code-frame-8.1.8.tgz}
     engines: {node: ^22.18.0 || >=24.11.0}
 
-  '@babel/generator@8.1.7':
-    resolution: {integrity: sha512-BGGMnGRsBUHcsM4Eewvp+h91frMJed7e4naevi08i1DjhvsNbd3HYE/cOYxbk5IJn+cb678CSdoUXzwZaeEPCA==, tarball: https://registry.npmjs.org/@babel/generator/-/generator-8.1.7.tgz}
+  '@babel/generator@8.1.9':
+    resolution: {integrity: sha512-Xifz+mfkJT1FhZ2H5UhimkjQ1vn97uJPaKWL5UQcm7EIHFzIOiO39xuhjAS58oe/nT0xvNs96+B2rbuQ/Ydiqg==, tarball: https://registry.npmjs.org/@babel/generator/-/generator-8.1.9.tgz}
     engines: {node: ^22.18.0 || >=24.11.0}
 
   '@babel/helper-globals@8.1.7':
     resolution: {integrity: sha512-2JrqTL6rVuypSl7S124PRHaqZd1oKcwpoK+jCC27YSE0ecHLKL1SV/ZkqXj3nEAK3VoH411VwHfrFL17ynzm5Q==, tarball: https://registry.npmjs.org/@babel/helper-globals/-/helper-globals-8.1.7.tgz}
     engines: {node: ^22.18.0 || >=24.11.0}
 
-  '@babel/helper-string-parser@8.1.5':
-    resolution: {integrity: sha512-Bum324sUteUXxK0d5sAEyeuXxevfBamn+SmZL6PCD9dn7qq7kjItMBIPl4Eh2lrg/Geuzncz/VSb4gAh5EmDVA==, tarball: https://registry.npmjs.org/@babel/helper-string-parser/-/helper-string-parser-8.1.5.tgz}
+  '@babel/helper-string-parser@8.1.8':
+    resolution: {integrity: sha512-yChLiSYYpijYyl5NaJLhLMhO6gklmgKBG1BwibczlNPZ1U2PHMbv/y32xaHRabHOYVnicMkJdjRuXz0YrEXrjA==, tarball: https://registry.npmjs.org/@babel/helper-string-parser/-/helper-string-parser-8.1.8.tgz}
     engines: {node: ^22.18.0 || >=24.11.0}
 
-  '@babel/helper-validator-identifier@8.1.5':
-    resolution: {integrity: sha512-NRlPW1cWEuh3BRjDsro0vFFjKyqRKP4Xkan1CDcYu5igr4mXgnQ3xjWRTBl7gXyEX3UUvZl1MBbPPdqsTvPflg==, tarball: https://registry.npmjs.org/@babel/helper-validator-identifier/-/helper-validator-identifier-8.1.5.tgz}
+  '@babel/helper-validator-identifier@8.1.8':
+    resolution: {integrity: sha512-AsMTyD+ItvJOXOuGcAWztopWLgcJ1lm8EJzuaPLRF73jsQoQav09idG8ytLXKVixDZuaaU/x0Udp8+c9ixlj9w==, tarball: https://registry.npmjs.org/@babel/helper-validator-identifier/-/helper-validator-identifier-8.1.8.tgz}
     engines: {node: ^22.18.0 || >=24.11.0}
 
-  '@babel/parser@8.1.7':
-    resolution: {integrity: sha512-IeoTsDpexObyay4A7bgKja/7NjfJ1rJiDylxwudtKuNwDB9LTjZfe+KCzqIGVL4hIr6QGAdpPWtiJwZdaivP/Q==, tarball: https://registry.npmjs.org/@babel/parser/-/parser-8.1.7.tgz}
+  '@babel/parser@8.1.9':
+    resolution: {integrity: sha512-TzWdWYNtpmAFzJ/CVivK0FpOSUuh0DpYrPYFPp7jFv3TzNEmPJwLDtPXLx/4owCcQPQTdvIFJDRIl6Xpf5fmXw==, tarball: https://registry.npmjs.org/@babel/parser/-/parser-8.1.9.tgz}
     engines: {node: ^22.18.0 || >=24.11.0}
     hasBin: true
 
@@ -459,12 +459,12 @@ packages:
     resolution: {integrity: sha512-TQ93WXLEzq68PqHYWlw/vvB73czGWcwWM0zTwvojSrXcf08hMormBOzGWeYAUt0d1RhzususbwCmF9WAynnPdQ==, tarball: https://registry.npmjs.org/@babel/template/-/template-8.1.5.tgz}
     engines: {node: ^22.18.0 || >=24.11.0}
 
-  '@babel/traverse@8.1.7':
-    resolution: {integrity: sha512-JJGX5jD+gImwx9/CeeWQ2xwiGBF+axs6uSsQOxuLuyYJx+v+zo33f6biDfnaSU5wpegcp8j2bIL2Cmw9LX2FXQ==, tarball: https://registry.npmjs.org/@babel/traverse/-/traverse-8.1.7.tgz}
+  '@babel/traverse@8.1.8':
+    resolution: {integrity: sha512-vQWYv4POkUnxVKHzKnpuBdwGkDRo6e1mIwoXEVJFknD1j9cHQ6IMkELzKdwvLAVQwbthDemHYe+HeIGxlHUaFA==, tarball: https://registry.npmjs.org/@babel/traverse/-/traverse-8.1.8.tgz}
     engines: {node: ^22.18.0 || >=24.11.0}
 
-  '@babel/types@8.1.6':
-    resolution: {integrity: sha512-lEAb30uuZWs3Ws32qKeh6nWBFz5j9z+Ek8U64bNGkK1VDfd262tjPEFd6c11N9nHFvFGEnAEDTgYcM5VV+AQdA==, tarball: https://registry.npmjs.org/@babel/types/-/types-8.1.6.tgz}
+  '@babel/types@8.1.8':
+    resolution: {integrity: sha512-w3mTVpalNxUkJYefGAdlRZv+58cxy/DbyR1/78a98hZosWRkGxWGy4Kj4kuMxB0N25vOrKo26G1TU4N+43Loqw==, tarball: https://registry.npmjs.org/@babel/types/-/types-8.1.8.tgz}
     engines: {node: ^22.18.0 || >=24.11.0}
 
   '@biomejs/biome@2.6.11':
@@ -653,6 +653,9 @@ packages:
 
   '@isaacs/nonrecursive-glob-match@1.1.0':
     resolution: {integrity: sha512-GPm/Dbvk5RLmhRnxXIa7nTpK0xtl4E0wj0MslsuNiJ1FIROU+2+9lgUC/dgF7Ey4QCWhfEsgxilMRMCdHPfDfw==, tarball: https://registry.npmjs.org/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.1.0.tgz}
+
+  '@isaacs/nonrecursive-glob-match@1.1.9':
+    resolution: {integrity: sha512-uXuV6TxU6czn7KUFnzIMwFCv4WJjOQWFViuBHIagewb5IVG4wvziEE6PIecZ68onEFrvfIRFoI1CqsQrKnC3tA==, tarball: https://registry.npmjs.org/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.1.9.tgz}
 
   '@isaacs/string-locale-compare@1.1.0':
     resolution: {integrity: sha512-SQ7Kzhh9+D+ZW9MA0zkYv3VXhIDNx+LzM6EJ+/65I3QY+enU6Itte7E5XX7EWrqLW2FN4n06GWzBnPoC3th2aQ==, tarball: https://registry.npmjs.org/@isaacs/string-locale-compare/-/string-locale-compare-1.1.0.tgz}
@@ -1052,6 +1055,10 @@ packages:
     resolution: {integrity: sha512-ob8P0VbyEjcLG2ycNYmzYhZj65kkcN5b7tt5moGhTq3rkXtuU8MB+i0GIzPtLnSHVF2DkK4M+nQRojDvsOGVJw==, tarball: https://registry.npmjs.org/glob/-/glob-14.0.7.tgz}
     engines: {node: 18 || 20 || >=22}
 
+  glob@15.0.9:
+    resolution: {integrity: sha512-EhPyXcDQZ2vj4bNPJp4+W69z70+i0WgA5CwgQhvGfJ7liP7r2hFHBC3n9W6eS/dxWqOgvWLHDw26W/PO7LVsAA==, tarball: https://registry.npmjs.org/glob/-/glob-15.0.9.tgz}
+    engines: {node: 20 || >=22}
+
   gopd@1.2.0:
     resolution: {integrity: sha512-ZUKRh6/kUFoAiTAtTYPZJ3hw9wNxx+BIBOijnlG9PnrJsCcSjs1wyyD6vJpaYtgnzDrKYRSqf3OO6Rfa93xsRg==, tarball: https://registry.npmjs.org/gopd/-/gopd-1.2.0.tgz}
     engines: {node: '>= 0.4'}
@@ -1147,6 +1154,10 @@ packages:
     resolution: {integrity: sha512-Lbgzdk0h4juoQ9fCKXW4by0UJqj+nOOrI9MJ1sSj4nI8aI2eo1qmvQEie4VD1glsS250n15LsWsYtCugiStS5A==, tarball: https://registry.npmjs.org/mime-types/-/mime-types-3.0.2.tgz}
     engines: {node: '>=18'}
 
+  minimatch@11.0.19:
+    resolution: {integrity: sha512-k74Kq8GIMPEh/ygepGxIYNv/AMT1lf98ckFRB9HnSAkGdEjyXih2Y+kb/jGLU8myZtadZa2ldDunKROH4rEn6Q==, tarball: https://registry.npmjs.org/minimatch/-/minimatch-11.0.19.tgz}
+    engines: {node: 20 || >=22}
+
   minimatch@11.0.5:
     resolution: {integrity: sha512-snPlVppFcYWfLLFQGhDxUyBcHNtMlWmn3jtj7pEaO+DP8pqL0IvAzXhMYmn1z9ASNtgmwLBdFxSf4tMUB0OTKA==, tarball: https://registry.npmjs.org/minimatch/-/minimatch-11.0.5.tgz}
     engines: {node: 20 || >=22}
@@ -1212,6 +1223,10 @@ packages:
   path-scurry@3.0.0:
     resolution: {integrity: sha512-1pTbQqH1wIwMi/eleQ5leFTTCkzFsPcgXNjwOA8YGGW/W4/kHT3dssE7Z6NH+zuqNLOzOB0uaD61yl7cAcVhgg==, tarball: https://registry.npmjs.org/path-scurry/-/path-scurry-3.0.0.tgz}
     engines: {node: 18 || 20 || >=22}
+
+  path-scurry@4.1.4:
+    resolution: {integrity: sha512-BbWFe6YCp4XxBVXBsoZwkQWr+hvVJnfVQNIQ8uE1OqLklAdM2WMRtY4qrMQZHyLT7bQPrkoA4HZB7grXy9vCRw==, tarball: https://registry.npmjs.org/path-scurry/-/path-scurry-4.1.4.tgz}
+    engines: {node: 20 || >=22}
 
   poku@4.5.0:
     resolution: {integrity: sha512-QhlSibx5/N81TQbm25ykeqnYcZ4kNGJtMoNbtrfXzUwbg2El6/GhMc4Wmdwsa19G/s/hStJSSVLBJF0B8zsXFg==, tarball: https://registry.npmjs.org/poku/-/poku-4.5.0.tgz}
@@ -1304,8 +1319,8 @@ packages:
     resolution: {integrity: sha512-XRrFBqxmxrG3E/XYjxjq0fplc+fjIS//mR6+3jJqybxWoClOMQ+zmByv/j1nY5oLwLfTvZCzBjbMCDLq5wdNUA==, tarball: https://registry.npmjs.org/svelte/-/svelte-5.61.0.tgz}
     engines: {node: '>=18'}
 
-  tar@8.1.8:
-    resolution: {integrity: sha512-VXHSeNtzzt82VTI7WeGKcCtH1KiYYYcGk6aghfJpVlIlqxzM6TV9oI7cgJede3gEOkUMDHXBQZ8vnvr7ztvSLw==, tarball: https://registry.npmjs.org/tar/-/tar-8.1.8.tgz}
+  tar@8.1.10:
+    resolution: {integrity: sha512-2IlAw0dLp0+kNuJYBrd8mqvIWu7TBJUY3+C0iJW2FvjIKGlzxwVVGN37xrdjvMzCmwxBgDSSYUjJa5LvAvw5Cg==, tarball: https://registry.npmjs.org/tar/-/tar-8.1.10.tgz}
     engines: {node: '>=22'}
 
   toidentifier@1.0.1:
@@ -1413,19 +1428,19 @@ snapshots:
   '@appthreat/atom-linux-arm64@4.0.9':
     optional: true
 
-  '@appthreat/atom-parsetools@2.0.7':
+  '@appthreat/atom-parsetools@2.0.8':
     dependencies:
       '@appthreat/atom-common': 1.2.0
-      '@babel/parser': 8.1.7
+      '@babel/parser': 8.1.9
       '@typescript/typescript6': 6.0.2
       hermes-parser: 0.37.0
       svelte: 5.61.0
     optionalDependencies:
-      '@appthreat/parsa-darwin-arm64': 2.0.7
-      '@appthreat/parsa-linux-arm64': 2.0.7
-      '@appthreat/parsa-linux-x64': 2.0.7
-      '@appthreat/parsa-win32-arm64': 2.0.7
-      '@appthreat/parsa-win32-x64': 2.0.7
+      '@appthreat/parsa-darwin-arm64': 2.0.8
+      '@appthreat/parsa-linux-arm64': 2.0.8
+      '@appthreat/parsa-linux-x64': 2.0.8
+      '@appthreat/parsa-win32-arm64': 2.0.8
+      '@appthreat/parsa-win32-x64': 2.0.8
     transitivePeerDependencies:
       - '@typescript-eslint/types'
     optional: true
@@ -1449,30 +1464,30 @@ snapshots:
       '@appthreat/atom-windows-arm64': 4.0.9
     optional: true
 
-  '@appthreat/parsa-darwin-arm64@2.0.7':
+  '@appthreat/parsa-darwin-arm64@2.0.8':
     optional: true
 
-  '@appthreat/parsa-linux-arm64@2.0.7':
+  '@appthreat/parsa-linux-arm64@2.0.8':
     optional: true
 
-  '@appthreat/parsa-linux-x64@2.0.7':
+  '@appthreat/parsa-linux-x64@2.0.8':
     optional: true
 
-  '@appthreat/parsa-win32-arm64@2.0.7':
+  '@appthreat/parsa-win32-arm64@2.0.8':
     optional: true
 
-  '@appthreat/parsa-win32-x64@2.0.7':
+  '@appthreat/parsa-win32-x64@2.0.8':
     optional: true
 
-  '@babel/code-frame@8.1.5':
+  '@babel/code-frame@8.1.8':
     dependencies:
-      '@babel/helper-validator-identifier': 8.1.5
+      '@babel/helper-validator-identifier': 8.1.8
       js-tokens: 10.0.0
 
-  '@babel/generator@8.1.7':
+  '@babel/generator@8.1.9':
     dependencies:
-      '@babel/parser': 8.1.7
-      '@babel/types': 8.1.6
+      '@babel/parser': 8.1.9
+      '@babel/types': 8.1.8
       '@jridgewell/gen-mapping': 0.4.0-beta.0
       '@jridgewell/trace-mapping': 0.3.31
       '@types/jsesc': 3.0.3
@@ -1480,34 +1495,34 @@ snapshots:
 
   '@babel/helper-globals@8.1.7': {}
 
-  '@babel/helper-string-parser@8.1.5': {}
+  '@babel/helper-string-parser@8.1.8': {}
 
-  '@babel/helper-validator-identifier@8.1.5': {}
+  '@babel/helper-validator-identifier@8.1.8': {}
 
-  '@babel/parser@8.1.7':
+  '@babel/parser@8.1.9':
     dependencies:
-      '@babel/types': 8.1.6
+      '@babel/types': 8.1.8
 
   '@babel/template@8.1.5':
     dependencies:
-      '@babel/code-frame': 8.1.5
-      '@babel/parser': 8.1.7
-      '@babel/types': 8.1.6
+      '@babel/code-frame': 8.1.8
+      '@babel/parser': 8.1.9
+      '@babel/types': 8.1.8
 
-  '@babel/traverse@8.1.7':
+  '@babel/traverse@8.1.8':
     dependencies:
-      '@babel/code-frame': 8.1.5
-      '@babel/generator': 8.1.7
+      '@babel/code-frame': 8.1.8
+      '@babel/generator': 8.1.9
       '@babel/helper-globals': 8.1.7
-      '@babel/parser': 8.1.7
+      '@babel/parser': 8.1.9
       '@babel/template': 8.1.5
-      '@babel/types': 8.1.6
+      '@babel/types': 8.1.8
       obug: 3.0.0
 
-  '@babel/types@8.1.6':
+  '@babel/types@8.1.8':
     dependencies:
-      '@babel/helper-string-parser': 8.1.5
-      '@babel/helper-validator-identifier': 8.1.5
+      '@babel/helper-string-parser': 8.1.8
+      '@babel/helper-validator-identifier': 8.1.8
 
   '@biomejs/biome@2.6.11':
     optionalDependencies:
@@ -1629,6 +1644,8 @@ snapshots:
   '@gar/promise-retry@1.0.3': {}
 
   '@isaacs/nonrecursive-glob-match@1.1.0': {}
+
+  '@isaacs/nonrecursive-glob-match@1.1.9': {}
 
   '@isaacs/string-locale-compare@1.1.0': {}
 
@@ -2004,6 +2021,11 @@ snapshots:
       minipass: 7.1.3
       path-scurry: 3.0.0
 
+  glob@15.0.9:
+    dependencies:
+      minimatch: 11.0.19
+      path-scurry: 4.1.4
+
   gopd@1.2.0:
     optional: true
 
@@ -2092,6 +2114,11 @@ snapshots:
       mime-db: 1.54.0
     optional: true
 
+  minimatch@11.0.19:
+    dependencies:
+      '@isaacs/nonrecursive-glob-match': 1.1.9
+      brace-expansion: 5.0.12
+
   minimatch@11.0.5:
     dependencies:
       '@isaacs/nonrecursive-glob-match': 1.1.0
@@ -2156,6 +2183,8 @@ snapshots:
     dependencies:
       lru-cache: 11.5.2
       minipass: 7.1.3
+
+  path-scurry@4.1.4: {}
 
   poku@4.5.0: {}
 
@@ -2280,7 +2309,7 @@ snapshots:
       - '@typescript-eslint/types'
     optional: true
 
-  tar@8.1.8: {}
+  tar@8.1.10: {}
 
   toidentifier@1.0.1:
     optional: true

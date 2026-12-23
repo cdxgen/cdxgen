@@ -14,5 +14,5 @@
  * identifier or a spec version, the report is still written, since its
  * schema check names the member that is wrong.
  */
-export {};
+import "../lib/core/directoryOrder.js";
 //# sourceMappingURL=validate.d.ts.map

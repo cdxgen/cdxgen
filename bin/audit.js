@@ -1,5 +1,7 @@
 #!/usr/bin/env node
 
+import "../lib/core/directoryOrder.js";
+
 import { dirname } from "node:path";
 import process from "node:process";
 

@@ -22,6 +22,8 @@ Node's permission model follows symbolic links, including to paths outside `--al
 
 Secure mode only restricts cdxgen from performing certain activities such as package installation. If installs are turned back on with `--install-deps`, an allowed build tool evaluates the scanned project's files (build scripts, `.mvn/` configuration, MSBuild response files, SwiftPM manifests) as it normally would. It does not provide security guarantees in the presence of malicious code.
 
+The experimental [Bun standalone binaries](README.md#bun-binaries-experimental) have no permission model. Secure mode in them keeps cdxgen's own restrictions but cannot limit file system or process access, and `NODE_OPTIONS` has no effect on them.
+
 ## Required permissions
 
 | Argument              | Comment                                                                   |

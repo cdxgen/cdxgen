@@ -1,4 +1,6 @@
 #!/usr/bin/env node
+import "../lib/core/directoryOrder.js";
+
 import { Buffer } from "node:buffer";
 import crypto from "node:crypto";
 import fs from "node:fs";
@@ -1581,7 +1583,12 @@ const checkPermissions = (filePath, options) => {
     );
   }
   if (!process.permission) {
-    if (isSecureMode) {
+    // NODE_OPTIONS does nothing to a standalone executable built with Bun.
+    if (isSecureMode && isStandaloneExecutable) {
+      console.log(
+        "\x1b[1;35mSecure mode: this binary is built with Bun, which has no permission model, so file system and process access are not restricted. Use the Node.js binary or the secure container image when they must be.\x1b[0m",
+      );
+    } else if (isSecureMode) {
       console.log(
         "\x1b[1;35mSecure mode requires permission-related arguments. These can be passed as CLI arguments directly to the node runtime or set the NODE_OPTIONS environment variable as shown below.\x1b[0m",
       );

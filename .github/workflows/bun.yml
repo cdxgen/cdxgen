@@ -3,6 +3,7 @@ name: Bun CI
 on:
   pull_request:
     paths:
+      - '.bun-version'
       - '.github/workflows/bun.yml'
       - 'bin/**'
       - 'data/**'
@@ -17,6 +18,7 @@ on:
     tags:
       - 'v*'
     paths:
+      - '.bun-version'
       - '.github/workflows/bun.yml'
       - 'bin/**'
       - 'data/**'
@@ -59,6 +61,8 @@ jobs:
           package-manager-cache: false
       - name: Setup bun
         uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6  # v2.2.0
+        with:
+          bun-version-file: .bun-version
       - name: pnpm install
         run: |
           pnpm install:frozen

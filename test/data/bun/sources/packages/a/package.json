@@ -1,0 +1,1 @@
+{"name":"@big/a","version":"0.1.0","dependencies":{"@big/b":"workspace:*","vendored":"file:./vendored","sibling-link":"link:../../local/linked","strip-ansi":"6.0.1","ms-in-a":"npm:ms@0.7.1"}}
