@@ -948,6 +948,10 @@ const args = _yargs
     "internal-package-detect",
     INTERNAL_PACKAGE_OPTIONS["internal-package-detect"],
   )
+  .option(
+    "internal-registry-only",
+    INTERNAL_PACKAGE_OPTIONS["internal-registry-only"],
+  )
   .option("egress-report", INTERNAL_PACKAGE_OPTIONS["egress-report"])
   .completion("completion", "Generate bash/zsh completion")
   .array("type")

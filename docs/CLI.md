@@ -580,6 +580,8 @@ Options:
                                   strict.                                                                       [string]
       --internal-package-detect   Treat names that the configuration routes only to another registry as internal. Pass
                                   --no-internal-package-detect to turn this off.              [boolean] [default: true]
+      --internal-registry-only    Run package tools in a sandbox that reaches only --internal-registry hosts and
+                                  loopback. A tool that cannot be confined is skipped.       [boolean] [default: false]
       --egress-report             Write a report of the hosts contacted and the requests withheld to this file.
                                                                                                                 [string]
 
@@ -630,6 +632,9 @@ and so on) that could ask an untrusted registry for an internal name.
 A configuration file in the scanned project may add patterns and raise the
 level. It can neither remove the operator's patterns nor lower the level, and it
 cannot name trusted registries.
+
+`--internal-registry-only` runs package tools in a sandbox that reaches only the
+trusted registries, and skips a tool it cannot confine.
 
 `--egress-report <file>` writes what was contacted and what was withheld. See
 [Internal package names](INTERNAL_PACKAGES.md) for what is protected, the

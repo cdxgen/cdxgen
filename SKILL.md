@@ -68,6 +68,7 @@ cdxgen [path] [options]
 |                | `--internal-package-prefix <pattern>` | Names of private packages that must not reach public registries; see `docs/INTERNAL_PACKAGES.md`                                                                               |
 |                | `--internal-registry <host>` | Registry host that may be told internal package names                                                                                                                          |
 |                | `--internal-package-policy <level>` | `metadata-only`, `safe` (default) or `strict`                                                                                                                                  |
+|                | `--internal-registry-only` | Run package tools in a sandbox that reaches only the trusted registries; tools that cannot be confined are skipped |
 |                | `--egress-report <file>`  | JSON report of contacted hosts and withheld lookups, without package names                                                                                                     |
 
 ## 📖 Common Workflows
