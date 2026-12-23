@@ -1,0 +1,23 @@
+data/js-banner-aliases.json
+  s_965021117f2c93::t_ee0de4af6605bd 84,100,117,134
+data/README.md
+  s_965021117f2c93::t_dd4a59ccfa7ea8 37
+docs/PROJECT_TYPES.md
+  s_965021117f2c93::t_6b60dcf7a5dce4 142-147
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "98a27a8c69b227d9644a7c7c15617200e5e3d752",
+  "prompts": {},
+  "sessions": {
+    "s_965021117f2c93": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1d9d0a60-b00d-4e8a-b40b-5dd40905a130",
+        "model": "unknown"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
