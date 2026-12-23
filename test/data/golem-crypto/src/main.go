@@ -3,6 +3,7 @@
 package main
 
 import (
+	"crypto/ecdh"
 	"crypto/ecdsa"
 	"crypto/elliptic"
 	"crypto/rand"
@@ -39,6 +40,13 @@ func issue() {
 	_, _ = x509.CreateCertificate(rand.Reader, template, template, &key.PublicKey, key)
 }
 
+func agree() {
+	key, _ := ecdh.P256().GenerateKey(rand.Reader)
+	_, _ = key.ECDH(key.PublicKey())
+}
+
+func wrap() { _, _ = rsa.GenerateKey(rand.Reader, 4096) }
+
 // Nothing calls unused.
 func unused() {
 	_, _ = ecdsa.GenerateKey(elliptic.P521(), rand.Reader)
@@ -48,5 +56,9 @@ func main() {
 	issue()
 	http.HandleFunc("POST /sign", handleSign)
 	http.HandleFunc("/login", handleLogin)
+	http.HandleFunc("/keys", func(w http.ResponseWriter, r *http.Request) {
+		agree()
+		wrap()
+	})
 	_ = http.ListenAndServe(":8080", nil)
 }

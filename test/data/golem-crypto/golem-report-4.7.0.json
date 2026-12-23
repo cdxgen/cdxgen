@@ -34,7 +34,7 @@
  ],
  "apiEndpoints": [
   {
-   "id": "example.com/cryptosvc|endpoint|http-listener||:8080|nil|/src/cryptosvc/main.go|51|6",
+   "id": "example.com/cryptosvc|endpoint|http-listener||:8080|nil|/src/cryptosvc/main.go|63|6",
    "kind": "http-listener",
    "framework": "net/http",
    "path": ":8080",
@@ -46,14 +46,14 @@
    "range": {
     "start": {
      "filename": "/src/cryptosvc/main.go",
-     "offset": 1121,
-     "line": 51,
+     "offset": 1391,
+     "line": 63,
      "column": 6
     },
     "end": {
      "filename": "/src/cryptosvc/main.go",
-     "offset": 1154,
-     "line": 51,
+     "offset": 1424,
+     "line": 63,
      "column": 39
     }
    },
@@ -62,7 +62,7 @@
    }
   },
   {
-   "id": "example.com/cryptosvc|endpoint|http-route||/POST /sign|handleSign|/src/cryptosvc/main.go|49|2",
+   "id": "example.com/cryptosvc|endpoint|http-route||/POST /sign|handleSign|/src/cryptosvc/main.go|57|2",
    "kind": "http-route",
    "framework": "net/http",
    "path": "/POST /sign",
@@ -72,20 +72,43 @@
    "range": {
     "start": {
      "filename": "/src/cryptosvc/main.go",
-     "offset": 1034,
-     "line": 49,
+     "offset": 1208,
+     "line": 57,
      "column": 2
     },
     "end": {
      "filename": "/src/cryptosvc/main.go",
-     "offset": 1075,
-     "line": 49,
+     "offset": 1249,
+     "line": 57,
      "column": 43
     }
    }
   },
   {
-   "id": "example.com/cryptosvc|endpoint|http-route||/login|handleLogin|/src/cryptosvc/main.go|50|2",
+   "id": "example.com/cryptosvc|endpoint|http-route||/keys|func literal|/src/cryptosvc/main.go|59|2",
+   "kind": "http-route",
+   "framework": "net/http",
+   "path": "/keys",
+   "handler": "func literal",
+   "packagePath": "example.com/cryptosvc",
+   "usageScope": "runtime",
+   "range": {
+    "start": {
+     "filename": "/src/cryptosvc/main.go",
+     "offset": 1291,
+     "line": 59,
+     "column": 2
+    },
+    "end": {
+     "filename": "/src/cryptosvc/main.go",
+     "offset": 1385,
+     "line": 62,
+     "column": 4
+    }
+   }
+  },
+  {
+   "id": "example.com/cryptosvc|endpoint|http-route||/login|handleLogin|/src/cryptosvc/main.go|58|2",
    "kind": "http-route",
    "framework": "net/http",
    "path": "/login",
@@ -95,14 +118,14 @@
    "range": {
     "start": {
      "filename": "/src/cryptosvc/main.go",
-     "offset": 1077,
-     "line": 50,
+     "offset": 1251,
+     "line": 58,
      "column": 2
     },
     "end": {
      "filename": "/src/cryptosvc/main.go",
-     "offset": 1115,
-     "line": 50,
+     "offset": 1289,
+     "line": 58,
      "column": 40
     }
    }
@@ -118,7 +141,7 @@
    "packagePath": "example.com/cryptosvc",
    "endpoints": [
     {
-     "endpointId": "example.com/cryptosvc|endpoint|http-listener||:8080|nil|/src/cryptosvc/main.go|51|6",
+     "endpointId": "example.com/cryptosvc|endpoint|http-listener||:8080|nil|/src/cryptosvc/main.go|63|6",
      "path": ":8080",
      "properties": {
       "framework": "net/http",
@@ -137,7 +160,7 @@
    "packagePath": "example.com/cryptosvc",
    "endpoints": [
     {
-     "endpointId": "example.com/cryptosvc|endpoint|http-route||/POST /sign|handleSign|/src/cryptosvc/main.go|49|2",
+     "endpointId": "example.com/cryptosvc|endpoint|http-route||/POST /sign|handleSign|/src/cryptosvc/main.go|57|2",
      "path": "/POST /sign",
      "properties": {
       "framework": "net/http",
@@ -145,7 +168,15 @@
      }
     },
     {
-     "endpointId": "example.com/cryptosvc|endpoint|http-route||/login|handleLogin|/src/cryptosvc/main.go|50|2",
+     "endpointId": "example.com/cryptosvc|endpoint|http-route||/keys|func literal|/src/cryptosvc/main.go|59|2",
+     "path": "/keys",
+     "properties": {
+      "framework": "net/http",
+      "handler": "func literal"
+     }
+    },
+    {
+     "endpointId": "example.com/cryptosvc|endpoint|http-route||/login|handleLogin|/src/cryptosvc/main.go|58|2",
      "path": "/login",
      "properties": {
       "framework": "net/http",
@@ -161,9 +192,9 @@
  "crypto": {
   "libraries": [
    {
-    "id": "example.com/cryptosvc|crypto-library|crypto/ecdsa|/src/cryptosvc/main.go|6",
-    "path": "crypto/ecdsa",
-    "family": "signature",
+    "id": "example.com/cryptosvc|crypto-library|crypto/ecdh|/src/cryptosvc/main.go|6",
+    "path": "crypto/ecdh",
+    "family": "key-agreement",
     "standard": true,
     "usageScope": "runtime",
     "packagePath": "example.com/cryptosvc",
@@ -176,14 +207,36 @@
      },
      "end": {
       "filename": "/src/cryptosvc/main.go",
-      "offset": 123,
+      "offset": 122,
       "line": 6,
+      "column": 15
+     }
+    }
+   },
+   {
+    "id": "example.com/cryptosvc|crypto-library|crypto/ecdsa|/src/cryptosvc/main.go|7",
+    "path": "crypto/ecdsa",
+    "family": "signature",
+    "standard": true,
+    "usageScope": "runtime",
+    "packagePath": "example.com/cryptosvc",
+    "range": {
+     "start": {
+      "filename": "/src/cryptosvc/main.go",
+      "offset": 124,
+      "line": 7,
+      "column": 2
+     },
+     "end": {
+      "filename": "/src/cryptosvc/main.go",
+      "offset": 138,
+      "line": 7,
       "column": 16
      }
     }
    },
    {
-    "id": "example.com/cryptosvc|crypto-library|crypto/elliptic|/src/cryptosvc/main.go|7",
+    "id": "example.com/cryptosvc|crypto-library|crypto/elliptic|/src/cryptosvc/main.go|8",
     "path": "crypto/elliptic",
     "family": "curve",
     "standard": true,
@@ -192,29 +245,7 @@
     "range": {
      "start": {
       "filename": "/src/cryptosvc/main.go",
-      "offset": 125,
-      "line": 7,
-      "column": 2
-     },
-     "end": {
-      "filename": "/src/cryptosvc/main.go",
-      "offset": 142,
-      "line": 7,
-      "column": 19
-     }
-    }
-   },
-   {
-    "id": "example.com/cryptosvc|crypto-library|crypto/rand|/src/cryptosvc/main.go|8",
-    "path": "crypto/rand",
-    "family": "random",
-    "standard": true,
-    "usageScope": "runtime",
-    "packagePath": "example.com/cryptosvc",
-    "range": {
-     "start": {
-      "filename": "/src/cryptosvc/main.go",
-      "offset": 144,
+      "offset": 140,
       "line": 8,
       "column": 2
      },
@@ -222,14 +253,14 @@
       "filename": "/src/cryptosvc/main.go",
       "offset": 157,
       "line": 8,
-      "column": 15
+      "column": 19
      }
     }
    },
    {
-    "id": "example.com/cryptosvc|crypto-library|crypto/rsa|/src/cryptosvc/main.go|9",
-    "path": "crypto/rsa",
-    "family": "public-key",
+    "id": "example.com/cryptosvc|crypto-library|crypto/rand|/src/cryptosvc/main.go|9",
+    "path": "crypto/rand",
+    "family": "random",
     "standard": true,
     "usageScope": "runtime",
     "packagePath": "example.com/cryptosvc",
@@ -242,14 +273,36 @@
      },
      "end": {
       "filename": "/src/cryptosvc/main.go",
-      "offset": 171,
+      "offset": 172,
       "line": 9,
+      "column": 15
+     }
+    }
+   },
+   {
+    "id": "example.com/cryptosvc|crypto-library|crypto/rsa|/src/cryptosvc/main.go|10",
+    "path": "crypto/rsa",
+    "family": "public-key",
+    "standard": true,
+    "usageScope": "runtime",
+    "packagePath": "example.com/cryptosvc",
+    "range": {
+     "start": {
+      "filename": "/src/cryptosvc/main.go",
+      "offset": 174,
+      "line": 10,
+      "column": 2
+     },
+     "end": {
+      "filename": "/src/cryptosvc/main.go",
+      "offset": 186,
+      "line": 10,
       "column": 14
      }
     }
    },
    {
-    "id": "example.com/cryptosvc|crypto-library|crypto/sha256|/src/cryptosvc/main.go|10",
+    "id": "example.com/cryptosvc|crypto-library|crypto/sha256|/src/cryptosvc/main.go|11",
     "path": "crypto/sha256",
     "family": "hash",
     "standard": true,
@@ -258,20 +311,20 @@
     "range": {
      "start": {
       "filename": "/src/cryptosvc/main.go",
-      "offset": 173,
-      "line": 10,
+      "offset": 188,
+      "line": 11,
       "column": 2
      },
      "end": {
       "filename": "/src/cryptosvc/main.go",
-      "offset": 188,
-      "line": 10,
+      "offset": 203,
+      "line": 11,
       "column": 17
      }
     }
    },
    {
-    "id": "example.com/cryptosvc|crypto-library|crypto/x509|/src/cryptosvc/main.go|11",
+    "id": "example.com/cryptosvc|crypto-library|crypto/x509|/src/cryptosvc/main.go|12",
     "path": "crypto/x509",
     "family": "certificate",
     "standard": true,
@@ -280,20 +333,20 @@
     "range": {
      "start": {
       "filename": "/src/cryptosvc/main.go",
-      "offset": 190,
-      "line": 11,
+      "offset": 205,
+      "line": 12,
       "column": 2
      },
      "end": {
       "filename": "/src/cryptosvc/main.go",
-      "offset": 203,
-      "line": 11,
+      "offset": 218,
+      "line": 12,
       "column": 15
      }
     }
    },
    {
-    "id": "example.com/cryptosvc|crypto-library|golang.org/x/crypto/pbkdf2|/src/cryptosvc/main.go|15",
+    "id": "example.com/cryptosvc|crypto-library|golang.org/x/crypto/pbkdf2|/src/cryptosvc/main.go|16",
     "path": "golang.org/x/crypto/pbkdf2",
     "family": "kdf",
     "standard": false,
@@ -302,14 +355,14 @@
     "range": {
      "start": {
       "filename": "/src/cryptosvc/main.go",
-      "offset": 224,
-      "line": 15,
+      "offset": 239,
+      "line": 16,
       "column": 2
      },
      "end": {
       "filename": "/src/cryptosvc/main.go",
-      "offset": 252,
-      "line": 15,
+      "offset": 267,
+      "line": 16,
       "column": 30
      }
     }
@@ -330,14 +383,14 @@
     "range": {
      "start": {
       "filename": "/src/cryptosvc/main.go",
-      "offset": 543,
-      "line": 29,
+      "offset": 558,
+      "line": 30,
       "column": 9
      },
      "end": {
       "filename": "/src/cryptosvc/main.go",
-      "offset": 553,
-      "line": 29,
+      "offset": 568,
+      "line": 30,
       "column": 19
      }
     }
@@ -356,14 +409,14 @@
     "range": {
      "start": {
       "filename": "/src/cryptosvc/main.go",
-      "offset": 302,
-      "line": 21,
+      "offset": 317,
+      "line": 22,
       "column": 12
      },
      "end": {
       "filename": "/src/cryptosvc/main.go",
-      "offset": 319,
-      "line": 21,
+      "offset": 334,
+      "line": 22,
       "column": 29
      }
     }
@@ -382,14 +435,14 @@
     "range": {
      "start": {
       "filename": "/src/cryptosvc/main.go",
-      "offset": 959,
-      "line": 44,
+      "offset": 1133,
+      "line": 52,
       "column": 9
      },
      "end": {
       "filename": "/src/cryptosvc/main.go",
-      "offset": 976,
-      "line": 44,
+      "offset": 1150,
+      "line": 52,
       "column": 26
      }
     }
@@ -408,15 +461,41 @@
     "range": {
      "start": {
       "filename": "/src/cryptosvc/main.go",
-      "offset": 742,
-      "line": 37,
+      "offset": 757,
+      "line": 38,
       "column": 12
      },
      "end": {
       "filename": "/src/cryptosvc/main.go",
-      "offset": 757,
-      "line": 37,
+      "offset": 772,
+      "line": 38,
       "column": 27
+     }
+    }
+   },
+   {
+    "id": "crypto-asset|algorithm|rsa|pke|2.5.8.1.1|example.com/cryptosvc.wrap",
+    "name": "rsa",
+    "assetType": "algorithm",
+    "primitive": "pke",
+    "strength": "acceptable",
+    "oid": "2.5.8.1.1",
+    "packagePath": "example.com/cryptosvc",
+    "symbol": "crypto/rsa.GenerateKey",
+    "function": "example.com/cryptosvc.wrap",
+    "usageScope": "runtime",
+    "range": {
+     "start": {
+      "filename": "/src/cryptosvc/main.go",
+      "offset": 1046,
+      "line": 48,
+      "column": 22
+     },
+     "end": {
+      "filename": "/src/cryptosvc/main.go",
+      "offset": 1061,
+      "line": 48,
+      "column": 37
      }
     }
    },
@@ -434,14 +513,14 @@
     "range": {
      "start": {
       "filename": "/src/cryptosvc/main.go",
-      "offset": 592,
-      "line": 29,
+      "offset": 607,
+      "line": 30,
       "column": 58
      },
      "end": {
       "filename": "/src/cryptosvc/main.go",
-      "offset": 602,
-      "line": 29,
+      "offset": 617,
+      "line": 30,
       "column": 68
      }
     }
@@ -460,14 +539,14 @@
     "range": {
      "start": {
       "filename": "/src/cryptosvc/main.go",
-      "offset": 358,
-      "line": 22,
+      "offset": 373,
+      "line": 23,
       "column": 9
      },
      "end": {
       "filename": "/src/cryptosvc/main.go",
-      "offset": 371,
-      "line": 22,
+      "offset": 386,
+      "line": 23,
       "column": 22
      }
     }
@@ -483,14 +562,14 @@
     "range": {
      "start": {
       "filename": "/src/cryptosvc/main.go",
-      "offset": 793,
-      "line": 38,
+      "offset": 808,
+      "line": 39,
       "column": 15
      },
      "end": {
       "filename": "/src/cryptosvc/main.go",
-      "offset": 809,
-      "line": 38,
+      "offset": 824,
+      "line": 39,
       "column": 31
      }
     }
@@ -498,7 +577,7 @@
   ],
   "operations": [
    {
-    "id": "example.com/cryptosvc|crypto-operation|hash|sha-256|/src/cryptosvc/main.go|22|9",
+    "id": "example.com/cryptosvc|crypto-operation|hash|sha-256|/src/cryptosvc/main.go|23|9",
     "operationType": "hash",
     "algorithm": "sha-256",
     "assetId": "crypto-asset|algorithm|sha-256|hash|2.16.840.1.101.3.4.2.1|example.com/cryptosvc.sign",
@@ -509,20 +588,20 @@
     "range": {
      "start": {
       "filename": "/src/cryptosvc/main.go",
-      "offset": 358,
-      "line": 22,
+      "offset": 373,
+      "line": 23,
       "column": 9
      },
      "end": {
       "filename": "/src/cryptosvc/main.go",
-      "offset": 371,
-      "line": 22,
+      "offset": 386,
+      "line": 23,
       "column": 22
      }
     }
    },
    {
-    "id": "example.com/cryptosvc|crypto-operation|hash|sha-256|/src/cryptosvc/main.go|29|58",
+    "id": "example.com/cryptosvc|crypto-operation|hash|sha-256|/src/cryptosvc/main.go|30|58",
     "operationType": "hash",
     "algorithm": "sha-256",
     "assetId": "crypto-asset|algorithm|sha-256|hash|2.16.840.1.101.3.4.2.1|example.com/cryptosvc.derive",
@@ -533,20 +612,20 @@
     "range": {
      "start": {
       "filename": "/src/cryptosvc/main.go",
-      "offset": 592,
-      "line": 29,
+      "offset": 607,
+      "line": 30,
       "column": 58
      },
      "end": {
       "filename": "/src/cryptosvc/main.go",
-      "offset": 602,
-      "line": 29,
+      "offset": 617,
+      "line": 30,
       "column": 68
      }
     }
    },
    {
-    "id": "example.com/cryptosvc|crypto-operation|key-derivation|PBKDF2|/src/cryptosvc/main.go|29|9",
+    "id": "example.com/cryptosvc|crypto-operation|key-derivation|PBKDF2|/src/cryptosvc/main.go|30|9",
     "operationType": "key-derivation",
     "algorithm": "PBKDF2",
     "assetId": "crypto-asset|algorithm|PBKDF2|kdf|1.2.840.113549.1.5.12|example.com/cryptosvc.derive",
@@ -557,20 +636,20 @@
     "range": {
      "start": {
       "filename": "/src/cryptosvc/main.go",
-      "offset": 543,
-      "line": 29,
+      "offset": 558,
+      "line": 30,
       "column": 9
      },
      "end": {
       "filename": "/src/cryptosvc/main.go",
-      "offset": 553,
-      "line": 29,
+      "offset": 568,
+      "line": 30,
       "column": 19
      }
     }
    },
    {
-    "id": "example.com/cryptosvc|crypto-operation|key-generation|ecdsa|/src/cryptosvc/main.go|21|12",
+    "id": "example.com/cryptosvc|crypto-operation|key-generation|ecdsa|/src/cryptosvc/main.go|22|12",
     "operationType": "key-generation",
     "algorithm": "ecdsa",
     "assetId": "crypto-asset|algorithm|ecdsa|signature|1.2.840.10045.2.1|example.com/cryptosvc.sign",
@@ -581,20 +660,20 @@
     "range": {
      "start": {
       "filename": "/src/cryptosvc/main.go",
-      "offset": 302,
-      "line": 21,
+      "offset": 317,
+      "line": 22,
       "column": 12
      },
      "end": {
       "filename": "/src/cryptosvc/main.go",
-      "offset": 319,
-      "line": 21,
+      "offset": 334,
+      "line": 22,
       "column": 29
      }
     }
    },
    {
-    "id": "example.com/cryptosvc|crypto-operation|key-generation|ecdsa|/src/cryptosvc/main.go|44|9",
+    "id": "example.com/cryptosvc|crypto-operation|key-generation|ecdsa|/src/cryptosvc/main.go|52|9",
     "operationType": "key-generation",
     "algorithm": "ecdsa",
     "assetId": "crypto-asset|algorithm|ecdsa|signature|1.2.840.10045.2.1|example.com/cryptosvc.unused",
@@ -605,20 +684,20 @@
     "range": {
      "start": {
       "filename": "/src/cryptosvc/main.go",
-      "offset": 959,
-      "line": 44,
+      "offset": 1133,
+      "line": 52,
       "column": 9
      },
      "end": {
       "filename": "/src/cryptosvc/main.go",
-      "offset": 976,
-      "line": 44,
+      "offset": 1150,
+      "line": 52,
       "column": 26
      }
     }
    },
    {
-    "id": "example.com/cryptosvc|crypto-operation|key-generation|rsa|/src/cryptosvc/main.go|37|12",
+    "id": "example.com/cryptosvc|crypto-operation|key-generation|rsa|/src/cryptosvc/main.go|38|12",
     "operationType": "key-generation",
     "algorithm": "rsa",
     "assetId": "crypto-asset|algorithm|rsa|pke|2.5.8.1.1|example.com/cryptosvc.issue",
@@ -629,20 +708,44 @@
     "range": {
      "start": {
       "filename": "/src/cryptosvc/main.go",
-      "offset": 742,
-      "line": 37,
+      "offset": 757,
+      "line": 38,
       "column": 12
      },
      "end": {
       "filename": "/src/cryptosvc/main.go",
-      "offset": 757,
-      "line": 37,
+      "offset": 772,
+      "line": 38,
       "column": 27
      }
     }
    },
    {
-    "id": "example.com/cryptosvc|crypto-operation|sign|ecdsa|/src/cryptosvc/main.go|23|9",
+    "id": "example.com/cryptosvc|crypto-operation|key-generation|rsa|/src/cryptosvc/main.go|48|22",
+    "operationType": "key-generation",
+    "algorithm": "rsa",
+    "assetId": "crypto-asset|algorithm|rsa|pke|2.5.8.1.1|example.com/cryptosvc.wrap",
+    "packagePath": "example.com/cryptosvc",
+    "symbol": "crypto/rsa.GenerateKey",
+    "function": "example.com/cryptosvc.wrap",
+    "usageScope": "runtime",
+    "range": {
+     "start": {
+      "filename": "/src/cryptosvc/main.go",
+      "offset": 1046,
+      "line": 48,
+      "column": 22
+     },
+     "end": {
+      "filename": "/src/cryptosvc/main.go",
+      "offset": 1061,
+      "line": 48,
+      "column": 37
+     }
+    }
+   },
+   {
+    "id": "example.com/cryptosvc|crypto-operation|sign|ecdsa|/src/cryptosvc/main.go|24|9",
     "operationType": "sign",
     "algorithm": "ecdsa",
     "assetId": "crypto-asset|algorithm|ecdsa|signature|1.2.840.10045.2.1|example.com/cryptosvc.sign",
@@ -653,20 +756,20 @@
     "range": {
      "start": {
       "filename": "/src/cryptosvc/main.go",
-      "offset": 385,
-      "line": 23,
+      "offset": 400,
+      "line": 24,
       "column": 9
      },
      "end": {
       "filename": "/src/cryptosvc/main.go",
-      "offset": 399,
-      "line": 23,
+      "offset": 414,
+      "line": 24,
       "column": 23
      }
     }
    },
    {
-    "id": "example.com/cryptosvc|crypto-operation|use|X.509 certificate|/src/cryptosvc/main.go|38|15",
+    "id": "example.com/cryptosvc|crypto-operation|use|X.509 certificate|/src/cryptosvc/main.go|39|15",
     "operationType": "use",
     "algorithm": "X.509 certificate",
     "assetId": "crypto-asset|certificate|X.509 certificate|example.com/cryptosvc.issue",
@@ -677,20 +780,20 @@
     "range": {
      "start": {
       "filename": "/src/cryptosvc/main.go",
-      "offset": 793,
-      "line": 38,
+      "offset": 808,
+      "line": 39,
       "column": 15
      },
      "end": {
       "filename": "/src/cryptosvc/main.go",
-      "offset": 809,
-      "line": 38,
+      "offset": 824,
+      "line": 39,
       "column": 31
      }
     }
    },
    {
-    "id": "example.com/cryptosvc|crypto-operation|use|X.509 certificate|/src/cryptosvc/main.go|39|9",
+    "id": "example.com/cryptosvc|crypto-operation|use|X.509 certificate|/src/cryptosvc/main.go|40|9",
     "operationType": "use",
     "algorithm": "X.509 certificate",
     "assetId": "crypto-asset|certificate|X.509 certificate|example.com/cryptosvc.issue",
@@ -701,14 +804,14 @@
     "range": {
      "start": {
       "filename": "/src/cryptosvc/main.go",
-      "offset": 830,
-      "line": 39,
+      "offset": 845,
+      "line": 40,
       "column": 9
      },
      "end": {
       "filename": "/src/cryptosvc/main.go",
-      "offset": 852,
-      "line": 39,
+      "offset": 867,
+      "line": 40,
       "column": 31
      }
     }
@@ -716,7 +819,7 @@
   ],
   "materials": [
    {
-    "id": "example.com/cryptosvc|crypto-material|key|key|/src/cryptosvc/main.go|29|9",
+    "id": "example.com/cryptosvc|crypto-material|key|key|/src/cryptosvc/main.go|30|9",
     "type": "key",
     "name": "key",
     "packagePath": "example.com/cryptosvc",
@@ -725,20 +828,20 @@
     "range": {
      "start": {
       "filename": "/src/cryptosvc/main.go",
-      "offset": 543,
-      "line": 29,
+      "offset": 558,
+      "line": 30,
       "column": 9
      },
      "end": {
       "filename": "/src/cryptosvc/main.go",
-      "offset": 553,
-      "line": 29,
+      "offset": 568,
+      "line": 30,
       "column": 19
      }
     }
    },
    {
-    "id": "example.com/cryptosvc|crypto-material|private-key|private-key|/src/cryptosvc/main.go|21|12",
+    "id": "example.com/cryptosvc|crypto-material|private-key|private-key|/src/cryptosvc/main.go|22|12",
     "type": "private-key",
     "name": "private-key",
     "packagePath": "example.com/cryptosvc",
@@ -747,20 +850,20 @@
     "range": {
      "start": {
       "filename": "/src/cryptosvc/main.go",
-      "offset": 302,
-      "line": 21,
+      "offset": 317,
+      "line": 22,
       "column": 12
      },
      "end": {
       "filename": "/src/cryptosvc/main.go",
-      "offset": 319,
-      "line": 21,
+      "offset": 334,
+      "line": 22,
       "column": 29
      }
     }
    },
    {
-    "id": "example.com/cryptosvc|crypto-material|private-key|private-key|/src/cryptosvc/main.go|23|9",
+    "id": "example.com/cryptosvc|crypto-material|private-key|private-key|/src/cryptosvc/main.go|24|9",
     "type": "private-key",
     "name": "private-key",
     "packagePath": "example.com/cryptosvc",
@@ -769,20 +872,20 @@
     "range": {
      "start": {
       "filename": "/src/cryptosvc/main.go",
-      "offset": 385,
-      "line": 23,
+      "offset": 400,
+      "line": 24,
       "column": 9
      },
      "end": {
       "filename": "/src/cryptosvc/main.go",
-      "offset": 399,
-      "line": 23,
+      "offset": 414,
+      "line": 24,
       "column": 23
      }
     }
    },
    {
-    "id": "example.com/cryptosvc|crypto-material|private-key|private-key|/src/cryptosvc/main.go|37|12",
+    "id": "example.com/cryptosvc|crypto-material|private-key|private-key|/src/cryptosvc/main.go|38|12",
     "type": "private-key",
     "name": "private-key",
     "packagePath": "example.com/cryptosvc",
@@ -791,20 +894,42 @@
     "range": {
      "start": {
       "filename": "/src/cryptosvc/main.go",
-      "offset": 742,
-      "line": 37,
+      "offset": 757,
+      "line": 38,
       "column": 12
      },
      "end": {
       "filename": "/src/cryptosvc/main.go",
-      "offset": 757,
-      "line": 37,
+      "offset": 772,
+      "line": 38,
       "column": 27
      }
     }
    },
    {
-    "id": "example.com/cryptosvc|crypto-material|private-key|private-key|/src/cryptosvc/main.go|44|9",
+    "id": "example.com/cryptosvc|crypto-material|private-key|private-key|/src/cryptosvc/main.go|48|22",
+    "type": "private-key",
+    "name": "private-key",
+    "packagePath": "example.com/cryptosvc",
+    "symbol": "crypto/rsa.GenerateKey",
+    "usageScope": "runtime",
+    "range": {
+     "start": {
+      "filename": "/src/cryptosvc/main.go",
+      "offset": 1046,
+      "line": 48,
+      "column": 22
+     },
+     "end": {
+      "filename": "/src/cryptosvc/main.go",
+      "offset": 1061,
+      "line": 48,
+      "column": 37
+     }
+    }
+   },
+   {
+    "id": "example.com/cryptosvc|crypto-material|private-key|private-key|/src/cryptosvc/main.go|52|9",
     "type": "private-key",
     "name": "private-key",
     "packagePath": "example.com/cryptosvc",
@@ -813,20 +938,20 @@
     "range": {
      "start": {
       "filename": "/src/cryptosvc/main.go",
-      "offset": 959,
-      "line": 44,
+      "offset": 1133,
+      "line": 52,
       "column": 9
      },
      "end": {
       "filename": "/src/cryptosvc/main.go",
-      "offset": 976,
-      "line": 44,
+      "offset": 1150,
+      "line": 52,
       "column": 26
      }
     }
    },
    {
-    "id": "example.com/cryptosvc|crypto-material|public-key|public-key|/src/cryptosvc/main.go|38|15",
+    "id": "example.com/cryptosvc|crypto-material|public-key|public-key|/src/cryptosvc/main.go|39|15",
     "type": "public-key",
     "name": "public-key",
     "packagePath": "example.com/cryptosvc",
@@ -835,20 +960,20 @@
     "range": {
      "start": {
       "filename": "/src/cryptosvc/main.go",
-      "offset": 793,
-      "line": 38,
+      "offset": 808,
+      "line": 39,
       "column": 15
      },
      "end": {
       "filename": "/src/cryptosvc/main.go",
-      "offset": 809,
-      "line": 38,
+      "offset": 824,
+      "line": 39,
       "column": 31
      }
     }
    },
    {
-    "id": "example.com/cryptosvc|crypto-material|public-key|public-key|/src/cryptosvc/main.go|39|9",
+    "id": "example.com/cryptosvc|crypto-material|public-key|public-key|/src/cryptosvc/main.go|40|9",
     "type": "public-key",
     "name": "public-key",
     "packagePath": "example.com/cryptosvc",
@@ -857,14 +982,14 @@
     "range": {
      "start": {
       "filename": "/src/cryptosvc/main.go",
-      "offset": 830,
-      "line": 39,
+      "offset": 845,
+      "line": 40,
       "column": 9
      },
      "end": {
       "filename": "/src/cryptosvc/main.go",
-      "offset": 852,
-      "line": 39,
+      "offset": 867,
+      "line": 40,
       "column": 31
      }
     }
@@ -876,7 +1001,7 @@
   "mode": "crypto",
   "nodes": [
    {
-    "id": "df-node|sink|example.com/cryptosvc.derive|golang.org/x/crypto/pbkdf2.Key|Key|/src/cryptosvc/main.go|29|19|crypto",
+    "id": "df-node|sink|example.com/cryptosvc.derive|golang.org/x/crypto/pbkdf2.Key|Key|/src/cryptosvc/main.go|30|19|crypto",
     "kind": "sink",
     "name": "Key",
     "symbol": "golang.org/x/crypto/pbkdf2.Key",
@@ -895,8 +1020,8 @@
     "function": "example.com/cryptosvc.derive",
     "position": {
      "filename": "/src/cryptosvc/main.go",
-     "offset": 553,
-     "line": 29,
+     "offset": 568,
+     "line": 30,
      "column": 19
     },
     "sink": true,
@@ -914,7 +1039,7 @@
     }
    },
    {
-    "id": "df-node|sink|example.com/cryptosvc.handleLogin|example.com/cryptosvc.derive|derive|/src/cryptosvc/main.go|33|12|crypto",
+    "id": "df-node|sink|example.com/cryptosvc.handleLogin|example.com/cryptosvc.derive|derive|/src/cryptosvc/main.go|34|12|crypto",
     "kind": "sink",
     "name": "derive",
     "symbol": "example.com/cryptosvc.derive",
@@ -933,8 +1058,8 @@
     "function": "example.com/cryptosvc.handleLogin",
     "position": {
      "filename": "/src/cryptosvc/main.go",
-     "offset": 677,
-     "line": 33,
+     "offset": 692,
+     "line": 34,
      "column": 12
     },
     "sink": true,
@@ -952,7 +1077,7 @@
     }
    },
    {
-    "id": "df-node|source|example.com/cryptosvc.derive|parameter password : []byte|password|/src/cryptosvc/main.go|28|13|parameter",
+    "id": "df-node|source|example.com/cryptosvc.derive|parameter password : []byte|password|/src/cryptosvc/main.go|29|13|parameter",
     "kind": "source",
     "name": "password",
     "symbol": "parameter password : []byte",
@@ -971,8 +1096,8 @@
     "function": "example.com/cryptosvc.derive",
     "position": {
      "filename": "/src/cryptosvc/main.go",
-     "offset": 509,
-     "line": 28,
+     "offset": 524,
+     "line": 29,
      "column": 13
     },
     "source": true,
@@ -983,7 +1108,7 @@
     "confidence": "medium"
    },
    {
-    "id": "df-node|source|example.com/cryptosvc.handleLogin|os.Getenv|Getenv|/src/cryptosvc/main.go|33|29|environment",
+    "id": "df-node|source|example.com/cryptosvc.handleLogin|os.Getenv|Getenv|/src/cryptosvc/main.go|34|29|environment",
     "kind": "source",
     "name": "Getenv",
     "symbol": "os.Getenv",
@@ -1002,8 +1127,8 @@
     "function": "example.com/cryptosvc.handleLogin",
     "position": {
      "filename": "/src/cryptosvc/main.go",
-     "offset": 694,
-     "line": 33,
+     "offset": 709,
+     "line": 34,
      "column": 29
     },
     "source": true,
@@ -1020,51 +1145,9 @@
   ],
   "slices": [
    {
-    "id": "df-slice|sha256:152d3f133cb2ccb195e1c77e4b912ab71733b5c972de273a594fa671ae0dbc22",
-    "sourceId": "df-node|source|example.com/cryptosvc.derive|parameter password : []byte|password|/src/cryptosvc/main.go|28|13|parameter",
-    "sinkId": "df-node|sink|example.com/cryptosvc.derive|golang.org/x/crypto/pbkdf2.Key|Key|/src/cryptosvc/main.go|29|19|crypto",
-    "flowKey": "df-flow|parameter|crypto|example.com/cryptosvc.derive|example.com/cryptosvc.derive|golang.org/x/crypto/pbkdf2.Key|0|crypto-key,secret,user-input|",
-    "edgeKinds": [
-     "sink"
-    ],
-    "pathLength": 1,
-    "sourceCategory": "parameter",
-    "sinkCategory": "crypto",
-    "sourceName": "password",
-    "sourceSymbol": "parameter password : []byte",
-    "sourceFunction": "example.com/cryptosvc.derive",
-    "sourcePackagePath": "example.com/cryptosvc",
-    "sourcePurl": "pkg:golang/example.com/cryptosvc",
-    "sinkName": "Key",
-    "sinkSymbol": "golang.org/x/crypto/pbkdf2.Key",
-    "sinkFunction": "example.com/cryptosvc.derive",
-    "sinkPackagePath": "example.com/cryptosvc",
-    "sinkPurl": "pkg:golang/example.com/cryptosvc",
-    "purls": [
-     "pkg:golang/example.com/cryptosvc"
-    ],
-    "sinkArgumentIndex": 0,
-    "taintKinds": [
-     "crypto-key",
-     "secret",
-     "user-input"
-    ],
-    "reachableFromRoots": true,
-    "ruleId": "GOLEM-DATAFLOW-CRYPTO-MATERIAL",
-    "ruleName": "Sensitive material reaches cryptographic API",
-    "severity": "high",
-    "riskScore": 75,
-    "sourceScope": "runtime",
-    "sinkScope": "runtime",
-    "sourceCriticality": "low",
-    "sinkCriticality": "high",
-    "confidence": "medium",
-    "description": "Taint reaches crypto"
-   },
-   {
-    "id": "df-slice|sha256:9c23fa61403a7794e214197fd35e08192125d809738bc2fcffb948f46e012982",
-    "sourceId": "df-node|source|example.com/cryptosvc.handleLogin|os.Getenv|Getenv|/src/cryptosvc/main.go|33|29|environment",
-    "sinkId": "df-node|sink|example.com/cryptosvc.handleLogin|example.com/cryptosvc.derive|derive|/src/cryptosvc/main.go|33|12|crypto",
+    "id": "df-slice|sha256:716ef7efbdbb864a31ec3b5b701aac2f8ceef01dce7e701135cc839d07d4a4ca",
+    "sourceId": "df-node|source|example.com/cryptosvc.handleLogin|os.Getenv|Getenv|/src/cryptosvc/main.go|34|29|environment",
+    "sinkId": "df-node|sink|example.com/cryptosvc.handleLogin|example.com/cryptosvc.derive|derive|/src/cryptosvc/main.go|34|12|crypto",
     "flowKey": "df-flow|environment|crypto|example.com/cryptosvc.handleLogin|example.com/cryptosvc.handleLogin|example.com/cryptosvc.derive|0|crypto,environment,secret|",
     "edgeKinds": [
      "sink"
@@ -1102,6 +1185,48 @@
     "sinkCriticality": "high",
     "confidence": "medium",
     "description": "Taint reaches interprocedural sink in example.com/cryptosvc.derive"
+   },
+   {
+    "id": "df-slice|sha256:78b31fcc72a2bb09cf02e6469c49f6709b9de503c1b574bada8d58782f5e59de",
+    "sourceId": "df-node|source|example.com/cryptosvc.derive|parameter password : []byte|password|/src/cryptosvc/main.go|29|13|parameter",
+    "sinkId": "df-node|sink|example.com/cryptosvc.derive|golang.org/x/crypto/pbkdf2.Key|Key|/src/cryptosvc/main.go|30|19|crypto",
+    "flowKey": "df-flow|parameter|crypto|example.com/cryptosvc.derive|example.com/cryptosvc.derive|golang.org/x/crypto/pbkdf2.Key|0|crypto-key,secret,user-input|",
+    "edgeKinds": [
+     "sink"
+    ],
+    "pathLength": 1,
+    "sourceCategory": "parameter",
+    "sinkCategory": "crypto",
+    "sourceName": "password",
+    "sourceSymbol": "parameter password : []byte",
+    "sourceFunction": "example.com/cryptosvc.derive",
+    "sourcePackagePath": "example.com/cryptosvc",
+    "sourcePurl": "pkg:golang/example.com/cryptosvc",
+    "sinkName": "Key",
+    "sinkSymbol": "golang.org/x/crypto/pbkdf2.Key",
+    "sinkFunction": "example.com/cryptosvc.derive",
+    "sinkPackagePath": "example.com/cryptosvc",
+    "sinkPurl": "pkg:golang/example.com/cryptosvc",
+    "purls": [
+     "pkg:golang/example.com/cryptosvc"
+    ],
+    "sinkArgumentIndex": 0,
+    "taintKinds": [
+     "crypto-key",
+     "secret",
+     "user-input"
+    ],
+    "reachableFromRoots": true,
+    "ruleId": "GOLEM-DATAFLOW-CRYPTO-MATERIAL",
+    "ruleName": "Sensitive material reaches cryptographic API",
+    "severity": "high",
+    "riskScore": 75,
+    "sourceScope": "runtime",
+    "sinkScope": "runtime",
+    "sourceCriticality": "low",
+    "sinkCriticality": "high",
+    "confidence": "medium",
+    "description": "Taint reaches crypto"
    }
   ],
   "diagnostics": [
@@ -1112,17 +1237,17 @@
    }
   ],
   "stats": {
-   "sourceCount": 8,
+   "sourceCount": 10,
    "sinkCount": 2,
    "sliceCount": 2,
-   "nodeCount": 10,
+   "nodeCount": 12,
    "edgeCount": 2,
    "summaryCount": 1,
-   "candidateFunctionCount": 8,
-   "functionCount": 8,
-   "instructionCount": 136,
-   "workerCount": 8,
-   "elapsedMillis": 29,
+   "candidateFunctionCount": 11,
+   "functionCount": 11,
+   "instructionCount": 178,
+   "workerCount": 11,
+   "elapsedMillis": 24,
    "uniqueFlowCount": 2,
    "maxPathLength": 1,
    "averagePathLength": 1
@@ -1140,7 +1265,7 @@
     "example.com/cryptosvc",
     "golang.org/x/crypto/pbkdf2"
    ],
-   "rootCount": 45,
+   "rootCount": 46,
    "rootedSliceCount": 2,
    "unrootedSliceCount": 0
   }
@@ -1172,6 +1297,10 @@
   ],
   "reachability": {
    "nodes": [
+    {
+     "nodeId": "example.com/cryptosvc.agree",
+     "reachableFromRoots": false
+    },
     {
      "nodeId": "example.com/cryptosvc.derive",
      "reachableFromRoots": true,
@@ -1217,6 +1346,10 @@
      "reachableFromRoots": false
     },
     {
+     "nodeId": "example.com/cryptosvc.wrap",
+     "reachableFromRoots": false
+    },
+    {
      "nodeId": "golang.org/x/crypto/pbkdf2.Key",
      "reachableFromRoots": true,
      "minDepth": 2,
@@ -1235,6 +1368,34 @@
    ]
   },
   "nodes": [
+   {
+    "id": "example.com/cryptosvc.agree",
+    "name": "agree",
+    "label": "example.com/cryptosvc.agree",
+    "kind": "function",
+    "packagePath": "example.com/cryptosvc",
+    "packageName": "main",
+    "module": {
+     "path": "example.com/cryptosvc",
+     "dir": "/src/cryptosvc",
+     "goMod": "/src/cryptosvc/go.mod",
+     "goVersion": "1.27",
+     "main": true,
+     "purl": "pkg:golang/example.com/cryptosvc"
+    },
+    "purl": "pkg:golang/example.com/cryptosvc",
+    "standard": false,
+    "local": true,
+    "external": false,
+    "visibility": "local",
+    "signature": "func()",
+    "position": {
+     "filename": "/src/cryptosvc/main.go",
+     "offset": 930,
+     "line": 43,
+     "column": 6
+    }
+   },
    {
     "id": "example.com/cryptosvc.derive",
     "name": "derive",
@@ -1258,8 +1419,8 @@
     "signature": "func(password []byte) []byte",
     "position": {
      "filename": "/src/cryptosvc/main.go",
-     "offset": 502,
-     "line": 28,
+     "offset": 517,
+     "line": 29,
      "column": 6
     }
    },
@@ -1286,8 +1447,8 @@
     "signature": "func(w net/http.ResponseWriter, r *net/http.Request)",
     "position": {
      "filename": "/src/cryptosvc/main.go",
-     "offset": 612,
-     "line": 32,
+     "offset": 627,
+     "line": 33,
      "column": 6
     }
    },
@@ -1314,8 +1475,8 @@
     "signature": "func(w net/http.ResponseWriter, r *net/http.Request)",
     "position": {
      "filename": "/src/cryptosvc/main.go",
-     "offset": 434,
-     "line": 26,
+     "offset": 449,
+     "line": 27,
      "column": 6
     }
    },
@@ -1367,8 +1528,8 @@
     "signature": "func()",
     "position": {
      "filename": "/src/cryptosvc/main.go",
-     "offset": 721,
-     "line": 36,
+     "offset": 736,
+     "line": 37,
      "column": 6
     }
    },
@@ -1395,8 +1556,8 @@
     "signature": "func()",
     "position": {
      "filename": "/src/cryptosvc/main.go",
-     "offset": 1015,
-     "line": 47,
+     "offset": 1189,
+     "line": 55,
      "column": 6
     }
    },
@@ -1423,8 +1584,8 @@
     "signature": "func()",
     "position": {
      "filename": "/src/cryptosvc/main.go",
-     "offset": 282,
-     "line": 20,
+     "offset": 297,
+     "line": 21,
      "column": 6
     }
    },
@@ -1451,15 +1612,43 @@
     "signature": "func()",
     "position": {
      "filename": "/src/cryptosvc/main.go",
-     "offset": 940,
-     "line": 43,
+     "offset": 1114,
+     "line": 51,
+     "column": 6
+    }
+   },
+   {
+    "id": "example.com/cryptosvc.wrap",
+    "name": "wrap",
+    "label": "example.com/cryptosvc.wrap",
+    "kind": "function",
+    "packagePath": "example.com/cryptosvc",
+    "packageName": "main",
+    "module": {
+     "path": "example.com/cryptosvc",
+     "dir": "/src/cryptosvc",
+     "goMod": "/src/cryptosvc/go.mod",
+     "goVersion": "1.27",
+     "main": true,
+     "purl": "pkg:golang/example.com/cryptosvc"
+    },
+    "purl": "pkg:golang/example.com/cryptosvc",
+    "standard": false,
+    "local": true,
+    "external": false,
+    "visibility": "local",
+    "signature": "func()",
+    "position": {
+     "filename": "/src/cryptosvc/main.go",
+     "offset": 1030,
+     "line": 48,
      "column": 6
     }
    }
   ],
   "edges": [
    {
-    "id": "example.com/cryptosvc.handleLogin|example.com/cryptosvc.derive|/src/cryptosvc/main.go|33|12|static",
+    "id": "example.com/cryptosvc.handleLogin|example.com/cryptosvc.derive|/src/cryptosvc/main.go|34|12|static",
     "sourceId": "example.com/cryptosvc.handleLogin",
     "targetId": "example.com/cryptosvc.derive",
     "sourceName": "example.com/cryptosvc.handleLogin",
@@ -1473,13 +1662,13 @@
     "static": true,
     "position": {
      "filename": "/src/cryptosvc/main.go",
-     "offset": 677,
-     "line": 33,
+     "offset": 692,
+     "line": 34,
      "column": 12
     }
    },
    {
-    "id": "example.com/cryptosvc.handleSign|example.com/cryptosvc.sign|/src/cryptosvc/main.go|26|63|static",
+    "id": "example.com/cryptosvc.handleSign|example.com/cryptosvc.sign|/src/cryptosvc/main.go|27|63|static",
     "sourceId": "example.com/cryptosvc.handleSign",
     "targetId": "example.com/cryptosvc.sign",
     "sourceName": "example.com/cryptosvc.handleSign",
@@ -1493,13 +1682,13 @@
     "static": true,
     "position": {
      "filename": "/src/cryptosvc/main.go",
-     "offset": 491,
-     "line": 26,
+     "offset": 506,
+     "line": 27,
      "column": 63
     }
    },
    {
-    "id": "example.com/cryptosvc.main|example.com/cryptosvc.issue|/src/cryptosvc/main.go|48|7|static",
+    "id": "example.com/cryptosvc.main|example.com/cryptosvc.issue|/src/cryptosvc/main.go|56|7|static",
     "sourceId": "example.com/cryptosvc.main",
     "targetId": "example.com/cryptosvc.issue",
     "sourceName": "example.com/cryptosvc.main",
@@ -1513,14 +1702,14 @@
     "static": true,
     "position": {
      "filename": "/src/cryptosvc/main.go",
-     "offset": 1030,
-     "line": 48,
+     "offset": 1204,
+     "line": 56,
      "column": 7
     }
    }
   ],
   "stats": {
-   "nodeCount": 10,
+   "nodeCount": 12,
    "edgeCount": 5
   }
  }

@@ -10,6 +10,6 @@ not read removed:
 - `golem-report-4.7.0.json`: the released golem 4.7.0.
 
 Both were produced with
-`golem analyze --dir src --callgraph static --dataflow crypto --taint-engine legacy`.
-The default taint engine of 4.7.0 reports no flow into
-`golang.org/x/crypto/pbkdf2.Key` for this service.
+`golem analyze --dir src --callgraph static --dataflow crypto`. The 4.7.0
+report adds `--taint-engine legacy`: the default engine of 4.7.0 reports no
+flow into `golang.org/x/crypto/pbkdf2.Key`.
