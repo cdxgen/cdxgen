@@ -1,0 +1,59 @@
+test/data/x509-signature-names/key-x448.crt
+  s_0006fa0aacffc5::t_da1167bd7f9ab7 1-9
+test/data/x509-signature-names/pss-maxsalt.crt
+  s_0006fa0aacffc5::t_da1167bd7f9ab7 1-20
+test/data/x509-signature-names/rsa-sha3-256.crt
+  s_0006fa0aacffc5::t_da1167bd7f9ab7 1-18
+lib/inventory/certificateSignatureNames.poku.js
+  s_0006fa0aacffc5::t_1810242f0180df 150
+  s_0006fa0aacffc5::t_78af90db621c98 1-149,151-153
+test/data/x509-signature-names/key-x25519.crt
+  s_0006fa0aacffc5::t_da1167bd7f9ab7 1-9
+test/data/x509-signature-names/pss-sha384.crt
+  s_0006fa0aacffc5::t_da1167bd7f9ab7 1-20
+test/data/x509-signature-names/rsa-sha224.crt
+  s_0006fa0aacffc5::t_da1167bd7f9ab7 1-18
+test/data/x509-signature-names/dsa-sha384.crt
+  s_0006fa0aacffc5::t_da1167bd7f9ab7 1-25
+test/data/x509-signature-names/pss-sha256.crt
+  s_0006fa0aacffc5::t_da1167bd7f9ab7 1-20
+lib/inventory/cryptoIdentity.js
+  s_0006fa0aacffc5::t_b355ae74057109 280-284,510,542-548,554-555,565-570
+lib/inventory/certificateParse.js
+  s_0006fa0aacffc5::t_b355ae74057109 88-138,1304
+test/data/x509-signature-names/pss-sha1.crt
+  s_0006fa0aacffc5::t_da1167bd7f9ab7 1-18
+test/data/x509-signature-names/rsa-sha512-256.crt
+  s_0006fa0aacffc5::t_da1167bd7f9ab7 1-18
+test/data/x509-signature-names/pss-mgf.crt
+  s_0006fa0aacffc5::t_da1167bd7f9ab7 1-20
+test/data/x509-signature-names/ecdsa-sha224.crt
+  s_0006fa0aacffc5::t_da1167bd7f9ab7 1-10
+lib/inventory/certificates.js
+  s_0006fa0aacffc5::t_b355ae74057109 807-814,913-915,1229-1232
+  s_0006fa0aacffc5::t_83f9877ff4cae1 650-653
+test/data/x509-signature-names/ed25519.crt
+  s_0006fa0aacffc5::t_da1167bd7f9ab7 1-8
+test/data/x509-signature-names/ed448.crt
+  s_0006fa0aacffc5::t_da1167bd7f9ab7 1-10
+test/data/x509-signature-names/pss-sha512.crt
+  s_0006fa0aacffc5::t_da1167bd7f9ab7 1-20
+test/data/x509-signature-names/README.md
+  s_0006fa0aacffc5::t_78af90db621c98 1-11
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "fb2c104e61109444ccb0c06e330e68ddf8d38571",
+  "prompts": {},
+  "sessions": {
+    "s_0006fa0aacffc5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d3c4075b-78ba-4fe0-9c8d-5a3ae8ca2085",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
