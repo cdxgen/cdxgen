@@ -1,0 +1,25 @@
+lib/inventory/sshMldsaKeys.poku.js
+  s_0006fa0aacffc5::t_d4806c9825acf8 159-162,168-177,186-194
+lib/inventory/tlsSourceOptions.poku.js
+  s_0006fa0aacffc5::t_d4806c9825acf8 407-410
+  s_0006fa0aacffc5::t_3b82b670d83d2e 411-412
+lib/inventory/sshCertificates.poku.js
+  s_0006fa0aacffc5::t_d4806c9825acf8 3-8,79-97,194-200,203-209,216-218,220-221
+  s_0006fa0aacffc5::t_eff33de1c448f9 2
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "2eea548b99e8aff3eabfc256eaf6dfa3e08e9164",
+  "prompts": {},
+  "sessions": {
+    "s_0006fa0aacffc5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d3c4075b-78ba-4fe0-9c8d-5a3ae8ca2085",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
