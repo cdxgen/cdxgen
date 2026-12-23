@@ -1,0 +1,91 @@
+test/data/egress-sites.json
+  s_0006fa0aacffc5::t_55adab673e27a1 347-354,1011-1042
+bin/cdxgen.js
+  s_0006fa0aacffc5::t_325c4b97a07f5f 951-954
+lib/cli/egressReport.js
+  s_0006fa0aacffc5::t_325c4b97a07f5f 65,70,105-112,143,176-178,197-198,260
+docs/INTERNAL_PACKAGES.md
+  s_0006fa0aacffc5::t_325c4b97a07f5f 125-161,194,196,200,206
+bin/audit.js
+  s_0006fa0aacffc5::t_325c4b97a07f5f 224-227,249
+lib/core/packageTools.js
+  s_0006fa0aacffc5::t_325c4b97a07f5f 623-631,645-653,744,750,760,814-818,830-857
+  s_0006fa0aacffc5::t_e46d90f7c32e1c 858-859
+lib/core/packagePolicy.js
+  s_0006fa0aacffc5::t_325c4b97a07f5f 93,608-619,652-654,780-781,783,785,797,809-812,895-908,1196-1197,1222,1234-1241
+lib/core/projectConfig.js
+  s_0006fa0aacffc5::t_325c4b97a07f5f 174
+docs/CLI.md
+  s_0006fa0aacffc5::t_325c4b97a07f5f 583-584,636-637
+  s_0006fa0aacffc5::t_735fee1d83f0f1 638
+lib/core/toolConfinement.poku.js
+  s_0006fa0aacffc5::t_325c4b97a07f5f 1-502
+lib/core/internalPackageOptions.js
+  s_0006fa0aacffc5::t_325c4b97a07f5f 44-49,104-113,115
+docs/ENV.md
+  s_0006fa0aacffc5::t_325c4b97a07f5f 419
+bin/evinse.js
+  s_0006fa0aacffc5::t_325c4b97a07f5f 402-405,447
+agent-plugin/reference/safety.md
+  s_0006fa0aacffc5::t_325c4b97a07f5f 44-45
+data/remediations.json
+  s_0006fa0aacffc5::t_325c4b97a07f5f 2094-2117
+lib/core/fs.js
+  s_0006fa0aacffc5::t_325c4b97a07f5f 58,1940,1987-2000,2009,2012
+data/egress-report.schema.json
+  s_0006fa0aacffc5::t_325c4b97a07f5f 39-40,82,84
+lib/core/toolConfinement.js
+  s_0006fa0aacffc5::t_325c4b97a07f5f 1-322
+SKILL.md
+  s_0006fa0aacffc5::t_779dfa5d7bc502 71
+lib/inventory/confinedRunner.js
+  s_0006fa0aacffc5::t_609941931facc8 1-234
+lib/inventory/traceRunnerInternal.poku.js
+  s_0006fa0aacffc5::t_a697ff8d2e3079 98-115
+lib/server/packageRequest.js
+  s_0006fa0aacffc5::t_c8e729b24e1a33 38
+lib/stages/postgen/internalPackages.js
+  s_0006fa0aacffc5::t_9978f203585aae 496-498,500-504
+types/lib/cli/egressReport.d.ts.map
+  s_0006fa0aacffc5::t_837b77c21af597 1
+types/lib/core/fs.d.ts.map
+  s_0006fa0aacffc5::t_c4e91581465924 1
+types/lib/core/internalPackageOptions.d.ts
+  s_0006fa0aacffc5::t_3702eb610bbda0 35-39
+types/lib/core/internalPackageOptions.d.ts.map
+  s_0006fa0aacffc5::t_0331e900019b3c 1
+types/lib/core/packagePolicy.d.ts.map
+  s_0006fa0aacffc5::t_038600ed23253a 1
+types/lib/core/packageTools.d.ts
+  s_0006fa0aacffc5::t_0c6cea9989d57e 55-76,97-105
+types/lib/core/packageTools.d.ts.map
+  s_0006fa0aacffc5::t_8c047898ad7c63 1
+types/lib/core/projectConfig.d.ts.map
+  s_0006fa0aacffc5::t_fbec18f0c4f6a7 1
+types/lib/core/toolConfinement.d.ts
+  s_0006fa0aacffc5::t_c76a4643224d05 1-58
+types/lib/core/toolConfinement.d.ts.map
+  s_0006fa0aacffc5::t_c82f9b0140adcf 1
+types/lib/inventory/confinedRunner.d.ts
+  s_0006fa0aacffc5::t_da0d7298f9d61d 1-12
+types/lib/inventory/confinedRunner.d.ts.map
+  s_0006fa0aacffc5::t_9b6e440f5bc281 1
+types/lib/server/packageRequest.d.ts.map
+  s_0006fa0aacffc5::t_a0f7fcdc2ac726 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "59442f8b4a1f882b0f65b295d92ee6c1eacba6ce",
+  "prompts": {},
+  "sessions": {
+    "s_0006fa0aacffc5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d3c4075b-78ba-4fe0-9c8d-5a3ae8ca2085",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
