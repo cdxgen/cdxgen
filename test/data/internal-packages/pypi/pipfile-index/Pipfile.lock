@@ -1,0 +1,25 @@
+{
+  "_meta": {
+    "pipfile-spec": 6,
+    "sources": [
+      {
+        "name": "pypi",
+        "url": "https://pypi.org/simple"
+      },
+      {
+        "name": "corp",
+        "url": "https://pypi.corp.invalid/simple"
+      }
+    ]
+  },
+  "default": {
+    "cdxcanary-billing": {
+      "version": "==1.0.0",
+      "index": "corp"
+    },
+    "requests": {
+      "version": "==2.31.0"
+    }
+  },
+  "develop": {}
+}

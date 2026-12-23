@@ -1,0 +1,2 @@
+[registries.corp]
+index = "sparse+https://cargo.corp.invalid/index/"

@@ -1,0 +1,17 @@
+{
+  "projectType": [
+    "scala"
+  ],
+  "internal": [
+    "io.cdxcanary::billing"
+  ],
+  "patterns": [
+    "pkg:maven/io.cdxcanary"
+  ],
+  "trustedHosts": [],
+  "lookalikes": [],
+  "tools": {
+    "mill": "unsafe"
+  },
+  "lookup": false
+}

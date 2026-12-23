@@ -1,0 +1,16 @@
+{
+  "projectType": [
+    "js"
+  ],
+  "internal": [
+    "left-pad"
+  ],
+  "patterns": [
+    "left-pad"
+  ],
+  "trustedHosts": [],
+  "lookalikes": [
+    "left-pad"
+  ],
+  "tools": {}
+}

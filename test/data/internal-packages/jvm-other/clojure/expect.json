@@ -1,0 +1,17 @@
+{
+  "projectType": [
+    "clojure"
+  ],
+  "internal": [
+    "cdxcanary/billing"
+  ],
+  "patterns": [
+    "cdxcanary"
+  ],
+  "trustedHosts": [],
+  "lookalikes": [],
+  "tools": {
+    "clojure": "unsafe"
+  },
+  "lookup": false
+}

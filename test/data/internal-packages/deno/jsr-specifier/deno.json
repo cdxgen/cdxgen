@@ -1,0 +1,6 @@
+{
+  "imports": {
+    "@cdxcanary/billing": "jsr:@cdxcanary/billing@1.0.0",
+    "@std/path": "jsr:@std/path@1.0.0"
+  }
+}

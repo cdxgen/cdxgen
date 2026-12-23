@@ -1,0 +1,19 @@
+{
+  "projectType": [
+    "python"
+  ],
+  "internal": [
+    "cdxcanary_billing"
+  ],
+  "patterns": [
+    "cdxcanary-"
+  ],
+  "trustedHosts": [],
+  "lookalikes": [],
+  "tools": {
+    "pip": "unsafe"
+  },
+  "args": [
+    "--deep"
+  ]
+}

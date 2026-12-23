@@ -1,0 +1,14 @@
+{
+  "projectType": [
+    "elm"
+  ],
+  "internal": [
+    "cdxcanary/ui"
+  ],
+  "patterns": [
+    "cdxcanary"
+  ],
+  "trustedHosts": [],
+  "lookalikes": [],
+  "tools": {}
+}

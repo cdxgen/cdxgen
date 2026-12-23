@@ -1,0 +1,19 @@
+PODS:
+  - CdxCanaryKit (1.0.0)
+
+DEPENDENCIES:
+  - CdxCanaryKit (from `https://github.com/cdxcanary-org/CdxCanaryKit.git`, tag `1.0.0`)
+
+EXTERNAL SOURCES:
+  CdxCanaryKit:
+    :git: https://github.com/cdxcanary-org/CdxCanaryKit.git
+    :tag: 1.0.0
+
+CHECKOUT OPTIONS:
+  CdxCanaryKit:
+    :git: https://github.com/cdxcanary-org/CdxCanaryKit.git
+    :tag: 1.0.0
+
+PODFILE CHECKSUM: 0000000000000000000000000000000000000000
+
+COCOAPODS: 1.15.2

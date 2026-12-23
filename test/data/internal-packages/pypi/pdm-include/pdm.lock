@@ -1,0 +1,10 @@
+[metadata]
+lock_version = "4.5.0"
+
+[[package]]
+name = "cdxcanary-billing"
+version = "1.0.0"
+
+[[package]]
+name = "requests"
+version = "2.31.0"

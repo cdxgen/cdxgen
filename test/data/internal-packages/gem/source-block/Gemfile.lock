@@ -1,0 +1,19 @@
+GEM
+  remote: https://rubygems.org/
+  specs:
+    rake (13.1.0)
+
+GEM
+  remote: https://gems.corp.invalid/
+  specs:
+    cdxcanary-billing (1.0.0)
+
+PLATFORMS
+  ruby
+
+DEPENDENCIES
+  cdxcanary-billing!
+  rake
+
+BUNDLED WITH
+   2.4.0

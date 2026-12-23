@@ -1,0 +1,17 @@
+packages:
+  cdxcanary_billing:
+    dependency: "direct main"
+    description:
+      name: cdxcanary_billing
+      url: "https://pub.dev"
+    source: hosted
+    version: "1.0.0"
+  http:
+    dependency: "direct main"
+    description:
+      name: http
+      url: "https://pub.dev"
+    source: hosted
+    version: "1.0.0"
+sdks:
+  dart: ">=3.0.0"

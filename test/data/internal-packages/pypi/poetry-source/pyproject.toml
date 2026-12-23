@@ -1,0 +1,15 @@
+[tool.poetry]
+name = "app"
+version = "1.0.0"
+description = ""
+authors = []
+
+[tool.poetry.dependencies]
+python = "^3.12"
+requests = "2.31.0"
+cdxcanary-billing = { version = "1.0.0", source = "corp" }
+
+[[tool.poetry.source]]
+name = "corp"
+url = "https://pypi.corp.invalid/simple"
+priority = "explicit"

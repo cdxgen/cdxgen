@@ -1,0 +1,15 @@
+{
+  "projectType": [
+    "swift"
+  ],
+  "internal": [
+    "cdxcanary-org/billing-core"
+  ],
+  "patterns": [
+    "pkg:github/cdxcanary-org/",
+    "pkg:swift/github.com/cdxcanary-org/"
+  ],
+  "trustedHosts": [],
+  "lookalikes": [],
+  "tools": {}
+}

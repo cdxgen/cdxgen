@@ -1,0 +1,15 @@
+{
+  "projectType": [
+    "terraform"
+  ],
+  "internal": [
+    "cdxcanary/infra",
+    "cdxcanary/net/aws"
+  ],
+  "patterns": [
+    "cdxcanary"
+  ],
+  "trustedHosts": [],
+  "lookalikes": [],
+  "tools": {}
+}

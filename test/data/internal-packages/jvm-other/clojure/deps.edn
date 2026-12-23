@@ -1,0 +1,2 @@
+{:deps {cdxcanary/billing {:mvn/version "1.0.0"}
+        org.clojure/clojure {:mvn/version "1.11.1"}}}

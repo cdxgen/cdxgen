@@ -1,0 +1,14 @@
+{
+  "projectType": [
+    "dart"
+  ],
+  "internal": [
+    "cdxcanary_billing"
+  ],
+  "patterns": [
+    "pkg:pub/cdxcanary"
+  ],
+  "trustedHosts": [],
+  "lookalikes": [],
+  "tools": {}
+}

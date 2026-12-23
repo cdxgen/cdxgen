@@ -1,0 +1,17 @@
+{
+  "projectType": [
+    "js"
+  ],
+  "internal": [
+    "@cdxcanary/billing"
+  ],
+  "patterns": [],
+  "trustedHosts": [
+    "npm.corp.invalid"
+  ],
+  "lookalikes": [],
+  "tools": {
+    "bun": "safe"
+  },
+  "detection": "bunfig-scope"
+}

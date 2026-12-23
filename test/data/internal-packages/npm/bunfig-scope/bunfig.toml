@@ -1,0 +1,2 @@
+[install.scopes]
+"@cdxcanary" = { url = "https://npm.corp.invalid" }

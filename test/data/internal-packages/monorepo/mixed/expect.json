@@ -1,0 +1,32 @@
+{
+  "projectType": [
+    "js",
+    "python",
+    "go",
+    "java"
+  ],
+  "internal": [
+    "@cdxcanary/billing",
+    "cdxcanary-billing",
+    "git.corp.invalid/cdxcanary/billing",
+    "io.cdxcanary.internal:billing-core"
+  ],
+  "patterns": [
+    "pkg:golang/git.corp.invalid/cdxcanary/",
+    "pkg:maven/io.cdxcanary."
+  ],
+  "trustedHosts": [
+    "npm.corp.invalid",
+    "pypi.corp.invalid"
+  ],
+  "lookalikes": [],
+  "tools": {
+    "npm": "made-safe",
+    "uv": "made-safe",
+    "go": "made-safe",
+    "mvn": "unsafe"
+  },
+  "args": [
+    "--install-deps"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "projectType": [
+    "jar"
+  ],
+  "internal": [
+    "cdxcanary-legacy.jar"
+  ],
+  "patterns": [
+    "cdxcanary-"
+  ],
+  "trustedHosts": [],
+  "lookalikes": [],
+  "tools": {},
+  "jars": {
+    "cdxcanary-legacy.jar": "jar-contents"
+  }
+}

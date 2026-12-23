@@ -1,0 +1,16 @@
+{
+  "projectType": [
+    "swift"
+  ],
+  "internal": [
+    "cdxcanary-kit"
+  ],
+  "patterns": [
+    "cdxcanary"
+  ],
+  "trustedHosts": [],
+  "lookalikes": [],
+  "tools": {
+    "swift": "safe"
+  }
+}

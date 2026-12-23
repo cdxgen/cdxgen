@@ -1,0 +1,23 @@
+{
+  "version": 2,
+  "pins": [
+    {
+      "identity": "billing-core",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/cdxcanary-org/billing-core.git",
+      "state": {
+        "revision": "cccccccccccccccccccccccccccccccccccccccc",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "identity": "alamofire",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/Alamofire/Alamofire.git",
+      "state": {
+        "revision": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "version": "5.8.0"
+      }
+    }
+  ]
+}

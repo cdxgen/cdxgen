@@ -1,0 +1,19 @@
+{
+  "projectType": [
+    "rust"
+  ],
+  "internal": [
+    "cdxcanary_core",
+    "cdxcanary-core"
+  ],
+  "patterns": [
+    "pkg:cargo/cdxcanary"
+  ],
+  "trustedHosts": [
+    "cargo.corp.invalid"
+  ],
+  "lookalikes": [],
+  "tools": {
+    "cargo": "made-safe"
+  }
+}

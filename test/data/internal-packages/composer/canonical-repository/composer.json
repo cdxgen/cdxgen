@@ -1,0 +1,17 @@
+{
+  "name": "example/app",
+  "require": {
+    "cdxcanary/billing": "1.0.0",
+    "psr/log": "3.0.0"
+  },
+  "repositories": [
+    {
+      "type": "composer",
+      "url": "https://composer.corp.invalid",
+      "canonical": true,
+      "only": [
+        "cdxcanary/*"
+      ]
+    }
+  ]
+}

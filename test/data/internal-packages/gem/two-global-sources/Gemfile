@@ -1,0 +1,5 @@
+source "https://rubygems.org"
+source "https://gems.corp.invalid"
+
+gem "cdxcanary-billing"
+gem "rake"

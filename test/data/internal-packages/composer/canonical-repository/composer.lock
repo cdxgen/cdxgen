@@ -1,0 +1,16 @@
+{
+  "content-hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "packages": [
+    {
+      "name": "cdxcanary/billing",
+      "version": "1.0.0",
+      "type": "library"
+    },
+    {
+      "name": "psr/log",
+      "version": "3.0.0",
+      "type": "library"
+    }
+  ],
+  "packages-dev": []
+}

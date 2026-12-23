@@ -1,0 +1,12 @@
+[project]
+name = "app"
+version = "1.0.0"
+dependencies = ["cdxcanary-billing==1.0.0", "requests==2.31.0"]
+
+[[tool.uv.index]]
+name = "corp"
+url = "https://pypi.corp.invalid/simple"
+explicit = true
+
+[tool.uv.sources]
+cdxcanary-billing = { index = "corp" }

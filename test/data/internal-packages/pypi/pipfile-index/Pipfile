@@ -1,0 +1,13 @@
+[[source]]
+name = "pypi"
+url = "https://pypi.org/simple"
+verify_ssl = true
+
+[[source]]
+name = "corp"
+url = "https://pypi.corp.invalid/simple"
+verify_ssl = true
+
+[packages]
+requests = "==2.31.0"
+cdxcanary-billing = { version = "==1.0.0", index = "corp" }

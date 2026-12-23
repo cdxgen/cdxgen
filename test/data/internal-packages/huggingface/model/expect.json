@@ -1,0 +1,18 @@
+{
+  "projectType": [
+    "ai"
+  ],
+  "internal": [
+    "cdxcanary/model"
+  ],
+  "patterns": [
+    "pkg:huggingface/cdxcanary/"
+  ],
+  "trustedHosts": [],
+  "lookalikes": [],
+  "tools": {},
+  "env": {},
+  "lookupEnv": {
+    "CDXGEN_HUGGINGFACE_REMOTE": "true"
+  }
+}
