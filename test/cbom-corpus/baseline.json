@@ -797,14 +797,14 @@
       "variant": "default",
       "type": "missed",
       "key": "alg-ml-kem-768-legacy-6",
-      "reason": "TODO"
+      "reason": "atom 4.0.10, the pinned version, writes no records of TLS settings; atom 4.0.12 does."
     },
     {
       "case": "tls-c",
       "variant": "default",
       "type": "missed",
       "key": "alg-ml-kem-768-modern-6",
-      "reason": "TODO"
+      "reason": "atom 4.0.10, the pinned version, writes no records of TLS settings; atom 4.0.12 does."
     },
     {
       "case": "tls-c",
@@ -939,7 +939,7 @@
       "variant": "default",
       "type": "rule-missed",
       "key": "PQC-010|alg-ml-kem-768-legacy-6,alg-ml-kem-768-modern-6",
-      "reason": "TODO"
+      "reason": "atom 4.0.10, the pinned version, writes no records of TLS settings; atom 4.0.12 does."
     },
     {
       "case": "tls-c",
@@ -986,14 +986,14 @@
       "variant": "default",
       "type": "missed",
       "key": "alg-ml-kem-768-legacy-15",
-      "reason": "TODO"
+      "reason": "atom 4.0.10, the pinned version, writes no records of TLS settings; atom 4.0.12 does."
     },
     {
       "case": "tls-java",
       "variant": "default",
       "type": "missed",
       "key": "alg-ml-kem-768-modern-12",
-      "reason": "TODO"
+      "reason": "atom 4.0.10, the pinned version, writes no records of TLS settings; atom 4.0.12 does."
     },
     {
       "case": "tls-java",
@@ -1160,7 +1160,7 @@
       "variant": "default",
       "type": "rule-missed",
       "key": "PQC-010|alg-ml-kem-768-legacy-15,alg-ml-kem-768-modern-12",
-      "reason": "TODO"
+      "reason": "atom 4.0.10, the pinned version, writes no records of TLS settings; atom 4.0.12 does."
     },
     {
       "case": "tls-java",
@@ -1191,14 +1191,14 @@
       "variant": "default",
       "type": "missed",
       "key": "alg-ml-kem-768-legacy-6",
-      "reason": "TODO"
+      "reason": "atom 4.0.10, the pinned version, writes no records of TLS settings; atom 4.0.12 does."
     },
     {
       "case": "tls-php",
       "variant": "default",
       "type": "missed",
       "key": "alg-ml-kem-768-modern-5",
-      "reason": "TODO"
+      "reason": "atom 4.0.10, the pinned version, writes no records of TLS settings; atom 4.0.12 does."
     },
     {
       "case": "tls-php",
@@ -1301,7 +1301,7 @@
       "variant": "default",
       "type": "rule-missed",
       "key": "PQC-010|alg-ml-kem-768-legacy-6,alg-ml-kem-768-modern-5",
-      "reason": "TODO"
+      "reason": "atom 4.0.10, the pinned version, writes no records of TLS settings; atom 4.0.12 does."
     },
     {
       "case": "tls-php",
@@ -1348,14 +1348,14 @@
       "variant": "default",
       "type": "missed",
       "key": "alg-ml-kem-768-legacy-15",
-      "reason": "TODO"
+      "reason": "atom 4.0.10, the pinned version, writes no records of TLS settings; atom 4.0.12 does."
     },
     {
       "case": "tls-python",
       "variant": "default",
       "type": "missed",
       "key": "alg-ml-kem-768-modern-7",
-      "reason": "TODO"
+      "reason": "atom 4.0.10, the pinned version, writes no records of TLS settings; atom 4.0.12 does."
     },
     {
       "case": "tls-python",
@@ -1506,7 +1506,7 @@
       "variant": "default",
       "type": "rule-missed",
       "key": "PQC-010|alg-ml-kem-768-legacy-15,alg-ml-kem-768-modern-7",
-      "reason": "TODO"
+      "reason": "atom 4.0.10, the pinned version, writes no records of TLS settings; atom 4.0.12 does."
     },
     {
       "case": "tls-python",
@@ -1537,14 +1537,14 @@
       "variant": "default",
       "type": "missed",
       "key": "alg-ml-kem-768-legacy-7",
-      "reason": "TODO"
+      "reason": "atom 4.0.10, the pinned version, writes no records of TLS settings; atom 4.0.12 does."
     },
     {
       "case": "tls-ruby",
       "variant": "default",
       "type": "missed",
       "key": "alg-ml-kem-768-modern-6",
-      "reason": "TODO"
+      "reason": "atom 4.0.10, the pinned version, writes no records of TLS settings; atom 4.0.12 does."
     },
     {
       "case": "tls-ruby",
@@ -1639,7 +1639,7 @@
       "variant": "default",
       "type": "rule-missed",
       "key": "PQC-010|alg-ml-kem-768-legacy-7,alg-ml-kem-768-modern-6",
-      "reason": "TODO"
+      "reason": "atom 4.0.10, the pinned version, writes no records of TLS settings; atom 4.0.12 does."
     },
     {
       "case": "tls-ruby",
