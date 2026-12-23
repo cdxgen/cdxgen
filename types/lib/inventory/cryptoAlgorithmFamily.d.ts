@@ -3,6 +3,15 @@ export { ALGORITHM_FAMILIES as algorithmFamilies };
 declare const FAMILY_RULES: (string | ((c: any) => any))[][];
 export { FAMILY_RULES as familyRules };
 /**
+ * The order size of a registry curve that is not pairing-friendly, for a
+ * curve whose name states no size or another number
+ * (`id-tc26-gost-3410-12-512-paramSetA`, `Curve4417`).
+ *
+ * @param {string} curve Curve name, alias, OID or enum value
+ * @returns {number|undefined} The order size in bits
+ */
+export declare function registryCurveSize(curve: string): number | undefined;
+/**
  * The classical security strength SP 800-57 Part 1 Rev. 5 Table 2 gives a
  * key size, or undefined for a size that is not a positive integer or a
  * family the table does not cover.
@@ -41,10 +50,10 @@ export declare function curveSecurityStrength(curve: string): number | undefined
  */
 export declare function namedGroupBits(name: string): number | undefined;
 /**
- * The size of a curve from its name: 255 for the 25519 curves and 448 for
- * the 448 curves, otherwise the first run of 3 to 4 digits in the name
- * ("secp384r1" is 384, "P-521" is 521), or undefined when the name states
- * no size.
+ * The size of a curve: 255 for the 25519 curves and 448 for the 448 curves,
+ * the order size for another registry curve outside the pairing-friendly
+ * ones, otherwise the first run of 3 to 4 digits in the name ("BLS12-381" is
+ * 381), or undefined when the name states no size.
  *
  * @param {string} curve Curve or parameter-set name
  * @returns {number|undefined} The curve size in bits

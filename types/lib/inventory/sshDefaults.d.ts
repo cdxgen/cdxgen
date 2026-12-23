@@ -4,7 +4,9 @@
  * gains `cdx:crypto:ssh:defaultKeyExchange`, `defaultHybridPq` and
  * `defaultSource`; a configured KexAlgorithms list on a protocol component
  * still wins over the default in the effective resolution
- * (tlsKeyExchange.js), and an implementation with no row claims nothing.
+ * (tlsKeyExchange.js), and an implementation with no row claims nothing. A row
+ * whose hybrid depends on a run-time provider claims no default either; the
+ * component records the requirement instead.
  */
 /**
  * The SSH defaults entry deciding one component, or undefined.

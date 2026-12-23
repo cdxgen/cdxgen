@@ -454,8 +454,16 @@ export declare function executeAtomDetailed(src: string, args: string[], extra_e
  */
 export declare function reachablesChunkFiles(slicesFile: string): string[];
 /**
- * Remove the numbered chunks beside a reachables slices file, before atom
- * writes a new set there, so no chunk of an earlier run survives next to it.
+ * The crypto records atom writes beside a reachables slices file.
+ *
+ * @param {string} slicesFile Path of the base reachables slices file
+ * @returns {string|undefined} Path of the records file
+ */
+export declare function cryptoRecordsFile(slicesFile: string): string | undefined;
+/**
+ * Remove the numbered chunks and the crypto records beside a reachables slices
+ * file, before atom writes a new set there, so nothing of an earlier run
+ * survives next to it.
  *
  * @param {string} slicesFile Path of the base reachables slices file
  */

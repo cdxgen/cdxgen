@@ -24,6 +24,13 @@
  */
 export declare function expandInfraTlsPolicy(policyName: string): Object | undefined;
 /**
+ * The HAProxy settings of an unpacked root file system, from /etc/haproxy.
+ *
+ * @param {string} rootDir Directory holding the root file system
+ * @returns {Object[]} Cryptographic-asset components
+ */
+export declare function collectRootfsHaproxyComponents(rootDir: string): Object[];
+/**
  * Reads infrastructure cryptography from one file's text. Format is
  * `terraform`, `yaml`, `haproxy`, `openvpn` or `wireguard`.
  *
