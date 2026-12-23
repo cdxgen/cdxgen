@@ -1,0 +1,23 @@
+docs/PROJECT_TYPES.md
+  s_965021117f2c93::t_c22702f0a999bb 118
+lib/ecosystems/phpApplications.js
+  s_965021117f2c93::t_29eb68966284f4 26,55-57,80,87-89,97-100,143-151,188,190,231-233
+lib/ecosystems/phpApplications.poku.js
+  s_965021117f2c93::t_53074614512ad0 94-118
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "c9706aa1481b9176bb184fa590a748549f1a777e",
+  "prompts": {},
+  "sessions": {
+    "s_965021117f2c93": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1d9d0a60-b00d-4e8a-b40b-5dd40905a130",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
