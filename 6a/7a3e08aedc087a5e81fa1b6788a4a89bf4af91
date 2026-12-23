@@ -1,0 +1,56 @@
+docs/INTROSPECTION.md
+  s_77a8f913fe67d2::t_22b0e86dcbf45d 106
+docs/CUSTOM_PROPERTIES.md
+  s_77a8f913fe67d2::t_22b0e86dcbf45d 557
+bin/cdxgen.js
+  s_77a8f913fe67d2::t_98bb39534cbb23 792
+docs/ADVANCED.md
+  s_77a8f913fe67d2::t_8a1a9d5fa45a4d 310
+  s_77a8f913fe67d2::t_22b0e86dcbf45d 306-309,311-319
+test/repotests/go-smoke/golden.manifest.json
+  s_77a8f913fe67d2::t_8a1a9d5fa45a4d 6
+agent-plugin/skills/sbom-fidelity-loop/SKILL.md
+  s_77a8f913fe67d2::t_cd262fbffd6004 26
+data/remediations.json
+  s_77a8f913fe67d2::t_98bb39534cbb23 1248-1295
+docs/PROJECT_TYPES.md
+  s_77a8f913fe67d2::t_22b0e86dcbf45d 105
+lib/cli/nativeBom.js
+  s_77a8f913fe67d2::t_98bb39534cbb23 19,63,78,455-628,685-758,774-775,782-799,801-824,830-866,869-935,943-962,972-973,992-993,995,1163-1174
+  s_77a8f913fe67d2::t_6cea229ba17458 2,629-684,767,769
+  s_77a8f913fe67d2::t_b060c09d991890 759-766,768,770-773,776-781,800,825-829,867-868,936-942
+lib/cli/nativeBom.poku.js
+  s_77a8f913fe67d2::t_9c31e322ab4959 13
+  s_77a8f913fe67d2::t_73ed313d74dc78 395,496,545,593-595,605
+  s_77a8f913fe67d2::t_717f17eae0733f 956-987,990-1010,1050-1061,1064-1214,1220-1240,1307-1372
+  s_77a8f913fe67d2::t_ff135072c9a3f5 1243-1293
+  s_77a8f913fe67d2::t_188df90932d0a7 988,1011-1020,1026-1049,1062-1063
+  s_77a8f913fe67d2::t_8a1a9d5fa45a4d 1294,1296-1300,1302-1304
+  s_77a8f913fe67d2::t_6cea229ba17458 1215-1219,1241-1242,1295,1301,1305-1306
+  s_77a8f913fe67d2::t_86202dbf166760 989,1021-1025
+  s_77a8f913fe67d2::t_908c357748d0f3 1392-1393,1425-1428
+test/repotests/go-smoke/expected/default.json
+  s_77a8f913fe67d2::t_8a1a9d5fa45a4d 40-43,75-78,110-113
+.agents/skills/sbom-fidelity-loop/SKILL.md
+  s_77a8f913fe67d2::t_cd262fbffd6004 26
+docs/ENV.md
+  s_77a8f913fe67d2::t_22b0e86dcbf45d 180
+types/lib/cli/nativeBom.d.ts.map
+  s_77a8f913fe67d2::t_94ee7f736498c6 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "6a7a3e08aedc087a5e81fa1b6788a4a89bf4af91",
+  "prompts": {},
+  "sessions": {
+    "s_77a8f913fe67d2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e04668c2-602b-457d-afcc-76e03dbc6b58",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
