@@ -1,0 +1,411 @@
+lib/audit/index.js
+  s_0006fa0aacffc5::t_2ea19eb1f4f847 1-2
+lib/ecosystems/chromextutils.js
+  s_0006fa0aacffc5::t_2ea19eb1f4f847 1-2
+lib/inventory/embeddedSbom.js
+  s_0006fa0aacffc5::t_2ea19eb1f4f847 1-2
+lib/helpers/agenticToolutils.js
+  s_0006fa0aacffc5::t_2ea19eb1f4f847 1-2
+lib/parsers/internalRoutes.js
+  s_0006fa0aacffc5::t_2ea19eb1f4f847 24-25
+lib/ecosystems/parsers-elm.js
+  s_0006fa0aacffc5::t_2ea19eb1f4f847 1-2
+lib/inventory/envcontext.js
+  s_0006fa0aacffc5::t_2ea19eb1f4f847 1-2
+types/lib/inventory/hostRuntimeProbe.d.ts
+  s_0006fa0aacffc5::t_33771cf11a133f 1
+types/lib/parsers/installHardening.d.ts
+  s_0006fa0aacffc5::t_33771cf11a133f 1
+types/lib/inventory/fetchDiskCache.d.ts
+  s_0006fa0aacffc5::t_33771cf11a133f 35
+lib/inventory/dosaiParsers.js
+  s_0006fa0aacffc5::t_2ea19eb1f4f847 1-2
+lib/inventory/rootfsCerts.js
+  s_0006fa0aacffc5::t_2ea19eb1f4f847 1-2
+types/lib/ecosystems/parsers-elm.d.ts
+  s_0006fa0aacffc5::t_33771cf11a133f 1
+types/lib/inventory/purlArtifacts.d.ts
+  s_0006fa0aacffc5::t_33771cf11a133f 29
+types/lib/inventory/cmakeBuildDirs.d.ts
+  s_0006fa0aacffc5::t_33771cf11a133f 8
+types/lib/core/fs.d.ts
+  s_0006fa0aacffc5::t_33771cf11a133f 1
+lib/managers/containerutils.js
+  s_0006fa0aacffc5::t_2ea19eb1f4f847 1-2
+lib/ecosystems/preflight/jvmOther.js
+  s_0006fa0aacffc5::t_2ea19eb1f4f847 15-16
+types/lib/stages/postgen/ruleEngine.d.ts
+  s_0006fa0aacffc5::t_33771cf11a133f 2-5
+  s_0006fa0aacffc5::t_1cc0b94e31124e 1
+lib/stages/pregen/pregen.js
+  s_0006fa0aacffc5::t_2ea19eb1f4f847 1-2
+types/lib/ecosystems/rubyutils.d.ts
+  s_0006fa0aacffc5::t_33771cf11a133f 1
+types/lib/ecosystems/sbtutils.d.ts
+  s_0006fa0aacffc5::t_33771cf11a133f 1
+lib/inventory/dotnetRuntime.js
+  s_0006fa0aacffc5::t_2ea19eb1f4f847 13-14
+lib/core/directoryOrder.js
+  s_0006fa0aacffc5::t_8186371ee96b13 2,65-95,103-107
+  s_0006fa0aacffc5::t_19a3d83fbc732f 6-17,31
+lib/evinser/evinser.js
+  s_0006fa0aacffc5::t_2ea19eb1f4f847 1-2
+types/lib/ecosystems/pep770.d.ts
+  s_0006fa0aacffc5::t_33771cf11a133f 1
+lib/ecosystems/parsers-terraform.js
+  s_0006fa0aacffc5::t_2ea19eb1f4f847 1-2
+types/lib/inventory/embeddedSbom.d.ts
+  s_0006fa0aacffc5::t_33771cf11a133f 1
+lib/inventory/communityAiConfigParser.js
+  s_0006fa0aacffc5::t_2ea19eb1f4f847 1-2
+lib/ecosystems/preflight/nativeShared.js
+  s_0006fa0aacffc5::t_2ea19eb1f4f847 10-11
+lib/inventory/analyzer.js
+  s_0006fa0aacffc5::t_2ea19eb1f4f847 1-2
+types/lib/ecosystems/parsers-rust.d.ts
+  s_0006fa0aacffc5::t_33771cf11a133f 1
+types/lib/helpers/vsixutils.d.ts
+  s_0006fa0aacffc5::t_33771cf11a133f 1
+lib/ecosystems/pep770.js
+  s_0006fa0aacffc5::t_2ea19eb1f4f847 18-19
+types/lib/ecosystems/pythonutils.d.ts
+  s_0006fa0aacffc5::t_33771cf11a133f 1
+types/lib/managers/docker.d.ts
+  s_0006fa0aacffc5::t_33771cf11a133f 1
+lib/inventory/agentOrigin.js
+  s_0006fa0aacffc5::t_2ea19eb1f4f847 1-2
+lib/inventory/hostRuntimeProbe.js
+  s_0006fa0aacffc5::t_2ea19eb1f4f847 21-22
+types/lib/parsers/internalRoutes.d.ts
+  s_0006fa0aacffc5::t_33771cf11a133f 23
+types/lib/managers/binary.d.ts
+  s_0006fa0aacffc5::t_33771cf11a133f 1
+types/lib/stages/postgen/introspection/markers.d.ts
+  s_0006fa0aacffc5::t_33771cf11a133f 18
+lib/ecosystems/cppIncludeResolver.js
+  s_0006fa0aacffc5::t_2ea19eb1f4f847 15-16
+lib/ecosystems/parsers-go.js
+  s_0006fa0aacffc5::t_2ea19eb1f4f847 1-2
+lib/core/fs.js
+  s_0006fa0aacffc5::t_2ea19eb1f4f847 1-2
+lib/ecosystems/pythonutils.js
+  s_0006fa0aacffc5::t_2ea19eb1f4f847 1-2
+lib/ecosystems/venvProbe.js
+  s_0006fa0aacffc5::t_2ea19eb1f4f847 15-16
+types/lib/inventory/dosaiParsers.d.ts
+  s_0006fa0aacffc5::t_33771cf11a133f 1
+lib/core/directoryOrder.poku.js
+  s_0006fa0aacffc5::t_33771cf11a133f 101-103,111-151
+  s_0006fa0aacffc5::t_19a3d83fbc732f 31-43,104-105,152
+  s_0006fa0aacffc5::t_fc9aaf05051592 153
+types/lib/inventory/osPackageResolver.d.ts
+  s_0006fa0aacffc5::t_33771cf11a133f 1
+lib/cli/jvmBom.js
+  s_0006fa0aacffc5::t_2ea19eb1f4f847 1-2
+types/lib/ecosystems/parsers-jvm.d.ts
+  s_0006fa0aacffc5::t_33771cf11a133f 1
+types/lib/inventory/dotnetRuntime.d.ts
+  s_0006fa0aacffc5::t_33771cf11a133f 1
+types/lib/ecosystems/parsers-misc.d.ts
+  s_0006fa0aacffc5::t_33771cf11a133f 1
+lib/ecosystems/parsers-jvm.js
+  s_0006fa0aacffc5::t_2ea19eb1f4f847 1-2
+lib/inventory/aiCollector.js
+  s_0006fa0aacffc5::t_2ea19eb1f4f847 1-2
+lib/inventory/source.js
+  s_0006fa0aacffc5::t_2ea19eb1f4f847 1-2
+lib/inventory/aiProvenanceCollector.js
+  s_0006fa0aacffc5::t_2ea19eb1f4f847 1-2
+lib/inventory/cacheCommands.js
+  s_0006fa0aacffc5::t_2ea19eb1f4f847 10-11
+lib/inventory/dosai.js
+  s_0006fa0aacffc5::t_2ea19eb1f4f847 1-2
+types/lib/inventory/aiCollector.d.ts
+  s_0006fa0aacffc5::t_33771cf11a133f 1
+types/lib/core/globPatterns.d.ts
+  s_0006fa0aacffc5::t_33771cf11a133f 1
+lib/inventory/fetchDiskCache.js
+  s_0006fa0aacffc5::t_2ea19eb1f4f847 36-37
+types/lib/ecosystems/cppBuildContext.d.ts
+  s_0006fa0aacffc5::t_33771cf11a133f 17
+types/lib/cli/jvmBom.d.ts
+  s_0006fa0aacffc5::t_33771cf11a133f 1
+lib/ecosystems/rubyutils.js
+  s_0006fa0aacffc5::t_2ea19eb1f4f847 1-2
+types/lib/ecosystems/cppIncludeResolver.d.ts
+  s_0006fa0aacffc5::t_33771cf11a133f 14
+types/lib/ecosystems/gradleutils.d.ts
+  s_0006fa0aacffc5::t_33771cf11a133f 1
+types/lib/evinser/evinser.d.ts
+  s_0006fa0aacffc5::t_33771cf11a133f 1
+types/lib/inventory/parentSelection.d.ts
+  s_0006fa0aacffc5::t_33771cf11a133f 12
+types/lib/ecosystems/preflight/jvmOther.d.ts
+  s_0006fa0aacffc5::t_33771cf11a133f 14
+types/lib/inventory/jvmToolVersion.d.ts
+  s_0006fa0aacffc5::t_33771cf11a133f 1
+types/lib/managers/containerutils.d.ts
+  s_0006fa0aacffc5::t_33771cf11a133f 1
+lib/cli/nativeBom.js
+  s_0006fa0aacffc5::t_2ea19eb1f4f847 1-2
+lib/inventory/atomUtils.js
+  s_0006fa0aacffc5::t_2ea19eb1f4f847 1-2
+lib/inventory/cmakeBuildDirs.js
+  s_0006fa0aacffc5::t_2ea19eb1f4f847 9-10
+types/lib/ecosystems/preflight/maven.d.ts
+  s_0006fa0aacffc5::t_33771cf11a133f 23
+types/lib/inventory/source.d.ts
+  s_0006fa0aacffc5::t_33771cf11a133f 1
+lib/core/globPatterns.js
+  s_0006fa0aacffc5::t_2ea19eb1f4f847 1-2
+lib/inventory/tlsGroupConfig.js
+  s_0006fa0aacffc5::t_2ea19eb1f4f847 50-51
+lib/cli/jsBom.js
+  s_0006fa0aacffc5::t_2ea19eb1f4f847 1-2
+lib/ecosystems/preflight/python.js
+  s_0006fa0aacffc5::t_2ea19eb1f4f847 11-12
+lib/inventory/parentSelection.js
+  s_0006fa0aacffc5::t_2ea19eb1f4f847 13-14
+lib/inventory/jvmLocalRepos.js
+  s_0006fa0aacffc5::t_2ea19eb1f4f847 1-2
+lib/inventory/purlArtifacts.js
+  s_0006fa0aacffc5::t_2ea19eb1f4f847 30-31
+types/lib/cli/nativeBom.d.ts
+  s_0006fa0aacffc5::t_33771cf11a133f 1
+types/lib/inventory/dosai.d.ts
+  s_0006fa0aacffc5::t_33771cf11a133f 1
+lib/ecosystems/gradleutils.js
+  s_0006fa0aacffc5::t_2ea19eb1f4f847 1-2
+lib/ecosystems/preflight/maven.js
+  s_0006fa0aacffc5::t_2ea19eb1f4f847 24-25
+types/lib/ecosystems/preflight/nativeShared.d.ts
+  s_0006fa0aacffc5::t_33771cf11a133f 9
+types/lib/inventory/cacheCommands.d.ts
+  s_0006fa0aacffc5::t_33771cf11a133f 9
+lib/ecosystems/parsers-misc.js
+  s_0006fa0aacffc5::t_2ea19eb1f4f847 1-2
+types/lib/inventory/analyzer.d.ts
+  s_0006fa0aacffc5::t_33771cf11a133f 1
+types/lib/ecosystems/gemHostProbe.d.ts
+  s_0006fa0aacffc5::t_33771cf11a133f 1
+lib/managers/docker.js
+  s_0006fa0aacffc5::t_2ea19eb1f4f847 1-2
+lib/ecosystems/sbtutils.js
+  s_0006fa0aacffc5::t_2ea19eb1f4f847 1-2
+lib/inventory/jvmToolVersion.js
+  s_0006fa0aacffc5::t_2ea19eb1f4f847 15-16
+types/lib/ecosystems/chromextutils.d.ts
+  s_0006fa0aacffc5::t_33771cf11a133f 1
+types/lib/ecosystems/preflight/shared-js-python.d.ts
+  s_0006fa0aacffc5::t_33771cf11a133f 6
+types/lib/inventory/rubyBuildInfo.d.ts
+  s_0006fa0aacffc5::t_33771cf11a133f 1
+lib/ecosystems/parsers-js.js
+  s_0006fa0aacffc5::t_2ea19eb1f4f847 1-2
+lib/inventory/rubyBuildInfo.js
+  s_0006fa0aacffc5::t_2ea19eb1f4f847 30-31
+types/lib/audit/index.d.ts
+  s_0006fa0aacffc5::t_33771cf11a133f 1
+lib/parsers/installHardening.js
+  s_0006fa0aacffc5::t_2ea19eb1f4f847 1-2
+types/lib/helpers/agenticToolutils.d.ts
+  s_0006fa0aacffc5::t_33771cf11a133f 1
+types/lib/cli/jsBom.d.ts
+  s_0006fa0aacffc5::t_33771cf11a133f 1
+types/lib/inventory/jvmLocalRepos.d.ts
+  s_0006fa0aacffc5::t_33771cf11a133f 1
+types/lib/inventory/tlsGroupConfig.d.ts
+  s_0006fa0aacffc5::t_33771cf11a133f 49
+lib/ecosystems/preflight/shared-js-python.js
+  s_0006fa0aacffc5::t_2ea19eb1f4f847 7-8
+types/lib/ecosystems/venvProbe.d.ts
+  s_0006fa0aacffc5::t_33771cf11a133f 1
+types/lib/ecosystems/parsers-terraform.d.ts
+  s_0006fa0aacffc5::t_33771cf11a133f 1
+types/lib/stages/pregen/pregen.d.ts
+  s_0006fa0aacffc5::t_33771cf11a133f 1
+types/lib/inventory/rootfsCerts.d.ts
+  s_0006fa0aacffc5::t_33771cf11a133f 1
+types/lib/ecosystems/cargoCache.d.ts
+  s_0006fa0aacffc5::t_33771cf11a133f 1
+lib/ecosystems/parsers-rust.js
+  s_0006fa0aacffc5::t_2ea19eb1f4f847 1-2
+types/lib/ecosystems/preflight/python.d.ts
+  s_0006fa0aacffc5::t_33771cf11a133f 10
+types/lib/inventory/envcontext.d.ts
+  s_0006fa0aacffc5::t_33771cf11a133f 1
+lib/ecosystems/cppBuildContext.js
+  s_0006fa0aacffc5::t_2ea19eb1f4f847 18-19
+lib/stages/postgen/introspection/markers.js
+  s_0006fa0aacffc5::t_2ea19eb1f4f847 19-20
+types/lib/ecosystems/parsers-go.d.ts
+  s_0006fa0aacffc5::t_33771cf11a133f 1
+types/lib/inventory/agentOrigin.d.ts
+  s_0006fa0aacffc5::t_33771cf11a133f 1
+lib/stages/postgen/ruleEngine.js
+  s_0006fa0aacffc5::t_2ea19eb1f4f847 5-6
+types/lib/inventory/aiProvenanceCollector.d.ts
+  s_0006fa0aacffc5::t_33771cf11a133f 1
+types/lib/inventory/communityAiConfigParser.d.ts
+  s_0006fa0aacffc5::t_33771cf11a133f 1
+lib/managers/binary.js
+  s_0006fa0aacffc5::t_2ea19eb1f4f847 1-2
+lib/ecosystems/cargoCache.js
+  s_0006fa0aacffc5::t_2ea19eb1f4f847 1-2
+types/lib/inventory/atomUtils.d.ts
+  s_0006fa0aacffc5::t_33771cf11a133f 1
+lib/inventory/osPackageResolver.js
+  s_0006fa0aacffc5::t_2ea19eb1f4f847 1-2
+lib/helpers/vsixutils.js
+  s_0006fa0aacffc5::t_2ea19eb1f4f847 1-2
+types/lib/ecosystems/parsers-js.d.ts
+  s_0006fa0aacffc5::t_33771cf11a133f 1
+lib/ecosystems/gemHostProbe.js
+  s_0006fa0aacffc5::t_2ea19eb1f4f847 16-17
+types/lib/audit/index.d.ts.map
+  s_0006fa0aacffc5::t_870393817849b3 1
+types/lib/cli/jsBom.d.ts.map
+  s_0006fa0aacffc5::t_7bcbb51f9fa8ab 1
+types/lib/cli/jvmBom.d.ts.map
+  s_0006fa0aacffc5::t_c22b23869283cb 1
+types/lib/cli/nativeBom.d.ts.map
+  s_0006fa0aacffc5::t_ce2e8383922cfb 1
+types/lib/core/directoryOrder.d.ts.map
+  s_0006fa0aacffc5::t_87588efe654419 1
+types/lib/core/fs.d.ts.map
+  s_0006fa0aacffc5::t_c73195ed185ef1 1
+types/lib/core/globPatterns.d.ts.map
+  s_0006fa0aacffc5::t_ebed73acc28add 1
+types/lib/ecosystems/cargoCache.d.ts.map
+  s_0006fa0aacffc5::t_7dfe128191ecc0 1
+types/lib/ecosystems/chromextutils.d.ts.map
+  s_0006fa0aacffc5::t_1afd64efd07129 1
+types/lib/ecosystems/cppBuildContext.d.ts.map
+  s_0006fa0aacffc5::t_bc159b5c19ce5a 1
+types/lib/ecosystems/cppIncludeResolver.d.ts.map
+  s_0006fa0aacffc5::t_987410bfe4e719 1
+types/lib/ecosystems/gemHostProbe.d.ts.map
+  s_0006fa0aacffc5::t_57ee7008d33ad2 1
+types/lib/ecosystems/gradleutils.d.ts.map
+  s_0006fa0aacffc5::t_292348475c4810 1
+types/lib/ecosystems/parsers-elm.d.ts.map
+  s_0006fa0aacffc5::t_e35733bccaf8ba 1
+types/lib/ecosystems/parsers-go.d.ts.map
+  s_0006fa0aacffc5::t_4f141e250184c2 1
+types/lib/ecosystems/parsers-js.d.ts.map
+  s_0006fa0aacffc5::t_0a71e6d97d7626 1
+types/lib/ecosystems/parsers-jvm.d.ts.map
+  s_0006fa0aacffc5::t_76dec3e343876f 1
+types/lib/ecosystems/parsers-misc.d.ts.map
+  s_0006fa0aacffc5::t_52b061a4073757 1
+types/lib/ecosystems/parsers-rust.d.ts.map
+  s_0006fa0aacffc5::t_c5fc767be3060a 1
+types/lib/ecosystems/parsers-terraform.d.ts.map
+  s_0006fa0aacffc5::t_50a207a3da5adb 1
+types/lib/ecosystems/pep770.d.ts.map
+  s_0006fa0aacffc5::t_354879c725bc4a 1
+types/lib/ecosystems/preflight/jvmOther.d.ts.map
+  s_0006fa0aacffc5::t_b19683eaca8e66 1
+types/lib/ecosystems/preflight/maven.d.ts.map
+  s_0006fa0aacffc5::t_35dbce837ef6bb 1
+types/lib/ecosystems/preflight/nativeShared.d.ts.map
+  s_0006fa0aacffc5::t_07d38d650fdfec 1
+types/lib/ecosystems/preflight/python.d.ts.map
+  s_0006fa0aacffc5::t_4dd4303ccf5f4c 1
+types/lib/ecosystems/preflight/shared-js-python.d.ts.map
+  s_0006fa0aacffc5::t_5c93bc6b83f87b 1
+types/lib/ecosystems/pythonutils.d.ts.map
+  s_0006fa0aacffc5::t_f9766faed167a2 1
+types/lib/ecosystems/rubyutils.d.ts.map
+  s_0006fa0aacffc5::t_1b3d37c18c89a5 1
+types/lib/ecosystems/sbtutils.d.ts.map
+  s_0006fa0aacffc5::t_5ff3a26c55203a 1
+types/lib/ecosystems/venvProbe.d.ts.map
+  s_0006fa0aacffc5::t_82e7aa7239b604 1
+types/lib/evinser/evinser.d.ts.map
+  s_0006fa0aacffc5::t_9e7c66e13fc5cf 1
+types/lib/helpers/agenticToolutils.d.ts.map
+  s_0006fa0aacffc5::t_540b3e47a95d65 1
+types/lib/helpers/vsixutils.d.ts.map
+  s_0006fa0aacffc5::t_548b4f7c6146a8 1
+types/lib/inventory/agentOrigin.d.ts.map
+  s_0006fa0aacffc5::t_b6f674afe53635 1
+types/lib/inventory/aiCollector.d.ts.map
+  s_0006fa0aacffc5::t_8bf089c2f9ed8f 1
+types/lib/inventory/aiProvenanceCollector.d.ts.map
+  s_0006fa0aacffc5::t_18a5689d3369ae 1
+types/lib/inventory/analyzer.d.ts.map
+  s_0006fa0aacffc5::t_adc25ee4195eb5 1
+types/lib/inventory/atomUtils.d.ts.map
+  s_0006fa0aacffc5::t_4118aa57fdb9a1 1
+types/lib/inventory/cacheCommands.d.ts.map
+  s_0006fa0aacffc5::t_e8300bf4887a50 1
+types/lib/inventory/cmakeBuildDirs.d.ts.map
+  s_0006fa0aacffc5::t_e4a6cdd0bdda2c 1
+types/lib/inventory/communityAiConfigParser.d.ts.map
+  s_0006fa0aacffc5::t_83550dc5906bdf 1
+types/lib/inventory/dosai.d.ts.map
+  s_0006fa0aacffc5::t_83e3c7e0c888ec 1
+types/lib/inventory/dosaiParsers.d.ts.map
+  s_0006fa0aacffc5::t_ddb2ce7b5e55f7 1
+types/lib/inventory/dotnetRuntime.d.ts.map
+  s_0006fa0aacffc5::t_f3f59f3a7ed4b6 1
+types/lib/inventory/embeddedSbom.d.ts.map
+  s_0006fa0aacffc5::t_0f2d8c237ce877 1
+types/lib/inventory/envcontext.d.ts.map
+  s_0006fa0aacffc5::t_ec55a582e48acb 1
+types/lib/inventory/fetchDiskCache.d.ts.map
+  s_0006fa0aacffc5::t_bf021f6cd05d84 1
+types/lib/inventory/hostRuntimeProbe.d.ts.map
+  s_0006fa0aacffc5::t_ba1070bb222e44 1
+types/lib/inventory/jvmLocalRepos.d.ts.map
+  s_0006fa0aacffc5::t_45c71cb5894469 1
+types/lib/inventory/jvmToolVersion.d.ts.map
+  s_0006fa0aacffc5::t_c54ecfa454fd5a 1
+types/lib/inventory/osPackageResolver.d.ts.map
+  s_0006fa0aacffc5::t_23132a708d6353 1
+types/lib/inventory/parentSelection.d.ts.map
+  s_0006fa0aacffc5::t_ad6c2d19a15f9c 1
+types/lib/inventory/purlArtifacts.d.ts.map
+  s_0006fa0aacffc5::t_13c6c1705ed79a 1
+types/lib/inventory/rootfsCerts.d.ts.map
+  s_0006fa0aacffc5::t_dc8230e6362eb5 1
+types/lib/inventory/rubyBuildInfo.d.ts.map
+  s_0006fa0aacffc5::t_294be1d1fccc0b 1
+types/lib/inventory/source.d.ts.map
+  s_0006fa0aacffc5::t_3a47e504aebfcc 1
+types/lib/inventory/tlsGroupConfig.d.ts.map
+  s_0006fa0aacffc5::t_6517e204525a04 1
+types/lib/managers/binary.d.ts.map
+  s_0006fa0aacffc5::t_87fd82db9ed656 1
+types/lib/managers/containerutils.d.ts.map
+  s_0006fa0aacffc5::t_2825ab2ebbafb9 1
+types/lib/managers/docker.d.ts.map
+  s_0006fa0aacffc5::t_9905cc5f3024b4 1
+types/lib/parsers/installHardening.d.ts.map
+  s_0006fa0aacffc5::t_206366864b5701 1
+types/lib/parsers/internalRoutes.d.ts.map
+  s_0006fa0aacffc5::t_e9bff7e6ec0952 1
+types/lib/stages/postgen/introspection/markers.d.ts.map
+  s_0006fa0aacffc5::t_e153e340813bb8 1
+types/lib/stages/postgen/ruleEngine.d.ts.map
+  s_0006fa0aacffc5::t_13ac116c06d205 1
+types/lib/stages/pregen/pregen.d.ts.map
+  s_0006fa0aacffc5::t_cd316c2d7d4d4e 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "0914fcb7e954faf99861ed41cce1799b80c73aa8",
+  "prompts": {},
+  "sessions": {
+    "s_0006fa0aacffc5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d3c4075b-78ba-4fe0-9c8d-5a3ae8ca2085",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
