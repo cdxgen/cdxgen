@@ -38,6 +38,10 @@
       "name": "github.com/stretchr/testify",
       "properties": [
         {
+          "name": "cdx:go:indirect",
+          "value": "false"
+        },
+        {
           "name": "internal:SrcFile",
           "value": "$ROOT/go.mod"
         }
@@ -69,6 +73,10 @@
       "name": "golang.org/x/text",
       "properties": [
         {
+          "name": "cdx:go:indirect",
+          "value": "false"
+        },
+        {
           "name": "internal:SrcFile",
           "value": "$ROOT/go.mod"
         }
@@ -91,14 +99,6 @@
         "pkg:golang/golang.org/x/text@v0.14.0"
       ],
       "ref": "pkg:golang/cdxgen-test/gosmoke"
-    },
-    {
-      "dependsOn": [],
-      "ref": "pkg:golang/github.com/stretchr/testify@v1.8.4"
-    },
-    {
-      "dependsOn": [],
-      "ref": "pkg:golang/golang.org/x/text@v0.14.0"
     }
   ],
   "metadata": {
@@ -107,6 +107,10 @@
       "bom-ref": "pkg:golang/cdxgen-test/gosmoke",
       "name": "cdxgen-test/gosmoke",
       "properties": [
+        {
+          "name": "cdx:go:dependencySource",
+          "value": "go-mod"
+        },
         {
           "name": "cdx:go:goDirective",
           "value": "1.21"

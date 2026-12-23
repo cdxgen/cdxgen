@@ -789,6 +789,7 @@ const args = _yargs
       "gradle-prefer-lockfile",
       "gradle-verification-fallback",
       "jvm-tool-setup",
+      "go-mod-only",
     ],
   })
   .option("min-confidence", {

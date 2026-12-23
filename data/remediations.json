@@ -1245,6 +1245,54 @@
     },
     "docs": "https://cyclonedx.github.io/cdxgen/#/PROJECT_TYPES?id=go"
   },
+  "go.mod-only-requested": {
+    "ecosystem": "go",
+    "kind": "fallback.engaged",
+    "impact": "transitive-deps",
+    "title": "go.mod was read without the go toolchain because the go-mod-only feature flag asked for it",
+    "targetTier": "resolved",
+    "actions": [
+      {
+        "kind": "config",
+        "command": "Drop --feature-flags go-mod-only and unset GO_MOD_ONLY to let the go toolchain resolve the module graph"
+      },
+      {
+        "kind": "rerun"
+      }
+    ],
+    "verify": {
+      "rules": [],
+      "expectTier": "resolved",
+      "eventsCleared": [
+        "go.mod-only-requested"
+      ]
+    },
+    "docs": "https://cyclonedx.github.io/cdxgen/#/PROJECT_TYPES?id=go"
+  },
+  "go.list-no-packages": {
+    "ecosystem": "go",
+    "kind": "evidence.degraded",
+    "impact": "transitive-deps",
+    "title": "No package of a Go module matches the platform and build tags of this host, so its dependencies are not listed",
+    "targetTier": "resolved",
+    "actions": [
+      {
+        "kind": "env",
+        "command": "Set GOOS, GOARCH or GOFLAGS=-tags to what the module builds for, or set GO_MOD_ONLY=true to list the declared requires"
+      },
+      {
+        "kind": "rerun"
+      }
+    ],
+    "verify": {
+      "rules": [],
+      "expectTier": "resolved",
+      "eventsCleared": [
+        "go.list-no-packages"
+      ]
+    },
+    "docs": "https://cyclonedx.github.io/cdxgen/#/PROJECT_TYPES?id=go"
+  },
   "rust.toolchain.missing": {
     "ecosystem": "rust",
     "kind": "evidence.degraded",
