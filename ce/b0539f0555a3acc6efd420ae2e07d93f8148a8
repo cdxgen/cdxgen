@@ -1,0 +1,27 @@
+test/internal-packages/hermetic/Dockerfile
+  s_0006fa0aacffc5::t_4236004234a117 113
+test/internal-packages/hermetic/cases.js
+  s_0006fa0aacffc5::t_ce3201af011850 395-661,709-716,718-723
+test/internal-packages/hermetic/inside.js
+  s_0006fa0aacffc5::t_cda5c43e79470b 131-132
+test/internal-packages/hermetic/responses.js
+  s_0006fa0aacffc5::t_0a5a925244b60b 417,436,463
+test/internal-packages/hermetic/run.js
+  s_0006fa0aacffc5::t_9b936cf3a70aad 120,232,260-267,317
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "ceb0539f0555a3acc6efd420ae2e07d93f8148a8",
+  "prompts": {},
+  "sessions": {
+    "s_0006fa0aacffc5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d3c4075b-78ba-4fe0-9c8d-5a3ae8ca2085",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
