@@ -1,0 +1,16 @@
+lib/ecosystems/goModules.js
+  h_6a4cc5cdf68def 1-61
+lib/ecosystems/goModules.poku.js
+  h_6a4cc5cdf68def 1-47
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "feed35e6a941e13b2f6576d7660e869f54d2240f",
+  "prompts": {},
+  "humans": {
+    "h_6a4cc5cdf68def": {
+      "author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
