@@ -2091,6 +2091,30 @@
     },
     "docs": "https://cyclonedx.github.io/cdxgen/#/EVINSE"
   },
+  "internal.confinement.unavailable": {
+    "ecosystem": "generic",
+    "kind": "fallback.engaged",
+    "impact": "transitive-deps",
+    "title": "A package tool was skipped because it cannot be confined to the internal registries",
+    "targetTier": "lockfile",
+    "actions": [
+      {
+        "kind": "config",
+        "command": "Name a registry with --internal-registry that serves everything the tool needs, on port 80 or 443 on Linux, install @cdxgen/safer-exec, or run cdxgen again without --internal-registry-only"
+      },
+      {
+        "kind": "rerun"
+      }
+    ],
+    "verify": {
+      "rules": [],
+      "expectTier": "lockfile",
+      "eventsCleared": [
+        "internal.confinement.unavailable"
+      ]
+    },
+    "docs": "https://cyclonedx.github.io/cdxgen/#/INTERNAL_PACKAGES"
+  },
   "internal.js.configure-route": {
     "ecosystem": "npm",
     "kind": "fallback.engaged",
