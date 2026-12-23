@@ -1,0 +1,128 @@
+{
+  "id": "go-negatives",
+  "title": "Go sizes and curves from the environment, aliases, dot imports and local methods with standard names",
+  "types": [
+    "go"
+  ],
+  "producers": [
+    "golem"
+  ],
+  "truth": "Read from the source and the Go 1.27 standard library documentation; go vet accepts the program.",
+  "requires": [
+    "golem"
+  ],
+  "labels": [
+    {
+      "id": "alg-rsa-3072-main-go-23",
+      "kind": "algorithm",
+      "name": "RSA-3072",
+      "file": "main.go",
+      "line": 23,
+      "oid": "1.2.840.113549.1.1.1",
+      "parameterSet": "3072",
+      "function": [
+        "keygen"
+      ],
+      "quantumVulnerable": true
+    },
+    {
+      "id": "key-private-rsa-3072-main-go-23",
+      "kind": "key",
+      "name": "RSA-3072",
+      "keyType": "private",
+      "file": "main.go",
+      "line": 23,
+      "size": 3072,
+      "quantumVulnerable": true
+    },
+    {
+      "id": "alg-ecdsa-p521-main-go-28",
+      "kind": "algorithm",
+      "name": "ECDSA-P521",
+      "file": "main.go",
+      "line": 28,
+      "oid": "1.2.840.10045.2.1",
+      "curve": "P521",
+      "function": [
+        "keygen"
+      ],
+      "quantumVulnerable": true
+    },
+    {
+      "id": "key-private-ecdsa-p521-main-go-28",
+      "kind": "key",
+      "name": "ECDSA-P521",
+      "keyType": "private",
+      "file": "main.go",
+      "line": 28,
+      "curve": "P521",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "alg-rsa-main-go-33",
+      "kind": "algorithm",
+      "name": "RSA",
+      "file": "main.go",
+      "line": 33,
+      "oid": "1.2.840.113549.1.1.1",
+      "parameterSet": null,
+      "function": [
+        "keygen"
+      ],
+      "quantumVulnerable": true
+    },
+    {
+      "id": "key-private-rsa-main-go-33",
+      "kind": "key",
+      "name": "RSA",
+      "keyType": "private",
+      "file": "main.go",
+      "line": 33,
+      "size": null,
+      "quantumVulnerable": true
+    },
+    {
+      "id": "alg-ecdsa-main-go-41",
+      "kind": "algorithm",
+      "name": "ECDSA",
+      "file": "main.go",
+      "line": 41,
+      "oid": "1.2.840.10045.2.1",
+      "curve": null,
+      "function": [
+        "keygen"
+      ],
+      "quantumVulnerable": true
+    },
+    {
+      "id": "key-private-ecdsa-main-go-41",
+      "kind": "key",
+      "name": "ECDSA",
+      "keyType": "private",
+      "file": "main.go",
+      "line": 41,
+      "curve": null,
+      "quantumVulnerable": true
+    }
+  ],
+  "absent": [
+    {
+      "reason": "A method of a local type with the name of a standard function.",
+      "file": "main.go",
+      "line": 56
+    },
+    {
+      "reason": "A method of a local type with the name of a standard function.",
+      "file": "main.go",
+      "line": 57
+    },
+    {
+      "reason": "Only the local type is given 1024 bits.",
+      "name": "RSA-1024"
+    },
+    {
+      "reason": "The curve depends on the environment, so none of the branches names it.",
+      "name": "ECDSA-P256"
+    }
+  ]
+}

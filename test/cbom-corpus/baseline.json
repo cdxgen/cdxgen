@@ -181,18 +181,55 @@
       "reason": "With trustinspector, the truncated certificate block of two files becomes one unreadable certificate, against the README of the fixture."
     },
     {
-      "case": "go-stdlib",
+      "case": "go-negatives",
       "variant": "default",
-      "type": "false-positive",
-      "key": "key|unknown|shared-secret|main.go|21",
-      "reason": "golem records the key that ecdh.X25519().GenerateKey returns as a shared secret."
+      "type": "missed",
+      "key": "alg-rsa-3072-main-go-23",
+      "reason": "golem 4.7.0 does not report a call of a dot-imported function. https://github.com/cdxgen/cdxgen-plugins-bin/issues/313"
+    },
+    {
+      "case": "go-negatives",
+      "variant": "default",
+      "type": "missed",
+      "key": "alg-rsa-main-go-33",
+      "reason": "golem 4.7.0 does not report a call of a dot-imported function. https://github.com/cdxgen/cdxgen-plugins-bin/issues/313"
+    },
+    {
+      "case": "go-negatives",
+      "variant": "default",
+      "type": "missed",
+      "key": "key-private-rsa-3072-main-go-23",
+      "reason": "golem 4.7.0 does not report a call of a dot-imported function. https://github.com/cdxgen/cdxgen-plugins-bin/issues/313"
+    },
+    {
+      "case": "go-negatives",
+      "variant": "default",
+      "type": "missed",
+      "key": "key-private-rsa-main-go-33",
+      "reason": "golem 4.7.0 does not report a call of a dot-imported function. https://github.com/cdxgen/cdxgen-plugins-bin/issues/313"
+    },
+    {
+      "case": "go-negatives",
+      "variant": "default",
+      "type": "partial",
+      "key": "alg-ecdsa-p521-main-go-28",
+      "detail": "curve: expected P521, found none; name: expected ECDSAP521, found ECDSA",
+      "reason": "golem 4.7.0 records no curve. https://github.com/cdxgen/cdxgen-plugins-bin/issues/313"
+    },
+    {
+      "case": "go-negatives",
+      "variant": "default",
+      "type": "partial",
+      "key": "key-private-ecdsa-p521-main-go-28",
+      "detail": "curve: expected P521, found none; name: expected ECDSAP521, found ECDSA",
+      "reason": "golem 4.7.0 records no curve. https://github.com/cdxgen/cdxgen-plugins-bin/issues/313"
     },
     {
       "case": "go-stdlib",
       "variant": "default",
       "type": "missed",
       "key": "key-private-x25519-main-go-21",
-      "reason": "golem records the X25519 private key as a shared secret."
+      "reason": "golem 4.7.0 records the X25519 private key as a shared secret. https://github.com/cdxgen/cdxgen-plugins-bin/issues/313"
     },
     {
       "case": "go-stdlib",
@@ -200,7 +237,7 @@
       "type": "partial",
       "key": "alg-ecdsa-p384-main-go-20",
       "detail": "curve: expected P384, found none; name: expected ECDSAP384, found ECDSA",
-      "reason": "golem records neither the key size nor the curve, and its key component names no algorithm."
+      "reason": "golem 4.7.0 records no curve. https://github.com/cdxgen/cdxgen-plugins-bin/issues/313"
     },
     {
       "case": "go-stdlib",
@@ -208,46 +245,30 @@
       "type": "partial",
       "key": "alg-rsa-2048-main-go-19",
       "detail": "name: expected RSA2048, found RSA; parameterSet: expected 2048, found none",
-      "reason": "golem records neither the key size nor the curve, and its key component names no algorithm."
-    },
-    {
-      "case": "go-stdlib",
-      "variant": "default",
-      "type": "partial",
-      "key": "alg-x25519-main-go-21",
-      "detail": "curve: expected CURVE25519, found none",
-      "reason": "golem records neither the key size nor the curve, and its key component names no algorithm."
+      "reason": "golem 4.7.0 records no RSA key size. https://github.com/cdxgen/cdxgen-plugins-bin/issues/313"
     },
     {
       "case": "go-stdlib",
       "variant": "default",
       "type": "partial",
       "key": "key-private-ecdsa-p384-main-go-20",
-      "detail": "curve: expected P384, found none; name: expected ECDSAP384, found none",
-      "reason": "golem records neither the key size nor the curve, and its key component names no algorithm."
-    },
-    {
-      "case": "go-stdlib",
-      "variant": "default",
-      "type": "partial",
-      "key": "key-private-ml-kem-768-main-go-22",
-      "detail": "name: expected MLKEM768, found none",
-      "reason": "golem records neither the key size nor the curve, and its key component names no algorithm."
+      "detail": "curve: expected P384, found none; name: expected ECDSAP384, found ECDSA",
+      "reason": "golem 4.7.0 records no curve. https://github.com/cdxgen/cdxgen-plugins-bin/issues/313"
     },
     {
       "case": "go-stdlib",
       "variant": "default",
       "type": "partial",
       "key": "key-private-rsa-2048-main-go-19",
-      "detail": "name: expected RSA2048, found none; size: expected 2048, found none",
-      "reason": "golem records neither the key size nor the curve, and its key component names no algorithm."
+      "detail": "name: expected RSA2048, found RSA; size: expected 2048, found none",
+      "reason": "golem 4.7.0 records no RSA key size. https://github.com/cdxgen/cdxgen-plugins-bin/issues/313"
     },
     {
       "case": "go-stdlib",
       "variant": "default",
       "type": "rule-missed",
       "key": "PQC-010|alg-rsa-2048-main-go-19",
-      "reason": "The RSA component has no size, so it carries no CNSA status."
+      "reason": "golem 4.7.0 records no RSA key size. https://github.com/cdxgen/cdxgen-plugins-bin/issues/313"
     },
     {
       "case": "java-jca",
