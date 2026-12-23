@@ -514,6 +514,16 @@ does not report the pairing (cdxgen-plugins-bin 4.5.0 and older) leaves a
 PKCS#12 store with `cdx:crypto:privateKeyEntries` only, in both kinds of scan.
 Passwords and keystore contents are never written to the BOM.
 
+**OpenPGP keys.** Every primary key and subkey of a version 4 key file or
+keyring is one component, with its algorithm, size, key id, fingerprint,
+creation time and the expiry its newest self-signature states. A subkey
+names its primary key in `cdx:crypto:primaryKeyId`. A secret key export is
+read as private keys, from the public part of each packet and the octet that
+says whether the rest is encrypted. An apt source that carries its key
+inline in `Signed-By` depends on the key read from that field, and a source
+that names a keyring depends on every primary key in it. Version 5 and 6
+keys are not decoded by the Node reader.
+
 **Kubernetes secrets.** `kubernetes.io/tls` secrets are read from YAML files
 and from `.json` files that start like a Kubernetes object, in UTF-8 or in
 UTF-16 with a byte order mark. A secret can be a document of its own or an
