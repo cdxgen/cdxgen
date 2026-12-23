@@ -283,8 +283,8 @@ importers:
         version: 7.1.2
     optionalDependencies:
       '@appthreat/atom':
-        specifier: 4.0.10
-        version: 4.0.10
+        specifier: 4.0.11
+        version: 4.0.11
       '@appthreat/atom-parsetools':
         specifier: 2.0.8
         version: 2.0.8
@@ -348,39 +348,34 @@ packages:
   '@appthreat/atom-common@1.2.0':
     resolution: {integrity: sha512-0yyCH3T31P/edydegntOqN+Ve7GnB/EdDZeB80nSUPW25fNug2mpVWAlnrnUL1O0u0Cz1fwuAXEwYI9hUWkVFA==, tarball: https://registry.npmjs.org/@appthreat/atom-common/-/atom-common-1.2.0.tgz}
 
-  '@appthreat/atom-darwin-amd64@4.0.10':
-    resolution: {integrity: sha512-rYIbQGLYgQl0XL+oiHKE16Lhp5PCxgfsUVxhK4rqjrt+9HVFtRcqSJCg8lGkA5eqsMtu2nSI66AQQKwao6zcmQ==, tarball: https://registry.npmjs.org/@appthreat/atom-darwin-amd64/-/atom-darwin-amd64-4.0.10.tgz}
+  '@appthreat/atom-darwin-amd64@4.0.11':
+    resolution: {integrity: sha512-lJYpsoKVhwA6WBLFGWgdLOim9MJy1wadB8Hi7jhtOPi7oykIHBUIF6cYxSvszXx4xIK3ITpFONVYUzo+ASYSag==, tarball: https://registry.npmjs.org/@appthreat/atom-darwin-amd64/-/atom-darwin-amd64-4.0.11.tgz}
     cpu: [x64]
     os: [darwin]
 
-  '@appthreat/atom-darwin-arm64@4.0.10':
-    resolution: {integrity: sha512-4yr/1F5Yp1zAwzoqfKmbLrnjNbYdpkTRS7HL9pWuD+ZEd1EMpbyxJKE10IDSD6EIks8ntwjsgk/vDB6K6K4N+g==, tarball: https://registry.npmjs.org/@appthreat/atom-darwin-arm64/-/atom-darwin-arm64-4.0.10.tgz}
-    cpu: [arm64]
-    os: [darwin]
+  '@appthreat/atom-jar@4.0.11':
+    resolution: {integrity: sha512-1ofFbGojLpa1w+jWCaRW2+ueAdqAnuNnou85jpueM1SwRUnJP/txPN5Ni0KaZ7PW5NNi2fPbI+KmUj/bXS59gw==, tarball: https://registry.npmjs.org/@appthreat/atom-jar/-/atom-jar-4.0.11.tgz}
 
-  '@appthreat/atom-jar@4.0.10':
-    resolution: {integrity: sha512-9dO1yhWZvHNm/zP+o1DpHVvE4SGHM/tpQ63Xu+hT1jJXKz2sCJKTqTREld/WAOzGUXqB9b+Qkcza/gs49/6ihg==, tarball: https://registry.npmjs.org/@appthreat/atom-jar/-/atom-jar-4.0.10.tgz}
-
-  '@appthreat/atom-linux-amd64-musl@4.0.10':
-    resolution: {integrity: sha512-IUXzGOmjV3wNYCZ3djhsqaomb3UDTUBJIdOCtlL+HSO/xix+pwYYmeZg2F/thL/cWb44N8HUit7SHrQGBmQq7g==, tarball: https://registry.npmjs.org/@appthreat/atom-linux-amd64-musl/-/atom-linux-amd64-musl-4.0.10.tgz}
+  '@appthreat/atom-linux-amd64-musl@4.0.11':
+    resolution: {integrity: sha512-VDYggX+9jro16a7zzzUZX9lX3vMMIZOECss2rn51KM/HFdHw+g/wfElSM/aicXqmOr8gKu72//zTYLVW4KOtdA==, tarball: https://registry.npmjs.org/@appthreat/atom-linux-amd64-musl/-/atom-linux-amd64-musl-4.0.11.tgz}
     cpu: [x64]
     os: [linux]
     libc: [musl]
 
-  '@appthreat/atom-linux-amd64@4.0.10':
-    resolution: {integrity: sha512-2LasxIisJbkf5ChiaoDv+KFMi7/mziSjweT5YhF26dFts7D8slXSnqUJN/NfQ5JImCEmrqO3l5LvCnXWEgZLRQ==, tarball: https://registry.npmjs.org/@appthreat/atom-linux-amd64/-/atom-linux-amd64-4.0.10.tgz}
+  '@appthreat/atom-linux-amd64@4.0.11':
+    resolution: {integrity: sha512-d8mP1z/LdR6SikZImOyYzCw1qtu0Vgmlu7qJfTLLwnE1wq+oCAyjTPDMOGJGSeVsd+f5g+ARu86NjpBT5T67XQ==, tarball: https://registry.npmjs.org/@appthreat/atom-linux-amd64/-/atom-linux-amd64-4.0.11.tgz}
     cpu: [x64]
     os: [linux]
     libc: [glibc]
 
-  '@appthreat/atom-linux-arm64-musl@4.0.10':
-    resolution: {integrity: sha512-FrJmheUiafnI9zkIAeD1vYSfM8Bt0z9xy/ezLzBDBF9/USmNxsstm+mzbcKJ0Gk2RKTSwkaDUvgG61yvY1GSBg==, tarball: https://registry.npmjs.org/@appthreat/atom-linux-arm64-musl/-/atom-linux-arm64-musl-4.0.10.tgz}
+  '@appthreat/atom-linux-arm64-musl@4.0.11':
+    resolution: {integrity: sha512-4eHXZZNkTm2Es0gQYIrYQ7yilJa4KrX0hdO6tDsSeNJJnMXsnMZevwQ93IMP3CmifNRFkkD9jbw2GmFx+roqpA==, tarball: https://registry.npmjs.org/@appthreat/atom-linux-arm64-musl/-/atom-linux-arm64-musl-4.0.11.tgz}
     cpu: [arm64]
     os: [linux]
     libc: [musl]
 
-  '@appthreat/atom-linux-arm64@4.0.10':
-    resolution: {integrity: sha512-vepOtRanr4IXB2btMO7htbgb94yiL9pLGTyHUeRMhiePVv7UfucT1B+jTm54nxm0H3GAx/E6Yt09sxMoa7NYfA==, tarball: https://registry.npmjs.org/@appthreat/atom-linux-arm64/-/atom-linux-arm64-4.0.10.tgz}
+  '@appthreat/atom-linux-arm64@4.0.11':
+    resolution: {integrity: sha512-zQrLGBDXuSYQZvujWEz4sUbr2eNCKULLiVOWYSjjsB8mWdjLEyL/sN4w6/mX8K+mwqoShgT0euyEsRHjUZmsdQ==, tarball: https://registry.npmjs.org/@appthreat/atom-linux-arm64/-/atom-linux-arm64-4.0.11.tgz}
     cpu: [arm64]
     os: [linux]
     libc: [glibc]
@@ -390,18 +385,18 @@ packages:
     engines: {node: '>=22.0.0'}
     hasBin: true
 
-  '@appthreat/atom-windows-amd64@4.0.10':
-    resolution: {integrity: sha512-my3+oXnKNRtCuODXJwFzh5toxlBgRtdKVuuvNBcqukN2tTIRgJDOumKDYnLcz46od50pIVhgZuRsKUOksrsCIw==, tarball: https://registry.npmjs.org/@appthreat/atom-windows-amd64/-/atom-windows-amd64-4.0.10.tgz}
+  '@appthreat/atom-windows-amd64@4.0.11':
+    resolution: {integrity: sha512-3yObhwNlhZXOuhj4LJwFff2UuVG+srO2+i2Lx/bLPGGivCG+uDpJub/jBDxtLLxVX1riL6MZ2G0ERQrOLeBZiw==, tarball: https://registry.npmjs.org/@appthreat/atom-windows-amd64/-/atom-windows-amd64-4.0.11.tgz}
     cpu: [x64]
     os: [win32]
 
-  '@appthreat/atom-windows-arm64@4.0.10':
-    resolution: {integrity: sha512-V+Hwdpbx8w+ALR6vyVyNHxWPM839jH8W4rAj/n+yRelcy0hFI07hAe49/Sa7VBadL9DQsBHf8bp1CLq/a0nzHA==, tarball: https://registry.npmjs.org/@appthreat/atom-windows-arm64/-/atom-windows-arm64-4.0.10.tgz}
+  '@appthreat/atom-windows-arm64@4.0.11':
+    resolution: {integrity: sha512-Xz4bAfTgcJDPK9q21jZyLBjPKcbaiiV+k+bqkPtDttX6KddjUYwVagnWoFuz+RTRJ0Pd9nBG4weI/x15xAR8Iw==, tarball: https://registry.npmjs.org/@appthreat/atom-windows-arm64/-/atom-windows-arm64-4.0.11.tgz}
     cpu: [arm64]
     os: [win32]
 
-  '@appthreat/atom@4.0.10':
-    resolution: {integrity: sha512-f+3lnxEyGf7q0rjxdt9d1MZx8aZ1rswtYQH7RPrpqO3OWT+kiikgIlz+eodJk6sQ8fJ9fOmZKXXxCvk8+iATUA==, tarball: https://registry.npmjs.org/@appthreat/atom/-/atom-4.0.10.tgz}
+  '@appthreat/atom@4.0.11':
+    resolution: {integrity: sha512-3FplMna+yzLTAnAO17EigQ7LR7W8YWBLRJdpfcFJjOw3ggOQUygpxzk70qb1AbvcD2syH/Q3alu2W9J6/yyf8g==, tarball: https://registry.npmjs.org/@appthreat/atom/-/atom-4.0.11.tgz}
     engines: {node: '>=18'}
     hasBin: true
 
@@ -1407,25 +1402,22 @@ snapshots:
   '@appthreat/atom-common@1.2.0':
     optional: true
 
-  '@appthreat/atom-darwin-amd64@4.0.10':
+  '@appthreat/atom-darwin-amd64@4.0.11':
     optional: true
 
-  '@appthreat/atom-darwin-arm64@4.0.10':
+  '@appthreat/atom-jar@4.0.11':
     optional: true
 
-  '@appthreat/atom-jar@4.0.10':
+  '@appthreat/atom-linux-amd64-musl@4.0.11':
     optional: true
 
-  '@appthreat/atom-linux-amd64-musl@4.0.10':
+  '@appthreat/atom-linux-amd64@4.0.11':
     optional: true
 
-  '@appthreat/atom-linux-amd64@4.0.10':
+  '@appthreat/atom-linux-arm64-musl@4.0.11':
     optional: true
 
-  '@appthreat/atom-linux-arm64-musl@4.0.10':
-    optional: true
-
-  '@appthreat/atom-linux-arm64@4.0.10':
+  '@appthreat/atom-linux-arm64@4.0.11':
     optional: true
 
   '@appthreat/atom-parsetools@2.0.8':
@@ -1445,23 +1437,22 @@ snapshots:
       - '@typescript-eslint/types'
     optional: true
 
-  '@appthreat/atom-windows-amd64@4.0.10':
+  '@appthreat/atom-windows-amd64@4.0.11':
     optional: true
 
-  '@appthreat/atom-windows-arm64@4.0.10':
+  '@appthreat/atom-windows-arm64@4.0.11':
     optional: true
 
-  '@appthreat/atom@4.0.10':
+  '@appthreat/atom@4.0.11':
     optionalDependencies:
-      '@appthreat/atom-darwin-amd64': 4.0.10
-      '@appthreat/atom-darwin-arm64': 4.0.10
-      '@appthreat/atom-jar': 4.0.10
-      '@appthreat/atom-linux-amd64': 4.0.10
-      '@appthreat/atom-linux-amd64-musl': 4.0.10
-      '@appthreat/atom-linux-arm64': 4.0.10
-      '@appthreat/atom-linux-arm64-musl': 4.0.10
-      '@appthreat/atom-windows-amd64': 4.0.10
-      '@appthreat/atom-windows-arm64': 4.0.10
+      '@appthreat/atom-darwin-amd64': 4.0.11
+      '@appthreat/atom-jar': 4.0.11
+      '@appthreat/atom-linux-amd64': 4.0.11
+      '@appthreat/atom-linux-amd64-musl': 4.0.11
+      '@appthreat/atom-linux-arm64': 4.0.11
+      '@appthreat/atom-linux-arm64-musl': 4.0.11
+      '@appthreat/atom-windows-amd64': 4.0.11
+      '@appthreat/atom-windows-arm64': 4.0.11
     optional: true
 
   '@appthreat/parsa-darwin-arm64@2.0.8':
