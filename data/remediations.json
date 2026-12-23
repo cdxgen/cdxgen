@@ -1410,6 +1410,30 @@
     },
     "docs": "https://cyclonedx.github.io/cdxgen/#/PROJECT_TYPES?id=php"
   },
+  "php.composer.installed-unreadable": {
+    "ecosystem": "php",
+    "kind": "evidence.degraded",
+    "impact": "components",
+    "title": "A composer/installed.json cannot be read, so the packages of its vendor directory are not listed",
+    "targetTier": "resolved",
+    "actions": [
+      {
+        "kind": "build",
+        "command": "{{composer}} install --ignore-platform-reqs"
+      },
+      {
+        "kind": "rerun"
+      }
+    ],
+    "verify": {
+      "rules": [],
+      "expectTier": "resolved",
+      "eventsCleared": [
+        "php.composer.installed-unreadable"
+      ]
+    },
+    "docs": "https://cyclonedx.github.io/cdxgen/#/PROJECT_TYPES?id=php"
+  },
   "php.composer.manifest-unreadable": {
     "ecosystem": "php",
     "kind": "evidence.degraded",

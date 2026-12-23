@@ -389,6 +389,31 @@ export declare function parseComposerLock(pkgLockFile: string, rootRequires: arr
     }[];
 } | any[];
 /**
+ * Parse the `composer/installed.json` Composer keeps in a vendor directory,
+ * which records what is installed there. Composer 2 writes
+ * `{packages, dev, dev-package-names}`, and Composer 1 a bare array. The
+ * packages named in `dev-package-names` are optional, the others required.
+ *
+ * Another file of the same name is told apart by its content: it must be one
+ * of the two shapes, and be empty or hold at least one entry with a
+ * `vendor/package` name and a version. Entries that do not are skipped.
+ *
+ * @param {string} installedFile composer/installed.json file
+ * @param {Object} [rootRequires] require sections of the composer.json
+ * @param {string} [scanRoot] Directory the file must resolve inside
+ * @returns {{pkgList: Object[], dependenciesList: Object[], rootList: Object[], platformProperties: Object[], unreadable?: boolean}|undefined}
+ *   The shape parseComposerLock returns, or undefined for a file that is not
+ *   Composer's. A file that cannot be read or parsed has no packages and
+ *   `unreadable` set.
+ */
+export declare function parseComposerInstalled(installedFile: string, rootRequires?: Object, scanRoot?: string): {
+    pkgList: Object[];
+    dependenciesList: Object[];
+    rootList: Object[];
+    platformProperties: Object[];
+    unreadable?: boolean;
+} | undefined;
+/**
  * Method to execute dpkg --listfiles to determine the files provided by a given package
  *
  * @param {string} pkgName deb package name
