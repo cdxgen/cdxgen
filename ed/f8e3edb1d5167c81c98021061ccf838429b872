@@ -1,0 +1,27 @@
+lib/ecosystems/minjs.js
+  s_965021117f2c93::t_dd3bb56c3d1484 187-191,194
+lib/ecosystems/minjs.poku.js
+  s_965021117f2c93::t_dd3bb56c3d1484 92-93
+lib/ecosystems/composerAutoload.js
+  s_965021117f2c93::t_dd3bb56c3d1484 98,100
+types/lib/ecosystems/composerAutoload.d.ts.map
+  s_965021117f2c93::t_4d4bdd9ad2d9f2 1
+types/lib/ecosystems/minjs.d.ts.map
+  s_965021117f2c93::t_387e47d0e2ce3d 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "edf8e3edb1d5167c81c98021061ccf838429b872",
+  "prompts": {},
+  "sessions": {
+    "s_965021117f2c93": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1d9d0a60-b00d-4e8a-b40b-5dd40905a130",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
