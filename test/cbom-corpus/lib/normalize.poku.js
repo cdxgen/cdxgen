@@ -43,7 +43,7 @@ const BOM = {
           algorithmRef: "alg-rsa",
         },
       },
-      { evidence: { occurrences: [{ location: "../k/key.pem" }] } },
+      { evidence: { occurrences: [{ location: "./k/key.pem" }] } },
     ),
     asset("MD5", "alg-md5", {
       assetType: "algorithm",
@@ -100,6 +100,20 @@ await describe("normalizeBom", () => {
     assert.strictEqual(rsa.file, "a.js");
     assert.strictEqual(rsa.line, 3);
     assert.deepStrictEqual(rsa.producers, ["js"]);
+  });
+
+  it("keeps a location outside the scanned directory as it is", () => {
+    const [finding] = normalizeBom({
+      components: [
+        {
+          type: "cryptographic-asset",
+          name: "RSA-2048",
+          cryptoProperties: { assetType: "algorithm" },
+          evidence: { occurrences: [{ location: "../k/key.pem" }] },
+        },
+      ],
+    });
+    assert.strictEqual(finding.file, "../k/key.pem");
   });
 
   it("names a key by the algorithm it refers to", () => {
