@@ -15,13 +15,6 @@
       "reason": "The algorithms derived from a cipher suite leave out its authentication algorithm."
     },
     {
-      "case": "cfg-haproxy",
-      "variant": "default",
-      "type": "missed",
-      "key": "tls-version-1-3-haproxy-haproxy-cfg",
-      "reason": "The HAProxy reader does not read ssl-max-ver."
-    },
-    {
       "case": "cfg-ingress",
       "variant": "default",
       "type": "missed",
