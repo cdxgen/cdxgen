@@ -311,6 +311,9 @@ export declare function parseBowerJson(bowerJsonFile: string): Promise<any[]>;
 /**
  * Parse minified js file
  *
+ * The packages are read from the banner comments of the file; see
+ * lib/ecosystems/minjs.js.
+ *
  * @param {string} minJsFile min.js file
  */
 export declare function parseMinJs(minJsFile: string): Promise<any[]>;

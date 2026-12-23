@@ -1,0 +1,14 @@
+{
+  "packages": [
+    {
+      "name": "monolog/monolog",
+      "version": "3.5.0",
+      "require": { "php": ">=8.1", "psr/log": "^2.0 || ^3.0" },
+      "license": ["MIT"]
+    },
+    { "name": "psr/log", "version": "3.0.2", "license": ["MIT"] },
+    { "name": "symfony/var-dumper", "version": "v6.4.0", "license": ["MIT"] }
+  ],
+  "dev": true,
+  "dev-package-names": ["symfony/var-dumper"]
+}

@@ -49,6 +49,7 @@ on:
       - 'test/data/composer-manifest-only/**'
       - 'test/data/php-app-repotest/**'
       - 'test/data/wordpress-repotest/**'
+      - 'test/data/composer-vendor-repotest/**'
       - 'test/data/cargo-manifest-only/**'
       - 'test/data/pom-manifest-only/**'
       - 'test/data/pixi-workspace-repotest/**'
@@ -1614,6 +1615,19 @@ jobs:
           jq -e 'any(.dependencies[]; .ref == "pkg:generic/wordpress@6.4.2" and (.dependsOn | length) == 4)' bomresults/bom-wordpress.json
           bin/cdxgen.js --no-install-deps test/data/wordpress-repotest -o bomresults/bom-wordpress-all.json --fail-on-error
           jq -e '.metadata.component.purl == "pkg:generic/wordpress@6.4.2"' bomresults/bom-wordpress-all.json
+        shell: bash
+      - name: repotests Composer vendor directory fixture
+        run: |
+          # A plugin that ships vendor/ and no composer.lock is read from
+          # vendor/composer/installed.json, and composer is not run for it.
+          mkdir -p "$RUNNER_TEMP/composer-vendor" bomresults
+          cp -r test/data/composer-vendor-repotest "$RUNNER_TEMP/composer-vendor/"
+          bin/cdxgen.js -t wordpress "$RUNNER_TEMP/composer-vendor/composer-vendor-repotest" -o bomresults/bom-composer-vendor.json --fail-on-error
+          jq -e '[.components[].purl] | sort == ["pkg:composer/monolog/monolog@3.5.0", "pkg:composer/psr/log@3.0.2", "pkg:composer/symfony/var-dumper@v6.4.0", "pkg:generic/wordpress/plugin/demo-forms@1.2.3"]' bomresults/bom-composer-vendor.json
+          jq -e 'any(.components[]; .name == "var-dumper" and .scope == "optional")' bomresults/bom-composer-vendor.json
+          jq -e 'any(.dependencies[]; .ref == "pkg:generic/wordpress/plugin/demo-forms@1.2.3" and (.dependsOn | sort) == ["pkg:composer/monolog/monolog@3.5.0", "pkg:composer/symfony/var-dumper@v6.4.0"])' bomresults/bom-composer-vendor.json
+          test -z "$(find "$RUNNER_TEMP/composer-vendor" -name composer.lock)"
+          rm -rf "$RUNNER_TEMP/composer-vendor"
         shell: bash
       - name: repotests pyproject manifest-only fixture
         run: |
