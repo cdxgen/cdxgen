@@ -71,7 +71,8 @@ function producersOf(component) {
       }
     }
     if (property.name === "cdx:crypto:tls:configSource") {
-      producers.add("config");
+      // `js-ast` marks a setting the JavaScript analyzer read from code.
+      producers.add(property.value === "js-ast" ? "js" : "config");
     }
   }
   return producers;
