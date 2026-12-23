@@ -1,0 +1,25 @@
+data/ssh-key-exchange-defaults.json
+  s_0006fa0aacffc5::t_5a107723eb5827 2,317-325,347-355,384-392,421-429,454-462,484-492,517-522,544-549,578-583,608-613,635-640,648-649,684-685,737-745,772-780,804-809,831-836
+docs/CUSTOM_PROPERTIES.md
+  s_0006fa0aacffc5::t_1570296975ce0c 2947
+lib/inventory/sshDefaults.js
+  s_0006fa0aacffc5::t_1f0cc1e38a82be 36-37,45-47,89-138,211,214-216
+lib/inventory/sshDefaults.poku.js
+  s_0006fa0aacffc5::t_2320a5347b01aa 1109-1177
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "ebd7cbde257859994a9d5e97306e5701154f0b7c",
+  "prompts": {},
+  "sessions": {
+    "s_0006fa0aacffc5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d3c4075b-78ba-4fe0-9c8d-5a3ae8ca2085",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
