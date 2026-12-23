@@ -379,12 +379,12 @@
   ],
   "assets": [
    {
-    "id": "crypto-asset|algorithm|ECDH-P256|key-agree|1.2.840.10045.3.1.7|example.com/cryptosvc.agree",
+    "id": "crypto-asset|algorithm|ECDH-P256|key-agree|1.3.132.1.12|example.com/cryptosvc.agree",
     "name": "ECDH-P256",
     "assetType": "algorithm",
     "primitive": "key-agree",
     "strength": "strong",
-    "oid": "1.2.840.10045.3.1.7",
+    "oid": "1.3.132.1.12",
     "packagePath": "example.com/cryptosvc",
     "symbol": "crypto/ecdh.GenerateKey",
     "function": "example.com/cryptosvc.agree",
@@ -741,7 +741,7 @@
     "id": "example.com/cryptosvc|crypto-operation|key-agreement|ECDH-P256|/src/cryptosvc/main.go|44|12",
     "operationType": "key-agreement",
     "algorithm": "ECDH-P256",
-    "assetId": "crypto-asset|algorithm|ECDH-P256|key-agree|1.2.840.10045.3.1.7|example.com/cryptosvc.agree",
+    "assetId": "crypto-asset|algorithm|ECDH-P256|key-agree|1.3.132.1.12|example.com/cryptosvc.agree",
     "packagePath": "example.com/cryptosvc",
     "symbol": "crypto/ecdh.P256",
     "function": "example.com/cryptosvc.agree",
@@ -769,7 +769,7 @@
     "id": "example.com/cryptosvc|crypto-operation|key-agreement|ECDH-P256|/src/cryptosvc/main.go|45|9",
     "operationType": "key-agreement",
     "algorithm": "ECDH-P256",
-    "assetId": "crypto-asset|algorithm|ECDH-P256|key-agree|1.2.840.10045.3.1.7|example.com/cryptosvc.agree",
+    "assetId": "crypto-asset|algorithm|ECDH-P256|key-agree|1.3.132.1.12|example.com/cryptosvc.agree",
     "packagePath": "example.com/cryptosvc",
     "symbol": "crypto/ecdh.ECDH",
     "function": "example.com/cryptosvc.agree",
@@ -821,7 +821,7 @@
     "id": "example.com/cryptosvc|crypto-operation|key-generation|ECDH-P256|/src/cryptosvc/main.go|44|12",
     "operationType": "key-generation",
     "algorithm": "ECDH-P256",
-    "assetId": "crypto-asset|algorithm|ECDH-P256|key-agree|1.2.840.10045.3.1.7|example.com/cryptosvc.agree",
+    "assetId": "crypto-asset|algorithm|ECDH-P256|key-agree|1.3.132.1.12|example.com/cryptosvc.agree",
     "packagePath": "example.com/cryptosvc",
     "symbol": "crypto/ecdh.GenerateKey",
     "function": "example.com/cryptosvc.agree",
@@ -1085,7 +1085,7 @@
     },
     "properties": {
      "algorithm": "ECDH-P256",
-     "assetId": "crypto-asset|algorithm|ECDH-P256|key-agree|1.2.840.10045.3.1.7|example.com/cryptosvc.agree",
+     "assetId": "crypto-asset|algorithm|ECDH-P256|key-agree|1.3.132.1.12|example.com/cryptosvc.agree",
      "curve": "P-256",
      "curveOid": "1.2.840.10045.3.1.7"
     }
@@ -1298,7 +1298,7 @@
     },
     "properties": {
      "algorithm": "ECDH-P256",
-     "assetId": "crypto-asset|algorithm|ECDH-P256|key-agree|1.2.840.10045.3.1.7|example.com/cryptosvc.agree",
+     "assetId": "crypto-asset|algorithm|ECDH-P256|key-agree|1.3.132.1.12|example.com/cryptosvc.agree",
      "curve": "P-256",
      "curveOid": "1.2.840.10045.3.1.7"
     }
@@ -1512,7 +1512,7 @@
    "summaryCount": 0,
    "functionCount": 801,
    "instructionCount": 0,
-   "elapsedMillis": 546,
+   "elapsedMillis": 518,
    "uniqueFlowCount": 2,
    "maxPathLength": 3,
    "averagePathLength": 2
