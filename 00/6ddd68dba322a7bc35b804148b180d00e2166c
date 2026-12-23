@@ -1,0 +1,219 @@
+.gitattributes
+  s_0006fa0aacffc5::t_4460b4889b301a 43-46
+data/rules/cbom-pqc.yaml
+  s_0006fa0aacffc5::t_f24baf1293b8d6 276,308-314
+docs/CBOM_CERTIFICATES.md
+  s_0006fa0aacffc5::t_d9dcbf239172e4 110,636-678
+docs/CUSTOM_PROPERTIES.md
+  s_0006fa0aacffc5::t_a23a780f9ca805 2946
+lib/cli/managedBom.js
+  s_0006fa0aacffc5::t_e599dde10814b6 4015
+lib/inventory/certificates.js
+  s_0006fa0aacffc5::t_a31ebd3a061caf 9,1110,1113,1492-1497,1693-1706,1820,2065-2067,2328-2345,2354-2356,2362-2365,2542-2550,3183-3186,3198-3261,3295-3296
+lib/inventory/keyMaterial.js
+  s_0006fa0aacffc5::t_a79a128b771e37 30,336-341,344,356-360,557-560,577-593,694-695,726-727,746
+lib/inventory/publicKeys.js
+  s_0006fa0aacffc5::t_de5ca7a4739ca8 19-24,31,68-149,390-398,404-405,407-416,484-490,498-509,538-699,826,830-847,859-860,931-934,1030-1031
+lib/inventory/rootfsCerts.js
+  s_0006fa0aacffc5::t_b6790786c1b66f 593
+lib/inventory/sshCertificates.poku.js
+  s_0006fa0aacffc5::t_b1990587f8034c 1-498
+test/data/ssh-certs/README.md
+  s_0006fa0aacffc5::t_d40c9b49aa4c84 1-21
+test/data/ssh-certs/ca/dsa.pub
+  s_99149a04ea4a5d::t_5be8fd9bbcf69a 1
+test/data/ssh-certs/ca/ed25519.pub
+  s_99149a04ea4a5d::t_d1d24a9fa8ed41 1
+test/data/ssh-certs/ca/p256.pub
+  s_99149a04ea4a5d::t_92e81bab223692 1
+test/data/ssh-certs/ca/p384.pub
+  s_99149a04ea4a5d::t_b8a249684954a2 1
+test/data/ssh-certs/ca/p521.pub
+  s_99149a04ea4a5d::t_fc737287140258 1
+test/data/ssh-certs/ca/rsa.pub
+  s_99149a04ea4a5d::t_64b8873516de65 1
+test/data/ssh-certs/certs/dsa-user-cert.pub
+  s_0006fa0aacffc5::t_cb3c7f89ed794f 1
+test/data/ssh-certs/certs/dsa-user.pub
+  s_0006fa0aacffc5::t_412346e0d33cc5 1
+test/data/ssh-certs/certs/ecdsa-p256-cert.pub
+  s_0006fa0aacffc5::t_227780ee3a761f 1
+test/data/ssh-certs/certs/ecdsa-p256.pub
+  s_0006fa0aacffc5::t_21e38cc3d7b0f3 1
+test/data/ssh-certs/certs/ecdsa-p384-cert.pub
+  s_0006fa0aacffc5::t_dd0ea291cc9ff3 1
+test/data/ssh-certs/certs/ecdsa-p384.pub
+  s_0006fa0aacffc5::t_5ae830de6345cd 1
+test/data/ssh-certs/certs/ecdsa-p521-cert.pub
+  s_0006fa0aacffc5::t_0353417f062eb1 1
+test/data/ssh-certs/certs/ecdsa-p521.pub
+  s_0006fa0aacffc5::t_f2e49eed72ff60 1
+test/data/ssh-certs/certs/host-forever-cert.pub
+  s_99149a04ea4a5d::t_622de0dd0766f3 1
+test/data/ssh-certs/certs/host-forever.pub
+  s_99149a04ea4a5d::t_eb6bf125794ceb 1
+test/data/ssh-certs/certs/rsa-sha1-cert.pub
+  s_0006fa0aacffc5::t_f7433c6b62e905 1
+test/data/ssh-certs/certs/rsa-sha1.pub
+  s_0006fa0aacffc5::t_ff135cdbe9582e 1
+test/data/ssh-certs/certs/rsa-sha256-cert.pub
+  s_99149a04ea4a5d::t_d4f4c900f5b309 1
+test/data/ssh-certs/certs/rsa-sha256.pub
+  s_99149a04ea4a5d::t_f5c1cf83f03f6c 1
+test/data/ssh-certs/certs/rsa-sha512-cert.pub
+  s_99149a04ea4a5d::t_fd45f36e99bfc9 1
+test/data/ssh-certs/certs/rsa-sha512.pub
+  s_99149a04ea4a5d::t_369878a64d7204 1
+test/data/ssh-certs/certs/user-expired-cert.pub
+  s_99149a04ea4a5d::t_144d0861e603fa 1
+test/data/ssh-certs/certs/user-expired.pub
+  s_99149a04ea4a5d::t_6d672deea6a64f 1
+test/data/ssh-certs/certs/user-forever-cert.pub
+  s_99149a04ea4a5d::t_53aa0dcaedb964 1
+test/data/ssh-certs/certs/user-forever.pub
+  s_99149a04ea4a5d::t_439300038d4e03 1
+test/data/ssh-certs/certs/user-from-only-cert.pub
+  s_99149a04ea4a5d::t_f967e7796c4309 1
+test/data/ssh-certs/certs/user-from-only.pub
+  s_99149a04ea4a5d::t_4e51141bec4680 1
+test/data/ssh-certs/certs/user-future-cert.pub
+  s_99149a04ea4a5d::t_44829a6a42337d 1
+test/data/ssh-certs/certs/user-future.pub
+  s_99149a04ea4a5d::t_baa50554dac7b9 1
+test/data/ssh-certs/certs/user-until-only-cert.pub
+  s_99149a04ea4a5d::t_9a364c08d5f789 1
+test/data/ssh-certs/certs/user-until-only.pub
+  s_99149a04ea4a5d::t_942e72a5be6788 1
+test/data/ssh-certs/certs/user-valid-cert.pub
+  s_99149a04ea4a5d::t_6c90937fc8ccce 1
+test/data/ssh-certs/certs/user-valid.pub
+  s_99149a04ea4a5d::t_e7501571121dce 1
+test/data/ssh-certs/encrypted/id_ecdsa_sk
+  s_0006fa0aacffc5::t_b80caf09250a68 1-12
+test/data/ssh-certs/encrypted/id_ecdsa_sk.pub
+  s_0006fa0aacffc5::t_a9f6fbde6cd7fb 1
+test/data/ssh-certs/encrypted/id_ed25519
+  s_0006fa0aacffc5::t_66673e8c18dea2 1-8
+test/data/ssh-certs/encrypted/id_ed25519.pub
+  s_0006fa0aacffc5::t_cad209b849f28d 1
+test/data/ssh-certs/encrypted/id_ed25519_sk
+  s_0006fa0aacffc5::t_5781715be9f873 1-11
+test/data/ssh-certs/encrypted/id_ed25519_sk.pub
+  s_0006fa0aacffc5::t_71e23840a87f65 1
+test/data/ssh-certs/encrypted/id_mldsa44
+  s_0006fa0aacffc5::t_81d219f96aafed 1-36
+test/data/ssh-certs/encrypted/id_mldsa44.pub
+  s_0006fa0aacffc5::t_a0282af108f261 1
+test/data/ssh-certs/encrypted/id_mldsa44_ed25519
+  s_0006fa0aacffc5::t_534ae58104ea97 1-63
+test/data/ssh-certs/encrypted/id_mldsa44_ed25519.pub
+  s_0006fa0aacffc5::t_bf88003efd82fe 1
+test/data/ssh-certs/encrypted/id_mldsa65
+  s_0006fa0aacffc5::t_72fbb3ab2cb215 1-49
+test/data/ssh-certs/encrypted/id_mldsa65.pub
+  s_0006fa0aacffc5::t_81501f69e53276 1
+test/data/ssh-certs/encrypted/id_mldsa87
+  s_0006fa0aacffc5::t_c5951729b89464 1-63
+test/data/ssh-certs/encrypted/id_mldsa87.pub
+  s_0006fa0aacffc5::t_009148361ae353 1
+test/data/ssh-certs/encrypted/id_rsa
+  s_0006fa0aacffc5::t_cc2c645fb7e051 1-42
+test/data/ssh-certs/encrypted/id_rsa.pub
+  s_0006fa0aacffc5::t_00122784abd6df 1
+test/data/ssh-certs/facts.json
+  s_0006fa0aacffc5::t_b72f2444f4e806 1-73
+test/data/ssh-certs/fingerprints.txt
+  s_0006fa0aacffc5::t_d2a0f680e600a7 1-20
+test/data/ssh-certs/generator/generate.sh
+  s_99149a04ea4a5d::t_6088c809ae77f4 1-73
+test/data/ssh-certs/generator/go.mod
+  s_0006fa0aacffc5::t_5010a82e21b251 1-7
+test/data/ssh-certs/generator/go.sum
+  s_0006fa0aacffc5::t_00e5b9e16f9bc8 1-6
+test/data/ssh-certs/generator/main.go
+  s_0006fa0aacffc5::t_8f2c9df7f54257 1-257
+test/data/ssh-certs/rootfs/etc/pki/hostcerts/web01
+  s_0006fa0aacffc5::t_7369190d71f160 1
+test/data/ssh-certs/rootfs/etc/ssh/ssh_host_ed25519_key-cert.pub
+  s_0006fa0aacffc5::t_d69da24267591d 1
+test/data/ssh-certs/rootfs/etc/ssh/ssh_host_ed25519_key.pub
+  s_0006fa0aacffc5::t_9e3af5f3694b88 1
+test/data/ssh-certs/rootfs/etc/ssh/ssh_known_hosts
+  s_0006fa0aacffc5::t_8140b473ab2b02 1-2
+test/data/ssh-certs/rootfs/etc/ssh/sshd_config
+  s_0006fa0aacffc5::t_917cfa939982c1 1-2
+test/data/ssh-certs/rootfs/home/dev/.ssh/id_ecdsa_sk
+  s_0006fa0aacffc5::t_7dc25b016352f3 1-11
+test/data/ssh-certs/rootfs/home/dev/.ssh/id_ecdsa_sk.pub
+  s_0006fa0aacffc5::t_1fd64396ca5026 1
+test/data/ssh-certs/rootfs/home/dev/.ssh/id_ed25519
+  s_0006fa0aacffc5::t_68aa2e5fa9f082 1-8
+test/data/ssh-certs/rootfs/home/dev/.ssh/id_ed25519.pub
+  s_0006fa0aacffc5::t_792062438bb78c 1
+test/data/ssh-certs/rootfs/home/dev/.ssh/id_ed25519_sk
+  s_0006fa0aacffc5::t_c51f469b705b86 1-10
+test/data/ssh-certs/rootfs/home/dev/.ssh/id_ed25519_sk.pub
+  s_0006fa0aacffc5::t_5f3c710155e0fd 1
+test/data/ssh-certs/rootfs/home/dev/.ssh/id_mldsa44
+  s_0006fa0aacffc5::t_a7774fd712d014 1-35
+test/data/ssh-certs/rootfs/home/dev/.ssh/id_mldsa44.pub
+  s_0006fa0aacffc5::t_e77679afec8a05 1
+test/data/ssh-certs/rootfs/home/dev/.ssh/id_mldsa44_ed25519
+  s_0006fa0aacffc5::t_cef8a28c7ac22a 1-63
+test/data/ssh-certs/rootfs/home/dev/.ssh/id_mldsa44_ed25519.pub
+  s_0006fa0aacffc5::t_b9105a4c051ec9 1
+test/data/ssh-certs/rootfs/home/dev/.ssh/id_mldsa65
+  s_0006fa0aacffc5::t_5080a50114c43b 1-49
+test/data/ssh-certs/rootfs/home/dev/.ssh/id_mldsa65.pub
+  s_0006fa0aacffc5::t_cfd35fc54c7d8c 1
+test/data/ssh-certs/rootfs/home/dev/.ssh/id_mldsa87
+  s_0006fa0aacffc5::t_346b9dcf319911 1-62
+test/data/ssh-certs/rootfs/home/dev/.ssh/id_mldsa87.pub
+  s_0006fa0aacffc5::t_4b26e0a199e0e5 1
+test/data/ssh-certs/rootfs/home/dev/.ssh/id_rsa
+  s_0006fa0aacffc5::t_3a83ba64e841df 1-42
+test/data/ssh-certs/rootfs/home/dev/.ssh/id_rsa.pub
+  s_0006fa0aacffc5::t_51025bac79247c 1
+test/data/ssh-certs/rootfs/root/.ssh/authorized_keys
+  s_0006fa0aacffc5::t_25e3e57ba59d15 1
+test/data/ssh-certs/ssh-keygen-L.txt
+  s_0006fa0aacffc5::t_5c6b115e1937e7 1-236
+test/data/ssh-certs/xcrypto/composite-by-ed25519-cert.pub
+  s_0006fa0aacffc5::t_2036626998628d 1
+test/data/ssh-certs/xcrypto/ed25519-by-composite-cert.pub
+  s_0006fa0aacffc5::t_f76065311169de 1
+test/data/ssh-certs/xcrypto/mldsa44-by-mldsa87-cert.pub
+  s_0006fa0aacffc5::t_10fcf2ad795983 1
+test/data/ssh-certs/xcrypto/mldsa65-by-mldsa65-cert.pub
+  s_0006fa0aacffc5::t_6d407297f1aac0 1
+test/data/ssh-certs/xcrypto/mldsa87-by-ed25519-cert.pub
+  s_0006fa0aacffc5::t_e54d4c602f0c82 1
+test/data/ssh-certs/xcrypto/sk-ecdsa-by-sk-ed25519-cert.pub
+  s_0006fa0aacffc5::t_a4c41003d822ee 1
+test/data/ssh-certs/xcrypto/sk-ed25519-by-sk-ecdsa-cert.pub
+  s_0006fa0aacffc5::t_e25a673ce4a93d 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "006ddd68dba322a7bc35b804148b180d00e2166c",
+  "prompts": {},
+  "sessions": {
+    "s_0006fa0aacffc5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d3c4075b-78ba-4fe0-9c8d-5a3ae8ca2085",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    },
+    "s_99149a04ea4a5d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "bfd92bf7-6870-4f5d-9af3-4a95fa8b58c7",
+        "model": "unknown"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
