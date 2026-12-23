@@ -1,0 +1,21 @@
+contrib/cloud-init.txt
+  s_77a8f913fe67d2::t_c13ac7ded496ca 108
+contrib/lima/cdxgen-ubuntu.yaml
+  s_77a8f913fe67d2::t_091aadc4cb0e8a 48
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "8a6f7ab90b5e101b8f2689a4f1853c4b19292bee",
+  "prompts": {},
+  "sessions": {
+    "s_77a8f913fe67d2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e04668c2-602b-457d-afcc-76e03dbc6b58",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
