@@ -159,6 +159,10 @@ What is confined is TCP traffic. On Linux, UDP (including DNS lookups) and Unix 
 
 Refused public registry hosts are named in the egress report. Other refused hosts are only counted, because their names may hold internal names.
 
+## Uploading the BOM
+
+The BOM holds the internal names. When internal packages are declared or detected, cdxgen does not upload it to a Dependency-Track or TEA server that only the config file of the working directory names, because that file is usually part of the scanned project. Name the server on the command line or in the environment, or trust its host with `--internal-registry`. Registry settings of the project do not make its host trusted for an upload.
+
 ## Registry side
 
 cdxgen cannot stop a registry from forwarding a name to its upstream. Configure the registry:
