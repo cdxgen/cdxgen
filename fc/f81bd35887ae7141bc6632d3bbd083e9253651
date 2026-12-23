@@ -1,0 +1,19 @@
+lib/inventory/cryptoOrderBits.poku.js
+  s_0006fa0aacffc5::t_ddaf4b510e4ffd 9-10,254-286
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "fcf81bd35887ae7141bc6632d3bbd083e9253651",
+  "prompts": {},
+  "sessions": {
+    "s_0006fa0aacffc5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d3c4075b-78ba-4fe0-9c8d-5a3ae8ca2085",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
