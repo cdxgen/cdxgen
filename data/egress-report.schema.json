@@ -36,7 +36,8 @@
         "detect": { "type": "boolean" },
         "patternCounts": { "$ref": "#/definitions/counts" },
         "invalidDetectedPatterns": { "type": "integer" },
-        "trustedHostCount": { "type": "integer" }
+        "trustedHostCount": { "type": "integer" },
+        "registryOnly": { "type": "boolean" }
       }
     },
     "requests": {
@@ -78,8 +79,9 @@
         "required": ["tool", "verdict", "count"],
         "properties": {
           "tool": { "type": "string" },
-          "verdict": { "enum": ["safe", "made-safe", "unsafe"] },
+          "verdict": { "enum": ["safe", "made-safe", "unsafe", "unconfinable"] },
           "remediationId": { "type": "string" },
+          "reason": { "type": "string" },
           "count": { "type": "integer" }
         }
       }

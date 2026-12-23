@@ -345,6 +345,14 @@
       "protection": "Stops local child processes."
     },
     {
+      "file": "lib/core/toolConfinement.js",
+      "function": "runRunner",
+      "callee": "child_process.spawnSync",
+      "count": 1,
+      "sends": "none",
+      "protection": "Starts the helper that shows whether this host can confine a tool; no package name is sent."
+    },
+    {
       "file": "lib/ecosystems/bunLockGeneration.js",
       "function": "convertBunBinaryLockfile",
       "callee": "safeSpawnSync",
@@ -999,6 +1007,38 @@
       "count": 1,
       "sends": "none",
       "protection": "Starts cdxrs; a fetch job is filtered by its caller and given the policy as hashed tokens."
+    },
+    {
+      "file": "lib/inventory/confinedRunner.js",
+      "function": "createSandbox",
+      "callee": "@cdxgen/safer-exec.SaferExec",
+      "count": 1,
+      "sends": "name",
+      "protection": "Runs a package tool in a sandbox whose proxy admits only the operator's trusted hosts and loopback."
+    },
+    {
+      "file": "lib/inventory/confinedRunner.js",
+      "function": "inner",
+      "callee": "child_process.spawnSync",
+      "count": 1,
+      "sends": "name",
+      "protection": "Starts the tool inside that sandbox, after the pre-flight of the caller."
+    },
+    {
+      "file": "lib/inventory/confinedRunner.js",
+      "function": "probeInner",
+      "callee": "http.request",
+      "count": 1,
+      "sends": "none",
+      "protection": "Asks the local proxy for a reserved name, to see it refused."
+    },
+    {
+      "file": "lib/inventory/confinedRunner.js",
+      "function": "probeInner",
+      "callee": "net.connect",
+      "count": 1,
+      "sends": "none",
+      "protection": "Connects to a local server from inside the sandbox, to see it blocked."
     },
     {
       "file": "lib/inventory/deps.js",

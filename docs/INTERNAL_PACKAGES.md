@@ -122,6 +122,43 @@ A skipped tool usually means a less complete dependency tree. The [build introsp
 
 For Maven, cdxgen does not use Maven's remote repository filtering to make a run safe, because its group matching differs from pattern matching.
 
+## Confining package tools
+
+`--internal-registry-only` (or `CDXGEN_INTERNAL_REGISTRY_ONLY=true`) is for organizations whose mirrors serve everything. It does not depend on patterns: every package tool that can reach a registry runs under [safer-exec](https://github.com/cdxgen/safer-exec), and its network connections can only go through a local proxy that admits the trusted hosts and loopback. The sandbox confines the network only. The tool sees the same files and environment as without the option, and its child processes are confined with it.
+
+```shell
+cdxgen -t js --install-deps \
+  --internal-registry https://npm.corp.example/ \
+  --internal-registry-only \
+  --egress-report egress.json \
+  -o bom.json .
+```
+
+The hosts admitted are those of `--internal-registry`, `CDXGEN_INTERNAL_REGISTRY` and the registry base URL variables such as `NPM_URL`. Hosts that the scanned project or a `.npmrc` routes names to are not added. Name every host the tools need, including download hosts that the mirror redirects to. Loopback is reachable on the same ports as the trusted hosts, so a mirror on `localhost:4873` is named with that port.
+
+A tool that cannot be confined is not run. The end-of-run summary and the `reason` field of the [egress report](#egress-report) say why:
+
+| Case | Why it is skipped |
+| --- | --- |
+| No trusted host is named | There is nothing to allow |
+| `@cdxgen/safer-exec` is not installed | No sandbox |
+| Linux below kernel 6.7, or without Landlock | Connections that ignore the proxy cannot be blocked |
+| Linux, and a trusted host has a port other than 80 or 443 | Opening the port would open it to every host |
+| macOS inside another sandbox | The sandbox cannot be started |
+| Windows, Bun or Deno | Not supported |
+| Gradle, sbt, Mill, Bazel, scala-cli, .NET, NuGet, MSBuild, Maven Daemon, Docker, Podman, nerdctl and Buildah | They hand work to a daemon or build server that would not be confined |
+| Maven | It reads no proxy setting from the environment, so it could reach no registry |
+
+Before the first tool of a run, cdxgen checks on the machine itself that a direct connection is blocked. Each confined tool takes a few seconds longer to start.
+
+The policy level does not loosen this: under `metadata-only` a tool that cannot be confined is skipped too, and under `strict` a skipped tool or a refused host ends the run with exit status 6. With patterns, the checks in [Package tools](#package-tools) still apply first.
+
+The proxy settings of your machine are replaced for the confined tool, and the proxy does not chain to another one, so a registry that is only reachable through a corporate proxy cannot be used with this option.
+
+What is confined is TCP traffic. On Linux, UDP (including DNS lookups) and Unix sockets are not restricted, and on macOS the system resolver stays reachable, so a hostile build script can still send data in a host name, and on Linux can reach a local daemon such as Docker. The option is not a sandbox for code you do not trust. It also covers only package tools: a `make` target or a CMake download that cdxgen starts is not confined.
+
+Refused public registry hosts are named in the egress report. Other refused hosts are only counted, because their names may hold internal names.
+
 ## Registry side
 
 cdxgen cannot stop a registry from forwarding a name to its upstream. Configure the registry:
@@ -154,19 +191,19 @@ If your consumers must not learn which components are internal, remove the `cdx:
 - the number of requests cdxgen made, by public registry host, with all other hosts only counted,
 - the lookups withheld, by ecosystem and reason,
 - the requests the HTTP guard refused,
-- the package tools checked, with their verdict.
+- the package tools checked, with their verdict, and the reason when one could not be confined.
 
-It counts only cdxgen's own requests. It does not see what a package tool, a build script or another process sent. Use a proxy or a firewall log for that.
+It counts cdxgen's own requests, and under `--internal-registry-only` the hosts that the proxy refused a confined tool. It does not see what an unconfined tool, a build script or another process sent. Use a proxy or a firewall log for that.
 
 ## Server mode
 
-The operator's settings are the floor for every request. A request may send `internalPackagePrefix` to add patterns (at most 200, each up to 256 characters) and `internalPackagePolicy` to raise the level, in the query or the body. Pattern files, trusted hosts, detection and the report path cannot be set by a request. Concurrent requests do not see each other's patterns. No host that a scanned project names is trusted.
+The operator's settings are the floor for every request. A request may send `internalPackagePrefix` to add patterns (at most 200, each up to 256 characters) and `internalPackagePolicy` to raise the level, in the query or the body. Pattern files, trusted hosts, detection, confinement and the report path cannot be set by a request. Concurrent requests do not see each other's patterns. No host that a scanned project names is trusted.
 
 Under `strict`, a request whose scan skipped a tool or refused a request answers `422` with the error `Internal Package Policy Not Met` and the BOM in the `bom` field. The egress report of a server covers every request since it started.
 
 ## Other commands
 
-`cdx-audit` and `evinse` accept the same options and read the same `CDXGEN_INTERNAL_*` variables. `cdx-audit` treats everything it scans as third-party code, and it looks up no package that its `--allowlist-file` lists. `cdxi` and the other commands use the variables. `tracebom` refuses to trace a package tool that could reach an untrusted host: trace it without network access, or use `--proxy-egress` and allow only trusted hosts.
+`cdx-audit` and `evinse` accept the same options and read the same `CDXGEN_INTERNAL_*` variables. `cdx-audit` treats everything it scans as third-party code, and it looks up no package that its `--allowlist-file` lists. `cdxi` and the other commands use the variables. `tracebom` refuses to trace a package tool that could reach an untrusted host: trace it without network access, or use `--proxy-egress` and allow only trusted hosts. `CDXGEN_INTERNAL_REGISTRY_ONLY` applies the same rule without patterns.
 
 Without patterns, a mark in an input BOM withholds the lookups of that component, but package tools are not checked.
 
