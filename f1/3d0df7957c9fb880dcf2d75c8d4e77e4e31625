@@ -1,3 +1,9 @@
+types/lib/ecosystems/composerVendor.d.ts
+  s_965021117f2c93::t_1a625269a4c4db 33-36
+lib/ecosystems/composerVendor.js
+  s_965021117f2c93::t_1a625269a4c4db 71-83,88-91,101-111
+lib/cli/composerVendor.poku.js
+  s_965021117f2c93::t_1a625269a4c4db 195-222
 ---
 {
   "schema_version": "authorship/3.0.0",
