@@ -7,7 +7,7 @@
   "producers": [
     "atom"
   ],
-  "truth": "JDK 21 and 27: SSLContext.getInstance names and SSLParameters run on both; with jdk.tls.disabledAlgorithms cleared, a client context of \"TLSv1.1\" enables at most TLS 1.1. IANA TLS cipher suite registry. A component is located at the first line that states a setting of its object. Labels written from the source by hand. https://github.com/cdxgen/cdxgen/issues/4962",
+  "truth": "JDK 21 and 27: SSLContext.getInstance names and SSLParameters run on both; with jdk.tls.disabledAlgorithms cleared, a client context of \"TLSv1.1\" enables at most TLS 1.1. IANA TLS cipher suite registry. A component is located at the first line that states a setting of its object. Labels written from the source by hand. A configured hybrid group names its two halves, ML-KEM-768 and X25519 (draft-ietf-tls-ecdhe-mlkem). https://github.com/cdxgen/cdxgen/issues/4962",
   "requires": [
     "atom"
   ],
@@ -179,6 +179,53 @@
       "line": 11,
       "oid": "2.16.840.1.101.3.4.2.2",
       "quantumVulnerable": false
+    },
+    {
+      "id": "alg-ml-kem-768-legacy-15",
+      "kind": "algorithm",
+      "name": "ML-KEM-768",
+      "file": "src/main/java/demo/Legacy.java",
+      "line": 15,
+      "oid": "2.16.840.1.101.3.4.4.2",
+      "quantumVulnerable": false
+    },
+    {
+      "id": "alg-x25519mlkem768-legacy-15",
+      "kind": "algorithm",
+      "name": "X25519MLKEM768",
+      "file": "src/main/java/demo/Legacy.java",
+      "line": 15,
+      "quantumVulnerable": false,
+      "optional": true
+    },
+    {
+      "id": "alg-ml-kem-768-modern-12",
+      "kind": "algorithm",
+      "name": "ML-KEM-768",
+      "file": "src/main/java/demo/Modern.java",
+      "line": 12,
+      "oid": "2.16.840.1.101.3.4.4.2",
+      "quantumVulnerable": false
+    },
+    {
+      "id": "alg-x25519mlkem768-modern-12",
+      "kind": "algorithm",
+      "name": "X25519MLKEM768",
+      "file": "src/main/java/demo/Modern.java",
+      "line": 12,
+      "quantumVulnerable": false,
+      "optional": true
+    },
+    {
+      "id": "alg-x25519-half-modern-12",
+      "kind": "algorithm",
+      "name": "X25519",
+      "file": "src/main/java/demo/Modern.java",
+      "line": 12,
+      "oid": "1.3.101.110",
+      "curve": "X25519",
+      "quantumVulnerable": true,
+      "optional": true
     }
   ],
   "absent": [],
@@ -225,6 +272,13 @@
       "rule": "PQC-010",
       "labels": [
         "alg-ecdh-p256-legacy-15"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-ml-kem-768-legacy-15",
+        "alg-ml-kem-768-modern-12"
       ]
     }
   ]

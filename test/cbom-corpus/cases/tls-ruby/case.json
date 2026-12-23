@@ -7,7 +7,7 @@
   "producers": [
     "atom"
   ],
-  "truth": "Ruby OpenSSL::SSL::SSLContext documentation of min_version, ciphers and ecdh_curves. IANA registries. A component is located at the first line that states a setting of its object. Labels written from the source by hand. https://github.com/cdxgen/cdxgen/issues/4962",
+  "truth": "Ruby OpenSSL::SSL::SSLContext documentation of min_version, ciphers and ecdh_curves. IANA registries. A component is located at the first line that states a setting of its object. Labels written from the source by hand. A configured hybrid group names its two halves, ML-KEM-768 and X25519 (draft-ietf-tls-ecdhe-mlkem). https://github.com/cdxgen/cdxgen/issues/4962",
   "requires": [
     "atom"
   ],
@@ -96,6 +96,53 @@
       "oid": "1.3.101.110",
       "quantumVulnerable": true,
       "curve": "X25519"
+    },
+    {
+      "id": "alg-ml-kem-768-legacy-7",
+      "kind": "algorithm",
+      "name": "ML-KEM-768",
+      "file": "legacy.rb",
+      "line": 7,
+      "oid": "2.16.840.1.101.3.4.4.2",
+      "quantumVulnerable": false
+    },
+    {
+      "id": "alg-x25519mlkem768-legacy-7",
+      "kind": "algorithm",
+      "name": "X25519MLKEM768",
+      "file": "legacy.rb",
+      "line": 7,
+      "quantumVulnerable": false,
+      "optional": true
+    },
+    {
+      "id": "alg-ml-kem-768-modern-6",
+      "kind": "algorithm",
+      "name": "ML-KEM-768",
+      "file": "modern.rb",
+      "line": 6,
+      "oid": "2.16.840.1.101.3.4.4.2",
+      "quantumVulnerable": false
+    },
+    {
+      "id": "alg-x25519mlkem768-modern-6",
+      "kind": "algorithm",
+      "name": "X25519MLKEM768",
+      "file": "modern.rb",
+      "line": 6,
+      "quantumVulnerable": false,
+      "optional": true
+    },
+    {
+      "id": "alg-x25519-half-modern-6",
+      "kind": "algorithm",
+      "name": "X25519",
+      "file": "modern.rb",
+      "line": 6,
+      "oid": "1.3.101.110",
+      "curve": "X25519",
+      "quantumVulnerable": true,
+      "optional": true
     }
   ],
   "absent": [],
@@ -129,6 +176,13 @@
       "rule": "PQC-010",
       "labels": [
         "alg-x25519-legacy-7"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-ml-kem-768-legacy-7",
+        "alg-ml-kem-768-modern-6"
       ]
     }
   ]
