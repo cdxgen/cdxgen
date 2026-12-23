@@ -1,0 +1,36 @@
+lib/stages/postgen/internalPackages.poku.js
+  s_0006fa0aacffc5::t_25569bbd2a66f1 16,300-302,367-369
+  s_0006fa0aacffc5::t_2e1bbd2d8bf0b7 361,398,401
+  s_0006fa0aacffc5::t_ec8e1cbd552bb1 252-260,262-287,289-299,303-360,362-366,370-379,385-397,399-400,402-406
+  s_0006fa0aacffc5::t_c5b175adac35a7 261,288
+  s_0006fa0aacffc5::t_77d700a47f66a9 380-384
+  s_0006fa0aacffc5::t_39b59a1c0aae9e 407-408
+types/lib/ecosystems/terraformRegistry.d.ts
+  s_0006fa0aacffc5::t_e6f899876340df 2-8
+  s_0006fa0aacffc5::t_3c31f8335e668f 1
+lib/ecosystems/terraformRegistry.js
+  s_0006fa0aacffc5::t_8f4c2bdb68ff6b 85
+lib/stages/postgen/internalPackages.js
+  s_0006fa0aacffc5::t_57628b5479a688 241-246
+  s_0006fa0aacffc5::t_8f4c2bdb68ff6b 20-23,157-158,171,180-189,196-240,247-254,257
+types/lib/ecosystems/terraformRegistry.d.ts.map
+  s_0006fa0aacffc5::t_27121738e21303 1
+types/lib/stages/postgen/internalPackages.d.ts.map
+  s_0006fa0aacffc5::t_156912a2e7339c 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "7368ebb0789d7546a29851b65ba83f5c90e7c043",
+  "prompts": {},
+  "sessions": {
+    "s_0006fa0aacffc5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d3c4075b-78ba-4fe0-9c8d-5a3ae8ca2085",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
