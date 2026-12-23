@@ -30,6 +30,10 @@ export declare function isBelow(directory: string, path: string): boolean;
  * The vendor directories that hold a `composer/installed.json`, whatever they
  * are named. Without `multiProject`, only those of the scanned directory.
  *
+ * A vendor directory inside another one is left out. It holds the private
+ * copies an installed package bundles, as rector/rector does, and the lock or
+ * installed.json of the project lists that package.
+ *
  * @param {string} path Scanned path
  * @param {Object} options CLI options
  * @returns {ComposerVendor[]} Vendor directories
