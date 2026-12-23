@@ -1,0 +1,39 @@
+docs/CUSTOM_PROPERTIES.md
+  s_0006fa0aacffc5::t_ca03592531dc67 2939,2947,2951
+lib/inventory/analyzer.js
+  s_0006fa0aacffc5::t_e85c0872286c61 63,7018,11624-11625,11645-11647,11650-11654,11661-11664,11954-11956,11960
+lib/inventory/tlsProjectImports.js
+  s_0006fa0aacffc5::t_ed909f018390af 1-220
+lib/inventory/tlsSourceOptions.poku.js
+  s_0006fa0aacffc5::t_216e709a6743a4 7-13,127-129,131-132,479-679
+lib/inventory/tlsSourceSettings.js
+  s_0006fa0aacffc5::t_f88c0c37204411 15,21,427-433,443-445,1006-1058,1069-1082,1085-1094,1098,1102-1231,1233-1234,1236-1240,1243-1421,1425,1435-1463,1480,1485-1510,1597-1604,1975-1985,2040,2047,2059,2073-2080,2349-2350,2368,2390-2409,2502,2524,2526,2531
+test/cbom-corpus/cases/js-4962-callers/case.json
+  s_0006fa0aacffc5::t_f51cbfad2afe66 1-62
+test/cbom-corpus/cases/js-4962-callers/files/client.js
+  s_0006fa0aacffc5::t_5f5225714fa791 1-3
+test/cbom-corpus/cases/js-4962-callers/files/gateway.js
+  s_0006fa0aacffc5::t_d65524303a3250 1-9
+test/cbom-corpus/cases/js-4962-callers/files/listener.js
+  s_0006fa0aacffc5::t_72d6ec2e62e464 1-5
+test/cbom-corpus/cases/js-4962-callers/files/main.js
+  s_0006fa0aacffc5::t_db3d75ccdae37d 1-3
+test/cbom-corpus/cases/js-4962-callers/files/package.json
+  s_0006fa0aacffc5::t_491a6ae3623175 1-5
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "c5cb74b97283a1f49e85244014ca64b98799d9b0",
+  "prompts": {},
+  "sessions": {
+    "s_0006fa0aacffc5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d3c4075b-78ba-4fe0-9c8d-5a3ae8ca2085",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
