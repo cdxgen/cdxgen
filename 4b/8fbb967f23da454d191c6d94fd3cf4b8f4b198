@@ -1,0 +1,19 @@
+test/cbom-corpus/baseline.json
+  s_0006fa0aacffc5::t_f5b136e19c4cf9 800,807,942,989,996,1163,1194,1201,1304,1351,1358,1509,1540,1547,1642
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "4b8fbb967f23da454d191c6d94fd3cf4b8f4b198",
+  "prompts": {},
+  "sessions": {
+    "s_0006fa0aacffc5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d3c4075b-78ba-4fe0-9c8d-5a3ae8ca2085",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
