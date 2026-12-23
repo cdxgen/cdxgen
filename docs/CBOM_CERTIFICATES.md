@@ -38,7 +38,8 @@ Self-signed means the signature was verified; when the runtime cannot check
 the algorithm, a self-issued certificate still counts and carries
 `cdx:crypto:selfSignedUnverified`.
 
-Private keys are classified from their PEM header only and never decoded.
+The algorithm, the size and the public key of a private key are read from its
+file; the private value is skipped by its length and never reported.
 Keystore passwords are never tried beyond the JDK defaults, and unreadable
 keystores appear as `cdx:crypto:keystoreReadable=false`/`partial`. The one
 exception is the list in `CDXGEN_KEYSTORE_PASSWORDS`, which the `trustinspector`
@@ -361,6 +362,16 @@ generation algorithm first, then the algorithms of the operations the
 half flows into, then the other half of a pair. A CycloneDX 1.6 BOM folds
 that list into `algorithmRef`, which carries the first algorithm link.
 
+A private key read from a file depends on every certificate and on the
+public-key component with the same `cdx:crypto:spkiSha256`, wherever in the
+scan each was read, so the BOM shows which certificates a key belongs to. At
+most 100 certificates are listed for one key; the public-key component links
+the rest. RSA, DSA and OpenSSH files always state the public key and EC files
+usually do. An Ed25519, Ed448, X25519 or X448 key as OpenSSL writes it (RFC
+5208) does not, nor does an encrypted PKCS#8 file, and such a key has no hash
+and no link, because the public key would have to be computed from the private
+one.
+
 A component from a JWK file names where it came from the way the source
 analysis does, with `cdx:crypto:sourceType=jwk-file` and the file and
 line in `cdx:crypto:sourceLocation`; a JWK file is a file the scan read,
@@ -518,7 +529,9 @@ PKCS#7 SignedData in DER and in PEM (`PKCS7`, `CMS`), every certificate of a DER
 file that holds several, and the trusted entries and private-key chains of JKS
 and JCEKS keystores. A DER private key (PKCS#1, SEC 1, PKCS#8, encrypted PKCS#8)
 is classified as a `private-key` from the tags of its outer elements, with the
-same format names as the PEM path. The keyUsage and extendedKeyUsage of a
+same format names as the PEM path. A private key gets the
+`cdx:crypto:spkiSha256` of its public key when the file states that key. The
+keyUsage and extendedKeyUsage of a
 certificate are read from the walk itself (RFC 5280 sections 4.2.1.3 and
 4.2.1.12), so a certificate a strict parser refuses, a secp256k1 key for
 instance, keeps them. PKCS#12 stays unreadable to it

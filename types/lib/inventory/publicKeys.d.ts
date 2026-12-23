@@ -1,4 +1,26 @@
 /**
+ * The SHA-256 of the SubjectPublicKeyInfo of a DER private key, which is the
+ * hash the certificate and the public key file of the same key carry. Only
+ * the public numbers the file states are used: the modulus and exponent of an
+ * RSA key, the public point of an EC key, the domain parameters and public
+ * value of a DSA key and the publicKey field of an RFC 5958 key. A file
+ * without them, such as an Ed25519 key in the RFC 5208 form, has no hash,
+ * because the public key would have to be computed from the private one.
+ *
+ * @param {Buffer} der decoded key bytes
+ * @returns {string|undefined} lowercase hex digest
+ */
+export declare function privateKeySpkiSha256(der: Buffer): string | undefined;
+/**
+ * The SHA-256 of the SubjectPublicKeyInfo of an SSH public key blob, the form
+ * an OpenSSH private key container states its public key in.
+ *
+ * @param {Buffer} blob public key blob (RFC 4253 section 6.6)
+ * @returns {string|undefined} lowercase hex digest, undefined for a key type
+ *   that has no SubjectPublicKeyInfo
+ */
+export declare function sshBlobSpkiSha256(blob: Buffer): string | undefined;
+/**
  * Read the public keys a file holds. Each entry is `{format, spkiDer}` (the
  * SubjectPublicKeyInfo of the key, built from its numbers when the file
  * encodes it another way) or, for an OpenSSH security key,

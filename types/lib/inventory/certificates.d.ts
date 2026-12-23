@@ -275,6 +275,19 @@ export declare class CertificateCollector {
  */
 export declare function srcFileOfLocation(location: string): string;
 /**
+ * Link every private key of a BOM to the certificates and the public key
+ * component that carry the same public key. The link is a dependency of the
+ * private key, as a keystore depends on the certificates it holds, so every
+ * spec version states it. Keys and certificates match by the SHA-256 of the
+ * SubjectPublicKeyInfo, wherever in the scan each was read; a private key
+ * whose file does not state its public key has no hash and gets no link.
+ * Running it again adds nothing.
+ *
+ * @param {object} bomJson BOM whose components are final
+ * @returns {object} the same BOM
+ */
+export declare function linkPrivateKeysToCertificates(bomJson: object): object;
+/**
  * Index built certificate components by occurrence location, so a keystore
  * file can be linked to the certificates it holds with one lookup. A scan of
  * every component per keystore would be quadratic in a root filesystem made
