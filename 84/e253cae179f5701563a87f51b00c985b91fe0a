@@ -1,0 +1,32 @@
+test/data/ssh-certs/README.md
+  s_0006fa0aacffc5::t_2732d082786d1e 16-24
+test/data/ssh-certs/rootfs/home/dev/.ssh/id_mldsa44
+  s_0006fa0aacffc5::t_2732d082786d1e 30-60
+test/data/ssh-certs/rootfs/home/dev/.ssh/id_mldsa65
+  s_0006fa0aacffc5::t_2732d082786d1e 44-86
+test/data/ssh-certs/rootfs/home/dev/.ssh/id_mldsa87
+  s_0006fa0aacffc5::t_2732d082786d1e 57-113
+lib/inventory/sshCertificates.poku.js
+  s_0006fa0aacffc5::t_3de178354f1613 2,500-574
+  s_0006fa0aacffc5::t_2d8d56c9a1eef0 575
+test/data/ssh-certs/facts.json
+  s_0006fa0aacffc5::t_2732d082786d1e 71-80
+test/data/ssh-certs/generator/main.go
+  s_0006fa0aacffc5::t_2732d082786d1e 126-128,142-160,212-215,225-234,243,251
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "84e253cae179f5701563a87f51b00c985b91fe0a",
+  "prompts": {},
+  "sessions": {
+    "s_0006fa0aacffc5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d3c4075b-78ba-4fe0-9c8d-5a3ae8ca2085",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
