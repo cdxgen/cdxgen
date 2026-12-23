@@ -516,7 +516,7 @@ Passwords and keystore contents are never written to the BOM.
 
 **OpenPGP keys.** Every primary key and subkey of a version 4 key file or
 keyring is one component, with its algorithm, size, key id, fingerprint,
-creation time and the expiry its newest self-signature states. A subkey
+creation time and the expiry its self-signatures state. A subkey
 names its primary key in `cdx:crypto:primaryKeyId`. A secret key export is
 read as private keys, from the public part of each packet and the octet that
 says whether the rest is encrypted. An apt source that carries its key
