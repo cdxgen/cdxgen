@@ -1,0 +1,115 @@
+types/lib/cli/cliOptions.d.ts.map
+  s_0006fa0aacffc5::t_d8ea7197ef13dd 1
+types/lib/cli/managedBom.d.ts.map
+  s_0006fa0aacffc5::t_0dac7b4d7c4942 1
+types/lib/ecosystems/golem.d.ts.map
+  s_0006fa0aacffc5::t_d9b438aec9f23c 1
+types/lib/ecosystems/golemCryptoReach.d.ts
+  s_0006fa0aacffc5::t_cb833bc7467c08 1-20
+types/lib/ecosystems/golemCryptoReach.d.ts.map
+  s_0006fa0aacffc5::t_774c988351d360 1
+types/lib/evinser/evinser.d.ts.map
+  s_0006fa0aacffc5::t_fedd6b808ca3cb 1
+types/lib/inventory/analyzer.d.ts
+  s_0006fa0aacffc5::t_a2e5f1d2bfe070 105,119-121,124
+types/lib/inventory/analyzer.d.ts.map
+  s_0006fa0aacffc5::t_ac0c3f5f2f08cb 1
+types/lib/inventory/atomTlsRecords.d.ts
+  s_0006fa0aacffc5::t_c2e86abd314e0f 1-25
+types/lib/inventory/atomTlsRecords.d.ts.map
+  s_0006fa0aacffc5::t_891ccb1f1a3bee 1
+types/lib/inventory/atomUtils.d.ts
+  s_0006fa0aacffc5::t_479c2fdabaecb7 457-466
+types/lib/inventory/atomUtils.d.ts.map
+  s_0006fa0aacffc5::t_39f7726fe62018 1
+types/lib/inventory/cbomutils.d.ts
+  s_0006fa0aacffc5::t_0f4d86da91ecd6 20-21,154-159
+types/lib/inventory/cbomutils.d.ts.map
+  s_0006fa0aacffc5::t_c382a67f54f637 1
+types/lib/inventory/certificateParse.d.ts.map
+  s_0006fa0aacffc5::t_e2d3ac0477330f 1
+types/lib/inventory/certificates.d.ts.map
+  s_0006fa0aacffc5::t_4fe391ce96209c 1
+types/lib/inventory/cryptoAlgorithmFamily.d.ts
+  s_0006fa0aacffc5::t_ca615c2a2298f9 5-13,53-56
+types/lib/inventory/cryptoAlgorithmFamily.d.ts.map
+  s_0006fa0aacffc5::t_fa12d1627c108a 1
+types/lib/inventory/cryptoIdentity.d.ts
+  s_0006fa0aacffc5::t_39e7dd90b1b5ec 64-66,133-134
+types/lib/inventory/cryptoIdentity.d.ts.map
+  s_0006fa0aacffc5::t_91e4483103fe8c 1
+types/lib/inventory/cryptoMerge.d.ts.map
+  s_0006fa0aacffc5::t_0029c512f788e9 1
+types/lib/inventory/cryptoOrderBits.d.ts
+  s_0006fa0aacffc5::t_70f07cd23f5384 1-34
+types/lib/inventory/cryptoOrderBits.d.ts.map
+  s_0006fa0aacffc5::t_c323fb05702731 1
+types/lib/inventory/depsUtils.d.ts.map
+  s_0006fa0aacffc5::t_33ac5b1bfe41a3 1
+types/lib/inventory/infraCryptoConfig.d.ts
+  s_0006fa0aacffc5::t_9cd4c04f46163f 26-32
+types/lib/inventory/infraCryptoConfig.d.ts.map
+  s_0006fa0aacffc5::t_b0b10766a4b429 1
+types/lib/inventory/keyMaterial.d.ts
+  s_0006fa0aacffc5::t_ceda95f3b85ed3 22,72-73
+types/lib/inventory/keyMaterial.d.ts.map
+  s_0006fa0aacffc5::t_fa709c30f86fe4 1
+types/lib/inventory/opensslCipherString.d.ts
+  s_0006fa0aacffc5::t_d059e6f5786b46 1-29
+types/lib/inventory/opensslCipherString.d.ts.map
+  s_0006fa0aacffc5::t_44facb176f59b6 1
+types/lib/inventory/pqcMigration.d.ts.map
+  s_0006fa0aacffc5::t_c680e1fe4de6aa 1
+types/lib/inventory/pqcView.d.ts.map
+  s_0006fa0aacffc5::t_dde9f3f7d8ed87 1
+types/lib/inventory/publicKeys.d.ts
+  s_0006fa0aacffc5::t_07c84944f1c2c4 1-7,30-38,43-46
+types/lib/inventory/publicKeys.d.ts.map
+  s_0006fa0aacffc5::t_07192ca830bfb5 1
+types/lib/inventory/rootfsCerts.d.ts.map
+  s_0006fa0aacffc5::t_3858e10fb26f35 1
+types/lib/inventory/sshDefaults.d.ts
+  s_0006fa0aacffc5::t_7f48793ad04c44 7-9
+types/lib/inventory/sshDefaults.d.ts.map
+  s_0006fa0aacffc5::t_27f411647037a9 1
+types/lib/inventory/sshRevokedKeys.d.ts
+  s_0006fa0aacffc5::t_7e89e088f0d77b 1-22
+types/lib/inventory/sshRevokedKeys.d.ts.map
+  s_0006fa0aacffc5::t_20f9de55508711 1
+types/lib/inventory/tlsGroupConfig.d.ts
+  s_0006fa0aacffc5::t_830eeeefaebe7e 162-177,189-190,264-290,313-324
+types/lib/inventory/tlsGroupConfig.d.ts.map
+  s_0006fa0aacffc5::t_b26a65b9167750 1
+types/lib/inventory/tlsKeyExchange.d.ts.map
+  s_0006fa0aacffc5::t_81b99a23c82929 1
+types/lib/inventory/tlsProjectImports.d.ts
+  s_0006fa0aacffc5::t_0e1a3a89e7b018 1-27
+types/lib/inventory/tlsProjectImports.d.ts.map
+  s_0006fa0aacffc5::t_62ca9798bc33cb 1
+types/lib/inventory/tlsSourceSettings.d.ts
+  s_0006fa0aacffc5::t_ea3742ef50b399 1-41
+types/lib/inventory/tlsSourceSettings.d.ts.map
+  s_0006fa0aacffc5::t_da0b86ef94e3cc 1
+types/lib/managers/binary.d.ts.map
+  s_0006fa0aacffc5::t_2e442c616b0353 1
+types/lib/stages/postgen/postgen.d.ts.map
+  s_0006fa0aacffc5::t_a3f06f55feac32 1
+types/lib/validator/cbomInvariants.d.ts.map
+  s_0006fa0aacffc5::t_054851c0157846 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "384f2058bce33504cd0e99addd69349c16ee94cd",
+  "prompts": {},
+  "sessions": {
+    "s_0006fa0aacffc5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d3c4075b-78ba-4fe0-9c8d-5a3ae8ca2085",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
