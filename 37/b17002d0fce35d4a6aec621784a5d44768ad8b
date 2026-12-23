@@ -1,0 +1,21 @@
+lib/inventory/atomUtils.js
+  s_a7f6131f87245a::t_b7e65a8f45f9e5 1493
+types/lib/inventory/atomUtils.d.ts.map
+  s_a7f6131f87245a::t_481e0b0e376e5d 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "37b17002d0fce35d4a6aec621784a5d44768ad8b",
+  "prompts": {},
+  "sessions": {
+    "s_a7f6131f87245a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f70b0f6f-c733-4831-ba9c-fb06a34a44c6",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
