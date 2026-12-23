@@ -1,0 +1,19 @@
+lib/stages/postgen/rulePropertyAudit.poku.js
+  s_0006fa0aacffc5::t_249478556e27e4 127-138
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "3e0004dd1464ce1da3afc7bfecb5ef02243c231a",
+  "prompts": {},
+  "sessions": {
+    "s_0006fa0aacffc5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d3c4075b-78ba-4fe0-9c8d-5a3ae8ca2085",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
