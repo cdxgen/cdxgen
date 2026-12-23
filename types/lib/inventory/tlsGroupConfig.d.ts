@@ -46,6 +46,7 @@
  * nginx session ticket key, a related-crypto-material component naming
  * the file - never its value.
  */
+import "../core/directoryOrder.js";
 /**
  * Reads what an absolute openssl.cnf `.include` path names inside an
  * unpacked root file system: the file, or the `.cnf` and `.conf` files of a

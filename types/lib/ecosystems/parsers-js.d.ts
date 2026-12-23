@@ -1,3 +1,4 @@
+import "../core/directoryOrder.js";
 import { Buffer } from "node:buffer";
 /**
  * Whether a package.json path is the manifest at the root of an installed

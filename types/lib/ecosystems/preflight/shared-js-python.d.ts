@@ -3,6 +3,7 @@
  * configuration files a tool reads, its flags and variables, and deciding
  * whether a configured location is trusted.
  */
+import "../../core/directoryOrder.js";
 /** A configuration that cannot be shown safe. The message is printed. */
 export declare class Unverified extends Error {
 }

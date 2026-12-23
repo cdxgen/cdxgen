@@ -20,6 +20,7 @@
  * programs, and one that opens its own connections is not bound by the
  * settings.
  */
+import "../../core/directoryOrder.js";
 /**
  * Read a variable of the child process a check is for.
  *

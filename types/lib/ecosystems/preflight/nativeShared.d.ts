@@ -6,6 +6,7 @@
  * A file that is absent is nothing. A file that is there and cannot be read or
  * parsed raises `Unshowable`, which makes the check answer `unsafe`.
  */
+import "../../core/directoryOrder.js";
 /** Configuration that cannot be shown. The message is printed as the reason. */
 export declare class Unshowable extends Error {
 }

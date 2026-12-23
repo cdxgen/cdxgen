@@ -1,3 +1,4 @@
+import "../core/directoryOrder.js";
 import { redactHomePath } from "../core/paths.js";
 export { redactHomePath };
 /**

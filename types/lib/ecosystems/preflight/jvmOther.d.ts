@@ -11,6 +11,7 @@
  * What this cannot cover for sbt: the build definition is a program, and it
  * can open its own connections or replace the resolvers after the override.
  */
+import "../../core/directoryOrder.js";
 /**
  * The pre-flight check of `sbt`.
  *

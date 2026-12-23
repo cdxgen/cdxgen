@@ -1,3 +1,4 @@
+import "../core/directoryOrder.js";
 /**
  * Git executable name used for all git invocations, overridable via GIT_CMD.
  *

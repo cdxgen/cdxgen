@@ -9,6 +9,7 @@
  * manifests sit, the scan root first, and ties keep the ecosystem order the
  * scan ran in.
  */
+import "../core/directoryOrder.js";
 /**
  * How deep the shallowest manifest of an ecosystem sits under a scan root:
  * 0 for one at the root itself, `Infinity` when there is none (or the

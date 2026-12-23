@@ -20,6 +20,7 @@
  * are never logged, and no environment reference in a project file is
  * expanded into anything that leaves this module.
  */
+import "../core/directoryOrder.js";
 /**
  * What a registry setting points at.
  *

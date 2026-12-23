@@ -1,3 +1,4 @@
+import "../core/directoryOrder.js";
 /**
  * Parse an Elm project from its 0.19 `elm.json`.
  *

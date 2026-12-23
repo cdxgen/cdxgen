@@ -1,3 +1,4 @@
+import "../core/directoryOrder.js";
 /**
  * List the CycloneDX JSON documents a jar carries under META-INF/sbom.
  *

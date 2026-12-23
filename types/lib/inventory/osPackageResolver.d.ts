@@ -1,3 +1,4 @@
+import "../core/directoryOrder.js";
 /**
  * Reset all OS package resolver caches. Exported for unit tests only.
  */

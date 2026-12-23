@@ -6,6 +6,7 @@
  * for the cache directory. The cache layout is:
  *   <cacheDir>/cdxrs-fetch/<host>/<hash>.json
  */
+import "../core/directoryOrder.js";
 /**
  * Gather statistics about the fetch cache.
  *

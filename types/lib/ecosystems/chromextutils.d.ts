@@ -1,3 +1,4 @@
+import "../core/directoryOrder.js";
 /**
  * The purl type for Chrome extensions as defined by the packageurl spec.
  */

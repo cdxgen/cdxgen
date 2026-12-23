@@ -1,3 +1,4 @@
+import "../core/directoryOrder.js";
 import { Buffer } from "node:buffer";
 /** True when the current operating system is Windows. */
 export declare const isWin: boolean;

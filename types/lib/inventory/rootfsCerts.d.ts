@@ -1,3 +1,4 @@
+import "../core/directoryOrder.js";
 export declare const ROOTFS_CERT_LIMITS: Readonly<{
     maxFileBytes: number;
     maxFiles: 20000;

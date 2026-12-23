@@ -1,3 +1,4 @@
+import "./directoryOrder.js";
 /**
  * Longest exclude or include pattern cdxgen accepts from an untrusted source,
  * such as a server request or a config file in the scanned directory.

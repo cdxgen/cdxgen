@@ -1,3 +1,4 @@
+import "../core/directoryOrder.js";
 /**
  * Forget every memoised lookup. A long-lived process (server mode) calls this
  * per scan so that artifacts a build downloaded in the meantime are found, and

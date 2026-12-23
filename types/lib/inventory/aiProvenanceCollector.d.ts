@@ -1,3 +1,4 @@
+import "../core/directoryOrder.js";
 /**
  * Collects and evaluates signals indicating the presence/use of AI coding agents, assistants, or LLMs.
  *

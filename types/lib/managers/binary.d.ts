@@ -1,3 +1,4 @@
+import "../core/directoryOrder.js";
 /**
  * Look up plugin manifest entries for the given tool names and return their
  * CycloneDX tool component objects, de-duplicated by bom-ref.

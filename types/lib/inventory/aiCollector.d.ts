@@ -1,3 +1,4 @@
+import "../core/directoryOrder.js";
 export declare const defaultServiceNameForProvider: (provider: any) => string;
 /**
  * The bom-ref the source collectors give the service of a provider, so a

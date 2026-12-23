@@ -1,3 +1,4 @@
+import "../core/directoryOrder.js";
 import { stripTrailingSlashes } from "../core/paths.js";
 export declare function getDirectAiInventoryType(path: any, options: any): string | undefined;
 /**

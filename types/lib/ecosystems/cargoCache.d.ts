@@ -1,3 +1,4 @@
+import "../core/directoryOrder.js";
 export type CargoCacheMetadata = {
     /**
      * Crate description.

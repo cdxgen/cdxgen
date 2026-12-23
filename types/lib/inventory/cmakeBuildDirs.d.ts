@@ -5,6 +5,7 @@
  * `CMakeCache.txt` and for the compilation database, so both search the same
  * places in the same order.
  */
+import "../core/directoryOrder.js";
 /**
  * Whether `child` is `parent` or inside it. Only a whole `..` segment leaves
  * the parent: an entry named `..name` is inside it.

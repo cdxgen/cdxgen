@@ -1,3 +1,4 @@
+import "../core/directoryOrder.js";
 /**
  * The .NET runtime a framework-dependent dosai needs, read from the error the
  * .NET host prints when it refuses to start dosai.

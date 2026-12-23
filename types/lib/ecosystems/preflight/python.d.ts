@@ -7,5 +7,5 @@
  * enough to leak. uv asks its indexes in order until one has the package.
  * Poetry, pdm and pipenv have their own source lists.
  */
-export {};
+import "../../core/directoryOrder.js";
 //# sourceMappingURL=python.d.ts.map

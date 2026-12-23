@@ -1,3 +1,4 @@
+import "../core/directoryOrder.js";
 /**
  * Resolves the local Cargo registry cache directory from the `CARGO_CACHE_DIR`
  * or `CARGO_HOME` environment variables, falling back to `~/.cargo/registry/cache`.

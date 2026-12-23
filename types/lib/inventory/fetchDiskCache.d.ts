@@ -32,6 +32,7 @@
  * is cdxgen's own, and its files are written as cdxrs writes them, without an
  * activity record per entry.
  */
+import "../core/directoryOrder.js";
 export type DiskCacheKey = {
     /**
      * Request URL.

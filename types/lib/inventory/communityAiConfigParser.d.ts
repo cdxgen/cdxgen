@@ -1,3 +1,4 @@
+import "../core/directoryOrder.js";
 /**
  * Parser object for community AI assistant configuration files.
  *

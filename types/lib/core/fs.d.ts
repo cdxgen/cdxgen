@@ -1,3 +1,4 @@
+import "./directoryOrder.js";
 import { Buffer } from "node:buffer";
 /**
  * Safely check if a file path exists without crashing due to a lack of permissions

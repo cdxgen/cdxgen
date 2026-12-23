@@ -14,6 +14,7 @@
  * NVIDIA or EDG driver outside the project that is found on the PATH or named
  * by an absolute path in one of the PATH's directories).
  */
+import "../core/directoryOrder.js";
 /**
  * The empty build context, for scans that are not of a source tree.
  *

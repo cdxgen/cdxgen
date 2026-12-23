@@ -1,3 +1,4 @@
+import "../core/directoryOrder.js";
 import { isProjectToolingAllowed } from "../core/projectTooling.js";
 export { isProjectToolingAllowed };
 /**

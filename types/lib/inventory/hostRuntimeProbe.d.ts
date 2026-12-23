@@ -1,3 +1,4 @@
+import "../core/directoryOrder.js";
 export declare function listDirectory(directory: any): any;
 export declare function isDirectory(path: any): any;
 /**

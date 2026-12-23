@@ -1,3 +1,4 @@
+import "../core/directoryOrder.js";
 /**
  * Where an agent artifact (a skill, plugin, subagent, command, hook file or
  * MCP server) came from, whichever discovery path found it.

@@ -1,3 +1,4 @@
+import "../core/directoryOrder.js";
 /**
  * Discover and parse embedded SBOMs from installed distribution metadata
  * directories and wheel files, per PEP 770. Returns merged components,

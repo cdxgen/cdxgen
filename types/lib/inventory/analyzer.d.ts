@@ -1,3 +1,4 @@
+import "../core/directoryOrder.js";
 /**
  * Parse a single file and return its imports/exports as isolated objects,
  * without mutating shared state. Intended for parallel execution.

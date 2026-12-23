@@ -1,3 +1,4 @@
+import "../core/directoryOrder.js";
 import { Purl } from "@cdxgen/cdx-purl";
 /** Warning emitted for repository URLs resolved from untrusted package registry metadata. */
 export declare const PURL_REGISTRY_LOOKUP_WARNING = "Resolved repository URL from package registry metadata. This source can be inaccurate or malicious; review before trusting results.";
