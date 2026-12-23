@@ -1,0 +1,31 @@
+test/data/internal-packages/huggingface/model/README.md
+  s_0006fa0aacffc5::t_44496cfc80c642 1
+test/data/internal-packages/huggingface/model/expect.json
+  s_0006fa0aacffc5::t_79f74988a32e43 14
+test/data/internal-packages/huggingface/model/responses.json
+  s_0006fa0aacffc5::t_706c0cf7f2ae88 1-29
+test/data/internal-packages/npm/npmrc-scope/expect.json
+  s_0006fa0aacffc5::t_abb4e69500c796 16-19
+test/data/internal-packages/pypi/import-only/expect.json
+  s_0006fa0aacffc5::t_047e72a886bc90 18-19
+test/data/internal-packages/swift/resolved/expect.json
+  s_0006fa0aacffc5::t_c9c4dee1a06679 9-10
+test/internal-packages/fixtures.poku.js
+  s_0006fa0aacffc5::t_a1242e7a4e18e5 87
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "03589b4e1d8904a5dc2c22bf38e9da696b669e04",
+  "prompts": {},
+  "sessions": {
+    "s_0006fa0aacffc5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d3c4075b-78ba-4fe0-9c8d-5a3ae8ca2085",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
