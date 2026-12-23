@@ -1,0 +1,365 @@
+test/data/internal-packages/cargo/registry-and-plain/.cargo/config.toml
+  s_0006fa0aacffc5::t_fdf8bf667542ac 1-2
+test/data/internal-packages/cargo/registry-and-plain/Cargo.lock
+  s_0006fa0aacffc5::t_e804e03de47934 1-24
+test/data/internal-packages/cargo/registry-and-plain/Cargo.toml
+  s_0006fa0aacffc5::t_f79b6b950a29cb 1-9
+test/data/internal-packages/cargo/registry-and-plain/README.md
+  s_0006fa0aacffc5::t_9e11409bfb6a2f 1
+test/data/internal-packages/cargo/registry-and-plain/expect.json
+  s_0006fa0aacffc5::t_4b9b5e297a6956 1-19
+test/data/internal-packages/cocoapods/private-pod/Podfile
+  s_0006fa0aacffc5::t_832f249a87a915 1-5
+test/data/internal-packages/cocoapods/private-pod/Podfile.lock
+  s_0006fa0aacffc5::t_ed11202801e01e 1-19
+test/data/internal-packages/cocoapods/private-pod/README.md
+  s_0006fa0aacffc5::t_540ba21ce16f91 1
+test/data/internal-packages/cocoapods/private-pod/expect.json
+  s_0006fa0aacffc5::t_85143dbdf98968 1-16
+test/data/internal-packages/composer/canonical-repository/README.md
+  s_0006fa0aacffc5::t_611b16dfee9ff6 1
+test/data/internal-packages/composer/canonical-repository/composer.json
+  s_0006fa0aacffc5::t_913eeff905424b 1-17
+test/data/internal-packages/composer/canonical-repository/composer.lock
+  s_0006fa0aacffc5::t_f48c1cda4e2fc8 1-16
+test/data/internal-packages/composer/canonical-repository/expect.json
+  s_0006fa0aacffc5::t_511121fb2a2c8e 1-18
+test/data/internal-packages/composer/packagist-disabled/README.md
+  s_0006fa0aacffc5::t_8d7c1455f8bc44 1
+test/data/internal-packages/composer/packagist-disabled/composer.json
+  s_0006fa0aacffc5::t_f01af0688aeb8b 1-20
+test/data/internal-packages/composer/packagist-disabled/composer.lock
+  s_0006fa0aacffc5::t_d789840bad8a32 1-16
+test/data/internal-packages/composer/packagist-disabled/expect.json
+  s_0006fa0aacffc5::t_5628e7ba90bb9b 1-18
+test/data/internal-packages/containers/manifest-image/README.md
+  s_0006fa0aacffc5::t_1895d5b46bc812 1
+test/data/internal-packages/containers/manifest-image/deployment.yaml
+  s_0006fa0aacffc5::t_16835cf02a68c5 1-16
+test/data/internal-packages/containers/manifest-image/expect.json
+  s_0006fa0aacffc5::t_56a42eb022d89d 1-18
+test/data/internal-packages/dart/hosted/README.md
+  s_0006fa0aacffc5::t_07cbe2b5cc27c3 1
+test/data/internal-packages/dart/hosted/expect.json
+  s_0006fa0aacffc5::t_fc85a6d3afe2c9 1-14
+test/data/internal-packages/dart/hosted/pubspec.lock
+  s_0006fa0aacffc5::t_4facc5cd71a142 1-17
+test/data/internal-packages/dart/hosted/pubspec.yaml
+  s_0006fa0aacffc5::t_20683f283723a8 1-4
+test/data/internal-packages/deno/jsr-specifier/README.md
+  s_0006fa0aacffc5::t_34b374bca51f8d 1
+test/data/internal-packages/deno/jsr-specifier/deno.json
+  s_0006fa0aacffc5::t_807ed940af40c1 1-6
+test/data/internal-packages/deno/jsr-specifier/deno.lock
+  s_0006fa0aacffc5::t_93d776c9c7ba0f 1-15
+test/data/internal-packages/deno/jsr-specifier/expect.json
+  s_0006fa0aacffc5::t_af268628485ed5 1-16
+test/data/internal-packages/elm/package/README.md
+  s_0006fa0aacffc5::t_a5b0072fdd438d 1
+test/data/internal-packages/elm/package/elm.json
+  s_0006fa0aacffc5::t_e90a66dd9edfff 1-18
+test/data/internal-packages/elm/package/expect.json
+  s_0006fa0aacffc5::t_c7b7a10a2cfe03 1-14
+test/data/internal-packages/gem/source-block/Gemfile
+  s_0006fa0aacffc5::t_43ff86bae7dfba 1-7
+test/data/internal-packages/gem/source-block/Gemfile.lock
+  s_0006fa0aacffc5::t_c75ea23f110338 1-19
+test/data/internal-packages/gem/source-block/README.md
+  s_0006fa0aacffc5::t_9f7d5ab36b29ba 1
+test/data/internal-packages/gem/source-block/expect.json
+  s_0006fa0aacffc5::t_262e8aeb7e0cc0 1-17
+test/data/internal-packages/gem/two-global-sources/Gemfile
+  s_0006fa0aacffc5::t_749eb159d246ec 1-5
+test/data/internal-packages/gem/two-global-sources/Gemfile.lock
+  s_0006fa0aacffc5::t_9571517bc9acb7 1-16
+test/data/internal-packages/gem/two-global-sources/README.md
+  s_0006fa0aacffc5::t_3ceea7c5f3ab88 1
+test/data/internal-packages/gem/two-global-sources/expect.json
+  s_0006fa0aacffc5::t_eeb27d24a35d73 1-18
+test/data/internal-packages/github/git-dependency/Package.resolved
+  s_0006fa0aacffc5::t_47fbcc0ba4aabb 1-23
+test/data/internal-packages/github/git-dependency/README.md
+  s_0006fa0aacffc5::t_5af501fdbbf83c 1
+test/data/internal-packages/github/git-dependency/expect.json
+  s_0006fa0aacffc5::t_ac7f58d6ddd179 1-15
+test/data/internal-packages/go/gonoproxy/README.md
+  s_0006fa0aacffc5::t_22d6edb9831895 1
+test/data/internal-packages/go/gonoproxy/expect.json
+  s_0006fa0aacffc5::t_b86b8359d36d52 1-19
+test/data/internal-packages/go/gonoproxy/go.mod
+  s_0006fa0aacffc5::t_943033f99bc19d 1-9
+test/data/internal-packages/go/gonoproxy/go.sum
+  s_0006fa0aacffc5::t_9354ffe34f7d4f 1-3
+test/data/internal-packages/go/gonosumdb/README.md
+  s_0006fa0aacffc5::t_3a5b55151dd20e 1
+test/data/internal-packages/go/gonosumdb/expect.json
+  s_0006fa0aacffc5::t_15d9003df223c8 1-19
+test/data/internal-packages/go/gonosumdb/go.mod
+  s_0006fa0aacffc5::t_235381354646e2 1-9
+test/data/internal-packages/go/gonosumdb/go.sum
+  s_0006fa0aacffc5::t_67a6fda6f878f3 1-3
+test/data/internal-packages/go/goprivate/README.md
+  s_0006fa0aacffc5::t_db7d5d7c7cfb69 1
+test/data/internal-packages/go/goprivate/expect.json
+  s_0006fa0aacffc5::t_d35d70427c00fa 1-19
+test/data/internal-packages/go/goprivate/go.mod
+  s_0006fa0aacffc5::t_90e8ddd30f3920 1-9
+test/data/internal-packages/go/goprivate/go.sum
+  s_0006fa0aacffc5::t_364bad19835784 1-3
+test/data/internal-packages/go/private-module/README.md
+  s_0006fa0aacffc5::t_d3c62c7fb8085c 1
+test/data/internal-packages/go/private-module/expect.json
+  s_0006fa0aacffc5::t_7ceb3e6b007f9f 1-17
+test/data/internal-packages/go/private-module/go.mod
+  s_0006fa0aacffc5::t_b5ca448293a419 1-9
+test/data/internal-packages/go/private-module/go.sum
+  s_0006fa0aacffc5::t_c5c545a35cde48 1-3
+test/data/internal-packages/huggingface/model/README.md
+  s_0006fa0aacffc5::t_17ac172d5162ca 1
+test/data/internal-packages/huggingface/model/expect.json
+  s_0006fa0aacffc5::t_b5dff9d1c6aa97 1-18
+test/data/internal-packages/huggingface/model/model/README.md
+  s_0006fa0aacffc5::t_683e5ab822409b 1-8
+test/data/internal-packages/huggingface/model/model/adapter_config.json
+  s_0006fa0aacffc5::t_93715ee974c2c4 1-4
+test/data/internal-packages/huggingface/model/model/config.json
+  s_0006fa0aacffc5::t_18f61277f6f4e7 1-3
+test/data/internal-packages/jvm-other/clojure/README.md
+  s_0006fa0aacffc5::t_e96216504fdb06 1
+test/data/internal-packages/jvm-other/clojure/deps.edn
+  s_0006fa0aacffc5::t_90307b57e93be3 1-2
+test/data/internal-packages/jvm-other/clojure/expect.json
+  s_0006fa0aacffc5::t_9def3d84a14720 1-17
+test/data/internal-packages/jvm-other/mill/README.md
+  s_0006fa0aacffc5::t_5907634f794ba8 1
+test/data/internal-packages/jvm-other/mill/build.sc
+  s_0006fa0aacffc5::t_15c427219f9990 1-6
+test/data/internal-packages/jvm-other/mill/expect.json
+  s_0006fa0aacffc5::t_174fc6a5da00b2 1-17
+test/data/internal-packages/jvm-other/sbt/README.md
+  s_0006fa0aacffc5::t_e936b68d3fb3ad 1
+test/data/internal-packages/jvm-other/sbt/build.sbt
+  s_0006fa0aacffc5::t_d3223e965f537e 1-2
+test/data/internal-packages/jvm-other/sbt/expect.json
+  s_0006fa0aacffc5::t_b0b630ca44b837 1-17
+test/data/internal-packages/jvm-other/sbt/project/build.properties
+  s_0006fa0aacffc5::t_fd7c39b12c2248 1
+test/data/internal-packages/lookalike/acme-client/README.md
+  s_0006fa0aacffc5::t_4049391350f517 1
+test/data/internal-packages/lookalike/acme-client/expect.json
+  s_0006fa0aacffc5::t_d9fa9356149363 1-16
+test/data/internal-packages/lookalike/acme-client/package-lock.json
+  s_0006fa0aacffc5::t_999eb0ac1909ce 1-19
+test/data/internal-packages/lookalike/acme-client/package.json
+  s_0006fa0aacffc5::t_6638bcaffc81f9 1-7
+test/data/internal-packages/lookalike/acme-client/responses.json
+  s_0006fa0aacffc5::t_e90dfed39f7df8 1-44
+test/data/internal-packages/lookalike/left-pad/README.md
+  s_0006fa0aacffc5::t_52099e9b629a8e 1
+test/data/internal-packages/lookalike/left-pad/expect.json
+  s_0006fa0aacffc5::t_61dfcdb4ebff23 1-16
+test/data/internal-packages/lookalike/left-pad/package-lock.json
+  s_0006fa0aacffc5::t_b24c0e2fa8c81f 1-19
+test/data/internal-packages/lookalike/left-pad/package.json
+  s_0006fa0aacffc5::t_900b0a25f800d1 1-7
+test/data/internal-packages/lookalike/left-pad/responses.json
+  s_0006fa0aacffc5::t_1a06a7df75e265 1-45
+test/data/internal-packages/maven/gradle-plugin/README.md
+  s_0006fa0aacffc5::t_6cd73eb0bbbd75 1
+test/data/internal-packages/maven/gradle-plugin/build.gradle
+  s_0006fa0aacffc5::t_d30b3ab96c4094 1-12
+test/data/internal-packages/maven/gradle-plugin/expect.json
+  s_0006fa0aacffc5::t_372ae54cbbeef1 1-18
+test/data/internal-packages/maven/gradle-plugin/settings.gradle
+  s_0006fa0aacffc5::t_90b7eaad6fdad8 1
+test/data/internal-packages/maven/parent-and-bom/README.md
+  s_0006fa0aacffc5::t_d3c2ad0c10e657 1
+test/data/internal-packages/maven/parent-and-bom/expect.json
+  s_0006fa0aacffc5::t_1a04c2d69e83cc 1-18
+test/data/internal-packages/maven/parent-and-bom/pom.xml
+  s_0006fa0aacffc5::t_a009371ed980b8 1-13
+test/data/internal-packages/maven/unidentified-jar/README.md
+  s_0006fa0aacffc5::t_cb5440208deb28 1
+test/data/internal-packages/maven/unidentified-jar/expect.json
+  s_0006fa0aacffc5::t_0001e60def85c6 1-17
+test/data/internal-packages/maven/unidentified-jar/jar-contents/META-INF/MANIFEST.MF
+  s_0006fa0aacffc5::t_aadbab54670e14 1
+test/data/internal-packages/maven/unidentified-jar/jar-contents/legacy.txt
+  s_0006fa0aacffc5::t_89e723f03d2259 1
+test/data/internal-packages/monorepo/mixed/README.md
+  s_0006fa0aacffc5::t_bac2f307594282 1
+test/data/internal-packages/monorepo/mixed/api/pyproject.toml
+  s_0006fa0aacffc5::t_f8bbe48ee5fcf1 1-12
+test/data/internal-packages/monorepo/mixed/api/uv.lock
+  s_0006fa0aacffc5::t_d2a43875d615d9 1-12
+test/data/internal-packages/monorepo/mixed/expect.json
+  s_0006fa0aacffc5::t_c17ddd53224124 1-32
+test/data/internal-packages/monorepo/mixed/service/pom.xml
+  s_0006fa0aacffc5::t_34af9c73d9bf46 1-8
+test/data/internal-packages/monorepo/mixed/web/.npmrc
+  s_0006fa0aacffc5::t_0d5a79ad302a6b 1
+test/data/internal-packages/monorepo/mixed/web/package-lock.json
+  s_0006fa0aacffc5::t_d2789607b4fea5 1-25
+test/data/internal-packages/monorepo/mixed/web/package.json
+  s_0006fa0aacffc5::t_7be25f2f4135a6 1-8
+test/data/internal-packages/monorepo/mixed/worker/go.mod
+  s_0006fa0aacffc5::t_3a30239eab96db 1-8
+test/data/internal-packages/monorepo/mixed/worker/go.sum
+  s_0006fa0aacffc5::t_4caccc32c93955 1-2
+test/data/internal-packages/npm/bunfig-scope/README.md
+  s_0006fa0aacffc5::t_1e6c69b756db12 1
+test/data/internal-packages/npm/bunfig-scope/bun.lock
+  s_0006fa0aacffc5::t_8e90bd50bda3b2 1-26
+test/data/internal-packages/npm/bunfig-scope/bunfig.toml
+  s_0006fa0aacffc5::t_d7a8384aa4ae60 1-2
+test/data/internal-packages/npm/bunfig-scope/expect.json
+  s_0006fa0aacffc5::t_efab7fe9b6e6bc 1-17
+test/data/internal-packages/npm/bunfig-scope/package.json
+  s_0006fa0aacffc5::t_624dc6954b017f 1-8
+test/data/internal-packages/npm/npmrc-scope/.npmrc
+  s_0006fa0aacffc5::t_dde8c19e22196e 1
+test/data/internal-packages/npm/npmrc-scope/README.md
+  s_0006fa0aacffc5::t_ff70466baa0b70 1
+test/data/internal-packages/npm/npmrc-scope/expect.json
+  s_0006fa0aacffc5::t_9596cbb98e21c3 1-17
+test/data/internal-packages/npm/npmrc-scope/package-lock.json
+  s_0006fa0aacffc5::t_077f6842da950c 1-25
+test/data/internal-packages/npm/npmrc-scope/package.json
+  s_0006fa0aacffc5::t_0a0aa6bce6dda7 1-8
+test/data/internal-packages/npm/pnpm-lock/README.md
+  s_0006fa0aacffc5::t_3ada708b318d37 1
+test/data/internal-packages/npm/pnpm-lock/expect.json
+  s_0006fa0aacffc5::t_41025fc7b8dcdf 1-18
+test/data/internal-packages/npm/pnpm-lock/package.json
+  s_0006fa0aacffc5::t_79ab49fdf79ef3 1-9
+test/data/internal-packages/npm/pnpm-lock/pnpm-lock.yaml
+  s_0006fa0aacffc5::t_0d820f3f8ecc0b 1-34
+test/data/internal-packages/npm/resolved-trusted/README.md
+  s_0006fa0aacffc5::t_a8ddd66aabdd4c 1
+test/data/internal-packages/npm/resolved-trusted/expect.json
+  s_0006fa0aacffc5::t_f31b7f9408f6f9 1-18
+test/data/internal-packages/npm/resolved-trusted/package-lock.json
+  s_0006fa0aacffc5::t_882f74e384d457 1-25
+test/data/internal-packages/npm/resolved-trusted/package.json
+  s_0006fa0aacffc5::t_4609a8b4c54a58 1-8
+test/data/internal-packages/npm/scopes-and-aliases/README.md
+  s_0006fa0aacffc5::t_e84d6bd21bfe55 1
+test/data/internal-packages/npm/scopes-and-aliases/expect.json
+  s_0006fa0aacffc5::t_43b9e5bcd5dd85 1-23
+test/data/internal-packages/npm/scopes-and-aliases/package-lock.json
+  s_0006fa0aacffc5::t_369cea65fa8af3 1-51
+test/data/internal-packages/npm/scopes-and-aliases/package.json
+  s_0006fa0aacffc5::t_6dd620635a6aef 1-15
+test/data/internal-packages/npm/scopes-and-aliases/packages/web/package.json
+  s_0006fa0aacffc5::t_71c980ad322f7d 1-4
+test/data/internal-packages/npm/yarnrc-scope/.yarnrc.yml
+  s_0006fa0aacffc5::t_4744fc8d2141b7 1-3
+test/data/internal-packages/npm/yarnrc-scope/README.md
+  s_0006fa0aacffc5::t_3c81050772106e 1
+test/data/internal-packages/npm/yarnrc-scope/expect.json
+  s_0006fa0aacffc5::t_a4837b985e2368 1-17
+test/data/internal-packages/npm/yarnrc-scope/package.json
+  s_0006fa0aacffc5::t_eb429484e99a65 1-9
+test/data/internal-packages/npm/yarnrc-scope/yarn.lock
+  s_0006fa0aacffc5::t_ea54b7763a51ea 1-26
+test/data/internal-packages/nuget/no-mapping/README.md
+  s_0006fa0aacffc5::t_8df9a56c6c320a 1
+test/data/internal-packages/nuget/no-mapping/app.csproj
+  s_0006fa0aacffc5::t_f43506c2337290 1-7
+test/data/internal-packages/nuget/no-mapping/expect.json
+  s_0006fa0aacffc5::t_b8b3630bb66f53 1-18
+test/data/internal-packages/nuget/no-mapping/nuget.config
+  s_0006fa0aacffc5::t_d1666d138a1b95 1-8
+test/data/internal-packages/nuget/no-mapping/packages.lock.json
+  s_0006fa0aacffc5::t_82c96c8e76dc66 1-19
+test/data/internal-packages/nuget/source-mapping/README.md
+  s_0006fa0aacffc5::t_8003175fe8a28f 1
+test/data/internal-packages/nuget/source-mapping/app.csproj
+  s_0006fa0aacffc5::t_b1983034b6b6c8 1-7
+test/data/internal-packages/nuget/source-mapping/expect.json
+  s_0006fa0aacffc5::t_e57d3d4dde92db 1-17
+test/data/internal-packages/nuget/source-mapping/nuget.config
+  s_0006fa0aacffc5::t_a4ee40f6523159 1-12
+test/data/internal-packages/nuget/source-mapping/packages.lock.json
+  s_0006fa0aacffc5::t_de282e8bed0d83 1-19
+test/data/internal-packages/pypi/import-only/README.md
+  s_0006fa0aacffc5::t_90738ca41095e9 1
+test/data/internal-packages/pypi/import-only/app.py
+  s_0006fa0aacffc5::t_c6648ac4f82011 1-4
+test/data/internal-packages/pypi/import-only/expect.json
+  s_0006fa0aacffc5::t_289955da30905f 1-19
+test/data/internal-packages/pypi/pdm-include/README.md
+  s_0006fa0aacffc5::t_645627cce1c950 1
+test/data/internal-packages/pypi/pdm-include/expect.json
+  s_0006fa0aacffc5::t_ae536fdafc59b8 1-17
+test/data/internal-packages/pypi/pdm-include/pdm.lock
+  s_0006fa0aacffc5::t_b65f66480422d4 1-10
+test/data/internal-packages/pypi/pdm-include/pyproject.toml
+  s_0006fa0aacffc5::t_cfb23df8e75d3d 1-9
+test/data/internal-packages/pypi/pipfile-index/Pipfile
+  s_0006fa0aacffc5::t_6c1494ff03bd19 1-13
+test/data/internal-packages/pypi/pipfile-index/Pipfile.lock
+  s_0006fa0aacffc5::t_1a15508b34ca56 1-25
+test/data/internal-packages/pypi/pipfile-index/README.md
+  s_0006fa0aacffc5::t_369e781278489f 1
+test/data/internal-packages/pypi/pipfile-index/expect.json
+  s_0006fa0aacffc5::t_d1c094df2046e1 1-17
+test/data/internal-packages/pypi/poetry-source/README.md
+  s_0006fa0aacffc5::t_fdbf30569b5654 1
+test/data/internal-packages/pypi/poetry-source/expect.json
+  s_0006fa0aacffc5::t_5a2c3b3f05de81 1-17
+test/data/internal-packages/pypi/poetry-source/poetry.lock
+  s_0006fa0aacffc5::t_b19c367224c89d 1-23
+test/data/internal-packages/pypi/poetry-source/pyproject.toml
+  s_0006fa0aacffc5::t_84e1f00ca2c5c1 1-15
+test/data/internal-packages/pypi/requirements-extra-index/README.md
+  s_0006fa0aacffc5::t_82ed0b3eadd52f 1
+test/data/internal-packages/pypi/requirements-extra-index/expect.json
+  s_0006fa0aacffc5::t_6c47f39778e80a 1-18
+test/data/internal-packages/pypi/requirements-extra-index/requirements.txt
+  s_0006fa0aacffc5::t_2106991f2db34a 1-3
+test/data/internal-packages/pypi/requirements/README.md
+  s_0006fa0aacffc5::t_948691fc428f4d 1
+test/data/internal-packages/pypi/requirements/expect.json
+  s_0006fa0aacffc5::t_20bae4da7371d4 1-18
+test/data/internal-packages/pypi/requirements/requirements.txt
+  s_0006fa0aacffc5::t_35effa7487ec36 1-4
+test/data/internal-packages/pypi/uv-index/README.md
+  s_0006fa0aacffc5::t_4b136f6deed5ab 1
+test/data/internal-packages/pypi/uv-index/expect.json
+  s_0006fa0aacffc5::t_72de4d05618cd7 1-17
+test/data/internal-packages/pypi/uv-index/pyproject.toml
+  s_0006fa0aacffc5::t_b55f042a9ae1dc 1-12
+test/data/internal-packages/pypi/uv-index/uv.lock
+  s_0006fa0aacffc5::t_96db2f71490f15 1-18
+test/data/internal-packages/swift/resolved/Package.resolved
+  s_0006fa0aacffc5::t_77852162e49a53 1-23
+test/data/internal-packages/swift/resolved/README.md
+  s_0006fa0aacffc5::t_3215448ab6a96f 1
+test/data/internal-packages/swift/resolved/expect.json
+  s_0006fa0aacffc5::t_e191a1c329cb53 1-16
+test/data/internal-packages/terraform/module-and-provider/README.md
+  s_0006fa0aacffc5::t_6effb3790fff33 1
+test/data/internal-packages/terraform/module-and-provider/expect.json
+  s_0006fa0aacffc5::t_2e4ce1b97ae592 1-15
+test/data/internal-packages/terraform/module-and-provider/main.tf
+  s_0006fa0aacffc5::t_13c71444cb7275 1-17
+test/internal-packages/fixtures.poku.js
+  s_0006fa0aacffc5::t_cdac7cf728d5fd 1-186
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "9f8b240f64d49cae0923cee0c54b6f982e74354c",
+  "prompts": {},
+  "sessions": {
+    "s_0006fa0aacffc5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d3c4075b-78ba-4fe0-9c8d-5a3ae8ca2085",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
