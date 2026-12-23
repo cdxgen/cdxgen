@@ -170,30 +170,30 @@ const strictArgs = [
   "strict",
 ];
 
-it(
-  "exits 6 after writing the BOM when strict skips a tool",
-  () => {
-    const control = scan([]);
-    assert.strictEqual(control.result.status, 0, control.result.stderr);
-    assert.ok(control.installed, "the control did not run npm install");
-    assert.strictEqual(control.report.policy.active, false);
-    assert.ok(!control.result.stderr.includes("Internal packages"));
+it("exits 6 after writing the BOM when strict skips a tool", () => {
+  // The stand-in for npm is a shell script.
+  if (process.platform === "win32") {
+    return;
+  }
+  const control = scan([]);
+  assert.strictEqual(control.result.status, 0, control.result.stderr);
+  assert.ok(control.installed, "the control did not run npm install");
+  assert.strictEqual(control.report.policy.active, false);
+  assert.ok(!control.result.stderr.includes("Internal packages"));
 
-    const strict = scan(strictArgs);
-    assert.strictEqual(strict.result.status, 6, strict.result.stderr);
-    assert.strictEqual(strict.installed, false);
-    assert.ok(strict.bom);
-    assert.strictEqual(strict.report.exitCode, 6);
-    assert.strictEqual(strict.report.tools[0].tool, "npm");
-    assert.ok(!JSON.stringify(strict.report).includes("cdxcanary"));
-    assert.match(strict.result.stderr, /Internal package policy strict/);
+  const strict = scan(strictArgs);
+  assert.strictEqual(strict.result.status, 6, strict.result.stderr);
+  assert.strictEqual(strict.installed, false);
+  assert.ok(strict.bom);
+  assert.strictEqual(strict.report.exitCode, 6);
+  assert.strictEqual(strict.report.tools[0].tool, "npm");
+  assert.ok(!JSON.stringify(strict.report).includes("cdxcanary"));
+  assert.match(strict.result.stderr, /Internal package policy strict/);
 
-    const safe = scan(strictArgs.slice(0, 2));
-    assert.strictEqual(safe.result.status, 0, safe.result.stderr);
-    assert.strictEqual(safe.installed, false);
-  },
-  { skip: process.platform === "win32" },
-);
+  const safe = scan(strictArgs.slice(0, 2));
+  assert.strictEqual(safe.result.status, 0, safe.result.stderr);
+  assert.strictEqual(safe.installed, false);
+});
 
 it("writes the egress report of a run that fails", () => {
   const report = join(root, "failed.json");
