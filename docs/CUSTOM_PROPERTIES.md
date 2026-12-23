@@ -1322,6 +1322,7 @@ These properties are safe for policy because they are small values, counts, cate
 
 `cdx:kosi:*` properties are emitted by `evinse -l kotlin` when the `kosi` helper is available. They are split between the root metadata component, dependency components, rendered `cryptographic-asset` components, and services.
 Use metadata-level values to judge the evidence run: helper and schema versions, the Kotlin version analysed, and the slice counters.
+The report the properties are read from can be [kept with `--semantics-slices-file`](EVINSE.md#keeping-the-kotlin-report-of-kosi).
 Use component-level values to judge dependency posture: data-flow categories and rules, per-component slice counts, whether a flow crosses a dependency boundary, how complete the recorded trace is, and whether the component's evidence survived call-graph reachability from the roots.
 Use crypto-asset and service values to judge CBOM and API pivots: asset form and resolution, related-material function, crypto flow shape, service protocol/resolution/client library, and endpoint framework/handler/authentication/media types.
 These properties are counts, categories, symbol names, and media types. They do not copy key material, plaintext, ciphertext, request values, or source contents into the BOM. Handler names and internal package paths can still reveal internal structure, so review an enriched BOM before sharing it outside the organization.
