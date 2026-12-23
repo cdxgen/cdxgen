@@ -685,7 +685,7 @@ export declare function attachSensitiveDataClassifications(servicesMap: Object, 
  * @param {Object} _purlLocationMap Object to track locations where purls are used
  * @param {Object} purlImportsMap Object to track package urls and their import aliases
  */
-export declare function collectDataFlowFrames(language: string, userDefinedTypesMap: Object, dataFlowSlice: Object, dbObjMap: Object, _purlLocationMap: Object, purlImportsMap: Object): Promise<{}>;
+export declare function collectDataFlowFrames(language: string, userDefinedTypesMap: Object, dataFlowSlice: Object, dbObjMap: Object, _purlLocationMap: Object, purlImportsMap: Object, classResolver: any): Promise<{}>;
 /**
  * Method to convert reachable slice into usable callstack frames and crypto components
  *
