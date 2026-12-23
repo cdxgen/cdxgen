@@ -11,8 +11,10 @@ import repl from "node:repl";
 import jsonata from "jsonata";
 
 import { applyOperatorToolingChoice } from "../lib/cli/cliOptions.js";
+import { startEnvironmentRun } from "../lib/cli/egressReport.js";
 import { createBom } from "../lib/cli/index.js";
 import { readEnvironmentVariable } from "../lib/core/activity.js";
+import { withPackagePolicy } from "../lib/core/packagePolicy.js";
 import { isSecureModeActive } from "../lib/core/projectTooling.js";
 import {
   getTmpDir,
@@ -76,6 +78,7 @@ import {
 } from "../lib/inventory/provenanceUtils.js";
 import { toCycloneDxLikeBom } from "../lib/inventory/spdxUtils.js";
 import { table } from "../lib/inventory/table.js";
+import { addImageScanTarget } from "../lib/managers/docker.js";
 import { getBomWithOras } from "../lib/managers/oci.js";
 import { validateBom } from "../lib/validator/bomValidator.js";
 
@@ -649,6 +652,7 @@ export const importSbom = async (sbomOrPath) => {
     printSummary(sbom);
   } else if (isSupportedSbomRegistryReference(importTarget)) {
     try {
+      addImageScanTarget(importTarget);
       sbom = await getBomWithOras(importTarget);
       sbomIs20 = false;
       importedBom20 = undefined;
@@ -706,6 +710,9 @@ if (process.argv.length > 2) {
   console.log("💭 Type .exit or press ctrl+d to close.");
 }
 
+// The session has one policy, built from the CDXGEN_INTERNAL_* variables.
+const packagePolicy = startEnvironmentRun("cdxi");
+
 const cdxgenRepl = repl.start(options);
 // A command that takes a while, such as .create, can end after the input has
 // closed, for example when the commands were piped in. Node.js ignores a prompt
@@ -748,7 +755,9 @@ cdxgenRepl.defineCommand("create", {
       argv: [],
       isSecureMode: isSecureModeActive(),
     });
-    const bomNSData = await createBom(sbomOrPath, createOptions);
+    const bomNSData = await withPackagePolicy(packagePolicy, () =>
+      createBom(sbomOrPath, createOptions),
+    );
     if (bomNSData?.bomJson) {
       sbom = bomNSData.bomJson;
       sbomIs20 = false;

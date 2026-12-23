@@ -8,6 +8,7 @@ import yargs from "yargs";
 import { hideBin } from "yargs/helpers";
 
 import { validateSpecVersion } from "../lib/cli/cliOptions.js";
+import { startEnvironmentRun } from "../lib/cli/egressReport.js";
 import { createDynamicBom } from "../lib/cli/index.js";
 import { invokedCommandPath } from "../lib/core/invocation.js";
 import { installConsoleShim, restoreConsole } from "../lib/core/ui.js";
@@ -262,6 +263,8 @@ const args = _yargs
     type: "boolean",
   })
   .wrap(Math.min(120, yargs().terminalWidth())).argv;
+
+startEnvironmentRun("tracebom");
 
 // stdout carries the payload and nothing else; every diagnostic goes to the
 // live region's stream. Without the shim a `--print`/`--json` document shares

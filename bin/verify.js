@@ -9,6 +9,7 @@ import process from "node:process";
 import yargs from "yargs";
 import { hideBin } from "yargs/helpers";
 
+import { startEnvironmentRun } from "../lib/cli/egressReport.js";
 import { readEnvironmentVariable } from "../lib/core/activity.js";
 import { escapeControlCharacters } from "../lib/core/text.js";
 import {
@@ -32,6 +33,7 @@ import {
   isCycloneDxBom,
 } from "../lib/inventory/bomUtils.js";
 import { isProtoBomPath } from "../lib/inventory/protobomLoader.js";
+import { addImageScanTarget } from "../lib/managers/docker.js";
 import { getBomWithOras } from "../lib/managers/oci.js";
 import { parseStrictJson } from "../lib/parsers/strictJson.js";
 
@@ -89,6 +91,13 @@ const args = _yargs
     description: "Show help",
   })
   .wrap(Math.min(120, yargs().terminalWidth())).argv;
+
+// The policy of the environment applies, and the registry of an image the
+// operator names may be asked about that image.
+const packagePolicy = startEnvironmentRun("cdx-verify");
+if (typeof args.input === "string") {
+  addImageScanTarget(args.input, packagePolicy);
+}
 
 if (args.help) {
   console.log(`${retrieveCdxgenVersion()}\n`);

@@ -143,8 +143,11 @@ export type BatchEntry = {
  * keyed by URL with the same entry shape, so callers do not know — and do not
  * need to know — which one ran.
  *
- * @param {Array<{url: string, accept?: string, authRealm?: string, responseType?: ("json"|"text"|"buffer"), headers?: Object, ambientGitHubAuth?: boolean}>} requests
- *   URLs to fetch. Duplicates are fine; they are coalesced. Set
+ * @param {Array<{url: string, accept?: string, authRealm?: string, responseType?: ("json"|"text"|"buffer"), headers?: Object, ambientGitHubAuth?: boolean, identifier?: {type: string, namespace?: string, name: string}}>} requests
+ *   URLs to fetch. `identifier` names the package the URL asks about. A request
+ *   that would tell an untrusted host an internal name is answered
+ *   `{ok: false, status: 451, definite: true, internal: true}` without
+ *   reaching the network or the disk cache. Duplicates are fine; they are coalesced. Set
  *   `ambientGitHubAuth` only on a URL cdxgen composed itself from the GitHub
  *   API base, never on one taken from the scanned project: it lets the
  *   request carry `GITHUB_TOKEN`.
@@ -161,6 +164,11 @@ export declare function prefetchJson(requests: Array<{
     responseType?: ("json" | "text" | "buffer");
     headers?: Object;
     ambientGitHubAuth?: boolean;
+    identifier?: {
+        type: string;
+        namespace?: string;
+        name: string;
+    };
 }>, options?: {
     timeoutMs?: number;
 }): Promise<Map<string, BatchEntry>>;
@@ -243,12 +251,13 @@ export declare function withHostRateLimit<T>(url: string, issue: (gate: Object) 
  * and the same miss was asked again on every pass.
  *
  * @param {string} url URL to request.
- * @param {Object} [options] `cdxgenAgent.get` options.
+ * @param {Object} [options] `cdxgenAgent.get` options, and `identifier`, the
+ *   package the URL asks about.
  * @returns {Promise<Object>} The response.
  * @throws {Error} The request's own error, or a 404-shaped error for a
  *   remembered miss, so the caller's `catch` runs as it would for the network.
  */
-export declare function gatedGet(url: string, options?: Object): Promise<Object>;
+export declare function gatedGet(url: string, { identifier, ...options }?: Object): Promise<Object>;
 /**
  * Read a prefetched response, or signal that the caller should fetch it itself.
  *

@@ -195,6 +195,10 @@ The server also refuses the following requests, whatever mode it runs in:
 
 `failOnError` never applies to server requests, so a failing scan returns an error to its client instead of stopping the server. A git clone that fails answers `500` with an `Unable to clone repository` error instead of an empty BOM. The BOM is serialized before the status line is sent, so a BOM that cannot be serialized (for example one larger than the JavaScript engine's maximum string length) answers `500` with an `Unable to serialize SBOM` error instead of leaving the request open. Repositories are cloned with `core.symlinks=false`, so a link in a cloned repository is checked out as a plain file and cannot point the scan at files on the server.
 
+### 5. Internal package names
+
+Start the server with `--internal-package-prefix` and `--internal-registry`, or the `CDXGEN_INTERNAL_*` variables, to keep your package names in. A request can add patterns with `internalPackagePrefix` and raise the level with `internalPackagePolicy`, and nothing else. Under `strict`, an incomplete scan answers `422` with the BOM in the `bom` field. See [Internal package names](INTERNAL_PACKAGES.md#server-mode).
+
 ## Health endpoint
 
 Use the /health endpoint to check if the SBOM server is up and running.

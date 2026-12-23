@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 
 import "../lib/core/directoryOrder.js";
+import "../lib/ecosystems/preflight/index.js";
 
 import { dirname } from "node:path";
 import process from "node:process";
@@ -15,6 +16,15 @@ import {
   timeBudgetUsageError,
 } from "../lib/audit/index.js";
 import { createProgressTracker } from "../lib/audit/progress.js";
+import {
+  environmentReportPath,
+  reportOnExit,
+} from "../lib/cli/egressReport.js";
+import { INTERNAL_PACKAGE_OPTIONS } from "../lib/core/internalPackageOptions.js";
+import {
+  createPackagePolicy,
+  withPackagePolicy,
+} from "../lib/core/packagePolicy.js";
 import {
   retrieveCdxgenVersion,
   safeExistsSync,
@@ -194,12 +204,55 @@ const args = yargs(hideBin(process.argv))
     }
     return true;
   })
+  .option(
+    "internal-package-prefix",
+    INTERNAL_PACKAGE_OPTIONS["internal-package-prefix"],
+  )
+  .option(
+    "internal-package-prefix-file",
+    INTERNAL_PACKAGE_OPTIONS["internal-package-prefix-file"],
+  )
+  .option("internal-registry", INTERNAL_PACKAGE_OPTIONS["internal-registry"])
+  .option(
+    "internal-package-policy",
+    INTERNAL_PACKAGE_OPTIONS["internal-package-policy"],
+  )
+  .option(
+    "internal-package-detect",
+    INTERNAL_PACKAGE_OPTIONS["internal-package-detect"],
+  )
+  .option("egress-report", INTERNAL_PACKAGE_OPTIONS["egress-report"])
   .completion("completion", "Generate bash/zsh completion")
   .epilogue("for documentation, visit https://cdxgen.github.io/cdxgen")
   .scriptName("cdx-audit")
   .version(retrieveCdxgenVersion())
   .help()
   .wrap(Math.min(120, yargs().terminalWidth())).argv;
+
+// One policy covers the whole run, built before anything is asked of a
+// registry so that a mistake in a pattern stops the run.
+// Everything cdx-audit scans is third-party code, so no host that such code
+// names is trusted.
+let packagePolicy;
+try {
+  packagePolicy = createPackagePolicy({
+    options: {
+      internalPackagePrefix: args.internalPackagePrefix,
+      internalPackagePrefixFile: args.internalPackagePrefixFile,
+      internalRegistry: args.internalRegistry,
+      internalPackagePolicy: args.internalPackagePolicy,
+      internalPackageDetect: args.internalPackageDetect,
+      secureMode: true,
+    },
+  });
+} catch (err) {
+  console.error(err.message);
+  process.exit(1);
+}
+reportOnExit(packagePolicy, {
+  command: "cdx-audit",
+  reportPath: args.egressReport || environmentReportPath(),
+});
 
 /**
  * Print or write rendered report output.
@@ -220,7 +273,7 @@ function writeOrPrint(output, outputPath) {
   safeWriteSync(outputPath, output);
 }
 
-(async () => {
+withPackagePolicy(packagePolicy, async () => {
   const progressTracker = createProgressTracker();
   try {
     const reportFile = args.reportFile || args.output;
@@ -274,4 +327,4 @@ function writeOrPrint(output, outputPath) {
   } finally {
     progressTracker.stop();
   }
-})();
+});

@@ -1,0 +1,116 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "cdxgen egress report",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "reportVersion",
+    "cdxgenVersion",
+    "command",
+    "policy",
+    "requests",
+    "suppressed",
+    "refused",
+    "tools"
+  ],
+  "properties": {
+    "reportVersion": { "const": 1 },
+    "cdxgenVersion": { "type": "string" },
+    "command": { "type": "string" },
+    "exitCode": { "type": "integer" },
+    "serverRequests": { "type": "integer", "minimum": 0 },
+    "policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "level",
+        "active",
+        "detect",
+        "patternCounts",
+        "invalidDetectedPatterns",
+        "trustedHostCount"
+      ],
+      "properties": {
+        "level": { "enum": ["metadata-only", "safe", "strict"] },
+        "active": { "type": "boolean" },
+        "detect": { "type": "boolean" },
+        "patternCounts": { "$ref": "#/definitions/counts" },
+        "invalidDetectedPatterns": { "type": "integer" },
+        "trustedHostCount": { "type": "integer" }
+      }
+    },
+    "requests": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["total", "hosts", "otherHosts"],
+      "properties": {
+        "total": { "type": "integer" },
+        "hosts": { "$ref": "#/definitions/hosts" },
+        "otherHosts": { "$ref": "#/definitions/otherHosts" }
+      }
+    },
+    "suppressed": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["total", "byEcosystem", "byReason"],
+      "properties": {
+        "total": { "type": "integer" },
+        "byEcosystem": { "$ref": "#/definitions/counts" },
+        "byReason": { "$ref": "#/definitions/counts" }
+      }
+    },
+    "refused": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["total", "byEcosystem", "hosts", "otherHosts"],
+      "properties": {
+        "total": { "type": "integer" },
+        "byEcosystem": { "$ref": "#/definitions/counts" },
+        "hosts": { "$ref": "#/definitions/hosts" },
+        "otherHosts": { "$ref": "#/definitions/otherHosts" }
+      }
+    },
+    "tools": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["tool", "verdict", "count"],
+        "properties": {
+          "tool": { "type": "string" },
+          "verdict": { "enum": ["safe", "made-safe", "unsafe"] },
+          "remediationId": { "type": "string" },
+          "count": { "type": "integer" }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "counts": {
+      "type": "object",
+      "additionalProperties": { "type": "integer", "minimum": 0 }
+    },
+    "hosts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["host", "label", "count"],
+        "properties": {
+          "host": { "type": "string" },
+          "label": { "type": "string" },
+          "count": { "type": "integer" }
+        }
+      }
+    },
+    "otherHosts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["hosts", "count"],
+      "properties": {
+        "hosts": { "type": "integer" },
+        "count": { "type": "integer" }
+      }
+    }
+  }
+}

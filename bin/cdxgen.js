@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import "../lib/core/directoryOrder.js";
+import "../lib/ecosystems/preflight/index.js";
 
 import { Buffer } from "node:buffer";
 import crypto from "node:crypto";
@@ -32,12 +33,17 @@ import {
   markConfigFileTeaTargets,
   validateSpecVersion,
 } from "../lib/cli/cliOptions.js";
+import { reportOnExit } from "../lib/cli/egressReport.js";
 import { createBom, submitBom } from "../lib/cli/index.js";
 import {
   checkLocalInputList,
   getDirectHuggingFaceSource,
   resolveScanRoot,
 } from "../lib/cli/inputReference.js";
+import {
+  detectRoutesForRun,
+  registerScanTargets,
+} from "../lib/cli/packageRun.js";
 import { closeLedger } from "../lib/core/buildLedger.js";
 import {
   getDeferredFailures,
@@ -47,10 +53,18 @@ import {
 import { areAllProjectTypesPathless, getCommandName } from "../lib/core/env.js";
 import { safeMkdtempSync } from "../lib/core/fs.js";
 import {
+  INTERNAL_PACKAGE_OPTIONS,
+  internalPackageOptions,
+} from "../lib/core/internalPackageOptions.js";
+import {
   invokedCommandPath,
   selfExecutablePath,
 } from "../lib/core/invocation.js";
 import { TRACE_MODE, thoughtEnd, thoughtLog } from "../lib/core/logger.js";
+import {
+  createPackagePolicy,
+  withPackagePolicy,
+} from "../lib/core/packagePolicy.js";
 import { isStandaloneExecutable } from "../lib/core/packagesRoot.js";
 import { resolveSourcePathArgument } from "../lib/core/pluginRun.js";
 import {
@@ -166,6 +180,7 @@ import {
 } from "../lib/inventory/source.js";
 import { executeOsQuery } from "../lib/managers/binary.js";
 import { getBomWithOras } from "../lib/managers/oci.js";
+import { applyInternalPackageProperties } from "../lib/stages/postgen/internalPackages.js";
 import { postProcess } from "../lib/stages/postgen/postgen.js";
 import { convertCycloneDxToSpdx } from "../lib/stages/postgen/spdxConverter.js";
 import { auditEnvironment } from "../lib/stages/pregen/envAudit.js";
@@ -916,6 +931,24 @@ const args = _yargs
     description: "Launch the terminal user interface (cdxui)",
     default: false,
   })
+  .option(
+    "internal-package-prefix",
+    INTERNAL_PACKAGE_OPTIONS["internal-package-prefix"],
+  )
+  .option(
+    "internal-package-prefix-file",
+    INTERNAL_PACKAGE_OPTIONS["internal-package-prefix-file"],
+  )
+  .option("internal-registry", INTERNAL_PACKAGE_OPTIONS["internal-registry"])
+  .option(
+    "internal-package-policy",
+    INTERNAL_PACKAGE_OPTIONS["internal-package-policy"],
+  )
+  .option(
+    "internal-package-detect",
+    INTERNAL_PACKAGE_OPTIONS["internal-package-detect"],
+  )
+  .option("egress-report", INTERNAL_PACKAGE_OPTIONS["egress-report"])
   .completion("completion", "Generate bash/zsh completion")
   .array("type")
   .array("excludeType")
@@ -1212,6 +1245,34 @@ if (!sourceInputIsRemoteOrPurl && args._?.[0]) {
     filePath = sourceResolution.path;
     args._[0] = filePath;
   }
+}
+// One policy covers the whole run. It is built here so that a mistake in a
+// pattern stops the run before anything is asked of a registry. A server builds
+// one per request from the same input.
+const packagePolicyInput = {
+  options: {
+    ...internalPackageOptions({
+      argv: hideBin(process.argv),
+      projectConfig: config,
+    }),
+    server: args.server,
+    secureMode: isSecureMode,
+  },
+  env: launchEnv,
+};
+let packagePolicy;
+try {
+  packagePolicy = createPackagePolicy(packagePolicyInput);
+} catch (err) {
+  console.error(err.message);
+  process.exit(1);
+}
+// A server writes its report as it answers requests.
+if (!args.server) {
+  reportOnExit(packagePolicy, {
+    command: invokedCommandName || "cdxgen",
+    reportPath: args.egressReport,
+  });
 }
 // Activity records and messages name a git URL or purl source without its
 // credentials; the raw value is kept for resolving and cloning.
@@ -2049,7 +2110,7 @@ const writeCycloneDxOutput = (jsonFile, bomJson, options) => {
 /**
  * Method to start the bom creation process
  */
-(async () => {
+withPackagePolicy(packagePolicy, async () => {
   // Display the sponsor banner
   printSponsorBanner(options);
   // Our quest to audit and check the SBOM generation environment to prevent our users from getting exploited
@@ -2067,7 +2128,7 @@ const writeCycloneDxOutput = (jsonFile, bomJson, options) => {
   // Start SBOM server
   if (options.server) {
     const serverModule = await import("../lib/server/server.js");
-    return serverModule.start(options);
+    return serverModule.start({ ...options, packagePolicyInput });
   }
   let sourcePath = filePath;
   let purlResolution;
@@ -2135,6 +2196,10 @@ const writeCycloneDxOutput = (jsonFile, bomJson, options) => {
     printActivitySummary(options.activityReport);
     return;
   }
+  // The operator's own configuration applies to the lookups of a purl source,
+  // and the host of what was typed may be asked about it.
+  detectRoutesForRun();
+  registerScanTargets(sourcePath, options);
   if (maybePurlSource(sourcePath) && !directHuggingFaceSource) {
     const { prepareArtifactScan } = await import(
       "../lib/inventory/purlArtifacts.js"
@@ -2352,6 +2417,14 @@ const writeCycloneDxOutput = (jsonFile, bomJson, options) => {
     console.warn(
       `\x1b[1;35mSecure mode: not reusing the slices file '${plantedPath}' found in the scanned directory. This run writes its own to '${options[option]}'.\x1b[0m`,
     );
+  }
+  // Preparing the environment can start package tools, so the routes of the
+  // scan roots are read first.
+  if (
+    !hasHbomProjectType(options.projectType) &&
+    !areAllProjectTypesPathless(options.projectType)
+  ) {
+    detectRoutesForRun(scanTarget || srcDir);
   }
   if (!hasHbomProjectType(options.projectType)) {
     const prepPhase = defaultUi.phase("Preparing environment");
@@ -2691,6 +2764,10 @@ const writeCycloneDxOutput = (jsonFile, bomJson, options) => {
     srcDir,
     outputPlan.outputs.cyclonedx,
   );
+
+  // The audit and the evidence phase can withhold more lookups and add
+  // components, so the marks and counts are written again.
+  applyInternalPackageProperties(getInternalBom(bomNSData));
 
   // The last post-postProcess mutation is done; at 2.0 the rendered document
   // is refreshed from the internal model once, before validation, signing
@@ -3158,4 +3235,4 @@ const writeCycloneDxOutput = (jsonFile, bomJson, options) => {
   if (cleanup) {
     cleanupScanSource(scanCleanupDir);
   }
-})();
+});

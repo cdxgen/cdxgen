@@ -12,6 +12,7 @@
 - [Scala Evinse with scalasem](SCALA_EVINSE.md)
 - [REPL / cdxi](REPL.md)
 - [Server Usage](SERVER.md)
+- [Internal package names](INTERNAL_PACKAGES.md)
 - [Getting Started - Development](GETTING_STARTED.md)
 - [Supported Project Types](PROJECT_TYPES.md)
 - [Environment Variables](ENV.md)

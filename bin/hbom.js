@@ -8,6 +8,7 @@ import process from "node:process";
 import yargs from "yargs";
 import { hideBin } from "yargs/helpers";
 
+import { startEnvironmentRun } from "../lib/cli/egressReport.js";
 import { createHBom } from "../lib/cli/index.js";
 import { invokedCommandPath } from "../lib/core/invocation.js";
 import { thoughtLog } from "../lib/core/logger.js";
@@ -202,6 +203,8 @@ const args = _yargs
     type: "boolean",
   })
   .wrap(Math.min(120, yargs().terminalWidth())).argv;
+
+startEnvironmentRun("hbom");
 
 // stdout carries the payload and nothing else; every diagnostic goes to the
 // live region's stream. Without the shim a `--print`/`--json` document shares

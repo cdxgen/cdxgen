@@ -357,6 +357,16 @@ export declare function resolvePurlSourceDirectory(srcDir: string, purlResolutio
  */
 export declare function parsePurlSourceInput(purlString: string): Purl | undefined;
 /**
+ * Whether a purl names an internal package and none of the hosts it would be
+ * looked up at is trusted.
+ *
+ * @param {Object} purlObj Parsed purl
+ * @param {Object} [component] Component the purl was read from, whose
+ *   `cdx:pkg:internal` mark counts
+ * @returns {boolean}
+ */
+export declare function isUntrustedInternalPurl(purlObj: Object, component?: Object): boolean;
+/**
  * Validate package URL source input and return an error object when invalid.
  *
  * @param {string} purlString package URL string
@@ -413,7 +423,7 @@ export declare function prefetchGitUrlSources(purlStrings: Array<string>): Promi
 export declare function fetchRegistryDocument(lookup: {
     url: string;
     accept?: string;
-}): Promise<Object>;
+}, identifier: any): Promise<Object>;
 /**
  * Resolve source repository details for a package from its purl.
  *

@@ -1,3 +1,4 @@
+import "../ecosystems/preflight/index.js";
 /**
  * Merges one analyzer run's metadata properties into the BOM's metadata
  * component. Analyzer metadata describes a single run, so when the input BOM

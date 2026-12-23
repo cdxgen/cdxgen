@@ -108,7 +108,7 @@
     "edn-data": "npm:edn-data@1.3.0",
     "glob": "npm:glob@15.0.9",
     "node-stream-zip": "npm:node-stream-zip@1.17.0",
-    "@cdxgen/cdx-purl": "npm:@cdxgen/cdx-purl@0.0.6",
+    "@cdxgen/cdx-purl": "npm:@cdxgen/cdx-purl@0.0.7",
     "semver": "npm:semver@7.8.6",
     "tar": "npm:tar@8.1.10",
     "yargs": "npm:yargs@18.2.1",

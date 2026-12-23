@@ -8,6 +8,29 @@ This page documents the current `cdx:` custom properties emitted by cdxgen, the 
 - These are cdxgen-specific properties added to CycloneDX objects (components, workflows, tasks, metadata, and services).
 - They are intended to enrich analysis and policy decisions; they are not CycloneDX core fields.
 
+## Internal package properties
+
+These are written when the run has [internal package patterns](INTERNAL_PACKAGES.md), or when a component of the input already carries `cdx:pkg:internal`. They are part of the property surface and are unrelated to the `internal:` properties below, which are cdxgen's own bookkeeping. None of them holds a pattern or a trusted host.
+
+| Component property | Value |
+| --- | --- |
+| `cdx:pkg:internal` | `true` on a component whose name is internal |
+| `cdx:pkg:internalSource` | The kind of source that matched: `operator`, `project-config`, `server-request`, `bom-input`, `goprivate`, or a detected route (`npmrc-scope`, `yarnrc-scope`, `bunfig-scope`, `nuget-source-mapping`, `uv-index`, `poetry-source`, `pdm-source`, `pipfile-index`, `cargo-registry`, `gemfile-source`, `composer-repository`, `cocoapods-source`, `swift-registry`, `gradle-content-filter`, `maven-repository-filter`) |
+| `cdx:pkg:resolvedPublicRegistry` | On an internal component, the public registry host that its lock file or manifest says it came from |
+| `cdx:pkg:publicExtraIndex` | `true` on an internal Python component whose requirements file offers both a public index and another one |
+| `cdx:pkg:lookalikeOfInternal` | `true` on a component that is not internal but whose name could be read as an internal one |
+
+| Metadata property | Value |
+| --- | --- |
+| `cdx:pkg:internalPackagePolicy` | `metadata-only`, `safe` or `strict` |
+| `cdx:pkg:internalCount` | Internal components in the document |
+| `cdx:pkg:suppressedLookupCount` | Lookups withheld |
+| `cdx:pkg:suppressedLookupEcosystems` | The same by ecosystem, such as `maven=2,npm=1` |
+| `cdx:pkg:skippedToolCount` | Package tool runs skipped |
+| `cdx:pkg:refusedRequestCount` | Requests refused by the HTTP guard |
+
+The counts describe the run that wrote the document. A reader treats `cdx:pkg:internal=true` in an input BOM as internal. A value of `false` does not make a component public when the reader's patterns match it.
+
 ## `internal:` properties
 
 - Properties that predate the namespaced `cdx:*` convention now carry an

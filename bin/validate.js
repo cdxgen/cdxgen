@@ -25,6 +25,7 @@ import process from "node:process";
 import yargs from "yargs";
 import { hideBin } from "yargs/helpers";
 
+import { startEnvironmentRun } from "../lib/cli/egressReport.js";
 import { escapeControlCharacters } from "../lib/core/text.js";
 import { installConsoleShim, restoreConsole } from "../lib/core/ui.js";
 import {
@@ -48,6 +49,7 @@ import {
   importProtobomModule,
   isProtoBomPath,
 } from "../lib/inventory/protobomLoader.js";
+import { addImageScanTarget } from "../lib/managers/docker.js";
 import { getBomWithOras } from "../lib/managers/oci.js";
 import { parseStrictJson } from "../lib/parsers/strictJson.js";
 import { shouldFail, validateBomAdvanced } from "../lib/validator/index.js";
@@ -156,6 +158,13 @@ const args = _yargs
   .version(retrieveCdxgenVersion())
   .help()
   .wrap(Math.min(120, yargs().terminalWidth())).argv;
+
+// The policy of the environment applies, and the registry of an image the
+// operator names may be asked about that image.
+const packagePolicy = startEnvironmentRun("cdx-validate");
+if (typeof (args.input ?? args._?.[0]) === "string") {
+  addImageScanTarget(args.input ?? args._?.[0], packagePolicy);
+}
 
 // stdout carries the report and nothing else; messages from the validators
 // go to the diagnostic stream so `-r json` and `-r sarif` stay parseable.

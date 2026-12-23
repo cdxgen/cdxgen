@@ -2,6 +2,7 @@
 // Evinse (Evinse Verification Is Nearly SBOM Evidence)
 
 import "../lib/core/directoryOrder.js";
+import "../lib/ecosystems/preflight/index.js";
 
 import fs from "node:fs";
 import process from "node:process";
@@ -9,7 +10,17 @@ import process from "node:process";
 import yargs from "yargs";
 import { hideBin } from "yargs/helpers";
 
+import {
+  environmentReportPath,
+  reportOnExit,
+} from "../lib/cli/egressReport.js";
+import { detectRoutesForRun } from "../lib/cli/packageRun.js";
 import { readEnvironmentVariable } from "../lib/core/activity.js";
+import { INTERNAL_PACKAGE_OPTIONS } from "../lib/core/internalPackageOptions.js";
+import {
+  createPackagePolicy,
+  withPackagePolicy,
+} from "../lib/core/packagePolicy.js";
 import { safeExistsSync } from "../lib/ecosystems/utils.js";
 import {
   analyzeProject,
@@ -371,6 +382,24 @@ const args = yargs(hideBin(process.argv))
       "Generate a Rust SBOM with Rusi data-flow and compiler-backed evidence",
     ],
   ])
+  .option(
+    "internal-package-prefix",
+    INTERNAL_PACKAGE_OPTIONS["internal-package-prefix"],
+  )
+  .option(
+    "internal-package-prefix-file",
+    INTERNAL_PACKAGE_OPTIONS["internal-package-prefix-file"],
+  )
+  .option("internal-registry", INTERNAL_PACKAGE_OPTIONS["internal-registry"])
+  .option(
+    "internal-package-policy",
+    INTERNAL_PACKAGE_OPTIONS["internal-package-policy"],
+  )
+  .option(
+    "internal-package-detect",
+    INTERNAL_PACKAGE_OPTIONS["internal-package-detect"],
+  )
+  .option("egress-report", INTERNAL_PACKAGE_OPTIONS["egress-report"])
   .completion("completion", "Generate bash/zsh completion")
   .epilogue("for documentation, visit https://cdxgen.github.io/cdxgen")
   .scriptName("evinse")
@@ -399,6 +428,28 @@ if (args.cache === false) {
   process.env.CDXGEN_NO_CACHE = "true";
 }
 
+// One policy covers the whole run, built before anything is asked of a
+// registry so that a mistake in a pattern stops the run.
+// The CDXGEN_INTERNAL_* variables apply as well as the EVINSE_* ones.
+let packagePolicy;
+try {
+  packagePolicy = createPackagePolicy({
+    options: {
+      internalPackagePrefix: args.internalPackagePrefix,
+      internalPackagePrefixFile: args.internalPackagePrefixFile,
+      internalRegistry: args.internalRegistry,
+      internalPackagePolicy: args.internalPackagePolicy,
+      internalPackageDetect: args.internalPackageDetect,
+    },
+  });
+} catch (err) {
+  console.error(err.message);
+  process.exit(1);
+}
+reportOnExit(packagePolicy, {
+  command: "evinse",
+  reportPath: args.egressReport || environmentReportPath(),
+});
 console.log(evinseArt);
 function ensureCycloneDxInput(inputFile) {
   if (!safeExistsSync(inputFile)) {
@@ -433,7 +484,9 @@ if (safeExistsSync(args.input)) {
     // ensureCycloneDxInput already reported the parse failure.
   }
 }
-(async () => {
+withPackagePolicy(packagePolicy, async () => {
+  // The routes of the project are known before the first package tool.
+  detectRoutesForRun(args._?.[0] || process.cwd());
   // First, prepare the database by cataloging jars and other libraries
   const dbObjMap = await prepareDB(args);
   if (dbObjMap) {
@@ -454,4 +507,4 @@ if (safeExistsSync(args.input)) {
       printServices(printBom);
     }
   }
-})();
+});

@@ -65,6 +65,10 @@ cdxgen [path] [options]
 |                | `--server`                | Start HTTP server on `127.0.0.1:9090`                                                                                                                                          |
 |                | `--validate`              | Auto-validate BOM against JSON schema (default: `true`)                                                                                                                        |
 |                | `--generate-key-and-sign` | Generate RSA keys & sign BOM with JWS                                                                                                                                          |
+|                | `--internal-package-prefix <pattern>` | Names of private packages that must not reach public registries; see `docs/INTERNAL_PACKAGES.md`                                                                               |
+|                | `--internal-registry <host>` | Registry host that may be told internal package names                                                                                                                          |
+|                | `--internal-package-policy <level>` | `metadata-only`, `safe` (default) or `strict`                                                                                                                                  |
+|                | `--egress-report <file>`  | JSON report of contacted hosts and withheld lookups, without package names                                                                                                     |
 
 ## 📖 Common Workflows
 

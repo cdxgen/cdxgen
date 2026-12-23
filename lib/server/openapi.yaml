@@ -189,6 +189,17 @@ paths:
           required: false
           schema:
             $ref: '#/components/schemas/CDXGEN/properties/standard'
+        - name: internalPackagePrefix
+          in: query
+          required: false
+          description: Repeat the parameter for several patterns.
+          schema:
+            $ref: '#/components/schemas/CDXGEN/properties/internalPackagePrefix'
+        - name: internalPackagePolicy
+          in: query
+          required: false
+          schema:
+            $ref: '#/components/schemas/CDXGEN/properties/internalPackagePolicy'
       responses:
         '200':
           description: Successful operation
@@ -197,13 +208,13 @@ paths:
               schema:
                 $ref: '#/components/schemas/CycloneDXSBOM'
         '422':
-          description: The scan could not be carried out or produced no SBOM, for example a corrupt image archive. `error` is `Unable to generate SBOM` and `details` is one text naming the reason.
+          description: The scan could not be carried out or produced no SBOM, for example a corrupt image archive. `error` is `Unable to generate SBOM` and `details` is one text naming the reason. Under the `strict` internal package policy, a scan that skipped a package tool or refused a request also answers 422, with `error` `Internal Package Policy Not Met`, `details` with the counts, and the SBOM in `bom`.
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
         '400':
-          description: The request is not valid. Among others, `error` is `Invalid Dependency-Track Submission Arguments` when `serverUrl` and `apiKey` are given with arguments that cannot be submitted, such as `parentProjectName` without a parent project version. `details` is one text.
+          description: The request is not valid. Among others, `error` is `Invalid Dependency-Track Submission Arguments` when `serverUrl` and `apiKey` are given with arguments that cannot be submitted, such as `parentProjectName` without a parent project version. An invalid `internalPackagePrefix` or `internalPackagePolicy` answers `Invalid Internal Package Options`, with a position and a reason code in `details`. `details` is one text.
           content:
             application/json:
               schema:
@@ -236,13 +247,13 @@ paths:
               schema:
                 $ref: '#/components/schemas/CycloneDXSBOM'
         '422':
-          description: The scan could not be carried out or produced no SBOM. `error` is `Unable to generate SBOM` and `details` is one text naming the reason.
+          description: The scan could not be carried out or produced no SBOM. `error` is `Unable to generate SBOM` and `details` is one text naming the reason. Under the `strict` internal package policy, a scan that skipped a package tool or refused a request also answers 422, with `error` `Internal Package Policy Not Met`, `details` with the counts, and the SBOM in `bom`.
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
         '400':
-          description: The request is not valid. Among others, `error` is `Invalid Dependency-Track Submission Arguments` when `serverUrl` and `apiKey` are given with arguments that cannot be submitted, such as `parentProjectName` without a parent project version. `details` is one text.
+          description: The request is not valid. Among others, `error` is `Invalid Dependency-Track Submission Arguments` when `serverUrl` and `apiKey` are given with arguments that cannot be submitted, such as `parentProjectName` without a parent project version. An invalid `internalPackagePrefix` or `internalPackagePolicy` answers `Invalid Internal Package Options`, with a position and a reason code in `details`. `details` is one text.
           content:
             application/json:
               schema:
@@ -393,6 +404,18 @@ components:
           items:
             type: string
           description: Analysis technique to use
+        internalPackagePrefix:
+          type: array
+          items:
+            type: string
+          description: Patterns of internal package names, added to the ones the server was started with. A request cannot remove a pattern. At most 200 patterns of 256 characters. Trusted registries (--internal-registry), pattern files, route detection and the egress report are set by the operator only, and request parameters for them are ignored.
+        internalPackagePolicy:
+          type: string
+          enum:
+            - metadata-only
+            - safe
+            - strict
+          description: Raises the level the server was started with. A lower value has no effect.
     CycloneDXSBOM:
       type: object
       externalDocs:
@@ -441,6 +464,9 @@ components:
         details:
           type: string
           description: Optionally gives details about the error, as one text
+        bom:
+          type: object
+          description: The SBOM, when the request failed only because of the strict internal package policy
 
     Metadata:
       type: object

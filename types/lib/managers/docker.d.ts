@@ -82,6 +82,16 @@ export declare const makeRequest: (path: string, method: string, forRegistry?: s
  */
 export declare const isImageReference: (fullImageName: string) => boolean;
 /**
+ * Tell the policy that the operator asked to have this image scanned, so that
+ * its own registry may be asked about it. Not for an image named in a scanned
+ * manifest.
+ *
+ * @param {string} fullImageName Image reference as the operator typed it
+ * @param {Object} [policy] The policy of the run
+ * @returns {void}
+ */
+export declare function addImageScanTarget(fullImageName: string, policy?: Object): void;
+/**
  * Whether an image named in a scanned manifest, such as a docker-compose file
  * or a Kubernetes spec, may be pulled and inventoried. The name comes from the
  * scanned project, so a local archive path would read files outside the
