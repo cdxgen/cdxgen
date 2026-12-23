@@ -514,7 +514,7 @@ export declare function seedCImportsFromIncludes(usageSlice: Object, components:
  * @param {string} [openapiSpecFile=undefined] Optional path to an OpenAPI spec used for service detection
  * @returns {Promise<Object>} Map with `purlLocationMap`, `servicesMap`, and `userDefinedTypesMap`
  */
-export declare function parseObjectSlices(language: string, usageSlice: Object, dbObjMap: Object, servicesMap?: Object, purlLocationMap?: Record<string, Set<any>>, purlImportsMap?: Record<string, string[]>, openapiSpecFile?: string): Promise<Object>;
+export declare function parseObjectSlices(language: string, usageSlice: Object, dbObjMap: Object, servicesMap?: Object, purlLocationMap?: Record<string, Set<any>>, purlImportsMap?: Record<string, string[]>, openapiSpecFile?: string, classResolver?: undefined): Promise<Object>;
 /**
  * The implementation of this function is based on the logic proposed in the atom slices specification
  * https://github.com/AppThreat/atom/blob/main/specification/docs/slices.md#use
@@ -525,9 +525,10 @@ export declare function parseObjectSlices(language: string, usageSlice: Object, 
  * @param {Object} dbObjMap DB Models
  * @param {Object} purlLocationMap Object to track locations where purls are used
  * @param {Object} purlImportsMap Object to track package urls and their import aliases
+ * @param {Function} [classResolver] composer class file lookup for php
  * @returns
  */
-export declare function parseSliceUsages(language: string, userDefinedTypesMap: Object, slice: any[], dbObjMap: Object, purlLocationMap: Object, purlImportsMap: Object): Promise<void>;
+export declare function parseSliceUsages(language: string, userDefinedTypesMap: Object, slice: any[], dbObjMap: Object, purlLocationMap: Object, purlImportsMap: Object, classResolver?: Function): Promise<void>;
 /**
  * Method to parse semantic slice data. Currently supported for swift and scala languages.
  *
