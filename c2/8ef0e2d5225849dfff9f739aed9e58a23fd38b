@@ -1,0 +1,27 @@
+lib/inventory/stringContainers.js
+  s_0006fa0aacffc5::t_c6c36413219166 1-359
+lib/inventory/analyzer.poku.js
+  s_0006fa0aacffc5::t_c6c36413219166 7956-8179
+docs/CUSTOM_PROPERTIES.md
+  s_0006fa0aacffc5::t_c6c36413219166 2939
+lib/inventory/analyzerScope.js
+  s_0006fa0aacffc5::t_c6c36413219166 1030-1048,1224-1240,1288-1296
+lib/inventory/analyzer.js
+  s_0006fa0aacffc5::t_c6c36413219166 43,47-54,4738-4740,5122-5158,5183,5192-5195,5200-5218,5297-5301,5466,5541,5558-5560,5621-5632,6114-6115,6117-6138,6140-6150,7492-7586,10112-10115,10128,10420-10428,10544-10566,10568,11488-11495,11826-11851,11861
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "c28ef0e2d5225849dfff9f739aed9e58a23fd38b",
+  "prompts": {},
+  "sessions": {
+    "s_0006fa0aacffc5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d3c4075b-78ba-4fe0-9c8d-5a3ae8ca2085",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
