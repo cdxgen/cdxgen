@@ -1,0 +1,29 @@
+.github/workflows/cbom-corpus.yml
+  s_0006fa0aacffc5::t_99749ccd8bc22e 80-85
+lib/evinser/evinser.js
+  s_0006fa0aacffc5::t_5b66995ae1e9bb 2110-2113
+.github/workflows/actions.lock
+  s_0006fa0aacffc5::t_e43f48298a2de0 34
+lib/inventory/cbomutils.poku.js
+  s_0006fa0aacffc5::t_675c6e5b9153bd 1295-1305
+lib/evinser/evinseOptions.poku.js
+  s_0006fa0aacffc5::t_5b66995ae1e9bb 719-722
+lib/inventory/cbomutils.js
+  s_0006fa0aacffc5::t_5b66995ae1e9bb 2707
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "de5bd1bc88f3bcbc08a6d4df9b1420f9479d619f",
+  "prompts": {},
+  "sessions": {
+    "s_0006fa0aacffc5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d3c4075b-78ba-4fe0-9c8d-5a3ae8ca2085",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
