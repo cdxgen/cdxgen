@@ -1,0 +1,59 @@
+{
+  "id": "scala-negatives",
+  "title": "A cache key is a use; a local KeyPairGenerator is not",
+  "types": [
+    "scala"
+  ],
+  "producers": [
+    "atom"
+  ],
+  "truth": "JDK 21 standard algorithm names; scalac 3.7 accepts the program.",
+  "labels": [
+    {
+      "id": "alg-md5-src-main-scala-demo-app-scala-12",
+      "kind": "algorithm",
+      "name": "MD5",
+      "file": "src/main/scala/demo/App.scala",
+      "line": 12,
+      "oid": "1.2.840.113549.2.5",
+      "function": [
+        "digest"
+      ],
+      "quantumVulnerable": false
+    }
+  ],
+  "absent": [
+    {
+      "reason": "An object of this program, strings and comments.",
+      "name": "RSA"
+    },
+    {
+      "reason": "An object of this program, strings and comments.",
+      "name": "RSA-1024"
+    },
+    {
+      "reason": "An object of this program, strings and comments.",
+      "name": "SHA-1"
+    },
+    {
+      "reason": "An object of this program, strings and comments.",
+      "name": "RC4"
+    },
+    {
+      "reason": "An object of this program, strings and comments.",
+      "name": "3DES-CBC"
+    },
+    {
+      "reason": "An object of this program, strings and comments.",
+      "name": "DES-EDE3-CBC"
+    }
+  ],
+  "rules": [
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-md5-src-main-scala-demo-app-scala-12"
+      ]
+    }
+  ]
+}

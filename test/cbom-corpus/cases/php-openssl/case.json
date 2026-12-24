@@ -1,0 +1,198 @@
+{
+  "id": "php-openssl",
+  "title": "hash and openssl calls in PHP",
+  "types": [
+    "php"
+  ],
+  "producers": [
+    "atom"
+  ],
+  "truth": "PHP manual for the hash and openssl extensions; php runs the program.",
+  "requires": [
+    "atom"
+  ],
+  "labels": [
+    {
+      "id": "alg-sha-256-app-php-6",
+      "kind": "algorithm",
+      "name": "SHA-256",
+      "file": "app.php",
+      "line": 6,
+      "oid": "2.16.840.1.101.3.4.2.1",
+      "function": [
+        "digest"
+      ],
+      "quantumVulnerable": false
+    },
+    {
+      "id": "alg-hmac-sha-384-app-php-7",
+      "kind": "algorithm",
+      "name": "HMAC-SHA-384",
+      "file": "app.php",
+      "line": 7,
+      "oid": "1.2.840.113549.2.10",
+      "function": [
+        "tag"
+      ],
+      "quantumVulnerable": false
+    },
+    {
+      "id": "alg-sha-384-hmac",
+      "kind": "algorithm",
+      "name": "SHA-384",
+      "file": "app.php",
+      "line": 7,
+      "oid": "2.16.840.1.101.3.4.2.2",
+      "function": [
+        "digest"
+      ],
+      "quantumVulnerable": false,
+      "optional": true
+    },
+    {
+      "id": "alg-aes-256-gcm-app-php-10",
+      "kind": "algorithm",
+      "name": "AES-256-GCM",
+      "file": "app.php",
+      "line": 10,
+      "oid": "2.16.840.1.101.3.4.1.46",
+      "function": [
+        "encrypt"
+      ],
+      "quantumVulnerable": false
+    },
+    {
+      "id": "alg-rsa-3072-app-php-12",
+      "kind": "algorithm",
+      "name": "RSA-3072",
+      "file": "app.php",
+      "line": 12,
+      "oid": "1.2.840.113549.1.1.1",
+      "parameterSet": "3072",
+      "function": [
+        "keygen"
+      ],
+      "quantumVulnerable": true
+    },
+    {
+      "id": "key-private-rsa-3072-app-php-12",
+      "kind": "key",
+      "name": "RSA-3072",
+      "keyType": "private",
+      "file": "app.php",
+      "line": 12,
+      "size": 3072,
+      "quantumVulnerable": true
+    },
+    {
+      "id": "alg-ecdsa-p384-app-php-17",
+      "kind": "algorithm",
+      "name": "ECDSA-P384",
+      "file": "app.php",
+      "line": 17,
+      "oid": "1.2.840.10045.2.1",
+      "curve": "P384",
+      "function": [
+        "keygen",
+        "sign"
+      ],
+      "quantumVulnerable": true
+    },
+    {
+      "id": "key-private-ecdsa-p384-app-php-17",
+      "kind": "key",
+      "name": "ECDSA-P384",
+      "keyType": "private",
+      "file": "app.php",
+      "line": 17,
+      "curve": "P384",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "alg-ecdsa-sha384-app-php-22",
+      "kind": "algorithm",
+      "name": "ECDSA-SHA384",
+      "file": "app.php",
+      "line": 22,
+      "oid": "1.2.840.10045.4.3.3",
+      "function": [
+        "sign"
+      ],
+      "quantumVulnerable": true
+    },
+    {
+      "id": "alg-ecdsa-p384-app-php-22",
+      "kind": "algorithm",
+      "name": "ECDSA-P384",
+      "file": "app.php",
+      "line": 22,
+      "oid": "1.2.840.10045.2.1",
+      "curve": "P384",
+      "function": [
+        "keygen",
+        "sign"
+      ],
+      "quantumVulnerable": true,
+      "optional": true
+    },
+    {
+      "id": "alg-sha-384-app-php-22",
+      "kind": "algorithm",
+      "name": "SHA-384",
+      "file": "app.php",
+      "line": 22,
+      "oid": "2.16.840.1.101.3.4.2.2",
+      "function": [
+        "digest"
+      ],
+      "quantumVulnerable": false,
+      "optional": true
+    },
+    {
+      "id": "alg-pbkdf2-app-php-24",
+      "kind": "algorithm",
+      "name": "PBKDF2",
+      "file": "app.php",
+      "line": 24,
+      "oid": "1.2.840.113549.1.5.12",
+      "function": [
+        "keyderive"
+      ],
+      "quantumVulnerable": false
+    },
+    {
+      "id": "alg-sha-512-pbkdf2",
+      "kind": "algorithm",
+      "name": "SHA-512",
+      "file": "app.php",
+      "line": 24,
+      "oid": "2.16.840.1.101.3.4.2.3",
+      "function": [
+        "digest"
+      ],
+      "quantumVulnerable": false,
+      "optional": true
+    },
+    {
+      "id": "alg-hmac-sha-512-app-php-24",
+      "kind": "algorithm",
+      "name": "HMAC-SHA-512",
+      "file": "app.php",
+      "line": 24,
+      "oid": "1.2.840.113549.2.11",
+      "function": [
+        "tag"
+      ],
+      "quantumVulnerable": false,
+      "optional": true
+    }
+  ],
+  "rules": [
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-sha-256-app-php-6"
+      ]
+    }
+  ]
+}

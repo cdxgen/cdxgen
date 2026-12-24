@@ -34,8 +34,14 @@
     },
     "requires": {
       "type": "array",
-      "items": { "enum": ["atom", "golem", "kosi", "rusi", "trustinspector"] },
+      "items": {
+        "enum": ["atom", "dosai", "golem", "kosi", "rusi", "trustinspector"]
+      },
       "description": "Analyzer processes that must run to completion, else the case is NOT RUN."
+    },
+    "semanticsSlice": {
+      "type": "string",
+      "description": "A semantics slice in the case directory that cdxgen reads in place of building the program (Swift)."
     },
     "fixture": {
       "type": "object",
@@ -62,6 +68,8 @@
         "golem",
         "rusi",
         "kosi",
+        "dosai",
+        "swift",
         "certificate-reader",
         "trustinspector",
         "config"
@@ -135,6 +143,26 @@
           ]
         },
         "quantumVulnerable": { "type": "boolean" },
+        "source": {
+          "enum": [
+            "literal",
+            "constant",
+            "configuration",
+            "parameter",
+            "conditional"
+          ],
+          "description": "How the algorithm is chosen at this use. Scored apart from the asset."
+        },
+        "callstack": {
+          "type": "object",
+          "additionalProperties": false,
+          "minProperties": 1,
+          "properties": {
+            "function": { "type": "string" },
+            "file": { "type": "string" }
+          },
+          "description": "The entry function, its file, or both, that one frame of evidence.callstack must name. Scored apart from the asset."
+        },
         "optional": {
           "type": "boolean",
           "description": "An asset a BOM may list without being wrong, and may leave out without being wrong. It counts neither for recall nor against precision."

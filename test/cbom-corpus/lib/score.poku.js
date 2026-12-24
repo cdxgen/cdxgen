@@ -155,6 +155,67 @@ await describe("a run of the corpus", () => {
   });
 });
 
+await describe("the facts of a label", () => {
+  const withFacts = {
+    id: "f",
+    producers: ["js"],
+    labels: [
+      { ...testCase.labels[0], source: "literal" },
+      { ...testCase.labels[1], source: "constant" },
+    ],
+  };
+  const run = (findings) =>
+    scoreRun(withFacts, { findings, ruleFindings: [] });
+  const stated = (name, line, source) =>
+    finding(name, line, { sources: source ? [source] : [] });
+  const result = run([
+    stated("RSA-2048", 1, "literal"),
+    stated("MD5", 2, "literal"),
+  ]);
+
+  it("are scored apart from the assets", () => {
+    assert.deepStrictEqual(result.producers, score(GOOD, []).producers);
+    const { source } = aggregate([result]).facts.js;
+    assert.strictEqual(source.recall, 0.5);
+    assert.strictEqual(source.precision, 0.5);
+  });
+
+  it("follow the baseline", () => {
+    assert.deepStrictEqual(result.issues, [
+      {
+        type: "source",
+        key: "md5",
+        detail: "expected constant, found literal",
+      },
+    ]);
+    assert.strictEqual(status(result), 1);
+    assert.strictEqual(
+      status(result, updatedBaseline([result], EMPTY)),
+      0,
+    );
+  });
+
+  it("are not stated by a finding without them", () => {
+    const { source } = aggregate([
+      run([stated("RSA-2048", 1), stated("MD5", 2)]),
+    ]).facts.js;
+    assert.strictEqual(source.stated, 0);
+    assert.strictEqual(source.precision, null);
+    assert.strictEqual(source.recall, 0);
+  });
+
+  it("stay the same entry when a missed label is found without them", () => {
+    const missed = run([]);
+    const baseline = updatedBaseline([missed], EMPTY);
+    const found = run([stated("RSA-2048", 1), stated("MD5", 2)]);
+    const comparison = compareBaseline([found], baseline, {
+      allowImproved: true,
+    });
+    assert.deepStrictEqual(comparison.regressions, []);
+    assert.strictEqual(comparison.failed, false);
+  });
+});
+
 await describe("the tool probe", () => {
   it("knows an analyzer by its name or by the variable that names it", () => {
     assert.strictEqual(toolOf("/x/kosi-linux-amd64"), "kosi");
@@ -163,11 +224,17 @@ await describe("the tool probe", () => {
       toolOf("node", ["/m/node_modules/@appthreat/atom/index.js"], {}),
       "atom",
     );
+    assert.strictEqual(toolOf("/x/dosai-linux-amd64"), "dosai");
+    assert.strictEqual(
+      toolOf("/x/mine", [], { DOSAI_CMD: "/x/mine" }),
+      "dosai",
+    );
     assert.strictEqual(toolOf("cargo", ["metadata"], {}), undefined);
   });
 
   it("counts a missing tool, a signal and a degraded report as not run", () => {
     assert.match(notRunReason(["rusi"], []), /was not started/u);
+    assert.match(notRunReason(["dosai"], []), /was not started/u);
     assert.match(
       notRunReason(["golem"], [{ tool: "golem", signal: "SIGKILL" }]),
       /SIGKILL/u,

@@ -1,0 +1,66 @@
+{
+  "id": "php-negatives",
+  "title": "A cache key is a use; local names that look like crypto are not",
+  "types": [
+    "php"
+  ],
+  "producers": [
+    "atom"
+  ],
+  "truth": "PHP manual; php runs the program.",
+  "requires": [
+    "atom"
+  ],
+  "labels": [
+    {
+      "id": "alg-md5-app-php-20",
+      "kind": "algorithm",
+      "name": "MD5",
+      "file": "app.php",
+      "line": 20,
+      "oid": "1.2.840.113549.2.5",
+      "function": [
+        "digest"
+      ],
+      "quantumVulnerable": false
+    }
+  ],
+  "absent": [
+    {
+      "reason": "A function or method of this program, strings and comments.",
+      "name": "SHA-1"
+    },
+    {
+      "reason": "A function or method of this program, strings and comments.",
+      "name": "RSA"
+    },
+    {
+      "reason": "A function or method of this program, strings and comments.",
+      "name": "RSA-1024"
+    },
+    {
+      "reason": "A function or method of this program, strings and comments.",
+      "name": "RC4"
+    },
+    {
+      "reason": "A function or method of this program, strings and comments.",
+      "name": "AES-128-CBC"
+    },
+    {
+      "reason": "A function or method of this program, strings and comments.",
+      "name": "3DES-CBC"
+    },
+    {
+      "reason": "A function or method of this program, strings and comments.",
+      "name": "DES-EDE3-CBC"
+    }
+  ],
+  "rules": [
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-md5-app-php-20"
+      ]
+    }
+  ]
+}

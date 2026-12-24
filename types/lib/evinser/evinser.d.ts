@@ -699,6 +699,7 @@ export declare function collectDataFlowFrames(language: string, userDefinedTypes
 export declare function collectReachableFrames(_language: string, reachablesSlice: Object): {
     dataFlowFrames: {};
     cryptoComponents: any[];
+    cryptoEntryFunctions: Map<any, any>;
     cryptoGeneratePurls: {};
 };
 /**

@@ -1,0 +1,33 @@
+{
+  "id": "rust-handler",
+  "title": "A TCP request handler in Rust that reaches a digest through a helper",
+  "types": [
+    "rust"
+  ],
+  "producers": [
+    "rusi"
+  ],
+  "truth": "aws-lc-rs 1 and std::net documentation; cargo build accepts the program.",
+  "requires": [
+    "rusi"
+  ],
+  "installDeps": true,
+  "labels": [
+    {
+      "id": "alg-sha-512-src-main-rs-7",
+      "kind": "algorithm",
+      "name": "SHA-512",
+      "file": "src/main.rs",
+      "line": 7,
+      "oid": "2.16.840.1.101.3.4.2.3",
+      "function": [
+        "digest"
+      ],
+      "quantumVulnerable": false,
+      "callstack": {
+        "function": "handle_upload",
+        "file": "src/main.rs"
+      }
+    }
+  ]
+}
