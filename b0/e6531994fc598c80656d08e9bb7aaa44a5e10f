@@ -1,0 +1,122 @@
+ci/images/debian/Dockerfile.ruby3.3
+  s_0006fa0aacffc5::t_e60f88313cff3a 2
+ci/dockertests.sh
+  s_0006fa0aacffc5::t_e60f88313cff3a 11-12
+ci/images/debian/Dockerfile.elixir1
+  s_0006fa0aacffc5::t_e60f88313cff3a 2
+ci/images/debian/Dockerfile.php8.3
+  s_0006fa0aacffc5::t_e60f88313cff3a 2
+ci/images/alpine/Dockerfile.php8.4
+  s_0006fa0aacffc5::t_e60f88313cff3a 2
+ci/images/debian/Dockerfile.python3.13
+  s_0006fa0aacffc5::t_e60f88313cff3a 2
+ci/images/debian/Dockerfile.php8.5
+  s_0006fa0aacffc5::t_e60f88313cff3a 2
+ci/images/Dockerfile.python3.11
+  s_0006fa0aacffc5::t_e60f88313cff3a 2
+ci/images/temurin/Dockerfile.java8
+  s_0006fa0aacffc5::t_e60f88313cff3a 2
+ci/images/Dockerfile.python3.6
+  s_0006fa0aacffc5::t_e60f88313cff3a 2
+package.json
+  s_0006fa0aacffc5::t_1dce5601c5e7aa 164,181,185-196,202
+ci/images/ubuntu/Dockerfile.dotnet10
+  s_0006fa0aacffc5::t_e60f88313cff3a 2
+.github/workflows/dockertests.yml
+  s_0006fa0aacffc5::t_e60f88313cff3a 30-31
+ci/images/debian/Dockerfile.node26
+  s_0006fa0aacffc5::t_e60f88313cff3a 2
+ci/images/debian/Dockerfile.python3.15
+  s_0006fa0aacffc5::t_e60f88313cff3a 2
+ci/images/Dockerfile.python3.13
+  s_0006fa0aacffc5::t_e60f88313cff3a 2
+ci/images/alpine/Dockerfile.dotnet11
+  s_0006fa0aacffc5::t_e60f88313cff3a 2
+ci/images/alpine/Dockerfile.python3.13
+  s_0006fa0aacffc5::t_e60f88313cff3a 2
+ci/images/alpine/Dockerfile.python3.15
+  s_0006fa0aacffc5::t_e60f88313cff3a 2
+ci/images/debian/Dockerfile.swift6
+  s_0006fa0aacffc5::t_e60f88313cff3a 8
+test/cbom-corpus/baseline.json
+  s_0006fa0aacffc5::t_471a19f12b0d15 508,515,522-523,528-531
+.oss-scanner/Dockerfile
+  s_0006fa0aacffc5::t_e60f88313cff3a 5
+ci/images/debian/Dockerfile.ruby4
+  s_0006fa0aacffc5::t_e60f88313cff3a 2
+ci/images/debian/Dockerfile.golang1.26
+  s_0006fa0aacffc5::t_e60f88313cff3a 2
+ci/images/Dockerfile.java17
+  s_0006fa0aacffc5::t_e60f88313cff3a 4
+ci/images/alpine/Dockerfile.rust1
+  s_0006fa0aacffc5::t_e60f88313cff3a 2
+ci/images/ubuntu/Dockerfile.dotnet11
+  s_0006fa0aacffc5::t_e60f88313cff3a 2
+ci/images/debian/Dockerfile.python3.12
+  s_0006fa0aacffc5::t_e60f88313cff3a 2
+ci/images/debian/Dockerfile.golang1.27
+  s_0006fa0aacffc5::t_e60f88313cff3a 2
+ci/images/alpine/Dockerfile.node24
+  s_0006fa0aacffc5::t_e60f88313cff3a 2
+ci/images/alpine/Dockerfile.python3.14
+  s_0006fa0aacffc5::t_e60f88313cff3a 2
+ci/images/alpine/Dockerfile.ruby3.4
+  s_0006fa0aacffc5::t_e60f88313cff3a 2
+ci/images/debian/Dockerfile.python3.14
+  s_0006fa0aacffc5::t_e60f88313cff3a 2
+ci/images/debian/Dockerfile.ruby3.4
+  s_0006fa0aacffc5::t_e60f88313cff3a 2
+ci/Dockerfile-secure
+  s_0006fa0aacffc5::t_e60f88313cff3a 4
+ci/images/debian/Dockerfile.rust1
+  s_0006fa0aacffc5::t_e60f88313cff3a 2
+ci/images/opensuse/Dockerfile.rolling
+  s_0006fa0aacffc5::t_e60f88313cff3a 2
+ci/images/debian/Dockerfile.dart3
+  s_0006fa0aacffc5::t_e60f88313cff3a 2
+ci/images/temurin/Dockerfile.java27
+  s_0006fa0aacffc5::t_e60f88313cff3a 2
+ci/images/alpine/Dockerfile.php8.5
+  s_0006fa0aacffc5::t_e60f88313cff3a 2
+ci/images/temurin/Dockerfile.java21
+  s_0006fa0aacffc5::t_e60f88313cff3a 2
+ci/images/alpine/Dockerfile.elixir1
+  s_0006fa0aacffc5::t_e60f88313cff3a 2
+ci/images/debian/Dockerfile.node24
+  s_0006fa0aacffc5::t_e60f88313cff3a 2
+ci/images/temurin/Dockerfile.java25
+  s_0006fa0aacffc5::t_e60f88313cff3a 2
+ci/images/alpine/Dockerfile.php8.3
+  s_0006fa0aacffc5::t_e60f88313cff3a 2
+ci/images/alpine/Dockerfile.ruby3.3
+  s_0006fa0aacffc5::t_e60f88313cff3a 2
+ci/images/Dockerfile.ruby2.5
+  s_0006fa0aacffc5::t_e60f88313cff3a 2
+ci/images/debian/Dockerfile.php8.4
+  s_0006fa0aacffc5::t_e60f88313cff3a 2
+deno.json
+  s_0006fa0aacffc5::t_1dce5601c5e7aa 119,126-127
+  s_0006fa0aacffc5::t_31b49db77480bd 109
+.github/workflows/binary-builds.yml
+  s_0006fa0aacffc5::t_e60f88313cff3a 96,117,437,445,453,461
+ci/images/alpine/Dockerfile.python3.12
+  s_0006fa0aacffc5::t_e60f88313cff3a 2
+pnpm-lock.yaml
+  s_0006fa0aacffc5::t_a76b38ee8d3451 10-11,15-16,20-21,25-26,30-31,35-36,40-41,46-47,52-53,58-59,64-65,70-71,76-77,82-83,88-89,93-94,98-99,103-104,110,113,116,119,122,125,128,131,134,137,140,143,146,149,152,155,158,160-175,245-246,286-287,298-299,301-302,304-305,307-308,310-311,313-314,316-317,319-320,322-323,325-326,328-329,331-332,351-352,356-357,361-362,364-365,370-371,376-377,382-383,393-394,398-399,403-404,556-557,561-562,566-567,572-573,578-579,584-585,590-591,596-597,602-603,607-608,612-613,615-616,620-621,625-626,630-631,635-636,640-641,645-646,1322-1323,1410,1413,1416,1419,1422,1425,1428,1448,1451,1454,1456-1464,1583,1586,1589,1592,1595,1598,1601,1604,1607,1610,1613,1616,1619,1622,1625,1628,1631,1634,1636-1641,2312
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "b0e6531994fc598c80656d08e9bb7aaa44a5e10f",
+  "prompts": {},
+  "sessions": {
+    "s_0006fa0aacffc5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d3c4075b-78ba-4fe0-9c8d-5a3ae8ca2085",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
