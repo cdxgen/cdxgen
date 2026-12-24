@@ -1,0 +1,53 @@
+lib/ecosystems/golemCryptoReach.js
+  s_0006fa0aacffc5::t_a293948ac30ac5 8-12,27-31,162,182-185,191-198,201
+lib/evinser/evinser.js
+  s_0006fa0aacffc5::t_a293948ac30ac5 65,110,172-178,1779,2122-2123,2189,2264,4481-4482,4586,4602-4610,4635,4672-4686,4708-4713,4720,4725-4747
+  s_0006fa0aacffc5::t_0e98cb5f7f6e43 4748-4749
+lib/inventory/cryptoReach.js
+  s_0006fa0aacffc5::t_a293948ac30ac5 1-357
+lib/ecosystems/kosi.js
+  s_0006fa0aacffc5::t_a293948ac30ac5 32-39,41-44,310-317,332,520-523,1412-1415,1739-1744,2134-2268,2322
+docs/CUSTOM_PROPERTIES.md
+  s_0006fa0aacffc5::t_a293948ac30ac5 2960
+lib/evinser/atomReach.js
+  s_0006fa0aacffc5::t_a293948ac30ac5 1-287
+lib/inventory/dosai.js
+  s_0006fa0aacffc5::t_a293948ac30ac5 28,63-70,2717-2889
+  s_0006fa0aacffc5::t_b4bda2cdab0294 2890
+lib/inventory/dosai.poku.js
+  s_0006fa0aacffc5::t_a293948ac30ac5 3357-3495
+lib/ecosystems/kosi.poku.js
+  s_0006fa0aacffc5::t_b4c9edb4c82267 2544
+  s_0006fa0aacffc5::t_a293948ac30ac5 1235-1243,2545-2641
+  s_0006fa0aacffc5::t_ab9dcc80d2676f 2642
+docs/EVINSE.md
+  s_0006fa0aacffc5::t_a293948ac30ac5 158-163
+lib/ecosystems/rusi.js
+  s_0006fa0aacffc5::t_a293948ac30ac5 34-41,1099-1234,1786
+lib/inventory/cbomutils.js
+  s_0006fa0aacffc5::t_a293948ac30ac5 32,2836-2841
+lib/ecosystems/rusi.poku.js
+  s_0006fa0aacffc5::t_a293948ac30ac5 2179-2264
+  s_0006fa0aacffc5::t_b4c9edb4c82267 2178
+  s_0006fa0aacffc5::t_febf2c3bfda19c 2265
+lib/evinser/atomReach.poku.js
+  s_0006fa0aacffc5::t_a293948ac30ac5 1-145
+lib/inventory/cryptoReach.poku.js
+  s_0006fa0aacffc5::t_a293948ac30ac5 1-171
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "933e1d554e850967d673bdfe83f9bd896f39bfb8",
+  "prompts": {},
+  "sessions": {
+    "s_0006fa0aacffc5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d3c4075b-78ba-4fe0-9c8d-5a3ae8ca2085",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
