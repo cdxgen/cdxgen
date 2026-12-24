@@ -118,6 +118,14 @@
       "file": "nginx/nginx.conf",
       "oid": "1.2.840.113549.1.1.1",
       "quantumVulnerable": true
+    },
+    {
+      "id": "alg-ml-kem-768-nginx-nginx-conf",
+      "kind": "algorithm",
+      "name": "ML-KEM-768",
+      "file": "nginx/nginx.conf",
+      "oid": "2.16.840.1.101.3.4.4.2",
+      "quantumVulnerable": false
     }
   ],
   "absent": [
@@ -190,6 +198,12 @@
         "alg-rsa-nginx-nginx-conf"
       ],
       "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-ml-kem-768-nginx-nginx-conf"
+      ]
     }
   ]
 }

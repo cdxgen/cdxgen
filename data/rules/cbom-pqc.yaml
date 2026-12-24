@@ -273,7 +273,7 @@
 
 - id: PQC-007
   name: "Classical certificate or key valid past its IR 8547 transition date"
-  description: "A leaf certificate's signature algorithm or public key, or the algorithm of a key, is quantum-vulnerable and the certificate or key stays valid past the date NIST IR 8547 gives the class (an end of 2031-01-01T00:00:00Z or later is past 2030, the same after-YEAR reading the IR dates get): deprecation after 2030 for the signature and key-establishment algorithms of Tables 2 and 4, disallowance after 2035. Quantum-resistant means a row of the shared post-quantum algorithm table: the FIPS 203/204/205 sets and their pre-hash forms, the RFC 10073 composites, and the stateful hash-based signatures HSS/LMS, XMSS and XMSS^MT. Renewals planned only at expiry will run past the date. Root and intermediate CA certificates are reported by PQC-006 instead."
+  description: "A leaf certificate's signature algorithm or public key, or the algorithm of a key, is quantum-vulnerable and the certificate or key stays valid past the date NIST IR 8547 gives the class (an end of 2031-01-01T00:00:00Z or later is past 2030, the same after-YEAR reading the IR dates get): deprecation after 2030 for the signature and key-establishment algorithms of Tables 2 and 4, disallowance after 2035. Quantum-resistant means a row of the shared post-quantum algorithm table: the FIPS 203/204/205 sets and their pre-hash forms, the RFC 10073 composites, and the stateful hash-based signatures HSS/LMS, XMSS and XMSS^MT. An SSH certificate that never expires counts as valid past the date. Renewals planned only at expiry will run past the date. Root and intermediate CA certificates are reported by PQC-006 instead."
   severity: low
   category: cbom-pqc
   policy: nist-ir-8547
@@ -305,8 +305,13 @@
               and $not($quantumResistantOid($prop($, 'cdx:crypto:publicKeyAlgorithmOid')))
             )
           )
-          and $certEndMillis(cryptoProperties.certificateProperties.notValidAfter) != null
-          and $certEndMillis(cryptoProperties.certificateProperties.notValidAfter) >= $toMillis($cutoff)
+          and (
+            $prop($, 'cdx:crypto:ssh:certificateNeverExpires') = 'true'
+            or (
+              $certEndMillis(cryptoProperties.certificateProperties.notValidAfter) != null
+              and $certEndMillis(cryptoProperties.certificateProperties.notValidAfter) >= $toMillis($cutoff)
+            )
+          )
         )
         or (
           cryptoProperties.assetType = 'related-crypto-material'
@@ -371,7 +376,7 @@
 
 - id: PQC-009
   name: "SSH key exchange offers no post-quantum hybrid"
-  description: "The SSH configuration's effective key-exchange list offers neither mlkem768x25519-sha256 (the OpenSSH 10.0 default, available since 9.9) nor sntrup761x25519-sha512 (the OpenSSH 9.0 default), or an SSH host key is a quantum-vulnerable algorithm (ssh-rsa, rsa-sha2-*, ssh-dss, ssh-ed25519, ssh-ed448, ecdsa-sha2-* and the FIDO sk- variants). A plain KexAlgorithms list is judged as written. A list that starts with + or ^ keeps the built-in default in the effective list, and a list that starts with - removes from it, so those are judged by the cdx:crypto:ssh:effectiveKeyExchange fact resolved against the OpenSSH default of the same BOM and stay quiet when it is hybrid-pq or when no default could be resolved. The facts are the ones the sshd_config and ssh_config reader writes on the protocol component. The message names only the part that fired."
+  description: "The SSH configuration's effective key-exchange list offers neither mlkem768x25519-sha256 (the OpenSSH 10.0 default, available since 9.9) nor sntrup761x25519-sha512 (the OpenSSH 9.0 default), or an SSH host key is a quantum-vulnerable algorithm (ssh-rsa, rsa-sha2-*, ssh-dss, ssh-ed25519, ssh-ed448, ecdsa-sha2-* and the FIDO sk- variants). The post-quantum types ssh-mldsa-44, ssh-mldsa-65, ssh-mldsa-87 and ssh-mldsa44-ed25519 do not fire it. A plain KexAlgorithms list is judged as written. A list that starts with + or ^ keeps the built-in default in the effective list, and a list that starts with - removes from it, so those are judged by the cdx:crypto:ssh:effectiveKeyExchange fact resolved against the OpenSSH default of the same BOM and stay quiet when it is hybrid-pq or when no default could be resolved. The facts are the ones the sshd_config and ssh_config reader writes on the protocol component. The message names only the part that fired."
   severity: low
   category: cbom-pqc
   policy: nist-ir-8547
@@ -412,7 +417,7 @@
       "bomRef": $firstNonEmpty($."bom-ref", bom.serialNumber)
     }
   message: "SSH {{ $join([$kexFires($) ? ($prop($, 'cdx:crypto:ssh:kexAlgorithmsMode') ? ('key exchange list modified with ' & $prop($, 'cdx:crypto:ssh:kexAlgorithmsMode') & ' leaves a classical effective key exchange, with no post-quantum hybrid offered') : ('key exchange offers ' & $prop($, 'cdx:crypto:ssh:kexAlgorithms') & ' without a post-quantum hybrid')) : '', $hostKeyFires($) ? ('host key ' & $prop($, 'cdx:crypto:ssh:hostKeyAlgorithms') & ' is a quantum-vulnerable algorithm') : ''][$ != ''], '; ') }}"
-  mitigation: "Add mlkem768x25519-sha256 (OpenSSH 9.9 and later; the default from 10.0) to the KexAlgorithms line of sshd_config and the clients' config, ahead of the classical exchanges; sntrup761x25519-sha512 is the earlier hybrid, offered by default since OpenSSH 9.0. A classical host key stays until OpenSSH ships a post-quantum host key type; record it so it is replaced when one is available."
+  mitigation: "Add mlkem768x25519-sha256 (OpenSSH 9.9 and later; the default from 10.0) to the KexAlgorithms line of sshd_config and the clients' config, ahead of the classical exchanges; sntrup761x25519-sha512 is the earlier hybrid, offered by default since OpenSSH 9.0. OpenSSH 10.6 and later accepts the ssh-mldsa44-ed25519 composite host key: give clients its public key first, then prefer it in HostKeyAlgorithms in place of the classical key."
   evidence: |
     {
       "kexAlgorithms": $prop($, 'cdx:crypto:ssh:kexAlgorithms'),

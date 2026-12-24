@@ -92,6 +92,14 @@
       "oid": "2.16.840.1.101.3.4.2.1",
       "quantumVulnerable": false,
       "optional": true
+    },
+    {
+      "id": "alg-ml-kem-768-envoy-yaml",
+      "kind": "algorithm",
+      "name": "ML-KEM-768",
+      "file": "envoy.yaml",
+      "oid": "2.16.840.1.101.3.4.4.2",
+      "quantumVulnerable": false
     }
   ],
   "rules": [
@@ -155,6 +163,12 @@
         "alg-sha-256-envoy-yaml"
       ],
       "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-ml-kem-768-envoy-yaml"
+      ]
     }
   ]
 }

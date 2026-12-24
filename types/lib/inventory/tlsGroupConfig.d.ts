@@ -160,6 +160,22 @@ export declare function tlsGroupConfigComponent(source: string, location: string
  */
 export declare function normalizeTlsVersion(token: string): string | undefined;
 /**
+ * The newest of several normalised TLS versions.
+ *
+ * @param {string[]} versions Output of normalizeTlsVersion
+ * @returns {string|undefined} The newest version, undefined for none
+ */
+export declare function newestTlsVersion(versions: string[]): string | undefined;
+/**
+ * Whether a protocol component states a newest version below TLS 1.3. The
+ * hybrid groups exist in TLS 1.3 only, so whatever group list stands beside
+ * it, the key exchange is classical.
+ *
+ * @param {Object} component Protocol component
+ * @returns {boolean} true when TLS 1.3 is switched off
+ */
+export declare function isBelowTls13(component: Object): boolean;
+/**
  * The weakest of several normalised TLS versions, the one rules judge a
  * configuration by.
  *
@@ -170,7 +186,8 @@ export declare function weakestTlsVersion(versions: string[]): string | undefine
 /**
  * Splits an OpenSSL-style cipher string into the entries that select
  * suites. OpenSSL separates entries with colons, commas or spaces. Removal
- * (`!X`, `-X`) and reordering (`+X`) entries are dropped, and a `TLSv1.3`
+ * (`!X`, `-X`) and reordering (`+X`) entries are applied to the suites the
+ * string names and are not entries themselves, and a `TLSv1.3`
  * or `SSL` protocol prefix (Apache `SSLCipherSuite TLSv1.3 ...`) and an
  * `@SECLEVEL=` or `@STRENGTH` setting are not suites.
  *
@@ -245,6 +262,33 @@ export declare function suiteForwardSecret(suite: string): boolean | undefined;
  */
 export declare function protocolConfigAlgorithmComponents(source: string, location: string, parsed: Object): Object[];
 /**
+ * The bom-refs a protocol names for its key-exchange groups. A hybrid group
+ * is named by its combiner, so that its halves are not read as groups the
+ * setting offers on their own.
+ *
+ * @param {string[]} groups Group names, normalised
+ * @returns {string[]} The distinct bom-refs
+ */
+export declare function tlsGroupAlgorithmRefs(groups: string[]): string[];
+/**
+ * The algorithm components of the key-exchange groups a setting names.
+ *
+ * @param {string} source Configuration format
+ * @param {string} location File path as the BOM reports it
+ * @param {string[]} groups Group names, normalised
+ * @param {number} line Line of the setting
+ * @returns {Object[]} One component per algorithm and combiner
+ */
+export declare function tlsGroupAlgorithmComponents(source: string, location: string, groups: string[], line: number): Object[];
+/**
+ * The dependencies of the hybrid combiners among components on their halves,
+ * which tells the migration rules that a half is used through the pair.
+ *
+ * @param {Object[]} components Cryptographic-asset components of a BOM
+ * @returns {Object[]} Dependency rows
+ */
+export declare function hybridCombinerDependencies(components: Object[]): Object[];
+/**
  * The related-crypto-material component for a static nginx session ticket
  * key file (#5006): it names the file and where the directive points at
  * it, and never reads the key. Empty when no static key is configured.
@@ -266,6 +310,18 @@ export declare function sessionTicketKeyComponents(location: string, parsed: Obj
  * @returns {Object} A cryptographic-asset component
  */
 export declare function protocolConfigComponent(source: string, location: string, parsed: Object): Object;
+/**
+ * The files of one directory tree of an unpacked root file system, each with
+ * the path the image names it by. Links resolve inside the image.
+ *
+ * @param {string} rootDir Directory holding the root file system
+ * @param {string} tree Directory inside it, such as `etc/haproxy`
+ * @returns {{location: string, text: string}[]} The readable files
+ */
+export declare function readRootfsTreeFiles(rootDir: string, tree: string): {
+    location: string;
+    text: string;
+}[];
 /**
  * The TLS group configuration of an unpacked root file system: one protocol
  * component per nginx, Apache, openssl.cnf or java.security file with an

@@ -1,0 +1,2282 @@
+{
+  "$schema": "./cryptography-order-bits.schema.json",
+  "lastUpdated": "2026-12-23",
+  "$comment": "The order size in bits of the curves of cryptography-defs.json and of the named finite-field Diffie-Hellman groups (cdxgen/cdxgen#5065). This file lies beside cryptography-defs.json because that file is a verbatim copy of the CycloneDX registry. orderBits is the bit length of n, the prime order of the subgroup the base point generates (n in SEC 1, L in RFC 8032, q for a finite-field group), which is the modulus of signature scalar arithmetic. For a curve with cofactor h it is not the size of the whole group, whose order is h times n: Ed25519 and Curve25519 are 253. The verified list of each entry says how the value was checked, and read on each source says whether that document was read. The other documents behind other-document are SafeCurves, RELIC, EIP-2537 and EIP-2539, FIPS 186-4, SEC 2, RFC 5114 and the Cloudflare zkp-ecdsa curve list. Curve sizes that OpenSSL lacks were first transcribed from the Standard curve database (https://neuromancer.sk/std/, MIT licence, commit f2611a6b5ea7f0cd30fa804a94e56f83848b3880), whose curve parameters the point multiplications use, except for FourQ, whose parameters are those of draft-ladd-cfrg-4q. A group or curve with no published order is left out.",
+  "sources": {
+    "Aranha-2011": {
+      "document": "Faster Explicit Formulas for Computing Pairings over Ordinary Curves",
+      "url": "https://www.iacr.org/archive/eurocrypt2011/66320047/66320047.pdf",
+      "read": false
+    },
+    "BADA55": {
+      "document": "How to manipulate curve standards: a white paper for the black hat",
+      "url": "https://bada55.cr.yp.to/bada55-20150927.pdf",
+      "read": true
+    },
+    "Bandersnatch-post": {
+      "document": "Introducing Bandersnatch, a fast elliptic curve built over the BLS12-381 scalar field",
+      "url": "https://ethresear.ch/t/introducing-bandersnatch-a-fast-elliptic-curve-built-over-the-bls12-381-scalar-field/9957",
+      "read": false
+    },
+    "EIP-2539": {
+      "document": "EIP-2539, BLS12-377 curve operations",
+      "url": "https://eips.ethereum.org/EIPS/eip-2539",
+      "read": true
+    },
+    "FIPS186-4": {
+      "document": "FIPS 186-4, Appendix D",
+      "url": "https://doi.org/10.6028/NIST.FIPS.186-4",
+      "read": true
+    },
+    "GOST-R-34.10-2012": {
+      "document": "GOST R 34.10-2012, Appendix A, second example, as transcribed by the Standard curve database",
+      "url": "https://github.com/J08nY/std-curves/blob/f2611a6b5ea7f0cd30fa804a94e56f83848b3880/gost/curves.json",
+      "read": false
+    },
+    "ISO-IEC-15946-5": {
+      "document": "ISO/IEC 15946-5:2013 - Information technology \u2014 Security techniques \u2014 Cryptographic techniques based on elliptic curves \u2014 Part 5: Elliptic curve generation",
+      "url": "https://www.iso.org/standard/80241.html",
+      "read": false
+    },
+    "JORF-FRP256v1": {
+      "document": "Avis relatif aux param\u00e8tres de courbes elliptiques d\u00e9finis par l'Etat fran\u00e7ais",
+      "url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000024668816",
+      "read": false
+    },
+    "MIRACL": {
+      "document": "MIRACL Standard Curves",
+      "url": "https://github.com/miracl/MIRACL/blob/master/docs/miracl-explained/miracl-standard-curves.md",
+      "read": true
+    },
+    "MNT-examples": {
+      "document": "New explicit conditions of elliptic curve traces for FR-reduction",
+      "url": "https://dspace.jaist.ac.jp/dspace/bitstream/10119/4432/1/73-48.pdf",
+      "read": false
+    },
+    "Million-Dollar-Curve": {
+      "document": "Trap Me If You Can: Million Dollar Curve",
+      "url": "https://cryptoexperts.github.io/million-dollar-curve/specifications/2016-02-01_trap-me-if-you-can.pdf",
+      "read": true
+    },
+    "Pasta-curves": {
+      "document": "The Pasta Curves for Halo 2 and Beyond",
+      "url": "https://electriccoin.co/blog/the-pasta-curves-for-halo-2-and-beyond/",
+      "read": true
+    },
+    "RELIC": {
+      "document": "RELIC: Efficient LIbrary for Cryptography",
+      "url": "https://github.com/relic-toolkit/relic",
+      "read": true
+    },
+    "RFC2409": {
+      "document": "RFC 2409, section 6 (the RFC states the order of the whole group; the order of the prime subgroup is that order divided by the cofactor, as OpenSSL carries it)",
+      "url": "https://www.rfc-editor.org/rfc/rfc2409",
+      "read": true
+    },
+    "RFC2412": {
+      "document": "RFC 2412, Appendix E (safe primes, q = (p - 1) / 2)",
+      "url": "https://www.rfc-editor.org/rfc/rfc2412",
+      "read": true
+    },
+    "RFC4357": {
+      "document": "RFC 4357, section 11.4",
+      "url": "https://www.rfc-editor.org/rfc/rfc4357",
+      "read": true
+    },
+    "RFC5114": {
+      "document": "RFC 5114, section 2",
+      "url": "https://www.rfc-editor.org/rfc/rfc5114",
+      "read": true
+    },
+    "RFC5639": {
+      "document": "RFC 5639",
+      "url": "https://www.rfc-editor.org/rfc/rfc5639",
+      "read": true
+    },
+    "RFC5832": {
+      "document": "RFC 5832, section 7.1",
+      "url": "https://www.rfc-editor.org/rfc/rfc5832",
+      "read": true
+    },
+    "RFC7748": {
+      "document": "RFC 7748, section 4",
+      "url": "https://www.rfc-editor.org/rfc/rfc7748",
+      "read": true
+    },
+    "RFC7836": {
+      "document": "RFC 7836, Appendix A",
+      "url": "https://www.rfc-editor.org/rfc/rfc7836",
+      "read": true
+    },
+    "RFC7919": {
+      "document": "RFC 7919, Appendix A (q = (p - 1) / 2)",
+      "url": "https://www.rfc-editor.org/rfc/rfc7919",
+      "read": true
+    },
+    "RFC8032": {
+      "document": "RFC 8032, section 5",
+      "url": "https://www.rfc-editor.org/rfc/rfc8032",
+      "read": true
+    },
+    "SEC2-v1": {
+      "document": "SEC 2: Recommended Elliptic Curve Domain Parameters, version 1.0",
+      "url": "https://www.secg.org/SEC2-Ver-1.0.pdf",
+      "read": true
+    },
+    "SEC2-v2": {
+      "document": "SEC 2: Recommended Elliptic Curve Domain Parameters, version 2.0",
+      "url": "https://www.secg.org/sec2-v2.pdf",
+      "read": true
+    },
+    "SP800-56A": {
+      "document": "NIST SP 800-56A Rev. 3, Appendix D (safe-prime groups, q = (p - 1) / 2)",
+      "url": "https://doi.org/10.6028/NIST.SP.800-56Ar3",
+      "read": true
+    },
+    "SafeCurves": {
+      "document": "SafeCurves, base points",
+      "url": "https://safecurves.cr.yp.to/base.html",
+      "read": true
+    },
+    "Tweedle": {
+      "document": "Tweedledum/Tweedledee supporting evidence",
+      "url": "https://github.com/daira/tweedle",
+      "read": true
+    },
+    "WAP-261": {
+      "document": "WAP-261-WTLS-20010406-a, section 10.5 and Table 8",
+      "url": "https://www.openmobilealliance.org/tech/affiliates/wap/wap-261-wtls-20010406-a.pdf",
+      "read": true
+    },
+    "X9.62": {
+      "document": "ANSI X9.62-1998, example curves",
+      "url": "https://webstore.ansi.org/standards/ascx9/ansix9621998",
+      "read": false
+    },
+    "X9.63": {
+      "document": "ANSI X9.63, example curves",
+      "url": "https://webstore.ansi.org/standards/ascx9/ansix9632011r2017",
+      "read": false
+    },
+    "ZCash-protocol": {
+      "document": "ZCash Protocol Specification",
+      "url": "https://zips.z.cash/protocol/protocol.pdf",
+      "read": true
+    },
+    "draft-black-numscurves-02": {
+      "document": "Elliptic Curve Cryptography (ECC) Nothing Up My Sleeve (NUMS) Curves and Curve Generation",
+      "url": "https://tools.ietf.org/html/draft-black-numscurves-02",
+      "read": true
+    },
+    "draft-ladd-cfrg-4q": {
+      "document": "Curve4Q, draft-ladd-cfrg-4q-01, section 2",
+      "url": "https://www.ietf.org/archive/id/draft-ladd-cfrg-4q-01.txt",
+      "read": true
+    },
+    "draft-shen-sm2-ecdsa-02": {
+      "document": "SM2 Digital Signature Algorithm",
+      "url": "https://datatracker.ietf.org/doc/html/draft-shen-sm2-ecdsa-02",
+      "read": true
+    },
+    "ePrint-2010/354": {
+      "document": "High-Speed Software Implementation of the Optimal Ate Pairing over Barreto\u2013Naehrig Curves",
+      "url": "https://eprint.iacr.org/2010/354",
+      "read": false
+    },
+    "ePrint-2010/429": {
+      "document": "A Family of Implementation-Friendly BN Elliptic Curves",
+      "url": "https://eprint.iacr.org/2010/429",
+      "read": false
+    },
+    "ePrint-2014/130": {
+      "document": "Selecting Elliptic Curves for Cryptography: An Efficiency and Security Analysis",
+      "url": "https://eprint.iacr.org/2014/130",
+      "read": false
+    },
+    "ePrint-2021/1183": {
+      "document": "ZKAttest: Ring and Group Signatures for existing ECDSA keys",
+      "url": "https://eprint.iacr.org/2021/1183",
+      "read": false
+    }
+  },
+  "ellipticCurves": {
+    "anssi/FRP256v1": {
+      "orderBits": 256,
+      "source": "JORF-FRP256v1",
+      "verified": [
+        "other-document",
+        "point-multiplication"
+      ]
+    },
+    "bls/BLS12-377": {
+      "orderBits": 253,
+      "source": "EIP-2539",
+      "verified": [
+        "source-document",
+        "point-multiplication",
+        "family-polynomial"
+      ]
+    },
+    "bls/BLS12-381": {
+      "orderBits": 255,
+      "source": "ZCash-protocol",
+      "verified": [
+        "source-document",
+        "point-multiplication",
+        "family-polynomial"
+      ]
+    },
+    "bls/BLS12-446": {
+      "orderBits": 299,
+      "source": "RELIC",
+      "verified": [
+        "source-document",
+        "point-multiplication",
+        "family-polynomial"
+      ]
+    },
+    "bls/BLS12-455": {
+      "orderBits": 305,
+      "source": "RELIC",
+      "verified": [
+        "source-document",
+        "point-multiplication",
+        "family-polynomial"
+      ]
+    },
+    "bls/BLS12-638": {
+      "orderBits": 427,
+      "source": "RELIC",
+      "verified": [
+        "source-document",
+        "point-multiplication",
+        "family-polynomial"
+      ]
+    },
+    "bls/BLS24-477": {
+      "orderBits": 383,
+      "source": "RELIC",
+      "verified": [
+        "point-multiplication",
+        "family-polynomial"
+      ]
+    },
+    "bls/Bandersnatch": {
+      "orderBits": 253,
+      "source": "Bandersnatch-post",
+      "verified": [
+        "point-multiplication"
+      ]
+    },
+    "bn/bn158": {
+      "orderBits": 158,
+      "source": "ePrint-2010/429",
+      "verified": [
+        "point-multiplication",
+        "family-polynomial"
+      ]
+    },
+    "bn/bn190": {
+      "orderBits": 190,
+      "source": "ePrint-2010/429",
+      "verified": [
+        "point-multiplication",
+        "family-polynomial"
+      ]
+    },
+    "bn/bn222": {
+      "orderBits": 222,
+      "source": "ePrint-2010/429",
+      "verified": [
+        "point-multiplication",
+        "family-polynomial"
+      ]
+    },
+    "bn/bn254": {
+      "orderBits": 254,
+      "source": "ePrint-2010/429",
+      "verified": [
+        "other-document",
+        "point-multiplication",
+        "family-polynomial"
+      ]
+    },
+    "bn/bn286": {
+      "orderBits": 286,
+      "source": "ePrint-2010/429",
+      "verified": [
+        "point-multiplication",
+        "family-polynomial"
+      ]
+    },
+    "bn/bn318": {
+      "orderBits": 318,
+      "source": "ePrint-2010/429",
+      "verified": [
+        "point-multiplication",
+        "family-polynomial"
+      ]
+    },
+    "bn/bn350": {
+      "orderBits": 350,
+      "source": "ePrint-2010/429",
+      "verified": [
+        "point-multiplication",
+        "family-polynomial"
+      ]
+    },
+    "bn/bn382": {
+      "orderBits": 382,
+      "source": "ePrint-2010/429",
+      "verified": [
+        "point-multiplication",
+        "family-polynomial"
+      ]
+    },
+    "bn/bn414": {
+      "orderBits": 414,
+      "source": "ePrint-2010/429",
+      "verified": [
+        "point-multiplication",
+        "family-polynomial"
+      ]
+    },
+    "bn/bn446": {
+      "orderBits": 446,
+      "source": "ePrint-2010/429",
+      "verified": [
+        "other-document",
+        "point-multiplication",
+        "family-polynomial"
+      ]
+    },
+    "bn/bn478": {
+      "orderBits": 478,
+      "source": "ePrint-2010/429",
+      "verified": [
+        "point-multiplication",
+        "family-polynomial"
+      ]
+    },
+    "bn/bn510": {
+      "orderBits": 510,
+      "source": "ePrint-2010/429",
+      "verified": [
+        "point-multiplication",
+        "family-polynomial"
+      ]
+    },
+    "bn/bn542": {
+      "orderBits": 542,
+      "source": "ePrint-2010/429",
+      "verified": [
+        "point-multiplication",
+        "family-polynomial"
+      ]
+    },
+    "bn/bn574": {
+      "orderBits": 574,
+      "source": "ePrint-2010/429",
+      "verified": [
+        "point-multiplication",
+        "family-polynomial"
+      ]
+    },
+    "bn/bn606": {
+      "orderBits": 606,
+      "source": "ePrint-2010/429",
+      "verified": [
+        "point-multiplication",
+        "family-polynomial"
+      ]
+    },
+    "bn/bn638": {
+      "orderBits": 638,
+      "source": "ePrint-2010/429",
+      "verified": [
+        "other-document",
+        "point-multiplication",
+        "family-polynomial"
+      ]
+    },
+    "brainpool/brainpoolP160r1": {
+      "orderBits": 160,
+      "source": "RFC5639",
+      "verified": [
+        "openssl",
+        "source-document"
+      ]
+    },
+    "brainpool/brainpoolP160t1": {
+      "orderBits": 160,
+      "source": "RFC5639",
+      "verified": [
+        "openssl",
+        "source-document"
+      ]
+    },
+    "brainpool/brainpoolP192r1": {
+      "orderBits": 192,
+      "source": "RFC5639",
+      "verified": [
+        "openssl",
+        "source-document"
+      ]
+    },
+    "brainpool/brainpoolP192t1": {
+      "orderBits": 192,
+      "source": "RFC5639",
+      "verified": [
+        "openssl",
+        "source-document"
+      ]
+    },
+    "brainpool/brainpoolP224r1": {
+      "orderBits": 224,
+      "source": "RFC5639",
+      "verified": [
+        "openssl",
+        "source-document"
+      ]
+    },
+    "brainpool/brainpoolP224t1": {
+      "orderBits": 224,
+      "source": "RFC5639",
+      "verified": [
+        "openssl",
+        "source-document"
+      ]
+    },
+    "brainpool/brainpoolP256r1": {
+      "orderBits": 256,
+      "source": "RFC5639",
+      "verified": [
+        "openssl",
+        "source-document"
+      ]
+    },
+    "brainpool/brainpoolP256t1": {
+      "orderBits": 256,
+      "source": "RFC5639",
+      "verified": [
+        "openssl",
+        "source-document"
+      ]
+    },
+    "brainpool/brainpoolP320r1": {
+      "orderBits": 320,
+      "source": "RFC5639",
+      "verified": [
+        "openssl",
+        "source-document"
+      ]
+    },
+    "brainpool/brainpoolP320t1": {
+      "orderBits": 320,
+      "source": "RFC5639",
+      "verified": [
+        "openssl",
+        "source-document"
+      ]
+    },
+    "brainpool/brainpoolP384r1": {
+      "orderBits": 384,
+      "source": "RFC5639",
+      "verified": [
+        "openssl",
+        "source-document"
+      ]
+    },
+    "brainpool/brainpoolP384t1": {
+      "orderBits": 384,
+      "source": "RFC5639",
+      "verified": [
+        "openssl",
+        "source-document"
+      ]
+    },
+    "brainpool/brainpoolP512r1": {
+      "orderBits": 512,
+      "source": "RFC5639",
+      "verified": [
+        "openssl",
+        "source-document"
+      ]
+    },
+    "brainpool/brainpoolP512t1": {
+      "orderBits": 512,
+      "source": "RFC5639",
+      "verified": [
+        "openssl",
+        "source-document"
+      ]
+    },
+    "gost/gost256": {
+      "orderBits": 256,
+      "source": "RFC5832",
+      "verified": [
+        "source-document",
+        "point-multiplication"
+      ]
+    },
+    "gost/gost512": {
+      "orderBits": 511,
+      "source": "GOST-R-34.10-2012",
+      "verified": [
+        "point-multiplication"
+      ]
+    },
+    "gost/id-GostR3410-2001-CryptoPro-A-ParamSet": {
+      "orderBits": 256,
+      "source": "RFC4357",
+      "verified": [
+        "source-document",
+        "point-multiplication"
+      ]
+    },
+    "gost/id-GostR3410-2001-CryptoPro-B-ParamSet": {
+      "orderBits": 256,
+      "source": "RFC4357",
+      "verified": [
+        "source-document",
+        "point-multiplication"
+      ]
+    },
+    "gost/id-GostR3410-2001-CryptoPro-C-ParamSet": {
+      "orderBits": 256,
+      "source": "RFC4357",
+      "verified": [
+        "source-document",
+        "point-multiplication"
+      ]
+    },
+    "gost/id-tc26-gost-3410-12-512-paramSetA": {
+      "orderBits": 512,
+      "source": "RFC7836",
+      "verified": [
+        "source-document",
+        "point-multiplication"
+      ]
+    },
+    "gost/id-tc26-gost-3410-12-512-paramSetB": {
+      "orderBits": 512,
+      "source": "RFC7836",
+      "verified": [
+        "source-document",
+        "point-multiplication"
+      ]
+    },
+    "gost/id-tc26-gost-3410-2012-256-paramSetA": {
+      "orderBits": 255,
+      "source": "RFC7836",
+      "verified": [
+        "source-document",
+        "point-multiplication"
+      ]
+    },
+    "gost/id-tc26-gost-3410-2012-512-paramSetC": {
+      "orderBits": 510,
+      "source": "RFC7836",
+      "verified": [
+        "source-document",
+        "point-multiplication"
+      ]
+    },
+    "mnt/mnt1": {
+      "orderBits": 156,
+      "source": "MNT-examples",
+      "verified": [
+        "point-multiplication"
+      ]
+    },
+    "mnt/mnt2/1": {
+      "orderBits": 159,
+      "source": "MNT-examples",
+      "verified": [
+        "point-multiplication"
+      ]
+    },
+    "mnt/mnt2/2": {
+      "orderBits": 159,
+      "source": "MNT-examples",
+      "verified": [
+        "point-multiplication"
+      ]
+    },
+    "mnt/mnt3/1": {
+      "orderBits": 160,
+      "source": "MNT-examples",
+      "verified": [
+        "point-multiplication"
+      ]
+    },
+    "mnt/mnt3/2": {
+      "orderBits": 160,
+      "source": "MNT-examples",
+      "verified": [
+        "point-multiplication"
+      ]
+    },
+    "mnt/mnt3/3": {
+      "orderBits": 160,
+      "source": "MNT-examples",
+      "verified": [
+        "point-multiplication"
+      ]
+    },
+    "mnt/mnt4": {
+      "orderBits": 240,
+      "source": "MNT-examples",
+      "verified": [
+        "point-multiplication"
+      ]
+    },
+    "mnt/mnt5/1": {
+      "orderBits": 240,
+      "source": "MNT-examples",
+      "verified": [
+        "point-multiplication"
+      ]
+    },
+    "mnt/mnt5/2": {
+      "orderBits": 240,
+      "source": "MNT-examples",
+      "verified": [
+        "point-multiplication"
+      ]
+    },
+    "mnt/mnt5/3": {
+      "orderBits": 240,
+      "source": "MNT-examples",
+      "verified": [
+        "point-multiplication"
+      ]
+    },
+    "nist/B-163": {
+      "orderBits": 163,
+      "source": "FIPS186-4",
+      "verified": [
+        "source-document",
+        "point-multiplication"
+      ]
+    },
+    "nist/B-233": {
+      "orderBits": 233,
+      "source": "FIPS186-4",
+      "verified": [
+        "source-document",
+        "point-multiplication"
+      ]
+    },
+    "nist/B-283": {
+      "orderBits": 282,
+      "source": "FIPS186-4",
+      "verified": [
+        "source-document",
+        "point-multiplication"
+      ]
+    },
+    "nist/B-409": {
+      "orderBits": 409,
+      "source": "FIPS186-4",
+      "verified": [
+        "source-document",
+        "point-multiplication"
+      ]
+    },
+    "nist/B-571": {
+      "orderBits": 570,
+      "source": "FIPS186-4",
+      "verified": [
+        "source-document",
+        "point-multiplication"
+      ]
+    },
+    "nist/K-163": {
+      "orderBits": 163,
+      "source": "FIPS186-4",
+      "verified": [
+        "source-document",
+        "point-multiplication"
+      ]
+    },
+    "nist/K-233": {
+      "orderBits": 232,
+      "source": "FIPS186-4",
+      "verified": [
+        "source-document",
+        "point-multiplication"
+      ]
+    },
+    "nist/K-283": {
+      "orderBits": 281,
+      "source": "FIPS186-4",
+      "verified": [
+        "source-document",
+        "point-multiplication"
+      ]
+    },
+    "nist/K-409": {
+      "orderBits": 407,
+      "source": "FIPS186-4",
+      "verified": [
+        "source-document",
+        "point-multiplication"
+      ]
+    },
+    "nist/K-571": {
+      "orderBits": 570,
+      "source": "FIPS186-4",
+      "verified": [
+        "source-document",
+        "point-multiplication"
+      ]
+    },
+    "nist/P-192": {
+      "orderBits": 192,
+      "source": "FIPS186-4",
+      "verified": [
+        "source-document",
+        "point-multiplication"
+      ]
+    },
+    "nist/P-224": {
+      "orderBits": 224,
+      "source": "FIPS186-4",
+      "verified": [
+        "source-document",
+        "point-multiplication"
+      ]
+    },
+    "nist/P-256": {
+      "orderBits": 256,
+      "source": "FIPS186-4",
+      "verified": [
+        "source-document",
+        "point-multiplication"
+      ]
+    },
+    "nist/P-384": {
+      "orderBits": 384,
+      "source": "FIPS186-4",
+      "verified": [
+        "source-document",
+        "point-multiplication"
+      ]
+    },
+    "nist/P-521": {
+      "orderBits": 521,
+      "source": "FIPS186-4",
+      "verified": [
+        "source-document",
+        "point-multiplication"
+      ]
+    },
+    "nums/ed-254-mont": {
+      "orderBits": 252,
+      "source": "ePrint-2014/130",
+      "verified": [
+        "point-multiplication"
+      ]
+    },
+    "nums/ed-255-mers": {
+      "orderBits": 253,
+      "source": "ePrint-2014/130",
+      "verified": [
+        "point-multiplication"
+      ]
+    },
+    "nums/ed-256-mont": {
+      "orderBits": 254,
+      "source": "ePrint-2014/130",
+      "verified": [
+        "point-multiplication"
+      ]
+    },
+    "nums/ed-382-mont": {
+      "orderBits": 380,
+      "source": "ePrint-2014/130",
+      "verified": [
+        "point-multiplication"
+      ]
+    },
+    "nums/ed-383-mers": {
+      "orderBits": 381,
+      "source": "ePrint-2014/130",
+      "verified": [
+        "point-multiplication"
+      ]
+    },
+    "nums/ed-384-mont": {
+      "orderBits": 382,
+      "source": "ePrint-2014/130",
+      "verified": [
+        "point-multiplication"
+      ]
+    },
+    "nums/ed-510-mont": {
+      "orderBits": 508,
+      "source": "ePrint-2014/130",
+      "verified": [
+        "point-multiplication"
+      ]
+    },
+    "nums/ed-511-mers": {
+      "orderBits": 509,
+      "source": "ePrint-2014/130",
+      "verified": [
+        "point-multiplication"
+      ]
+    },
+    "nums/ed-512-mont": {
+      "orderBits": 510,
+      "source": "ePrint-2014/130",
+      "verified": [
+        "point-multiplication"
+      ]
+    },
+    "nums/numsp256d1": {
+      "orderBits": 256,
+      "source": "draft-black-numscurves-02",
+      "verified": [
+        "source-document",
+        "point-multiplication"
+      ]
+    },
+    "nums/numsp256t1": {
+      "orderBits": 254,
+      "source": "draft-black-numscurves-02",
+      "verified": [
+        "source-document",
+        "point-multiplication"
+      ]
+    },
+    "nums/numsp384d1": {
+      "orderBits": 384,
+      "source": "draft-black-numscurves-02",
+      "verified": [
+        "source-document",
+        "point-multiplication"
+      ]
+    },
+    "nums/numsp384t1": {
+      "orderBits": 382,
+      "source": "draft-black-numscurves-02",
+      "verified": [
+        "source-document",
+        "point-multiplication"
+      ]
+    },
+    "nums/numsp512d1": {
+      "orderBits": 512,
+      "source": "draft-black-numscurves-02",
+      "verified": [
+        "source-document",
+        "point-multiplication"
+      ]
+    },
+    "nums/numsp512t1": {
+      "orderBits": 510,
+      "source": "draft-black-numscurves-02",
+      "verified": [
+        "source-document",
+        "point-multiplication"
+      ]
+    },
+    "nums/w-254-mont": {
+      "orderBits": 254,
+      "source": "ePrint-2014/130",
+      "verified": [
+        "point-multiplication"
+      ]
+    },
+    "nums/w-255-mers": {
+      "orderBits": 255,
+      "source": "ePrint-2014/130",
+      "verified": [
+        "point-multiplication"
+      ]
+    },
+    "nums/w-256-mont": {
+      "orderBits": 256,
+      "source": "ePrint-2014/130",
+      "verified": [
+        "point-multiplication"
+      ]
+    },
+    "nums/w-382-mont": {
+      "orderBits": 382,
+      "source": "ePrint-2014/130",
+      "verified": [
+        "point-multiplication"
+      ]
+    },
+    "nums/w-383-mers": {
+      "orderBits": 383,
+      "source": "ePrint-2014/130",
+      "verified": [
+        "point-multiplication"
+      ]
+    },
+    "nums/w-384-mont": {
+      "orderBits": 384,
+      "source": "ePrint-2014/130",
+      "verified": [
+        "point-multiplication"
+      ]
+    },
+    "nums/w-510-mont": {
+      "orderBits": 510,
+      "source": "ePrint-2014/130",
+      "verified": [
+        "point-multiplication"
+      ]
+    },
+    "nums/w-511-mers": {
+      "orderBits": 511,
+      "source": "ePrint-2014/130",
+      "verified": [
+        "point-multiplication"
+      ]
+    },
+    "nums/w-512-mont": {
+      "orderBits": 512,
+      "source": "ePrint-2014/130",
+      "verified": [
+        "point-multiplication"
+      ]
+    },
+    "oakley/192-bit Random ECP Group": {
+      "orderBits": 192,
+      "source": "RFC5114",
+      "verified": [
+        "source-document",
+        "point-multiplication"
+      ]
+    },
+    "oakley/224-bit Random ECP Group": {
+      "orderBits": 224,
+      "source": "RFC5114",
+      "verified": [
+        "source-document",
+        "point-multiplication"
+      ]
+    },
+    "oakley/256-bit Random ECP Group": {
+      "orderBits": 256,
+      "source": "RFC5114",
+      "verified": [
+        "source-document",
+        "point-multiplication"
+      ]
+    },
+    "oakley/384-bit Random ECP Group": {
+      "orderBits": 384,
+      "source": "RFC5114",
+      "verified": [
+        "source-document",
+        "point-multiplication"
+      ]
+    },
+    "oakley/521-bit Random ECP Group": {
+      "orderBits": 521,
+      "source": "RFC5114",
+      "verified": [
+        "source-document",
+        "point-multiplication"
+      ]
+    },
+    "oakley/Oakley Group 3": {
+      "orderBits": 154,
+      "source": "RFC2409",
+      "verified": [
+        "openssl",
+        "source-document"
+      ]
+    },
+    "oakley/Oakley Group 4": {
+      "orderBits": 184,
+      "source": "RFC2409",
+      "verified": [
+        "openssl",
+        "source-document"
+      ]
+    },
+    "oscaa/SM2": {
+      "orderBits": 256,
+      "source": "draft-shen-sm2-ecdsa-02",
+      "verified": [
+        "openssl",
+        "source-document"
+      ]
+    },
+    "other/BADA55-R-256": {
+      "orderBits": 256,
+      "source": "BADA55",
+      "verified": [
+        "point-multiplication"
+      ]
+    },
+    "other/BADA55-VPR-224": {
+      "orderBits": 224,
+      "source": "BADA55",
+      "verified": [
+        "point-multiplication"
+      ]
+    },
+    "other/BADA55-VPR2-224": {
+      "orderBits": 224,
+      "source": "BADA55",
+      "verified": [
+        "point-multiplication"
+      ]
+    },
+    "other/BADA55-VR-224": {
+      "orderBits": 224,
+      "source": "BADA55",
+      "verified": [
+        "point-multiplication"
+      ]
+    },
+    "other/BADA55-VR-256": {
+      "orderBits": 256,
+      "source": "BADA55",
+      "verified": [
+        "point-multiplication"
+      ]
+    },
+    "other/BADA55-VR-384": {
+      "orderBits": 384,
+      "source": "BADA55",
+      "verified": [
+        "point-multiplication"
+      ]
+    },
+    "other/Curve1174": {
+      "orderBits": 249,
+      "source": "SafeCurves",
+      "verified": [
+        "source-document",
+        "point-multiplication"
+      ]
+    },
+    "other/Curve22103": {
+      "orderBits": 218,
+      "source": "RELIC",
+      "verified": [
+        "source-document",
+        "point-multiplication"
+      ]
+    },
+    "other/Curve25519": {
+      "orderBits": 253,
+      "source": "RFC7748",
+      "verified": [
+        "source-document",
+        "point-multiplication"
+      ]
+    },
+    "other/Curve383187": {
+      "orderBits": 381,
+      "source": "SafeCurves",
+      "verified": [
+        "source-document",
+        "point-multiplication"
+      ]
+    },
+    "other/Curve41417": {
+      "orderBits": 411,
+      "source": "SafeCurves",
+      "verified": [
+        "source-document",
+        "point-multiplication"
+      ]
+    },
+    "other/Curve4417": {
+      "orderBits": 224,
+      "source": "RELIC",
+      "verified": [
+        "source-document",
+        "point-multiplication"
+      ]
+    },
+    "other/Curve448": {
+      "orderBits": 446,
+      "source": "RFC7748",
+      "verified": [
+        "source-document",
+        "point-multiplication"
+      ]
+    },
+    "other/Curve67254": {
+      "orderBits": 380,
+      "source": "RELIC",
+      "verified": [
+        "source-document",
+        "point-multiplication"
+      ]
+    },
+    "other/E-222": {
+      "orderBits": 220,
+      "source": "SafeCurves",
+      "verified": [
+        "source-document",
+        "point-multiplication"
+      ]
+    },
+    "other/E-382": {
+      "orderBits": 380,
+      "source": "SafeCurves",
+      "verified": [
+        "source-document",
+        "point-multiplication"
+      ]
+    },
+    "other/E-521": {
+      "orderBits": 519,
+      "source": "SafeCurves",
+      "verified": [
+        "source-document",
+        "point-multiplication"
+      ]
+    },
+    "other/Ed25519": {
+      "orderBits": 253,
+      "source": "RFC8032",
+      "verified": [
+        "source-document",
+        "point-multiplication"
+      ]
+    },
+    "other/Ed448": {
+      "orderBits": 446,
+      "source": "RFC8032",
+      "verified": [
+        "source-document",
+        "point-multiplication"
+      ]
+    },
+    "other/Ed448-Goldilocks": {
+      "orderBits": 446,
+      "source": "RFC7748",
+      "verified": [
+        "source-document",
+        "point-multiplication"
+      ]
+    },
+    "other/FourQ": {
+      "orderBits": 246,
+      "source": "draft-ladd-cfrg-4q",
+      "verified": [
+        "source-document",
+        "point-multiplication"
+      ]
+    },
+    "other/Fp224BN": {
+      "orderBits": 224,
+      "source": "ISO-IEC-15946-5",
+      "verified": [
+        "point-multiplication",
+        "family-polynomial"
+      ]
+    },
+    "other/Fp254BNa": {
+      "orderBits": 254,
+      "source": "ePrint-2010/354",
+      "verified": [
+        "point-multiplication",
+        "family-polynomial"
+      ]
+    },
+    "other/Fp254BNb": {
+      "orderBits": 254,
+      "source": "Aranha-2011",
+      "verified": [
+        "other-document",
+        "point-multiplication",
+        "family-polynomial"
+      ]
+    },
+    "other/Fp254n2BNa": {
+      "orderBits": 254,
+      "source": "ePrint-2010/354",
+      "verified": [
+        "point-multiplication"
+      ]
+    },
+    "other/Fp256BN": {
+      "orderBits": 256,
+      "source": "ISO-IEC-15946-5",
+      "verified": [
+        "point-multiplication",
+        "family-polynomial"
+      ]
+    },
+    "other/Fp384BN": {
+      "orderBits": 384,
+      "source": "ISO-IEC-15946-5",
+      "verified": [
+        "point-multiplication",
+        "family-polynomial"
+      ]
+    },
+    "other/Fp512BN": {
+      "orderBits": 512,
+      "source": "ISO-IEC-15946-5",
+      "verified": [
+        "point-multiplication",
+        "family-polynomial"
+      ]
+    },
+    "other/JubJub": {
+      "orderBits": 252,
+      "source": "ZCash-protocol",
+      "verified": [
+        "source-document",
+        "point-multiplication"
+      ]
+    },
+    "other/M-221": {
+      "orderBits": 219,
+      "source": "SafeCurves",
+      "verified": [
+        "source-document",
+        "point-multiplication"
+      ]
+    },
+    "other/M-383": {
+      "orderBits": 381,
+      "source": "SafeCurves",
+      "verified": [
+        "source-document",
+        "point-multiplication"
+      ]
+    },
+    "other/M-511": {
+      "orderBits": 509,
+      "source": "SafeCurves",
+      "verified": [
+        "source-document",
+        "point-multiplication"
+      ]
+    },
+    "other/MDC201601": {
+      "orderBits": 254,
+      "source": "Million-Dollar-Curve",
+      "verified": [
+        "point-multiplication"
+      ]
+    },
+    "other/Pallas": {
+      "orderBits": 255,
+      "source": "Pasta-curves",
+      "verified": [
+        "source-document",
+        "point-multiplication"
+      ]
+    },
+    "other/Tom-256": {
+      "orderBits": 256,
+      "source": "ePrint-2021/1183",
+      "verified": [
+        "other-document",
+        "point-multiplication"
+      ]
+    },
+    "other/Tom-384": {
+      "orderBits": 384,
+      "source": "ePrint-2021/1183",
+      "verified": [
+        "other-document",
+        "point-multiplication"
+      ]
+    },
+    "other/Tom-521": {
+      "orderBits": 521,
+      "source": "ePrint-2021/1183",
+      "verified": [
+        "other-document",
+        "point-multiplication"
+      ]
+    },
+    "other/Tweedledee": {
+      "orderBits": 255,
+      "source": "Tweedle",
+      "verified": [
+        "source-document",
+        "point-multiplication"
+      ]
+    },
+    "other/Tweedledum": {
+      "orderBits": 255,
+      "source": "Tweedle",
+      "verified": [
+        "source-document",
+        "point-multiplication"
+      ]
+    },
+    "other/Vesta": {
+      "orderBits": 255,
+      "source": "Pasta-curves",
+      "verified": [
+        "source-document",
+        "point-multiplication"
+      ]
+    },
+    "other/ssc-160": {
+      "orderBits": 160,
+      "source": "MIRACL",
+      "verified": [
+        "source-document",
+        "point-multiplication"
+      ]
+    },
+    "other/ssc-192": {
+      "orderBits": 192,
+      "source": "MIRACL",
+      "verified": [
+        "source-document",
+        "point-multiplication"
+      ]
+    },
+    "other/ssc-224": {
+      "orderBits": 224,
+      "source": "MIRACL",
+      "verified": [
+        "source-document",
+        "point-multiplication"
+      ]
+    },
+    "other/ssc-256": {
+      "orderBits": 256,
+      "source": "MIRACL",
+      "verified": [
+        "source-document",
+        "point-multiplication"
+      ]
+    },
+    "other/ssc-288": {
+      "orderBits": 288,
+      "source": "MIRACL",
+      "verified": [
+        "source-document",
+        "point-multiplication"
+      ]
+    },
+    "other/ssc-320": {
+      "orderBits": 320,
+      "source": "MIRACL",
+      "verified": [
+        "source-document",
+        "point-multiplication"
+      ]
+    },
+    "other/ssc-384": {
+      "orderBits": 384,
+      "source": "MIRACL",
+      "verified": [
+        "source-document",
+        "point-multiplication"
+      ]
+    },
+    "other/ssc-512": {
+      "orderBits": 512,
+      "source": "MIRACL",
+      "verified": [
+        "source-document",
+        "point-multiplication"
+      ]
+    },
+    "secg/secp112r1": {
+      "orderBits": 112,
+      "source": "SEC2-v1",
+      "verified": [
+        "openssl",
+        "source-document"
+      ]
+    },
+    "secg/secp112r2": {
+      "orderBits": 110,
+      "source": "SEC2-v1",
+      "verified": [
+        "openssl",
+        "source-document"
+      ]
+    },
+    "secg/secp128r1": {
+      "orderBits": 128,
+      "source": "SEC2-v1",
+      "verified": [
+        "openssl",
+        "source-document"
+      ]
+    },
+    "secg/secp128r2": {
+      "orderBits": 126,
+      "source": "SEC2-v1",
+      "verified": [
+        "openssl",
+        "source-document"
+      ]
+    },
+    "secg/secp160k1": {
+      "orderBits": 161,
+      "source": "SEC2-v1",
+      "verified": [
+        "openssl",
+        "source-document"
+      ]
+    },
+    "secg/secp160r1": {
+      "orderBits": 161,
+      "source": "SEC2-v1",
+      "verified": [
+        "openssl",
+        "source-document"
+      ]
+    },
+    "secg/secp160r2": {
+      "orderBits": 161,
+      "source": "SEC2-v1",
+      "verified": [
+        "openssl",
+        "source-document"
+      ]
+    },
+    "secg/secp192k1": {
+      "orderBits": 192,
+      "source": "SEC2-v2",
+      "verified": [
+        "openssl",
+        "source-document"
+      ]
+    },
+    "secg/secp192r1": {
+      "orderBits": 192,
+      "source": "SEC2-v2",
+      "verified": [
+        "source-document",
+        "point-multiplication"
+      ]
+    },
+    "secg/secp224k1": {
+      "orderBits": 225,
+      "source": "SEC2-v2",
+      "verified": [
+        "openssl",
+        "source-document"
+      ]
+    },
+    "secg/secp224r1": {
+      "orderBits": 224,
+      "source": "SEC2-v2",
+      "verified": [
+        "openssl",
+        "source-document"
+      ]
+    },
+    "secg/secp256k1": {
+      "orderBits": 256,
+      "source": "SEC2-v2",
+      "verified": [
+        "openssl",
+        "source-document"
+      ]
+    },
+    "secg/secp256r1": {
+      "orderBits": 256,
+      "source": "SEC2-v2",
+      "verified": [
+        "source-document",
+        "point-multiplication"
+      ]
+    },
+    "secg/secp384r1": {
+      "orderBits": 384,
+      "source": "SEC2-v2",
+      "verified": [
+        "openssl",
+        "source-document"
+      ]
+    },
+    "secg/secp521r1": {
+      "orderBits": 521,
+      "source": "SEC2-v2",
+      "verified": [
+        "openssl",
+        "source-document"
+      ]
+    },
+    "secg/sect113r1": {
+      "orderBits": 113,
+      "source": "SEC2-v1",
+      "verified": [
+        "openssl",
+        "source-document"
+      ]
+    },
+    "secg/sect113r2": {
+      "orderBits": 113,
+      "source": "SEC2-v1",
+      "verified": [
+        "openssl",
+        "source-document"
+      ]
+    },
+    "secg/sect131r1": {
+      "orderBits": 131,
+      "source": "SEC2-v1",
+      "verified": [
+        "openssl",
+        "source-document"
+      ]
+    },
+    "secg/sect131r2": {
+      "orderBits": 131,
+      "source": "SEC2-v1",
+      "verified": [
+        "openssl",
+        "source-document"
+      ]
+    },
+    "secg/sect163k1": {
+      "orderBits": 163,
+      "source": "SEC2-v2",
+      "verified": [
+        "openssl",
+        "source-document"
+      ]
+    },
+    "secg/sect163r1": {
+      "orderBits": 162,
+      "source": "SEC2-v2",
+      "verified": [
+        "openssl",
+        "source-document"
+      ]
+    },
+    "secg/sect163r2": {
+      "orderBits": 163,
+      "source": "SEC2-v2",
+      "verified": [
+        "openssl",
+        "source-document"
+      ]
+    },
+    "secg/sect193r1": {
+      "orderBits": 193,
+      "source": "SEC2-v1",
+      "verified": [
+        "openssl",
+        "source-document"
+      ]
+    },
+    "secg/sect193r2": {
+      "orderBits": 193,
+      "source": "SEC2-v1",
+      "verified": [
+        "openssl",
+        "source-document"
+      ]
+    },
+    "secg/sect233k1": {
+      "orderBits": 232,
+      "source": "SEC2-v2",
+      "verified": [
+        "openssl",
+        "source-document"
+      ]
+    },
+    "secg/sect233r1": {
+      "orderBits": 233,
+      "source": "SEC2-v2",
+      "verified": [
+        "openssl",
+        "source-document"
+      ]
+    },
+    "secg/sect239k1": {
+      "orderBits": 238,
+      "source": "SEC2-v2",
+      "verified": [
+        "openssl",
+        "source-document"
+      ]
+    },
+    "secg/sect283k1": {
+      "orderBits": 281,
+      "source": "SEC2-v2",
+      "verified": [
+        "openssl",
+        "source-document"
+      ]
+    },
+    "secg/sect283r1": {
+      "orderBits": 282,
+      "source": "SEC2-v2",
+      "verified": [
+        "openssl",
+        "source-document"
+      ]
+    },
+    "secg/sect409k1": {
+      "orderBits": 407,
+      "source": "SEC2-v2",
+      "verified": [
+        "openssl",
+        "source-document"
+      ]
+    },
+    "secg/sect409r1": {
+      "orderBits": 409,
+      "source": "SEC2-v2",
+      "verified": [
+        "openssl",
+        "source-document"
+      ]
+    },
+    "secg/sect571k1": {
+      "orderBits": 570,
+      "source": "SEC2-v2",
+      "verified": [
+        "openssl",
+        "source-document"
+      ]
+    },
+    "secg/sect571r1": {
+      "orderBits": 570,
+      "source": "SEC2-v2",
+      "verified": [
+        "openssl",
+        "source-document"
+      ]
+    },
+    "wtls/wap-wsg-idm-ecid-wtls1": {
+      "orderBits": 112,
+      "source": "WAP-261",
+      "verified": [
+        "openssl",
+        "source-document"
+      ]
+    },
+    "wtls/wap-wsg-idm-ecid-wtls10": {
+      "orderBits": 232,
+      "source": "WAP-261",
+      "verified": [
+        "openssl",
+        "source-document"
+      ]
+    },
+    "wtls/wap-wsg-idm-ecid-wtls11": {
+      "orderBits": 233,
+      "source": "WAP-261",
+      "verified": [
+        "openssl",
+        "source-document"
+      ]
+    },
+    "wtls/wap-wsg-idm-ecid-wtls12": {
+      "orderBits": 224,
+      "source": "WAP-261",
+      "verified": [
+        "openssl",
+        "source-document"
+      ]
+    },
+    "wtls/wap-wsg-idm-ecid-wtls3": {
+      "orderBits": 163,
+      "source": "WAP-261",
+      "verified": [
+        "openssl",
+        "source-document"
+      ]
+    },
+    "wtls/wap-wsg-idm-ecid-wtls4": {
+      "orderBits": 113,
+      "source": "WAP-261",
+      "verified": [
+        "openssl",
+        "source-document"
+      ]
+    },
+    "wtls/wap-wsg-idm-ecid-wtls5": {
+      "orderBits": 163,
+      "source": "WAP-261",
+      "verified": [
+        "openssl",
+        "source-document"
+      ]
+    },
+    "wtls/wap-wsg-idm-ecid-wtls6": {
+      "orderBits": 112,
+      "source": "WAP-261",
+      "verified": [
+        "openssl",
+        "source-document"
+      ]
+    },
+    "wtls/wap-wsg-idm-ecid-wtls7": {
+      "orderBits": 161,
+      "source": "WAP-261",
+      "verified": [
+        "source-document",
+        "point-multiplication"
+      ]
+    },
+    "wtls/wap-wsg-idm-ecid-wtls8": {
+      "orderBits": 113,
+      "source": "WAP-261",
+      "verified": [
+        "openssl",
+        "source-document"
+      ]
+    },
+    "wtls/wap-wsg-idm-ecid-wtls9": {
+      "orderBits": 161,
+      "source": "WAP-261",
+      "verified": [
+        "openssl",
+        "source-document"
+      ]
+    },
+    "x962/c2onb191v4": {
+      "orderBits": 191,
+      "source": "X9.62",
+      "verified": [
+        "point-multiplication"
+      ]
+    },
+    "x962/c2onb191v5": {
+      "orderBits": 188,
+      "source": "X9.62",
+      "verified": [
+        "point-multiplication"
+      ]
+    },
+    "x962/c2onb239v4": {
+      "orderBits": 238,
+      "source": "X9.62",
+      "verified": [
+        "point-multiplication"
+      ]
+    },
+    "x962/c2onb239v5": {
+      "orderBits": 237,
+      "source": "X9.62",
+      "verified": [
+        "point-multiplication"
+      ]
+    },
+    "x962/c2pnb163v1": {
+      "orderBits": 163,
+      "source": "X9.62",
+      "verified": [
+        "openssl",
+        "other-document"
+      ]
+    },
+    "x962/c2pnb163v2": {
+      "orderBits": 162,
+      "source": "X9.62",
+      "verified": [
+        "openssl"
+      ]
+    },
+    "x962/c2pnb163v3": {
+      "orderBits": 162,
+      "source": "X9.62",
+      "verified": [
+        "openssl"
+      ]
+    },
+    "x962/c2pnb176w1": {
+      "orderBits": 161,
+      "source": "X9.62",
+      "verified": [
+        "openssl"
+      ]
+    },
+    "x962/c2pnb208w1": {
+      "orderBits": 193,
+      "source": "X9.62",
+      "verified": [
+        "openssl"
+      ]
+    },
+    "x962/c2pnb272w1": {
+      "orderBits": 257,
+      "source": "X9.62",
+      "verified": [
+        "openssl"
+      ]
+    },
+    "x962/c2pnb304w1": {
+      "orderBits": 289,
+      "source": "X9.62",
+      "verified": [
+        "openssl"
+      ]
+    },
+    "x962/c2pnb368w1": {
+      "orderBits": 353,
+      "source": "X9.62",
+      "verified": [
+        "openssl"
+      ]
+    },
+    "x962/c2tnb191v1": {
+      "orderBits": 191,
+      "source": "X9.62",
+      "verified": [
+        "openssl"
+      ]
+    },
+    "x962/c2tnb191v2": {
+      "orderBits": 190,
+      "source": "X9.62",
+      "verified": [
+        "openssl"
+      ]
+    },
+    "x962/c2tnb191v3": {
+      "orderBits": 189,
+      "source": "X9.62",
+      "verified": [
+        "openssl"
+      ]
+    },
+    "x962/c2tnb239v1": {
+      "orderBits": 238,
+      "source": "X9.62",
+      "verified": [
+        "openssl"
+      ]
+    },
+    "x962/c2tnb239v2": {
+      "orderBits": 237,
+      "source": "X9.62",
+      "verified": [
+        "openssl"
+      ]
+    },
+    "x962/c2tnb239v3": {
+      "orderBits": 236,
+      "source": "X9.62",
+      "verified": [
+        "openssl"
+      ]
+    },
+    "x962/c2tnb359v1": {
+      "orderBits": 353,
+      "source": "X9.62",
+      "verified": [
+        "openssl"
+      ]
+    },
+    "x962/c2tnb431r1": {
+      "orderBits": 418,
+      "source": "X9.62",
+      "verified": [
+        "openssl"
+      ]
+    },
+    "x962/prime192v1": {
+      "orderBits": 192,
+      "source": "X9.62",
+      "verified": [
+        "openssl",
+        "other-document"
+      ]
+    },
+    "x962/prime192v2": {
+      "orderBits": 192,
+      "source": "X9.62",
+      "verified": [
+        "openssl"
+      ]
+    },
+    "x962/prime192v3": {
+      "orderBits": 192,
+      "source": "X9.62",
+      "verified": [
+        "openssl"
+      ]
+    },
+    "x962/prime239v1": {
+      "orderBits": 239,
+      "source": "X9.62",
+      "verified": [
+        "openssl"
+      ]
+    },
+    "x962/prime239v2": {
+      "orderBits": 239,
+      "source": "X9.62",
+      "verified": [
+        "openssl"
+      ]
+    },
+    "x962/prime239v3": {
+      "orderBits": 239,
+      "source": "X9.62",
+      "verified": [
+        "openssl"
+      ]
+    },
+    "x962/prime256v1": {
+      "orderBits": 256,
+      "source": "X9.62",
+      "verified": [
+        "openssl",
+        "other-document"
+      ]
+    },
+    "x963/ansip160k1": {
+      "orderBits": 161,
+      "source": "X9.63",
+      "verified": [
+        "other-document",
+        "point-multiplication"
+      ]
+    },
+    "x963/ansip160r1": {
+      "orderBits": 161,
+      "source": "X9.63",
+      "verified": [
+        "other-document",
+        "point-multiplication"
+      ]
+    },
+    "x963/ansip160r2": {
+      "orderBits": 161,
+      "source": "X9.63",
+      "verified": [
+        "other-document",
+        "point-multiplication"
+      ]
+    },
+    "x963/ansip192k1": {
+      "orderBits": 192,
+      "source": "X9.63",
+      "verified": [
+        "other-document",
+        "point-multiplication"
+      ]
+    },
+    "x963/ansip224k1": {
+      "orderBits": 225,
+      "source": "X9.63",
+      "verified": [
+        "other-document",
+        "point-multiplication"
+      ]
+    },
+    "x963/ansip224r1": {
+      "orderBits": 224,
+      "source": "X9.63",
+      "verified": [
+        "other-document",
+        "point-multiplication"
+      ]
+    },
+    "x963/ansip256k1": {
+      "orderBits": 256,
+      "source": "X9.63",
+      "verified": [
+        "other-document",
+        "point-multiplication"
+      ]
+    },
+    "x963/ansip384r1": {
+      "orderBits": 384,
+      "source": "X9.63",
+      "verified": [
+        "other-document",
+        "point-multiplication"
+      ]
+    },
+    "x963/ansip521r1": {
+      "orderBits": 521,
+      "source": "X9.63",
+      "verified": [
+        "other-document",
+        "point-multiplication"
+      ]
+    },
+    "x963/ansit163k1": {
+      "orderBits": 163,
+      "source": "X9.63",
+      "verified": [
+        "other-document",
+        "point-multiplication"
+      ]
+    },
+    "x963/ansit163r1": {
+      "orderBits": 162,
+      "source": "X9.63",
+      "verified": [
+        "other-document",
+        "point-multiplication"
+      ]
+    },
+    "x963/ansit163r2": {
+      "orderBits": 163,
+      "source": "X9.63",
+      "verified": [
+        "other-document",
+        "point-multiplication"
+      ]
+    },
+    "x963/ansit193r1": {
+      "orderBits": 193,
+      "source": "X9.63",
+      "verified": [
+        "other-document",
+        "point-multiplication"
+      ]
+    },
+    "x963/ansit193r2": {
+      "orderBits": 193,
+      "source": "X9.63",
+      "verified": [
+        "other-document",
+        "point-multiplication"
+      ]
+    },
+    "x963/ansit233k1": {
+      "orderBits": 232,
+      "source": "X9.63",
+      "verified": [
+        "other-document",
+        "point-multiplication"
+      ]
+    },
+    "x963/ansit233r1": {
+      "orderBits": 233,
+      "source": "X9.63",
+      "verified": [
+        "other-document",
+        "point-multiplication"
+      ]
+    },
+    "x963/ansit239k1": {
+      "orderBits": 238,
+      "source": "X9.63",
+      "verified": [
+        "other-document",
+        "point-multiplication"
+      ]
+    },
+    "x963/ansit283k1": {
+      "orderBits": 281,
+      "source": "X9.63",
+      "verified": [
+        "other-document",
+        "point-multiplication"
+      ]
+    },
+    "x963/ansit283r1": {
+      "orderBits": 282,
+      "source": "X9.63",
+      "verified": [
+        "other-document",
+        "point-multiplication"
+      ]
+    },
+    "x963/ansit409k1": {
+      "orderBits": 407,
+      "source": "X9.63",
+      "verified": [
+        "other-document",
+        "point-multiplication"
+      ]
+    },
+    "x963/ansit409r1": {
+      "orderBits": 409,
+      "source": "X9.63",
+      "verified": [
+        "other-document",
+        "point-multiplication"
+      ]
+    },
+    "x963/ansit571k1": {
+      "orderBits": 570,
+      "source": "X9.63",
+      "verified": [
+        "other-document",
+        "point-multiplication"
+      ]
+    },
+    "x963/ansit571r1": {
+      "orderBits": 570,
+      "source": "X9.63",
+      "verified": [
+        "other-document",
+        "point-multiplication"
+      ]
+    }
+  },
+  "namedGroups": {
+    "ffdhe2048": {
+      "orderBits": 2047,
+      "source": "RFC7919",
+      "verified": [
+        "safe-prime",
+        "source-document"
+      ]
+    },
+    "ffdhe3072": {
+      "orderBits": 3071,
+      "source": "RFC7919",
+      "verified": [
+        "safe-prime",
+        "source-document"
+      ]
+    },
+    "ffdhe4096": {
+      "orderBits": 4095,
+      "source": "RFC7919",
+      "verified": [
+        "safe-prime",
+        "source-document"
+      ]
+    },
+    "ffdhe6144": {
+      "orderBits": 6143,
+      "source": "RFC7919",
+      "verified": [
+        "safe-prime",
+        "source-document"
+      ]
+    },
+    "ffdhe8192": {
+      "orderBits": 8191,
+      "source": "RFC7919",
+      "verified": [
+        "safe-prime",
+        "source-document"
+      ]
+    },
+    "modp1": {
+      "orderBits": 767,
+      "source": "RFC2412",
+      "aliases": [
+        "modp_768",
+        "modp768"
+      ],
+      "verified": [
+        "safe-prime",
+        "source-document"
+      ]
+    },
+    "modp2": {
+      "orderBits": 1023,
+      "source": "RFC2412",
+      "aliases": [
+        "modp_1024",
+        "modp1024"
+      ],
+      "verified": [
+        "safe-prime",
+        "source-document"
+      ]
+    },
+    "modp5": {
+      "orderBits": 1535,
+      "source": "RFC2412",
+      "aliases": [
+        "modp_1536",
+        "modp1536"
+      ],
+      "verified": [
+        "safe-prime",
+        "source-document"
+      ]
+    },
+    "modp14": {
+      "orderBits": 2047,
+      "source": "SP800-56A",
+      "aliases": [
+        "modp_2048",
+        "modp2048"
+      ],
+      "verified": [
+        "safe-prime"
+      ]
+    },
+    "modp15": {
+      "orderBits": 3071,
+      "source": "SP800-56A",
+      "aliases": [
+        "modp_3072",
+        "modp3072"
+      ],
+      "verified": [
+        "safe-prime"
+      ]
+    },
+    "modp16": {
+      "orderBits": 4095,
+      "source": "SP800-56A",
+      "aliases": [
+        "modp_4096",
+        "modp4096"
+      ],
+      "verified": [
+        "safe-prime"
+      ]
+    },
+    "modp17": {
+      "orderBits": 6143,
+      "source": "SP800-56A",
+      "aliases": [
+        "modp_6144",
+        "modp6144"
+      ],
+      "verified": [
+        "safe-prime"
+      ]
+    },
+    "modp18": {
+      "orderBits": 8191,
+      "source": "SP800-56A",
+      "aliases": [
+        "modp_8192",
+        "modp8192"
+      ],
+      "verified": [
+        "safe-prime"
+      ]
+    },
+    "modp22": {
+      "orderBits": 160,
+      "source": "RFC5114",
+      "aliases": [
+        "dh_1024_160"
+      ],
+      "verified": [
+        "source-document"
+      ]
+    },
+    "modp23": {
+      "orderBits": 224,
+      "source": "RFC5114",
+      "aliases": [
+        "dh_2048_224"
+      ],
+      "verified": [
+        "source-document"
+      ]
+    },
+    "modp24": {
+      "orderBits": 256,
+      "source": "RFC5114",
+      "aliases": [
+        "dh_2048_256"
+      ],
+      "verified": [
+        "source-document"
+      ]
+    }
+  }
+}

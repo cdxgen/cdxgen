@@ -17,6 +17,8 @@ export declare function isTestScopePath(relativePath: string): boolean;
  */
 export declare function collectOSCryptoLibs(options: Object, executeOsQueryFn: any): any[];
 export declare function isRuntimeRejectedSpelling(name: any, source: any): boolean;
+export declare function tlsSettingRef(setting: any): string;
+export declare function buildTlsGroupComponents(settings: any, src: any, existingRefs?: Set<any>): Object[];
 /**
  * The npm purl of the installed library that owns a scanned file, when the
  * file sits inside a node_modules tree of the scan root and a package.json
@@ -149,12 +151,12 @@ export declare function flowOperationHints(codes: string[]): Set<string>;
  */
 export declare function attachAlgorithmFlowUsage(component: Object, usage: Object, options?: Object): Object;
 /**
- * A flow reads an algorithm family from the text of a call, so for a curve or
- * an RSA size the source scan already named it adds a second entry without
- * it. Such a sighting is dropped when a component that states the curve or
- * size covers the same file and line: under the same name, or, for elliptic
- * curves, for a flow that states nothing but key generation. Sightings that
- * nothing covers stay.
+ * A flow reads an algorithm family from the text of a call, so for a curve,
+ * a Diffie-Hellman group or an RSA size the source scan already named it adds
+ * a second entry without it. Such a sighting is dropped when a component that
+ * states the detail covers the same file and line: under the same name, or,
+ * for elliptic curves, for a flow that states nothing but key generation.
+ * Sightings that nothing covers stay.
  *
  * @param {Object[]} components Components already in the BOM
  * @param {Object[]} flowComponents Algorithm components read from data flows

@@ -40,3 +40,7 @@ test/data/cbom-openpgp-keys/** -text
 # The crypto corpus states the digest and size of every file it copied from
 # elsewhere, and its labels name lines, so its files keep their bytes.
 test/cbom-corpus/cases/** -text
+
+# The SSH certificate fixtures include a binary KRL and a listing the tests
+# split on line feeds.
+test/data/ssh-certs/** -text

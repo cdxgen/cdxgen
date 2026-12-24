@@ -102,7 +102,7 @@ export declare const JOSE_COMPOSITE_LABELS: Set<string>;
  *   only the algorithm names the code reads from it.
  * @returns {{algorithms: Object[], libraries: string[], keys?: {sites: Object[], uses: Object[]}, keyExports?: Object[]}} Detected crypto algorithms, library names, and, for files with a crypto library or a `subtle` alias, the key sites and uses found.
  */
-export declare function analyzeJsCryptoSource(source: string, contextDir?: string, scanRoot?: undefined): {
+export declare function analyzeJsCryptoSource(source: string, contextDir?: string, scanRoot?: undefined, { filePath, projectImports }?: {}): {
     algorithms: Object[];
     libraries: string[];
     keys?: {
@@ -116,9 +116,12 @@ export declare function analyzeJsCryptoSource(source: string, contextDir?: strin
  * cryptographic algorithms and libraries.
  *
  * @param {string} filePath Path to the JS/TS file to analyze.
+ * @param {string} [scanRoot] Directory of the scanned project
+ * @param {Object} [projectImports] The import index of the scan, from
+ *   createProjectImports
  * @returns {{algorithms: Object[], libraries: string[]}|undefined} Crypto analysis result, or undefined when the file cannot be read.
  */
-export declare const analyzeJsCryptoFile: (filePath: string, scanRoot?: undefined) => {
+export declare const analyzeJsCryptoFile: (filePath: string, scanRoot?: string, projectImports?: Object) => {
     algorithms: Object[];
     libraries: string[];
 } | undefined;

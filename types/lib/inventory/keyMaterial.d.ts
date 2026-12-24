@@ -19,7 +19,7 @@ export declare function isOpenSshContainerHead(head: Buffer): boolean;
 export declare function isOpenPgpKeyPacketHead(head: Buffer): boolean;
 /**
  * Whether the first bytes of a file name key material: a PEM header, an
- * OpenSSH container, an OpenPGP key packet (armoured keys start with the
+ * OpenSSH certificate line, an OpenSSH container, an OpenPGP key packet (armoured keys start with the
  * PEM header of their armour), a DER certificate, a DER container the
  * certificate walk recognises (PKCS#7, PKCS#12) or a bare DER key. Header
  * bytes only; a hit means the caller reads the file and classifies it.
@@ -69,8 +69,8 @@ export declare const KEY_MATERIAL_HEAD_BYTES = 4096;
  * far, and a wrong answer is never guessed.
  *
  * @param {Buffer} bytes the decoded container
- * @returns {object} `{keyAlgorithmOid, keyCurveOid?, keyBits?, cipher?, kdf?}`,
- *   empty when no fact could be read
+ * @returns {object} `{keyAlgorithmOid, keyCurveOid?, keyBits?, spkiSha256?,
+ *   keyBlobSha256?, cipher?, kdf?}`, empty when no fact could be read
  */
 export declare function readOpenSshContainer(bytes: Buffer): object;
 /**

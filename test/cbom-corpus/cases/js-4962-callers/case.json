@@ -1,0 +1,62 @@
+{
+  "id": "js-4962-callers",
+  "title": "TLS options from callers in other files, then callbacks and class methods (issue 4962)",
+  "types": [
+    "js"
+  ],
+  "producers": [
+    "js"
+  ],
+  "truth": "Node.js tls documentation; the values are the literals the callers pass, read from the source by hand. https://github.com/cdxgen/cdxgen/issues/4962",
+  "requires": [
+    "atom"
+  ],
+  "labels": [
+    {
+      "id": "tls-version-listener",
+      "kind": "protocol-setting",
+      "name": "1.1",
+      "protocol": "tls",
+      "setting": "version",
+      "file": "listener.js",
+      "line": 4
+    },
+    {
+      "id": "tls-version-gateway",
+      "kind": "protocol-setting",
+      "name": "1.2",
+      "protocol": "tls",
+      "setting": "version",
+      "file": "gateway.js",
+      "line": 5
+    },
+    {
+      "id": "tls-group-client",
+      "kind": "protocol-setting",
+      "name": "secp521r1",
+      "protocol": "tls",
+      "setting": "group",
+      "file": "client.js",
+      "line": 2,
+      "quantumVulnerable": true
+    },
+    {
+      "id": "alg-client",
+      "kind": "algorithm",
+      "name": "ECDH-P521",
+      "file": "client.js",
+      "line": 2,
+      "oid": "1.3.132.1.12",
+      "curve": "P521",
+      "quantumVulnerable": true
+    }
+  ],
+  "rules": [
+    {
+      "rule": "PQC-001",
+      "labels": [
+        "alg-client"
+      ]
+    }
+  ]
+}

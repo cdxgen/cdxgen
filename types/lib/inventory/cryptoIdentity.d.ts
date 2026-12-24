@@ -61,6 +61,9 @@ declare const SIGNATURE_NAMES_BY_OID: {
     "2.16.840.1.101.3.4.3.2": string;
     "1.2.156.10197.1.501": string;
     "1.2.156.10197.1.504": string;
+    "1.2.643.2.2.3": string;
+    "1.2.643.7.1.1.3.2": string;
+    "1.2.643.7.1.1.3.3": string;
 };
 /**
  * Whether an OID names a classical signature algorithm the tables know.
@@ -127,7 +130,8 @@ export declare function publicKeyType(context: object): string | undefined;
 /**
  * Name a signature algorithm: the post-quantum table first (an ML-DSA
  * certificate signs with the key's algorithm), then Go's classical names,
- * then the dotted OID. Never "0" or "unknown".
+ * then the name of the OID's algorithm component, then the dotted OID. Never
+ * "0" or "unknown".
  *
  * @param {object} context `{oid}` or a trusted producer name
  * @returns {string|undefined} signature name such as `ML-DSA-65`, `SHA256-RSA`

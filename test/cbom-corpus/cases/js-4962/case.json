@@ -1,0 +1,276 @@
+{
+  "id": "js-4962",
+  "title": "TLS settings written in JavaScript (issue 4962)",
+  "types": [
+    "js"
+  ],
+  "producers": [
+    "js"
+  ],
+  "truth": "Node.js tls, https and crypto documentation; tls.createSecureContext run in Node 24 for the versions and suites; IANA TLS cipher suite registry. Labels written from the source by hand. https://github.com/cdxgen/cdxgen/issues/4962",
+  "requires": [
+    "atom"
+  ],
+  "labels": [
+    {
+      "id": "tls-version-1-0-server-3",
+      "kind": "protocol-setting",
+      "name": "1.0",
+      "protocol": "tls",
+      "setting": "version",
+      "file": "server.js",
+      "line": 3
+    },
+    {
+      "id": "tls-suite-des-cbc3-sha-server-3",
+      "kind": "protocol-setting",
+      "name": "DES-CBC3-SHA",
+      "protocol": "tls",
+      "setting": "cipher-suite",
+      "file": "server.js",
+      "line": 3
+    },
+    {
+      "id": "tls-group-secp256r1-server-3",
+      "kind": "protocol-setting",
+      "name": "secp256r1",
+      "protocol": "tls",
+      "setting": "group",
+      "file": "server.js",
+      "line": 3,
+      "quantumVulnerable": true
+    },
+    {
+      "id": "tls-group-x25519-server-3",
+      "kind": "protocol-setting",
+      "name": "x25519",
+      "protocol": "tls",
+      "setting": "group",
+      "file": "server.js",
+      "line": 3,
+      "quantumVulnerable": true
+    },
+    {
+      "id": "tls-version-1-1-server-4",
+      "kind": "protocol-setting",
+      "name": "1.1",
+      "protocol": "tls",
+      "setting": "version",
+      "file": "server.js",
+      "line": 4
+    },
+    {
+      "id": "tls-group-secp256r1-server-4",
+      "kind": "protocol-setting",
+      "name": "secp256r1",
+      "protocol": "tls",
+      "setting": "group",
+      "file": "server.js",
+      "line": 4,
+      "quantumVulnerable": true
+    },
+    {
+      "id": "alg-3des-server-3",
+      "kind": "algorithm",
+      "name": "3DES-CBC",
+      "file": "server.js",
+      "line": 3,
+      "oid": "1.2.840.113549.3.7",
+      "quantumVulnerable": false
+    },
+    {
+      "id": "alg-sha1-server-3",
+      "kind": "algorithm",
+      "name": "SHA-1",
+      "file": "server.js",
+      "line": 3,
+      "oid": "1.3.14.3.2.26",
+      "quantumVulnerable": false
+    },
+    {
+      "id": "alg-ecdh-p256-server-3",
+      "kind": "algorithm",
+      "name": "ECDH-P256",
+      "file": "server.js",
+      "line": 3,
+      "oid": "1.3.132.1.12",
+      "quantumVulnerable": true,
+      "curve": "P256"
+    },
+    {
+      "id": "alg-x25519-server-3",
+      "kind": "algorithm",
+      "name": "X25519",
+      "file": "server.js",
+      "line": 3,
+      "oid": "1.3.101.110",
+      "quantumVulnerable": true,
+      "curve": "X25519"
+    },
+    {
+      "id": "alg-ecdh-p256-server-4",
+      "kind": "algorithm",
+      "name": "ECDH-P256",
+      "file": "server.js",
+      "line": 4,
+      "oid": "1.3.132.1.12",
+      "quantumVulnerable": true,
+      "curve": "P256",
+      "optional": true
+    },
+    {
+      "id": "tls-version-1-3-modern-8",
+      "kind": "protocol-setting",
+      "name": "1.3",
+      "protocol": "tls",
+      "setting": "version",
+      "file": "modern.js",
+      "line": 8
+    },
+    {
+      "id": "tls-suite-aes256-modern-8",
+      "kind": "protocol-setting",
+      "name": "TLS_AES_256_GCM_SHA384",
+      "protocol": "tls",
+      "setting": "cipher-suite",
+      "file": "modern.js",
+      "line": 8
+    },
+    {
+      "id": "tls-group-x25519mlkem768-modern-8",
+      "kind": "protocol-setting",
+      "name": "X25519MLKEM768",
+      "protocol": "tls",
+      "setting": "group",
+      "file": "modern.js",
+      "line": 8,
+      "quantumVulnerable": false
+    },
+    {
+      "id": "tls-group-x25519-modern-8",
+      "kind": "protocol-setting",
+      "name": "x25519",
+      "protocol": "tls",
+      "setting": "group",
+      "file": "modern.js",
+      "line": 8,
+      "quantumVulnerable": true
+    },
+    {
+      "id": "alg-aes-256-gcm-modern-8",
+      "kind": "algorithm",
+      "name": "AES-256-GCM",
+      "file": "modern.js",
+      "line": 8,
+      "oid": "2.16.840.1.101.3.4.1.46",
+      "quantumVulnerable": false
+    },
+    {
+      "id": "alg-sha-384-modern-8",
+      "kind": "algorithm",
+      "name": "SHA-384",
+      "file": "modern.js",
+      "line": 8,
+      "oid": "2.16.840.1.101.3.4.2.2",
+      "quantumVulnerable": false
+    },
+    {
+      "id": "alg-x25519-modern-8",
+      "kind": "algorithm",
+      "name": "X25519",
+      "file": "modern.js",
+      "line": 8,
+      "oid": "1.3.101.110",
+      "quantumVulnerable": true,
+      "curve": "X25519",
+      "optional": true
+    },
+    {
+      "id": "tls-version-1-2-client-6",
+      "kind": "protocol-setting",
+      "name": "1.2",
+      "protocol": "tls",
+      "setting": "version",
+      "file": "client.js",
+      "line": 6
+    },
+    {
+      "id": "alg-x25519mlkem768-modern-8",
+      "kind": "algorithm",
+      "name": "X25519MLKEM768",
+      "file": "modern.js",
+      "line": 8,
+      "quantumVulnerable": false
+    },
+    {
+      "id": "alg-ml-kem-768-modern-8",
+      "kind": "algorithm",
+      "name": "ML-KEM-768",
+      "file": "modern.js",
+      "line": 8,
+      "oid": "2.16.840.1.101.3.4.4.2",
+      "quantumVulnerable": false
+    }
+  ],
+  "absent": [
+    {
+      "reason": "RC4 is only named in a comment and in a call to a local function.",
+      "name": "RC4"
+    }
+  ],
+  "rules": [
+    {
+      "rule": "PQC-001",
+      "labels": [
+        "alg-ecdh-p256-server-3",
+        "alg-ecdh-p256-server-4"
+      ]
+    },
+    {
+      "rule": "PQC-001",
+      "labels": [
+        "alg-x25519-server-3",
+        "alg-x25519-modern-8"
+      ]
+    },
+    {
+      "rule": "PQC-004",
+      "labels": [
+        "tls-group-x25519mlkem768-modern-8",
+        "tls-group-x25519-modern-8"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-3des-server-3"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-sha1-server-3"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-ecdh-p256-server-3",
+        "alg-ecdh-p256-server-4"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-x25519-server-3",
+        "alg-x25519-modern-8"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-ml-kem-768-modern-8"
+      ]
+    }
+  ]
+}

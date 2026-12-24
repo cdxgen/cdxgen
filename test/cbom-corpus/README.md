@@ -5,8 +5,9 @@ the CBOM of this checkout states, and how much it states that is not there
 (https://github.com/cdxgen/cdxgen/issues/4971).
 
 This is the first part of the corpus. It holds keys and certificates,
-configuration files, and programs in JavaScript, TypeScript, Python, Go, Rust,
-Kotlin and Java. Other languages and container images are not in it yet.
+configuration files, programs in JavaScript, TypeScript, Python, Go, Rust,
+Kotlin and Java, and TLS settings written in Java, Python, C, PHP and Ruby code.
+Other languages and container images are not in it yet.
 
 ```bash
 pnpm test:cbom-corpus                      # every case against baseline.json

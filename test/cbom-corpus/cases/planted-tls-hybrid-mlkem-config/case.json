@@ -127,6 +127,14 @@
       "file": "etc/tls/server.crt",
       "oid": "1.2.840.10045.4.3.2",
       "quantumVulnerable": true
+    },
+    {
+      "id": "alg-ml-kem-768-planted-tls-hybrid-mlkem-config",
+      "kind": "algorithm",
+      "name": "ML-KEM-768",
+      "file": "etc/planted/openssl.cnf",
+      "oid": "2.16.840.1.101.3.4.4.2",
+      "quantumVulnerable": false
     }
   ],
   "rules": [
@@ -198,6 +206,18 @@
         "alg-ecdsa-sha256-etc-tls-server-crt"
       ],
       "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-ml-kem-768-planted-tls-hybrid-mlkem-config"
+      ]
+    },
+    {
+      "rule": "PQC-001",
+      "labels": [
+        "alg-x25519-etc-planted-openssl-cnf"
+      ]
     }
   ]
 }

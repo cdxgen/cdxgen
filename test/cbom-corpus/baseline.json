@@ -15,34 +15,6 @@
       "reason": "The algorithms derived from a cipher suite leave out its authentication algorithm."
     },
     {
-      "case": "cfg-haproxy",
-      "variant": "default",
-      "type": "missed",
-      "key": "tls-group-x25519-haproxy-haproxy-cfg",
-      "reason": "The HAProxy reader reads neither ssl-default-bind-curves nor ssl-max-ver."
-    },
-    {
-      "case": "cfg-haproxy",
-      "variant": "default",
-      "type": "missed",
-      "key": "tls-group-x25519mlkem768-haproxy-haproxy-cfg",
-      "reason": "The HAProxy reader reads neither ssl-default-bind-curves nor ssl-max-ver."
-    },
-    {
-      "case": "cfg-haproxy",
-      "variant": "default",
-      "type": "missed",
-      "key": "tls-version-1-3-haproxy-haproxy-cfg",
-      "reason": "The HAProxy reader reads neither ssl-default-bind-curves nor ssl-max-ver."
-    },
-    {
-      "case": "cfg-haproxy",
-      "variant": "default",
-      "type": "rule-missed",
-      "key": "PQC-004|tls-group-x25519mlkem768-haproxy-haproxy-cfg,tls-group-x25519-haproxy-haproxy-cfg",
-      "reason": "The HAProxy reader reads neither ssl-default-bind-curves nor ssl-max-ver."
-    },
-    {
       "case": "cfg-ingress",
       "variant": "default",
       "type": "missed",
@@ -181,18 +153,55 @@
       "reason": "With trustinspector, the truncated certificate block of two files becomes one unreadable certificate, against the README of the fixture."
     },
     {
-      "case": "go-stdlib",
+      "case": "go-negatives",
       "variant": "default",
-      "type": "false-positive",
-      "key": "key|unknown|shared-secret|main.go|21",
-      "reason": "golem records the key that ecdh.X25519().GenerateKey returns as a shared secret."
+      "type": "missed",
+      "key": "alg-rsa-3072-main-go-23",
+      "reason": "golem 4.7.0 does not report a call of a dot-imported function. https://github.com/cdxgen/cdxgen-plugins-bin/issues/313"
+    },
+    {
+      "case": "go-negatives",
+      "variant": "default",
+      "type": "missed",
+      "key": "alg-rsa-main-go-33",
+      "reason": "golem 4.7.0 does not report a call of a dot-imported function. https://github.com/cdxgen/cdxgen-plugins-bin/issues/313"
+    },
+    {
+      "case": "go-negatives",
+      "variant": "default",
+      "type": "missed",
+      "key": "key-private-rsa-3072-main-go-23",
+      "reason": "golem 4.7.0 does not report a call of a dot-imported function. https://github.com/cdxgen/cdxgen-plugins-bin/issues/313"
+    },
+    {
+      "case": "go-negatives",
+      "variant": "default",
+      "type": "missed",
+      "key": "key-private-rsa-main-go-33",
+      "reason": "golem 4.7.0 does not report a call of a dot-imported function. https://github.com/cdxgen/cdxgen-plugins-bin/issues/313"
+    },
+    {
+      "case": "go-negatives",
+      "variant": "default",
+      "type": "partial",
+      "key": "alg-ecdsa-p521-main-go-28",
+      "detail": "curve: expected P521, found none; name: expected ECDSAP521, found ECDSA",
+      "reason": "golem 4.7.0 records no curve. https://github.com/cdxgen/cdxgen-plugins-bin/issues/313"
+    },
+    {
+      "case": "go-negatives",
+      "variant": "default",
+      "type": "partial",
+      "key": "key-private-ecdsa-p521-main-go-28",
+      "detail": "curve: expected P521, found none; name: expected ECDSAP521, found ECDSA",
+      "reason": "golem 4.7.0 records no curve. https://github.com/cdxgen/cdxgen-plugins-bin/issues/313"
     },
     {
       "case": "go-stdlib",
       "variant": "default",
       "type": "missed",
       "key": "key-private-x25519-main-go-21",
-      "reason": "golem records the X25519 private key as a shared secret."
+      "reason": "golem 4.7.0 records the X25519 private key as a shared secret. https://github.com/cdxgen/cdxgen-plugins-bin/issues/313"
     },
     {
       "case": "go-stdlib",
@@ -200,7 +209,7 @@
       "type": "partial",
       "key": "alg-ecdsa-p384-main-go-20",
       "detail": "curve: expected P384, found none; name: expected ECDSAP384, found ECDSA",
-      "reason": "golem records neither the key size nor the curve, and its key component names no algorithm."
+      "reason": "golem 4.7.0 records no curve. https://github.com/cdxgen/cdxgen-plugins-bin/issues/313"
     },
     {
       "case": "go-stdlib",
@@ -208,53 +217,30 @@
       "type": "partial",
       "key": "alg-rsa-2048-main-go-19",
       "detail": "name: expected RSA2048, found RSA; parameterSet: expected 2048, found none",
-      "reason": "golem records neither the key size nor the curve, and its key component names no algorithm."
-    },
-    {
-      "case": "go-stdlib",
-      "variant": "default",
-      "type": "partial",
-      "key": "alg-x25519-main-go-21",
-      "detail": "curve: expected CURVE25519, found none",
-      "reason": "golem records neither the key size nor the curve, and its key component names no algorithm."
+      "reason": "golem 4.7.0 records no RSA key size. https://github.com/cdxgen/cdxgen-plugins-bin/issues/313"
     },
     {
       "case": "go-stdlib",
       "variant": "default",
       "type": "partial",
       "key": "key-private-ecdsa-p384-main-go-20",
-      "detail": "curve: expected P384, found none; name: expected ECDSAP384, found none",
-      "reason": "golem records neither the key size nor the curve, and its key component names no algorithm."
-    },
-    {
-      "case": "go-stdlib",
-      "variant": "default",
-      "type": "partial",
-      "key": "key-private-ml-kem-768-main-go-22",
-      "detail": "name: expected MLKEM768, found none",
-      "reason": "golem records neither the key size nor the curve, and its key component names no algorithm."
+      "detail": "curve: expected P384, found none; name: expected ECDSAP384, found ECDSA",
+      "reason": "golem 4.7.0 records no curve. https://github.com/cdxgen/cdxgen-plugins-bin/issues/313"
     },
     {
       "case": "go-stdlib",
       "variant": "default",
       "type": "partial",
       "key": "key-private-rsa-2048-main-go-19",
-      "detail": "name: expected RSA2048, found none; size: expected 2048, found none",
-      "reason": "golem records neither the key size nor the curve, and its key component names no algorithm."
+      "detail": "name: expected RSA2048, found RSA; size: expected 2048, found none",
+      "reason": "golem 4.7.0 records no RSA key size. https://github.com/cdxgen/cdxgen-plugins-bin/issues/313"
     },
     {
       "case": "go-stdlib",
       "variant": "default",
       "type": "rule-missed",
       "key": "PQC-010|alg-rsa-2048-main-go-19",
-      "reason": "The RSA component has no size, so it carries no CNSA status."
-    },
-    {
-      "case": "java-jca",
-      "variant": "default",
-      "type": "false-positive",
-      "key": "algorithm|DSA|src/main/java/demo/App.java|17",
-      "reason": "getInstance(\"ML-DSA-65\") is reported as DSA."
+      "reason": "golem 4.7.0 records no RSA key size. https://github.com/cdxgen/cdxgen-plugins-bin/issues/313"
     },
     {
       "case": "java-jca",
@@ -281,13 +267,6 @@
       "case": "java-jca",
       "variant": "default",
       "type": "missed",
-      "key": "alg-ml-dsa-65-src-main-java-demo-app-java-17",
-      "reason": "The ML-DSA-65 generator is reported as DSA and its key is not listed."
-    },
-    {
-      "case": "java-jca",
-      "variant": "default",
-      "type": "missed",
       "key": "alg-sha-256-src-main-java-demo-app-java-22",
       "reason": "atom's crypto flows give no asset for this call; only key pair generators are reported."
     },
@@ -296,7 +275,7 @@
       "variant": "default",
       "type": "missed",
       "key": "key-private-ml-dsa-65-src-main-java-demo-app-java-18",
-      "reason": "The ML-DSA-65 generator is reported as DSA and its key is not listed."
+      "reason": "The algorithm of the generator is listed, but not its key."
     },
     {
       "case": "java-jca",
@@ -304,20 +283,6 @@
       "type": "missed",
       "key": "key-private-rsa-3072-src-main-java-demo-app-java-13",
       "reason": "atom's crypto flows give no asset for this call; only key pair generators are reported."
-    },
-    {
-      "case": "java-jca",
-      "variant": "default",
-      "type": "rule-false-positive",
-      "key": "PQC-010|DSA|src/main/java/demo/App.java",
-      "reason": "getInstance(\"ML-DSA-65\") is reported as DSA."
-    },
-    {
-      "case": "java-jca",
-      "variant": "default",
-      "type": "rule-missed",
-      "key": "PQC-010|alg-ml-dsa-65-src-main-java-demo-app-java-17",
-      "reason": "The algorithm is not in the BOM, so the rule has no component to fire on."
     },
     {
       "case": "java-jca",
@@ -823,6 +788,895 @@
       "key": "alg-aes-256-gcm-src-main-rs-19",
       "reason": "rusi 4.7.0 does not report Aes256Gcm::new_from_slice.",
       "issue": "https://github.com/cdxgen/cdxgen-plugins-bin/issues/261"
+    },
+    {
+      "case": "tls-c",
+      "variant": "default",
+      "type": "missed",
+      "key": "alg-3des-cbc-legacy-5",
+      "reason": "atom 4.0.10, the pinned version, writes no records of TLS settings; atom 4.0.12 does.",
+      "issue": "https://github.com/cdxgen/cdxgen/issues/4962"
+    },
+    {
+      "case": "tls-c",
+      "variant": "default",
+      "type": "missed",
+      "key": "alg-aes-256-gcm-modern-5",
+      "reason": "atom 4.0.10, the pinned version, writes no records of TLS settings; atom 4.0.12 does.",
+      "issue": "https://github.com/cdxgen/cdxgen/issues/4962"
+    },
+    {
+      "case": "tls-c",
+      "variant": "default",
+      "type": "missed",
+      "key": "alg-ecdh-p256-legacy-6",
+      "reason": "atom 4.0.10, the pinned version, writes no records of TLS settings; atom 4.0.12 does.",
+      "issue": "https://github.com/cdxgen/cdxgen/issues/4962"
+    },
+    {
+      "case": "tls-c",
+      "variant": "default",
+      "type": "missed",
+      "key": "alg-ml-kem-768-legacy-6",
+      "reason": "atom 4.0.10, the pinned version, writes no records of TLS settings; atom 4.0.12 does."
+    },
+    {
+      "case": "tls-c",
+      "variant": "default",
+      "type": "missed",
+      "key": "alg-ml-kem-768-modern-6",
+      "reason": "atom 4.0.10, the pinned version, writes no records of TLS settings; atom 4.0.12 does."
+    },
+    {
+      "case": "tls-c",
+      "variant": "default",
+      "type": "missed",
+      "key": "alg-sha-1-legacy-5",
+      "reason": "atom 4.0.10, the pinned version, writes no records of TLS settings; atom 4.0.12 does.",
+      "issue": "https://github.com/cdxgen/cdxgen/issues/4962"
+    },
+    {
+      "case": "tls-c",
+      "variant": "default",
+      "type": "missed",
+      "key": "alg-sha-384-modern-5",
+      "reason": "atom 4.0.10, the pinned version, writes no records of TLS settings; atom 4.0.12 does.",
+      "issue": "https://github.com/cdxgen/cdxgen/issues/4962"
+    },
+    {
+      "case": "tls-c",
+      "variant": "default",
+      "type": "missed",
+      "key": "alg-x25519-legacy-6",
+      "reason": "atom 4.0.10, the pinned version, writes no records of TLS settings; atom 4.0.12 does.",
+      "issue": "https://github.com/cdxgen/cdxgen/issues/4962"
+    },
+    {
+      "case": "tls-c",
+      "variant": "default",
+      "type": "missed",
+      "key": "tls-group-secp256r1-legacy-4",
+      "reason": "atom 4.0.10, the pinned version, writes no records of TLS settings; atom 4.0.12 does.",
+      "issue": "https://github.com/cdxgen/cdxgen/issues/4962"
+    },
+    {
+      "case": "tls-c",
+      "variant": "default",
+      "type": "missed",
+      "key": "tls-group-x25519-legacy-4",
+      "reason": "atom 4.0.10, the pinned version, writes no records of TLS settings; atom 4.0.12 does.",
+      "issue": "https://github.com/cdxgen/cdxgen/issues/4962"
+    },
+    {
+      "case": "tls-c",
+      "variant": "default",
+      "type": "missed",
+      "key": "tls-group-x25519mlkem768-legacy-4",
+      "reason": "atom 4.0.10, the pinned version, writes no records of TLS settings; atom 4.0.12 does.",
+      "issue": "https://github.com/cdxgen/cdxgen/issues/4962"
+    },
+    {
+      "case": "tls-c",
+      "variant": "default",
+      "type": "missed",
+      "key": "tls-group-x25519mlkem768-modern-4",
+      "reason": "atom 4.0.10, the pinned version, writes no records of TLS settings; atom 4.0.12 does.",
+      "issue": "https://github.com/cdxgen/cdxgen/issues/4962"
+    },
+    {
+      "case": "tls-c",
+      "variant": "default",
+      "type": "missed",
+      "key": "tls-suite-des-cbc3-sha-legacy-4",
+      "reason": "atom 4.0.10, the pinned version, writes no records of TLS settings; atom 4.0.12 does.",
+      "issue": "https://github.com/cdxgen/cdxgen/issues/4962"
+    },
+    {
+      "case": "tls-c",
+      "variant": "default",
+      "type": "missed",
+      "key": "tls-suite-tls-aes-256-gcm-sha384-modern-4",
+      "reason": "atom 4.0.10, the pinned version, writes no records of TLS settings; atom 4.0.12 does.",
+      "issue": "https://github.com/cdxgen/cdxgen/issues/4962"
+    },
+    {
+      "case": "tls-c",
+      "variant": "default",
+      "type": "missed",
+      "key": "tls-version-1-0-legacy-4",
+      "reason": "atom 4.0.10, the pinned version, writes no records of TLS settings; atom 4.0.12 does.",
+      "issue": "https://github.com/cdxgen/cdxgen/issues/4962"
+    },
+    {
+      "case": "tls-c",
+      "variant": "default",
+      "type": "missed",
+      "key": "tls-version-1-3-modern-4",
+      "reason": "atom 4.0.10, the pinned version, writes no records of TLS settings; atom 4.0.12 does.",
+      "issue": "https://github.com/cdxgen/cdxgen/issues/4962"
+    },
+    {
+      "case": "tls-c",
+      "variant": "default",
+      "type": "rule-missed",
+      "key": "PQC-001|alg-ecdh-p256-legacy-6",
+      "reason": "atom 4.0.10, the pinned version, writes no records of TLS settings; atom 4.0.12 does.",
+      "issue": "https://github.com/cdxgen/cdxgen/issues/4962"
+    },
+    {
+      "case": "tls-c",
+      "variant": "default",
+      "type": "rule-missed",
+      "key": "PQC-001|alg-x25519-legacy-6",
+      "reason": "atom 4.0.10, the pinned version, writes no records of TLS settings; atom 4.0.12 does.",
+      "issue": "https://github.com/cdxgen/cdxgen/issues/4962"
+    },
+    {
+      "case": "tls-c",
+      "variant": "default",
+      "type": "rule-missed",
+      "key": "PQC-004|tls-group-x25519mlkem768-legacy-4,tls-group-x25519-legacy-4,tls-group-secp256r1-legacy-4",
+      "reason": "atom 4.0.10, the pinned version, writes no records of TLS settings; atom 4.0.12 does.",
+      "issue": "https://github.com/cdxgen/cdxgen/issues/4962"
+    },
+    {
+      "case": "tls-c",
+      "variant": "default",
+      "type": "rule-missed",
+      "key": "PQC-010|alg-3des-cbc-legacy-5",
+      "reason": "atom 4.0.10, the pinned version, writes no records of TLS settings; atom 4.0.12 does.",
+      "issue": "https://github.com/cdxgen/cdxgen/issues/4962"
+    },
+    {
+      "case": "tls-c",
+      "variant": "default",
+      "type": "rule-missed",
+      "key": "PQC-010|alg-ecdh-p256-legacy-6",
+      "reason": "atom 4.0.10, the pinned version, writes no records of TLS settings; atom 4.0.12 does.",
+      "issue": "https://github.com/cdxgen/cdxgen/issues/4962"
+    },
+    {
+      "case": "tls-c",
+      "variant": "default",
+      "type": "rule-missed",
+      "key": "PQC-010|alg-ml-kem-768-legacy-6,alg-ml-kem-768-modern-6",
+      "reason": "atom 4.0.10, the pinned version, writes no records of TLS settings; atom 4.0.12 does."
+    },
+    {
+      "case": "tls-c",
+      "variant": "default",
+      "type": "rule-missed",
+      "key": "PQC-010|alg-sha-1-legacy-5",
+      "reason": "atom 4.0.10, the pinned version, writes no records of TLS settings; atom 4.0.12 does.",
+      "issue": "https://github.com/cdxgen/cdxgen/issues/4962"
+    },
+    {
+      "case": "tls-c",
+      "variant": "default",
+      "type": "rule-missed",
+      "key": "PQC-010|alg-x25519-legacy-6",
+      "reason": "atom 4.0.10, the pinned version, writes no records of TLS settings; atom 4.0.12 does.",
+      "issue": "https://github.com/cdxgen/cdxgen/issues/4962"
+    },
+    {
+      "case": "tls-java",
+      "variant": "default",
+      "type": "missed",
+      "key": "alg-3des-cbc-legacy-14",
+      "reason": "atom 4.0.10, the pinned version, writes no records of TLS settings; atom 4.0.12 does.",
+      "issue": "https://github.com/cdxgen/cdxgen/issues/4962"
+    },
+    {
+      "case": "tls-java",
+      "variant": "default",
+      "type": "missed",
+      "key": "alg-aes-256-gcm-modern-11",
+      "reason": "atom 4.0.10, the pinned version, writes no records of TLS settings; atom 4.0.12 does.",
+      "issue": "https://github.com/cdxgen/cdxgen/issues/4962"
+    },
+    {
+      "case": "tls-java",
+      "variant": "default",
+      "type": "missed",
+      "key": "alg-ecdh-p256-legacy-15",
+      "reason": "atom 4.0.10, the pinned version, writes no records of TLS settings; atom 4.0.12 does.",
+      "issue": "https://github.com/cdxgen/cdxgen/issues/4962"
+    },
+    {
+      "case": "tls-java",
+      "variant": "default",
+      "type": "missed",
+      "key": "alg-ml-kem-768-legacy-15",
+      "reason": "atom 4.0.10, the pinned version, writes no records of TLS settings; atom 4.0.12 does."
+    },
+    {
+      "case": "tls-java",
+      "variant": "default",
+      "type": "missed",
+      "key": "alg-ml-kem-768-modern-12",
+      "reason": "atom 4.0.10, the pinned version, writes no records of TLS settings; atom 4.0.12 does."
+    },
+    {
+      "case": "tls-java",
+      "variant": "default",
+      "type": "missed",
+      "key": "alg-sha-1-legacy-14",
+      "reason": "atom 4.0.10, the pinned version, writes no records of TLS settings; atom 4.0.12 does.",
+      "issue": "https://github.com/cdxgen/cdxgen/issues/4962"
+    },
+    {
+      "case": "tls-java",
+      "variant": "default",
+      "type": "missed",
+      "key": "alg-sha-384-modern-11",
+      "reason": "atom 4.0.10, the pinned version, writes no records of TLS settings; atom 4.0.12 does.",
+      "issue": "https://github.com/cdxgen/cdxgen/issues/4962"
+    },
+    {
+      "case": "tls-java",
+      "variant": "default",
+      "type": "missed",
+      "key": "alg-x25519-legacy-15",
+      "reason": "atom 4.0.10, the pinned version, writes no records of TLS settings; atom 4.0.12 does.",
+      "issue": "https://github.com/cdxgen/cdxgen/issues/4962"
+    },
+    {
+      "case": "tls-java",
+      "variant": "default",
+      "type": "missed",
+      "key": "tls-group-secp256r1-legacy-13",
+      "reason": "atom 4.0.10, the pinned version, writes no records of TLS settings; atom 4.0.12 does.",
+      "issue": "https://github.com/cdxgen/cdxgen/issues/4962"
+    },
+    {
+      "case": "tls-java",
+      "variant": "default",
+      "type": "missed",
+      "key": "tls-group-x25519-legacy-13",
+      "reason": "atom 4.0.10, the pinned version, writes no records of TLS settings; atom 4.0.12 does.",
+      "issue": "https://github.com/cdxgen/cdxgen/issues/4962"
+    },
+    {
+      "case": "tls-java",
+      "variant": "default",
+      "type": "missed",
+      "key": "tls-group-x25519mlkem768-legacy-13",
+      "reason": "atom 4.0.10, the pinned version, writes no records of TLS settings; atom 4.0.12 does.",
+      "issue": "https://github.com/cdxgen/cdxgen/issues/4962"
+    },
+    {
+      "case": "tls-java",
+      "variant": "default",
+      "type": "missed",
+      "key": "tls-group-x25519mlkem768-modern-10",
+      "reason": "atom 4.0.10, the pinned version, writes no records of TLS settings; atom 4.0.12 does.",
+      "issue": "https://github.com/cdxgen/cdxgen/issues/4962"
+    },
+    {
+      "case": "tls-java",
+      "variant": "default",
+      "type": "missed",
+      "key": "tls-suite-tls-aes-256-gcm-sha384-modern-10",
+      "reason": "atom 4.0.10, the pinned version, writes no records of TLS settings; atom 4.0.12 does.",
+      "issue": "https://github.com/cdxgen/cdxgen/issues/4962"
+    },
+    {
+      "case": "tls-java",
+      "variant": "default",
+      "type": "missed",
+      "key": "tls-suite-tls-rsa-with-3des-ede-cbc-sha-legacy-13",
+      "reason": "atom 4.0.10, the pinned version, writes no records of TLS settings; atom 4.0.12 does.",
+      "issue": "https://github.com/cdxgen/cdxgen/issues/4962"
+    },
+    {
+      "case": "tls-java",
+      "variant": "default",
+      "type": "missed",
+      "key": "tls-version-1-0-legacy-13",
+      "reason": "atom 4.0.10, the pinned version, writes no records of TLS settings; atom 4.0.12 does.",
+      "issue": "https://github.com/cdxgen/cdxgen/issues/4962"
+    },
+    {
+      "case": "tls-java",
+      "variant": "default",
+      "type": "missed",
+      "key": "tls-version-1-1-legacy-11",
+      "reason": "atom 4.0.10, the pinned version, writes no records of TLS settings; atom 4.0.12 does.",
+      "issue": "https://github.com/cdxgen/cdxgen/issues/4962"
+    },
+    {
+      "case": "tls-java",
+      "variant": "default",
+      "type": "missed",
+      "key": "tls-version-1-1-legacy-16",
+      "reason": "atom 4.0.10, the pinned version, writes no records of TLS settings; atom 4.0.12 does.",
+      "issue": "https://github.com/cdxgen/cdxgen/issues/4962"
+    },
+    {
+      "case": "tls-java",
+      "variant": "default",
+      "type": "missed",
+      "key": "tls-version-1-2-legacy-13",
+      "reason": "atom 4.0.10, the pinned version, writes no records of TLS settings; atom 4.0.12 does.",
+      "issue": "https://github.com/cdxgen/cdxgen/issues/4962"
+    },
+    {
+      "case": "tls-java",
+      "variant": "default",
+      "type": "missed",
+      "key": "tls-version-1-3-modern-10",
+      "reason": "atom 4.0.10, the pinned version, writes no records of TLS settings; atom 4.0.12 does.",
+      "issue": "https://github.com/cdxgen/cdxgen/issues/4962"
+    },
+    {
+      "case": "tls-java",
+      "variant": "default",
+      "type": "missed",
+      "key": "tls-version-1-3-modern-8",
+      "reason": "atom 4.0.10, the pinned version, writes no records of TLS settings; atom 4.0.12 does.",
+      "issue": "https://github.com/cdxgen/cdxgen/issues/4962"
+    },
+    {
+      "case": "tls-java",
+      "variant": "default",
+      "type": "rule-missed",
+      "key": "PQC-001|alg-ecdh-p256-legacy-15",
+      "reason": "atom 4.0.10, the pinned version, writes no records of TLS settings; atom 4.0.12 does.",
+      "issue": "https://github.com/cdxgen/cdxgen/issues/4962"
+    },
+    {
+      "case": "tls-java",
+      "variant": "default",
+      "type": "rule-missed",
+      "key": "PQC-001|alg-x25519-legacy-15",
+      "reason": "atom 4.0.10, the pinned version, writes no records of TLS settings; atom 4.0.12 does.",
+      "issue": "https://github.com/cdxgen/cdxgen/issues/4962"
+    },
+    {
+      "case": "tls-java",
+      "variant": "default",
+      "type": "rule-missed",
+      "key": "PQC-004|tls-group-x25519mlkem768-legacy-13,tls-group-x25519-legacy-13,tls-group-secp256r1-legacy-13",
+      "reason": "atom 4.0.10, the pinned version, writes no records of TLS settings; atom 4.0.12 does.",
+      "issue": "https://github.com/cdxgen/cdxgen/issues/4962"
+    },
+    {
+      "case": "tls-java",
+      "variant": "default",
+      "type": "rule-missed",
+      "key": "PQC-010|alg-3des-cbc-legacy-14",
+      "reason": "atom 4.0.10, the pinned version, writes no records of TLS settings; atom 4.0.12 does.",
+      "issue": "https://github.com/cdxgen/cdxgen/issues/4962"
+    },
+    {
+      "case": "tls-java",
+      "variant": "default",
+      "type": "rule-missed",
+      "key": "PQC-010|alg-ecdh-p256-legacy-15",
+      "reason": "atom 4.0.10, the pinned version, writes no records of TLS settings; atom 4.0.12 does.",
+      "issue": "https://github.com/cdxgen/cdxgen/issues/4962"
+    },
+    {
+      "case": "tls-java",
+      "variant": "default",
+      "type": "rule-missed",
+      "key": "PQC-010|alg-ml-kem-768-legacy-15,alg-ml-kem-768-modern-12",
+      "reason": "atom 4.0.10, the pinned version, writes no records of TLS settings; atom 4.0.12 does."
+    },
+    {
+      "case": "tls-java",
+      "variant": "default",
+      "type": "rule-missed",
+      "key": "PQC-010|alg-sha-1-legacy-14",
+      "reason": "atom 4.0.10, the pinned version, writes no records of TLS settings; atom 4.0.12 does.",
+      "issue": "https://github.com/cdxgen/cdxgen/issues/4962"
+    },
+    {
+      "case": "tls-java",
+      "variant": "default",
+      "type": "rule-missed",
+      "key": "PQC-010|alg-x25519-legacy-15",
+      "reason": "atom 4.0.10, the pinned version, writes no records of TLS settings; atom 4.0.12 does.",
+      "issue": "https://github.com/cdxgen/cdxgen/issues/4962"
+    },
+    {
+      "case": "tls-php",
+      "variant": "default",
+      "type": "missed",
+      "key": "alg-3des-cbc-legacy-3",
+      "reason": "atom 4.0.10, the pinned version, writes no records of TLS settings; atom 4.0.12 does.",
+      "issue": "https://github.com/cdxgen/cdxgen/issues/4962"
+    },
+    {
+      "case": "tls-php",
+      "variant": "default",
+      "type": "missed",
+      "key": "alg-ml-kem-768-legacy-6",
+      "reason": "atom 4.0.10, the pinned version, writes no records of TLS settings; atom 4.0.12 does."
+    },
+    {
+      "case": "tls-php",
+      "variant": "default",
+      "type": "missed",
+      "key": "alg-ml-kem-768-modern-5",
+      "reason": "atom 4.0.10, the pinned version, writes no records of TLS settings; atom 4.0.12 does."
+    },
+    {
+      "case": "tls-php",
+      "variant": "default",
+      "type": "missed",
+      "key": "alg-sha-1-legacy-3",
+      "reason": "atom 4.0.10, the pinned version, writes no records of TLS settings; atom 4.0.12 does.",
+      "issue": "https://github.com/cdxgen/cdxgen/issues/4962"
+    },
+    {
+      "case": "tls-php",
+      "variant": "default",
+      "type": "missed",
+      "key": "alg-x25519-legacy-6",
+      "reason": "atom 4.0.10, the pinned version, writes no records of TLS settings; atom 4.0.12 does.",
+      "issue": "https://github.com/cdxgen/cdxgen/issues/4962"
+    },
+    {
+      "case": "tls-php",
+      "variant": "default",
+      "type": "missed",
+      "key": "tls-group-x25519-legacy-5",
+      "reason": "atom 4.0.10, the pinned version, writes no records of TLS settings; atom 4.0.12 does.",
+      "issue": "https://github.com/cdxgen/cdxgen/issues/4962"
+    },
+    {
+      "case": "tls-php",
+      "variant": "default",
+      "type": "missed",
+      "key": "tls-group-x25519mlkem768-legacy-5",
+      "reason": "atom 4.0.10, the pinned version, writes no records of TLS settings; atom 4.0.12 does.",
+      "issue": "https://github.com/cdxgen/cdxgen/issues/4962"
+    },
+    {
+      "case": "tls-php",
+      "variant": "default",
+      "type": "missed",
+      "key": "tls-group-x25519mlkem768-modern-4",
+      "reason": "atom 4.0.10, the pinned version, writes no records of TLS settings; atom 4.0.12 does.",
+      "issue": "https://github.com/cdxgen/cdxgen/issues/4962"
+    },
+    {
+      "case": "tls-php",
+      "variant": "default",
+      "type": "missed",
+      "key": "tls-suite-des-cbc3-sha-legacy-3",
+      "reason": "atom 4.0.10, the pinned version, writes no records of TLS settings; atom 4.0.12 does.",
+      "issue": "https://github.com/cdxgen/cdxgen/issues/4962"
+    },
+    {
+      "case": "tls-php",
+      "variant": "default",
+      "type": "missed",
+      "key": "tls-version-1-0-legacy-3",
+      "reason": "atom 4.0.10, the pinned version, writes no records of TLS settings; atom 4.0.12 does.",
+      "issue": "https://github.com/cdxgen/cdxgen/issues/4962"
+    },
+    {
+      "case": "tls-php",
+      "variant": "default",
+      "type": "missed",
+      "key": "tls-version-1-1-legacy-5",
+      "reason": "atom 4.0.10, the pinned version, writes no records of TLS settings; atom 4.0.12 does.",
+      "issue": "https://github.com/cdxgen/cdxgen/issues/4962"
+    },
+    {
+      "case": "tls-php",
+      "variant": "default",
+      "type": "missed",
+      "key": "tls-version-1-3-modern-4",
+      "reason": "atom 4.0.10, the pinned version, writes no records of TLS settings; atom 4.0.12 does.",
+      "issue": "https://github.com/cdxgen/cdxgen/issues/4962"
+    },
+    {
+      "case": "tls-php",
+      "variant": "default",
+      "type": "rule-missed",
+      "key": "PQC-001|alg-x25519-legacy-6",
+      "reason": "atom 4.0.10, the pinned version, writes no records of TLS settings; atom 4.0.12 does.",
+      "issue": "https://github.com/cdxgen/cdxgen/issues/4962"
+    },
+    {
+      "case": "tls-php",
+      "variant": "default",
+      "type": "rule-missed",
+      "key": "PQC-004|tls-group-x25519mlkem768-legacy-5,tls-group-x25519-legacy-5",
+      "reason": "atom 4.0.10, the pinned version, writes no records of TLS settings; atom 4.0.12 does.",
+      "issue": "https://github.com/cdxgen/cdxgen/issues/4962"
+    },
+    {
+      "case": "tls-php",
+      "variant": "default",
+      "type": "rule-missed",
+      "key": "PQC-010|alg-3des-cbc-legacy-3",
+      "reason": "atom 4.0.10, the pinned version, writes no records of TLS settings; atom 4.0.12 does.",
+      "issue": "https://github.com/cdxgen/cdxgen/issues/4962"
+    },
+    {
+      "case": "tls-php",
+      "variant": "default",
+      "type": "rule-missed",
+      "key": "PQC-010|alg-ml-kem-768-legacy-6,alg-ml-kem-768-modern-5",
+      "reason": "atom 4.0.10, the pinned version, writes no records of TLS settings; atom 4.0.12 does."
+    },
+    {
+      "case": "tls-php",
+      "variant": "default",
+      "type": "rule-missed",
+      "key": "PQC-010|alg-sha-1-legacy-3",
+      "reason": "atom 4.0.10, the pinned version, writes no records of TLS settings; atom 4.0.12 does.",
+      "issue": "https://github.com/cdxgen/cdxgen/issues/4962"
+    },
+    {
+      "case": "tls-php",
+      "variant": "default",
+      "type": "rule-missed",
+      "key": "PQC-010|alg-x25519-legacy-6",
+      "reason": "atom 4.0.10, the pinned version, writes no records of TLS settings; atom 4.0.12 does.",
+      "issue": "https://github.com/cdxgen/cdxgen/issues/4962"
+    },
+    {
+      "case": "tls-python",
+      "variant": "default",
+      "type": "missed",
+      "key": "alg-3des-cbc-legacy-8",
+      "reason": "atom 4.0.10, the pinned version, writes no records of TLS settings; atom 4.0.12 does.",
+      "issue": "https://github.com/cdxgen/cdxgen/issues/4962"
+    },
+    {
+      "case": "tls-python",
+      "variant": "default",
+      "type": "missed",
+      "key": "alg-aes-128-cbc-legacy-8",
+      "reason": "atom 4.0.10, the pinned version, writes no records of TLS settings; atom 4.0.12 does.",
+      "issue": "https://github.com/cdxgen/cdxgen/issues/4962"
+    },
+    {
+      "case": "tls-python",
+      "variant": "default",
+      "type": "missed",
+      "key": "alg-ecdh-p256-legacy-9",
+      "reason": "atom 4.0.10, the pinned version, writes no records of TLS settings; atom 4.0.12 does.",
+      "issue": "https://github.com/cdxgen/cdxgen/issues/4962"
+    },
+    {
+      "case": "tls-python",
+      "variant": "default",
+      "type": "missed",
+      "key": "alg-ml-kem-768-legacy-15",
+      "reason": "atom 4.0.10, the pinned version, writes no records of TLS settings; atom 4.0.12 does."
+    },
+    {
+      "case": "tls-python",
+      "variant": "default",
+      "type": "missed",
+      "key": "alg-ml-kem-768-modern-7",
+      "reason": "atom 4.0.10, the pinned version, writes no records of TLS settings; atom 4.0.12 does."
+    },
+    {
+      "case": "tls-python",
+      "variant": "default",
+      "type": "missed",
+      "key": "alg-sha-1-legacy-8",
+      "reason": "atom 4.0.10, the pinned version, writes no records of TLS settings; atom 4.0.12 does.",
+      "issue": "https://github.com/cdxgen/cdxgen/issues/4962"
+    },
+    {
+      "case": "tls-python",
+      "variant": "default",
+      "type": "missed",
+      "key": "alg-x25519-legacy-15",
+      "reason": "atom 4.0.10, the pinned version, writes no records of TLS settings; atom 4.0.12 does.",
+      "issue": "https://github.com/cdxgen/cdxgen/issues/4962"
+    },
+    {
+      "case": "tls-python",
+      "variant": "default",
+      "type": "missed",
+      "key": "tls-group-secp256r1-legacy-6",
+      "reason": "atom 4.0.10, the pinned version, writes no records of TLS settings; atom 4.0.12 does.",
+      "issue": "https://github.com/cdxgen/cdxgen/issues/4962"
+    },
+    {
+      "case": "tls-python",
+      "variant": "default",
+      "type": "missed",
+      "key": "tls-group-x25519-legacy-15",
+      "reason": "atom 4.0.10, the pinned version, writes no records of TLS settings; atom 4.0.12 does.",
+      "issue": "https://github.com/cdxgen/cdxgen/issues/4962"
+    },
+    {
+      "case": "tls-python",
+      "variant": "default",
+      "type": "missed",
+      "key": "tls-group-x25519mlkem768-legacy-15",
+      "reason": "atom 4.0.10, the pinned version, writes no records of TLS settings; atom 4.0.12 does.",
+      "issue": "https://github.com/cdxgen/cdxgen/issues/4962"
+    },
+    {
+      "case": "tls-python",
+      "variant": "default",
+      "type": "missed",
+      "key": "tls-group-x25519mlkem768-modern-6",
+      "reason": "atom 4.0.10, the pinned version, writes no records of TLS settings; atom 4.0.12 does.",
+      "issue": "https://github.com/cdxgen/cdxgen/issues/4962"
+    },
+    {
+      "case": "tls-python",
+      "variant": "default",
+      "type": "missed",
+      "key": "tls-suite-aes128-sha-legacy-6",
+      "reason": "atom 4.0.10, the pinned version, writes no records of TLS settings; atom 4.0.12 does.",
+      "issue": "https://github.com/cdxgen/cdxgen/issues/4962"
+    },
+    {
+      "case": "tls-python",
+      "variant": "default",
+      "type": "missed",
+      "key": "tls-suite-des-cbc3-sha-legacy-6",
+      "reason": "atom 4.0.10, the pinned version, writes no records of TLS settings; atom 4.0.12 does.",
+      "issue": "https://github.com/cdxgen/cdxgen/issues/4962"
+    },
+    {
+      "case": "tls-python",
+      "variant": "default",
+      "type": "missed",
+      "key": "tls-version-1-0-legacy-6",
+      "reason": "atom 4.0.10, the pinned version, writes no records of TLS settings; atom 4.0.12 does.",
+      "issue": "https://github.com/cdxgen/cdxgen/issues/4962"
+    },
+    {
+      "case": "tls-python",
+      "variant": "default",
+      "type": "missed",
+      "key": "tls-version-1-1-legacy-6",
+      "reason": "atom 4.0.10, the pinned version, writes no records of TLS settings; atom 4.0.12 does.",
+      "issue": "https://github.com/cdxgen/cdxgen/issues/4962"
+    },
+    {
+      "case": "tls-python",
+      "variant": "default",
+      "type": "missed",
+      "key": "tls-version-1-2-legacy-6",
+      "reason": "atom 4.0.10, the pinned version, writes no records of TLS settings; atom 4.0.12 does.",
+      "issue": "https://github.com/cdxgen/cdxgen/issues/4962"
+    },
+    {
+      "case": "tls-python",
+      "variant": "default",
+      "type": "missed",
+      "key": "tls-version-1-3-modern-6",
+      "reason": "atom 4.0.10, the pinned version, writes no records of TLS settings; atom 4.0.12 does.",
+      "issue": "https://github.com/cdxgen/cdxgen/issues/4962"
+    },
+    {
+      "case": "tls-python",
+      "variant": "default",
+      "type": "rule-missed",
+      "key": "PQC-001|alg-ecdh-p256-legacy-9",
+      "reason": "atom 4.0.10, the pinned version, writes no records of TLS settings; atom 4.0.12 does.",
+      "issue": "https://github.com/cdxgen/cdxgen/issues/4962"
+    },
+    {
+      "case": "tls-python",
+      "variant": "default",
+      "type": "rule-missed",
+      "key": "PQC-001|alg-x25519-legacy-15",
+      "reason": "atom 4.0.10, the pinned version, writes no records of TLS settings; atom 4.0.12 does.",
+      "issue": "https://github.com/cdxgen/cdxgen/issues/4962"
+    },
+    {
+      "case": "tls-python",
+      "variant": "default",
+      "type": "rule-missed",
+      "key": "PQC-004|tls-group-x25519mlkem768-legacy-15,tls-group-x25519-legacy-15",
+      "reason": "atom 4.0.10, the pinned version, writes no records of TLS settings; atom 4.0.12 does.",
+      "issue": "https://github.com/cdxgen/cdxgen/issues/4962"
+    },
+    {
+      "case": "tls-python",
+      "variant": "default",
+      "type": "rule-missed",
+      "key": "PQC-010|alg-3des-cbc-legacy-8",
+      "reason": "atom 4.0.10, the pinned version, writes no records of TLS settings; atom 4.0.12 does.",
+      "issue": "https://github.com/cdxgen/cdxgen/issues/4962"
+    },
+    {
+      "case": "tls-python",
+      "variant": "default",
+      "type": "rule-missed",
+      "key": "PQC-010|alg-aes-128-cbc-legacy-8",
+      "reason": "atom 4.0.10, the pinned version, writes no records of TLS settings; atom 4.0.12 does.",
+      "issue": "https://github.com/cdxgen/cdxgen/issues/4962"
+    },
+    {
+      "case": "tls-python",
+      "variant": "default",
+      "type": "rule-missed",
+      "key": "PQC-010|alg-ecdh-p256-legacy-9",
+      "reason": "atom 4.0.10, the pinned version, writes no records of TLS settings; atom 4.0.12 does.",
+      "issue": "https://github.com/cdxgen/cdxgen/issues/4962"
+    },
+    {
+      "case": "tls-python",
+      "variant": "default",
+      "type": "rule-missed",
+      "key": "PQC-010|alg-ml-kem-768-legacy-15,alg-ml-kem-768-modern-7",
+      "reason": "atom 4.0.10, the pinned version, writes no records of TLS settings; atom 4.0.12 does."
+    },
+    {
+      "case": "tls-python",
+      "variant": "default",
+      "type": "rule-missed",
+      "key": "PQC-010|alg-sha-1-legacy-8",
+      "reason": "atom 4.0.10, the pinned version, writes no records of TLS settings; atom 4.0.12 does.",
+      "issue": "https://github.com/cdxgen/cdxgen/issues/4962"
+    },
+    {
+      "case": "tls-python",
+      "variant": "default",
+      "type": "rule-missed",
+      "key": "PQC-010|alg-x25519-legacy-15",
+      "reason": "atom 4.0.10, the pinned version, writes no records of TLS settings; atom 4.0.12 does.",
+      "issue": "https://github.com/cdxgen/cdxgen/issues/4962"
+    },
+    {
+      "case": "tls-ruby",
+      "variant": "default",
+      "type": "missed",
+      "key": "alg-3des-cbc-legacy-6",
+      "reason": "atom 4.0.10, the pinned version, writes no records of TLS settings; atom 4.0.12 does.",
+      "issue": "https://github.com/cdxgen/cdxgen/issues/4962"
+    },
+    {
+      "case": "tls-ruby",
+      "variant": "default",
+      "type": "missed",
+      "key": "alg-ml-kem-768-legacy-7",
+      "reason": "atom 4.0.10, the pinned version, writes no records of TLS settings; atom 4.0.12 does."
+    },
+    {
+      "case": "tls-ruby",
+      "variant": "default",
+      "type": "missed",
+      "key": "alg-ml-kem-768-modern-6",
+      "reason": "atom 4.0.10, the pinned version, writes no records of TLS settings; atom 4.0.12 does."
+    },
+    {
+      "case": "tls-ruby",
+      "variant": "default",
+      "type": "missed",
+      "key": "alg-sha-1-legacy-6",
+      "reason": "atom 4.0.10, the pinned version, writes no records of TLS settings; atom 4.0.12 does.",
+      "issue": "https://github.com/cdxgen/cdxgen/issues/4962"
+    },
+    {
+      "case": "tls-ruby",
+      "variant": "default",
+      "type": "missed",
+      "key": "alg-x25519-legacy-7",
+      "reason": "atom 4.0.10, the pinned version, writes no records of TLS settings; atom 4.0.12 does.",
+      "issue": "https://github.com/cdxgen/cdxgen/issues/4962"
+    },
+    {
+      "case": "tls-ruby",
+      "variant": "default",
+      "type": "missed",
+      "key": "tls-group-x25519-legacy-5",
+      "reason": "atom 4.0.10, the pinned version, writes no records of TLS settings; atom 4.0.12 does.",
+      "issue": "https://github.com/cdxgen/cdxgen/issues/4962"
+    },
+    {
+      "case": "tls-ruby",
+      "variant": "default",
+      "type": "missed",
+      "key": "tls-group-x25519mlkem768-legacy-5",
+      "reason": "atom 4.0.10, the pinned version, writes no records of TLS settings; atom 4.0.12 does.",
+      "issue": "https://github.com/cdxgen/cdxgen/issues/4962"
+    },
+    {
+      "case": "tls-ruby",
+      "variant": "default",
+      "type": "missed",
+      "key": "tls-group-x25519mlkem768-modern-5",
+      "reason": "atom 4.0.10, the pinned version, writes no records of TLS settings; atom 4.0.12 does.",
+      "issue": "https://github.com/cdxgen/cdxgen/issues/4962"
+    },
+    {
+      "case": "tls-ruby",
+      "variant": "default",
+      "type": "missed",
+      "key": "tls-suite-des-cbc3-sha-legacy-5",
+      "reason": "atom 4.0.10, the pinned version, writes no records of TLS settings; atom 4.0.12 does.",
+      "issue": "https://github.com/cdxgen/cdxgen/issues/4962"
+    },
+    {
+      "case": "tls-ruby",
+      "variant": "default",
+      "type": "missed",
+      "key": "tls-version-1-0-legacy-5",
+      "reason": "atom 4.0.10, the pinned version, writes no records of TLS settings; atom 4.0.12 does.",
+      "issue": "https://github.com/cdxgen/cdxgen/issues/4962"
+    },
+    {
+      "case": "tls-ruby",
+      "variant": "default",
+      "type": "missed",
+      "key": "tls-version-1-3-modern-5",
+      "reason": "atom 4.0.10, the pinned version, writes no records of TLS settings; atom 4.0.12 does.",
+      "issue": "https://github.com/cdxgen/cdxgen/issues/4962"
+    },
+    {
+      "case": "tls-ruby",
+      "variant": "default",
+      "type": "rule-missed",
+      "key": "PQC-001|alg-x25519-legacy-7",
+      "reason": "atom 4.0.10, the pinned version, writes no records of TLS settings; atom 4.0.12 does.",
+      "issue": "https://github.com/cdxgen/cdxgen/issues/4962"
+    },
+    {
+      "case": "tls-ruby",
+      "variant": "default",
+      "type": "rule-missed",
+      "key": "PQC-004|tls-group-x25519mlkem768-legacy-5,tls-group-x25519-legacy-5",
+      "reason": "atom 4.0.10, the pinned version, writes no records of TLS settings; atom 4.0.12 does.",
+      "issue": "https://github.com/cdxgen/cdxgen/issues/4962"
+    },
+    {
+      "case": "tls-ruby",
+      "variant": "default",
+      "type": "rule-missed",
+      "key": "PQC-010|alg-3des-cbc-legacy-6",
+      "reason": "atom 4.0.10, the pinned version, writes no records of TLS settings; atom 4.0.12 does.",
+      "issue": "https://github.com/cdxgen/cdxgen/issues/4962"
+    },
+    {
+      "case": "tls-ruby",
+      "variant": "default",
+      "type": "rule-missed",
+      "key": "PQC-010|alg-ml-kem-768-legacy-7,alg-ml-kem-768-modern-6",
+      "reason": "atom 4.0.10, the pinned version, writes no records of TLS settings; atom 4.0.12 does."
+    },
+    {
+      "case": "tls-ruby",
+      "variant": "default",
+      "type": "rule-missed",
+      "key": "PQC-010|alg-sha-1-legacy-6",
+      "reason": "atom 4.0.10, the pinned version, writes no records of TLS settings; atom 4.0.12 does.",
+      "issue": "https://github.com/cdxgen/cdxgen/issues/4962"
+    },
+    {
+      "case": "tls-ruby",
+      "variant": "default",
+      "type": "rule-missed",
+      "key": "PQC-010|alg-x25519-legacy-7",
+      "reason": "atom 4.0.10, the pinned version, writes no records of TLS settings; atom 4.0.12 does.",
+      "issue": "https://github.com/cdxgen/cdxgen/issues/4962"
     }
   ]
 }
