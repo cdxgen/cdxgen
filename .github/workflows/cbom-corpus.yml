@@ -77,6 +77,12 @@ jobs:
       # The runner image ships rustup.
       - name: Use stable Rust
         run: rustup default stable && cargo --version
+      # rbastgen, which parses the Ruby cases, needs Ruby 3.4 or 4.0.
+      - name: Use Ruby
+        uses: ruby/setup-ruby@13841a643d859a0b8166ebb0211afbf488121be4  # v1.346.0
+        with:
+          ruby-version: '3.4'
+          bundler-cache: false
       - name: Install dependencies
         run: pnpm install:frozen
       # The one step that downloads what the scanned programs depend on; the
