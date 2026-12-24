@@ -218,6 +218,14 @@
     },
     {
       "file": "lib/cli/nativeBom.js",
+      "function": "goListDeps",
+      "callee": "safeSpawnSync",
+      "count": 1,
+      "sends": "name",
+      "protection": "Package tool: safeSpawnSync asks the pre-flight of lib/core/packageTools.js before it runs."
+    },
+    {
+      "file": "lib/cli/nativeBom.js",
       "function": "resolvedGoVersion",
       "callee": "safeSpawnSync",
       "count": 1,
@@ -229,14 +237,6 @@
       "function": "runCargoMetadata",
       "callee": "safeSpawnSync",
       "count": 1,
-      "sends": "name",
-      "protection": "Package tool: safeSpawnSync asks the pre-flight of lib/core/packageTools.js before it runs."
-    },
-    {
-      "file": "lib/cli/nativeBom.js",
-      "function": "runGoListDeps",
-      "callee": "safeSpawnSync",
-      "count": 2,
       "sends": "name",
       "protection": "Package tool: safeSpawnSync asks the pre-flight of lib/core/packageTools.js before it runs."
     },
@@ -591,6 +591,14 @@
       "count": 1,
       "sends": "repository",
       "protection": "Repository identifier at the gate; callers apply the package level check before passing the URL."
+    },
+    {
+      "file": "lib/ecosystems/goModules.js",
+      "function": "listProjectGoPackages",
+      "callee": "safeSpawnSync",
+      "count": 1,
+      "sends": "name",
+      "protection": "Package tool: safeSpawnSync asks the pre-flight of lib/core/packageTools.js before it runs."
     },
     {
       "file": "lib/ecosystems/golem.js",
