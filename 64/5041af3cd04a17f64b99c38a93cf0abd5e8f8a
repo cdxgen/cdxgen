@@ -1,0 +1,31 @@
+lib/inventory/traceRunner.js
+  s_0006fa0aacffc5::t_9d555f4ef1cc69 37-87,272,274
+docs/TRACEBOM.md
+  s_0006fa0aacffc5::t_8c890896e96325 139
+  s_0006fa0aacffc5::t_9d555f4ef1cc69 23,25,135
+types/lib/inventory/traceRunner.d.ts
+  s_0006fa0aacffc5::t_bf0b8f10987c55 9-37,63,65
+bin/tracebom.js
+  s_0006fa0aacffc5::t_9d555f4ef1cc69 26-30,80-81,83,87,299-307,320-321
+bin/tracebom.poku.js
+  s_0006fa0aacffc5::t_9d555f4ef1cc69 272,274-294,296-377
+  s_0006fa0aacffc5::t_8c890896e96325 273,295
+types/lib/inventory/traceRunner.d.ts.map
+  s_0006fa0aacffc5::t_bcd8ae6c13eaf2 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "645041af3cd04a17f64b99c38a93cf0abd5e8f8a",
+  "prompts": {},
+  "sessions": {
+    "s_0006fa0aacffc5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d3c4075b-78ba-4fe0-9c8d-5a3ae8ca2085",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
