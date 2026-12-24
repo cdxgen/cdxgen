@@ -132,7 +132,8 @@ The sandbox blocks network access by default, restricts write paths to the OS te
 - `--trace-http-urls` captures HTTPS requests (TLS library uprobes). Plain-HTTP requests are not captured; use `--proxy-egress`, which records every host the command connects to over HTTP or HTTPS
 - Without those capabilities tracebom prints why URL tracing is unavailable and still writes the library BOM; a traced command that exits non-zero is reported as a warning because the trace may be partial
 - tracebom prints the sandbox's own warnings (`safer-exec: warning: ...`), such as a resource limit or isolation control the host could not apply. Read them before trusting a quiet BOM, or pass `--strict` to make them fatal
-- Under `--strict` tracebom asks only for the memory and process limits you give, and says on stderr which defaults it left out. A limit you give that the host cannot apply fails the run: macOS on Apple silicon does not accept a memory limit, and a Linux container without systemd cannot apply resource limits. Limits set by `--policy-file` still apply under `--strict`. Without `--strict`, the 512 MB and 64 process defaults replace the limits in a policy file unless you give `--max-memory` or `--max-processes`
+- Under `--strict` tracebom asks only for the memory and process limits you give, and says on stderr which defaults it left out. A limit you give that the host cannot apply fails the run: macOS on Apple silicon does not accept a memory limit, and a Linux container without systemd cannot apply resource limits.
+- The memory limit, process limit and timeout of a `--policy-file` replace the defaults, with and without `--strict`. `--max-memory`, `--max-processes` and `--timeout` replace the policy
 
 ## Windows
 

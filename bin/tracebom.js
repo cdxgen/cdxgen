@@ -26,7 +26,8 @@ import { hardwareRenderContext } from "../lib/inventory/hbomLoader.js";
 import {
   DEFAULT_TRACE_MAX_MEMORY_MB,
   DEFAULT_TRACE_MAX_PROCESSES,
-  resolveSandboxLimits,
+  DEFAULT_TRACE_TIMEOUT_MS,
+  defaultSandboxLimits,
 } from "../lib/inventory/traceRunner.js";
 import { applySpecVersionCompatibility } from "../lib/stages/postgen/specVersionCompat.js";
 
@@ -77,8 +78,8 @@ const args = _yargs
       "Comma-separated sandbox write paths (overrides default of OS tmpdir).",
     type: "string",
   })
-  // Neither limit has a yargs default, so that resolveSandboxLimits() can
-  // tell a limit the user asked for from one they did not.
+  // These limits and the timeout have no yargs default: a policy replaces a
+  // default, but not a value the user gave.
   .option("max-memory", {
     description: `Max memory MB for sandbox. Defaults to ${DEFAULT_TRACE_MAX_MEMORY_MB}, except under --strict, which applies no default. 0 requests no limit.`,
     type: "number",
@@ -88,8 +89,7 @@ const args = _yargs
     type: "number",
   })
   .option("timeout", {
-    description: "Trace timeout in milliseconds.",
-    default: 60000,
+    description: `Trace timeout in milliseconds. Defaults to ${DEFAULT_TRACE_TIMEOUT_MS}.`,
     type: "number",
   })
   .option("disable-network", {
@@ -296,13 +296,13 @@ const proxyEgress =
     !args.traceHttpUrls &&
     !args.sandboxDryRun);
 
-const limits = resolveSandboxLimits({
+const { defaults: defaultLimits, note: limitsNote } = defaultSandboxLimits({
   strict: args.strict,
   maxMemoryMB: args.maxMemory,
   maxProcesses: args.maxProcesses,
 });
-if (limits.note) {
-  console.warn(limits.note);
+if (limitsNote) {
+  console.warn(limitsNote);
 }
 
 const options = {
@@ -317,9 +317,10 @@ const options = {
   traceWritePaths: args.writePaths
     ? args.writePaths.split(",").filter(Boolean)
     : [],
-  traceMaxMemoryMB: limits.maxMemoryMB,
-  traceMaxProcesses: limits.maxProcesses,
+  traceMaxMemoryMB: args.maxMemory,
+  traceMaxProcesses: args.maxProcesses,
   traceTimeoutMs: args.timeout,
+  traceDefaultLimits: defaultLimits,
   traceDisableNetwork:
     args.traceHttpUrls || proxyEgress ? false : (args.disableNetwork ?? true),
   traceHTTPURLs: args.traceHttpUrls ?? false,

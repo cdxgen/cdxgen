@@ -302,49 +302,6 @@ describe("tracebom CLI", () => {
     }
   });
 
-  it("requests only the limits that were given under --strict", async () => {
-    const { resolveSandboxLimits } = await import(
-      "../lib/inventory/traceRunner.js"
-    );
-    assert.deepStrictEqual(
-      resolveSandboxLimits({ strict: true, maxMemoryMB: 256, maxProcesses: 0 }),
-      { maxMemoryMB: 256, maxProcesses: 0, note: undefined },
-    );
-    const memoryOnly = resolveSandboxLimits({
-      strict: true,
-      maxMemoryMB: 256,
-    });
-    assert.strictEqual(memoryOnly.maxMemoryMB, 256);
-    assert.strictEqual(memoryOnly.maxProcesses, undefined);
-    assert.match(
-      memoryOnly.note,
-      /default process limit is not applied under --strict; use --max-processes to set it\./,
-    );
-    assert.doesNotMatch(memoryOnly.note, /memory/);
-    const processesOnly = resolveSandboxLimits({
-      strict: true,
-      maxProcesses: 32,
-    });
-    assert.strictEqual(processesOnly.maxMemoryMB, undefined);
-    assert.strictEqual(processesOnly.maxProcesses, 32);
-    assert.doesNotMatch(processesOnly.note, /process/);
-  });
-
-  it("requests both default limits without --strict", async () => {
-    const { resolveSandboxLimits } = await import(
-      "../lib/inventory/traceRunner.js"
-    );
-    assert.deepStrictEqual(resolveSandboxLimits({ strict: false }), {
-      maxMemoryMB: 512,
-      maxProcesses: 64,
-      note: undefined,
-    });
-    assert.deepStrictEqual(
-      resolveSandboxLimits({ maxMemoryMB: 0, maxProcesses: 8 }),
-      { maxMemoryMB: 0, maxProcesses: 8, note: undefined },
-    );
-  });
-
   it("fails a --strict run over an explicit memory limit macOS rejects", async () => {
     if (process.platform !== "darwin" || process.arch !== "arm64") {
       return console.log(
