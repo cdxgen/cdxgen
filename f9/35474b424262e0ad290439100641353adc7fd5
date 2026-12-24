@@ -1,0 +1,173 @@
+.github/workflows/actions.lock
+  s_99149a04ea4a5d::t_9e69ac92b0fa3a 29
+.github/workflows/cbom-corpus.yml
+  s_99149a04ea4a5d::t_4ace2d31e3e9b2 80-86
+test/cbom-corpus/README.md
+  s_99149a04ea4a5d::t_4b4c249fa5384c 9-11,26-35,39-40,50-51,105-108,111-134
+test/cbom-corpus/baseline.json
+  s_0006fa0aacffc5::t_5a656bbc8e9e1e 139-345,362-424,474-513,522-653,945-1022,1052-1318
+test/cbom-corpus/case.schema.json
+  s_0006fa0aacffc5::t_9f79deed59569c 37-39,42-45,71-72,146-165
+test/cbom-corpus/cases/csharp-bcl/case.json
+  s_99149a04ea4a5d::t_a8c22d506e2cb1 1-254
+test/cbom-corpus/cases/csharp-bcl/files/App.csproj
+  s_0006fa0aacffc5::t_dfd7a7930732c8 1-7
+test/cbom-corpus/cases/csharp-bcl/files/Program.cs
+  s_0006fa0aacffc5::t_42b3cd23e76e5f 1-33
+test/cbom-corpus/cases/csharp-handler/case.json
+  s_99149a04ea4a5d::t_a47b9c88e11f3d 1-32
+test/cbom-corpus/cases/csharp-handler/files/App.csproj
+  s_0006fa0aacffc5::t_cd66ade791d398 1-6
+test/cbom-corpus/cases/csharp-handler/files/Program.cs
+  s_0006fa0aacffc5::t_62f1b0d2a38fc2 1-32
+test/cbom-corpus/cases/csharp-negatives/case.json
+  s_99149a04ea4a5d::t_72ce8a7c241bb5 1-67
+test/cbom-corpus/cases/csharp-negatives/files/App.csproj
+  s_0006fa0aacffc5::t_af8c9603281374 1-7
+test/cbom-corpus/cases/csharp-negatives/files/Program.cs
+  s_0006fa0aacffc5::t_35c5f3fa457f89 1-35
+test/cbom-corpus/cases/go-handler/case.json
+  s_99149a04ea4a5d::t_788a0ce8cab205 1-40
+test/cbom-corpus/cases/go-handler/files/go.mod
+  s_0006fa0aacffc5::t_76a90006e02d54 1-3
+test/cbom-corpus/cases/go-handler/files/main.go
+  s_0006fa0aacffc5::t_9c6140577f0003 1-26
+test/cbom-corpus/cases/go-source/case.json
+  s_99149a04ea4a5d::t_49bfaf3835c862 1-137
+test/cbom-corpus/cases/go-source/files/go.mod
+  s_0006fa0aacffc5::t_2d75e607acbd50 1-3
+test/cbom-corpus/cases/go-source/files/main.go
+  s_0006fa0aacffc5::t_0654164916684f 1-34
+test/cbom-corpus/cases/java-handler/case.json
+  s_99149a04ea4a5d::t_0402f967e58276 1-32
+test/cbom-corpus/cases/java-handler/files/src/main/java/demo/App.java
+  s_0006fa0aacffc5::t_5629ade415fc02 1-32
+test/cbom-corpus/cases/js-source/case.json
+  s_99149a04ea4a5d::t_7807900121e8bc 1-128
+test/cbom-corpus/cases/js-source/files/app.js
+  s_0006fa0aacffc5::t_8016838c14dbd0 1-33
+test/cbom-corpus/cases/js-source/files/package.json
+  s_0006fa0aacffc5::t_eb709b14b5faa2 1
+test/cbom-corpus/cases/kotlin-handler/case.json
+  s_99149a04ea4a5d::t_2665482bdae735 1-32
+test/cbom-corpus/cases/kotlin-handler/files/build.gradle.kts
+  s_0006fa0aacffc5::t_6d96cb40f2eda0 1-2
+test/cbom-corpus/cases/kotlin-handler/files/settings.gradle.kts
+  s_0006fa0aacffc5::t_b538b4ade722a8 1
+test/cbom-corpus/cases/kotlin-handler/files/src/main/kotlin/demo/App.kt
+  s_0006fa0aacffc5::t_d8414e641a5f06 1-22
+test/cbom-corpus/cases/kotlin-source/case.json
+  s_99149a04ea4a5d::t_4c42c66406d84a 1-128
+test/cbom-corpus/cases/kotlin-source/files/build.gradle.kts
+  s_0006fa0aacffc5::t_b65f65ba51f9dc 1-2
+test/cbom-corpus/cases/kotlin-source/files/settings.gradle.kts
+  s_0006fa0aacffc5::t_453960a75f2392 1
+test/cbom-corpus/cases/kotlin-source/files/src/main/kotlin/demo/App.kt
+  s_0006fa0aacffc5::t_395f5c743ff106 1-29
+test/cbom-corpus/cases/php-negatives/case.json
+  s_99149a04ea4a5d::t_eccc9fa352375c 1-66
+test/cbom-corpus/cases/php-negatives/files/app.php
+  s_0006fa0aacffc5::t_c44e55a4db1d94 1-29
+test/cbom-corpus/cases/php-openssl/case.json
+  s_99149a04ea4a5d::t_4fc0ed3e51c28b 1-198
+test/cbom-corpus/cases/php-openssl/files/app.php
+  s_0006fa0aacffc5::t_18f4af7dc5ac6e 1-26
+test/cbom-corpus/cases/ruby-negatives/case.json
+  s_99149a04ea4a5d::t_a7f7fbff93d8bd 1-70
+test/cbom-corpus/cases/ruby-negatives/files/app.rb
+  s_0006fa0aacffc5::t_f15b2915d0929f 1-27
+test/cbom-corpus/cases/ruby-openssl/case.json
+  s_99149a04ea4a5d::t_d9391caf078652 1-232
+test/cbom-corpus/cases/ruby-openssl/files/app.rb
+  s_0006fa0aacffc5::t_aacbeb3e8ee9f0 1-28
+test/cbom-corpus/cases/rust-handler/case.json
+  s_99149a04ea4a5d::t_fb0f3f53e40790 1-33
+test/cbom-corpus/cases/rust-handler/files/Cargo.lock
+  s_0006fa0aacffc5::t_75cdb3c5045b4d 1-129
+test/cbom-corpus/cases/rust-handler/files/Cargo.toml
+  s_0006fa0aacffc5::t_d55bff0e9922c4 1-7
+test/cbom-corpus/cases/rust-handler/files/src/main.rs
+  s_0006fa0aacffc5::t_9d7bb16f6a1c5c 1-24
+test/cbom-corpus/cases/rust-source/case.json
+  s_99149a04ea4a5d::t_bd461fc6aedc3f 1-151
+test/cbom-corpus/cases/rust-source/files/Cargo.lock
+  s_99149a04ea4a5d::t_51e909613bb1e3 1-129
+test/cbom-corpus/cases/rust-source/files/Cargo.toml
+  s_99149a04ea4a5d::t_9e2ab872209f18 1-7
+test/cbom-corpus/cases/rust-source/files/src/main.rs
+  s_0006fa0aacffc5::t_512a45084ebe6f 1-33
+test/cbom-corpus/cases/scala-jca/case.json
+  s_99149a04ea4a5d::t_3e0e6035327bb8 1-217
+test/cbom-corpus/cases/scala-jca/files/build.sbt
+  s_99149a04ea4a5d::t_c3b2bd2f81189b 1-3
+test/cbom-corpus/cases/scala-jca/files/src/main/scala/demo/App.scala
+  s_99149a04ea4a5d::t_d9f1ab0191583d 1-44
+test/cbom-corpus/cases/scala-negatives/case.json
+  s_99149a04ea4a5d::t_a5dc8ad93d6293 1-59
+test/cbom-corpus/cases/scala-negatives/files/build.sbt
+  s_99149a04ea4a5d::t_726f93348c0ab0 1-3
+test/cbom-corpus/cases/scala-negatives/files/src/main/scala/demo/App.scala
+  s_99149a04ea4a5d::t_8b23d79de49e9f 1-20
+test/cbom-corpus/cases/swift-cryptokit/case.json
+  s_99149a04ea4a5d::t_9d4ed392064142 1-243
+test/cbom-corpus/cases/swift-cryptokit/files/Package.swift
+  s_99149a04ea4a5d::t_a1c36891691bb4 1-8
+test/cbom-corpus/cases/swift-cryptokit/files/Sources/CryptoFx/main.swift
+  s_99149a04ea4a5d::t_ae580b09895783 1-38
+test/cbom-corpus/cases/swift-cryptokit/semantics-slice.json
+  s_0006fa0aacffc5::t_516a44a1b161d3 1-587
+test/cbom-corpus/cases/swift-negatives/case.json
+  s_99149a04ea4a5d::t_a93e0a6524573d 1-64
+test/cbom-corpus/cases/swift-negatives/files/Package.swift
+  s_99149a04ea4a5d::t_30f8492cada82d 1-8
+test/cbom-corpus/cases/swift-negatives/files/Sources/CryptoFx/cache.swift
+  s_99149a04ea4a5d::t_f62f556dfd7af6 1-7
+test/cbom-corpus/cases/swift-negatives/files/Sources/CryptoFx/main.swift
+  s_99149a04ea4a5d::t_508b655607d240 1-17
+test/cbom-corpus/cases/swift-negatives/semantics-slice.json
+  s_0006fa0aacffc5::t_6b57ade6bedc62 1-249
+test/cbom-corpus/lib/cases.poku.js
+  s_0006fa0aacffc5::t_6d659414d00ab3 2,40-45
+test/cbom-corpus/lib/match.js
+  s_0006fa0aacffc5::t_ea35b8d8f8421c 136-186
+test/cbom-corpus/lib/match.poku.js
+  s_0006fa0aacffc5::t_4c8cd5e3a798e7 3,146-205
+test/cbom-corpus/lib/normalize.js
+  s_0006fa0aacffc5::t_97d414f4ab11e0 63-66,87-120,134-136,144,160-164,170-172,281-282
+test/cbom-corpus/lib/normalize.poku.js
+  s_0006fa0aacffc5::t_c7f855c7417b91 155-221
+test/cbom-corpus/lib/score.js
+  s_0006fa0aacffc5::t_d0f1f01744d33f 6,163-203,206,243-260,274
+test/cbom-corpus/lib/score.poku.js
+  s_0006fa0aacffc5::t_6692e1496d2e0a 158-218,227-231,237
+test/cbom-corpus/lib/spawnProbe.mjs
+  s_0006fa0aacffc5::t_0b2f8e43cdf475 15
+test/cbom-corpus/lib/tools.js
+  s_0006fa0aacffc5::t_45447d47164fab 5-12,16
+test/cbom-corpus/run.js
+  s_0006fa0aacffc5::t_b61d5d6fa6a8c0 9,15,116-125,134,271-288
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "f935474b424262e0ad290439100641353adc7fd5",
+  "prompts": {},
+  "sessions": {
+    "s_0006fa0aacffc5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d3c4075b-78ba-4fe0-9c8d-5a3ae8ca2085",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    },
+    "s_99149a04ea4a5d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "bfd92bf7-6870-4f5d-9af3-4a95fa8b58c7",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
