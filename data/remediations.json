@@ -1273,12 +1273,12 @@
     "ecosystem": "go",
     "kind": "evidence.degraded",
     "impact": "transitive-deps",
-    "title": "No package of a Go module matches the platform and build tags of this host, so its dependencies are not listed",
+    "title": "No package of a Go module matches the platform and build tags of this host, so its dependencies are read from go.mod",
     "targetTier": "resolved",
     "actions": [
       {
         "kind": "env",
-        "command": "Set GOOS, GOARCH or GOFLAGS=-tags to what the module builds for, or set GO_MOD_ONLY=true to list the declared requires"
+        "command": "Set GOOS, GOARCH, CGO_ENABLED or GOFLAGS=-tags to what the module builds for"
       },
       {
         "kind": "rerun"
