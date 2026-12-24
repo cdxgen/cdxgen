@@ -15,6 +15,10 @@ import { strict as assert, describe, it } from "poku";
 
 const binPath = join(process.cwd(), "bin", "tracebom.js");
 
+// How safer-exec names a resource limit that the host cannot apply.
+const RESOURCE_LIMIT_REFUSAL =
+  /Tracing refused under --strict: safer-exec: .*(?:resource limits|(?:memory|CPU|process) limit|JobObject\((?:limits|cpu rate)\))/i;
+
 describe("tracebom CLI", () => {
   it("--help exits 0 and output contains cmd", async () => {
     const { status, stdout, stderr } = await execNode([binPath, "--help"]);
@@ -292,7 +296,9 @@ describe("tracebom CLI", () => {
       // but never over a resource limit that was not requested.
       if (status !== 0) {
         assert.match(stderr, /Tracing refused under --strict: safer-exec: /);
-        assert.doesNotMatch(stderr, /Tracing refused under --strict:.*limit/i);
+        // Other refusals can name a limit of the host, such as the number of
+        // tracing sessions Windows allows.
+        assert.doesNotMatch(stderr, RESOURCE_LIMIT_REFUSAL);
         return;
       }
       assert.ok(existsSync(tmpFile));
@@ -322,10 +328,8 @@ describe("tracebom CLI", () => {
         tmpFile,
       ]);
       assert.notStrictEqual(status, 0);
-      assert.match(
-        stderr,
-        /Tracing refused under --strict: safer-exec: .*memory/i,
-      );
+      assert.match(stderr, RESOURCE_LIMIT_REFUSAL);
+      assert.match(stderr, /memory limit/);
       assert.ok(!existsSync(tmpFile));
     } finally {
       rmSync(tempDir, { recursive: true, force: true });
