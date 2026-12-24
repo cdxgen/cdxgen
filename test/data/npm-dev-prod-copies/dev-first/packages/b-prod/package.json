@@ -1,0 +1,7 @@
+{
+  "name": "b-prod",
+  "version": "1.0.0",
+  "dependencies": {
+    "ms": "2.0.0"
+  }
+}

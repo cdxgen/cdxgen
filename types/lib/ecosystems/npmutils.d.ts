@@ -6,6 +6,20 @@
  */
 export declare function setNpmDevelopmentProperty(pkg: object): void;
 /**
+ * Reconciles the copies of one npm package version before trimComponents
+ * merges them, since that keeps the scope of the first copy and the properties
+ * of all of them. When any copy is used at runtime, the others lose the
+ * "optional" scope, and the "excluded" scope of a type-only import. The
+ * development, optional, peer and type-only properties then each stay only if
+ * every copy has them. Copies of a package that nothing uses at runtime are
+ * left as they are, and so are components of other ecosystems. No copy is
+ * removed.
+ *
+ * @param {object[]} components Components of any kind, updated in place
+ * @returns {void}
+ */
+export declare function reconcileNpmRuntimeCopies(components: object[]): void;
+/**
  * Marks an npm component as optional.
  *
  * @param {object} pkg Component object to annotate
