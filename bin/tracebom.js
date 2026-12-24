@@ -23,6 +23,11 @@ import {
 } from "../lib/inventory/bomUtils.js";
 import { renderCycloneDx20 } from "../lib/inventory/cyclonedx20.js";
 import { hardwareRenderContext } from "../lib/inventory/hbomLoader.js";
+import {
+  DEFAULT_TRACE_MAX_MEMORY_MB,
+  DEFAULT_TRACE_MAX_PROCESSES,
+  resolveSandboxLimits,
+} from "../lib/inventory/traceRunner.js";
 import { applySpecVersionCompatibility } from "../lib/stages/postgen/specVersionCompat.js";
 
 const _yargs = yargs(hideBin(process.argv));
@@ -72,14 +77,14 @@ const args = _yargs
       "Comma-separated sandbox write paths (overrides default of OS tmpdir).",
     type: "string",
   })
+  // Neither limit has a yargs default, so that resolveSandboxLimits() can
+  // tell a limit the user asked for from one they did not.
   .option("max-memory", {
-    description: "Max memory MB for sandbox.",
-    default: 512,
+    description: `Max memory MB for sandbox. Defaults to ${DEFAULT_TRACE_MAX_MEMORY_MB}, except under --strict, which applies no default. 0 requests no limit.`,
     type: "number",
   })
   .option("max-processes", {
-    description: "Max process count for sandbox.",
-    default: 64,
+    description: `Max process count for sandbox. Defaults to ${DEFAULT_TRACE_MAX_PROCESSES}, except under --strict, which applies no default. 0 requests no limit.`,
     type: "number",
   })
   .option("timeout", {
@@ -291,6 +296,15 @@ const proxyEgress =
     !args.traceHttpUrls &&
     !args.sandboxDryRun);
 
+const limits = resolveSandboxLimits({
+  strict: args.strict,
+  maxMemoryMB: args.maxMemory,
+  maxProcesses: args.maxProcesses,
+});
+if (limits.note) {
+  console.warn(limits.note);
+}
+
 const options = {
   traceCmd: args.cmd,
   traceWorkingDir: workingDir,
@@ -303,8 +317,8 @@ const options = {
   traceWritePaths: args.writePaths
     ? args.writePaths.split(",").filter(Boolean)
     : [],
-  traceMaxMemoryMB: args.maxMemory,
-  traceMaxProcesses: args.maxProcesses,
+  traceMaxMemoryMB: limits.maxMemoryMB,
+  traceMaxProcesses: limits.maxProcesses,
   traceTimeoutMs: args.timeout,
   traceDisableNetwork:
     args.traceHttpUrls || proxyEgress ? false : (args.disableNetwork ?? true),

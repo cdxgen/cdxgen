@@ -6,6 +6,35 @@
  * @returns {boolean} True when the tracing runtime is available
  */
 export declare function isSaferExecAvailable(): boolean;
+/** The memory limit, in MB, that tracebom asks for when none is given. */
+export declare const DEFAULT_TRACE_MAX_MEMORY_MB = 512;
+/** The process limit that tracebom asks for when none is given. */
+export declare const DEFAULT_TRACE_MAX_PROCESSES = 64;
+/**
+ * Decides which memory and process limits a trace asks the sandbox for. A
+ * strict run is refused when a limit it asks for cannot be applied, which
+ * happens with a memory limit on Apple silicon and with any resource limit in
+ * a container without systemd, so it asks only for the limits the caller gave.
+ * An undefined limit is not requested at all, which leaves the limit of a
+ * safer-exec policy in place. A given value, 0 included, is passed on as is.
+ *
+ * @param {Object} [requested] - What the caller asked for
+ * @param {boolean} [requested.strict] - Whether the run is strict
+ * @param {number} [requested.maxMemoryMB] - Memory limit in MB, if given
+ * @param {number} [requested.maxProcesses] - Process limit, if given
+ * @returns {{maxMemoryMB: number|undefined, maxProcesses: number|undefined, note: string|undefined}}
+ *   The limits to request, and the line that tells the user which defaults a
+ *   strict run left out
+ */
+export declare function resolveSandboxLimits({ strict, maxMemoryMB, maxProcesses, }?: {
+    strict?: boolean;
+    maxMemoryMB?: number;
+    maxProcesses?: number;
+}): {
+    maxMemoryMB: number | undefined;
+    maxProcesses: number | undefined;
+    note: string | undefined;
+};
 /**
  * Parses a command string into command and arguments array.
  * @param {string} cmdStr - Command string to parse
@@ -31,9 +60,9 @@ export declare function resolveSaferExecBinary(): string | undefined;
  * @param {Object} [options] - Additional sandbox options
  * @param {string[]} [options.readPaths] - Extra filesystem read paths merged with READ_PATHS
  * @param {string[]} [options.writePaths] - Sandbox write paths (default: [tmpdir()])
- * @param {number} [options.maxMemoryMB] - Max memory in MB (default: TRACE_MAX_MEMORY_MB)
+ * @param {number} [options.maxMemoryMB] - Max memory in MB, not requested when omitted
  * @param {number} [options.maxCPUCores] - Max CPU cores as fractional number
- * @param {number} [options.maxProcesses] - Max process count (default: TRACE_MAX_PROCESSES)
+ * @param {number} [options.maxProcesses] - Max process count, not requested when omitted
  * @param {number} [options.timeoutMs] - Trace timeout in ms (default: TRACE_TIMEOUT_MS)
  * @param {boolean} [options.disableNetwork] - Disable network in sandbox (default: true)
  * @param {boolean} [options.traceHTTPURLs] - Enable eBPF-based HTTP URL tracing (Linux only)
