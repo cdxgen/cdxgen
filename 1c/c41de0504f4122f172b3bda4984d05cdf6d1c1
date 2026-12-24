@@ -1,0 +1,60 @@
+lib/cli/jsBom.js
+  s_0006fa0aacffc5::t_d0ae0221fcdfbd 67
+  s_0006fa0aacffc5::t_5765cafee6618b 948-949,1677-1679
+types/lib/ecosystems/npmutils.d.ts
+  s_0006fa0aacffc5::t_7d3b63338c93c8 13-15
+  s_0006fa0aacffc5::t_ed7fec1a49134b 9-12,16-23
+  s_0006fa0aacffc5::t_0a53508bd0587a 8
+lib/ecosystems/npmutils.js
+  s_0006fa0aacffc5::t_5765cafee6618b 76-79,83-105,108-118,125-138
+  s_0006fa0aacffc5::t_995e69a1d3f634 75,80-82,106-107,119-124
+test/data/npm-dev-prod-copies/prod-first/packages/a-prod/package.json
+  s_0006fa0aacffc5::t_d0ae0221fcdfbd 1-7
+test/data/npm-dev-prod-copies/prod-first/package.json
+  s_0006fa0aacffc5::t_d0ae0221fcdfbd 1-11
+test/data/npm-dev-prod-copies/dev-first/packages/a-dev/package.json
+  s_0006fa0aacffc5::t_d0ae0221fcdfbd 1-7
+test/data/npm-dev-prod-copies/dev-first/package.json
+  s_0006fa0aacffc5::t_d0ae0221fcdfbd 1-11
+test/data/npm-dev-prod-copies/dev-first/packages/b-prod/package.json
+  s_0006fa0aacffc5::t_d0ae0221fcdfbd 1-7
+test/data/npm-dev-prod-copies/prod-first/packages/b-dev/package.json
+  s_0006fa0aacffc5::t_d0ae0221fcdfbd 1-7
+lib/ecosystems/parsers-js.poku.js
+  s_0006fa0aacffc5::t_2dac4afa551a83 24,1535-1555
+  s_0006fa0aacffc5::t_bae6883ead5496 1556-1558
+lib/ecosystems/parsers-js.js
+  s_0006fa0aacffc5::t_5765cafee6618b 59,2255
+lib/cli/jsBom.poku.js
+  s_0006fa0aacffc5::t_2dac4afa551a83 2525-2637
+lib/ecosystems/npmutils.poku.js
+  s_0006fa0aacffc5::t_2dac4afa551a83 688
+  s_0006fa0aacffc5::t_d0ae0221fcdfbd 29,624-687,689-729
+  s_0006fa0aacffc5::t_4f72e325ff7f8d 730
+test/data/npm-dev-prod-copies/dev-first/package-lock.json
+  s_0006fa0aacffc5::t_a332b03b460210 1-58
+test/data/npm-dev-prod-copies/prod-first/package-lock.json
+  s_0006fa0aacffc5::t_44ae076400f171 1-58
+types/lib/cli/jsBom.d.ts.map
+  s_0006fa0aacffc5::t_dda0c76ba07a77 1
+types/lib/ecosystems/npmutils.d.ts.map
+  s_0006fa0aacffc5::t_d209e7c4e0502b 1
+types/lib/ecosystems/parsers-js.d.ts.map
+  s_0006fa0aacffc5::t_da1b56ea022551 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "1cc41de0504f4122f172b3bda4984d05cdf6d1c1",
+  "prompts": {},
+  "sessions": {
+    "s_0006fa0aacffc5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d3c4075b-78ba-4fe0-9c8d-5a3ae8ca2085",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
