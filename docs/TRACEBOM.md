@@ -20,9 +20,9 @@ tracebom --cmd <command> [options]
 | `--project-version`         | string  |,          | Override component version.                                                                                                               |
 | `--read-paths`              | string  |,          | Comma-separated extra filesystem read paths for the sandbox.                                                                              |
 | `--write-paths`             | string  |,          | Comma-separated sandbox write paths (overrides default of OS tmpdir).                                                                     |
-| `--max-memory`              | number  | `512`      | Max memory MB for sandbox.                                                                                                                |
+| `--max-memory`              | number  | `512`      | Max memory MB for sandbox. No default under `--strict`; `0` requests no limit.                                                            |
 | `--max-cpu`                 | number  |,          | Max CPU cores as fractional number (e.g. `0.5` for half a core).                                                                          |
-| `--max-processes`           | number  | `64`       | Max process count for sandbox.                                                                                                            |
+| `--max-processes`           | number  | `64`       | Max process count for sandbox. No default under `--strict`; `0` requests no limit.                                                        |
 | `--timeout`                 | number  | `60000`    | Trace timeout in milliseconds.                                                                                                            |
 | `--disable-network`         | boolean | `true`    | Disable network inside sandbox. Off when `--trace-http-urls`, `--proxy-egress` or `--allow-host` is set.                                  |
 | `--trace-http-urls`         | boolean | `false`    | Enable eBPF-based HTTP URL tracing (Linux only, kernel >= 5.8). Requires CAP_BPF.                                                         |
@@ -132,10 +132,12 @@ The sandbox blocks network access by default, restricts write paths to the OS te
 - `--trace-http-urls` captures HTTPS requests (TLS library uprobes). Plain-HTTP requests are not captured; use `--proxy-egress`, which records every host the command connects to over HTTP or HTTPS
 - Without those capabilities tracebom prints why URL tracing is unavailable and still writes the library BOM; a traced command that exits non-zero is reported as a warning because the trace may be partial
 - tracebom prints the sandbox's own warnings (`safer-exec: warning: ...`), such as a resource limit or isolation control the host could not apply. Read them before trusting a quiet BOM, or pass `--strict` to make them fatal
+- Under `--strict` tracebom asks only for the memory and process limits you give, and says on stderr which defaults it left out. A limit you give that the host cannot apply fails the run: macOS on Apple silicon does not accept a memory limit, and a Linux container without systemd cannot apply resource limits.
+- The memory limit, process limit and timeout of a `--policy-file` replace the defaults, with and without `--strict`. `--max-memory`, `--max-processes` and `--timeout` replace the policy
 
 ## Windows
 
-tracebom uses `@cdxgen/safer-exec` 1.4.3, whose Windows engine runs the command in a Microsoft eXecution Container. The `@cdxgen/safer-exec-windows-amd64` and `-arm64` packages ship the engine together with the MXC executor (`wxc-exec.exe`), and the `tracebom-windows-*.exe` standalone binaries bundle both.
+tracebom uses `@cdxgen/safer-exec` 1.4.5, whose Windows engine runs the command in a Microsoft eXecution Container. The `@cdxgen/safer-exec-windows-amd64` and `-arm64` packages ship the engine together with the MXC executor (`wxc-exec.exe`), and the `tracebom-windows-*.exe` standalone binaries bundle both.
 
 | Requirement      | Details                                                                                                                                                                                                                             |
 | ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

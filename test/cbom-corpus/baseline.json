@@ -356,7 +356,7 @@
       "variant": "default",
       "type": "missed",
       "key": "alg-hmac-sha-512-main-go-25",
-      "reason": "golem 4.7.1 names HMAC without the hash when the hash is a function value, so only one unnamed HMAC is at the line."
+      "reason": "golem 4.7.2 names HMAC without the hash when the hash is a function value, so only one unnamed HMAC is at the line."
     },
     {
       "case": "go-source",
@@ -364,7 +364,7 @@
       "type": "partial",
       "key": "alg-hmac-sha-1-main-go-17",
       "detail": "name: expected HMACSHA1, found HMAC; oid: expected 1.2.840.113549.2.7, found none",
-      "reason": "golem 4.7.1 names HMAC without the hash when the hash is a function value, so only one unnamed HMAC is at the line."
+      "reason": "golem 4.7.2 names HMAC without the hash when the hash is a function value, so only one unnamed HMAC is at the line."
     },
     {
       "case": "go-source",
@@ -372,23 +372,7 @@
       "type": "partial",
       "key": "alg-hmac-sha-256-main-go-25",
       "detail": "name: expected HMACSHA256, found HMAC; oid: expected 1.2.840.113549.2.9, found none",
-      "reason": "golem 4.7.1 names HMAC without the hash when the hash is a function value, so only one unnamed HMAC is at the line."
-    },
-    {
-      "case": "go-source",
-      "variant": "default",
-      "type": "source",
-      "key": "alg-hmac-sha-1-main-go-17",
-      "detail": "expected parameter, found none",
-      "reason": "Not reported by golem 4.7.1."
-    },
-    {
-      "case": "go-source",
-      "variant": "default",
-      "type": "source",
-      "key": "alg-hmac-sha-256-main-go-25",
-      "detail": "expected conditional, found none",
-      "reason": "Not reported by golem 4.7.1."
+      "reason": "golem 4.7.2 names HMAC without the hash when the hash is a function value, so only one unnamed HMAC is at the line."
     },
     {
       "case": "go-source",
@@ -396,15 +380,7 @@
       "type": "source",
       "key": "alg-hmac-sha-512-main-go-25",
       "detail": "expected conditional, found none",
-      "reason": "Not reported by golem 4.7.1."
-    },
-    {
-      "case": "go-source",
-      "variant": "default",
-      "type": "source",
-      "key": "alg-sha-256-main-go-13",
-      "detail": "expected literal, found none",
-      "reason": "Not reported by golem 4.7.1."
+      "reason": "Not reported by golem 4.7.2."
     },
     {
       "case": "java-handler",
@@ -469,7 +445,7 @@
       "type": "callstack",
       "key": "alg-sha-512-src-main-kotlin-demo-app-kt-9",
       "detail": "expected digestUpload in src/main/kotlin/demo/App.kt, found none",
-      "reason": "Not reported by kosi 4.7.1."
+      "reason": "Not reported by kosi 4.7.2."
     },
     {
       "case": "kotlin-negatives",
@@ -484,28 +460,28 @@
       "variant": "default",
       "type": "missed",
       "key": "alg-hmac-sha-256-src-main-kotlin-demo-app-kt-24",
-      "reason": "kosi 4.7.1 reports no algorithm for a name that is not a literal or a constant at the call."
+      "reason": "kosi 4.7.2 reports no algorithm for a name that is not a literal or a constant at the call."
     },
     {
       "case": "kotlin-source",
       "variant": "default",
       "type": "missed",
       "key": "alg-hmac-sha-512-src-main-kotlin-demo-app-kt-24",
-      "reason": "kosi 4.7.1 reports no algorithm for a name that is not a literal or a constant at the call."
+      "reason": "kosi 4.7.2 reports no algorithm for a name that is not a literal or a constant at the call."
     },
     {
       "case": "kotlin-source",
       "variant": "default",
       "type": "missed",
       "key": "alg-sha-1-src-main-kotlin-demo-app-kt-16",
-      "reason": "kosi 4.7.1 reports no algorithm for a name that is not a literal or a constant at the call."
+      "reason": "kosi 4.7.2 reports no algorithm for a name that is not a literal or a constant at the call."
     },
     {
       "case": "kotlin-source",
       "variant": "default",
       "type": "missed",
       "key": "alg-sha-512-src-main-kotlin-demo-app-kt-20",
-      "reason": "kosi 4.7.1 reports no algorithm for a name that is not a literal or a constant at the call."
+      "reason": "kosi 4.7.2 reports no algorithm for a name that is not a literal or a constant at the call."
     },
     {
       "case": "kotlin-source",
@@ -520,7 +496,7 @@
       "type": "source",
       "key": "alg-hmac-sha-256-src-main-kotlin-demo-app-kt-24",
       "detail": "expected conditional, found none",
-      "reason": "Not reported by kosi 4.7.1."
+      "reason": "Not reported by kosi 4.7.2."
     },
     {
       "case": "kotlin-source",
@@ -528,7 +504,7 @@
       "type": "source",
       "key": "alg-hmac-sha-512-src-main-kotlin-demo-app-kt-24",
       "detail": "expected conditional, found none",
-      "reason": "Not reported by kosi 4.7.1."
+      "reason": "Not reported by kosi 4.7.2."
     },
     {
       "case": "kotlin-source",
@@ -536,23 +512,7 @@
       "type": "source",
       "key": "alg-sha-1-src-main-kotlin-demo-app-kt-16",
       "detail": "expected configuration, found none",
-      "reason": "Not reported by kosi 4.7.1."
-    },
-    {
-      "case": "kotlin-source",
-      "variant": "default",
-      "type": "source",
-      "key": "alg-sha-256-src-main-kotlin-demo-app-kt-9",
-      "detail": "expected literal, found none",
-      "reason": "Not reported by kosi 4.7.1."
-    },
-    {
-      "case": "kotlin-source",
-      "variant": "default",
-      "type": "source",
-      "key": "alg-sha-384-src-main-kotlin-demo-app-kt-12",
-      "detail": "expected constant, found none",
-      "reason": "Not reported by kosi 4.7.1."
+      "reason": "Not reported by kosi 4.7.2."
     },
     {
       "case": "kotlin-source",
@@ -560,7 +520,7 @@
       "type": "source",
       "key": "alg-sha-512-src-main-kotlin-demo-app-kt-20",
       "detail": "expected parameter, found none",
-      "reason": "Not reported by kosi 4.7.1."
+      "reason": "Not reported by kosi 4.7.2."
     },
     {
       "case": "php-openssl",
@@ -985,14 +945,14 @@
       "variant": "default",
       "type": "missed",
       "key": "key-private-rsa-1024-src-main-rs-18",
-      "reason": "rusi 4.7.1 reports the algorithm of a key generation call, but no key."
+      "reason": "rusi 4.7.2 reports the algorithm of a key generation call, but no key."
     },
     {
       "case": "rust-261",
       "variant": "default",
       "type": "missed",
       "key": "key-private-x25519-src-main-rs-16",
-      "reason": "rusi 4.7.1 reports the algorithm of a key generation call, but no key."
+      "reason": "rusi 4.7.2 reports the algorithm of a key generation call, but no key."
     },
     {
       "case": "rust-261",
@@ -1000,7 +960,7 @@
       "type": "partial",
       "key": "alg-rsa-1024-src-main-rs-18",
       "detail": "parameterSet: expected 1024, found none",
-      "reason": "rusi 4.7.1 reports the key size, which cdxgen writes in the name but not as the parameter set."
+      "reason": "rusi 4.7.2 reports the key size, which cdxgen writes in the name but not as the parameter set."
     },
     {
       "case": "rust-261",
@@ -1015,43 +975,35 @@
       "variant": "default",
       "type": "false-positive",
       "key": "key|unknown|src/main.rs|27",
-      "reason": "rusi 4.7.1 reports the zeroed byte array as key material with no type and no algorithm."
+      "reason": "rusi 4.7.2 reports the zeroed byte array as key material with no type and no algorithm."
     },
     {
       "case": "rust-source",
       "variant": "default",
       "type": "missed",
       "key": "alg-chacha20-poly1305-src-main-rs-10",
-      "reason": "rusi 4.7.1 records the algorithm where its static is named (the static, the branch or the caller), not at the call that uses it."
+      "reason": "rusi 4.7.2 records the algorithm where its static is named (the static, the branch or the caller), not at the call that uses it."
     },
     {
       "case": "rust-source",
       "variant": "default",
       "type": "missed",
       "key": "alg-hmac-sha-256-src-main-rs-23",
-      "reason": "rusi 4.7.1 records the algorithm where its static is named (the static, the branch or the caller), not at the call that uses it."
+      "reason": "rusi 4.7.2 records the algorithm where its static is named (the static, the branch or the caller), not at the call that uses it."
     },
     {
       "case": "rust-source",
       "variant": "default",
       "type": "missed",
       "key": "alg-hmac-sha-512-src-main-rs-23",
-      "reason": "rusi 4.7.1 records the algorithm where its static is named (the static, the branch or the caller), not at the call that uses it."
+      "reason": "rusi 4.7.2 records the algorithm where its static is named (the static, the branch or the caller), not at the call that uses it."
     },
     {
       "case": "rust-source",
       "variant": "default",
       "type": "missed",
       "key": "alg-sha-384-src-main-rs-14",
-      "reason": "rusi 4.7.1 records the algorithm where its static is named (the static, the branch or the caller), not at the call that uses it."
-    },
-    {
-      "case": "rust-source",
-      "variant": "default",
-      "type": "source",
-      "key": "alg-aes-256-gcm-src-main-rs-6",
-      "detail": "expected literal, found none",
-      "reason": "Not reported by rusi 4.7.1."
+      "reason": "rusi 4.7.2 records the algorithm where its static is named (the static, the branch or the caller), not at the call that uses it."
     },
     {
       "case": "rust-source",
@@ -1059,7 +1011,7 @@
       "type": "source",
       "key": "alg-chacha20-poly1305-src-main-rs-10",
       "detail": "expected constant, found none",
-      "reason": "Not reported by rusi 4.7.1."
+      "reason": "Not reported by rusi 4.7.2."
     },
     {
       "case": "rust-source",
@@ -1067,7 +1019,7 @@
       "type": "source",
       "key": "alg-hmac-sha-256-src-main-rs-23",
       "detail": "expected conditional, found none",
-      "reason": "Not reported by rusi 4.7.1."
+      "reason": "Not reported by rusi 4.7.2."
     },
     {
       "case": "rust-source",
@@ -1075,7 +1027,7 @@
       "type": "source",
       "key": "alg-hmac-sha-512-src-main-rs-23",
       "detail": "expected conditional, found none",
-      "reason": "Not reported by rusi 4.7.1."
+      "reason": "Not reported by rusi 4.7.2."
     },
     {
       "case": "rust-source",
@@ -1083,7 +1035,7 @@
       "type": "source",
       "key": "alg-sha-384-src-main-rs-14",
       "detail": "expected parameter, found none",
-      "reason": "Not reported by rusi 4.7.1."
+      "reason": "Not reported by rusi 4.7.2."
     },
     {
       "case": "scala-jca",

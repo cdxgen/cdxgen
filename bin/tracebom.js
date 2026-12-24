@@ -23,6 +23,12 @@ import {
 } from "../lib/inventory/bomUtils.js";
 import { renderCycloneDx20 } from "../lib/inventory/cyclonedx20.js";
 import { hardwareRenderContext } from "../lib/inventory/hbomLoader.js";
+import {
+  DEFAULT_TRACE_MAX_MEMORY_MB,
+  DEFAULT_TRACE_MAX_PROCESSES,
+  DEFAULT_TRACE_TIMEOUT_MS,
+  defaultSandboxLimits,
+} from "../lib/inventory/traceRunner.js";
 import { applySpecVersionCompatibility } from "../lib/stages/postgen/specVersionCompat.js";
 
 const _yargs = yargs(hideBin(process.argv));
@@ -72,19 +78,18 @@ const args = _yargs
       "Comma-separated sandbox write paths (overrides default of OS tmpdir).",
     type: "string",
   })
+  // These limits and the timeout have no yargs default: a policy replaces a
+  // default, but not a value the user gave.
   .option("max-memory", {
-    description: "Max memory MB for sandbox.",
-    default: 512,
+    description: `Max memory MB for sandbox. Defaults to ${DEFAULT_TRACE_MAX_MEMORY_MB}, except under --strict, which applies no default. 0 requests no limit.`,
     type: "number",
   })
   .option("max-processes", {
-    description: "Max process count for sandbox.",
-    default: 64,
+    description: `Max process count for sandbox. Defaults to ${DEFAULT_TRACE_MAX_PROCESSES}, except under --strict, which applies no default. 0 requests no limit.`,
     type: "number",
   })
   .option("timeout", {
-    description: "Trace timeout in milliseconds.",
-    default: 60000,
+    description: `Trace timeout in milliseconds. Defaults to ${DEFAULT_TRACE_TIMEOUT_MS}.`,
     type: "number",
   })
   .option("disable-network", {
@@ -291,6 +296,15 @@ const proxyEgress =
     !args.traceHttpUrls &&
     !args.sandboxDryRun);
 
+const { defaults: defaultLimits, note: limitsNote } = defaultSandboxLimits({
+  strict: args.strict,
+  maxMemoryMB: args.maxMemory,
+  maxProcesses: args.maxProcesses,
+});
+if (limitsNote) {
+  console.warn(limitsNote);
+}
+
 const options = {
   traceCmd: args.cmd,
   traceWorkingDir: workingDir,
@@ -306,6 +320,7 @@ const options = {
   traceMaxMemoryMB: args.maxMemory,
   traceMaxProcesses: args.maxProcesses,
   traceTimeoutMs: args.timeout,
+  traceDefaultLimits: defaultLimits,
   traceDisableNetwork:
     args.traceHttpUrls || proxyEgress ? false : (args.disableNetwork ?? true),
   traceHTTPURLs: args.traceHttpUrls ?? false,

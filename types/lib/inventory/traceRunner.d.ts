@@ -6,6 +6,39 @@
  * @returns {boolean} True when the tracing runtime is available
  */
 export declare function isSaferExecAvailable(): boolean;
+/** The memory limit, in MB, that tracebom asks for when none is given. */
+export declare const DEFAULT_TRACE_MAX_MEMORY_MB = 512;
+/** The process limit that tracebom asks for when none is given. */
+export declare const DEFAULT_TRACE_MAX_PROCESSES = 64;
+/** The trace timeout, in milliseconds, that tracebom uses when none is given. */
+export declare const DEFAULT_TRACE_TIMEOUT_MS = 60000;
+/**
+ * The limits tracebom asks the sandbox for when neither the user nor a
+ * safer-exec policy sets them. A strict run is refused when a limit it asks
+ * for cannot be applied, which happens with a memory limit on Apple silicon
+ * and with any resource limit in a container without systemd, so it gets no
+ * default memory or process limit. The timeout works everywhere and is kept.
+ *
+ * @param {Object} [requested] - What the user asked for
+ * @param {boolean} [requested.strict] - Whether the run is strict
+ * @param {number} [requested.maxMemoryMB] - Memory limit in MB, if given
+ * @param {number} [requested.maxProcesses] - Process limit, if given
+ * @returns {{defaults: {maxMemoryMB?: number, maxProcesses?: number, timeoutMs: number}, note: string|undefined}}
+ *   The defaults, and the line that tells the user which of them a strict run
+ *   left out
+ */
+export declare function defaultSandboxLimits({ strict, maxMemoryMB, maxProcesses, }?: {
+    strict?: boolean;
+    maxMemoryMB?: number;
+    maxProcesses?: number;
+}): {
+    defaults: {
+        maxMemoryMB?: number;
+        maxProcesses?: number;
+        timeoutMs: number;
+    };
+    note: string | undefined;
+};
 /**
  * Parses a command string into command and arguments array.
  * @param {string} cmdStr - Command string to parse
@@ -31,10 +64,11 @@ export declare function resolveSaferExecBinary(): string | undefined;
  * @param {Object} [options] - Additional sandbox options
  * @param {string[]} [options.readPaths] - Extra filesystem read paths merged with READ_PATHS
  * @param {string[]} [options.writePaths] - Sandbox write paths (default: [tmpdir()])
- * @param {number} [options.maxMemoryMB] - Max memory in MB (default: TRACE_MAX_MEMORY_MB)
+ * @param {number} [options.maxMemoryMB] - Max memory in MB, not requested when omitted
  * @param {number} [options.maxCPUCores] - Max CPU cores as fractional number
- * @param {number} [options.maxProcesses] - Max process count (default: TRACE_MAX_PROCESSES)
- * @param {number} [options.timeoutMs] - Trace timeout in ms (default: TRACE_TIMEOUT_MS)
+ * @param {number} [options.maxProcesses] - Max process count, not requested when omitted
+ * @param {number} [options.timeoutMs] - Trace timeout in ms, not requested when omitted
+ * @param {{maxMemoryMB?: number, maxProcesses?: number, timeoutMs?: number}} [options.defaultLimits] - Limits that a policy and the options above replace
  * @param {boolean} [options.disableNetwork] - Disable network in sandbox (default: true)
  * @param {boolean} [options.traceHTTPURLs] - Enable eBPF-based HTTP URL tracing (Linux only)
  * @param {number} [options.tracePeriod] - Stop tracing after N seconds (for long-running commands)
@@ -69,6 +103,11 @@ export declare function executeAndTrace(commandStr: string, workingDir?: string,
     maxCPUCores?: number;
     maxProcesses?: number;
     timeoutMs?: number;
+    defaultLimits?: {
+        maxMemoryMB?: number;
+        maxProcesses?: number;
+        timeoutMs?: number;
+    };
     disableNetwork?: boolean;
     traceHTTPURLs?: boolean;
     tracePeriod?: number;

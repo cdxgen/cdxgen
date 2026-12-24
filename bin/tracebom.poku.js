@@ -269,6 +269,69 @@ describe("tracebom CLI", () => {
     assert.ok(!existsSync(tmpFile));
   });
 
+  it("--strict without limits succeeds and says which defaults it left out", async () => {
+    // Windows has no "echo" program, so the traced command is node.
+    const tempDir = mkdtempSync(join(tmpdir(), "cdxgen-tracebom-limits-"));
+    const tmpFile = join(tempDir, "bom.json");
+    try {
+      const { status, stdout, stderr } = await execNode([
+        binPath,
+        "--cmd",
+        "node --version",
+        "--strict",
+        "--print",
+        "--output",
+        tmpFile,
+      ]);
+      assert.match(
+        stderr,
+        /the default memory and process limits are not applied under --strict; use --max-memory and --max-processes to set them\./,
+      );
+      assert.ok(!stdout.includes("not applied under --strict"));
+      // A host that cannot set up the sandbox at all refuses any strict run,
+      // but never over a resource limit that was not requested.
+      if (status !== 0) {
+        assert.match(stderr, /Tracing refused under --strict: safer-exec: /);
+        assert.doesNotMatch(stderr, /Tracing refused under --strict:.*limit/i);
+        return;
+      }
+      assert.ok(existsSync(tmpFile));
+      assert.ok(stdout.includes('"bomFormat":"CycloneDX"'));
+    } finally {
+      rmSync(tempDir, { recursive: true, force: true });
+    }
+  });
+
+  it("fails a --strict run over an explicit memory limit macOS rejects", async () => {
+    if (process.platform !== "darwin" || process.arch !== "arm64") {
+      return console.log(
+        "skipped (explicit limit test): needs macOS on Apple silicon",
+      );
+    }
+    const tempDir = mkdtempSync(join(tmpdir(), "cdxgen-tracebom-limits-"));
+    const tmpFile = join(tempDir, "bom.json");
+    try {
+      const { status, stderr } = await execNode([
+        binPath,
+        "--cmd",
+        "echo hello",
+        "--strict",
+        "--max-memory",
+        "512",
+        "--output",
+        tmpFile,
+      ]);
+      assert.notStrictEqual(status, 0);
+      assert.match(
+        stderr,
+        /Tracing refused under --strict: safer-exec: .*memory/i,
+      );
+      assert.ok(!existsSync(tmpFile));
+    } finally {
+      rmSync(tempDir, { recursive: true, force: true });
+    }
+  });
+
   it("--strict is accepted", async () => {
     const tmpFile = join(process.cwd(), "tmp-tracebom-strict.json");
     const { status, stderr } = await execNode([
