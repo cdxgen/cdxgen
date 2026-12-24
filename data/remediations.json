@@ -1650,6 +1650,28 @@
     },
     "docs": "https://cyclonedx.github.io/cdxgen/#/OBOM_LESSONS"
   },
+  "php.composer.declared-names-truncated": {
+    "ecosystem": "php",
+    "kind": "evidence.degraded",
+    "impact": "none",
+    "title": "A limit was reached while reading the PHP files of installed Composer packages, so the names some of them declare are incomplete",
+    "targetTier": null,
+    "actions": [
+      {
+        "kind": "config",
+        "command": "Check the packages named by the event for unreadable, very large or generated PHP files, remove the ones the application does not use, and run the scan again"
+      },
+      {
+        "kind": "rerun"
+      }
+    ],
+    "verify": {
+      "rules": [],
+      "expectTier": null,
+      "eventsCleared": ["php.composer.declared-names-truncated"]
+    },
+    "docs": "https://cyclonedx.github.io/cdxgen/#/PROJECT_TYPES?id=php"
+  },
   "php.composer.platform-unattributed": {
     "ecosystem": "php",
     "kind": "evidence.degraded",
