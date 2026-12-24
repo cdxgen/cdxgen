@@ -106,7 +106,7 @@
     "parse-conflict-json": "npm:parse-conflict-json@6.0.0",
     "treeverse": "npm:treeverse@3.0.0",
     "walk-up-path": "npm:walk-up-path@4.0.0",
-    "@appthreat/atom": "npm:@appthreat/atom@4.0.12",
+    "@appthreat/atom": "npm:@appthreat/atom@4.0.13",
     "@cdxgen/cdx-hbom": "npm:@cdxgen/cdx-hbom@0.8.0",
     "@cdxgen/cdx-proto": "npm:@cdxgen/cdx-proto@2.3.1",
     "@babel/parser": "npm:@babel/parser@8.1.9",
@@ -123,8 +123,8 @@
     "connect": "npm:connect@3.7.0",
     "jsonata": "npm:jsonata@2.3.3",
     "smol-toml": "npm:smol-toml@1.9.1",
-    "@cdxgen/safer-exec": "npm:@cdxgen/safer-exec@1.4.4",
-    "@cdxgen/cdxgen-plugins-bin": "npm:@cdxgen/cdxgen-plugins-bin@4.7.1",
+    "@cdxgen/safer-exec": "npm:@cdxgen/safer-exec@1.4.5",
+    "@cdxgen/cdxgen-plugins-bin": "npm:@cdxgen/cdxgen-plugins-bin@4.7.2",
     "undici": "npm:undici@8.14.1",
     "@appthreat/atom-parsetools": "npm:@appthreat/atom-parsetools@2.0.8"
   }
