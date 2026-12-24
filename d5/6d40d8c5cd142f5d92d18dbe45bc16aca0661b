@@ -1,0 +1,90 @@
+lib/core/packageTools.js
+  s_0006fa0aacffc5::t_d9aed65ed02229 770-778
+  s_0006fa0aacffc5::t_4fd2fabde14417 769,779-818
+test/internal-packages/monorepo-image/Dockerfile.dockerignore
+  s_0006fa0aacffc5::t_fc024b50700d35 1-5
+lib/stages/postgen/postgen.js
+  s_0006fa0aacffc5::t_40dc321760bd2f 86-87,678
+  s_0006fa0aacffc5::t_d9aed65ed02229 85
+  s_0006fa0aacffc5::t_506dca4bc3ba18 84
+lib/stages/postgen/internalPackages.js
+  s_0006fa0aacffc5::t_d9aed65ed02229 324
+  s_0006fa0aacffc5::t_40dc321760bd2f 20,577-592
+  s_0006fa0aacffc5::t_4fd2fabde14417 48-50,322-323,325,348-389,593,650
+  s_0006fa0aacffc5::t_a8da53faad9cb9 390,594
+docs/INTERNAL_PACKAGES.md
+  s_0006fa0aacffc5::t_6398aa4cbb83e2 104,198
+test/internal-packages/commands.poku.js
+  s_0006fa0aacffc5::t_5233f74084c940 80-108
+lib/stages/postgen/introspection/score.js
+  s_0006fa0aacffc5::t_4fd2fabde14417 651-675,688-693,1007,1028
+types/lib/stages/postgen/internalPackages.d.ts
+  s_0006fa0aacffc5::t_fc024b50700d35 23-30
+  s_0006fa0aacffc5::t_3e0f7d0fff7295 22
+lib/audit/index.js
+  s_0006fa0aacffc5::t_40dc321760bd2f 500
+  s_0006fa0aacffc5::t_f49f8d48733020 73
+test/internal-packages/hermetic/run.js
+  s_0006fa0aacffc5::t_6eb53e17be3b5f 126-134
+  s_0006fa0aacffc5::t_90c101bd458052 19,95-125,135-146,182-184,226-228
+test/internal-packages/hermetic/cases.js
+  s_0006fa0aacffc5::t_dd82d02d18b55d 880-881
+  s_0006fa0aacffc5::t_90c101bd458052 853-879,882-887,934-944,1001
+  s_0006fa0aacffc5::t_9359cf4c8bc153 776-819
+types/lib/core/packageTools.d.ts
+  s_0006fa0aacffc5::t_fc024b50700d35 98-107
+  s_0006fa0aacffc5::t_5e4bab38bb93d6 97
+types/lib/stages/postgen/introspection/score.d.ts
+  s_0006fa0aacffc5::t_fc024b50700d35 139,148
+test/internal-packages/monorepo-image/install.js
+  s_0006fa0aacffc5::t_fc024b50700d35 1-116
+lib/ecosystems/ecosystems.js
+  s_0006fa0aacffc5::t_4fd2fabde14417 3666-3672
+test/internal-packages/monorepo-image/Dockerfile
+  s_0006fa0aacffc5::t_fc024b50700d35 1-20
+test/internal-packages/hermetic/Dockerfile
+  s_0006fa0aacffc5::t_9359cf4c8bc153 120
+  s_0006fa0aacffc5::t_1da6081570bd3f 112-113,116
+.github/workflows/internal-packages.yml
+  s_0006fa0aacffc5::t_6eb53e17be3b5f 10,28-29,143-146,148-161,163-167,169,171-178,180-194
+  s_0006fa0aacffc5::t_d15a1fd3ab48f5 7-9,20-24,147
+  s_0006fa0aacffc5::t_166c5de841a9c0 162,168,170,179
+  s_0006fa0aacffc5::t_a4939a1d120276 195
+lib/stages/postgen/internalPackages.poku.js
+  s_0006fa0aacffc5::t_5233f74084c940 1-7,19-23,565-673,675-676,685-702
+  s_0006fa0aacffc5::t_e33a5d94b1baf7 674,677-684
+  s_0006fa0aacffc5::t_08dd6d149879e9 703
+test/internal-packages/hermetic/README.md
+  s_0006fa0aacffc5::t_054a43a4b963ad 16-17,19,35-38
+  s_0006fa0aacffc5::t_d15a1fd3ab48f5 18
+.github/workflows/actions.lock
+  s_0006fa0aacffc5::t_ce3d6bd08b5b37 73
+types/lib/audit/index.d.ts.map
+  s_0006fa0aacffc5::t_12f37d715238e5 1
+types/lib/core/packageTools.d.ts.map
+  s_0006fa0aacffc5::t_5c7fb0ae662a65 1
+types/lib/ecosystems/ecosystems.d.ts.map
+  s_0006fa0aacffc5::t_7edac5523b5a39 1
+types/lib/stages/postgen/internalPackages.d.ts.map
+  s_0006fa0aacffc5::t_0aa69b6e1e66ad 1
+types/lib/stages/postgen/introspection/score.d.ts.map
+  s_0006fa0aacffc5::t_550a408d078859 1
+types/lib/stages/postgen/postgen.d.ts.map
+  s_0006fa0aacffc5::t_97aadbfca226c9 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "d56d40d8c5cd142f5d92d18dbe45bc16aca0661b",
+  "prompts": {},
+  "sessions": {
+    "s_0006fa0aacffc5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d3c4075b-78ba-4fe0-9c8d-5a3ae8ca2085",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
