@@ -38,7 +38,7 @@ jobs:
       - name: Set up JDK ${{ matrix.java-version }}
         uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880  # v6.3.0
         with:
-          distribution: 'temurin'
+          distribution: 'liberica'
           java-version: ${{ matrix.java-version }}
       - name: Route Maven Central through Google's mirror
         if: runner.environment == 'github-hosted'

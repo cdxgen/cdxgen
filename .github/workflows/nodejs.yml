@@ -178,10 +178,8 @@ jobs:
       # image in the matrix, or their healthy java baseline is already floored
       # and the comparison against a broken maven reports a test failure
       # instead of the unusable environment it found. atom needs Java 23 or
-      # above on its jar-based triples, one of which is windows-arm64, and
-      # Temurin publishes no windows/aarch64 build past 21 - so the
-      # distribution here is Liberica, which has a 24 build for every
-      # os/architecture pair in this matrix.
+      # above on its jar-based triples, one of which is windows-arm64. Liberica
+      # has a build for every os/architecture pair in this matrix.
       - name: Set up JDK
         uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880  # v6.3.0
         with:
@@ -253,7 +251,7 @@ jobs:
       - name: Set up JDK ${{ matrix.java-version }}
         uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880  # v6.3.0
         with:
-          distribution: 'temurin'
+          distribution: 'liberica'
           java-version: ${{ matrix.java-version }}
       - name: Route Maven Central through Google's mirror
         if: runner.environment == 'github-hosted'

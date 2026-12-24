@@ -148,14 +148,13 @@ jobs:
       # windows-arm64 gets atom's jar payload rather than a
       # native image, and that jar is class-file version 67 (Java 23). The
       # runner images default to JDK 21, which cannot load it, so the atom
-      # smoke test below needs a JDK of its own. 23 rather than the 24 the rest
-      # of the workflows pin: Temurin publishes no 24 build for windows/aarch64,
-      # and 23 is the version the payload actually requires.
+      # smoke test below needs a JDK of its own. 23 is the version the payload
+      # requires, and Liberica publishes it for windows/aarch64 too.
       - name: Use Java
         if: ${{ matrix.os != 'linux' }}
         uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880  # v6.3.0
         with:
-          distribution: 'temurin'
+          distribution: 'liberica'
           java-version: '23'
       - name: Route Maven Central through Google's mirror
         if: runner.environment == 'github-hosted'
