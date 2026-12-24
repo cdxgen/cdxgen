@@ -1,0 +1,21 @@
+test/cbom-corpus/cases/java-spring-handler/files/src/main/java/demo/UploadController.java
+  s_0006fa0aacffc5::t_7b38b8660205af 1-25
+test/cbom-corpus/cases/java-spring-handler/case.json
+  s_0006fa0aacffc5::t_7b38b8660205af 1-32
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "099e16b3204f63fd5f25a092c34f9f9106fd7202",
+  "prompts": {},
+  "sessions": {
+    "s_0006fa0aacffc5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d3c4075b-78ba-4fe0-9c8d-5a3ae8ca2085",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
