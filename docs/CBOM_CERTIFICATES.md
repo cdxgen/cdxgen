@@ -678,8 +678,8 @@ golang.org/x/crypto writes, which no specification defines.
 
 It is a `certificate` asset with `certificateFormat` `OpenSSH`, named by its
 type, whose SHA-256 is that of the certificate blob. It states the certified
-key (linked as its public key), the CA key (a public-key component the
-certificate depends on), the signature algorithm,
+key (linked as its public key), the CA key (a public-key component, which the
+certificate depends on when its signature verifies), the signature algorithm,
 `cdx:crypto:ssh:certificateType` (`user` or `host`), and the validity. A start
 of zero states no `notValidBefore`; an end of 2^64 - 1 states no
 `notValidAfter` and sets `cdx:crypto:ssh:certificateNeverExpires`. It has no
