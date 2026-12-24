@@ -109,11 +109,12 @@ RUN pnpm install --prod --frozen-lockfile --ignore-scripts \
 
 # Tools that are too large for the image, or that need a daemon. A stub sends
 # its name and arguments when it is run, so a control shows that cdxgen ran it
-# and a protected run shows that it did not.
+# and a protected run shows that it did not. Probes and commands that only
+# touch local files send nothing.
 RUN mkdir -p /opt/stubs \
     && printf '%s\n' '#!/bin/sh' \
-        'case "$*" in ""|*--version*|*-version*|*--help*|*dump-package*) echo "stub 1.0.0"; exit 0;; esac' \
+        'case "$*" in ""|*--version*|*-version*|*--help*|*dump-package*|*-print-target-info*|"package clean") echo "stub 1.0.0"; exit 0;; esac' \
         'curl -s -o /dev/null -G --data-urlencode "args=$*" "https://stub.example.com/cdxcanary-$(basename "$0")"' \
         'exit 1' > /opt/stubs/.stub \
     && chmod 755 /opt/stubs/.stub \
-    && for tool in bazel clj clojure docker lein mill nerdctl podman scala-cli swift; do ln -s .stub "/opt/stubs/$tool"; done
+    && for tool in bazel clj clojure docker lein mill nerdctl pixi podman rush rye scala-cli swift; do ln -s .stub "/opt/stubs/$tool"; done

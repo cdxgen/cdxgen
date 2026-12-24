@@ -101,7 +101,7 @@ Before cdxgen runs a tool that can reach a registry, a check reads the configura
 - **made-safe**: cdxgen added settings for this run only, such as environment variables, a Gradle init script or a temporary Maven settings file. Your files are not changed.
 - **unsafe**: neither can be shown. A configuration that cannot be read or parsed is unsafe.
 
-A skipped tool usually means a less complete dependency tree. The [build introspection report](CLI.md) names what to configure.
+A skipped tool usually means a less complete dependency tree. The [build introspection report](CLI.md) names what to configure. A command it would otherwise suggest, such as `npm install`, is marked blocked when running it could send an internal name to a public registry, since a command you run yourself gets none of the checks and settings cdxgen applies.
 
 | Ecosystem | What to configure | Limits of the check |
 | --- | --- | --- |
@@ -195,7 +195,7 @@ Publishing or reserving your names on the public registries also removes the dep
 
 ## BOM properties
 
-An internal component carries `cdx:pkg:internal=true` and `cdx:pkg:internalSource`, the kind of source that matched it. The metadata carries counts. No pattern or trusted host is written. See [CUSTOM_PROPERTIES.md](CUSTOM_PROPERTIES.md#internal-package-properties).
+An internal component carries `cdx:pkg:internal=true` and `cdx:pkg:internalSource`, the kind of source that matched it. The metadata carries counts. No pattern or trusted host is written. An internal component gets no link to its page on a public registry, so opening the references of a BOM sends no internal name there. A download address that a lock file recorded stays. See [CUSTOM_PROPERTIES.md](CUSTOM_PROPERTIES.md#internal-package-properties).
 
 A tool that reads the BOM later, including `cdx-audit` and server mode, keeps marked components internal even without your patterns. A mark in an input BOM can only make a component more private.
 

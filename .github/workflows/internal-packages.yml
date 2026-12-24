@@ -4,6 +4,10 @@ name: Internal package names
 # in-process tests on three operating systems, and the package tools in a
 # container without a network (test/internal-packages/hermetic).
 #
+# A manual run on master with `publish-images` set also publishes the two test
+# images once the tests pass, and writes their digests to the run summary for
+# the corpus manifest.
+#
 # The `internal-packages` job is the one to require. A workflow with a path
 # filter reports nothing when it is skipped, so this one always starts, and the
 # `changes` job decides whether the tests have to run.
@@ -13,10 +17,16 @@ on:
   schedule:
     - cron: '23 2 * * *'
   workflow_dispatch:
+    inputs:
+      publish-images:
+        description: 'Publish the test images to ghcr.io (master only)'
+        type: boolean
+        default: false
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: true
+  # A run on master may be publishing an image.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' || github.event_name == 'merge_group' }}
 
 # https://docs.github.com/en/actions/writing-workflows/choosing-what-your-workflow-does/controlling-permissions-for-github_token
 permissions: {}
@@ -129,6 +139,59 @@ jobs:
           name: hermetic-recordings
           path: ${{ runner.temp }}/hermetic
           retention-days: 7
+
+  publish-images:
+    needs: [hermetic]
+    if: >-
+      github.repository == 'cdxgen/cdxgen' && github.ref == 'refs/heads/master' &&
+      github.event_name == 'workflow_dispatch' && inputs.publish-images
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - image: internal-packages-hermetic
+            dockerfile: test/internal-packages/hermetic/Dockerfile
+          - image: internal-packages-mixed-monorepo
+            dockerfile: test/internal-packages/monorepo-image/Dockerfile
+    runs-on: 'ubuntu-latest'
+    timeout-minutes: 60
+    permissions:
+      contents: read
+      packages: write  # to push the two test images to ghcr.io
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Free disk space
+        run: sudo rm -rf /usr/local/lib/android /usr/local/lib/node_modules /usr/share/swift /opt/ghc /opt/hostedtoolcache/CodeQL
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069  # v4.4.1
+      - name: Log in to the registry
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550  # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      # File times are set to the epoch and no provenance is attached, so that
+      # the digest names the image alone.
+      - name: Build and push the image
+        id: build
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc  # v7.4.0
+        with:
+          context: .
+          file: ${{ matrix.dockerfile }}
+          platforms: linux/amd64
+          provenance: false
+          outputs: type=image,push=true,rewrite-timestamp=true
+          tags: ghcr.io/cdxgen/${{ matrix.image }}:sha-${{ github.sha }}
+          labels: org.opencontainers.image.source=https://github.com/cdxgen/cdxgen
+          cache-from: ${{ matrix.image == 'internal-packages-hermetic' && 'type=gha,scope=cdxgen-hermetic' || '' }}
+        env:
+          SOURCE_DATE_EPOCH: 0
+      - name: Record the digest
+        env:
+          REFERENCE: ghcr.io/cdxgen/${{ matrix.image }}@${{ steps.build.outputs.digest }}
+        run: echo "$REFERENCE" >> "$GITHUB_STEP_SUMMARY"
 
   internal-packages:
     needs: [changes, in-process, hermetic]

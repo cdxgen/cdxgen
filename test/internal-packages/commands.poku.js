@@ -77,3 +77,32 @@ describe("internal package names given as purls", async () => {
     assert.ok(findCanaries(unmarked.records).length, "the control is blind");
   });
 });
+
+/** The pages on jsr.io that a BOM links the fixture's internal package to. */
+const jsrLinks = (run) =>
+  (run.bom?.components ?? [])
+    .flatMap((component) => component.externalReferences ?? [])
+    .map((reference) => reference.url)
+    .filter((url) => url.startsWith("https://jsr.io/@cdxcanary/"));
+
+describe("links a BOM offers for internal packages", async () => {
+  const fixture = readFixture("deno/jsr-specifier");
+  const [guarded, open] = await Promise.all([
+    runScan(fixture, { guarded: true }),
+    runScan(fixture),
+  ]);
+
+  it("offers no public registry page that names one", () => {
+    assert.strictEqual(guarded.exitCode, 0, guarded.output);
+    assert.ok(
+      guarded.bom.components.some((component) =>
+        component.externalReferences?.some((reference) =>
+          reference.url.startsWith("https://jsr.io/@std/"),
+        ),
+      ),
+      "a public package keeps its page",
+    );
+    assert.deepStrictEqual(jsrLinks(guarded), []);
+    assert.ok(jsrLinks(open).length, "the control is blind");
+  });
+});

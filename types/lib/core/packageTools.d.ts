@@ -95,6 +95,17 @@ export declare function isNetworkCapableInvocation(command: string, args?: strin
  */
 export declare function refuseUncheckedTool(command: string, args?: string[]): string | undefined;
 /**
+ * Whether a command that cdxgen suggests could send an internal name to a
+ * public registry when the user runs it: it resolves packages of a type that
+ * some pattern or mark could name, with the user's own configuration and
+ * without the checks and settings cdxgen applies to its own runs.
+ *
+ * @param {string} line Shell line, or prose that quotes one command
+ * @param {Set<string>} [markedTypes] Purl types of components marked internal
+ * @returns {boolean}
+ */
+export declare function suggestsUncheckedResolve(line: string, markedTypes?: Set<string>): boolean;
+/**
  * Skip a tool that `--internal-registry-only` cannot confine, and record why.
  *
  * @param {string} tool Tool name

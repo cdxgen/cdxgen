@@ -773,6 +773,50 @@ let package = Package(name: "app", dependencies: [
     },
     "scala-cli",
   ),
+  stubbed(
+    "python",
+    "pixi",
+    "pixi",
+    {
+      "pixi.toml": `[project]
+name = "app"
+version = "1.0.0"
+channels = ["conda-forge"]
+platforms = ["linux-64"]
+
+[pypi-dependencies]
+cdxcanary-billing = "==1.0.0"
+`,
+    },
+    "pixi",
+    { patterns: PY_PATTERNS },
+  ),
+  stubbed(
+    "python",
+    "rye",
+    "python",
+    {
+      "pyproject.toml": pyproject("\n[tool.rye]\nmanaged = true\n"),
+    },
+    "rye",
+    // As in a shell where rye has activated the project.
+    { patterns: PY_PATTERNS, env: { RYE_ACTIVE: "1" } },
+  ),
+  stubbed(
+    "js",
+    "rush",
+    "js",
+    {
+      "rush.json": JSON.stringify({
+        rushVersion: "5.150.0",
+        pnpmVersion: "10.0.0",
+        projects: [],
+      }),
+      "package.json": manifest(),
+    },
+    "rush",
+    { patterns: JS_PATTERNS },
+  ),
 ];
 
 const containerCases = [
@@ -805,6 +849,41 @@ const monorepoCases = [
   },
 ];
 
+
+// The same monorepo as an image with its dependencies installed. Nothing in it
+// says which registry a name belongs to, so only the patterns of the operator
+// protect the lookups.
+const containerScanCases = [
+  {
+    family: "containers",
+    name: "container-scan-installed-monorepo",
+    fixture: "hermetic:empty",
+    image: "mixed-monorepo",
+    projectType: ["docker"],
+    installDeps: false,
+    env: { FETCH_LICENSE: "true" },
+    names: [
+      "@cdxcanary/billing",
+      "cdxcanary-billing",
+      "git.corp.invalid/cdxcanary/billing",
+      "io.cdxcanary.internal:billing-core",
+    ],
+    patterns: [
+      "@cdxcanary/",
+      "cdxcanary-",
+      "pkg:golang/git.corp.invalid/cdxcanary/",
+      "pkg:maven/io.cdxcanary.",
+    ],
+    control: [
+      { host: /^registry\.npmjs\.org$/, path: /cdxcanary/ },
+      { host: /^pypi\.org$/, path: /cdxcanary/ },
+      { host: /^pkg\.go\.dev$/, path: /cdxcanary/ },
+      { host: /^repo1\.maven\.org$/, path: /cdxcanary/ },
+    ],
+    // A public package is still looked up, so the lookups ran.
+    reached: [{ host: /^registry\.npmjs\.org$/, path: /left-pad/ }],
+  },
+];
 
 // golem and rusi through evinse, on an empty BOM so that only the analyzer
 // runs. golem gets the Go privacy variables and rusi runs offline.
@@ -851,6 +930,17 @@ const evinseCases = [
     ...evinse("rust"),
   },
 ];
+
+// Swift through evinse, which builds the package to read its symbols.
+evinseCases.push({
+  ...stubCases.find((testCase) => testCase.name === "swift-unresolved"),
+  name: "evinse-swift",
+  write: {
+    ...stubCases.find((testCase) => testCase.name === "swift-unresolved").write,
+    "bom.json": EMPTY_BOM,
+  },
+  ...evinse("swift"),
+});
 
 export const CASES = [
   goCase("go-patterns", "private-module", { control: [GO_PROXY, GO_SUMDB] }),
@@ -908,6 +998,7 @@ export const CASES = [
   ...stubCases,
   ...containerCases,
   ...monorepoCases,
+  ...containerScanCases,
   ...evinseCases,
 ];
 

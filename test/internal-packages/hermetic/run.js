@@ -16,6 +16,7 @@
 import { execFile, spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import {
+  chmodSync,
   existsSync,
   mkdirSync,
   mkdtempSync,
@@ -91,6 +92,58 @@ function ensureImage() {
 
 const docker = promisify(execFile);
 
+/** Images a case scans, by name, with the variable that names a built one. */
+const SCANNED_IMAGES = {
+  "mixed-monorepo": {
+    dockerfile: "test/internal-packages/monorepo-image/Dockerfile",
+    variable: "CDXGEN_HERMETIC_MONOREPO_IMAGE",
+  },
+};
+const archives = new Map();
+
+/** Runs a docker command and stops with its output when it fails. */
+function dockerSync(args) {
+  const run = spawnSync("docker", args, { stdio: "inherit" });
+  if (run.status !== 0) {
+    throw new Error(`docker ${args[0]} failed.`);
+  }
+}
+
+/**
+ * The directory holding the archive of an image to scan, as `docker save`
+ * writes it. A run has no daemon, so the image is handed to it as a file.
+ */
+function imageArchive(name, directory) {
+  if (!archives.has(name)) {
+    const { dockerfile, variable } = SCANNED_IMAGES[name];
+    let image = process.env[variable];
+    if (image) {
+      if (spawnSync("docker", ["image", "inspect", image]).status !== 0) {
+        dockerSync(["pull", image]);
+      }
+    } else {
+      image = `cdxgen-hermetic-${name}:local`;
+      dockerSync([
+        "build",
+        "--load",
+        "-f",
+        join(ROOT, dockerfile),
+        "-t",
+        image,
+        ROOT,
+      ]);
+    }
+    const target = join(directory, "images", name);
+    mkdirSync(target, { recursive: true });
+    const archive = join(target, `${name}.tar`);
+    dockerSync(["save", "-o", archive, image]);
+    // The scan runs as another user.
+    chmodSync(archive, 0o644);
+    archives.set(name, target);
+  }
+  return archives.get(name);
+}
+
 /** The arguments of cdxgen for one of the two runs. */
 function commands(testCase, expect, mode) {
   // Where cdxgen protects even without patterns, the control is the tool alone.
@@ -126,6 +179,9 @@ function commands(testCase, expect, mode) {
     "{out}/bom.json",
     "{project}",
   ];
+  if (testCase.image) {
+    cdxgen[cdxgen.length - 1] = `/image/${testCase.image}.tar`;
+  }
   return testCase.commands?.({ cdxgen, policy }) ?? [cdxgen];
 }
 
@@ -167,6 +223,9 @@ async function runOnce(image, testCase, mode, directory) {
       "-v",
       `${join(ROOT, entry)}:/opt/cdxgen/${entry}:ro`,
     ]),
+    ...(testCase.image
+      ? ["-v", `${imageArchive(testCase.image, directory)}:/image:ro`]
+      : []),
     "-v",
     `${out}:/out`,
     image,

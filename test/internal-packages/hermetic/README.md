@@ -13,6 +13,10 @@ node test/internal-packages/hermetic/run.js --list
 node test/internal-packages/hermetic/run.js --jobs 5 --out /tmp/hermetic
 ```
 
+The case `container-scan-installed-monorepo` also builds the image in `test/internal-packages/monorepo-image`, which holds the mixed monorepo with its dependencies installed and no registry configuration, and scans the archive `docker save` writes of it. `CDXGEN_HERMETIC_MONOREPO_IMAGE` names one that is already built.
+
+The `publish-images` job of `.github/workflows/internal-packages.yml` pushes both images to ghcr.io and writes their digests to the run summary. It runs only when the workflow is started by hand on `master` with `publish-images` set.
+
 `--build` rebuilds the image, and `CDXGEN_HERMETIC_IMAGE` names one that is already built. Each case leaves `cdxgen.log`, `bom.json`, `records.jsonl` and `leaks.txt` under the output directory, once for the protected run and once for the control.
 
 ## Adding a case
@@ -28,9 +32,10 @@ A case must be able to fail. Give it one of these, or both:
 
 ## Not covered
 
-- `gem install`: cdxgen runs it only to add Bundler to a Ruby that it installed with rbenv, and the image has no rbenv.
-- Deno: cdxgen reads `deno.lock` and never starts Deno, so the image does not carry it.
+- `gem install`: cdxgen runs it only to add Bundler, a public package it names itself, to a Ruby that it installed with rbenv.
+- Deno, conda and the tools of `lib/ecosystems/preflight/other.js`, apart from helm: cdxgen never starts them.
+- `helm template`: it renders a copied chart and downloads nothing, and the image has no helm.
+- `nuget restore` and `msbuild`: cdxgen uses them for `packages.config` projects on Windows.
 - `-t node<version>` uses a stand-in for nvm, not nvm itself.
-- conda, pixi, rye and rush.
 - macOS and Windows, which only get the in-process tests.
 - sbt 2 and its server.
