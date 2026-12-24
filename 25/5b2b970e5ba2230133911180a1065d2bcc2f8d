@@ -1,0 +1,66 @@
+types/lib/inventory/evidenceUtils.d.ts
+  s_0006fa0aacffc5::t_a54c4a4813b0e9 64-65,67
+types/lib/evinser/atomReach.d.ts
+  s_0006fa0aacffc5::t_a54c4a4813b0e9 1-58
+types/lib/evinser/evinser.d.ts
+  s_0006fa0aacffc5::t_a54c4a4813b0e9 700
+types/lib/inventory/cryptoAgility.d.ts
+  s_0006fa0aacffc5::t_a54c4a4813b0e9 6-11,13-22,32-43
+types/lib/inventory/cryptoReach.d.ts
+  s_0006fa0aacffc5::t_a54c4a4813b0e9 1-91
+types/lib/inventory/stringContainers.d.ts
+  s_0006fa0aacffc5::t_a54c4a4813b0e9 1-55
+types/lib/inventory/dosai.d.ts
+  s_0006fa0aacffc5::t_a54c4a4813b0e9 476-490
+  s_0006fa0aacffc5::t_e9a045da6f2d4d 475
+docs/CUSTOM_PROPERTIES.md
+  s_0006fa0aacffc5::t_d157045a298aa2 2939
+types/lib/ecosystems/golem.d.ts.map
+  s_0006fa0aacffc5::t_29cbee0802dc69 1
+types/lib/ecosystems/golemCryptoReach.d.ts.map
+  s_0006fa0aacffc5::t_efc4646a5f67c5 1
+types/lib/ecosystems/kosi.d.ts.map
+  s_0006fa0aacffc5::t_589f52d136f359 1
+types/lib/ecosystems/rusi.d.ts.map
+  s_0006fa0aacffc5::t_f8a2fe401748fe 1
+types/lib/evinser/atomReach.d.ts.map
+  s_0006fa0aacffc5::t_094bc29a73af83 1
+types/lib/evinser/evinser.d.ts.map
+  s_0006fa0aacffc5::t_fc340d5756c4d5 1
+types/lib/inventory/analyzer.d.ts.map
+  s_0006fa0aacffc5::t_4d4910b1cbf772 1
+types/lib/inventory/analyzerScope.d.ts.map
+  s_0006fa0aacffc5::t_473efefa2cc862 1
+types/lib/inventory/cbomutils.d.ts.map
+  s_0006fa0aacffc5::t_52690638b491f2 1
+types/lib/inventory/cryptoAgility.d.ts.map
+  s_0006fa0aacffc5::t_f615906faa6045 1
+types/lib/inventory/cryptoReach.d.ts.map
+  s_0006fa0aacffc5::t_532bc11aa34ede 1
+types/lib/inventory/display.d.ts.map
+  s_0006fa0aacffc5::t_c2409a8287a269 1
+types/lib/inventory/dosai.d.ts.map
+  s_0006fa0aacffc5::t_d23ca341e6764a 1
+types/lib/inventory/evidenceUtils.d.ts.map
+  s_0006fa0aacffc5::t_876b9083997a0d 1
+types/lib/inventory/stringContainers.d.ts.map
+  s_0006fa0aacffc5::t_b7aba5cf1d0c41 1
+types/lib/inventory/swiftCrypto.d.ts.map
+  s_0006fa0aacffc5::t_3d7e3bad247172 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "255b2b970e5ba2230133911180a1065d2bcc2f8d",
+  "prompts": {},
+  "sessions": {
+    "s_0006fa0aacffc5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d3c4075b-78ba-4fe0-9c8d-5a3ae8ca2085",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
