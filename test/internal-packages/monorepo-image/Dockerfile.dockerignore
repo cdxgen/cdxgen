@@ -1,5 +1,0 @@
-*
-!test/internal-packages/monorepo-image/install.js
-!test/internal-packages/hermetic/archives.js
-!test/data/internal-packages/monorepo/mixed/web/package.json
-!test/data/internal-packages/monorepo/mixed/web/package-lock.json

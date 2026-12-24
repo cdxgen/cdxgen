@@ -19,8 +19,7 @@ import { findCanaries, formatLeaks } from "./scanner.js";
  *   name     the look-alike's public name reaches its public registry
  *   hash     the SHA-1 of an internal jar is searched for
  *   trusted  the name goes to the trusted host only, in both runs
- *   none     cdxgen sends nothing itself. Only the package tools could, which
- *            the hermetic harness covers.
+ *   none     cdxgen sends nothing itself. Only the package tools could.
  * `public` is a neighbour that the protected run still looks up.
  */
 const FIXTURES = {
