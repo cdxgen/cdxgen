@@ -1,0 +1,7 @@
+{
+  "name": "a-dev",
+  "version": "1.0.0",
+  "devDependencies": {
+    "ms": "2.0.0"
+  }
+}

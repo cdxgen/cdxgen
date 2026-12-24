@@ -6,6 +6,22 @@
  */
 export declare function setNpmDevelopmentProperty(pkg: object): void;
 /**
+ * Reconciles the copies of one package version that JS lockfile entries list
+ * more than once, because trimComponents keeps the scope of the first copy and
+ * the properties of all of them. When any copy is used at runtime (its scope is
+ * neither "optional" nor "excluded"), the other copies lose the "optional"
+ * scope, and the development, optional and peer properties each stay only if
+ * every copy has them. Copies of a package that no lockfile entry uses at
+ * runtime are left as they are. No copy is removed.
+ *
+ * Pass only components read from lockfiles: other collectors leave the scope
+ * out without knowing how a package is used.
+ *
+ * @param {object[]} pkgList Components, updated in place
+ * @returns {void}
+ */
+export declare function reconcileNpmRuntimeCopies(pkgList: object[]): void;
+/**
  * Marks an npm component as optional.
  *
  * @param {object} pkg Component object to annotate
