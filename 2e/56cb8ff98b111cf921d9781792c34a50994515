@@ -1,0 +1,23 @@
+test/data/internal-packages/monorepo/mixed/README.md
+  s_0006fa0aacffc5::t_24c64b56da6f11 1
+test/internal-packages/lookups.poku.js
+  s_0006fa0aacffc5::t_24c64b56da6f11 22
+test/internal-packages/scanner.js
+  s_0006fa0aacffc5::t_24c64b56da6f11 2-3
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "2e56cb8ff98b111cf921d9781792c34a50994515",
+  "prompts": {},
+  "sessions": {
+    "s_0006fa0aacffc5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d3c4075b-78ba-4fe0-9c8d-5a3ae8ca2085",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
