@@ -1,7 +1,6 @@
 /**
- * Find canary package names in recorded traffic. Both the in-process recorder
- * and the hermetic harness use this, so it depends only on Node.js and the
- * list of public registry hosts.
+ * Find canary package names in recorded traffic. It depends only on Node.js
+ * and the list of public registry hosts.
  *
  * A record is `{ transport: "http" | "tls" | "dns", client?, host, port?,
  * method?, path?, headers?, body? }`, with the body in base64.

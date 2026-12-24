@@ -20,6 +20,15 @@ export declare const METADATA_PROPERTIES: Readonly<{
     refused: "cdx:pkg:refusedRequestCount";
 }>;
 /**
+ * Whether a command the build introspection suggests for a BOM could send an
+ * internal name to a public registry, going by the run's patterns and by the
+ * components the BOM marks internal.
+ *
+ * @param {Object} bomJson CycloneDX BOM
+ * @returns {(command: string) => boolean}
+ */
+export declare function internalNameExposureCheck(bomJson: Object): (command: string) => boolean;
+/**
  * Mark the internal components of a BOM.
  *
  * @param {Object} bomJson CycloneDX BOM in the 1.x shape, changed in place

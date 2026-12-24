@@ -1,6 +1,0 @@
-apply from: rootProject.file("script.gradle")
-apply plugin: "java"
-
-dependencies {
-  implementation "io.cdxcanary.internal:billing-core:1.0.0"
-}

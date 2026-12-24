@@ -156,6 +156,12 @@
     "socket.io": "socket.io-client",
     "sortable": "sortablejs",
     "tabulator": "tabulator-tables",
+    "typeahead.js": {
+      "majors": {
+        "0": "typeahead.js"
+      },
+      "otherwise": "corejs-typeahead"
+    },
     "uaparser.js": "ua-parser-js",
     "underscore.js": "underscore",
     "velocityjs.org": "velocity-animate",

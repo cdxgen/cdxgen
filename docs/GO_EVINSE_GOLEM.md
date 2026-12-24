@@ -65,6 +65,8 @@ golem analyzes one module per run when the directory it is given holds a `go.mod
 
 golem exits successfully with an empty report when it cannot load anything, for example when the `vendor` directory disagrees with `go.mod`. cdxgen treats a report without a main module that carries a diagnostic as a failed analysis, prints the first diagnostic, and fails the run under `--fail-on-error`. A module that the `go.work` in effect does not list fails this way, so cdxgen first runs golem for it again with `GOWORK=off`. A module without Go files for the platform is not a failure. The evidence of the other modules is kept when one fails. `--golem-patterns` are relative to the scanned directory, so with them golem runs once, there. The data-flow limits such as `--golem-dataflow-max-slices` and `--golem-memory-limit` apply to each run.
 
+Without `--golem-patterns`, golem analyzes `./...`. A module with Go files below `node_modules`, or in directories that `--exclude` covers, is analyzed with the import paths of its other packages, so those files contribute no evidence. When that list is too long for a Windows command line, golem keeps `./...`.
+
 ## Which component gets the evidence
 
 A package belongs to the module with the longest path above it, and the version is the one the using module selects: two modules of a project may require different versions of one dependency, and each use is recorded on the version it was compiled against. When golem names a version that the BOM does not have, the evidence goes to the module's component if the BOM holds exactly one version of it, and is left out if it holds several.

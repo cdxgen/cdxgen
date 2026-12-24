@@ -1,3 +1,4 @@
+import "../core/directoryOrder.js";
 /**
  * Order the go.mod files of a scan and leave out the ones that belong to no
  * module of the project, so every reader of a Go tree works on the same list.
@@ -18,4 +19,45 @@
 export declare function selectGoModFiles(scanDir: string, goModFiles: string[], options?: {
     keepAll?: boolean;
 }): string[];
+/**
+ * The directories of a module that hold Go files `./...` could match. Names
+ * starting with `.` or `_`, `testdata`, `vendor` and directories with a go.mod
+ * of their own are not part of the module, and links are not followed.
+ *
+ * @param {string} moduleDir Directory of the module
+ * @returns {Generator<{dir: string, inNodeModules: boolean}>} The directories
+ */
+export declare function goSourceDirs(moduleDir: string): Generator<{
+    dir: string;
+    inNodeModules: boolean;
+}>;
+/**
+ * The directories of a module whose packages are no part of the project: those
+ * below `node_modules`, where npm packages ship Go sources and templates, and
+ * those whose Go files the exclude patterns all match.
+ *
+ * @param {string} moduleDir Directory of the module
+ * @param {string} scanDir Directory the exclude patterns are relative to
+ * @param {string[]} [exclude] Exclude patterns of the scan
+ * @returns {Set<string>} Resolved paths of the directories
+ */
+export declare function findLeftOutGoDirs(moduleDir: string, scanDir: string, exclude?: string[]): Set<string>;
+/**
+ * The import paths of a module's packages outside the left out directories. Go
+ * expands `./...` itself, so build constraints, nested modules and the `ignore`
+ * directive of go.mod apply. `-e` lists a package Go cannot load, such as a
+ * template with an invalid file name, instead of failing on it.
+ *
+ * @param {string} moduleDir Directory of the module
+ * @param {Set<string>} leftOut Directories from findLeftOutGoDirs
+ * @param {Object} [options] Options
+ * @param {Object} [options.env] Environment of the go command
+ * @param {string} [options.tags] Build tags
+ * @returns {string[]|undefined} Import paths, empty when every package is left
+ *   out, or undefined when go lists no package and `./...` has to report why
+ */
+export declare function listProjectGoPackages(moduleDir: string, leftOut: Set<string>, { env, tags }?: {
+    env?: Object;
+    tags?: string;
+}): string[] | undefined;
 //# sourceMappingURL=goModules.d.ts.map

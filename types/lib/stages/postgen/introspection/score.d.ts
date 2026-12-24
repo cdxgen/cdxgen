@@ -136,6 +136,7 @@ export declare function rankRemediations(entries: Object[]): Object[];
  * @param {boolean} [runContext.inContainer] The run executed inside a container.
  * @param {boolean} [runContext.offline] Overrides the offline fact derived from the ledger observations.
  * @param {string[]} [runContext.unavailableProvisioners] Overrides the provisioners derived from the reflection.
+ * @param {(command: string) => boolean} [runContext.exposesInternalNames] Whether running a command could send an internal package name to a public registry; such an action is blocked.
  * @param {Object} [runContext.commandFacts] Project facts the command variables (`{{mvn}}`, `{{gradle}}`, `{{pythonManager}}`, `{{npmClient}}`) resolve from; without them the variables fall back to the plain executables.
  * @returns {Object} Scoring document with the overall score, per-ecosystem scores, coverage gaps and the ranked remediation list.
  */
@@ -144,6 +145,7 @@ export declare function scoreReflection(reflection: Object, catalog: Object | nu
     inContainer?: boolean;
     offline?: boolean;
     unavailableProvisioners?: string[];
+    exposesInternalNames?: (command: string) => boolean;
     commandFacts?: Object;
 }): Object;
 //# sourceMappingURL=score.d.ts.map
