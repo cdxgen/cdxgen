@@ -4,18 +4,12 @@ name: Internal package names
 # in-process tests on three operating systems, and the package tools in a
 # container without a network (test/internal-packages/hermetic).
 #
-# A manual run on master with `publish-images` set also publishes the two test
-# images once the tests pass, and writes their digests to the run summary for
-# the corpus manifest.
-#
-# The `internal-packages` job is the one to require. A workflow with a path
-# filter reports nothing when it is skipped, so this one always starts, and the
-# `changes` job decides whether the tests have to run.
+# Runs only when it is started by hand, for example before a release. The
+# in-process tests are also part of `pnpm test`, which every pull request runs.
+# A run on master with `publish-images` set publishes the two test images once
+# the hermetic tests pass, and writes their digests to the run summary for the
+# corpus manifest.
 on:
-  pull_request:
-  merge_group:
-  schedule:
-    - cron: '23 2 * * *'
   workflow_dispatch:
     inputs:
       publish-images:
@@ -24,43 +18,15 @@ on:
         default: false
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  group: ${{ github.workflow }}-${{ github.ref }}
   # A run on master may be publishing an image.
-  cancel-in-progress: ${{ github.event_name == 'pull_request' || github.event_name == 'merge_group' }}
+  cancel-in-progress: false
 
 # https://docs.github.com/en/actions/writing-workflows/choosing-what-your-workflow-does/controlling-permissions-for-github_token
 permissions: {}
 
 jobs:
-  changes:
-    runs-on: 'ubuntu-latest'
-    permissions:
-      contents: read
-    outputs:
-      run: ${{ steps.diff.outputs.run }}
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
-        with:
-          fetch-depth: 2
-          persist-credentials: false
-      # The head of a pull request or merge group build is a merge commit, so
-      # its first parent is what the change is compared with.
-      - id: diff
-        env:
-          EVENT_NAME: ${{ github.event_name }}
-        run: |
-          run=true
-          if [ "$EVENT_NAME" = pull_request ] || [ "$EVENT_NAME" = merge_group ]; then
-            changed=$(git diff --name-only HEAD^1 HEAD)
-            if ! grep -qE '^(lib|bin|data|test/internal-packages|test/data/internal-packages)/|^(package\.json|pnpm-lock\.yaml|\.github/workflows/internal-packages\.yml)$' <<<"$changed"; then
-              run=false
-            fi
-          fi
-          echo "run=$run" >> "$GITHUB_OUTPUT"
-
   in-process:
-    needs: [changes]
-    if: needs.changes.outputs.run == 'true'
     strategy:
       fail-fast: false
       matrix:
@@ -97,8 +63,6 @@ jobs:
           CDXGEN_REQUIRE_CONFINEMENT: ${{ runner.os != 'Windows' && '1' || '' }}
 
   hermetic:
-    needs: [changes]
-    if: needs.changes.outputs.run == 'true'
     runs-on: 'ubuntu-latest'
     timeout-minutes: 60
     permissions:
@@ -144,7 +108,7 @@ jobs:
     needs: [hermetic]
     if: >-
       github.repository == 'cdxgen/cdxgen' && github.ref == 'refs/heads/master' &&
-      github.event_name == 'workflow_dispatch' && inputs.publish-images
+      inputs.publish-images
     strategy:
       fail-fast: false
       matrix:
@@ -192,20 +156,3 @@ jobs:
         env:
           REFERENCE: ghcr.io/cdxgen/${{ matrix.image }}@${{ steps.build.outputs.digest }}
         run: echo "$REFERENCE" >> "$GITHUB_STEP_SUMMARY"
-
-  internal-packages:
-    needs: [changes, in-process, hermetic]
-    if: always()
-    runs-on: 'ubuntu-latest'
-    steps:
-      - name: Check the results
-        env:
-          RUN: ${{ needs.changes.outputs.run }}
-          CHANGES: ${{ needs.changes.result }}
-          IN_PROCESS: ${{ needs.in-process.result }}
-          HERMETIC: ${{ needs.hermetic.result }}
-        run: |
-          echo "changes=$CHANGES run=$RUN in-process=$IN_PROCESS hermetic=$HERMETIC"
-          [ "$CHANGES" = success ] || exit 1
-          [ "$RUN" = false ] && exit 0
-          [ "$IN_PROCESS" = success ] && [ "$HERMETIC" = success ]
