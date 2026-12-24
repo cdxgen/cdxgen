@@ -1,0 +1,29 @@
+lib/ecosystems/parsers-python.js
+  s_44f3ef3a269207::t_19ee8779ef1959 2602-2618,2695,2764,2825
+lib/ecosystems/parsers-python.poku.js
+  s_44f3ef3a269207::t_bc8ce18b428738 861-873
+lib/inventory/evidenceUtils.js
+  s_44f3ef3a269207::t_0bfb933c98d488 240,252-256
+lib/stages/postgen/postgen.poku.js
+  s_44f3ef3a269207::t_2bdd143f04f78f 2328-2364
+types/lib/ecosystems/parsers-python.d.ts.map
+  s_44f3ef3a269207::t_cc343e58ec3279 1
+types/lib/inventory/evidenceUtils.d.ts.map
+  s_44f3ef3a269207::t_fcb24b28f911cd 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "cec3158a22d808de82b4f08d8b4f35663a4a51c8",
+  "prompts": {},
+  "sessions": {
+    "s_44f3ef3a269207": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c83284b5-b279-408a-b868-58b53da39b74",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
