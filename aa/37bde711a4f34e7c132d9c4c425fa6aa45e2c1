@@ -1,0 +1,32 @@
+lib/evinser/phpNames.js
+  s_3e1709ebd3e8c3::t_c9cd727f8f1cb8 1-345
+  s_3e1709ebd3e8c3::t_31cd842cdd5329 346
+lib/evinser/evinser.js
+  s_3e1709ebd3e8c3::t_438b4e0e38cdc4 171-179,1201-1202,1228-1230,2895-2909,3373-3375,4439-4447,5007-5011,5063-5064,5072-5074,5265-5271,5800-5818,5820-5823
+lib/evinser/phpDeclaredNames.poku.js
+  s_3e1709ebd3e8c3::t_c0f0af7ed7e247 1-494
+types/lib/evinser/evinser.d.ts
+  s_3e1709ebd3e8c3::t_3789ae9cf371f1 217-218
+types/lib/evinser/evinser.d.ts.map
+  s_3e1709ebd3e8c3::t_1cdd66e80c5621 1
+types/lib/evinser/phpNames.d.ts
+  s_3e1709ebd3e8c3::t_3cbbd6fe986901 1-87
+types/lib/evinser/phpNames.d.ts.map
+  s_3e1709ebd3e8c3::t_7b6dbf17c77dd3 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "aa37bde711a4f34e7c132d9c4c425fa6aa45e2c1",
+  "prompts": {},
+  "sessions": {
+    "s_3e1709ebd3e8c3": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "cadd2321-f22e-4a81-9937-549bc027ffca",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
