@@ -1,0 +1,54 @@
+types/lib/ecosystems/goModules.d.ts
+  s_0006fa0aacffc5::t_1102ebdfb593fe 1
+  s_0006fa0aacffc5::t_fc024b50700d35 22-62
+docs/GO_EVINSE_GOLEM.md
+  s_0006fa0aacffc5::t_ec99246498862e 68-69
+lib/ecosystems/golemModules.poku.js
+  s_0006fa0aacffc5::t_fc024b50700d35 3,200-229
+  s_0006fa0aacffc5::t_26d643954692b9 230-231
+lib/ecosystems/golem.js
+  s_0006fa0aacffc5::t_8e75ac125da663 2550
+  s_0006fa0aacffc5::t_92e6823990b0be 42,2533-2549,2551-2559,2570,2578,2605-2609,2673,2679-2685,2688-2692,2764
+lib/ecosystems/goModules.poku.js
+  s_0006fa0aacffc5::t_fc024b50700d35 1-3,7,50-89
+  s_0006fa0aacffc5::t_70b37ed648849e 90
+docs/ADVANCED.md
+  s_0006fa0aacffc5::t_ec99246498862e 310-311
+lib/cli/nativeBom.js
+  s_0006fa0aacffc5::t_92e6823990b0be 65-70,471-484,486-511,547,551-552,556,674,677-678,681-684,686-687,752-757,795
+  s_0006fa0aacffc5::t_8e75ac125da663 485
+  s_0006fa0aacffc5::t_abe1d36d53fab4 4
+lib/cli/nativeBom.poku.js
+  s_0006fa0aacffc5::t_fc024b50700d35 975,1019-1022,1054,1110-1116,1118-1122,1124-1196
+  s_0006fa0aacffc5::t_9359cf4c8bc153 1117,1123
+  s_0006fa0aacffc5::t_ad51696b0c0b18 1197
+lib/ecosystems/goModules.js
+  s_0006fa0aacffc5::t_92e6823990b0be 3-4,7-8,67-140,142-204
+  s_0006fa0aacffc5::t_8e75ac125da663 141
+  s_0006fa0aacffc5::t_1102ebdfb593fe 1
+  s_0006fa0aacffc5::t_815eae7ce68c5c 2
+test/data/egress-sites.json
+  s_0006fa0aacffc5::t_b34a5c9c9c1328 221,229,237,239,595-602
+types/lib/cli/nativeBom.d.ts.map
+  s_0006fa0aacffc5::t_b4170cbc769db1 1
+types/lib/ecosystems/goModules.d.ts.map
+  s_0006fa0aacffc5::t_da75921c9598ae 1
+types/lib/ecosystems/golem.d.ts.map
+  s_0006fa0aacffc5::t_b060b10e7c717e 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "2f0e57dff63180368d95a3c7c254ad46d63522ae",
+  "prompts": {},
+  "sessions": {
+    "s_0006fa0aacffc5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d3c4075b-78ba-4fe0-9c8d-5a3ae8ca2085",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
