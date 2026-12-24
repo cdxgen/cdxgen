@@ -48,6 +48,10 @@
       "name": "aws-crt-php",
       "properties": [
         {
+          "name": "cdx:composer:namesFrom",
+          "value": "unknown"
+        },
+        {
           "name": "cdx:composer:require:php",
           "value": ">=5.5"
         },
@@ -112,6 +116,10 @@
       ],
       "name": "aws-sdk-php",
       "properties": [
+        {
+          "name": "cdx:composer:namesFrom",
+          "value": "unknown"
+        },
         {
           "name": "cdx:composer:require:ext-json",
           "value": "*"
@@ -291,12 +299,20 @@
       "name": "guzzle",
       "properties": [
         {
+          "name": "cdx:composer:namesFrom",
+          "value": "file-names"
+        },
+        {
           "name": "cdx:composer:require:ext-json",
           "value": "*"
         },
         {
           "name": "cdx:composer:require:php",
           "value": "^7.2.5 || ^8.0"
+        },
+        {
+          "name": "internal:DeclaredNames",
+          "value": "functions_include, guzzle"
         },
         {
           "name": "internal:Namespaces",
@@ -551,8 +567,16 @@
       "name": "jmespath.php",
       "properties": [
         {
+          "name": "cdx:composer:namesFrom",
+          "value": "file-names"
+        },
+        {
           "name": "cdx:composer:require:php",
           "value": "^7.2.5 || ^8.0"
+        },
+        {
+          "name": "internal:DeclaredNames",
+          "value": "JmesPath"
         },
         {
           "name": "internal:Namespaces",
@@ -613,8 +637,16 @@
       "name": "deep-copy",
       "properties": [
         {
+          "name": "cdx:composer:namesFrom",
+          "value": "file-names"
+        },
+        {
           "name": "cdx:composer:require:php",
           "value": "^7.1 || ^8.0"
+        },
+        {
+          "name": "internal:DeclaredNames",
+          "value": "deep_copy"
         },
         {
           "name": "internal:Namespaces",
@@ -771,6 +803,10 @@
       "name": "manifest",
       "properties": [
         {
+          "name": "cdx:composer:namesFrom",
+          "value": "file-names"
+        },
+        {
           "name": "cdx:composer:require:ext-dom",
           "value": "*"
         },
@@ -789,6 +825,10 @@
         {
           "name": "cdx:composer:require:php",
           "value": "^7.2 || ^8.0"
+        },
+        {
+          "name": "internal:DeclaredNames",
+          "value": "manifest"
         },
         {
           "name": "internal:SrcFile",
@@ -854,6 +894,10 @@
       ],
       "name": "version",
       "properties": [
+        {
+          "name": "cdx:composer:namesFrom",
+          "value": "unknown"
+        },
         {
           "name": "cdx:composer:require:php",
           "value": "^7.2 || ^8.0"
@@ -988,6 +1032,10 @@
       "name": "php-mock-phpunit",
       "properties": [
         {
+          "name": "cdx:composer:namesFrom",
+          "value": "unknown"
+        },
+        {
           "name": "cdx:composer:require:php",
           "value": ">=7"
         },
@@ -1063,6 +1111,10 @@
       "name": "php-mock",
       "properties": [
         {
+          "name": "cdx:composer:namesFrom",
+          "value": "unknown"
+        },
+        {
           "name": "cdx:composer:require:php",
           "value": "^5.6 || ^7.0 || ^8.0"
         },
@@ -1136,6 +1188,10 @@
       ],
       "name": "php-code-coverage",
       "properties": [
+        {
+          "name": "cdx:composer:namesFrom",
+          "value": "unknown"
+        },
         {
           "name": "cdx:composer:require:ext-dom",
           "value": "*"
@@ -1214,6 +1270,10 @@
       "name": "php-file-iterator",
       "properties": [
         {
+          "name": "cdx:composer:namesFrom",
+          "value": "unknown"
+        },
+        {
           "name": "cdx:composer:require:php",
           "value": ">=7.3"
         },
@@ -1278,6 +1338,10 @@
       "name": "php-invoker",
       "properties": [
         {
+          "name": "cdx:composer:namesFrom",
+          "value": "unknown"
+        },
+        {
           "name": "cdx:composer:require:php",
           "value": ">=7.3"
         },
@@ -1340,6 +1404,10 @@
       ],
       "name": "php-text-template",
       "properties": [
+        {
+          "name": "cdx:composer:namesFrom",
+          "value": "unknown"
+        },
         {
           "name": "cdx:composer:require:php",
           "value": ">=7.3"
@@ -1404,6 +1472,10 @@
       "name": "php-timer",
       "properties": [
         {
+          "name": "cdx:composer:namesFrom",
+          "value": "unknown"
+        },
+        {
           "name": "cdx:composer:require:php",
           "value": ">=7.3"
         },
@@ -1467,6 +1539,10 @@
       "name": "phpunit",
       "properties": [
         {
+          "name": "cdx:composer:namesFrom",
+          "value": "file-names"
+        },
+        {
           "name": "cdx:composer:require:ext-dom",
           "value": "*"
         },
@@ -1493,6 +1569,10 @@
         {
           "name": "cdx:composer:require:php",
           "value": ">=7.3"
+        },
+        {
+          "name": "internal:DeclaredNames",
+          "value": "phpunit"
         },
         {
           "name": "internal:SrcFile",
@@ -1769,8 +1849,16 @@
       "name": "getallheaders",
       "properties": [
         {
+          "name": "cdx:composer:namesFrom",
+          "value": "file-names"
+        },
+        {
           "name": "cdx:composer:require:php",
           "value": ">=5.6"
+        },
+        {
+          "name": "internal:DeclaredNames",
+          "value": "getallheaders"
         },
         {
           "name": "internal:SrcFile",
@@ -1828,6 +1916,10 @@
       ],
       "name": "cli-parser",
       "properties": [
+        {
+          "name": "cdx:composer:namesFrom",
+          "value": "unknown"
+        },
         {
           "name": "cdx:composer:require:php",
           "value": ">=7.3"
@@ -1889,6 +1981,10 @@
       "name": "code-unit-reverse-lookup",
       "properties": [
         {
+          "name": "cdx:composer:namesFrom",
+          "value": "unknown"
+        },
+        {
           "name": "cdx:composer:require:php",
           "value": ">=7.3"
         },
@@ -1948,6 +2044,10 @@
       ],
       "name": "code-unit",
       "properties": [
+        {
+          "name": "cdx:composer:namesFrom",
+          "value": "unknown"
+        },
         {
           "name": "cdx:composer:require:php",
           "value": ">=7.3"
@@ -2021,8 +2121,16 @@
       "name": "comparator",
       "properties": [
         {
+          "name": "cdx:composer:namesFrom",
+          "value": "file-names"
+        },
+        {
           "name": "cdx:composer:require:php",
           "value": ">=7.3"
+        },
+        {
+          "name": "internal:DeclaredNames",
+          "value": "comparator"
         },
         {
           "name": "internal:SrcFile",
@@ -2086,8 +2194,16 @@
       "name": "complexity",
       "properties": [
         {
+          "name": "cdx:composer:namesFrom",
+          "value": "file-names"
+        },
+        {
           "name": "cdx:composer:require:php",
           "value": ">=7.3"
+        },
+        {
+          "name": "internal:DeclaredNames",
+          "value": "complexity"
         },
         {
           "name": "internal:SrcFile",
@@ -2150,8 +2266,16 @@
       "name": "diff",
       "properties": [
         {
+          "name": "cdx:composer:namesFrom",
+          "value": "file-names"
+        },
+        {
           "name": "cdx:composer:require:php",
           "value": ">=7.3"
+        },
+        {
+          "name": "internal:DeclaredNames",
+          "value": "diff"
         },
         {
           "name": "internal:SrcFile",
@@ -2216,8 +2340,16 @@
       "name": "environment",
       "properties": [
         {
+          "name": "cdx:composer:namesFrom",
+          "value": "file-names"
+        },
+        {
           "name": "cdx:composer:require:php",
           "value": ">=7.3"
+        },
+        {
+          "name": "internal:DeclaredNames",
+          "value": "environment"
         },
         {
           "name": "internal:SrcFile",
@@ -2297,8 +2429,16 @@
       "name": "exporter",
       "properties": [
         {
+          "name": "cdx:composer:namesFrom",
+          "value": "file-names"
+        },
+        {
           "name": "cdx:composer:require:php",
           "value": ">=7.3"
+        },
+        {
+          "name": "internal:DeclaredNames",
+          "value": "exporter"
         },
         {
           "name": "internal:SrcFile",
@@ -2360,6 +2500,10 @@
       ],
       "name": "global-state",
       "properties": [
+        {
+          "name": "cdx:composer:namesFrom",
+          "value": "unknown"
+        },
         {
           "name": "cdx:composer:require:php",
           "value": ">=7.3"
@@ -2424,6 +2568,10 @@
       "name": "lines-of-code",
       "properties": [
         {
+          "name": "cdx:composer:namesFrom",
+          "value": "unknown"
+        },
+        {
           "name": "cdx:composer:require:php",
           "value": ">=7.3"
         },
@@ -2484,6 +2632,10 @@
       "name": "object-enumerator",
       "properties": [
         {
+          "name": "cdx:composer:namesFrom",
+          "value": "unknown"
+        },
+        {
           "name": "cdx:composer:require:php",
           "value": ">=7.3"
         },
@@ -2543,6 +2695,10 @@
       ],
       "name": "object-reflector",
       "properties": [
+        {
+          "name": "cdx:composer:namesFrom",
+          "value": "unknown"
+        },
         {
           "name": "cdx:composer:require:php",
           "value": ">=7.3"
@@ -2612,6 +2768,10 @@
       "name": "recursion-context",
       "properties": [
         {
+          "name": "cdx:composer:namesFrom",
+          "value": "unknown"
+        },
+        {
           "name": "cdx:composer:require:php",
           "value": ">=7.3"
         },
@@ -2671,6 +2831,10 @@
       ],
       "name": "resource-operations",
       "properties": [
+        {
+          "name": "cdx:composer:namesFrom",
+          "value": "unknown"
+        },
         {
           "name": "cdx:composer:require:php",
           "value": ">=7.3"
@@ -2732,8 +2896,16 @@
       "name": "type",
       "properties": [
         {
+          "name": "cdx:composer:namesFrom",
+          "value": "file-names"
+        },
+        {
           "name": "cdx:composer:require:php",
           "value": ">=7.3"
+        },
+        {
+          "name": "internal:DeclaredNames",
+          "value": "type"
         },
         {
           "name": "internal:SrcFile",
@@ -2791,6 +2963,10 @@
       ],
       "name": "version",
       "properties": [
+        {
+          "name": "cdx:composer:namesFrom",
+          "value": "unknown"
+        },
         {
           "name": "cdx:composer:require:php",
           "value": ">=7.3"
@@ -2937,6 +3113,10 @@
       "name": "deprecation-contracts",
       "properties": [
         {
+          "name": "cdx:composer:namesFrom",
+          "value": "unknown"
+        },
+        {
           "name": "cdx:composer:require:php",
           "value": ">=8.1"
         },
@@ -3067,6 +3247,10 @@
       "name": "polyfill-ctype",
       "properties": [
         {
+          "name": "cdx:composer:namesFrom",
+          "value": "unknown"
+        },
+        {
           "name": "cdx:composer:require:php",
           "value": ">=7.2"
         },
@@ -3139,6 +3323,10 @@
       ],
       "name": "polyfill-mbstring",
       "properties": [
+        {
+          "name": "cdx:composer:namesFrom",
+          "value": "unknown"
+        },
         {
           "name": "cdx:composer:require:ext-iconv",
           "value": "*"
@@ -3222,6 +3410,10 @@
       "name": "polyfill-php80",
       "properties": [
         {
+          "name": "cdx:composer:namesFrom",
+          "value": "unknown"
+        },
+        {
           "name": "cdx:composer:require:php",
           "value": ">=7.2"
         },
@@ -3292,6 +3484,10 @@
       "name": "tokenizer",
       "properties": [
         {
+          "name": "cdx:composer:namesFrom",
+          "value": "file-names"
+        },
+        {
           "name": "cdx:composer:require:ext-dom",
           "value": "*"
         },
@@ -3306,6 +3502,10 @@
         {
           "name": "cdx:composer:require:php",
           "value": "^7.2 || ^8.0"
+        },
+        {
+          "name": "internal:DeclaredNames",
+          "value": "tokenizer"
         },
         {
           "name": "internal:SrcFile",
