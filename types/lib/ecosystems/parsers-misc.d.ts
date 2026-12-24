@@ -369,6 +369,10 @@ export declare function parseComposerManifestDependencies(composerJsonFile: stri
  *
  * @param {string} pkgLockFile composer.lock file
  * @param {array} rootRequires require section from composer.json
+ * @param {{vendorDir: string, scanRoot: string}} [installation] Vendor
+ *   directory of the lock and the directory nothing is read outside of. With
+ *   it, packages get the `internal:DeclaredNames` and
+ *   `cdx:composer:namesFrom` properties of composerDeclaredNames.
  * @returns {{pkgList: Object[], dependenciesList: Object[], rootList: Object[], platformProperties: {name: string, value: string}[]}|Array}
  *   The locked packages, the dependency edges between them, the packages the
  *   root requires, and the lock's `platform`, `platform-dev` and
@@ -379,7 +383,10 @@ export declare function parseComposerManifestDependencies(composerJsonFile: stri
  *   `cdx:composer:require:<name>` properties. A lock that is not valid JSON
  *   gives an empty array.
  */
-export declare function parseComposerLock(pkgLockFile: string, rootRequires: array): {
+export declare function parseComposerLock(pkgLockFile: string, rootRequires: array, installation?: {
+    vendorDir: string;
+    scanRoot: string;
+}): {
     pkgList: Object[];
     dependenciesList: Object[];
     rootList: Object[];
@@ -401,12 +408,17 @@ export declare function parseComposerLock(pkgLockFile: string, rootRequires: arr
  * @param {string} installedFile composer/installed.json file
  * @param {Object} [rootRequires] require sections of the composer.json
  * @param {string} [scanRoot] Directory the file must resolve inside
+ * @param {{vendorDir: string, scanRoot: string}} [installation] As for
+ *   parseComposerLock
  * @returns {{pkgList: Object[], dependenciesList: Object[], rootList: Object[], platformProperties: Object[], unreadable?: boolean}|undefined}
  *   The shape parseComposerLock returns, or undefined for a file that is not
  *   Composer's. A file that cannot be read or parsed has no packages and
  *   `unreadable` set.
  */
-export declare function parseComposerInstalled(installedFile: string, rootRequires?: Object, scanRoot?: string): {
+export declare function parseComposerInstalled(installedFile: string, rootRequires?: Object, scanRoot?: string, installation?: {
+    vendorDir: string;
+    scanRoot: string;
+}): {
     pkgList: Object[];
     dependenciesList: Object[];
     rootList: Object[];

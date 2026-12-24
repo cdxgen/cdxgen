@@ -214,6 +214,8 @@ export declare function purlToLanguage(purl: string, filePath?: string): string 
  * lookup maps used during slice analysis. An occurrence that carries `offset`
  * or `symbol` seeds those too, so a re-run over a previous evinse output keys
  * and annotates the same use sites the fresh slice adds.
+ * The names PHP components declare are indexed under the returned imports map
+ * (see `phpNames.js`).
  *
  * @param {Object[]} components CycloneDX components from the input SBOM
  * @param {string} language Application language used to select the import property name
