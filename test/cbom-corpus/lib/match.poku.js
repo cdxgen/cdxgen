@@ -1,6 +1,6 @@
 import { assert, describe, it } from "poku";
 
-import { differences, matchFindings, violates } from "./match.js";
+import { differences, factsOf, matchFindings, violates } from "./match.js";
 
 const label = (id, fields) => ({
   id,
@@ -141,5 +141,65 @@ await describe("matchFindings", () => {
       true,
     );
     assert.strictEqual(violates({ name: "MD5" }, finding()), false);
+  });
+});
+
+await describe("factsOf", () => {
+  const source = label("a", { source: "conditional" });
+  const stack = label("a", {
+    callstack: { function: "digestUpload", file: "src/App.java" },
+  });
+  const frames = [
+    { function: "fingerprint", file: "tmp/src/App.java" },
+    { function: "demo.App.digestUpload(HttpExchange)", file: "tmp/src/App.java" },
+  ];
+  const judged = (target, found) => factsOf(target, found)[0];
+
+  it("judges how the algorithm was chosen", () => {
+    assert.strictEqual(
+      judged(source, finding({ sources: ["conditional"] })).correct,
+      true,
+    );
+    for (const sources of [["constant"], ["conditional", "literal"], []]) {
+      assert.strictEqual(judged(source, finding({ sources })).correct, false);
+    }
+    assert.strictEqual(judged(source, undefined).found, undefined);
+  });
+
+  it("wants one frame to name the entry function and its file", () => {
+    assert.strictEqual(
+      judged(stack, finding({ callstack: frames })).correct,
+      true,
+    );
+    assert.strictEqual(
+      judged(stack, finding({ callstack: [frames[0]] })).correct,
+      false,
+    );
+    // The function in another file is not the entry.
+    assert.strictEqual(
+      judged(
+        stack,
+        finding({
+          callstack: [{ function: "digestUpload", file: "other/App.java" }],
+        }),
+      ).correct,
+      false,
+    );
+    assert.strictEqual(
+      judged(stack, finding({ callstack: [] })).found,
+      undefined,
+    );
+  });
+
+  it("scores nothing for a label that states no fact", () => {
+    assert.deepStrictEqual(
+      factsOf(label("a"), finding({ sources: ["literal"] })),
+      [],
+    );
+  });
+
+  it("leaves the match of the asset alone", () => {
+    const { matches } = matchFindings([source], [finding({ sources: [] })]);
+    assert.deepStrictEqual(matches[0].differences, []);
   });
 });

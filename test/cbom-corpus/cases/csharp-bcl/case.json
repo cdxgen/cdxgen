@@ -1,0 +1,254 @@
+{
+  "id": "csharp-bcl",
+  "title": "System.Security.Cryptography calls in C#",
+  "types": [
+    "csharp"
+  ],
+  "producers": [
+    "dosai"
+  ],
+  "truth": "Microsoft .NET API documentation for System.Security.Cryptography, FIPS 186-5 and 203; dotnet build accepts the program.",
+  "requires": [
+    "dosai"
+  ],
+  "labels": [
+    {
+      "id": "alg-sha-256-program-cs-13",
+      "kind": "algorithm",
+      "name": "SHA-256",
+      "file": "Program.cs",
+      "line": 13,
+      "oid": "2.16.840.1.101.3.4.2.1",
+      "function": [
+        "digest"
+      ],
+      "quantumVulnerable": false,
+      "source": "literal"
+    },
+    {
+      "id": "alg-hmac-sha-384-program-cs-14",
+      "kind": "algorithm",
+      "name": "HMAC-SHA-384",
+      "file": "Program.cs",
+      "line": 14,
+      "oid": "1.2.840.113549.2.10",
+      "function": [
+        "tag"
+      ],
+      "quantumVulnerable": false,
+      "source": "literal"
+    },
+    {
+      "id": "alg-sha-384-hmac",
+      "kind": "algorithm",
+      "name": "SHA-384",
+      "file": "Program.cs",
+      "line": 14,
+      "oid": "2.16.840.1.101.3.4.2.2",
+      "function": [
+        "digest"
+      ],
+      "quantumVulnerable": false,
+      "optional": true
+    },
+    {
+      "id": "alg-aes-256-gcm-program-cs-16",
+      "kind": "algorithm",
+      "name": "AES-256-GCM",
+      "file": "Program.cs",
+      "line": 16,
+      "oid": "2.16.840.1.101.3.4.1.46",
+      "function": [
+        "encrypt"
+      ],
+      "quantumVulnerable": false,
+      "source": "literal"
+    },
+    {
+      "id": "alg-aes-256-gcm-encrypt",
+      "kind": "algorithm",
+      "name": "AES-256-GCM",
+      "file": "Program.cs",
+      "line": 20,
+      "oid": "2.16.840.1.101.3.4.1.46",
+      "function": [
+        "encrypt"
+      ],
+      "quantumVulnerable": false,
+      "optional": true
+    },
+    {
+      "id": "alg-rsa-3072-program-cs-22",
+      "kind": "algorithm",
+      "name": "RSA-3072",
+      "file": "Program.cs",
+      "line": 22,
+      "oid": "1.2.840.113549.1.1.1",
+      "parameterSet": "3072",
+      "function": [
+        "keygen"
+      ],
+      "quantumVulnerable": true,
+      "source": "literal"
+    },
+    {
+      "id": "key-private-rsa-3072-program-cs-22",
+      "kind": "key",
+      "name": "RSA-3072",
+      "keyType": "private",
+      "file": "Program.cs",
+      "line": 22,
+      "size": 3072,
+      "quantumVulnerable": true
+    },
+    {
+      "id": "alg-ecdsa-p384-program-cs-23",
+      "kind": "algorithm",
+      "name": "ECDSA-P384",
+      "file": "Program.cs",
+      "line": 23,
+      "oid": "1.2.840.10045.2.1",
+      "curve": "P384",
+      "function": [
+        "keygen",
+        "sign"
+      ],
+      "quantumVulnerable": true,
+      "source": "literal"
+    },
+    {
+      "id": "key-private-ecdsa-p384-program-cs-23",
+      "kind": "key",
+      "name": "ECDSA-P384",
+      "keyType": "private",
+      "file": "Program.cs",
+      "line": 23,
+      "curve": "P384",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "alg-ecdsa-sha384-program-cs-24",
+      "kind": "algorithm",
+      "name": "ECDSA-SHA384",
+      "file": "Program.cs",
+      "line": 24,
+      "oid": "1.2.840.10045.4.3.3",
+      "function": [
+        "sign"
+      ],
+      "quantumVulnerable": true,
+      "source": "literal"
+    },
+    {
+      "id": "alg-ecdsa-p384-program-cs-24",
+      "kind": "algorithm",
+      "name": "ECDSA-P384",
+      "file": "Program.cs",
+      "line": 24,
+      "oid": "1.2.840.10045.2.1",
+      "curve": "P384",
+      "function": [
+        "keygen",
+        "sign"
+      ],
+      "quantumVulnerable": true,
+      "optional": true
+    },
+    {
+      "id": "alg-sha-384-program-cs-24",
+      "kind": "algorithm",
+      "name": "SHA-384",
+      "file": "Program.cs",
+      "line": 24,
+      "oid": "2.16.840.1.101.3.4.2.2",
+      "function": [
+        "digest"
+      ],
+      "quantumVulnerable": false,
+      "optional": true
+    },
+    {
+      "id": "alg-pbkdf2-program-cs-26",
+      "kind": "algorithm",
+      "name": "PBKDF2",
+      "file": "Program.cs",
+      "line": 26,
+      "oid": "1.2.840.113549.1.5.12",
+      "function": [
+        "keyderive"
+      ],
+      "quantumVulnerable": false,
+      "source": "literal"
+    },
+    {
+      "id": "alg-sha-512-pbkdf2",
+      "kind": "algorithm",
+      "name": "SHA-512",
+      "file": "Program.cs",
+      "line": 27,
+      "oid": "2.16.840.1.101.3.4.2.3",
+      "function": [
+        "digest"
+      ],
+      "quantumVulnerable": false,
+      "optional": true
+    },
+    {
+      "id": "alg-hmac-sha-512-program-cs-27",
+      "kind": "algorithm",
+      "name": "HMAC-SHA-512",
+      "file": "Program.cs",
+      "line": 27,
+      "oid": "1.2.840.113549.2.11",
+      "function": [
+        "tag"
+      ],
+      "quantumVulnerable": false,
+      "optional": true
+    },
+    {
+      "id": "alg-ml-kem-768-program-cs-29",
+      "kind": "algorithm",
+      "name": "ML-KEM-768",
+      "file": "Program.cs",
+      "line": 29,
+      "oid": "2.16.840.1.101.3.4.4.2",
+      "function": [
+        "keygen",
+        "kem"
+      ],
+      "quantumVulnerable": false,
+      "source": "literal"
+    },
+    {
+      "id": "key-private-ml-kem-768-program-cs-29",
+      "kind": "key",
+      "name": "ML-KEM-768",
+      "keyType": "private",
+      "file": "Program.cs",
+      "line": 29,
+      "quantumVulnerable": false
+    }
+  ],
+  "rules": [
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-sha-256-program-cs-13"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-ml-kem-768-program-cs-29"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "key-private-ml-kem-768-program-cs-29"
+      ],
+      "optional": true
+    }
+  ]
+}

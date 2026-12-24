@@ -133,6 +133,57 @@ export function differences(label, finding) {
   return diffs.sort();
 }
 
+/** The last part of a function name, without its class or signature. */
+function shortFunction(name) {
+  const bare = String(name).split("(")[0];
+  return bare.split(/[.:/#]/u).at(-1);
+}
+
+const namesEntry = (entry, frame) =>
+  (entry.function === undefined ||
+    (frame.function !== undefined &&
+      shortFunction(frame.function) === entry.function)) &&
+  (entry.file === undefined ||
+    frame.file === entry.file ||
+    Boolean(frame.file?.endsWith(`/${entry.file}`)));
+
+/**
+ * The optional facts a label states, each judged on the finding that took the
+ * label. They are scored apart from the asset, so they never change a match.
+ *
+ * @param {Object} label
+ * @param {Object} [finding] absent when the label was missed
+ * @returns {{fact: string, expected: string, found: string|undefined, correct: boolean}[]}
+ */
+export function factsOf(label, finding) {
+  const facts = [];
+  if (label.source) {
+    const found = finding?.sources?.length
+      ? finding.sources.join(",")
+      : undefined;
+    facts.push({
+      fact: "source",
+      expected: label.source,
+      found,
+      correct: found === label.source,
+    });
+  }
+  if (label.callstack) {
+    const { function: name, file } = label.callstack;
+    const frames = finding?.callstack ?? [];
+    const names = [
+      ...new Set(frames.map((frame) => frame.function ?? "?")),
+    ].slice(0, 8);
+    facts.push({
+      fact: "callstack",
+      expected: [name, file].filter(Boolean).join(" in "),
+      found: frames.length ? `frames of ${names.join(", ")}` : undefined,
+      correct: frames.some((frame) => namesEntry(label.callstack, frame)),
+    });
+  }
+  return facts;
+}
+
 const sortKey = (finding) =>
   [
     finding.kind,

@@ -1,0 +1,243 @@
+{
+  "id": "swift-cryptokit",
+  "title": "CryptoKit, CommonCrypto and Security calls in Swift",
+  "types": [
+    "swift"
+  ],
+  "producers": [
+    "swift"
+  ],
+  "truth": "Apple CryptoKit, CommonCrypto and Security documentation; swift build (Swift 6.2, macOS 26 SDK) accepts the program. The semantics slice was written by sourcekitten from that build and is what cdxgen reads.",
+  "semanticsSlice": "semantics-slice.json",
+  "labels": [
+    {
+      "id": "alg-sha-256-sources-cryptofx-main-swift-9",
+      "kind": "algorithm",
+      "name": "SHA-256",
+      "file": "Sources/CryptoFx/main.swift",
+      "line": 9,
+      "oid": "2.16.840.1.101.3.4.2.1",
+      "function": [
+        "digest"
+      ],
+      "quantumVulnerable": false
+    },
+    {
+      "id": "alg-hmac-sha-384-sources-cryptofx-main-swift-10",
+      "kind": "algorithm",
+      "name": "HMAC-SHA-384",
+      "file": "Sources/CryptoFx/main.swift",
+      "line": 10,
+      "oid": "1.2.840.113549.2.10",
+      "function": [
+        "tag"
+      ],
+      "quantumVulnerable": false
+    },
+    {
+      "id": "alg-sha-384-hmac",
+      "kind": "algorithm",
+      "name": "SHA-384",
+      "file": "Sources/CryptoFx/main.swift",
+      "line": 10,
+      "oid": "2.16.840.1.101.3.4.2.2",
+      "function": [
+        "digest"
+      ],
+      "quantumVulnerable": false,
+      "optional": true
+    },
+    {
+      "id": "alg-aes-256-gcm-sources-cryptofx-main-swift-12",
+      "kind": "algorithm",
+      "name": "AES-256-GCM",
+      "file": "Sources/CryptoFx/main.swift",
+      "line": 12,
+      "oid": "2.16.840.1.101.3.4.1.46",
+      "function": [
+        "encrypt"
+      ],
+      "quantumVulnerable": false
+    },
+    {
+      "id": "alg-rsa-3072-sources-cryptofx-main-swift-16",
+      "kind": "algorithm",
+      "name": "RSA-3072",
+      "file": "Sources/CryptoFx/main.swift",
+      "line": 16,
+      "oid": "1.2.840.113549.1.1.1",
+      "parameterSet": "3072",
+      "function": [
+        "keygen"
+      ],
+      "quantumVulnerable": true
+    },
+    {
+      "id": "key-private-rsa-3072-sources-cryptofx-main-swift-16",
+      "kind": "key",
+      "name": "RSA-3072",
+      "keyType": "private",
+      "file": "Sources/CryptoFx/main.swift",
+      "line": 16,
+      "size": 3072,
+      "quantumVulnerable": true
+    },
+    {
+      "id": "alg-ecdsa-p384-sources-cryptofx-main-swift-18",
+      "kind": "algorithm",
+      "name": "ECDSA-P384",
+      "file": "Sources/CryptoFx/main.swift",
+      "line": 18,
+      "oid": "1.2.840.10045.2.1",
+      "curve": "P384",
+      "function": [
+        "keygen",
+        "sign"
+      ],
+      "quantumVulnerable": true
+    },
+    {
+      "id": "key-private-ecdsa-p384-sources-cryptofx-main-swift-18",
+      "kind": "key",
+      "name": "ECDSA-P384",
+      "keyType": "private",
+      "file": "Sources/CryptoFx/main.swift",
+      "line": 18,
+      "curve": "P384",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "alg-ecdsa-sha384-sources-cryptofx-main-swift-19",
+      "kind": "algorithm",
+      "name": "ECDSA-SHA384",
+      "file": "Sources/CryptoFx/main.swift",
+      "line": 19,
+      "oid": "1.2.840.10045.4.3.3",
+      "function": [
+        "sign"
+      ],
+      "quantumVulnerable": true
+    },
+    {
+      "id": "alg-ecdsa-p384-sources-cryptofx-main-swift-19",
+      "kind": "algorithm",
+      "name": "ECDSA-P384",
+      "file": "Sources/CryptoFx/main.swift",
+      "line": 19,
+      "oid": "1.2.840.10045.2.1",
+      "curve": "P384",
+      "function": [
+        "keygen",
+        "sign"
+      ],
+      "quantumVulnerable": true,
+      "optional": true
+    },
+    {
+      "id": "alg-sha-384-sources-cryptofx-main-swift-19",
+      "kind": "algorithm",
+      "name": "SHA-384",
+      "file": "Sources/CryptoFx/main.swift",
+      "line": 19,
+      "oid": "2.16.840.1.101.3.4.2.2",
+      "function": [
+        "digest"
+      ],
+      "quantumVulnerable": false,
+      "optional": true
+    },
+    {
+      "id": "alg-pbkdf2-sources-cryptofx-main-swift-24",
+      "kind": "algorithm",
+      "name": "PBKDF2",
+      "file": "Sources/CryptoFx/main.swift",
+      "line": 24,
+      "oid": "1.2.840.113549.1.5.12",
+      "function": [
+        "keyderive"
+      ],
+      "quantumVulnerable": false
+    },
+    {
+      "id": "alg-hmac-sha-512-sources-cryptofx-main-swift-26",
+      "kind": "algorithm",
+      "name": "HMAC-SHA-512",
+      "file": "Sources/CryptoFx/main.swift",
+      "line": 26,
+      "oid": "1.2.840.113549.2.11",
+      "function": [
+        "tag"
+      ],
+      "quantumVulnerable": false,
+      "optional": true
+    },
+    {
+      "id": "alg-sha-512-sources-cryptofx-main-swift-26",
+      "kind": "algorithm",
+      "name": "SHA-512",
+      "file": "Sources/CryptoFx/main.swift",
+      "line": 26,
+      "oid": "2.16.840.1.101.3.4.2.3",
+      "function": [
+        "digest"
+      ],
+      "quantumVulnerable": false,
+      "optional": true
+    },
+    {
+      "id": "alg-aes-256-cbc-sources-cryptofx-main-swift-32",
+      "kind": "algorithm",
+      "name": "AES-256-CBC",
+      "file": "Sources/CryptoFx/main.swift",
+      "line": 32,
+      "oid": "2.16.840.1.101.3.4.1.42",
+      "function": [
+        "encrypt"
+      ],
+      "quantumVulnerable": false
+    },
+    {
+      "id": "alg-ml-kem-768-sources-cryptofx-main-swift-36",
+      "kind": "algorithm",
+      "name": "ML-KEM-768",
+      "file": "Sources/CryptoFx/main.swift",
+      "line": 36,
+      "oid": "2.16.840.1.101.3.4.4.2",
+      "function": [
+        "keygen",
+        "kem"
+      ],
+      "quantumVulnerable": false
+    },
+    {
+      "id": "key-private-ml-kem-768-sources-cryptofx-main-swift-36",
+      "kind": "key",
+      "name": "ML-KEM-768",
+      "keyType": "private",
+      "file": "Sources/CryptoFx/main.swift",
+      "line": 36,
+      "quantumVulnerable": false
+    }
+  ],
+  "rules": [
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-sha-256-sources-cryptofx-main-swift-9"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-ml-kem-768-sources-cryptofx-main-swift-36"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "key-private-ml-kem-768-sources-cryptofx-main-swift-36"
+      ],
+      "optional": true
+    }
+  ]
+}

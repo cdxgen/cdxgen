@@ -12,7 +12,7 @@ import { syncBuiltinESMExports } from "node:module";
 import { toolOf } from "./tools.js";
 
 const logFile = process.env.CBOM_CORPUS_SPAWN_LOG;
-const OUTPUT_OPTIONS = new Set(["--out", "--slice-outfile"]);
+const OUTPUT_OPTIONS = new Set(["--o", "--out", "--slice-outfile"]);
 
 function reportState(args) {
   const at = args.findIndex((value) => OUTPUT_OPTIONS.has(value));

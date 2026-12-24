@@ -1,0 +1,32 @@
+{
+  "id": "kotlin-handler",
+  "title": "A JDK HttpServer handler in Kotlin that reaches a digest through a helper",
+  "types": [
+    "kotlin"
+  ],
+  "producers": [
+    "kosi"
+  ],
+  "truth": "JDK 21 documentation of com.sun.net.httpserver and MessageDigest; kotlinc accepts the program.",
+  "requires": [
+    "kosi"
+  ],
+  "labels": [
+    {
+      "id": "alg-sha-512-src-main-kotlin-demo-app-kt-9",
+      "kind": "algorithm",
+      "name": "SHA-512",
+      "file": "src/main/kotlin/demo/App.kt",
+      "line": 9,
+      "oid": "2.16.840.1.101.3.4.2.3",
+      "function": [
+        "digest"
+      ],
+      "quantumVulnerable": false,
+      "callstack": {
+        "function": "digestUpload",
+        "file": "src/main/kotlin/demo/App.kt"
+      }
+    }
+  ]
+}

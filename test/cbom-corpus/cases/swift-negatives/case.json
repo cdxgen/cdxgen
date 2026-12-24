@@ -1,0 +1,64 @@
+{
+  "id": "swift-negatives",
+  "title": "A cache key is a use; local names that look like CryptoKit and CommonCrypto are not",
+  "types": [
+    "swift"
+  ],
+  "producers": [
+    "swift"
+  ],
+  "truth": "Apple CryptoKit, CommonCrypto and Security documentation; swift build (Swift 6.2, macOS 26 SDK) accepts the program. The semantics slice was written by sourcekitten from that build and is what cdxgen reads.",
+  "semanticsSlice": "semantics-slice.json",
+  "labels": [
+    {
+      "id": "alg-md5-sources-cryptofx-cache-swift-6",
+      "kind": "algorithm",
+      "name": "MD5",
+      "file": "Sources/CryptoFx/cache.swift",
+      "line": 6,
+      "oid": "1.2.840.113549.2.5",
+      "function": [
+        "digest"
+      ],
+      "quantumVulnerable": false
+    }
+  ],
+  "absent": [
+    {
+      "reason": "A type or function of this program, strings and comments.",
+      "name": "SHA-512"
+    },
+    {
+      "reason": "A type or function of this program, strings and comments.",
+      "name": "SHA-1"
+    },
+    {
+      "reason": "A type or function of this program, strings and comments.",
+      "name": "RSA-1024"
+    },
+    {
+      "reason": "A type or function of this program, strings and comments.",
+      "name": "AES-128-CBC"
+    },
+    {
+      "reason": "A type or function of this program, strings and comments.",
+      "name": "DES"
+    },
+    {
+      "reason": "A type or function of this program, strings and comments.",
+      "name": "DES-CBC"
+    },
+    {
+      "reason": "A type or function of this program, strings and comments.",
+      "name": "HMAC-SHA-1"
+    }
+  ],
+  "rules": [
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-md5-sources-cryptofx-cache-swift-6"
+      ]
+    }
+  ]
+}
