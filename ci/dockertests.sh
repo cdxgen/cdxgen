@@ -8,8 +8,8 @@ readonly PODMAN_SOCKET_RETRIES=10
 # Pinned base images shared by the docker, podman and nerdctl lanes. Every
 # lane must scan byte-identical image content for the cross-runtime audit
 # signatures to match, so each ref resolves to a single immutable digest.
-readonly ALPINE_IMAGE="docker.io/library/alpine:3.24@sha256:be2656061b536c1883c4034790e21d0a09c5aaaf51968b89368a3c0371ea2c9a" # alpine 3.24 as of 2026-10-29
-readonly UBUNTU_IMAGE="docker.io/library/ubuntu:26.04@sha256:6a06111c3b0a8600feadb270aec771dc239bf407b25625f93f44ab00e11f4d3c" # ubuntu 26.04 as of 2026-10-29
+readonly ALPINE_IMAGE="docker.io/library/alpine:3.24@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf" # alpine 3.24 as of 2026-12-24
+readonly UBUNTU_IMAGE="docker.io/library/ubuntu:26.04@sha256:a8417def3fc37c2d8cf513fe69ef871d415a45a27847779fae461c5047710edd" # ubuntu 26.04 as of 2026-12-24
 
 source "$SCRIPT_DIR/assertions.sh"
 TEST_TMP_DIR=""

@@ -1,5 +1,5 @@
 # Base-image
-FROM elixir:1.20.5-otp-29-alpine@sha256:da8621e5edd617ecad6332810fe4125d6a2c5e3efca0d4aef5183f5fb9f19532 AS base
+FROM elixir:1.20.5-otp-29-alpine@sha256:fe198b3efe7cd206a4489d1ec043d6691bf4b95f59993714343dedf32b8bb86c AS base
 
 ARG ALPINE_REPO
 ARG NODEJS_DIST_URL

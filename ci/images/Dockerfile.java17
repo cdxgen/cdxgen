@@ -1,7 +1,7 @@
 ARG IMAGE_TYPE
 
 # Base-image (slim)
-FROM registry.suse.com/bci/openjdk-devel:17.0.20.1@sha256:469e2e1488aa74fb7aefe79b488da116a5c0a17fbc8146ea5f2b8519fc978bce AS base-slim
+FROM registry.suse.com/bci/openjdk-devel:17.0.21.1@sha256:b891d6ac927298903c0e80866fd0f3cf0a98b67565df6db048190a9f2ea0e0f5 AS base-slim
 
 # Disables the HotSpot Base64 intrinsic that Java4Shell (CVE-2026-114938) abuses on
 # x86-64 CPUs with AVX-512 VBMI. The flag is harmless on other platforms, and

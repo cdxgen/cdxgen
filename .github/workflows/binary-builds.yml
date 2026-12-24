@@ -93,7 +93,7 @@ jobs:
             # bookworm, not bullseye: the atom linux-gnu native images are
             # linked against GLIBC_2.34, which bullseye (2.31) does not provide,
             # so the bundled atom payload cannot start there.
-            image: php:8.4-bookworm@sha256:496b5e02fe9fe44fcfb715023b931048111dc4e0bc719789d83c906be9f04b05
+            image: php:8.4-bookworm@sha256:eec8e51a94704052a2f2bee0eac0338b2b7c232428c0a6cc5f7d3374165de4bf
             libc-suffix: ''
             node-download-url: https://nodejs.org/dist/
             ext: ''
@@ -114,7 +114,7 @@ jobs:
             # rebuilt on 2025-11-22 and 8.4-alpine3.22 on 2026-06-06, so
             # neither receives PHP updates; alpine3.23 is the oldest branch
             # the php image still updates.
-            image: php:8.4-alpine3.23@sha256:cfad62ae579344f0da20710517cd251777cb4e3cd824dd201d4169719d95fcbd
+            image: php:8.4-alpine3.23@sha256:07a789d25ce997a711cd5aeef0e2e353d07e6432e631ac042246684bf48e1249
             libc-suffix: -musl
             node-download-url: https://unofficial-builds.nodejs.org/download/release
             ext: ''
@@ -434,7 +434,7 @@ jobs:
             runner: ubuntu-24.04
             ext: ''
             # The images of the binaries job, for the same reasons.
-            image: php:8.4-bookworm@sha256:496b5e02fe9fe44fcfb715023b931048111dc4e0bc719789d83c906be9f04b05
+            image: php:8.4-bookworm@sha256:eec8e51a94704052a2f2bee0eac0338b2b7c232428c0a6cc5f7d3374165de4bf
             node-download-url: https://nodejs.org/dist/
           - os: linux
             arch: arm64
@@ -442,7 +442,7 @@ jobs:
             libc-suffix: ''
             runner: ubuntu-24.04-arm
             ext: ''
-            image: php:8.4-bookworm@sha256:496b5e02fe9fe44fcfb715023b931048111dc4e0bc719789d83c906be9f04b05
+            image: php:8.4-bookworm@sha256:eec8e51a94704052a2f2bee0eac0338b2b7c232428c0a6cc5f7d3374165de4bf
             node-download-url: https://nodejs.org/dist/
           - os: linux
             arch: amd64
@@ -450,7 +450,7 @@ jobs:
             libc-suffix: -musl
             runner: ubuntu-24.04
             ext: ''
-            image: php:8.4-alpine3.23@sha256:cfad62ae579344f0da20710517cd251777cb4e3cd824dd201d4169719d95fcbd
+            image: php:8.4-alpine3.23@sha256:07a789d25ce997a711cd5aeef0e2e353d07e6432e631ac042246684bf48e1249
             node-download-url: https://unofficial-builds.nodejs.org/download/release
           - os: linux
             arch: arm64
@@ -458,7 +458,7 @@ jobs:
             libc-suffix: -musl
             runner: ubuntu-24.04-arm
             ext: ''
-            image: php:8.4-alpine3.23@sha256:cfad62ae579344f0da20710517cd251777cb4e3cd824dd201d4169719d95fcbd
+            image: php:8.4-alpine3.23@sha256:07a789d25ce997a711cd5aeef0e2e353d07e6432e631ac042246684bf48e1249
             node-download-url: https://unofficial-builds.nodejs.org/download/release
           - os: windows
             arch: amd64
