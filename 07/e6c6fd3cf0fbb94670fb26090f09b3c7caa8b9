@@ -1,0 +1,39 @@
+lib/ecosystems/npmutils.js
+  s_0006fa0aacffc5::t_da748cbbfa46a7 75-94,96-100,102-130,132,135,137-139,144,146,150,153-155,159,161,165-169,175
+lib/cli/jsBom.js
+  s_0006fa0aacffc5::t_da748cbbfa46a7 1676-1677,2281-2284,2582-2583
+types/lib/ecosystems/npmutils.d.ts
+  s_0006fa0aacffc5::t_eff870b30c9609 9-16,18,21
+lib/cli/bomAssembly.js
+  s_0006fa0aacffc5::t_da748cbbfa46a7 2599-2600
+  s_0006fa0aacffc5::t_98ef1f191362c2 49
+lib/cli/asar.poku.js
+  s_0006fa0aacffc5::t_98ef1f191362c2 40-61,64-116
+lib/cli/jsBom.poku.js
+  s_0006fa0aacffc5::t_98ef1f191362c2 29,35,2576,2586-2587,2594,2598-2601,2634-2699
+  s_0006fa0aacffc5::t_411a338deaecaf 2700
+lib/ecosystems/npmutils.poku.js
+  s_0006fa0aacffc5::t_aead55bda0d6f2 717,719,723-778
+types/lib/cli/bomAssembly.d.ts.map
+  s_0006fa0aacffc5::t_187c8aeacb65a5 1
+types/lib/cli/jsBom.d.ts.map
+  s_0006fa0aacffc5::t_922eb7a112edb1 1
+types/lib/ecosystems/npmutils.d.ts.map
+  s_0006fa0aacffc5::t_7798f1655d3772 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "07e6c6fd3cf0fbb94670fb26090f09b3c7caa8b9",
+  "prompts": {},
+  "sessions": {
+    "s_0006fa0aacffc5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d3c4075b-78ba-4fe0-9c8d-5a3ae8ca2085",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
