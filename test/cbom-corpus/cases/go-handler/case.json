@@ -1,0 +1,40 @@
+{
+  "id": "go-handler",
+  "title": "A net/http handler that reaches a digest through a helper",
+  "types": [
+    "go"
+  ],
+  "producers": [
+    "golem"
+  ],
+  "truth": "Go 1.27 net/http and crypto/sha256 documentation; go vet accepts the program.",
+  "requires": [
+    "golem"
+  ],
+  "labels": [
+    {
+      "id": "alg-sha-256-main-go-11",
+      "kind": "algorithm",
+      "name": "SHA-256",
+      "file": "main.go",
+      "line": 11,
+      "oid": "2.16.840.1.101.3.4.2.1",
+      "function": [
+        "digest"
+      ],
+      "quantumVulnerable": false,
+      "callstack": {
+        "function": "digestUpload",
+        "file": "main.go"
+      }
+    }
+  ],
+  "rules": [
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-sha-256-main-go-11"
+      ]
+    }
+  ]
+}

@@ -6,8 +6,9 @@ the CBOM of this checkout states, and how much it states that is not there
 
 This is the first part of the corpus. It holds keys and certificates,
 configuration files, programs in JavaScript, TypeScript, Python, Go, Rust,
-Kotlin and Java, and TLS settings written in Java, Python, C, PHP and Ruby code.
-Other languages and container images are not in it yet.
+Kotlin, Java, C#, PHP, Ruby, Scala and Swift, and TLS settings written in Java,
+Python, C, PHP and Ruby code. Other languages and container images are not in it
+yet.
 
 ```bash
 pnpm test:cbom-corpus                      # every case against baseline.json
@@ -22,13 +23,21 @@ default) and `--keep` leaves the scanned copies and their BOMs in place.
 ## What a run needs
 
 The optional dependencies of cdxgen (atom and `@cdxgen/cdxgen-plugins-bin`),
-Node.js, Go for the golem cases, Rust for the rusi cases, and a JDK 21 in
-`JAVA_HOME` for kosi and atom.
+Node.js, Go for the golem cases, Rust for the rusi cases, a JDK 21 in
+`JAVA_HOME` for kosi and atom, PHP 8.3 or newer and Ruby 3.4 or newer for the
+atom cases in those languages, and the .NET 11 runtime for dosai.
+
+The Swift cases need no Swift toolchain. cdxgen reads CryptoKit and
+CommonCrypto from a semantics slice, so each case commits one as
+`semantics-slice.json` and names it in `semanticsSlice`. sourcekitten wrote
+the slice from a `swift build` of the case on macOS; only its `projectPath` and
+`fileIndexes` are kept, with relative paths. Write it again when the sources of
+the case change.
 
 The scans do not use the network. The Rust cases depend on crates, which are
 fetched beforehand, once, with `node test/cbom-corpus/run.js --prepare`
-(`cargo fetch --locked`). The Go and Kotlin programs use only their standard
-libraries, and the Java program only the JDK.
+(`cargo fetch --locked`). The other programs use only the standard library of
+their language, or the framework that ships with its SDK.
 
 A case names the analyzer processes it needs. When one is missing, exits with
 an error or marks its own report as degraded, the case is reported as NOT RUN.
@@ -38,8 +47,8 @@ INCOMPLETE. With `CDXGEN_REQUIRE_CBOM_CORPUS=1`, which CI sets, it fails.
 ## Scoring a newer analyzer
 
 cdxgen lets a local build replace a bundled helper through `RUSI_CMD`,
-`KOSI_CMD`, `GOLEM_CMD` and `TRUSTINSPECTOR_CMD`, and atom through `ATOM_CMD`
-or `ATOM_HOME`. A newer build finds things the baseline lists as missing, so
+`KOSI_CMD`, `GOLEM_CMD`, `DOSAI_CMD` and `TRUSTINSPECTOR_CMD`, and atom through
+`ATOM_CMD` or `ATOM_HOME`. A newer build finds things the baseline lists as missing, so
 pass `--allow-improved`:
 
 ```bash
@@ -93,9 +102,35 @@ difference. One finding never satisfies two labels. Recall and precision are
 given per analyzer, both strict (exact only) and counting partial matches.
 
 The analyzers are `js` (the JavaScript analyzer), `atom`, `golem`, `rusi`,
-`kosi`, `config` (the configuration readers), `trustinspector` and
-`certificate-reader`. The certificate and key cases run twice, with the
+`kosi`, `dosai`, `swift` (cdxgen's reader of the Swift semantics slice),
+`config` (the configuration readers), `trustinspector` and
+`certificate-reader`. The Scala labels count for `atom`, although cdxgen does
+not run it for Scala today. The certificate and key cases run twice, with the
 trustinspector plugin and without it, to tell the two apart.
+
+## Facts about one use
+
+An algorithm label can state two more things. They are scored apart, so they
+change neither the match of the asset nor its recall and precision, and a label
+without them is not scored.
+
+- `source` says how the algorithm was chosen at the call, as cdxgen/cdxgen#4968
+  defines it: `literal` (a string at the call, or an API whose name states the
+  algorithm), `constant`, `configuration` (an environment variable, system
+  property or configuration lookup, with or without a literal default),
+  `parameter` (of the enclosing function, unmodified) or `conditional` (one of
+  several known values). It is compared with `nameSource=` in the
+  `additionalContext` of the occurrence, where `runtime-rejected` counts as
+  literal, `default` with a `nameSourceDetail` as configuration and
+  `computed-member` as conditional.
+- `callstack` is an object with the entry `function`, its `file`, or both. One
+  frame of `evidence.callstack.frames` of the component must name them.
+
+For each analyzer the report gives the recall of each fact, over the labels
+that state it, and the precision, over the matched findings that state
+anything. A fact that is missing or wrong is a baseline entry of type `source`
+or `callstack`, also when the asset itself is missed, so that an analyzer that
+starts to find the asset is not read as a new failure.
 
 ## Baseline
 

@@ -1,0 +1,67 @@
+{
+  "id": "csharp-negatives",
+  "title": "A cache key is a use; local classes named RSA and Aes are not",
+  "types": [
+    "csharp"
+  ],
+  "producers": [
+    "dosai"
+  ],
+  "truth": "Read from the source and the .NET API documentation; dotnet build accepts the program.",
+  "requires": [
+    "dosai"
+  ],
+  "labels": [
+    {
+      "id": "alg-md5-program-cs-23",
+      "kind": "algorithm",
+      "name": "MD5",
+      "file": "Program.cs",
+      "line": 23,
+      "oid": "1.2.840.113549.2.5",
+      "function": [
+        "digest"
+      ],
+      "quantumVulnerable": false,
+      "source": "literal"
+    }
+  ],
+  "absent": [
+    {
+      "reason": "A local class named like a framework class, strings and comments.",
+      "name": "RSA"
+    },
+    {
+      "reason": "A local class named like a framework class, strings and comments.",
+      "name": "RSA-1024"
+    },
+    {
+      "reason": "A local class named like a framework class, strings and comments.",
+      "name": "AES"
+    },
+    {
+      "reason": "A local class named like a framework class, strings and comments.",
+      "name": "SHA-1"
+    },
+    {
+      "reason": "A local class named like a framework class, strings and comments.",
+      "name": "DES"
+    },
+    {
+      "reason": "A local class named like a framework class, strings and comments.",
+      "name": "3DES"
+    },
+    {
+      "reason": "A local class named like a framework class, strings and comments.",
+      "name": "3DES-CBC"
+    }
+  ],
+  "rules": [
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-md5-program-cs-23"
+      ]
+    }
+  ]
+}

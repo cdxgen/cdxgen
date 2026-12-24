@@ -60,6 +60,10 @@ function producersOf(component) {
       producers.add("js");
     } else if (sourceType.startsWith("atom:")) {
       producers.add("atom");
+    } else if (sourceType.startsWith("dosai:")) {
+      producers.add("dosai");
+    } else if (sourceType === "swift-semantics") {
+      producers.add("swift");
     } else {
       producers.add("certificate");
     }
@@ -80,6 +84,40 @@ function producersOf(component) {
   return producers;
 }
 
+// How an algorithm was chosen, by the `nameSource` of an occurrence.
+const SOURCE_BY_NAME_SOURCE = new Map([
+  ["literal", "literal"],
+  ["runtime-rejected", "literal"],
+  ["constant", "constant"],
+  ["configuration", "configuration"],
+  ["parameter", "parameter"],
+  ["conditional", "conditional"],
+  ["computed-member", "conditional"],
+]);
+
+/**
+ * @param {string[]} parts fields of an occurrence's additionalContext
+ * @returns {string|undefined} how the algorithm of the occurrence was chosen
+ */
+function sourceOf(parts) {
+  const field = (name) =>
+    parts.find((part) => part.startsWith(`${name}=`))?.slice(name.length + 1);
+  const nameSource = field("nameSource");
+  // A default is read from configuration only when the chain is named.
+  if (nameSource === "default") {
+    return field("nameSourceDetail") ? "configuration" : undefined;
+  }
+  return SOURCE_BY_NAME_SOURCE.get(nameSource);
+}
+
+/** The frames of a component's call stack, with the function and file of each. */
+function framesOf(component) {
+  return list(component.evidence?.callstack?.frames).map((frame) => ({
+    function: frame.function ? String(frame.function) : undefined,
+    file: cleanPath(frame.fullFilename) || undefined,
+  }));
+}
+
 /**
  * The places a component is recorded at. An occurrence without a line takes
  * the line of a `cdx:crypto:sourceLocation` for the same file.
@@ -93,9 +131,9 @@ function placesOf(component) {
     const line =
       occurrence.line ?? known.find((entry) => entry.file === file)?.line;
     const context = String(occurrence.additionalContext ?? "");
-    const functions = context
-      .split(";")
-      .map((part) => part.trim())
+    const parts = context.split(";").map((part) => part.trim());
+    const source = sourceOf(parts);
+    const functions = parts
       .filter((part) => part.startsWith("cryptoFunction="))
       .map((part) => part.slice("cryptoFunction=".length));
     const symbol = String(occurrence.symbol ?? "");
@@ -103,6 +141,7 @@ function placesOf(component) {
       file: file || undefined,
       line,
       functions,
+      sources: source ? [source] : [],
       // A plain identifier is the enclosing function; API names have dots,
       // colons or slashes.
       enclosing: /^[A-Za-z_]\w*$/u.test(symbol) ? symbol : undefined,
@@ -118,12 +157,19 @@ function uniquePlaces(places) {
     const key = `${place.file ?? ""}\u0000${place.line ?? ""}`;
     const existing = byKey.get(key);
     if (!existing) {
-      byKey.set(key, { ...place, functions: [...(place.functions ?? [])] });
+      byKey.set(key, {
+        ...place,
+        functions: [...(place.functions ?? [])],
+        sources: [...(place.sources ?? [])],
+      });
       continue;
     }
     existing.functions = [
       ...new Set([...existing.functions, ...(place.functions ?? [])]),
     ];
+    existing.sources = [
+      ...new Set([...existing.sources, ...(place.sources ?? [])]),
+    ].sort();
     existing.enclosing ??= place.enclosing;
   }
   return [...byKey.values()];
@@ -232,6 +278,8 @@ export function normalizeBom(bom, options = {}) {
       file: place.file,
       line: place.line,
       enclosing: place.enclosing,
+      sources: place.sources ?? [],
+      callstack: framesOf(component),
       producers: producerNames(component, extraProducers),
     });
   };

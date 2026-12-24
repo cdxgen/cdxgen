@@ -1,0 +1,232 @@
+{
+  "id": "ruby-openssl",
+  "title": "OpenSSL calls in Ruby",
+  "types": [
+    "ruby"
+  ],
+  "producers": [
+    "atom"
+  ],
+  "truth": "Ruby openssl 4.0 documentation and FIPS 204; ruby 4.0 with OpenSSL 3.5 runs the program.",
+  "requires": [
+    "atom"
+  ],
+  "labels": [
+    {
+      "id": "alg-sha-256-app-rb-7",
+      "kind": "algorithm",
+      "name": "SHA-256",
+      "file": "app.rb",
+      "line": 7,
+      "oid": "2.16.840.1.101.3.4.2.1",
+      "function": [
+        "digest"
+      ],
+      "quantumVulnerable": false
+    },
+    {
+      "id": "alg-hmac-sha-384-app-rb-8",
+      "kind": "algorithm",
+      "name": "HMAC-SHA-384",
+      "file": "app.rb",
+      "line": 8,
+      "oid": "1.2.840.113549.2.10",
+      "function": [
+        "tag"
+      ],
+      "quantumVulnerable": false
+    },
+    {
+      "id": "alg-sha-384-hmac",
+      "kind": "algorithm",
+      "name": "SHA-384",
+      "file": "app.rb",
+      "line": 8,
+      "oid": "2.16.840.1.101.3.4.2.2",
+      "function": [
+        "digest"
+      ],
+      "quantumVulnerable": false,
+      "optional": true
+    },
+    {
+      "id": "alg-aes-256-gcm-app-rb-10",
+      "kind": "algorithm",
+      "name": "AES-256-GCM",
+      "file": "app.rb",
+      "line": 10,
+      "oid": "2.16.840.1.101.3.4.1.46",
+      "function": [
+        "encrypt"
+      ],
+      "quantumVulnerable": false
+    },
+    {
+      "id": "alg-rsa-3072-app-rb-16",
+      "kind": "algorithm",
+      "name": "RSA-3072",
+      "file": "app.rb",
+      "line": 16,
+      "oid": "1.2.840.113549.1.1.1",
+      "parameterSet": "3072",
+      "function": [
+        "keygen"
+      ],
+      "quantumVulnerable": true
+    },
+    {
+      "id": "key-private-rsa-3072-app-rb-16",
+      "kind": "key",
+      "name": "RSA-3072",
+      "keyType": "private",
+      "file": "app.rb",
+      "line": 16,
+      "size": 3072,
+      "quantumVulnerable": true
+    },
+    {
+      "id": "alg-ecdsa-p384-app-rb-17",
+      "kind": "algorithm",
+      "name": "ECDSA-P384",
+      "file": "app.rb",
+      "line": 17,
+      "oid": "1.2.840.10045.2.1",
+      "curve": "P384",
+      "function": [
+        "keygen",
+        "sign"
+      ],
+      "quantumVulnerable": true
+    },
+    {
+      "id": "key-private-ecdsa-p384-app-rb-17",
+      "kind": "key",
+      "name": "ECDSA-P384",
+      "keyType": "private",
+      "file": "app.rb",
+      "line": 17,
+      "curve": "P384",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "alg-ecdsa-sha384-app-rb-18",
+      "kind": "algorithm",
+      "name": "ECDSA-SHA384",
+      "file": "app.rb",
+      "line": 18,
+      "oid": "1.2.840.10045.4.3.3",
+      "function": [
+        "sign"
+      ],
+      "quantumVulnerable": true
+    },
+    {
+      "id": "alg-ecdsa-p384-app-rb-18",
+      "kind": "algorithm",
+      "name": "ECDSA-P384",
+      "file": "app.rb",
+      "line": 18,
+      "oid": "1.2.840.10045.2.1",
+      "curve": "P384",
+      "function": [
+        "keygen",
+        "sign"
+      ],
+      "quantumVulnerable": true,
+      "optional": true
+    },
+    {
+      "id": "alg-sha-384-app-rb-18",
+      "kind": "algorithm",
+      "name": "SHA-384",
+      "file": "app.rb",
+      "line": 18,
+      "oid": "2.16.840.1.101.3.4.2.2",
+      "function": [
+        "digest"
+      ],
+      "quantumVulnerable": false,
+      "optional": true
+    },
+    {
+      "id": "alg-pbkdf2-app-rb-20",
+      "kind": "algorithm",
+      "name": "PBKDF2",
+      "file": "app.rb",
+      "line": 20,
+      "oid": "1.2.840.113549.1.5.12",
+      "function": [
+        "keyderive"
+      ],
+      "quantumVulnerable": false
+    },
+    {
+      "id": "alg-sha-512-pbkdf2",
+      "kind": "algorithm",
+      "name": "SHA-512",
+      "file": "app.rb",
+      "line": 22,
+      "oid": "2.16.840.1.101.3.4.2.3",
+      "function": [
+        "digest"
+      ],
+      "quantumVulnerable": false,
+      "optional": true
+    },
+    {
+      "id": "alg-hmac-sha-512-app-rb-22",
+      "kind": "algorithm",
+      "name": "HMAC-SHA-512",
+      "file": "app.rb",
+      "line": 22,
+      "oid": "1.2.840.113549.2.11",
+      "function": [
+        "tag"
+      ],
+      "quantumVulnerable": false,
+      "optional": true
+    },
+    {
+      "id": "alg-ml-dsa-65-app-rb-25",
+      "kind": "algorithm",
+      "name": "ML-DSA-65",
+      "file": "app.rb",
+      "line": 25,
+      "oid": "2.16.840.1.101.3.4.3.18",
+      "function": [
+        "keygen"
+      ],
+      "quantumVulnerable": false
+    },
+    {
+      "id": "key-private-ml-dsa-65-app-rb-25",
+      "kind": "key",
+      "name": "ML-DSA-65",
+      "keyType": "private",
+      "file": "app.rb",
+      "line": 25,
+      "quantumVulnerable": false
+    }
+  ],
+  "rules": [
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-sha-256-app-rb-7"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-ml-dsa-65-app-rb-25"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "key-private-ml-dsa-65-app-rb-25"
+      ],
+      "optional": true
+    }
+  ]
+}

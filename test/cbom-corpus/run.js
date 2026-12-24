@@ -6,11 +6,13 @@
 
 import { execFile } from "node:child_process";
 import {
+  copyFileSync,
   existsSync,
   mkdtempSync,
   readFileSync,
   realpathSync,
   rmSync,
+  utimesSync,
   writeFileSync,
 } from "node:fs";
 import { availableParallelism, tmpdir } from "node:os";
@@ -111,6 +113,16 @@ async function scan(testCase, variant) {
   const withoutPlugin = variant === "certificate-reader";
   try {
     materialize(testCase, source);
+    const sliceArgs = [];
+    if (testCase.semanticsSlice) {
+      // cdxgen reuses a slice only when it is not older than the BOM it just
+      // wrote, so the copy is dated ahead of the scan.
+      const slice = join(work, "semantics.slices.json");
+      copyFileSync(join(testCase.dir, testCase.semanticsSlice), slice);
+      const later = new Date(Date.now() + TIMEOUT_MS);
+      utimesSync(slice, later, later);
+      sliceArgs.push("--semantics-slices-file", slice);
+    }
     const args = [
       "--import",
       pathToFileURL(join(CORPUS_DIR, "lib", "spawnProbe.mjs")).href,
@@ -119,6 +131,7 @@ async function scan(testCase, variant) {
       "--include-crypto",
       "--no-banner",
       ...(testCase.installDeps ? [] : ["--no-install-deps"]),
+      ...sliceArgs,
       "-o",
       output,
       source,
@@ -254,6 +267,24 @@ function report(results, totals, comparison) {
         percent(v.precision),
         percent(v.foundPrecision),
       ]),
+  );
+  printTable(
+    "Facts of the labels that state them (how chosen, call stack)",
+    ["producer", "fact", "labels", "recall", "stated", "precision"],
+    Object.entries(totals.facts)
+      .sort()
+      .flatMap(([name, byFact]) =>
+        Object.entries(byFact)
+          .sort()
+          .map(([fact, v]) => [
+            name,
+            fact,
+            v.labels,
+            percent(v.recall),
+            v.stated,
+            percent(v.precision),
+          ]),
+      ),
   );
   printTable(
     "Rules of data/rules/cbom-pqc.yaml",

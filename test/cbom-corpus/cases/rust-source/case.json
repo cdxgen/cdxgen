@@ -1,0 +1,151 @@
+{
+  "id": "rust-source",
+  "title": "How the algorithm is chosen, in Rust",
+  "types": [
+    "rust"
+  ],
+  "producers": [
+    "rusi"
+  ],
+  "truth": "How each algorithm is chosen is read from the source: aws-lc-rs 1 documentation; cargo build accepts the program.",
+  "requires": [
+    "rusi"
+  ],
+  "installDeps": true,
+  "labels": [
+    {
+      "id": "alg-aes-256-gcm-src-main-rs-6",
+      "kind": "algorithm",
+      "name": "AES-256-GCM",
+      "file": "src/main.rs",
+      "line": 6,
+      "oid": "2.16.840.1.101.3.4.1.46",
+      "function": [
+        "encrypt"
+      ],
+      "quantumVulnerable": false,
+      "source": "literal"
+    },
+    {
+      "id": "alg-chacha20-poly1305-src-main-rs-10",
+      "kind": "algorithm",
+      "name": "ChaCha20-Poly1305",
+      "file": "src/main.rs",
+      "line": 10,
+      "oid": "1.2.840.113549.1.9.16.3.18",
+      "function": [
+        "encrypt"
+      ],
+      "quantumVulnerable": false,
+      "source": "constant"
+    },
+    {
+      "id": "alg-chacha20-poly1305-static",
+      "kind": "algorithm",
+      "name": "ChaCha20-Poly1305",
+      "file": "src/main.rs",
+      "line": 3,
+      "oid": "1.2.840.113549.1.9.16.3.18",
+      "function": [
+        "encrypt"
+      ],
+      "quantumVulnerable": false,
+      "optional": true
+    },
+    {
+      "id": "alg-sha-384-src-main-rs-14",
+      "kind": "algorithm",
+      "name": "SHA-384",
+      "file": "src/main.rs",
+      "line": 14,
+      "oid": "2.16.840.1.101.3.4.2.2",
+      "function": [
+        "digest"
+      ],
+      "quantumVulnerable": false,
+      "source": "parameter"
+    },
+    {
+      "id": "alg-sha-384-caller",
+      "kind": "algorithm",
+      "name": "SHA-384",
+      "file": "src/main.rs",
+      "line": 31,
+      "oid": "2.16.840.1.101.3.4.2.2",
+      "function": [
+        "digest"
+      ],
+      "quantumVulnerable": false,
+      "optional": true
+    },
+    {
+      "id": "alg-hmac-sha-512-src-main-rs-23",
+      "kind": "algorithm",
+      "name": "HMAC-SHA-512",
+      "file": "src/main.rs",
+      "line": 23,
+      "oid": "1.2.840.113549.2.11",
+      "function": [
+        "tag"
+      ],
+      "quantumVulnerable": false,
+      "source": "conditional"
+    },
+    {
+      "id": "alg-hmac-sha-256-src-main-rs-23",
+      "kind": "algorithm",
+      "name": "HMAC-SHA-256",
+      "file": "src/main.rs",
+      "line": 23,
+      "oid": "1.2.840.113549.2.9",
+      "function": [
+        "tag"
+      ],
+      "quantumVulnerable": false,
+      "source": "conditional"
+    },
+    {
+      "id": "alg-hmac-sha-512-branch",
+      "kind": "algorithm",
+      "name": "HMAC-SHA-512",
+      "file": "src/main.rs",
+      "line": 19,
+      "oid": "1.2.840.113549.2.11",
+      "function": [
+        "tag"
+      ],
+      "quantumVulnerable": false,
+      "optional": true
+    },
+    {
+      "id": "alg-hmac-sha-256-branch",
+      "kind": "algorithm",
+      "name": "HMAC-SHA-256",
+      "file": "src/main.rs",
+      "line": 21,
+      "oid": "1.2.840.113549.2.9",
+      "function": [
+        "tag"
+      ],
+      "quantumVulnerable": false,
+      "optional": true
+    }
+  ],
+  "rules": [
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-chacha20-poly1305-src-main-rs-10",
+        "alg-chacha20-poly1305-static"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-hmac-sha-256-src-main-rs-23",
+        "alg-hmac-sha-256-branch"
+      ],
+      "optional": true
+    }
+  ]
+}

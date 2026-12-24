@@ -2,10 +2,18 @@
 
 import { basename } from "node:path";
 
-export const TOOLS = ["atom", "golem", "kosi", "rusi", "trustinspector"];
+export const TOOLS = [
+  "atom",
+  "dosai",
+  "golem",
+  "kosi",
+  "rusi",
+  "trustinspector",
+];
 
 const OVERRIDES = {
   atom: "ATOM_CMD",
+  dosai: "DOSAI_CMD",
   golem: "GOLEM_CMD",
   kosi: "KOSI_CMD",
   rusi: "RUSI_CMD",

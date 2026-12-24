@@ -1,0 +1,217 @@
+{
+  "id": "scala-jca",
+  "title": "JCA calls in Scala",
+  "types": [
+    "scala"
+  ],
+  "producers": [
+    "atom"
+  ],
+  "truth": "JDK 21 standard algorithm names (ML-KEM is a JDK 24 name); scalac 3.7 accepts the program.",
+  "labels": [
+    {
+      "id": "alg-sha-256-src-main-scala-demo-app-scala-14",
+      "kind": "algorithm",
+      "name": "SHA-256",
+      "file": "src/main/scala/demo/App.scala",
+      "line": 14,
+      "oid": "2.16.840.1.101.3.4.2.1",
+      "function": [
+        "digest"
+      ],
+      "quantumVulnerable": false
+    },
+    {
+      "id": "alg-hmac-sha-384-src-main-scala-demo-app-scala-16",
+      "kind": "algorithm",
+      "name": "HMAC-SHA-384",
+      "file": "src/main/scala/demo/App.scala",
+      "line": 16,
+      "oid": "1.2.840.113549.2.10",
+      "function": [
+        "tag"
+      ],
+      "quantumVulnerable": false
+    },
+    {
+      "id": "alg-sha-384-hmac",
+      "kind": "algorithm",
+      "name": "SHA-384",
+      "file": "src/main/scala/demo/App.scala",
+      "line": 16,
+      "oid": "2.16.840.1.101.3.4.2.2",
+      "function": [
+        "digest"
+      ],
+      "quantumVulnerable": false,
+      "optional": true
+    },
+    {
+      "id": "alg-aes-256-gcm-src-main-scala-demo-app-scala-20",
+      "kind": "algorithm",
+      "name": "AES-256-GCM",
+      "file": "src/main/scala/demo/App.scala",
+      "line": 20,
+      "oid": "2.16.840.1.101.3.4.1.46",
+      "function": [
+        "encrypt"
+      ],
+      "quantumVulnerable": false
+    },
+    {
+      "id": "alg-rsa-3072-src-main-scala-demo-app-scala-24",
+      "kind": "algorithm",
+      "name": "RSA-3072",
+      "file": "src/main/scala/demo/App.scala",
+      "line": 24,
+      "oid": "1.2.840.113549.1.1.1",
+      "parameterSet": "3072",
+      "function": [
+        "keygen"
+      ],
+      "quantumVulnerable": true
+    },
+    {
+      "id": "key-private-rsa-3072-src-main-scala-demo-app-scala-26",
+      "kind": "key",
+      "name": "RSA-3072",
+      "keyType": "private",
+      "file": "src/main/scala/demo/App.scala",
+      "line": 26,
+      "size": 3072,
+      "quantumVulnerable": true
+    },
+    {
+      "id": "alg-ecdsa-p384-src-main-scala-demo-app-scala-28",
+      "kind": "algorithm",
+      "name": "ECDSA-P384",
+      "file": "src/main/scala/demo/App.scala",
+      "line": 28,
+      "oid": "1.2.840.10045.2.1",
+      "curve": "P384",
+      "function": [
+        "keygen"
+      ],
+      "quantumVulnerable": true
+    },
+    {
+      "id": "key-private-ecdsa-p384-src-main-scala-demo-app-scala-30",
+      "kind": "key",
+      "name": "ECDSA-P384",
+      "keyType": "private",
+      "file": "src/main/scala/demo/App.scala",
+      "line": 30,
+      "curve": "P384",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "alg-ecdsa-sha384-src-main-scala-demo-app-scala-32",
+      "kind": "algorithm",
+      "name": "ECDSA-SHA384",
+      "file": "src/main/scala/demo/App.scala",
+      "line": 32,
+      "oid": "1.2.840.10045.4.3.3",
+      "function": [
+        "sign",
+        "verify"
+      ],
+      "quantumVulnerable": true
+    },
+    {
+      "id": "alg-ecdsa-p384-src-main-scala-demo-app-scala-33",
+      "kind": "algorithm",
+      "name": "ECDSA-P384",
+      "file": "src/main/scala/demo/App.scala",
+      "line": 33,
+      "oid": "1.2.840.10045.2.1",
+      "curve": "P384",
+      "function": [
+        "keygen",
+        "sign"
+      ],
+      "quantumVulnerable": true,
+      "optional": true
+    },
+    {
+      "id": "alg-pbkdf2-src-main-scala-demo-app-scala-37",
+      "kind": "algorithm",
+      "name": "PBKDF2",
+      "file": "src/main/scala/demo/App.scala",
+      "line": 37,
+      "oid": "1.2.840.113549.1.5.12",
+      "function": [
+        "keyderive"
+      ],
+      "quantumVulnerable": false
+    },
+    {
+      "id": "alg-hmac-sha-512-src-main-scala-demo-app-scala-37",
+      "kind": "algorithm",
+      "name": "HMAC-SHA-512",
+      "file": "src/main/scala/demo/App.scala",
+      "line": 37,
+      "oid": "1.2.840.113549.2.11",
+      "function": [
+        "tag"
+      ],
+      "quantumVulnerable": false,
+      "optional": true
+    },
+    {
+      "id": "alg-sha-512-src-main-scala-demo-app-scala-37",
+      "kind": "algorithm",
+      "name": "SHA-512",
+      "file": "src/main/scala/demo/App.scala",
+      "line": 37,
+      "oid": "2.16.840.1.101.3.4.2.3",
+      "function": [
+        "digest"
+      ],
+      "quantumVulnerable": false,
+      "optional": true
+    },
+    {
+      "id": "alg-ml-kem-768-src-main-scala-demo-app-scala-41",
+      "kind": "algorithm",
+      "name": "ML-KEM-768",
+      "file": "src/main/scala/demo/App.scala",
+      "line": 41,
+      "oid": "2.16.840.1.101.3.4.4.2",
+      "function": [
+        "keygen",
+        "kem"
+      ],
+      "quantumVulnerable": false
+    },
+    {
+      "id": "key-private-ml-kem-768-src-main-scala-demo-app-scala-42",
+      "kind": "key",
+      "name": "ML-KEM-768",
+      "keyType": "private",
+      "file": "src/main/scala/demo/App.scala",
+      "line": 42,
+      "quantumVulnerable": false
+    }
+  ],
+  "rules": [
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-sha-256-src-main-scala-demo-app-scala-14"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-ml-kem-768-src-main-scala-demo-app-scala-41"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "key-private-ml-kem-768-src-main-scala-demo-app-scala-42"
+      ],
+      "optional": true
+    }
+  ]
+}

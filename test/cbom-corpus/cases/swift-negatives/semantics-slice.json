@@ -1,0 +1,249 @@
+{
+  "projectPath": "",
+  "fileIndexes": {
+    "Sources/CryptoFx/cache.swift": {
+      "swiftModules": [
+        "Combine",
+        "CoreFoundation",
+        "CryptoKit",
+        "Darwin",
+        "Dispatch",
+        "Foundation",
+        "LocalAuthentication",
+        "ObjectiveC",
+        "Observation",
+        "Swift",
+        "System",
+        "_Builtin_float",
+        "_Concurrency",
+        "_DarwinFoundation1",
+        "_DarwinFoundation2",
+        "_DarwinFoundation3",
+        "_StringProcessing"
+      ],
+      "clangModules": [
+        "CoreFoundation",
+        "Darwin",
+        "Dispatch",
+        "Foundation",
+        "LocalAuthentication",
+        "Mach",
+        "ObjectiveC",
+        "SecAccessControl",
+        "Security",
+        "SwiftShims",
+        "_Builtin_float",
+        "_DarwinFoundation1",
+        "_DarwinFoundation2",
+        "_DarwinFoundation3",
+        "_SwiftConcurrencyShims",
+        "_errno",
+        "_math",
+        "_signal",
+        "_stdio",
+        "_time",
+        "message",
+        "pthread",
+        "sys_types",
+        "sysdir",
+        "timeval",
+        "unistd",
+        "uuid"
+      ],
+      "obfuscatedSymbols": {
+        "CryptoKit": "c:@M@CryptoKit",
+        "Foundation": "c:@M@Foundation",
+        "cacheKey(url:)": "s:8CryptoFx8cacheKey3urlS2S_tF",
+        "String": "s:SS",
+        "Insecure": "s:9CryptoKit8InsecureO",
+        "MD5": "s:9CryptoKit8InsecureO3MD5V",
+        "hash(data:)": "s:9CryptoKit12HashFunctionPAAE4hash4data6DigestQzqd___t10Foundation12DataProtocolRd__lFZ",
+        "Data": "s:10Foundation4DataV",
+        "init(_:)": "s:10Foundation4DataVyACxcSTRzs5UInt8V7ElementRtzlufc",
+        "utf8": "s:SS4utf8SS8UTF8ViewVvp",
+        "description": "s:9CryptoKit8InsecureO9MD5DigestV11descriptionSSvp"
+      },
+      "symbolLocations": {
+        "CryptoKit": [
+          1
+        ],
+        "Foundation": [
+          2
+        ],
+        "cacheKey(url:)": [
+          5
+        ],
+        "String": [
+          5
+        ],
+        "Insecure": [
+          6
+        ],
+        "MD5": [
+          6
+        ],
+        "hash(data:)": [
+          6
+        ],
+        "Data": [
+          6
+        ],
+        "init(_:)": [
+          6
+        ],
+        "utf8": [
+          6
+        ],
+        "s:SS4utf8SS8UTF8ViewVvg": [
+          6
+        ],
+        "description": [
+          6
+        ],
+        "s:9CryptoKit8InsecureO9MD5DigestV11descriptionSSvg": [
+          6
+        ]
+      },
+      "moduleReferences": {}
+    },
+    "Sources/CryptoFx/main.swift": {
+      "swiftModules": [
+        "Combine",
+        "CoreFoundation",
+        "Darwin",
+        "Dispatch",
+        "Foundation",
+        "ObjectiveC",
+        "Observation",
+        "Swift",
+        "System",
+        "_Builtin_float",
+        "_Concurrency",
+        "_DarwinFoundation1",
+        "_DarwinFoundation2",
+        "_DarwinFoundation3",
+        "_StringProcessing"
+      ],
+      "clangModules": [
+        "CoreFoundation",
+        "Darwin",
+        "Dispatch",
+        "Foundation",
+        "Mach",
+        "ObjectiveC",
+        "SwiftShims",
+        "_Builtin_float",
+        "_DarwinFoundation1",
+        "_DarwinFoundation2",
+        "_DarwinFoundation3",
+        "_SwiftConcurrencyShims",
+        "_errno",
+        "_math",
+        "_signal",
+        "_stdio",
+        "_time",
+        "message",
+        "pthread",
+        "sys_types",
+        "sysdir",
+        "timeval",
+        "unistd",
+        "uuid"
+      ],
+      "obfuscatedSymbols": {
+        "Foundation": "c:@M@Foundation",
+        "SHA512": "s:8CryptoFx6SHA512O",
+        "hash(data:)": "s:8CryptoFx6SHA512O4hash4dataSi10Foundation4DataV_tFZ",
+        "Data": "s:10Foundation4DataV",
+        "Int": "s:Si",
+        "count": "s:SS5countSivp",
+        "CC_SHA1(_:)": "s:8CryptoFx7CC_SHA1ySiSSF",
+        "String": "s:SS",
+        "CCHmac(_:)": "s:8CryptoFx6CCHmacyS2SF",
+        "supported": "s:8CryptoFx9supportedSaySSGvp",
+        "note": "s:8CryptoFx4noteSSvp",
+        "print(_:separator:terminator:)": "s:s5print_9separator10terminatoryypd_S2StF",
+        "cacheKey(url:)": "s:8CryptoFx8cacheKey3urlS2S_tF",
+        "init()": "s:10Foundation4DataVACycfc"
+      },
+      "symbolLocations": {
+        "Foundation": [
+          1
+        ],
+        "SHA512": [
+          5,
+          17
+        ],
+        "hash(data:)": [
+          6,
+          17
+        ],
+        "Data": [
+          6,
+          17
+        ],
+        "Int": [
+          6,
+          9
+        ],
+        "count": [
+          6,
+          9
+        ],
+        "s:10Foundation4DataV5countSivg": [
+          6
+        ],
+        "CC_SHA1(_:)": [
+          9,
+          17
+        ],
+        "String": [
+          9,
+          11
+        ],
+        "s:SS5countSivg": [
+          9
+        ],
+        "CCHmac(_:)": [
+          11,
+          17
+        ],
+        "supported": [
+          14,
+          17
+        ],
+        "s:8CryptoFx9supportedSaySSGvg": [
+          14,
+          17
+        ],
+        "s:8CryptoFx9supportedSaySSGvs": [
+          14
+        ],
+        "s:Sa12arrayLiteralSayxGxd_tcfc": [
+          14
+        ],
+        "note": [
+          15,
+          17
+        ],
+        "s:8CryptoFx4noteSSvg": [
+          15,
+          17
+        ],
+        "s:8CryptoFx4noteSSvs": [
+          15
+        ],
+        "print(_:separator:terminator:)": [
+          17
+        ],
+        "cacheKey(url:)": [
+          17
+        ],
+        "init()": [
+          17
+        ]
+      },
+      "moduleReferences": {}
+    }
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "id": "ruby-negatives",
+  "title": "A cache key is a use; local names that look like OpenSSL are not",
+  "types": [
+    "ruby"
+  ],
+  "producers": [
+    "atom"
+  ],
+  "truth": "Ruby digest documentation; ruby runs the program.",
+  "requires": [
+    "atom"
+  ],
+  "labels": [
+    {
+      "id": "alg-md5-app-rb-18",
+      "kind": "algorithm",
+      "name": "MD5",
+      "file": "app.rb",
+      "line": 18,
+      "oid": "1.2.840.113549.2.5",
+      "function": [
+        "digest"
+      ],
+      "quantumVulnerable": false
+    }
+  ],
+  "absent": [
+    {
+      "reason": "A method or class of this program, strings and comments.",
+      "name": "RSA"
+    },
+    {
+      "reason": "A method or class of this program, strings and comments.",
+      "name": "RSA-1024"
+    },
+    {
+      "reason": "A method or class of this program, strings and comments.",
+      "name": "SHA-1"
+    },
+    {
+      "reason": "A method or class of this program, strings and comments.",
+      "name": "ML-KEM-768"
+    },
+    {
+      "reason": "A method or class of this program, strings and comments.",
+      "name": "AES-128-CBC"
+    },
+    {
+      "reason": "A method or class of this program, strings and comments.",
+      "name": "RC4"
+    },
+    {
+      "reason": "A method or class of this program, strings and comments.",
+      "name": "3DES-CBC"
+    },
+    {
+      "reason": "A method or class of this program, strings and comments.",
+      "name": "DES-EDE3-CBC"
+    }
+  ],
+  "rules": [
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-md5-app-rb-18"
+      ]
+    }
+  ]
+}

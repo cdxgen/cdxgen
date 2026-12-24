@@ -1,0 +1,128 @@
+{
+  "id": "js-source",
+  "title": "How the algorithm is chosen, in JavaScript",
+  "types": [
+    "js"
+  ],
+  "producers": [
+    "js"
+  ],
+  "truth": "How each algorithm is chosen is read from the source: Node.js crypto documentation; node runs the program.",
+  "requires": [
+    "atom"
+  ],
+  "labels": [
+    {
+      "id": "alg-sha-256-app-js-6",
+      "kind": "algorithm",
+      "name": "SHA-256",
+      "file": "app.js",
+      "line": 6,
+      "oid": "2.16.840.1.101.3.4.2.1",
+      "function": [
+        "digest"
+      ],
+      "quantumVulnerable": false,
+      "source": "literal"
+    },
+    {
+      "id": "alg-sha-384-app-js-10",
+      "kind": "algorithm",
+      "name": "SHA-384",
+      "file": "app.js",
+      "line": 10,
+      "oid": "2.16.840.1.101.3.4.2.2",
+      "function": [
+        "digest"
+      ],
+      "quantumVulnerable": false,
+      "source": "constant"
+    },
+    {
+      "id": "alg-sha-512-app-js-15",
+      "kind": "algorithm",
+      "name": "SHA-512",
+      "file": "app.js",
+      "line": 15,
+      "oid": "2.16.840.1.101.3.4.2.3",
+      "function": [
+        "digest"
+      ],
+      "quantumVulnerable": false,
+      "source": "configuration"
+    },
+    {
+      "id": "alg-sha-1-app-js-19",
+      "kind": "algorithm",
+      "name": "SHA-1",
+      "file": "app.js",
+      "line": 19,
+      "oid": "1.3.14.3.2.26",
+      "function": [
+        "digest"
+      ],
+      "quantumVulnerable": false,
+      "source": "parameter"
+    },
+    {
+      "id": "alg-sha-1-caller",
+      "kind": "algorithm",
+      "name": "SHA-1",
+      "file": "app.js",
+      "line": 32,
+      "oid": "1.3.14.3.2.26",
+      "function": [
+        "digest"
+      ],
+      "quantumVulnerable": false,
+      "optional": true
+    },
+    {
+      "id": "alg-aes-256-gcm-app-js-24",
+      "kind": "algorithm",
+      "name": "AES-256-GCM",
+      "file": "app.js",
+      "line": 24,
+      "oid": "2.16.840.1.101.3.4.1.46",
+      "function": [
+        "encrypt"
+      ],
+      "quantumVulnerable": false,
+      "source": "conditional"
+    },
+    {
+      "id": "alg-aes-128-gcm-app-js-24",
+      "kind": "algorithm",
+      "name": "AES-128-GCM",
+      "file": "app.js",
+      "line": 24,
+      "oid": "2.16.840.1.101.3.4.1.6",
+      "function": [
+        "encrypt"
+      ],
+      "quantumVulnerable": false,
+      "source": "conditional"
+    }
+  ],
+  "rules": [
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-sha-256-app-js-6"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-sha-1-app-js-19",
+        "alg-sha-1-caller"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-aes-128-gcm-app-js-24"
+      ]
+    }
+  ]
+}
