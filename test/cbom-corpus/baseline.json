@@ -259,14 +259,6 @@
       "reason": "Not reported by dosai 5.1.0."
     },
     {
-      "case": "csharp-handler",
-      "variant": "default",
-      "type": "callstack",
-      "key": "alg-sha-512-program-cs-30",
-      "detail": "expected DigestUpload in Program.cs, found none",
-      "reason": "Not reported by dosai 5.1.0."
-    },
-    {
       "case": "csharp-negatives",
       "variant": "default",
       "type": "false-positive",
@@ -470,38 +462,6 @@
       "type": "rule-missed",
       "key": "PQC-010|alg-sha-256-src-main-java-demo-app-java-22",
       "reason": "The algorithm is not in the BOM, so the rule has no component to fire on."
-    },
-    {
-      "case": "js-source",
-      "variant": "default",
-      "type": "source",
-      "key": "alg-aes-128-gcm-app-js-24",
-      "detail": "expected conditional, found constant",
-      "reason": "A JavaScript analyzer bug: a ternary choice between two literals is stated as nameSource=constant."
-    },
-    {
-      "case": "js-source",
-      "variant": "default",
-      "type": "source",
-      "key": "alg-aes-256-gcm-app-js-24",
-      "detail": "expected conditional, found constant",
-      "reason": "A JavaScript analyzer bug: a ternary choice between two literals is stated as nameSource=constant."
-    },
-    {
-      "case": "js-source",
-      "variant": "default",
-      "type": "source",
-      "key": "alg-sha-1-app-js-19",
-      "detail": "expected parameter, found none",
-      "reason": "A JavaScript analyzer gap: a name that a caller passes to the enclosing function is stated without a nameSource."
-    },
-    {
-      "case": "js-source",
-      "variant": "default",
-      "type": "source",
-      "key": "alg-sha-512-app-js-15",
-      "detail": "expected configuration, found constant",
-      "reason": "A JavaScript analyzer bug: a name read from process.env with a literal default is stated as nameSource=constant, without the environment variable."
     },
     {
       "case": "kotlin-handler",
@@ -1051,14 +1011,6 @@
       "reason": "The version is recorded with its whole TLS configuration, whose first place is the key exchange groups on line 9."
     },
     {
-      "case": "rust-handler",
-      "variant": "default",
-      "type": "callstack",
-      "key": "alg-sha-512-src-main-rs-7",
-      "detail": "expected handle_upload in src/main.rs, found none",
-      "reason": "Not reported by rusi 4.7.1."
-    },
-    {
       "case": "rust-source",
       "variant": "default",
       "type": "false-positive",
@@ -1293,29 +1245,6 @@
       "type": "rule-missed",
       "key": "PQC-010|alg-ml-kem-768-sources-cryptofx-main-swift-36",
       "reason": "The algorithm of this label is not in the BOM, so the rule has no component to fire on."
-    },
-    {
-      "case": "swift-negatives",
-      "variant": "default",
-      "type": "false-positive",
-      "key": "algorithm|SHA1|Sources/CryptoFx/main.swift|17",
-      "detail": "must be absent: A type or function of this program, strings and comments.",
-      "reason": "A swiftCrypto.js bug: a symbol named CC_SHA1 is taken for CommonCrypto's by its name, whatever module declares it."
-    },
-    {
-      "case": "swift-negatives",
-      "variant": "default",
-      "type": "false-positive",
-      "key": "algorithm|SHA1|Sources/CryptoFx/main.swift|9",
-      "detail": "must be absent: A type or function of this program, strings and comments.",
-      "reason": "A swiftCrypto.js bug: a symbol named CC_SHA1 is taken for CommonCrypto's by its name, whatever module declares it."
-    },
-    {
-      "case": "swift-negatives",
-      "variant": "default",
-      "type": "rule-false-positive",
-      "key": "PQC-010|SHA-1|Sources/CryptoFx/main.swift",
-      "reason": "A swiftCrypto.js bug: a symbol named CC_SHA1 is taken for CommonCrypto's by its name, whatever module declares it."
     }
   ]
 }
