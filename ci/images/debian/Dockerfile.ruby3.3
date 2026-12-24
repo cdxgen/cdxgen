@@ -1,5 +1,5 @@
 # Base-image
-FROM ruby:3.3.14-slim-trixie@sha256:cda9dadf8f3f78c2e0021dc2932170ddf461ff1269ab96e0f931320a315c7b7c AS base
+FROM ruby:3.3.14-slim-trixie@sha256:89e2d7168046c53f3bab819f80c5a5cfa6d93443f1b3fb0c745c39fe01ae7bdf AS base
 
 # Disables the HotSpot Base64 intrinsic that Java4Shell (CVE-2026-114938) abuses on
 # x86-64 CPUs with AVX-512 VBMI. The flag is harmless on other platforms, and

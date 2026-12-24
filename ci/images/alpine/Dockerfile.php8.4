@@ -1,5 +1,5 @@
 # Base-image
-FROM php:8.4.28-alpine@sha256:0586ac2dcd1a13f250df31fda7c3b20d71e61b81b66e0c14b85a331c02722643 AS base
+FROM php:8.4.29-alpine@sha256:c9d55046ede7de592a7af08e95bad3d634c9872042ecc4dfc6c86309dc7a3f0e AS base
 
 # Disables the HotSpot Base64 intrinsic that Java4Shell (CVE-2026-114938) abuses on
 # x86-64 CPUs with AVX-512 VBMI. The flag is harmless on other platforms, and

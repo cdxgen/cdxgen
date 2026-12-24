@@ -1,5 +1,5 @@
 # Base-image
-FROM opensuse/tumbleweed:latest@sha256:7c430a6c13c99c1c1aa37455634c98c238b4cfc85508a1dea72d00e0c5e57387 AS base
+FROM opensuse/tumbleweed:latest@sha256:9cdb4eee08cefedac105795d49f7f274fe75cb93b67fa95652571640469ed283 AS base
 
 # Disables the HotSpot Base64 intrinsic that Java4Shell (CVE-2026-114938) abuses on
 # x86-64 CPUs with AVX-512 VBMI. The flag is harmless on other platforms, and

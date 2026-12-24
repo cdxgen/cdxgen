@@ -27,8 +27,8 @@ permissions: {}
 # digests were resolved on 2026-10-29; shiftleft/scan-slim has no release tag
 # matching its latest build, so only the digest is recorded for it.
 env:
-  UBUNTU_IMAGE: ubuntu:26.04@sha256:6a06111c3b0a8600feadb270aec771dc239bf407b25625f93f44ab00e11f4d3c
-  ALPINE_IMAGE: alpine:3.24@sha256:be2656061b536c1883c4034790e21d0a09c5aaaf51968b89368a3c0371ea2c9a
+  UBUNTU_IMAGE: ubuntu:26.04@sha256:a8417def3fc37c2d8cf513fe69ef871d415a45a27847779fae461c5047710edd
+  ALPINE_IMAGE: alpine:3.24@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf
   SCAN_SLIM_IMAGE: shiftleft/scan-slim@sha256:1d6fdd871ae0bc80972aa4cc741bd202635c6b4d3c696d0aa15f36f6a2890e3a
 
 jobs:

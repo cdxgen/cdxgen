@@ -1,5 +1,5 @@
 # Base-image
-FROM dart:3.14.4-sdk@sha256:95c84167b55b857e846ed1b5d3642003aabc9fc26c737130db1391245a739823 AS base
+FROM dart:3.14.4-sdk@sha256:a13cce24105ed39b6d44637815dada6c8ac9e8cb977f91597a18c28ed6c7efd8 AS base
 
 ARG DEBIAN_REPO
 ARG GITHUB_RAW_URL=https://raw.githubusercontent.com

@@ -1,5 +1,5 @@
 # Base-image
-FROM eclipse-temurin:27.0.1.1_4-jdk-ubi10-minimal@sha256:9c62c3b6e8c5d96cf4f4deccea8fa8b7a42c84252dff2de293437c85bfc44fc2 AS base
+FROM eclipse-temurin:27.0.1.1_4-jdk-ubi10-minimal@sha256:0f5729a1966851de08fcef8980609ecba2532d5cebff2d3bcceb84f9e423686d AS base
 
 ARG GITHUB_RAW_URL=https://raw.githubusercontent.com
 ARG GRADLE_9
