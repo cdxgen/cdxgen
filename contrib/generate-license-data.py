@@ -133,7 +133,15 @@ def main():
         
     db_path = DATA_DIR / "license-db.json"
     with open(db_path, "w") as f:
-        json.dump(license_db, f, indent=2)
+        # One license per line without indentation: JSR limits the package to 20 MiB.
+        f.write("{\n")
+        f.write(
+            ",\n".join(
+                f"{json.dumps(key)}:{json.dumps(entry, separators=(',', ':'))}"
+                for key, entry in license_db.items()
+            )
+        )
+        f.write("\n}\n")
     print(f"Wrote {db_path}")
     
     # 3. Build license-aliases.json

@@ -26,7 +26,8 @@
  * pinned for epic cdxgen/cdxgen#4589: repository CycloneDX/specification,
  * branch 2.0-dev, commit 589d4c57add9bd3428b9574343c7c33813702827, files
  * schema/2.0/cyclonedx-2.0-bundled.schema.json and
- * schema/behavior-taxonomy.schema.json (both copied verbatim). The 2.0
+ * schema/behavior-taxonomy.schema.json (the content is unchanged; the bundled
+ * schema is stored without whitespace to keep the JSR package small). The 2.0
  * cryptography definitions are stored as
  * data/cyclonedx-2.0-cryptography-defs.schema.json, so that the 1.7 validator
  * keeps reading the 1.7-era data/cryptography-defs.schema.json; that file is
