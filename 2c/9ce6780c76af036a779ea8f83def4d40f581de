@@ -1,0 +1,61 @@
+.agents/skills/sbom-fidelity-loop/SKILL.md
+  s_3e1709ebd3e8c3::t_388c22c43fb96d 26
+agent-plugin/skills/sbom-fidelity-loop/SKILL.md
+  s_3e1709ebd3e8c3::t_107bc94fd81492 26
+data/README.md
+  s_3e1709ebd3e8c3::t_5bea9a061e8ee5 41
+data/php-builtin-classes.json
+  s_3e1709ebd3e8c3::t_40c96b17690347 1-395
+data/remediations.json
+  s_3e1709ebd3e8c3::t_7b83f3088d8f47 1653-1674
+docs/CUSTOM_PROPERTIES.md
+  s_99149a04ea4a5d::t_00d1af55c21132 50,61-68,585,635,986
+docs/INTROSPECTION.md
+  s_3e1709ebd3e8c3::t_21a341aae13113 107
+lib/cli/composerVendor.poku.js
+  s_3e1709ebd3e8c3::t_627008becb0aa9 303-352
+lib/cli/managedBom.js
+  s_3e1709ebd3e8c3::t_ddc89f1bae1e53 57-61,2021,2266-2272
+lib/ecosystems/composerNames.js
+  s_3e1709ebd3e8c3::t_c0fad5f364ad76 1-1150
+lib/ecosystems/composerNames.poku.js
+  s_3e1709ebd3e8c3::t_a299b65863ccd8 1-515
+lib/ecosystems/parsers-misc.js
+  s_3e1709ebd3e8c3::t_1de4f6c02cbda4 94,7360-7362,7365-7370,7465-7470,7499-7520,7554-7557,7568,7594,7623-7624,7630-7635,7666-7671
+lib/ecosystems/parsers-misc.poku.js
+  s_3e1709ebd3e8c3::t_e0247c619649bd 7131-7197
+types/lib/cli/managedBom.d.ts.map
+  s_3e1709ebd3e8c3::t_0766b4c57832ec 1
+types/lib/ecosystems/composerNames.d.ts
+  s_3e1709ebd3e8c3::t_8ba0aab89cd8d5 1-71
+types/lib/ecosystems/composerNames.d.ts.map
+  s_3e1709ebd3e8c3::t_f0dfef231961fd 1
+types/lib/ecosystems/parsers-misc.d.ts
+  s_3e1709ebd3e8c3::t_7cf589dbe2aac7 372-375,386-389,411-412,418-421
+types/lib/ecosystems/parsers-misc.d.ts.map
+  s_3e1709ebd3e8c3::t_4ca3a69af45331 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "2c9ce6780c76af036a779ea8f83def4d40f581de",
+  "prompts": {},
+  "sessions": {
+    "s_3e1709ebd3e8c3": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "cadd2321-f22e-4a81-9937-549bc027ffca",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    },
+    "s_99149a04ea4a5d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "bfd92bf7-6870-4f5d-9af3-4a95fa8b58c7",
+        "model": "unknown"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
