@@ -6,6 +6,20 @@
  */
 import "../core/directoryOrder.js";
 /**
+ * Read access to the files of a scanned project. A path is looked up only when
+ * it is inside the project as written, and read only when it is a regular file
+ * that is still inside once its links are resolved.
+ *
+ * @param {string} rootDir Directory of the scanned project
+ * @returns {{contains: Function, has: Function, find: Function, read: Function}}
+ */
+export declare function createProjectFiles(rootDir: string): {
+    contains: Function;
+    has: Function;
+    find: Function;
+    read: Function;
+};
+/**
  * Whether a relative specifier written in a file names the target.
  *
  * @param {string} spec Module specifier
