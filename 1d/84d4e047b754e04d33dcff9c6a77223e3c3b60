@@ -1,0 +1,31 @@
+lib/inventory/depsUtils.js
+  s_44f3ef3a269207::t_63041fcad9fb4c 444-450,452-457,976-985
+lib/inventory/depsUtils.poku.js
+  s_44f3ef3a269207::t_3a0a8edca52c23 1333-1353
+types/lib/inventory/depsUtils.d.ts.map
+  s_0006fa0aacffc5::t_384c6225ebb45d 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "1d84d4e047b754e04d33dcff9c6a77223e3c3b60",
+  "prompts": {},
+  "sessions": {
+    "s_0006fa0aacffc5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d3c4075b-78ba-4fe0-9c8d-5a3ae8ca2085",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    },
+    "s_44f3ef3a269207": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c83284b5-b279-408a-b868-58b53da39b74",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
