@@ -155,6 +155,12 @@ not spread to the other copies either. A declaration occurrence, which names the
 component without observed usage is declared by rather than a use site, seeds nothing: the
 post-processing of the evinse output writes it back for the components the slices left alone.
 
+### Call stacks of cryptographic assets
+
+A cryptographic asset carries `evidence.callstack` when golem, rusi, kosi, dosai or atom shows a path from an entry point (an HTTP handler or `main`) to the call that uses it, and `cdx:crypto:exposedBy` names the routes that reach it. A use without a proven path gets neither. See [custom properties](CUSTOM_PROPERTIES.md) for the engine and granularity properties of each.
+
+Kotlin handlers are call graph roots only when their annotations resolve, which needs the framework jars on the classpath. CycloneDX 1.5 has no cryptographic assets, so none of this appears there.
+
 ### Reachability evidence
 
 Use `--with-reachables` when you need entry-point-to-sink style reachability signals. This is often the best trade-off for AppSec triage.
