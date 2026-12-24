@@ -473,6 +473,22 @@ export declare function collectDosaiAiComponents(methodsSlice: Object, component
  */
 export declare function collectDosaiServiceComponents(methodsSlice: Object, servicesMap?: Object): Object;
 /**
+ * Writes the call stack and the exposing routes of dosai's crypto components.
+ *
+ * The routes are the ones dosai says reach each record, so they need only the
+ * crypto report. A call stack needs the call graph of the methods report: it
+ * is the shortest path of resolved calls from an entry point to the method
+ * that holds the record. The occurrence of an operation is also given the API
+ * it calls as its symbol.
+ *
+ * @param {Map<string, Object>} componentsByRef Crypto components by bom-ref
+ * @param {Map<string, string>} componentRefByDosaiId bom-ref of each dosai record
+ * @param {Object} cryptoReport Parsed dosai crypto report
+ * @param {Object} [methodsReport] Parsed dosai methods report
+ * @returns {void}
+ */
+export declare function applyDosaiCryptoReach(componentsByRef: Map<string, Object>, componentRefByDosaiId: Map<string, string>, cryptoReport: Object, methodsReport?: Object): void;
+/**
  * Infer service and endpoint definitions from a dosai methods slice.
  *
  * Sanitizes API endpoint routes, derives stable service names, and records
