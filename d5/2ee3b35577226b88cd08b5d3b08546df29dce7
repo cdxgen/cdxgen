@@ -1,0 +1,273 @@
+.github/workflows/actions.lock
+  s_3e1709ebd3e8c3::t_c560c5d99bafb6 29
+.github/workflows/cbom-corpus.yml
+  s_3e1709ebd3e8c3::t_ea4589f452294e 80-86
+data/crypto-agility-providers.json
+  s_3e1709ebd3e8c3::t_d376647f280b76 2-3,5,22
+docs/CUSTOM_PROPERTIES.md
+  s_3e1709ebd3e8c3::t_f44bc411e50433 177-178,1767,2948,2969
+docs/EVINSE.md
+  s_3e1709ebd3e8c3::t_26b8f75cd62cb0 158-163
+lib/ecosystems/golem.js
+  s_3e1709ebd3e8c3::t_6f808beef4a144 59,507-511
+lib/ecosystems/golem.poku.js
+  s_3e1709ebd3e8c3::t_15d173de13630c 3611-3653
+lib/ecosystems/golemCryptoReach.js
+  s_3e1709ebd3e8c3::t_6a59cb8713ec9c 8-12,27-31,162,182-185,191-198,201
+lib/ecosystems/kosi.js
+  s_3e1709ebd3e8c3::t_3e5a3f06953154 29,32-39,41-44,310-317,332,520-523,1389-1396,1412-1415,1417-1440,1644,1739-1744,2134-2268,2322
+lib/ecosystems/kosi.poku.js
+  s_3e1709ebd3e8c3::t_2d8982e530bfa1 1235-1243,2489-2642
+lib/ecosystems/rusi.js
+  s_3e1709ebd3e8c3::t_d0639b7cdb29ab 31,34-41,386-395,405,413,1099-1234,1786
+lib/ecosystems/rusi.poku.js
+  s_3e1709ebd3e8c3::t_4b73b8dc0ba0fe 2149-2265
+lib/evinser/atomReach.js
+  s_3e1709ebd3e8c3::t_bd8218b387c88e 1-287
+lib/evinser/atomReach.poku.js
+  s_3e1709ebd3e8c3::t_158f66f38f9fb5 1-145
+lib/evinser/evinser.js
+  s_3e1709ebd3e8c3::t_4089c1114b3115 65,110,172-178,1793,2136-2137,2203,2278,4522-4523,4627,4643-4651,4676,4713-4727,4749-4754,4761,4766-4790
+lib/inventory/analyzer.js
+  s_3e1709ebd3e8c3::t_70b48b17d1fe1a 43,47-54,4738-4740,5122-5158,5183,5192-5195,5200-5218,5297-5301,5466,5541,5558-5560,5621-5632,6114-6115,6117-6138,6140-6150,7422-7449,7486,7516-7610,10136-10139,10152,10413,10416,10444-10452,10468,10471,10504,10507,10568-10586,10588,10711,10747,10750,10764,11500-11507,11515,11838-11863,11873
+lib/inventory/analyzer.poku.js
+  s_3e1709ebd3e8c3::t_7447e1391daedf 5141-5179,7995-8218
+lib/inventory/analyzerScope.js
+  s_3e1709ebd3e8c3::t_645d6300c62cb6 1030-1048,1224-1240,1288-1296
+lib/inventory/cbomutils.js
+  s_3e1709ebd3e8c3::t_83ecdbfd980dbc 32,2836-2841
+lib/inventory/cryptoAgility.js
+  s_3e1709ebd3e8c3::t_4a25d8993772ac 6-11,13-22,60-61,64,68-136,166-171,177-180,187-190,194-195,203,209,218,220-221,241-246,248-249,251-269,292,328,338,342-347
+lib/inventory/cryptoAgility.poku.js
+  s_3e1709ebd3e8c3::t_8a1fdf1c5f7f8b 6-11,301-507
+lib/inventory/cryptoReach.js
+  s_3e1709ebd3e8c3::t_45563008e38644 1-357
+lib/inventory/cryptoReach.poku.js
+  s_3e1709ebd3e8c3::t_3ac210b53f60ca 1-171
+lib/inventory/display.js
+  s_3e1709ebd3e8c3::t_cb86936ff18226 2412-2414
+lib/inventory/display.poku.js
+  s_3e1709ebd3e8c3::t_78ec314bd08bf9 1276-1305
+lib/inventory/dosai.js
+  s_3e1709ebd3e8c3::t_d17da96d3e14e5 28,63-70,2717-2890
+lib/inventory/dosai.poku.js
+  s_3e1709ebd3e8c3::t_c335224fcdea7b 3357-3495
+lib/inventory/evidenceUtils.js
+  s_3e1709ebd3e8c3::t_724144f34d10b7 304-305,326-330,332-333
+lib/inventory/stringContainers.js
+  s_3e1709ebd3e8c3::t_049c50e30cf77d 1-359
+lib/inventory/swiftCrypto.js
+  s_3e1709ebd3e8c3::t_939f9b28c3c05c 65-72,513-515,524-529,542
+lib/inventory/swiftCrypto.poku.js
+  s_3e1709ebd3e8c3::t_f905d0bc65ee35 242-259
+test/cbom-corpus/README.md
+  s_3e1709ebd3e8c3::t_9794f8b374ef3b 9-11,26-35,39-40,50-51,105-108,111-134
+test/cbom-corpus/baseline.json
+  s_3e1709ebd3e8c3::t_26d814300a8b38 139-337,354-416,466-473,482-613,905-982,1012-1247
+test/cbom-corpus/case.schema.json
+  s_3e1709ebd3e8c3::t_00801f10cd8329 37-39,42-45,71-72,146-165
+test/cbom-corpus/cases/csharp-bcl/case.json
+  s_3e1709ebd3e8c3::t_dee84581e0cfab 1-254
+test/cbom-corpus/cases/csharp-bcl/files/App.csproj
+  s_3e1709ebd3e8c3::t_03421172bb0f12 1-7
+test/cbom-corpus/cases/csharp-bcl/files/Program.cs
+  s_3e1709ebd3e8c3::t_a11cb98cf101ae 1-33
+test/cbom-corpus/cases/csharp-handler/case.json
+  s_3e1709ebd3e8c3::t_01f2b90cf9cdc1 1-32
+test/cbom-corpus/cases/csharp-handler/files/App.csproj
+  s_3e1709ebd3e8c3::t_4353d0c6ec65e2 1-6
+test/cbom-corpus/cases/csharp-handler/files/Program.cs
+  s_3e1709ebd3e8c3::t_aa35012b003dee 1-32
+test/cbom-corpus/cases/csharp-negatives/case.json
+  s_3e1709ebd3e8c3::t_babd59f7a4c8d9 1-67
+test/cbom-corpus/cases/csharp-negatives/files/App.csproj
+  s_3e1709ebd3e8c3::t_f5778ba33d7071 1-7
+test/cbom-corpus/cases/csharp-negatives/files/Program.cs
+  s_3e1709ebd3e8c3::t_430fce6d81a114 1-35
+test/cbom-corpus/cases/go-handler/case.json
+  s_3e1709ebd3e8c3::t_24500ebf9e76e5 1-40
+test/cbom-corpus/cases/go-handler/files/go.mod
+  s_3e1709ebd3e8c3::t_81bbf954dcb068 1-3
+test/cbom-corpus/cases/go-handler/files/main.go
+  s_3e1709ebd3e8c3::t_04ec2cc2dc2113 1-26
+test/cbom-corpus/cases/go-source/case.json
+  s_3e1709ebd3e8c3::t_7f561f448a96e0 1-137
+test/cbom-corpus/cases/go-source/files/go.mod
+  s_3e1709ebd3e8c3::t_459f8fb1b91d35 1-3
+test/cbom-corpus/cases/go-source/files/main.go
+  s_3e1709ebd3e8c3::t_3cce92667e3324 1-34
+test/cbom-corpus/cases/java-handler/case.json
+  s_3e1709ebd3e8c3::t_65a2d88793b757 1-32
+test/cbom-corpus/cases/java-handler/files/src/main/java/demo/App.java
+  s_3e1709ebd3e8c3::t_4ad7a044bb66f2 1-32
+test/cbom-corpus/cases/java-spring-handler/case.json
+  s_3e1709ebd3e8c3::t_de888e15773db0 1-32
+test/cbom-corpus/cases/java-spring-handler/files/src/main/java/demo/UploadController.java
+  s_3e1709ebd3e8c3::t_33855ea7570c39 1-25
+test/cbom-corpus/cases/js-source/case.json
+  s_3e1709ebd3e8c3::t_eacbc14067ab5f 1-128
+test/cbom-corpus/cases/js-source/files/app.js
+  s_3e1709ebd3e8c3::t_994a4d04a2ecb6 1-33
+test/cbom-corpus/cases/js-source/files/package.json
+  s_3e1709ebd3e8c3::t_14263e4a22108b 1
+test/cbom-corpus/cases/kotlin-handler/case.json
+  s_3e1709ebd3e8c3::t_3fd582d6ccbac5 1-32
+test/cbom-corpus/cases/kotlin-handler/files/build.gradle.kts
+  s_3e1709ebd3e8c3::t_a9f5ea91a7ba6c 1-2
+test/cbom-corpus/cases/kotlin-handler/files/settings.gradle.kts
+  s_3e1709ebd3e8c3::t_7e288b8c3df907 1
+test/cbom-corpus/cases/kotlin-handler/files/src/main/kotlin/demo/App.kt
+  s_3e1709ebd3e8c3::t_a6665c4420773a 1-22
+test/cbom-corpus/cases/kotlin-source/case.json
+  s_3e1709ebd3e8c3::t_254fda5cccb595 1-128
+test/cbom-corpus/cases/kotlin-source/files/build.gradle.kts
+  s_3e1709ebd3e8c3::t_b60bfd5dc5383d 1-2
+test/cbom-corpus/cases/kotlin-source/files/settings.gradle.kts
+  s_3e1709ebd3e8c3::t_88f952aacd5694 1
+test/cbom-corpus/cases/kotlin-source/files/src/main/kotlin/demo/App.kt
+  s_3e1709ebd3e8c3::t_ea87feac613e2e 1-29
+test/cbom-corpus/cases/php-negatives/case.json
+  s_3e1709ebd3e8c3::t_6a3d49d877436b 1-66
+test/cbom-corpus/cases/php-negatives/files/app.php
+  s_3e1709ebd3e8c3::t_70df3c8c82d7bc 1-29
+test/cbom-corpus/cases/php-openssl/case.json
+  s_3e1709ebd3e8c3::t_851fbd91ec004f 1-198
+test/cbom-corpus/cases/php-openssl/files/app.php
+  s_3e1709ebd3e8c3::t_d17171f1ddeb9d 1-26
+test/cbom-corpus/cases/ruby-negatives/case.json
+  s_3e1709ebd3e8c3::t_f51cb927dc40fa 1-70
+test/cbom-corpus/cases/ruby-negatives/files/app.rb
+  s_3e1709ebd3e8c3::t_856db6c84ee2b4 1-27
+test/cbom-corpus/cases/ruby-openssl/case.json
+  s_3e1709ebd3e8c3::t_696f7f6c5f1bf8 1-232
+test/cbom-corpus/cases/ruby-openssl/files/app.rb
+  s_3e1709ebd3e8c3::t_e0689595f75ae2 1-28
+test/cbom-corpus/cases/rust-handler/case.json
+  s_3e1709ebd3e8c3::t_ccde8940bb9e1f 1-33
+test/cbom-corpus/cases/rust-handler/files/Cargo.lock
+  s_3e1709ebd3e8c3::t_4a057a7edfbae4 1-129
+test/cbom-corpus/cases/rust-handler/files/Cargo.toml
+  s_3e1709ebd3e8c3::t_8d1ab82df5cef6 1-7
+test/cbom-corpus/cases/rust-handler/files/src/main.rs
+  s_3e1709ebd3e8c3::t_29cd9a6dad4a6b 1-24
+test/cbom-corpus/cases/rust-source/case.json
+  s_3e1709ebd3e8c3::t_81049345fd1d3c 1-151
+test/cbom-corpus/cases/rust-source/files/Cargo.lock
+  s_3e1709ebd3e8c3::t_fa25ed43e52b3c 1-129
+test/cbom-corpus/cases/rust-source/files/Cargo.toml
+  s_3e1709ebd3e8c3::t_ef13f6d0195e58 1-7
+test/cbom-corpus/cases/rust-source/files/src/main.rs
+  s_3e1709ebd3e8c3::t_5d390cd7fa12c5 1-33
+test/cbom-corpus/cases/scala-jca/case.json
+  s_3e1709ebd3e8c3::t_4112fee00cc499 1-217
+test/cbom-corpus/cases/scala-jca/files/build.sbt
+  s_3e1709ebd3e8c3::t_0c755d0c6ae675 1-3
+test/cbom-corpus/cases/scala-jca/files/src/main/scala/demo/App.scala
+  s_3e1709ebd3e8c3::t_d4c9b16bc5dccf 1-44
+test/cbom-corpus/cases/scala-negatives/case.json
+  s_3e1709ebd3e8c3::t_0139b260c2a27f 1-59
+test/cbom-corpus/cases/scala-negatives/files/build.sbt
+  s_3e1709ebd3e8c3::t_d23a5677fea870 1-3
+test/cbom-corpus/cases/scala-negatives/files/src/main/scala/demo/App.scala
+  s_3e1709ebd3e8c3::t_1faa9f1dc6d2f5 1-20
+test/cbom-corpus/cases/swift-cryptokit/case.json
+  s_3e1709ebd3e8c3::t_fba0d9becfc0d7 1-243
+test/cbom-corpus/cases/swift-cryptokit/files/Package.swift
+  s_3e1709ebd3e8c3::t_709a9d5c3c473d 1-8
+test/cbom-corpus/cases/swift-cryptokit/files/Sources/CryptoFx/main.swift
+  s_3e1709ebd3e8c3::t_c8630a9c38909b 1-38
+test/cbom-corpus/cases/swift-cryptokit/semantics-slice.json
+  s_3e1709ebd3e8c3::t_b20c6c571f879b 1-587
+test/cbom-corpus/cases/swift-negatives/case.json
+  s_3e1709ebd3e8c3::t_ea476fa16f42aa 1-64
+test/cbom-corpus/cases/swift-negatives/files/Package.swift
+  s_3e1709ebd3e8c3::t_eedfe1a5c67ebf 1-8
+test/cbom-corpus/cases/swift-negatives/files/Sources/CryptoFx/cache.swift
+  s_3e1709ebd3e8c3::t_0881d682dd06fe 1-7
+test/cbom-corpus/cases/swift-negatives/files/Sources/CryptoFx/main.swift
+  s_3e1709ebd3e8c3::t_3dfa0d6c07872a 1-17
+test/cbom-corpus/cases/swift-negatives/semantics-slice.json
+  s_3e1709ebd3e8c3::t_1c97aa4395c4bd 1-249
+test/cbom-corpus/lib/cases.poku.js
+  s_3e1709ebd3e8c3::t_6f53115f639932 2,40-45
+test/cbom-corpus/lib/match.js
+  s_3e1709ebd3e8c3::t_b34f1566a1351e 136-186
+test/cbom-corpus/lib/match.poku.js
+  s_3e1709ebd3e8c3::t_3f5cbe33176735 3,146-205
+test/cbom-corpus/lib/normalize.js
+  s_3e1709ebd3e8c3::t_4e7bb5e3b83a57 63-66,87-120,134-136,144,160-164,170-172,281-282
+test/cbom-corpus/lib/normalize.poku.js
+  s_3e1709ebd3e8c3::t_8ca8cb7d817983 155-221
+test/cbom-corpus/lib/score.js
+  s_3e1709ebd3e8c3::t_211580de42a81b 6,163-203,206,243-260,274
+test/cbom-corpus/lib/score.poku.js
+  s_3e1709ebd3e8c3::t_dcad4f9eba3fc7 158-218,227-231,237
+test/cbom-corpus/lib/spawnProbe.mjs
+  s_3e1709ebd3e8c3::t_2588a37eccc681 15
+test/cbom-corpus/lib/tools.js
+  s_3e1709ebd3e8c3::t_50f21d29d44eb1 5-12,16
+test/cbom-corpus/run.js
+  s_3e1709ebd3e8c3::t_761598455a4eda 9,15,116-125,134,271-288
+types/lib/ecosystems/golem.d.ts.map
+  s_3e1709ebd3e8c3::t_49356b6bab378c 1
+types/lib/ecosystems/golemCryptoReach.d.ts.map
+  s_3e1709ebd3e8c3::t_1a3e0704160d83 1
+types/lib/ecosystems/kosi.d.ts.map
+  s_3e1709ebd3e8c3::t_b4248a18042a83 1
+types/lib/ecosystems/rusi.d.ts.map
+  s_3e1709ebd3e8c3::t_9d165b3217be8a 1
+types/lib/evinser/atomReach.d.ts
+  s_3e1709ebd3e8c3::t_2dbf2c8c4690c3 1-58
+types/lib/evinser/atomReach.d.ts.map
+  s_3e1709ebd3e8c3::t_f99bc5b5bfe9b0 1
+types/lib/evinser/evinser.d.ts
+  s_3e1709ebd3e8c3::t_e7b2abdfce9410 702
+types/lib/evinser/evinser.d.ts.map
+  s_3e1709ebd3e8c3::t_dbcd0dfe016e25 1
+types/lib/inventory/analyzer.d.ts.map
+  s_3e1709ebd3e8c3::t_2dc890f91c99a6 1
+types/lib/inventory/analyzerScope.d.ts.map
+  s_3e1709ebd3e8c3::t_a981be0bf24c7f 1
+types/lib/inventory/cbomutils.d.ts.map
+  s_3e1709ebd3e8c3::t_f9e3120bb62c18 1
+types/lib/inventory/cryptoAgility.d.ts
+  s_3e1709ebd3e8c3::t_80c11b519afa26 6-11,13-22,32-43
+types/lib/inventory/cryptoAgility.d.ts.map
+  s_3e1709ebd3e8c3::t_a37fae2f8045e2 1
+types/lib/inventory/cryptoReach.d.ts
+  s_3e1709ebd3e8c3::t_2b23bf8c9132b1 1-91
+types/lib/inventory/cryptoReach.d.ts.map
+  s_3e1709ebd3e8c3::t_b929ae28dc5882 1
+types/lib/inventory/display.d.ts.map
+  s_3e1709ebd3e8c3::t_645d34e4ee0062 1
+types/lib/inventory/dosai.d.ts
+  s_3e1709ebd3e8c3::t_958b25daa19453 475-490
+types/lib/inventory/dosai.d.ts.map
+  s_3e1709ebd3e8c3::t_1cbcd36847fe30 1
+types/lib/inventory/evidenceUtils.d.ts
+  s_3e1709ebd3e8c3::t_028eec971bf18d 64-65,67
+types/lib/inventory/evidenceUtils.d.ts.map
+  s_3e1709ebd3e8c3::t_b13e7e7ffa7f68 1
+types/lib/inventory/stringContainers.d.ts
+  s_3e1709ebd3e8c3::t_a0d2d9c9081fdf 1-55
+types/lib/inventory/stringContainers.d.ts.map
+  s_3e1709ebd3e8c3::t_b14bf0cfc448da 1
+types/lib/inventory/swiftCrypto.d.ts.map
+  s_3e1709ebd3e8c3::t_96a2e1ab88799b 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "d52ee3b35577226b88cd08b5d3b08546df29dce7",
+  "prompts": {},
+  "sessions": {
+    "s_3e1709ebd3e8c3": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "cadd2321-f22e-4a81-9937-549bc027ffca",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
