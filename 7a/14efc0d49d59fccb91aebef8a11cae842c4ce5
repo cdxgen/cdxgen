@@ -1,0 +1,30 @@
+lib/inventory/cryptoAgility.poku.js
+  s_0006fa0aacffc5::t_690b2eaac14ed4 321-351
+lib/inventory/swiftCrypto.poku.js
+  s_0006fa0aacffc5::t_690b2eaac14ed4 242-259
+lib/inventory/analyzer.poku.js
+  s_0006fa0aacffc5::t_690b2eaac14ed4 5141-5179
+lib/inventory/analyzer.js
+  s_0006fa0aacffc5::t_aa3a1e1ba256e9 11515
+  s_0006fa0aacffc5::t_80c5dc9325ec9c 7422-7449,7486,10413,10416,10468,10471,10504,10507,10582,10711,10747,10750,10764
+lib/inventory/swiftCrypto.js
+  s_0006fa0aacffc5::t_80c5dc9325ec9c 65-72,513-515,524-529,542
+lib/inventory/cryptoAgility.js
+  s_0006fa0aacffc5::t_aa3a1e1ba256e9 64,166-171,189-190
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "7a14efc0d49d59fccb91aebef8a11cae842c4ce5",
+  "prompts": {},
+  "sessions": {
+    "s_0006fa0aacffc5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d3c4075b-78ba-4fe0-9c8d-5a3ae8ca2085",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
