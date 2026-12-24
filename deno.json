@@ -126,6 +126,6 @@
     "@cdxgen/safer-exec": "npm:@cdxgen/safer-exec@1.4.5",
     "@cdxgen/cdxgen-plugins-bin": "npm:@cdxgen/cdxgen-plugins-bin@4.7.2",
     "undici": "npm:undici@8.14.1",
-    "@appthreat/atom-parsetools": "npm:@appthreat/atom-parsetools@2.0.8"
+    "@appthreat/atom-parsetools": "npm:@appthreat/atom-parsetools@2.0.9"
   }
 }

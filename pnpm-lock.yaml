@@ -286,8 +286,8 @@ importers:
         specifier: 4.0.13
         version: 4.0.13
       '@appthreat/atom-parsetools':
-        specifier: 2.0.8
-        version: 2.0.8
+        specifier: 2.0.9
+        version: 2.0.9
       '@cdxgen/cdx-hbom':
         specifier: 0.8.0
         version: 0.8.0
@@ -385,8 +385,8 @@ packages:
     os: [linux]
     libc: [glibc]
 
-  '@appthreat/atom-parsetools@2.0.8':
-    resolution: {integrity: sha512-mJBKaECx/veuI8kxDuCnEMZBLvPFGWTJW+rWmkXckPYdnKciRHX9Z88Up2bKwCqPhLI0s4U101xuGxmrCCWLHA==, tarball: https://registry.npmjs.org/@appthreat/atom-parsetools/-/atom-parsetools-2.0.8.tgz}
+  '@appthreat/atom-parsetools@2.0.9':
+    resolution: {integrity: sha512-5IJl4YZ47KiKHqsK9JP/rWsP/l8f85bgh9znu4ubhXCRzkDvToZFUpSMViV5eW22IAU5+MXKnPE87i+Pf/j4eQ==, tarball: https://registry.npmjs.org/@appthreat/atom-parsetools/-/atom-parsetools-2.0.9.tgz}
     engines: {node: '>=22.0.0'}
     hasBin: true
 
@@ -405,28 +405,28 @@ packages:
     engines: {node: '>=18'}
     hasBin: true
 
-  '@appthreat/parsa-darwin-arm64@2.0.8':
-    resolution: {integrity: sha512-6z5pZ5fwnADS5zMznGM9YjjsEByDf37NCERZmQRIVcEcUqTqcfRJ+CikiF4/hD3/l9D61n+8sbDse0sNLxnICw==, tarball: https://registry.npmjs.org/@appthreat/parsa-darwin-arm64/-/parsa-darwin-arm64-2.0.8.tgz}
+  '@appthreat/parsa-darwin-arm64@2.0.9':
+    resolution: {integrity: sha512-b+xJpKyu4bGdUS1huQGhKkWtoNEQlmN/tn4Jff36BaXLsK4Okg1mTj29NfiU8tC/AAONVszTtzxzIaJOxFy2+g==, tarball: https://registry.npmjs.org/@appthreat/parsa-darwin-arm64/-/parsa-darwin-arm64-2.0.9.tgz}
     cpu: [arm64]
     os: [darwin]
 
-  '@appthreat/parsa-linux-arm64@2.0.8':
-    resolution: {integrity: sha512-ZGjuJaoad/TMOzCmBmKQc8LSv/r6T87Y2iDmg7izE/wUZTTJGF7gEl2pNn3pT4EShuFxEtBuVIOjdm7B2UUMtw==, tarball: https://registry.npmjs.org/@appthreat/parsa-linux-arm64/-/parsa-linux-arm64-2.0.8.tgz}
+  '@appthreat/parsa-linux-arm64@2.0.9':
+    resolution: {integrity: sha512-93c3f/EVWjXFg7fyXbF41KIAi2tEpHX5z/R4xl6BQqWOED7OrfMFAR/fTAGDG45e25vbvautv3GlR3ck4Lfwbg==, tarball: https://registry.npmjs.org/@appthreat/parsa-linux-arm64/-/parsa-linux-arm64-2.0.9.tgz}
     cpu: [arm64]
     os: [linux]
 
-  '@appthreat/parsa-linux-x64@2.0.8':
-    resolution: {integrity: sha512-r3zjnc/SVyLfTo7VRcMp+a6IVcJ1+x0ryvTzZd5hp83TfBdUmcti7Mx5luh05Of8crdLeOSnMCuiPk1NPwbB1w==, tarball: https://registry.npmjs.org/@appthreat/parsa-linux-x64/-/parsa-linux-x64-2.0.8.tgz}
+  '@appthreat/parsa-linux-x64@2.0.9':
+    resolution: {integrity: sha512-Zz+pdtfDY7nfUbB9JmjbfAgPzMhtSh7+oFVHYHy0kfvvy9KZ++6NW4/RW2/p2IW30DsYcUMQ0b1NiJMtstM9Kg==, tarball: https://registry.npmjs.org/@appthreat/parsa-linux-x64/-/parsa-linux-x64-2.0.9.tgz}
     cpu: [x64]
     os: [linux]
 
-  '@appthreat/parsa-win32-arm64@2.0.8':
-    resolution: {integrity: sha512-sCzU4wqp+J9s6GU0TIVhA/2IO36orID42tQNGanl3uH9oaMzkAImSkgwI3ilK7ZUE8yQnDF2Qas5cT7H9V9tMw==, tarball: https://registry.npmjs.org/@appthreat/parsa-win32-arm64/-/parsa-win32-arm64-2.0.8.tgz}
+  '@appthreat/parsa-win32-arm64@2.0.9':
+    resolution: {integrity: sha512-2TGcMFCzCakXf5q4ESJnkuHuyXToysSnK6+8y+ruS5d22JbD2VfJQw3jwSVz+CCbWlg7Nq0HfX3p3QqjlxQxxw==, tarball: https://registry.npmjs.org/@appthreat/parsa-win32-arm64/-/parsa-win32-arm64-2.0.9.tgz}
     cpu: [arm64]
     os: [win32]
 
-  '@appthreat/parsa-win32-x64@2.0.8':
-    resolution: {integrity: sha512-KtvkVZY3W8exSAM+tpKSj94ZdhaRFaWokTkcW2w24g5Yxij6cTtxiB7APOROGJug88iid8Xfp5idul+0Vxr6Lg==, tarball: https://registry.npmjs.org/@appthreat/parsa-win32-x64/-/parsa-win32-x64-2.0.8.tgz}
+  '@appthreat/parsa-win32-x64@2.0.9':
+    resolution: {integrity: sha512-Nk+0BTYSA5hlajf/2E0sHsYoHUETa/pdR9K2nPr6m9+ItF1bQN2wNRCLd5LdYYjHc6xZ/Xuxki7baklxhtRIKg==, tarball: https://registry.npmjs.org/@appthreat/parsa-win32-x64/-/parsa-win32-x64-2.0.9.tgz}
     cpu: [x64]
     os: [win32]
 
@@ -1428,7 +1428,7 @@ snapshots:
   '@appthreat/atom-linux-arm64@4.0.13':
     optional: true
 
-  '@appthreat/atom-parsetools@2.0.8':
+  '@appthreat/atom-parsetools@2.0.9':
     dependencies:
       '@appthreat/atom-common': 1.2.0
       '@babel/parser': 8.1.9
@@ -1436,11 +1436,11 @@ snapshots:
       hermes-parser: 0.37.0
       svelte: 5.61.0
     optionalDependencies:
-      '@appthreat/parsa-darwin-arm64': 2.0.8
-      '@appthreat/parsa-linux-arm64': 2.0.8
-      '@appthreat/parsa-linux-x64': 2.0.8
-      '@appthreat/parsa-win32-arm64': 2.0.8
-      '@appthreat/parsa-win32-x64': 2.0.8
+      '@appthreat/parsa-darwin-arm64': 2.0.9
+      '@appthreat/parsa-linux-arm64': 2.0.9
+      '@appthreat/parsa-linux-x64': 2.0.9
+      '@appthreat/parsa-win32-arm64': 2.0.9
+      '@appthreat/parsa-win32-x64': 2.0.9
     transitivePeerDependencies:
       - '@typescript-eslint/types'
     optional: true
@@ -1464,19 +1464,19 @@ snapshots:
       '@appthreat/atom-windows-arm64': 4.0.13
     optional: true
 
-  '@appthreat/parsa-darwin-arm64@2.0.8':
+  '@appthreat/parsa-darwin-arm64@2.0.9':
     optional: true
 
-  '@appthreat/parsa-linux-arm64@2.0.8':
+  '@appthreat/parsa-linux-arm64@2.0.9':
     optional: true
 
-  '@appthreat/parsa-linux-x64@2.0.8':
+  '@appthreat/parsa-linux-x64@2.0.9':
     optional: true
 
-  '@appthreat/parsa-win32-arm64@2.0.8':
+  '@appthreat/parsa-win32-arm64@2.0.9':
     optional: true
 
-  '@appthreat/parsa-win32-x64@2.0.8':
+  '@appthreat/parsa-win32-x64@2.0.9':
     optional: true
 
   '@babel/code-frame@8.1.8':
