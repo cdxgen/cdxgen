@@ -137,6 +137,205 @@
       "reason": "The x25519 component of the WireGuard reader has no curve."
     },
     {
+      "case": "csharp-bcl",
+      "variant": "default",
+      "type": "missed",
+      "key": "alg-aes-256-gcm-program-cs-16",
+      "reason": "dosai 5.1.0 names HMAC without its hash and AES-GCM without a key size, and cdxgen makes no component for either name."
+    },
+    {
+      "case": "csharp-bcl",
+      "variant": "default",
+      "type": "missed",
+      "key": "alg-ecdsa-sha384-program-cs-24",
+      "reason": "dosai 5.1.0 names ECDSA and SHA-2 apart, never the signature algorithm."
+    },
+    {
+      "case": "csharp-bcl",
+      "variant": "default",
+      "type": "missed",
+      "key": "alg-hmac-sha-384-program-cs-14",
+      "reason": "dosai 5.1.0 names HMAC without its hash and AES-GCM without a key size, and cdxgen makes no component for either name."
+    },
+    {
+      "case": "csharp-bcl",
+      "variant": "default",
+      "type": "missed",
+      "key": "key-private-ecdsa-p384-program-cs-23",
+      "reason": "dosai 5.1.0 reports no key material for a key that a framework call generates."
+    },
+    {
+      "case": "csharp-bcl",
+      "variant": "default",
+      "type": "missed",
+      "key": "key-private-ml-kem-768-program-cs-29",
+      "reason": "dosai 5.1.0 reports no key material for a key that a framework call generates."
+    },
+    {
+      "case": "csharp-bcl",
+      "variant": "default",
+      "type": "missed",
+      "key": "key-private-rsa-3072-program-cs-22",
+      "reason": "dosai 5.1.0 reports no key material for a key that a framework call generates."
+    },
+    {
+      "case": "csharp-bcl",
+      "variant": "default",
+      "type": "partial",
+      "key": "alg-ecdsa-p384-program-cs-23",
+      "detail": "curve: expected P384, found none; name: expected ECDSAP384, found ECDSA",
+      "reason": "dosai 5.1.0 states no curve."
+    },
+    {
+      "case": "csharp-bcl",
+      "variant": "default",
+      "type": "partial",
+      "key": "alg-rsa-3072-program-cs-22",
+      "detail": "name: expected RSA3072, found RSA; oid: expected 1.2.840.113549.1.1.1, found 2.5.8.1.1; parameterSet: expected 3072, found none",
+      "reason": "dosai 5.1.0 states no key size, so cdxgen gives the bare RSA name the OID of the unsized key."
+    },
+    {
+      "case": "csharp-bcl",
+      "variant": "default",
+      "type": "source",
+      "key": "alg-aes-256-gcm-program-cs-16",
+      "detail": "expected literal, found none",
+      "reason": "Not reported by dosai 5.1.0."
+    },
+    {
+      "case": "csharp-bcl",
+      "variant": "default",
+      "type": "source",
+      "key": "alg-ecdsa-p384-program-cs-23",
+      "detail": "expected literal, found none",
+      "reason": "Not reported by dosai 5.1.0."
+    },
+    {
+      "case": "csharp-bcl",
+      "variant": "default",
+      "type": "source",
+      "key": "alg-ecdsa-sha384-program-cs-24",
+      "detail": "expected literal, found none",
+      "reason": "Not reported by dosai 5.1.0."
+    },
+    {
+      "case": "csharp-bcl",
+      "variant": "default",
+      "type": "source",
+      "key": "alg-hmac-sha-384-program-cs-14",
+      "detail": "expected literal, found none",
+      "reason": "Not reported by dosai 5.1.0."
+    },
+    {
+      "case": "csharp-bcl",
+      "variant": "default",
+      "type": "source",
+      "key": "alg-ml-kem-768-program-cs-29",
+      "detail": "expected literal, found none",
+      "reason": "Not reported by dosai 5.1.0."
+    },
+    {
+      "case": "csharp-bcl",
+      "variant": "default",
+      "type": "source",
+      "key": "alg-pbkdf2-program-cs-26",
+      "detail": "expected literal, found none",
+      "reason": "Not reported by dosai 5.1.0."
+    },
+    {
+      "case": "csharp-bcl",
+      "variant": "default",
+      "type": "source",
+      "key": "alg-rsa-3072-program-cs-22",
+      "detail": "expected literal, found none",
+      "reason": "Not reported by dosai 5.1.0."
+    },
+    {
+      "case": "csharp-bcl",
+      "variant": "default",
+      "type": "source",
+      "key": "alg-sha-256-program-cs-13",
+      "detail": "expected literal, found none",
+      "reason": "Not reported by dosai 5.1.0."
+    },
+    {
+      "case": "csharp-negatives",
+      "variant": "default",
+      "type": "false-positive",
+      "key": "algorithm|AES|Program.cs|13",
+      "detail": "must be absent: A local class named like a framework class, strings and comments.",
+      "reason": "A dosai bug: its text matching pass (source=csharp) takes local class names, strings and code on a calling line for framework algorithms."
+    },
+    {
+      "case": "csharp-negatives",
+      "variant": "default",
+      "type": "false-positive",
+      "key": "algorithm|AES|Program.cs|33",
+      "detail": "must be absent: A local class named like a framework class, strings and comments.",
+      "reason": "A dosai bug: its text matching pass (source=csharp) takes local class names, strings and code on a calling line for framework algorithms."
+    },
+    {
+      "case": "csharp-negatives",
+      "variant": "default",
+      "type": "false-positive",
+      "key": "algorithm|DES|Program.cs|27",
+      "detail": "must be absent: A local class named like a framework class, strings and comments.",
+      "reason": "A dosai bug: its text matching pass (source=csharp) takes local class names, strings and code on a calling line for framework algorithms."
+    },
+    {
+      "case": "csharp-negatives",
+      "variant": "default",
+      "type": "false-positive",
+      "key": "algorithm|RC4|Program.cs|27",
+      "reason": "A dosai bug: its text matching pass (source=csharp) takes local class names, strings and code on a calling line for framework algorithms."
+    },
+    {
+      "case": "csharp-negatives",
+      "variant": "default",
+      "type": "false-positive",
+      "key": "algorithm|RSA|Program.cs|27",
+      "detail": "must be absent: A local class named like a framework class, strings and comments.",
+      "reason": "A dosai bug: its text matching pass (source=csharp) takes local class names, strings and code on a calling line for framework algorithms."
+    },
+    {
+      "case": "csharp-negatives",
+      "variant": "default",
+      "type": "false-positive",
+      "key": "algorithm|RSA|Program.cs|33",
+      "detail": "must be absent: A local class named like a framework class, strings and comments.",
+      "reason": "A dosai bug: its text matching pass (source=csharp) takes local class names, strings and code on a calling line for framework algorithms."
+    },
+    {
+      "case": "csharp-negatives",
+      "variant": "default",
+      "type": "false-positive",
+      "key": "algorithm|RSA|Program.cs|8",
+      "detail": "must be absent: A local class named like a framework class, strings and comments.",
+      "reason": "A dosai bug: its text matching pass (source=csharp) takes local class names, strings and code on a calling line for framework algorithms."
+    },
+    {
+      "case": "csharp-negatives",
+      "variant": "default",
+      "type": "rule-false-positive",
+      "key": "PQC-010|DES|Program.cs",
+      "reason": "A dosai bug: its text matching pass (source=csharp) takes local class names, strings and code on a calling line for framework algorithms."
+    },
+    {
+      "case": "csharp-negatives",
+      "variant": "default",
+      "type": "rule-false-positive",
+      "key": "PQC-010|RC4|Program.cs",
+      "reason": "A dosai bug: its text matching pass (source=csharp) takes local class names, strings and code on a calling line for framework algorithms."
+    },
+    {
+      "case": "csharp-negatives",
+      "variant": "default",
+      "type": "source",
+      "key": "alg-md5-program-cs-23",
+      "detail": "expected literal, found none",
+      "reason": "Not reported by dosai 5.1.0."
+    },
+    {
       "case": "fixture-key-bundles",
       "variant": "trustinspector",
       "type": "false-positive",
@@ -151,6 +350,69 @@
       "key": "certificate|badcert-then-priv.pem#1|deploy/priv-then-badcert.pem",
       "detail": "must be absent: The certificate block is truncated and holds no certificate.",
       "reason": "With trustinspector, the truncated certificate block of two files becomes one unreadable certificate, against the README of the fixture."
+    },
+    {
+      "case": "go-source",
+      "variant": "default",
+      "type": "missed",
+      "key": "alg-hmac-sha-512-main-go-25",
+      "reason": "golem 4.7.1 names HMAC without the hash when the hash is a function value, so only one unnamed HMAC is at the line."
+    },
+    {
+      "case": "go-source",
+      "variant": "default",
+      "type": "partial",
+      "key": "alg-hmac-sha-1-main-go-17",
+      "detail": "name: expected HMACSHA1, found HMAC; oid: expected 1.2.840.113549.2.7, found none",
+      "reason": "golem 4.7.1 names HMAC without the hash when the hash is a function value, so only one unnamed HMAC is at the line."
+    },
+    {
+      "case": "go-source",
+      "variant": "default",
+      "type": "partial",
+      "key": "alg-hmac-sha-256-main-go-25",
+      "detail": "name: expected HMACSHA256, found HMAC; oid: expected 1.2.840.113549.2.9, found none",
+      "reason": "golem 4.7.1 names HMAC without the hash when the hash is a function value, so only one unnamed HMAC is at the line."
+    },
+    {
+      "case": "go-source",
+      "variant": "default",
+      "type": "source",
+      "key": "alg-hmac-sha-1-main-go-17",
+      "detail": "expected parameter, found none",
+      "reason": "Not reported by golem 4.7.1."
+    },
+    {
+      "case": "go-source",
+      "variant": "default",
+      "type": "source",
+      "key": "alg-hmac-sha-256-main-go-25",
+      "detail": "expected conditional, found none",
+      "reason": "Not reported by golem 4.7.1."
+    },
+    {
+      "case": "go-source",
+      "variant": "default",
+      "type": "source",
+      "key": "alg-hmac-sha-512-main-go-25",
+      "detail": "expected conditional, found none",
+      "reason": "Not reported by golem 4.7.1."
+    },
+    {
+      "case": "go-source",
+      "variant": "default",
+      "type": "source",
+      "key": "alg-sha-256-main-go-13",
+      "detail": "expected literal, found none",
+      "reason": "Not reported by golem 4.7.1."
+    },
+    {
+      "case": "java-handler",
+      "variant": "default",
+      "type": "callstack",
+      "key": "alg-sha-512-src-main-java-demo-app-java-30",
+      "detail": "expected digestUpload in src/main/java/demo/App.java, found frames of fingerprint",
+      "reason": "The atom flow starts in the helper that makes the call, so the handler that calls it is not a frame."
     },
     {
       "case": "java-jca",
@@ -202,12 +464,152 @@
       "reason": "The algorithm is not in the BOM, so the rule has no component to fire on."
     },
     {
+      "case": "kotlin-handler",
+      "variant": "default",
+      "type": "callstack",
+      "key": "alg-sha-512-src-main-kotlin-demo-app-kt-9",
+      "detail": "expected digestUpload in src/main/kotlin/demo/App.kt, found none",
+      "reason": "Not reported by kosi 4.7.1."
+    },
+    {
       "case": "kotlin-negatives",
       "variant": "default",
       "type": "partial",
       "key": "alg-aes-gcm-src-main-kotlin-demo-names-kt-20",
       "detail": "name: expected AESGCM, found AES",
       "reason": "The component keeps the GCM mode apart from the name."
+    },
+    {
+      "case": "kotlin-source",
+      "variant": "default",
+      "type": "missed",
+      "key": "alg-hmac-sha-256-src-main-kotlin-demo-app-kt-24",
+      "reason": "kosi 4.7.1 reports no algorithm for a name that is not a literal or a constant at the call."
+    },
+    {
+      "case": "kotlin-source",
+      "variant": "default",
+      "type": "missed",
+      "key": "alg-hmac-sha-512-src-main-kotlin-demo-app-kt-24",
+      "reason": "kosi 4.7.1 reports no algorithm for a name that is not a literal or a constant at the call."
+    },
+    {
+      "case": "kotlin-source",
+      "variant": "default",
+      "type": "missed",
+      "key": "alg-sha-1-src-main-kotlin-demo-app-kt-16",
+      "reason": "kosi 4.7.1 reports no algorithm for a name that is not a literal or a constant at the call."
+    },
+    {
+      "case": "kotlin-source",
+      "variant": "default",
+      "type": "missed",
+      "key": "alg-sha-512-src-main-kotlin-demo-app-kt-20",
+      "reason": "kosi 4.7.1 reports no algorithm for a name that is not a literal or a constant at the call."
+    },
+    {
+      "case": "kotlin-source",
+      "variant": "default",
+      "type": "rule-missed",
+      "key": "PQC-010|alg-sha-1-src-main-kotlin-demo-app-kt-16",
+      "reason": "The algorithm of this label is not in the BOM, so the rule has no component to fire on."
+    },
+    {
+      "case": "kotlin-source",
+      "variant": "default",
+      "type": "source",
+      "key": "alg-hmac-sha-256-src-main-kotlin-demo-app-kt-24",
+      "detail": "expected conditional, found none",
+      "reason": "Not reported by kosi 4.7.1."
+    },
+    {
+      "case": "kotlin-source",
+      "variant": "default",
+      "type": "source",
+      "key": "alg-hmac-sha-512-src-main-kotlin-demo-app-kt-24",
+      "detail": "expected conditional, found none",
+      "reason": "Not reported by kosi 4.7.1."
+    },
+    {
+      "case": "kotlin-source",
+      "variant": "default",
+      "type": "source",
+      "key": "alg-sha-1-src-main-kotlin-demo-app-kt-16",
+      "detail": "expected configuration, found none",
+      "reason": "Not reported by kosi 4.7.1."
+    },
+    {
+      "case": "kotlin-source",
+      "variant": "default",
+      "type": "source",
+      "key": "alg-sha-256-src-main-kotlin-demo-app-kt-9",
+      "detail": "expected literal, found none",
+      "reason": "Not reported by kosi 4.7.1."
+    },
+    {
+      "case": "kotlin-source",
+      "variant": "default",
+      "type": "source",
+      "key": "alg-sha-384-src-main-kotlin-demo-app-kt-12",
+      "detail": "expected constant, found none",
+      "reason": "Not reported by kosi 4.7.1."
+    },
+    {
+      "case": "kotlin-source",
+      "variant": "default",
+      "type": "source",
+      "key": "alg-sha-512-src-main-kotlin-demo-app-kt-20",
+      "detail": "expected parameter, found none",
+      "reason": "Not reported by kosi 4.7.1."
+    },
+    {
+      "case": "php-openssl",
+      "variant": "default",
+      "type": "missed",
+      "key": "alg-ecdsa-p384-app-php-17",
+      "reason": "The atom flows state no algorithm for openssl_pkey_new and openssl_sign, whose algorithm is in an option array or the key."
+    },
+    {
+      "case": "php-openssl",
+      "variant": "default",
+      "type": "missed",
+      "key": "alg-ecdsa-sha384-app-php-22",
+      "reason": "The atom flows state no algorithm for openssl_pkey_new and openssl_sign, whose algorithm is in an option array or the key."
+    },
+    {
+      "case": "php-openssl",
+      "variant": "default",
+      "type": "missed",
+      "key": "alg-hmac-sha-384-app-php-7",
+      "reason": "cdxgen names the digest string of the atom flow and not the HMAC or PBKDF2 construction around it."
+    },
+    {
+      "case": "php-openssl",
+      "variant": "default",
+      "type": "missed",
+      "key": "alg-pbkdf2-app-php-24",
+      "reason": "cdxgen names the digest string of the atom flow and not the HMAC or PBKDF2 construction around it."
+    },
+    {
+      "case": "php-openssl",
+      "variant": "default",
+      "type": "missed",
+      "key": "alg-rsa-3072-app-php-12",
+      "reason": "The atom flows state no algorithm for openssl_pkey_new and openssl_sign, whose algorithm is in an option array or the key."
+    },
+    {
+      "case": "php-openssl",
+      "variant": "default",
+      "type": "missed",
+      "key": "key-private-ecdsa-p384-app-php-17",
+      "reason": "The atom flows state no algorithm for openssl_pkey_new and openssl_sign, whose algorithm is in an option array or the key."
+    },
+    {
+      "case": "php-openssl",
+      "variant": "default",
+      "type": "missed",
+      "key": "key-private-rsa-3072-app-php-12",
+      "reason": "The atom flows state no algorithm for openssl_pkey_new and openssl_sign, whose algorithm is in an option array or the key."
     },
     {
       "case": "planted-code-python",
@@ -501,6 +903,84 @@
       "reason": "Certificate requests and CRLs are not read, so their keys and algorithms are missing. The rule has no component to fire on."
     },
     {
+      "case": "ruby-openssl",
+      "variant": "default",
+      "type": "missed",
+      "key": "alg-aes-256-gcm-app-rb-10",
+      "reason": "No atom flow names an algorithm for this call (Cipher.new, RSA.new, sign, generate_key or the key they make)."
+    },
+    {
+      "case": "ruby-openssl",
+      "variant": "default",
+      "type": "missed",
+      "key": "alg-ecdsa-sha384-app-rb-18",
+      "reason": "No atom flow names an algorithm for this call (Cipher.new, RSA.new, sign, generate_key or the key they make)."
+    },
+    {
+      "case": "ruby-openssl",
+      "variant": "default",
+      "type": "missed",
+      "key": "alg-hmac-sha-384-app-rb-8",
+      "reason": "cdxgen names the digest string of the atom flow and not the HMAC or PBKDF2 construction around it."
+    },
+    {
+      "case": "ruby-openssl",
+      "variant": "default",
+      "type": "missed",
+      "key": "alg-ml-dsa-65-app-rb-25",
+      "reason": "No atom flow names an algorithm for this call (Cipher.new, RSA.new, sign, generate_key or the key they make)."
+    },
+    {
+      "case": "ruby-openssl",
+      "variant": "default",
+      "type": "missed",
+      "key": "alg-pbkdf2-app-rb-20",
+      "reason": "cdxgen names the digest string of the atom flow and not the HMAC or PBKDF2 construction around it."
+    },
+    {
+      "case": "ruby-openssl",
+      "variant": "default",
+      "type": "missed",
+      "key": "alg-rsa-3072-app-rb-16",
+      "reason": "No atom flow names an algorithm for this call (Cipher.new, RSA.new, sign, generate_key or the key they make)."
+    },
+    {
+      "case": "ruby-openssl",
+      "variant": "default",
+      "type": "missed",
+      "key": "key-private-ecdsa-p384-app-rb-17",
+      "reason": "No atom flow names an algorithm for this call (Cipher.new, RSA.new, sign, generate_key or the key they make)."
+    },
+    {
+      "case": "ruby-openssl",
+      "variant": "default",
+      "type": "missed",
+      "key": "key-private-ml-dsa-65-app-rb-25",
+      "reason": "No atom flow names an algorithm for this call (Cipher.new, RSA.new, sign, generate_key or the key they make)."
+    },
+    {
+      "case": "ruby-openssl",
+      "variant": "default",
+      "type": "missed",
+      "key": "key-private-rsa-3072-app-rb-16",
+      "reason": "No atom flow names an algorithm for this call (Cipher.new, RSA.new, sign, generate_key or the key they make)."
+    },
+    {
+      "case": "ruby-openssl",
+      "variant": "default",
+      "type": "partial",
+      "key": "alg-ecdsa-p384-app-rb-17",
+      "detail": "curve: expected P384, found none; oid: expected 1.2.840.10045.2.1, found 1.3.132.0.34",
+      "reason": "cdxgen gives the curve name of the atom flow its own OID and states neither ECDSA's key OID nor the curve."
+    },
+    {
+      "case": "ruby-openssl",
+      "variant": "default",
+      "type": "rule-missed",
+      "key": "PQC-010|alg-ml-dsa-65-app-rb-25",
+      "reason": "The algorithm of this label is not in the BOM, so the rule has no component to fire on."
+    },
+    {
       "case": "rust-261",
       "variant": "default",
       "type": "missed",
@@ -529,6 +1009,242 @@
       "key": "tls-version-1-2-src-main-rs",
       "detail": "line: expected 13, found 9",
       "reason": "The version is recorded with its whole TLS configuration, whose first place is the key exchange groups on line 9."
+    },
+    {
+      "case": "rust-source",
+      "variant": "default",
+      "type": "false-positive",
+      "key": "key|unknown|src/main.rs|27",
+      "reason": "rusi 4.7.1 reports the zeroed byte array as key material with no type and no algorithm."
+    },
+    {
+      "case": "rust-source",
+      "variant": "default",
+      "type": "missed",
+      "key": "alg-chacha20-poly1305-src-main-rs-10",
+      "reason": "rusi 4.7.1 records the algorithm where its static is named (the static, the branch or the caller), not at the call that uses it."
+    },
+    {
+      "case": "rust-source",
+      "variant": "default",
+      "type": "missed",
+      "key": "alg-hmac-sha-256-src-main-rs-23",
+      "reason": "rusi 4.7.1 records the algorithm where its static is named (the static, the branch or the caller), not at the call that uses it."
+    },
+    {
+      "case": "rust-source",
+      "variant": "default",
+      "type": "missed",
+      "key": "alg-hmac-sha-512-src-main-rs-23",
+      "reason": "rusi 4.7.1 records the algorithm where its static is named (the static, the branch or the caller), not at the call that uses it."
+    },
+    {
+      "case": "rust-source",
+      "variant": "default",
+      "type": "missed",
+      "key": "alg-sha-384-src-main-rs-14",
+      "reason": "rusi 4.7.1 records the algorithm where its static is named (the static, the branch or the caller), not at the call that uses it."
+    },
+    {
+      "case": "rust-source",
+      "variant": "default",
+      "type": "source",
+      "key": "alg-aes-256-gcm-src-main-rs-6",
+      "detail": "expected literal, found none",
+      "reason": "Not reported by rusi 4.7.1."
+    },
+    {
+      "case": "rust-source",
+      "variant": "default",
+      "type": "source",
+      "key": "alg-chacha20-poly1305-src-main-rs-10",
+      "detail": "expected constant, found none",
+      "reason": "Not reported by rusi 4.7.1."
+    },
+    {
+      "case": "rust-source",
+      "variant": "default",
+      "type": "source",
+      "key": "alg-hmac-sha-256-src-main-rs-23",
+      "detail": "expected conditional, found none",
+      "reason": "Not reported by rusi 4.7.1."
+    },
+    {
+      "case": "rust-source",
+      "variant": "default",
+      "type": "source",
+      "key": "alg-hmac-sha-512-src-main-rs-23",
+      "detail": "expected conditional, found none",
+      "reason": "Not reported by rusi 4.7.1."
+    },
+    {
+      "case": "rust-source",
+      "variant": "default",
+      "type": "source",
+      "key": "alg-sha-384-src-main-rs-14",
+      "detail": "expected parameter, found none",
+      "reason": "Not reported by rusi 4.7.1."
+    },
+    {
+      "case": "scala-jca",
+      "variant": "default",
+      "type": "missed",
+      "key": "alg-aes-256-gcm-src-main-scala-demo-app-scala-20",
+      "reason": "cdxgen reads Scala with scalasem only and never runs atom for it, and no step reads crypto from Scala sources."
+    },
+    {
+      "case": "scala-jca",
+      "variant": "default",
+      "type": "missed",
+      "key": "alg-ecdsa-p384-src-main-scala-demo-app-scala-28",
+      "reason": "cdxgen reads Scala with scalasem only and never runs atom for it, and no step reads crypto from Scala sources."
+    },
+    {
+      "case": "scala-jca",
+      "variant": "default",
+      "type": "missed",
+      "key": "alg-ecdsa-sha384-src-main-scala-demo-app-scala-32",
+      "reason": "cdxgen reads Scala with scalasem only and never runs atom for it, and no step reads crypto from Scala sources."
+    },
+    {
+      "case": "scala-jca",
+      "variant": "default",
+      "type": "missed",
+      "key": "alg-hmac-sha-384-src-main-scala-demo-app-scala-16",
+      "reason": "cdxgen reads Scala with scalasem only and never runs atom for it, and no step reads crypto from Scala sources."
+    },
+    {
+      "case": "scala-jca",
+      "variant": "default",
+      "type": "missed",
+      "key": "alg-ml-kem-768-src-main-scala-demo-app-scala-41",
+      "reason": "cdxgen reads Scala with scalasem only and never runs atom for it, and no step reads crypto from Scala sources."
+    },
+    {
+      "case": "scala-jca",
+      "variant": "default",
+      "type": "missed",
+      "key": "alg-pbkdf2-src-main-scala-demo-app-scala-37",
+      "reason": "cdxgen reads Scala with scalasem only and never runs atom for it, and no step reads crypto from Scala sources."
+    },
+    {
+      "case": "scala-jca",
+      "variant": "default",
+      "type": "missed",
+      "key": "alg-rsa-3072-src-main-scala-demo-app-scala-24",
+      "reason": "cdxgen reads Scala with scalasem only and never runs atom for it, and no step reads crypto from Scala sources."
+    },
+    {
+      "case": "scala-jca",
+      "variant": "default",
+      "type": "missed",
+      "key": "alg-sha-256-src-main-scala-demo-app-scala-14",
+      "reason": "cdxgen reads Scala with scalasem only and never runs atom for it, and no step reads crypto from Scala sources."
+    },
+    {
+      "case": "scala-jca",
+      "variant": "default",
+      "type": "missed",
+      "key": "key-private-ecdsa-p384-src-main-scala-demo-app-scala-30",
+      "reason": "cdxgen reads Scala with scalasem only and never runs atom for it, and no step reads crypto from Scala sources."
+    },
+    {
+      "case": "scala-jca",
+      "variant": "default",
+      "type": "missed",
+      "key": "key-private-ml-kem-768-src-main-scala-demo-app-scala-42",
+      "reason": "cdxgen reads Scala with scalasem only and never runs atom for it, and no step reads crypto from Scala sources."
+    },
+    {
+      "case": "scala-jca",
+      "variant": "default",
+      "type": "missed",
+      "key": "key-private-rsa-3072-src-main-scala-demo-app-scala-26",
+      "reason": "cdxgen reads Scala with scalasem only and never runs atom for it, and no step reads crypto from Scala sources."
+    },
+    {
+      "case": "scala-jca",
+      "variant": "default",
+      "type": "rule-missed",
+      "key": "PQC-010|alg-ml-kem-768-src-main-scala-demo-app-scala-41",
+      "reason": "cdxgen reads Scala with scalasem only and never runs atom for it, and no step reads crypto from Scala sources."
+    },
+    {
+      "case": "scala-jca",
+      "variant": "default",
+      "type": "rule-missed",
+      "key": "PQC-010|alg-sha-256-src-main-scala-demo-app-scala-14",
+      "reason": "cdxgen reads Scala with scalasem only and never runs atom for it, and no step reads crypto from Scala sources."
+    },
+    {
+      "case": "scala-negatives",
+      "variant": "default",
+      "type": "missed",
+      "key": "alg-md5-src-main-scala-demo-app-scala-12",
+      "reason": "cdxgen reads Scala with scalasem only and never runs atom for it, and no step reads crypto from Scala sources."
+    },
+    {
+      "case": "scala-negatives",
+      "variant": "default",
+      "type": "rule-missed",
+      "key": "PQC-010|alg-md5-src-main-scala-demo-app-scala-12",
+      "reason": "cdxgen reads Scala with scalasem only and never runs atom for it, and no step reads crypto from Scala sources."
+    },
+    {
+      "case": "swift-cryptokit",
+      "variant": "default",
+      "type": "missed",
+      "key": "alg-aes-256-gcm-sources-cryptofx-main-swift-12",
+      "reason": "swiftCrypto.js emits no component for AES.GCM, since the semantics slice does not give the key size."
+    },
+    {
+      "case": "swift-cryptokit",
+      "variant": "default",
+      "type": "missed",
+      "key": "alg-ecdsa-sha384-sources-cryptofx-main-swift-19",
+      "reason": "swiftCrypto.js emits no signature algorithm for CryptoKit's signing calls."
+    },
+    {
+      "case": "swift-cryptokit",
+      "variant": "default",
+      "type": "missed",
+      "key": "alg-ml-kem-768-sources-cryptofx-main-swift-36",
+      "reason": "swiftCrypto.js has no entry for CryptoKit's MLKEM768."
+    },
+    {
+      "case": "swift-cryptokit",
+      "variant": "default",
+      "type": "missed",
+      "key": "alg-rsa-3072-sources-cryptofx-main-swift-16",
+      "reason": "swiftCrypto.js reads CryptoKit and CommonCrypto only, not the Security framework."
+    },
+    {
+      "case": "swift-cryptokit",
+      "variant": "default",
+      "type": "missed",
+      "key": "key-private-ecdsa-p384-sources-cryptofx-main-swift-18",
+      "reason": "swiftCrypto.js emits algorithms only, never keys."
+    },
+    {
+      "case": "swift-cryptokit",
+      "variant": "default",
+      "type": "missed",
+      "key": "key-private-ml-kem-768-sources-cryptofx-main-swift-36",
+      "reason": "swiftCrypto.js has no entry for CryptoKit's MLKEM768."
+    },
+    {
+      "case": "swift-cryptokit",
+      "variant": "default",
+      "type": "missed",
+      "key": "key-private-rsa-3072-sources-cryptofx-main-swift-16",
+      "reason": "swiftCrypto.js reads CryptoKit and CommonCrypto only, not the Security framework."
+    },
+    {
+      "case": "swift-cryptokit",
+      "variant": "default",
+      "type": "rule-missed",
+      "key": "PQC-010|alg-ml-kem-768-sources-cryptofx-main-swift-36",
+      "reason": "The algorithm of this label is not in the BOM, so the rule has no component to fire on."
     }
   ]
 }

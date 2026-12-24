@@ -1,8 +1,8 @@
 {
-  "lastUpdated": "2026-12-08",
-  "$comment": "Whether a runtime's cryptographic provider can be swapped without code changes (cdxgen/cdxgen#4968). lib/inventory/cryptoAgility.js reads this file for the cdx:crypto:agility:providerPluggable property, keyed by the language componentLanguage() detects from the component's evidence. A runtime with no row gains no property: pluggability is never guessed.",
+  "lastUpdated": "2026-12-24",
+  "$comment": "Whether a runtime's cryptographic provider can be swapped without code changes (cdxgen/cdxgen#4968). lib/inventory/cryptoAgility.js reads this file for the cdx:crypto:agility:providerPluggable property, keyed by the language of the files the algorithm is used in (.go, .java, .kt, .kts, and the JavaScript extensions). A runtime with no row gains no property: pluggability is never guessed. Rust has no row: its crates are linked at build time, a rustls CryptoProvider is chosen in code or by Cargo features, and only the crates that bind OpenSSL follow openssl.cnf, so no one answer holds for the runtime.",
   "source": {
-    "document": "The provider mechanisms each runtime documents (JCA reference, OpenSSL providers, rustls CryptoProvider, Go standard library, .NET CryptoConfig)",
+    "document": "The provider mechanisms each runtime documents (JCA reference, OpenSSL providers, Go standard library, .NET CryptoConfig)",
     "url": "https://docs.oracle.com/en/java/javase/24/security/java-cryptography-architecture-jca-reference-guide.html"
   },
   "runtimes": {
@@ -19,7 +19,7 @@
     "go": {
       "providerPluggable": false,
       "mechanism": "none",
-      "source": "The Go standard library fixes its crypto implementations; GODEBUG settings change defaults, not providers (https://go.dev/doc/godebug)"
+      "source": "The Go standard library has no provider plug-in mechanism; GOFIPS140 picks the Go Cryptographic Module at build time and GODEBUG settings change modes and defaults (https://go.dev/doc/security/fips140, https://go.dev/doc/godebug)"
     },
     "dotnet": {
       "providerPluggable": true,
@@ -30,11 +30,6 @@
       "providerPluggable": true,
       "mechanism": "OpenSSL 3 providers: the providers section of openssl.cnf, OSSL_PROVIDER_load, and the -provider option",
       "source": "OpenSSL 3 Provider specification (https://docs.openssl.org/3.5/man7/provider/)"
-    },
-    "rust": {
-      "providerPluggable": true,
-      "mechanism": "rustls CryptoProvider: the process crypto provider is chosen at install time (aws-lc-rs or ring)",
-      "source": "rustls documentation, CryptoProvider (https://docs.rs/rustls/latest/rustls/crypto/struct.CryptoProvider.html)"
     },
     "ruby": {
       "providerPluggable": true,

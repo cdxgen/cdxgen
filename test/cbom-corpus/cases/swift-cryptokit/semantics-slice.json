@@ -1,0 +1,587 @@
+{
+  "projectPath": "",
+  "fileIndexes": {
+    "Sources/CryptoFx/main.swift": {
+      "swiftModules": [
+        "Combine",
+        "CoreFoundation",
+        "CryptoKit",
+        "Darwin",
+        "Dispatch",
+        "Foundation",
+        "LocalAuthentication",
+        "ObjectiveC",
+        "Observation",
+        "Swift",
+        "System",
+        "_Builtin_float",
+        "_Concurrency",
+        "_DarwinFoundation1",
+        "_DarwinFoundation2",
+        "_DarwinFoundation3",
+        "_StringProcessing"
+      ],
+      "clangModules": [
+        "CommonCrypto",
+        "CoreFoundation",
+        "Darwin",
+        "Dispatch",
+        "Foundation",
+        "LocalAuthentication",
+        "Mach",
+        "ObjectiveC",
+        "SecAccessControl",
+        "Security",
+        "SwiftShims",
+        "_Builtin_float",
+        "_DarwinFoundation1",
+        "_DarwinFoundation2",
+        "_DarwinFoundation3",
+        "_SwiftConcurrencyShims",
+        "_errno",
+        "_math",
+        "_signal",
+        "_stdio",
+        "_time",
+        "message",
+        "pthread",
+        "sys_types",
+        "sysdir",
+        "timeval",
+        "unistd",
+        "uuid"
+      ],
+      "obfuscatedSymbols": {
+        "CommonCrypto": "c:@M@CommonCrypto",
+        "CryptoKit": "c:@M@CryptoKit",
+        "Foundation": "c:@M@Foundation",
+        "Security": "c:@M@Security",
+        "data": "s:8CryptoFx4data10Foundation4DataVvp",
+        "Data": "s:10Foundation4DataV",
+        "init(_:)": "s:SUss17FixedWidthIntegerRzrlEyxqd__cSzRd__lufc",
+        "utf8": "s:SS4utf8SS8UTF8ViewVvp",
+        "key": "s:8CryptoFx3key0A3Kit12SymmetricKeyVvp",
+        "SymmetricKey": "s:9CryptoKit12SymmetricKeyV",
+        "init(size:)": "s:9CryptoKit12SymmetricKeyV4sizeAcA0cD4SizeV_tcfc",
+        "bits256": "s:9CryptoKit16SymmetricKeySizeV7bits256ACvpZ",
+        "digest": "s:8CryptoFx6digest0A3Kit12SHA256DigestVvp",
+        "SHA256": "s:9CryptoKit6SHA256V",
+        "hash(data:)": "s:9CryptoKit12HashFunctionPAAE4hash4data6DigestQzqd___t10Foundation12DataProtocolRd__lFZ",
+        "tag": "s:8CryptoFx3tag0A3Kit24HashedAuthenticationCodeVyAC6SHA384VGvp",
+        "HMAC": "s:9CryptoKit4HMACV",
+        "SHA384": "s:9CryptoKit6SHA384V",
+        "authenticationCode(for:using:)": "s:9CryptoKit4HMACV18authenticationCode3for5usingAA020HashedAuthenticationE0VyxGqd___AA12SymmetricKeyVt10Foundation12DataProtocolRd__lFZ",
+        "box": "s:8CryptoFx3box0A3Kit3AESO3GCMO9SealedBoxVvp",
+        "AES": "s:9CryptoKit3AESO",
+        "GCM": "s:9CryptoKit3AESO3GCMO",
+        "seal(_:using:nonce:)": "s:9CryptoKit3AESO3GCMO4seal_5using5nonceAE9SealedBoxVx_AA12SymmetricKeyVAE5NonceVSgtK10Foundation12DataProtocolRzlFZ",
+        "rsaError": "s:8CryptoFx8rsaErrors9UnmanagedVySo10CFErrorRefaGSgvp",
+        "Unmanaged": "s:s9UnmanagedV",
+        "CFError": "c:@T@CFErrorRef",
+        "rsaAttributes": "s:8CryptoFx13rsaAttributesSDySo11CFStringRefaypGvp",
+        "CFString": "c:@T@CFStringRef",
+        "kSecAttrKeyType": "c:@kSecAttrKeyType",
+        "kSecAttrKeyTypeRSA": "c:@kSecAttrKeyTypeRSA",
+        "kSecAttrKeySizeInBits": "c:@kSecAttrKeySizeInBits",
+        "rsaKey": "s:8CryptoFx6rsaKeySo03SecD3RefaSgvp",
+        "SecKeyCreateRandomKey(_:_:)": "c:@F@SecKeyCreateRandomKey",
+        "CFDictionary": "c:@T@CFDictionaryRef",
+        "ecKey": "s:8CryptoFx5ecKey0A3Kit4P384O7SigningO07PrivateD0Vvp",
+        "P384": "s:9CryptoKit4P384O",
+        "Signing": "s:9CryptoKit4P384O7SigningO",
+        "PrivateKey": "s:9CryptoKit8MLKEM768O10PrivateKeyV",
+        "init(compactRepresentable:)": "s:9CryptoKit4P384O7SigningO10PrivateKeyV20compactRepresentableAGSb_tcfc",
+        "signature": "s:8CryptoFx9signature0A3Kit4P384O7SigningO14ECDSASignatureVvp",
+        "signature(for:)": "s:9CryptoKit4P384O7SigningO10PrivateKeyV9signature3forAE14ECDSASignatureVx_tK10Foundation12DataProtocolRzlF",
+        "derived": "s:8CryptoFx7derivedSays5UInt8VGvp",
+        "init(repeating:count:)": "s:Sa9repeating5countSayxGx_Sitcfc",
+        "UInt8": "s:s5UInt8V",
+        "password": "s:8CryptoFx8passwordSSvp",
+        "salt": "s:8CryptoFx4saltSays5UInt8VGvp",
+        "CCKeyDerivationPBKDF(_:_:_:_:_:_:_:_:_:)": "c:@F@CCKeyDerivationPBKDF",
+        "CCPBKDFAlgorithm": "c:@T@CCPBKDFAlgorithm",
+        "kCCPBKDF2": "c:@Ea@kCCPBKDF2@kCCPBKDF2",
+        "count": "s:10Foundation4DataV5countSivp",
+        "CCPseudoRandomAlgorithm": "c:@T@CCPseudoRandomAlgorithm",
+        "kCCPRFHmacAlgSHA512": "c:@Ea@kCCPRFHmacAlgSHA1@kCCPRFHmacAlgSHA512",
+        "cipherText": "s:8CryptoFx10cipherTextSays5UInt8VGvp",
+        "moved": "s:8CryptoFx5movedSivp",
+        "rawKey": "s:8CryptoFx6rawKeySays5UInt8VGvp",
+        "kCCKeySizeAES256": "c:@Ea@kCCKeySizeAES128@kCCKeySizeAES256",
+        "iv": "s:8CryptoFx2ivSays5UInt8VGvp",
+        "kCCBlockSizeAES128": "c:@Ea@kCCBlockSizeAES128@kCCBlockSizeAES128",
+        "CCCrypt(_:_:_:_:_:_:_:_:_:_:_:)": "c:@F@CCCrypt",
+        "CCOperation": "c:@T@CCOperation",
+        "kCCEncrypt": "c:@Ea@kCCEncrypt@kCCEncrypt",
+        "CCAlgorithm": "c:@T@CCAlgorithm",
+        "kCCAlgorithmAES": "c:@Ea@kCCAlgorithmAES128@kCCAlgorithmAES",
+        "CCOptions": "c:@T@CCOptions",
+        "kCCOptionPKCS7Padding": "c:@Ea@kCCOptionPKCS7Padding@kCCOptionPKCS7Padding",
+        "kemKey": "s:8CryptoFx6kemKey0A3Kit8MLKEM768O07PrivateD0Vvp",
+        "MLKEM768": "s:9CryptoKit8MLKEM768O",
+        "init()": "s:9CryptoKit8MLKEM768O10PrivateKeyVAEyKcfc",
+        "print(_:separator:terminator:)": "s:s5print_9separator10terminatoryypd_S2StF",
+        "ciphertext": "s:9CryptoKit3AESO3GCMO9SealedBoxV10ciphertext10Foundation4DataVvp",
+        "!=(_:_:)": "s:SqsRi_zRi0_zrlE2neoiySbxSg_s26_OptionalNilComparisonTypeVtFZ",
+        "publicKey": "s:9CryptoKit8MLKEM768O10PrivateKeyV06publicE0AC06PublicE0Vvp"
+      },
+      "symbolLocations": {
+        "CommonCrypto": [
+          1
+        ],
+        "CryptoKit": [
+          2
+        ],
+        "Foundation": [
+          3
+        ],
+        "Security": [
+          4
+        ],
+        "data": [
+          6,
+          9,
+          10,
+          12,
+          19
+        ],
+        "s:8CryptoFx4data10Foundation4DataVvg": [
+          6,
+          9,
+          10,
+          12,
+          19
+        ],
+        "s:8CryptoFx4data10Foundation4DataVvs": [
+          6
+        ],
+        "Data": [
+          6
+        ],
+        "init(_:)": [
+          6,
+          25,
+          26,
+          33
+        ],
+        "utf8": [
+          6,
+          25
+        ],
+        "s:SS4utf8SS8UTF8ViewVvg": [
+          6,
+          25
+        ],
+        "key": [
+          7,
+          10,
+          12
+        ],
+        "s:8CryptoFx3key0A3Kit12SymmetricKeyVvg": [
+          7,
+          10,
+          12
+        ],
+        "s:8CryptoFx3key0A3Kit12SymmetricKeyVvs": [
+          7
+        ],
+        "SymmetricKey": [
+          7
+        ],
+        "init(size:)": [
+          7
+        ],
+        "bits256": [
+          7
+        ],
+        "s:9CryptoKit16SymmetricKeySizeV7bits256ACvgZ": [
+          7
+        ],
+        "digest": [
+          9,
+          38
+        ],
+        "s:8CryptoFx6digest0A3Kit12SHA256DigestVvg": [
+          9,
+          38
+        ],
+        "s:8CryptoFx6digest0A3Kit12SHA256DigestVvs": [
+          9
+        ],
+        "SHA256": [
+          9
+        ],
+        "hash(data:)": [
+          9
+        ],
+        "tag": [
+          10,
+          38
+        ],
+        "s:8CryptoFx3tag0A3Kit24HashedAuthenticationCodeVyAC6SHA384VGvg": [
+          10,
+          38
+        ],
+        "s:8CryptoFx3tag0A3Kit24HashedAuthenticationCodeVyAC6SHA384VGvs": [
+          10
+        ],
+        "HMAC": [
+          10
+        ],
+        "SHA384": [
+          10
+        ],
+        "authenticationCode(for:using:)": [
+          10
+        ],
+        "box": [
+          12,
+          38
+        ],
+        "s:8CryptoFx3box0A3Kit3AESO3GCMO9SealedBoxVvg": [
+          12,
+          38
+        ],
+        "s:8CryptoFx3box0A3Kit3AESO3GCMO9SealedBoxVvs": [
+          12
+        ],
+        "AES": [
+          12
+        ],
+        "GCM": [
+          12
+        ],
+        "seal(_:using:nonce:)": [
+          12
+        ],
+        "rsaError": [
+          14,
+          16
+        ],
+        "s:8CryptoFx8rsaErrors9UnmanagedVySo10CFErrorRefaGSgvg": [
+          14,
+          16
+        ],
+        "s:8CryptoFx8rsaErrors9UnmanagedVySo10CFErrorRefaGSgvs": [
+          14,
+          16
+        ],
+        "Unmanaged": [
+          14
+        ],
+        "CFError": [
+          14
+        ],
+        "rsaAttributes": [
+          15,
+          16
+        ],
+        "s:8CryptoFx13rsaAttributesSDySo11CFStringRefaypGvg": [
+          15,
+          16
+        ],
+        "s:8CryptoFx13rsaAttributesSDySo11CFStringRefaypGvs": [
+          15
+        ],
+        "CFString": [
+          15
+        ],
+        "s:SD17dictionaryLiteralSDyxq_Gx_q_td_tcfc": [
+          15
+        ],
+        "kSecAttrKeyType": [
+          15
+        ],
+        "s:So15kSecAttrKeyTypeSo11CFStringRefavg": [
+          15
+        ],
+        "kSecAttrKeyTypeRSA": [
+          15
+        ],
+        "s:So18kSecAttrKeyTypeRSASo11CFStringRefavg": [
+          15
+        ],
+        "kSecAttrKeySizeInBits": [
+          15
+        ],
+        "s:So21kSecAttrKeySizeInBitsSo11CFStringRefavg": [
+          15
+        ],
+        "rsaKey": [
+          16,
+          38
+        ],
+        "s:8CryptoFx6rsaKeySo03SecD3RefaSgvg": [
+          16,
+          38
+        ],
+        "s:8CryptoFx6rsaKeySo03SecD3RefaSgvs": [
+          16
+        ],
+        "SecKeyCreateRandomKey(_:_:)": [
+          16
+        ],
+        "CFDictionary": [
+          16
+        ],
+        "ecKey": [
+          18,
+          19
+        ],
+        "s:8CryptoFx5ecKey0A3Kit4P384O7SigningO07PrivateD0Vvg": [
+          18,
+          19
+        ],
+        "s:8CryptoFx5ecKey0A3Kit4P384O7SigningO07PrivateD0Vvs": [
+          18
+        ],
+        "P384": [
+          18
+        ],
+        "Signing": [
+          18
+        ],
+        "PrivateKey": [
+          18,
+          36
+        ],
+        "init(compactRepresentable:)": [
+          18
+        ],
+        "signature": [
+          19,
+          38
+        ],
+        "s:8CryptoFx9signature0A3Kit4P384O7SigningO14ECDSASignatureVvg": [
+          19,
+          38
+        ],
+        "s:8CryptoFx9signature0A3Kit4P384O7SigningO14ECDSASignatureVvs": [
+          19
+        ],
+        "signature(for:)": [
+          19
+        ],
+        "derived": [
+          21,
+          26,
+          34
+        ],
+        "s:8CryptoFx7derivedSays5UInt8VGvg": [
+          21,
+          26,
+          34
+        ],
+        "s:8CryptoFx7derivedSays5UInt8VGvs": [
+          21,
+          26
+        ],
+        "init(repeating:count:)": [
+          21,
+          23,
+          28,
+          30,
+          31
+        ],
+        "UInt8": [
+          21,
+          23,
+          28,
+          30,
+          31
+        ],
+        "password": [
+          22,
+          25
+        ],
+        "s:8CryptoFx8passwordSSvg": [
+          22,
+          25
+        ],
+        "s:8CryptoFx8passwordSSvs": [
+          22
+        ],
+        "salt": [
+          23,
+          25
+        ],
+        "s:8CryptoFx4saltSays5UInt8VGvg": [
+          23,
+          25
+        ],
+        "s:8CryptoFx4saltSays5UInt8VGvs": [
+          23
+        ],
+        "CCKeyDerivationPBKDF(_:_:_:_:_:_:_:_:_:)": [
+          24
+        ],
+        "CCPBKDFAlgorithm": [
+          25
+        ],
+        "kCCPBKDF2": [
+          25
+        ],
+        "s:So9kCCPBKDF2Sivg": [
+          25
+        ],
+        "count": [
+          25,
+          26,
+          34,
+          38
+        ],
+        "s:SS8UTF8ViewV5countSivg": [
+          25
+        ],
+        "s:Sa5countSivg": [
+          25,
+          26,
+          34
+        ],
+        "CCPseudoRandomAlgorithm": [
+          26
+        ],
+        "kCCPRFHmacAlgSHA512": [
+          26
+        ],
+        "s:So19kCCPRFHmacAlgSHA512Sivg": [
+          26
+        ],
+        "cipherText": [
+          28,
+          34
+        ],
+        "s:8CryptoFx10cipherTextSays5UInt8VGvg": [
+          28,
+          34
+        ],
+        "s:8CryptoFx10cipherTextSays5UInt8VGvs": [
+          28,
+          34
+        ],
+        "moved": [
+          29,
+          34,
+          38
+        ],
+        "s:8CryptoFx5movedSivg": [
+          29,
+          34,
+          38
+        ],
+        "s:8CryptoFx5movedSivs": [
+          29,
+          34
+        ],
+        "rawKey": [
+          30,
+          34
+        ],
+        "s:8CryptoFx6rawKeySays5UInt8VGvg": [
+          30,
+          34
+        ],
+        "s:8CryptoFx6rawKeySays5UInt8VGvs": [
+          30
+        ],
+        "kCCKeySizeAES256": [
+          30,
+          34
+        ],
+        "s:So16kCCKeySizeAES256Sivg": [
+          30,
+          34
+        ],
+        "iv": [
+          31,
+          34
+        ],
+        "s:8CryptoFx2ivSays5UInt8VGvg": [
+          31,
+          34
+        ],
+        "s:8CryptoFx2ivSays5UInt8VGvs": [
+          31
+        ],
+        "kCCBlockSizeAES128": [
+          31
+        ],
+        "s:So18kCCBlockSizeAES128Sivg": [
+          31
+        ],
+        "CCCrypt(_:_:_:_:_:_:_:_:_:_:_:)": [
+          32
+        ],
+        "CCOperation": [
+          33
+        ],
+        "kCCEncrypt": [
+          33
+        ],
+        "s:So10kCCEncryptSivg": [
+          33
+        ],
+        "CCAlgorithm": [
+          33
+        ],
+        "kCCAlgorithmAES": [
+          33
+        ],
+        "s:So15kCCAlgorithmAESSivg": [
+          33
+        ],
+        "CCOptions": [
+          33
+        ],
+        "kCCOptionPKCS7Padding": [
+          33
+        ],
+        "s:So21kCCOptionPKCS7PaddingSivg": [
+          33
+        ],
+        "kemKey": [
+          36,
+          38
+        ],
+        "s:8CryptoFx6kemKey0A3Kit8MLKEM768O07PrivateD0Vvg": [
+          36,
+          38
+        ],
+        "s:8CryptoFx6kemKey0A3Kit8MLKEM768O07PrivateD0Vvs": [
+          36
+        ],
+        "MLKEM768": [
+          36
+        ],
+        "init()": [
+          36
+        ],
+        "print(_:separator:terminator:)": [
+          38
+        ],
+        "ciphertext": [
+          38
+        ],
+        "s:9CryptoKit3AESO3GCMO9SealedBoxV10ciphertext10Foundation4DataVvg": [
+          38
+        ],
+        "s:10Foundation4DataV5countSivg": [
+          38
+        ],
+        "!=(_:_:)": [
+          38
+        ],
+        "s:s26_OptionalNilComparisonTypeV10nilLiteralAByt_tcfc": [
+          38
+        ],
+        "publicKey": [
+          38
+        ],
+        "s:9CryptoKit8MLKEM768O10PrivateKeyV06publicE0AC06PublicE0Vvg": [
+          38
+        ]
+      },
+      "moduleReferences": {}
+    }
+  }
+}

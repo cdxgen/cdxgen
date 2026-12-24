@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { readdirSync, readFileSync, statSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative, resolve } from "node:path";
 
 import Ajv2020 from "ajv/dist/2020.js";
@@ -36,6 +36,12 @@ await describe("the cases", () => {
         if (testCase.fixture?.include.includes(label.file) === false) {
           problems.push(`${where} names a file the case does not copy`);
         }
+      }
+      if (
+        testCase.semanticsSlice &&
+        !existsSync(join(testCase.dir, testCase.semanticsSlice))
+      ) {
+        problems.push(`${testCase.id}: the semantics slice is missing`);
       }
       for (const rule of testCase.rules ?? []) {
         for (const id of rule.labels.filter((entry) => !ids.has(entry))) {

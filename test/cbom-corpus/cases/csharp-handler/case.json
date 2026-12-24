@@ -1,0 +1,32 @@
+{
+  "id": "csharp-handler",
+  "title": "An ASP.NET Core handler that reaches a digest through a helper",
+  "types": [
+    "csharp"
+  ],
+  "producers": [
+    "dosai"
+  ],
+  "truth": "Read from the source and the ASP.NET Core minimal API documentation; dotnet build accepts the program.",
+  "requires": [
+    "dosai"
+  ],
+  "labels": [
+    {
+      "id": "alg-sha-512-program-cs-30",
+      "kind": "algorithm",
+      "name": "SHA-512",
+      "file": "Program.cs",
+      "line": 30,
+      "oid": "2.16.840.1.101.3.4.2.3",
+      "function": [
+        "digest"
+      ],
+      "quantumVulnerable": false,
+      "callstack": {
+        "function": "DigestUpload",
+        "file": "Program.cs"
+      }
+    }
+  ]
+}

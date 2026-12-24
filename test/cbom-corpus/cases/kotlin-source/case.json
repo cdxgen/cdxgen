@@ -1,0 +1,128 @@
+{
+  "id": "kotlin-source",
+  "title": "How the algorithm is chosen, in Kotlin",
+  "types": [
+    "kotlin"
+  ],
+  "producers": [
+    "kosi"
+  ],
+  "truth": "How each algorithm is chosen is read from the source: JDK 21 standard algorithm names; kotlinc accepts the program.",
+  "requires": [
+    "kosi"
+  ],
+  "labels": [
+    {
+      "id": "alg-sha-256-src-main-kotlin-demo-app-kt-9",
+      "kind": "algorithm",
+      "name": "SHA-256",
+      "file": "src/main/kotlin/demo/App.kt",
+      "line": 9,
+      "oid": "2.16.840.1.101.3.4.2.1",
+      "function": [
+        "digest"
+      ],
+      "quantumVulnerable": false,
+      "source": "literal"
+    },
+    {
+      "id": "alg-sha-384-src-main-kotlin-demo-app-kt-12",
+      "kind": "algorithm",
+      "name": "SHA-384",
+      "file": "src/main/kotlin/demo/App.kt",
+      "line": 12,
+      "oid": "2.16.840.1.101.3.4.2.2",
+      "function": [
+        "digest"
+      ],
+      "quantumVulnerable": false,
+      "source": "constant"
+    },
+    {
+      "id": "alg-sha-1-src-main-kotlin-demo-app-kt-16",
+      "kind": "algorithm",
+      "name": "SHA-1",
+      "file": "src/main/kotlin/demo/App.kt",
+      "line": 16,
+      "oid": "1.3.14.3.2.26",
+      "function": [
+        "digest"
+      ],
+      "quantumVulnerable": false,
+      "source": "configuration"
+    },
+    {
+      "id": "alg-sha-512-src-main-kotlin-demo-app-kt-20",
+      "kind": "algorithm",
+      "name": "SHA-512",
+      "file": "src/main/kotlin/demo/App.kt",
+      "line": 20,
+      "oid": "2.16.840.1.101.3.4.2.3",
+      "function": [
+        "digest"
+      ],
+      "quantumVulnerable": false,
+      "source": "parameter"
+    },
+    {
+      "id": "alg-sha-512-caller",
+      "kind": "algorithm",
+      "name": "SHA-512",
+      "file": "src/main/kotlin/demo/App.kt",
+      "line": 28,
+      "oid": "2.16.840.1.101.3.4.2.3",
+      "function": [
+        "digest"
+      ],
+      "quantumVulnerable": false,
+      "optional": true
+    },
+    {
+      "id": "alg-hmac-sha-512-src-main-kotlin-demo-app-kt-24",
+      "kind": "algorithm",
+      "name": "HMAC-SHA-512",
+      "file": "src/main/kotlin/demo/App.kt",
+      "line": 24,
+      "oid": "1.2.840.113549.2.11",
+      "function": [
+        "tag"
+      ],
+      "quantumVulnerable": false,
+      "source": "conditional"
+    },
+    {
+      "id": "alg-hmac-sha-256-src-main-kotlin-demo-app-kt-24",
+      "kind": "algorithm",
+      "name": "HMAC-SHA-256",
+      "file": "src/main/kotlin/demo/App.kt",
+      "line": 24,
+      "oid": "1.2.840.113549.2.9",
+      "function": [
+        "tag"
+      ],
+      "quantumVulnerable": false,
+      "source": "conditional"
+    }
+  ],
+  "rules": [
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-sha-256-src-main-kotlin-demo-app-kt-9"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-sha-1-src-main-kotlin-demo-app-kt-16"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-hmac-sha-256-src-main-kotlin-demo-app-kt-24"
+      ],
+      "optional": true
+    }
+  ]
+}

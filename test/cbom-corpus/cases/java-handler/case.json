@@ -1,0 +1,32 @@
+{
+  "id": "java-handler",
+  "title": "A JDK HttpServer handler that reaches a digest through a helper",
+  "types": [
+    "java"
+  ],
+  "producers": [
+    "atom"
+  ],
+  "truth": "JDK 21 documentation of com.sun.net.httpserver and MessageDigest; javac accepts the program.",
+  "requires": [
+    "atom"
+  ],
+  "labels": [
+    {
+      "id": "alg-sha-512-src-main-java-demo-app-java-30",
+      "kind": "algorithm",
+      "name": "SHA-512",
+      "file": "src/main/java/demo/App.java",
+      "line": 30,
+      "oid": "2.16.840.1.101.3.4.2.3",
+      "function": [
+        "digest"
+      ],
+      "quantumVulnerable": false,
+      "callstack": {
+        "function": "digestUpload",
+        "file": "src/main/java/demo/App.java"
+      }
+    }
+  ]
+}

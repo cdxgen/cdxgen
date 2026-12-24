@@ -61,9 +61,10 @@ export declare function createOccurrenceEvidence(location: string, details?: Obj
  *   `enclosing.name`
  * @param {string} location File the finding is in, as it is to be recorded
  * @param {Object} [position] Position with `line` and `column`
- * @returns {void}
+ * @returns {Object|undefined} The occurrence of that place, new or already
+ *   recorded
  */
-export declare function appendCryptoOccurrence(component: Object, item: Object, location: string, position?: Object): void;
+export declare function appendCryptoOccurrence(component: Object, item: Object, location: string, position?: Object): Object | undefined;
 /**
  * Parse a location string into a CycloneDX occurrence with file/line/offset fields.
  *

@@ -152,3 +152,70 @@ await describe("normalizeBom", () => {
     assert.deepStrictEqual(aes.producers, ["config"]);
   });
 });
+
+await describe("what an occurrence says about one use", () => {
+  const use = (ref, sourceType, contexts, callstack) =>
+    asset(
+      ref,
+      ref,
+      { assetType: "algorithm" },
+      {
+        properties: [{ name: "cdx:crypto:sourceType", value: sourceType }],
+        evidence: {
+          occurrences: contexts.map((additionalContext) => ({
+            location: "a.js",
+            line: 1,
+            additionalContext,
+          })),
+          callstack,
+        },
+      },
+    );
+  const sourcesOf = (context) =>
+    normalizeBom({
+      components: [use("MD5", "js-ast:node:crypto.createHash", [context])],
+    })[0].sources;
+
+  it("reads how the algorithm was chosen", () => {
+    const expected = [
+      ["nameSource=runtime-rejected", ["literal"]],
+      ["nameSource=constant; primitive=hash", ["constant"]],
+      ["nameSource=computed-member", ["conditional"]],
+      ["nameSource=default; nameSourceDetail=process.env.A", ["configuration"]],
+      ["nameSource=configuration; nameSourceDetail=app.a", ["configuration"]],
+      // A default with no named chain is not read from configuration.
+      ["nameSource=default", []],
+      ["primitive=hash", []],
+    ];
+    for (const [context, sources] of expected) {
+      assert.deepStrictEqual(sourcesOf(context), sources, context);
+    }
+  });
+
+  it("keeps every source of one line, and the frames", () => {
+    const [found] = normalizeBom({
+      components: [
+        use(
+          "MD5",
+          "js-ast:node:crypto.createHash",
+          ["nameSource=parameter", "nameSource=literal"],
+          { frames: [{ function: "handle", fullFilename: "./a.js" }] },
+        ),
+      ],
+    });
+    assert.deepStrictEqual(found.sources, ["literal", "parameter"]);
+    assert.deepStrictEqual(found.callstack, [
+      { function: "handle", file: "a.js" },
+    ]);
+  });
+
+  it("credits dosai and the Swift reader with their assets", () => {
+    const producers = normalizeBom({
+      components: [
+        use("SHA-256", "dosai:operation", [""]),
+        use("SHA-384", "swift-semantics", [""]),
+      ],
+    }).map((found) => found.producers);
+    assert.deepStrictEqual(producers, [["dosai"], ["swift"]]);
+  });
+});

@@ -77,6 +77,13 @@ jobs:
       # The runner image ships rustup.
       - name: Use stable Rust
         run: rustup default stable && cargo --version
+      # The bundled dosai, which reads the C# cases, runs on the .NET 11
+      # runtime. The PHP cases use the PHP of the runner image, and the Swift
+      # cases read a committed semantics slice, so they need no toolchain.
+      - name: Use .NET 11
+        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73  # v6.1.0
+        with:
+          dotnet-version: '11.0.x'
       # rbastgen, which parses the Ruby cases, needs Ruby 3.4 or 4.0.
       - name: Use Ruby
         uses: ruby/setup-ruby@13841a643d859a0b8166ebb0211afbf488121be4  # v1.346.0

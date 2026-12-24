@@ -1,0 +1,32 @@
+{
+  "id": "java-spring-handler",
+  "title": "A Spring handler that reaches a digest through a helper",
+  "types": [
+    "java"
+  ],
+  "producers": [
+    "atom"
+  ],
+  "truth": "Spring Web 6 annotations and JDK 21 documentation of MessageDigest.",
+  "requires": [
+    "atom"
+  ],
+  "labels": [
+    {
+      "id": "alg-sha-512-src-main-java-demo-uploadcontroller-java-21",
+      "kind": "algorithm",
+      "name": "SHA-512",
+      "file": "src/main/java/demo/UploadController.java",
+      "line": 21,
+      "oid": "2.16.840.1.101.3.4.2.3",
+      "function": [
+        "digest"
+      ],
+      "quantumVulnerable": false,
+      "callstack": {
+        "function": "digestUpload",
+        "file": "src/main/java/demo/UploadController.java"
+      }
+    }
+  ]
+}

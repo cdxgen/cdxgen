@@ -1,0 +1,7 @@
+[package]
+name = "rustsource"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+aws-lc-rs = "1"

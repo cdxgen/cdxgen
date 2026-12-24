@@ -3,7 +3,7 @@
  * recall per producer and per rule, and compares the result with the baseline.
  */
 
-import { matchFindings, violates } from "./match.js";
+import { factsOf, matchFindings, violates } from "./match.js";
 
 const findingKey = (finding) =>
   [
@@ -160,8 +160,50 @@ export function scoreRun(testCase, run) {
       bucket(name).findings++;
     }
   }
+  // The optional facts, per producer. They have their own counts, so that
+  // they never change the scores of the assets.
+  const facts = {};
+  const factBucket = (name, fact) => {
+    facts[name] ??= {};
+    facts[name][fact] ??= {
+      labels: 0,
+      correct: 0,
+      stated: 0,
+      statedCorrect: 0,
+    };
+    return facts[name][fact];
+  };
+  for (const label of labels) {
+    const match = matches.find((entry) => entry.label === label);
+    for (const judged of factsOf(label, match?.finding)) {
+      for (const name of label.producers ?? expectedProducers) {
+        const entry = factBucket(name, judged.fact);
+        entry.labels++;
+        if (judged.correct && match.finding.producers.includes(name)) {
+          entry.correct++;
+        }
+      }
+      if (judged.found !== undefined) {
+        for (const name of match.finding.producers) {
+          const entry = factBucket(name, judged.fact);
+          entry.stated++;
+          entry.statedCorrect += judged.correct ? 1 : 0;
+        }
+      }
+      // A missed label is recorded too, so that an analyzer that starts to
+      // find the asset without the fact is not read as a new failure.
+      if (!judged.correct) {
+        issues.push({
+          type: judged.fact,
+          key: label.id,
+          detail: `expected ${judged.expected}, found ${judged.found ?? "none"}`,
+        });
+      }
+    }
+  }
   return {
     ...base,
+    facts,
     counts: {
       labels: labels.length,
       exact: matches.filter((entry) => !entry.differences.length).length,
@@ -198,6 +240,24 @@ export function aggregate(results) {
       }
     }
   }
+  const facts = {};
+  for (const result of results.filter((entry) => !entry.notRun)) {
+    for (const [name, byFact] of Object.entries(result.facts ?? {})) {
+      facts[name] ??= {};
+      for (const [fact, values] of Object.entries(byFact)) {
+        facts[name][fact] ??= {};
+        for (const [field, value] of Object.entries(values)) {
+          facts[name][fact][field] = (facts[name][fact][field] ?? 0) + value;
+        }
+      }
+    }
+  }
+  for (const byFact of Object.values(facts)) {
+    for (const values of Object.values(byFact)) {
+      values.recall = ratio(values.correct, values.labels);
+      values.precision = ratio(values.statedCorrect, values.stated);
+    }
+  }
   for (const values of Object.values(producers)) {
     values.recall = ratio(values.exact, values.labels);
     values.foundRecall = ratio(values.found, values.labels);
@@ -211,7 +271,7 @@ export function aggregate(results) {
       values.found + values.falsePositives,
     );
   }
-  return { producers, rules };
+  return { producers, facts, rules };
 }
 
 const entryId = (entry) =>
