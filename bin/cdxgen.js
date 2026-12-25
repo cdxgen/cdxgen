@@ -20,6 +20,7 @@ import process from "node:process";
 import yargs from "yargs";
 import { hideBin } from "yargs/helpers";
 
+import { describeArgumentProblems } from "../lib/cli/argumentWarnings.js";
 import {
   applyAdvancedOptions as applyAdvancedOptionsImpl,
   applyOperatorToolingChoice,
@@ -35,7 +36,11 @@ import {
   validateSpecVersion,
 } from "../lib/cli/cliOptions.js";
 import { reportOnExit } from "../lib/cli/egressReport.js";
-import { createBom, submitBom } from "../lib/cli/index.js";
+import {
+  createBom,
+  describeSubmissionFailure,
+  submitBom,
+} from "../lib/cli/index.js";
 import {
   checkLocalInputList,
   getDirectHuggingFaceSource,
@@ -69,6 +74,7 @@ import {
 import { isStandaloneExecutable } from "../lib/core/packagesRoot.js";
 import { resolveSourcePathArgument } from "../lib/core/pluginRun.js";
 import {
+  knownProjectTypeNames,
   PROJECT_CONFIG_FILENAMES,
   sanitizeProjectConfig,
 } from "../lib/core/projectConfig.js";
@@ -1081,6 +1087,7 @@ const args = _yargs
     description:
       "Override the metadata cache TTL in seconds. 0 means never expire. Default: 86400 (24h).",
   })
+  .showHelpOnFail(false, "Run with --help to see the options.")
   .wrap(Math.min(120, yargs().terminalWidth())).argv;
 
 if (readEnvironmentVariable("CDXGEN_NODE_OPTIONS")) {
@@ -1397,7 +1404,14 @@ for (const outputFile of Object.values(outputPlan.outputs)) {
     outputDirectory !== process.cwd() &&
     !safeExistsSync(outputDirectory)
   ) {
-    safeMkdirSync(outputDirectory, { recursive: true });
+    try {
+      safeMkdirSync(outputDirectory, { recursive: true });
+    } catch (err) {
+      console.error(
+        `cdxgen cannot create the output directory ${outputDirectory} (${err.code || err.message}). Create it, or choose another path with --output.`,
+      );
+      process.exit(1);
+    }
   }
 }
 // Configure the live-region UI from the parsed flags, then install the console
@@ -1426,6 +1440,23 @@ for (const outputFile of Object.values(outputPlan.outputs)) {
   // Restore the original console when the process exits so post-IIFE output
   // (and any atexit hooks) uses the real streams.
   process.once("exit", restoreConsole);
+}
+{
+  const declared = _yargs.getOptions();
+  for (const problem of describeArgumentProblems({
+    argv: hideBin(process.argv),
+    args,
+    optionNames: [
+      ...Object.keys(declared.key),
+      ...Object.keys(declared.alias),
+      ...Object.values(declared.alias).flat(),
+      // Read by cdxgen although it is only an older name of --include-regex.
+      "include",
+    ],
+    projectTypeNames: knownProjectTypeNames(),
+  })) {
+    console.warn(`\x1b[1;35m${escapeControlCharacters(problem)}\x1b[0m`);
+  }
 }
 // HBOM validation (side-effects that must stay in the CLI entry point)
 try {
@@ -2121,7 +2152,7 @@ withPackagePolicy(packagePolicy, async () => {
   // Our quest to audit and check the SBOM generation environment to prevent our users from getting exploited
   // during SBOM generation.
   if (envAuditFindings?.length) {
-    printEnvironmentAuditFindings(envAuditFindings);
+    printEnvironmentAuditFindings(envAuditFindings, isSecureMode);
     // Only abort in secure mode for high or critical findings; low/medium are informational.
     if (
       isSecureMode &&
@@ -3114,7 +3145,12 @@ withPackagePolicy(packagePolicy, async () => {
         });
         await submitBom(options, bomNSData.bomJson);
       } catch (err) {
-        console.log(err);
+        console.error(
+          `The BOM was not submitted to Dependency-Track: ${describeSubmissionFailure(err)}.`,
+        );
+        if (DEBUG_MODE) {
+          console.error(err);
+        }
         if (cleanup) {
           cleanupScanSource(scanCleanupDir);
         }
