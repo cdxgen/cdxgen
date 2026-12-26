@@ -1064,6 +1064,25 @@ Builds from the php-src `PHP-<M.m>-CVE-2026-109618-109619` backport branches
 keep their old version number, so 8.1-and-older findings are false positives
 for those builds.
 
+### `anacron-backdoor`
+
+Rules for CVE-2026-159651, the backdoor in anacron 2.3-46 to 2.3-53 that runs a
+matching 4096-byte `/tmp` file as root. Ubuntu 26.10 shipped it as
+`2.3-50ubuntu1`; the fixed versions are `2.3-53.1` and, on Ubuntu 26.10,
+`2.3-50ubuntu1.1`.
+
+| Rule        | Severity | Description                                                                                                                     |
+| ----------- | -------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| ANACRON-001 | critical | An affected anacron package is installed (container, rootfs and OS BOMs)                                                        |
+| ANACRON-002 | critical | A file's SHA-256 equals the payload digest hardcoded in the backdoor                                                            |
+| ANACRON-003 | high     | A file of 4096 bytes or more, not owned by root, is at `/tmp/anacron-XXXXXXX` (OS BOMs, from the `anacron_temp_files` category) |
+
+The backdoor appends output to the payload it ran, so the digest of a used file
+no longer matches ANACRON-002. ANACRON-003 reports such a file by its path, and
+its first 4096 bytes still have the digest. Run `obom` as root, because osquery
+cannot hash a file it may not read. A clean result covers the files present
+during the scan only; an attacker can delete the payload afterwards.
+
 ### `brotli-security`
 
 Rules for Brotli decoders that ship inside files no package version describes:
