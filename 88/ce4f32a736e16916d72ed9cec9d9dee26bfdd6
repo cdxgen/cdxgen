@@ -1,0 +1,78 @@
+lib/inventory/embeddedSbom.poku.js
+  s_f1dccc8c79d951::t_a80445772cf93e 244-245,253
+  s_f1dccc8c79d951::t_ca065a5caec334 394-397
+lib/inventory/cyclonedx20Read.poku.js
+  s_f1dccc8c79d951::t_b8637ffdcaa11b 1135-1154
+lib/inventory/sbomDocument.js
+  s_f1dccc8c79d951::t_64e05b22e8029e 373
+  s_f1dccc8c79d951::t_7cbf70a5087dee 27,372,377-378,392
+  s_f1dccc8c79d951::t_ca065a5caec334 30,386,388-391,403-404
+  s_f1dccc8c79d951::t_411f4d19a7a348 716-723
+  s_f1dccc8c79d951::t_39ccfa2d5b73c9 28
+  s_f1dccc8c79d951::t_1d4a109c5ff5d7 370-371
+  s_f1dccc8c79d951::t_e7587c20be8fb9 393-395,400-402
+  s_f1dccc8c79d951::t_2c30c456d7bf30 405
+  s_f1dccc8c79d951::t_5ba8f4bcea5c08 724
+  s_f1dccc8c79d951::t_2cb7f8b34ce2ce 396-399,663-667,744,753-754
+types/lib/inventory/sbomDocument.d.ts
+  s_f1dccc8c79d951::t_31fd8d99d7da4b 10-11,100-101,122
+types/lib/core/formats.d.ts
+  s_f1dccc8c79d951::t_31fd8d99d7da4b 1-49
+types/lib/validator/formats.d.ts
+  s_f1dccc8c79d951::t_31fd8d99d7da4b 2-3,5
+lib/validator/formats.js
+  s_f1dccc8c79d951::t_7cbf70a5087dee 2-3,5
+lib/ecosystems/ecosystems.js
+  s_f1dccc8c79d951::t_411f4d19a7a348 103-108
+  s_f1dccc8c79d951::t_da57fa9ef73f1a 4115-4120,4244,4257-4269
+  s_f1dccc8c79d951::t_f88c9ad122f0e7 102
+  s_f1dccc8c79d951::t_86ec2ceee28373 4270-4271
+  s_f1dccc8c79d951::t_77def160990ded 4279-4288
+lib/inventory/componentSchema.js
+  s_f1dccc8c79d951::t_7cbf70a5087dee 1-290,293-299,303-350
+  s_f1dccc8c79d951::t_ca065a5caec334 291-292,300-302
+docs/PROJECT_TYPES.md
+  s_f1dccc8c79d951::t_b8637ffdcaa11b 85
+lib/inventory/cyclonedx20Read.js
+  s_f1dccc8c79d951::t_ca065a5caec334 290-292
+  s_f1dccc8c79d951::t_a80445772cf93e 488-493
+  s_f1dccc8c79d951::t_a9d89ac7a724d7 226,228-235,238-240,243
+docs/ADVANCED.md
+  s_f1dccc8c79d951::t_b8637ffdcaa11b 268
+lib/inventory/sbomDocument.poku.js
+  s_f1dccc8c79d951::t_b8637ffdcaa11b 93-112,414-423
+  s_f1dccc8c79d951::t_a80445772cf93e 509-514
+  s_f1dccc8c79d951::t_ca065a5caec334 507-508,515
+lib/ecosystems/jarEmbeddedMetadata.poku.js
+  s_f1dccc8c79d951::t_b8637ffdcaa11b 346-347,349-404
+  s_f1dccc8c79d951::t_bae63d4035bc80 348
+lib/ecosystems/pep770.js
+  s_f1dccc8c79d951::t_411f4d19a7a348 30-31,192-194,330,372-374,629
+types/lib/inventory/componentSchema.d.ts
+  s_f1dccc8c79d951::t_31fd8d99d7da4b 1-12
+lib/inventory/componentSchema.poku.js
+  s_f1dccc8c79d951::t_a80445772cf93e 1-172,174-306
+  s_f1dccc8c79d951::t_e8b66fdf106b71 173
+lib/cli/jvmBom.js
+  s_f1dccc8c79d951::t_7b17884f45c65f 424-426
+lib/core/formats.js
+  s_f1dccc8c79d951::t_5e8f6e1d3c2d17 1-384
+lib/inventory/hbomLoader.js
+  s_f1dccc8c79d951::t_52ed6a918d4e36 200-202
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "88ce4f32a736e16916d72ed9cec9d9dee26bfdd6",
+  "prompts": {},
+  "sessions": {
+    "s_f1dccc8c79d951": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a5fd533e-b3d8-40fa-a502-b0c072b189a0",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
