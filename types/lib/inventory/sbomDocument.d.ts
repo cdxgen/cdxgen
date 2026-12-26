@@ -5,6 +5,21 @@
  */
 export declare const MAX_SBOM_DOCUMENT_BYTES: number;
 /**
+ * Clean what a third-party document states before it is merged into the BOM.
+ *
+ * The purls are repaired, the `cdx:` and `internal:` properties are dropped
+ * and every URL loses its credentials. Every reader of such a document runs
+ * this on its result, whatever container the document came in.
+ *
+ * @param {{components: Object[], dependencies: Object[], rootRef?: string}} parsed Contents of the document in the CycloneDX 1.x shape, cleaned in place
+ * @returns {Object} The same object
+ */
+export declare function cleanSbomDocument(parsed: {
+    components: Object[];
+    dependencies: Object[];
+    rootRef?: string;
+}): Object;
+/**
  * Parse a third-party SBOM document into components and dependencies.
  *
  * Properties in the `cdx:` and `internal:` namespaces are removed from the
