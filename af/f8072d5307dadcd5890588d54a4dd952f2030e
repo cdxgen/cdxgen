@@ -1,0 +1,102 @@
+docs/PQC_MIGRATION.md
+  s_f1dccc8c79d951::t_f20f21049ae92b 79-80
+  s_f1dccc8c79d951::t_3920a564047992 76-78
+  s_f1dccc8c79d951::t_6e43a99e1562e0 81-83
+  s_f1dccc8c79d951::t_e6cb09beaf9111 74-75,84-86,247-250
+types/lib/inventory/tlsGroupConfig.d.ts
+  s_f1dccc8c79d951::t_f20f21049ae92b 109-124
+lib/audit/index.poku.js
+  s_f1dccc8c79d951::t_07d648360bd56c 36-37,4127-4198
+  s_f1dccc8c79d951::t_63442bbb845a19 4199
+data/rules/cbom-pqc.yaml
+  s_f1dccc8c79d951::t_43f40ae632ae68 15,24-34,36,41-42,46,163,173-174,177-186,188-192,200,205,211,226,249-250,341-344,389-392,402,460,470-474,480,485
+lib/stages/postgen/auditBomPqc.poku.js
+  s_f1dccc8c79d951::t_07d648360bd56c 2149-2260
+lib/inventory/statedTlsGroups.poku.js
+  s_f1dccc8c79d951::t_f3928b16b1217d 1-168,170-174,180-200
+  s_f1dccc8c79d951::t_f20f21049ae92b 169,175-179
+types/lib/inventory/statedTlsGroups.d.ts
+  s_f1dccc8c79d951::t_f20f21049ae92b 1-68
+lib/inventory/pqcView.poku.js
+  s_f1dccc8c79d951::t_f5c20a8b36febc 7,1201-1297,1317
+  s_f1dccc8c79d951::t_f20f21049ae92b 1298-1316
+  s_f1dccc8c79d951::t_57cad58fcaa6ba 1318
+lib/inventory/statedTlsGroups.js
+  s_f1dccc8c79d951::t_f20f21049ae92b 3,206-208,211
+  s_f1dccc8c79d951::t_516efa805583a7 1-2,4-205,209-210,212-231
+test/data/cbom-stated-tls-groups/old.json
+  s_f1dccc8c79d951::t_43f40ae632ae68 1-27
+lib/audit/index.js
+  s_f1dccc8c79d951::t_516efa805583a7 461-470,474
+  s_f1dccc8c79d951::t_43f40ae632ae68 41,46-49,67
+lib/inventory/cnsa.js
+  s_f1dccc8c79d951::t_516efa805583a7 37,45-52,65-67,515-566,572-574,597-599,610-623,625-626
+  s_f1dccc8c79d951::t_c4031d2c09e013 461-463
+  s_f1dccc8c79d951::t_a2060ab11456b5 624
+lib/inventory/pqcMigration.js
+  s_f1dccc8c79d951::t_f20f21049ae92b 850-851
+  s_f1dccc8c79d951::t_516efa805583a7 57-62,738,748-762,764-766,795-796,848-849,922-930,937-943,965-968
+  s_f1dccc8c79d951::t_25f298314dfd8b 852-853
+  s_f1dccc8c79d951::t_7a3078aa5c9afd 969
+test/data/cbom-stated-tls-groups/new.json
+  s_f1dccc8c79d951::t_43f40ae632ae68 1-27
+types/lib/inventory/pqcMigration.d.ts
+  s_f1dccc8c79d951::t_f20f21049ae92b 189-190,217-220
+  s_f1dccc8c79d951::t_3e007ff6913b8d 221-222
+types/lib/inventory/cnsa.d.ts
+  s_f1dccc8c79d951::t_f20f21049ae92b 29,48-50
+lib/inventory/pqcView.js
+  s_f1dccc8c79d951::t_f20f21049ae92b 803
+  s_f1dccc8c79d951::t_516efa805583a7 32-37,48-50,235,274-276,299-308,440-447,556-588,609-620,681
+docs/CUSTOM_PROPERTIES.md
+  s_f1dccc8c79d951::t_f20f21049ae92b 185
+  s_f1dccc8c79d951::t_b952994e29e0e8 186-188
+  s_f1dccc8c79d951::t_5c83c6749d5c05 1757-1761
+lib/inventory/tlsGroupConfig.js
+  s_f1dccc8c79d951::t_516efa805583a7 526-592
+lib/inventory/tlsGroupConfig.poku.js
+  s_f1dccc8c79d951::t_f3928b16b1217d 1284-1303
+  s_f1dccc8c79d951::t_d777b6a4e503f2 1304
+  s_5a4796afdac13e::t_d04a49d41d6a35 30
+lib/inventory/pqcMigration.poku.js
+  s_f1dccc8c79d951::t_f3928b16b1217d 1561-1638
+lib/audit/reporters.js
+  s_f1dccc8c79d951::t_f20f21049ae92b 672,685,696
+  s_f1dccc8c79d951::t_516efa805583a7 644-658,669-671,673-674,705-710,938-941
+docs/BOM_AUDIT.md
+  s_efde6d6db30f72::t_4d536dc45f688b 1135,1138-1139,1144
+lib/inventory/tlsKeyExchange.js
+  s_5a4796afdac13e::t_d82bf94ad150da 59
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "aff8072d5307dadcd5890588d54a4dd952f2030e",
+  "prompts": {},
+  "sessions": {
+    "s_5a4796afdac13e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-add35b50afffe20b0",
+        "model": "unknown"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    },
+    "s_efde6d6db30f72": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-a31c33c7491f0ba21",
+        "model": "unknown"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    },
+    "s_f1dccc8c79d951": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a5fd533e-b3d8-40fa-a502-b0c072b189a0",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
