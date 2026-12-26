@@ -22,6 +22,14 @@
       },
       "externalReferences": [
         {
+          "type": "vcs",
+          "url": "git+https://github.com/example/widget.git"
+        },
+        {
+          "type": "website",
+          "url": "https://example.invalid/widget"
+        },
+        {
           "type": "distribution",
           "url": "https://registry.example.invalid/@scope/widget/-/widget-2.1.0.tgz"
         },
@@ -120,6 +128,14 @@
         ]
       },
       "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "git+https://github.com/stevemao/left-pad.git"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/stevemao/left-pad"
+        },
         {
           "type": "distribution",
           "url": "https://registry.example.invalid/left-pad/-/left-pad-1.3.0.tgz"
