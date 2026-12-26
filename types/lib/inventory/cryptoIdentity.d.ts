@@ -104,6 +104,16 @@ export { KEY_NAMES_BY_OID, SIGNATURE_NAMES_BY_OID };
  */
 export declare function buildAlgorithmBomRef(name: string, oid: string, parameterSetId?: string): string;
 /**
+ * The short form a curve contributes to a classical EC name and ref: P256
+ * for the NIST prime curves, otherwise the registry name (secp256k1,
+ * brainpoolP256r1). SM2 is its own algorithm, not a curve suffix.
+ *
+ * @param {string} [curveOid] named-curve OID from a DER walk
+ * @param {string} [curveName] curve name a producer saw, when it has no OID
+ * @returns {string|undefined} short name, or undefined when unknown or SM2
+ */
+export declare function curveShortName(curveOid?: string, curveName?: string): string | undefined;
+/**
  * Name a classical key algorithm the way the BOM model requires, from the
  * SPKI OID and the parameters the producer saw, never from a platform name
  * for an algorithm it may not know. Post-quantum names come from the shared
