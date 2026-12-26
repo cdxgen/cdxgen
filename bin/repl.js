@@ -25,6 +25,7 @@ import {
   safeWriteSync,
 } from "../lib/ecosystems/utils.js";
 import { detectBomFormat, isSpdxJsonLd } from "../lib/inventory/bomUtils.js";
+import { flattenComponents } from "../lib/inventory/componentTree.js";
 import {
   formatReadLossNotice,
   loadBomForAnalysis,
@@ -1493,7 +1494,9 @@ cdxgenRepl.defineCommand("cryptos", {
   help: "print the components of type cryptographic-asset as a table",
   action() {
     if (sbom) {
-      printTable(sbom, ["cryptographic-asset"]);
+      printTable({ ...sbom, components: flattenComponents(sbom.components) }, [
+        "cryptographic-asset",
+      ]);
     } else {
       console.log(
         "⚠ No BOM is loaded. Use .import command to import an existing BOM",
