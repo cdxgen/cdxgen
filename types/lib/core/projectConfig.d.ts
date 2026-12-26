@@ -34,6 +34,29 @@ export declare const OPERATOR_ONLY_OPTIONS: Set<string>;
  */
 export declare const PROJECT_CONFIG_OPTION_ALIASES: Map<string, string>;
 /**
+ * Split a config-supplied project type value into the individual types.
+ *
+ * @param {unknown} value `type` value from a config file or the command line
+ * @returns {string[]} trimmed, non-empty project types
+ */
+export declare function projectTypeList(value: unknown): string[];
+/**
+ * List the project type names cdxgen dispatches on, without the versioned forms
+ * such as ruby3.4.1 or gradle8.14.
+ *
+ * @returns {Set<string>} known names
+ */
+export declare function knownProjectTypeNames(): Set<string>;
+/**
+ * Determine whether cdxgen knows a project type by the exact name given.
+ * cdxgen matches project types case-sensitively, and a name it does not know
+ * makes it scan for every ecosystem while later stages still see the name.
+ *
+ * @param {string} type project type from a config file or the command line
+ * @returns {boolean} true for a project type cdxgen dispatches on
+ */
+export declare function isKnownProjectType(type: string): boolean;
+/**
  * Apply the trust boundary between cdxgen and the directory it is scanning.
  *
  * A config file lives in the tree under analysis, so it is attacker-controlled

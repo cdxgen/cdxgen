@@ -133,6 +133,19 @@ export declare function createBomForProjectType(path: string, options: Object, p
     viaMultiType: boolean;
 }): Promise<Object>;
 /**
+ * Say in one line why a submission to Dependency-Track failed.
+ *
+ * @param {Error & {code?: string, response?: {statusCode?: number, body?: unknown}}} error What submitBom() threw
+ * @returns {string} The status and the server's answer, or the connection error
+ */
+export declare function describeSubmissionFailure(error: Error & {
+    code?: string;
+    response?: {
+        statusCode?: number;
+        body?: unknown;
+    };
+}): string;
+/**
  * Method to submit the generated bom to dependency-track or cyclonedx server
  *
  * @param {Object} args CLI args

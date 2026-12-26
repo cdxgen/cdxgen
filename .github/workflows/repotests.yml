@@ -2955,8 +2955,8 @@ jobs:
           # validation. The BOM carries no dependency graph, so the
           # scorecard controls that expect one are not part of this check.
           mkdir -p "$RUNNER_TEMP/signal-vm/gradle" "$RUNNER_TEMP/kotlin-vm/gradle"
-          curl -fsSL -o "$RUNNER_TEMP/signal-vm/gradle/verification-metadata.xml" https://raw.githubusercontent.com/signalapp/Signal-Android/515db93fb48206d63406cbfb48c5816f6af1d9e2/gradle/verification-metadata.xml
-          curl -fsSL -o "$RUNNER_TEMP/kotlin-vm/gradle/verification-metadata.xml" https://raw.githubusercontent.com/JetBrains/kotlin/c1a2c8dbd26066d241a13c0b6e00084b4822a8f7/gradle/verification-metadata.xml
+          curl -fsSL --retry 5 -o "$RUNNER_TEMP/signal-vm/gradle/verification-metadata.xml" https://raw.githubusercontent.com/signalapp/Signal-Android/515db93fb48206d63406cbfb48c5816f6af1d9e2/gradle/verification-metadata.xml
+          curl -fsSL --retry 5 -o "$RUNNER_TEMP/kotlin-vm/gradle/verification-metadata.xml" https://raw.githubusercontent.com/JetBrains/kotlin/c1a2c8dbd26066d241a13c0b6e00084b4822a8f7/gradle/verification-metadata.xml
           for project in signal-vm kotlin-vm; do
             printf 'plugins { id '"'"'java'"'"' }\n' > "$RUNNER_TEMP/$project/build.gradle"
             printf 'rootProject.name = "%s"\n' "$project" > "$RUNNER_TEMP/$project/settings.gradle"
