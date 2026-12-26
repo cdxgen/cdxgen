@@ -71,6 +71,19 @@ not fire PQC-001: IR 8547 section 3.2.1 approves a composite with one
 approved input, and the constituent is marked
 `cdx:crypto:pqc:hybridConstituent`.
 
+A BOM from another tool may name its key exchange only as strings in
+`protocolProperties.cipherSuites[].tlsGroups`, with no component for the
+group. Those groups are classified on read too, for `tls`, `dtls` and `quic`
+protocols alike. A classical group that no algorithm component stands for is
+reported by PQC-001 on the protocol
+(`cdx:crypto:pqc:vulnerableGroups`), a protocol whose stated groups are all
+classical is listed by `.pqc tls`, and PQC-004, PQC-005 and PQC-010 read the
+list as well. A stated classical group also counts as a use of the matching
+algorithm component, so the classical half of a hybrid is not exempt when the
+protocol offers it on its own. A name no table recognises is not guessed at:
+the report lists it as not assessed. PQC-003 reads configuration files only
+and does not use `tlsGroups`.
+
 ## 3. Post-quantum CAs
 
 Certificates are inventoried with subject, issuer, validity, signature
@@ -230,6 +243,10 @@ Progress between releases is a diff, not a new inventory:
 cdxi> .pqcdiff old-cbom.json
 cdxi> .cryptocsv
 ```
+
+The diff matches assets by identity and reports changed migration facts,
+including the stated TLS groups, signature schemes, cipher suite names and
+IKEv2 key-exchange group numbers of a protocol.
 
 ## 7. Certificates the algorithm tables cannot assess
 

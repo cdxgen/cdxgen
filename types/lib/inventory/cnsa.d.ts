@@ -26,6 +26,7 @@
  * either spec version.
  */
 export declare const CNSA_STATUS_PROPERTY = "cdx:crypto:cnsa:status";
+export declare const CNSA_GROUPS_OUTSIDE_PROPERTY = "cdx:crypto:cnsa:groupsOutside";
 /**
  * The CNSA status of one cryptographic-asset component: `cnsa-2.0`,
  * `cnsa-1.0` or `outside-cnsa`, or undefined when no data row decides it.
@@ -44,7 +45,9 @@ export declare function cnsaStatus(component: object, algorithmsByRef?: Map<stri
  * row decides. A status the component already carries is removed and
  * computed again, so a foreign BOM cannot hand-write its own and a second
  * run gives the same result as the first; an asset no row decides is left
- * without one.
+ * without one. A protocol asset whose tlsGroups name a group outside both
+ * suites that no component reports gains `cdx:crypto:cnsa:groupsOutside`,
+ * recomputed in the same way.
  *
  * @param {Object} bomJson The BOM model postProcess works on
  * @returns {Object} The same BOM with the status properties added
