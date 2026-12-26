@@ -193,10 +193,16 @@
     "componentType": "data"
   },
   "systemd_units": {
-    "query": "SELECT id as name, active_state as version, description, load_state, sub_state, unit_file_state, user, fragment_path, source_path FROM systemd_units;",
-    "description": "Systemd unit state and execution source inventory.",
+    "query": "SELECT systemd_units.id as name, systemd_units.active_state as version, systemd_units.description, systemd_units.load_state, systemd_units.sub_state, systemd_units.unit_file_state, systemd_units.user, systemd_units.fragment_path, systemd_units.source_path, hash.sha1, hash.sha256 FROM systemd_units LEFT JOIN hash ON hash.path = systemd_units.fragment_path;",
+    "description": "Systemd unit state and execution source inventory, with the hashes of each unit file.",
     "purlType": "swid",
     "componentType": "application"
+  },
+  "anacron_temp_files": {
+    "query": "SELECT file.filename as name, file.path as description, file.path, file.uid, file.gid, file.mode, file.size, file.mtime, hash.sha1, hash.sha256 FROM file LEFT JOIN hash ON hash.path = file.path WHERE file.path LIKE '/tmp/anacron-%' AND file.type = 'regular';",
+    "description": "Temporary files at the path the anacron backdoor (CVE-2026-159651) reads its payload from, with their hashes.",
+    "purlType": "swid",
+    "componentType": "data"
   },
   "etc_services": {
     "query": "SELECT * FROM etc_services;",

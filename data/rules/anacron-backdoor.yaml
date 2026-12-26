@@ -1,0 +1,89 @@
+# anacron backdoor rules
+# Category: anacron-backdoor
+# CVE-2026-159651: anacron 2.3-46 to 2.3-53, including 2.3-50ubuntu1 in Ubuntu
+# 26.10, runs a 4096-byte file from /tmp as root when its SHA-256 equals a
+# value hardcoded in the binary. Fixed in 2.3-53.1 and 2.3-50ubuntu1.1.
+# https://security-tracker.debian.org/tracker/CVE-2026-159651
+# https://gist.github.com/mbacarella/673e8d9f2a0a1e929a4f9a358545e9c8
+
+- id: ANACRON-001
+  name: "Backdoored anacron package installed"
+  description: "anacron 2.3-46 to 2.3-53 contains a local backdoor that runs a matching /tmp file as root."
+  severity: critical
+  category: anacron-backdoor
+  dry-run-support: full
+  # The version may carry a rebuild or derivative suffix. The lookaheads
+  # exclude fixed versions: 2.3-53.1, 2.3-53.1ubuntu1 and 2.3-50ubuntu1.1.
+  condition: |
+    components[
+      name = 'anacron'
+      and $startsWith(purl, 'pkg:deb/')
+      and $match($safeStr(version), /^2\.3-(4[6-9]|5[0-3])(?![0-9.])(?!ubuntu[0-9]+\.[0-9])/)
+    ]
+  location: |
+    {
+      "bomRef": $."bom-ref",
+      "purl": purl
+    }
+  message: "anacron {{ version }} contains the CVE-2026-159651 backdoor ({{ purl }})"
+  mitigation: "Upgrade anacron to 2.3-53.1 or later, or to 2.3-50ubuntu1.1 on Ubuntu 26.10, or remove it. Rebuild affected images. Before cleaning a host, preserve any /tmp/anacron-* files: the backdoor mutes its own logging, so quiet logs do not show that it was never used."
+  evidence: |
+    {
+      "version": version,
+      "purl": purl
+    }
+
+- id: ANACRON-002
+  name: "anacron backdoor payload present"
+  description: "A file whose SHA-256 is the value hardcoded in the backdoor is the payload that anacron runs as root."
+  severity: critical
+  category: anacron-backdoor
+  dry-run-support: full
+  # Matches a payload that has not been used. The backdoor appends the job's
+  # output to the file it ran, which changes the digest; ANACRON-003 covers
+  # that case.
+  condition: |
+    components[
+      hashes[alg = 'SHA-256' and $lowercase(content) = 'd7f2db3b224f3a5fe4365534d3c64bbf893f5329beabd698d3c65fb93964d01d']
+      or $lowercase($nullSafeProp($, 'sha256')) = 'd7f2db3b224f3a5fe4365534d3c64bbf893f5329beabd698d3c65fb93964d01d'
+    ]
+  location: |
+    {
+      "bomRef": $."bom-ref",
+      "purl": purl
+    }
+  message: "'{{ name }}' matches the SHA-256 of the CVE-2026-159651 backdoor payload"
+  mitigation: "Treat the host as compromised: isolate it, preserve the file with its timestamps and owner, and start incident response. Do not run the file or post it in public. It gives root on every host that still has an affected anacron, so share it only privately with your distribution's security team."
+  evidence: |
+    {
+      "path": $firstNonEmpty($prop($, 'internal:SrcFile'), $prop($, 'path'), name)
+    }
+
+- id: ANACRON-003
+  name: "Suspicious file at the anacron backdoor's trigger path"
+  description: "A file of 4096 bytes or more at /tmp/anacron-XXXXXXX that root does not own can be a backdoor payload, including one that already ran and had output appended to it."
+  severity: high
+  category: anacron-backdoor
+  dry-run-support: none
+  condition: |
+    components[
+      $prop($, 'cdx:osquery:category') = 'anacron_temp_files'
+      and $match($nullSafeProp($, 'path'), /^\/tmp\/anacron-[A-Za-z0-9]{7}$/)
+      and $hasProp($, 'uid')
+      and $nullSafeProp($, 'uid') != '0'
+      and $safeNumber($prop($, 'size')) >= 4096
+    ]
+  location: |
+    {
+      "bomRef": $."bom-ref"
+    }
+  message: "'{{ $prop($, 'path') }}' ({{ $prop($, 'size') }} bytes, uid {{ $prop($, 'uid') }}) is at the path the CVE-2026-159651 backdoor reads its payload from"
+  mitigation: "Preserve the file, then compare the SHA-256 of its first 4096 bytes (head -c 4096 FILE | sha256sum) with d7f2db3b224f3a5fe4365534d3c64bbf893f5329beabd698d3c65fb93964d01d. On a match, treat the host as compromised and share the file only privately with your distribution's security team."
+  evidence: |
+    {
+      "path": $prop($, 'path'),
+      "size": $prop($, 'size'),
+      "uid": $prop($, 'uid'),
+      "modified": $prop($, 'mtime'),
+      "sha256": $prop($, 'sha256')
+    }
