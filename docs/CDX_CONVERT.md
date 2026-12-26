@@ -239,8 +239,11 @@ See [HBOM.md](HBOM.md#cyclonedx-20-output).
 
 `--fail-on-loss` exits 2, before writing, when a 1.x or SPDX target lacks
 something the read losses name, when the 2.0 render drops a value or a 2.0
-to 2.0 conversion lacks one, or when a CycloneDX version conversion drops a
-field path.
+to 2.0 conversion lacks one, when a CycloneDX version conversion drops a
+field path, or when the output leaves out a dependency reference. That is the
+case for a reference that names no component of the document, and for every
+`provides` reference in an SPDX export, since SPDX has no equivalent. The
+number of references left out is printed with or without the option.
 
 Output is schema-validated unless `--no-validate` is passed. cdxgen bundles
 CycloneDX schemas for `1.6`, `1.7`, and `2.0`; converting to any other version
@@ -407,6 +410,8 @@ builder-issued build ids or build times in the formulation.
 - directory auto-creation for output paths
 - preservation of key compliance metadata in extension fields, including
   authors, publisher, maintainers, tags, and a copy of the licenses
+- preservation of the `cryptoProperties` of a cryptographic asset in the same
+  extension fields, which cdxgen reads back when it opens the SPDX file
 
 ## Limitations
 

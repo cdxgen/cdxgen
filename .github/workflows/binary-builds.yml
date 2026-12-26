@@ -149,12 +149,12 @@ jobs:
       # native image, and that jar is class-file version 67 (Java 23). The
       # runner images default to JDK 21, which cannot load it, so the atom
       # smoke test below needs a JDK of its own. 23 is the version the payload
-      # requires, and Liberica publishes it for windows/aarch64 too.
+      # requires. Corretto has no build for windows/aarch64, Liberica does.
       - name: Use Java
         if: ${{ matrix.os != 'linux' }}
         uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880  # v6.3.0
         with:
-          distribution: 'liberica'
+          distribution: ${{ matrix.runner == 'windows-11-arm' && 'liberica' || 'corretto' }}
           java-version: '23'
       - name: Route Maven Central through Google's mirror
         if: runner.environment == 'github-hosted'

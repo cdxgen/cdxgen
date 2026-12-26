@@ -113,15 +113,6 @@ export declare function classifyPqcCryptoAsset(component: object, algorithmsByRe
     minimumKeySize?: number;
 } | undefined;
 /**
- * Every component of a components array and of the `components` nested in
- * them, depth first, parents before their children.
- *
- * @param {Object[]} components A components array; anything else is empty
- * @param {Object[]} [into] The array to append to
- * @returns {Object[]} The flattened components
- */
-export declare function flattenComponents(components: Object[], into?: Object[]): Object[];
-/**
  * The cryptographic-asset components of a BOM, nested ones included.
  *
  * @param {Object} bomJson A BOM
@@ -186,8 +177,8 @@ export declare function applyPqcReplacementProperties(bomJson: Object): Object;
 export declare function applyPqcComponentProperties(bomJson: Object): Object;
 /**
  * The bom-refs a cryptographic asset names in its cryptoProperties: the
- * algorithms of its cipher suites, its algorithmRef and other `*Ref`
- * fields, and its relatedCryptographicAssets entries.
+ * algorithms of its cipher suites and IKEv2 transforms, its algorithmRef and
+ * other `*Ref` fields, and its relatedCryptographicAssets entries.
  *
  * @param {Object} component A component
  * @returns {string[]} The referenced bom-refs, in document order
@@ -214,10 +205,12 @@ export declare function isHybridCombiner(component: Object): boolean;
  * read the mark and stay silent on it.
  *
  * A use is a `dependsOn` entry of the dependency graph, a cipher suite's
- * algorithms, an `algorithmRef` or other `*Ref` field, and a
- * relatedCryptographicAssets entry. A `provides` entry is not a use:
- * CycloneDX 1.7 states that a component which implements another component
- * does not imply that the implementation is in use, so a library that
+ * algorithms or IKEv2 transform, an `algorithmRef` or other `*Ref` field, a
+ * relatedCryptographicAssets entry, and a classical group a protocol states
+ * in its cipher suites' tlsGroups, which uses the component of that group.
+ * A `provides` entry is not a use: CycloneDX 1.7 states that a component
+ * which implements another component does not imply that the implementation
+ * is in use, so a library that
  * provides x25519, or that provides the combiner, does not by that edge
  * alone count as using either one (#5057). One use from anything but a
  * qualifying combiner (a TLS 1.2 protocol that depends on x25519 directly)

@@ -71,6 +71,10 @@ jobs:
       - name: Install dependencies
         if: startsWith(github.ref, 'refs/tags/')
         run: pnpm install:frozen
+      - name: Compact the data files
+        # Both packages below are published from this checkout.
+        if: startsWith(github.ref, 'refs/tags/')
+        run: node ci/compact-data-files.js
       - name: JSR package size check
         # JSR rejects a package over 20 MiB only at upload time. Checking
         # before the npm publish keeps an oversized package from leaving npm
