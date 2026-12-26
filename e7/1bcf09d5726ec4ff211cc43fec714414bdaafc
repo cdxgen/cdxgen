@@ -1,0 +1,23 @@
+lib/cli/bomAssembly.js
+  s_292d24df4505a8::t_54744a861a7c50 1293-1297,1303-1304,1306-1309,1311-1320
+lib/cli/bomAssembly.poku.js
+  s_292d24df4505a8::t_79450a4e685f9e 1562-1612
+test/repotests/fetch-license-smoke/expected/fetch-license.json
+  s_292d24df4505a8::t_7d535ab27e31a9 24-31,131-138
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "e71bcf09d5726ec4ff211cc43fec714414bdaafc",
+  "prompts": {},
+  "sessions": {
+    "s_292d24df4505a8": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c5fe184a-e39c-43bb-8ec5-4c323286afaa",
+        "model": "unknown"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
