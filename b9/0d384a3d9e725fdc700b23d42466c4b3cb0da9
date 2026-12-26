@@ -1,0 +1,32 @@
+lib/managers/binary.poku.js
+  s_84869d4d4a1b81::t_2906c8f2fc5527 1731,1883,1986,2127,2335,3882,4111,4324,4409,4467,4555,4664,5161,5331
+  s_84869d4d4a1b81::t_11f8dbffb0f137 5248
+lib/managers/docker.poku.js
+  s_84869d4d4a1b81::t_11f8dbffb0f137 4143,4153-4154
+data/queries.json
+  s_84869d4d4a1b81::t_60b95ab909f8d6 196-197,201-205
+  s_84869d4d4a1b81::t_336b8ca95075dc 206
+lib/managers/binary.js
+  s_84869d4d4a1b81::t_60b95ab909f8d6 4038,5853,5866
+  s_84869d4d4a1b81::t_e13edebcb9b329 5840-5841
+lib/managers/docker.js
+  s_84869d4d4a1b81::t_60b95ab909f8d6 1920-1922
+docs/OBOM_LESSONS.md
+  s_84869d4d4a1b81::t_11f8dbffb0f137 33
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "b90d384a3d9e725fdc700b23d42466c4b3cb0da9",
+  "prompts": {},
+  "sessions": {
+    "s_84869d4d4a1b81": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "45dff2e1-414a-47df-ac35-e768a747bc65",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
