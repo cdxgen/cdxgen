@@ -963,6 +963,40 @@ component and CBS-007 show the policy that replaces it. A source scan does
 not follow includes, because an absolute path there names the scanning
 host's own files.
 
+The `effectiveKeyExchange` of a server file follows what the server loads.
+A version ceiling below TLS 1.3 is classical. Otherwise the file's own group
+list decides, then a list it inherits from another file, then the list of
+`openssl.cnf`, then the default of the system OpenSSL or LibreSSL package.
+nginx inherits `ssl_ecdh_curve` and `ssl_conf_command Groups` from the `http`
+block, or from the top level of a file under `conf.d`, `http.d` or
+`sites-enabled`; a list of one `server`, `stream` or `mail` block is not
+inherited. Apache inherits `SSLOpenSSLConfCmd Groups` set outside every
+`<VirtualHost>`, and HAProxy `ssl-default-bind-curves` and
+`ssl-default-server-curves`. Lists are inherited only within one server's
+configuration directory.
+
+OpenSSL drops an `openssl.cnf` list as a whole for one name it does not know
+(`P256` for `P-256`), and keeps its default. From 3.3 a name with `?` in
+front is only skipped. Which names exist depends on the release: the ML-KEM
+groups, `*`, `-`, `/`, `DEFAULT` and case-insensitive names exist from 3.5.
+The component of a dropped list carries
+`cdx:crypto:tls:configuredGroupsIgnored` and is not reported by CBS-007.
+Groups an external provider such as oqsprovider adds are not known to
+cdxgen.
+
+Nothing is claimed for a server when inherited lists or `openssl.cnf` files
+disagree, when a file of an `*-available` directory that no link enables
+would change the answer, when `openssl.cnf` sets `MaxProtocol` below TLS 1.3
+and the server file states no versions, or when the OpenSSL release is
+unknown and matters. In a BOM of several images (several operating systems,
+distributions or container images) nothing is inherited across files, and a
+library default is claimed only when the libraries agree and no
+`openssl.cnf` has a list.
+
+A distribution's `haproxy` package inherits the default of the OpenSSL
+package it depends on directly. The `haproxy` row of the default table
+applies to `haproxy-awslc` and to a package that depends on AWS-LC.
+
 **Observed handshakes.** A traced run's egress proxy reads the cleartext
 hellos of each tunnel, so the `dynamic-<host>-<port>` service carries what
 the client actually offered (`cdx:crypto:tls:offeredGroups`,

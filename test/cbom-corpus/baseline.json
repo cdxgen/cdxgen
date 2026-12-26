@@ -582,21 +582,7 @@
       "case": "planted-code-python",
       "variant": "default",
       "type": "missed",
-      "key": "alg-aes-256-gcm-app-py-22",
-      "reason": "atom's crypto flows give no asset for this use."
-    },
-    {
-      "case": "planted-code-python",
-      "variant": "default",
-      "type": "missed",
       "key": "alg-ecdsa-sha256-app-py-18",
-      "reason": "atom's crypto flows give no asset for this use."
-    },
-    {
-      "case": "planted-code-python",
-      "variant": "default",
-      "type": "missed",
-      "key": "alg-rsa-2048-app-py-11",
       "reason": "atom's crypto flows give no asset for this use."
     },
     {
@@ -624,6 +610,14 @@
       "case": "planted-code-python",
       "variant": "default",
       "type": "partial",
+      "key": "alg-aes-256-gcm-app-py-22",
+      "detail": "line: expected 22, found 24; name: expected AES256GCM, found AESGCM; oid: expected 2.16.840.1.101.3.4.1.46, found none",
+      "reason": "atom gives no node for generate_key, so AES-GCM is read from the encrypt call, where the key size is not stated."
+    },
+    {
+      "case": "planted-code-python",
+      "variant": "default",
+      "type": "partial",
       "key": "alg-ec-p256-app-py-17",
       "detail": "curve: expected P256, found none; oid: expected 1.2.840.10045.2.1, found 1.2.840.10045.3.1.7",
       "reason": "The EC key carries the OID of the curve instead of id-ecPublicKey, and no curve field."
@@ -632,9 +626,9 @@
       "case": "planted-code-python",
       "variant": "default",
       "type": "partial",
-      "key": "alg-sha-256-app-py-12",
-      "detail": "function: expected digest, found sign",
-      "reason": "atom merges the functions of every use of SHA-256, so the digest reads as a signature."
+      "key": "alg-rsa-2048-app-py-11",
+      "detail": "function: expected keygen, found encrypt; line: expected 11, found 13; name: expected RSA2048, found RSA; parameterSet: expected 2048, found none",
+      "reason": "atom gives no node for generate_private_key, so RSA is read from the encrypt call, without a key size."
     },
     {
       "case": "planted-code-python",
@@ -756,13 +750,6 @@
       "key": "tls-version-1-3-etc-planted-openssl-cnf",
       "detail": "line: expected 10, found 11",
       "reason": "A protocol component has one source line, so MinProtocol is located at the Groups line."
-    },
-    {
-      "case": "py-negatives",
-      "variant": "default",
-      "type": "missed",
-      "key": "alg-pbkdf2-app-py-12",
-      "reason": "atom's crypto flows give no asset for this use."
     },
     {
       "case": "qkd-good",

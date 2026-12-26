@@ -50,6 +50,8 @@
  * depends on in the BOM dependency graph decides; without that link the
  * system packages decide only when they all give the same default. A
  * distribution nodejs package inherits only through the dependency graph.
+ * A distribution haproxy package inherits only from a package it depends on
+ * directly; the haproxy entry of the data file is for AWS-LC builds.
  */
 /**
  * Whether a toolchain carries the crypto/tls change the Go team shipped in
@@ -121,9 +123,11 @@ export declare function applyTlsKeyExchangeDefaults(bomJson: Object): Object;
  * server's configured list, and a server configuration decides its protocol
  * component and never a client's default. Within a role, observed beats
  * configured beats default, and a configured-or-observed class that differs
- * from the single unambiguous library default in the same BOM is reported
- * with `effectiveConflict=true`. With several different defaults present no
- * default is guessed between them.
+ * from the unambiguous default of the library concerned is reported with
+ * `effectiveConflict=true`. With several different defaults present no
+ * default is guessed between them. How a TLS configuration component takes a
+ * list from another file is resolveTlsKeyExchange's; `effectiveFrom` then
+ * names that file.
  *
  * @param {Object} bomJson The BOM model postProcess works on
  * @returns {Object} The same BOM with effective properties added
