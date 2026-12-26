@@ -113,7 +113,7 @@ jobs:
       - name: Set up JDK ${{ matrix.java-version }}
         uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880  # v6.3.0
         with:
-          distribution: 'liberica'
+          distribution: 'corretto'
           java-version: ${{ matrix.java-version }}
       - name: Route Maven Central through Google's mirror
         if: runner.environment == 'github-hosted'
@@ -1326,7 +1326,7 @@ jobs:
       - name: Set up JDK
         uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880  # v6.3.0
         with:
-          distribution: 'liberica'
+          distribution: 'corretto'
           java-version: '21'
       - name: Route Maven Central through Google's mirror
         if: runner.environment == 'github-hosted'
@@ -1816,7 +1816,7 @@ jobs:
       - name: Set up JDK
         uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880  # v6.3.0
         with:
-          distribution: 'liberica'
+          distribution: 'corretto'
           java-version: '21'
       - name: Route Maven Central through Google's mirror
         if: runner.environment == 'github-hosted'
@@ -1948,7 +1948,7 @@ jobs:
       - name: Set up JDK
         uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880  # v6.3.0
         with:
-          distribution: 'liberica'
+          distribution: 'corretto'
           java-version: '21'
       - name: Route Maven Central through Google's mirror
         if: runner.environment == 'github-hosted'
@@ -2033,7 +2033,7 @@ jobs:
       - name: Set up JDK
         uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880  # v6.3.0
         with:
-          distribution: 'liberica'
+          distribution: 'corretto'
           java-version: '25'
       - name: Route Maven Central through Google's mirror
         if: runner.environment == 'github-hosted'
@@ -2090,7 +2090,7 @@ jobs:
       - name: Set up JDK ${{ matrix.java-version }}
         uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880  # v6.3.0
         with:
-          distribution: 'liberica'
+          distribution: 'corretto'
           java-version: ${{ matrix.java-version }}
       - name: Route Maven Central through Google's mirror
         if: runner.environment == 'github-hosted'
@@ -2849,7 +2849,7 @@ jobs:
       - name: Set up JDK
         uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880  # v6.3.0
         with:
-          distribution: 'liberica'
+          distribution: 'corretto'
           java-version: '21'
       - name: Route Maven Central through Google's mirror
         if: runner.environment == 'github-hosted'
@@ -2986,7 +2986,7 @@ jobs:
       - name: Set up JDK
         uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880  # v6.3.0
         with:
-          distribution: 'liberica'
+          distribution: 'corretto'
           java-version: '21'
       - name: Route Maven Central through Google's mirror
         if: runner.environment == 'github-hosted'
@@ -3060,7 +3060,7 @@ jobs:
       - name: Set up JDK ${{ matrix.java-version }}
         uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880  # v6.3.0
         with:
-          distribution: 'liberica'
+          distribution: 'corretto'
           java-version: ${{ matrix.java-version }}
       - name: Route Maven Central through Google's mirror
         if: runner.environment == 'github-hosted'
@@ -3317,7 +3317,7 @@ jobs:
       - name: Setup java
         uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880  # v6.3.0
         with:
-          distribution: liberica
+          distribution: 'corretto'
           java-version: 21
       - name: Route Maven Central through Google's mirror
         if: runner.environment == 'github-hosted'

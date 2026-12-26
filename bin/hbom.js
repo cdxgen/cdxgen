@@ -24,6 +24,11 @@ import {
   setDryRunMode,
 } from "../lib/ecosystems/utils.js";
 import { getOutputDirectory } from "../lib/helpers/exportUtils.js";
+import {
+  formatReadLossNotice,
+  loadBomForAnalysis,
+  thoughtLogReadLosses,
+} from "../lib/inventory/cyclonedx20.js";
 import { printActivitySummary } from "../lib/inventory/display.js";
 import {
   ensureNoMixedHbomProjectTypes,
@@ -351,7 +356,16 @@ async function loadBomFromInputFile(inputFile) {
     );
     return readBinary(inputFile, true);
   }
-  return JSON.parse(readFileSync(inputFile, { encoding: "utf8" }));
+  // A CycloneDX 2.0 document is summarised from its 1.x-shaped model.
+  const { internalBom, losses } = loadBomForAnalysis(
+    JSON.parse(readFileSync(inputFile, { encoding: "utf8" })),
+  );
+  if (losses.length) {
+    // Standard output carries the report, which may be read as JSON.
+    console.error(formatReadLossNotice(losses));
+    thoughtLogReadLosses(hbomCommandName, losses);
+  }
+  return internalBom;
 }
 
 function printHbomDiagnosticsReport(bomJson) {

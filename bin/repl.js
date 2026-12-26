@@ -24,7 +24,8 @@ import {
   safeMkdtempSync,
   safeWriteSync,
 } from "../lib/ecosystems/utils.js";
-import { isSpdxJsonLd } from "../lib/inventory/bomUtils.js";
+import { detectBomFormat, isSpdxJsonLd } from "../lib/inventory/bomUtils.js";
+import { flattenComponents } from "../lib/inventory/componentTree.js";
 import {
   formatReadLossNotice,
   loadBomForAnalysis,
@@ -126,6 +127,65 @@ const getBomDocument = () => {
   return importedBom20 ?? renderCycloneDx20(sbom);
 };
 const getInteractiveBom = () => toCycloneDxLikeBom(sbom);
+
+/**
+ * Read a BOM document into the shape the pivots use: a CycloneDX 2.0 document
+ * becomes the 1.x-shaped model, any other document is kept as it is.
+ *
+ * @param {object} document Parsed BOM document, or undefined
+ * @returns {{document: object, model: object, is20: boolean, losses: Array<object>}}
+ */
+const readBomDocument = (document) => {
+  const { internalBom, losses, specVersion } = loadBomForAnalysis(document);
+  return {
+    document,
+    model: internalBom,
+    is20: specVersion === "2.0" && internalBom !== document,
+    losses,
+  };
+};
+
+/** Parse a JSON BOM file. */
+const readJsonBomFile = (filePath) =>
+  JSON.parse(readFileSync(filePath, "utf-8"));
+
+/**
+ * Parse a protobuf BOM file. Only this format is awaited: a JSON file is read
+ * without yielding, so a command typed after it sees the result.
+ *
+ * @param {string} filePath Path of the file
+ * @returns {Promise<object>} The parsed document
+ */
+const readProtoBomFile = async (filePath) => {
+  const { readBinary } = await importProtobomModule(
+    "cdxi",
+    "protobuf BOM input",
+  );
+  const document = readBinary(filePath, true);
+  if (!document) {
+    throw new Error("the file does not exist");
+  }
+  return document;
+};
+
+/** Print the notice for a 2.0 document that was not read completely. */
+const noteReadLosses = (losses, filePath) => {
+  if (!losses.length) {
+    return;
+  }
+  const subject = filePath ? `${filePath}: ` : "";
+  console.log(`ℹ ${subject}${formatReadLossNotice(losses)}`);
+  thoughtLogReadLosses("cdxi", losses);
+};
+
+/** Make a BOM document the current BOM of the session. */
+const setCurrentBom = (document) => {
+  const { model, is20, losses } = readBomDocument(document);
+  sbom = model;
+  sbomIs20 = is20;
+  importedBom20 = is20 ? document : undefined;
+  noteReadLosses(losses);
+};
 
 function getContainerRegistryHost(reference) {
   const trimmedReference = `${reference || ""}`.trim().toLowerCase();
@@ -585,18 +645,14 @@ export const importSbom = async (sbomOrPath) => {
   }
   if (importTarget.endsWith(".json") && safeExistsSync(importTarget)) {
     try {
-      const importedBom = JSON.parse(readFileSync(importTarget, "utf-8"));
-      // A CycloneDX 2.0 document is read into the 1.x internal model so the
-      // pivots below keep working; the number of read losses is noted once.
-      const { internalBom, losses, specVersion } =
-        loadBomForAnalysis(importedBom);
-      sbom = internalBom;
-      sbomIs20 = specVersion === "2.0" && internalBom !== importedBom;
-      importedBom20 = sbomIs20 ? importedBom : undefined;
-      if (losses.length) {
-        console.log(`ℹ ${formatReadLossNotice(losses)}`);
-        thoughtLogReadLosses("cdxi", losses);
+      const document = readJsonBomFile(importTarget);
+      if (detectBomFormat(document) === "unknown") {
+        console.log(
+          `⚠ ${importTarget} is not a CycloneDX or SPDX BOM, so it was not imported.`,
+        );
+        return;
       }
+      setCurrentBom(document);
       let bomType = "SBOM";
       if (isSpdxJsonLd(sbom)) {
         bomType = "SPDX";
@@ -642,20 +698,18 @@ export const importSbom = async (sbomOrPath) => {
       );
     }
   } else if (isProtoBomPath(importTarget) && safeExistsSync(importTarget)) {
-    const { readBinary } = await importProtobomModule(
-      "cdxi",
-      "protobuf BOM input",
-    );
-    sbom = readBinary(importTarget, true);
-    sbomIs20 = false;
-    importedBom20 = undefined;
-    printSummary(sbom);
+    try {
+      setCurrentBom(await readProtoBomFile(importTarget));
+      printSummary(sbom);
+    } catch (e) {
+      console.log(
+        `⚠ Unable to import the BOM from ${importTarget} due to ${e}`,
+      );
+    }
   } else if (isSupportedSbomRegistryReference(importTarget)) {
     try {
       addImageScanTarget(importTarget);
-      sbom = await getBomWithOras(importTarget);
-      sbomIs20 = false;
-      importedBom20 = undefined;
+      setCurrentBom(await getBomWithOras(importTarget));
       if (sbom) {
         printSummary(sbom);
       } else {
@@ -725,6 +779,28 @@ cdxgenRepl.displayPrompt = function (...promptArgs) {
   }
   return displayReplPrompt.apply(this, promptArgs);
 };
+// An error in a command is printed and the session goes on: the BOM a user has
+// loaded, or a long .create, must not be lost to a mistyped expression.
+const defineReplCommand = cdxgenRepl.defineCommand;
+cdxgenRepl.defineCommand = function (keyword, command) {
+  const failed = (replServer, error) => {
+    console.log(`⚠ .${keyword} failed: ${error?.message || error}`);
+    replServer.displayPrompt();
+  };
+  return defineReplCommand.call(this, keyword, {
+    ...command,
+    action(...args) {
+      try {
+        const result = command.action.apply(this, args);
+        return typeof result?.catch === "function"
+          ? result.catch((error) => failed(this, error))
+          : result;
+      } catch (error) {
+        failed(this, error);
+      }
+    },
+  });
+};
 if (historyFile) {
   cdxgenRepl.setupHistory(
     readEnvironmentVariable("CDXGEN_REPL_HISTORY") || historyFile,
@@ -759,9 +835,7 @@ cdxgenRepl.defineCommand("create", {
       createBom(sbomOrPath, createOptions),
     );
     if (bomNSData?.bomJson) {
-      sbom = bomNSData.bomJson;
-      sbomIs20 = false;
-      importedBom20 = undefined;
+      setCurrentBom(bomNSData.bomJson);
       console.log("✅ BOM imported successfully.");
       console.log("💭 Type .print to view the BOM as a table");
       console.log(
@@ -1449,7 +1523,9 @@ cdxgenRepl.defineCommand("cryptos", {
   help: "print the components of type cryptographic-asset as a table",
   action() {
     if (sbom) {
-      printTable(sbom, ["cryptographic-asset"]);
+      printTable({ ...sbom, components: flattenComponents(sbom.components) }, [
+        "cryptographic-asset",
+      ]);
     } else {
       console.log(
         "⚠ No BOM is loaded. Use .import command to import an existing BOM",
@@ -1516,7 +1592,7 @@ cdxgenRepl.defineCommand("pqc", {
 });
 cdxgenRepl.defineCommand("pqcdiff", {
   help: "compare the loaded CBOM with another CBOM file (.pqcdiff <old-bom.json>): crypto assets added, removed or changed since",
-  action(otherPath) {
+  async action(otherPath) {
     const interactiveBom = getInteractiveBom();
     if (!interactiveBom || !otherPath) {
       console.log(
@@ -1526,11 +1602,37 @@ cdxgenRepl.defineCommand("pqcdiff", {
       return;
     }
     try {
-      const otherBom = JSON.parse(readFileSync(otherPath, "utf-8"));
+      const otherDocument = isProtoBomPath(otherPath)
+        ? await readProtoBomFile(otherPath)
+        : readJsonBomFile(otherPath);
+      // Anything else holds no crypto assets, and comparing with it would
+      // report every asset of the loaded BOM as added.
+      if (detectBomFormat(otherDocument) === "unknown") {
+        console.log(
+          `⚠ ${otherPath} is not a CycloneDX or SPDX BOM, so nothing was compared.`,
+        );
+        this.displayPrompt();
+        return;
+      }
+      const { model, losses } = readBomDocument(otherDocument);
+      noteReadLosses(losses, otherPath);
+      const otherBom = toCycloneDxLikeBom(model);
+      // SPDX itself has no crypto assets. Only an export of cdxgen carries
+      // them, in its extension data.
+      if (
+        otherBom !== model &&
+        !otherBom.components.some((component) => component.cryptoProperties)
+      ) {
+        console.log(
+          `⚠ ${otherPath} is an SPDX document without crypto properties, so nothing was compared.`,
+        );
+        this.displayPrompt();
+        return;
+      }
       // Both sides are classified on read, so a foreign BOM that carries
       // no classification does not show every asset as changed.
       const diff = diffCboms(
-        classifyBomForPqcView(toCycloneDxLikeBom(otherBom)),
+        classifyBomForPqcView(otherBom),
         classifyBomForPqcView(interactiveBom),
       );
       console.log(
@@ -1759,6 +1861,10 @@ cdxgenRepl.defineCommand("update", {
   async action(updateSpec) {
     if (sbom) {
       if (!updateSpec) {
+        console.log(
+          "Usage: .update <location>|<update>, such as .update components[name = 'a']|{'scope': 'required'}",
+        );
+        this.displayPrompt();
         return;
       }
       if (!updateSpec.startsWith("|")) {
@@ -1770,12 +1876,19 @@ cdxgenRepl.defineCommand("update", {
       updateSpec = `$ ~> ${updateSpec}`;
       const expression = jsonata(updateSpec);
       const newSbom = await expression.evaluate(sbom);
-      if (newSbom && newSbom.components.length <= sbom.components.length) {
+      if (
+        newSbom &&
+        (newSbom.components?.length || 0) <= (sbom.components?.length || 0)
+      ) {
         sbom = newSbom;
         // The model changed, so a 2.0 import is rendered again on use.
         importedBom20 = undefined;
+        console.log("BOM updated successfully.");
+      } else {
+        console.log(
+          "⚠ The BOM was not updated: .update cannot add components.",
+        );
       }
-      console.log("BOM updated successfully.");
     } else {
       console.log(
         "⚠ No BOM is loaded. Use .import command to import an existing BOM",

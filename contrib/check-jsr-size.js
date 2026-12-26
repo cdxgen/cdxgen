@@ -8,6 +8,9 @@
 // fails above a budget set below the registry limit so that growth shows up
 // in a pull request instead of during a release.
 //
+// CI runs ci/compact-data-files.js first, as the release does. Without it, the
+// size printed here includes the indentation of the data files.
+//
 // Usage:
 //   node contrib/check-jsr-size.js            // exit 1 when over budget
 //   node contrib/check-jsr-size.js --top 20   // also list the 20 largest files

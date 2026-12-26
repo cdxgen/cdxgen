@@ -2,7 +2,8 @@
  * Convert an SPDX 3.x JSON-LD document into a CycloneDX-like BOM object.
  *
  * Maps `software_Package` and `software_File` graph elements to components and
- * `dependsOn` relationships to a dependency list. Input that is not SPDX
+ * `dependsOn` relationships to a dependency list. A crypto asset the SPDX
+ * export wrote is read back with its crypto properties. Input that is not SPDX
  * JSON-LD is returned unchanged.
  *
  * A relationship names its elements by `spdxId`, and each one is written out

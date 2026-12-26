@@ -370,7 +370,8 @@ a field two sightings state differently keeps the canonical value with the
 other recorded in a `cdx:crypto:divergence` property. A bom-ref that only
 differs in case is the same identity. Every reference to a ref that did not
 survive the merge is rewritten (`relatedCryptographicAssets`, `algorithmRef`,
-`signatureAlgorithmRef`, the protocol cipher suites, the dependency edges).
+`signatureAlgorithmRef`, `securedBy`, the protocol cipher suites, the IKEv2
+transforms, the dependency edges), in nested components too.
 Deep validation rejects a BOM whose crypto references do not resolve, and
 `contrib/check-cbom-invariants.mjs` checks the whole set of invariants over
 a BOM file.

@@ -107,6 +107,22 @@ export declare function tlsGroupConfigSource(filePath: string): string | undefin
  */
 export declare function normalizeGroupName(token: string): string;
 /**
+ * Whether a normalised name is a group of the alias table without ML-KEM.
+ *
+ * @param {string} name A name normalizeGroupName returned
+ * @returns {boolean} true for a known classical group
+ */
+export declare function isClassicalGroupName(name: string): boolean;
+/**
+ * The group name of one recorded TLS group: a hex (`0x11EC`) or decimal
+ * code point becomes its IANA name, and a name is normalised the way a
+ * configured group list is.
+ *
+ * @param {string} value Recorded group
+ * @returns {string} Group name
+ */
+export declare function tlsGroupName(value: string): string;
+/**
  * Reads the TLS group setting of one configuration file.
  *
  * @param {string} source The format, as tlsGroupConfigSource reports it

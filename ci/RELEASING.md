@@ -125,6 +125,10 @@ The image catalogue is in [images/README.md](images/README.md).
       `expected-deltas.yaml`.
 - [ ] The packed tarball installs and runs on Linux, macOS and Windows — a real
       `npm pack` install, not just CI green.
+- [ ] The Deno workflow is green. It compacts the data files with
+      `ci/compact-data-files.js` and checks the size of the JSR package, both as
+      the release job does. To repeat it locally, use a separate checkout,
+      because the script changes the files in place.
 - [ ] `MIGRATING-TO-V13.md` covers anything that changes component counts,
       purls, licences or audit scores.
 
