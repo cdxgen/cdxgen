@@ -1,0 +1,89 @@
+lib/validator/cryptoRefIntegrity.poku.js
+  s_f1dccc8c79d951::t_b8637ffdcaa11b 3-7,192-272
+  s_f1dccc8c79d951::t_b38f586a23afe0 273
+lib/validator/complianceRules.js
+  s_f1dccc8c79d951::t_9b30613d35dea9 3254-3255,3298
+  s_f1dccc8c79d951::t_e10414852fa4fa 41,47
+types/lib/inventory/cryptoRefs.d.ts
+  s_f1dccc8c79d951::t_31fd8d99d7da4b 6,9,14
+lib/inventory/tlsKeyExchange.poku.js
+  s_f1dccc8c79d951::t_b8637ffdcaa11b 923-938
+bin/repl.js
+  s_f1dccc8c79d951::t_411f4d19a7a348 28
+  s_f1dccc8c79d951::t_da57fa9ef73f1a 1497-1499
+types/lib/inventory/componentTree.d.ts
+  s_f1dccc8c79d951::t_31fd8d99d7da4b 1-21
+lib/inventory/certificateDerivedProps.poku.js
+  s_f1dccc8c79d951::t_0050a0e36646c6 81-99
+lib/inventory/pqcView.poku.js
+  s_f1dccc8c79d951::t_e10414852fa4fa 1319-1356
+lib/inventory/certificateDerivedProps.js
+  s_f1dccc8c79d951::t_9b30613d35dea9 121-123,125,152-153
+  s_f1dccc8c79d951::t_dd93e4304983ba 19
+lib/validator/cbomInvariants.poku.js
+  s_f1dccc8c79d951::t_b8637ffdcaa11b 186-213
+lib/inventory/pqcView.js
+  s_f1dccc8c79d951::t_9b30613d35dea9 647,816
+  s_f1dccc8c79d951::t_b0400fa4ab1eb7 570-581
+  s_f1dccc8c79d951::t_fef8ecf6ca059f 15
+docs/CBOM_CERTIFICATES.md
+  s_f1dccc8c79d951::t_5718ebb760c70c 373-374
+lib/inventory/componentTree.poku.js
+  s_f1dccc8c79d951::t_a80445772cf93e 1-38
+lib/validator/complianceEngine.poku.js
+  s_f1dccc8c79d951::t_0050a0e36646c6 367-403
+docs/BOM_AUDIT.md
+  s_f1dccc8c79d951::t_5718ebb760c70c 1148
+lib/inventory/cryptoMerge.poku.js
+  s_f1dccc8c79d951::t_9b30613d35dea9 9
+  s_f1dccc8c79d951::t_b8637ffdcaa11b 174-188
+  s_f1dccc8c79d951::t_3d0638657f3175 189-190
+types/lib/validator/bomValidator.d.ts
+  s_f1dccc8c79d951::t_31fd8d99d7da4b 87-90
+lib/stages/postgen/auditBomPqc.poku.js
+  s_f1dccc8c79d951::t_b8637ffdcaa11b 2180-2207
+lib/audit/index.js
+  s_f1dccc8c79d951::t_46452c2dcf68c8 36,47,444-448,451
+lib/inventory/cnsa.js
+  s_f1dccc8c79d951::t_81eaebd75dbd06 33
+lib/inventory/componentTree.js
+  s_f1dccc8c79d951::t_da44d9fbf78341 1-43
+lib/inventory/cryptoAgility.js
+  s_f1dccc8c79d951::t_fe446e794a1fdb 36-37
+lib/inventory/cryptoMerge.js
+  s_f1dccc8c79d951::t_12d301cd36aca6 18,325-327,347
+lib/inventory/cryptoOrderBits.js
+  s_f1dccc8c79d951::t_6a034e9a54ae3d 12
+lib/inventory/cryptoRefs.js
+  s_f1dccc8c79d951::t_fa22d52861f5d4 2-5,37,40,48,50-55,60,66,69,71-73,77,80-84,89-92,95,97,103
+lib/inventory/pqLibraryVersions.js
+  s_f1dccc8c79d951::t_7c91777d7a95b7 14
+lib/inventory/pqcMigration.js
+  s_f1dccc8c79d951::t_053d02f209ddc8 51
+lib/inventory/pqcMigration.poku.js
+  s_f1dccc8c79d951::t_fbfc4edce9658d 10
+lib/inventory/tlsKeyExchange.js
+  s_f1dccc8c79d951::t_0691dd834a8694 59,1158,1512
+lib/stages/postgen/auditBom.js
+  s_f1dccc8c79d951::t_8f85cefb660c4b 23,109-151,163-167,170-174
+lib/validator/bomValidator.js
+  s_f1dccc8c79d951::t_fbb45152923227 16-17,1389-1392,1401-1403,1408-1410,1413
+lib/validator/cbomInvariants.js
+  s_f1dccc8c79d951::t_4d469c22f07a0f 27,83
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "bedda2cd6d1ff083ae8bee0d3d3617a3e8995f98",
+  "prompts": {},
+  "sessions": {
+    "s_f1dccc8c79d951": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a5fd533e-b3d8-40fa-a502-b0c072b189a0",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
