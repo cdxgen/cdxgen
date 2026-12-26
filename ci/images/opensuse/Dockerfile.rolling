@@ -19,7 +19,7 @@ ARG NODE_VERSION=${NODE_26}
 ARG NODEJS_DIST_URL
 ARG NPM_REPO
 ARG NVM
-ARG NVM_VERSION=${NVM:-v0.41.0}
+ARG NVM_VERSION=${NVM:-v0.42.0}
 ARG OPENSUSE_CODECS_REPO
 ARG OPENSUSE_REPO
 ARG PIP_CONFIG
@@ -153,7 +153,9 @@ RUN set -e; \
         poetry \
         uv \
  && mkdir -p /opt/.nvm \
- && curl -o- $GITHUB_RAW_URL/nvm-sh/nvm/$NVM_VERSION/install.sh | bash \
+ && curl -fsSL --retry 6 -o /tmp/nvm-install.sh "$GITHUB_RAW_URL/nvm-sh/nvm/$NVM_VERSION/install.sh" \
+ && bash /tmp/nvm-install.sh \
+ && rm -f /tmp/nvm-install.sh \
  && source ${NVM_DIR}/nvm.sh \
  && nvm install ${NODE_VERSION} \
  && node -v \
