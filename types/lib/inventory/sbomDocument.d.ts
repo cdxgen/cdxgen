@@ -7,7 +7,8 @@ export declare const MAX_SBOM_DOCUMENT_BYTES: number;
 /**
  * Clean what a third-party document states before it is merged into the BOM.
  *
- * The purls are repaired, the `cdx:` and `internal:` properties are dropped
+ * What does not fit the CycloneDX schema is left out, because one wrong value
+ * would end the scan or make the finished BOM invalid. The purls are repaired, the `cdx:` and `internal:` properties are dropped
  * and every URL loses its credentials. Every reader of such a document runs
  * this on its result, whatever container the document came in.
  *
@@ -96,6 +97,8 @@ export declare function tagSbomComponents(components: Object[], properties: Arra
     name: string;
     value: string;
 }>): Object[];
+export declare const MAX_EMBEDDED_ELEMENTS_PER_PACKAGE = 20000;
+export declare const MAX_EMBEDDED_ELEMENTS = 100000;
 /**
  * Create a bound on the components and dependencies a caller keeps from
  * third-party SBOM documents. One document is bounded by its size, but
@@ -116,7 +119,7 @@ export declare function createSbomElementBudget(max: number, scope: string): {
  * Charge the components and dependencies of a parsed document to budgets
  * made by {@link createSbomElementBudget}. The document is charged to all of
  * them, or, when it would take any of them past its bound, to none, and the
- * caller skips it.
+ * caller skips it. Nested components count like the ones that hold them.
  *
  * @param {{components: Object[], dependencies: Object[]}} parsed Document from `parseSbomDocument`
  * @param {Array<{max: number, used: number, scope: string}>} budgets Budgets to charge
