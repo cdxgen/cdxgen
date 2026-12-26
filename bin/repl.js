@@ -645,7 +645,14 @@ export const importSbom = async (sbomOrPath) => {
   }
   if (importTarget.endsWith(".json") && safeExistsSync(importTarget)) {
     try {
-      setCurrentBom(readJsonBomFile(importTarget));
+      const document = readJsonBomFile(importTarget);
+      if (detectBomFormat(document) === "unknown") {
+        console.log(
+          `⚠ ${importTarget} is not a CycloneDX or SPDX BOM, so it was not imported.`,
+        );
+        return;
+      }
+      setCurrentBom(document);
       let bomType = "SBOM";
       if (isSpdxJsonLd(sbom)) {
         bomType = "SPDX";
@@ -771,6 +778,28 @@ cdxgenRepl.displayPrompt = function (...promptArgs) {
     return;
   }
   return displayReplPrompt.apply(this, promptArgs);
+};
+// An error in a command is printed and the session goes on: the BOM a user has
+// loaded, or a long .create, must not be lost to a mistyped expression.
+const defineReplCommand = cdxgenRepl.defineCommand;
+cdxgenRepl.defineCommand = function (keyword, command) {
+  const failed = (replServer, error) => {
+    console.log(`⚠ .${keyword} failed: ${error?.message || error}`);
+    replServer.displayPrompt();
+  };
+  return defineReplCommand.call(this, keyword, {
+    ...command,
+    action(...args) {
+      try {
+        const result = command.action.apply(this, args);
+        return typeof result?.catch === "function"
+          ? result.catch((error) => failed(this, error))
+          : result;
+      } catch (error) {
+        failed(this, error);
+      }
+    },
+  });
 };
 if (historyFile) {
   cdxgenRepl.setupHistory(
@@ -1585,12 +1614,25 @@ cdxgenRepl.defineCommand("pqcdiff", {
         this.displayPrompt();
         return;
       }
-      const { model: otherBom, losses } = readBomDocument(otherDocument);
+      const { model, losses } = readBomDocument(otherDocument);
       noteReadLosses(losses, otherPath);
+      const otherBom = toCycloneDxLikeBom(model);
+      // SPDX itself has no crypto assets. Only an export of cdxgen carries
+      // them, in its extension data.
+      if (
+        otherBom !== model &&
+        !otherBom.components.some((component) => component.cryptoProperties)
+      ) {
+        console.log(
+          `⚠ ${otherPath} is an SPDX document without crypto properties, so nothing was compared.`,
+        );
+        this.displayPrompt();
+        return;
+      }
       // Both sides are classified on read, so a foreign BOM that carries
       // no classification does not show every asset as changed.
       const diff = diffCboms(
-        classifyBomForPqcView(toCycloneDxLikeBom(otherBom)),
+        classifyBomForPqcView(otherBom),
         classifyBomForPqcView(interactiveBom),
       );
       console.log(
@@ -1819,6 +1861,10 @@ cdxgenRepl.defineCommand("update", {
   async action(updateSpec) {
     if (sbom) {
       if (!updateSpec) {
+        console.log(
+          "Usage: .update <location>|<update>, such as .update components[name = 'a']|{'scope': 'required'}",
+        );
+        this.displayPrompt();
         return;
       }
       if (!updateSpec.startsWith("|")) {
@@ -1830,12 +1876,19 @@ cdxgenRepl.defineCommand("update", {
       updateSpec = `$ ~> ${updateSpec}`;
       const expression = jsonata(updateSpec);
       const newSbom = await expression.evaluate(sbom);
-      if (newSbom && newSbom.components.length <= sbom.components.length) {
+      if (
+        newSbom &&
+        (newSbom.components?.length || 0) <= (sbom.components?.length || 0)
+      ) {
         sbom = newSbom;
         // The model changed, so a 2.0 import is rendered again on use.
         importedBom20 = undefined;
+        console.log("BOM updated successfully.");
+      } else {
+        console.log(
+          "⚠ The BOM was not updated: .update cannot add components.",
+        );
       }
-      console.log("BOM updated successfully.");
     } else {
       console.log(
         "⚠ No BOM is loaded. Use .import command to import an existing BOM",

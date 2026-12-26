@@ -21,6 +21,8 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 
 import { assert, it } from "poku";
 
+import { convertCycloneDxToSpdx } from "../lib/stages/postgen/spdxConverter.js";
+
 const binDir = path.dirname(fileURLToPath(import.meta.url));
 const replEntry = path.join(binDir, "repl.js");
 const fixtureDir = path.join(binDir, "..", "test", "data", "cbom-pqcdiff");
@@ -180,9 +182,76 @@ it(".pqcdiff refuses a file that is not a BOM and prints no counts", () => {
       output,
     );
   }
-  // Only the SPDX document is compared.
-  assert.strictEqual(diffs.length, 1, output);
-  assert.match(diffs[0][0], /^Added: 4, removed: 0/);
+  assert.ok(
+    output.includes("spdx.json is an SPDX document without crypto properties"),
+    output,
+  );
+  assert.deepStrictEqual(diffs, [], output);
+});
+
+it(".pqcdiff compares with the SPDX export of a CBOM", () => {
+  const spdx = (name) =>
+    JSON.stringify(convertCycloneDxToSpdx(JSON.parse(fixture(name)), {}));
+  const { output, diffs } = runRepl(
+    [
+      ".import hybrid-1.7.json",
+      ".pqcdiff hybrid.spdx.json",
+      ".import classical-1.7.json",
+      ".pqcdiff hybrid.spdx.json",
+    ],
+    { files: { "hybrid.spdx.json": spdx("hybrid-1.7.json") } },
+  );
+  assert.deepStrictEqual(diffs, [[UNCHANGED], LOST_HYBRID], output);
+});
+
+it(".import refuses a file that is not a BOM and keeps the loaded one", () => {
+  const { output, diffs } = runRepl(
+    [
+      ".import hybrid-1.7.json",
+      ".import object.json",
+      ".import null.json",
+      ".pqcdiff hybrid-1.7.json",
+    ],
+    { files: { "object.json": "{}", "null.json": "null" } },
+  );
+  for (const name of ["object", "null"]) {
+    assert.ok(
+      output.includes(`${name}.json is not a CycloneDX or SPDX BOM`),
+      output,
+    );
+  }
+  assert.deepStrictEqual(diffs, [[UNCHANGED]], output);
+});
+
+it(".update reports an error and the session goes on", () => {
+  const { status, output } = runRepl(
+    [".import empty.json", ".update components[,", ".update"],
+    {
+      files: {
+        "empty.json": JSON.stringify({
+          bomFormat: "CycloneDX",
+          specVersion: "1.7",
+          version: 1,
+        }),
+      },
+    },
+  );
+  assert.strictEqual(status, 0, output);
+  assert.match(output, /\.update failed: /);
+  assert.ok(output.includes("Usage: .update"), output);
+  const updated = runRepl([".import empty.json", '.update $|{"version": 2}'], {
+    files: {
+      "empty.json": JSON.stringify({
+        bomFormat: "CycloneDX",
+        specVersion: "1.7",
+        version: 1,
+      }),
+    },
+  });
+  assert.ok(
+    updated.output.includes("BOM updated successfully."),
+    updated.output,
+  );
 });
 
 it(".pqcdiff names the comparison file its read losses belong to", () => {
