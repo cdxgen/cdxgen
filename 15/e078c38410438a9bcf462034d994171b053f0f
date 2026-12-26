@@ -1,0 +1,24 @@
+lib/stages/postgen/specVersionCompat.js
+  s_f1dccc8c79d951::t_9b30613d35dea9 748-772
+  s_f1dccc8c79d951::t_31fd8d99d7da4b 172-186,572-612,618-620,704
+lib/stages/postgen/specVersionCompat.poku.js
+  s_f1dccc8c79d951::t_e10414852fa4fa 4,168-179
+  s_f1dccc8c79d951::t_31fd8d99d7da4b 199-266
+  s_f1dccc8c79d951::t_0050a0e36646c6 131-167,180-198
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "15e078c38410438a9bcf462034d994171b053f0f",
+  "prompts": {},
+  "sessions": {
+    "s_f1dccc8c79d951": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a5fd533e-b3d8-40fa-a502-b0c072b189a0",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
