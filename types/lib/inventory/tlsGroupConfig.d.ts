@@ -132,12 +132,14 @@ export declare function tlsGroupName(value: string): string;
  *   `.include` path, returns the `{location, text}` of each file it names
  *   inside the scanned tree (none outside it); includes are not followed
  *   without it
- * @returns {{groups: string[], hybridPq: boolean, line: number, includedFrom: (string|undefined)}|undefined}
+ * @returns {{groups: string[], hybridPq: boolean, line: number, includedFrom: (string|undefined), serverWide: (Object|undefined), groupList: (string|undefined)}|undefined}
  *   The effective setting, its groups normalised to IANA names where the
  *   alias is unambiguous, whether any group is an ML-KEM one, the 1-based
  *   line of the directive, and the location of the included file it came
- *   from when it was not the file itself; undefined when the file carries
- *   no explicit group setting
+ *   from when it was not the file itself; for nginx and Apache the list the
+ *   file sets server-wide, as serverWide {groups, scope}, and for openssl.cnf
+ *   the list as written, as groupList; undefined when the file carries no
+ *   explicit group setting
  */
 export declare function parseTlsGroupSettings(source: string, text: string, options?: {
     readInclude?: Function;
@@ -146,6 +148,8 @@ export declare function parseTlsGroupSettings(source: string, text: string, opti
     hybridPq: boolean;
     line: number;
     includedFrom: (string | undefined);
+    serverWide: (Object | undefined);
+    groupList: (string | undefined);
 } | undefined;
 /**
  * Builds the protocol cryptographic-asset component for one configuration

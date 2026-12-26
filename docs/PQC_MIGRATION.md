@@ -43,7 +43,7 @@ Inputs the inventory reads, by producer:
 | Producer | Reads |
 | --- | --- |
 | Source scan (JS/TS) | Node and WebCrypto calls, JOSE/JWT, key generation, TLS options in code |
-| atom flows (Java, Python, C/C++, PHP, Ruby) | Algorithm names parsed whole at the tagged node, with size/mode hints from sibling nodes |
+| atom flows (Java, Python, C/C++, PHP, Ruby) | Algorithm names parsed whole at the tagged node, with size/mode hints from sibling nodes; Python calls are also read by class (see [EVINSE](EVINSE.md#python-crypto-from-atom-flows)) |
 | golem / kosi / rusi / dosai | Go, Kotlin/Java, Rust and .NET crypto records with occurrences |
 | trustinspector | Certificates, keystores (PKCS#12/JKS/JCEKS), OpenPGP and package-signing keys in rootfs/container scans |
 | Configuration readers | nginx/Apache/OpenSSL protocols, ciphers and groups; `java.security`; OpenSSH; IPsec; HAProxy; OpenVPN; WireGuard |
@@ -70,6 +70,16 @@ default), the configured group list, and a traced handshake
 not fire PQC-001: IR 8547 section 3.2.1 approves a composite with one
 approved input, and the constituent is marked
 `cdx:crypto:pqc:hybridConstituent`.
+
+For a server that uses the system's OpenSSL (nginx, Apache, HAProxy,
+OpenVPN) the effective fact of its configuration file is the first of these
+that applies: a TLS version ceiling below 1.3, the file's own group list, a
+list it inherits from another file of the same server, the list of the
+image's `openssl.cnf`, and the default of the system library.
+`cdx:crypto:tls:effectiveFrom` names the file an inherited answer came from,
+and a server with no `effectiveKeyExchange` is one the BOM cannot decide, not
+a post-quantum one. The rules are in
+[CBOM_CERTIFICATES.md](CBOM_CERTIFICATES.md).
 
 A BOM from another tool may name its key exchange only as strings in
 `protocolProperties.cipherSuites[].tlsGroups`, with no component for the
