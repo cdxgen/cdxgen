@@ -30,7 +30,7 @@ Most early compromise persistence techniques show up in host startup surfaces.
 
 ### What to review first
 
-- Linux: `systemd_units`, `sudoers_snapshot`, `authorized_keys_snapshot`, `elevated_processes`, `privileged_listening_ports`, `behavioral_reverse_shell`, `ld_preload`, `crontab_snapshot`, `sysctl_hardening`, `mount_hardening`, `secureboot_certificates`
+- Linux: `systemd_units` (with the SHA-1 and SHA-256 of each unit file), `anacron_temp_files`, `sudoers_snapshot`, `authorized_keys_snapshot`, `elevated_processes`, `privileged_listening_ports`, `behavioral_reverse_shell`, `ld_preload`, `crontab_snapshot`, `sysctl_hardening`, `mount_hardening`, `secureboot_certificates`
 - Windows: `windows_run_keys`, `scheduled_tasks`, `services_snapshot`, `startup_items`, `appcompat_shims`, WMI tables, `processes`, `listening_ports`, `process_open_handles_snapshot`, plus Authenticode and WDAC trust properties on discovered binaries/components
 - macOS: `launchd_services`, `launchd_overrides`, `alf_exceptions`, `gatekeeper`, `apps`, `npm_packages`, plus code-signing and notarization properties on discovered apps/components
 
