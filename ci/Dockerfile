@@ -92,7 +92,9 @@ RUN set -e; \
     && mkdir -p /opt/bin /opt/.nvm /tmp/cdxgen-temp \
     && cargo --version \
     && rustc --version \
-    && curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.41.0/install.sh | bash \
+    && curl -fsSL --retry 6 -o /tmp/nvm-install.sh "https://raw.githubusercontent.com/nvm-sh/nvm/v0.42.0/install.sh" \
+    && bash /tmp/nvm-install.sh \
+    && rm -f /tmp/nvm-install.sh \
     && source ${NVM_DIR}/nvm.sh \
     && nvm install ${NODE_VERSION} \
     && node --version \

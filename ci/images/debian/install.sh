@@ -64,7 +64,9 @@ fi
 if [ x"${SKIP_NODEJS}" != "xyes" ]; then
   export NVM_DIR=${NVM_DIR:-/opt/.nvm}
   mkdir -p "${NVM_DIR}"
-  curl -o- $GITHUB_RAW_URL/nvm-sh/nvm/$NVM_VERSION/install.sh | bash
+  curl -fsSL --retry 6 -o /tmp/nvm-install.sh "$GITHUB_RAW_URL/nvm-sh/nvm/$NVM_VERSION/install.sh"
+  bash /tmp/nvm-install.sh
+  rm -f /tmp/nvm-install.sh
   chmod +x "${NVM_DIR}/nvm.sh"
   source "${NVM_DIR}/nvm.sh"
   nvm install ${NODE_VERSION}

@@ -65,7 +65,9 @@ provision:
     sdk install gradle $GRADLE_VERSION || true
     sdk install sbt $SBT_VERSION || true
     mkdir -p /opt
-    curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.1/install.sh | bash
+    curl -fsSL --retry 6 -o /tmp/nvm-install.sh "https://raw.githubusercontent.com/nvm-sh/nvm/v0.42.0/install.sh"
+    bash /tmp/nvm-install.sh
+    rm -f /tmp/nvm-install.sh
     npm install -g node-gyp @cdxgen/cdxgen --omit=dev
     npx node-gyp install
     node -v
