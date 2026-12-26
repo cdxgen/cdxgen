@@ -806,11 +806,11 @@
           "maxVersion": null,
           "class": "classical",
           "source": "https://www.haproxy.com/blog/how-to-enable-post-quantum-cryptography-and-tls-termination-with-haproxy",
-          "note": "HAProxy's post-quantum curves (X25519MLKEM768, SecP256r1MLKEM768) are available only in AWS-LC builds (HAProxy Enterprise 3.2+ and Community 3.3+ as built by HAProxy), and even there they are not a default: the blog shows the explicit ssl-default-bind-curves and ssl-default-server-curves lines the configuration needs. No version makes a hybrid group the default, so the migration target of a matched component is never.",
+          "note": "Applies to HAProxy builds with AWS-LC only: the haproxy-awslc packages HAProxy publishes, or a haproxy package that depends on aws-lc itself. A distribution's haproxy package is linked to the system OpenSSL and inherits that package's default instead. HAProxy's post-quantum curves (X25519MLKEM768, SecP256r1MLKEM768) are available in AWS-LC builds (HAProxy Enterprise 3.2+ and Community 3.3+ as built by HAProxy), and there they are not a default: the blog shows the explicit ssl-default-bind-curves and ssl-default-server-curves lines the configuration needs. No version makes a hybrid group the default, so the migration target of a matched component is never.",
           "groups": []
         }
       ]
     }
   },
-  "lastUpdated": "2026-12-08"
+  "lastUpdated": "2026-12-26"
 }
