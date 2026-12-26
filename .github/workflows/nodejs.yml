@@ -178,12 +178,12 @@ jobs:
       # image in the matrix, or their healthy java baseline is already floored
       # and the comparison against a broken maven reports a test failure
       # instead of the unusable environment it found. atom needs Java 23 or
-      # above on its jar-based triples, one of which is windows-arm64. Liberica
-      # has a build for every os/architecture pair in this matrix.
+      # above on its jar-based triples, one of which is windows-arm64. Corretto
+      # has no build for that pair, so it alone uses Liberica.
       - name: Set up JDK
         uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880  # v6.3.0
         with:
-          distribution: 'liberica'
+          distribution: ${{ matrix.os == 'windows-11-arm' && 'liberica' || 'corretto' }}
           java-version: '25'
       - name: Route Maven Central through Google's mirror
         if: runner.environment == 'github-hosted'
@@ -251,7 +251,7 @@ jobs:
       - name: Set up JDK ${{ matrix.java-version }}
         uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880  # v6.3.0
         with:
-          distribution: 'liberica'
+          distribution: 'corretto'
           java-version: ${{ matrix.java-version }}
       - name: Route Maven Central through Google's mirror
         if: runner.environment == 'github-hosted'
@@ -363,7 +363,7 @@ jobs:
         if: needs.lane.outputs.docs-only != 'true'
         uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880  # v6.3.0
         with:
-          distribution: 'liberica'
+          distribution: 'corretto'
           java-version: '25'
       - name: Route Maven Central through Google's mirror
         if: needs.lane.outputs.docs-only != 'true' && (runner.environment == 'github-hosted')
