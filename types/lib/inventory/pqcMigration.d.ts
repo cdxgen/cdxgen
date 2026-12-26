@@ -113,15 +113,6 @@ export declare function classifyPqcCryptoAsset(component: object, algorithmsByRe
     minimumKeySize?: number;
 } | undefined;
 /**
- * Every component of a components array and of the `components` nested in
- * them, depth first, parents before their children.
- *
- * @param {Object[]} components A components array; anything else is empty
- * @param {Object[]} [into] The array to append to
- * @returns {Object[]} The flattened components
- */
-export declare function flattenComponents(components: Object[], into?: Object[]): Object[];
-/**
  * The cryptographic-asset components of a BOM, nested ones included.
  *
  * @param {Object} bomJson A BOM

@@ -84,9 +84,10 @@ export declare const findDuplicateBomRefs: (bomJson: object) => {
  */
 export declare const validateRefs: (bomJson: object) => boolean;
 /**
- * Find every cryptographic reference that does not resolve inside the same
- * BOM: the crypto fields of a component, the `crypto/`-prefixed dependency
- * refs and the dependency edges of crypto components.
+ * Find every `crypto/`-prefixed reference that does not resolve inside the
+ * same BOM: the crypto fields of a component, nested ones included, the
+ * dependency refs and the dependency edges. A CBOM whose key entries point at
+ * an algorithm that is not there is broken, not lenient (issue 4930).
  *
  * @param {object} bomJson Bom json object
  * @returns {{path: string, ref: string}[]} each unresolved reference with
