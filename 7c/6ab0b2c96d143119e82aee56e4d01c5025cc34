@@ -1,0 +1,29 @@
+.github/workflows/binary-builds.yml
+  s_f1dccc8c79d951::t_3676323182f806 152,157
+.github/workflows/cbom-corpus.yml
+  s_f1dccc8c79d951::t_747d9e7226f119 70
+.github/workflows/java-reachables-test.yml
+  s_f1dccc8c79d951::t_fa8a70b1437a95 41
+.github/workflows/nodejs.yml
+  s_f1dccc8c79d951::t_346f9df1bc1a08 181-182,186,254,366
+.github/workflows/python-atom-tests.yml
+  s_f1dccc8c79d951::t_c7a4b9de25550b 48
+.github/workflows/repotests.yml
+  s_f1dccc8c79d951::t_e73527d132c172 116,1329,1819,1951,2036,2093,2852,2989,3063,3320
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "7c6ab0b2c96d143119e82aee56e4d01c5025cc34",
+  "prompts": {},
+  "sessions": {
+    "s_f1dccc8c79d951": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a5fd533e-b3d8-40fa-a502-b0c072b189a0",
+        "model": "unknown"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
