@@ -324,7 +324,7 @@ without documentation.
 - Use schema-valid `cryptoProperties.assetType` values only:
   - `certificate` for certificates such as `secureboot_certificates`
   - `related-crypto-material` for trusted key files, kernel keys, and similar key material
-- Source-derived `assetType: "algorithm"` components must carry a known `cryptoProperties.oid`. If a detected algorithm cannot be mapped to an OID, skip it rather than emitting a validator-breaking component.
+- Source-derived `assetType: "algorithm"` components carry a known `cryptoProperties.oid` or none at all: never invent one, and never use an arc such as the bare `aes` OID. The analyzer's source scan skips a name it cannot map. A producer that knows the algorithm but not its OID, its key size or its mode (golem, and Python atom flows through `lib/inventory/pythonCrypto.js`) keeps the component, named for what is known (`AES-CTR`), because dropping it reads as "no cryptography here".
 - Current OS/container trust-material conventions:
   - repository sources (`apt`, `ppa`, `yum`) → `type: "data"` with `cdx:os:repo:*` properties
   - trusted key files → `type: "cryptographic-asset"` with `cryptoProperties.relatedCryptoMaterialProperties.type = "public-key"`
