@@ -120,7 +120,11 @@ export declare function addMetadata(parentComponent?: Object, options?: Object, 
     supplier: undefined;
 };
 /**
- * Method to create external references
+ * Method to create external references.
+ *
+ * The references a package already carries come first. Its homepage, bug
+ * tracker, repository and distribution are added to them, unless the same URL
+ * is listed already.
  *
  * @param {Array | Object} opkg
  * @returns {Array}

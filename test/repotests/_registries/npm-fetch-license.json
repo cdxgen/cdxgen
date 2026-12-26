@@ -33,6 +33,10 @@
         "version": "1.3.0",
         "description": "String left pad",
         "license": "WTFPL",
+        "author": {
+          "name": "Steve Mao",
+          "email": "stevemao@example.invalid"
+        },
         "_npmUser": { "name": "stevemao", "email": "stevemao@example.invalid" },
         "dist": {
           "tarball": "https://registry.example.invalid/left-pad/-/left-pad-1.3.0.tgz",
@@ -46,6 +50,7 @@
     "name": "@scope/widget",
     "description": "A scoped widget, present to prove scoped names reach the registry in scoped form",
     "license": "Apache-2.0",
+    "author": { "name": "Widget Makers, Inc. <hello@example.invalid>" },
     "homepage": "https://example.invalid/widget",
     "repository": {
       "type": "git",
