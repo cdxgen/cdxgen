@@ -1,0 +1,28 @@
+data/spdx-export.schema.json
+  s_f1dccc8c79d951::t_3ee62fbd94daa4 1-6794
+ci/compact-data-files.js
+  s_f1dccc8c79d951::t_3ee62fbd94daa4 1-72
+.github/workflows/deno.yml
+  s_f1dccc8c79d951::t_3ee62fbd94daa4 8,28
+  s_f1dccc8c79d951::t_b51e972c7ca9a6 89-96
+contrib/check-jsr-size.js
+  s_f1dccc8c79d951::t_3ee62fbd94daa4 11-13
+.github/workflows/npm-release.yml
+  s_f1dccc8c79d951::t_3ee62fbd94daa4 74-77
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "e7cc2ca282c68fc7831acb8ad0769e3c8ca61686",
+  "prompts": {},
+  "sessions": {
+    "s_f1dccc8c79d951": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a5fd533e-b3d8-40fa-a502-b0c072b189a0",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": null
+    }
+  }
+}
