@@ -468,7 +468,7 @@ jobs:
         if: needs.lane.outputs.docs-only != 'true'
         run: |
           mkdir -p repotests/signed-asar/Signed.app/Contents/Resources
-          curl -L --fail --silent --show-error https://raw.githubusercontent.com/electron/asar/8388dbd1ed7a290d05d1144ba833d895193d2cb3/test/expected/packthis.asar -o repotests/signed-asar/Signed.app/Contents/Resources/app.asar
+          curl -L --fail --silent --show-error --retry 6 --retry-all-errors https://raw.githubusercontent.com/electron/asar/8388dbd1ed7a290d05d1144ba833d895193d2cb3/test/expected/packthis.asar -o repotests/signed-asar/Signed.app/Contents/Resources/app.asar
           header_hash=$(node --input-type=module <<'EOF'
           import { createHash } from "node:crypto";
           import { readAsarArchiveHeaderSync } from "./lib/ecosystems/asarutils.js";
@@ -600,7 +600,7 @@ jobs:
         run: |
           mkdir -p gomod-example
           cd gomod-example
-          curl -LO https://raw.githubusercontent.com/anchore/syft/main/go.mod
+          curl -fLO --retry 6 --retry-all-errors https://raw.githubusercontent.com/anchore/syft/main/go.mod
           cd "$GITHUB_WORKSPACE"
           bin/cdxgen.js -r -t go gomod-example -o bomresults/bom-gomod.json
         shell: bash
