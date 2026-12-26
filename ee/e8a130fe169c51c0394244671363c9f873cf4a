@@ -1,0 +1,23 @@
+data/rules/anacron-backdoor.yaml
+  s_84869d4d4a1b81::t_11f8dbffb0f137 1-89
+lib/stages/postgen/auditBom.poku.js
+  s_84869d4d4a1b81::t_11f8dbffb0f137 12301-12388
+docs/BOM_AUDIT.md
+  s_84869d4d4a1b81::t_11f8dbffb0f137 1067-1085
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "eee8a130fe169c51c0394244671363c9f873cf4a",
+  "prompts": {},
+  "sessions": {
+    "s_84869d4d4a1b81": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "45dff2e1-414a-47df-ac35-e768a747bc65",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
