@@ -81,7 +81,7 @@ const args = _yargs
     type: "boolean",
     default: false,
     description:
-      "Exit 2, without writing the output, when the conversion loses data: a CycloneDX 2.0 input's read losses for a 1.x or SPDX target, values the 2.0 render drops, or field paths the target version does not define.",
+      "Exit 2, without writing the output, when the conversion loses data: a CycloneDX 2.0 input's read losses for a 1.x or SPDX target, values the 2.0 render drops, dependency references it leaves out, or field paths the target version does not define.",
   })
   .option("json-pretty", {
     type: "boolean",
@@ -195,6 +195,39 @@ if (losses.length) {
     lostCount += losses.length;
   }
 }
+// The dependency statements of a BOM, one string for each entry, `dependsOn`
+// member and `provides` member.
+const dependencyStatements = (bom) =>
+  new Set(
+    (Array.isArray(bom?.dependencies) ? bom.dependencies : []).flatMap(
+      (dependency) => [
+        JSON.stringify([dependency?.ref]),
+        ...["dependsOn", "provides"].flatMap((key) =>
+          (Array.isArray(dependency?.[key]) ? dependency[key] : []).map((ref) =>
+            JSON.stringify([dependency.ref, key, ref]),
+          ),
+        ),
+      ],
+    ),
+  );
+// Every bom-ref a value declares, at any depth.
+const declaredRefs = (value) => {
+  const refs = new Set();
+  const pending = [value];
+  while (pending.length) {
+    const current = pending.pop();
+    if (!current || typeof current !== "object") {
+      continue;
+    }
+    if (current["bom-ref"]) {
+      refs.add(current["bom-ref"]);
+    }
+    for (const child of Object.values(current)) {
+      pending.push(child);
+    }
+  }
+  return refs;
+};
 const failIfLost = () => {
   if (args.failOnLoss && lostCount > 0) {
     console.error(
@@ -210,6 +243,23 @@ if (isSpdxTarget) {
       `Unsupported CycloneDX specVersion '${bomJson?.specVersion}'. cdx-convert supports CycloneDX 1.6, 1.7 and 2.0 input and exports SPDX 3.0.1.`,
     );
     process.exit(1);
+  }
+  const declared = declaredRefs(internalBom);
+  const lostStatements = [...dependencyStatements(internalBom)].filter(
+    (statement) => {
+      const [ref, key, target] = JSON.parse(statement);
+      return (
+        key === "provides" ||
+        !declared.has(ref) ||
+        (key && !declared.has(target))
+      );
+    },
+  );
+  if (lostStatements.length) {
+    console.warn(
+      `The SPDX export leaves out ${lostStatements.length} dependency reference(s): SPDX has no equivalent of 'provides', and a reference must name a component of the document.`,
+    );
+    lostCount += lostStatements.length;
   }
   failIfLost();
 
@@ -247,6 +297,18 @@ if (isSpdxTarget) {
     structuredClone(internalBom),
     { specVersion: targetSpecVersion },
   );
+  // A reference to something the document does not hold, or that the target
+  // version has no component type for, is left out.
+  const keptStatements = dependencyStatements(convertedModel);
+  const lostStatements = [...dependencyStatements(internalBom)].filter(
+    (statement) => !keptStatements.has(statement),
+  );
+  if (lostStatements.length) {
+    console.warn(
+      `The CycloneDX ${targetSpecVersion} output leaves out ${lostStatements.length} dependency reference(s) whose component it does not contain, or that the version does not define.`,
+    );
+    lostCount += lostStatements.length;
+  }
   let convertedBomJson = convertedModel;
   if (isCdx20Target) {
     // A 1.6/1.7 input is sorted, as postProcess sorts before its render, so
