@@ -104,6 +104,14 @@ export { KEY_NAMES_BY_OID, SIGNATURE_NAMES_BY_OID };
  */
 export declare function buildAlgorithmBomRef(name: string, oid: string, parameterSetId?: string): string;
 /**
+ * The bom-ref of an algorithm component that has no OID (AES-CTR, or AES of
+ * an unknown size): the name is all that identifies it.
+ *
+ * @param {string} name algorithm name
+ * @returns {string} bom-ref
+ */
+export declare function buildNamedAlgorithmBomRef(name: string): string;
+/**
  * The short form a curve contributes to a classical EC name and ref: P256
  * for the NIST prime curves, otherwise the registry name (secp256k1,
  * brainpoolP256r1). SM2 is its own algorithm, not a curve suffix.
