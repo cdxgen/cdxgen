@@ -12,12 +12,19 @@ export type ComposerVendor = {
      * Directory of the project that installed it
      */
     projectDir: string;
+    /**
+     * Whether the project installs into its own
+     * directory, so that its composer.lock is in the vendor directory
+     */
+    selfInstalled: boolean;
 };
 /**
  * @typedef {Object} ComposerVendor
  * @property {string} file Its `composer/installed.json`
  * @property {string} vendorDir Vendor directory
  * @property {string} projectDir Directory of the project that installed it
+ * @property {boolean} selfInstalled Whether the project installs into its own
+ *   directory, so that its composer.lock is in the vendor directory
  */
 /**
  * Whether path is below directory.
@@ -28,7 +35,8 @@ export type ComposerVendor = {
  */
 export declare function isBelow(directory: string, path: string): boolean;
 /**
- * The vendor directory the composer.json of a directory installs into.
+ * The vendor directory the composer.json of a directory installs into. As in
+ * Composer, a `vendor-dir` of "" or "." is the directory of the composer.json.
  *
  * @param {string} directory Directory of the project
  * @param {string} scanRoot Directory the composer.json must resolve inside
@@ -51,6 +59,15 @@ export declare function readComposerInstalled(installedFile: string, scanRoot?: 
     packages: unknown[];
     devPackageNames: unknown[];
 } | undefined;
+/**
+ * The names of the packages that a project which installs into its own
+ * directory has there, from its composer.lock and composer/installed.json.
+ *
+ * @param {string} directory Directory of the project
+ * @param {string} scanRoot Directory the files must resolve inside
+ * @returns {Set<string>} Package names in lower case
+ */
+export declare function composerPackageNames(directory: string, scanRoot: string): Set<string>;
 /**
  * The vendor directories that hold a `composer/installed.json`, whatever they
  * are named. Without `multiProject`, only those of the scanned directory.
