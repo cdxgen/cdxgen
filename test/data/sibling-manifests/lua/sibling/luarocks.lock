@@ -1,0 +1,5 @@
+return {
+   dependencies = {
+      cdxgencanary = "9.9.9-1"
+   }
+}

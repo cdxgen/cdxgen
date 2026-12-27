@@ -1,0 +1,10 @@
+{
+  "version": "1.0.0",
+  "summary": "demo",
+  "repository": "https://github.com/demo/demo.git",
+  "license": "BSD3",
+  "source-directories": ["."],
+  "exposed-modules": [],
+  "dependencies": {},
+  "elm-version": "0.18.0 <= v < 0.19.0"
+}

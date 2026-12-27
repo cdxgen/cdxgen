@@ -1,0 +1,13 @@
+{
+  "version": 2,
+  "packages": {
+    "cdxgencanary": {
+      "version": "9.9.9",
+      "vcsRevision": "0123456789012345678901234567890123456789",
+      "url": "https://github.com/demo/cdxgencanary",
+      "downloadMethod": "git",
+      "dependencies": [],
+      "checksums": { "sha1": "0123456789012345678901234567890123456789" }
+    }
+  }
+}

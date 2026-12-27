@@ -1,0 +1,8 @@
+[package]
+name = "canary-dep"
+version = "6.6.6"
+authors = ["CANARY AUTHOR"]
+repository = "https://canary.invalid/dep"
+
+[dependencies]
+canary-transitive = "7.7.7"

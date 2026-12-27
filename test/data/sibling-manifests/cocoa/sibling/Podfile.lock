@@ -1,0 +1,7 @@
+PODS:
+  - cdxgencanary (1.0.0)
+
+DEPENDENCIES:
+  - cdxgencanary
+
+COCOAPODS: 1.15.2

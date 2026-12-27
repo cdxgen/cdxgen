@@ -14,10 +14,16 @@ import "../core/directoryOrder.js";
  * @param {String} cargoTomlFile cargo.toml file
  * @param {boolean} simple Return a simpler representation of the component by skipping extended attributes and license fetch.
  * @param {Object} pkgFilesMap Object with package name and list of files
+ * @param {Object} [context] Parse context
+ * @param {string} [context.scanRoot] Directory being scanned. Workspace members
+ *   and path dependencies are read only inside it. Without it, only the allowed
+ *   paths limit where they are read from.
  *
  * @returns {Array} Package list
  */
-export declare function parseCargoTomlData(cargoTomlFile: string, simple?: boolean, pkgFilesMap?: Object, context?: {}): any[];
+export declare function parseCargoTomlData(cargoTomlFile: string, simple?: boolean, pkgFilesMap?: Object, context?: {
+    scanRoot?: string;
+}): any[];
 /**
  * The package names a Cargo.lock file records, in file order. Dep-info
  * collection filters the build directory against this set, so artefacts an
@@ -45,9 +51,13 @@ export declare function parseCargoData(cargoLockFile: string, simple?: boolean, 
  *
  * @param {string} cargoTomlFile Cargo.toml path
  * @param {object} [context] manifest graph context
+ * @param {string} [context.scanRoot] Directory being scanned, which bounds the
+ *   workspace members and path dependencies that are read
  * @returns {object[]} Cargo dependency relationships
  */
-export declare function parseCargoManifestDependencyData(cargoTomlFile: string, context?: object): object[];
+export declare function parseCargoManifestDependencyData(cargoTomlFile: string, context?: {
+    scanRoot?: string;
+}): object[];
 /**
  * Parses a Cargo.lock file's TOML data and returns a flat dependency graph as an
  * array of objects mapping each package purl to the purls it directly depends on.
@@ -109,9 +119,13 @@ export declare function cargoPurlToComponentKey(purl: string): string;
  *
  * @param {string} cargoTomlFile Cargo.toml path
  * @param {object} [context] Workspace resolution context
+ * @param {string} [context.scanRoot] Directory being scanned. A workspace root
+ *   above it is read only within the allowed paths.
  * @returns {Map<string, {kinds: Set<string>, targets: Set<string>, optional: boolean}>} Declared edges
  */
-export declare function parseCargoManifestDependencyKinds(cargoTomlFile: string, context?: object): Map<string, {
+export declare function parseCargoManifestDependencyKinds(cargoTomlFile: string, context?: {
+    scanRoot?: string;
+}): Map<string, {
     kinds: Set<string>;
     targets: Set<string>;
     optional: boolean;

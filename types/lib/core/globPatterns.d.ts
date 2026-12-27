@@ -5,6 +5,21 @@ import "./directoryOrder.js";
  */
 export declare const UNTRUSTED_GLOB_PATTERN_MAX_LENGTH = 512;
 /**
+ * Tell whether a search for a pattern would look at directories outside
+ * rootDir. Filtering the matches afterwards is not enough: by then a workspace
+ * pattern such as `../../**` or `/**` from a manifest has made the search walk
+ * the host. A pattern may use `..` as long as no expansion of it can climb
+ * above rootDir, where a `**` counts as no directory at all because it can
+ * match none.
+ *
+ * @param {string} pattern glob pattern
+ * @param {string} dirPath directory the pattern is searched from
+ * @param {string} rootDir directory the search has to stay inside
+ * @returns {boolean} true when the search would leave rootDir, or the pattern
+ *   cannot be parsed
+ */
+export declare function globLeavesRoot(pattern: string, dirPath: string, rootDir: string): boolean;
+/**
  * Most patterns a list of untrusted exclude or include patterns may stand
  * for once brace expressions and comma separated lists are expanded and glob
  * has split the `..` segments from the `**` segments before them. Every

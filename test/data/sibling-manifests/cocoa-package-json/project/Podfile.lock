@@ -1,0 +1,11 @@
+PODS:
+  - Foo (1.0.0)
+
+DEPENDENCIES:
+  - Foo (from `node_modules/foo`)
+
+EXTERNAL SOURCES:
+  Foo:
+    :path: node_modules/foo
+
+COCOAPODS: 1.15.2

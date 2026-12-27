@@ -1,0 +1,10 @@
+[workspace]
+members = ["crates/*", "../private/crate"]
+
+[package]
+name = "app"
+version = "1.0.0"
+
+[dependencies]
+canary-dep = { path = "../private/dep" }
+inside = { path = "crates/inside" }
