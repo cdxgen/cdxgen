@@ -1,0 +1,41 @@
+docs/ALLOWED_HOSTS_AND_COMMANDS.md
+  s_2425167468525c::t_7d59dd37bd2ad9 57
+docs/HBOM.md
+  s_2425167468525c::t_e72b9a6f1ae984 228,244,293
+docs/LESSON13.md
+  s_2425167468525c::t_078a8879be6a22 104
+docs/PERMISSIONS.md
+  s_2425167468525c::t_aa30464134fbad 165
+docs/THREAT_MODEL.md
+  s_2425167468525c::t_b6108e9a0b7f77 249
+lib/inventory/hbom.js
+  s_2425167468525c::t_4014586991ad27 99-129,133-140,152-178,280,323
+lib/inventory/hbom.poku.js
+  s_2425167468525c::t_f62629c0383a71 743-873
+types/lib/inventory/hbom.d.ts.map
+  s_c2b70952bd4137::t_83b4acf853c42a 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "62269d2dbaa8760019b2b3894d79b394c323e298",
+  "prompts": {},
+  "sessions": {
+    "s_2425167468525c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b922fc39-c2f2-4d7f-883b-649a5c10a6d7",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    },
+    "s_c2b70952bd4137": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9c471f68-c3d9-42aa-a7ed-e3dd8624eccd",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
