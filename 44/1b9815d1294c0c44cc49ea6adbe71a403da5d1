@@ -1,0 +1,24 @@
+test/helpers/readUnsafeManifests.js
+  s_8ed7e3a90eb10d::t_dea1b4f1b52730 1-39
+lib/ecosystems/parsers-rust.containment.poku.js
+  s_8ed7e3a90eb10d::t_dea1b4f1b52730 14,28-30,380-382,384-387
+  s_8ed7e3a90eb10d::t_702cf9cbb9c94f 383
+lib/ecosystems/parsers-js.containment.poku.js
+  s_8ed7e3a90eb10d::t_dea1b4f1b52730 31-33,109-118,395
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "441b9815d1294c0c44cc49ea6adbe71a403da5d1",
+  "prompts": {},
+  "sessions": {
+    "s_8ed7e3a90eb10d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6a35f9ae-7660-4cea-8add-f9b1dc771caa",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
