@@ -33,7 +33,7 @@ Some commands are focused aliases rather than separate implementations.
 | --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `aibom`                                       | `cdxgen -t ai --include-formulation --bom-audit-categories ai-bom`                                                                               |
 | `obom`                                        | `cdxgen -t os`                                                                                                                                   |
-| `hbom`                                        | dedicated HBOM command backed by `@cdxgen/cdx-hbom`; includes `hbom diagnostics`; equivalent library path: `cdxgen -t hbom`                      |
+| `hbom`                                        | dedicated HBOM command backed by `@cdxgen/cdx-hbom`; includes `hbom diagnostics` and `hbom commands`; equivalent library path: `cdxgen -t hbom`                      |
 | `spdxgen`                                     | `cdxgen --format spdx`                                                                                                                           |
 | `cbom`                                        | `cdxgen` with `includeCrypto`, `evidence`, `deep`, and CycloneDX `1.7` defaults suited for CBOM generation; rejects `-t os`: use `obom` instead, and rejects `--component-type`: use `cdxgen --include-crypto` when you need component-type filtering |
 | `saasbom`                                     | `cdxgen` with `evidence`, `deep`, and CycloneDX `1.7` defaults suited for service-evidence collection                                            |
@@ -66,6 +66,7 @@ hbom -p
 hbom diagnostics
 hbom diagnostics --input hbom.json
 hbom diagnostics --input hbom.cdx
+hbom commands # JSON list of the native commands HBOM can run
 hbom --platform linux --arch amd64 --privileged -o linux-hbom.json
 hbom --privileged -o hbom.json # Windows: from an elevated prompt, adds TPM, BitLocker and disk reliability data
 cdxgen -t hbom -o hbom.json .

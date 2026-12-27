@@ -142,10 +142,11 @@ HBOM is slightly different from language package managers because the optional `
 Recommended workflow:
 
 ```shell
+hbom commands
 hbom --dry-run
 export CDXGEN_SECURE_MODE=true
-export CDXGEN_ALLOWED_COMMANDS="sysctl,system_profiler,networksetup,pmset"
-export CDXGEN_ALLOWED_PATHS="/proc,/sys,/etc"
+# Apple Silicon macOS
+export CDXGEN_ALLOWED_COMMANDS="diskutil,ifconfig,ioreg,networksetup,pmset,sw_vers,sysctl,system_profiler"
 hbom -o hbom.json
 ```
 
@@ -160,12 +161,12 @@ hbom -o hbom.json
 
 Notes:
 
-- The exact command set is platform-specific.
+- The exact command set is platform-specific. `hbom commands` lists it for every platform as JSON, and without `CDXGEN_ALLOWED_PATHS` the preflight expects every command listed for the target.
 - For Linux `hbom --privileged` runs with `@cdxgen/cdx-hbom`, allowlist `sudo` as well when you want the collector's explicit non-interactive retry path to remain available for permission-sensitive commands.
 - Linux hosts often need `CDXGEN_ALLOWED_PATHS` entries such as `/proc`, `/sys`, and `/etc` because the collector reads hardware metadata directly from those trees.
 - On Windows every batch is one `powershell.exe` process and the collector reads no files, so the command allowlist entry `powershell.exe` is all that is needed. `hbom --dry-run` lists the batches by command id and script digest; the full scripts are in `getCommandPlan({ platform: "win32" })` from `@cdxgen/cdx-hbom`. Allowing `powershell.exe` is coarse because it admits any PowerShell invocation, but the scripts are static, readable and read-only, and no elevation path exists.
 - Allowlist entries match the exact command or its file name, case-sensitively, because `@cdxgen/cdx-hbom` applies `CDXGEN_ALLOWED_COMMANDS` again when it starts a process. Use `powershell.exe`, or the full path exactly as the preflight message prints it.
-- `--no-command-enrichment` does not remove the check on Windows and macOS: Windows always runs `windows-cim-platform` and the Darwin collector ignores the option. Only a Linux run without `--privileged` runs no commands at all.
+- `--no-command-enrichment` does not remove the check on Windows and macOS: Windows always runs `windows-cim-platform` and the Darwin collector only drops `ifconfig` and `pmset`. Only a Linux run without `--privileged` runs no commands at all.
 - If the secure-mode preflight reports a disallowed command or path, rerun with `--dry-run`, review the declaration, and only expand the allowlist if the additional host surface is acceptable for that environment.
 
 ## GitHub Action Workflow sample

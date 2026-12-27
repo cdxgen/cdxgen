@@ -87,17 +87,20 @@ hbom diagnostics --input hbom.cdx
 Use dry-run to review the planned host surface first, then promote only the commands and local paths you are willing to authorize:
 
 ```shell
+hbom commands
 hbom --dry-run
 export CDXGEN_SECURE_MODE=true
-export CDXGEN_ALLOWED_COMMANDS="sysctl,system_profiler,networksetup,pmset"
-export CDXGEN_ALLOWED_PATHS="/proc,/sys,/etc"
+# Apple Silicon macOS
+export CDXGEN_ALLOWED_COMMANDS="diskutil,ifconfig,ioreg,networksetup,pmset,sw_vers,sysctl,system_profiler"
 hbom -o hbom.json --export-proto --proto-bin-file hbom.cdx
 ```
+
+`hbom commands` prints, as JSON, every command the collector for each platform can run. The preflight compares that whole list with `CDXGEN_ALLOWED_COMMANDS`, so the macOS example also names commands that only some options use.
 
 Practical guidance:
 
 - On Apple Silicon macOS, the secure-mode review is often command-focused unless you also enable plist-backed enrichment.
-- On Linux, expect the path allowlist to include the collector's direct-read roots such as `/proc`, `/sys`, and selected files under `/etc`.
+- On Linux, take the command list from `hbom commands`. If you also set `CDXGEN_ALLOWED_PATHS`, expect the path allowlist to include the collector's direct-read roots such as `/proc`, `/sys`, and selected files under `/etc`.
 - On Linux with `--privileged`, `@cdxgen/cdx-hbom` may explicitly retry certain permission-sensitive commands through `sudo -n`, so secure-mode command allowlists should include `sudo` when you intend to permit that hardened retry path.
 - On Windows every batch is one `powershell.exe` process and no files are read, so `CDXGEN_ALLOWED_COMMANDS="powershell.exe"` is the whole allowlist and `CDXGEN_ALLOWED_PATHS` is not needed. Entries are compared exactly and case-sensitively (`powershell.exe`, not `PowerShell.EXE`), and `--no-command-enrichment` does not remove the need because `windows-cim-platform` always runs.
 - If secure mode reports a blocked HBOM command or path, rerun `hbom --dry-run`, review the declaration, and only expand the allowlist when the extra collection surface is justified.
