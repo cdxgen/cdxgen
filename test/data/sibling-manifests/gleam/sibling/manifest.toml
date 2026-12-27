@@ -1,0 +1,6 @@
+packages = [
+  { name = "cdxgencanary", version = "1.0.0", build_tools = ["gleam"], requirements = [], otp_app = "cdxgencanary", source = "hex" },
+]
+
+[requirements]
+cdxgencanary = { version = ">= 1.0.0" }

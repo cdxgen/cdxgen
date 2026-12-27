@@ -114,9 +114,11 @@ export declare function hashNpmExtensionFile(format: string, bytes: Buffer): str
  * is present. A non-root workspace file is never consulted, matching upstream.
  *
  * @param {string} rootPath Real path of the project root (tree.realpath)
+ * @param {string} [scanRoot] Directory the file must resolve inside; rootPath
+ *   when not given
  * @returns {{format: string, path: string, hash: string, duplicate: boolean}|null}
  */
-export declare function detectRootNpmExtension(rootPath: string): {
+export declare function detectRootNpmExtension(rootPath: string, scanRoot?: string): {
     format: string;
     path: string;
     hash: string;
@@ -127,8 +129,13 @@ export declare function detectRootNpmExtension(rootPath: string): {
  *
  * @param {string} pkgLockFile package-lock.json file
  * @param {object} options Command line options
+ * @param {string} [options.scanRoot] Directory being scanned. Files that
+ *   resolve outside it are not read; the lock file's directory (or
+ *   options.projectRoot) when not given
  */
-export declare function parsePkgLock(pkgLockFile: string, options?: object): Promise<{
+export declare function parsePkgLock(pkgLockFile: string, options?: {
+    scanRoot?: string;
+}): Promise<{
     pkgList: any;
     dependenciesList: any;
 }>;
@@ -151,7 +158,7 @@ export declare function yarnLockToIdentMap(lockData: string): {};
  * @param {Object} workspaceDirectDeps Declared dependencies (name to range) of each workspace package
  * @param {Object} depsWorkspaceRefs Workspace references for each dependency
  */
-export declare function parseYarnLock(yarnLockFile: string, parentComponent?: Object, workspacePackages?: any, workspaceSrcFiles?: Object, workspaceDirectDeps?: Object, depsWorkspaceRefs?: Object): Promise<{
+export declare function parseYarnLock(yarnLockFile: string, parentComponent?: Object, workspacePackages?: any, workspaceSrcFiles?: Object, workspaceDirectDeps?: Object, depsWorkspaceRefs?: Object, scanRoot?: undefined): Promise<{
     pkgList: any[];
     dependenciesList: {
         ref: string;
@@ -162,8 +169,9 @@ export declare function parseYarnLock(yarnLockFile: string, parentComponent?: Ob
  * Parse nodejs shrinkwrap deps file
  *
  * @param {string} swFile shrinkwrap-deps.json file
+ * @param {string} [scanRoot] Directory being scanned, for the rc files
  */
-export declare function parseNodeShrinkwrap(swFile: string): Promise<any[]>;
+export declare function parseNodeShrinkwrap(swFile: string, scanRoot?: string): Promise<any[]>;
 /**
  * Strip the peer-dependency resolution that pnpm encodes into a version string.
  *
@@ -222,17 +230,21 @@ export declare function getPnpmDepPurl(depPkg: string | object, packageName: str
  * Parse pnpm workspace file
  *
  * @param {string} workspaceFile pnpm-workspace.yaml
+ * @param {string} [scanRoot] When set, the file is read only when it is a
+ *   regular file that resolves inside this directory
  * @returns {object} Object containing packages and catalogs
  */
-export declare function parsePnpmWorkspace(workspaceFile: string): object;
+export declare function parsePnpmWorkspace(workspaceFile: string, scanRoot?: string): object;
 /**
  * Parses the workspaces field from a package.json file and returns the list of
  * workspace glob patterns. Handles both array and object (with packages key) formats.
  *
  * @param {string} packageJsonFile Path to the package.json file to parse
+ * @param {string} [scanRoot] When set, the file is read only when it is a
+ *   regular file that resolves inside this directory
  * @returns {Object} Object with a packages array of workspace glob patterns, or an empty object on error
  */
-export declare function parseYarnWorkspace(packageJsonFile: string): Object;
+export declare function parseYarnWorkspace(packageJsonFile: string, scanRoot?: string): Object;
 /**
  * Helper function to find a package path in pnpm node_modules structure
  *

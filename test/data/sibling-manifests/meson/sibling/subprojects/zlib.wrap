@@ -1,0 +1,8 @@
+[wrap-file]
+directory = zlib-9.9.9
+source_url = https://example.invalid/cdxgencanary/zlib-9.9.9.tar.gz
+source_filename = zlib-9.9.9.tar.gz
+wrapdb_version = 9.9.9cdxgencanary-1
+
+[provide]
+zlib = zlib_dep

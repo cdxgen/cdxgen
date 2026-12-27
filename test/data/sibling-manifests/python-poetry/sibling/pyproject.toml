@@ -1,0 +1,6 @@
+[tool.poetry]
+name = "cdxgencanary"
+version = "1.0.0"
+
+[tool.poetry.dependencies]
+six = "*"

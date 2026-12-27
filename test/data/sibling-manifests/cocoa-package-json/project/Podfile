@@ -1,0 +1,3 @@
+target 'Demo' do
+  pod 'Foo', :path => '../node_modules/foo'
+end
