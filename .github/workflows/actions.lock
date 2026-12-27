@@ -105,7 +105,6 @@ workflows:
         - 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'
         - 'actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880'
         - 'actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce'
-        - 'coursier/cache-action@ee0650f98295f27a505e4bfd284c9bfaa913a465'
         - 'pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115'
     '.github/workflows/rebuild-release-images.yml':
         - 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'
@@ -228,11 +227,6 @@ dependencies:
         commit: 'sha1-ed06cf3a6bf23b8dce36d1cf0d63123885bb8375'
         owner_id: 16398900
         repo_id: 570588200
-    'coursier/cache-action@ee0650f98295f27a505e4bfd284c9bfaa913a465':
-        ref: 'v9.0.1'
-        commit: 'sha1-ee0650f98295f27a505e4bfd284c9bfaa913a465'
-        owner_id: 24917177
-        repo_id: 287573200
     'denoland/setup-deno@22d081ff2d3a40755e97629de92e3bcbfa7cf2ed':
         ref: 'v2.0.5'
         commit: 'sha1-22d081ff2d3a40755e97629de92e3bcbfa7cf2ed'
