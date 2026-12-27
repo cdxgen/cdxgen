@@ -161,15 +161,19 @@ A cryptographic asset carries `evidence.callstack` when golem, rusi, kosi, dosai
 
 Kotlin handlers are call graph roots only when their annotations resolve, which needs the framework jars on the classpath. CycloneDX 1.5 has no cryptographic assets, so none of this appears there.
 
-### Python crypto from atom flows
+### Python crypto from atom slices
 
-With `--include-crypto`, cdxgen reads the atom reachables of a Python project and marks each algorithm with `cdx:crypto:sourceType` `atom:crypto-flow`. It reads the class from the node's `fullName`, so an import alias does not hide it. This covers the `cryptography` key classes (X25519, X448, Ed25519, Ed448, ML-KEM, ML-DSA, RSA, DSA, DH), ciphers, AEAD classes and KDFs, and the matching calls of PyCryptodome, PyNaCl, pyOpenSSL, `hashlib`, `hmac` and argon2.
+With `--include-crypto`, cdxgen reads the atom reachables of a Python project and marks each algorithm with `cdx:crypto:sourceType` `atom:crypto-flow`. It reads the class from the node's `fullName`, so an import alias does not hide it. This covers the `cryptography` key classes (X25519, X448, Ed25519, Ed448, ML-KEM, ML-DSA, RSA, DSA, DH), ciphers, AEAD classes, digests, MACs and KDFs, and the matching calls of PyCryptodome, PyNaCl, pyOpenSSL, `hashlib`, `hmac` and argon2.
+
+A call that takes part in no flow is read from the atom usages slice of the same run and marked `atom:crypto-usage`. Examples are a class attribute (`ALGORITHM = SHA1()`), a `Cipher` kept on `self` and a class that first gets another name (`Algorithm = SHA256`). This slice states no arguments, so such an entry has a name, a file and a line, and neither a key size nor a call stack. Where a flow already names the algorithm at that line, nothing is added.
+
+A key on an elliptic curve is named for its use: `ECDH-P256` where the function that names the curve only agrees on secrets, and `ECDSA-P256` where it signs or shows no use, for example because the key is returned. One component stands for all keys on a curve, so a curve used for both is `ECDSA`.
 
 An AES key size is read only from the expression that is the key argument, such as `AES(os.urandom(32))`, `get_random_bytes(16)`, a bytes literal, `AESGCM.generate_key(bit_length=256)` or the `AES128` and `AES256` classes. A nonce, a variable or `key_size // 8` states nothing.
 
 An algorithm whose size or mode is unknown, or that has no registered OID, is still listed, without `cryptoProperties.oid`: for example `AES`, `AES-CTR`, `AES-256-CTR`, `AES-GCM`, `XSalsa20-Poly1305` or `Argon2id`. Its `bom-ref` is `crypto/algorithm/<name>@<name>`. On one file and line, a name that states less (`AES`, `AES-CTR`) gives way to the fuller one.
 
-Only what atom puts in a slice can be listed, so the absence of an asset does not show that the code uses no cryptography.
+Only what atom puts in a slice can be listed, so the absence of an asset does not show that the code uses no cryptography. A class picked at run time, from a table (`TABLE[name]()`), by a condition or with `getattr`, is not named, and neither is a variable that is assigned more than once. A module variable that replaces an imported name (`SHA512 = Mine`) is still read as the import.
 
 ### Reachability evidence
 
