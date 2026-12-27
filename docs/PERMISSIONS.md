@@ -162,7 +162,7 @@ hbom -o hbom.json
 Notes:
 
 - The exact command set is platform-specific. `hbom commands` lists it for every platform as JSON, and without `CDXGEN_ALLOWED_PATHS` the preflight expects every command listed for the target.
-- For Linux `hbom --privileged` runs with `@cdxgen/cdx-hbom`, allowlist `sudo` as well when you want the collector's explicit non-interactive retry path to remain available for permission-sensitive commands.
+- For Linux `hbom --privileged` runs, allowlist both `sudo` and `dmidecode` unless you run as root: the collector starts `dmidecode` through `sudo -n`, and the preflight asks for both. The `sudo -n` retry of `drm_info` is optional and is not checked.
 - Linux hosts often need `CDXGEN_ALLOWED_PATHS` entries such as `/proc`, `/sys`, and `/etc` because the collector reads hardware metadata directly from those trees.
 - On Windows every batch is one `powershell.exe` process and the collector reads no files, so the command allowlist entry `powershell.exe` is all that is needed. `hbom --dry-run` lists the batches by command id and script digest; the full scripts are in `getCommandPlan({ platform: "win32" })` from `@cdxgen/cdx-hbom`. Allowing `powershell.exe` is coarse because it admits any PowerShell invocation, but the scripts are static, readable and read-only, and no elevation path exists.
 - Allowlist entries match the exact command or its file name, case-sensitively, because `@cdxgen/cdx-hbom` applies `CDXGEN_ALLOWED_COMMANDS` again when it starts a process. Use `powershell.exe`, or the full path exactly as the preflight message prints it.
