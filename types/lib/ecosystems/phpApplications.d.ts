@@ -63,8 +63,10 @@ export type DetectedApplication = {
 };
 /**
  * The applications cdxgen knows. `pattern` captures the version in its last
- * group, and a list of patterns lists the ways releases have declared it. An
- * application without a pattern keeps the whole file as its version.
+ * group. A list of patterns holds the ways releases have declared it, in order
+ * of preference: the first pattern that matches any line decides, even when the
+ * value it finds is not a version. An application without a pattern keeps the
+ * whole file as its version.
  * `headBytes` reads only the start of a version file.
  * `marker` is a second line the version file must hold, and `composerName` the
  * name the composer.json of the application must declare.
@@ -78,9 +80,9 @@ export declare const PHP_APPLICATIONS: ({
         composer: string[];
         npm: string[];
     };
-    marker?: undefined;
     headBytes?: undefined;
     composerName?: undefined;
+    marker?: undefined;
 } | {
     name: string;
     versionFile: string;
@@ -118,7 +120,6 @@ export declare const PHP_APPLICATIONS: ({
     headBytes?: undefined;
     composerName?: undefined;
 } | {
-    marker?: undefined;
     name: string;
     versionFile: string;
     pattern: RegExp;
@@ -129,8 +130,8 @@ export declare const PHP_APPLICATIONS: ({
     };
     headBytes?: undefined;
     composerName?: undefined;
-} | {
     marker?: undefined;
+} | {
     name: string;
     versionFile: string;
     headBytes: number;
@@ -141,13 +142,26 @@ export declare const PHP_APPLICATIONS: ({
         composer: string[];
     };
     composerName?: undefined;
-} | {
     marker?: undefined;
+} | {
     headBytes?: undefined;
-    pattern?: undefined;
     name: string;
     versionFile: string;
     composerName: string;
+    repository: string[];
+    manifestNames: {
+        npm?: undefined;
+        composer: string[];
+    };
+    pattern?: undefined;
+    marker?: undefined;
+} | {
+    headBytes?: undefined;
+    composerName?: undefined;
+    name: string;
+    versionFile: string;
+    pattern: RegExp[];
+    marker: RegExp;
     repository: string[];
     manifestNames: {
         npm?: undefined;

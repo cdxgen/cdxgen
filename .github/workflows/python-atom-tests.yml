@@ -34,7 +34,6 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 0
-      - uses: coursier/cache-action@ee0650f98295f27a505e4bfd284c9bfaa913a465  # v9.0.1
       - name: Setup pnpm
         uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115  # v6.1.1
       - name: Use Node.js
