@@ -1,0 +1,37 @@
+lib/ecosystems/phpApplications.poku.js
+  s_68cbc11cd56e7a::t_a168aa65900cf3 83-110,122-211
+  s_68cbc11cd56e7a::t_c0ecac7d26f5f2 212
+types/lib/ecosystems/phpApplications.d.ts
+  s_68cbc11cd56e7a::t_a168aa65900cf3 66-69,85,134,146,156-164
+  s_68cbc11cd56e7a::t_36aafc30130689 165-169
+docs/PROJECT_TYPES.md
+  s_68cbc11cd56e7a::t_67186a55147991 119
+lib/cli/phpApplications.poku.js
+  s_68cbc11cd56e7a::t_4f9f8590fe3f65 73-87,343-365,526-540
+lib/ecosystems/phpApplications.js
+  s_68cbc11cd56e7a::t_f45a4b000c4590 64-66,68,70,107-110,149-152,189-231,254-260,398-408
+lib/managers/docker.js
+  s_68cbc11cd56e7a::t_9eec62a087e44c 3884-3889,3917-3922
+lib/managers/docker.poku.js
+  s_68cbc11cd56e7a::t_545518ec93fe0f 4977-4992,4998-5001
+types/lib/ecosystems/phpApplications.d.ts.map
+  s_68cbc11cd56e7a::t_c37ad7eb5c2520 1
+types/lib/managers/docker.d.ts.map
+  s_68cbc11cd56e7a::t_cdf030e53788f8 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "76962601c4d52dfbfb23b50b452300103a7de852",
+  "prompts": {},
+  "sessions": {
+    "s_68cbc11cd56e7a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f8a73134-6f4e-43e7-9dac-13f282024eb5",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
