@@ -124,7 +124,6 @@ workflows:
         - 'actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0'
         - 'actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9'
         - 'android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd'
-        - 'coursier/setup-action@6eefb29fad2c9de9f52a5f2cef1154195c9d4609'
         - 'denoland/setup-deno@22d081ff2d3a40755e97629de92e3bcbfa7cf2ed'
         - 'oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6'
         - 'pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115'
@@ -234,11 +233,6 @@ dependencies:
         commit: 'sha1-ee0650f98295f27a505e4bfd284c9bfaa913a465'
         owner_id: 24917177
         repo_id: 287573200
-    'coursier/setup-action@6eefb29fad2c9de9f52a5f2cef1154195c9d4609':
-        ref: 'v3.1.1'
-        commit: 'sha1-6eefb29fad2c9de9f52a5f2cef1154195c9d4609'
-        owner_id: 24917177
-        repo_id: 307224010
     'denoland/setup-deno@22d081ff2d3a40755e97629de92e3bcbfa7cf2ed':
         ref: 'v2.0.5'
         commit: 'sha1-22d081ff2d3a40755e97629de92e3bcbfa7cf2ed'
