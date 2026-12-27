@@ -1,0 +1,6 @@
+[project]
+name = "cdxgencanary"
+version = "1.0.0"
+
+[dependencies]
+max = "*"

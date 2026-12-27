@@ -1,0 +1,24 @@
+lockfileVersion: '9.0'
+
+settings:
+  autoInstallPeers: true
+
+importers:
+
+  .: {}
+
+  ../../private/pkg: {}
+
+  packages/escape: {}
+
+  /etc/x: {}
+
+  a//b: {}
+
+  packages/trailing/: {}
+
+  ....//x: {}
+
+  packages/empty:
+
+  packages/inside: {}

@@ -221,9 +221,11 @@ export declare function normalizeNpmRegistryUrl(registryUrl: string): string | u
  * on top of the environment-derived config returned by `parseNpmrcFromEnv`.
  *
  * @param {string} projectRoot Project root directory to search for rc files.
+ * @param {string} [scanRoot] Directory an rc file must resolve inside, links
+ *   included; projectRoot when not given.
  * @returns {Object<string, string>} Merged npmrc configuration object.
  */
-export declare function loadNpmrcConfig(projectRoot: string): Record<string, string>;
+export declare function loadNpmrcConfig(projectRoot: string, scanRoot?: string): Record<string, string>;
 /**
  * Strip a leading "@" from an npm scope group name.
  *

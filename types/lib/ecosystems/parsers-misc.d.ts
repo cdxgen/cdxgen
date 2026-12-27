@@ -624,7 +624,9 @@ export declare function resetMesonWrapsCache(): void;
  *
  * @param {string} cmakeListFile Path to the CMake-like build file
  * @param {string} pkgType PackageURL type to assign to extracted packages (e.g. `"generic"`)
- * @param {Object} options CLI options; may contain `projectGroup`, `projectName`, and `projectVersion`
+ * @param {Object} options CLI options; may contain `projectGroup`, `projectName`, and `projectVersion`,
+ *   and `scanRoot`, the directory being scanned, which a meson `subprojects`
+ *   directory must then resolve inside
  * @returns {{ parentComponent: Object, pkgList: Object[] }}
  */
 export declare function parseCmakeLikeFile(cmakeListFile: string, pkgType: string, options?: Object): {
@@ -700,7 +702,8 @@ export declare function collectCargoDepInfoFiles(makeDFiles: Array<string>, cont
  * @param {Object} podfileLock The content of the podfile.lock as an Object
  * @param {String} projectPath The path to the project root
  * @param {String} [scanRoot] Directory the scan was asked for. Local `:path`
- *   and `:podspec` sources outside it are not read. Defaults to projectPath.
+ *   and `:podspec` sources outside it, and local podspecs that link out of it,
+ *   are not read. Defaults to projectPath.
  * @returns {Map} Map of all dependencies with their direct dependencies
  */
 export declare function parsePodfileLock(podfileLock: Object, projectPath: string, scanRoot?: string): Map<any, any>;
@@ -735,9 +738,12 @@ export declare function executePodCommand(parameters: string[], path: string, op
  * @param {Object} dependency The dependency that is to be transformed into an SBOM object
  * @param {Object} options CLI options
  * @param {String} [type="library"] The type of Object to create
+ * @param {String} [scanRoot] Directory the scan was asked for, which the
+ *   `package.json` of a pod installed from node_modules must resolve inside.
+ *   Defaults to the directory of that file
  * @returns {Object} An object representing the pod in SBOM-format
  */
-export declare function buildObjectForCocoaPod(dependency: Object, options: Object, type?: string): Object;
+export declare function buildObjectForCocoaPod(dependency: Object, options: Object, type?: string, scanRoot?: string): Object;
 /**
  * Discard prefetched podspecs. Tests only.
  */

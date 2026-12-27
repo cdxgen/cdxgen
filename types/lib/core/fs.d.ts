@@ -359,6 +359,30 @@ export declare function setDirWalkCacheRoot(rootDir: string | undefined): void;
  */
 export declare function clearFileDiscoveryCache(): void;
 /**
+ * Whether the operator asked to read the files that symbolic links place
+ * outside the directory searched, such as the packages of an `npm link` or of
+ * a pnpm workspace when one member is scanned on its own. Secure mode never
+ * reads them.
+ *
+ * @returns {boolean} True when such files are kept
+ */
+export declare function followsExternalSymlinks(): boolean;
+/**
+ * Whether a file that a builder opens by name, such as the `package.json` next
+ * to a lock file or the manifest a path dependency points at, may be read as
+ * part of the scan. File discovery applies the same rule to its matches: the
+ * real path has to be inside the scanned directory. The file must also be a
+ * regular one, because a read of a FIFO or of a link to /dev/zero never ends.
+ *
+ * With CDXGEN_FOLLOW_EXTERNAL_SYMLINKS, a regular file outside is accepted.
+ *
+ * @param {string} filePath Path of the file
+ * @param {string} [scanRoot] Directory being scanned; the directory of the
+ *   file when not given
+ * @returns {boolean} True when the file exists and may be read
+ */
+export declare function isScanFile(filePath: string, scanRoot?: string): boolean;
+/**
  * Bound the symbolic links a glob walk goes through.
  *
  * `follow: false` only keeps `**` from walking on through the symbolic links
@@ -373,9 +397,12 @@ export declare function clearFileDiscoveryCache(): void;
  * Use it for every walk whose pattern comes from scanned content.
  *
  * @param {object} globOptions Options of the glob call, including `cwd` and any `ignore` patterns
+ * @param {string} [rootDir] Directory the walk must stay inside. A link that
+ *   leads out of it is not gone through, unless
+ *   CDXGEN_FOLLOW_EXTERNAL_SYMLINKS is set. Unbounded when not given
  * @returns {object} The options to pass to glob instead
  */
-export declare function linkBoundedGlobOptions(globOptions: object): object;
+export declare function linkBoundedGlobOptions(globOptions: object, rootDir?: string): object;
 /**
  * Method to get files matching a pattern
  *

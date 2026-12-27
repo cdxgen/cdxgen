@@ -15,16 +15,20 @@ export declare function stripJsonc(text: string): string;
  * Parse a JSON or JSONC file (deno.json or deno.jsonc) into a plain object.
  *
  * @param {string} jsonFile Path to the deno.json(c) file.
+ * @param {string} [scanRoot] When set, the file is read only when it is a
+ *   regular file that resolves inside this directory.
  * @returns {Object|undefined} Parsed config, or undefined on failure.
  */
-export declare function parseDenoJsonFile(jsonFile: string): Object | undefined;
+export declare function parseDenoJsonFile(jsonFile: string, scanRoot?: string): Object | undefined;
 /**
  * Locate the deno.json or deno.jsonc manifest for a given directory.
  *
  * @param {string} dir Directory to search.
+ * @param {string} [scanRoot] When set, only a regular file that resolves inside
+ *   this directory counts.
  * @returns {string|undefined} Path to the manifest, if present.
  */
-export declare function findDenoJson(dir: string): string | undefined;
+export declare function findDenoJson(dir: string, scanRoot?: string): string | undefined;
 /**
  * Fetch JSR registry metadata for deno/jsr package components.
  *
