@@ -611,8 +611,8 @@
       "variant": "default",
       "type": "partial",
       "key": "alg-aes-256-gcm-app-py-22",
-      "detail": "line: expected 22, found 24; name: expected AES256GCM, found AESGCM; oid: expected 2.16.840.1.101.3.4.1.46, found none",
-      "reason": "atom gives no node for generate_key, so AES-GCM is read from the encrypt call, where the key size is not stated."
+      "detail": "name: expected AES256GCM, found AESGCM; oid: expected 2.16.840.1.101.3.4.1.46, found none",
+      "reason": "atom gives no flow node for generate_key, so AES-GCM is read from the usages slice, which does not state the key size."
     },
     {
       "case": "planted-code-python",
@@ -627,8 +627,8 @@
       "variant": "default",
       "type": "partial",
       "key": "alg-rsa-2048-app-py-11",
-      "detail": "function: expected keygen, found encrypt; line: expected 11, found 13; name: expected RSA2048, found RSA; parameterSet: expected 2048, found none",
-      "reason": "atom gives no node for generate_private_key, so RSA is read from the encrypt call, without a key size."
+      "detail": "name: expected RSA2048, found RSA; parameterSet: expected 2048, found none",
+      "reason": "atom gives no flow node for generate_private_key, so RSA is read from the usages slice, which does not state the key size."
     },
     {
       "case": "planted-code-python",

@@ -151,6 +151,16 @@ export declare function flowOperationHints(codes: string[]): Set<string>;
  */
 export declare function attachAlgorithmFlowUsage(component: Object, usage: Object, options?: Object): Object;
 /**
+ * Set what an algorithm parsed from a slice states: the family and the
+ * classical security level its name and OID decide, the same derivation the
+ * source scan applies, and its mode and parameter set.
+ *
+ * @param {Object} component Algorithm component
+ * @param {Object} parsed Usage in the shape of algorithmUsagesFromFlowNode
+ * @returns {Object} The algorithmProperties of the component
+ */
+export declare function applyFlowAlgorithmProperties(component: Object, parsed: Object): Object;
+/**
  * A flow reads an algorithm family from the text of a call, so for a curve,
  * a Diffie-Hellman group or an RSA size the source scan already named it adds
  * a second entry without it. Such a sighting is dropped when a component that
