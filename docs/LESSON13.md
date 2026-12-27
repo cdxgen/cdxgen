@@ -101,7 +101,7 @@ Practical guidance:
 
 - On Apple Silicon macOS, the secure-mode review is often command-focused unless you also enable plist-backed enrichment.
 - On Linux, take the command list from `hbom commands`. If you also set `CDXGEN_ALLOWED_PATHS`, expect the path allowlist to include the collector's direct-read roots such as `/proc`, `/sys`, and selected files under `/etc`.
-- On Linux with `--privileged`, `@cdxgen/cdx-hbom` may explicitly retry certain permission-sensitive commands through `sudo -n`, so secure-mode command allowlists should include `sudo` when you intend to permit that hardened retry path.
+- On Linux with `--privileged`, allowlist both `sudo` and `dmidecode` unless you run as root: the collector starts `dmidecode` through `sudo -n`, and the preflight asks for both. The `sudo -n` retry of `drm_info` is optional and is not checked.
 - On Windows every batch is one `powershell.exe` process and no files are read, so `CDXGEN_ALLOWED_COMMANDS="powershell.exe"` is the whole allowlist and `CDXGEN_ALLOWED_PATHS` is not needed. Entries are compared exactly and case-sensitively (`powershell.exe`, not `PowerShell.EXE`), and `--no-command-enrichment` does not remove the need because `windows-cim-platform` always runs.
 - If secure mode reports a blocked HBOM command or path, rerun `hbom --dry-run`, review the declaration, and only expand the allowlist when the extra collection surface is justified.
 

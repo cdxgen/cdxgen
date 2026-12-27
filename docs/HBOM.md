@@ -225,7 +225,7 @@ HBOM dry-run is handled natively by `@cdxgen/cdx-hbom`.
 For hardened host collection:
 
 1. Run `hbom commands` to see every command the collector for your target can run, and `hbom --dry-run` to review the declared filesystem paths.
-2. Set `CDXGEN_ALLOWED_COMMANDS` to the approved HBOM probe commands for that target. Without `CDXGEN_ALLOWED_PATHS`, the preflight expects every command that `hbom commands` lists for the target. With it, the preflight checks the commands the dry run declares.
+2. Set `CDXGEN_ALLOWED_COMMANDS` to the approved HBOM probe commands for that target. Without `CDXGEN_ALLOWED_PATHS`, the preflight expects every command that `hbom commands` lists for the target. With it, the preflight checks the commands the dry run declares. These leave out `ifconfig` on macOS, because the dry run does not know the network interfaces, so allow it as well.
 3. Set `CDXGEN_ALLOWED_PATHS` when you want to constrain HBOM file-backed discovery to explicit host locations.
 4. Rerun the live command with `CDXGEN_SECURE_MODE=true`.
 
@@ -241,7 +241,7 @@ hbom -o hbom.json
 
 An entry matches either the exact command or its file name, and the comparison is case-sensitive, as it is inside `@cdxgen/cdx-hbom`: `powershell.exe` and the full path exactly as the preflight message prints it both work, while `PowerShell.exe` does not. `--no-command-enrichment` does not remove the need, because `windows-cim-platform` always runs. Because `@cdxgen/cdx-hbom` applies `CDXGEN_ALLOWED_COMMANDS` again when it starts a process, an allowlist without `powershell.exe` also blocks collection outside secure mode: every batch fails with a `command-error` diagnostic (`Command blocked by allowlist`) and the BOM contains only the baseline.
 
-With `@cdxgen/cdx-hbom`, privileged Linux enrichment can also declare a non-interactive `sudo -n` retry path for specific commands such as `drm_info`. When you enable `--privileged` in secure mode, include `sudo` in `CDXGEN_ALLOWED_COMMANDS` if you want that hardened retry path to remain available.
+On Linux, `--privileged` runs `dmidecode` through `sudo -n` when you are not root. The secure-mode preflight then expects both `sudo` and `dmidecode` in `CDXGEN_ALLOWED_COMMANDS`, whether or not `CDXGEN_ALLOWED_PATHS` is set. As root, only `dmidecode` is needed, and macOS and Windows never need `sudo`. The preflight does not ask for `sudo` on behalf of `drm_info`: that command runs without it first, and is retried through `sudo -n` only after a permission error. If the retry fails, the BOM lacks the data and records a `permission-denied` diagnostic.
 
 ## List the supported commands
 
@@ -290,7 +290,7 @@ No command is required: a command that is missing or fails is skipped, unless `-
 | `--privileged`            | adds `dmidecode` and allows `sudo -n` | no effect                                                       | adds `windows-cim-privileged`             |
 | `--plist-enrichment`      | no effect                            | adds `ioreg` and `diskutil`                                     | no effect                                 |
 
-Three commands are not in the list. On Linux, `--privileged` runs entries whose `privilege` is `required` or `optional` through `sudo -n` when they need it, so allow `sudo` as well. On Windows, `pnputil.exe` replaces the device inventory when PowerShell is unavailable or restricted, and must be allowed by name. `--include-runtime` also starts osquery, which must be allowed by the exact path cdxgen uses.
+Three commands are not in the list. On Linux, `--privileged` runs entries whose `privilege` is `required` through `sudo -n` unless you are root, and retries `drm_info`, the one `optional` entry, that way after a permission error, so allow `sudo` as well. On Windows, `pnputil.exe` replaces the device inventory when PowerShell is unavailable or restricted, and must be allowed by name. `--include-runtime` also starts osquery, which must be allowed by the exact path cdxgen uses.
 
 ## Collector diagnostics and summary properties
 
