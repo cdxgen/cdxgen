@@ -1,0 +1,53 @@
+AGENTS.md
+  s_95758262e25f32::t_e54d1a89b01540 327
+docs/EVINSE.md
+  s_95758262e25f32::t_1511d97e851f1a 164,166-170,176
+lib/evinser/evinser.js
+  s_95758262e25f32::t_40d56260f35b4e 97,166,2285-2293,4719,4814
+lib/evinser/evinser.poku.js
+  s_95758262e25f32::t_1692c6d5b7094d 4057-4100
+lib/inventory/cbomutils.js
+  s_95758262e25f32::t_7fcc5a93049b24 3609-3642
+lib/inventory/pythonCrypto.js
+  s_95758262e25f32::t_78b266c7276fcc 19,78,87,89-90,92,106-115,225,249,267,282-299,309,315-319,343,347-357,359,372,442-455,458,461,464,519,532,535-537,542,545-547,555,558-567,570,574,586,588-589,593,596,599-603,628,633,641,643-645,648,657,660,667,671,687-690,701,705-706,728-731,751,754,764,815,843-845
+lib/inventory/pythonCryptoUsages.js
+  s_95758262e25f32::t_ee06c869b35781 1-554
+lib/inventory/pythonCryptoUsages.poku.js
+  s_95758262e25f32::t_e9be5fdddb581c 1-415
+lib/validator/cbomInvariants.js
+  s_95758262e25f32::t_e00511313cab19 184-185
+test/cbom-corpus/baseline.json
+  s_95758262e25f32::t_3a67dfd96468e0 614-615,630-631
+types/lib/evinser/evinser.d.ts.map
+  s_95758262e25f32::t_42ee6e55c8b3a0 1
+types/lib/inventory/cbomutils.d.ts
+  s_95758262e25f32::t_1ac86b684fda99 153-162
+types/lib/inventory/cbomutils.d.ts.map
+  s_95758262e25f32::t_39c10094ef60ce 1
+types/lib/inventory/pythonCrypto.d.ts
+  s_95758262e25f32::t_94d8a4952f3549 1,9-21,23-24,36,40-41,48
+types/lib/inventory/pythonCrypto.d.ts.map
+  s_95758262e25f32::t_a26898d0a6922d 1
+types/lib/inventory/pythonCryptoUsages.d.ts
+  s_95758262e25f32::t_95c17ce7ed3fee 1-13
+types/lib/inventory/pythonCryptoUsages.d.ts.map
+  s_95758262e25f32::t_cea32317d5d8c9 1
+types/lib/validator/cbomInvariants.d.ts.map
+  s_95758262e25f32::t_74183ea72e2212 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "07d0ac7d25a39120363e401d93a1eed4eaa2c65f",
+  "prompts": {},
+  "sessions": {
+    "s_95758262e25f32": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2ff3ba12-13a3-4a3b-a9ff-649d96c18699",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
