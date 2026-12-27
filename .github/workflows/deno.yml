@@ -1,21 +1,12 @@
 name: Deno CI
 
+# deno-tests is a required status check, so this workflow runs on every pull
+# request and merge-group build. When a change touches only files that no test
+# reads (see .github/scripts/docs-only.mjs), the matrix is skipped and
+# deno-tests still reports success.
 on:
   pull_request:
-    paths:
-      - '.github/workflows/deno.yml'
-      - 'bin/**'
-      - 'ci/compact-data-files.js'
-      - 'contrib/check-jsr-size.js'
-      - 'data/**'
-      - 'deno.json'
-      - 'index.cjs'
-      - 'jsr.json'
-      - 'lib/**'
-      - 'package.json'
-      - 'test/deno/**'
-      - 'test/data/**'
-      - 'types/**'
+  merge_group:
   push:
     branches:
       - master
@@ -52,7 +43,28 @@ env:
   MAVEN_CENTRAL_MIRROR: "true"
 
 jobs:
+  # Decides whether the change touches only files no test reads. If this job
+  # fails, the matrix runs in full.
+  lane:
+    runs-on: 'ubuntu-latest'
+    permissions:
+      contents: read
+    outputs:
+      docs-only: ${{ steps.lane.outputs.docs-only }}
+      reason: ${{ steps.lane.outputs.reason }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - id: lane
+        run: node .github/scripts/docs-only.mjs
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+
   deno-runtime:
+    needs: [lane]
+    if: ${{ !cancelled() && needs.lane.outputs.docs-only != 'true' }}
     strategy:
       fail-fast: false
       matrix:
@@ -106,3 +118,26 @@ jobs:
         run: |
           node bin/cdxgen.js -t deno -o bomresults/bom-deno-node.json test/data/deno-project --no-recurse --fail-on-error
           node -e "const b=require('./bomresults/bom-deno-node.json'); if ((b.components||[]).length !== 14) { console.error('Expected 14 components, got', (b.components||[]).length); process.exit(1); }"
+
+  # The one result to require in branch protection. It always starts, because a
+  # skipped matrix does not report the names of its jobs.
+  deno-tests:
+    needs: [lane, deno-runtime]
+    if: ${{ always() }}
+    runs-on: 'ubuntu-latest'
+    steps:
+      - name: Check the result of the Deno jobs
+        run: |
+          echo "deno-runtime: $RESULT (docs-only=$DOCS_ONLY, $REASON)" >> "$GITHUB_STEP_SUMMARY"
+          if [ "$RESULT" = "success" ]; then
+            exit 0
+          fi
+          if [ "$RESULT" = "skipped" ] && [ "$DOCS_ONLY" = "true" ]; then
+            exit 0
+          fi
+          echo "::error::The Deno jobs ended with: $RESULT"
+          exit 1
+        env:
+          RESULT: ${{ needs.deno-runtime.result }}
+          DOCS_ONLY: ${{ needs.lane.outputs.docs-only }}
+          REASON: ${{ needs.lane.outputs.reason }}
