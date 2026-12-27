@@ -1,0 +1,3 @@
+resolver: cdxgencanary-9.9
+packages:
+- .

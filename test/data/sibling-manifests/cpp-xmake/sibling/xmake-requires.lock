@@ -1,0 +1,15 @@
+{
+    __meta__ = {
+        version = "1.0"
+    },
+    ["linux|x86_64"] = {
+        ["cdxgencanary#31fecfc4"] = {
+            repo = {
+                branch = "master",
+                commit = "0000000000000000000000000000000000000000",
+                url = "https://example.invalid/xmake-repo.git"
+            },
+            version = "v1.0.0"
+        }
+    }
+}

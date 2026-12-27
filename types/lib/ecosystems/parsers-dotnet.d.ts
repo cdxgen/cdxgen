@@ -177,7 +177,9 @@ export declare function parseDirectoryPackagesProps(propsFile: string): Object;
  * (CDXGEN_ALLOWED_PATHS / CDXGEN_SERVER_ALLOWED_PATHS): it ends at the first
  * directory they do not cover, so a scan of an allowed directory returns no
  * versions from a props file the operator kept out of reach. The scanned tree
- * itself is always read, as a cloned repository is not in that list.
+ * itself is always read, as a cloned repository is not in that list. A props
+ * file that is not a regular file, or that links out of the scanned tree (above
+ * it, out of its own directory), is passed over like a missing one.
  *
  * @param {String} projFile Path to a .csproj like project file
  * @param {Object} cache Optional per-scan cache keyed by props file path, so that a

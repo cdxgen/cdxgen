@@ -1,0 +1,1 @@
+{ "name": "acme/cdxgencanary", "version": "1.0.0", "require": { "psr/log": "^3.0" } }

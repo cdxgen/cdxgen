@@ -28,6 +28,7 @@ const SAFE_FILES = new Set([
 // to one of them has to be tested by the run it changes.
 const PIPELINE_WORKFLOWS = new Set([
   "codeql.yml",
+  "deno.yml",
   "lint.yml",
   "nodejs.yml",
   "repotests-quick.yml",

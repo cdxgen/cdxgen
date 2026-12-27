@@ -1,0 +1,5 @@
+version: 2.0
+shards:
+  cdxgencanary:
+    git: https://example.invalid/canary.git
+    version: 1.0.0

@@ -1,0 +1,8 @@
+[package]
+name = "canary-crate"
+version = "6.6.6"
+authors = ["CANARY AUTHOR"]
+repository = "https://canary.invalid/crate"
+
+[dependencies]
+canary-transitive = "7.7.7"

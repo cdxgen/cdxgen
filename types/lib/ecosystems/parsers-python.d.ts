@@ -163,7 +163,8 @@ export declare function markerExcludesCPython(marker: string): boolean;
  *   member pyproject.toml files already found, keyed by the member pattern
  *   joined to the lock file directory, shared the same way
  * @param {string} [options.projectRoot] Directory being scanned, which the
- *   workspace manifests are named relative to. Defaults to the directory of
+ *   workspace manifests are named relative to and which the pyproject.toml
+ *   beside the lock file must resolve inside. Defaults to the directory of
  *   the lock file
  */
 export declare function parsePyLockData(lockData: string, lockFile: string, pyProjectFile: string, options?: {
@@ -350,9 +351,11 @@ export declare function parsePixiLockFile(pixiLockFileName: string, path: string
  * so an absent file says nothing.
  *
  * @param {string} distInfoDir The `*.dist-info` directory
+ * @param {string} [scanRoot] Directory the file must resolve inside. Defaults
+ *   to the `*.dist-info` directory
  * @returns {string|undefined} The installer name, or undefined without the file
  */
-export declare function readDistInfoInstaller(distInfoDir: string): string | undefined;
+export declare function readDistInfoInstaller(distInfoDir: string, scanRoot?: string): string | undefined;
 /**
  * The installed distributions their environment's conda-meta records already
  * describe, so they must not also be emitted as PyPI components.
@@ -370,10 +373,11 @@ export declare function readDistInfoInstaller(distInfoDir: string): string | und
  *   as parseBdistMetadata returns them
  * @param {Map<string, Set<string>>} condaEnvKeys Environment prefix to the
  *   {@link installedMetadataKey} keys of its conda-meta records
+ * @param {string} [scanRoot] Directory being scanned
  * @returns {Set<string>} The keys of the distributions attributed to a conda
  *   record
  */
-export declare function condaAttributedKeys(metadataFiles: string[], installedLists: Array<Object[]>, condaEnvKeys: Map<string, Set<string>>): Set<string>;
+export declare function condaAttributedKeys(metadataFiles: string[], installedLists: Array<Object[]>, condaEnvKeys: Map<string, Set<string>>, scanRoot?: string): Set<string>;
 /**
  * Parse the conda-meta records of installed conda environments.
  *
