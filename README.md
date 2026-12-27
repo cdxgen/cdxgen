@@ -545,6 +545,8 @@ cdxgen can retain the dependency tree under the `dependencies` attribute for the
 
 `package-lock.json`, `yarn.lock`, `pnpm-lock.yaml`, Maven (pom.xml), Gradle, Scala SBT, Python (requirements.txt, setup.py, pyproject.toml, poetry.lock), .NET (packages.lock.json, project.assets.json, paket.lock, .nuspec/.nupkg), Go (go.mod), PHP (composer.lock), Ruby (Gemfile.lock), and Rust (Cargo.lock).
 
+Installed Ruby gems that no `Gemfile.lock` describes get a partial tree. cdxgen reads the runtime dependencies from the gemspecs under `specifications/`, without running Ruby, and links a gem to a dependency only when exactly one gem installed in the same gem home satisfies the requirement. A requirement that no installed version or several versions satisfy adds no edge, and development dependencies are never linked. A gem home inside a directory that has a `Gemfile.lock`, or outside the scanned directory when there is one, is left as the lockfile describes it.
+
 ## Plugins
 
 `cdxgen` can be extended with external binary plugins to support more SBOM use cases. These are installed as optional dependencies and can be used without a global install.

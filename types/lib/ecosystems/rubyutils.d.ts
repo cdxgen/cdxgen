@@ -240,6 +240,23 @@ export declare function parseGemspecData(gemspecData: string, gemspecFile: strin
     textOnly?: boolean;
 }): Promise<any[]>;
 /**
+ * Read the runtime dependencies of an installed gemspec, which RubyGems writes
+ * as `add_runtime_dependency` calls. Releases of RubyGems that supported old
+ * versions of themselves repeat the declarations in `if` branches, where the
+ * other branches call `add_dependency` for development dependencies too, so a
+ * name declared with `add_development_dependency` is a runtime dependency only
+ * when `add_runtime_dependency` declares it as well.
+ *
+ * @param {string} gemspecData Contents of the gemspec file
+ * @returns {Array<{name: string, requirements: (string[]|undefined)}>} The
+ *   runtime dependencies. The requirements are undefined when a declaration
+ *   holds something other than string literals.
+ */
+export declare function parseGemspecRuntimeDependencies(gemspecData: string): Array<{
+    name: string;
+    requirements: (string[] | undefined);
+}>;
+/**
  * Parse the dependencies a gemspec declares with `add_runtime_dependency`,
  * `add_dependency` and `add_development_dependency`, and build one
  * declared-dependency component per gem, together with the dependency-graph
@@ -358,6 +375,51 @@ export declare function addRubyGemsDistributionUrls(pkgList: any[]): any[];
  *   exclude each other, or undefined when none of them could be read
  */
 export declare function rubyRequirementToVers(requirements: string[]): string | null | undefined;
+/**
+ * Tells whether a version satisfies every constraint, as
+ * Gem::Requirement#satisfied_by? does. Prereleases are not skipped here.
+ *
+ * @param {string} version Version
+ * @param {string[]} requirements One constraint each, such as `~> 1.2`; none
+ *   means any version
+ * @returns {boolean|undefined} Undefined when the version or a constraint
+ *   cannot be read
+ */
+export declare function satisfiesRubyRequirements(version: string, requirements: string[]): boolean | undefined;
+/**
+ * The gem home an installed gemspec belongs to: the directory holding the
+ * `specifications` directory it is in. Default gems, under
+ * `specifications/default`, belong to the same home.
+ *
+ * @param {string} gemspecFile Path of the gemspec
+ * @returns {string|undefined} The gem home, or undefined for a gemspec that is
+ *   not installed, such as the source gemspec of a project
+ */
+export declare function installedGemHome(gemspecFile: string): string | undefined;
+/**
+ * Link installed gems to their runtime dependencies. An edge is added only
+ * when exactly one gem installed in the same gem home satisfies the
+ * requirement. Nothing is resolved across homes and no component is added.
+ *
+ * @param {Array<{home: string, name: string, version: (string|undefined),
+ *   ref: string, dependencies: Array<{name: string, requirements:
+ *   (string[]|undefined)}>}>} installedGems One entry per installed gemspec
+ * @returns {Array<{ref: string, dependsOn: string[]}>} Dependency entries of
+ *   the gems that have an edge, ordered by ref
+ */
+export declare function linkInstalledGems(installedGems: Array<{
+    home: string;
+    name: string;
+    version: (string | undefined);
+    ref: string;
+    dependencies: Array<{
+        name: string;
+        requirements: (string[] | undefined);
+    }>;
+}>): Array<{
+    ref: string;
+    dependsOn: string[];
+}>;
 /**
  * Read the Ruby a `.ruby-version` file selects, as rbenv, chruby, rvm, asdf
  * and mise read it: `3.3.6`, `ruby-3.3.6`, `3.3`, `jruby-9.4.8.0`,
