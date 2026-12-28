@@ -726,6 +726,11 @@ export declare function parseCocoaDependency(dependencyLine: string, parseVersio
 /**
  * Execute the 'pod'-command with parameters
  *
+ * Without a path, and without permission to run the project's tooling, `pod`
+ * starts in the temporary directory. cdxgen's own working directory is often
+ * the scanned project, and a version manager shim would pick the Ruby from
+ * the files there.
+ *
  * @param {String[]} parameters The parameters for the command
  * @param {String} path The path where the command should be executed
  * @param {Object} options CLI options

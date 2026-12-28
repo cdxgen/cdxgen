@@ -331,10 +331,11 @@ export declare function getAtomCommand(): any;
  * on a large host atom reserves tens of gigabytes and the machine, not atom,
  * is what runs out of memory.
  *
- * The ceiling is therefore the smaller of half of physical memory and
- * `ATOM_MAX_HEAP_CAP_BYTES`, with a floor so that a small container still gets
- * a workable heap. `ATOM_MAX_HEAP` overrides the whole calculation and accepts
- * a plain byte count or a `k`/`m`/`g` suffix.
+ * The ceiling is therefore the smaller of atom's share of the memory (see
+ * `atomMemoryShareBytes`) and `ATOM_MAX_HEAP_CAP_BYTES` for the provider kind,
+ * with a floor so that a small container still gets a workable heap.
+ * `ATOM_MAX_HEAP` overrides the whole calculation and accepts a plain byte
+ * count or a `k`/`m`/`g` suffix.
  *
  * @returns {number|undefined} Heap ceiling in bytes, or `undefined` to leave the runtime default in place
  */
