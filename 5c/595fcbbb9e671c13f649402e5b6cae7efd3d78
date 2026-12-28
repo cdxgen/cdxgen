@@ -1,0 +1,39 @@
+lib/evinser/evinser.js
+  s_56ce8ef38b43d7::t_dd4723c401434a 187,2479-2488,3876,3926-3943,4054
+lib/evinser/jsCryptoFlows.poku.js
+  s_56ce8ef38b43d7::t_dd4723c401434a 1-295
+lib/evinser/atomReach.js
+  s_56ce8ef38b43d7::t_dd4723c401434a 66-75,102-108
+types/lib/evinser/jsCryptoFlows.d.ts
+  s_56ce8ef38b43d7::t_dd4723c401434a 1-21
+docs/EVINSE.md
+  s_56ce8ef38b43d7::t_dd4723c401434a 160
+types/lib/evinser/evinser.d.ts
+  s_56ce8ef38b43d7::t_dd4723c401434a 336,361,393,425,450,475-480
+types/lib/evinser/atomReach.d.ts
+  s_56ce8ef38b43d7::t_dd4723c401434a 16-34
+lib/evinser/jsCryptoFlows.js
+  s_56ce8ef38b43d7::t_dd4723c401434a 1-736
+types/lib/evinser/atomReach.d.ts.map
+  s_56ce8ef38b43d7::t_6fbd3730653c45 1
+types/lib/evinser/evinser.d.ts.map
+  s_56ce8ef38b43d7::t_efe5e2be8d7bdf 1
+types/lib/evinser/jsCryptoFlows.d.ts.map
+  s_56ce8ef38b43d7::t_23416e85eea1ef 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "5c595fcbbb9e671c13f649402e5b6cae7efd3d78",
+  "prompts": {},
+  "sessions": {
+    "s_56ce8ef38b43d7": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "01cb8432-112e-4cac-98f9-317ab8c92759",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
