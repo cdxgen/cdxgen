@@ -251,7 +251,7 @@ The subcommand is available since cdxgen 13.12.1 and 14.0.0. Earlier versions ig
 
 ```json
 {
-  "collectorVersion": "0.8.0",
+  "collectorVersion": "0.8.1",
   "targets": [
     {
       "platform": "linux",
