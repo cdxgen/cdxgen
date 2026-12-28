@@ -3,7 +3,7 @@
 # sha256 checksum Gradle publishes next to it.
 #
 # The sdkman broker does not serve Gradle 9.7.1 and later, and distro packages
-# lag behind (Alpine ships Gradle 8, which cannot run on Java 27), so images
+# lag behind (Alpine ships Gradle 8, which cannot run on Java 25 or later), so images
 # that need a current Gradle 9 install it with this script.
 #
 # Usage: install-gradle.sh <version> <install-dir>

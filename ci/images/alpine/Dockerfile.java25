@@ -7,14 +7,19 @@ FROM eclipse-temurin:25.0.5.1_2-jdk-alpine@sha256:22edbb1021420ae6e248519d1af075
 ENV JAVA_TOOL_OPTIONS="-XX:+IgnoreUnrecognizedVMOptions -XX:-UseBASE64Intrinsics"
 
 ARG ALPINE_REPO
+ARG GRADLE_9
+ARG GRADLE_VERSION=${GRADLE_9}
 ARG NODEJS_DIST_URL
 ARG NPM_REPO
 ARG PIP_CONFIG
 
-ENV PATH=${PATH}:/usr/local/bin \
+ENV GRADLE_HOME=/opt/gradle \
+    GRADLE_VERSION=$GRADLE_VERSION \
     PYTHONPATH=/opt/pypi
 
-COPY ci/images/common/mirrors.sh /tmp/common/mirrors.sh
+ENV PATH=${PATH}:/usr/local/bin:${GRADLE_HOME}/bin
+
+COPY ci/images/common/mirrors.sh ci/images/common/install-gradle.sh /tmp/common/
 
 RUN set -e; \
     . /tmp/common/mirrors.sh; \
@@ -26,8 +31,8 @@ RUN set -e; \
       expat \
       gcc \
       git \
-      gradle \
       g++ \
+      unzip \
       make \
       maven \
       musl-dev \
@@ -47,6 +52,9 @@ RUN set -e; \
       --upgrade \
         atom-tools \
         pipenv \
+# Gradle is installed straight from the upstream distribution, checksum
+# verified: the Alpine gradle package is 8.14 and cannot run on this JDK.
+ && sh /tmp/common/install-gradle.sh "${GRADLE_VERSION}" /opt/gradle \
  && node -v \
  && npm -v \
  && mvn -v \
@@ -60,6 +68,8 @@ RUN set -e; \
 FROM base AS cdxgen-builder
 
 ARG ALPINE_REPO
+ARG GRADLE_9
+ARG GRADLE_VERSION=${GRADLE_9}
 ARG NODEJS_DIST_URL
 ARG NPM_REPO
 ARG PIP_CONFIG

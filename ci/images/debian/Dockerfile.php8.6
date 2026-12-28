@@ -1,0 +1,124 @@
+# Base-image
+FROM php:8.6.1-trixie@sha256:f147b01a2bd734fd4e08e17dc2d94af736910522e9e6f7a7e36b404bbfc8859a AS base
+
+# Disables the HotSpot Base64 intrinsic that Java4Shell (CVE-2026-114938) abuses on
+# x86-64 CPUs with AVX-512 VBMI. The flag is harmless on other platforms, and
+# -XX:+IgnoreUnrecognizedVMOptions lets JDK 8 start with it.
+ENV JAVA_TOOL_OPTIONS="-XX:+IgnoreUnrecognizedVMOptions -XX:-UseBASE64Intrinsics"
+
+ARG COMPOSER_URL=https://getcomposer.org
+ARG DEBIAN_REPO
+ARG GITHUB_RAW_URL=https://raw.githubusercontent.com
+ARG GITHUB_URL=https://github.com
+ARG JAVA_VERSION=21.0.13.0+9-tem
+ARG NODE_26
+ARG NODE_VERSION=${NODE_26}
+ARG NODEJS_DIST_URL
+ARG NPM_REPO
+ARG NVM
+ARG NVM_VERSION=${NVM:-v0.42.0}
+ARG PIP_CONFIG
+ARG SDKMAN_URL=https://api.sdkman.io/2
+
+ENV JAVA_HOME="/opt/.sdkman/candidates/java/${JAVA_VERSION}" \
+    JAVA_VERSION=$JAVA_VERSION \
+    NVM_DIR="/opt/.nvm" \
+    PYTHONPATH=/opt/pypi \
+    SDKMAN_CANDIDATES_DIR=/opt/.sdkman/candidates \
+    SDKMAN_DIR=/opt/.sdkman
+ENV PATH=${PATH}:/usr/local/bin:${NVM_DIR}/versions/node/v${NODE_VERSION}/bin
+        
+COPY ci/images/debian/install.sh /tmp/
+
+COPY ci/images/common/mirrors.sh /tmp/common/mirrors.sh
+
+RUN set -e; \
+    . /tmp/common/mirrors.sh; \
+    mirrors_on; \
+    apt-get update \
+ && apt-get install -qq -y --no-install-recommends \
+      bash \
+      bzip2 \
+      curl \
+      gawk \
+      git-core \
+      make \
+      unzip \
+      zip \
+ && apt-get install -qq -y \
+      build-essential \
+      libcurl4-openssl-dev \
+      libicu-dev \
+      libonig-dev \
+      libxml2-dev \
+      libzip-dev \
+      locales \
+      python3 \
+      python3-dev \
+      python3-pip \
+ && docker-php-ext-install \
+      curl \
+      intl \
+      mbstring \
+      mysqli \
+      pdo \
+      pdo_mysql \
+      xml \
+      zip \
+ && curl -L $COMPOSER_URL/installer \
+      | sed "s|\$uriScheme.'://getcomposer.org'|'$COMPOSER_URL'|g" \
+      | php \
+          -- \
+          --install-dir=/usr/local/bin \
+          --filename=composer \
+ && chmod +x /tmp/install.sh \
+ && /tmp/install.sh \
+ && rm /tmp/install.sh \
+ && pip install \
+      --no-cache-dir \
+      --target ${PYTHONPATH} \
+      --upgrade \
+        atom-tools \
+ && node -v \
+ && npm -v \
+ && php -v \
+ && composer --version \
+ && apt-get purge -y --auto-remove \
+      -o APT::AutoRemove::RecommendsImportant=false \
+ && rm -rf /var/lib/apt/lists/* /tmp/common \
+    && mirrors_off
+
+CMD ["/bin/bash"]
+
+
+# cdxgen-builder-image
+FROM base AS cdxgen-builder
+
+ARG DEBIAN_REPO
+ARG NODEJS_DIST_URL
+ARG NPM_REPO
+ARG PIP_CONFIG
+
+ENV NODE_COMPILE_CACHE="/opt/cdxgen-node-cache"
+ENV CDXGEN_SMOKE_TESTS="phpastgen --help && astgen --version && find /opt/cdxgen/node_modules -path '*@appthreat/parsa-linux-*/bin/parsa' -type f | grep -q parsa && atom-tools --help"
+
+COPY . /opt/cdxgen
+COPY ci/images/common/ /tmp/common/
+
+RUN sh /tmp/common/cdxgen-build.sh
+
+# cdxgen-image
+FROM base AS cdxgen
+
+ENV CDXGEN_IN_CONTAINER=true \
+    NODE_COMPILE_CACHE="/opt/cdxgen-node-cache" \
+    PATH=${PATH}:${PYTHONPATH}/bin:/opt/cdxgen/node_modules/.bin
+
+COPY --from=cdxgen-builder /opt/cdxgen /opt/cdxgen
+COPY --from=cdxgen-builder /opt/cdxgen-node-cache /opt/cdxgen-node-cache
+
+RUN chmod a-w -R /opt
+
+WORKDIR /app
+
+ENTRYPOINT ["node", "/opt/cdxgen/bin/cdxgen.js"]
