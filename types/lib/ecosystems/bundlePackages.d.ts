@@ -71,6 +71,29 @@ export type UsedPackage = {
     required: boolean;
 };
 /**
+ * @typedef {Object} BundleLock
+ * @property {"npm"|"pnpm"} kind
+ * @property {string} file Path of the lockfile
+ * @property {string} dir Real path of its directory, with forward slashes
+ * @property {Object} root Component of the project the lockfile belongs to
+ * @property {Map<string, Object>} byRef Packages by bom-ref
+ * @property {Map<string, Object[]>} byName Packages by full name
+ * @property {Map<string, Object>} byLocation Packages by the folder they are installed in, relative to dir
+ * @property {Map<string, Object>} byStoreDir pnpm only: packages by virtual store folder
+ * @property {Map<string, Object|undefined>} members Workspace members by folder, relative to dir
+ * @property {Map<string, Object>} direct Packages the deployed project itself can load, by the name it uses
+ * @property {Map<string, string[]>} dependencies bom-ref to the bom-refs it depends on
+ *
+ * @typedef {Object} UsedPackage
+ * @property {Object} pkg Package as the lock parser gave it
+ * @property {Set<"bundled"|"external"|"unreferenced">} roles
+ * @property {Set<string>} files Output files that hold or load it
+ * @property {Set<string>} dependsOn bom-refs
+ * @property {boolean} required Whether some use of it is not optional
+ */
+/** A path of any platform with forward slashes. */
+export declare const toPosix: (path: any) => any;
+/**
  * Parse a lockfile into the lookups a bundle is matched with.
  *
  * @param {string} file package-lock.json, npm-shrinkwrap.json or pnpm-lock.yaml

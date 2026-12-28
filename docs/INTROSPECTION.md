@@ -98,7 +98,7 @@ appears on one side only. The per-ecosystem coverage today:
 | python    | 7       | The generic lockfile and pyproject entries, per-manager uv/poetry/pdm/pipenv variants, and poetry/pdm export skipped with installs off |
 | npm       | 8       | Missing lockfile, missing `node_modules`, unparseable or old lockfiles, lockfile entries whose paths escape the project, git dependencies, and the Node.js host probe's unreadable package databases and exhausted name budget |
 | csharp    | 5       | The .NET SDK unavailable, msbuild skipped with installs off, and dosai reports that could not be kept whole                            |
-| clojure   | 3       | lein and the Clojure CLI unavailable, and lein skipped with installs off                                                               |
+| clojure   | 4       | lein and the Clojure CLI unavailable, and either skipped with installs off                                                             |
 | swift     | 3       | Toolchain and `swift package resolve` failures, and SwiftPM skipped with installs off                                                  |
 | cocoa     | 3       | cocoapods unavailable, and the Podfile or Ruby podspecs not evaluated with installs off                                                |
 | rust      | 3       | `rust.cargo-lock-missing` (manifest-only parse), `rust.toolchain.missing` (cargo could not run) and `rust.cargo-metadata-unavailable`  |
