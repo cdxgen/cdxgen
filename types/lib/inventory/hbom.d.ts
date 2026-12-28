@@ -60,6 +60,13 @@ export declare function addHbomAnalysisProperties(bomJson: Object): Object;
  */
 export declare function toInternalHbom(collected: object): object;
 /**
+ * List every command the cdx-hbom collectors declare, for all supported
+ * targets. The plans are static data: nothing is started or read on the host.
+ *
+ * @returns {Promise<object>} Collector version and the commands per target.
+ */
+export declare function listHbomCommands(): Promise<object>;
+/**
  * Generate an HBOM using the optional cdx-hbom package.
  *
  * @param {object} [options={}] CLI options.

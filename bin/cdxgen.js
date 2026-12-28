@@ -808,6 +808,7 @@ const args = _yargs
       "gradle-verification-fallback",
       "jvm-tool-setup",
       "go-mod-only",
+      "bundler-metadata",
     ],
   })
   .option("min-confidence", {

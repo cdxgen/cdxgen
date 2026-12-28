@@ -34,6 +34,7 @@ import {
   ensureNoMixedHbomProjectTypes,
   ensureSupportedHbomSpecVersion,
   hasHbomProjectType,
+  listHbomCommands,
 } from "../lib/inventory/hbom.js";
 import {
   getHbomPrivilegeGuidance,
@@ -68,6 +69,10 @@ const args = _yargs
   .command(
     "diagnostics",
     "Identify HBOM collector missing-command and permission-denied issues from a live run or an existing HBOM JSON file.",
+  )
+  .command(
+    "commands",
+    "Print the native commands HBOM can run on every supported platform as JSON, without running any of them.",
   )
   .option("output", {
     alias: "o",
@@ -198,6 +203,9 @@ const args = _yargs
       "Summarize missing commands or permission-denied enrichments from an existing HBOM file",
     ],
   ])
+  .epilogue(
+    "Set CDXGEN_ALLOWED_COMMANDS to a comma-separated list of command names or exact paths to limit the commands HBOM may run. '$0 commands' lists them.",
+  )
   .scriptName(hbomCommandName)
   .version(retrieveCdxgenVersion())
   .alias("v", "version")
@@ -474,6 +482,13 @@ async function runDiagnosticsCommand() {
 }
 
 (async () => {
+  if (selectedCommand === "commands") {
+    // The list is the payload, so it bypasses the console shim.
+    process.stdout.write(
+      `${JSON.stringify(await listHbomCommands(), null, 2)}\n`,
+    );
+    return;
+  }
   if (selectedCommand === "diagnostics") {
     await runDiagnosticsCommand();
     if (options.dryRun || DEBUG_MODE) {
