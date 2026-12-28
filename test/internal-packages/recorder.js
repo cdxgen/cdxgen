@@ -35,6 +35,10 @@ export const FIXTURES = fileURLToPath(
 
 const BODY_LIMIT = 256 * 1024;
 const RUN_TIMEOUT_MS = 120_000;
+// The recorder shares its process with the tests. On a busy machine it can take
+// longer to answer than the default of 15 seconds, and a lookup that was
+// given up before it arrived is missing from the records.
+const REQUEST_TIMEOUT_MS = 60_000;
 
 /** Files of a fixture that describe it and are not part of the project. */
 const DESCRIPTION_FILES = ["README.md", "expect.json", "responses.json"];
@@ -271,6 +275,7 @@ function childEnvironment(root, recorder, transport) {
     DOCKER_HOST: `http://127.0.0.1:${recorder.port}`,
     EGRESS_DNS_LOG: join(root, "dns.jsonl"),
     CDXGEN_NO_CACHE: "true",
+    CDXGEN_HTTP_TIMEOUT_MS: String(REQUEST_TIMEOUT_MS),
     ...(transport === "cdxrs"
       ? // An operator's choice of binary is the one thing taken over.
         { ...(process.env.CDXRS_CMD && { CDXRS_CMD: process.env.CDXRS_CMD }) }
