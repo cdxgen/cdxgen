@@ -379,6 +379,50 @@
     },
     "docs": "https://cyclonedx.github.io/cdxgen/#/ADVANCED"
   },
+  "js.bundle-incomplete": {
+    "ecosystem": "npm",
+    "kind": "evidence.degraded",
+    "impact": "transitive-deps",
+    "title": "The bundler metadata does not account for the whole bundle",
+    "targetTier": "lockfile",
+    "actions": [
+      {
+        "kind": "config",
+        "command": "Write the Webpack or Rspack stats with the options in the bundler section of ADVANCED.md, and keep the metadata next to the lockfile the bundle is deployed with"
+      },
+      {
+        "kind": "rerun"
+      }
+    ],
+    "verify": {
+      "rules": [],
+      "expectTier": "lockfile",
+      "eventsCleared": ["js.bundle-incomplete"]
+    },
+    "docs": "https://cyclonedx.github.io/cdxgen/#/ADVANCED"
+  },
+  "js.bundle-metadata-missing": {
+    "ecosystem": "npm",
+    "kind": "fallback.engaged",
+    "impact": "transitive-deps",
+    "title": "No Webpack stats or esbuild metafile was found for the bundler-metadata feature flag",
+    "targetTier": "lockfile",
+    "actions": [
+      {
+        "kind": "config",
+        "command": "Write the bundler metadata as a .json file inside the scanned folder, or drop --feature-flags bundler-metadata"
+      },
+      {
+        "kind": "rerun"
+      }
+    ],
+    "verify": {
+      "rules": [],
+      "expectTier": "lockfile",
+      "eventsCleared": ["js.bundle-metadata-missing"]
+    },
+    "docs": "https://cyclonedx.github.io/cdxgen/#/ADVANCED"
+  },
   "js.no-lockfile": {
     "ecosystem": "npm",
     "kind": "evidence.degraded",

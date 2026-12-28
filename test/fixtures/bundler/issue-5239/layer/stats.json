@@ -1,0 +1,69 @@
+{
+ "chunks": [
+  {
+   "files": [
+    "app.js"
+   ]
+  }
+ ],
+ "modules": [
+  {
+   "type": "module",
+   "moduleType": "javascript/auto",
+   "identifier": "/build/source/entry.js",
+   "name": "../../../../../../build/source/entry.js",
+   "nameForCondition": "/build/source/entry.js",
+   "orphan": false,
+   "optional": false,
+   "reasons": [
+    {
+     "active": true,
+     "moduleIdentifier": "/build/source/entry.js",
+     "resolvedModuleIdentifier": "/build/source/entry.js"
+    },
+    {
+     "active": true
+    },
+    {
+     "active": true
+    }
+   ]
+  },
+  {
+   "type": "module",
+   "moduleType": "javascript/auto",
+   "identifier": "/build/source/node_modules/is-odd/index.js",
+   "name": "../../../../../../build/source/node_modules/is-odd/index.js",
+   "nameForCondition": "/build/source/node_modules/is-odd/index.js",
+   "orphan": false,
+   "optional": false,
+   "reasons": [
+    {
+     "active": true,
+     "moduleIdentifier": "/build/source/entry.js",
+     "resolvedModuleIdentifier": "/build/source/entry.js"
+    },
+    {
+     "active": true,
+     "moduleIdentifier": "/build/source/node_modules/is-odd/index.js",
+     "resolvedModuleIdentifier": "/build/source/node_modules/is-odd/index.js"
+    }
+   ]
+  },
+  {
+   "type": "module",
+   "moduleType": "javascript/dynamic",
+   "identifier": "external commonjs \"is-number\"",
+   "name": "external \"is-number\"",
+   "orphan": false,
+   "optional": false,
+   "reasons": [
+    {
+     "active": true,
+     "moduleIdentifier": "/build/source/node_modules/is-odd/index.js",
+     "resolvedModuleIdentifier": "/build/source/node_modules/is-odd/index.js"
+    }
+   ]
+  }
+ ]
+}

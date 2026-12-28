@@ -351,6 +351,75 @@ cdx-audit --bom bom.evinse.json --direct-bom-audit --categories golem
 cdxi bom.evinse.json
 ```
 
+## JavaScript bundles
+
+A bundle holds the code of some packages and loads others at run time. The lockfiles alone do not tell which: the one beside the sources lists everything the project installs, and the one beside the bundle lists only what is installed there. With the `bundler-metadata` feature flag, cdxgen reads the metadata that the bundler wrote and joins the two.
+
+```shell
+cdxgen -t js --feature-flags bundler-metadata /src
+```
+
+The `BUNDLER_METADATA` environment variable set to `true` is the same switch. Nothing else has to be configured. cdxgen looks below the scanned directory for `.json` files that hold Webpack or Rspack stats or an esbuild metafile, whatever their names are, and for `package-lock.json`, `npm-shrinkwrap.json` and `pnpm-lock.yaml`. A usual layout is:
+
+```text
+project/
+  source/package.json, package-lock.json, src/
+  layer/package.json, package-lock.json, app.js, stats.json
+```
+
+The lockfile that accounts for the packages in the metadata is the one the bundle was built from. The nearest other lockfile at or above the output files, or at or above the metadata, is the one it is deployed with. A project with a single lockfile uses it for both. The build can have run in another directory or container, since paths are matched by their package folders.
+
+Each component has a `cdx:bundler:role` property that tells how it relates to the bundles:
+
+| Role           | Meaning                                                                                                     | Scope                                                                                     |
+| -------------- | ----------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| `bundled`      | The code of the package is in an output file                                                                | `required`                                                                                |
+| `external`     | An output file loads the package at run time, directly or through another external package                  | `required`, or `optional` when every import or lockfile entry that leads to it is optional |
+| `unreferenced` | The deployment lockfile installs the package, and no bundle in the metadata loads it                         | `excluded`, or `optional` for an optional npm dependency and when the metadata has gaps   |
+
+The evidence of a component names the output files that hold or load it, or the metadata file when that lists no output files. For an unreferenced package it names the deployment lockfile. Unreferenced packages are listed only when the deployment lockfile is not the one the bundle was built from. `--required-only` leaves them out.
+
+A package that is bundled and also loaded at run time has both roles. When the two copies have different versions, the BOM lists both versions. Packages that were imported but removed by tree shaking are not listed, and neither are the bundler and other build tools.
+
+### Writing the metadata
+
+For Webpack and Rspack, write the stats from a plugin or from the callback of the build. The default options leave out modules, and Rspack lists none at all.
+
+```js
+import { writeFileSync } from "node:fs";
+
+compiler.hooks.done.tap("stats", (stats) => {
+  writeFileSync(
+    "layer/stats.json",
+    JSON.stringify(
+      stats.toJson({
+        all: false,
+        version: true,
+        errorsCount: true,
+        outputPath: true,
+        modules: true,
+        nestedModules: true,
+        orphanModules: true,
+        reasons: true,
+        chunks: true,
+        ids: true,
+        children: true,
+      }),
+    ),
+  );
+});
+```
+
+For esbuild, build with `metafile: true` and write `result.metafile` to a file, or pass `--metafile=layer/meta.json` on the command line.
+
+### When the metadata is incomplete
+
+cdxgen prints a warning for whatever it cannot account for, records it in a `cdx:bundler:gap` property such as `hidden-modules:28`, and marks the project as incomplete in `compositions`. The scan fails with `--fail-on-error` when a gap can hide a package that ships or a link between two packages. External imports that no lockfile installs are named in `cdx:bundler:unresolved`.
+
+When there is no bundler metadata, cdxgen prints a warning and scans the project as usual. When there is metadata but it cannot be matched to a lockfile, no BOM is made for the JavaScript project, since a BOM of the lockfiles would answer another question.
+
+Lockfiles of Yarn and Bun, Module Federation and packages without a lockfile are not supported. The metadata is input like any other file in the project, so use metadata from a build you trust.
+
 ## Automatic compositions
 
 When using any filters, cdxgen would automatically set the [compositions.aggregate](https://cyclonedx.org/docs/1.5/json/#compositions_items_aggregate) property to "incomplete" or "incomplete_first_party_only".
