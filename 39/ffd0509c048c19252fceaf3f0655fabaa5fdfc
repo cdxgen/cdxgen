@@ -1,0 +1,43 @@
+lib/core/fs.js
+  s_56ce8ef38b43d7::t_eaab6d6cef73f9 2032-2035
+  s_56ce8ef38b43d7::t_a336b00311d434 1289-1312,1793-1801,2036-2037
+lib/core/fs.poku.js
+  s_56ce8ef38b43d7::t_eaab6d6cef73f9 1442-1444
+  s_56ce8ef38b43d7::t_dfe6f15c369411 3,1382-1441,1445-1493
+lib/inventory/atomUtils.js
+  s_56ce8ef38b43d7::t_954e54f33bbf30 1498-1499
+types/lib/cli/bundleBom.d.ts.map
+  s_56ce8ef38b43d7::t_ac1095a6053710 1
+types/lib/cli/nativeBom.d.ts.map
+  s_56ce8ef38b43d7::t_a5731d1fc7f01e 1
+types/lib/core/fs.d.ts.map
+  s_56ce8ef38b43d7::t_729d5b203a3d74 1
+types/lib/ecosystems/bundlePackages.d.ts
+  s_56ce8ef38b43d7::t_b5edc1e8c96bdb 73-95
+types/lib/ecosystems/bundlePackages.d.ts.map
+  s_56ce8ef38b43d7::t_d08afda6934b5f 1
+types/lib/ecosystems/parsers-misc.d.ts
+  s_56ce8ef38b43d7::t_01c44316e079b3 729-733
+types/lib/ecosystems/parsers-misc.d.ts.map
+  s_56ce8ef38b43d7::t_af18b507d618c6 1
+types/lib/inventory/atomUtils.d.ts
+  s_56ce8ef38b43d7::t_1831f477f0427e 334-338
+types/lib/inventory/atomUtils.d.ts.map
+  s_56ce8ef38b43d7::t_7d1068f7104ea2 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "39ffd0509c048c19252fceaf3f0655fabaa5fdfc",
+  "prompts": {},
+  "sessions": {
+    "s_56ce8ef38b43d7": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "01cb8432-112e-4cac-98f9-317ab8c92759",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
