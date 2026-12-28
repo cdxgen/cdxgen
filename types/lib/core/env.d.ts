@@ -95,6 +95,16 @@ export declare let GO_CMD: string;
 /** Resolved Cargo executable command (CARGO_CMD env var, or "cargo"). */
 export declare let CARGO_CMD: string;
 /**
+ * Remove the minimum OS version cargo-portable and cargo-zigbuild accept at the
+ * end of a target, such as the glibc version in
+ * `aarch64-unknown-linux-gnu.2.17` or the Android API level in
+ * `aarch64-linux-android.24`. Cargo and rustc know only the triple before it.
+ *
+ * @param {string|undefined} target Target as given to the build
+ * @returns {string|undefined} Target triple cargo accepts
+ */
+export declare function cargoTargetTriple(target: string | undefined): string | undefined;
+/**
  * Target triple the cargo resolve graph is filtered to, so that a
  * cross-compiled project can be described for the triple it ships on rather
  * than for the union of every triple its lock file covers.
