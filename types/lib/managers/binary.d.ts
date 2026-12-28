@@ -218,6 +218,15 @@ export declare function executeOsQuery(query: string): Object | undefined;
  */
 export declare function getDotnetSlices(src: string, slicesFile: string): boolean;
 /**
+ * Read the file version of one .NET assembly with dosai, which inspects the
+ * assembly without running it.
+ *
+ * @param {string} assemblyPath Absolute path of the assembly
+ * @returns {string|undefined} Four-part version, `0.0.0.0` when the assembly
+ *   has none, or undefined when dosai is missing or failed
+ */
+export declare function getAssemblyFileVersion(assemblyPath: string): string | undefined;
+/**
  * Method to generate binary SBOM using blint
  *
  * @param {string} src Path to binary or its directory
