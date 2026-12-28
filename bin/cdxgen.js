@@ -558,7 +558,8 @@ const args = _yargs
   .option("evidence", {
     type: "boolean",
     default: false,
-    description: "Generate SBOM with evidence for supported languages.",
+    description:
+      "Generate SBOM with evidence for supported languages. The cbom and saasbom commands turn this on; --no-evidence turns it off for cbom and for --include-crypto.",
   })
   .option("scalasem", {
     type: "boolean",

@@ -35,12 +35,20 @@ Some commands are focused aliases rather than separate implementations.
 | `obom`                                        | `cdxgen -t os`                                                                                                                                   |
 | `hbom`                                        | dedicated HBOM command backed by `@cdxgen/cdx-hbom`; includes `hbom diagnostics` and `hbom commands`; equivalent library path: `cdxgen -t hbom`                      |
 | `spdxgen`                                     | `cdxgen --format spdx`                                                                                                                           |
-| `cbom`                                        | `cdxgen` with `includeCrypto`, `evidence`, `deep`, and CycloneDX `1.7` defaults suited for CBOM generation; rejects `-t os`: use `obom` instead, and rejects `--component-type`: use `cdxgen --include-crypto` when you need component-type filtering |
+| `cbom`                                        | `cdxgen` with `includeCrypto`, `evidence`, `deep`, and CycloneDX `1.7` defaults suited for CBOM generation; rejects `-t os`: use `obom` instead, and rejects `--component-type`: use `cdxgen --include-crypto` when you need component-type filtering; takes `--no-evidence` and `--no-deep` |
 | `saasbom`                                     | `cdxgen` with `evidence`, `deep`, and CycloneDX `1.7` defaults suited for service-evidence collection                                            |
 | `cdxgen-secure`                               | `cdxgen` in secure mode, with dependency installation always off, under Node.js, Bun and Deno alike                                              |
 | `aibom`, `cbom`, `obom`, `saasbom`, `spdxgen` | still accept the regular `cdxgen` flags in addition to their alias behavior                                                                      |
 
 `cbom` is a command, not a value of `-t`. To collect cryptographic assets with `cdxgen`, pass `--include-crypto`; `-t cbom` alone selects no packages and prints a hint.
+
+### Choosing a command for a JavaScript or TypeScript CBOM
+
+`cbom -t js <dir>` is the default. It reads the sources for cryptographic calls and then runs the evidence step, in which atom slices the code for data flows and call stacks. On a large project the evidence step takes most of the time.
+
+`cbom -t js --no-evidence <dir>` skips that step and gives a fast inventory of call sites, certificates, keys and configuration. It has no data-flow or call-stack evidence and leaves out any algorithm that only atom finds. The [CBOM guide](ADVANCED.md#generate-cryptography-bill-of-materials-cbom) covers the other languages.
+
+`--no-install-deps` does not change which of the project's own crypto calls are found, because the source scan reads the project's files and not its installed packages. It does limit what is known about packages: without `node_modules` there is no installed-package evidence, and a project without a lock file lists fewer dependencies.
 
 Each of these commands has an entry file of its own under `bin/`, so it keeps its behavior however it is launched, including through the Windows shims of npm, the shims of pnpm, and Bun. A link named after an alias that points at `bin/cdxgen.js` selects the alias only under runtimes that keep the link's name, which Bun does not.
 
@@ -483,7 +491,9 @@ Options:
                                   as published.                                                [boolean] [default: true]
       --validate                  Validate the generated SBOM using json schema. Defaults to true. Pass --no-validate to
                                   disable.                                                     [boolean] [default: true]
-      --evidence                  Generate SBOM with evidence for supported languages.        [boolean] [default: false]
+      --evidence                  Generate SBOM with evidence for supported languages. The cbom and saasbom commands turn
+                                  this on; --no-evidence turns it off for cbom and for --include-crypto.
+                                                                                               [boolean] [default: false]
       --spec-version              CycloneDX Specification version to use. Defaults to 1.7. Accepted generation
                                   targets: 1.6, 1.7, 2.0. 1.4 and 1.5 are rejected as generation targets; generate at 1.6+
                                   and convert the output with `cdx-convert --to 1.5` if a legacy document is needed.

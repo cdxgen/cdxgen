@@ -97,7 +97,8 @@ export declare function dosaiMethodsSectionsArgument(): string;
  * evinse gate in `bin/cdxgen.js`: `--evidence` alone runs it, and so does
  * `--include-crypto` alone, after profiles are applied (`--profile research`
  * turns on both). Testing `options.evidence` alone would trim a report that
- * `--include-crypto` then needs full.
+ * `--include-crypto` then needs full. An explicit `--no-evidence`
+ * (`options.evidenceRefused`) turns the phase off, crypto scan or not.
  *
  * @param {Object} options Scan options after profile expansion
  * @returns {boolean} True when the scan will run evinse
