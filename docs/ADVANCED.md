@@ -1202,6 +1202,10 @@ Every registry request cdxgen makes, batched or not, waits behind one rate gate 
 
 The affected components keep the metadata found in lockfiles, manifests and local caches.
 
+## Published .NET applications in container images
+
+Container image and root filesystem scans read the `<app>.deps.json` that `dotnet publish` writes beside a .NET application and list the NuGet packages it ships as `pkg:nuget` components. A self-contained application also gets a `platform` component for each .NET runtime pack it carries. A package for which `deps.json` lists no files is left out, because the runtime replaced its files and the image does not contain them. When a class library's `deps.json` in the same folder names another version of a package, the version the application lists is kept. An application published as a single file keeps `deps.json` inside the executable, and its packages are not listed.
+
 ## Nydus - next-generation container image
 
 [Nydus](https://github.com/dragonflyoss/nydus) enhances the current OCI image specification by improving container launch speed, image space and network bandwidth efficiency, and data integrity. cdxgen container images are available in nydus format with the `-nydus` suffix.

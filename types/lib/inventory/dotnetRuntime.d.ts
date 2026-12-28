@@ -89,4 +89,22 @@ export declare function createHostDotnetRuntimeComponent(entry: {
  * @returns {Object[]} platform components
  */
 export declare function collectDotnetRuntimes(rootDir: string, ownedPaths?: string[]): Object[];
+/**
+ * List the NuGet packages and the runtime a published .NET application ships.
+ *
+ * `dotnet publish` writes <app>.deps.json beside the application. Its runtime
+ * target lists the files each package contributes. A package without files was
+ * replaced by the runtime and is not in the image, so it is left out. A
+ * self-contained application also names the runtime packs it carries.
+ *
+ * A directory can also hold the deps.json of class libraries, which name the
+ * versions those were built against. The directory has one file of each name,
+ * and it is the application's, so a library's deps.json only adds a package
+ * whose files the application does not list.
+ *
+ * @param {string} rootDir extracted root file system
+ * @param {string[]} [ownedPaths] root-relative paths a package database owns
+ * @returns {Object[]} library and platform components
+ */
+export declare function collectDotnetAppPackages(rootDir: string, ownedPaths?: string[]): Object[];
 //# sourceMappingURL=dotnetRuntime.d.ts.map
