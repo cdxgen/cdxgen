@@ -1506,6 +1506,14 @@
     },
     {
       "file": "lib/managers/binary.js",
+      "function": "getAssemblyFileVersion",
+      "callee": "safeSpawnSync",
+      "count": 1,
+      "sends": "none",
+      "protection": "Analyzer program over local files. Its own network traffic is outside the package policy."
+    },
+    {
+      "file": "lib/managers/binary.js",
       "function": "getBinaryBom",
       "callee": "safeSpawnSync",
       "count": 1,
