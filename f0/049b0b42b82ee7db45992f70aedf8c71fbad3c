@@ -1,0 +1,27 @@
+lib/cli/jsBom.js
+  s_cec83f092e495f::t_ae863341a516dd 482-490,640-646,936-942
+lib/ecosystems/parsers-js.js
+  s_cec83f092e495f::t_ae863341a516dd 6,1548-1560,1573-1582,1585,1696-1699,1888,2466-2475
+lib/cli/jsBomShrinkwrap.poku.js
+  s_cec83f092e495f::t_f3cb42046e0199 1-57
+test/fixtures/bundler/issue-5239/source/package-lock.json
+  s_cec83f092e495f::t_0f087cbf285ffa 1-49
+test/fixtures/bundler/issue-5239/source/package.json
+  s_cec83f092e495f::t_40502587089305 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "f0049b0b42b82ee7db45992f70aedf8c71fbad3c",
+  "prompts": {},
+  "sessions": {
+    "s_cec83f092e495f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a5f1543e-cbdf-461d-9e5d-045d994cd6c8",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
