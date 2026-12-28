@@ -1,0 +1,39 @@
+bin/cdxgen.js
+  s_56ce8ef38b43d7::t_dd4723c401434a 561-562
+lib/inventory/dosai.js
+  s_56ce8ef38b43d7::t_dd4723c401434a 761-762,768-770
+lib/cli/cliOptions.poku.js
+  s_56ce8ef38b43d7::t_dd4723c401434a 7,2637-2746
+  s_56ce8ef38b43d7::t_5c225400a5c212 2747
+lib/stages/postgen/postgen.js
+  s_56ce8ef38b43d7::t_dd4723c401434a 1615
+docs/CLI.md
+  s_56ce8ef38b43d7::t_dd4723c401434a 38,45-52,494-496
+types/lib/inventory/dosai.d.ts
+  s_56ce8ef38b43d7::t_dd4723c401434a 100-101
+lib/cli/cliOptions.js
+  s_56ce8ef38b43d7::t_dd4723c401434a 159-189,835-854,888-891,1019-1027,1032-1037,1278-1293
+  s_56ce8ef38b43d7::t_97eda0b28ab450 1294
+docs/ADVANCED.md
+  s_56ce8ef38b43d7::t_dd4723c401434a 1381-1398
+types/lib/cli/cliOptions.d.ts.map
+  s_56ce8ef38b43d7::t_a6814fd0644f36 1
+types/lib/inventory/dosai.d.ts.map
+  s_56ce8ef38b43d7::t_f5f1c22c388b84 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "cd6003c22fd421c6ac7310f5e43f5ecea870cb14",
+  "prompts": {},
+  "sessions": {
+    "s_56ce8ef38b43d7": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "01cb8432-112e-4cac-98f9-317ab8c92759",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
