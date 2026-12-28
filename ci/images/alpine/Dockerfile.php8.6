@@ -1,0 +1,108 @@
+# Base-image
+FROM php:8.6.1-alpine@sha256:e6bb650dff01e3d3e8f92ebae3da5bd30cea039b3550efbfba2f3a6e5bc636ec AS base
+
+# Disables the HotSpot Base64 intrinsic that Java4Shell (CVE-2026-114938) abuses on
+# x86-64 CPUs with AVX-512 VBMI. The flag is harmless on other platforms, and
+# -XX:+IgnoreUnrecognizedVMOptions lets JDK 8 start with it.
+ENV JAVA_TOOL_OPTIONS="-XX:+IgnoreUnrecognizedVMOptions -XX:-UseBASE64Intrinsics"
+
+ARG ALPINE_REPO
+ARG COMPOSER_URL=https://getcomposer.org
+ARG NODEJS_DIST_URL
+ARG NPM_REPO
+ARG PIP_CONFIG
+
+ENV PATH=${PATH}:/usr/local/bin \
+    PYTHONPATH=/opt/pypi
+
+COPY ci/images/common/mirrors.sh /tmp/common/mirrors.sh
+
+RUN set -e; \
+    . /tmp/common/mirrors.sh; \
+    mirrors_on; \
+    apk update \
+ && apk add --no-cache \
+      autoconf \
+      bash \
+      bzip2 \
+      curl \
+      curl-dev \
+      gcc \
+      git \
+      g++ \
+      icu-dev \
+      libxml2-dev \
+      libzip-dev \
+      make \
+      musl-dev \
+      nodejs \
+      npm \
+      oniguruma-dev \
+      openjdk21 \
+      pkgconf \
+      python3 \
+      python3-dev \
+      py3-pip \
+      py3-virtualenv \
+      re2c \
+ && npm install -g corepack \
+ && /usr/bin/python --version \
+ && /usr/bin/python -m pip install \
+      --no-cache-dir \
+      --target ${PYTHONPATH} \
+      --upgrade \
+        atom-tools \
+ && docker-php-ext-install \
+      curl \
+      intl \
+      mbstring \
+      mysqli \
+      pdo \
+      pdo_mysql \
+      xml \
+      zip \
+ && curl -L $COMPOSER_URL/installer \
+      | sed "s|\$uriScheme.'://getcomposer.org'|'$COMPOSER_URL'|g" \
+      | php \
+          -- \
+          --install-dir=/usr/local/bin \
+          --filename=composer \
+ && node -v \
+ && npm -v \
+ && php -v \
+ && composer --version \
+ && rm -rf /var/cache/apk/* /tmp/common \
+    && mirrors_off
+
+
+# cdxgen-builder-image
+FROM base AS cdxgen-builder
+
+ARG ALPINE_REPO
+ARG NODEJS_DIST_URL
+ARG NPM_REPO
+ARG PIP_CONFIG
+
+ENV NODE_COMPILE_CACHE="/opt/cdxgen-node-cache"
+ENV CDXGEN_SMOKE_TESTS="phpastgen --help && astgen --version && find /opt/cdxgen/node_modules -path '*@appthreat/parsa-linux-*/bin/parsa' -type f | grep -q parsa && atom-tools --help"
+
+COPY . /opt/cdxgen
+COPY ci/images/common/ /tmp/common/
+
+RUN sh /tmp/common/cdxgen-build.sh
+
+# cdxgen-image
+FROM base AS cdxgen
+
+ENV CDXGEN_IN_CONTAINER=true \
+    NODE_COMPILE_CACHE="/opt/cdxgen-node-cache" \
+    PATH=${PATH}:${PYTHONPATH}/bin:/opt/cdxgen/node_modules/.bin
+
+COPY --from=cdxgen-builder /opt/cdxgen /opt/cdxgen
+COPY --from=cdxgen-builder /opt/cdxgen-node-cache /opt/cdxgen-node-cache
+
+RUN chmod a-w -R /opt
+
+WORKDIR /app
+
+ENTRYPOINT ["node", "/opt/cdxgen/bin/cdxgen.js"]
