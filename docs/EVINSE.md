@@ -157,7 +157,7 @@ post-processing of the evinse output writes it back for the components the slice
 
 ### Call stacks of cryptographic assets
 
-A cryptographic asset carries `evidence.callstack` when golem, rusi, kosi, dosai or atom shows a path from an entry point (an HTTP handler or `main`) to the call that uses it, and `cdx:crypto:exposedBy` names the routes that reach it. A use without a proven path gets neither. See [custom properties](CUSTOM_PROPERTIES.md) for the engine and granularity properties of each.
+A cryptographic asset carries `evidence.callstack` when golem, rusi, kosi, dosai or atom shows a path from an entry point (an HTTP handler or `main`) to the call that uses it, and `cdx:crypto:exposedBy` names the routes that reach it. A use without a proven path gets neither. In JavaScript and TypeScript a call also gets a stack from the data flows or the calls inside the project, whether or not an entry point reaches it, and each occurrence states `reachedFrom` and `reachedBy`. See [custom properties](CUSTOM_PROPERTIES.md) for the engine and granularity properties of each.
 
 Kotlin handlers are call graph roots only when their annotations resolve, which needs the framework jars on the classpath. CycloneDX 1.5 has no cryptographic assets, so none of this appears there.
 

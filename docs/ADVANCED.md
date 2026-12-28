@@ -1378,6 +1378,24 @@ Using the `cbom` alias sets the following options:
 - deep: true
 - specVersion: 1.7
 
+### Turning the evidence step off
+
+`--no-evidence` (also `--evidence=false` or `CDXGEN_EVIDENCE=false`) turns the evidence step off for `cbom` and for `cdxgen --include-crypto`, whatever profile or technique is selected. A config file cannot set `evidence`. The `saasbom` command ignores the flag with a warning, since the SaaSBOM is built from the evidence. `cbom --no-deep` also turns deep mode off.
+
+Without the step the BOM has no data-flow or call-stack evidence. JavaScript, TypeScript and .NET sources are still scanned for cryptography directly (.NET through dosai), and certificates, keys and configuration files are still read. Algorithms used in other languages, such as Java, Python, PHP, Ruby, Go, Rust, Kotlin, Scala and Swift, come mostly or wholly from the evidence step, so a CBOM of such a project, or of a mixed one, may be missing them.
+
+### Choosing a command for JavaScript and TypeScript
+
+```shell
+# Call sites with data-flow and call-stack evidence (the default)
+cbom -t js /path/to/project
+
+# A fast inventory of call sites, without atom
+cbom -t js --no-evidence /path/to/project
+```
+
+`--no-install-deps` does not change which of the project's own crypto calls are found, because the source scan reads the project's files and leaves `node_modules` out unless `--include-crypto-node-modules` is given. It does limit package evidence: without `node_modules` there is no installed-package evidence, and a project without a lock file lists fewer dependencies.
+
 For service-oriented evidence collection, use the `saasbom` alias or the dedicated [`evinse` guide](EVINSE.md).
 
 ### The shape of a cryptographic-asset component

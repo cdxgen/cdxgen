@@ -49,7 +49,7 @@ export declare function nodeModulesPurlForFile(src: string, relativeFile: string
  *
  * @param {string} src Path to the source directory used for evidence attribution.
  * @param {object} [options] Collection options forwarded to the analyzer and evidence normalizer.
- * @returns {Promise<{components: Object[], dependencies: Object[], skippedAlgorithms: string[]}>} Sorted crypto components, the library attribution rows, and the distinct detected algorithm names no OID maps.
+ * @returns {Promise<{components: Object[], dependencies: Object[], skippedAlgorithms: string[]}>} Sorted crypto components, the library attribution rows, and the distinct detected names that are no known algorithm.
  */
 export declare function collectSourceCryptoComponents(src: string, options?: object): Promise<{
     components: Object[];
