@@ -333,6 +333,7 @@ export declare function analyzeProject(dbObjMap: Object, options: Object): Promi
     tempDirOwned?: undefined;
     aiComponents?: undefined;
     openapiSpecFile?: undefined;
+    jsCryptoSlices?: undefined;
     atomFailures?: undefined;
 } | {
     purlLocationMap: Record<string, Set<any>>;
@@ -357,6 +358,7 @@ export declare function analyzeProject(dbObjMap: Object, options: Object): Promi
     aiComponents?: undefined;
     cryptoGeneratePurls?: undefined;
     openapiSpecFile?: undefined;
+    jsCryptoSlices?: undefined;
     atomFailures?: undefined;
 } | {
     purlLocationMap: any;
@@ -388,6 +390,7 @@ export declare function analyzeProject(dbObjMap: Object, options: Object): Promi
     tempDirOwned?: undefined;
     aiComponents?: undefined;
     openapiSpecFile?: undefined;
+    jsCryptoSlices?: undefined;
     atomFailures?: undefined;
 } | {
     purlLocationMap: any;
@@ -419,6 +422,7 @@ export declare function analyzeProject(dbObjMap: Object, options: Object): Promi
     tempDirOwned?: undefined;
     aiComponents?: undefined;
     openapiSpecFile?: undefined;
+    jsCryptoSlices?: undefined;
     atomFailures?: undefined;
 } | {
     componentPropertiesMap?: undefined;
@@ -443,6 +447,7 @@ export declare function analyzeProject(dbObjMap: Object, options: Object): Promi
     reachablesSlicesFile?: undefined;
     clearedOccurrencePurls?: undefined;
     openapiSpecFile?: undefined;
+    jsCryptoSlices?: undefined;
     atomFailures?: undefined;
 } | {
     componentPropertiesMap?: undefined;
@@ -467,6 +472,12 @@ export declare function analyzeProject(dbObjMap: Object, options: Object): Promi
     aiComponents: any;
     cryptoGeneratePurls: {};
     openapiSpecFile: any;
+    jsCryptoSlices: {
+        reachables: object | undefined;
+        usageSlice: object | undefined;
+        callsitesSlice: any;
+        base: any;
+    } | undefined;
     atomFailures: any;
 }>;
 /**
