@@ -1,0 +1,1627 @@
+{
+  "description": "Cryptographic calls of JavaScript libraries, read by analyzeJsCryptoSource. A module maps a specifier to the member its root stands for, or to the exports a subpath has. A member path, with () marking a call, maps to the algorithm and operation. Each row was checked against the package's published source.",
+  "libraries": [
+    {
+      "modules": {
+        "bcrypt": "",
+        "bcryptjs": "",
+        "bcrypt-ts": "",
+        "bcrypt-ts/node": "",
+        "bcrypt-ts/browser": ""
+      },
+      "members": {
+        "hash": {
+          "algorithm": "bcrypt",
+          "operation": "keyderive"
+        },
+        "hashSync": {
+          "algorithm": "bcrypt",
+          "operation": "keyderive"
+        },
+        "compare": {
+          "algorithm": "bcrypt",
+          "operation": "keyderive"
+        },
+        "compareSync": {
+          "algorithm": "bcrypt",
+          "operation": "keyderive"
+        }
+      }
+    },
+    {
+      "modules": {
+        "@node-rs/bcrypt": ""
+      },
+      "members": {
+        "hash": {
+          "algorithm": "bcrypt",
+          "operation": "keyderive"
+        },
+        "hashSync": {
+          "algorithm": "bcrypt",
+          "operation": "keyderive"
+        },
+        "verify": {
+          "algorithm": "bcrypt",
+          "operation": "keyderive"
+        },
+        "verifySync": {
+          "algorithm": "bcrypt",
+          "operation": "keyderive"
+        },
+        "compare": {
+          "algorithm": "bcrypt",
+          "operation": "keyderive"
+        },
+        "compareSync": {
+          "algorithm": "bcrypt",
+          "operation": "keyderive"
+        }
+      }
+    },
+    {
+      "modules": {
+        "argon2": ""
+      },
+      "members": {
+        "hash": {
+          "operation": "keyderive",
+          "option": {
+            "index": 1,
+            "property": "type",
+            "values": {
+              "0": "Argon2d",
+              "argon2d": "Argon2d",
+              "1": "Argon2i",
+              "argon2i": "Argon2i",
+              "2": "Argon2id",
+              "argon2id": "Argon2id"
+            },
+            "default": "Argon2id",
+            "fallback": "Argon2"
+          }
+        },
+        "verify": {
+          "algorithm": "Argon2",
+          "operation": "keyderive"
+        }
+      }
+    },
+    {
+      "modules": {
+        "@node-rs/argon2": ""
+      },
+      "members": {
+        "hash": {
+          "operation": "keyderive",
+          "option": {
+            "index": 1,
+            "property": "algorithm",
+            "values": {
+              "0": "Argon2d",
+              "Algorithm.Argon2d": "Argon2d",
+              "1": "Argon2i",
+              "Algorithm.Argon2i": "Argon2i",
+              "2": "Argon2id",
+              "Algorithm.Argon2id": "Argon2id"
+            },
+            "default": "Argon2id",
+            "fallback": "Argon2"
+          }
+        },
+        "hashRaw": {
+          "operation": "keyderive",
+          "option": {
+            "index": 1,
+            "property": "algorithm",
+            "values": {
+              "0": "Argon2d",
+              "Algorithm.Argon2d": "Argon2d",
+              "1": "Argon2i",
+              "Algorithm.Argon2i": "Argon2i",
+              "2": "Argon2id",
+              "Algorithm.Argon2id": "Argon2id"
+            },
+            "default": "Argon2id",
+            "fallback": "Argon2"
+          }
+        },
+        "hashSync": {
+          "operation": "keyderive",
+          "option": {
+            "index": 1,
+            "property": "algorithm",
+            "values": {
+              "0": "Argon2d",
+              "Algorithm.Argon2d": "Argon2d",
+              "1": "Argon2i",
+              "Algorithm.Argon2i": "Argon2i",
+              "2": "Argon2id",
+              "Algorithm.Argon2id": "Argon2id"
+            },
+            "default": "Argon2id",
+            "fallback": "Argon2"
+          }
+        },
+        "hashRawSync": {
+          "operation": "keyderive",
+          "option": {
+            "index": 1,
+            "property": "algorithm",
+            "values": {
+              "0": "Argon2d",
+              "Algorithm.Argon2d": "Argon2d",
+              "1": "Argon2i",
+              "Algorithm.Argon2i": "Argon2i",
+              "2": "Argon2id",
+              "Algorithm.Argon2id": "Argon2id"
+            },
+            "default": "Argon2id",
+            "fallback": "Argon2"
+          }
+        },
+        "verify": {
+          "algorithm": "Argon2",
+          "operation": "keyderive"
+        },
+        "verifySync": {
+          "algorithm": "Argon2",
+          "operation": "keyderive"
+        }
+      }
+    },
+    {
+      "modules": {
+        "crypto-js": "",
+        "crypto-js/md5": "MD5",
+        "crypto-js/sha1": "SHA1",
+        "crypto-js/sha224": "SHA224",
+        "crypto-js/sha256": "SHA256",
+        "crypto-js/sha384": "SHA384",
+        "crypto-js/sha512": "SHA512",
+        "crypto-js/sha3": "SHA3",
+        "crypto-js/ripemd160": "RIPEMD160",
+        "crypto-js/hmac-md5": "HmacMD5",
+        "crypto-js/hmac-sha1": "HmacSHA1",
+        "crypto-js/hmac-sha224": "HmacSHA224",
+        "crypto-js/hmac-sha256": "HmacSHA256",
+        "crypto-js/hmac-sha384": "HmacSHA384",
+        "crypto-js/hmac-sha512": "HmacSHA512",
+        "crypto-js/hmac-sha3": "HmacSHA3",
+        "crypto-js/hmac-ripemd160": "HmacRIPEMD160",
+        "crypto-js/pbkdf2": "PBKDF2",
+        "crypto-js/aes": "AES",
+        "crypto-js/tripledes": "TripleDES",
+        "crypto-js/rc4": "RC4",
+        "crypto-js/rabbit": "Rabbit",
+        "crypto-js/rabbit-legacy": "RabbitLegacy",
+        "crypto-js/blowfish": "Blowfish"
+      },
+      "optionalJsExtension": true,
+      "members": {
+        "MD5": {
+          "algorithm": "MD5",
+          "operation": "digest"
+        },
+        "HmacMD5": {
+          "algorithm": "MD5",
+          "operation": "tag",
+          "scheme": "hmac"
+        },
+        "SHA1": {
+          "algorithm": "SHA-1",
+          "operation": "digest"
+        },
+        "HmacSHA1": {
+          "algorithm": "SHA-1",
+          "operation": "tag",
+          "scheme": "hmac"
+        },
+        "SHA224": {
+          "algorithm": "SHA-224",
+          "operation": "digest"
+        },
+        "HmacSHA224": {
+          "algorithm": "SHA-224",
+          "operation": "tag",
+          "scheme": "hmac"
+        },
+        "SHA256": {
+          "algorithm": "SHA-256",
+          "operation": "digest"
+        },
+        "HmacSHA256": {
+          "algorithm": "SHA-256",
+          "operation": "tag",
+          "scheme": "hmac"
+        },
+        "SHA384": {
+          "algorithm": "SHA-384",
+          "operation": "digest"
+        },
+        "HmacSHA384": {
+          "algorithm": "SHA-384",
+          "operation": "tag",
+          "scheme": "hmac"
+        },
+        "SHA512": {
+          "algorithm": "SHA-512",
+          "operation": "digest"
+        },
+        "HmacSHA512": {
+          "algorithm": "SHA-512",
+          "operation": "tag",
+          "scheme": "hmac"
+        },
+        "RIPEMD160": {
+          "algorithm": "RIPEMD-160",
+          "operation": "digest"
+        },
+        "HmacRIPEMD160": {
+          "algorithm": "HMAC",
+          "operation": "tag"
+        },
+        "SHA3": {
+          "operation": "digest",
+          "option": {
+            "index": 1,
+            "property": "outputLength",
+            "values": {
+              "224": "Keccak-224",
+              "256": "Keccak-256",
+              "384": "Keccak-384",
+              "512": "Keccak-512"
+            },
+            "default": "Keccak-512",
+            "fallback": "Keccak"
+          }
+        },
+        "HmacSHA3": {
+          "algorithm": "HMAC",
+          "operation": "tag"
+        },
+        "PBKDF2": {
+          "algorithm": "PBKDF2",
+          "operation": "keyderive",
+          "hash": {
+            "index": 2,
+            "property": "hasher",
+            "values": {
+              "algo.SHA1": "SHA-1",
+              "algo.SHA224": "SHA-224",
+              "algo.SHA256": "SHA-256",
+              "algo.SHA384": "SHA-384",
+              "algo.SHA512": "SHA-512"
+            }
+          }
+        },
+        "AES.encrypt": {
+          "operation": "encrypt",
+          "option": {
+            "index": 2,
+            "property": "mode",
+            "values": {
+              "mode.CBC": "AES-CBC",
+              "mode.CFB": "AES-CFB",
+              "mode.CTR": "AES-CTR",
+              "mode.OFB": "AES-OFB",
+              "mode.ECB": "AES-ECB"
+            },
+            "default": "AES-CBC",
+            "fallback": "AES"
+          }
+        },
+        "AES.decrypt": {
+          "operation": "decrypt",
+          "option": {
+            "index": 2,
+            "property": "mode",
+            "values": {
+              "mode.CBC": "AES-CBC",
+              "mode.CFB": "AES-CFB",
+              "mode.CTR": "AES-CTR",
+              "mode.OFB": "AES-OFB",
+              "mode.ECB": "AES-ECB"
+            },
+            "default": "AES-CBC",
+            "fallback": "AES"
+          }
+        },
+        "DES.encrypt": {
+          "operation": "encrypt",
+          "option": {
+            "index": 2,
+            "property": "mode",
+            "values": {
+              "mode.CBC": "DES-CBC",
+              "mode.CFB": "DES-CFB",
+              "mode.CTR": "DES-CTR",
+              "mode.OFB": "DES-OFB",
+              "mode.ECB": "DES-ECB"
+            },
+            "default": "DES-CBC",
+            "fallback": "DES"
+          }
+        },
+        "DES.decrypt": {
+          "operation": "decrypt",
+          "option": {
+            "index": 2,
+            "property": "mode",
+            "values": {
+              "mode.CBC": "DES-CBC",
+              "mode.CFB": "DES-CFB",
+              "mode.CTR": "DES-CTR",
+              "mode.OFB": "DES-OFB",
+              "mode.ECB": "DES-ECB"
+            },
+            "default": "DES-CBC",
+            "fallback": "DES"
+          }
+        },
+        "TripleDES.encrypt": {
+          "operation": "encrypt",
+          "option": {
+            "index": 2,
+            "property": "mode",
+            "values": {
+              "mode.CBC": "DES-EDE3-CBC",
+              "mode.CFB": "DES-EDE3-CFB",
+              "mode.CTR": "DES-EDE3-CTR",
+              "mode.OFB": "DES-EDE3-OFB",
+              "mode.ECB": "DES-EDE3-ECB"
+            },
+            "default": "DES-EDE3-CBC",
+            "fallback": "TripleDES"
+          }
+        },
+        "TripleDES.decrypt": {
+          "operation": "decrypt",
+          "option": {
+            "index": 2,
+            "property": "mode",
+            "values": {
+              "mode.CBC": "DES-EDE3-CBC",
+              "mode.CFB": "DES-EDE3-CFB",
+              "mode.CTR": "DES-EDE3-CTR",
+              "mode.OFB": "DES-EDE3-OFB",
+              "mode.ECB": "DES-EDE3-ECB"
+            },
+            "default": "DES-EDE3-CBC",
+            "fallback": "TripleDES"
+          }
+        },
+        "Blowfish.encrypt": {
+          "operation": "encrypt",
+          "option": {
+            "index": 2,
+            "property": "mode",
+            "values": {
+              "mode.CBC": "Blowfish-CBC",
+              "mode.CFB": "Blowfish-CFB",
+              "mode.CTR": "Blowfish-CTR",
+              "mode.OFB": "Blowfish-OFB",
+              "mode.ECB": "Blowfish-ECB"
+            },
+            "default": "Blowfish-CBC",
+            "fallback": "Blowfish"
+          }
+        },
+        "Blowfish.decrypt": {
+          "operation": "decrypt",
+          "option": {
+            "index": 2,
+            "property": "mode",
+            "values": {
+              "mode.CBC": "Blowfish-CBC",
+              "mode.CFB": "Blowfish-CFB",
+              "mode.CTR": "Blowfish-CTR",
+              "mode.OFB": "Blowfish-OFB",
+              "mode.ECB": "Blowfish-ECB"
+            },
+            "default": "Blowfish-CBC",
+            "fallback": "Blowfish"
+          }
+        },
+        "RC4.encrypt": {
+          "algorithm": "RC4",
+          "operation": "encrypt"
+        },
+        "RC4.decrypt": {
+          "algorithm": "RC4",
+          "operation": "decrypt"
+        },
+        "RC4Drop.encrypt": {
+          "algorithm": "RC4",
+          "operation": "encrypt"
+        },
+        "RC4Drop.decrypt": {
+          "algorithm": "RC4",
+          "operation": "decrypt"
+        },
+        "Rabbit.encrypt": {
+          "algorithm": "Rabbit",
+          "operation": "encrypt"
+        },
+        "Rabbit.decrypt": {
+          "algorithm": "Rabbit",
+          "operation": "decrypt"
+        },
+        "RabbitLegacy.encrypt": {
+          "algorithm": "Rabbit",
+          "operation": "encrypt"
+        },
+        "RabbitLegacy.decrypt": {
+          "algorithm": "Rabbit",
+          "operation": "decrypt"
+        }
+      }
+    },
+    {
+      "modules": {
+        "node-forge": ""
+      },
+      "members": {
+        "md.md5.create": {
+          "algorithm": "MD5",
+          "operation": "digest"
+        },
+        "md.sha1.create": {
+          "algorithm": "SHA-1",
+          "operation": "digest"
+        },
+        "md.sha256.create": {
+          "algorithm": "SHA-256",
+          "operation": "digest"
+        },
+        "md.sha384.create": {
+          "algorithm": "SHA-384",
+          "operation": "digest"
+        },
+        "md.sha512.create": {
+          "algorithm": "SHA-512",
+          "operation": "digest"
+        },
+        "hmac.create().start": {
+          "operation": "tag",
+          "scheme": "hmac",
+          "argument": {
+            "index": 0,
+            "values": {
+              "md5": "MD5",
+              "sha1": "SHA-1",
+              "sha256": "SHA-256",
+              "sha384": "SHA-384",
+              "sha512": "SHA-512"
+            },
+            "fallback": "HMAC"
+          }
+        },
+        "cipher.createCipher": {
+          "operation": "encrypt",
+          "argument": {
+            "index": 0,
+            "values": {
+              "AES-ECB": "AES-ECB",
+              "DES-ECB": "DES-ECB",
+              "3DES-ECB": "DES-EDE3-ECB",
+              "AES-CBC": "AES-CBC",
+              "DES-CBC": "DES-CBC",
+              "3DES-CBC": "DES-EDE3-CBC",
+              "AES-CFB": "AES-CFB",
+              "DES-CFB": "DES-CFB",
+              "3DES-CFB": "DES-EDE3-CFB",
+              "AES-OFB": "AES-OFB",
+              "DES-OFB": "DES-OFB",
+              "3DES-OFB": "DES-EDE3-OFB",
+              "AES-CTR": "AES-CTR",
+              "DES-CTR": "DES-CTR",
+              "3DES-CTR": "DES-EDE3-CTR",
+              "AES-GCM": "AES-GCM"
+            }
+          }
+        },
+        "cipher.createDecipher": {
+          "operation": "decrypt",
+          "argument": {
+            "index": 0,
+            "values": {
+              "AES-ECB": "AES-ECB",
+              "DES-ECB": "DES-ECB",
+              "3DES-ECB": "DES-EDE3-ECB",
+              "AES-CBC": "AES-CBC",
+              "DES-CBC": "DES-CBC",
+              "3DES-CBC": "DES-EDE3-CBC",
+              "AES-CFB": "AES-CFB",
+              "DES-CFB": "DES-CFB",
+              "3DES-CFB": "DES-EDE3-CFB",
+              "AES-OFB": "AES-OFB",
+              "DES-OFB": "DES-OFB",
+              "3DES-OFB": "DES-EDE3-OFB",
+              "AES-CTR": "AES-CTR",
+              "DES-CTR": "DES-CTR",
+              "3DES-CTR": "DES-EDE3-CTR",
+              "AES-GCM": "AES-GCM"
+            }
+          }
+        },
+        "pki.rsa.generateKeyPair": {
+          "algorithm": "rsa",
+          "operation": "keygen",
+          "role": "key-type",
+          "modulus": {
+            "index": 0,
+            "property": "bits"
+          }
+        },
+        "pkcs5.pbkdf2": {
+          "algorithm": "PBKDF2",
+          "operation": "keyderive",
+          "hash": {
+            "index": 4,
+            "reference": true,
+            "values": {
+              "md5": "MD5",
+              "sha1": "SHA-1",
+              "sha256": "SHA-256",
+              "sha384": "SHA-384",
+              "sha512": "SHA-512"
+            },
+            "default": "SHA-1"
+          }
+        },
+        "pbkdf2": {
+          "algorithm": "PBKDF2",
+          "operation": "keyderive",
+          "hash": {
+            "index": 4,
+            "reference": true,
+            "values": {
+              "md5": "MD5",
+              "sha1": "SHA-1",
+              "sha256": "SHA-256",
+              "sha384": "SHA-384",
+              "sha512": "SHA-512"
+            },
+            "default": "SHA-1"
+          }
+        }
+      }
+    },
+    {
+      "modules": {
+        "tweetnacl": ""
+      },
+      "members": {
+        "secretbox": {
+          "algorithm": "XSalsa20-Poly1305",
+          "operation": "encrypt"
+        },
+        "secretbox.open": {
+          "algorithm": "XSalsa20-Poly1305",
+          "operation": "decrypt"
+        },
+        "box": {
+          "algorithm": [
+            "X25519",
+            "XSalsa20-Poly1305"
+          ],
+          "operation": "encrypt"
+        },
+        "box.open": {
+          "algorithm": [
+            "X25519",
+            "XSalsa20-Poly1305"
+          ],
+          "operation": "decrypt"
+        },
+        "box.after": {
+          "algorithm": "XSalsa20-Poly1305",
+          "operation": "encrypt"
+        },
+        "box.open.after": {
+          "algorithm": "XSalsa20-Poly1305",
+          "operation": "decrypt"
+        },
+        "box.before": {
+          "algorithm": "X25519",
+          "operation": "keyderive"
+        },
+        "box.keyPair": {
+          "algorithm": "X25519",
+          "operation": "keygen"
+        },
+        "scalarMult": {
+          "algorithm": "X25519",
+          "operation": "keyderive"
+        },
+        "scalarMult.base": {
+          "algorithm": "X25519",
+          "operation": "keygen"
+        },
+        "sign": {
+          "algorithm": "Ed25519",
+          "operation": "sign"
+        },
+        "sign.detached": {
+          "algorithm": "Ed25519",
+          "operation": "sign"
+        },
+        "sign.open": {
+          "algorithm": "Ed25519",
+          "operation": "verify"
+        },
+        "sign.detached.verify": {
+          "algorithm": "Ed25519",
+          "operation": "verify"
+        },
+        "sign.keyPair": {
+          "algorithm": "Ed25519",
+          "operation": "keygen"
+        },
+        "sign.keyPair.fromSeed": {
+          "algorithm": "Ed25519",
+          "operation": "keygen"
+        },
+        "hash": {
+          "algorithm": "SHA-512",
+          "operation": "digest"
+        }
+      }
+    },
+    {
+      "modules": {
+        "@noble/hashes/sha2": [
+          "sha224",
+          "sha256",
+          "sha384",
+          "sha512",
+          "sha512_224",
+          "sha512_256"
+        ],
+        "@noble/hashes/sha256": [
+          "sha224",
+          "sha256"
+        ],
+        "@noble/hashes/sha512": [
+          "sha384",
+          "sha512",
+          "sha512_224",
+          "sha512_256"
+        ],
+        "@noble/hashes/sha1": [
+          "sha1"
+        ],
+        "@noble/hashes/legacy": [
+          "sha1",
+          "md5",
+          "ripemd160"
+        ],
+        "@noble/hashes/ripemd160": [
+          "ripemd160"
+        ],
+        "@noble/hashes/sha3": [
+          "sha3_224",
+          "sha3_256",
+          "sha3_384",
+          "sha3_512",
+          "keccak_224",
+          "keccak_256",
+          "keccak_384",
+          "keccak_512",
+          "shake128",
+          "shake256"
+        ],
+        "@noble/hashes/blake1": [
+          "blake224",
+          "blake256",
+          "blake384",
+          "blake512"
+        ],
+        "@noble/hashes/blake2": [
+          "blake2b",
+          "blake2s"
+        ],
+        "@noble/hashes/blake2b": [
+          "blake2b"
+        ],
+        "@noble/hashes/blake2s": [
+          "blake2s"
+        ],
+        "@noble/hashes/blake3": [
+          "blake3"
+        ],
+        "@noble/hashes/hmac": [
+          "hmac"
+        ],
+        "@noble/hashes/hkdf": [
+          "hkdf"
+        ],
+        "@noble/hashes/pbkdf2": [
+          "pbkdf2",
+          "pbkdf2Async"
+        ],
+        "@noble/hashes/scrypt": [
+          "scrypt",
+          "scryptAsync"
+        ],
+        "@noble/hashes/argon2": [
+          "argon2d",
+          "argon2i",
+          "argon2id",
+          "argon2dAsync",
+          "argon2iAsync",
+          "argon2idAsync"
+        ]
+      },
+      "optionalJsExtension": true,
+      "members": {
+        "sha224": {
+          "algorithm": "SHA-224",
+          "operation": "digest"
+        },
+        "sha224.create": {
+          "algorithm": "SHA-224",
+          "operation": "digest"
+        },
+        "sha256": {
+          "algorithm": "SHA-256",
+          "operation": "digest"
+        },
+        "sha256.create": {
+          "algorithm": "SHA-256",
+          "operation": "digest"
+        },
+        "sha384": {
+          "algorithm": "SHA-384",
+          "operation": "digest"
+        },
+        "sha384.create": {
+          "algorithm": "SHA-384",
+          "operation": "digest"
+        },
+        "sha512": {
+          "algorithm": "SHA-512",
+          "operation": "digest"
+        },
+        "sha512.create": {
+          "algorithm": "SHA-512",
+          "operation": "digest"
+        },
+        "sha512_224": {
+          "algorithm": "SHA-512/224",
+          "operation": "digest"
+        },
+        "sha512_224.create": {
+          "algorithm": "SHA-512/224",
+          "operation": "digest"
+        },
+        "sha512_256": {
+          "algorithm": "SHA-512/256",
+          "operation": "digest"
+        },
+        "sha512_256.create": {
+          "algorithm": "SHA-512/256",
+          "operation": "digest"
+        },
+        "sha1": {
+          "algorithm": "SHA-1",
+          "operation": "digest"
+        },
+        "sha1.create": {
+          "algorithm": "SHA-1",
+          "operation": "digest"
+        },
+        "md5": {
+          "algorithm": "MD5",
+          "operation": "digest"
+        },
+        "md5.create": {
+          "algorithm": "MD5",
+          "operation": "digest"
+        },
+        "ripemd160": {
+          "algorithm": "RIPEMD-160",
+          "operation": "digest"
+        },
+        "ripemd160.create": {
+          "algorithm": "RIPEMD-160",
+          "operation": "digest"
+        },
+        "blake2b": {
+          "algorithm": "BLAKE2b",
+          "operation": "digest"
+        },
+        "blake2b.create": {
+          "algorithm": "BLAKE2b",
+          "operation": "digest"
+        },
+        "blake2s": {
+          "algorithm": "BLAKE2s",
+          "operation": "digest"
+        },
+        "blake2s.create": {
+          "algorithm": "BLAKE2s",
+          "operation": "digest"
+        },
+        "blake3": {
+          "algorithm": "BLAKE3",
+          "operation": "digest"
+        },
+        "blake3.create": {
+          "algorithm": "BLAKE3",
+          "operation": "digest"
+        },
+        "shake128": {
+          "algorithm": "SHAKE128",
+          "operation": "digest"
+        },
+        "shake128.create": {
+          "algorithm": "SHAKE128",
+          "operation": "digest"
+        },
+        "shake256": {
+          "algorithm": "SHAKE256",
+          "operation": "digest"
+        },
+        "shake256.create": {
+          "algorithm": "SHAKE256",
+          "operation": "digest"
+        },
+        "sha3_224": {
+          "algorithm": "SHA3-224",
+          "operation": "digest"
+        },
+        "sha3_224.create": {
+          "algorithm": "SHA3-224",
+          "operation": "digest"
+        },
+        "keccak_224": {
+          "algorithm": "Keccak-224",
+          "operation": "digest"
+        },
+        "keccak_224.create": {
+          "algorithm": "Keccak-224",
+          "operation": "digest"
+        },
+        "blake224": {
+          "algorithm": "BLAKE-224",
+          "operation": "digest"
+        },
+        "blake224.create": {
+          "algorithm": "BLAKE-224",
+          "operation": "digest"
+        },
+        "sha3_256": {
+          "algorithm": "SHA3-256",
+          "operation": "digest"
+        },
+        "sha3_256.create": {
+          "algorithm": "SHA3-256",
+          "operation": "digest"
+        },
+        "keccak_256": {
+          "algorithm": "Keccak-256",
+          "operation": "digest"
+        },
+        "keccak_256.create": {
+          "algorithm": "Keccak-256",
+          "operation": "digest"
+        },
+        "blake256": {
+          "algorithm": "BLAKE-256",
+          "operation": "digest"
+        },
+        "blake256.create": {
+          "algorithm": "BLAKE-256",
+          "operation": "digest"
+        },
+        "sha3_384": {
+          "algorithm": "SHA3-384",
+          "operation": "digest"
+        },
+        "sha3_384.create": {
+          "algorithm": "SHA3-384",
+          "operation": "digest"
+        },
+        "keccak_384": {
+          "algorithm": "Keccak-384",
+          "operation": "digest"
+        },
+        "keccak_384.create": {
+          "algorithm": "Keccak-384",
+          "operation": "digest"
+        },
+        "blake384": {
+          "algorithm": "BLAKE-384",
+          "operation": "digest"
+        },
+        "blake384.create": {
+          "algorithm": "BLAKE-384",
+          "operation": "digest"
+        },
+        "sha3_512": {
+          "algorithm": "SHA3-512",
+          "operation": "digest"
+        },
+        "sha3_512.create": {
+          "algorithm": "SHA3-512",
+          "operation": "digest"
+        },
+        "keccak_512": {
+          "algorithm": "Keccak-512",
+          "operation": "digest"
+        },
+        "keccak_512.create": {
+          "algorithm": "Keccak-512",
+          "operation": "digest"
+        },
+        "blake512": {
+          "algorithm": "BLAKE-512",
+          "operation": "digest"
+        },
+        "blake512.create": {
+          "algorithm": "BLAKE-512",
+          "operation": "digest"
+        },
+        "hmac": {
+          "operation": "tag",
+          "scheme": "hmac",
+          "library": {
+            "index": 0,
+            "fallback": "HMAC"
+          }
+        },
+        "hmac.create": {
+          "operation": "tag",
+          "scheme": "hmac",
+          "library": {
+            "index": 0,
+            "fallback": "HMAC"
+          }
+        },
+        "pbkdf2": {
+          "algorithm": "PBKDF2",
+          "operation": "keyderive",
+          "hash": {
+            "index": 0,
+            "reference": true,
+            "values": {}
+          }
+        },
+        "pbkdf2Async": {
+          "algorithm": "PBKDF2",
+          "operation": "keyderive",
+          "hash": {
+            "index": 0,
+            "reference": true,
+            "values": {}
+          }
+        },
+        "hkdf": {
+          "operation": "keyderive",
+          "scheme": "hkdf",
+          "library": {
+            "index": 0,
+            "fallback": "HKDF"
+          }
+        },
+        "scrypt": {
+          "algorithm": "scrypt",
+          "operation": "keyderive"
+        },
+        "scryptAsync": {
+          "algorithm": "scrypt",
+          "operation": "keyderive"
+        },
+        "argon2d": {
+          "algorithm": "Argon2d",
+          "operation": "keyderive"
+        },
+        "argon2dAsync": {
+          "algorithm": "Argon2d",
+          "operation": "keyderive"
+        },
+        "argon2i": {
+          "algorithm": "Argon2i",
+          "operation": "keyderive"
+        },
+        "argon2iAsync": {
+          "algorithm": "Argon2i",
+          "operation": "keyderive"
+        },
+        "argon2id": {
+          "algorithm": "Argon2id",
+          "operation": "keyderive"
+        },
+        "argon2idAsync": {
+          "algorithm": "Argon2id",
+          "operation": "keyderive"
+        }
+      }
+    },
+    {
+      "modules": {
+        "@noble/ciphers/aes": [
+          "ctr",
+          "ecb",
+          "cbc",
+          "cfb",
+          "gcm",
+          "gcmsiv",
+          "aessiv",
+          "aeskw",
+          "aeskwp",
+          "cmac"
+        ],
+        "@noble/ciphers/chacha": [
+          "chacha20",
+          "xchacha20",
+          "chacha8",
+          "chacha12",
+          "chacha20poly1305",
+          "xchacha20poly1305"
+        ],
+        "@noble/ciphers/salsa": [
+          "salsa20",
+          "xsalsa20",
+          "xsalsa20poly1305",
+          "secretbox"
+        ],
+        "@noble/ciphers/webcrypto": [
+          "cbc",
+          "ctr",
+          "gcm"
+        ]
+      },
+      "optionalJsExtension": true,
+      "members": {
+        "ctr": {
+          "algorithm": "AES-CTR"
+        },
+        "ecb": {
+          "algorithm": "AES-ECB"
+        },
+        "cbc": {
+          "algorithm": "AES-CBC"
+        },
+        "cfb": {
+          "algorithm": "AES-CFB"
+        },
+        "gcm": {
+          "algorithm": "AES-GCM"
+        },
+        "gcmsiv": {
+          "algorithm": "AES-GCM-SIV"
+        },
+        "aessiv": {
+          "algorithm": "AES-SIV"
+        },
+        "aeskw": {
+          "algorithm": "AES-KW"
+        },
+        "aeskwp": {
+          "algorithm": "AES-KWP"
+        },
+        "chacha20": {
+          "algorithm": "ChaCha20"
+        },
+        "xchacha20": {
+          "algorithm": "XChaCha20"
+        },
+        "chacha8": {
+          "algorithm": "ChaCha8"
+        },
+        "chacha12": {
+          "algorithm": "ChaCha12"
+        },
+        "chacha20poly1305": {
+          "algorithm": "ChaCha20-Poly1305"
+        },
+        "xchacha20poly1305": {
+          "algorithm": "XChaCha20-Poly1305"
+        },
+        "salsa20": {
+          "algorithm": "Salsa20"
+        },
+        "xsalsa20": {
+          "algorithm": "XSalsa20"
+        },
+        "xsalsa20poly1305": {
+          "algorithm": "XSalsa20-Poly1305"
+        },
+        "secretbox": {
+          "algorithm": "XSalsa20-Poly1305"
+        },
+        "cmac": {
+          "algorithm": "AES-CMAC",
+          "operation": "tag"
+        }
+      }
+    },
+    {
+      "modules": {
+        "@noble/curves/ed25519": [
+          "ed25519",
+          "ed25519ctx",
+          "ed25519ph",
+          "x25519"
+        ],
+        "@noble/curves/ed448": [
+          "ed448",
+          "ed448ph",
+          "x448"
+        ],
+        "@noble/curves/secp256k1": [
+          "secp256k1",
+          "schnorr"
+        ],
+        "@noble/curves/nist": [
+          "p256",
+          "p384",
+          "p521",
+          "secp256r1",
+          "secp384r1",
+          "secp521r1"
+        ],
+        "@noble/curves/p256": [
+          "p256",
+          "secp256r1"
+        ],
+        "@noble/curves/p384": [
+          "p384",
+          "secp384r1"
+        ],
+        "@noble/curves/p521": [
+          "p521",
+          "secp521r1"
+        ]
+      },
+      "optionalJsExtension": true,
+      "members": {
+        "p256.getSharedSecret": {
+          "algorithm": "ECDH",
+          "operation": "keyderive",
+          "namedCurve": "P-256"
+        },
+        "p256.sign": {
+          "algorithm": "ECDSA",
+          "operation": "sign",
+          "namedCurve": "P-256"
+        },
+        "p256.verify": {
+          "algorithm": "ECDSA",
+          "operation": "verify",
+          "namedCurve": "P-256"
+        },
+        "secp256r1.getSharedSecret": {
+          "algorithm": "ECDH",
+          "operation": "keyderive",
+          "namedCurve": "P-256"
+        },
+        "secp256r1.sign": {
+          "algorithm": "ECDSA",
+          "operation": "sign",
+          "namedCurve": "P-256"
+        },
+        "secp256r1.verify": {
+          "algorithm": "ECDSA",
+          "operation": "verify",
+          "namedCurve": "P-256"
+        },
+        "p384.getSharedSecret": {
+          "algorithm": "ECDH",
+          "operation": "keyderive",
+          "namedCurve": "P-384"
+        },
+        "p384.sign": {
+          "algorithm": "ECDSA",
+          "operation": "sign",
+          "namedCurve": "P-384"
+        },
+        "p384.verify": {
+          "algorithm": "ECDSA",
+          "operation": "verify",
+          "namedCurve": "P-384"
+        },
+        "secp384r1.getSharedSecret": {
+          "algorithm": "ECDH",
+          "operation": "keyderive",
+          "namedCurve": "P-384"
+        },
+        "secp384r1.sign": {
+          "algorithm": "ECDSA",
+          "operation": "sign",
+          "namedCurve": "P-384"
+        },
+        "secp384r1.verify": {
+          "algorithm": "ECDSA",
+          "operation": "verify",
+          "namedCurve": "P-384"
+        },
+        "p521.getSharedSecret": {
+          "algorithm": "ECDH",
+          "operation": "keyderive",
+          "namedCurve": "P-521"
+        },
+        "p521.sign": {
+          "algorithm": "ECDSA",
+          "operation": "sign",
+          "namedCurve": "P-521"
+        },
+        "p521.verify": {
+          "algorithm": "ECDSA",
+          "operation": "verify",
+          "namedCurve": "P-521"
+        },
+        "secp521r1.getSharedSecret": {
+          "algorithm": "ECDH",
+          "operation": "keyderive",
+          "namedCurve": "P-521"
+        },
+        "secp521r1.sign": {
+          "algorithm": "ECDSA",
+          "operation": "sign",
+          "namedCurve": "P-521"
+        },
+        "secp521r1.verify": {
+          "algorithm": "ECDSA",
+          "operation": "verify",
+          "namedCurve": "P-521"
+        },
+        "secp256k1.getSharedSecret": {
+          "algorithm": "ECDH",
+          "operation": "keyderive",
+          "namedCurve": "secp256k1"
+        },
+        "secp256k1.sign": {
+          "algorithm": "ECDSA",
+          "operation": "sign",
+          "namedCurve": "secp256k1"
+        },
+        "secp256k1.verify": {
+          "algorithm": "ECDSA",
+          "operation": "verify",
+          "namedCurve": "secp256k1"
+        },
+        "ed25519.sign": {
+          "algorithm": "Ed25519",
+          "operation": "sign"
+        },
+        "ed25519.verify": {
+          "algorithm": "Ed25519",
+          "operation": "verify"
+        },
+        "ed25519.keygen": {
+          "algorithm": "Ed25519",
+          "operation": "keygen"
+        },
+        "ed25519.utils.randomPrivateKey": {
+          "algorithm": "Ed25519",
+          "operation": "keygen"
+        },
+        "ed25519.utils.randomSecretKey": {
+          "algorithm": "Ed25519",
+          "operation": "keygen"
+        },
+        "ed25519ctx.sign": {
+          "algorithm": "Ed25519ctx",
+          "operation": "sign"
+        },
+        "ed25519ctx.verify": {
+          "algorithm": "Ed25519ctx",
+          "operation": "verify"
+        },
+        "ed25519ctx.keygen": {
+          "algorithm": "Ed25519ctx",
+          "operation": "keygen"
+        },
+        "ed25519ctx.utils.randomPrivateKey": {
+          "algorithm": "Ed25519ctx",
+          "operation": "keygen"
+        },
+        "ed25519ctx.utils.randomSecretKey": {
+          "algorithm": "Ed25519ctx",
+          "operation": "keygen"
+        },
+        "ed25519ph.sign": {
+          "algorithm": "Ed25519ph",
+          "operation": "sign"
+        },
+        "ed25519ph.verify": {
+          "algorithm": "Ed25519ph",
+          "operation": "verify"
+        },
+        "ed25519ph.keygen": {
+          "algorithm": "Ed25519ph",
+          "operation": "keygen"
+        },
+        "ed25519ph.utils.randomPrivateKey": {
+          "algorithm": "Ed25519ph",
+          "operation": "keygen"
+        },
+        "ed25519ph.utils.randomSecretKey": {
+          "algorithm": "Ed25519ph",
+          "operation": "keygen"
+        },
+        "ed448.sign": {
+          "algorithm": "Ed448",
+          "operation": "sign"
+        },
+        "ed448.verify": {
+          "algorithm": "Ed448",
+          "operation": "verify"
+        },
+        "ed448.keygen": {
+          "algorithm": "Ed448",
+          "operation": "keygen"
+        },
+        "ed448.utils.randomPrivateKey": {
+          "algorithm": "Ed448",
+          "operation": "keygen"
+        },
+        "ed448.utils.randomSecretKey": {
+          "algorithm": "Ed448",
+          "operation": "keygen"
+        },
+        "ed448ph.sign": {
+          "algorithm": "Ed448ph",
+          "operation": "sign"
+        },
+        "ed448ph.verify": {
+          "algorithm": "Ed448ph",
+          "operation": "verify"
+        },
+        "ed448ph.keygen": {
+          "algorithm": "Ed448ph",
+          "operation": "keygen"
+        },
+        "ed448ph.utils.randomPrivateKey": {
+          "algorithm": "Ed448ph",
+          "operation": "keygen"
+        },
+        "ed448ph.utils.randomSecretKey": {
+          "algorithm": "Ed448ph",
+          "operation": "keygen"
+        },
+        "x25519.getSharedSecret": {
+          "algorithm": "X25519",
+          "operation": "keyderive"
+        },
+        "x25519.scalarMult": {
+          "algorithm": "X25519",
+          "operation": "keyderive"
+        },
+        "x25519.scalarMultBase": {
+          "algorithm": "X25519",
+          "operation": "keygen"
+        },
+        "x25519.keygen": {
+          "algorithm": "X25519",
+          "operation": "keygen"
+        },
+        "x25519.utils.randomPrivateKey": {
+          "algorithm": "X25519",
+          "operation": "keygen"
+        },
+        "x25519.utils.randomSecretKey": {
+          "algorithm": "X25519",
+          "operation": "keygen"
+        },
+        "x448.getSharedSecret": {
+          "algorithm": "X448",
+          "operation": "keyderive"
+        },
+        "x448.scalarMult": {
+          "algorithm": "X448",
+          "operation": "keyderive"
+        },
+        "x448.scalarMultBase": {
+          "algorithm": "X448",
+          "operation": "keygen"
+        },
+        "x448.keygen": {
+          "algorithm": "X448",
+          "operation": "keygen"
+        },
+        "x448.utils.randomPrivateKey": {
+          "algorithm": "X448",
+          "operation": "keygen"
+        },
+        "x448.utils.randomSecretKey": {
+          "algorithm": "X448",
+          "operation": "keygen"
+        },
+        "schnorr.sign": {
+          "algorithm": "Schnorr",
+          "operation": "sign",
+          "namedCurve": "secp256k1"
+        },
+        "schnorr.verify": {
+          "algorithm": "Schnorr",
+          "operation": "verify",
+          "namedCurve": "secp256k1"
+        },
+        "schnorr.keygen": {
+          "algorithm": "Schnorr",
+          "operation": "keygen",
+          "namedCurve": "secp256k1"
+        },
+        "schnorr.utils.randomPrivateKey": {
+          "algorithm": "Schnorr",
+          "operation": "keygen",
+          "namedCurve": "secp256k1"
+        },
+        "schnorr.utils.randomSecretKey": {
+          "algorithm": "Schnorr",
+          "operation": "keygen",
+          "namedCurve": "secp256k1"
+        }
+      }
+    },
+    {
+      "modules": {
+        "md5": ""
+      },
+      "members": {
+        "": {
+          "algorithm": "MD5",
+          "operation": "digest"
+        }
+      }
+    },
+    {
+      "modules": {
+        "js-sha256": ""
+      },
+      "members": {
+        "sha256": {
+          "algorithm": "SHA-256",
+          "operation": "digest"
+        },
+        "sha224": {
+          "algorithm": "SHA-224",
+          "operation": "digest"
+        },
+        "sha256.create": {
+          "algorithm": "SHA-256",
+          "operation": "digest"
+        },
+        "sha224.create": {
+          "algorithm": "SHA-224",
+          "operation": "digest"
+        },
+        "sha256.hmac": {
+          "algorithm": "SHA-256",
+          "operation": "tag",
+          "scheme": "hmac"
+        },
+        "sha224.hmac": {
+          "algorithm": "SHA-224",
+          "operation": "tag",
+          "scheme": "hmac"
+        },
+        "": {
+          "algorithm": "SHA-256",
+          "operation": "digest"
+        },
+        "create": {
+          "algorithm": "SHA-256",
+          "operation": "digest"
+        },
+        "hmac": {
+          "algorithm": "SHA-256",
+          "operation": "tag",
+          "scheme": "hmac"
+        }
+      }
+    },
+    {
+      "modules": {
+        "sha.js": ""
+      },
+      "members": {
+        "": {
+          "operation": "digest",
+          "argument": {
+            "index": 0,
+            "values": {
+              "sha": "SHA-0",
+              "sha1": "SHA-1",
+              "sha224": "SHA-224",
+              "sha256": "SHA-256",
+              "sha384": "SHA-384",
+              "sha512": "SHA-512"
+            }
+          }
+        },
+        "sha": {
+          "algorithm": "SHA-0",
+          "operation": "digest"
+        },
+        "sha1": {
+          "algorithm": "SHA-1",
+          "operation": "digest"
+        },
+        "sha224": {
+          "algorithm": "SHA-224",
+          "operation": "digest"
+        },
+        "sha256": {
+          "algorithm": "SHA-256",
+          "operation": "digest"
+        },
+        "sha384": {
+          "algorithm": "SHA-384",
+          "operation": "digest"
+        },
+        "sha512": {
+          "algorithm": "SHA-512",
+          "operation": "digest"
+        }
+      }
+    },
+    {
+      "modules": {
+        "create-hash": ""
+      },
+      "members": {
+        "": {
+          "operation": "digest",
+          "argument": {
+            "index": 0
+          }
+        }
+      }
+    },
+    {
+      "modules": {
+        "create-hmac": ""
+      },
+      "members": {
+        "": {
+          "operation": "tag",
+          "scheme": "hmac",
+          "argument": {
+            "index": 0,
+            "fallback": "HMAC"
+          }
+        }
+      }
+    },
+    {
+      "modules": {
+        "password-hash": ""
+      },
+      "members": {
+        "generate": {
+          "operation": "tag",
+          "scheme": "hmac",
+          "option": {
+            "index": 1,
+            "property": "algorithm",
+            "passthrough": true,
+            "default": "sha1",
+            "fallback": "HMAC"
+          }
+        },
+        "verify": {
+          "algorithm": "HMAC",
+          "operation": "tag"
+        }
+      }
+    },
+    {
+      "modules": {
+        "web-push": ""
+      },
+      "members": {
+        "generateVAPIDKeys": {
+          "algorithm": "ECDSA",
+          "operation": "keygen",
+          "namedCurve": "P-256"
+        }
+      }
+    }
+  ]
+}

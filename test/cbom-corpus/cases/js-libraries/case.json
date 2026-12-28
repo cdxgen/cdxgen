@@ -1,0 +1,208 @@
+{
+  "id": "js-libraries",
+  "title": "Calls of cryptographic libraries, without the packages installed",
+  "types": [
+    "js"
+  ],
+  "producers": [
+    "js"
+  ],
+  "truth": "The README or published source of bcryptjs 3.0.3, argon2 0.45.3, crypto-js 4.2.0, node-forge 1.5.0, tweetnacl 1.0.3, @noble/hashes 2.5.1, md5 2.3.0 and web-push 4.0.0 says what each call computes. The packages are not installed.",
+  "requires": [
+    "atom"
+  ],
+  "labels": [
+    {
+      "id": "alg-bcrypt-app-js-11",
+      "kind": "algorithm",
+      "name": "bcrypt",
+      "file": "app.js",
+      "line": 11,
+      "function": [
+        "keyderive"
+      ]
+    },
+    {
+      "id": "alg-argon2id-app-js-12",
+      "kind": "algorithm",
+      "name": "Argon2id",
+      "file": "app.js",
+      "line": 12,
+      "function": [
+        "keyderive"
+      ]
+    },
+    {
+      "id": "alg-sha-1-app-js-13",
+      "kind": "algorithm",
+      "name": "SHA-1",
+      "file": "app.js",
+      "line": 13,
+      "function": [
+        "digest"
+      ],
+      "oid": "1.3.14.3.2.26",
+      "quantumVulnerable": false
+    },
+    {
+      "id": "alg-hmac-sha-256-app-js-14",
+      "kind": "algorithm",
+      "name": "HMAC-SHA-256",
+      "file": "app.js",
+      "line": 14,
+      "function": [
+        "tag"
+      ],
+      "oid": "1.2.840.113549.2.9",
+      "quantumVulnerable": false
+    },
+    {
+      "id": "alg-sha-256-app-js-14",
+      "kind": "algorithm",
+      "name": "SHA-256",
+      "file": "app.js",
+      "line": 14,
+      "function": [
+        "digest"
+      ],
+      "optional": true,
+      "note": "The digest the HMAC is built on."
+    },
+    {
+      "id": "alg-aes-cbc-app-js-15",
+      "kind": "algorithm",
+      "name": "AES-CBC",
+      "file": "app.js",
+      "line": 15,
+      "function": [
+        "encrypt"
+      ],
+      "size": null,
+      "note": "CBC is the crypto-js default; the call states no key length."
+    },
+    {
+      "id": "alg-sha-512-app-js-16",
+      "kind": "algorithm",
+      "name": "SHA-512",
+      "file": "app.js",
+      "line": 16,
+      "function": [
+        "digest"
+      ],
+      "oid": "2.16.840.1.101.3.4.2.3",
+      "quantumVulnerable": false
+    },
+    {
+      "id": "alg-ed25519-app-js-17",
+      "kind": "algorithm",
+      "name": "Ed25519",
+      "file": "app.js",
+      "line": 17,
+      "function": [
+        "sign"
+      ],
+      "oid": "1.3.101.112",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "alg-sha-256-app-js-18",
+      "kind": "algorithm",
+      "name": "SHA-256",
+      "file": "app.js",
+      "line": 18,
+      "function": [
+        "digest"
+      ],
+      "oid": "2.16.840.1.101.3.4.2.1",
+      "quantumVulnerable": false
+    },
+    {
+      "id": "alg-md5-app-js-19",
+      "kind": "algorithm",
+      "name": "MD5",
+      "file": "app.js",
+      "line": 19,
+      "function": [
+        "digest"
+      ],
+      "oid": "1.2.840.113549.2.5",
+      "quantumVulnerable": false
+    },
+    {
+      "id": "alg-ecdsa-app-js-20",
+      "kind": "algorithm",
+      "name": "ECDSA-P256",
+      "file": "app.js",
+      "line": 20,
+      "function": [
+        "keygen"
+      ],
+      "curve": "P-256",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "key-private-ecdsa-app-js-20",
+      "kind": "key",
+      "name": "ECDSA",
+      "keyType": "private",
+      "file": "app.js",
+      "line": 20,
+      "optional": true,
+      "note": "The pair generateVAPIDKeys returns."
+    },
+    {
+      "id": "key-public-ecdsa-app-js-20",
+      "kind": "key",
+      "name": "ECDSA",
+      "keyType": "public",
+      "file": "app.js",
+      "line": 20,
+      "optional": true
+    }
+  ],
+  "absent": [
+    {
+      "file": "app.js",
+      "line": 25,
+      "reason": "A local function named hash is no library call."
+    }
+  ],
+  "rules": [
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-sha-1-app-js-13"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-sha-256-app-js-14"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-ed25519-app-js-17"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-sha-256-app-js-18"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-md5-app-js-19"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-ecdsa-app-js-20"
+      ]
+    }
+  ]
+}

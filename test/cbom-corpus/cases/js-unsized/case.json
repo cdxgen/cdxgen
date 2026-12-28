@@ -1,0 +1,161 @@
+{
+  "id": "js-unsized",
+  "title": "Algorithms whose size, digest or OID the JavaScript source does not give",
+  "types": [
+    "js"
+  ],
+  "producers": [
+    "js"
+  ],
+  "truth": "Labels written by hand from the source, the Web Cryptography API (an AES-GCM or AES-KW algorithm object states no key size, an HKDF digest passed in as a variable is unknown, unwrapKey's fifth argument is the algorithm of the unwrapped key) and the Node.js crypto documentation (OpenSSL cipher names state size and mode; sha265 is no digest).",
+  "requires": [
+    "atom"
+  ],
+  "labels": [
+    {
+      "id": "alg-aes-gcm-app-js-8",
+      "kind": "algorithm",
+      "name": "AES-GCM",
+      "file": "app.js",
+      "line": 8,
+      "parameterSet": null,
+      "function": [
+        "encrypt"
+      ],
+      "quantumVulnerable": false
+    },
+    {
+      "id": "alg-aes-256-ctr-app-js-12",
+      "kind": "algorithm",
+      "name": "AES-256-CTR",
+      "file": "app.js",
+      "line": 12,
+      "parameterSet": "256",
+      "function": [
+        "encrypt"
+      ],
+      "quantumVulnerable": false
+    },
+    {
+      "id": "alg-des-ecb-app-js-16",
+      "kind": "algorithm",
+      "name": "DES-ECB",
+      "file": "app.js",
+      "line": 16,
+      "function": [
+        "encrypt"
+      ],
+      "quantumVulnerable": true
+    },
+    {
+      "id": "alg-hkdf-app-js-20",
+      "kind": "algorithm",
+      "name": "HKDF",
+      "file": "app.js",
+      "line": 20,
+      "parameterSet": null,
+      "function": [
+        "keyderive"
+      ],
+      "quantumVulnerable": false
+    },
+    {
+      "id": "alg-aes-kw-app-js-24",
+      "kind": "algorithm",
+      "name": "AES-KW",
+      "file": "app.js",
+      "line": 24,
+      "parameterSet": null,
+      "function": [
+        "decrypt"
+      ],
+      "quantumVulnerable": false
+    },
+    {
+      "id": "alg-hmac-sha-256-app-js-24",
+      "kind": "algorithm",
+      "name": "HMAC-SHA-256",
+      "file": "app.js",
+      "line": 24,
+      "oid": "1.2.840.113549.2.9",
+      "quantumVulnerable": false
+    },
+    {
+      "id": "alg-sha-256-app-js-24",
+      "kind": "algorithm",
+      "name": "SHA-256",
+      "file": "app.js",
+      "line": 24,
+      "oid": "2.16.840.1.101.3.4.2.1",
+      "optional": true
+    },
+    {
+      "id": "key-secret-app-js-24",
+      "kind": "key",
+      "keyType": "secret",
+      "file": "app.js",
+      "line": 24,
+      "name": "HMAC-SHA-256"
+    },
+    {
+      "id": "alg-aes-256-gcm-app-js-36",
+      "kind": "algorithm",
+      "name": "AES-256-GCM",
+      "file": "app.js",
+      "line": 36,
+      "oid": "2.16.840.1.101.3.4.1.46",
+      "function": [
+        "keygen"
+      ],
+      "quantumVulnerable": false
+    },
+    {
+      "id": "alg-aes-256-gcm-app-js-39",
+      "kind": "algorithm",
+      "name": "AES-256-GCM",
+      "file": "app.js",
+      "line": 39,
+      "oid": "2.16.840.1.101.3.4.1.46",
+      "function": [
+        "encrypt"
+      ],
+      "quantumVulnerable": false
+    },
+    {
+      "id": "key-secret-app-js-36",
+      "kind": "key",
+      "keyType": "secret",
+      "file": "app.js",
+      "line": 36,
+      "size": 256,
+      "name": "AES-256-GCM"
+    }
+  ],
+  "absent": [
+    {
+      "kind": "algorithm",
+      "name": "sha265",
+      "reason": "A misspelled digest is no algorithm."
+    },
+    {
+      "kind": "algorithm",
+      "name": "AES-GCM",
+      "line": 39,
+      "reason": "The key this call uses was generated with 256 bits."
+    }
+  ],
+  "rules": [
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-des-ecb-app-js-16"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-sha-256-app-js-24"
+      ]
+    }
+  ]
+}
