@@ -2,8 +2,8 @@
 FROM eclipse-temurin:25.0.5.1_2-jdk-ubi10-minimal@sha256:fa216601b17938661cd2bfc036736021d6721a1aaae60ea0ac4546b6c51c94bf AS base
 
 ARG GITHUB_RAW_URL=https://raw.githubusercontent.com
-ARG GRADLE_8
-ARG GRADLE_VERSION=${GRADLE_8}
+ARG GRADLE_9
+ARG GRADLE_VERSION=${GRADLE_9}
 ARG MAVEN_3
 ARG MAVEN_VERSION=${MAVEN_3}
 ARG NODE_26
@@ -44,7 +44,7 @@ ENV CDXGEN_IN_CONTAINER=true \
     npm_config_build_from_source=true
 ENV PATH=${PATH}:/usr/local/bin/:${NVM_DIR}/versions/node/v${NODE_VERSION}/bin:${MAVEN_HOME}/bin:${GRADLE_HOME}/bin:${SCALA_HOME}/bin:${SBT_HOME}/bin:${PYTHONPATH}/bin
 
-COPY ci/images/common/mirrors.sh /tmp/common/mirrors.sh
+COPY ci/images/common/mirrors.sh ci/images/common/install-gradle.sh /tmp/common/
 
 RUN set -e; \
     . /tmp/common/mirrors.sh; \
@@ -115,9 +115,16 @@ RUN set -e; \
       >> /opt/.sdkman/etc/config \
  && source "/opt/.sdkman/bin/sdkman-init.sh" \
  && sdk install maven $MAVEN_VERSION /opt/.sdkman/candidates/maven \
- && sdk install gradle $GRADLE_VERSION /opt/.sdkman/candidates/gradle \
  && sdk install scala $SCALA_VERSION /opt/.sdkman/candidates/scala \
  && sdk install sbt $SBT_VERSION /opt/.sdkman/candidates/sbt \
+# Gradle is installed straight from the upstream distribution, checksum
+# verified, not via the sdkman broker: the broker does not serve gradle 9.7.1+
+# yet, and Gradle 8 cannot run on this JDK. The sdkman candidates layout,
+# including the current link, is kept so cdxgen's tool detection recognises
+# the install.
+ && sh /tmp/common/install-gradle.sh "${GRADLE_VERSION}" "/opt/.sdkman/candidates/gradle/${GRADLE_VERSION}" \
+ && ln -s "${GRADLE_VERSION}" /opt/.sdkman/candidates/gradle/current \
+ && ${GRADLE_HOME}/bin/gradle --version \
  && useradd -ms /bin/bash cyclonedx \
  && npm install -g npm \
  && npm install -g node-gyp corepack \
