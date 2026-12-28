@@ -1,0 +1,2026 @@
+{
+ "version": "5.114.0",
+ "errorsCount": 0,
+ "outputPath": "/build/dist",
+ "chunks": [
+  {
+   "id": 78,
+   "files": [
+    "78.js"
+   ]
+  },
+  {
+   "id": 165,
+   "files": [
+    "165.js"
+   ]
+  },
+  {
+   "id": 199,
+   "files": [
+    "b.js"
+   ]
+  },
+  {
+   "id": 352,
+   "files": [
+    "352.js"
+   ]
+  },
+  {
+   "id": 383,
+   "files": [
+    "383.js"
+   ]
+  },
+  {
+   "id": 996,
+   "files": [
+    "a.js"
+   ]
+  }
+ ],
+ "modules": [
+  {
+   "type": "runtime modules",
+   "moduleType": "runtime",
+   "filteredChildren": 17
+  },
+  {
+   "type": "module",
+   "moduleType": "javascript/esm",
+   "identifier": "/build/source/src/a.js|a03bc0229678a7b4f71d76773be7b5e9",
+   "name": "../../../build/source/src/a.js + 4 modules",
+   "nameForCondition": "/build/source/src/a.js",
+   "chunks": [
+    996
+   ],
+   "orphan": false,
+   "optional": false,
+   "reasons": [
+    {
+     "active": true
+    }
+   ],
+   "modules": [
+    {
+     "type": "module",
+     "moduleType": "javascript/auto",
+     "identifier": "/build/source/src/a.js",
+     "name": "../../../build/source/src/a.js",
+     "nameForCondition": "/build/source/src/a.js",
+     "chunks": [],
+     "orphan": false,
+     "optional": false,
+     "reasons": []
+    },
+    {
+     "type": "module",
+     "moduleType": "javascript/dynamic",
+     "identifier": "external commonjs \"fsevents\"",
+     "name": "external \"fsevents\"",
+     "chunks": [],
+     "orphan": false,
+     "optional": true,
+     "reasons": [
+      {
+       "active": true,
+       "moduleIdentifier": "/build/source/src/a.js",
+       "resolvedModuleIdentifier": "/build/source/src/a.js"
+      }
+     ]
+    },
+    {
+     "type": "module",
+     "moduleType": "javascript/dynamic",
+     "identifier": "external commonjs \"no-such-optional\"",
+     "name": "external \"no-such-optional\"",
+     "chunks": [],
+     "orphan": false,
+     "optional": true,
+     "reasons": [
+      {
+       "active": true,
+       "moduleIdentifier": "/build/source/src/a.js",
+       "resolvedModuleIdentifier": "/build/source/src/a.js"
+      }
+     ]
+    },
+    {
+     "type": "module",
+     "moduleType": "javascript/esm",
+     "identifier": "javascript/esm|/build/source/packages/lib/src/index.js",
+     "name": "../../../build/source/packages/lib/src/index.js",
+     "nameForCondition": "/build/source/packages/lib/src/index.js",
+     "chunks": [],
+     "orphan": false,
+     "optional": false,
+     "reasons": [
+      {
+       "active": true,
+       "moduleIdentifier": "/build/source/src/a.js",
+       "resolvedModuleIdentifier": "/build/source/src/a.js"
+      },
+      {
+       "active": true,
+       "moduleIdentifier": "/build/source/src/a.js",
+       "resolvedModuleIdentifier": "/build/source/src/a.js"
+      }
+     ]
+    },
+    {
+     "type": "module",
+     "moduleType": "javascript/dynamic",
+     "identifier": "external commonjs \"semver/functions/valid.js\"",
+     "name": "external \"semver/functions/valid.js\"",
+     "chunks": [],
+     "orphan": false,
+     "optional": false,
+     "reasons": [
+      {
+       "active": true,
+       "moduleIdentifier": "/build/source/src/a.js",
+       "resolvedModuleIdentifier": "/build/source/src/a.js"
+      },
+      {
+       "active": true,
+       "moduleIdentifier": "/build/source/src/a.js",
+       "resolvedModuleIdentifier": "/build/source/src/a.js"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "module",
+   "moduleType": "javascript/esm",
+   "identifier": "/build/source/src/b.js|15f050cb44d1d3ffcbcaf51e775fce93",
+   "name": "../../../build/source/src/b.js + 2 modules",
+   "nameForCondition": "/build/source/src/b.js",
+   "chunks": [
+    199
+   ],
+   "orphan": false,
+   "optional": false,
+   "reasons": [
+    {
+     "active": true
+    }
+   ],
+   "modules": [
+    {
+     "type": "module",
+     "moduleType": "javascript/auto",
+     "identifier": "/build/source/src/b.js",
+     "name": "../../../build/source/src/b.js",
+     "nameForCondition": "/build/source/src/b.js",
+     "chunks": [],
+     "orphan": false,
+     "optional": false,
+     "reasons": []
+    },
+    {
+     "type": "module",
+     "moduleType": "javascript/dynamic",
+     "identifier": "external commonjs \"not-in-runtime-lock\"",
+     "name": "external \"not-in-runtime-lock\"",
+     "chunks": [],
+     "orphan": false,
+     "optional": false,
+     "reasons": [
+      {
+       "active": true,
+       "moduleIdentifier": "/build/source/src/b.js",
+       "resolvedModuleIdentifier": "/build/source/src/b.js"
+      },
+      {
+       "active": true,
+       "moduleIdentifier": "/build/source/src/b.js",
+       "resolvedModuleIdentifier": "/build/source/src/b.js"
+      }
+     ]
+    },
+    {
+     "type": "module",
+     "moduleType": "javascript/dynamic",
+     "identifier": "external node-commonjs \"node:fs\"",
+     "name": "external \"node:fs\"",
+     "chunks": [],
+     "orphan": false,
+     "optional": false,
+     "reasons": [
+      {
+       "active": true,
+       "moduleIdentifier": "/build/source/src/b.js",
+       "resolvedModuleIdentifier": "/build/source/src/b.js"
+      },
+      {
+       "active": true,
+       "moduleIdentifier": "/build/source/src/b.js",
+       "resolvedModuleIdentifier": "/build/source/src/b.js"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "module",
+   "moduleType": "javascript/auto",
+   "identifier": "/build/source/node_modules/.pnpm/is-odd@3.0.1/node_modules/is-odd/index.js",
+   "name": "../../../build/source/node_modules/.pnpm/is-odd@3.0.1/node_modules/is-odd/index.js",
+   "nameForCondition": "/build/source/node_modules/.pnpm/is-odd@3.0.1/node_modules/is-odd/index.js",
+   "chunks": [
+    165
+   ],
+   "orphan": false,
+   "optional": false,
+   "reasons": [
+    {
+     "active": true,
+     "moduleIdentifier": "/build/source/node_modules/.pnpm/is-odd@3.0.1/node_modules/is-odd/index.js",
+     "resolvedModuleIdentifier": "/build/source/node_modules/.pnpm/is-odd@3.0.1/node_modules/is-odd/index.js"
+    },
+    {
+     "active": true,
+     "moduleIdentifier": "/build/source/src/a.js|a03bc0229678a7b4f71d76773be7b5e9",
+     "resolvedModuleIdentifier": "/build/source/src/a.js"
+    },
+    {
+     "active": true,
+     "moduleIdentifier": "/build/source/src/a.js|a03bc0229678a7b4f71d76773be7b5e9",
+     "resolvedModuleIdentifier": "/build/source/src/a.js"
+    }
+   ]
+  },
+  {
+   "type": "module",
+   "moduleType": "javascript/auto",
+   "identifier": "/build/source/node_modules/.pnpm/is-even@1.0.0/node_modules/is-even/index.js",
+   "name": "../../../build/source/node_modules/.pnpm/is-even@1.0.0/node_modules/is-even/index.js",
+   "nameForCondition": "/build/source/node_modules/.pnpm/is-even@1.0.0/node_modules/is-even/index.js",
+   "chunks": [
+    165
+   ],
+   "orphan": false,
+   "optional": false,
+   "reasons": [
+    {
+     "active": true,
+     "moduleIdentifier": "/build/source/node_modules/.pnpm/is-even@1.0.0/node_modules/is-even/index.js",
+     "resolvedModuleIdentifier": "/build/source/node_modules/.pnpm/is-even@1.0.0/node_modules/is-even/index.js"
+    },
+    {
+     "active": true,
+     "moduleIdentifier": "/build/source/src/a.js|a03bc0229678a7b4f71d76773be7b5e9",
+     "resolvedModuleIdentifier": "/build/source/src/a.js"
+    },
+    {
+     "active": true,
+     "moduleIdentifier": "/build/source/src/a.js|a03bc0229678a7b4f71d76773be7b5e9",
+     "resolvedModuleIdentifier": "/build/source/src/a.js"
+    }
+   ]
+  },
+  {
+   "type": "module",
+   "moduleType": "javascript/auto",
+   "identifier": "/build/source/node_modules/.pnpm/is-odd@2.0.0/node_modules/is-odd/index.js",
+   "name": "../../../build/source/node_modules/.pnpm/is-odd@2.0.0/node_modules/is-odd/index.js",
+   "nameForCondition": "/build/source/node_modules/.pnpm/is-odd@2.0.0/node_modules/is-odd/index.js",
+   "chunks": [
+    165
+   ],
+   "orphan": false,
+   "optional": false,
+   "reasons": [
+    {
+     "active": true,
+     "moduleIdentifier": "/build/source/node_modules/.pnpm/is-odd@2.0.0/node_modules/is-odd/index.js",
+     "resolvedModuleIdentifier": "/build/source/node_modules/.pnpm/is-odd@2.0.0/node_modules/is-odd/index.js"
+    },
+    {
+     "active": true,
+     "moduleIdentifier": "/build/source/src/a.js|a03bc0229678a7b4f71d76773be7b5e9",
+     "resolvedModuleIdentifier": "/build/source/src/a.js"
+    },
+    {
+     "active": true,
+     "moduleIdentifier": "/build/source/src/a.js|a03bc0229678a7b4f71d76773be7b5e9",
+     "resolvedModuleIdentifier": "/build/source/src/a.js"
+    }
+   ]
+  },
+  {
+   "type": "module",
+   "moduleType": "javascript/esm",
+   "identifier": "javascript/esm|/build/source/node_modules/.pnpm/@sindresorhus+is@7.0.1/node_modules/@sindresorhus/is/distribution/index.js",
+   "name": "../../../build/source/node_modules/.pnpm/@sindresorhus+is@7.0.1/node_modules/@sindresorhus/is/distribution/index.js",
+   "nameForCondition": "/build/source/node_modules/.pnpm/@sindresorhus+is@7.0.1/node_modules/@sindresorhus/is/distribution/index.js",
+   "chunks": [
+    165
+   ],
+   "orphan": false,
+   "optional": false,
+   "reasons": [
+    {
+     "active": false,
+     "moduleIdentifier": "/build/source/src/a.js|a03bc0229678a7b4f71d76773be7b5e9",
+     "resolvedModuleIdentifier": "/build/source/src/a.js"
+    },
+    {
+     "active": true,
+     "moduleIdentifier": "/build/source/src/a.js|a03bc0229678a7b4f71d76773be7b5e9",
+     "resolvedModuleIdentifier": "/build/source/src/a.js"
+    }
+   ]
+  },
+  {
+   "type": "module",
+   "moduleType": "javascript/esm",
+   "identifier": "javascript/esm|/build/source/node_modules/.pnpm/p-limit@6.2.0/node_modules/p-limit/index.js|251870e73dac7a50b2baf7ff18b18c6c",
+   "name": "../../../build/source/node_modules/.pnpm/p-limit@6.2.0/node_modules/p-limit/index.js + 1 modules",
+   "nameForCondition": "/build/source/node_modules/.pnpm/p-limit@6.2.0/node_modules/p-limit/index.js",
+   "chunks": [
+    165
+   ],
+   "orphan": false,
+   "optional": false,
+   "reasons": [
+    {
+     "active": false,
+     "moduleIdentifier": "/build/source/src/a.js|a03bc0229678a7b4f71d76773be7b5e9",
+     "resolvedModuleIdentifier": "/build/source/src/a.js"
+    },
+    {
+     "active": true,
+     "moduleIdentifier": "/build/source/src/a.js|a03bc0229678a7b4f71d76773be7b5e9",
+     "resolvedModuleIdentifier": "/build/source/src/a.js"
+    }
+   ],
+   "modules": [
+    {
+     "type": "module",
+     "moduleType": "javascript/esm",
+     "identifier": "javascript/esm|/build/source/node_modules/.pnpm/p-limit@6.2.0/node_modules/p-limit/index.js",
+     "name": "../../../build/source/node_modules/.pnpm/p-limit@6.2.0/node_modules/p-limit/index.js",
+     "nameForCondition": "/build/source/node_modules/.pnpm/p-limit@6.2.0/node_modules/p-limit/index.js",
+     "chunks": [],
+     "orphan": false,
+     "optional": false,
+     "reasons": []
+    },
+    {
+     "type": "module",
+     "moduleType": "javascript/esm",
+     "identifier": "javascript/esm|/build/source/node_modules/.pnpm/yocto-queue@1.2.1/node_modules/yocto-queue/index.js",
+     "name": "../../../build/source/node_modules/.pnpm/yocto-queue@1.2.1/node_modules/yocto-queue/index.js",
+     "nameForCondition": "/build/source/node_modules/.pnpm/yocto-queue@1.2.1/node_modules/yocto-queue/index.js",
+     "chunks": [],
+     "orphan": false,
+     "optional": false,
+     "reasons": [
+      {
+       "active": false,
+       "moduleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/p-limit@6.2.0/node_modules/p-limit/index.js",
+       "resolvedModuleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/p-limit@6.2.0/node_modules/p-limit/index.js"
+      },
+      {
+       "active": true,
+       "moduleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/p-limit@6.2.0/node_modules/p-limit/index.js",
+       "resolvedModuleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/p-limit@6.2.0/node_modules/p-limit/index.js"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "module",
+   "moduleType": "javascript/dynamic",
+   "identifier": "external commonjs \"fsevents\"",
+   "name": "external \"fsevents\"",
+   "chunks": [],
+   "orphan": true,
+   "optional": true,
+   "reasons": [
+    {
+     "active": true,
+     "moduleIdentifier": "/build/source/src/a.js",
+     "resolvedModuleIdentifier": "/build/source/src/a.js"
+    }
+   ]
+  },
+  {
+   "type": "module",
+   "moduleType": "javascript/dynamic",
+   "identifier": "external commonjs \"no-such-optional\"",
+   "name": "external \"no-such-optional\"",
+   "chunks": [],
+   "orphan": true,
+   "optional": true,
+   "reasons": [
+    {
+     "active": true,
+     "moduleIdentifier": "/build/source/src/a.js",
+     "resolvedModuleIdentifier": "/build/source/src/a.js"
+    }
+   ]
+  },
+  {
+   "type": "module",
+   "moduleType": "javascript/esm",
+   "identifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/chunk.js|aedf3ed47bcb7884c5d4f4d58200e008",
+   "name": "../../../build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/chunk.js + 21 modules",
+   "nameForCondition": "/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/chunk.js",
+   "chunks": [
+    165
+   ],
+   "orphan": false,
+   "optional": false,
+   "reasons": [
+    {
+     "active": true,
+     "moduleIdentifier": "/build/source/src/a.js|a03bc0229678a7b4f71d76773be7b5e9",
+     "resolvedModuleIdentifier": "/build/source/src/a.js"
+    },
+    {
+     "active": false,
+     "moduleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/lodash.js",
+     "resolvedModuleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/lodash.js"
+    },
+    {
+     "active": false,
+     "moduleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/lodash.js",
+     "resolvedModuleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/lodash.js"
+    }
+   ],
+   "modules": [
+    {
+     "type": "module",
+     "moduleType": "javascript/esm",
+     "identifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/chunk.js",
+     "name": "../../../build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/chunk.js",
+     "nameForCondition": "/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/chunk.js",
+     "chunks": [],
+     "orphan": false,
+     "optional": false,
+     "reasons": []
+    },
+    {
+     "type": "module",
+     "moduleType": "javascript/esm",
+     "identifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_baseSlice.js",
+     "name": "../../../build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_baseSlice.js",
+     "nameForCondition": "/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_baseSlice.js",
+     "chunks": [],
+     "orphan": false,
+     "optional": false,
+     "reasons": [
+      {
+       "active": false,
+       "moduleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/chunk.js",
+       "resolvedModuleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/chunk.js"
+      },
+      {
+       "active": true,
+       "moduleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/chunk.js",
+       "resolvedModuleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/chunk.js"
+      }
+     ]
+    },
+    {
+     "type": "module",
+     "moduleType": "javascript/esm",
+     "identifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_isIterateeCall.js",
+     "name": "../../../build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_isIterateeCall.js",
+     "nameForCondition": "/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_isIterateeCall.js",
+     "chunks": [],
+     "orphan": false,
+     "optional": false,
+     "reasons": [
+      {
+       "active": false,
+       "moduleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/chunk.js",
+       "resolvedModuleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/chunk.js"
+      },
+      {
+       "active": true,
+       "moduleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/chunk.js",
+       "resolvedModuleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/chunk.js"
+      }
+     ]
+    },
+    {
+     "type": "module",
+     "moduleType": "javascript/esm",
+     "identifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/toInteger.js",
+     "name": "../../../build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/toInteger.js",
+     "nameForCondition": "/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/toInteger.js",
+     "chunks": [],
+     "orphan": false,
+     "optional": false,
+     "reasons": [
+      {
+       "active": false,
+       "moduleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/chunk.js",
+       "resolvedModuleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/chunk.js"
+      },
+      {
+       "active": true,
+       "moduleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/chunk.js",
+       "resolvedModuleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/chunk.js"
+      }
+     ]
+    },
+    {
+     "type": "module",
+     "moduleType": "javascript/esm",
+     "identifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/eq.js",
+     "name": "../../../build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/eq.js",
+     "nameForCondition": "/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/eq.js",
+     "chunks": [],
+     "orphan": false,
+     "optional": false,
+     "reasons": [
+      {
+       "active": false,
+       "moduleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_isIterateeCall.js",
+       "resolvedModuleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_isIterateeCall.js"
+      },
+      {
+       "active": true,
+       "moduleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_isIterateeCall.js",
+       "resolvedModuleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_isIterateeCall.js"
+      }
+     ]
+    },
+    {
+     "type": "module",
+     "moduleType": "javascript/esm",
+     "identifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/isArrayLike.js",
+     "name": "../../../build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/isArrayLike.js",
+     "nameForCondition": "/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/isArrayLike.js",
+     "chunks": [],
+     "orphan": false,
+     "optional": false,
+     "reasons": [
+      {
+       "active": false,
+       "moduleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_isIterateeCall.js",
+       "resolvedModuleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_isIterateeCall.js"
+      },
+      {
+       "active": true,
+       "moduleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_isIterateeCall.js",
+       "resolvedModuleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_isIterateeCall.js"
+      }
+     ]
+    },
+    {
+     "type": "module",
+     "moduleType": "javascript/esm",
+     "identifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/isObject.js",
+     "name": "../../../build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/isObject.js",
+     "nameForCondition": "/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/isObject.js",
+     "chunks": [],
+     "orphan": false,
+     "optional": false,
+     "reasons": [
+      {
+       "active": false,
+       "moduleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_isIterateeCall.js",
+       "resolvedModuleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_isIterateeCall.js"
+      },
+      {
+       "active": true,
+       "moduleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_isIterateeCall.js",
+       "resolvedModuleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_isIterateeCall.js"
+      },
+      {
+       "active": false,
+       "moduleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/isFunction.js",
+       "resolvedModuleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/isFunction.js"
+      },
+      {
+       "active": true,
+       "moduleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/isFunction.js",
+       "resolvedModuleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/isFunction.js"
+      },
+      {
+       "active": false,
+       "moduleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/toNumber.js",
+       "resolvedModuleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/toNumber.js"
+      },
+      {
+       "active": true,
+       "moduleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/toNumber.js",
+       "resolvedModuleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/toNumber.js"
+      },
+      {
+       "active": true,
+       "moduleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/toNumber.js",
+       "resolvedModuleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/toNumber.js"
+      }
+     ]
+    },
+    {
+     "type": "module",
+     "moduleType": "javascript/esm",
+     "identifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_isIndex.js",
+     "name": "../../../build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_isIndex.js",
+     "nameForCondition": "/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_isIndex.js",
+     "chunks": [],
+     "orphan": false,
+     "optional": false,
+     "reasons": [
+      {
+       "active": false,
+       "moduleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_isIterateeCall.js",
+       "resolvedModuleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_isIterateeCall.js"
+      },
+      {
+       "active": true,
+       "moduleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_isIterateeCall.js",
+       "resolvedModuleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_isIterateeCall.js"
+      }
+     ]
+    },
+    {
+     "type": "module",
+     "moduleType": "javascript/esm",
+     "identifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/toFinite.js",
+     "name": "../../../build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/toFinite.js",
+     "nameForCondition": "/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/toFinite.js",
+     "chunks": [],
+     "orphan": false,
+     "optional": false,
+     "reasons": [
+      {
+       "active": false,
+       "moduleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/toInteger.js",
+       "resolvedModuleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/toInteger.js"
+      },
+      {
+       "active": true,
+       "moduleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/toInteger.js",
+       "resolvedModuleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/toInteger.js"
+      }
+     ]
+    },
+    {
+     "type": "module",
+     "moduleType": "javascript/esm",
+     "identifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/isFunction.js",
+     "name": "../../../build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/isFunction.js",
+     "nameForCondition": "/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/isFunction.js",
+     "chunks": [],
+     "orphan": false,
+     "optional": false,
+     "reasons": [
+      {
+       "active": false,
+       "moduleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/isArrayLike.js",
+       "resolvedModuleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/isArrayLike.js"
+      },
+      {
+       "active": true,
+       "moduleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/isArrayLike.js",
+       "resolvedModuleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/isArrayLike.js"
+      }
+     ]
+    },
+    {
+     "type": "module",
+     "moduleType": "javascript/esm",
+     "identifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/isLength.js",
+     "name": "../../../build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/isLength.js",
+     "nameForCondition": "/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/isLength.js",
+     "chunks": [],
+     "orphan": false,
+     "optional": false,
+     "reasons": [
+      {
+       "active": false,
+       "moduleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/isArrayLike.js",
+       "resolvedModuleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/isArrayLike.js"
+      },
+      {
+       "active": true,
+       "moduleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/isArrayLike.js",
+       "resolvedModuleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/isArrayLike.js"
+      }
+     ]
+    },
+    {
+     "type": "module",
+     "moduleType": "javascript/esm",
+     "identifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/toNumber.js",
+     "name": "../../../build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/toNumber.js",
+     "nameForCondition": "/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/toNumber.js",
+     "chunks": [],
+     "orphan": false,
+     "optional": false,
+     "reasons": [
+      {
+       "active": false,
+       "moduleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/toFinite.js",
+       "resolvedModuleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/toFinite.js"
+      },
+      {
+       "active": true,
+       "moduleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/toFinite.js",
+       "resolvedModuleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/toFinite.js"
+      }
+     ]
+    },
+    {
+     "type": "module",
+     "moduleType": "javascript/esm",
+     "identifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_baseGetTag.js",
+     "name": "../../../build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_baseGetTag.js",
+     "nameForCondition": "/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_baseGetTag.js",
+     "chunks": [],
+     "orphan": false,
+     "optional": false,
+     "reasons": [
+      {
+       "active": false,
+       "moduleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/isFunction.js",
+       "resolvedModuleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/isFunction.js"
+      },
+      {
+       "active": true,
+       "moduleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/isFunction.js",
+       "resolvedModuleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/isFunction.js"
+      },
+      {
+       "active": false,
+       "moduleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/isSymbol.js",
+       "resolvedModuleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/isSymbol.js"
+      },
+      {
+       "active": true,
+       "moduleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/isSymbol.js",
+       "resolvedModuleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/isSymbol.js"
+      }
+     ]
+    },
+    {
+     "type": "module",
+     "moduleType": "javascript/esm",
+     "identifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_baseTrim.js",
+     "name": "../../../build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_baseTrim.js",
+     "nameForCondition": "/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_baseTrim.js",
+     "chunks": [],
+     "orphan": false,
+     "optional": false,
+     "reasons": [
+      {
+       "active": false,
+       "moduleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/toNumber.js",
+       "resolvedModuleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/toNumber.js"
+      },
+      {
+       "active": true,
+       "moduleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/toNumber.js",
+       "resolvedModuleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/toNumber.js"
+      }
+     ]
+    },
+    {
+     "type": "module",
+     "moduleType": "javascript/esm",
+     "identifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/isSymbol.js",
+     "name": "../../../build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/isSymbol.js",
+     "nameForCondition": "/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/isSymbol.js",
+     "chunks": [],
+     "orphan": false,
+     "optional": false,
+     "reasons": [
+      {
+       "active": false,
+       "moduleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/toNumber.js",
+       "resolvedModuleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/toNumber.js"
+      },
+      {
+       "active": true,
+       "moduleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/toNumber.js",
+       "resolvedModuleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/toNumber.js"
+      }
+     ]
+    },
+    {
+     "type": "module",
+     "moduleType": "javascript/esm",
+     "identifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_Symbol.js",
+     "name": "../../../build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_Symbol.js",
+     "nameForCondition": "/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_Symbol.js",
+     "chunks": [],
+     "orphan": false,
+     "optional": false,
+     "reasons": [
+      {
+       "active": false,
+       "moduleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_baseGetTag.js",
+       "resolvedModuleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_baseGetTag.js"
+      },
+      {
+       "active": true,
+       "moduleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_baseGetTag.js",
+       "resolvedModuleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_baseGetTag.js"
+      },
+      {
+       "active": true,
+       "moduleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_baseGetTag.js",
+       "resolvedModuleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_baseGetTag.js"
+      },
+      {
+       "active": false,
+       "moduleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_getRawTag.js",
+       "resolvedModuleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_getRawTag.js"
+      },
+      {
+       "active": true,
+       "moduleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_getRawTag.js",
+       "resolvedModuleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_getRawTag.js"
+      },
+      {
+       "active": true,
+       "moduleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_getRawTag.js",
+       "resolvedModuleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_getRawTag.js"
+      }
+     ]
+    },
+    {
+     "type": "module",
+     "moduleType": "javascript/esm",
+     "identifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_getRawTag.js",
+     "name": "../../../build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_getRawTag.js",
+     "nameForCondition": "/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_getRawTag.js",
+     "chunks": [],
+     "orphan": false,
+     "optional": false,
+     "reasons": [
+      {
+       "active": false,
+       "moduleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_baseGetTag.js",
+       "resolvedModuleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_baseGetTag.js"
+      },
+      {
+       "active": true,
+       "moduleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_baseGetTag.js",
+       "resolvedModuleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_baseGetTag.js"
+      }
+     ]
+    },
+    {
+     "type": "module",
+     "moduleType": "javascript/esm",
+     "identifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_objectToString.js",
+     "name": "../../../build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_objectToString.js",
+     "nameForCondition": "/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_objectToString.js",
+     "chunks": [],
+     "orphan": false,
+     "optional": false,
+     "reasons": [
+      {
+       "active": false,
+       "moduleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_baseGetTag.js",
+       "resolvedModuleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_baseGetTag.js"
+      },
+      {
+       "active": true,
+       "moduleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_baseGetTag.js",
+       "resolvedModuleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_baseGetTag.js"
+      }
+     ]
+    },
+    {
+     "type": "module",
+     "moduleType": "javascript/esm",
+     "identifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_trimmedEndIndex.js",
+     "name": "../../../build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_trimmedEndIndex.js",
+     "nameForCondition": "/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_trimmedEndIndex.js",
+     "chunks": [],
+     "orphan": false,
+     "optional": false,
+     "reasons": [
+      {
+       "active": false,
+       "moduleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_baseTrim.js",
+       "resolvedModuleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_baseTrim.js"
+      },
+      {
+       "active": true,
+       "moduleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_baseTrim.js",
+       "resolvedModuleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_baseTrim.js"
+      }
+     ]
+    },
+    {
+     "type": "module",
+     "moduleType": "javascript/esm",
+     "identifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/isObjectLike.js",
+     "name": "../../../build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/isObjectLike.js",
+     "nameForCondition": "/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/isObjectLike.js",
+     "chunks": [],
+     "orphan": false,
+     "optional": false,
+     "reasons": [
+      {
+       "active": false,
+       "moduleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/isSymbol.js",
+       "resolvedModuleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/isSymbol.js"
+      },
+      {
+       "active": true,
+       "moduleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/isSymbol.js",
+       "resolvedModuleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/isSymbol.js"
+      }
+     ]
+    },
+    {
+     "type": "module",
+     "moduleType": "javascript/esm",
+     "identifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_root.js",
+     "name": "../../../build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_root.js",
+     "nameForCondition": "/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_root.js",
+     "chunks": [],
+     "orphan": false,
+     "optional": false,
+     "reasons": [
+      {
+       "active": false,
+       "moduleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_Symbol.js",
+       "resolvedModuleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_Symbol.js"
+      },
+      {
+       "active": true,
+       "moduleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_Symbol.js",
+       "resolvedModuleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_Symbol.js"
+      }
+     ]
+    },
+    {
+     "type": "module",
+     "moduleType": "javascript/esm",
+     "identifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_freeGlobal.js",
+     "name": "../../../build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_freeGlobal.js",
+     "nameForCondition": "/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_freeGlobal.js",
+     "chunks": [],
+     "orphan": false,
+     "optional": false,
+     "reasons": [
+      {
+       "active": false,
+       "moduleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_root.js",
+       "resolvedModuleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_root.js"
+      },
+      {
+       "active": true,
+       "moduleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_root.js",
+       "resolvedModuleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_root.js"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "module",
+   "moduleType": "javascript/esm",
+   "identifier": "javascript/esm|/build/source/packages/lib/src/index.js",
+   "name": "../../../build/source/packages/lib/src/index.js",
+   "nameForCondition": "/build/source/packages/lib/src/index.js",
+   "chunks": [],
+   "orphan": true,
+   "optional": false,
+   "reasons": [
+    {
+     "active": true,
+     "moduleIdentifier": "/build/source/src/a.js",
+     "resolvedModuleIdentifier": "/build/source/src/a.js"
+    },
+    {
+     "active": true,
+     "moduleIdentifier": "/build/source/src/a.js",
+     "resolvedModuleIdentifier": "/build/source/src/a.js"
+    }
+   ]
+  },
+  {
+   "type": "module",
+   "moduleType": "javascript/dynamic",
+   "identifier": "external commonjs \"semver/functions/valid.js\"",
+   "name": "external \"semver/functions/valid.js\"",
+   "chunks": [],
+   "orphan": true,
+   "optional": false,
+   "reasons": [
+    {
+     "active": true,
+     "moduleIdentifier": "/build/source/src/a.js",
+     "resolvedModuleIdentifier": "/build/source/src/a.js"
+    },
+    {
+     "active": true,
+     "moduleIdentifier": "/build/source/src/a.js",
+     "resolvedModuleIdentifier": "/build/source/src/a.js"
+    }
+   ]
+  },
+  {
+   "type": "module",
+   "moduleType": "javascript/auto",
+   "identifier": "/build/source/src/fx.js",
+   "name": "../../../build/source/src/fx.js",
+   "nameForCondition": "/build/source/src/fx.js",
+   "chunks": [
+    996
+   ],
+   "orphan": false,
+   "optional": false,
+   "reasons": [
+    {
+     "active": true,
+     "moduleIdentifier": "/build/source/src/a.js|a03bc0229678a7b4f71d76773be7b5e9",
+     "resolvedModuleIdentifier": "/build/source/src/a.js"
+    }
+   ]
+  },
+  {
+   "type": "module",
+   "moduleType": "javascript/auto",
+   "identifier": "/build/source/node_modules/.pnpm/debug@4.3.7/node_modules/debug/src/index.js",
+   "name": "../../../build/source/node_modules/.pnpm/debug@4.3.7/node_modules/debug/src/index.js",
+   "nameForCondition": "/build/source/node_modules/.pnpm/debug@4.3.7/node_modules/debug/src/index.js",
+   "chunks": [
+    352
+   ],
+   "orphan": false,
+   "optional": false,
+   "reasons": [
+    {
+     "active": true,
+     "moduleIdentifier": "/build/source/src/b.js|15f050cb44d1d3ffcbcaf51e775fce93",
+     "resolvedModuleIdentifier": "/build/source/src/b.js"
+    },
+    {
+     "active": true,
+     "moduleIdentifier": "/build/source/src/b.js|15f050cb44d1d3ffcbcaf51e775fce93",
+     "resolvedModuleIdentifier": "/build/source/src/b.js"
+    }
+   ]
+  },
+  {
+   "type": "module",
+   "moduleType": "javascript/dynamic",
+   "identifier": "external commonjs \"not-in-runtime-lock\"",
+   "name": "external \"not-in-runtime-lock\"",
+   "chunks": [],
+   "orphan": true,
+   "optional": false,
+   "reasons": [
+    {
+     "active": true,
+     "moduleIdentifier": "/build/source/src/b.js",
+     "resolvedModuleIdentifier": "/build/source/src/b.js"
+    },
+    {
+     "active": true,
+     "moduleIdentifier": "/build/source/src/b.js",
+     "resolvedModuleIdentifier": "/build/source/src/b.js"
+    }
+   ]
+  },
+  {
+   "type": "module",
+   "moduleType": "javascript/dynamic",
+   "identifier": "external node-commonjs \"node:fs\"",
+   "name": "external \"node:fs\"",
+   "chunks": [],
+   "orphan": true,
+   "optional": false,
+   "reasons": [
+    {
+     "active": true,
+     "moduleIdentifier": "/build/source/src/b.js",
+     "resolvedModuleIdentifier": "/build/source/src/b.js"
+    },
+    {
+     "active": true,
+     "moduleIdentifier": "/build/source/src/b.js",
+     "resolvedModuleIdentifier": "/build/source/src/b.js"
+    }
+   ]
+  },
+  {
+   "type": "module",
+   "moduleType": "javascript/auto",
+   "identifier": "/build/source/src/lazy.js",
+   "name": "../../../build/source/src/lazy.js",
+   "nameForCondition": "/build/source/src/lazy.js",
+   "chunks": [
+    78
+   ],
+   "orphan": false,
+   "optional": false,
+   "reasons": [
+    {
+     "active": true,
+     "moduleIdentifier": "/build/source/src/a.js|a03bc0229678a7b4f71d76773be7b5e9",
+     "resolvedModuleIdentifier": "/build/source/src/a.js"
+    }
+   ]
+  },
+  {
+   "type": "module",
+   "moduleType": "javascript/esm",
+   "identifier": "javascript/esm|/build/source/node_modules/.pnpm/date-fns@4.1.0/node_modules/date-fns/index.js",
+   "name": "../../../build/source/node_modules/.pnpm/date-fns@4.1.0/node_modules/date-fns/index.js",
+   "nameForCondition": "/build/source/node_modules/.pnpm/date-fns@4.1.0/node_modules/date-fns/index.js",
+   "chunks": [],
+   "orphan": true,
+   "optional": false,
+   "reasons": [
+    {
+     "active": false,
+     "moduleIdentifier": "/build/source/src/a.js|a03bc0229678a7b4f71d76773be7b5e9",
+     "resolvedModuleIdentifier": "/build/source/src/a.js"
+    }
+   ]
+  },
+  {
+   "type": "module",
+   "moduleType": "javascript/esm",
+   "identifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/lodash.js",
+   "name": "../../../build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/lodash.js",
+   "nameForCondition": "/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/lodash.js",
+   "chunks": [],
+   "orphan": true,
+   "optional": false,
+   "reasons": [
+    {
+     "active": false,
+     "moduleIdentifier": "/build/source/src/a.js|a03bc0229678a7b4f71d76773be7b5e9",
+     "resolvedModuleIdentifier": "/build/source/src/a.js"
+    },
+    {
+     "active": false,
+     "moduleIdentifier": "/build/source/src/a.js|a03bc0229678a7b4f71d76773be7b5e9",
+     "resolvedModuleIdentifier": "/build/source/src/a.js"
+    }
+   ]
+  },
+  {
+   "type": "module",
+   "moduleType": "javascript/dynamic",
+   "identifier": "external commonjs \"is-number\"",
+   "name": "external \"is-number\"",
+   "chunks": [
+    996
+   ],
+   "orphan": false,
+   "optional": false,
+   "reasons": [
+    {
+     "active": true,
+     "moduleIdentifier": "/build/source/node_modules/.pnpm/is-odd@0.1.2/node_modules/is-odd/index.js",
+     "resolvedModuleIdentifier": "/build/source/node_modules/.pnpm/is-odd@0.1.2/node_modules/is-odd/index.js"
+    },
+    {
+     "active": true,
+     "moduleIdentifier": "/build/source/node_modules/.pnpm/is-odd@2.0.0/node_modules/is-odd/index.js",
+     "resolvedModuleIdentifier": "/build/source/node_modules/.pnpm/is-odd@2.0.0/node_modules/is-odd/index.js"
+    },
+    {
+     "active": true,
+     "moduleIdentifier": "/build/source/node_modules/.pnpm/is-odd@3.0.1/node_modules/is-odd/index.js",
+     "resolvedModuleIdentifier": "/build/source/node_modules/.pnpm/is-odd@3.0.1/node_modules/is-odd/index.js"
+    }
+   ]
+  },
+  {
+   "type": "module",
+   "moduleType": "javascript/auto",
+   "identifier": "/build/source/node_modules/.pnpm/is-odd@0.1.2/node_modules/is-odd/index.js",
+   "name": "../../../build/source/node_modules/.pnpm/is-odd@0.1.2/node_modules/is-odd/index.js",
+   "nameForCondition": "/build/source/node_modules/.pnpm/is-odd@0.1.2/node_modules/is-odd/index.js",
+   "chunks": [
+    165
+   ],
+   "orphan": false,
+   "optional": false,
+   "reasons": [
+    {
+     "active": true,
+     "moduleIdentifier": "/build/source/node_modules/.pnpm/is-even@1.0.0/node_modules/is-even/index.js",
+     "resolvedModuleIdentifier": "/build/source/node_modules/.pnpm/is-even@1.0.0/node_modules/is-even/index.js"
+    },
+    {
+     "active": true,
+     "moduleIdentifier": "/build/source/node_modules/.pnpm/is-odd@0.1.2/node_modules/is-odd/index.js",
+     "resolvedModuleIdentifier": "/build/source/node_modules/.pnpm/is-odd@0.1.2/node_modules/is-odd/index.js"
+    }
+   ]
+  },
+  {
+   "type": "module",
+   "moduleType": "javascript/esm",
+   "identifier": "javascript/esm|/build/source/node_modules/.pnpm/yocto-queue@1.2.1/node_modules/yocto-queue/index.js",
+   "name": "../../../build/source/node_modules/.pnpm/yocto-queue@1.2.1/node_modules/yocto-queue/index.js",
+   "nameForCondition": "/build/source/node_modules/.pnpm/yocto-queue@1.2.1/node_modules/yocto-queue/index.js",
+   "chunks": [],
+   "orphan": true,
+   "optional": false,
+   "reasons": [
+    {
+     "active": false,
+     "moduleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/p-limit@6.2.0/node_modules/p-limit/index.js",
+     "resolvedModuleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/p-limit@6.2.0/node_modules/p-limit/index.js"
+    },
+    {
+     "active": true,
+     "moduleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/p-limit@6.2.0/node_modules/p-limit/index.js",
+     "resolvedModuleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/p-limit@6.2.0/node_modules/p-limit/index.js"
+    }
+   ]
+  },
+  {
+   "type": "module",
+   "moduleType": "javascript/esm",
+   "identifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_baseSlice.js",
+   "name": "../../../build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_baseSlice.js",
+   "nameForCondition": "/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_baseSlice.js",
+   "chunks": [],
+   "orphan": true,
+   "optional": false,
+   "reasons": [
+    {
+     "active": false,
+     "moduleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/chunk.js",
+     "resolvedModuleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/chunk.js"
+    },
+    {
+     "active": true,
+     "moduleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/chunk.js",
+     "resolvedModuleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/chunk.js"
+    }
+   ]
+  },
+  {
+   "type": "module",
+   "moduleType": "javascript/esm",
+   "identifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_isIterateeCall.js",
+   "name": "../../../build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_isIterateeCall.js",
+   "nameForCondition": "/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_isIterateeCall.js",
+   "chunks": [],
+   "orphan": true,
+   "optional": false,
+   "reasons": [
+    {
+     "active": false,
+     "moduleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/chunk.js",
+     "resolvedModuleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/chunk.js"
+    },
+    {
+     "active": true,
+     "moduleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/chunk.js",
+     "resolvedModuleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/chunk.js"
+    }
+   ]
+  },
+  {
+   "type": "module",
+   "moduleType": "javascript/esm",
+   "identifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/toInteger.js",
+   "name": "../../../build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/toInteger.js",
+   "nameForCondition": "/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/toInteger.js",
+   "chunks": [],
+   "orphan": true,
+   "optional": false,
+   "reasons": [
+    {
+     "active": false,
+     "moduleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/chunk.js",
+     "resolvedModuleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/chunk.js"
+    },
+    {
+     "active": true,
+     "moduleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/chunk.js",
+     "resolvedModuleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/chunk.js"
+    }
+   ]
+  },
+  {
+   "type": "module",
+   "moduleType": "javascript/auto",
+   "identifier": "/build/source/node_modules/.pnpm/kind-of@6.0.3/node_modules/kind-of/index.js",
+   "name": "../../../build/source/node_modules/.pnpm/kind-of@6.0.3/node_modules/kind-of/index.js",
+   "nameForCondition": "/build/source/node_modules/.pnpm/kind-of@6.0.3/node_modules/kind-of/index.js",
+   "chunks": [
+    165
+   ],
+   "orphan": false,
+   "optional": false,
+   "reasons": [
+    {
+     "active": true,
+     "moduleIdentifier": "/build/source/node_modules/.pnpm/kind-of@6.0.3/node_modules/kind-of/index.js",
+     "resolvedModuleIdentifier": "/build/source/node_modules/.pnpm/kind-of@6.0.3/node_modules/kind-of/index.js"
+    },
+    {
+     "active": true,
+     "moduleIdentifier": "/build/source/src/a.js|a03bc0229678a7b4f71d76773be7b5e9",
+     "resolvedModuleIdentifier": "javascript/esm|/build/source/packages/lib/src/index.js"
+    },
+    {
+     "active": true,
+     "moduleIdentifier": "/build/source/src/a.js|a03bc0229678a7b4f71d76773be7b5e9",
+     "resolvedModuleIdentifier": "javascript/esm|/build/source/packages/lib/src/index.js"
+    },
+    {
+     "active": true,
+     "moduleIdentifier": "javascript/esm|/build/source/packages/lib/src/index.js",
+     "resolvedModuleIdentifier": "javascript/esm|/build/source/packages/lib/src/index.js"
+    },
+    {
+     "active": true,
+     "moduleIdentifier": "javascript/esm|/build/source/packages/lib/src/index.js",
+     "resolvedModuleIdentifier": "javascript/esm|/build/source/packages/lib/src/index.js"
+    }
+   ]
+  },
+  {
+   "type": "module",
+   "moduleType": "javascript/auto",
+   "identifier": "/build/source/node_modules/.pnpm/debug@4.3.7/node_modules/debug/src/browser.js",
+   "name": "../../../build/source/node_modules/.pnpm/debug@4.3.7/node_modules/debug/src/browser.js",
+   "nameForCondition": "/build/source/node_modules/.pnpm/debug@4.3.7/node_modules/debug/src/browser.js",
+   "chunks": [
+    352
+   ],
+   "orphan": false,
+   "optional": false,
+   "reasons": [
+    {
+     "active": true,
+     "moduleIdentifier": "/build/source/node_modules/.pnpm/debug@4.3.7/node_modules/debug/src/browser.js",
+     "resolvedModuleIdentifier": "/build/source/node_modules/.pnpm/debug@4.3.7/node_modules/debug/src/browser.js"
+    },
+    {
+     "active": true,
+     "moduleIdentifier": "/build/source/node_modules/.pnpm/debug@4.3.7/node_modules/debug/src/browser.js",
+     "resolvedModuleIdentifier": "/build/source/node_modules/.pnpm/debug@4.3.7/node_modules/debug/src/browser.js"
+    },
+    {
+     "active": true,
+     "moduleIdentifier": "/build/source/node_modules/.pnpm/debug@4.3.7/node_modules/debug/src/browser.js",
+     "resolvedModuleIdentifier": "/build/source/node_modules/.pnpm/debug@4.3.7/node_modules/debug/src/browser.js"
+    },
+    {
+     "active": true,
+     "moduleIdentifier": "/build/source/node_modules/.pnpm/debug@4.3.7/node_modules/debug/src/browser.js",
+     "resolvedModuleIdentifier": "/build/source/node_modules/.pnpm/debug@4.3.7/node_modules/debug/src/browser.js"
+    },
+    {
+     "active": true,
+     "moduleIdentifier": "/build/source/node_modules/.pnpm/debug@4.3.7/node_modules/debug/src/browser.js",
+     "resolvedModuleIdentifier": "/build/source/node_modules/.pnpm/debug@4.3.7/node_modules/debug/src/browser.js"
+    },
+    {
+     "active": true,
+     "moduleIdentifier": "/build/source/node_modules/.pnpm/debug@4.3.7/node_modules/debug/src/browser.js",
+     "resolvedModuleIdentifier": "/build/source/node_modules/.pnpm/debug@4.3.7/node_modules/debug/src/browser.js"
+    },
+    {
+     "active": true,
+     "moduleIdentifier": "/build/source/node_modules/.pnpm/debug@4.3.7/node_modules/debug/src/browser.js",
+     "resolvedModuleIdentifier": "/build/source/node_modules/.pnpm/debug@4.3.7/node_modules/debug/src/browser.js"
+    },
+    {
+     "active": true,
+     "moduleIdentifier": "/build/source/node_modules/.pnpm/debug@4.3.7/node_modules/debug/src/index.js",
+     "resolvedModuleIdentifier": "/build/source/node_modules/.pnpm/debug@4.3.7/node_modules/debug/src/index.js"
+    }
+   ]
+  },
+  {
+   "type": "module",
+   "moduleType": "javascript/auto",
+   "identifier": "/build/source/node_modules/.pnpm/debug@4.3.7/node_modules/debug/src/node.js",
+   "name": "../../../build/source/node_modules/.pnpm/debug@4.3.7/node_modules/debug/src/node.js",
+   "nameForCondition": "/build/source/node_modules/.pnpm/debug@4.3.7/node_modules/debug/src/node.js",
+   "chunks": [
+    352
+   ],
+   "orphan": false,
+   "optional": false,
+   "reasons": [
+    {
+     "active": true,
+     "moduleIdentifier": "/build/source/node_modules/.pnpm/debug@4.3.7/node_modules/debug/src/index.js",
+     "resolvedModuleIdentifier": "/build/source/node_modules/.pnpm/debug@4.3.7/node_modules/debug/src/index.js"
+    },
+    {
+     "active": true,
+     "moduleIdentifier": "/build/source/node_modules/.pnpm/debug@4.3.7/node_modules/debug/src/node.js",
+     "resolvedModuleIdentifier": "/build/source/node_modules/.pnpm/debug@4.3.7/node_modules/debug/src/node.js"
+    },
+    {
+     "active": true,
+     "moduleIdentifier": "/build/source/node_modules/.pnpm/debug@4.3.7/node_modules/debug/src/node.js",
+     "resolvedModuleIdentifier": "/build/source/node_modules/.pnpm/debug@4.3.7/node_modules/debug/src/node.js"
+    },
+    {
+     "active": true,
+     "moduleIdentifier": "/build/source/node_modules/.pnpm/debug@4.3.7/node_modules/debug/src/node.js",
+     "resolvedModuleIdentifier": "/build/source/node_modules/.pnpm/debug@4.3.7/node_modules/debug/src/node.js"
+    },
+    {
+     "active": true,
+     "moduleIdentifier": "/build/source/node_modules/.pnpm/debug@4.3.7/node_modules/debug/src/node.js",
+     "resolvedModuleIdentifier": "/build/source/node_modules/.pnpm/debug@4.3.7/node_modules/debug/src/node.js"
+    },
+    {
+     "active": true,
+     "moduleIdentifier": "/build/source/node_modules/.pnpm/debug@4.3.7/node_modules/debug/src/node.js",
+     "resolvedModuleIdentifier": "/build/source/node_modules/.pnpm/debug@4.3.7/node_modules/debug/src/node.js"
+    },
+    {
+     "active": true,
+     "moduleIdentifier": "/build/source/node_modules/.pnpm/debug@4.3.7/node_modules/debug/src/node.js",
+     "resolvedModuleIdentifier": "/build/source/node_modules/.pnpm/debug@4.3.7/node_modules/debug/src/node.js"
+    },
+    {
+     "active": true,
+     "moduleIdentifier": "/build/source/node_modules/.pnpm/debug@4.3.7/node_modules/debug/src/node.js",
+     "resolvedModuleIdentifier": "/build/source/node_modules/.pnpm/debug@4.3.7/node_modules/debug/src/node.js"
+    },
+    {
+     "active": true,
+     "moduleIdentifier": "/build/source/node_modules/.pnpm/debug@4.3.7/node_modules/debug/src/node.js",
+     "resolvedModuleIdentifier": "/build/source/node_modules/.pnpm/debug@4.3.7/node_modules/debug/src/node.js"
+    },
+    {
+     "active": true,
+     "moduleIdentifier": "/build/source/node_modules/.pnpm/debug@4.3.7/node_modules/debug/src/node.js",
+     "resolvedModuleIdentifier": "/build/source/node_modules/.pnpm/debug@4.3.7/node_modules/debug/src/node.js"
+    },
+    {
+     "active": true,
+     "moduleIdentifier": "/build/source/node_modules/.pnpm/debug@4.3.7/node_modules/debug/src/node.js",
+     "resolvedModuleIdentifier": "/build/source/node_modules/.pnpm/debug@4.3.7/node_modules/debug/src/node.js"
+    }
+   ]
+  },
+  {
+   "type": "module",
+   "moduleType": "javascript/esm",
+   "identifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/eq.js",
+   "name": "../../../build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/eq.js",
+   "nameForCondition": "/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/eq.js",
+   "chunks": [],
+   "orphan": true,
+   "optional": false,
+   "reasons": [
+    {
+     "active": false,
+     "moduleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_isIterateeCall.js",
+     "resolvedModuleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_isIterateeCall.js"
+    },
+    {
+     "active": true,
+     "moduleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_isIterateeCall.js",
+     "resolvedModuleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_isIterateeCall.js"
+    }
+   ]
+  },
+  {
+   "type": "module",
+   "moduleType": "javascript/esm",
+   "identifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/isArrayLike.js",
+   "name": "../../../build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/isArrayLike.js",
+   "nameForCondition": "/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/isArrayLike.js",
+   "chunks": [],
+   "orphan": true,
+   "optional": false,
+   "reasons": [
+    {
+     "active": false,
+     "moduleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_isIterateeCall.js",
+     "resolvedModuleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_isIterateeCall.js"
+    },
+    {
+     "active": true,
+     "moduleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_isIterateeCall.js",
+     "resolvedModuleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_isIterateeCall.js"
+    }
+   ]
+  },
+  {
+   "type": "module",
+   "moduleType": "javascript/esm",
+   "identifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/isObject.js",
+   "name": "../../../build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/isObject.js",
+   "nameForCondition": "/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/isObject.js",
+   "chunks": [],
+   "orphan": true,
+   "optional": false,
+   "reasons": [
+    {
+     "active": false,
+     "moduleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_isIterateeCall.js",
+     "resolvedModuleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_isIterateeCall.js"
+    },
+    {
+     "active": true,
+     "moduleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_isIterateeCall.js",
+     "resolvedModuleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_isIterateeCall.js"
+    },
+    {
+     "active": false,
+     "moduleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/isFunction.js",
+     "resolvedModuleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/isFunction.js"
+    },
+    {
+     "active": true,
+     "moduleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/isFunction.js",
+     "resolvedModuleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/isFunction.js"
+    },
+    {
+     "active": false,
+     "moduleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/toNumber.js",
+     "resolvedModuleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/toNumber.js"
+    },
+    {
+     "active": true,
+     "moduleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/toNumber.js",
+     "resolvedModuleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/toNumber.js"
+    },
+    {
+     "active": true,
+     "moduleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/toNumber.js",
+     "resolvedModuleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/toNumber.js"
+    }
+   ]
+  },
+  {
+   "type": "module",
+   "moduleType": "javascript/esm",
+   "identifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_isIndex.js",
+   "name": "../../../build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_isIndex.js",
+   "nameForCondition": "/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_isIndex.js",
+   "chunks": [],
+   "orphan": true,
+   "optional": false,
+   "reasons": [
+    {
+     "active": false,
+     "moduleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_isIterateeCall.js",
+     "resolvedModuleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_isIterateeCall.js"
+    },
+    {
+     "active": true,
+     "moduleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_isIterateeCall.js",
+     "resolvedModuleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_isIterateeCall.js"
+    }
+   ]
+  },
+  {
+   "type": "module",
+   "moduleType": "javascript/esm",
+   "identifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/toFinite.js",
+   "name": "../../../build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/toFinite.js",
+   "nameForCondition": "/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/toFinite.js",
+   "chunks": [],
+   "orphan": true,
+   "optional": false,
+   "reasons": [
+    {
+     "active": false,
+     "moduleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/toInteger.js",
+     "resolvedModuleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/toInteger.js"
+    },
+    {
+     "active": true,
+     "moduleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/toInteger.js",
+     "resolvedModuleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/toInteger.js"
+    }
+   ]
+  },
+  {
+   "type": "module",
+   "moduleType": "javascript/auto",
+   "identifier": "/build/source/node_modules/.pnpm/debug@4.3.7/node_modules/debug/src/common.js",
+   "name": "../../../build/source/node_modules/.pnpm/debug@4.3.7/node_modules/debug/src/common.js",
+   "nameForCondition": "/build/source/node_modules/.pnpm/debug@4.3.7/node_modules/debug/src/common.js",
+   "chunks": [
+    352
+   ],
+   "orphan": false,
+   "optional": false,
+   "reasons": [
+    {
+     "active": true,
+     "moduleIdentifier": "/build/source/node_modules/.pnpm/debug@4.3.7/node_modules/debug/src/browser.js",
+     "resolvedModuleIdentifier": "/build/source/node_modules/.pnpm/debug@4.3.7/node_modules/debug/src/browser.js"
+    },
+    {
+     "active": true,
+     "moduleIdentifier": "/build/source/node_modules/.pnpm/debug@4.3.7/node_modules/debug/src/common.js",
+     "resolvedModuleIdentifier": "/build/source/node_modules/.pnpm/debug@4.3.7/node_modules/debug/src/common.js"
+    },
+    {
+     "active": true,
+     "moduleIdentifier": "/build/source/node_modules/.pnpm/debug@4.3.7/node_modules/debug/src/node.js",
+     "resolvedModuleIdentifier": "/build/source/node_modules/.pnpm/debug@4.3.7/node_modules/debug/src/node.js"
+    }
+   ]
+  },
+  {
+   "type": "module",
+   "moduleType": "javascript/dynamic",
+   "identifier": "external node-commonjs \"tty\"",
+   "name": "external \"tty\"",
+   "chunks": [
+    199
+   ],
+   "orphan": false,
+   "optional": false,
+   "reasons": [
+    {
+     "active": true,
+     "moduleIdentifier": "/build/source/node_modules/.pnpm/debug@4.3.7/node_modules/debug/src/node.js",
+     "resolvedModuleIdentifier": "/build/source/node_modules/.pnpm/debug@4.3.7/node_modules/debug/src/node.js"
+    }
+   ]
+  },
+  {
+   "type": "module",
+   "moduleType": "javascript/dynamic",
+   "identifier": "external node-commonjs \"util\"",
+   "name": "external \"util\"",
+   "chunks": [
+    199
+   ],
+   "orphan": false,
+   "optional": false,
+   "reasons": [
+    {
+     "active": true,
+     "moduleIdentifier": "/build/source/node_modules/.pnpm/debug@4.3.7/node_modules/debug/src/node.js",
+     "resolvedModuleIdentifier": "/build/source/node_modules/.pnpm/debug@4.3.7/node_modules/debug/src/node.js"
+    }
+   ]
+  },
+  {
+   "type": "module",
+   "moduleType": "javascript/esm",
+   "identifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/isFunction.js",
+   "name": "../../../build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/isFunction.js",
+   "nameForCondition": "/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/isFunction.js",
+   "chunks": [],
+   "orphan": true,
+   "optional": false,
+   "reasons": [
+    {
+     "active": false,
+     "moduleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/isArrayLike.js",
+     "resolvedModuleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/isArrayLike.js"
+    },
+    {
+     "active": true,
+     "moduleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/isArrayLike.js",
+     "resolvedModuleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/isArrayLike.js"
+    }
+   ]
+  },
+  {
+   "type": "module",
+   "moduleType": "javascript/esm",
+   "identifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/isLength.js",
+   "name": "../../../build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/isLength.js",
+   "nameForCondition": "/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/isLength.js",
+   "chunks": [],
+   "orphan": true,
+   "optional": false,
+   "reasons": [
+    {
+     "active": false,
+     "moduleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/isArrayLike.js",
+     "resolvedModuleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/isArrayLike.js"
+    },
+    {
+     "active": true,
+     "moduleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/isArrayLike.js",
+     "resolvedModuleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/isArrayLike.js"
+    }
+   ]
+  },
+  {
+   "type": "module",
+   "moduleType": "javascript/esm",
+   "identifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/toNumber.js",
+   "name": "../../../build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/toNumber.js",
+   "nameForCondition": "/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/toNumber.js",
+   "chunks": [],
+   "orphan": true,
+   "optional": false,
+   "reasons": [
+    {
+     "active": false,
+     "moduleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/toFinite.js",
+     "resolvedModuleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/toFinite.js"
+    },
+    {
+     "active": true,
+     "moduleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/toFinite.js",
+     "resolvedModuleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/toFinite.js"
+    }
+   ]
+  },
+  {
+   "type": "module",
+   "moduleType": "javascript/auto",
+   "identifier": "/build/source/node_modules/.pnpm/ms@2.1.3/node_modules/ms/index.js",
+   "name": "../../../build/source/node_modules/.pnpm/ms@2.1.3/node_modules/ms/index.js",
+   "nameForCondition": "/build/source/node_modules/.pnpm/ms@2.1.3/node_modules/ms/index.js",
+   "chunks": [
+    383
+   ],
+   "orphan": false,
+   "optional": false,
+   "reasons": [
+    {
+     "active": true,
+     "moduleIdentifier": "/build/source/node_modules/.pnpm/debug@4.3.7/node_modules/debug/src/common.js",
+     "resolvedModuleIdentifier": "/build/source/node_modules/.pnpm/debug@4.3.7/node_modules/debug/src/common.js"
+    },
+    {
+     "active": true,
+     "moduleIdentifier": "/build/source/node_modules/.pnpm/ms@2.1.3/node_modules/ms/index.js",
+     "resolvedModuleIdentifier": "/build/source/node_modules/.pnpm/ms@2.1.3/node_modules/ms/index.js"
+    },
+    {
+     "active": true,
+     "moduleIdentifier": "/build/source/src/lazy.js",
+     "resolvedModuleIdentifier": "/build/source/src/lazy.js"
+    },
+    {
+     "active": true,
+     "moduleIdentifier": "/build/source/src/lazy.js",
+     "resolvedModuleIdentifier": "/build/source/src/lazy.js"
+    }
+   ]
+  },
+  {
+   "type": "module",
+   "moduleType": "javascript/esm",
+   "identifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_baseGetTag.js",
+   "name": "../../../build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_baseGetTag.js",
+   "nameForCondition": "/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_baseGetTag.js",
+   "chunks": [],
+   "orphan": true,
+   "optional": false,
+   "reasons": [
+    {
+     "active": false,
+     "moduleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/isFunction.js",
+     "resolvedModuleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/isFunction.js"
+    },
+    {
+     "active": true,
+     "moduleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/isFunction.js",
+     "resolvedModuleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/isFunction.js"
+    },
+    {
+     "active": false,
+     "moduleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/isSymbol.js",
+     "resolvedModuleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/isSymbol.js"
+    },
+    {
+     "active": true,
+     "moduleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/isSymbol.js",
+     "resolvedModuleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/isSymbol.js"
+    }
+   ]
+  },
+  {
+   "type": "module",
+   "moduleType": "javascript/esm",
+   "identifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_baseTrim.js",
+   "name": "../../../build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_baseTrim.js",
+   "nameForCondition": "/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_baseTrim.js",
+   "chunks": [],
+   "orphan": true,
+   "optional": false,
+   "reasons": [
+    {
+     "active": false,
+     "moduleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/toNumber.js",
+     "resolvedModuleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/toNumber.js"
+    },
+    {
+     "active": true,
+     "moduleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/toNumber.js",
+     "resolvedModuleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/toNumber.js"
+    }
+   ]
+  },
+  {
+   "type": "module",
+   "moduleType": "javascript/esm",
+   "identifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/isSymbol.js",
+   "name": "../../../build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/isSymbol.js",
+   "nameForCondition": "/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/isSymbol.js",
+   "chunks": [],
+   "orphan": true,
+   "optional": false,
+   "reasons": [
+    {
+     "active": false,
+     "moduleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/toNumber.js",
+     "resolvedModuleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/toNumber.js"
+    },
+    {
+     "active": true,
+     "moduleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/toNumber.js",
+     "resolvedModuleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/toNumber.js"
+    }
+   ]
+  },
+  {
+   "type": "module",
+   "moduleType": "javascript/esm",
+   "identifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_Symbol.js",
+   "name": "../../../build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_Symbol.js",
+   "nameForCondition": "/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_Symbol.js",
+   "chunks": [],
+   "orphan": true,
+   "optional": false,
+   "reasons": [
+    {
+     "active": false,
+     "moduleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_baseGetTag.js",
+     "resolvedModuleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_baseGetTag.js"
+    },
+    {
+     "active": true,
+     "moduleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_baseGetTag.js",
+     "resolvedModuleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_baseGetTag.js"
+    },
+    {
+     "active": true,
+     "moduleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_baseGetTag.js",
+     "resolvedModuleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_baseGetTag.js"
+    },
+    {
+     "active": false,
+     "moduleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_getRawTag.js",
+     "resolvedModuleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_getRawTag.js"
+    },
+    {
+     "active": true,
+     "moduleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_getRawTag.js",
+     "resolvedModuleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_getRawTag.js"
+    },
+    {
+     "active": true,
+     "moduleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_getRawTag.js",
+     "resolvedModuleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_getRawTag.js"
+    }
+   ]
+  },
+  {
+   "type": "module",
+   "moduleType": "javascript/esm",
+   "identifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_getRawTag.js",
+   "name": "../../../build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_getRawTag.js",
+   "nameForCondition": "/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_getRawTag.js",
+   "chunks": [],
+   "orphan": true,
+   "optional": false,
+   "reasons": [
+    {
+     "active": false,
+     "moduleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_baseGetTag.js",
+     "resolvedModuleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_baseGetTag.js"
+    },
+    {
+     "active": true,
+     "moduleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_baseGetTag.js",
+     "resolvedModuleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_baseGetTag.js"
+    }
+   ]
+  },
+  {
+   "type": "module",
+   "moduleType": "javascript/esm",
+   "identifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_objectToString.js",
+   "name": "../../../build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_objectToString.js",
+   "nameForCondition": "/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_objectToString.js",
+   "chunks": [],
+   "orphan": true,
+   "optional": false,
+   "reasons": [
+    {
+     "active": false,
+     "moduleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_baseGetTag.js",
+     "resolvedModuleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_baseGetTag.js"
+    },
+    {
+     "active": true,
+     "moduleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_baseGetTag.js",
+     "resolvedModuleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_baseGetTag.js"
+    }
+   ]
+  },
+  {
+   "type": "module",
+   "moduleType": "javascript/esm",
+   "identifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_trimmedEndIndex.js",
+   "name": "../../../build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_trimmedEndIndex.js",
+   "nameForCondition": "/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_trimmedEndIndex.js",
+   "chunks": [],
+   "orphan": true,
+   "optional": false,
+   "reasons": [
+    {
+     "active": false,
+     "moduleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_baseTrim.js",
+     "resolvedModuleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_baseTrim.js"
+    },
+    {
+     "active": true,
+     "moduleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_baseTrim.js",
+     "resolvedModuleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_baseTrim.js"
+    }
+   ]
+  },
+  {
+   "type": "module",
+   "moduleType": "javascript/esm",
+   "identifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/isObjectLike.js",
+   "name": "../../../build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/isObjectLike.js",
+   "nameForCondition": "/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/isObjectLike.js",
+   "chunks": [],
+   "orphan": true,
+   "optional": false,
+   "reasons": [
+    {
+     "active": false,
+     "moduleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/isSymbol.js",
+     "resolvedModuleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/isSymbol.js"
+    },
+    {
+     "active": true,
+     "moduleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/isSymbol.js",
+     "resolvedModuleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/isSymbol.js"
+    }
+   ]
+  },
+  {
+   "type": "module",
+   "moduleType": "javascript/esm",
+   "identifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_root.js",
+   "name": "../../../build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_root.js",
+   "nameForCondition": "/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_root.js",
+   "chunks": [],
+   "orphan": true,
+   "optional": false,
+   "reasons": [
+    {
+     "active": false,
+     "moduleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_Symbol.js",
+     "resolvedModuleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_Symbol.js"
+    },
+    {
+     "active": true,
+     "moduleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_Symbol.js",
+     "resolvedModuleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_Symbol.js"
+    }
+   ]
+  },
+  {
+   "type": "module",
+   "moduleType": "javascript/esm",
+   "identifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_freeGlobal.js",
+   "name": "../../../build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_freeGlobal.js",
+   "nameForCondition": "/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_freeGlobal.js",
+   "chunks": [],
+   "orphan": true,
+   "optional": false,
+   "reasons": [
+    {
+     "active": false,
+     "moduleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_root.js",
+     "resolvedModuleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_root.js"
+    },
+    {
+     "active": true,
+     "moduleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_root.js",
+     "resolvedModuleIdentifier": "javascript/esm|/build/source/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_root.js"
+    }
+   ]
+  }
+ ]
+}

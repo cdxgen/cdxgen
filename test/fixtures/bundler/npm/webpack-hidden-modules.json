@@ -1,0 +1,539 @@
+{
+ "chunks": [
+  {
+   "files": [
+    "b.js"
+   ]
+  },
+  {
+   "files": [
+    "495.js"
+   ]
+  },
+  {
+   "files": [
+    "638.js"
+   ]
+  },
+  {
+   "files": [
+    "671.js"
+   ]
+  },
+  {
+   "files": [
+    "890.js"
+   ]
+  },
+  {
+   "files": [
+    "a.js"
+   ]
+  }
+ ],
+ "modules": [
+  {
+   "type": "orphan modules",
+   "orphan": true,
+   "filteredChildren": 30
+  },
+  {
+   "type": "runtime modules",
+   "moduleType": "runtime",
+   "filteredChildren": 17
+  },
+  {
+   "type": "module",
+   "moduleType": "javascript/esm",
+   "identifier": "/build/source/src/a.js|a03bc0229678a7b4f71d76773be7b5e9",
+   "name": "../../../build/source/src/a.js + 4 modules",
+   "nameForCondition": "/build/source/src/a.js",
+   "orphan": false,
+   "optional": false,
+   "reasons": [
+    {
+     "active": true
+    }
+   ]
+  },
+  {
+   "type": "module",
+   "moduleType": "javascript/esm",
+   "identifier": "/build/source/src/b.js|15f050cb44d1d3ffcbcaf51e775fce93",
+   "name": "../../../build/source/src/b.js + 2 modules",
+   "nameForCondition": "/build/source/src/b.js",
+   "orphan": false,
+   "optional": false,
+   "reasons": [
+    {
+     "active": true
+    }
+   ]
+  },
+  {
+   "type": "module",
+   "moduleType": "javascript/auto",
+   "identifier": "/build/source/node_modules/is-odd/index.js",
+   "name": "../../../build/source/node_modules/is-odd/index.js",
+   "nameForCondition": "/build/source/node_modules/is-odd/index.js",
+   "orphan": false,
+   "optional": false,
+   "reasons": [
+    {
+     "active": true,
+     "moduleIdentifier": "/build/source/node_modules/is-odd/index.js",
+     "resolvedModuleIdentifier": "/build/source/node_modules/is-odd/index.js"
+    },
+    {
+     "active": true,
+     "moduleIdentifier": "/build/source/src/a.js|a03bc0229678a7b4f71d76773be7b5e9",
+     "resolvedModuleIdentifier": "/build/source/src/a.js"
+    },
+    {
+     "active": true,
+     "moduleIdentifier": "/build/source/src/a.js|a03bc0229678a7b4f71d76773be7b5e9",
+     "resolvedModuleIdentifier": "/build/source/src/a.js"
+    }
+   ]
+  },
+  {
+   "type": "module",
+   "moduleType": "javascript/auto",
+   "identifier": "/build/source/node_modules/is-even/index.js",
+   "name": "../../../build/source/node_modules/is-even/index.js",
+   "nameForCondition": "/build/source/node_modules/is-even/index.js",
+   "orphan": false,
+   "optional": false,
+   "reasons": [
+    {
+     "active": true,
+     "moduleIdentifier": "/build/source/node_modules/is-even/index.js",
+     "resolvedModuleIdentifier": "/build/source/node_modules/is-even/index.js"
+    },
+    {
+     "active": true,
+     "moduleIdentifier": "/build/source/src/a.js|a03bc0229678a7b4f71d76773be7b5e9",
+     "resolvedModuleIdentifier": "/build/source/src/a.js"
+    },
+    {
+     "active": true,
+     "moduleIdentifier": "/build/source/src/a.js|a03bc0229678a7b4f71d76773be7b5e9",
+     "resolvedModuleIdentifier": "/build/source/src/a.js"
+    }
+   ]
+  },
+  {
+   "type": "module",
+   "moduleType": "javascript/auto",
+   "identifier": "/build/source/node_modules/odd-alias/index.js",
+   "name": "../../../build/source/node_modules/odd-alias/index.js",
+   "nameForCondition": "/build/source/node_modules/odd-alias/index.js",
+   "orphan": false,
+   "optional": false,
+   "reasons": [
+    {
+     "active": true,
+     "moduleIdentifier": "/build/source/node_modules/odd-alias/index.js",
+     "resolvedModuleIdentifier": "/build/source/node_modules/odd-alias/index.js"
+    },
+    {
+     "active": true,
+     "moduleIdentifier": "/build/source/src/a.js|a03bc0229678a7b4f71d76773be7b5e9",
+     "resolvedModuleIdentifier": "/build/source/src/a.js"
+    },
+    {
+     "active": true,
+     "moduleIdentifier": "/build/source/src/a.js|a03bc0229678a7b4f71d76773be7b5e9",
+     "resolvedModuleIdentifier": "/build/source/src/a.js"
+    }
+   ]
+  },
+  {
+   "type": "module",
+   "moduleType": "javascript/esm",
+   "identifier": "javascript/esm|/build/source/node_modules/@sindresorhus/is/distribution/index.js",
+   "name": "../../../build/source/node_modules/@sindresorhus/is/distribution/index.js",
+   "nameForCondition": "/build/source/node_modules/@sindresorhus/is/distribution/index.js",
+   "orphan": false,
+   "optional": false,
+   "reasons": [
+    {
+     "active": false,
+     "moduleIdentifier": "/build/source/src/a.js|a03bc0229678a7b4f71d76773be7b5e9",
+     "resolvedModuleIdentifier": "/build/source/src/a.js"
+    },
+    {
+     "active": true,
+     "moduleIdentifier": "/build/source/src/a.js|a03bc0229678a7b4f71d76773be7b5e9",
+     "resolvedModuleIdentifier": "/build/source/src/a.js"
+    }
+   ]
+  },
+  {
+   "type": "module",
+   "moduleType": "javascript/esm",
+   "identifier": "javascript/esm|/build/source/node_modules/p-limit/index.js|f9e8029b3061558ef5c6b258359e6070",
+   "name": "../../../build/source/node_modules/p-limit/index.js + 1 modules",
+   "nameForCondition": "/build/source/node_modules/p-limit/index.js",
+   "orphan": false,
+   "optional": false,
+   "reasons": [
+    {
+     "active": false,
+     "moduleIdentifier": "/build/source/src/a.js|a03bc0229678a7b4f71d76773be7b5e9",
+     "resolvedModuleIdentifier": "/build/source/src/a.js"
+    },
+    {
+     "active": true,
+     "moduleIdentifier": "/build/source/src/a.js|a03bc0229678a7b4f71d76773be7b5e9",
+     "resolvedModuleIdentifier": "/build/source/src/a.js"
+    }
+   ]
+  },
+  {
+   "type": "module",
+   "moduleType": "javascript/esm",
+   "identifier": "javascript/esm|/build/source/node_modules/lodash-es/chunk.js|aedf3ed47bcb7884c5d4f4d58200e008",
+   "name": "../../../build/source/node_modules/lodash-es/chunk.js + 21 modules",
+   "nameForCondition": "/build/source/node_modules/lodash-es/chunk.js",
+   "orphan": false,
+   "optional": false,
+   "reasons": [
+    {
+     "active": true,
+     "moduleIdentifier": "/build/source/src/a.js|a03bc0229678a7b4f71d76773be7b5e9",
+     "resolvedModuleIdentifier": "/build/source/src/a.js"
+    }
+   ]
+  },
+  {
+   "type": "module",
+   "moduleType": "javascript/auto",
+   "identifier": "/build/source/src/fx.js",
+   "name": "../../../build/source/src/fx.js",
+   "nameForCondition": "/build/source/src/fx.js",
+   "orphan": false,
+   "optional": false,
+   "reasons": [
+    {
+     "active": true,
+     "moduleIdentifier": "/build/source/src/a.js|a03bc0229678a7b4f71d76773be7b5e9",
+     "resolvedModuleIdentifier": "/build/source/src/a.js"
+    }
+   ]
+  },
+  {
+   "type": "module",
+   "moduleType": "javascript/auto",
+   "identifier": "/build/source/node_modules/debug/src/index.js",
+   "name": "../../../build/source/node_modules/debug/src/index.js",
+   "nameForCondition": "/build/source/node_modules/debug/src/index.js",
+   "orphan": false,
+   "optional": false,
+   "reasons": [
+    {
+     "active": true,
+     "moduleIdentifier": "/build/source/src/b.js|15f050cb44d1d3ffcbcaf51e775fce93",
+     "resolvedModuleIdentifier": "/build/source/src/b.js"
+    },
+    {
+     "active": true,
+     "moduleIdentifier": "/build/source/src/b.js|15f050cb44d1d3ffcbcaf51e775fce93",
+     "resolvedModuleIdentifier": "/build/source/src/b.js"
+    }
+   ]
+  },
+  {
+   "type": "module",
+   "moduleType": "javascript/auto",
+   "identifier": "/build/source/src/lazy.js",
+   "name": "../../../build/source/src/lazy.js",
+   "nameForCondition": "/build/source/src/lazy.js",
+   "orphan": false,
+   "optional": false,
+   "reasons": [
+    {
+     "active": true,
+     "moduleIdentifier": "/build/source/src/a.js|a03bc0229678a7b4f71d76773be7b5e9",
+     "resolvedModuleIdentifier": "/build/source/src/a.js"
+    }
+   ]
+  },
+  {
+   "type": "module",
+   "moduleType": "javascript/dynamic",
+   "identifier": "external commonjs \"is-number\"",
+   "name": "external \"is-number\"",
+   "orphan": false,
+   "optional": false,
+   "reasons": [
+    {
+     "active": true,
+     "moduleIdentifier": "/build/source/node_modules/is-even/node_modules/is-odd/index.js",
+     "resolvedModuleIdentifier": "/build/source/node_modules/is-even/node_modules/is-odd/index.js"
+    },
+    {
+     "active": true,
+     "moduleIdentifier": "/build/source/node_modules/is-odd/index.js",
+     "resolvedModuleIdentifier": "/build/source/node_modules/is-odd/index.js"
+    },
+    {
+     "active": true,
+     "moduleIdentifier": "/build/source/node_modules/odd-alias/index.js",
+     "resolvedModuleIdentifier": "/build/source/node_modules/odd-alias/index.js"
+    }
+   ]
+  },
+  {
+   "type": "module",
+   "moduleType": "javascript/auto",
+   "identifier": "/build/source/node_modules/is-even/node_modules/is-odd/index.js",
+   "name": "../../../build/source/node_modules/is-even/node_modules/is-odd/index.js",
+   "nameForCondition": "/build/source/node_modules/is-even/node_modules/is-odd/index.js",
+   "orphan": false,
+   "optional": false,
+   "reasons": [
+    {
+     "active": true,
+     "moduleIdentifier": "/build/source/node_modules/is-even/index.js",
+     "resolvedModuleIdentifier": "/build/source/node_modules/is-even/index.js"
+    },
+    {
+     "active": true,
+     "moduleIdentifier": "/build/source/node_modules/is-even/node_modules/is-odd/index.js",
+     "resolvedModuleIdentifier": "/build/source/node_modules/is-even/node_modules/is-odd/index.js"
+    }
+   ]
+  },
+  {
+   "type": "module",
+   "moduleType": "javascript/auto",
+   "identifier": "/build/source/packages/lib/node_modules/kind-of/index.js",
+   "name": "../../../build/source/packages/lib/node_modules/kind-of/index.js",
+   "nameForCondition": "/build/source/packages/lib/node_modules/kind-of/index.js",
+   "orphan": false,
+   "optional": false,
+   "reasons": [
+    {
+     "active": true,
+     "moduleIdentifier": "/build/source/packages/lib/node_modules/kind-of/index.js",
+     "resolvedModuleIdentifier": "/build/source/packages/lib/node_modules/kind-of/index.js"
+    },
+    {
+     "active": true,
+     "moduleIdentifier": "/build/source/src/a.js|a03bc0229678a7b4f71d76773be7b5e9",
+     "resolvedModuleIdentifier": "javascript/esm|/build/source/packages/lib/src/index.js"
+    },
+    {
+     "active": true,
+     "moduleIdentifier": "/build/source/src/a.js|a03bc0229678a7b4f71d76773be7b5e9",
+     "resolvedModuleIdentifier": "javascript/esm|/build/source/packages/lib/src/index.js"
+    }
+   ]
+  },
+  {
+   "type": "module",
+   "moduleType": "javascript/auto",
+   "identifier": "/build/source/node_modules/debug/src/browser.js",
+   "name": "../../../build/source/node_modules/debug/src/browser.js",
+   "nameForCondition": "/build/source/node_modules/debug/src/browser.js",
+   "orphan": false,
+   "optional": false,
+   "reasons": [
+    {
+     "active": true,
+     "moduleIdentifier": "/build/source/node_modules/debug/src/browser.js",
+     "resolvedModuleIdentifier": "/build/source/node_modules/debug/src/browser.js"
+    },
+    {
+     "active": true,
+     "moduleIdentifier": "/build/source/node_modules/debug/src/browser.js",
+     "resolvedModuleIdentifier": "/build/source/node_modules/debug/src/browser.js"
+    },
+    {
+     "active": true,
+     "moduleIdentifier": "/build/source/node_modules/debug/src/browser.js",
+     "resolvedModuleIdentifier": "/build/source/node_modules/debug/src/browser.js"
+    },
+    {
+     "active": true,
+     "moduleIdentifier": "/build/source/node_modules/debug/src/browser.js",
+     "resolvedModuleIdentifier": "/build/source/node_modules/debug/src/browser.js"
+    },
+    {
+     "active": true,
+     "moduleIdentifier": "/build/source/node_modules/debug/src/browser.js",
+     "resolvedModuleIdentifier": "/build/source/node_modules/debug/src/browser.js"
+    },
+    {
+     "active": true,
+     "moduleIdentifier": "/build/source/node_modules/debug/src/browser.js",
+     "resolvedModuleIdentifier": "/build/source/node_modules/debug/src/browser.js"
+    },
+    {
+     "active": true,
+     "moduleIdentifier": "/build/source/node_modules/debug/src/browser.js",
+     "resolvedModuleIdentifier": "/build/source/node_modules/debug/src/browser.js"
+    },
+    {
+     "active": true,
+     "moduleIdentifier": "/build/source/node_modules/debug/src/index.js",
+     "resolvedModuleIdentifier": "/build/source/node_modules/debug/src/index.js"
+    }
+   ]
+  },
+  {
+   "type": "module",
+   "moduleType": "javascript/auto",
+   "identifier": "/build/source/node_modules/debug/src/node.js",
+   "name": "../../../build/source/node_modules/debug/src/node.js",
+   "nameForCondition": "/build/source/node_modules/debug/src/node.js",
+   "orphan": false,
+   "optional": false,
+   "reasons": [
+    {
+     "active": true,
+     "moduleIdentifier": "/build/source/node_modules/debug/src/index.js",
+     "resolvedModuleIdentifier": "/build/source/node_modules/debug/src/index.js"
+    },
+    {
+     "active": true,
+     "moduleIdentifier": "/build/source/node_modules/debug/src/node.js",
+     "resolvedModuleIdentifier": "/build/source/node_modules/debug/src/node.js"
+    },
+    {
+     "active": true,
+     "moduleIdentifier": "/build/source/node_modules/debug/src/node.js",
+     "resolvedModuleIdentifier": "/build/source/node_modules/debug/src/node.js"
+    },
+    {
+     "active": true,
+     "moduleIdentifier": "/build/source/node_modules/debug/src/node.js",
+     "resolvedModuleIdentifier": "/build/source/node_modules/debug/src/node.js"
+    },
+    {
+     "active": true,
+     "moduleIdentifier": "/build/source/node_modules/debug/src/node.js",
+     "resolvedModuleIdentifier": "/build/source/node_modules/debug/src/node.js"
+    },
+    {
+     "active": true,
+     "moduleIdentifier": "/build/source/node_modules/debug/src/node.js",
+     "resolvedModuleIdentifier": "/build/source/node_modules/debug/src/node.js"
+    },
+    {
+     "active": true,
+     "moduleIdentifier": "/build/source/node_modules/debug/src/node.js",
+     "resolvedModuleIdentifier": "/build/source/node_modules/debug/src/node.js"
+    },
+    {
+     "active": true,
+     "moduleIdentifier": "/build/source/node_modules/debug/src/node.js",
+     "resolvedModuleIdentifier": "/build/source/node_modules/debug/src/node.js"
+    },
+    {
+     "active": true,
+     "moduleIdentifier": "/build/source/node_modules/debug/src/node.js",
+     "resolvedModuleIdentifier": "/build/source/node_modules/debug/src/node.js"
+    },
+    {
+     "active": true,
+     "moduleIdentifier": "/build/source/node_modules/debug/src/node.js",
+     "resolvedModuleIdentifier": "/build/source/node_modules/debug/src/node.js"
+    },
+    {
+     "active": true,
+     "moduleIdentifier": "/build/source/node_modules/debug/src/node.js",
+     "resolvedModuleIdentifier": "/build/source/node_modules/debug/src/node.js"
+    }
+   ]
+  },
+  {
+   "type": "module",
+   "moduleType": "javascript/auto",
+   "identifier": "/build/source/node_modules/debug/src/common.js",
+   "name": "../../../build/source/node_modules/debug/src/common.js",
+   "nameForCondition": "/build/source/node_modules/debug/src/common.js",
+   "orphan": false,
+   "optional": false,
+   "reasons": [
+    {
+     "active": true,
+     "moduleIdentifier": "/build/source/node_modules/debug/src/browser.js",
+     "resolvedModuleIdentifier": "/build/source/node_modules/debug/src/browser.js"
+    },
+    {
+     "active": true,
+     "moduleIdentifier": "/build/source/node_modules/debug/src/common.js",
+     "resolvedModuleIdentifier": "/build/source/node_modules/debug/src/common.js"
+    },
+    {
+     "active": true,
+     "moduleIdentifier": "/build/source/node_modules/debug/src/node.js",
+     "resolvedModuleIdentifier": "/build/source/node_modules/debug/src/node.js"
+    }
+   ]
+  },
+  {
+   "type": "module",
+   "moduleType": "javascript/dynamic",
+   "identifier": "external node-commonjs \"tty\"",
+   "name": "external \"tty\"",
+   "orphan": false,
+   "optional": false,
+   "reasons": [
+    {
+     "active": true,
+     "moduleIdentifier": "/build/source/node_modules/debug/src/node.js",
+     "resolvedModuleIdentifier": "/build/source/node_modules/debug/src/node.js"
+    }
+   ]
+  },
+  {
+   "type": "module",
+   "moduleType": "javascript/dynamic",
+   "identifier": "external node-commonjs \"util\"",
+   "name": "external \"util\"",
+   "orphan": false,
+   "optional": false,
+   "reasons": [
+    {
+     "active": true,
+     "moduleIdentifier": "/build/source/node_modules/debug/src/node.js",
+     "resolvedModuleIdentifier": "/build/source/node_modules/debug/src/node.js"
+    }
+   ]
+  },
+  {
+   "type": "module",
+   "moduleType": "javascript/auto",
+   "identifier": "/build/source/node_modules/ms/index.js",
+   "name": "../../../build/source/node_modules/ms/index.js",
+   "nameForCondition": "/build/source/node_modules/ms/index.js",
+   "orphan": false,
+   "optional": false,
+   "reasons": [
+    {
+     "active": true,
+     "moduleIdentifier": "/build/source/node_modules/debug/src/common.js",
+     "resolvedModuleIdentifier": "/build/source/node_modules/debug/src/common.js"
+    },
+    {
+     "active": true,
+     "moduleIdentifier": "/build/source/node_modules/ms/index.js",
+     "resolvedModuleIdentifier": "/build/source/node_modules/ms/index.js"
+    },
+    {
+     "active": true,
+     "moduleIdentifier": "/build/source/src/lazy.js",
+     "resolvedModuleIdentifier": "/build/source/src/lazy.js"
+    },
+    {
+     "active": true,
+     "moduleIdentifier": "/build/source/src/lazy.js",
+     "resolvedModuleIdentifier": "/build/source/src/lazy.js"
+    }
+   ]
+  }
+ ]
+}

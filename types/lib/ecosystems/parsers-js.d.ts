@@ -246,6 +246,17 @@ export declare function parsePnpmWorkspace(workspaceFile: string, scanRoot?: str
  */
 export declare function parseYarnWorkspace(packageJsonFile: string, scanRoot?: string): Object;
 /**
+ * Every virtual store directory name pnpm may have computed for a lock file
+ * key: the unshortened name, and the shortened forms of both hash
+ * generations for each cap pnpm defaults to. A store configured with another
+ * cap is matched by {@link pnpmVirtualStoreIndex} instead, which reads the
+ * cut names off the disk.
+ *
+ * @param {string} lockKey Raw pnpm-lock.yaml key, peers included
+ * @returns {string[]} Candidate directory names
+ */
+export declare function pnpmVirtualStoreDirNames(lockKey: string): string[];
+/**
  * Helper function to find a package path in pnpm node_modules structure
  *
  * @param {string} baseDir Base directory containing node_modules
