@@ -868,6 +868,30 @@
     },
     "docs": "https://cyclonedx.github.io/cdxgen/#/PROJECT_TYPES"
   },
+  "clojure.cli.tooling-disabled": {
+    "ecosystem": "clojure",
+    "kind": "fallback.engaged",
+    "impact": "transitive-deps",
+    "title": "The clojure CLI was skipped because dependency installation is disabled; only the dependencies declared in deps.edn were captured",
+    "targetTier": null,
+    "actions": [
+      {
+        "kind": "config",
+        "command": "Only for a project you trust: pass --install-deps so cdxgen can run the clojure CLI. Secure mode keeps installs off unless this flag is given. Outside secure mode, --introspect also runs the clojure CLI without installing packages."
+      },
+      {
+        "kind": "rerun"
+      }
+    ],
+    "verify": {
+      "rules": [],
+      "expectTier": null,
+      "eventsCleared": [
+        "clojure.cli.tooling-disabled"
+      ]
+    },
+    "docs": "https://cyclonedx.github.io/cdxgen/#/PROJECT_TYPES"
+  },
   "swift.toolchain.missing": {
     "ecosystem": "swift",
     "kind": "fallback.engaged",
