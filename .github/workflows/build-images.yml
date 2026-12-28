@@ -146,6 +146,12 @@ jobs:
             slim: true
 
           - lang: java21
+            slim: true
+
+          - lang: java25
+            slim: true
+
+          - lang: java21
             distro: alpine
 
           - lang: java21
@@ -196,6 +202,8 @@ jobs:
             distro: alpine
           - lang: php8.5
             distro: alpine
+          - lang: php8.6
+            distro: alpine
 
           - lang: php8.3
             distro: debian
@@ -205,6 +213,9 @@ jobs:
             distro: debian
             runner: ubuntu-latest
           - lang: php8.5
+            distro: debian
+            runner: ubuntu-latest
+          - lang: php8.6
             distro: debian
             runner: ubuntu-latest
 
