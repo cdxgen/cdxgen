@@ -91,7 +91,7 @@ hbom commands
 hbom --dry-run
 export CDXGEN_SECURE_MODE=true
 # Apple Silicon macOS
-export CDXGEN_ALLOWED_COMMANDS="diskutil,ifconfig,ioreg,networksetup,pmset,sw_vers,sysctl,system_profiler"
+export CDXGEN_ALLOWED_COMMANDS="diskutil,ifconfig,ioreg,networksetup,pmset,sysctl,system_profiler"
 hbom -o hbom.json --export-proto --proto-bin-file hbom.cdx
 ```
 
