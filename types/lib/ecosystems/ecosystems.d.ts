@@ -176,16 +176,19 @@ export declare function createExternalReferenceKey(reference: {
     comment?: string;
 }): string;
 /**
- * Merge external references onto a component, skipping duplicates.
+ * Merge external references onto a component. A duplicate by type, url and
+ * comment adds its hashes to the listed reference, or is listed as well when
+ * its digests conflict with those.
  *
  * @param {object} component Component to enrich with external references.
- * @param {Array<{type: string, url: string, comment?: string}>} references References to merge.
+ * @param {Array<{type: string, url: string, comment?: string, hashes?: Object[]}>} references References to merge.
  * @returns {void}
  */
 export declare function mergeExternalReferences(component: object, references: Array<{
     type: string;
     url: string;
     comment?: string;
+    hashes?: Object[];
 }>): void;
 /**
  * Method to construct a GitHub API url for the given repo metadata

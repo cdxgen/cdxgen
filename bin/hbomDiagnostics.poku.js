@@ -3,7 +3,7 @@
  * 1.7 document it was converted from.
  */
 import { spawnSync } from "node:child_process";
-import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdtempSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import process from "node:process";
@@ -67,4 +67,33 @@ it("hbom diagnostics reads a 2.0 HBOM like a 1.7 one", () => {
   assert.strictEqual(report.architecture, "amd64");
   assert.strictEqual(report.missingCommandCount, 1);
   assert.deepStrictEqual(report, diagnose(HBOM));
+});
+
+it("hbom commands prints only JSON, ignores the allowlist and writes no file", () => {
+  const root = mkdtempSync(path.join(tmpdir(), "cdxgen-hbom-commands-"));
+  try {
+    const args = globalThis.Deno ? ["run", "--allow-all"] : [];
+    const run = (extraArgs, env) =>
+      spawnSync(process.execPath, [...args, hbomEntry, ...extraArgs], {
+        cwd: root,
+        encoding: "utf-8",
+        env: { ...process.env, ...env },
+        timeout: 120000,
+      });
+    const plain = run(["commands"], {});
+    assert.strictEqual(plain.status, 0, plain.stderr);
+    const { targets } = JSON.parse(plain.stdout);
+    const linux = targets.find((target) => target.platform === "linux");
+    assert.ok(linux.commands.some((entry) => entry.command === "lsusb"));
+
+    const flagged = run(
+      ["commands", "--dry-run", "--privileged", "--no-command-enrichment"],
+      { CDXGEN_ALLOWED_COMMANDS: "git", CDXGEN_DEBUG_MODE: "debug" },
+    );
+    assert.strictEqual(flagged.status, 0, flagged.stderr);
+    assert.strictEqual(flagged.stdout, plain.stdout);
+    assert.deepStrictEqual(readdirSync(root), []);
+  } finally {
+    rmSync(root, { force: true, recursive: true, maxRetries: 3 });
+  }
 });

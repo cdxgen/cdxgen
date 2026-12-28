@@ -1,0 +1,672 @@
+{
+ "inputs": {
+  "node_modules/@sindresorhus/is/distribution/index.js": {
+   "imports": []
+  },
+  "node_modules/date-fns/index.js": {
+   "imports": []
+  },
+  "node_modules/debug/src/browser.js": {
+   "imports": [
+    {
+     "path": "node_modules/debug/src/common.js",
+     "kind": "require-call"
+    }
+   ]
+  },
+  "node_modules/debug/src/common.js": {
+   "imports": [
+    {
+     "path": "node_modules/ms/index.js",
+     "kind": "require-call"
+    }
+   ]
+  },
+  "node_modules/debug/src/index.js": {
+   "imports": [
+    {
+     "path": "node_modules/debug/src/browser.js",
+     "kind": "require-call"
+    },
+    {
+     "path": "node_modules/debug/src/node.js",
+     "kind": "require-call"
+    }
+   ]
+  },
+  "node_modules/debug/src/node.js": {
+   "imports": [
+    {
+     "path": "tty",
+     "kind": "require-call",
+     "external": true
+    },
+    {
+     "path": "util",
+     "kind": "require-call",
+     "external": true
+    },
+    {
+     "path": "supports-color",
+     "kind": "require-call",
+     "external": true
+    },
+    {
+     "path": "node_modules/debug/src/common.js",
+     "kind": "require-call"
+    }
+   ]
+  },
+  "node_modules/is-even/index.js": {
+   "imports": [
+    {
+     "path": "node_modules/is-even/node_modules/is-odd/index.js",
+     "kind": "require-call"
+    }
+   ]
+  },
+  "node_modules/is-even/node_modules/is-odd/index.js": {
+   "imports": [
+    {
+     "path": "is-number",
+     "kind": "require-call",
+     "external": true
+    }
+   ]
+  },
+  "node_modules/is-odd/index.js": {
+   "imports": [
+    {
+     "path": "is-number",
+     "kind": "require-call",
+     "external": true
+    }
+   ]
+  },
+  "node_modules/lodash-es/_Symbol.js": {
+   "imports": [
+    {
+     "path": "node_modules/lodash-es/_root.js",
+     "kind": "import-statement"
+    }
+   ]
+  },
+  "node_modules/lodash-es/_baseGetTag.js": {
+   "imports": [
+    {
+     "path": "node_modules/lodash-es/_Symbol.js",
+     "kind": "import-statement"
+    },
+    {
+     "path": "node_modules/lodash-es/_getRawTag.js",
+     "kind": "import-statement"
+    },
+    {
+     "path": "node_modules/lodash-es/_objectToString.js",
+     "kind": "import-statement"
+    }
+   ]
+  },
+  "node_modules/lodash-es/_baseSlice.js": {
+   "imports": []
+  },
+  "node_modules/lodash-es/_baseTrim.js": {
+   "imports": [
+    {
+     "path": "node_modules/lodash-es/_trimmedEndIndex.js",
+     "kind": "import-statement"
+    }
+   ]
+  },
+  "node_modules/lodash-es/_freeGlobal.js": {
+   "imports": []
+  },
+  "node_modules/lodash-es/_getRawTag.js": {
+   "imports": [
+    {
+     "path": "node_modules/lodash-es/_Symbol.js",
+     "kind": "import-statement"
+    }
+   ]
+  },
+  "node_modules/lodash-es/_isIndex.js": {
+   "imports": []
+  },
+  "node_modules/lodash-es/_isIterateeCall.js": {
+   "imports": [
+    {
+     "path": "node_modules/lodash-es/eq.js",
+     "kind": "import-statement"
+    },
+    {
+     "path": "node_modules/lodash-es/isArrayLike.js",
+     "kind": "import-statement"
+    },
+    {
+     "path": "node_modules/lodash-es/_isIndex.js",
+     "kind": "import-statement"
+    },
+    {
+     "path": "node_modules/lodash-es/isObject.js",
+     "kind": "import-statement"
+    }
+   ]
+  },
+  "node_modules/lodash-es/_objectToString.js": {
+   "imports": []
+  },
+  "node_modules/lodash-es/_root.js": {
+   "imports": [
+    {
+     "path": "node_modules/lodash-es/_freeGlobal.js",
+     "kind": "import-statement"
+    }
+   ]
+  },
+  "node_modules/lodash-es/_trimmedEndIndex.js": {
+   "imports": []
+  },
+  "node_modules/lodash-es/chunk.js": {
+   "imports": [
+    {
+     "path": "node_modules/lodash-es/_baseSlice.js",
+     "kind": "import-statement"
+    },
+    {
+     "path": "node_modules/lodash-es/_isIterateeCall.js",
+     "kind": "import-statement"
+    },
+    {
+     "path": "node_modules/lodash-es/toInteger.js",
+     "kind": "import-statement"
+    }
+   ]
+  },
+  "node_modules/lodash-es/eq.js": {
+   "imports": []
+  },
+  "node_modules/lodash-es/isArrayLike.js": {
+   "imports": [
+    {
+     "path": "node_modules/lodash-es/isFunction.js",
+     "kind": "import-statement"
+    },
+    {
+     "path": "node_modules/lodash-es/isLength.js",
+     "kind": "import-statement"
+    }
+   ]
+  },
+  "node_modules/lodash-es/isFunction.js": {
+   "imports": [
+    {
+     "path": "node_modules/lodash-es/_baseGetTag.js",
+     "kind": "import-statement"
+    },
+    {
+     "path": "node_modules/lodash-es/isObject.js",
+     "kind": "import-statement"
+    }
+   ]
+  },
+  "node_modules/lodash-es/isLength.js": {
+   "imports": []
+  },
+  "node_modules/lodash-es/isObject.js": {
+   "imports": []
+  },
+  "node_modules/lodash-es/isObjectLike.js": {
+   "imports": []
+  },
+  "node_modules/lodash-es/isSymbol.js": {
+   "imports": [
+    {
+     "path": "node_modules/lodash-es/_baseGetTag.js",
+     "kind": "import-statement"
+    },
+    {
+     "path": "node_modules/lodash-es/isObjectLike.js",
+     "kind": "import-statement"
+    }
+   ]
+  },
+  "node_modules/lodash-es/lodash.js": {
+   "imports": [
+    {
+     "path": "node_modules/lodash-es/chunk.js",
+     "kind": "import-statement"
+    },
+    {
+     "path": "node_modules/lodash-es/eq.js",
+     "kind": "import-statement"
+    },
+    {
+     "path": "node_modules/lodash-es/isArrayLike.js",
+     "kind": "import-statement"
+    },
+    {
+     "path": "node_modules/lodash-es/isFunction.js",
+     "kind": "import-statement"
+    },
+    {
+     "path": "node_modules/lodash-es/isLength.js",
+     "kind": "import-statement"
+    },
+    {
+     "path": "node_modules/lodash-es/isObject.js",
+     "kind": "import-statement"
+    },
+    {
+     "path": "node_modules/lodash-es/isObjectLike.js",
+     "kind": "import-statement"
+    },
+    {
+     "path": "node_modules/lodash-es/isSymbol.js",
+     "kind": "import-statement"
+    },
+    {
+     "path": "node_modules/lodash-es/toFinite.js",
+     "kind": "import-statement"
+    },
+    {
+     "path": "node_modules/lodash-es/toInteger.js",
+     "kind": "import-statement"
+    },
+    {
+     "path": "node_modules/lodash-es/toNumber.js",
+     "kind": "import-statement"
+    }
+   ]
+  },
+  "node_modules/lodash-es/toFinite.js": {
+   "imports": [
+    {
+     "path": "node_modules/lodash-es/toNumber.js",
+     "kind": "import-statement"
+    }
+   ]
+  },
+  "node_modules/lodash-es/toInteger.js": {
+   "imports": [
+    {
+     "path": "node_modules/lodash-es/toFinite.js",
+     "kind": "import-statement"
+    }
+   ]
+  },
+  "node_modules/lodash-es/toNumber.js": {
+   "imports": [
+    {
+     "path": "node_modules/lodash-es/_baseTrim.js",
+     "kind": "import-statement"
+    },
+    {
+     "path": "node_modules/lodash-es/isObject.js",
+     "kind": "import-statement"
+    },
+    {
+     "path": "node_modules/lodash-es/isSymbol.js",
+     "kind": "import-statement"
+    }
+   ]
+  },
+  "node_modules/ms/index.js": {
+   "imports": []
+  },
+  "node_modules/odd-alias/index.js": {
+   "imports": [
+    {
+     "path": "is-number",
+     "kind": "require-call",
+     "external": true
+    }
+   ]
+  },
+  "node_modules/p-limit/index.js": {
+   "imports": [
+    {
+     "path": "node_modules/yocto-queue/index.js",
+     "kind": "import-statement"
+    }
+   ]
+  },
+  "node_modules/yocto-queue/index.js": {
+   "imports": []
+  },
+  "packages/lib/node_modules/kind-of/index.js": {
+   "imports": []
+  },
+  "packages/lib/src/index.js": {
+   "imports": [
+    {
+     "path": "packages/lib/node_modules/kind-of/index.js",
+     "kind": "import-statement"
+    }
+   ]
+  },
+  "src/a.js": {
+   "imports": [
+    {
+     "path": "node_modules/is-odd/index.js",
+     "kind": "import-statement"
+    },
+    {
+     "path": "node_modules/is-even/index.js",
+     "kind": "import-statement"
+    },
+    {
+     "path": "node_modules/odd-alias/index.js",
+     "kind": "import-statement"
+    },
+    {
+     "path": "node_modules/@sindresorhus/is/distribution/index.js",
+     "kind": "import-statement"
+    },
+    {
+     "path": "node_modules/p-limit/index.js",
+     "kind": "import-statement"
+    },
+    {
+     "path": "node_modules/lodash-es/lodash.js",
+     "kind": "import-statement"
+    },
+    {
+     "path": "node_modules/date-fns/index.js",
+     "kind": "import-statement"
+    },
+    {
+     "path": "packages/lib/src/index.js",
+     "kind": "import-statement"
+    },
+    {
+     "path": "semver/functions/valid.js",
+     "kind": "import-statement",
+     "external": true
+    },
+    {
+     "path": "src/fx.js",
+     "kind": "import-statement"
+    },
+    {
+     "path": "fsevents",
+     "kind": "require-call",
+     "external": true
+    },
+    {
+     "path": "no-such-optional",
+     "kind": "require-call",
+     "external": true
+    },
+    {
+     "path": "src/lazy.js",
+     "kind": "dynamic-import"
+    }
+   ]
+  },
+  "src/b.js": {
+   "imports": [
+    {
+     "path": "node_modules/debug/src/index.js",
+     "kind": "import-statement"
+    },
+    {
+     "path": "not-in-runtime-lock",
+     "kind": "import-statement",
+     "external": true
+    },
+    {
+     "path": "node:fs",
+     "kind": "import-statement",
+     "external": true
+    }
+   ]
+  },
+  "src/fx.js": {
+   "imports": []
+  },
+  "src/lazy.js": {
+   "imports": [
+    {
+     "path": "node_modules/ms/index.js",
+     "kind": "import-statement"
+    }
+   ]
+  }
+ },
+ "outputs": {
+  "dist/a.js": {
+   "imports": [
+    {
+     "path": "dist/chunk-PIRHQTI4.js",
+     "kind": "import-statement"
+    },
+    {
+     "path": "is-number",
+     "kind": "require-call",
+     "external": true
+    },
+    {
+     "path": "is-number",
+     "kind": "require-call",
+     "external": true
+    },
+    {
+     "path": "is-number",
+     "kind": "require-call",
+     "external": true
+    },
+    {
+     "path": "semver/functions/valid.js",
+     "kind": "import-statement",
+     "external": true
+    },
+    {
+     "path": "fsevents",
+     "kind": "require-call",
+     "external": true
+    },
+    {
+     "path": "no-such-optional",
+     "kind": "require-call",
+     "external": true
+    },
+    {
+     "path": "dist/lazy-WDI57FUO.js",
+     "kind": "dynamic-import"
+    }
+   ],
+   "inputs": {
+    "node_modules/is-odd/index.js": {
+     "bytesInOutput": 552
+    },
+    "node_modules/is-even/node_modules/is-odd/index.js": {
+     "bytesInOutput": 454
+    },
+    "node_modules/is-even/index.js": {
+     "bytesInOutput": 225
+    },
+    "node_modules/odd-alias/index.js": {
+     "bytesInOutput": 438
+    },
+    "packages/lib/node_modules/kind-of/index.js": {
+     "bytesInOutput": 4053
+    },
+    "src/a.js": {
+     "bytesInOutput": 606
+    },
+    "node_modules/@sindresorhus/is/distribution/index.js": {
+     "bytesInOutput": 18320
+    },
+    "node_modules/yocto-queue/index.js": {
+     "bytesInOutput": 1004
+    },
+    "node_modules/p-limit/index.js": {
+     "bytesInOutput": 1807
+    },
+    "node_modules/lodash-es/_freeGlobal.js": {
+     "bytesInOutput": 129
+    },
+    "node_modules/lodash-es/_root.js": {
+     "bytesInOutput": 179
+    },
+    "node_modules/lodash-es/_Symbol.js": {
+     "bytesInOutput": 65
+    },
+    "node_modules/lodash-es/_getRawTag.js": {
+     "bytesInOutput": 645
+    },
+    "node_modules/lodash-es/_objectToString.js": {
+     "bytesInOutput": 212
+    },
+    "node_modules/lodash-es/_baseGetTag.js": {
+     "bytesInOutput": 418
+    },
+    "node_modules/lodash-es/isObjectLike.js": {
+     "bytesInOutput": 126
+    },
+    "node_modules/lodash-es/isSymbol.js": {
+     "bytesInOutput": 207
+    },
+    "node_modules/lodash-es/_trimmedEndIndex.js": {
+     "bytesInOutput": 221
+    },
+    "node_modules/lodash-es/_baseTrim.js": {
+     "bytesInOutput": 195
+    },
+    "node_modules/lodash-es/isObject.js": {
+     "bytesInOutput": 159
+    },
+    "node_modules/lodash-es/toNumber.js": {
+     "bytesInOutput": 779
+    },
+    "node_modules/lodash-es/toFinite.js": {
+     "bytesInOutput": 375
+    },
+    "node_modules/lodash-es/toInteger.js": {
+     "bytesInOutput": 203
+    },
+    "node_modules/lodash-es/isFunction.js": {
+     "bytesInOutput": 397
+    },
+    "node_modules/lodash-es/_isIndex.js": {
+     "bytesInOutput": 362
+    },
+    "node_modules/lodash-es/eq.js": {
+     "bytesInOutput": 115
+    },
+    "node_modules/lodash-es/isLength.js": {
+     "bytesInOutput": 201
+    },
+    "node_modules/lodash-es/isArrayLike.js": {
+     "bytesInOutput": 161
+    },
+    "node_modules/lodash-es/_isIterateeCall.js": {
+     "bytesInOutput": 379
+    },
+    "node_modules/lodash-es/_baseSlice.js": {
+     "bytesInOutput": 454
+    },
+    "node_modules/lodash-es/chunk.js": {
+     "bytesInOutput": 569
+    },
+    "node_modules/lodash-es/lodash.js": {
+     "bytesInOutput": 0
+    },
+    "packages/lib/src/index.js": {
+     "bytesInOutput": 128
+    },
+    "src/fx.js": {
+     "bytesInOutput": 19
+    }
+   }
+  },
+  "dist/b.js": {
+   "imports": [
+    {
+     "path": "dist/chunk-TRJ5DNN6.js",
+     "kind": "import-statement"
+    },
+    {
+     "path": "dist/chunk-PIRHQTI4.js",
+     "kind": "import-statement"
+    },
+    {
+     "path": "tty",
+     "kind": "require-call",
+     "external": true
+    },
+    {
+     "path": "util",
+     "kind": "require-call",
+     "external": true
+    },
+    {
+     "path": "supports-color",
+     "kind": "require-call",
+     "external": true
+    },
+    {
+     "path": "not-in-runtime-lock",
+     "kind": "import-statement",
+     "external": true
+    },
+    {
+     "path": "node:fs",
+     "kind": "import-statement",
+     "external": true
+    }
+   ],
+   "inputs": {
+    "node_modules/debug/src/common.js": {
+     "bytesInOutput": 5473
+    },
+    "node_modules/debug/src/browser.js": {
+     "bytesInOutput": 4671
+    },
+    "node_modules/debug/src/node.js": {
+     "bytesInOutput": 4326
+    },
+    "node_modules/debug/src/index.js": {
+     "bytesInOutput": 313
+    },
+    "src/b.js": {
+     "bytesInOutput": 191
+    }
+   }
+  },
+  "dist/lazy-WDI57FUO.js": {
+   "imports": [
+    {
+     "path": "dist/chunk-TRJ5DNN6.js",
+     "kind": "import-statement"
+    },
+    {
+     "path": "dist/chunk-PIRHQTI4.js",
+     "kind": "import-statement"
+    }
+   ],
+   "inputs": {
+    "src/lazy.js": {
+     "bytesInOutput": 88
+    }
+   }
+  },
+  "dist/chunk-TRJ5DNN6.js": {
+   "imports": [
+    {
+     "path": "dist/chunk-PIRHQTI4.js",
+     "kind": "import-statement"
+    }
+   ],
+   "inputs": {
+    "node_modules/ms/index.js": {
+     "bytesInOutput": 2881
+    }
+   }
+  },
+  "dist/chunk-PIRHQTI4.js": {
+   "imports": [],
+   "inputs": {}
+  }
+ }
+}

@@ -50,6 +50,14 @@ hbom diagnostics --input hbom.json
 hbom diagnostics --input hbom.cdx
 ```
 
+To see which native commands HBOM can run, use the commands subcommand:
+
+```shell
+hbom commands
+```
+
+See [List the supported commands](#list-the-supported-commands) for its output.
+
 ## Common options
 
 | Option                    | Purpose                                                                                                                                                                                                                                                                                       |
@@ -65,7 +73,7 @@ hbom diagnostics --input hbom.cdx
 | `--platform <value>`      | Override platform detection (`linux`, `darwin`, `windows` or `win32`)                                                                                                                                                                                                                         |
 | `--arch <value>`          | Override architecture detection                                                                                                                                                                                                                                                               |
 | `--sensitive`             | Include raw identifiers instead of redacted defaults                                                                                                                                                                                                                                          |
-| `--no-command-enrichment` | Disable optional command-based enrichment. Linux then runs no command, Windows still runs the `windows-cim-platform` batch, and the Darwin collector ignores the option                                                                                                                       |
+| `--no-command-enrichment` | Disable optional command-based enrichment. Linux then runs no command, Windows still runs the `windows-cim-platform` batch, and the Darwin collector drops `ifconfig` and `pmset`                                                                                                                       |
 | `--privileged`            | Enable privileged enrichment. Linux: privileged enrichment and non-interactive `sudo -n` retries for documented commands. Windows: the TPM, BitLocker, storage-reliability and Secure Boot batch, which an already-elevated session can read (HBOM never prompts for UAC). No effect on macOS |
 | `--plist-enrichment`      | Enable extra plist-based enrichment. Darwin only; ignored on Linux and Windows                                                                                                                                                                                                                |
 | `--strict`                | Fail instead of returning partial results when enrichment fails                                                                                                                                                                                                                               |
@@ -216,8 +224,8 @@ HBOM dry-run is handled natively by `@cdxgen/cdx-hbom`.
 
 For hardened host collection:
 
-1. Run `hbom --dry-run` first and review the declared commands and filesystem paths.
-2. Set `CDXGEN_ALLOWED_COMMANDS` to the approved HBOM probe commands for that target.
+1. Run `hbom commands` to see every command the collector for your target can run, and `hbom --dry-run` to review the declared filesystem paths.
+2. Set `CDXGEN_ALLOWED_COMMANDS` to the approved HBOM probe commands for that target. Without `CDXGEN_ALLOWED_PATHS`, the preflight expects every command that `hbom commands` lists for the target. With it, the preflight checks the commands the dry run declares. These leave out `ifconfig` on macOS, because the dry run does not know the network interfaces, so allow it as well.
 3. Set `CDXGEN_ALLOWED_PATHS` when you want to constrain HBOM file-backed discovery to explicit host locations.
 4. Rerun the live command with `CDXGEN_SECURE_MODE=true`.
 
@@ -233,7 +241,56 @@ hbom -o hbom.json
 
 An entry matches either the exact command or its file name, and the comparison is case-sensitive, as it is inside `@cdxgen/cdx-hbom`: `powershell.exe` and the full path exactly as the preflight message prints it both work, while `PowerShell.exe` does not. `--no-command-enrichment` does not remove the need, because `windows-cim-platform` always runs. Because `@cdxgen/cdx-hbom` applies `CDXGEN_ALLOWED_COMMANDS` again when it starts a process, an allowlist without `powershell.exe` also blocks collection outside secure mode: every batch fails with a `command-error` diagnostic (`Command blocked by allowlist`) and the BOM contains only the baseline.
 
-With `@cdxgen/cdx-hbom`, privileged Linux enrichment can also declare a non-interactive `sudo -n` retry path for specific commands such as `drm_info`. When you enable `--privileged` in secure mode, include `sudo` in `CDXGEN_ALLOWED_COMMANDS` if you want that hardened retry path to remain available.
+On Linux, `--privileged` runs `dmidecode` through `sudo -n` when you are not root. The secure-mode preflight then expects both `sudo` and `dmidecode` in `CDXGEN_ALLOWED_COMMANDS`, whether or not `CDXGEN_ALLOWED_PATHS` is set. As root, only `dmidecode` is needed, and macOS and Windows never need `sudo`. The preflight does not ask for `sudo` on behalf of `drm_info`: that command runs without it first, and is retried through `sudo -n` only after a permission error. If the retry fails, the BOM lacks the data and records a `permission-denied` diagnostic.
+
+## List the supported commands
+
+`hbom commands` prints, as JSON, the native commands the collectors can run on every supported platform and architecture. It starts none of them, so the output is the same on every Linux and macOS host and can be compared between releases. On Windows the PowerShell path follows the `SystemRoot` variable. Options such as `--platform` and `--privileged`, and the `CDXGEN_ALLOWED_COMMANDS` variable, do not change the list.
+
+The subcommand is available since cdxgen 13.12.1 and 14.0.0. Earlier versions ignore the word and generate an HBOM.
+
+```json
+{
+  "collectorVersion": "0.8.1",
+  "targets": [
+    {
+      "platform": "linux",
+      "architecture": "amd64",
+      "commands": [
+        {
+          "id": "dmidecode-firmware-board",
+          "category": "platform",
+          "command": "dmidecode",
+          "args": ["-t", "bios", "-t", "baseboard", "-t", "system"],
+          "privilege": "required",
+          "purpose": "Privileged enrichment for SMBIOS firmware and board metadata when permissions permit."
+        }
+      ]
+    }
+  ]
+}
+```
+
+The example is shortened to one command. `collectorVersion` is the version of `@cdxgen/cdx-hbom`, which decides the list. `platform` uses the Node.js names, so Windows is `win32`. Arguments such as `<interface>`, and `en0` and `disk0` on macOS, stand for values the collector finds on the host. Windows scripts are shown by their digest.
+
+The keys `targets`, `platform`, `architecture`, `commands`, `id`, `command` and `privilege` keep their names and meaning within a major version, and new keys may be added. The entries, their order, `args`, `category` and `purpose` follow the installed `@cdxgen/cdx-hbom` and may change in any release.
+
+To turn the list for one target into a value for `CDXGEN_ALLOWED_COMMANDS`:
+
+```shell
+hbom commands | jq -r '[.targets[] | select(.platform == "linux" and .architecture == "amd64") | .commands[].command | sub(".*[/\\\\]"; "")] | unique | join(",")'
+```
+
+No command is required: a command that is missing or fails is skipped, unless `--strict` is set. Which commands a run starts depends on its options:
+
+| Option                    | Linux                                | macOS                                                           | Windows                                   |
+| ------------------------- | ------------------------------------ | --------------------------------------------------------------- | ----------------------------------------- |
+| none                      | everything except `dmidecode`        | `sysctl`, `system_profiler`, `networksetup`, `ifconfig`, `pmset` | every batch except `windows-cim-privileged` |
+| `--no-command-enrichment` | no command                           | drops `ifconfig` and `pmset`                                    | only `windows-cim-platform`               |
+| `--privileged`            | adds `dmidecode` and allows `sudo -n` | no effect                                                       | adds `windows-cim-privileged`             |
+| `--plist-enrichment`      | no effect                            | adds `ioreg` and `diskutil`                                     | no effect                                 |
+
+Three commands are not in the list. On Linux, `--privileged` runs entries whose `privilege` is `required` through `sudo -n` unless you are root, and retries `drm_info`, the one `optional` entry, that way after a permission error, so allow `sudo` as well. On Windows, `pnputil.exe` replaces the device inventory when PowerShell is unavailable or restricted, and must be allowed by name. `--include-runtime` also starts osquery, which must be allowed by the exact path cdxgen uses.
 
 ## Collector diagnostics and summary properties
 
