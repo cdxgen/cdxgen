@@ -1,0 +1,186 @@
+types/lib/cli/bundleBom.d.ts
+  s_cec83f092e495f::t_399a3ebee6192d 1-14
+test/fixtures/bundler/pnpm/esbuild.json
+  s_cec83f092e495f::t_4e02da6fe578e6 1-436,438-439,441-473,475-582,584-585,587-589,591-636,638-639,641-643,645-653,655-656,658-666,668-672
+  s_cec83f092e495f::t_a6c0c15e794788 437,440,474,583,586,590,637,640,644,654,657,667
+bin/cdxgen.js
+  s_cec83f092e495f::t_b1a81dbb536b20 811
+test/fixtures/bundler/pnpm/deploy/pnpm-lock.yaml
+  s_cec83f092e495f::t_d06fe4fb4244f4 1-79
+test/fixtures/bundler/npm/source/package-lock.json
+  s_cec83f092e495f::t_bf535198d4be19 1-253
+test/fixtures/bundler/pnpm/source/packages/lib/package.json
+  s_cec83f092e495f::t_4e02da6fe578e6 1
+types/lib/ecosystems/bundlePackages.d.ts.map
+  s_cec83f092e495f::t_d0bca7a69aabfa 1
+lib/cli/bundleBom.js
+  s_cec83f092e495f::t_a3649e812315eb 23,390,498-500
+  s_cec83f092e495f::t_b1a81dbb536b20 1-22,24-49,55-151,153,157-359,363,367-376,391-434,437-497,501-510
+  s_c2b70952bd4137::t_dd8be9d543df1e 152,155-156
+  s_cec83f092e495f::t_bc44fd9b91a1db 50-54,360-362,364-366,435
+  s_cec83f092e495f::t_bc58eae726e4de 377-389
+  s_cec83f092e495f::t_05736b6e8c692a 436
+  s_6d9b79d23cc192::t_0c20cebe06ea06 154
+docs/ADVANCED.md
+  s_cec83f092e495f::t_0377327f2ebf9b 354-422
+test/fixtures/bundler/npm/esbuild.json
+  s_cec83f092e495f::t_a6c0c15e794788 437,440,474,583,586,590,637,640,644,654,657,667
+  s_cec83f092e495f::t_4e02da6fe578e6 1-436,438-439,441-473,475-582,584-585,587-589,591-636,638-639,641-643,645-653,655-656,658-666,668-672
+test/fixtures/bundler/npm/deploy/package.json
+  s_cec83f092e495f::t_4e02da6fe578e6 1
+docs/THREAT_MODEL.md
+  s_cec83f092e495f::t_6f41efdf5964c5 338
+test/fixtures/bundler/pnpm/rspack-production.json
+  s_cec83f092e495f::t_4e02da6fe578e6 1-4,6-2021
+  s_cec83f092e495f::t_a6c0c15e794788 5
+data/remediations.json
+  s_cec83f092e495f::t_ec446f5689fbdb 382-396,402-418,424-425
+  s_c2b70952bd4137::t_a8b742c8027b7e 397-401,419-423
+types/lib/cli/bundleBom.d.ts.map
+  s_cec83f092e495f::t_0473b6ec534fb0 1
+test/fixtures/bundler/issue-5239/layer/stats.json
+  s_cec83f092e495f::t_4e02da6fe578e6 1-12,16-20,23-34,38-42,45-47,50-62,65-69
+  s_cec83f092e495f::t_a3649e812315eb 13-15,21-22,35-37,43-44,48-49,63-64
+lib/parsers/bundleMetadata.poku.js
+  s_cec83f092e495f::t_a6c0c15e794788 1-268
+test/fixtures/bundler/npm/webpack-development.json
+  s_cec83f092e495f::t_a55592a19fd993 19,21,25,27,37,39,356,426,661,715,929,1066
+  s_cec83f092e495f::t_4e02da6fe578e6 1-3,5-18,20,22-24,26,28-30,32,34-36,38,40-89,91-118,120-147,149-176,178-200,202-260,262-355,357-425,427-511,513-535,537-559,561-583,585-607,609-631,633-660,662-714,716-783,785-807,809-831,833-880,882-904,906-928,930-993,995-1017,1019-1041,1043-1065,1067-1099,1101-1133,1135-1157,1159-1181,1183-1225,1227-1249,1251-1273,1275-1297,1299-1321,1323-1345,1347-1364
+  s_cec83f092e495f::t_a6c0c15e794788 4
+  s_cec83f092e495f::t_af015cf8c9447e 31,33,90,119,148,177,201,261,512,536,560,584,608,632,784,808,832,881,905,994,1018,1042,1100,1134,1158,1182,1226,1250,1274,1298,1322,1346
+test/fixtures/bundler/reduce.mjs
+  s_cec83f092e495f::t_6a37141f8579bb 3,5,9-13
+  s_cec83f092e495f::t_4e02da6fe578e6 1-2,4,6-8,14-107
+test/fixtures/bundler/pnpm/source/package.json
+  s_cec83f092e495f::t_4e02da6fe578e6 1-3
+.agents/skills/sbom-fidelity-loop/SKILL.md
+  s_cec83f092e495f::t_1ba27d6c08606e 26
+test/fixtures/bundler/npm/source/packages/lib/package.json
+  s_cec83f092e495f::t_4e02da6fe578e6 1
+test/fixtures/bundler/pnpm/source/pnpm-lock.yaml
+  s_cec83f092e495f::t_599093c323c276 1-194
+lib/cli/jsBom.js
+  s_cec83f092e495f::t_f9bcf6eab33270 166
+  s_cec83f092e495f::t_b1a81dbb536b20 28,412-423
+  s_cec83f092e495f::t_2e5c73132de06b 424-425
+types/lib/ecosystems/parsers-js.d.ts.map
+  s_cec83f092e495f::t_144599881462c7 1
+types/lib/cli/index.d.ts.map
+  s_cec83f092e495f::t_daf86ffb4bf953 1
+test/fixtures/bundler/issue-5239/layer/package.json
+  s_cec83f092e495f::t_4e02da6fe578e6 1
+test/fixtures/bundler/npm/rspack-production.json
+  s_cec83f092e495f::t_4e02da6fe578e6 1-4,6-2021
+  s_cec83f092e495f::t_a6c0c15e794788 5
+test/fixtures/bundler/npm/webpack-production.json
+  s_cec83f092e495f::t_4e02da6fe578e6 1-3,5-2026
+  s_cec83f092e495f::t_a6c0c15e794788 4
+docs/CUSTOM_PROPERTIES.md
+  s_cec83f092e495f::t_6f41efdf5964c5 106,586,651-656
+lib/cli/bundleBom.poku.js
+  s_cec83f092e495f::t_a3649e812315eb 1-136,139-176,178-201,203-210,212-221,223-231,253-269,271-277,279-290,292-316
+  s_cec83f092e495f::t_a55592a19fd993 137-138,177,202,211,222,252,270,278,291
+  s_c2b70952bd4137::t_0afe16fc7d6124 237
+  s_c2b70952bd4137::t_dd8be9d543df1e 232-236,238-251
+types/lib/parsers/bundleMetadata.d.ts
+  s_cec83f092e495f::t_399a3ebee6192d 1-93
+test/fixtures/bundler/issue-5239/layer/package-lock.json
+  s_cec83f092e495f::t_d4f28a344c04db 1-24
+types/lib/ecosystems/parsers-js.d.ts
+  s_cec83f092e495f::t_e82a259e7614f8 248
+  s_cec83f092e495f::t_399a3ebee6192d 249-258
+test/fixtures/bundler/npm/deploy/package-lock.json
+  s_cec83f092e495f::t_3712781d1c85c1 1-106
+lib/stages/postgen/postgen.js
+  s_cec83f092e495f::t_a8ed11dba721bd 730-752,781
+test/fixtures/bundler/npm/source/package.json
+  s_cec83f092e495f::t_4e02da6fe578e6 1-3
+test/fixtures/bundler/pnpm/deploy/package.json
+  s_cec83f092e495f::t_4e02da6fe578e6 1
+test/fixtures/bundler/pnpm/source/pnpm-workspace.yaml
+  s_cec83f092e495f::t_4e02da6fe578e6 1-2
+lib/ecosystems/bundlePackages.js
+  s_cec83f092e495f::t_b1a81dbb536b20 15
+  s_cec83f092e495f::t_5121f234103d7d 1-14,16-93,99-117,125-258,264-407,409-432,434,438-455,459-467,470-594,597-643
+  s_cec83f092e495f::t_bc44fd9b91a1db 118-124,408,433,435-437,456-458,468-469
+  s_cec83f092e495f::t_a3649e812315eb 94-98,259-263,595-596
+types/lib/stages/postgen/postgen.d.ts.map
+  s_cec83f092e495f::t_38217d8a4b77eb 1
+types/lib/ecosystems/bundlePackages.d.ts
+  s_cec83f092e495f::t_399a3ebee6192d 1-138
+types/lib/cli/jsBom.d.ts.map
+  s_cec83f092e495f::t_b9ad6653a85333 1
+types/lib/parsers/bundleMetadata.d.ts.map
+  s_cec83f092e495f::t_feae305d9f06c5 1
+test/fixtures/bundler/npm/webpack-hidden-modules.json
+  s_cec83f092e495f::t_4e02da6fe578e6 1-539
+lib/ecosystems/bundlePackages.poku.js
+  s_cec83f092e495f::t_a55592a19fd993 41-42,68,93,106,160,199,203,231,257-258,291,303
+  s_cec83f092e495f::t_56481da748e50e 241
+  s_cec83f092e495f::t_bc44fd9b91a1db 240,243,245-253
+  s_cec83f092e495f::t_a3649e812315eb 1-40,43-67,69-92,94-105,107-159,161-198,200-202,204-230,232-239,242,244,254-256,259-290,292-302,304-330
+lib/parsers/bundleMetadata.js
+  s_cec83f092e495f::t_a3649e812315eb 359
+  s_cec83f092e495f::t_b4d4c01081bbf5 1-358,360-576
+lib/cli/index.js
+  s_cec83f092e495f::t_f9bcf6eab33270 1418
+docs/ENV.md
+  s_cec83f092e495f::t_6f41efdf5964c5 14
+test/fixtures/bundler/pnpm/webpack-development.json
+  s_cec83f092e495f::t_4e02da6fe578e6 1-3,5-18,20,22-24,26,28-30,32,34-36,38,40-89,91-118,120-147,149-176,178-200,202-260,262-355,357-425,427-511,513-535,537-559,561-583,585-607,609-631,633-660,662-714,716-783,785-807,809-831,833-880,882-904,906-928,930-993,995-1017,1019-1041,1043-1065,1067-1099,1101-1133,1135-1157,1159-1181,1183-1225,1227-1249,1251-1273,1275-1297,1299-1321,1323-1345,1347-1364
+  s_cec83f092e495f::t_a55592a19fd993 19,21,25,27,31,33,37,39,90,119,148,177,201,261,356,426,512,536,560,584,608,632,661,715,784,808,832,881,905,929,994,1018,1042,1066,1100,1134,1158,1182,1226,1250,1274,1298,1322,1346
+  s_cec83f092e495f::t_a6c0c15e794788 4
+lib/ecosystems/parsers-js.js
+  s_cec83f092e495f::t_5121f234103d7d 4309
+test/fixtures/bundler/pnpm/webpack-production.json
+  s_cec83f092e495f::t_a6c0c15e794788 4
+  s_cec83f092e495f::t_4e02da6fe578e6 1-3,5-2026
+biome.json
+  s_c2b70952bd4137::t_3d9d0af48a795d 2
+deno.json
+  s_c2b70952bd4137::t_2cdd9f8ef9338c 110,115,119
+docs/HBOM.md
+  s_cec83f092e495f::t_f78526f3b40080 254
+docs/LESSON13.md
+  s_cec83f092e495f::t_e8db8160ab183f 94
+docs/PERMISSIONS.md
+  s_cec83f092e495f::t_4857c8a1ab93c9 149
+package.json
+  s_c2b70952bd4137::t_a7cd67712b4b1f 158,164,172,183,202
+pnpm-lock.yaml
+  s_c2b70952bd4137::t_441cf2db12b515 10-11,15-16,20-21,25-26,30-31,35-36,40-41,46-47,52-53,58-59,64-65,70-71,76-77,82-83,88-89,93-94,98-99,103-104,110,113,116,119,122,125,128,131,134,137,140,143,146,149,152,155,158,160-175,227-228,245-246,264-265,292-293,470-471,475-476,481-482,487-488,493-494,499-500,506-507,513-514,520-521,527-528,533-534,542-543,657-658,900-903,1062-1063,1161-1162,1231-1232,1326-1327,1531,1533-1542,1544,1547,1550,1553,1556,1559,1562,1565,1568,1571,1577,1652,1856-1859,2032,2034-2035,2125,2127-2128,2195,2320
+agent-plugin/skills/sbom-fidelity-loop/SKILL.md
+  s_c2b70952bd4137::t_9b24ff14884e8f 26
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "7d6800d4087d04b52da0aad1ff8ebee9d64d451f",
+  "prompts": {},
+  "sessions": {
+    "s_6d9b79d23cc192": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e8d1701a-3470-493a-83d2-bf94a6da4961",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    },
+    "s_c2b70952bd4137": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9c471f68-c3d9-42aa-a7ed-e3dd8624eccd",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": null
+    },
+    "s_cec83f092e495f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a5f1543e-cbdf-461d-9e5d-045d994cd6c8",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
