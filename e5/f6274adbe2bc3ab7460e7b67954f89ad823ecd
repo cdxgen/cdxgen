@@ -1,0 +1,27 @@
+ci/Dockerfile-bun
+  s_56ce8ef38b43d7::t_1f2eec55f2df6a 114
+ci/Dockerfile-deno
+  s_56ce8ef38b43d7::t_b8deb53efdc47f 114
+deno.json
+  s_56ce8ef38b43d7::t_551d8d30d90779 109
+package.json
+  s_56ce8ef38b43d7::t_70ac122c323be1 181
+pnpm-lock.yaml
+  s_56ce8ef38b43d7::t_b623aef5f2a1bf 286-287,351-352,356-357,361-362,364-365,370-371,376-377,382-383,393-394,398-399,403-404,1414,1417,1420,1423,1426,1429,1432,1452,1455,1458,1460-1468
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "e5f6274adbe2bc3ab7460e7b67954f89ad823ecd",
+  "prompts": {},
+  "sessions": {
+    "s_56ce8ef38b43d7": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "01cb8432-112e-4cac-98f9-317ab8c92759",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
