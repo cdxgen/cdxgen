@@ -1,0 +1,38 @@
+lib/cli/managedBom.poku.js
+  s_56ce8ef38b43d7::t_a09ca3bb0ad06c 23,4579
+lib/inventory/envcontext.js
+  s_56ce8ef38b43d7::t_a09ca3bb0ad06c 3284,3293,3303-3308
+  s_56ce8ef38b43d7::t_f372a764f75a27 3294-3297
+lib/cli/composerVendor.poku.js
+  s_56ce8ef38b43d7::t_a09ca3bb0ad06c 249-258
+lib/stages/postgen/postgen.poku.js
+  s_56ce8ef38b43d7::t_a09ca3bb0ad06c 2328-2348
+bin/hbomDiagnostics.poku.js
+  s_56ce8ef38b43d7::t_a09ca3bb0ad06c 69-72,88-92,99-100
+lib/inventory/evidenceUtils.js
+  s_56ce8ef38b43d7::t_a09ca3bb0ad06c 145-150
+lib/inventory/purl.js
+  s_56ce8ef38b43d7::t_a09ca3bb0ad06c 143-146
+types/lib/inventory/envcontext.d.ts.map
+  s_56ce8ef38b43d7::t_2137dbcf3a21f4 1
+types/lib/inventory/evidenceUtils.d.ts.map
+  s_56ce8ef38b43d7::t_3b5370f81d6515 1
+types/lib/inventory/purl.d.ts.map
+  s_56ce8ef38b43d7::t_ed86ab5e03fc1a 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "2ae38d08d9285198b414486d5af725ddee5a55b1",
+  "prompts": {},
+  "sessions": {
+    "s_56ce8ef38b43d7": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "01cb8432-112e-4cac-98f9-317ab8c92759",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
