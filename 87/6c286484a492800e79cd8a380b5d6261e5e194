@@ -1,0 +1,33 @@
+lib/cli/jsBomShrinkwrap.poku.js
+  s_cec83f092e495f::t_0377327f2ebf9b 1-15,17-33,35-39,41-50,52-57
+  s_cec83f092e495f::t_6f41efdf5964c5 16,34
+  s_cec83f092e495f::t_7603f7fb188d44 40,51
+lib/ecosystems/parsers-js.js
+  s_cec83f092e495f::t_6a37141f8579bb 1549-1560,1573-1582,1585,2466-2475
+  s_cec83f092e495f::t_a3649e812315eb 1888
+  s_cec83f092e495f::t_a6c0c15e794788 6
+  s_cec83f092e495f::t_fa417f4a17189d 1548,1696-1699
+test/fixtures/bundler/issue-5239/source/package.json
+  s_cec83f092e495f::t_4e02da6fe578e6 1
+lib/cli/jsBom.js
+  s_cec83f092e495f::t_bc58eae726e4de 640-646
+  s_cec83f092e495f::t_97bf97e3984ee8 482-490,936-942
+test/fixtures/bundler/issue-5239/source/package-lock.json
+  s_cec83f092e495f::t_323c26a133e4ea 1-49
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "876c286484a492800e79cd8a380b5d6261e5e194",
+  "prompts": {},
+  "sessions": {
+    "s_cec83f092e495f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a5f1543e-cbdf-461d-9e5d-045d994cd6c8",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
