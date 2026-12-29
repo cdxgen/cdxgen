@@ -329,6 +329,23 @@ export declare const TIMEOUT_MS: number;
 /** Default maxBuffer size for spawned process stdout/stderr (100 MB), overridable via CDXGEN_MAX_BUFFER. */
 export declare const MAX_BUFFER: number;
 /**
+ * Name the directory the matches of a file search must stay inside once
+ * symbolic links are resolved.
+ *
+ * That is the directory searched, with two exceptions. A caller that searches
+ * a directory named by the scanned project, such as a workspace member, names
+ * the directory that name is relative to. And the directories of an exploded
+ * image are searched one at a time, while a link from one of them to another
+ * is part of the image.
+ *
+ * @param {string} dirPath Root directory for search
+ * @param {Object} options CLI options
+ * @param {string} [rootDir] Directory named by the caller
+ *
+ * @returns {string} Directory the matches must resolve inside
+ */
+export declare function getDiscoveryRootDir(dirPath: string, options: Object, rootDir?: string): string;
+/**
  * Method to get files matching a pattern
  *
  * A match that a symbolic link, or a `..` or absolute path in the pattern,
@@ -382,6 +399,19 @@ export declare function followsExternalSymlinks(): boolean;
  * @returns {boolean} True when the file exists and may be read
  */
 export declare function isScanFile(filePath: string, scanRoot?: string): boolean;
+/**
+ * Read a file that {@link isScanFile} accepts. The file is opened by its real
+ * path without following a link and without waiting for a FIFO's writer, so it
+ * cannot be exchanged between the check and the read.
+ *
+ * @param {string} filePath Path of the file
+ * @param {number} maxBytes Largest size read
+ * @param {string} [scanRoot] Directory being scanned; the directory of the
+ *   file when not given
+ * @returns {Buffer|undefined} The content, or undefined when the file is
+ *   missing, refused or larger than maxBytes
+ */
+export declare function readScanFile(filePath: string, maxBytes: number, scanRoot?: string): Buffer | undefined;
 /**
  * Bound the symbolic links a glob walk goes through.
  *

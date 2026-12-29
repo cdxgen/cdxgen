@@ -17,13 +17,16 @@ import "../core/directoryOrder.js";
  * @param {Object} input Discovery inputs
  * @param {string[]} [input.metadataFiles] Installed `*.dist-info/METADATA` paths
  * @param {string[]} [input.whlFiles] Wheel file paths
+ * @param {string} [input.scanRoot] Directory the documents must resolve inside.
+ *   Defaults to the `*.dist-info` directory of each distribution
  * @param {number} [input.maxDocumentBytes] Total text of embedded documents to
  *   parse, however many distributions carry them
  * @returns {Promise<{components: Object[], groups: {distribution: string, distributionRef: (string|undefined), components: Object[]}[], dependencies: Object[], citations: Object[]}>}
  */
-export declare function collectEmbeddedSboms({ metadataFiles, whlFiles, maxDocumentBytes, }?: {
+export declare function collectEmbeddedSboms({ metadataFiles, whlFiles, scanRoot, maxDocumentBytes, }?: {
     metadataFiles?: string[];
     whlFiles?: string[];
+    scanRoot?: string;
     maxDocumentBytes?: number;
 }): Promise<{
     components: Object[];
