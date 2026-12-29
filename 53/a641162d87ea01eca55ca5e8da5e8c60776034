@@ -1,0 +1,41 @@
+.pokurc.jsonc
+  s_6429439dfa8e09::t_5420377a221dcf 8-9
+test/terminal/commands.poku.js
+  s_6429439dfa8e09::t_db4520063dc674 1-74
+test/terminal/fixtures/blocking-child.js
+  s_6429439dfa8e09::t_5b1096070d910c 1-12
+test/terminal/fixtures/closed-stdout.js
+  s_6429439dfa8e09::t_418e33bb99ee1c 1-17
+test/terminal/fixtures/long-phase.js
+  s_6429439dfa8e09::t_c3a7f3d8ea6f09 1-6
+test/terminal/fixtures/prompting-child.js
+  s_6429439dfa8e09::t_3c9cce86dafd57 1-28
+test/terminal/record.py
+  s_6429439dfa8e09::t_118d04cb865833 1-257
+test/terminal/recorded.poku.js
+  s_6429439dfa8e09::t_d73d185eecd714 1-158
+test/terminal/recorder.js
+  s_6429439dfa8e09::t_2c114e5c646407 1-179
+test/terminal/render.js
+  s_6429439dfa8e09::t_b745eec1ab6e6e 1-568
+test/terminal/screen.js
+  s_6429439dfa8e09::t_89fa7aaa3a8397 1-530
+test/terminal/screen.poku.js
+  s_6429439dfa8e09::t_5f08de53b1d509 1-272
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "53a641162d87ea01eca55ca5e8da5e8c60776034",
+  "prompts": {},
+  "sessions": {
+    "s_6429439dfa8e09": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "70da418f-1632-407f-8af9-367f20200ffc",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
