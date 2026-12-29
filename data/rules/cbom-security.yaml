@@ -346,12 +346,15 @@
     {
       "bomRef": $firstNonEmpty($."bom-ref", bom.serialNumber)
     }
-  message: "Certificate for Subject '{{ cryptoProperties.certificateProperties.subjectName }}' expired on {{ cryptoProperties.certificateProperties.notValidAfter }}"
-  mitigation: "Renew the certificate and update the deployment trust stores."
+  message: "{{ $certificateLabel($) }} expired on {{ cryptoProperties.certificateProperties.notValidAfter }}"
+  mitigation: "{{ $isOpenSshCertificate($) ? 'Sign a new certificate with the SSH certification authority and replace the expired file. sshd reads a new host certificate after a reload.' : 'Renew the certificate and update the deployment trust stores.' }}"
   evidence: |
     {
-      "subject": cryptoProperties.certificateProperties.subjectName,
-      "issuer": cryptoProperties.certificateProperties.issuerName,
+      "certificate": $certificateLabel($),
+      "subject": $not($isOpenSshCertificate($)) ? cryptoProperties.certificateProperties.subjectName,
+      "issuer": $not($isOpenSshCertificate($)) ? cryptoProperties.certificateProperties.issuerName,
+      "fingerprint": $firstNonEmpty(cryptoProperties.certificateProperties.fingerprint.content, $prop($, 'cdx:crypto:fingerprint')),
+      "locations": evidence.occurrences[[0..4]].location,
       "notValidAfter": cryptoProperties.certificateProperties.notValidAfter
     }
 
@@ -372,12 +375,15 @@
     {
       "bomRef": $firstNonEmpty($."bom-ref", bom.serialNumber)
     }
-  message: "Certificate for Subject '{{ cryptoProperties.certificateProperties.subjectName }}' expires on {{ cryptoProperties.certificateProperties.notValidAfter }}"
-  mitigation: "Plan the certificate renewal and update the deployment trust stores before it expires."
+  message: "{{ $certificateLabel($) }} expires on {{ cryptoProperties.certificateProperties.notValidAfter }}"
+  mitigation: "{{ $isOpenSshCertificate($) ? 'Sign a new certificate with the SSH certification authority before this one expires, unless it is short-lived by design and renewed automatically. sshd reads a new host certificate after a reload.' : 'Plan the certificate renewal and update the deployment trust stores before it expires.' }}"
   evidence: |
     {
-      "subject": cryptoProperties.certificateProperties.subjectName,
-      "issuer": cryptoProperties.certificateProperties.issuerName,
+      "certificate": $certificateLabel($),
+      "subject": $not($isOpenSshCertificate($)) ? cryptoProperties.certificateProperties.subjectName,
+      "issuer": $not($isOpenSshCertificate($)) ? cryptoProperties.certificateProperties.issuerName,
+      "fingerprint": $firstNonEmpty(cryptoProperties.certificateProperties.fingerprint.content, $prop($, 'cdx:crypto:fingerprint')),
+      "locations": evidence.occurrences[[0..4]].location,
       "notValidAfter": cryptoProperties.certificateProperties.notValidAfter
     }
 
@@ -705,6 +711,8 @@
 # usr/share/distribution-gpg-keys, etc/apk/keys). A project's own
 # deploy/ca-certificates or deploy/keyrings directory is a plain
 # directory scan and never counts as a trust store.
+# An OpenSSH certificate is evidence for neither CBC-011 nor CBC-012, because
+# Chrome never validates what an SSH CA key signs.
 # The two rules read one definition of deployed evidence, written in the
 # variables of each: a tls:// occurrence that shows a server presenting
 # the CA, a non-CA certificate of the BOM that names it as issuer (an
@@ -724,18 +732,21 @@
     leafStoreLocations: |
       $distinct(components[
         cryptoProperties.assetType = 'certificate'
+        and $not($isOpenSshCertificate($))
         and $prop($, 'cdx:crypto:certRole') = 'leaf'
         and $count(properties[name = 'cdx:crypto:authorityKeyId' or name = 'cdx:crypto:issuerSpkiSha256' or name = 'cdx:crypto:unverifiedIssuerSpkiSha256'].value[$ != null]) = 0
       ].evidence.occurrences.location)
     leafSkis: |
       $distinct(components[
         cryptoProperties.assetType = 'certificate'
+        and $not($isOpenSshCertificate($))
         and $not($prop($, 'cdx:crypto:certRole') in ['root', 'intermediate'])
         and $prop($, 'cdx:crypto:isCA') != 'true'
       ].properties[name = 'cdx:crypto:authorityKeyId'].value[$ != null].$lowercase($))
     leafIssuerSpkis: |
       $distinct(components[
         cryptoProperties.assetType = 'certificate'
+        and $not($isOpenSshCertificate($))
         and $not($prop($, 'cdx:crypto:certRole') in ['root', 'intermediate'])
         and $prop($, 'cdx:crypto:isCA') != 'true'
       ].properties[name = 'cdx:crypto:issuerSpkiSha256' or name = 'cdx:crypto:unverifiedIssuerSpkiSha256'].value[$ != null].$lowercase($))
@@ -804,18 +815,21 @@
     leafStoreLocations: |
       $distinct(components[
         cryptoProperties.assetType = 'certificate'
+        and $not($isOpenSshCertificate($))
         and $prop($, 'cdx:crypto:certRole') = 'leaf'
         and $count(properties[name = 'cdx:crypto:authorityKeyId' or name = 'cdx:crypto:issuerSpkiSha256' or name = 'cdx:crypto:unverifiedIssuerSpkiSha256'].value[$ != null]) = 0
       ].evidence.occurrences.location)
     leafSkis: |
       $distinct(components[
         cryptoProperties.assetType = 'certificate'
+        and $not($isOpenSshCertificate($))
         and $not($prop($, 'cdx:crypto:certRole') in ['root', 'intermediate'])
         and $prop($, 'cdx:crypto:isCA') != 'true'
       ].properties[name = 'cdx:crypto:authorityKeyId'].value[$ != null].$lowercase($))
     leafIssuerSpkis: |
       $distinct(components[
         cryptoProperties.assetType = 'certificate'
+        and $not($isOpenSshCertificate($))
         and $not($prop($, 'cdx:crypto:certRole') in ['root', 'intermediate'])
         and $prop($, 'cdx:crypto:isCA') != 'true'
       ].properties[name = 'cdx:crypto:issuerSpkiSha256' or name = 'cdx:crypto:unverifiedIssuerSpkiSha256'].value[$ != null].$lowercase($))
@@ -876,7 +890,7 @@
 
 - id: CBC-013
   name: "Certificate issued under an ECDSA P-256 CA key"
-  description: "The certificate chains to a CA whose key is ECDSA P-256 (secp256r1). Chrome stops trusting those CA keys on 15 March 2027, so the certificate stops validating in Chrome from that date even though its own key is fine; the CA keys are what Chrome distrusts, not leaf keys. The issuer is matched by the SHA-256 of its SubjectPublicKeyInfo and by its subjectKeyIdentifier, the way CBC-004 matches the Go-distrusted keys."
+  description: "The certificate chains to a CA whose key is ECDSA P-256 (secp256r1). Chrome stops trusting those CA keys on 15 March 2027, so the certificate stops validating in Chrome from that date even though its own key is fine; the CA keys are what Chrome distrusts, not leaf keys. The issuer is matched by the SHA-256 of its SubjectPublicKeyInfo and by its subjectKeyIdentifier, the way CBC-004 matches the Go-distrusted keys. Only X.509 certificates are reported: an OpenSSH certificate signed by a P-256 key is checked by ssh and sshd, never by Chrome."
   severity: high
   category: cbom-security
   dry-run-support: full
@@ -900,6 +914,7 @@
       ].properties[name = 'cdx:crypto:subjectKeyId'].value[$ != null].$lowercase($);
       components[
         cryptoProperties.assetType = 'certificate'
+        and $not($isOpenSshCertificate($))
         and $not($prop($, 'cdx:crypto:certRole') in ['root', 'intermediate'])
         and $prop($, 'cdx:crypto:isCA') != 'true'
         and (

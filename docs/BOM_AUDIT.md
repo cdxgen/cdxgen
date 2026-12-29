@@ -898,7 +898,7 @@ Rules that evaluate cryptographic assets in a CBOM for weak or deprecated algori
 | CBC-010 | medium   | Certificate carries a HashML-DSA public key, which RFC 9881 section 8.3 forbids in X.509 |
 | CBC-011 | high     | CA certificate whose key is ECDSA P-256, which Chrome stops trusting on 15 March 2027 |
 | CBC-012 | low      | Host trust store holds a CA certificate whose key is ECDSA P-256                                        |
-| CBC-013 | high     | Certificate issued under an ECDSA P-256 CA key, matched by `issuerSpkiSha256` or `authorityKeyId`       |
+| CBC-013 | high     | X.509 certificate issued under an ECDSA P-256 CA key, matched by `issuerSpkiSha256` or `authorityKeyId`       |
 | CBS-007 | medium   | TLS group configuration in nginx, Apache, openssl.cnf or java.security that leaves out post-quantum key exchange |
 | CBS-008 | low      | Observed TLS client offered no post-quantum key exchange (a `dynamic-<host>-<port>` service with `cdx:crypto:tls:pqOutcome` of `not-offered`) |
 | CBS-009 | high     | TLS cipher suite list with static RSA key exchange (`TLS_RSA_WITH_*`, or an OpenSSL name with no ECDHE/DHE part such as `AES128-SHA`), which has no forward secrecy |
@@ -953,7 +953,9 @@ CBC-013 matches the issuer the way CBC-004 matches the Go-distrusted keys:
 by `cdx:crypto:issuerSpkiSha256` or `cdx:crypto:unverifiedIssuerSpkiSha256`
 against the P-256 public-key components, and by `authorityKeyId` against a
 P-256 CA's `subjectKeyId`. A leaf whose own key is P-256 stays out: Chrome
-distrusts CA keys, not leaf keys.
+distrusts CA keys, not leaf keys. An OpenSSH certificate stays out as well,
+whatever key signed it, because ssh and sshd check it and Chrome never does.
+It does not make a P-256 CA count as deployed either.
 
 The engine's severity is static per rule, so the trust-store case the
 issue asks to keep quiet is its own rule id: CBC-011 reports a P-256 CA a
@@ -1143,6 +1145,17 @@ Rules that evaluate certificate assets in a CBOM for expiry and trust-validation
 | CBC-001 | high     | Certificate's `notValidAfter` is in the past (compared with `$now()` at audit time) |
 | CBC-002 | medium   | Certificate expires within 30 days                                                  |
 
+Both rules name an X.509 certificate by its subject, else by its
+`subjectAlternativeName` when the BOM states one, else by the component name.
+An OpenSSH certificate is named by its kind (`host` or `user`), its key ID, its
+principals and the file it was found in, for example `OpenSSH host certificate
+'lab-host' for lab.example.org in '/etc/ssh/host20.cert'`. The type takes the
+place of an empty key ID, and after the third principal only the number of the
+others is given. Findings therefore name people and hosts. The limits and
+escapes that apply to these names in a BOM of cdxgen (see
+[CBOM_CERTIFICATES.md](CBOM_CERTIFICATES.md#openssh-certificates)) apply to the
+names in a BOM of another tool as well.
+
 ### `cbom-pqc`: post-quantum migration review (opt-in)
 
 The post-quantum migration pack reads the facts cdxgen writes about the transition (#4950 to #4959): the IR 8547 class and transition dates on each classified asset, the CNSA status, the TLS default key exchange and its migration target, the replacement algorithm and API, and the agility facts. It is an opt-in category, so a default audit cannot mix migration findings into the misuse findings; select it with `--bom-audit-categories cbom-pqc` in cdxgen or `--categories cbom-pqc` in `cdx-audit`. The `--bom-audit-policy` option of cdxgen and the `--policy` option of `cdx-audit` select the profile: `nist-ir-8547` (the default) or `cnsa-2.0`. A rule of a pack applies only when its `policy` field names the active profile; rules of every other category are unaffected, and turning the pack on leaves the `cbom-security` findings of a scan unchanged.
@@ -1213,6 +1226,8 @@ The rule engine registers custom functions for working with CycloneDX properties
 | `$safeStr(val)`               | Guarantees a trimmed string return. Converts null/undefined to "" . Ideal for regex matching and template interpolation.                        | `$match($safeStr($prop($, 'cdx:npm:versionSpecifiers')), /^\^/)`                           |
 | `$propValues(obj, name)`      | Returns every value of a repeatable property (such as `cdx:crypto:sourceType`) as an array.                                                     | `'observed-tls' in $propValues($, 'cdx:crypto:sourceType')`                                |
 | `$certEndMillis(val)`         | Certificate end of validity in epoch milliseconds. A date-only value is valid through the end of that UTC day; unparseable values give nothing. | `$certEndMillis(cryptoProperties.certificateProperties.notValidAfter) < $toMillis($now())` |
+| `$certificateLabel(obj)` | The words that name a certificate component at the start of a message, as CBC-001 and CBC-002 use them. | `$certificateLabel($)` |
+| `$isOpenSshCertificate(obj)` | `true` for an OpenSSH certificate, `false` for an X.509 one. A component that states no format counts as X.509 unless its other facts say SSH. | `$not($isOpenSshCertificate($))` |
 | `$timeMillis(val)`            | An ISO 8601 date or date-time in epoch milliseconds; a date and time without a zone is UTC. Unlike `$toMillis`, a value it cannot read gives nothing instead of an error, so the rule skips that component only. | `$timeMillis($prop($, 'cdx:npm:latestPublishTime')) < $toMillis($now())` |
 | `$startsWith(str, prefix)`    | String prefix check                                                                                                                             | `$startsWith(purl, 'pkg:nix/')`                                                            |
 | `$endsWith(str, suffix)`      | String suffix check                                                                                                                             | `$endsWith(name, '-beta')`                                                                 |
@@ -1229,6 +1244,12 @@ The `message` field supports `{{ expression }}` syntax for dynamic content. The 
 ```yaml
 message: "Package '{{ name }}@{{ version }}' from registry {{ $prop($, 'cdx:pypi:registry') }}"
 ```
+
+An expression that has no value for the matched item prints `unknown`; use
+`$firstNonEmpty()` or a condition for better words. The text stays as written
+when the expression does not compile, and when it has no value and follows a
+`$`, so that a mitigation can quote a GitHub Actions `${{ }}` expression. A
+value taken from the BOM is never evaluated as a template.
 
 ### Condition patterns
 
