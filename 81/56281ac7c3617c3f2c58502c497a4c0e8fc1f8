@@ -1,0 +1,37 @@
+docs/ENV.md
+  s_e9fd247cd4503e::t_070e1b2954d96f 285
+docs/PROJECT_TYPES.md
+  s_e9fd247cd4503e::t_232b450eac35d4 102
+lib/cli/builderCompanions.containment.poku.js
+  s_e9fd247cd4503e::t_084fcc79826fed 1-326
+lib/cli/managedBom.js
+  s_e9fd247cd4503e::t_5bd758576b5f9c 39,41,243,911,2649-2655,2657-2661,4018-4032,4035
+lib/cli/nativeBom.js
+  s_e9fd247cd4503e::t_5d6d2100c15dc1 763
+lib/ecosystems/cargoCache.js
+  s_e9fd247cd4503e::t_a0c05c3e85badc 293-294
+lib/ecosystems/parsers-go.js
+  s_e9fd247cd4503e::t_213d970040d71f 15,1524-1544,1564-1565,1628-1636
+lib/ecosystems/pep770.js
+  s_e9fd247cd4503e::t_d9855e0dd866aa 23-29,259-261,264,267-270,285,288,322-323,331,429-430,450-455
+lib/ecosystems/pythonutils.js
+  s_e9fd247cd4503e::t_19e2e9e55202e3 32,39,42,47,784-785,788-793,819-820,823,831-832,834-840,865-866,871-874,883-884,1017,1067,1304-1306
+lib/ecosystems/rubyutils.js
+  s_e9fd247cd4503e::t_72734282565743 23-28,956-959,961
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "8156281ac7c3617c3f2c58502c497a4c0e8fc1f8",
+  "prompts": {},
+  "sessions": {
+    "s_e9fd247cd4503e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "13f2e345-e3a6-447e-a725-c906e2434e16",
+        "model": "unknown"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
