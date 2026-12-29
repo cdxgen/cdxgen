@@ -42,6 +42,7 @@ import {
   createBom,
   describeSubmissionFailure,
   submitBom,
+  summarizeCounts,
 } from "../lib/cli/index.js";
 import {
   checkLocalInputList,
@@ -1900,7 +1901,9 @@ withPackagePolicy(packagePolicy, async () => {
   try {
     bomNSData = (await createBom(scanTarget || srcDir, options)) || {};
     bomPhase?.succeed(
-      `${bomNSData?.bomJson?.components?.length || 0} components`,
+      summarizeCounts([
+        [bomNSData?.bomJson?.components?.length, "component", "components"],
+      ]) || "no components",
     );
   } catch (err) {
     bomPhase?.fail(err);

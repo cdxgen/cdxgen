@@ -28,6 +28,15 @@ export function recorderAvailable() {
         stdio: "ignore",
         timeout: HANG_LIMIT_MS,
       }).status === 0;
+    // The runners of GitHub have python3. Without this the tests could stop
+    // recording there and still pass.
+    if (
+      !pythonUsable &&
+      process.platform !== "win32" &&
+      process.env.GITHUB_ACTIONS
+    ) {
+      throw new Error("python3 with pty support is missing on this runner");
+    }
   }
   return pythonUsable;
 }

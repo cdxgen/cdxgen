@@ -275,17 +275,18 @@ export declare function dosaiDependencyFlowsArgument(options?: Object): string |
  * tree and write its JSON output to the given file.
  *
  * Flags cdxgen adds for its own benefit that an older dosai may not know
- * (--exclude, --sections, --crypto-dataflows, --dependency-flows) are optional:
- * when dosai reports them as unknown, every rejected one is dropped in a single
- * retry, later runs of the same executable skip them up front, and dropping is
- * reported once (a warning for --exclude and --dependency-flows, whose loss
- * changes results; a debug line for the size-only flags). A run that rejects
- * anything else has simply failed.
+ * (--exclude, --sections, --crypto-dataflows, --dependency-flows,
+ * --restore-output) are optional: when dosai reports them as unknown, every
+ * rejected one is dropped in a single retry, later runs of the same executable
+ * skip them up front, and dropping is reported once (a warning for --exclude,
+ * --dependency-flows and --restore-output, whose loss changes results; a debug
+ * line for the size-only flags). A run that rejects anything else has simply
+ * failed.
  *
  * @param {string} command Dosai subcommand to execute
  * @param {string} src Source directory to analyze
  * @param {string} outputFile Path where the dosai JSON output is written
- * @param {Object} [options] Options carrying dosaiCommand, dataFlowPatterns, patternPacks, exclude globs, dosaiDependencyFlows, or dosaiMethodsSections
+ * @param {Object} [options] Options carrying dosaiCommand, dataFlowPatterns, patternPacks, exclude globs, dosaiDependencyFlows, dosaiRestoreOutputs, or dosaiMethodsSections
  * @returns {boolean} True when the command succeeded and produced the output file, false otherwise
  */
 export declare function runDosaiCommand(command: string, src: string, outputFile: string, options?: Object): boolean;

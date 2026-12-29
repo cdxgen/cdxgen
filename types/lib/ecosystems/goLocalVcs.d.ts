@@ -11,7 +11,8 @@ import "../core/directoryOrder.js";
  * @param {{component: Object, goModFile: string}[]} modules Modules read from
  *   go.mod files, the root module first
  */
-export declare function addGoLocalVcsReferences(components: any[], modules: {
-    component: any;
+export declare function addGoLocalVcsReferences(components: Object[], modules: {
+    component: Object;
     goModFile: string;
 }[]): void;
+//# sourceMappingURL=goLocalVcs.d.ts.map

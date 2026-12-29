@@ -64,5 +64,9 @@ jobs:
           pnpm run check:boundaries
           pnpm run check:validators
           pnpm run check:agent-plugin
+          pnpm run check:console-calls
+          pnpm run check:escape-codes
+          pnpm run check:messages
+          pnpm run check:cli-docs
         env:
           CI: true

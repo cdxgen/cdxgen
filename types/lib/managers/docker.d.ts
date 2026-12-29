@@ -57,10 +57,11 @@ export declare const getConnection: (_options: Object, forRegistry?: string) => 
  * @param {string} path API path relative to the daemon base URL (e.g. "images/ubuntu:latest/json")
  * @param {string} method HTTP method (e.g. "GET", "POST", "DELETE")
  * @param {string} [forRegistry] Registry hostname forwarded to `getDefaultOptions` for auth headers
+ * @param {(chunk: Buffer) => void} [onData] Called with the response body as it arrives
  * @returns {Promise<Object|Buffer|undefined>} Parsed JSON object for GET
  *   requests, raw Buffer for other methods, or `undefined` if no client is available
  */
-export declare const makeRequest: (path: string, method: string, forRegistry?: string) => Promise<Object | Buffer | undefined>;
+export declare const makeRequest: (path: string, method: string, forRegistry?: string, onData?: (chunk: Buffer) => void) => Promise<Object | Buffer | undefined>;
 /**
  * Decide whether a CLI path argument is a container image reference in the
  * styles the container pipeline documents: name, name:tag, namespace/name,

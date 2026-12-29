@@ -111,8 +111,15 @@ export declare function indexPropsProperties(propsFiles?: string[]): {
  *
  * @param {string} projFile Project file
  * @param {{byDir: Object, treeWide: Object}} propsIndex Index built by {@link indexPropsProperties}
+ * @param {Object} [imported] Properties of the props files MSBuild imports for
+ *        the project, which can sit above the scanned directory, as
+ *        {@link getImportedProps} returns them
+ * @param {Object} [imported.packagesProps] Those of Directory.Packages.props,
+ *        which is evaluated after Directory.Build.props and so wins over it
+ * @param {Object} [imported.buildProps] Those of Directory.Build.props
  * @returns {Object} Map of property name to candidate values, looked up on
- *          demand in the index rather than copied from it
+ *          demand in the index rather than copied from it. Names are matched
+ *          without regard to case.
  */
 export declare function projectPropertyCandidates(projFile: string, propsIndex?: {
     byDir: Object;
@@ -179,6 +186,25 @@ export declare function getImportedProps(projFile: string, fileName: string, cac
     artifactsPathFile: (string | undefined);
 } | undefined;
 /**
+ * The packages a project gets without naming them: PackageReference items of
+ * its Directory.Build.props and Directory.Build.targets, and
+ * GlobalPackageReference items. Restore output and lock files already list
+ * them, so this is for a project that has neither. See
+ * {@link evaluateDotnetProject} for how conditions are decided.
+ *
+ * @param {string} projFile Project file
+ * @param {Object} [cache] Per-scan cache
+ * @param {string} [scanRoot] Directory being scanned
+ * @returns {{include: string, version: (string|undefined),
+ *          versionOverride: (string|undefined), srcFile: string}[]} References
+ */
+export declare function getInheritedPackageReferences(projFile: string, cache?: Object, scanRoot?: string): {
+    include: string;
+    version: (string | undefined);
+    versionOverride: (string | undefined);
+    srcFile: string;
+}[];
+/**
  * Evaluate an MSBuild condition with three values. It is read by a parser of
  * its own and never run as code.
  *
@@ -232,25 +258,6 @@ export declare function evaluateDotnetProject(projFile: string, cache?: Object, 
     property: Function;
 };
 /**
- * The packages a project gets without naming them: PackageReference items of
- * its Directory.Build.props and Directory.Build.targets, and
- * GlobalPackageReference items. Restore output and lock files already list
- * them, so this is for a project that has neither. See
- * {@link evaluateDotnetProject} for how conditions are decided.
- *
- * @param {string} projFile Project file
- * @param {Object} [cache] Per-scan cache
- * @param {string} [scanRoot] Directory being scanned
- * @returns {{include: string, version: (string|undefined),
- *          versionOverride: (string|undefined), srcFile: string}[]} References
- */
-export declare function getInheritedPackageReferences(projFile: string, cache?: Object, scanRoot?: string): {
-    include: string;
-    version: (string | undefined);
-    versionOverride: (string | undefined);
-    srcFile: string;
-}[];
-/**
  * The project.assets.json of a project built with the artifacts output layout,
  * where restore writes to `artifacts/obj/<project>/` beside
  * Directory.Build.props, or below ArtifactsPath.
@@ -293,7 +300,8 @@ export declare function parseDirectoryPackagesProps(propsFile: string): Object;
  * MSBuild imports the first Directory.Packages.props found while walking up from the
  * project directory, and that file is often at the repository root - above the
  * directory cdxgen was invoked with. The walk therefore deliberately continues past
- * the scan root rather than stopping at it.
+ * the scan root rather than stopping at it. A file further up counts only when
+ * the nearer one imports it.
  *
  * Above the scan root the walk is still bound by the allowed paths
  * (CDXGEN_ALLOWED_PATHS / CDXGEN_SERVER_ALLOWED_PATHS): it ends at the first

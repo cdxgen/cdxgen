@@ -1,1 +1,1 @@
-{"version":3,"file":"bundleBom.d.ts","sources":["../../../lib/cli/bundleBom.js"],"names":[],"mappings":"AAyBA,0EAA0E;AAC1E,eAAO,MAAM,qBAAqB,qBAAqB,CAAC;AA6WxD;;;;;;;;;GASG;AACH,wBAAsB,eAAe,CAAC,IAAI,EAJ/B,MAI+B,EAAE,OAAO,EAHxC,MAGwC,GAFtC,OAAO,CAAC,MAAM,GAAC,SAAS,CAAC,CAwJrC"}
+{"version":3,"file":"bundleBom.d.ts","sources":["../../../lib/cli/bundleBom.js"],"names":[],"mappings":"AA2BA,0EAA0E;AAC1E,eAAO,MAAM,qBAAqB,qBAAqB,CAAC;AAgXxD;;;;;;;;;GASG;AACH,wBAAsB,eAAe,CAAC,IAAI,EAJ/B,MAI+B,EAAE,OAAO,EAHxC,MAGwC,GAFtC,OAAO,CAAC,MAAM,GAAC,SAAS,CAAC,CAwJrC"}

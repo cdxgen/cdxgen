@@ -13,6 +13,35 @@ export declare const DEFAULT_TRACE_MAX_PROCESSES = 64;
 /** The trace timeout, in milliseconds, that tracebom uses when none is given. */
 export declare const DEFAULT_TRACE_TIMEOUT_MS = 60000;
 /**
+ * How the next traces run for a command that reports on them.
+ *
+ * @param {Object} [settings] Settings
+ * @param {boolean} [settings.passThrough] Give the traced program this
+ *   process's input and output instead of discarding what it prints
+ * @param {(entry: Object) => void} [settings.onAudit] Called for every audit
+ *   entry while the program runs
+ */
+export declare function configureTraceRun(settings?: {
+    passThrough?: boolean;
+    onAudit?: (entry: Object) => void;
+}): void;
+/**
+ * How the last trace ended, beyond what goes into the BOM.
+ *
+ * @returns {{exitCode: number, timedOut: boolean, programsRun: (number|undefined), denials: (Object[]|null|undefined), denialNote: (string|undefined), engineError: boolean, libraryTracingDenied: boolean, dryRunNotCaptured: boolean}|undefined}
+ *   Undefined when no trace has finished
+ */
+export declare function getTraceReport(): {
+    exitCode: number;
+    timedOut: boolean;
+    programsRun: (number | undefined);
+    denials: (Object[] | null | undefined);
+    denialNote: (string | undefined);
+    engineError: boolean;
+    libraryTracingDenied: boolean;
+    dryRunNotCaptured: boolean;
+} | undefined;
+/**
  * The limits tracebom asks the sandbox for when neither the user nor a
  * safer-exec policy sets them. A strict run is refused when a limit it asks
  * for cannot be applied, which happens with a memory limit on Apple silicon

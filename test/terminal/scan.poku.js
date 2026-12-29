@@ -110,4 +110,12 @@ await describe("scan board and summary in a terminal", async () => {
     assert.doesNotMatch(result.raw, /\x1b\[[0-9;]*3[0-9]m/);
     assert.doesNotMatch(result.text, /[^\x00-\x7f]/);
   });
+
+  await it("redraws nothing in plain mode", async () => {
+    const result = await scan(80, { CDXGEN_PLAIN: "true" });
+    assert.strictEqual(result.recording.status, 0, result.text);
+    assert.match(result.text, /Partial result: /);
+    // Cursor movement, erasing and hiding the cursor all redraw something.
+    assert.doesNotMatch(result.raw, /\x1b\[(?:[0-9;]*[A-HJKf]|\?25l)/);
+  });
 });

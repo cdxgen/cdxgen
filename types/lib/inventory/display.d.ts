@@ -233,12 +233,22 @@ export type EnvAuditFinding = {
     mitigation: string;
 };
 /**
- * Prints a grouped secure-mode environment audit call-out panel.
+ * One line that says how many environment audit findings there are, by
+ * severity, which variables they are about, and how to see them.
+ *
+ * @param {EnvAuditFinding[]} [findings] Audit findings
+ * @param {boolean} [secureMode] Whether the run is in secure mode
+ * @returns {string} The line, or an empty string when there are no findings
+ */
+export declare function buildEnvironmentAuditLine(findings?: EnvAuditFinding[], secureMode?: boolean): string;
+/**
+ * Prints a grouped environment audit call-out panel.
  *
  * @param {EnvAuditFinding[]} envAuditFindings Audit findings to display
+ * @param {boolean} [secureMode] Whether the run is in secure mode, which the heading then says
  * @returns {void}
  */
-export declare function printEnvironmentAuditFindings(envAuditFindings?: EnvAuditFinding[]): void;
+export declare function printEnvironmentAuditFindings(envAuditFindings?: EnvAuditFinding[], secureMode?: boolean): void;
 /**
  * Runs the pre-generation environment audit and renders the results as formatted
  * tables to the console. Called when the --env-audit CLI flag is set.
