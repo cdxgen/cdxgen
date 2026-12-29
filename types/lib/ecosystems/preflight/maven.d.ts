@@ -49,7 +49,11 @@ export declare function systemProperties(args: string[]): Map<string, string>;
  * @returns {boolean}
  */
 export declare function isHarmlessJvmOptions(tokens: string[], forbidden: (key: string) => boolean): boolean;
-/** Read a file that may be absent; an unreadable one throws. */
+/**
+ * Read a file that may be absent; an unreadable one throws. A FIFO, a device
+ * or a very large file counts as unreadable. Links are followed, as the tool
+ * that is checked follows them.
+ */
 export declare function readOptionalFile(path: any): any;
 /** Whether a `file:` URL stays on this disk; with a host it is a share. */
 export declare function isLocalFileUrl(url: any): boolean;

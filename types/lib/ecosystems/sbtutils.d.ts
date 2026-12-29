@@ -23,10 +23,15 @@ export declare function determineSbtVersion(projectPath: string): string | null;
  * Once the SBT task is complete one must always call `cleanupPlugin` to remove
  * the modifications made in place.
  *
+ * A plugins file that is not a regular file of the project, such as a link out
+ * of it, is left alone: a copy would bring its content into the project.
+ *
  * @param {string} projectPath Path to the SBT project
  * @param {string} plugin Name of the plugin to add
+ * @returns {string|null|undefined} Location of the copy, null when there was no
+ *   plugins file, or undefined when nothing was changed
  */
-export declare function addPlugin(projectPath: string, plugin: string): string | null;
+export declare function addPlugin(projectPath: string, plugin: string): string | null | undefined;
 /**
  * Cleans up modifications to the project's plugins' file made by the
  * `addPlugin` function.

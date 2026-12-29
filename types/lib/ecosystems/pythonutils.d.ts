@@ -77,9 +77,11 @@ export declare function hasPythonSources(src: string, options?: Object): boolean
  * not say which one the program uses.
  *
  * @param {string[]} baseDirs Virtual environments, prefixes or project directories
+ * @param {string} [scanRoot] Directory being scanned. In a base directory inside
+ *   it, a site-packages directory or a file that links out of it is not read
  * @returns {Map<string, string>} Distribution name keyed by lower-case module name
  */
-export declare function mapInstalledPyModules(baseDirs: string[]): Map<string, string>;
+export declare function mapInstalledPyModules(baseDirs: string[], scanRoot?: string): Map<string, string>;
 /**
  * Method to find python modules by parsing the imports and then checking with PyPI to obtain the latest version
  *
