@@ -1,0 +1,39 @@
+docs/ADVANCED.md
+  s_6429439dfa8e09::t_23f5d3b78585b8 576-577,594-648
+docs/ENV.md
+  s_6429439dfa8e09::t_80c68ca9cd2067 406-407
+lib/core/fs.js
+  s_6429439dfa8e09::t_18f405eeb3b588 60,1573-1579
+lib/core/terminalFeatures.js
+  s_6429439dfa8e09::t_7dff9e2ff5762a 1-302
+lib/core/terminalFeatures.poku.js
+  s_6429439dfa8e09::t_ad62377318c998 1-145
+lib/core/theme.js
+  s_6429439dfa8e09::t_36b8d8751e9b51 1-272
+lib/core/theme.poku.js
+  s_6429439dfa8e09::t_90154d4e2f1f69 1-156
+lib/core/ui.js
+  s_6429439dfa8e09::t_9903b7f3b84988 10-13,22,26-44,65,67-69,78-81,84,106-111,118-126,144,148,150,152-159,243-245,249,255-257,263-264,271-279,296-303,307-311,313-377,382-384,386,388-410,412-420,422-423,430,453-456,461-473,475-477,482-504,515-519,521,524-540,542-543,556,567-570,580-624,635,640,667-668,674,678,718-724,728-735,740-741,744,747,822-824,842,844,849,866-869,873-875,885-897,907-908,958-960,979-991
+lib/core/ui.poku.js
+  s_6429439dfa8e09::t_b3678ff5207173 5-6,553-633
+lib/core/uiWorker.js
+  s_6429439dfa8e09::t_c3331b391fdef4 1-392
+lib/core/uiWorker.poku.js
+  s_6429439dfa8e09::t_07cb31b3dd7c17 1-195
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "1305cddd1e6f404fd2a772bc1b25f9e5fc938aa7",
+  "prompts": {},
+  "sessions": {
+    "s_6429439dfa8e09": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "70da418f-1632-407f-8af9-367f20200ffc",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
