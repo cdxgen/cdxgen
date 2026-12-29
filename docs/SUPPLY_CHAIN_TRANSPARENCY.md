@@ -225,7 +225,8 @@ cdxgen \
 For a live build host, combine HBOM and runtime inventory when you want a clearer view of what the machine is actually exposing:
 
 ```bash
-hbom \
+cdxgen \
+  -t hbom \
   --include-runtime \
   --bom-audit \
   --bom-audit-categories host \
