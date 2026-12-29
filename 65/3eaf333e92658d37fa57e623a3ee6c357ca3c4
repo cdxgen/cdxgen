@@ -1,0 +1,246 @@
+lib/ecosystems/preflight/gradle.js
+  s_e9fd247cd4503e::t_0cd342595122e1 42,247-250
+lib/ecosystems/pep770.js
+  s_e9fd247cd4503e::t_d9855e0dd866aa 23-29,259-261,264,267-270,285,288,322-323,331,429-430,450-455
+types/lib/ecosystems/scalasem.d.ts.map
+  s_e9fd247cd4503e::t_e63e5749d85f26 1
+types/lib/core/fs.d.ts.map
+  s_e9fd247cd4503e::t_4d9008275ba91e 1
+lib/inventory/scanRootReads.containment.poku.js
+  s_e9fd247cd4503e::t_dcf32e27907468 1-358
+lib/server/server.js
+  s_e9fd247cd4503e::t_9c4868b443311e 68,949,951,953
+lib/inventory/toolRequirements.js
+  s_e9fd247cd4503e::t_6624558090c21f 9,19-25,876-885
+types/lib/ecosystems/ecosystems.d.ts.map
+  s_e9fd247cd4503e::t_06f2abe72804da 1
+lib/inventory/aiProvenanceCollector.js
+  s_e9fd247cd4503e::t_e2e2fa731329c0 3,6-11,297-299,301-302,305,308-326,328,330,591,593-602,612,614-628,630-632,663,692,719,721-733
+lib/evinser/evinser.js
+  s_e9fd247cd4503e::t_126878327bc9d1 25-26,29,666-671,675,1061-1065,1183,1191-1193,1657-1661,3541
+docs/THREAT_MODEL.md
+  s_e9fd247cd4503e::t_6e51da65991fce 158,202,206-208
+lib/evinser/swiftsem.js
+  s_e9fd247cd4503e::t_ea16af79fb091e 1,19,667-685,695-698,1567,2058,2113,2183,2215-2217,2521
+lib/ecosystems/sbtutils.js
+  s_e9fd247cd4503e::t_9d5ca1243b2087 26,29,31-35,77,79,87-89,113,131-133,136-137,143-145,680-681,685
+types/lib/ecosystems/rubyutils.d.ts.map
+  s_e9fd247cd4503e::t_ae4f2880d571ec 1
+lib/inventory/tlsGroupConfig.js
+  s_e9fd247cd4503e::t_b0ded87c625850 118-119
+types/lib/ecosystems/sbtutils.d.ts
+  s_e9fd247cd4503e::t_ca0352a0a86d54 26-28,31-32,34
+lib/cli/managedBom.js
+  s_e9fd247cd4503e::t_5bd758576b5f9c 39,41,243,911,2649-2655,2657-2661,4018-4032,4035
+types/lib/inventory/analyzer.d.ts.map
+  s_e9fd247cd4503e::t_821f34b50b7c44 1
+types/lib/inventory/deps.d.ts.map
+  s_e9fd247cd4503e::t_532a1657e8d960 1
+docs/ENV.md
+  s_e9fd247cd4503e::t_070e1b2954d96f 285
+types/lib/ecosystems/parsers-go.d.ts.map
+  s_e9fd247cd4503e::t_ea0a407d9754c7 1
+types/lib/managers/binary.d.ts.map
+  s_e9fd247cd4503e::t_5c3d8db8be036b 1
+types/lib/ecosystems/pythonutils.d.ts.map
+  s_e9fd247cd4503e::t_d490e19ad043e7 1
+types/lib/ecosystems/asarutils.d.ts
+  s_e9fd247cd4503e::t_a24b5685659f5d 1-9,58-64,71-74,79-80,82-83,86
+types/lib/inventory/jvmLocalRepos.d.ts.map
+  s_e9fd247cd4503e::t_30ed0dd3a1f3a4 1
+lib/ecosystems/ecosystems.js
+  s_e9fd247cd4503e::t_18b10527a6c649 37,39,3894-3896,3901-3903,3905,3910,3918,3921,3923-3925,4084-4086,4095,4110,4319-4322
+lib/core/boundedFile.js
+  s_e9fd247cd4503e::t_ce44a381b7c49a 158-159,170,182-206
+lib/inventory/source.js
+  s_e9fd247cd4503e::t_55efafb27aaa38 21,24,1175-1176,2213-2231,2316-2325,2439-2442
+types/lib/inventory/osPackageResolver.d.ts.map
+  s_e9fd247cd4503e::t_d9778693c57c29 1
+types/lib/ecosystems/denoutils.d.ts.map
+  s_e9fd247cd4503e::t_63f71923cb2770 1
+types/lib/ecosystems/parsers-jvm.d.ts.map
+  s_e9fd247cd4503e::t_0cc187a8c00f1c 1
+lib/managers/docker.js
+  s_e9fd247cd4503e::t_c07bc1760b1410 55,2355-2357
+lib/inventory/osinfo.js
+  s_e9fd247cd4503e::t_76490a968a828d 4-6,227-255,272-273,277-279
+types/lib/inventory/cbomutils.d.ts.map
+  s_e9fd247cd4503e::t_783450a6765599 1
+types/lib/evinser/evinser.d.ts.map
+  s_e9fd247cd4503e::t_2727530bc04544 1
+types/lib/ecosystems/pythonutils.d.ts
+  s_e9fd247cd4503e::t_c888cf53b35634 80-81,84
+types/lib/ecosystems/gradleutils.d.ts.map
+  s_e9fd247cd4503e::t_2e1ecd32b5a524 1
+lib/inventory/analyzer.js
+  s_e9fd247cd4503e::t_5a5b8fae8310ad 328-329,2276,2336-2339,3429,3569
+bin/cdxgen.js
+  s_e9fd247cd4503e::t_0903889f01ab75 182,1805-1809
+types/lib/ecosystems/pep770.d.ts
+  s_e9fd247cd4503e::t_54edc2ff6c9028 20-21,26,29
+lib/managers/binary.js
+  s_e9fd247cd4503e::t_282b98b1b6acbf 202-203,2531-2532,2541,3952-3956
+types/lib/cli/jsBom.d.ts.map
+  s_e9fd247cd4503e::t_13a22740e8db65 1
+types/lib/inventory/osinfo.d.ts.map
+  s_e9fd247cd4503e::t_7a5b9d525db6af 1
+types/lib/ecosystems/preflight/maven.d.ts.map
+  s_e9fd247cd4503e::t_fe71048b7dcc8c 1
+lib/ecosystems/preflight/maven.js
+  s_e9fd247cd4503e::t_1e3c124ff2854d 185-192,197-200,393-399,440
+types/lib/inventory/source.d.ts
+  s_e9fd247cd4503e::t_a82c5b361a805b 329-340
+lib/ecosystems/cargoCache.js
+  s_e9fd247cd4503e::t_a0c05c3e85badc 293-294
+types/lib/ecosystems/cargoCache.d.ts.map
+  s_e9fd247cd4503e::t_ae44035d91eab6 1
+types/lib/inventory/toolRequirements.d.ts.map
+  s_e9fd247cd4503e::t_c5b522c5055316 1
+types/lib/managers/docker.d.ts.map
+  s_e9fd247cd4503e::t_b4f4725aef397f 1
+lib/ecosystems/gradleutils.js
+  s_e9fd247cd4503e::t_a12ae5d0d6419d 28,2133-2135,2147-2155,2159,2191-2195
+docs/PROJECT_TYPES.md
+  s_e9fd247cd4503e::t_232b450eac35d4 102
+types/lib/core/boundedFile.d.ts
+  s_e9fd247cd4503e::t_3087116fd87886 35-43
+types/lib/evinser/swiftsem.d.ts.map
+  s_e9fd247cd4503e::t_6831e326d4414a 1
+lib/ecosystems/parsers-jvm.poku.js
+  s_e9fd247cd4503e::t_8c17ca4ec943e7 1257-1258,1260,1268,1272
+types/lib/parsers/installHardening.d.ts.map
+  s_e9fd247cd4503e::t_f68a2d31454a92 1
+lib/cli/nativeBom.js
+  s_e9fd247cd4503e::t_5d6d2100c15dc1 763
+lib/ecosystems/parsers-js.js
+  s_e9fd247cd4503e::t_ed8c7d6f2f0e29 470,1550-1552,1554-1556,1559,1566-1569,1576,1586,1589-1591,2470-2478,2482,2487-2492,2501,2507
+lib/evinser/evinser.poku.js
+  s_e9fd247cd4503e::t_8c6f6855f41b67 12,230-231,245,261,266-267
+lib/inventory/cbomutils.js
+  s_e9fd247cd4503e::t_ba7e4dd865ddf0 6,1919-1921,1933-1937
+types/lib/stages/postgen/introspection/commandFacts.d.ts.map
+  s_e9fd247cd4503e::t_30e2a539088fac 1
+types/lib/inventory/source.d.ts.map
+  s_e9fd247cd4503e::t_2e032fd93393b3 1
+lib/ecosystems/scalacliutils.js
+  s_e9fd247cd4503e::t_1b27709bc95878 6,373
+lib/inventory/osPackageResolver.poku.js
+  s_e9fd247cd4503e::t_8df1ead9edee96 15,284-285,287
+lib/core/fs.poku.js
+  s_60ba6a14e23a8e::t_a6077b16ab2031 458-479
+lib/ecosystems/scalasem.js
+  s_e9fd247cd4503e::t_d9fbae9d389831 12,227-230,3480
+lib/ecosystems/caxa.js
+  s_e9fd247cd4503e::t_a1804e5c3dd238 8-9,141-142,145,147-149,241,294,305,338,390,399,408,460,483
+types/lib/ecosystems/asarutils.d.ts.map
+  s_e9fd247cd4503e::t_9e7ae176927154 1
+lib/ecosystems/parsers-jvm.js
+  s_e9fd247cd4503e::t_50d8b57612318e 19,343-345,372-374,543,1032-1045,1048
+types/lib/inventory/tlsGroupConfig.d.ts.map
+  s_e9fd247cd4503e::t_c6a03de0c750fc 1
+lib/cli/jvmBom.js
+  s_e9fd247cd4503e::t_9dd5bd2a1192ac 512-518,2881
+types/lib/inventory/aiProvenanceCollector.d.ts.map
+  s_e9fd247cd4503e::t_ace5f4a0736c33 1
+types/lib/ecosystems/preflight/maven.d.ts
+  s_e9fd247cd4503e::t_fe9754dbad4b81 52-56
+lib/stages/pregen/pregen.js
+  s_e9fd247cd4503e::t_e911ee62ecae9f 3,27,310-312,1537-1541,1820-1825
+lib/cli/asar.poku.js
+  s_e9fd247cd4503e::t_f9ee0ffbbc3fe1 7,545-593
+types/lib/ecosystems/chromextutils.d.ts
+  s_e9fd247cd4503e::t_9b98249f4d3adb 42-43
+types/lib/ecosystems/preflight/gradle.d.ts.map
+  s_e9fd247cd4503e::t_f239d05b984a06 1
+types/lib/cli/nativeBom.d.ts.map
+  s_e9fd247cd4503e::t_e6457e91a131db 1
+types/lib/ecosystems/ecosystems.d.ts
+  s_e9fd247cd4503e::t_a7e220ee69e0cd 352-354,358
+lib/ecosystems/chromextutils.js
+  s_e9fd247cd4503e::t_19cc2b8ae820a7 10,493-495,497-498,504-505,509,739
+types/lib/ecosystems/caxa.d.ts.map
+  s_e9fd247cd4503e::t_f096250271ab60 1
+lib/inventory/deps.js
+  s_e9fd247cd4503e::t_63d4e84d868d70 22,250-252,322-331,333
+types/lib/server/server.d.ts.map
+  s_e9fd247cd4503e::t_7e7a5ee802b2bf 1
+lib/inventory/osPackageResolver.js
+  s_e9fd247cd4503e::t_213cdb274ff6c8 3,9,513-514,560-563,716-719
+lib/ecosystems/rubyutils.js
+  s_e9fd247cd4503e::t_72734282565743 23-28,956-959,961
+lib/ecosystems/pythonutils.js
+  s_e9fd247cd4503e::t_19e2e9e55202e3 32,39,42,47,784-785,788-793,819-820,823,831-832,834-840,865-866,871-874,883-884,1017,1067,1304-1306
+types/lib/ecosystems/pep770.d.ts.map
+  s_e9fd247cd4503e::t_2e79fbd6845dc6 1
+types/lib/cli/jvmBom.d.ts.map
+  s_e9fd247cd4503e::t_7ab4c8b86c9f9d 1
+lib/ecosystems/asarutils.poku.js
+  s_e9fd247cd4503e::t_70e953139fb740 1,23,110-419,421-436,768-807,812,1030-1032,1043,1050
+types/lib/ecosystems/parsers-go.d.ts
+  s_e9fd247cd4503e::t_07cd118ab5e2a0 206-207,216
+lib/parsers/installHardening.js
+  s_e9fd247cd4503e::t_fe341bda9688f3 877-881
+types/lib/ecosystems/sbtutils.d.ts.map
+  s_e9fd247cd4503e::t_6698f41fb1eba1 1
+types/lib/core/boundedFile.d.ts.map
+  s_e9fd247cd4503e::t_e7cc40330e9e1e 1
+lib/cli/jsBom.js
+  s_e9fd247cd4503e::t_e2ddb72c99f08e 34,49,2415-2417,2514-2517,2537,2547,2587
+docs/CUSTOM_PROPERTIES.md
+  s_e9fd247cd4503e::t_7d3edb718c65f3 1906,1946
+lib/cli/jvmBom.containment.poku.js
+  s_e9fd247cd4503e::t_c10b00ccdcf1a6 1-40
+lib/ecosystems/parsers-go.js
+  s_e9fd247cd4503e::t_213d970040d71f 15,1524-1544,1564-1565,1628-1636
+types/lib/stages/pregen/pregen.d.ts.map
+  s_e9fd247cd4503e::t_53dab152acde43 1
+lib/cli/builderCompanions.containment.poku.js
+  s_e9fd247cd4503e::t_084fcc79826fed 1-326
+lib/core/fs.js
+  s_e9fd247cd4503e::t_c31488c2b65237 2096
+  s_e9fd247cd4503e::t_36a49467571d05 2256,2402-2404
+  s_e9fd247cd4503e::t_745a7cba42ad00 53,2467-2493
+  s_e9fd247cd4503e::t_3ca2ecf86ef9e6 2257-2272,2344-2345,2355,2358-2360,2397-2401
+types/lib/ecosystems/parsers-js.d.ts.map
+  s_e9fd247cd4503e::t_4e46ed6a98b4d7 1
+lib/ecosystems/asarutils.js
+  s_e9fd247cd4503e::t_d89e027796a0ae 9,21,26,28,30,45,72,77-85,96-97,283-295,302-317,345,380,426-427,433-435,577,617-722,724,726-728,785,803-816,831-834,847-853,871-880,907,918-922,956,960,966,973,1066-1075,1161-1168,1364,1376-1380,1524-1530,1543,1545,1567,1617,1622,1624,1629-1638,1640,1647,1663-1664,1698,1797,1799,1801,1871-1875,1893-1894,1896,1901,1903-1906,1929-1930,1932-1933,1936,1944
+lib/stages/postgen/introspection/commandFacts.js
+  s_e9fd247cd4503e::t_507d978670cd52 17,22-24,102-105,140-143,210
+lib/inventory/jvmLocalRepos.js
+  s_e9fd247cd4503e::t_cc76ea94d770ea 17,121-123,140,142,146-150,295-304
+lib/ecosystems/companionFiles.containment.poku.js
+  s_e9fd247cd4503e::t_78911d6910fc69 1-457
+types/lib/ecosystems/chromextutils.d.ts.map
+  s_e9fd247cd4503e::t_5c2b64a770068b 1
+types/lib/cli/managedBom.d.ts.map
+  s_e9fd247cd4503e::t_bb6307c8a1f40a 1
+lib/ecosystems/denoutils.js
+  s_e9fd247cd4503e::t_caffebf38f7109 16,506
+types/lib/core/fs.d.ts
+  s_e9fd247cd4503e::t_a6aa31338b4119 331-347,402-414
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "653eaf333e92658d37fa57e623a3ee6c357ca3c4",
+  "prompts": {},
+  "sessions": {
+    "s_60ba6a14e23a8e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6384f819-3824-4fa1-8327-f4355a75a432",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    },
+    "s_e9fd247cd4503e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "13f2e345-e3a6-447e-a725-c906e2434e16",
+        "model": "unknown"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
