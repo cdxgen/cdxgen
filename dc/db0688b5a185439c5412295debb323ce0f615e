@@ -1,0 +1,38 @@
+lib/cli/runFacts.js
+  s_6429439dfa8e09::t_0edbf49de0cbce 7-8,11,339-347,355,396-401
+bin/cdxgen.js
+  s_6429439dfa8e09::t_0edbf49de0cbce 2226
+lib/cli/egressReport.js
+  s_6429439dfa8e09::t_ba413a53b77847 15,22,106-108
+  s_6429439dfa8e09::t_0edbf49de0cbce 91-105,109-111,283
+  s_6429439dfa8e09::t_31b8cf34a8ed68 90
+test/terminal/render.js
+  s_6429439dfa8e09::t_0edbf49de0cbce 252
+lib/core/runSummary.js
+  s_6429439dfa8e09::t_0edbf49de0cbce 8,41-56,116,216-221,223,250,253-256,272,310,316,324
+lib/core/commandUi.js
+  s_6429439dfa8e09::t_0edbf49de0cbce 85
+lib/core/runSummary.poku.js
+  s_6429439dfa8e09::t_ca249bd698171b 81-82
+  s_6429439dfa8e09::t_dc4749427c73c6 1-2,6,262-276
+lib/cli/egressReport.poku.js
+  s_6429439dfa8e09::t_08994de7824ea3 21,89-98
+test/terminal/screen.poku.js
+  s_6429439dfa8e09::t_6aa9c2d13ef50f 214-217
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "dcdb0688b5a185439c5412295debb323ce0f615e",
+  "prompts": {},
+  "sessions": {
+    "s_6429439dfa8e09": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "70da418f-1632-407f-8af9-367f20200ffc",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
