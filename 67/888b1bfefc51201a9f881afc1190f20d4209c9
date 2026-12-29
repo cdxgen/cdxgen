@@ -1,0 +1,25 @@
+bin/tracebom.js
+  s_6429439dfa8e09::t_a4a9a466e557b9 13,15-17,30,35,37-38,249-275,310,403-460,462-466,492-501
+lib/inventory/traceRunner.js
+  s_6429439dfa8e09::t_afe7409f641884 11,17,48-86,414,541,571-580,666-679,696
+lib/inventory/traceSummary.js
+  s_6429439dfa8e09::t_8976988cd314d2 1-252
+lib/inventory/traceSummary.poku.js
+  s_6429439dfa8e09::t_b707a8a9a6355f 1-102
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "67888b1bfefc51201a9f881afc1190f20d4209c9",
+  "prompts": {},
+  "sessions": {
+    "s_6429439dfa8e09": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "70da418f-1632-407f-8af9-367f20200ffc",
+        "model": "unknown"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
