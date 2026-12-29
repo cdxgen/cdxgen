@@ -1,0 +1,21 @@
+lib/inventory/sshDefaults.js
+  s_82382dcedd2a4e::t_989a9a38e83fdd 97-98,100-102
+lib/inventory/sshDefaults.poku.js
+  s_82382dcedd2a4e::t_f2753b1aaf4094 1275-1289
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "4d7cc42b1d6de8471ed453ae753b4e1cf78a5fcc",
+  "prompts": {},
+  "sessions": {
+    "s_82382dcedd2a4e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ae8644f2-24a4-458f-a9ca-e78f7be7f8e4",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
