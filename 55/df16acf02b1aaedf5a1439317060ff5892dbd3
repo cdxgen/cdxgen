@@ -1,0 +1,387 @@
+docs/LESSON6.md
+  s_6429439dfa8e09::t_f9df15d6c74345 50,79
+types/lib/evinser/summary.d.ts
+  s_6429439dfa8e09::t_5b29057961ce00 1-36
+types/lib/cli/completion.d.ts
+  s_6429439dfa8e09::t_5b29057961ce00 1-12
+types/lib/core/projectConfig.d.ts
+  s_6429439dfa8e09::t_5b29057961ce00 36-58
+types/lib/inventory/waitProgress.d.ts
+  s_6429439dfa8e09::t_5b29057961ce00 1-47
+test/terminal/scan.poku.js
+  s_6429439dfa8e09::t_9226c5b082de9b 113-120
+types/lib/audit/judgement.d.ts
+  s_6429439dfa8e09::t_5b29057961ce00 1-53
+.github/workflows/lint.yml
+  s_6429439dfa8e09::t_9226c5b082de9b 67-70
+types/lib/core/terminalFeatures.d.ts
+  s_6429439dfa8e09::t_5b29057961ce00 1-126
+types/lib/inventory/traceSummary.d.ts
+  s_6429439dfa8e09::t_5b29057961ce00 1-53
+types/lib/ecosystems/parsers-dotnet.d.ts
+  s_6429439dfa8e09::t_5b29057961ce00 114-119,121-122,188-206,303-304
+types/lib/core/uiWorker.d.ts
+  s_6429439dfa8e09::t_5b29057961ce00 1-95
+test/terminal/recorder.js
+  s_6429439dfa8e09::t_9226c5b082de9b 31-39
+types/lib/core/progress.d.ts
+  s_6429439dfa8e09::t_5b29057961ce00 1-95
+types/lib/core/ui.d.ts
+  s_6429439dfa8e09::t_5b29057961ce00 10-13,25-28,31,36,38,40-44,59-61,71-72
+types/lib/cli/scanProgress.d.ts
+  s_6429439dfa8e09::t_5b29057961ce00 1-121
+types/lib/cli/index.d.ts
+  s_6429439dfa8e09::t_5b29057961ce00 114-115,119-121,139-151
+types/lib/core/commandUi.d.ts
+  s_6429439dfa8e09::t_5b29057961ce00 1-39
+types/lib/cli/replArguments.d.ts
+  s_6429439dfa8e09::t_5b29057961ce00 1-8
+types/lib/ecosystems/goLocalVcs.d.ts
+  s_6429439dfa8e09::t_5b29057961ce00 14-15,18
+types/lib/cli/options/validate.d.ts
+  s_6429439dfa8e09::t_5b29057961ce00 1-10
+types/lib/audit/progress.d.ts
+  s_6429439dfa8e09::t_5b29057961ce00 16-17,19-22,25-26,29-32
+types/lib/inventory/osqueryAreas.d.ts
+  s_6429439dfa8e09::t_5b29057961ce00 1-48
+types/lib/ecosystems/gradleutils.d.ts
+  s_6429439dfa8e09::t_5b29057961ce00 109-125
+types/lib/cli/options/topics.d.ts
+  s_6429439dfa8e09::t_5b29057961ce00 1-14
+types/lib/cli/options/tracebom.d.ts
+  s_6429439dfa8e09::t_5b29057961ce00 1-7
+types/lib/core/messages.d.ts
+  s_6429439dfa8e09::t_5b29057961ce00 1-149
+types/lib/managers/pullProgress.d.ts
+  s_6429439dfa8e09::t_5b29057961ce00 1-33
+types/lib/parsers/gitmodules.d.ts
+  s_6429439dfa8e09::t_5b29057961ce00 51-63
+  s_6429439dfa8e09::t_242ee9117998e8 50
+types/lib/inventory/traceRunner.d.ts
+  s_6429439dfa8e09::t_5b29057961ce00 15-43
+types/lib/cli/options/shared.d.ts
+  s_6429439dfa8e09::t_5b29057961ce00 1-31
+types/lib/cli/egressReport.d.ts
+  s_6429439dfa8e09::t_5b29057961ce00 40-46
+  s_6429439dfa8e09::t_858f76b6be8bd9 39
+types/lib/cli/options/hbom.d.ts
+  s_6429439dfa8e09::t_5b29057961ce00 1-14
+types/lib/cli/help.d.ts
+  s_6429439dfa8e09::t_5b29057961ce00 1-72
+types/lib/core/toolOutput.d.ts
+  s_6429439dfa8e09::t_5b29057961ce00 1-34
+lib/cli/index.js
+  s_6429439dfa8e09::t_5b29057961ce00 56,1139
+types/lib/core/runSummary.d.ts
+  s_6429439dfa8e09::t_5b29057961ce00 1-85
+types/lib/cli/options/audit.d.ts
+  s_6429439dfa8e09::t_5b29057961ce00 1-7
+types/lib/cli/options/verify.d.ts
+  s_6429439dfa8e09::t_5b29057961ce00 1-10
+types/lib/inventory/hbomProgress.d.ts
+  s_6429439dfa8e09::t_5b29057961ce00 1-24
+types/lib/inventory/table.d.ts
+  s_6429439dfa8e09::t_5b29057961ce00 2-12,15-16
+types/lib/core/pluginRun.d.ts
+  s_6429439dfa8e09::t_5b29057961ce00 85,88,97
+types/lib/core/theme.d.ts
+  s_6429439dfa8e09::t_5b29057961ce00 1-139
+types/lib/inventory/dosai.d.ts
+  s_6429439dfa8e09::t_5b29057961ce00 278-284,289
+types/lib/cli/runFacts.d.ts
+  s_6429439dfa8e09::t_5b29057961ce00 1-91
+MIGRATING-TO-V14.md
+  s_6429439dfa8e09::t_f9df15d6c74345 52
+  s_6429439dfa8e09::t_58f0877805b6ca 124
+  s_6429439dfa8e09::t_9a1acd7334c6ea 1-51,53-123,125-159
+.github/workflows/nodejs.yml
+  s_6429439dfa8e09::t_9226c5b082de9b 34
+types/lib/core/board.d.ts
+  s_6429439dfa8e09::t_5b29057961ce00 1-53
+types/lib/cli/options/evinse.d.ts
+  s_6429439dfa8e09::t_5b29057961ce00 1-7
+types/lib/evinser/progress.d.ts
+  s_6429439dfa8e09::t_5b29057961ce00 1-23
+ci/RELEASING.md
+  s_6429439dfa8e09::t_f9df15d6c74345 132
+types/lib/cli/options/convert.d.ts
+  s_6429439dfa8e09::t_5b29057961ce00 1-10
+bin/cdxgen.js
+  s_6429439dfa8e09::t_5b29057961ce00 45,1904-1906
+types/lib/cli/options/sign.d.ts
+  s_6429439dfa8e09::t_5b29057961ce00 1-7
+types/lib/cli/options/index.d.ts
+  s_6429439dfa8e09::t_5b29057961ce00 1-23
+types/lib/core/deferredExit.d.ts
+  s_6429439dfa8e09::t_5b29057961ce00 57-62
+types/lib/cli/argumentChecks.d.ts
+  s_6429439dfa8e09::t_5b29057961ce00 1-78
+types/lib/cli/options/cdxgen.d.ts
+  s_6429439dfa8e09::t_5b29057961ce00 1-15
+types/lib/core/notes.d.ts
+  s_6429439dfa8e09::t_5b29057961ce00 1-61
+types/lib/inventory/lookupProgress.d.ts
+  s_6429439dfa8e09::t_5b29057961ce00 1-17
+README.md
+  s_6429439dfa8e09::t_f9df15d6c74345 98
+types/lib/evinser/evinser.d.ts
+  s_6429439dfa8e09::t_5b29057961ce00 306
+types/lib/validator/reporters/verdict.d.ts
+  s_6429439dfa8e09::t_5b29057961ce00 1-87
+types/lib/managers/docker.d.ts
+  s_6429439dfa8e09::t_5b29057961ce00 60,64
+types/lib/inventory/display.d.ts
+  s_6429439dfa8e09::t_5b29057961ce00 236-245,248,251
+docs/README.md
+  s_6429439dfa8e09::t_f9df15d6c74345 131
+deno.json
+  s_6429439dfa8e09::t_4e43bfa2e4bf55 45
+jsr.json
+  s_6429439dfa8e09::t_693e1eefe1ac0e 38
+types/bin/repl.d.ts.map
+  s_6429439dfa8e09::t_ae569e361fd16c 1
+types/lib/audit/index.d.ts.map
+  s_6429439dfa8e09::t_65b56cd1df2994 1
+types/lib/audit/judgement.d.ts.map
+  s_6429439dfa8e09::t_0e57d1f4574f88 1
+types/lib/audit/progress.d.ts.map
+  s_6429439dfa8e09::t_e4f47526d0a00f 1
+types/lib/cli/argumentChecks.d.ts.map
+  s_6429439dfa8e09::t_e54d2a66b0cdc6 1
+types/lib/cli/bomAssembly.d.ts.map
+  s_6429439dfa8e09::t_ac63cab9a27030 1
+types/lib/cli/bundleBom.d.ts.map
+  s_6429439dfa8e09::t_138eded1b507dd 1
+types/lib/cli/cliOptions.d.ts.map
+  s_6429439dfa8e09::t_67a1401e05046c 1
+types/lib/cli/completion.d.ts.map
+  s_6429439dfa8e09::t_f2f8d61b5f98f4 1
+types/lib/cli/egressReport.d.ts.map
+  s_6429439dfa8e09::t_845a628177115b 1
+types/lib/cli/help.d.ts.map
+  s_6429439dfa8e09::t_01b6acbe521412 1
+types/lib/cli/index.d.ts.map
+  s_6429439dfa8e09::t_f7e2356d7b7757 1
+types/lib/cli/jsBom.d.ts.map
+  s_6429439dfa8e09::t_2e4edfbb054423 1
+types/lib/cli/jvmBom.d.ts.map
+  s_6429439dfa8e09::t_7ea7f0ebee2cc5 1
+types/lib/cli/managedBom.d.ts.map
+  s_6429439dfa8e09::t_f47d2ec958b752 1
+types/lib/cli/nativeBom.d.ts.map
+  s_6429439dfa8e09::t_4418c6ac6d8ab7 1
+types/lib/cli/options/audit.d.ts.map
+  s_6429439dfa8e09::t_ae820693c47915 1
+types/lib/cli/options/cdxgen.d.ts.map
+  s_6429439dfa8e09::t_4af72cc2f64004 1
+types/lib/cli/options/convert.d.ts.map
+  s_6429439dfa8e09::t_c1ed711dc392cf 1
+types/lib/cli/options/evinse.d.ts.map
+  s_6429439dfa8e09::t_05e8328ed7b3d5 1
+types/lib/cli/options/hbom.d.ts.map
+  s_6429439dfa8e09::t_366e0e7426d1d9 1
+types/lib/cli/options/index.d.ts.map
+  s_6429439dfa8e09::t_9134ce27732785 1
+types/lib/cli/options/shared.d.ts.map
+  s_6429439dfa8e09::t_9d52f119980d41 1
+types/lib/cli/options/sign.d.ts.map
+  s_6429439dfa8e09::t_0b6903f00e355d 1
+types/lib/cli/options/topics.d.ts.map
+  s_6429439dfa8e09::t_11f000ba297e74 1
+types/lib/cli/options/tracebom.d.ts.map
+  s_6429439dfa8e09::t_99d1b7adce6921 1
+types/lib/cli/options/validate.d.ts.map
+  s_6429439dfa8e09::t_c86b72f3ab7774 1
+types/lib/cli/options/verify.d.ts.map
+  s_6429439dfa8e09::t_3d11360d225c51 1
+types/lib/cli/replArguments.d.ts.map
+  s_6429439dfa8e09::t_3325f035638d27 1
+types/lib/cli/runFacts.d.ts.map
+  s_6429439dfa8e09::t_29d99c673be7ff 1
+types/lib/cli/scanProgress.d.ts.map
+  s_6429439dfa8e09::t_dfaa340506caaa 1
+types/lib/core/board.d.ts.map
+  s_6429439dfa8e09::t_3f0e2593df2051 1
+types/lib/core/commandUi.d.ts.map
+  s_6429439dfa8e09::t_d11470dba94f42 1
+types/lib/core/deferredExit.d.ts.map
+  s_6429439dfa8e09::t_7f9b0164580422 1
+types/lib/core/fs.d.ts.map
+  s_6429439dfa8e09::t_b18b38e5cae25e 1
+types/lib/core/messages.d.ts.map
+  s_6429439dfa8e09::t_c17873393a0c2d 1
+types/lib/core/notes.d.ts.map
+  s_6429439dfa8e09::t_81bc3e74640c0a 1
+types/lib/core/pluginRun.d.ts.map
+  s_6429439dfa8e09::t_a9720308b61a72 1
+types/lib/core/progress.d.ts.map
+  s_6429439dfa8e09::t_6121a386fd3466 1
+types/lib/core/projectConfig.d.ts.map
+  s_6429439dfa8e09::t_57d04a673d49cd 1
+types/lib/core/runSummary.d.ts.map
+  s_6429439dfa8e09::t_6584b582be3c64 1
+types/lib/core/terminalFeatures.d.ts.map
+  s_6429439dfa8e09::t_1a08e99039ca97 1
+types/lib/core/theme.d.ts.map
+  s_6429439dfa8e09::t_38c8fab27a4991 1
+types/lib/core/toolOutput.d.ts.map
+  s_6429439dfa8e09::t_63d30d2267011c 1
+types/lib/core/ui.d.ts.map
+  s_6429439dfa8e09::t_ee543b58c71069 1
+types/lib/core/uiWorker.d.ts.map
+  s_6429439dfa8e09::t_17db822bcd87ec 1
+types/lib/ecosystems/bunutils.d.ts.map
+  s_6429439dfa8e09::t_b0d1e027429c28 1
+types/lib/ecosystems/cmakeResolver.d.ts.map
+  s_6429439dfa8e09::t_13b50e2834d6d9 1
+types/lib/ecosystems/denoutils.d.ts.map
+  s_6429439dfa8e09::t_3e8a31df6863d0 1
+types/lib/ecosystems/ecosystems.d.ts.map
+  s_6429439dfa8e09::t_96a5b606f602ff 1
+types/lib/ecosystems/goLocalVcs.d.ts.map
+  s_6429439dfa8e09::t_0575266aad2e08 1
+types/lib/ecosystems/golem.d.ts.map
+  s_6429439dfa8e09::t_c940f8f1f16a14 1
+types/lib/ecosystems/gradleutils.d.ts.map
+  s_6429439dfa8e09::t_90190ad423b3b7 1
+types/lib/ecosystems/kosi.d.ts.map
+  s_6429439dfa8e09::t_0b193c27dd605e 1
+types/lib/ecosystems/parsers-bazel.d.ts.map
+  s_6429439dfa8e09::t_43d01a9019da6c 1
+types/lib/ecosystems/parsers-blood.d.ts.map
+  s_6429439dfa8e09::t_f974ec4b594362 1
+types/lib/ecosystems/parsers-crystal.d.ts.map
+  s_6429439dfa8e09::t_d1267e1a804097 1
+types/lib/ecosystems/parsers-dotnet.d.ts.map
+  s_6429439dfa8e09::t_5dadfa211b7091 1
+types/lib/ecosystems/parsers-elm.d.ts.map
+  s_6429439dfa8e09::t_03a3c4502691d0 1
+types/lib/ecosystems/parsers-gleam.d.ts.map
+  s_6429439dfa8e09::t_55b635fc7f15b4 1
+types/lib/ecosystems/parsers-go.d.ts.map
+  s_6429439dfa8e09::t_2d22c069b3cd64 1
+types/lib/ecosystems/parsers-js.d.ts.map
+  s_6429439dfa8e09::t_b493cda1944610 1
+types/lib/ecosystems/parsers-julia.d.ts.map
+  s_6429439dfa8e09::t_2f1cc921353afc 1
+types/lib/ecosystems/parsers-lua.d.ts.map
+  s_6429439dfa8e09::t_4a3cd0a48dc224 1
+types/lib/ecosystems/parsers-misc.d.ts.map
+  s_6429439dfa8e09::t_cca2fbb7b53331 1
+types/lib/ecosystems/parsers-nim.d.ts.map
+  s_6429439dfa8e09::t_f59b6c16dd881e 1
+types/lib/ecosystems/parsers-opam.d.ts.map
+  s_6429439dfa8e09::t_802e6c071f634b 1
+types/lib/ecosystems/parsers-perl.d.ts.map
+  s_6429439dfa8e09::t_3719a13835f03b 1
+types/lib/ecosystems/parsers-python.d.ts.map
+  s_6429439dfa8e09::t_0da6476720d435 1
+types/lib/ecosystems/parsers-r.d.ts.map
+  s_6429439dfa8e09::t_865a6b4f6385f0 1
+types/lib/ecosystems/parsers-rebar.d.ts.map
+  s_6429439dfa8e09::t_8559b561099021 1
+types/lib/ecosystems/parsers-rust.d.ts.map
+  s_6429439dfa8e09::t_4c3236ac2233a8 1
+types/lib/ecosystems/parsers-spack.d.ts.map
+  s_6429439dfa8e09::t_28ef8308822a44 1
+types/lib/ecosystems/parsers-stack.d.ts.map
+  s_6429439dfa8e09::t_f1b218e6bebf39 1
+types/lib/ecosystems/parsers-terraform.d.ts.map
+  s_6429439dfa8e09::t_48307d219cc6f4 1
+types/lib/ecosystems/parsers-zig.d.ts.map
+  s_6429439dfa8e09::t_991d923416deab 1
+types/lib/ecosystems/pythonutils.d.ts.map
+  s_6429439dfa8e09::t_807cec4b6be576 1
+types/lib/ecosystems/rubyutils.d.ts.map
+  s_6429439dfa8e09::t_dc3cddd5dfeddc 1
+types/lib/ecosystems/rusi.d.ts.map
+  s_6429439dfa8e09::t_26dc8940593f4b 1
+types/lib/ecosystems/scalacliutils.d.ts.map
+  s_6429439dfa8e09::t_f90e6995f29208 1
+types/lib/ecosystems/scalasem.d.ts.map
+  s_6429439dfa8e09::t_ae61c0f9c15578 1
+types/lib/ecosystems/tea.d.ts.map
+  s_6429439dfa8e09::t_60075d1be909d3 1
+types/lib/ecosystems/zigResolver.d.ts.map
+  s_6429439dfa8e09::t_639ef2cd51b373 1
+types/lib/evinser/evinser.d.ts.map
+  s_6429439dfa8e09::t_b57087031a1726 1
+types/lib/evinser/jsCryptoFlows.d.ts.map
+  s_6429439dfa8e09::t_285d17a3710c2b 1
+types/lib/evinser/progress.d.ts.map
+  s_6429439dfa8e09::t_d6cf1b08db9526 1
+types/lib/evinser/summary.d.ts.map
+  s_6429439dfa8e09::t_b68e86e1930adb 1
+types/lib/inventory/atomUtils.d.ts.map
+  s_6429439dfa8e09::t_524d8469b20823 1
+types/lib/inventory/buildToolRateLimit.d.ts.map
+  s_6429439dfa8e09::t_7a3aaf5cd6abd3 1
+types/lib/inventory/cdxrs.d.ts.map
+  s_6429439dfa8e09::t_1fd6124c723c1d 1
+types/lib/inventory/deps.d.ts.map
+  s_6429439dfa8e09::t_d23e4f107420a1 1
+types/lib/inventory/display.d.ts.map
+  s_6429439dfa8e09::t_87853023b94645 1
+types/lib/inventory/dosai.d.ts.map
+  s_6429439dfa8e09::t_83becae905281b 1
+types/lib/inventory/envcontext.d.ts.map
+  s_6429439dfa8e09::t_a09f01d1c9dac5 1
+types/lib/inventory/fetchBatch.d.ts.map
+  s_6429439dfa8e09::t_399c5f585d75b7 1
+types/lib/inventory/hbom.d.ts.map
+  s_6429439dfa8e09::t_2d834230f9fef7 1
+types/lib/inventory/hbomProgress.d.ts.map
+  s_6429439dfa8e09::t_e228888084be43 1
+types/lib/inventory/lookupProgress.d.ts.map
+  s_6429439dfa8e09::t_37183c38ed5e09 1
+types/lib/inventory/osqueryAreas.d.ts.map
+  s_6429439dfa8e09::t_b278df1e73544e 1
+types/lib/inventory/sbomDocument.d.ts.map
+  s_6429439dfa8e09::t_f8e2d023f9408b 1
+types/lib/inventory/source.d.ts.map
+  s_6429439dfa8e09::t_7eea46ab5b86eb 1
+types/lib/inventory/sshDefaults.d.ts.map
+  s_6429439dfa8e09::t_dd57877d9b55e8 1
+types/lib/inventory/table.d.ts.map
+  s_6429439dfa8e09::t_4ecb3f29074d89 1
+types/lib/inventory/traceRunner.d.ts.map
+  s_6429439dfa8e09::t_08562797acc7c8 1
+types/lib/inventory/traceSummary.d.ts.map
+  s_6429439dfa8e09::t_08695b5a5b970b 1
+types/lib/inventory/waitProgress.d.ts.map
+  s_6429439dfa8e09::t_15d0ccb9b42686 1
+types/lib/managers/binary.d.ts.map
+  s_6429439dfa8e09::t_f7963f18bcdce0 1
+types/lib/managers/docker.d.ts.map
+  s_6429439dfa8e09::t_01a327e293a475 1
+types/lib/managers/dockerConnection.d.ts.map
+  s_6429439dfa8e09::t_0c5087011736a5 1
+types/lib/managers/piptree.d.ts.map
+  s_6429439dfa8e09::t_90d52e11ea3089 1
+types/lib/managers/pullProgress.d.ts.map
+  s_6429439dfa8e09::t_e9b23599b87942 1
+types/lib/parsers/gitmodules.d.ts.map
+  s_6429439dfa8e09::t_2efa8935bce562 1
+types/lib/server/server.d.ts.map
+  s_6429439dfa8e09::t_eb88bda496f027 1
+types/lib/stages/postgen/introspection/reflect.d.ts.map
+  s_6429439dfa8e09::t_e1c1acc769cb04 1
+types/lib/validator/reporters/verdict.d.ts.map
+  s_6429439dfa8e09::t_f2a86b0aa1a0af 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "55df16acf02b1aaedf5a1439317060ff5892dbd3",
+  "prompts": {},
+  "sessions": {
+    "s_6429439dfa8e09": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "70da418f-1632-407f-8af9-367f20200ffc",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}

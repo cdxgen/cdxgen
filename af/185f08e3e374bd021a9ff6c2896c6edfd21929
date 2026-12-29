@@ -1,0 +1,55 @@
+bin/audit.js
+  s_6429439dfa8e09::t_7d6f0d7e7b8836 18-22,28,30-31,42,238-266,274-277,324,326,368-397,402-413,418-420
+bin/evinse.js
+  s_6429439dfa8e09::t_30199a594ea1c0 19,21-22,27-28,37-38,52,415-442,451-479,523,552-556,561-565,568,571-591,593-594,600-603
+bin/validate.js
+  s_6429439dfa8e09::t_9c0c7ad6a29041 29-30,57,59-65,164-192,209-211,238,248,255,258,274,282-284,288,293-296,377-380,390-392,436-544,556-561,657-665
+bin/verify.js
+  s_6429439dfa8e09::t_46a01329a61838 14,40-43,88-115,156-159,161-163,165-210,216,223,236,246,249,257,260,267,275,287,297,357,359-370,420,423-425,435-441,451-464,516,560-569
+docs/MESSAGES.md
+  s_6429439dfa8e09::t_3f3ac5d0fa05a9 294-325,1149-1156
+lib/audit/index.js
+  s_6429439dfa8e09::t_682a2cd106e153 26,2888,2893,2978,2980,3032-3051
+lib/audit/judgement.js
+  s_6429439dfa8e09::t_987fc94f0a049a 1-195
+lib/audit/judgement.poku.js
+  s_6429439dfa8e09::t_2987fe77410b86 1-56
+lib/audit/progress.js
+  s_6429439dfa8e09::t_c22db83f72e48c 4,6-10,45-46,48-51,54-55,59-66,68-104,110,114-115,118-129,134,140,145-164,169,171-173,178-184
+lib/audit/progress.poku.js
+  s_6429439dfa8e09::t_5ca10fa4fa6c0d 137,192
+lib/core/messages.js
+  s_6429439dfa8e09::t_31b820e0905407 295-318,947-952
+lib/core/messages.poku.js
+  s_6429439dfa8e09::t_77f72fa40a95c6 54-57,158
+lib/evinser/evinser.js
+  s_6429439dfa8e09::t_a3ee4e71f8c435 198,977-996,1110-1125,1847-1856,1892-1901,1940-1949,2048,2050-2061
+lib/evinser/progress.js
+  s_6429439dfa8e09::t_df4f7e0fec854f 1-44
+lib/evinser/summary.js
+  s_6429439dfa8e09::t_f399e089b9f61a 1-124
+lib/evinser/summary.poku.js
+  s_6429439dfa8e09::t_9fc49fc0cd3d4c 1-62
+lib/validator/reporters/verdict.js
+  s_6429439dfa8e09::t_fade9d3c2e21ec 1-207
+lib/validator/reporters/verdict.poku.js
+  s_6429439dfa8e09::t_8c19ae813d3625 1-85
+test/terminal/judge.poku.js
+  s_6429439dfa8e09::t_3a9bb8554dfad3 1-246
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "af185f08e3e374bd021a9ff6c2896c6edfd21929",
+  "prompts": {},
+  "sessions": {
+    "s_6429439dfa8e09": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "70da418f-1632-407f-8af9-367f20200ffc",
+        "model": "unknown"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}

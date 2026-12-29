@@ -1,0 +1,47 @@
+bin/cdxgen.js
+  s_6429439dfa8e09::t_4774a995c1e870 23,39-43,77,1092,1409-1416,1446-1462,2157,3150-3155
+lib/cli/argumentWarnings.cli.poku.js
+  s_6429439dfa8e09::t_3a30ab18ffceb8 1-124
+lib/cli/argumentWarnings.js
+  s_6429439dfa8e09::t_1e15a2a5222905 1-190
+lib/cli/argumentWarnings.poku.js
+  s_6429439dfa8e09::t_bfafbc61d2cb56 1-147
+lib/cli/index.js
+  s_6429439dfa8e09::t_f494c335e5d6d2 3612-3631
+lib/cli/jvmBom.js
+  s_6429439dfa8e09::t_a1ebb257d03d23 38,54,1367
+lib/core/images.js
+  s_6429439dfa8e09::t_61847d604cd6b5 1-20
+lib/core/projectConfig.js
+  s_6429439dfa8e09::t_33056f1f71e6cf 365,368,384-385,387,389,397-408,410
+lib/core/ui.js
+  s_6429439dfa8e09::t_b7fdd1d3da3232 790-801,803
+lib/ecosystems/gradleutils.js
+  s_6429439dfa8e09::t_f4c38553bd8398 32,688,694,697,732-752
+lib/ecosystems/gradleutils.poku.js
+  s_6429439dfa8e09::t_5921c47c9aee5a 23,4297-4327
+lib/inventory/display.js
+  s_6429439dfa8e09::t_ea23a36c6e84de 1884,1887,1890-1893,1911
+lib/inventory/display.poku.js
+  s_6429439dfa8e09::t_bba6146f98ea5a 813-829
+lib/stages/postgen/introspection/reflect.js
+  s_6429439dfa8e09::t_5a414f89af7e80 1084-1088,1103-1116
+lib/stages/postgen/introspection/reflect.poku.js
+  s_6429439dfa8e09::t_4d5f2ed8bfab8d 35,657-685
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "20a685bc1c9843a85587b049bf1a8ec1bee561ea",
+  "prompts": {},
+  "sessions": {
+    "s_6429439dfa8e09": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "70da418f-1632-407f-8af9-367f20200ffc",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}

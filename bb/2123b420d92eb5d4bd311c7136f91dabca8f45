@@ -1,0 +1,155 @@
+contrib/check-console-calls.mjs
+  s_6429439dfa8e09::t_4c713794818de4 1-141
+contrib/console-calls-baseline.json
+  s_6429439dfa8e09::t_1e016e9181c5a3 1-119
+docs/MESSAGES.md
+  s_6429439dfa8e09::t_6d1b377cf699a1 190-197,406-413,608,616,634-649,656,664,688,732,784,788,800,804,818-825,832,1090-1097,1165-1236
+lib/cli/bomAssembly.js
+  s_6429439dfa8e09::t_168aed5d4dbc96 30,1796-1799
+lib/cli/bundleBom.js
+  s_6429439dfa8e09::t_219a35b63fe6d6 4,9,193,240-243
+lib/cli/jvmBomRateLimit.poku.js
+  s_6429439dfa8e09::t_87d3149934c353 159,197,222
+lib/cli/managedBom.js
+  s_6429439dfa8e09::t_af0aa8775150bd 52,60,383-387,472-475,933-937,1318-1324,2273-2274,2310-2311,2655-2658,2692-2693,2786-2789,2996,3013-3020,3317,3480,3488,3493,3495,3497-3500,3503,3711,4075-4078
+lib/cli/managedBom.poku.js
+  s_6429439dfa8e09::t_8bac2035ade537 23-24,2391,2399,2408
+lib/cli/managedBomDotnet.poku.js
+  s_6429439dfa8e09::t_9286013692664b 9,563-568
+lib/cli/nativeBom.js
+  s_6429439dfa8e09::t_701a0458d8a198 37,44,584-589,633-637,655,688-691,1032,1326,1333-1334,1416-1419,1724-1728,2751,2768-2771,2786-2790,2841,2858-2861,2876-2880,3237-3241,3263,3337-3340,3360-3363,3380-3383,3385-3387,3467-3470,3929-3933
+lib/cli/nativeBom.poku.js
+  s_6429439dfa8e09::t_c5178012fba737 20,1016-1019,1028-1044,1085,1276,1278-1280,1350-1354,1394-1397,1465,1613-1616
+lib/cli/toolFailureNotes.poku.js
+  s_6429439dfa8e09::t_f68d90eaddd7f1 1-153
+lib/core/consoleCalls.poku.js
+  s_6429439dfa8e09::t_fc8b7ef86083dc 1-56
+lib/core/fs.js
+  s_6429439dfa8e09::t_023b5fcb496309 63,1810,1854,1902-1904,1915-1917,1945-1947,1958-1960
+lib/core/fs.poku.js
+  s_6429439dfa8e09::t_5877e02aeae5eb 74-75,78-82
+lib/core/messages.js
+  s_6429439dfa8e09::t_a46290a139aaca 215-220,379-384,535,541,555-566,571,577,595,629,667,671,679,683,693-698,703,901-906,959-1012
+lib/core/messages.poku.js
+  s_6429439dfa8e09::t_ce9d306a4fb893 41,67,95-96,117,151,160-168
+lib/core/pluginRun.js
+  s_6429439dfa8e09::t_bd9c60ab73f61a 11-12,146,158,161-162,165,167-179
+lib/core/toolOutput.js
+  s_6429439dfa8e09::t_fe3eedea9cd02b 1-44
+lib/core/toolOutput.poku.js
+  s_6429439dfa8e09::t_04d6ecabe9baca 1-27
+lib/ecosystems/cmakeResolver.js
+  s_6429439dfa8e09::t_bd7716c059fbd5 30,145-149
+lib/ecosystems/ecosystems.js
+  s_6429439dfa8e09::t_db213795da931a 47,318-322,847
+lib/ecosystems/golem.js
+  s_6429439dfa8e09::t_df38f54b43502f 59,115-117,2634-2637,2725-2726,2734-2736,2844-2847,2858-2864
+lib/ecosystems/golem.poku.js
+  s_6429439dfa8e09::t_4d0a82eb5a652f 23-24,1018,1032,1034-1035,1037,1040,2823-2829,2836-2837
+lib/ecosystems/golemModules.poku.js
+  s_6429439dfa8e09::t_5a90a10fdf7e9a 17-18,75,78-82,182,249,277-278,289-290
+lib/ecosystems/kosi.js
+  s_6429439dfa8e09::t_3c73ebdcced0c9 23,29,344-353,364-371,425-428,438-445,473-476,574-578
+lib/ecosystems/kosi.poku.js
+  s_6429439dfa8e09::t_52bccd6c720ec0 23,1400-1404
+lib/ecosystems/parsers-bazel.js
+  s_6429439dfa8e09::t_28e0d834f63425 2-3,71-74,186-191
+lib/ecosystems/parsers-blood.js
+  s_6429439dfa8e09::t_06ef6cfa5dfc0f 6,11,647-652
+lib/ecosystems/parsers-crystal.js
+  s_6429439dfa8e09::t_5cad17f57fa0a5 3-4,177-182
+lib/ecosystems/parsers-dotnet.js
+  s_6429439dfa8e09::t_85d20696ab7e6b 33,614-618,995-999,1898-1902,1913-1917,2822-2826,3127-3131
+lib/ecosystems/parsers-elm.js
+  s_6429439dfa8e09::t_acc7fcddbcc9ee 12,14,861-866
+lib/ecosystems/parsers-gleam.js
+  s_6429439dfa8e09::t_9f8b9b38b5e5c5 3,5,41-46,81-86
+lib/ecosystems/parsers-julia.js
+  s_6429439dfa8e09::t_7f081943caa1b0 3,5,266-271
+lib/ecosystems/parsers-lua.js
+  s_6429439dfa8e09::t_5334a38fc9634e 3-4,151-156
+lib/ecosystems/parsers-misc.js
+  s_6429439dfa8e09::t_4dec051aeed6ed 38,59,149-152,154,4039-4040,4090-4093,4095,5101-5106,6052-6057,6592-6597,7600-7604,7669-7673,9990,10002,10663-10668
+lib/ecosystems/parsers-misc.poku.js
+  s_6429439dfa8e09::t_c6666cda7369e6 4675-4676,6231-6237
+lib/ecosystems/parsers-nim.js
+  s_6429439dfa8e09::t_2001690f453a37 4-5,58-63,196-201
+lib/ecosystems/parsers-opam.js
+  s_6429439dfa8e09::t_4d9c5f1fe0a38f 3-4,36-41
+lib/ecosystems/parsers-perl.js
+  s_6429439dfa8e09::t_a69f475182c073 3-4,33-38,257-262
+lib/ecosystems/parsers-r.js
+  s_6429439dfa8e09::t_ad1ad405caa0fc 3-4,40-45
+lib/ecosystems/parsers-rebar.js
+  s_6429439dfa8e09::t_fd998948eeb3a2 3-4,44-49
+lib/ecosystems/parsers-rust.js
+  s_6429439dfa8e09::t_4c3bb8df6e8187 24,27,380-385,568-574,683-689,1504-1510,1512,1819-1825,1827,2040-2046,2048
+lib/ecosystems/parsers-rust.poku.js
+  s_6429439dfa8e09::t_efc6756e059de7 14,1384-1385
+lib/ecosystems/parsers-spack.js
+  s_6429439dfa8e09::t_48dfdd5a944154 3-4,40-45
+lib/ecosystems/parsers-stack.js
+  s_6429439dfa8e09::t_5cd92cbc3a2f50 3-4,262-267
+lib/ecosystems/parsers-terraform.js
+  s_6429439dfa8e09::t_1352a927953877 15,158-161
+lib/ecosystems/parsers-zig.js
+  s_6429439dfa8e09::t_205334d9de9572 3-4,52-57,86-91
+lib/ecosystems/rubyutils.js
+  s_6429439dfa8e09::t_f6426a9d63d154 25,1536
+lib/ecosystems/rusi.js
+  s_6429439dfa8e09::t_613d8253ac9788 24,1472-1475,1504-1511,1569-1575,1723-1726
+lib/ecosystems/rusi.poku.js
+  s_6429439dfa8e09::t_69e113cd4c1643 23-24,830-833,836-837,839,842-847,875,886,888-889,891,1322-1326,1434-1438
+lib/ecosystems/scalasem.js
+  s_6429439dfa8e09::t_52d5d832a9c568 24,34,463-467,658-661,665-666,685-688
+lib/ecosystems/scalasem.poku.js
+  s_6429439dfa8e09::t_1f9673831ff57e 24,29,87,91-95
+lib/ecosystems/scalasemRuntime.poku.js
+  s_6429439dfa8e09::t_949f20dacccb6a 11-12,49-53
+lib/ecosystems/tea.js
+  s_6429439dfa8e09::t_124549bf6af75d 20,22,298-301,407-410,435-438,445-448,531,756,800-801
+lib/ecosystems/tea.poku.js
+  s_6429439dfa8e09::t_bf428aabfbc355 7,613-615
+lib/ecosystems/zigResolver.js
+  s_6429439dfa8e09::t_978bf31d4106f7 9-10,223-226,228
+lib/inventory/buildToolRateLimit.js
+  s_6429439dfa8e09::t_f5d40b85fbe846 4,167,169-170,172
+lib/inventory/cdxrs.js
+  s_6429439dfa8e09::t_e654a86f7e652e 36-37,390,394,399-402,418,432,437,452,468-469,582-583,594,603,614-615,634-641,657
+lib/inventory/deps.js
+  s_6429439dfa8e09::t_a20938657acedb 30,34,198-201,203,1162-1164
+lib/inventory/dosai.js
+  s_6429439dfa8e09::t_a88d3ab33e11e9 41,47,1184-1192,1194,1390-1408,1633-1638,1647,1660-1661
+lib/inventory/dosai.poku.js
+  s_6429439dfa8e09::t_8cc84ec4cca817 22-23,1389-1393,1397-1403,3025,3049-3051,3053-3054,3056-3057
+lib/inventory/envcontext.js
+  s_6429439dfa8e09::t_1d96bda3fca91c 67,73,75,1684,1829-1838,1840,1973,2042-2047,2323-2328,2384-2389,2408,2432-2433,2447-2450,2483-2487,2666-2667,2671-2672,2674-2675,2677-2682,2684,2686-2694,3285
+lib/inventory/sbomDocument.js
+  s_6429439dfa8e09::t_17e7cc4d14eb80 25,440,447,456-459,467-470,492-495,513-516,766-771
+lib/inventory/source.js
+  s_6429439dfa8e09::t_e013de95200c1c 34,38,341,344,1635-1640,3481-3486
+lib/inventory/source.poku.js
+  s_6429439dfa8e09::t_d17f2e52893f32 10-12,1242,1254,1273-1285,1287,1290
+lib/inventory/source.redirect.poku.js
+  s_6429439dfa8e09::t_6c002dab163b19 7,156
+lib/server/server.js
+  s_6429439dfa8e09::t_c21e66441a0392 27,1189-1191
+package.json
+  s_6429439dfa8e09::t_54e2fdc2a1e953 128-129
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "bb2123b420d92eb5d4bd311c7136f91dabca8f45",
+  "prompts": {},
+  "sessions": {
+    "s_6429439dfa8e09": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "70da418f-1632-407f-8af9-367f20200ffc",
+        "model": "unknown"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}

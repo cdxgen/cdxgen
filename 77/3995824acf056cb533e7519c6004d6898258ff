@@ -1,0 +1,27 @@
+lib/core/messages.js
+  s_6429439dfa8e09::t_8d6c322b14b5fc 374
+.agents/skills/sbom-fidelity-loop/SKILL.md
+  s_6429439dfa8e09::t_fdf6cd4bdd7fb6 296-297
+agent-plugin/skills/sbom-fidelity-loop/SKILL.md
+  s_6429439dfa8e09::t_12e8b005753b8e 296-297
+contrib/console-calls-baseline.json
+  s_6429439dfa8e09::t_035b7f90a8a4aa 9
+docs/MESSAGES.md
+  s_6429439dfa8e09::t_e3282e1deaada2 398
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "773995824acf056cb533e7519c6004d6898258ff",
+  "prompts": {},
+  "sessions": {
+    "s_6429439dfa8e09": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "70da418f-1632-407f-8af9-367f20200ffc",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
