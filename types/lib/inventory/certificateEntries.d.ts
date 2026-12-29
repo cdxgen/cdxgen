@@ -1,6 +1,11 @@
 export declare const OID_SIGNED_DATA = "1.2.840.113549.1.7.2";
 export declare const OID_PKCS7_DATA = "1.2.840.113549.1.7.1";
 /**
+ * The finite-field Diffie-Hellman key algorithms: dhKeyAgreement of PKCS#3 and
+ * dhpublicnumber of X9.42 (RFC 3279 section 2.3.3).
+ */
+export declare const DH_KEY_OIDS: Set<string>;
+/**
  * Find PEM blocks anywhere in a text, the way trustinspector does: a BEGIN
  * marker, the END marker with the same label, and no other BEGIN in
  * between. A BEGIN without its END is skipped and the scan goes on after it.
@@ -105,6 +110,15 @@ export declare function derEntries(bytes: Buffer): object[] | undefined;
  * @returns {string|undefined} container format
  */
 export declare function sniffDerContainer(der: Buffer): string | undefined;
+/**
+ * Whether the element tags are those of a PKCS#1 RSAPrivateKey (RFC 8017
+ * appendix A.1.2): nine INTEGERs, and after them the SEQUENCE of further
+ * primes when the key has more than two.
+ *
+ * @param {number[]} tags tags of the elements inside the outer SEQUENCE
+ * @returns {boolean} true for an RSA private key
+ */
+export declare function isRsaPrivateKeyTags(tags: number[]): boolean;
 /**
  * Name a DER private key from the tags of its outer elements, never from
  * its contents: PKCS#1 RSAPrivateKey (nine INTEGERs), the DSA variant (six
