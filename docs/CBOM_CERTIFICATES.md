@@ -690,9 +690,29 @@ certificate depends on when its signature verifies), the signature algorithm,
 `cdx:crypto:ssh:certificateType` (`user` or `host`), and the validity. A start
 of zero states no `notValidBefore`; an end of 2^64 - 1 states no
 `notValidAfter` and sets `cdx:crypto:ssh:certificateNeverExpires`. It has no
-subject or issuer name, and the key id, principals, critical options,
-extensions and serial number are never read, because they name people and
-hosts.
+subject or issuer name. The critical options, extensions and serial number are
+never read.
+
+The key ID is in `cdx:crypto:ssh:keyId` and each principal in a
+`cdx:crypto:ssh:principal` property, so the BOM holds the names of the people
+and hosts the certificate was issued to. Treat it accordingly when you share
+it. The first 50 distinct principals are listed, and
+`cdx:crypto:ssh:principalCount` states how many there are. The CA chooses these
+bytes, so a name longer than 256 characters is cut and ends in
+`... (truncated)`, credentials are redacted, and characters that are invisible
+or change how text is displayed are written as escapes.
+
+A `principalCount` of `0` states only that the list is empty. What that allows
+depends on the software that checks the certificate. `PROTOCOL.certkeys` of
+OpenSSH 9.9 says that such a certificate is valid for any principal of its
+type. OpenSSH 10.3 and later refuse it, for users and for hosts, and earlier
+versions of sshd already refused it for a CA of `TrustedUserCAKeys` while they
+accepted it for a CA of `authorized_keys`.
+
+The audit rules `CBC-001` and `CBC-002` name such a certificate by its kind,
+key ID (or its type when the key ID is empty), first three principals and file,
+and `CBC-011`, `CBC-012` and `CBC-013` leave it out, because Chrome never
+validates it.
 
 The CA signature is checked with `node:crypto`. A signature that verifies gives
 `cdx:crypto:issuerSpkiSha256` (`cdx:crypto:issuerKeyBlobSha256` when the CA key
@@ -700,8 +720,8 @@ has no SPKI). One that cannot be checked, such as a composite signature, gives
 `cdx:crypto:unverifiedIssuerSpkiSha256` or
 `cdx:crypto:unverifiedIssuerKeyBlobSha256`. One that does not verify gives no
 issuer link and the parse issue `invalid-signature`. A certificate that is
-truncated, has bytes left over, or names a certificate as its CA key is one
-OpenSSH refuses to load, and gives nothing. A key revocation list is binary and
+truncated, has bytes left over, has a malformed principal list, or names a
+certificate as its CA key is one OpenSSH refuses to load, and gives nothing. A key revocation list is binary and
 is not read.
 
 A standalone ML-DSA key has the SPKI of RFC 9881, so it is the same component
@@ -797,7 +817,7 @@ first.
 | `CBC-010`           | a certificate carrying a HashML-DSA public key, which RFC 9881 section 8.3 forbids in X.509                                                                                    |
 | `CBC-011`           | a CA certificate whose key is ECDSA P-256, which Chrome stops trusting on 15 March 2027                                                                                        |
 | `CBC-012`           | a host trust store holding a CA certificate whose key is ECDSA P-256                                                                                                           |
-| `CBC-013`           | a certificate issued under an ECDSA P-256 CA key, matched by `issuerSpkiSha256` or `authorityKeyId`                                                                            |
+| `CBC-013`           | an X.509 certificate issued under an ECDSA P-256 CA key, matched by `issuerSpkiSha256` or `authorityKeyId`                                                                            |
 
 The source-analysis rules `CBS-001` to `CBS-006` and the TLS, SSH, IPsec, and
 Secure Boot configuration rules `CBS-007` to `CBS-013` fire from the same

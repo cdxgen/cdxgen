@@ -23,5 +23,6 @@ the key with `node:crypto`, checks that its public half is the one in the file
 and signs with it, so the files agree with FIPS 204. No independent SSH tool
 confirms the layout, and cdxgen never reads a private section.
 
-The principals, key ids, critical options, extensions, comments and private
-sections are sentinels that no output may hold.
+The critical options, extensions, serial numbers, comments and private sections
+are sentinels that no output may hold. The key ids and principals are sentinels
+that only their own BOM properties may hold.
