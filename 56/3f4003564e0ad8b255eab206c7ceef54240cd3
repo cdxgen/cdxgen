@@ -1,0 +1,28 @@
+lib/core/runSummary.js
+  s_6429439dfa8e09::t_21c13c31c18af6 370
+lib/core/notes.poku.js
+  s_6429439dfa8e09::t_09c1494ecd0760 92-103
+docs/PROGRESS_EVENTS.md
+  s_6429439dfa8e09::t_09c1494ecd0760 36,43
+lib/core/notes.js
+  s_6429439dfa8e09::t_09c1494ecd0760 24-28,101
+  s_6429439dfa8e09::t_21c13c31c18af6 50,61,72,136
+lib/core/progress.js
+  s_6429439dfa8e09::t_21c13c31c18af6 115
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "563f4003564e0ad8b255eab206c7ceef54240cd3",
+  "prompts": {},
+  "sessions": {
+    "s_6429439dfa8e09": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "70da418f-1632-407f-8af9-367f20200ffc",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
