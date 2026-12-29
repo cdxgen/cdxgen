@@ -1,0 +1,29 @@
+docs/PROJECT_TYPES.md
+  s_82382dcedd2a4e::t_803fe332b311f7 132
+lib/cli/managedBom.js
+  s_82382dcedd2a4e::t_ef0544fd316c1b 77,3954-3961,3975
+lib/cli/managedBomDotnet.poku.js
+  s_82382dcedd2a4e::t_284e44e2501643 34-35,150-173,205-208,309-310,340-478
+lib/ecosystems/parsers-dotnet.js
+  s_82382dcedd2a4e::t_75c06e24dbd54d 10,24,967-968,1019-1023,1040-1047,1122-1167,1175-1178,1227,1274-1275,1311-1314,1327-2157,2160-2369,2371-2373,2375,2377-2379,2381-2387,2389-2470,2472-2595,2870-2871,2874-2875,2877,2881,2900,3027-3030,3045,3087-3091,3101-3108,3121,3143-3165,3171-3173,3177-3178,3180-3181,3376-3377,3385,3392,3457-3460
+lib/ecosystems/parsers-dotnet.poku.js
+  s_82382dcedd2a4e::t_ac9106078feb26 10,25-26,2234-2237,2773-2983
+types/lib/ecosystems/parsers-dotnet.d.ts
+  s_82382dcedd2a4e::t_f8745c048c0d0d 171-172,181-233,236-239,350-353,361
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "a5beced03c565d88c764840200ad08b60e57db22",
+  "prompts": {},
+  "sessions": {
+    "s_82382dcedd2a4e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ae8644f2-24a4-458f-a9ca-e78f7be7f8e4",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
