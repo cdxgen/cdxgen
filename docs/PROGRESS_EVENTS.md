@@ -33,14 +33,14 @@ Every event has a `type` and `ts`, the time it was published as an ISO 8601 stri
 | `step.updated`  | `id`, `detail`, `tool`, `done`, `total`, `unit`                       | Something changed in a running step                          |
 | `step.finished` | `id`, `name`, `outcome`, `components`, `elapsedMs`, `reason`          | A step ended                                                 |
 | `scan.updated`  | `done`, `total`                                                       | Paths scanned, in a scan of many paths such as an image      |
-| `note`          | `kind`, `severity`, `ecosystem`, `subject`, `message`, `action`       | Something the reader should know                             |
+| `note`          | `kind`, `code`, `severity`, `ecosystem`, `subject`, `message`, `action`       | Something the reader should know                             |
 | `bom.written`   | `path`, `format`, `specVersion`, `components`, `outcome`, `elapsedMs` | A BOM was written; without `path` it went to standard output |
 
 The `outcome` of a step is `ok`, `empty` (it ran and found nothing), `failed` or `skipped`. The `outcome` of a BOM is `ok`, `partial`, `failed` or `empty`. The `severity` of a note is `info`, `warning`, `error` or `security`. `elapsedMs` is in milliseconds. `tool` names a build tool and at most its subcommand, for example `gradle dependencies`.
 
 A scan of many paths publishes `step.started` and `step.finished` once for each path, with the same `id`. Add up `components` and `elapsedMs` by `id`, and treat the step as failed if any path failed.
 
-A `note` event is published every time a note is recorded, including the repeats that the terminal folds into one line. `kind` is a stable identifier to group by; `message` is written for people and may be reworded.
+A `note` event is published every time a note is recorded, including the repeats that the terminal folds into one line. `kind` is a stable identifier to group by; `code` is present when the message is in the catalogue of messages; `message` is written for people and may be reworded.
 
 ## JSON log records
 
