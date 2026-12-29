@@ -162,6 +162,16 @@ export declare function createRepositorySourceComponent(entry: any): {
 export declare function uniqueRepositoryEntries(entries: any): any[];
 export declare function normalizeLocalRepositoryReference(value: any): string | undefined;
 /**
+ * On a root with a merged /usr, /lib and its siblings are links into /usr. A
+ * package may still list /lib/x while the scan finds the file as /usr/lib/x,
+ * or the other way round.
+ *
+ * @param {string} basePath extracted root
+ * @returns {(filePath: string) => string|undefined} the other name of a
+ *   root-relative path, when it has one
+ */
+export declare function createMergedUsrAlias(basePath: string): (filePath: string) => string | undefined;
+/**
  * Merge package-owned services that share a bom-ref into one service whose
  * properties are the union of theirs, first occurrence first.
  *
