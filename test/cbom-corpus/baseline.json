@@ -181,22 +181,6 @@
     {
       "case": "csharp-bcl",
       "variant": "default",
-      "type": "partial",
-      "key": "alg-ecdsa-p384-program-cs-23",
-      "detail": "curve: expected P384, found none; name: expected ECDSAP384, found ECDSA",
-      "reason": "dosai 5.1.0 states no curve."
-    },
-    {
-      "case": "csharp-bcl",
-      "variant": "default",
-      "type": "partial",
-      "key": "alg-rsa-3072-program-cs-22",
-      "detail": "name: expected RSA3072, found RSA; oid: expected 1.2.840.113549.1.1.1, found 2.5.8.1.1; parameterSet: expected 3072, found none",
-      "reason": "dosai 5.1.0 states no key size, so cdxgen gives the bare RSA name the OID of the unsized key."
-    },
-    {
-      "case": "csharp-bcl",
-      "variant": "default",
       "type": "source",
       "key": "alg-aes-256-gcm-program-cs-16",
       "detail": "expected literal, found none",
