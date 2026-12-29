@@ -265,6 +265,18 @@ export declare function getInheritedPackageReferences(projFile: string, cache?: 
  */
 export declare function dotnetArtifactsAssetsFile(projFile: string, cache?: Object, scanRoot?: string): string | undefined;
 /**
+ * The restore output of the projects below a directory that sits outside it, as
+ * with the artifacts output layout and a scan of one project folder. dosai
+ * looks for restore output only below the directory it analyzes, so these files
+ * have to be named to it.
+ *
+ * @param {string} dir Directory being analyzed
+ * @param {Object} [options] CLI options
+ * @param {Object} [cache] Per-scan props cache
+ * @returns {string[]} Paths of project.assets.json files
+ */
+export declare function outsideDotnetRestoreOutputs(dir: string, options?: Object, cache?: Object): string[];
+/**
  * Parse a Directory.Packages.props file and return the package versions it declares
  * centrally via NuGet Central Package Management.
  *
