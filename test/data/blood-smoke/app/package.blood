@@ -1,0 +1,16 @@
+/// Fixture program.
+///
+/// Dep { name: "commented", source: .Blood }
+Package {
+    name: "app"
+    version: "0.2.0"
+    entry: "app.main"
+    caps: [.Clock, .Fs, .Net, .Process, .Random, .Scheduler, .Stdio]
+    test_caps: []
+    deps: [
+        Dep { name: "shared", source: .Path { path: "../shared" }, caps: [] }
+        Dep { name: "http", source: .Blood, caps: [.Clock, .Fs, .Net, .Process, .Random, .Scheduler] }
+        Dep { name: "humanize", source: .Git { url: "https://github.com/infinitytmbots/humanize.blood", tag: "v0.1.3" }, caps: [] }
+    ]
+    test_deps: [Dep { name: "verify", source: .Blood }]
+}

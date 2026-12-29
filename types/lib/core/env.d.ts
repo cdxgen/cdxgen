@@ -183,6 +183,7 @@ export declare const PROJECT_TYPE_ALIASES: {
     scala: string[];
     nix: string[];
     zig: string[];
+    blood: string[];
     gleam: string[];
     caxa: string[];
     asar: string[];
