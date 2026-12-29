@@ -573,6 +573,8 @@ cdxgen -t js -o - . | jq '.components | length'
 | `--color=always\|never\|auto` | `CDXGEN_COLOR`, `NO_COLOR`, `FORCE_COLOR`           | Color control                                           |
 | `--log-format=json`           | `CDXGEN_LOG_FORMAT=json`                            | NDJSON records to stderr; disables the live region      |
 |                               | `CDXGEN_UNICODE=false`                              | Use ASCII markers and spinner instead of unicode glyphs |
+|                               | `CDXGEN_PLAIN=true`                                 | Plain mode: one line per event, nothing redrawn         |
+|                               | `CDXGEN_TERMINAL_FEATURES=false`                    | No tab progress, links or synchronized output           |
 
 When both a flag and its env equivalent are set, the **env var wins** so
 existing CI configurations keep working unchanged.
@@ -588,6 +590,61 @@ single static summary line and no ANSI escape byte is written.
 Unicode glyphs (the braille spinner and the `✔`/`✖`/`→` markers) are used
 everywhere except legacy Windows consoles, which are detected by the absence of
 `WT_SESSION`. Set `CDXGEN_UNICODE=true` or `false` to override the guess.
+
+While the live region is on, a worker thread draws it, so it keeps moving while
+cdxgen waits for a build tool such as Maven, Gradle, Go or npm. Where a worker
+cannot start, for example under `node --permission` without `--allow-worker`,
+cdxgen draws on the main thread and the region stands still during such waits.
+The region is cleared while a child process writes to the terminal itself, and
+on exit, Ctrl-C and errors.
+
+### Plain mode and screen readers
+
+A screen reader reads out every redrawn line, so an animated spinner is noise.
+Set `CDXGEN_PLAIN=true` to get plain mode: cdxgen prints one line when a step
+starts and one when it ends, and never moves the cursor back over a line or
+redraws it. Each outcome has its own character as well as its own colour
+(`✔` success, `✖` failure, `→` skipped, or `+`, `x` and `~` with
+`CDXGEN_UNICODE=false`). Screen readers often announce the ASCII characters more
+predictably, and `NO_COLOR=1` removes colour. These settings help readers who
+prefer less motion too.
+
+### Terminal features
+
+In an interactive run cdxgen can show progress on the terminal tab or taskbar
+(OSC 9;4), turn paths it wrote into links (OSC 8) and draw each frame at once
+(synchronized output, mode 2026). A terminal gets a sequence only when its own
+documentation says it understands it:
+
+| Terminal (how it is recognised)              | Tab progress     | Links            | Synchronized output          |
+| -------------------------------------------- | ---------------- | ---------------- | ---------------------------- |
+| Windows Terminal (`WT_SESSION`)              | yes [1]          | yes [2]          | yes, from 1.23.20211.0 [3]   |
+| iTerm2 (`TERM_PROGRAM=iTerm.app`)            | from 3.6.6 [4]   | from 3.1 [5]     | when `TERM_FEATURES` has `Sy` [6] |
+| Ghostty (`TERM_PROGRAM=ghostty`)             | from 1.2.0 [7]   | yes [8]          | yes [9]                      |
+| VS Code terminal (`TERM_PROGRAM=vscode`)     | from 1.97 [10]   | from 1.89 [11]   | from 1.108 [12]              |
+| GNOME Terminal and other VTE (`VTE_VERSION`) | no               | from 0.50 [13]   | no                           |
+
+Windows Terminal names no version, and one that predates synchronized output
+ignores the sequence. VS Code shows the progress only when `${progress}` is part
+of its tab title or description setting. Any other terminal receives none of
+these sequences, and neither does any terminal inside tmux or screen, or output
+that is not a terminal. Over SSH the variables above are usually not passed on,
+so the features stay off. Set `CDXGEN_TERMINAL_FEATURES=false` to turn them
+off.
+
+[1]: https://learn.microsoft.com/en-us/windows/terminal/tutorials/progress-bar-sequences
+[2]: https://devblogs.microsoft.com/commandline/windows-terminal-preview-1-4-release/
+[3]: https://github.com/microsoft/terminal/releases/tag/v1.23.20211.0
+[4]: https://iterm2.com/downloads/stable/iTerm2-3_6_6.changelog
+[5]: https://iterm2.com/downloads/stable/iTerm2-3_1_0.changelog
+[6]: https://iterm2.com/feature-reporting/
+[7]: https://ghostty.org/docs/install/release-notes/1-2-0
+[8]: https://ghostty.org/docs/vt/osc/8
+[9]: https://ghostty.org/docs/help/synchronized-output
+[10]: https://code.visualstudio.com/updates/v1_97
+[11]: https://code.visualstudio.com/updates/v1_89
+[12]: https://github.com/microsoft/vscode-docs/blob/main/release-notes/v1_108.md
+[13]: https://gist.github.com/egmontkob/eb114294efbcd5adb1944c9f3cb5feda
 
 ## Purl source resolution
 
