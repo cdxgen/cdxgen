@@ -59,7 +59,8 @@ export declare function collectSourceCryptoComponents(src: string, options?: obj
 /**
  * Build cryptographic-asset components from dosai crypto analysis output,
  * mapping detected algorithms, operations, and key materials into CycloneDX
- * components.
+ * components. RSA, DSA and elliptic-curve keys are separate components for
+ * each size or curve the source states; a use without one stays unsized.
  *
  * @param {string} src Path to the source directory used for evidence attribution.
  * @param {object} [options] Collection options forwarded to the analyzer and evidence normalizer.
@@ -79,9 +80,9 @@ export declare const FLOW_CIPHER_MODES: Set<string>;
  * registry entry, using the hints the rest of the flow states (an
  * `init(256)`, a `modes.GCM`). A mode hint applies only to a block or AE
  * cipher whose name states no mode of its own, a symmetric size only to a
- * symmetric cipher and an asymmetric size only to an RSA or Diffie-Hellman
- * key. Returns undefined when the candidate names no algorithm, or only an
- * unsized generic one.
+ * symmetric cipher and an asymmetric size only to an RSA, DSA, Diffie-Hellman
+ * or elliptic-curve key. Returns undefined when the candidate names no
+ * algorithm, or only an unsized generic one.
  *
  * @param {string} raw Candidate name as the flow writes it
  * @param {Object} [hints] Flow hints
@@ -89,6 +90,7 @@ export declare const FLOW_CIPHER_MODES: Set<string>;
  * @param {number} [hints.asymmetricKeySize] Key size an asymmetric key generator states (`KeyPairGenerator.initialize(2048)`)
  * @param {string} [hints.mode] Cipher mode a sibling node states
  * @param {string} [hints.curve] Elliptic curve a sibling node states
+ * @param {string} [hints.keyPairAlgorithm] Algorithm of the KeyPairGenerator in the flow; a size it states belongs to that algorithm only
  * @returns {Object|undefined} Parsed algorithm identity
  */
 export declare function resolveFlowAlgorithmName(raw: string, hints?: {
@@ -96,6 +98,7 @@ export declare function resolveFlowAlgorithmName(raw: string, hints?: {
     asymmetricKeySize?: number;
     mode?: string;
     curve?: string;
+    keyPairAlgorithm?: string;
 }): Object | undefined;
 /**
  * The candidate algorithm strings of one flow node: its quoted literals,
@@ -113,17 +116,19 @@ export declare function flowAlgorithmCandidates(code: string): string[];
  * (`kg.init(256)` is a symmetric key, `kpg.initialize(2048)`,
  * `key_size=2048`, `private_key_bits => 1024`, `RSA_generate_key_ex(r,
  * 1024)` and `RSA.new(1024)` an asymmetric one), a cipher mode
- * (`modes.GCM(iv)`, PyCryptodome's `AES.MODE_GCM`) and an elliptic curve. A
- * fact stated inconsistently inside one flow is not used.
+ * (`modes.GCM(iv)`, PyCryptodome's `AES.MODE_GCM`), an elliptic curve and the
+ * algorithm of a Java KeyPairGenerator. A fact stated inconsistently inside
+ * one flow is not used.
  *
  * @param {string[]} codes Flow node codes
- * @returns {{symmetricKeySize: number|undefined, asymmetricKeySize: number|undefined, mode: string|undefined, curve: string|undefined}} Hints
+ * @returns {{symmetricKeySize: number|undefined, asymmetricKeySize: number|undefined, mode: string|undefined, curve: string|undefined, keyPairAlgorithm: string|undefined}} Hints
  */
 export declare function flowAlgorithmHints(codes: string[]): {
     symmetricKeySize: number | undefined;
     asymmetricKeySize: number | undefined;
     mode: string | undefined;
     curve: string | undefined;
+    keyPairAlgorithm: string | undefined;
 };
 /**
  * The operations a flow's nodes name by their call verbs: cipher init

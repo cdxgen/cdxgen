@@ -102,4 +102,22 @@ export declare function collectNativeExtensions(basePath: string, excludePaths?:
  * @returns {number} how many components were marked
  */
 export declare function markOsInstalledLanguagePackages(components: Object[], ownerByPath: Map<string, string> | undefined, rootDir?: string): number;
+/**
+ * Name the OS package that installed the files of cryptographic assets, such
+ * as the CA bundle python3-botocore ships. One asset is often found in files of
+ * several packages and in files that no package owns, so the owner is stated
+ * for each occurrence, as `installedBy=<bom-ref>` in its `additionalContext`.
+ * The component gets `cdx:os:installedBy`, once per package, only when a
+ * package owns every place it was found in. Run it after duplicates merge.
+ *
+ * Only absolute locations are looked up: a relative one does not say which
+ * directory of the root it starts from.
+ *
+ * @param {Object[]} components BOM components, mutated in place
+ * @param {Map<string, string>|undefined} ownerByPath root-relative file path to
+ *   owning OS package bom-ref
+ * @param {string} [rootDir] extracted root, stripped from absolute locations
+ * @returns {number} how many occurrences were given an owner
+ */
+export declare function markOsInstalledCryptoAssets(components: Object[], ownerByPath: Map<string, string> | undefined, rootDir?: string): number;
 //# sourceMappingURL=osPackageResolver.d.ts.map
