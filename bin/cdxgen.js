@@ -53,7 +53,10 @@ import {
   detectRoutesForRun,
   registerScanTargets,
 } from "../lib/cli/packageRun.js";
+import { buildRunFacts, createRunCollector } from "../lib/cli/runFacts.js";
+import { createBoardModel, reduceBoard } from "../lib/core/board.js";
 import { closeLedger } from "../lib/core/buildLedger.js";
+import { reportRun, setupCommandUi } from "../lib/core/commandUi.js";
 import {
   getDeferredFailures,
   INTROSPECTION_FAILURE_EXIT_CODE,
@@ -67,12 +70,14 @@ import {
   selfExecutablePath,
 } from "../lib/core/invocation.js";
 import { TRACE_MODE, thoughtEnd, thoughtLog } from "../lib/core/logger.js";
+import { getNoteGroups } from "../lib/core/notes.js";
 import {
   createPackagePolicy,
   withPackagePolicy,
 } from "../lib/core/packagePolicy.js";
 import { isStandaloneExecutable } from "../lib/core/packagesRoot.js";
 import { resolveSourcePathArgument } from "../lib/core/pluginRun.js";
+import { emitProgress, onProgress } from "../lib/core/progress.js";
 import {
   PROJECT_CONFIG_FILENAMES,
   sanitizeProjectConfig,
@@ -80,11 +85,7 @@ import {
 import { isSecureModeActive } from "../lib/core/projectTooling.js";
 import { sanitizeBomUrl } from "../lib/core/propertySanitizer.js";
 import { escapeControlCharacters } from "../lib/core/text.js";
-import {
-  ui as defaultUi,
-  installConsoleShim,
-  restoreConsole,
-} from "../lib/core/ui.js";
+import { ui as defaultUi } from "../lib/core/ui.js";
 import { parse as _load } from "../lib/core/yaml.js";
 import { fetchPomXmlAsJson } from "../lib/ecosystems/ecosystems.js";
 import {
@@ -145,6 +146,7 @@ import {
   refreshRenderedBom,
 } from "../lib/inventory/cyclonedx20.js";
 import {
+  buildEnvironmentAuditLine,
   displaySelfThreatModel,
   printActivitySummary,
   printDependencyTree,
@@ -186,6 +188,7 @@ import {
 import { executeOsQuery } from "../lib/managers/binary.js";
 import { getBomWithOras } from "../lib/managers/oci.js";
 import { applyInternalPackageProperties } from "../lib/stages/postgen/internalPackages.js";
+import { resolveIntrospectionReportPaths } from "../lib/stages/postgen/introspection/emit.js";
 import { postProcess } from "../lib/stages/postgen/postgen.js";
 import { convertCycloneDxToSpdx } from "../lib/stages/postgen/spdxConverter.js";
 import { auditEnvironment } from "../lib/stages/pregen/envAudit.js";
@@ -725,33 +728,9 @@ for (const outputFile of Object.values(outputPlan.outputs)) {
     }
   }
 }
-// Configure the live-region UI from the parsed flags, then install the console
-// shim so every existing console.log call site lands on the diagnostic stream
-// (stderr) above the live region. Env equivalents keep working and win when
-// both are set (resolved inside ui.configure).
-{
-  // Verbosity ladder: 0 silent, 1 normal, 2 verbose, 3 debug. `undefined` means
-  // no flag was given, leaving the env vars to decide.
-  let flagLevel;
-  if (args.quiet) {
-    flagLevel = 0;
-  } else if (args.verbose >= 2) {
-    flagLevel = 3;
-  } else if (args.verbose >= 1) {
-    flagLevel = 2;
-  }
-  const colorByFlag = { always: true, never: false };
-  defaultUi.configure({
-    level: flagLevel,
-    format: args.logFormat,
-    noProgress: args.progress === false,
-    color: colorByFlag[args.color],
-  });
-  installConsoleShim(defaultUi);
-  // Restore the original console when the process exits so post-IIFE output
-  // (and any atexit hooks) uses the real streams.
-  process.once("exit", restoreConsole);
-}
+// Set up the console from the parsed flags, so that every console call lands on
+// the diagnostic stream. Environment variables win over the flags.
+setupCommandUi(args);
 // HBOM validation (side-effects that must stay in the CLI entry point)
 try {
   ensureNoMixedHbomProjectTypes(options.projectType);
@@ -1437,6 +1416,113 @@ const writeCycloneDxOutput = (jsonFile, bomJson, options) => {
   return result;
 };
 
+const runStartedAt = Date.now();
+const runCollector = createRunCollector();
+
+// The outputs this run has written, each with its own line in the summary.
+const writtenOutputs = [];
+
+/** The title of the scan board, in the name of the invoked command. */
+function scanTitleFor(source) {
+  const shown = getSourceLabel(source);
+  return invokedCommandName === "cdxgen"
+    ? `Scanning ${shown}`
+    : `${invokedCommandName}: scanning ${shown}`;
+}
+
+/** Keep the board up to date and the facts for the summary. */
+function followBoard(collector) {
+  let model = createBoardModel();
+  return onProgress((event) => {
+    collector.listen(event);
+    if (defaultUi.interactive && defaultUi.level >= 1) {
+      model = reduceBoard(model, event);
+      if (model.title || model.steps.length) {
+        defaultUi.setBoard(model);
+      }
+    }
+  });
+}
+
+/** Add an output to the summary once it exists. */
+function recordOutput(label, file, detail) {
+  writtenOutputs.push({
+    label,
+    path: file ? resolve(file) : undefined,
+    detail,
+  });
+}
+
+/** Whether a file was written by this run. */
+function writtenByThisRun(file) {
+  try {
+    return fs.statSync(file).mtimeMs >= runStartedAt - 1000;
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Report the run as the last lines of the process, whichever way it ends.
+ */
+function reportAtExit(bomNSData, options) {
+  process.once("exit", (exitStatus) => {
+    // The summary is a report about the run and never changes how it ends.
+    try {
+      summarizeRun(bomNSData, options, exitStatus);
+    } catch (err) {
+      thoughtLog(`The closing summary failed: ${err?.message}`);
+    }
+  });
+}
+
+/** Print the closing summary and publish the written BOMs. */
+function summarizeRun(bomNSData, options, exitStatus) {
+  const reports = [];
+  if (options.introspect) {
+    const paths = resolveIntrospectionReportPaths(options);
+    reports.push(["Report", paths.reportPath], ["Report", paths.jsonPath]);
+  }
+  if (args.egressReport) {
+    reports.push(["Egress", args.egressReport]);
+  }
+  for (const [label, file] of reports) {
+    if (file && writtenByThisRun(file)) {
+      recordOutput(label, file);
+    }
+  }
+  const bomFile = writtenOutputs.find((output) => output.label === "BOM");
+  const facts = buildRunFacts({
+    command: invokedCommandName,
+    path: getSourceLabel(filePath),
+    options,
+    bomJson: getInternalBom(bomNSData),
+    spdxJson: bomNSData.spdxJson,
+    formats: outputPlan.formats,
+    collector: runCollector,
+    noteGroups: getNoteGroups(),
+    outputs: writtenOutputs,
+    bomFile: bomFile?.path,
+    elapsedMs: Date.now() - runStartedAt,
+    exitStatus,
+  });
+  for (const output of writtenOutputs.filter((o) =>
+    ["BOM", "SPDX"].includes(o.label),
+  )) {
+    emitProgress({
+      type: "bom.written",
+      path: output.path,
+      format: output.label === "SPDX" ? "SPDX" : "CycloneDX",
+      specVersion:
+        output.label === "SPDX" ? "3.0.1" : bomNSData.bomJson?.specVersion,
+      components: getInternalBom(bomNSData)?.components?.length || 0,
+      outcome: facts.outcome,
+      elapsedMs: facts.elapsedMs,
+    });
+  }
+  reportRun(facts);
+}
+
 /**
  * Method to start the bom creation process
  */
@@ -1446,12 +1532,17 @@ withPackagePolicy(packagePolicy, async () => {
   // Our quest to audit and check the SBOM generation environment to prevent our users from getting exploited
   // during SBOM generation.
   if (envAuditFindings?.length) {
-    printEnvironmentAuditFindings(envAuditFindings, isSecureMode);
+    const serious = envAuditFindings.some((f) =>
+      ["high", "critical"].includes(f.severity),
+    );
+    // The table is shown when asked for, and when the findings end the run.
+    if (options.envAudit || defaultUi.level >= 2 || (isSecureMode && serious)) {
+      printEnvironmentAuditFindings(envAuditFindings, isSecureMode);
+    } else {
+      console.warn(buildEnvironmentAuditLine(envAuditFindings, isSecureMode));
+    }
     // Only abort in secure mode for high or critical findings; low/medium are informational.
-    if (
-      isSecureMode &&
-      envAuditFindings.some((f) => ["high", "critical"].includes(f.severity))
-    ) {
+    if (isSecureMode && serious) {
       process.exit(1);
     }
   }
@@ -1797,16 +1888,26 @@ withPackagePolicy(packagePolicy, async () => {
     process.env.CDXGEN_FETCH_PKG_METADATA = "true";
   }
   let bomNSData;
-  const bomPhase = defaultUi.phase("Generating BOM");
+  // On a terminal a board of the scan steps takes the place of the phase and
+  // the lines of each path; --verbose keeps them. Trace consumers read phases.
+  options.scanBoard =
+    defaultUi.interactive && defaultUi.level === 1 && !TRACE_MODE;
+  options.scanTitle = scanTitleFor(filePath);
+  const offBoard = followBoard(runCollector);
+  const bomPhase = options.scanBoard
+    ? undefined
+    : defaultUi.phase("Generating BOM");
   try {
     bomNSData = (await createBom(scanTarget || srcDir, options)) || {};
-    bomPhase.succeed(
+    bomPhase?.succeed(
       `${bomNSData?.bomJson?.components?.length || 0} components`,
     );
   } catch (err) {
-    bomPhase.fail(err);
+    bomPhase?.fail(err);
     throw err;
   } finally {
+    offBoard();
+    defaultUi.setBoard(null);
     if (originalFetchPackageMetadata === undefined) {
       delete process.env.CDXGEN_FETCH_PKG_METADATA;
     } else {
@@ -2188,6 +2289,11 @@ withPackagePolicy(packagePolicy, async () => {
   };
   const spdxPayloadRefused =
     spdxValidationFailed && outputPlan.formats.has("spdx");
+  const recordStdout = (data) =>
+    recordOutput(
+      outputPlan.formats.has("spdx") && data.spdxJson ? "SPDX" : "BOM",
+      undefined,
+    );
   if (outputIsStdout) {
     if (spdxPayloadRefused) {
       console.error(
@@ -2216,6 +2322,7 @@ withPackagePolicy(packagePolicy, async () => {
         payload = result.jsonPayload;
       }
       process.stdout.write(payload);
+      recordStdout(bomNSData);
     } else if (isDryRun) {
       recordActivity({
         kind: "write",
@@ -2243,9 +2350,15 @@ withPackagePolicy(packagePolicy, async () => {
       }
       // Later consumers, such as the Dependency-Track upload, get the signed BOM.
       bomNSData.bomJson = result.bomJson;
+      recordOutput(
+        "BOM",
+        outputPlan.outputs.cyclonedx,
+        `CycloneDX ${bomNSData.bomJson.specVersion || options.specVersion}`,
+      );
       if (bomNSData.nsMapping && Object.keys(bomNSData.nsMapping).length) {
         const nsFile = `${outputPlan.outputs.cyclonedx}.map`;
         safeWriteSync(nsFile, JSON.stringify(bomNSData.nsMapping));
+        recordOutput("Map", nsFile);
       }
     } else if (isDryRun && outputPlan.outputs.cyclonedx) {
       recordActivity({
@@ -2266,6 +2379,7 @@ withPackagePolicy(packagePolicy, async () => {
           stringifyJson(bomNSData.spdxJson, options.jsonPretty),
         );
         thoughtLog(`Let's save the SPDX file to "${outputPlan.outputs.spdx}".`);
+        recordOutput("SPDX", outputPlan.outputs.spdx, "SPDX 3.0.1");
       }
     } else if (isDryRun && outputPlan.outputs.spdx) {
       recordActivity({
@@ -2282,6 +2396,7 @@ withPackagePolicy(packagePolicy, async () => {
       );
     } else if (outputPlan.formats.has("spdx") && bomNSData?.spdxJson) {
       console.log(stringifyJson(bomNSData.spdxJson, options.jsonPretty));
+      recordStdout(bomNSData);
     } else if (bomNSData.bomJson) {
       const result = signForOutput(
         bomNSData.bomJson,
@@ -2299,10 +2414,15 @@ withPackagePolicy(packagePolicy, async () => {
       }
       bomNSData.bomJson = result.bomJson;
       console.log(result.jsonPayload);
+      recordStdout(bomNSData);
     } else {
       console.log("Unable to produce BOM for", sourcePathForLogs);
       console.log("Try running the command with -t <type> or -r argument");
     }
+  }
+  // A run that wrote nothing has no summary; every exit after this point does.
+  if (writtenOutputs.length) {
+    reportAtExit(bomNSData, options);
   }
   // The reflection consumed the ledger while producing its reports, so an
   // automatic sidecar can be released and removed. An explicitly configured
@@ -2547,6 +2667,7 @@ withPackagePolicy(packagePolicy, async () => {
         process.exit(1);
       }
       protobomModule.writeBinary(bomNSData.bomJson, options.protoBinFile);
+      recordOutput("Protobuf", options.protoBinFile);
       thoughtLog("BOM file is also available in .proto format!");
     }
   }
