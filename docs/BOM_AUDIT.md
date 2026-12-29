@@ -469,6 +469,7 @@ Rules that evaluate packaged Electron `.asar` artifacts for dynamic execution, c
 | ASAR-003 | high     | Declared ASAR integrity mismatch                              |
 | ASAR-004 | high     | Embedded npm package with install-time scripts inside ASAR    |
 | ASAR-005 | high     | Electron ASAR signing metadata failed verification            |
+| ASAR-006 | high     | Opaque entry beside code that decrypts and loads WebAssembly  |
 
 Notes for reviewers:
 

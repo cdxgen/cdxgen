@@ -68,6 +68,7 @@ The `asar-archive` BOM-audit category currently focuses on:
 - `ASAR-003`: declared ASAR integrity mismatch
 - `ASAR-004`: embedded npm package with install-time scripts inside the archive
 - `ASAR-005`: Electron signing metadata present but failing ASAR header verification
+- `ASAR-006`: an entry of no recognizable format, shipped with JavaScript that decrypts data next to a WebAssembly load
 
 These rules are designed to be review-friendly:
 

@@ -148,3 +148,28 @@
       "signingScope": $prop($, 'cdx:asar:signingScope'),
       "signingVerified": $prop($, 'cdx:asar:signingVerified')
     }
+
+- id: ASAR-006
+  name: "ASAR archive decrypts data and loads WebAssembly beside an opaque entry"
+  description: "An archive that ships an entry with no recognizable format, and JavaScript that calls a decryption API next to a WebAssembly load, can run a program that is not readable in the release. When the key comes from a server, neither the publisher's users nor a scanner can tell what the program does."
+  severity: high
+  category: asar-archive
+  dry-run-support: full
+  condition: |
+    components[
+      $prop($, 'cdx:file:kind') = 'asar-archive'
+      and $propBool($, 'cdx:asar:hasOpaqueEntries') = true
+      and $listContains($propList($, 'cdx:asar:executionIndicators'), 'decrypt-near-wasm-load')
+    ]
+  location: |
+    {
+      "bomRef": $. "bom-ref",
+      "srcFile": $prop($, 'internal:SrcFile')
+    }
+  message: "ASAR archive '{{ name }}' ships opaque data and JavaScript that decrypts data next to a WebAssembly load"
+  mitigation: "List the entries with cdx:asar:opaque and the scripts with the decrypt-near-wasm-load indicator, then find out where the key comes from. Ask the publisher what the encrypted program does before approving the release."
+  evidence: |
+    {
+      "opaqueEntryCount": $prop($, 'cdx:asar:opaqueEntryCount'),
+      "executionIndicators": $prop($, 'cdx:asar:executionIndicators')
+    }
