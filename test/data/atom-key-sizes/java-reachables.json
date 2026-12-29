@@ -1,0 +1,228 @@
+[
+  {
+    "purls": [],
+    "flows": [
+      {"label": "LITERAL", "code": "RSA", "parentFileName": "src/main/java/demo/KeySizes.java", "parentClassName": "demo.KeySizes", "parentMethodName": "rsaWeak", "lineNumber": 14, "columnNumber": 57, "tags": "crypto-algorithm"},
+      {"label": "CALL", "code": "KeyPairGenerator.getInstance(\"RSA\")", "parentFileName": "src/main/java/demo/KeySizes.java", "parentClassName": "demo.KeySizes", "parentMethodName": "rsaWeak", "lineNumber": 14, "columnNumber": 45, "tags": "crypto"},
+      {"label": "IDENTIFIER", "code": "kpg.initialize(1024)", "parentFileName": "src/main/java/demo/KeySizes.java", "parentClassName": "demo.KeySizes", "parentMethodName": "rsaWeak", "lineNumber": 15, "columnNumber": 5, "tags": "crypto"},
+      {"label": "IDENTIFIER", "code": "kpg.generateKeyPair()", "parentFileName": "src/main/java/demo/KeySizes.java", "parentClassName": "demo.KeySizes", "parentMethodName": "rsaWeak", "lineNumber": 16, "columnNumber": 12, "tags": "crypto"},
+      {"label": "CALL", "code": "kpg.generateKeyPair()", "parentFileName": "src/main/java/demo/KeySizes.java", "parentClassName": "demo.KeySizes", "parentMethodName": "rsaWeak", "lineNumber": 16, "columnNumber": 16, "tags": "crypto, crypto-generate"}
+    ]
+  },
+  {
+    "purls": [],
+    "flows": [
+      {"label": "LITERAL", "code": "RSA", "parentFileName": "src/main/java/demo/KeySizes.java", "parentClassName": "demo.KeySizes", "parentMethodName": "rsaStrong", "lineNumber": 20, "columnNumber": 57, "tags": "crypto-algorithm"},
+      {"label": "CALL", "code": "KeyPairGenerator.getInstance(\"RSA\")", "parentFileName": "src/main/java/demo/KeySizes.java", "parentClassName": "demo.KeySizes", "parentMethodName": "rsaStrong", "lineNumber": 20, "columnNumber": 45, "tags": "crypto"},
+      {"label": "IDENTIFIER", "code": "kpg.initialize(2048)", "parentFileName": "src/main/java/demo/KeySizes.java", "parentClassName": "demo.KeySizes", "parentMethodName": "rsaStrong", "lineNumber": 21, "columnNumber": 5, "tags": "crypto"},
+      {"label": "IDENTIFIER", "code": "kpg.generateKeyPair()", "parentFileName": "src/main/java/demo/KeySizes.java", "parentClassName": "demo.KeySizes", "parentMethodName": "rsaStrong", "lineNumber": 22, "columnNumber": 12, "tags": "crypto"},
+      {"label": "CALL", "code": "kpg.generateKeyPair()", "parentFileName": "src/main/java/demo/KeySizes.java", "parentClassName": "demo.KeySizes", "parentMethodName": "rsaStrong", "lineNumber": 22, "columnNumber": 16, "tags": "crypto, crypto-generate"}
+    ]
+  },
+  {
+    "purls": [],
+    "flows": [
+      {"label": "LITERAL", "code": "RSA", "parentFileName": "src/main/java/demo/KeySizes.java", "parentClassName": "demo.KeySizes", "parentMethodName": "rsaSpec", "lineNumber": 26, "columnNumber": 57, "tags": "crypto-algorithm"},
+      {"label": "CALL", "code": "KeyPairGenerator.getInstance(\"RSA\")", "parentFileName": "src/main/java/demo/KeySizes.java", "parentClassName": "demo.KeySizes", "parentMethodName": "rsaSpec", "lineNumber": 26, "columnNumber": 45, "tags": "crypto"},
+      {"label": "IDENTIFIER", "code": "kpg.initialize(new RSAKeyGenParameterSpec(1024, RSAKeyGenParameterSpec.F4))", "parentFileName": "src/main/java/demo/KeySizes.java", "parentClassName": "demo.KeySizes", "parentMethodName": "rsaSpec", "lineNumber": 27, "columnNumber": 5, "tags": "crypto"},
+      {"label": "IDENTIFIER", "code": "kpg.generateKeyPair()", "parentFileName": "src/main/java/demo/KeySizes.java", "parentClassName": "demo.KeySizes", "parentMethodName": "rsaSpec", "lineNumber": 28, "columnNumber": 12, "tags": "crypto"},
+      {"label": "CALL", "code": "kpg.generateKeyPair()", "parentFileName": "src/main/java/demo/KeySizes.java", "parentClassName": "demo.KeySizes", "parentMethodName": "rsaSpec", "lineNumber": 28, "columnNumber": 16, "tags": "crypto, crypto-generate"}
+    ]
+  },
+  {
+    "purls": [],
+    "flows": [
+      {"label": "LITERAL", "code": "RSA", "parentFileName": "src/main/java/demo/KeySizes.java", "parentClassName": "demo.KeySizes", "parentMethodName": "rsaLocal", "lineNumber": 33, "columnNumber": 57, "tags": "crypto-algorithm"},
+      {"label": "CALL", "code": "KeyPairGenerator.getInstance(\"RSA\")", "parentFileName": "src/main/java/demo/KeySizes.java", "parentClassName": "demo.KeySizes", "parentMethodName": "rsaLocal", "lineNumber": 33, "columnNumber": 45, "tags": "crypto"},
+      {"label": "IDENTIFIER", "code": "kpg.initialize(bits)", "parentFileName": "src/main/java/demo/KeySizes.java", "parentClassName": "demo.KeySizes", "parentMethodName": "rsaLocal", "lineNumber": 34, "columnNumber": 5, "tags": "crypto"},
+      {"label": "IDENTIFIER", "code": "kpg.generateKeyPair()", "parentFileName": "src/main/java/demo/KeySizes.java", "parentClassName": "demo.KeySizes", "parentMethodName": "rsaLocal", "lineNumber": 35, "columnNumber": 12, "tags": "crypto"},
+      {"label": "CALL", "code": "kpg.generateKeyPair()", "parentFileName": "src/main/java/demo/KeySizes.java", "parentClassName": "demo.KeySizes", "parentMethodName": "rsaLocal", "lineNumber": 35, "columnNumber": 16, "tags": "crypto, crypto-generate"}
+    ]
+  },
+  {
+    "purls": [],
+    "flows": [
+      {"label": "LITERAL", "code": "RSA", "parentFileName": "src/main/java/demo/KeySizes.java", "parentClassName": "demo.KeySizes", "parentMethodName": "rsaConstant", "lineNumber": 39, "columnNumber": 57, "tags": "crypto-algorithm"},
+      {"label": "CALL", "code": "KeyPairGenerator.getInstance(\"RSA\")", "parentFileName": "src/main/java/demo/KeySizes.java", "parentClassName": "demo.KeySizes", "parentMethodName": "rsaConstant", "lineNumber": 39, "columnNumber": 45, "tags": "crypto"},
+      {"label": "IDENTIFIER", "code": "kpg.initialize(WEAK_BITS)", "parentFileName": "src/main/java/demo/KeySizes.java", "parentClassName": "demo.KeySizes", "parentMethodName": "rsaConstant", "lineNumber": 40, "columnNumber": 5, "tags": "crypto"},
+      {"label": "IDENTIFIER", "code": "kpg.generateKeyPair()", "parentFileName": "src/main/java/demo/KeySizes.java", "parentClassName": "demo.KeySizes", "parentMethodName": "rsaConstant", "lineNumber": 41, "columnNumber": 12, "tags": "crypto"},
+      {"label": "CALL", "code": "kpg.generateKeyPair()", "parentFileName": "src/main/java/demo/KeySizes.java", "parentClassName": "demo.KeySizes", "parentMethodName": "rsaConstant", "lineNumber": 41, "columnNumber": 16, "tags": "crypto, crypto-generate"}
+    ]
+  },
+  {
+    "purls": [],
+    "flows": [
+      {"label": "LITERAL", "code": "RSA", "parentFileName": "src/main/java/demo/KeySizes.java", "parentClassName": "demo.KeySizes", "parentMethodName": "rsaParameter", "lineNumber": 45, "columnNumber": 57, "tags": "crypto-algorithm"},
+      {"label": "CALL", "code": "KeyPairGenerator.getInstance(\"RSA\")", "parentFileName": "src/main/java/demo/KeySizes.java", "parentClassName": "demo.KeySizes", "parentMethodName": "rsaParameter", "lineNumber": 45, "columnNumber": 45, "tags": "crypto"},
+      {"label": "IDENTIFIER", "code": "kpg.initialize(bits)", "parentFileName": "src/main/java/demo/KeySizes.java", "parentClassName": "demo.KeySizes", "parentMethodName": "rsaParameter", "lineNumber": 46, "columnNumber": 5, "tags": "crypto"},
+      {"label": "IDENTIFIER", "code": "kpg.generateKeyPair()", "parentFileName": "src/main/java/demo/KeySizes.java", "parentClassName": "demo.KeySizes", "parentMethodName": "rsaParameter", "lineNumber": 47, "columnNumber": 12, "tags": "crypto"},
+      {"label": "CALL", "code": "kpg.generateKeyPair()", "parentFileName": "src/main/java/demo/KeySizes.java", "parentClassName": "demo.KeySizes", "parentMethodName": "rsaParameter", "lineNumber": 47, "columnNumber": 16, "tags": "crypto, crypto-generate"}
+    ]
+  },
+  {
+    "purls": [],
+    "flows": [
+      {"label": "LITERAL", "code": "RSA", "parentFileName": "src/main/java/demo/KeySizes.java", "parentClassName": "demo.KeySizes", "parentMethodName": "rsaDefault", "lineNumber": 55, "columnNumber": 57, "tags": "crypto-algorithm"},
+      {"label": "CALL", "code": "KeyPairGenerator.getInstance(\"RSA\")", "parentFileName": "src/main/java/demo/KeySizes.java", "parentClassName": "demo.KeySizes", "parentMethodName": "rsaDefault", "lineNumber": 55, "columnNumber": 45, "tags": "crypto"},
+      {"label": "IDENTIFIER", "code": "kpg.initialize(Integer.getInteger(\"rsa.bits\", 1024))", "parentFileName": "src/main/java/demo/KeySizes.java", "parentClassName": "demo.KeySizes", "parentMethodName": "rsaDefault", "lineNumber": 56, "columnNumber": 5, "tags": "crypto"},
+      {"label": "IDENTIFIER", "code": "kpg.generateKeyPair()", "parentFileName": "src/main/java/demo/KeySizes.java", "parentClassName": "demo.KeySizes", "parentMethodName": "rsaDefault", "lineNumber": 57, "columnNumber": 12, "tags": "crypto"},
+      {"label": "CALL", "code": "kpg.generateKeyPair()", "parentFileName": "src/main/java/demo/KeySizes.java", "parentClassName": "demo.KeySizes", "parentMethodName": "rsaDefault", "lineNumber": 57, "columnNumber": 16, "tags": "crypto, crypto-generate"}
+    ]
+  },
+  {
+    "purls": [],
+    "flows": [
+      {"label": "LITERAL", "code": "DH", "parentFileName": "src/main/java/demo/KeySizes.java", "parentClassName": "demo.KeySizes", "parentMethodName": "dhWeak", "lineNumber": 61, "columnNumber": 57, "tags": "crypto-algorithm"},
+      {"label": "CALL", "code": "KeyPairGenerator.getInstance(\"DH\")", "parentFileName": "src/main/java/demo/KeySizes.java", "parentClassName": "demo.KeySizes", "parentMethodName": "dhWeak", "lineNumber": 61, "columnNumber": 45, "tags": "crypto"},
+      {"label": "IDENTIFIER", "code": "kpg.initialize(1024)", "parentFileName": "src/main/java/demo/KeySizes.java", "parentClassName": "demo.KeySizes", "parentMethodName": "dhWeak", "lineNumber": 62, "columnNumber": 5, "tags": "crypto"},
+      {"label": "IDENTIFIER", "code": "kpg.generateKeyPair()", "parentFileName": "src/main/java/demo/KeySizes.java", "parentClassName": "demo.KeySizes", "parentMethodName": "dhWeak", "lineNumber": 63, "columnNumber": 12, "tags": "crypto"},
+      {"label": "CALL", "code": "kpg.generateKeyPair()", "parentFileName": "src/main/java/demo/KeySizes.java", "parentClassName": "demo.KeySizes", "parentMethodName": "dhWeak", "lineNumber": 63, "columnNumber": 16, "tags": "crypto, crypto-generate"}
+    ]
+  },
+  {
+    "purls": [],
+    "flows": [
+      {"label": "LITERAL", "code": "DSA", "parentFileName": "src/main/java/demo/KeySizes.java", "parentClassName": "demo.KeySizes", "parentMethodName": "dsaWeak", "lineNumber": 67, "columnNumber": 57, "tags": "crypto-algorithm"},
+      {"label": "CALL", "code": "KeyPairGenerator.getInstance(\"DSA\")", "parentFileName": "src/main/java/demo/KeySizes.java", "parentClassName": "demo.KeySizes", "parentMethodName": "dsaWeak", "lineNumber": 67, "columnNumber": 45, "tags": "crypto"},
+      {"label": "IDENTIFIER", "code": "kpg.initialize(1024)", "parentFileName": "src/main/java/demo/KeySizes.java", "parentClassName": "demo.KeySizes", "parentMethodName": "dsaWeak", "lineNumber": 68, "columnNumber": 5, "tags": "crypto"},
+      {"label": "IDENTIFIER", "code": "kpg.generateKeyPair()", "parentFileName": "src/main/java/demo/KeySizes.java", "parentClassName": "demo.KeySizes", "parentMethodName": "dsaWeak", "lineNumber": 69, "columnNumber": 12, "tags": "crypto"},
+      {"label": "CALL", "code": "kpg.generateKeyPair()", "parentFileName": "src/main/java/demo/KeySizes.java", "parentClassName": "demo.KeySizes", "parentMethodName": "dsaWeak", "lineNumber": 69, "columnNumber": 16, "tags": "crypto, crypto-generate"}
+    ]
+  },
+  {
+    "purls": [],
+    "flows": [
+      {"label": "LITERAL", "code": "EC", "parentFileName": "src/main/java/demo/KeySizes.java", "parentClassName": "demo.KeySizes", "parentMethodName": "ecWeak", "lineNumber": 73, "columnNumber": 57, "tags": "crypto-algorithm"},
+      {"label": "CALL", "code": "KeyPairGenerator.getInstance(\"EC\")", "parentFileName": "src/main/java/demo/KeySizes.java", "parentClassName": "demo.KeySizes", "parentMethodName": "ecWeak", "lineNumber": 73, "columnNumber": 45, "tags": "crypto"},
+      {"label": "IDENTIFIER", "code": "kpg.initialize(new ECGenParameterSpec(\"secp192r1\"))", "parentFileName": "src/main/java/demo/KeySizes.java", "parentClassName": "demo.KeySizes", "parentMethodName": "ecWeak", "lineNumber": 74, "columnNumber": 5, "tags": "crypto"},
+      {"label": "IDENTIFIER", "code": "kpg.generateKeyPair()", "parentFileName": "src/main/java/demo/KeySizes.java", "parentClassName": "demo.KeySizes", "parentMethodName": "ecWeak", "lineNumber": 75, "columnNumber": 12, "tags": "crypto"},
+      {"label": "CALL", "code": "kpg.generateKeyPair()", "parentFileName": "src/main/java/demo/KeySizes.java", "parentClassName": "demo.KeySizes", "parentMethodName": "ecWeak", "lineNumber": 75, "columnNumber": 16, "tags": "crypto, crypto-generate"}
+    ]
+  },
+  {
+    "purls": [],
+    "flows": [
+      {"label": "LITERAL", "code": "secp192r1", "parentFileName": "src/main/java/demo/KeySizes.java", "parentClassName": "demo.KeySizes", "parentMethodName": "ecWeak", "lineNumber": 74, "columnNumber": 43, "tags": "crypto-algorithm"},
+      {"label": "IDENTIFIER", "code": "new ECGenParameterSpec(\"secp192r1\")", "parentFileName": "src/main/java/demo/KeySizes.java", "parentClassName": "demo.KeySizes", "parentMethodName": "ecWeak", "tags": "crypto"},
+      {"label": "BLOCK", "code": "$obj1", "parentFileName": "src/main/java/demo/KeySizes.java", "parentMethodName": "ecWeak", "lineNumber": 74, "columnNumber": 20, "tags": "callsites-throws, flow-summary"},
+      {"label": "IDENTIFIER", "code": "kpg.generateKeyPair()", "parentFileName": "src/main/java/demo/KeySizes.java", "parentClassName": "demo.KeySizes", "parentMethodName": "ecWeak", "lineNumber": 75, "columnNumber": 12, "tags": "crypto"},
+      {"label": "CALL", "code": "kpg.generateKeyPair()", "parentFileName": "src/main/java/demo/KeySizes.java", "parentClassName": "demo.KeySizes", "parentMethodName": "ecWeak", "lineNumber": 75, "columnNumber": 16, "tags": "crypto, crypto-generate"}
+    ]
+  },
+  {
+    "purls": [],
+    "flows": [
+      {"label": "LITERAL", "code": "EC", "parentFileName": "src/main/java/demo/KeySizes.java", "parentClassName": "demo.KeySizes", "parentMethodName": "ecStrong", "lineNumber": 79, "columnNumber": 57, "tags": "crypto-algorithm"},
+      {"label": "CALL", "code": "KeyPairGenerator.getInstance(\"EC\")", "parentFileName": "src/main/java/demo/KeySizes.java", "parentClassName": "demo.KeySizes", "parentMethodName": "ecStrong", "lineNumber": 79, "columnNumber": 45, "tags": "crypto"},
+      {"label": "IDENTIFIER", "code": "kpg.initialize(new ECGenParameterSpec(\"secp256r1\"))", "parentFileName": "src/main/java/demo/KeySizes.java", "parentClassName": "demo.KeySizes", "parentMethodName": "ecStrong", "lineNumber": 80, "columnNumber": 5, "tags": "crypto"},
+      {"label": "IDENTIFIER", "code": "kpg.generateKeyPair()", "parentFileName": "src/main/java/demo/KeySizes.java", "parentClassName": "demo.KeySizes", "parentMethodName": "ecStrong", "lineNumber": 81, "columnNumber": 12, "tags": "crypto"},
+      {"label": "CALL", "code": "kpg.generateKeyPair()", "parentFileName": "src/main/java/demo/KeySizes.java", "parentClassName": "demo.KeySizes", "parentMethodName": "ecStrong", "lineNumber": 81, "columnNumber": 16, "tags": "crypto, crypto-generate"}
+    ]
+  },
+  {
+    "purls": [],
+    "flows": [
+      {"label": "LITERAL", "code": "secp256r1", "parentFileName": "src/main/java/demo/KeySizes.java", "parentClassName": "demo.KeySizes", "parentMethodName": "ecStrong", "lineNumber": 80, "columnNumber": 43, "tags": "crypto-algorithm"},
+      {"label": "IDENTIFIER", "code": "new ECGenParameterSpec(\"secp256r1\")", "parentFileName": "src/main/java/demo/KeySizes.java", "parentClassName": "demo.KeySizes", "parentMethodName": "ecStrong", "tags": "crypto"},
+      {"label": "BLOCK", "code": "$obj2", "parentFileName": "src/main/java/demo/KeySizes.java", "parentMethodName": "ecStrong", "lineNumber": 80, "columnNumber": 20, "tags": "callsites-throws, flow-summary"},
+      {"label": "IDENTIFIER", "code": "kpg.generateKeyPair()", "parentFileName": "src/main/java/demo/KeySizes.java", "parentClassName": "demo.KeySizes", "parentMethodName": "ecStrong", "lineNumber": 81, "columnNumber": 12, "tags": "crypto"},
+      {"label": "CALL", "code": "kpg.generateKeyPair()", "parentFileName": "src/main/java/demo/KeySizes.java", "parentClassName": "demo.KeySizes", "parentMethodName": "ecStrong", "lineNumber": 81, "columnNumber": 16, "tags": "crypto, crypto-generate"}
+    ]
+  },
+  {
+    "purls": [],
+    "flows": [
+      {"label": "LITERAL", "code": "AES", "parentFileName": "src/main/java/demo/KeySizes.java", "parentClassName": "demo.KeySizes", "parentMethodName": "aesControl", "lineNumber": 85, "columnNumber": 48, "tags": "crypto-algorithm"},
+      {"label": "CALL", "code": "KeyGenerator.getInstance(\"AES\")", "parentFileName": "src/main/java/demo/KeySizes.java", "parentClassName": "demo.KeySizes", "parentMethodName": "aesControl", "lineNumber": 85, "columnNumber": 36, "tags": "crypto"},
+      {"label": "IDENTIFIER", "code": "kg.init(256)", "parentFileName": "src/main/java/demo/KeySizes.java", "parentClassName": "demo.KeySizes", "parentMethodName": "aesControl", "lineNumber": 86, "columnNumber": 5, "tags": "crypto"},
+      {"label": "IDENTIFIER", "code": "kg.generateKey()", "parentFileName": "src/main/java/demo/KeySizes.java", "parentClassName": "demo.KeySizes", "parentMethodName": "aesControl", "lineNumber": 87, "columnNumber": 12, "tags": "crypto"},
+      {"label": "CALL", "code": "kg.generateKey()", "parentFileName": "src/main/java/demo/KeySizes.java", "parentClassName": "demo.KeySizes", "parentMethodName": "aesControl", "lineNumber": 87, "columnNumber": 15, "tags": "crypto, crypto-generate"}
+    ]
+  },
+  {
+    "purls": [],
+    "flows": [
+      {"label": "LITERAL", "code": "RSA", "parentFileName": "src/demo/TwoKeys.java", "parentClassName": "demo.TwoKeys", "parentMethodName": "sameMethod", "lineNumber": 8, "columnNumber": 60, "tags": "crypto-algorithm"},
+      {"label": "CALL", "code": "KeyPairGenerator.getInstance(\"RSA\")", "parentFileName": "src/demo/TwoKeys.java", "parentClassName": "demo.TwoKeys", "parentMethodName": "sameMethod", "lineNumber": 8, "columnNumber": 48, "tags": "crypto"},
+      {"label": "IDENTIFIER", "code": "strong.initialize(2048)", "parentFileName": "src/demo/TwoKeys.java", "parentClassName": "demo.TwoKeys", "parentMethodName": "sameMethod", "lineNumber": 9, "columnNumber": 5, "tags": "crypto"},
+      {"label": "IDENTIFIER", "code": "strong.generateKeyPair()", "parentFileName": "src/demo/TwoKeys.java", "parentClassName": "demo.TwoKeys", "parentMethodName": "sameMethod", "lineNumber": 10, "columnNumber": 17, "tags": "crypto"},
+      {"label": "CALL", "code": "strong.generateKeyPair()", "parentFileName": "src/demo/TwoKeys.java", "parentClassName": "demo.TwoKeys", "parentMethodName": "sameMethod", "lineNumber": 10, "columnNumber": 24, "tags": "crypto, crypto-generate"}
+    ]
+  },
+  {
+    "purls": [],
+    "flows": [
+      {"label": "LITERAL", "code": "DSA", "parentFileName": "src/demo/TwoKeys.java", "parentClassName": "demo.TwoKeys", "parentMethodName": "sameMethod", "lineNumber": 11, "columnNumber": 59, "tags": "crypto-algorithm"},
+      {"label": "CALL", "code": "KeyPairGenerator.getInstance(\"DSA\")", "parentFileName": "src/demo/TwoKeys.java", "parentClassName": "demo.TwoKeys", "parentMethodName": "sameMethod", "lineNumber": 11, "columnNumber": 47, "tags": "crypto"},
+      {"label": "IDENTIFIER", "code": "other.initialize(1024)", "parentFileName": "src/demo/TwoKeys.java", "parentClassName": "demo.TwoKeys", "parentMethodName": "sameMethod", "lineNumber": 12, "columnNumber": 5, "tags": "crypto"},
+      {"label": "IDENTIFIER", "code": "other.generateKeyPair()", "parentFileName": "src/demo/TwoKeys.java", "parentClassName": "demo.TwoKeys", "parentMethodName": "sameMethod", "lineNumber": 13, "columnNumber": 17, "tags": "crypto"},
+      {"label": "CALL", "code": "other.generateKeyPair()", "parentFileName": "src/demo/TwoKeys.java", "parentClassName": "demo.TwoKeys", "parentMethodName": "sameMethod", "lineNumber": 13, "columnNumber": 23, "tags": "crypto, crypto-generate"}
+    ]
+  },
+  {
+    "purls": [],
+    "flows": [
+      {"label": "LITERAL", "code": "RSA", "parentFileName": "src/demo/TwoKeys.java", "parentClassName": "demo.TwoKeys", "parentMethodName": "sameMethod", "lineNumber": 8, "columnNumber": 60, "tags": "crypto-algorithm"},
+      {"label": "IDENTIFIER", "code": "KeyPairGenerator.getInstance(\"DSA\")", "parentFileName": "src/demo/TwoKeys.java", "parentClassName": "demo.TwoKeys", "parentMethodName": "sameMethod", "lineNumber": 11, "columnNumber": 30, "tags": "crypto"},
+      {"label": "CALL", "code": "KeyPairGenerator.getInstance(\"DSA\")", "parentFileName": "src/demo/TwoKeys.java", "parentClassName": "demo.TwoKeys", "parentMethodName": "sameMethod", "lineNumber": 11, "columnNumber": 47, "tags": "crypto"},
+      {"label": "IDENTIFIER", "code": "other.initialize(1024)", "parentFileName": "src/demo/TwoKeys.java", "parentClassName": "demo.TwoKeys", "parentMethodName": "sameMethod", "lineNumber": 12, "columnNumber": 5, "tags": "crypto"},
+      {"label": "IDENTIFIER", "code": "other.generateKeyPair()", "parentFileName": "src/demo/TwoKeys.java", "parentClassName": "demo.TwoKeys", "parentMethodName": "sameMethod", "lineNumber": 13, "columnNumber": 17, "tags": "crypto"},
+      {"label": "CALL", "code": "other.generateKeyPair()", "parentFileName": "src/demo/TwoKeys.java", "parentClassName": "demo.TwoKeys", "parentMethodName": "sameMethod", "lineNumber": 13, "columnNumber": 23, "tags": "crypto, crypto-generate"}
+    ]
+  },
+  {
+    "purls": [],
+    "flows": [
+      {"label": "LITERAL", "code": "RSA", "parentFileName": "src/demo/TwoKeys.java", "parentClassName": "demo.TwoKeys", "parentMethodName": "separateStrong", "lineNumber": 18, "columnNumber": 60, "tags": "crypto-algorithm"},
+      {"label": "CALL", "code": "KeyPairGenerator.getInstance(\"RSA\")", "parentFileName": "src/demo/TwoKeys.java", "parentClassName": "demo.TwoKeys", "parentMethodName": "separateStrong", "lineNumber": 18, "columnNumber": 48, "tags": "crypto"},
+      {"label": "IDENTIFIER", "code": "strong.initialize(2048)", "parentFileName": "src/demo/TwoKeys.java", "parentClassName": "demo.TwoKeys", "parentMethodName": "separateStrong", "lineNumber": 19, "columnNumber": 5, "tags": "crypto"},
+      {"label": "IDENTIFIER", "code": "strong.generateKeyPair()", "parentFileName": "src/demo/TwoKeys.java", "parentClassName": "demo.TwoKeys", "parentMethodName": "separateStrong", "lineNumber": 20, "columnNumber": 12, "tags": "crypto"},
+      {"label": "CALL", "code": "strong.generateKeyPair()", "parentFileName": "src/demo/TwoKeys.java", "parentClassName": "demo.TwoKeys", "parentMethodName": "separateStrong", "lineNumber": 20, "columnNumber": 19, "tags": "crypto, crypto-generate"}
+    ]
+  },
+  {
+    "purls": [],
+    "flows": [
+      {"label": "LITERAL", "code": "DSA", "parentFileName": "src/demo/TwoKeys.java", "parentClassName": "demo.TwoKeys", "parentMethodName": "separateOther", "lineNumber": 24, "columnNumber": 59, "tags": "crypto-algorithm"},
+      {"label": "CALL", "code": "KeyPairGenerator.getInstance(\"DSA\")", "parentFileName": "src/demo/TwoKeys.java", "parentClassName": "demo.TwoKeys", "parentMethodName": "separateOther", "lineNumber": 24, "columnNumber": 47, "tags": "crypto"},
+      {"label": "IDENTIFIER", "code": "other.initialize(1024)", "parentFileName": "src/demo/TwoKeys.java", "parentClassName": "demo.TwoKeys", "parentMethodName": "separateOther", "lineNumber": 25, "columnNumber": 5, "tags": "crypto"},
+      {"label": "IDENTIFIER", "code": "other.generateKeyPair()", "parentFileName": "src/demo/TwoKeys.java", "parentClassName": "demo.TwoKeys", "parentMethodName": "separateOther", "lineNumber": 26, "columnNumber": 12, "tags": "crypto"},
+      {"label": "CALL", "code": "other.generateKeyPair()", "parentFileName": "src/demo/TwoKeys.java", "parentClassName": "demo.TwoKeys", "parentMethodName": "separateOther", "lineNumber": 26, "columnNumber": 18, "tags": "crypto, crypto-generate"}
+    ]
+  },
+  {
+    "purls": [],
+    "flows": [
+      {"label": "LITERAL", "code": "EC", "parentFileName": "src/demo/More.java", "parentClassName": "demo.More", "parentMethodName": "ecBySize", "lineNumber": 9, "columnNumber": 57, "tags": "crypto-algorithm"},
+      {"label": "CALL", "code": "KeyPairGenerator.getInstance(\"EC\")", "parentFileName": "src/demo/More.java", "parentClassName": "demo.More", "parentMethodName": "ecBySize", "lineNumber": 9, "columnNumber": 45, "tags": "crypto"},
+      {"label": "IDENTIFIER", "code": "kpg.initialize(192)", "parentFileName": "src/demo/More.java", "parentClassName": "demo.More", "parentMethodName": "ecBySize", "lineNumber": 10, "columnNumber": 5, "tags": "crypto"},
+      {"label": "IDENTIFIER", "code": "kpg.generateKeyPair()", "parentFileName": "src/demo/More.java", "parentClassName": "demo.More", "parentMethodName": "ecBySize", "lineNumber": 11, "columnNumber": 12, "tags": "crypto"},
+      {"label": "CALL", "code": "kpg.generateKeyPair()", "parentFileName": "src/demo/More.java", "parentClassName": "demo.More", "parentMethodName": "ecBySize", "lineNumber": 11, "columnNumber": 16, "tags": "crypto, crypto-generate"}
+    ]
+  },
+  {
+    "purls": [],
+    "flows": [
+      {"label": "LITERAL", "code": "MD5", "parentFileName": "src/demo/More.java", "parentClassName": "demo.More", "parentMethodName": "digests", "lineNumber": 15, "columnNumber": 45, "tags": "crypto-algorithm"},
+      {"label": "CALL", "code": "MessageDigest.getInstance(\"MD5\")", "parentFileName": "src/demo/More.java", "parentClassName": "demo.More", "parentMethodName": "digests", "lineNumber": 15, "columnNumber": 33, "tags": "crypto"},
+      {"label": "CALL", "code": "MessageDigest.getInstance(\"MD5\").digest(a)", "parentFileName": "src/demo/More.java", "parentClassName": "demo.More", "parentMethodName": "digests", "lineNumber": 15, "columnNumber": 52, "tags": "crypto, crypto-generate"}
+    ]
+  },
+  {
+    "purls": [],
+    "flows": [
+      {"label": "LITERAL", "code": "MD5", "parentFileName": "src/demo/More.java", "parentClassName": "demo.More", "parentMethodName": "digests", "lineNumber": 15, "columnNumber": 45, "tags": "crypto-algorithm"},
+      {"label": "IDENTIFIER", "code": "MessageDigest.getInstance(\"SHA-256\")", "parentFileName": "src/demo/More.java", "parentClassName": "demo.More", "parentMethodName": "digests", "lineNumber": 16, "columnNumber": 21, "tags": "crypto"},
+      {"label": "CALL", "code": "MessageDigest.getInstance(\"SHA-256\")", "parentFileName": "src/demo/More.java", "parentClassName": "demo.More", "parentMethodName": "digests", "lineNumber": 16, "columnNumber": 35, "tags": "crypto"},
+      {"label": "CALL", "code": "MessageDigest.getInstance(\"SHA-256\").digest(b)", "parentFileName": "src/demo/More.java", "parentClassName": "demo.More", "parentMethodName": "digests", "lineNumber": 16, "columnNumber": 58, "tags": "crypto, crypto-generate"}
+    ]
+  },
+  {
+    "purls": [],
+    "flows": [
+      {"label": "LITERAL", "code": "SHA-256", "parentFileName": "src/demo/More.java", "parentClassName": "demo.More", "parentMethodName": "digests", "lineNumber": 16, "columnNumber": 47, "tags": "crypto-algorithm"},
+      {"label": "CALL", "code": "MessageDigest.getInstance(\"SHA-256\")", "parentFileName": "src/demo/More.java", "parentClassName": "demo.More", "parentMethodName": "digests", "lineNumber": 16, "columnNumber": 35, "tags": "crypto"},
+      {"label": "CALL", "code": "MessageDigest.getInstance(\"SHA-256\").digest(b)", "parentFileName": "src/demo/More.java", "parentClassName": "demo.More", "parentMethodName": "digests", "lineNumber": 16, "columnNumber": 58, "tags": "crypto, crypto-generate"}
+    ]
+  }
+]
