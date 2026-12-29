@@ -1,0 +1,51 @@
+lib/cli/jvmBom.containment.poku.js
+  s_e9fd247cd4503e::t_c10b00ccdcf1a6 1-40
+lib/cli/jvmBom.js
+  s_e9fd247cd4503e::t_9dd5bd2a1192ac 512-518,2881
+lib/ecosystems/caxa.js
+  s_e9fd247cd4503e::t_a1804e5c3dd238 8-9,141-142,145,147-149,241,294,305,338,390,399,408,460,483
+lib/ecosystems/chromextutils.js
+  s_e9fd247cd4503e::t_19cc2b8ae820a7 10,493-495,497-498,504-505,509,739
+lib/ecosystems/companionFiles.containment.poku.js
+  s_e9fd247cd4503e::t_78911d6910fc69 1-457
+lib/ecosystems/denoutils.js
+  s_e9fd247cd4503e::t_caffebf38f7109 16,506
+lib/ecosystems/ecosystems.js
+  s_e9fd247cd4503e::t_18b10527a6c649 37,39,3894-3896,3901-3903,3905,3910,3918,3921,3923-3925,4084-4086,4095,4110,4319-4322
+lib/ecosystems/gradleutils.js
+  s_e9fd247cd4503e::t_a12ae5d0d6419d 28,2133-2135,2147-2155,2159,2191-2195
+lib/ecosystems/parsers-js.js
+  s_e9fd247cd4503e::t_ed8c7d6f2f0e29 470,1550-1552,1554-1556,1559,1566-1569,1576,1586,1589-1591,2470-2478,2482,2487-2492,2501,2507
+lib/ecosystems/parsers-jvm.js
+  s_e9fd247cd4503e::t_50d8b57612318e 19,343-345,372-374,543,1032-1045,1048
+lib/ecosystems/parsers-jvm.poku.js
+  s_e9fd247cd4503e::t_8c17ca4ec943e7 1257-1258,1260,1268,1272
+lib/ecosystems/preflight/gradle.js
+  s_e9fd247cd4503e::t_0cd342595122e1 42,247-250
+lib/ecosystems/preflight/maven.js
+  s_e9fd247cd4503e::t_1e3c124ff2854d 185-192,197-200,393-399,440
+lib/ecosystems/sbtutils.js
+  s_e9fd247cd4503e::t_9d5ca1243b2087 26,29,31-35,77,79,87-89,113,131-133,136-137,143-145,680-681,685
+lib/ecosystems/scalacliutils.js
+  s_e9fd247cd4503e::t_1b27709bc95878 6,373
+lib/ecosystems/scalasem.js
+  s_e9fd247cd4503e::t_d9fbae9d389831 12,227-230,3480
+lib/inventory/jvmLocalRepos.js
+  s_e9fd247cd4503e::t_cc76ea94d770ea 17,121-123,140,142,146-150,295-304
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "159f0c5d3f666d4e75899524d05e80e419a87093",
+  "prompts": {},
+  "sessions": {
+    "s_e9fd247cd4503e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "13f2e345-e3a6-447e-a725-c906e2434e16",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
