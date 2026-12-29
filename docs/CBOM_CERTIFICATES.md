@@ -143,6 +143,7 @@ Both readers name a key from its SubjectPublicKeyInfo, never from its size.
 | id-ecPublicKey, SM2 (`1.2.156.10197.1.301`)                      | `SM2`                                                                                                                | 256                                                                                           |
 | id-ecPublicKey, any other curve of `data/cryptography-defs.json` | `ECDSA-<first registry name>`, such as `ECDSA-brainpoolP256r1`, `ECDSA-secp256k1`, `ECDSA-prime239v1`, `ECDSA-K-163` | the digits of the name (163 for `c2pnb163v1`, 256 for FRP256v1; the WTLS curves have none)    |
 | id-ecPublicKey, unknown curve OID or explicit parameters         | `ECDSA`                                                                                                              | explicit: the prime field's bits; unknown OID: the length of an uncompressed point, else none |
+| dhKeyAgreement (PKCS#3), dhpublicnumber (X9.42)                  | `FFDH`                                                                                                               | p bits                                                                                        |
 | Ed25519, Ed448, X25519, X448                                     | the same names                                                                                                       | 256, 448, 256, 448                                                                            |
 | post-quantum algorithms                                          | `ML-DSA-65`, `SLH-DSA-SHA2-128s`, `ML-KEM-768`...                                                                    | none                                                                                          |
 | anything else                                                    | the dotted OID                                                                                                       | none                                                                                          |
@@ -159,7 +160,8 @@ The key name and the algorithm component are two different things, through the
 identity every producer shares. An **algorithm component** is one per (OID,
 parameter set), in every producer: `RSA-2048` and `RSA-3072` are separate
 components (`crypto/algorithm/RSA-2048@1.2.840.113549.1.1.1-2048`), as are
-`ECDSA-P256` and `ECDSA-P384`; the OID stays in `cryptoProperties.oid` and the
+`ECDSA-P256` and `ECDSA-P384`, and `FFDH-1024` and `FFDH-2048` for the length of
+a Diffie-Hellman prime; the OID stays in `cryptoProperties.oid` and the
 parameter set is the `parameterSetIdentifier`, or the curve for EC keys
 (`ellipticCurve`). An id-ecPublicKey key is one component whether the code
 signs or agrees with it: the ref names the key
@@ -172,7 +174,11 @@ producer never saw keeps the family-level component (`RSA@1.2.840.113549.1.1.1`,
 algorithms are one component per signature OID, named the way Go prints them
 (`SHA256-RSA`, `ECDSA-SHA256`), which is also what a JOSE `RS256` resolves to.
 RSASSA-PSS is one component whatever the key size, because its OID names both
-the key type and the scheme; the key component keeps `RSA-PSS-<bits>`.
+the key type and the scheme; the key component keeps `RSA-PSS-<bits>`. The
+RSASSA-PSS and signature components state no key size and no
+`classicalSecurityLevel`, since keys of any size share them: the `size` of the
+key component is what tells a weak key. An EC key with explicit parameters is
+judged the same way, by the size of its field.
 
 A BOM compared with one from an older cdxgen differs in algorithm refs for
 consumers that pin refs: the certificate path used to emit one component per

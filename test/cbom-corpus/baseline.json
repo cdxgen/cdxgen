@@ -611,8 +611,8 @@
       "variant": "default",
       "type": "partial",
       "key": "alg-ec-p256-app-py-17",
-      "detail": "curve: expected P256, found none; oid: expected 1.2.840.10045.2.1, found 1.2.840.10045.3.1.7",
-      "reason": "The EC key carries the OID of the curve instead of id-ecPublicKey, and no curve field."
+      "detail": "oid: expected 1.2.840.10045.2.1, found 1.2.840.10045.3.1.7",
+      "reason": "The EC key carries the OID of the curve instead of id-ecPublicKey."
     },
     {
       "case": "planted-keystore-java",
@@ -887,8 +887,8 @@
       "variant": "default",
       "type": "partial",
       "key": "alg-ecdsa-p384-app-rb-17",
-      "detail": "curve: expected P384, found none; oid: expected 1.2.840.10045.2.1, found 1.3.132.0.34",
-      "reason": "cdxgen gives the curve name of the atom flow its own OID and states neither ECDSA's key OID nor the curve."
+      "detail": "oid: expected 1.2.840.10045.2.1, found 1.3.132.0.34",
+      "reason": "cdxgen gives the curve name of the atom flow its own OID and does not state ECDSA's key OID."
     },
     {
       "case": "ruby-openssl",

@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-07",
+  "lastUpdated": "2026-12-29",
   "$comment": "Classical security strength of key-family algorithms, keyed by modulus length, curve size or named group (cdxgen/cdxgen#4961). lib/inventory/cryptoAlgorithmFamily.js reads this file and sets algorithmProperties.classicalSecurityLevel; lib/inventory/cryptoIdentity.js reads it for the identities it builds and lib/inventory/cnsa.js for its named-group sizes. Each row is the smallest size that reaches its strength, so a size between two rows gets the strength of the largest row at or below it (an RSA-4096 key gets the 128 bits of the 3072-bit row). The first row of the table reads '<= 80', so a key below it (RSA-512, a 112-bit curve) gets 80 as an upper bound, the most the table allows it.",
   "source": {
     "document": "NIST SP 800-57 Part 1 Revision 5, Table 2: Comparable security strengths",
@@ -37,12 +37,15 @@
   },
   "namedGroups": {
     "$comment": "Group names a component may state as its parameter set, with the prime length each RFC assigns.",
-    "source": "RFC 7919 appendix A (ffdhe groups) and RFC 3526 section 3 (MODP groups)",
+    "source": "RFC 7919 appendix A (ffdhe groups), RFC 2409 sections 6.1 and 6.2 (modp1 and modp2), RFC 3526 section 2 (modp5) and sections 3 to 7 (modp14 to modp18)",
     "ffdhe2048": 2048,
     "ffdhe3072": 3072,
     "ffdhe4096": 4096,
     "ffdhe6144": 6144,
     "ffdhe8192": 8192,
+    "modp1": 768,
+    "modp2": 1024,
+    "modp5": 1536,
     "modp14": 2048,
     "modp15": 3072,
     "modp16": 4096,

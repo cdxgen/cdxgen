@@ -205,7 +205,8 @@ export declare function applyEcPublicKeyFamily(component: object, operations?: s
  * @param {string} [context.name] detected algorithm name, used to find the OID
  * @param {string} [context.curve] curve name the producer saw
  * @param {string} [context.curveOid] curve OID from a DER walk, over the name
- * @param {number} [context.keyBits] RSA or DSA modulus length in bits
+ * @param {number} [context.keyBits] RSA or DSA modulus length, or the length
+ *   of a Diffie-Hellman prime, in bits
  * @param {string} [context.parameterSet] parameter-set string for a generic
  *   OID (a Diffie-Hellman group, say), carried into the ref as-is
  * @param {string} [context.role] `"key"` or `"signature"`; informational
