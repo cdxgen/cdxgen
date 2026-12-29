@@ -583,6 +583,8 @@ Options:
                                   this run; answers are still remembered within the run.       [boolean] [default: true]
       --cache-ttl                 Override the metadata cache TTL in seconds. 0 means never expire. Default: 86400
                                   (24h).                                                                        [number]
+      --plain                     One line per event and nothing redrawn, for screen readers and simple terminals.
+                                  (Env: CDXGEN_PLAIN)                                                          [boolean]
       --internal-package-prefix   Package names that are internal, such as @acme/, pkg:maven/com.acme or acme-*.
                                   Internal names are sent only to --internal-registry hosts. Repeat the flag for
                                   several patterns.                                                              [array]
