@@ -1,0 +1,112 @@
+lib/cli/options/shared.js
+  s_6429439dfa8e09::t_25289647b33ca0 113-163
+  s_6429439dfa8e09::t_c9b08c0be51c47 1-112
+lib/cli/options/hbom.js
+  s_6429439dfa8e09::t_c9b08c0be51c47 1-145,147-154
+  s_6429439dfa8e09::t_25289647b33ca0 146
+package.json
+  s_6429439dfa8e09::t_c9b08c0be51c47 131,135
+bin/evinse.js
+  s_6429439dfa8e09::t_c9b08c0be51c47 13,18-19,55-59,61
+  s_6429439dfa8e09::t_25289647b33ca0 84-90
+docs/LESSON28.md
+  s_6429439dfa8e09::t_c9b08c0be51c47 126,133
+lib/cli/options/tracebom.js
+  s_6429439dfa8e09::t_25289647b33ca0 258
+  s_6429439dfa8e09::t_c9b08c0be51c47 1-257,259-266
+bin/tracebom.js
+  s_6429439dfa8e09::t_c9b08c0be51c47 10,13,15,23,26,29-37,47-56
+bin/sign.js
+  s_6429439dfa8e09::t_c9b08c0be51c47 12,14-15,44-45,49,55-60
+  s_6429439dfa8e09::t_f88f37f6bae546 61
+agent-plugin/skills/os-hardware-inventory/SKILL.md
+  s_6429439dfa8e09::t_c9b08c0be51c47 221
+bin/commandAliases.poku.js
+  s_6429439dfa8e09::t_c9b08c0be51c47 109
+lib/cli/options/topics.js
+  s_6429439dfa8e09::t_c9b08c0be51c47 1-24
+lib/cli/options/index.js
+  s_6429439dfa8e09::t_c9b08c0be51c47 1-311
+lib/cli/help.js
+  s_6429439dfa8e09::t_c9b08c0be51c47 1-287
+lib/cli/options/convert.js
+  s_6429439dfa8e09::t_c9b08c0be51c47 1-54
+lib/cli/replArguments.js
+  s_6429439dfa8e09::t_c9b08c0be51c47 1-38
+lib/stages/postgen/introspection/skill.poku.js
+  s_6429439dfa8e09::t_c9b08c0be51c47 548
+bin/validate.js
+  s_6429439dfa8e09::t_c9b08c0be51c47 28,30-31,69-70,74,82-87
+  s_6429439dfa8e09::t_265c1c3127fbcd 88
+lib/cli/options/sign.js
+  s_6429439dfa8e09::t_c9b08c0be51c47 1-100
+lib/cli/argumentChecks.js
+  s_6429439dfa8e09::t_c9b08c0be51c47 1-257
+contrib/gen-cli-docs.mjs
+  s_6429439dfa8e09::t_c9b08c0be51c47 1-99
+docs/LESSON26.md
+  s_6429439dfa8e09::t_c9b08c0be51c47 267
+lib/cli/nativeBom.poku.js
+  s_6429439dfa8e09::t_c9b08c0be51c47 2394,2401-2402,2427-2430
+lib/cli/options/audit.js
+  s_6429439dfa8e09::t_c9b08c0be51c47 1-226
+lib/cli/options/cdxgen.js
+  s_6429439dfa8e09::t_25289647b33ca0 780
+  s_6429439dfa8e09::t_c9b08c0be51c47 1-14,16-779,781-859
+  s_6429439dfa8e09::t_443f8a4320206e 15
+lib/cli/options/evinse.js
+  s_6429439dfa8e09::t_c9b08c0be51c47 1-435
+bin/verify.js
+  s_6429439dfa8e09::t_c9b08c0be51c47 12,14-15,47-48,52,60-65
+  s_6429439dfa8e09::t_4d9437d694e0f4 66
+lib/core/projectConfig.poku.js
+  s_6429439dfa8e09::t_c9b08c0be51c47 15-16,519-536,553-557
+lib/cli/options/verify.js
+  s_6429439dfa8e09::t_c9b08c0be51c47 1-58,60-67
+  s_6429439dfa8e09::t_25289647b33ca0 59
+lib/cli/argumentChecks.poku.js
+  s_6429439dfa8e09::t_c9b08c0be51c47 1-154
+lib/cli/completion.js
+  s_6429439dfa8e09::t_c9b08c0be51c47 1-32
+bin/audit.js
+  s_6429439dfa8e09::t_c9b08c0be51c47 24,45-59
+  s_6429439dfa8e09::t_25289647b33ca0 29-30
+lib/cli/options/validate.js
+  s_6429439dfa8e09::t_c9b08c0be51c47 1-127
+docs/CLI.md
+  s_6429439dfa8e09::t_c9b08c0be51c47 430-431,433-436,439-705,708-1101
+  s_6429439dfa8e09::t_2f7776388a3e5d 706-707
+bin/cdxgen.js
+  s_6429439dfa8e09::t_c9b08c0be51c47 23,38,40,51,64,282-290,321-326,328,400-408
+bin/convert.js
+  s_6429439dfa8e09::t_c9b08c0be51c47 12-14,59-60,64,72-77
+  s_6429439dfa8e09::t_e22a13139a7dc4 78
+lib/cli/argumentChecks.cli.poku.js
+  s_6429439dfa8e09::t_c9b08c0be51c47 1-142
+bin/hbom.js
+  s_6429439dfa8e09::t_c9b08c0be51c47 11,13,15,62-63,82,110-115
+  s_6429439dfa8e09::t_940cfdb79c6a90 116
+lib/cli/help.poku.js
+  s_6429439dfa8e09::t_c9b08c0be51c47 1-207
+bin/repl.js
+  s_6429439dfa8e09::t_c9b08c0be51c47 16,108
+  s_6429439dfa8e09::t_a8642a32a15138 109
+lib/cli/profileDocs.poku.js
+  s_6429439dfa8e09::t_c9b08c0be51c47 15,17,20,25,29-30,36-45
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "0e240f3c49ac3a4bea8b14727c1585ee48e4232a",
+  "prompts": {},
+  "sessions": {
+    "s_6429439dfa8e09": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "70da418f-1632-407f-8af9-367f20200ffc",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
