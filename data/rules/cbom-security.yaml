@@ -149,58 +149,151 @@
 
 - id: CBS-003
   name: "Insufficient Classical Security Level or Key Size"
-  description: "Symmetric algorithms with security levels under 128 bits, or asymmetric algorithms (like RSA) whose classical security strength is under the 112 bits NIST still allows (a 2048-bit RSA modulus, the smallest approved today), are vulnerable to brute-force attacks."
+  description: "Symmetric algorithms with security levels under 128 bits, asymmetric algorithms whose classical security strength is under the 112 bits NIST still allows, and private or public keys shorter than NIST SP 800-57 Part 1 Rev. 5, Table 2, requires for those 112 bits are vulnerable to brute-force attacks. The minimum size follows the family of the key: 2048 bits for RSA, DSA, ElGamal and finite-field Diffie-Hellman keys, and 224 bits for elliptic-curve, Edwards and Montgomery keys. Post-quantum keys are never judged by size. The family comes from the first source that states one: the key algorithm OID, algorithmRef, the related algorithms in order, then the cdx:crypto:algorithm property. A key whose family is unknown is reported below 224 bits, too short for any family, and from 572 to 2047 bits, longer than the largest NIST curve (571 bits) but too short for RSA. An unknown key of 224 to 571 bits is not reported, because these are normal curve sizes. A public key is reported only when no finding is raised for its linked algorithm."
   severity: high
   category: cbom-security
   dry-run-support: full
   standards:
     nist-800-53:
       - "SC-13 Cryptographic Protection"
-  condition: |
-    (
-      $asymmetricPrimitives := ['signature', 'key-agree', 'pke', 'kem'];
-      $asymmetricFamilies := ['dsa', 'ecdsa', 'ecdh', 'eddsa', 'ffdh', 'mqv', 'rsassa-pkcs1', 'rsassa-pss', 'rsaes-oaep', 'rsaes-pkcs1', 'ml-kem'];
-      $asymmetric := function($c) {
+    nist-sp-800-57:
+      - "Part 1 Rev. 5, Table 2: comparable security strengths"
+  variables:
+    # A family is 'post-quantum', 'curve' (elliptic, Edwards and Montgomery
+    # curves), 'modulus' (RSA and finite-field keys), or empty when the text
+    # names none of them, as a digest, an HMAC or a cipher suite does.
+    # Post-quantum names go first, then the curves, because ML-DSA and ECDSA
+    # contain "dsa" and a hybrid name contains its classical half.
+    familyOfName: |
+      function($text) {
+        (
+          $name := $replace($lowercase($safeStr($text)), /[^a-z0-9]/, "");
+          $contains($name, /mlkem|mldsa|slhdsa|fndsa|kyber|dilithium|sphincs|falcon|frodo|mceliece|ntru|saber|xmss|wotsp|lmots|^lms|^hss|^hqc|^bike/) ? 'post-quantum'
+          : $contains($name, /^tls|^ssl|dhe?(rsa|ecdsa|dss|anon)/) ? ''
+          : $contains($name, /ecdsa|ecdh|eddsa|ecmqv|ecies|eckcdsa|ecgdsa|x3dh|ed25519|ed448|x25519|x448|curve25519|curve448|edwards|ellipticcurve|ecpublickey|brainpool|secp\d|sect\d|nistp\d|sm2|gostr?3410(?!94)|^bls|^bn\d|^prime\d+v|^ecc?$|^ecc?[pkb]?\d|^p(192|224|256|384|521)/) ? 'curve'
+          : $contains($name, /rsa|dsa|dss$|elgamal|diffiehellman|^(ff|es|ss)?dh|^modp\d/) ? 'modulus'
+          : ''
+        )
+      }
+    familyOfOid: |
+      function($value) {
+        (
+          $oid := $safeStr($value);
+          $quantumResistantOid($oid) ? 'post-quantum'
+          : $contains($oid, /^(1\.2\.840\.10045|1\.3\.132|1\.3\.36\.3\.3\.2|1\.3\.101\.11[0-5]|1\.3\.6\.1\.4\.1\.(11591\.15|3029\.1\.5)|1\.2\.156\.10197\.1\.[35]01|1\.2\.643\.(2\.2\.19|7\.1\.1\.1\.[12])|2\.16\.840\.1\.101\.3\.4\.3\.(9|1[0-2]))(\.|$)/) ? 'curve'
+          : $contains($oid, /^(1\.2\.840\.113549\.1\.[13]|1\.2\.840\.10040\.4|1\.2\.840\.10046|1\.3\.6\.1\.4\.1\.3029\.1\.2|2\.5\.8\.1\.1|2\.16\.840\.1\.101\.3\.4\.3\.([1-8]|1[3-6]))(\.|$)/) ? 'modulus'
+          : ''
+        )
+      }
+    familyOfAlgorithm: |
+      function($c) {
+        (
+          $algorithm := $c.cryptoProperties.algorithmProperties;
+          $byOid := $familyOfOid($c.cryptoProperties.oid);
+          $byFamily := $familyOfName($algorithm.algorithmFamily);
+          $byOid != '' ? $byOid
+          : $byFamily != '' ? $byFamily
+          : $lowercase($safeStr($algorithm.primitive)) in ['drbg', 'mac', 'block-cipher', 'stream-cipher', 'hash', 'xof', 'kdf', 'ae', 'key-wrap'] ? ''
+          : $familyOfName($c.name) != '' ? $familyOfName($c.name)
+          : $firstNonEmpty($algorithm.ellipticCurve, $algorithm.curve) != '' ? 'curve'
+          : ''
+        )
+      }
+    # A combiner may join public-key algorithms or key derivations, so it
+    # says as little about the family as 'other' and 'unknown' do.
+    minimumLevel: |
+      function($c) {
         (
           $primitive := $lowercase($safeStr($c.cryptoProperties.algorithmProperties.primitive));
-          $family := $lowercase($safeStr($c.cryptoProperties.algorithmProperties.algorithmFamily));
-          $name := $lowercase($safeStr($c.name));
-          $primitive != '' and $primitive != 'unknown' and $primitive != 'other'
-            ? $primitive in $asymmetricPrimitives
-            : $family != ''
-              ? $family in $asymmetricFamilies
-              : $match($name, /^(rsa|dsa|ecdsa|ecdh|dh|ffdh|ed25519|ed448|x25519|x448)([-_ ]|$)/) != null
+          $asymmetric := $primitive in ['', 'other', 'unknown', 'combiner']
+            ? $familyOfAlgorithm($c) != ''
+            : $primitive in ['signature', 'key-agree', 'pke', 'kem'];
+          $asymmetric ? 112 : 128
         )
-      };
-      components[
+      }
+    weakAlgorithm: |
+      function($c) {
         (
-          cryptoProperties.assetType = 'algorithm'
-          and $safeNumber(cryptoProperties.algorithmProperties.classicalSecurityLevel) > 0
-          and (
-            ($asymmetric($) and $safeNumber(cryptoProperties.algorithmProperties.classicalSecurityLevel) < 112)
-            or ($not($asymmetric($)) and $safeNumber(cryptoProperties.algorithmProperties.classicalSecurityLevel) < 128)
+          $level := $safeNumber($c.cryptoProperties.algorithmProperties.classicalSecurityLevel);
+          $level > 0 and $level < $minimumLevel($c)
+        )
+      }
+    # The facts about every algorithm component by bom-ref, collected once so
+    # that a key finds its algorithm without a scan of the whole BOM.
+    algorithms: |
+      $merge(components[cryptoProperties.assetType = 'algorithm' and $safeStr($."bom-ref") != ''].{
+        $safeStr($."bom-ref"): {
+          "name": $safeStr(name),
+          "family": $familyOfAlgorithm($),
+          "weak": $weakAlgorithm($)
+        }
+      })
+    assessKey: |
+      function($c) {
+        (
+          $material := $c.cryptoProperties.relatedCryptoMaterialProperties;
+          $strengths := $propValues($c, 'cdx:crypto:keyStrength');
+          $size := $safeNumber($firstNonEmpty($material.size, $count($strengths) = 1 ? $strengths[0] : null));
+          $size > 0 and $size < 2048 ? (
+            $refs := $append([$material.algorithmRef], $material.relatedCryptographicAssets[type = 'algorithm'].ref);
+            $linked := $refs.$lookup($algorithms, $safeStr($));
+            $oid := $firstNonEmpty($prop($c, 'cdx:crypto:keyAlgorithmOid'), $prop($c, 'cdx:crypto:publicKeyAlgorithmOid'));
+            $stated := $safeStr($prop($c, 'cdx:crypto:algorithm'));
+            $family := $firstNonEmpty($familyOfOid($oid), $linked[family != ''][0].family, $familyOfName($stated));
+            $sameFamily := $linked[family != '' and family = $family];
+            $minimum := $family = 'modulus' ? 2048
+              : $family = 'curve' ? 224
+              : $family = 'post-quantum' ? 0
+              : $size < 224 ? 224
+              : $size > 571 ? 2048
+              : 0;
+            {
+              "algorithm": $firstNonEmpty($sameFamily[0].name, $stated, $oid),
+              "size": $size,
+              "minimum": $minimum,
+              "weak": $size < $minimum,
+              "algorithmReported": $count($sameFamily[weak]) > 0
+            }
+          ) : { "weak": false }
+        )
+      }
+  condition: |
+    components[
+      (
+        cryptoProperties.assetType = 'algorithm'
+        and $weakAlgorithm($)
+      )
+      or (
+        cryptoProperties.assetType = 'related-crypto-material'
+        and cryptoProperties.relatedCryptoMaterialProperties.type in ['private-key', 'public-key']
+        and (
+          $key := $assessKey($);
+          $key.weak and (
+            cryptoProperties.relatedCryptoMaterialProperties.type = 'private-key'
+            or $not($key.algorithmReported)
           )
         )
-        or (
-          cryptoProperties.assetType = 'related-crypto-material'
-          and cryptoProperties.relatedCryptoMaterialProperties.type = 'private-key'
-          and $safeNumber(cryptoProperties.relatedCryptoMaterialProperties.size) > 0
-          and $safeNumber(cryptoProperties.relatedCryptoMaterialProperties.size) < 2048
-        )
-      ]
-    )
+      )
+    ]
   location: |
     {
       "bomRef": $firstNonEmpty($."bom-ref", bom.serialNumber)
     }
-  message: "Cryptographic strength is insufficient: {{ $firstNonEmpty(cryptoProperties.algorithmProperties.classicalSecurityLevel, cryptoProperties.relatedCryptoMaterialProperties.size) }} bits"
-  mitigation: "Upgrade key lengths to at least 128 bits for symmetric keys and 2048 bits (preferably 3072 or 4096 bits) for asymmetric/RSA keys."
+  message: "Cryptographic strength is insufficient: {{ cryptoProperties.assetType = 'algorithm' ? (name & ' provides ' & cryptoProperties.algorithmProperties.classicalSecurityLevel & ' bits of security, below the required ' & $minimumLevel($)) : ($key := $assessKey($); 'the ' & $replace(cryptoProperties.relatedCryptoMaterialProperties.type, '-', ' ') & ' is ' & $key.size & ' bits long' & ($key.algorithm != '' ? ' (algorithm ' & $key.algorithm & ')' : '') & ', below the required key size of ' & $key.minimum) }} bits"
+  mitigation: "Use at least 128 bits of security for symmetric algorithms, at least 2048 bits (preferably 3072 or 4096) for RSA and finite-field keys, and at least 224 bits (preferably P-256, Ed25519 or stronger) for elliptic-curve keys."
   evidence: |
-    {
-      "assetType": cryptoProperties.assetType,
-      "classicalSecurityLevel": cryptoProperties.algorithmProperties.classicalSecurityLevel,
-      "keySize": cryptoProperties.relatedCryptoMaterialProperties.size
-    }
+    (
+      $isAlgorithm := cryptoProperties.assetType = 'algorithm';
+      $key := $not($isAlgorithm) ? $assessKey($);
+      {
+        "assetType": cryptoProperties.assetType,
+        "algorithm": $isAlgorithm ? name : $key.algorithm,
+        "classicalSecurityLevel": cryptoProperties.algorithmProperties.classicalSecurityLevel,
+        "minimumSecurityLevel": $isAlgorithm ? $minimumLevel($),
+        "keySize": $key.size,
+        "minimumKeySize": $key.minimum
+      }
+    )
 
 - id: CBS-004
   name: "Outdated/Insecure Protocol Version"

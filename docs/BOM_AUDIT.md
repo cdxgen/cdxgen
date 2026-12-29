@@ -884,7 +884,7 @@ Rules that evaluate cryptographic assets in a CBOM for weak or deprecated algori
 | ------- | -------- | ---------------------------------------------------------------------------------------------------------------- |
 | CBS-001 | high     | Weak or deprecated cryptographic algorithm such as MD5, SHA-1, RC4, DES, or Blowfish, DSA (FIPS 186-5 no longer approves signature generation), or a composite signature with a weak digest (sha1WithRSAEncryption, md5WithRSAEncryption, dsa-with-sha1, ecdsa-with-SHA1) |
 | CBS-002 | high     | Algorithm uses ECB mode, or CBC without authenticated encryption. The CBC part of a composite JOSE label such as `A128CBC-HS256`, marked `cdx:crypto:composite`, is authenticated by its HMAC sibling (RFC 7518 section 5.2) and is not flagged |
-| CBS-003 | high     | Symmetric security level below 128 bits, an asymmetric key algorithm below the 112 bits SP 800-57 still allows (an RSA or DSA key of 2048 bits or less at the lowest approved sizes), or an RSA private key below 2048 bits |
+| CBS-003 | high     | Symmetric security level below 128 bits, an asymmetric algorithm below the 112 bits SP 800-57 still allows, or a private or public key too short for its algorithm family: below 2048 bits for RSA, DSA, ElGamal and finite-field DH, below 224 bits for elliptic, Edwards and Montgomery curves. See [How CBS-003 judges a key](#how-cbs-003-judges-a-key) |
 | CBS-004 | critical | Outdated TLS or DTLS protocol version such as SSL, TLS 1.0, or TLS 1.1                                           |
 | CBS-005 | high     | RSA encryption run with `RSA_NO_PADDING` (`cdx:crypto:padding` of `raw` on an encrypting `rsaEncryption`)         |
 | CBS-006 | medium   | RSA encryption run with PKCS #1 v1.5 padding instead of OAEP (`cdx:crypto:padding` of `pkcs1v15` on an `rsaEncryption` whose primitive is `pke`) |
@@ -906,6 +906,23 @@ Rules that evaluate cryptographic assets in a CBOM for weak or deprecated algori
 | CBS-011 | high     | OpenSSH KexAlgorithms, Ciphers, MACs or HostKeyAlgorithms that name a 1024-bit or SHA-1 MODP group, a CBC cipher, an MD5 or SHA-1 MAC, or an `ssh-dss` host key |
 | CBS-012 | high     | strongSwan or libreswan IKE or ESP proposal naming 3DES, MD5, SHA-1 or a 1024-bit MODP group |
 | CBS-013 | critical | Certificate with a test or sample platform-key marker ("DO NOT TRUST", "DO NOT SHIP", "Test PK", "Test Platform Key"; the PKfail class, CVE-2024-8105) in a firmware context: the BOM holds a `firmware` component, or the certificate carries a Secure Boot or UEFI variable-store property |
+
+#### How CBS-003 judges a key
+
+A key size means something only together with the family of the key: 256 bits is a normal size for an elliptic curve and far too short for RSA. CBS-003 therefore looks up the family first and then applies the smallest size that NIST SP 800-57 Part 1 Rev. 5, Table 2, gives 112 bits of security.
+
+| Family                                                        | Reported below |
+| ------------------------------------------------------------- | -------------- |
+| RSA (with RSA-PSS and RSA-OAEP), DSA, ElGamal, finite-field DH | 2048 bits      |
+| Elliptic curves, Ed25519, Ed448, X25519, X448                 | 224 bits       |
+| Post-quantum (ML-KEM, ML-DSA, SLH-DSA, LMS, XMSS and others)  | never by size  |
+| Not stated in the BOM                                         | 224 bits, and from 572 to 2047 bits |
+
+The family comes from the first of these sources that states one: `cdx:crypto:keyAlgorithmOid` or `cdx:crypto:publicKeyAlgorithmOid`, the component `algorithmRef` names, the `algorithm` entries of `relatedCryptographicAssets` in their order, and `cdx:crypto:algorithm`. A linked digest, HMAC or cipher suite names no key family and is passed over.
+
+A key whose family the BOM does not state is reported below 224 bits, because that is too short for RSA and for a curve alike, and from 572 to 2047 bits, because the largest NIST curve has 571 bits and RSA needs 2048. Between 224 and 571 bits it is not reported: the key is most likely on a curve, and an audit that marks every such key would hide the real findings.
+
+A public key is reported only when CBS-003 does not already report the algorithm it is linked to, so one weak certificate key gives one finding. The message states either the security strength of an algorithm or the size of a key, with the minimum it was compared with.
 
 CBC-008 reads `cdx:crypto:rsaPublicExponent` on public-key components (FIPS
 186-5 section 5.1 item (e) and appendix A.1.1: the exponent is odd and

@@ -1,0 +1,1034 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "components": [
+    {
+      "type": "cryptographic-asset",
+      "name": "DSA-1024",
+      "bom-ref": "crypto/algorithm/DSA-1024@1.2.840.10040.4.1-1024",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "oid": "1.2.840.10040.4.1",
+        "algorithmProperties": {
+          "algorithmFamily": "DSA",
+          "parameterSetIdentifier": "1024",
+          "nistQuantumSecurityLevel": 0,
+          "classicalSecurityLevel": 80
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "DSA-2048",
+      "bom-ref": "crypto/algorithm/DSA-2048@1.2.840.10040.4.1-2048",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "oid": "1.2.840.10040.4.1",
+        "algorithmProperties": {
+          "algorithmFamily": "DSA",
+          "parameterSetIdentifier": "2048",
+          "nistQuantumSecurityLevel": 0,
+          "classicalSecurityLevel": 112
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "ECDSA-P192",
+      "bom-ref": "crypto/algorithm/EC-P192@1.2.840.10045.2.1-P192",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "oid": "1.2.840.10045.2.1",
+        "algorithmProperties": {
+          "algorithmFamily": "ECDSA",
+          "nistQuantumSecurityLevel": 0,
+          "classicalSecurityLevel": 80,
+          "ellipticCurve": "nist/P-192"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "ECDSA-P224",
+      "bom-ref": "crypto/algorithm/EC-P224@1.2.840.10045.2.1-P224",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "oid": "1.2.840.10045.2.1",
+        "algorithmProperties": {
+          "algorithmFamily": "ECDSA",
+          "nistQuantumSecurityLevel": 0,
+          "classicalSecurityLevel": 112,
+          "ellipticCurve": "nist/P-224"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "ECDSA-P256",
+      "bom-ref": "crypto/algorithm/EC-P256@1.2.840.10045.2.1-P256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "oid": "1.2.840.10045.2.1",
+        "algorithmProperties": {
+          "algorithmFamily": "ECDSA",
+          "nistQuantumSecurityLevel": 0,
+          "classicalSecurityLevel": 128,
+          "ellipticCurve": "nist/P-256"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "ECDSA-P384",
+      "bom-ref": "crypto/algorithm/EC-P384@1.2.840.10045.2.1-P384",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "oid": "1.2.840.10045.2.1",
+        "algorithmProperties": {
+          "algorithmFamily": "ECDSA",
+          "nistQuantumSecurityLevel": 0,
+          "classicalSecurityLevel": 192,
+          "ellipticCurve": "nist/P-384"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "ECDSA-P521",
+      "bom-ref": "crypto/algorithm/EC-P521@1.2.840.10045.2.1-P521",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "oid": "1.2.840.10045.2.1",
+        "algorithmProperties": {
+          "algorithmFamily": "ECDSA",
+          "nistQuantumSecurityLevel": 0,
+          "classicalSecurityLevel": 256,
+          "ellipticCurve": "nist/P-521"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "ECDSA-brainpoolP256r1",
+      "bom-ref": "crypto/algorithm/EC-brainpoolP256r1@1.2.840.10045.2.1-brainpoolP256r1",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "oid": "1.2.840.10045.2.1",
+        "algorithmProperties": {
+          "algorithmFamily": "ECDSA",
+          "nistQuantumSecurityLevel": 0,
+          "classicalSecurityLevel": 128,
+          "ellipticCurve": "brainpool/brainpoolP256r1"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "ECDSA-secp160r1",
+      "bom-ref": "crypto/algorithm/EC-secp160r1@1.2.840.10045.2.1-secp160r1",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "oid": "1.2.840.10045.2.1",
+        "algorithmProperties": {
+          "algorithmFamily": "ECDSA",
+          "nistQuantumSecurityLevel": 0,
+          "classicalSecurityLevel": 80,
+          "ellipticCurve": "secg/secp160r1"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "ECDSA-secp256k1",
+      "bom-ref": "crypto/algorithm/EC-secp256k1@1.2.840.10045.2.1-secp256k1",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "oid": "1.2.840.10045.2.1",
+        "algorithmProperties": {
+          "algorithmFamily": "ECDSA",
+          "nistQuantumSecurityLevel": 0,
+          "classicalSecurityLevel": 128,
+          "ellipticCurve": "secg/secp256k1"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "ECDSA",
+      "bom-ref": "crypto/algorithm/EC@1.2.840.10045.2.1",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "oid": "1.2.840.10045.2.1",
+        "algorithmProperties": {
+          "algorithmFamily": "ECDSA",
+          "nistQuantumSecurityLevel": 0
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "Ed25519",
+      "bom-ref": "crypto/algorithm/Ed25519@1.3.101.112",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "oid": "1.3.101.112",
+        "algorithmProperties": {
+          "algorithmFamily": "EdDSA",
+          "nistQuantumSecurityLevel": 0,
+          "classicalSecurityLevel": 128,
+          "ellipticCurve": "other/Ed25519"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "Ed448",
+      "bom-ref": "crypto/algorithm/Ed448@1.3.101.113",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "oid": "1.3.101.113",
+        "algorithmProperties": {
+          "algorithmFamily": "EdDSA",
+          "nistQuantumSecurityLevel": 0,
+          "classicalSecurityLevel": 224,
+          "ellipticCurve": "other/Ed448"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "ML-DSA-44",
+      "bom-ref": "crypto/algorithm/ML-DSA-44@2.16.840.1.101.3.4.3.17",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "oid": "2.16.840.1.101.3.4.3.17",
+        "algorithmProperties": {
+          "algorithmFamily": "ML-DSA",
+          "primitive": "signature",
+          "parameterSetIdentifier": "44",
+          "nistQuantumSecurityLevel": 2
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "ML-KEM-512",
+      "bom-ref": "crypto/algorithm/ML-KEM-512@2.16.840.1.101.3.4.4.1",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "oid": "2.16.840.1.101.3.4.4.1",
+        "algorithmProperties": {
+          "algorithmFamily": "ML-KEM",
+          "primitive": "kem",
+          "parameterSetIdentifier": "512",
+          "nistQuantumSecurityLevel": 1
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "RSA-1024",
+      "bom-ref": "crypto/algorithm/RSA-1024@1.2.840.113549.1.1.1-1024",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "oid": "1.2.840.113549.1.1.1",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "1024",
+          "nistQuantumSecurityLevel": 0,
+          "classicalSecurityLevel": 80
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "RSA-2048",
+      "bom-ref": "crypto/algorithm/RSA-2048@1.2.840.113549.1.1.1-2048",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "oid": "1.2.840.113549.1.1.1",
+        "algorithmProperties": {
+          "parameterSetIdentifier": "2048",
+          "nistQuantumSecurityLevel": 0,
+          "classicalSecurityLevel": 112
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "RSASSA-PSS",
+      "bom-ref": "crypto/algorithm/RSASSA-PSS@1.2.840.113549.1.1.10",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "oid": "1.2.840.113549.1.1.10",
+        "algorithmProperties": {
+          "algorithmFamily": "RSASSA-PSS",
+          "primitive": "signature",
+          "nistQuantumSecurityLevel": 0
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "SLH-DSA-SHA2-128s",
+      "bom-ref": "crypto/algorithm/SLH-DSA-SHA2-128s@2.16.840.1.101.3.4.3.20",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "oid": "2.16.840.1.101.3.4.3.20",
+        "algorithmProperties": {
+          "algorithmFamily": "SLH-DSA",
+          "primitive": "signature",
+          "parameterSetIdentifier": "SHA2-128s",
+          "nistQuantumSecurityLevel": 1
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "x25519",
+      "bom-ref": "crypto/algorithm/x25519@1.3.101.110",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "oid": "1.3.101.110",
+        "algorithmProperties": {
+          "algorithmFamily": "ECDH",
+          "nistQuantumSecurityLevel": 0,
+          "classicalSecurityLevel": 128,
+          "ellipticCurve": "other/Curve25519"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "x448",
+      "bom-ref": "crypto/algorithm/x448@1.3.101.111",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "oid": "1.3.101.111",
+        "algorithmProperties": {
+          "algorithmFamily": "ECDH",
+          "nistQuantumSecurityLevel": 0,
+          "classicalSecurityLevel": 224,
+          "ellipticCurve": "other/Curve448"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "ECDSA-P256",
+      "bom-ref": "crypto/public-key/ECDSA-P256@spki-sha256:7e9e2231a8487b0ecea92a0d24e8429d851974a9f5529993246f270c7cbafc8c",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "size": 256,
+          "format": "SPKI",
+          "fingerprint": {
+            "alg": "SHA-256",
+            "content": "7e9e2231a8487b0ecea92a0d24e8429d851974a9f5529993246f270c7cbafc8c"
+          },
+          "id": "6968e964d0f81cbfdda9d59d8ff0b03c3b2f6e1c",
+          "algorithmRef": "crypto/algorithm/EC-P256@1.2.840.10045.2.1-P256"
+        }
+      },
+      "properties": [
+        {
+          "name": "cdx:crypto:publicKeyAlgorithmOid",
+          "value": "1.2.840.10045.2.1"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "RSA-1024",
+      "bom-ref": "crypto/public-key/RSA-1024@spki-sha256:c3f4cf58a8470fbcad477c9f78acfc193c7239529ca6f1a0599a6738f3c95d9a",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "size": 1024,
+          "format": "SPKI",
+          "fingerprint": {
+            "alg": "SHA-256",
+            "content": "c3f4cf58a8470fbcad477c9f78acfc193c7239529ca6f1a0599a6738f3c95d9a"
+          },
+          "id": "ee1ceba7e6ed2bffedf71d68d1424869f9907924",
+          "algorithmRef": "crypto/algorithm/RSA-1024@1.2.840.113549.1.1.1-1024"
+        }
+      },
+      "properties": [
+        {
+          "name": "cdx:crypto:publicKeyAlgorithmOid",
+          "value": "1.2.840.113549.1.1.1"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "RSA-2048",
+      "bom-ref": "crypto/public-key/RSA-2048@spki-sha256:4489e6a85c18dc41121c7c759d0aece008446ac54adb67842be5bddec50a0747",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "size": 2048,
+          "format": "SPKI",
+          "fingerprint": {
+            "alg": "SHA-256",
+            "content": "4489e6a85c18dc41121c7c759d0aece008446ac54adb67842be5bddec50a0747"
+          },
+          "id": "c7fc9f4ba9406b8a3dad5d69fbb1f7413777adf6",
+          "algorithmRef": "crypto/algorithm/RSA-2048@1.2.840.113549.1.1.1-2048"
+        }
+      },
+      "properties": [
+        {
+          "name": "cdx:crypto:publicKeyAlgorithmOid",
+          "value": "1.2.840.113549.1.1.1"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "RSA-PSS-1024",
+      "bom-ref": "crypto/public-key/RSA-PSS-1024@spki-sha256:7cd529f6055ae625b022e1e7d83a0f273dc390989d68dc36d64f911b560a8c94",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "size": 1024,
+          "format": "SPKI",
+          "fingerprint": {
+            "alg": "SHA-256",
+            "content": "7cd529f6055ae625b022e1e7d83a0f273dc390989d68dc36d64f911b560a8c94"
+          },
+          "id": "26171b9a6512f0eadc0608aa83689296f2f12d91",
+          "algorithmRef": "crypto/algorithm/RSASSA-PSS@1.2.840.113549.1.1.10"
+        }
+      },
+      "properties": [
+        {
+          "name": "cdx:crypto:publicKeyAlgorithmOid",
+          "value": "1.2.840.113549.1.1.10"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "RSA-PSS-2048",
+      "bom-ref": "crypto/public-key/RSA-PSS-2048@spki-sha256:cff187bdae79b0d8b22f1b7f73d9d45d79fb9e92d6fe08df39183c620f72bc9e",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "size": 2048,
+          "format": "SPKI",
+          "fingerprint": {
+            "alg": "SHA-256",
+            "content": "cff187bdae79b0d8b22f1b7f73d9d45d79fb9e92d6fe08df39183c620f72bc9e"
+          },
+          "id": "4ae518dcceda0ad4b871ee13e6a97c16faaf00dd",
+          "algorithmRef": "crypto/algorithm/RSASSA-PSS@1.2.840.113549.1.1.10"
+        }
+      },
+      "properties": [
+        {
+          "name": "cdx:crypto:publicKeyAlgorithmOid",
+          "value": "1.2.840.113549.1.1.10"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "dsa-1024.key",
+      "bom-ref": "crypto/related-crypto-material/private-key/%2Fdsa-1024.key",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "private-key",
+          "format": "PKCS8",
+          "size": 1024,
+          "algorithmRef": "crypto/algorithm/DSA-1024@1.2.840.10040.4.1-1024"
+        }
+      },
+      "properties": [
+        {
+          "name": "cdx:crypto:keyAlgorithmOid",
+          "value": "1.2.840.10040.4.1"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "dsa-2048.key",
+      "bom-ref": "crypto/related-crypto-material/private-key/%2Fdsa-2048.key",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "private-key",
+          "format": "PKCS8",
+          "size": 2048,
+          "algorithmRef": "crypto/algorithm/DSA-2048@1.2.840.10040.4.1-2048"
+        }
+      },
+      "properties": [
+        {
+          "name": "cdx:crypto:keyAlgorithmOid",
+          "value": "1.2.840.10040.4.1"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "ec-bp256.key",
+      "bom-ref": "crypto/related-crypto-material/private-key/%2Fec-bp256.key",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "private-key",
+          "format": "PKCS8",
+          "size": 256,
+          "algorithmRef": "crypto/algorithm/EC-brainpoolP256r1@1.2.840.10045.2.1-brainpoolP256r1"
+        }
+      },
+      "properties": [
+        {
+          "name": "cdx:crypto:keyAlgorithmOid",
+          "value": "1.2.840.10045.2.1"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "ec-k256.key",
+      "bom-ref": "crypto/related-crypto-material/private-key/%2Fec-k256.key",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "private-key",
+          "format": "PKCS8",
+          "size": 256,
+          "algorithmRef": "crypto/algorithm/EC-secp256k1@1.2.840.10045.2.1-secp256k1"
+        }
+      },
+      "properties": [
+        {
+          "name": "cdx:crypto:keyAlgorithmOid",
+          "value": "1.2.840.10045.2.1"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "ec-p192.key",
+      "bom-ref": "crypto/related-crypto-material/private-key/%2Fec-p192.key",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "private-key",
+          "format": "PKCS8",
+          "size": 192,
+          "algorithmRef": "crypto/algorithm/EC-P192@1.2.840.10045.2.1-P192"
+        }
+      },
+      "properties": [
+        {
+          "name": "cdx:crypto:keyAlgorithmOid",
+          "value": "1.2.840.10045.2.1"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "ec-p224.key",
+      "bom-ref": "crypto/related-crypto-material/private-key/%2Fec-p224.key",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "private-key",
+          "format": "PKCS8",
+          "size": 224,
+          "algorithmRef": "crypto/algorithm/EC-P224@1.2.840.10045.2.1-P224"
+        }
+      },
+      "properties": [
+        {
+          "name": "cdx:crypto:keyAlgorithmOid",
+          "value": "1.2.840.10045.2.1"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "ec-p256-explicit.pem",
+      "bom-ref": "crypto/related-crypto-material/private-key/%2Fec-p256-explicit.pem",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "private-key",
+          "format": "SEC1",
+          "size": 256,
+          "algorithmRef": "crypto/algorithm/EC@1.2.840.10045.2.1"
+        }
+      },
+      "properties": [
+        {
+          "name": "cdx:crypto:keyAlgorithmOid",
+          "value": "1.2.840.10045.2.1"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "ec-p256.key",
+      "bom-ref": "crypto/related-crypto-material/private-key/%2Fec-p256.key",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "private-key",
+          "format": "PKCS8",
+          "size": 256,
+          "algorithmRef": "crypto/algorithm/EC-P256@1.2.840.10045.2.1-P256"
+        }
+      },
+      "properties": [
+        {
+          "name": "cdx:crypto:keyAlgorithmOid",
+          "value": "1.2.840.10045.2.1"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "ec-p384.key",
+      "bom-ref": "crypto/related-crypto-material/private-key/%2Fec-p384.key",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "private-key",
+          "format": "PKCS8",
+          "size": 384,
+          "algorithmRef": "crypto/algorithm/EC-P384@1.2.840.10045.2.1-P384"
+        }
+      },
+      "properties": [
+        {
+          "name": "cdx:crypto:keyAlgorithmOid",
+          "value": "1.2.840.10045.2.1"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "ec-p521.key",
+      "bom-ref": "crypto/related-crypto-material/private-key/%2Fec-p521.key",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "private-key",
+          "format": "PKCS8",
+          "size": 521,
+          "algorithmRef": "crypto/algorithm/EC-P521@1.2.840.10045.2.1-P521"
+        }
+      },
+      "properties": [
+        {
+          "name": "cdx:crypto:keyAlgorithmOid",
+          "value": "1.2.840.10045.2.1"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "ec-s160.key",
+      "bom-ref": "crypto/related-crypto-material/private-key/%2Fec-s160.key",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "private-key",
+          "format": "PKCS8",
+          "size": 160,
+          "algorithmRef": "crypto/algorithm/EC-secp160r1@1.2.840.10045.2.1-secp160r1"
+        }
+      },
+      "properties": [
+        {
+          "name": "cdx:crypto:keyAlgorithmOid",
+          "value": "1.2.840.10045.2.1"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "ed25519.key",
+      "bom-ref": "crypto/related-crypto-material/private-key/%2Fed25519.key",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "private-key",
+          "format": "PKCS8",
+          "size": 256,
+          "algorithmRef": "crypto/algorithm/Ed25519@1.3.101.112"
+        }
+      },
+      "properties": [
+        {
+          "name": "cdx:crypto:keyAlgorithmOid",
+          "value": "1.3.101.112"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "ed448.key",
+      "bom-ref": "crypto/related-crypto-material/private-key/%2Fed448.key",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "private-key",
+          "format": "PKCS8",
+          "size": 448,
+          "algorithmRef": "crypto/algorithm/Ed448@1.3.101.113"
+        }
+      },
+      "properties": [
+        {
+          "name": "cdx:crypto:keyAlgorithmOid",
+          "value": "1.3.101.113"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "ml-dsa-44.key",
+      "bom-ref": "crypto/related-crypto-material/private-key/%2Fml-dsa-44.key",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "private-key",
+          "format": "PKCS8",
+          "size": 10496,
+          "algorithmRef": "crypto/algorithm/ML-DSA-44@2.16.840.1.101.3.4.3.17"
+        }
+      },
+      "properties": [
+        {
+          "name": "cdx:crypto:keyAlgorithmOid",
+          "value": "2.16.840.1.101.3.4.3.17"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "ml-kem-512.key",
+      "bom-ref": "crypto/related-crypto-material/private-key/%2Fml-kem-512.key",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "private-key",
+          "format": "PKCS8",
+          "size": 6400,
+          "algorithmRef": "crypto/algorithm/ML-KEM-512@2.16.840.1.101.3.4.4.1"
+        }
+      },
+      "properties": [
+        {
+          "name": "cdx:crypto:keyAlgorithmOid",
+          "value": "2.16.840.1.101.3.4.4.1"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "rsa-1024-enc.key",
+      "bom-ref": "crypto/related-crypto-material/private-key/%2Frsa-1024-enc.key",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "private-key",
+          "format": "ENCRYPTED-PKCS8"
+        }
+      },
+      "properties": [
+        {
+          "name": "cdx:crypto:keyEncrypted",
+          "value": "true"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "rsa-1024.key",
+      "bom-ref": "crypto/related-crypto-material/private-key/%2Frsa-1024.key",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "private-key",
+          "format": "PKCS8",
+          "size": 1024,
+          "algorithmRef": "crypto/algorithm/RSA-1024@1.2.840.113549.1.1.1-1024"
+        }
+      },
+      "properties": [
+        {
+          "name": "cdx:crypto:keyAlgorithmOid",
+          "value": "1.2.840.113549.1.1.1"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "rsa-2048.key",
+      "bom-ref": "crypto/related-crypto-material/private-key/%2Frsa-2048.key",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "private-key",
+          "format": "PKCS8",
+          "size": 2048,
+          "algorithmRef": "crypto/algorithm/RSA-2048@1.2.840.113549.1.1.1-2048"
+        }
+      },
+      "properties": [
+        {
+          "name": "cdx:crypto:keyAlgorithmOid",
+          "value": "1.2.840.113549.1.1.1"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "rsapss-1024.key",
+      "bom-ref": "crypto/related-crypto-material/private-key/%2Frsapss-1024.key",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "private-key",
+          "format": "PKCS8",
+          "size": 1024,
+          "algorithmRef": "crypto/algorithm/RSASSA-PSS@1.2.840.113549.1.1.10"
+        }
+      },
+      "properties": [
+        {
+          "name": "cdx:crypto:keyAlgorithmOid",
+          "value": "1.2.840.113549.1.1.10"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "rsapss-2048.key",
+      "bom-ref": "crypto/related-crypto-material/private-key/%2Frsapss-2048.key",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "private-key",
+          "format": "PKCS8",
+          "size": 2048,
+          "algorithmRef": "crypto/algorithm/RSASSA-PSS@1.2.840.113549.1.1.10"
+        }
+      },
+      "properties": [
+        {
+          "name": "cdx:crypto:keyAlgorithmOid",
+          "value": "1.2.840.113549.1.1.10"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "slh-dsa-sha2-128s.key",
+      "bom-ref": "crypto/related-crypto-material/private-key/%2Fslh-dsa-sha2-128s.key",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "private-key",
+          "format": "PKCS8",
+          "size": 256,
+          "algorithmRef": "crypto/algorithm/SLH-DSA-SHA2-128s@2.16.840.1.101.3.4.3.20"
+        }
+      },
+      "properties": [
+        {
+          "name": "cdx:crypto:keyAlgorithmOid",
+          "value": "2.16.840.1.101.3.4.3.20"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "ssh-ecdsa256",
+      "bom-ref": "crypto/related-crypto-material/private-key/%2Fssh-ecdsa256",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "private-key",
+          "format": "OpenSSH",
+          "size": 256,
+          "algorithmRef": "crypto/algorithm/EC-P256@1.2.840.10045.2.1-P256"
+        }
+      },
+      "properties": [
+        {
+          "name": "cdx:crypto:keyAlgorithmOid",
+          "value": "1.2.840.10045.2.1"
+        },
+        {
+          "name": "cdx:crypto:keyEncrypted",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "ssh-ed25519",
+      "bom-ref": "crypto/related-crypto-material/private-key/%2Fssh-ed25519",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "private-key",
+          "format": "OpenSSH",
+          "size": 256,
+          "algorithmRef": "crypto/algorithm/Ed25519@1.3.101.112"
+        }
+      },
+      "properties": [
+        {
+          "name": "cdx:crypto:keyAlgorithmOid",
+          "value": "1.3.101.112"
+        },
+        {
+          "name": "cdx:crypto:keyEncrypted",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "ssh-rsa1024",
+      "bom-ref": "crypto/related-crypto-material/private-key/%2Fssh-rsa1024",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "private-key",
+          "format": "OpenSSH",
+          "size": 1024,
+          "algorithmRef": "crypto/algorithm/RSA-1024@1.2.840.113549.1.1.1-1024"
+        }
+      },
+      "properties": [
+        {
+          "name": "cdx:crypto:keyAlgorithmOid",
+          "value": "1.2.840.113549.1.1.1"
+        },
+        {
+          "name": "cdx:crypto:keyEncrypted",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "x25519.key",
+      "bom-ref": "crypto/related-crypto-material/private-key/%2Fx25519.key",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "private-key",
+          "format": "PKCS8",
+          "size": 256,
+          "algorithmRef": "crypto/algorithm/x25519@1.3.101.110"
+        }
+      },
+      "properties": [
+        {
+          "name": "cdx:crypto:keyAlgorithmOid",
+          "value": "1.3.101.110"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "x448.key",
+      "bom-ref": "crypto/related-crypto-material/private-key/%2Fx448.key",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "private-key",
+          "format": "PKCS8",
+          "size": 448,
+          "algorithmRef": "crypto/algorithm/x448@1.3.101.111"
+        }
+      },
+      "properties": [
+        {
+          "name": "cdx:crypto:keyAlgorithmOid",
+          "value": "1.3.101.111"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "19F5C7F7025EAB1A",
+      "bom-ref": "crypto/related-crypto-material/private-key/19F5C7F7025EAB1A@pgp-fingerprint:4b2200159bb11bb65ee193a719f5c7f7025eab1a",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "private-key",
+          "format": "OpenPGP",
+          "size": 256,
+          "id": "19F5C7F7025EAB1A",
+          "fingerprint": {
+            "alg": "SHA-1",
+            "content": "4b2200159bb11bb65ee193a719f5c7f7025eab1a"
+          },
+          "algorithmRef": "crypto/algorithm/x25519@1.3.101.110"
+        }
+      },
+      "properties": [
+        {
+          "name": "cdx:crypto:algorithm",
+          "value": "ECDH"
+        },
+        {
+          "name": "cdx:crypto:keyEncrypted",
+          "value": "false"
+        },
+        {
+          "name": "cdx:crypto:keyStrength",
+          "value": "256"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "19F5C7F7025EAB1A",
+      "bom-ref": "crypto/related-crypto-material/public-key/19F5C7F7025EAB1A@pgp-fingerprint:4b2200159bb11bb65ee193a719f5c7f7025eab1a",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "format": "OpenPGP",
+          "size": 256,
+          "id": "19F5C7F7025EAB1A",
+          "fingerprint": {
+            "alg": "SHA-1",
+            "content": "4b2200159bb11bb65ee193a719f5c7f7025eab1a"
+          },
+          "algorithmRef": "crypto/algorithm/x25519@1.3.101.110"
+        }
+      },
+      "properties": [
+        {
+          "name": "cdx:crypto:algorithm",
+          "value": "ECDH"
+        },
+        {
+          "name": "cdx:crypto:keyStrength",
+          "value": "256"
+        }
+      ]
+    }
+  ]
+}
