@@ -1,0 +1,59 @@
+lib/inventory/deps.js
+  s_e9fd247cd4503e::t_1227bca17a5869 22,259-261,331-340,342
+lib/inventory/osPackageResolver.poku.js
+  s_e9fd247cd4503e::t_1227bca17a5869 15,284-285,287
+lib/inventory/toolRequirements.js
+  s_e9fd247cd4503e::t_1227bca17a5869 9,19-25,876-885
+lib/inventory/source.js
+  s_e9fd247cd4503e::t_1227bca17a5869 21,24,1177-1178,2210-2228,2313-2322,2436-2439
+lib/inventory/aiProvenanceCollector.js
+  s_e9fd247cd4503e::t_1227bca17a5869 3,6-11,297-299,301-302,305,308-326,328,330,591,593-602,612,614-628,630-632,663,692,719,721-733
+lib/inventory/osinfo.js
+  s_e9fd247cd4503e::t_1227bca17a5869 4-6,227-255,272-273,277-279
+lib/inventory/analyzer.js
+  s_e9fd247cd4503e::t_1227bca17a5869 328-329,2276,2336-2339,3429,3569
+lib/stages/postgen/introspection/commandFacts.js
+  s_e9fd247cd4503e::t_1227bca17a5869 17,22-24,102-105,140-143,210
+lib/managers/docker.js
+  s_e9fd247cd4503e::t_1227bca17a5869 54,2327-2329
+lib/server/server.js
+  s_e9fd247cd4503e::t_1227bca17a5869 67,948,950,952
+lib/inventory/cbomutils.js
+  s_e9fd247cd4503e::t_1227bca17a5869 6,1919-1921,1933-1937
+lib/inventory/osPackageResolver.js
+  s_e9fd247cd4503e::t_1227bca17a5869 3,9,513-514,560-563,716-719
+lib/parsers/installHardening.js
+  s_e9fd247cd4503e::t_1227bca17a5869 877-881
+lib/stages/pregen/pregen.js
+  s_e9fd247cd4503e::t_1227bca17a5869 3,27,310-312,1537-1541,1820-1825
+lib/evinser/swiftsem.js
+  s_e9fd247cd4503e::t_1227bca17a5869 1,19,667-685,695-698,1567,2058,2113,2183,2215-2217,2521
+lib/evinser/evinser.js
+  s_e9fd247cd4503e::t_1227bca17a5869 25-26,29,664-669,673,1051-1055,1164,1172-1174,1638-1642,3490
+lib/evinser/evinser.poku.js
+  s_e9fd247cd4503e::t_1227bca17a5869 12,230-231,245,261,266-267
+lib/managers/binary.js
+  s_e9fd247cd4503e::t_1227bca17a5869 200-201,2521-2522,2531,3942-3946
+lib/inventory/tlsGroupConfig.js
+  s_e9fd247cd4503e::t_1227bca17a5869 118-119
+lib/inventory/scanRootReads.containment.poku.js
+  s_e9fd247cd4503e::t_1227bca17a5869 1-358
+bin/cdxgen.js
+  s_e9fd247cd4503e::t_8ee9173fbdc54b 181,2421-2425
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "614643c21bfc24269d502e725a1db702b76315ea",
+  "prompts": {},
+  "sessions": {
+    "s_e9fd247cd4503e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "13f2e345-e3a6-447e-a725-c906e2434e16",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
