@@ -1,0 +1,30 @@
+lib/core/fs.js
+  s_e9fd247cd4503e::t_3ca2ecf86ef9e6 2257-2272,2344-2345,2355,2358-2360,2397-2401
+  s_e9fd247cd4503e::t_36a49467571d05 2256,2402-2404
+lib/core/fs.poku.js
+  s_60ba6a14e23a8e::t_a6077b16ab2031 458-479
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "d25d95ec40f9645e9294c5cb53c0aba3958d9de9",
+  "prompts": {},
+  "sessions": {
+    "s_60ba6a14e23a8e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6384f819-3824-4fa1-8327-f4355a75a432",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    },
+    "s_e9fd247cd4503e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "13f2e345-e3a6-447e-a725-c906e2434e16",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
