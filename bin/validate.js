@@ -535,7 +535,10 @@ if (exitStatus === undefined && args.strict && report.schemaValid === false) {
 }
 
 if (exitStatus === undefined && fail) {
-  console.error(escapeControlCharacters(`cdx-validate: ${reason}`));
+  // On a terminal the closing verdict gives the reason.
+  if (!commandUi.interactive) {
+    console.error(escapeControlCharacters(`cdx-validate: ${reason}`));
+  }
   exitStatus = 3;
 }
 
