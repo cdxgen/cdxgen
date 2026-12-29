@@ -1,0 +1,39 @@
+data/rules/asar-archives.yaml
+  s_83f4f23ad76b12::t_31c2e28c007e97 151-175
+docs/BOM_AUDIT.md
+  s_83f4f23ad76b12::t_7b625b9e91653a 472
+docs/CUSTOM_PROPERTIES.md
+  s_83f4f23ad76b12::t_3860dd8fae8570 1906,1945
+docs/LESSON12.md
+  s_83f4f23ad76b12::t_36d15996a23db6 71
+lib/ecosystems/asarutils.js
+  s_83f4f23ad76b12::t_1105d0673788ee 72-117,781-851,1294-1301,1490,1507-1517,1700,1755,1772-1775,1842
+lib/ecosystems/asarutils.poku.js
+  s_83f4f23ad76b12::t_f8eb358977b23b 141-235
+lib/inventory/analyzer.js
+  s_83f4f23ad76b12::t_5af7d6016321b3 3062-3072,3223-3249,3264-3265,3326-3328,3390-3410,3427-3435
+lib/inventory/analyzer.poku.js
+  s_83f4f23ad76b12::t_29414f9b733e86 24,8214-8246
+lib/stages/postgen/auditBom.poku.js
+  s_83f4f23ad76b12::t_0dd121cfe38245 3368-3405
+types/lib/ecosystems/asarutils.d.ts.map
+  s_83f4f23ad76b12::t_366c7350586104 1
+types/lib/inventory/analyzer.d.ts.map
+  s_83f4f23ad76b12::t_d9ce30ff470ada 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "455bccf35cd80a7d5dd1e41ad3e6666880ed12cc",
+  "prompts": {},
+  "sessions": {
+    "s_83f4f23ad76b12": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a76bed30-cc14-4a26-8a8a-0b488f40a420",
+        "model": "unknown"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
