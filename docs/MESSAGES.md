@@ -329,7 +329,7 @@ Java, Gradle, Maven and sbt, error.
 
 Gradle could not resolve the dependencies of {name}.
 
-**What to do:** Check that the project builds with the Java and Gradle on this machine, or use the image {image}.
+**What to do:** Run with --verbose to see the Gradle output. Check that the project builds with the Java and Gradle here, or use the image {image}.
 
 `{image}` is `ghcr.io/cdxgen/cdxgen-temurin-java21`.
 
@@ -339,7 +339,7 @@ Java, Gradle, Maven and sbt, error.
 
 Gradle does not recognise an option that cdxgen or GRADLE_ARGS passed.
 
-**What to do:** Remove the option from GRADLE_ARGS, or update the Gradle wrapper of the project.
+**What to do:** Remove the option from GRADLE_ARGS, or update the Gradle wrapper of the project. Run with --verbose to see which one.
 
 ## CDX1203
 
@@ -365,7 +365,7 @@ Java, Gradle, Maven and sbt, error.
 
 Maven could not build the dependency tree of {path}.
 
-**What to do:** Run mvn compile package there, pass extra arguments with MVN_ARGS, or use the image {image}.
+**What to do:** Run with --verbose to see the Maven output. Run mvn compile package there, pass arguments with MVN_ARGS, or use the image {image}.
 
 `{image}` is `ghcr.io/cdxgen/cdxgen-temurin-java21`.
 
@@ -399,7 +399,7 @@ Java, Gradle, Maven and sbt, error.
 
 sbt could not resolve the dependencies of {name}.
 
-**What to do:** Check that sbt and Scala are installed and supported by the project, or use the image {image}.
+**What to do:** Run with --verbose to see the output. Check that sbt and Scala suit the project, use sbt-dependency-lock, or use the image {image}.
 
 `{image}` is `ghcr.io/cdxgen/cdxgen-java`.
 
@@ -409,7 +409,7 @@ Java, Gradle, Maven and sbt, error.
 
 Bazel did not return any packages for {name}.
 
-**What to do:** Build the target with bazel first, or set BAZEL_TARGET to one that builds.
+**What to do:** Run with --verbose to see the output. Check that bazel is installed and builds the target, or set BAZEL_TARGET to one that does.
 
 ## CDX1211
 
@@ -427,13 +427,29 @@ The Java dependencies were not installed because installation is disabled.
 
 **What to do:** Remove --no-install-deps to resolve the full dependency tree.
 
+## CDX1213
+
+Java, Gradle, Maven and sbt, error.
+
+Mill could not resolve the dependencies of {name}.
+
+**What to do:** Run with --verbose to see the Mill output, and check that the build runs with mill.
+
+## CDX1214
+
+Java, Gradle, Maven and sbt, warning.
+
+Maven failed in {path}, which also holds Gradle build files.
+
+**What to do:** Run cdxgen with -t gradle if Gradle is what builds this project.
+
 ## CDX1301
 
-JavaScript, warning.
+JavaScript, error.
 
 The {tool} install failed, so the BOM is empty or less precise.
 
-**What to do:** Run {tool} install in the project to see the error, or pass --no-install-deps and commit the lock file.
+**What to do:** Run with --verbose to see the {tool} output, or pass --no-install-deps and commit the lock file.
 
 ## CDX1302
 
@@ -471,7 +487,7 @@ No lock file was found in {path}, so the BOM may differ from one run to the next
 
 ## CDX1306
 
-JavaScript, warning.
+JavaScript, error.
 
 The lock file {file} could not be parsed, so its dependencies are missing.
 
@@ -525,13 +541,61 @@ The archive {path} could not be read, so its contents are missing.
 
 **What to do:** Check that the file is a complete Electron archive.
 
+## CDX1313
+
+JavaScript, warning.
+
+bun.lock is missing in {path} and was not generated: {reason}.
+
+**What to do:** Run {tool} there and commit bun.lock.
+
+## CDX1314
+
+JavaScript, error.
+
+The binary lock file {file} could not be converted, so its dependencies are missing.
+
+**What to do:** Write a text lock file with bun install --save-text-lockfile and commit it.
+
+## CDX1315
+
+JavaScript, warning.
+
+An extension file changed after the lock file was written, so the dependency graph is unverified.
+
+**What to do:** Regenerate the lock file so that it records the file.
+
+## CDX1316
+
+JavaScript, security.
+
+{count} lock file entries point outside the project root and were left out.
+
+**What to do:** Check the lock file named here and where it came from.
+
+## CDX1317
+
+JavaScript, security.
+
+{count} lock file entries point outside the project root and were kept.
+
+**What to do:** Check the lock file named here, or use secure mode, which leaves them out.
+
+## CDX1318
+
+JavaScript, error.
+
+No npm shrinkwrap or pnpm lock file was found in {path}, so no JavaScript dependencies were collected.
+
+**What to do:** Install the dependencies with your package manager and commit its lock file.
+
 ## CDX1401
 
 Python, error.
 
 The virtual environment could not be created.
 
-**What to do:** Install a Python that the project supports, or set PYTHON_CMD to it.
+**What to do:** Install a Python that the project supports, or set PYTHON_CMD to it. Run with --verbose to see the error.
 
 ## CDX1402
 
@@ -539,21 +603,21 @@ Python, error.
 
 Poetry could not install the dependencies.
 
-**What to do:** Activate the Poetry environment of the project and run cdxgen again.
+**What to do:** Run with --verbose to see the Poetry output. Activate the Poetry environment of the project and run cdxgen again.
 
 ## CDX1403
 
-Python, warning.
+Python, error.
 
 pip could not install every dependency, so the BOM is incomplete.
 
-**What to do:** Install the build tools the packages need, or use the image {image}.
+**What to do:** Run with --verbose to see the pip output. Install the build tools needed, try --feature-flags safe-pip-install, or use the image {image}.
 
 `{image}` is `ghcr.io/cdxgen/cdxgen-python313`.
 
 ## CDX1404
 
-Python, warning.
+Python, error.
 
 A version specifier is not valid for this Python.
 
@@ -614,6 +678,14 @@ Python, warning.
 The package {name} could not be installed.
 
 **What to do:** Check the name and version, and that the package index you use has it.
+
+## CDX1412
+
+Python, error.
+
+The lock file {file} could not be parsed, so the locked dependencies are missing.
+
+**What to do:** Regenerate the lock file with the tool that wrote it, or run with --verbose to see the parse error.
 
 ## CDX1501
 
