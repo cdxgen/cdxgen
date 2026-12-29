@@ -323,6 +323,30 @@ The audit could not run: {reason}
 
 **What to do:** Fix the problem named here and run cdx-audit again.
 
+## CDX1170
+
+Output, validation and signing, error.
+
+{file} was not signed: {reason}
+
+**What to do:** Correct the problem and run cdx-sign again.
+
+## CDX1171
+
+Output, validation and signing, error.
+
+{file} was not converted: {reason}
+
+**What to do:** Correct the problem and run cdx-convert again.
+
+## CDX1172
+
+Output, validation and signing, error.
+
+Converting {file} would lose data, so --fail-on-loss stopped it.
+
+**What to do:** Leave out --fail-on-loss to write the output with these losses.
+
 ## CDX1201
 
 Java, Gradle, Maven and sbt, error.

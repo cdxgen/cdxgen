@@ -29,7 +29,7 @@ import {
 import { exitOnHelpRequest } from "../lib/cli/help.js";
 import { auditOptions } from "../lib/cli/options/audit.js";
 import { reportRun, setupCommandUi } from "../lib/core/commandUi.js";
-import { reportMessage } from "../lib/core/messages.js";
+import { reportFailure } from "../lib/core/messages.js";
 import { getNoteGroups } from "../lib/core/notes.js";
 import {
   createPackagePolicy,
@@ -214,11 +214,7 @@ withPackagePolicy(packagePolicy, async () => {
     process.exitCode = finalized.exitCode;
   } catch (error) {
     progressTracker.stop();
-    const message = reportMessage("CDX1153", { reason: error.message });
-    // The catalogue bounds a value, so a long error is also printed whole.
-    if (!message.what.includes(error.message.replace(/\s+/g, " ").trim())) {
-      console.error(error.message);
-    }
+    reportFailure("CDX1153", { reason: error.message });
     summary = {
       command: "cdx-audit",
       outcome: "failed",
