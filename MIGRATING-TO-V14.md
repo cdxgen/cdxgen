@@ -119,7 +119,7 @@ Tables printed on a terminal are narrowed to its width, and become a list on a n
 
 ## cdx-validate and cdx-audit print a short report on a terminal
 
-On a terminal the default report shows the verdict first and then the findings grouped by rule. Pass `--verbose` for the full tables. Reports written to a file or a pipe are unchanged. A script that runs these commands in a pseudo-terminal and reads the tables needs `--verbose` or a pipe.
+On a terminal the default report shows the verdict first and then the findings grouped by rule. `cdx-audit` says that nothing was audited when no package could be analysed; the exit status is unchanged. Pass `--verbose` for the full tables. Reports written to a file or a pipe are unchanged. A script that runs these commands in a pseudo-terminal and reads the tables needs `--verbose` or a pipe.
 
 Text that libraries print during an audit goes to standard error, so it no longer mixes with the report. In the progress lines of `cdx-audit`, a colon instead of a dash stands between the package and its status.
 
