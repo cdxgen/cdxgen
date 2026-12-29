@@ -25,7 +25,10 @@ import process from "node:process";
 import yargs from "yargs";
 import { hideBin } from "yargs/helpers";
 
+import { exitOnArgumentProblems } from "../lib/cli/argumentChecks.js";
 import { startEnvironmentRun } from "../lib/cli/egressReport.js";
+import { exitOnHelpRequest } from "../lib/cli/help.js";
+import { validateOptions } from "../lib/cli/options/validate.js";
 import { escapeControlCharacters } from "../lib/core/text.js";
 import { installConsoleShim, restoreConsole } from "../lib/core/ui.js";
 import {
@@ -55,109 +58,25 @@ import { parseStrictJson } from "../lib/parsers/strictJson.js";
 import { shouldFail, validateBomAdvanced } from "../lib/validator/index.js";
 import { render as renderReport } from "../lib/validator/reporters/index.js";
 
+exitOnHelpRequest("cdx-validate");
+
 const _yargs = yargs(hideBin(process.argv));
 
 const args = _yargs
-  .option("input", {
-    alias: "i",
-    default: "bom.json",
-    description: "Input SBOM JSON or protobuf file, or an OCI reference.",
-  })
-  .option("platform", {
-    description:
-      "Platform to use when resolving an OCI reference (passed to oras).",
-  })
-  .option("report", {
-    alias: "r",
-    default: "console",
-    choices: ["console", "json", "sarif", "annotations"],
-    description: "Output format.",
-  })
-  .option("report-file", {
-    alias: "o",
-    description:
-      "Write the report to this file. Defaults to stdout. Required for the 'annotations' reporter when you want to save the annotated BOM.",
-  })
-  .option("schema", {
-    type: "boolean",
-    default: true,
-    description:
-      "Run the CycloneDX JSON-schema validation. Pass --no-schema to skip.",
-  })
-  .option("deep", {
-    type: "boolean",
-    default: true,
-    description:
-      "Run the deep purl/ref/metadata checks from lib/validator/bomValidator.js. Pass --no-deep to skip.",
-  })
-  .option("benchmark", {
-    alias: "b",
-    type: "string",
-    description:
-      "Comma-separated list of compliance benchmark aliases to include in the scorecards (scvs, scvs-l1, scvs-l2, scvs-l3, cra, cisa, cisa-ai, cbom-completeness). Defaults to all; cbom-completeness is scored by default only for a BOM with cryptographic assets.",
-  })
-  .option("categories", {
-    type: "string",
-    description:
-      "Comma-separated list of compliance rule categories to evaluate (compliance-scvs, compliance-cra, compliance-cisa, compliance-cisa-ai, cbom-completeness). Defaults to all; the cbom-completeness rules run by default only on a BOM with cryptographic assets.",
-  })
-  .option("min-severity", {
-    type: "string",
-    default: "info",
-    choices: ["info", "low", "medium", "high", "critical"],
-    description:
-      "Drop findings below this severity from the output (benchmark scoring is unaffected).",
-  })
-  .option("fail-severity", {
-    type: "string",
-    default: "high",
-    choices: ["info", "low", "medium", "high", "critical"],
-    description:
-      "Exit with code 3 when any failing finding is at or above this severity.",
-  })
-  .option("include-manual", {
-    type: "boolean",
-    default: true,
-    description:
-      "Include non-automatable manual-review findings in the output. Pass --no-include-manual to hide them.",
-  })
-  .option("include-pass", {
-    type: "boolean",
-    default: false,
-    description:
-      "Include passing findings in the output (useful for audits). Defaults to false.",
-  })
-  .option("public-key", {
-    description:
-      "Path to a PEM public key. When set, cdx-validate also verifies the BOM signature.",
-  })
-  .option("secret-key", {
-    description:
-      "Path to the shared secret for HMAC (HS256, HS384, HS512) signatures. HMAC signatures are only accepted with this option.",
-  })
-  .option("nested-signatures", {
-    type: "boolean",
-    default: true,
-    description:
-      "Also verify component, service, and annotation signatures, as cdx-verify does. Pass --no-nested-signatures to verify only the root signature.",
-  })
-  .option("require-signature", {
-    type: "boolean",
-    description:
-      "Exit non-zero (4) when signature verification fails. Needs --public-key or --secret-key, and is on by default when one is given; pass --no-require-signature to only report the result.",
-  })
-  .option("strict", {
-    type: "boolean",
-    default: false,
-    description:
-      "Treat a failing schema or deep validation as a non-zero exit (code 2).",
-  })
+  .options(validateOptions())
   .completion("completion", "Generate bash/zsh completion")
   .epilogue("for documentation, visit https://cdxgen.github.io/cdxgen")
   .scriptName("cdx-validate")
   .version(retrieveCdxgenVersion())
   .help()
   .wrap(Math.min(120, yargs().terminalWidth())).argv;
+
+exitOnArgumentProblems({
+  command: "cdx-validate",
+  parser: _yargs,
+  args: args,
+  positionals: { max: 1 },
+});
 
 // The policy of the environment applies, and the registry of an image the
 // operator names may be asked about that image.

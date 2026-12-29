@@ -8,8 +8,11 @@ import process from "node:process";
 import yargs from "yargs";
 import { hideBin } from "yargs/helpers";
 
+import { exitOnArgumentProblems } from "../lib/cli/argumentChecks.js";
 import { startEnvironmentRun } from "../lib/cli/egressReport.js";
+import { exitOnHelpRequest } from "../lib/cli/help.js";
 import { createHBom } from "../lib/cli/index.js";
+import { hbomOptions } from "../lib/cli/options/hbom.js";
 import { invokedCommandPath } from "../lib/core/invocation.js";
 import { thoughtLog } from "../lib/core/logger.js";
 import { installConsoleShim, restoreConsole } from "../lib/core/ui.js";
@@ -56,6 +59,8 @@ function determineHbomCommandName() {
 
 const hbomCommandName = determineHbomCommandName();
 
+exitOnHelpRequest("hbom", { dryRun: isDryRun }, hbomCommandName);
+
 const _yargs = yargs(hideBin(process.argv));
 
 const args = _yargs
@@ -74,117 +79,7 @@ const args = _yargs
     "commands",
     "Print the native commands HBOM can run on every supported platform as JSON, without running any of them.",
   )
-  .option("output", {
-    alias: "o",
-    default: "hbom.json",
-    description: "Output file. Default hbom.json",
-    type: "string",
-  })
-  .option("print", {
-    alias: "p",
-    description:
-      "Print the generated HBOM to stdout instead of writing a file.",
-    type: "boolean",
-    default: false,
-  })
-  .option("pretty", {
-    description: "Pretty-print the generated HBOM JSON.",
-    type: "boolean",
-    default: true,
-  })
-  .option("validate", {
-    description: "Validate the generated HBOM using the CycloneDX schema.",
-    type: "boolean",
-    default: true,
-  })
-  .option("export-proto", {
-    description:
-      "Serialize and export the generated HBOM as a protobuf binary.",
-    type: "boolean",
-    default: false,
-  })
-  .option("proto-bin-file", {
-    description: "Path for the serialized protobuf HBOM binary.",
-    type: "string",
-    default: "hbom.cdx",
-  })
-  .option("dry-run", {
-    description:
-      "Read-only mode. Report the requested HBOM collection and block host probing plus filesystem writes.",
-    type: "boolean",
-    default: isDryRun,
-  })
-  .option("spec-version", {
-    choices: [1.7],
-    default: 1.7,
-    description:
-      "CycloneDX specification version to use. HBOM currently supports 1.7 only.",
-    type: "number",
-  })
-  .option("platform", {
-    description: "Override platform selection.",
-    type: "string",
-  })
-  .option("arch", {
-    description: "Override architecture selection.",
-    type: "string",
-  })
-  .option("sensitive", {
-    description: "Include raw identifiers instead of redacted defaults.",
-    type: "boolean",
-    default: false,
-  })
-  .option("no-command-enrichment", {
-    description: "Disable optional command-based enrichment.",
-    type: "boolean",
-    default: false,
-  })
-  .option("include-runtime", {
-    description:
-      "Collect OBOM runtime inventory alongside the HBOM and emit a merged host view with strict topology links.",
-    type: "boolean",
-    default: false,
-  })
-  .option("privileged", {
-    description:
-      "Enable privileged enrichment for documented permission-sensitive sources. Linux: privileged enrichment and non-interactive sudo retries. Windows: the TPM, BitLocker, storage-reliability and Secure Boot batch, which only an already-elevated (Run as administrator) session can read; HBOM never prompts for UAC and records permission-denied diagnostics otherwise. No effect on macOS.",
-    type: "boolean",
-    default: false,
-  })
-  .option("plist-enrichment", {
-    description:
-      "Enable additional plist-based enrichment. Darwin only; ignored on Linux and Windows.",
-    type: "boolean",
-    default: false,
-  })
-  .option("strict", {
-    description:
-      "Fail instead of returning partial results when enrichment fails.",
-    type: "boolean",
-    default: false,
-  })
-  .option("timeout", {
-    description:
-      "Per-command timeout in milliseconds. Increase this on slower hosts such as Raspberry Pi systems.",
-    type: "number",
-  })
-  .option("type", {
-    description:
-      "Compatibility project type flag. Only 'hbom' or 'hardware' are accepted.",
-    hidden: true,
-  })
-  .option("input", {
-    alias: "i",
-    description:
-      "Read an existing HBOM JSON or protobuf file instead of collecting a fresh live inventory. Primarily useful with the diagnostics command.",
-    type: "string",
-  })
-  .option("json", {
-    description:
-      "Print the diagnostics summary as JSON instead of human-readable text. Only applies to the diagnostics command.",
-    type: "boolean",
-    default: false,
-  })
+  .options(hbomOptions({ dryRun: isDryRun }))
   .array("type")
   .example([
     ["$0", "Generate an HBOM file for the current host"],
@@ -210,12 +105,14 @@ const args = _yargs
   .version(retrieveCdxgenVersion())
   .alias("v", "version")
   .help(false)
-  .option("help", {
-    alias: "h",
-    description: "Show help",
-    type: "boolean",
-  })
   .wrap(Math.min(120, yargs().terminalWidth())).argv;
+
+exitOnArgumentProblems({
+  command: hbomCommandName,
+  parser: _yargs,
+  args: args,
+  positionals: { max: 1, commands: ["diagnostics", "commands"] },
+});
 
 startEnvironmentRun("hbom");
 

@@ -16,11 +16,13 @@ import {
   timeBudgetUsageError,
 } from "../lib/audit/index.js";
 import { createProgressTracker } from "../lib/audit/progress.js";
+import { exitOnArgumentProblems } from "../lib/cli/argumentChecks.js";
 import {
   environmentReportPath,
   reportOnExit,
 } from "../lib/cli/egressReport.js";
-import { INTERNAL_PACKAGE_OPTIONS } from "../lib/core/internalPackageOptions.js";
+import { exitOnHelpRequest } from "../lib/cli/help.js";
+import { auditOptions } from "../lib/cli/options/audit.js";
 import {
   createPackagePolicy,
   withPackagePolicy,
@@ -32,156 +34,21 @@ import {
   safeWriteSync,
 } from "../lib/ecosystems/utils.js";
 
-const args = yargs(hideBin(process.argv))
-  .option("bom", {
-    description: "Path to a CycloneDX JSON BOM file.",
-    type: "string",
-  })
-  .option("bom-dir", {
-    description: "Directory containing one or more CycloneDX JSON BOM files.",
-    type: "string",
-  })
-  .option("workspace-dir", {
-    description:
-      "Optional directory to reuse git clones for purl-to-source enrichment. With --direct-bom-audit, the git history under this directory is also read for AI provenance.",
-    type: "string",
-  })
-  .option("reports-dir", {
-    description:
-      "Optional directory to store generated per-purl SBOMs and findings.",
-    type: "string",
-  })
-  .option("direct-bom-audit", {
-    default: false,
-    description:
-      "Evaluate audit rules directly against the supplied BOM(s) instead of running only the predictive dependency audit.",
-    type: "boolean",
-  })
-  .option("ai-provenance", {
-    default: true,
-    description:
-      "Detect AI/LLM/agent authorship and tool-use signals during audit. Enabled by default. Pass --no-ai-provenance to disable.",
-    type: "boolean",
-  })
-  .option("git-ai-notes-ref", {
-    type: "string",
-    default: "refs/notes/ai",
-    description:
-      "Git notes reference path for git-ai line-level attribution. AI human-oversight / process-rigor evaluation runs automatically alongside AI provenance. Set GITHUB_TOKEN / GITLAB_TOKEN to enrich with pull/merge request review data.",
-  })
-  .option("rules-dir", {
-    description:
-      "Directory containing additional YAML audit rules (merged with built-in). Applies to direct BOM audit and predictive child-SBOM rule evaluation.",
-    type: "string",
-  })
-  .option("report", {
-    choices: ["console", "json", "sarif", "markdown"],
-    default: "console",
-    description: "Output format.",
-  })
-  .option("report-file", {
-    alias: "o",
-    description: "Write the report to this file. Defaults to stdout.",
-    type: "string",
-  })
-  .option("categories", {
-    description:
-      "Comma-separated rule categories. In predictive mode this applies to generated child SBOMs (default: ai-agent, ci-permission, dependency-source, package-integrity). In direct BOM audit mode it applies to the supplied BOM(s) themselves (default: obom-runtime for OBOMs, all categories otherwise).",
-    type: "string",
-  })
-  .option("min-severity", {
-    choices: ["low", "medium", "high", "critical"],
-    default: "low",
-    description:
-      "Minimum final target severity to include in console, SARIF or markdown output.",
-    type: "string",
-  })
-  .option("fail-severity", {
-    choices: ["low", "medium", "high", "critical"],
-    default: "high",
-    description:
-      "Exit with code 3 when any target reaches this final severity or above.",
-    type: "string",
-  })
-  .option("max-targets", {
-    description:
-      "Optional safety limit for the number of unique npm/PyPI purls to analyze.",
-    type: "number",
-  })
-  .option("scope", {
-    choices: ["all", "required"],
-    default: "all",
-    description:
-      "Target selection scope. Use 'required' to scan only components with CycloneDX scope=required (missing scope is treated as required).",
-    type: "string",
-  })
-  .option("include-trusted", {
-    default: false,
-    description:
-      "Include packages already marked with trusted publishing metadata in predictive audit target selection.",
-    type: "boolean",
-  })
-  .option("only-trusted", {
-    default: false,
-    description:
-      "Restrict predictive audit target selection to packages marked with trusted publishing metadata.",
-    type: "boolean",
-  })
-  .option("prioritize-direct-runtime", {
-    default: true,
-    description:
-      "Prioritize direct runtime dependencies ahead of optional, development-only, or platform-specific transitive packages during target selection.",
-    type: "boolean",
-  })
-  .option("allowlist-file", {
-    description:
-      "Optional JSON array or newline-delimited file of purl prefixes to exclude from predictive audit target selection in addition to the built-in well-known allowlist.",
-    type: "string",
-  })
-  .option("private-namespace", {
-    description:
-      "Comma-separated private package namespaces or name prefixes; repeat the option to add more. An npm scope (@acme, or acme for a scoped package) matches that scope exactly; other names match exactly or at a -, _, . or / boundary, PyPI names after PEP 503 normalisation and Cargo names with _ read as -. In direct BOM audit mode the public registry is asked about each matching name and one it holds is reported as a dependency-confusion finding. Predictive mode only marks the matching components and counts them in its summary; it does not ask the public registries, so it reports no finding for them.",
-    type: "string",
-  })
-  .option("fetch-registry-metadata", {
-    default: false,
-    description:
-      "Direct BOM audit mode: look the BOM's npm, PyPI and Cargo components up in their registries before the rules run, so the rules that read registry metadata (deprecation, yanked releases, missing versions, package age) can evaluate a BOM generated without it. Makes network requests; ignored with --offline.",
-    type: "boolean",
-  })
-  .option("offline", {
-    default: false,
-    description:
-      "Run without any network access. Direct BOM audit mode skips the registry lookups, the OCI registry probes and the forge API requests of AI oversight, and still reads the local git history for AI provenance; predictive mode plans its targets and reports every target as skipped with the reason.",
-    type: "boolean",
-  })
-  .option("time-budget-minutes", {
-    description:
-      "Stop starting new work once this many minutes have passed since the run began. The clock covers the registry lookups too. Predictive mode reports the targets it did not start as skipped and skips default-branch rechecks; direct BOM audit mode skips the remaining registry and public-registry lookups. The summary sets timeBudgetExhausted and counts what was cut.",
-    type: "number",
-  })
-  .option("skip-default-branch-recheck", {
-    default: false,
-    description:
-      "Skip rechecking critical/high findings against the default branch to detect issues already fixed upstream.",
-    type: "boolean",
-  })
-  .option("policy", {
-    default: "nist-ir-8547",
-    description:
-      "Post-quantum rule profile for the cbom-pqc category: nist-ir-8547 (default) or cnsa-2.0. The profile selects which pack rules apply; every other category is unaffected.",
-    type: "string",
-    choices: ["nist-ir-8547", "cnsa-2.0"],
-  })
-  .option("license-policy", {
-    description:
-      "Path to a license compliance policy YAML file. Evaluates every component license in the BOM(s) and reports prohibited and warning-level violations as a separate table. Error-level (prohibited) violations cause a non-zero exit.",
-    type: "string",
-  })
-  .option("introspect", {
-    description:
-      "Include a build-fidelity introspection verdict for each audited BOM. The BOM was not generated by this run, so the verdict rests on BOM structure alone.",
-    type: "boolean",
+exitOnHelpRequest("cdx-audit");
+
+const _yargs = yargs(hideBin(process.argv));
+
+const args = _yargs
+  .options(auditOptions())
+  // Named first, so a mistyped option is not reported as a missing one.
+  .check((argv) => {
+    exitOnArgumentProblems({
+      command: "cdx-audit",
+      parser: _yargs,
+      args: argv,
+      positionals: { max: 0 },
+    });
+    return true;
   })
   .check((argv) => {
     if (!argv.bom && !argv.bomDir) {
@@ -204,28 +71,6 @@ const args = yargs(hideBin(process.argv))
     }
     return true;
   })
-  .option(
-    "internal-package-prefix",
-    INTERNAL_PACKAGE_OPTIONS["internal-package-prefix"],
-  )
-  .option(
-    "internal-package-prefix-file",
-    INTERNAL_PACKAGE_OPTIONS["internal-package-prefix-file"],
-  )
-  .option("internal-registry", INTERNAL_PACKAGE_OPTIONS["internal-registry"])
-  .option(
-    "internal-package-policy",
-    INTERNAL_PACKAGE_OPTIONS["internal-package-policy"],
-  )
-  .option(
-    "internal-package-detect",
-    INTERNAL_PACKAGE_OPTIONS["internal-package-detect"],
-  )
-  .option(
-    "internal-registry-only",
-    INTERNAL_PACKAGE_OPTIONS["internal-registry-only"],
-  )
-  .option("egress-report", INTERNAL_PACKAGE_OPTIONS["egress-report"])
   .completion("completion", "Generate bash/zsh completion")
   .epilogue("for documentation, visit https://cdxgen.github.io/cdxgen")
   .scriptName("cdx-audit")

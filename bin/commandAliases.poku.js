@@ -106,7 +106,7 @@ await import(${JSON.stringify(pathToFileURL(cli).href)});
   it("shows each alias its own name in --help", () => {
     for (const command of ["aibom", "cbom", "obom", "saasbom", "spdxgen"]) {
       const { output } = run(command, ["--help"]);
-      assert.ok(output.includes(`${command} -t java .`), command);
+      assert.ok(output.startsWith(`Usage: ${command} `), output);
     }
   });
 
