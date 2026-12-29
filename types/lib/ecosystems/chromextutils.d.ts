@@ -39,7 +39,8 @@ export declare function compareChromiumExtensionVersions(leftVersion: string, ri
  */
 export declare function getChromiumProfiles(userDataDir: string): string[];
 /**
- * Parse a Chromium extension manifest file.
+ * Parse a Chromium extension manifest file. The manifest must be a regular
+ * file of its extension directory, or a link to one there.
  *
  * @param {string} manifestFile Absolute path to manifest.json
  * @returns {Object|undefined} Parsed manifest metadata

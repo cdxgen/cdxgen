@@ -33,6 +33,15 @@ export declare function openRegularFile(absPath: string, rootDir: string | undef
     size: number;
 } | undefined;
 /**
+ * Read a file in full as bytes, under the rules of readRegularTextFile.
+ *
+ * @param {string} absPath absolute path
+ * @param {number} maxBytes largest size read
+ * @param {string|undefined} [rootDir] root the path must stay under
+ * @returns {Buffer|undefined} the content, or undefined
+ */
+export declare function readRegularFile(absPath: string, maxBytes: number, rootDir?: string | undefined): Buffer | undefined;
+/**
  * Read a small text file in full, only when it is a regular file no larger
  * than maxBytes. A FIFO, a directory, a symlink or an oversized file reads as
  * undefined.

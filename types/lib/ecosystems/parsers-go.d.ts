@@ -203,6 +203,8 @@ export declare function parseGoModulesTxt(txtFile: string, gosumMap: Object, opt
  * @param {Object} [options] Options
  * @param {string} [options.mainModuleDir] Directory `go list` ran in, whose
  *   main module is the parent component
+ * @param {string} [options.scanDir] Directory being scanned. The licence
+ *   notices of a local module outside it are not read
  * @param {Map<string, Object>} [options.noticeDirs] The licence notice
  *   directories this scan has read, shared with the other Go parsers of the
  *   scan (see {@link readLocalGoLicenses})
@@ -211,6 +213,7 @@ export declare function parseGoModulesTxt(txtFile: string, gosumMap: Object, opt
  */
 export declare function parseGoListDep(rawOutput: string, gosumMap: Object, options?: {
     mainModuleDir?: string;
+    scanDir?: string;
     noticeDirs?: Map<string, Object>;
 }): Promise<{
     parentComponent: {};

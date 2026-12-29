@@ -1,4 +1,13 @@
 /**
+ * Bytes read from the `.asar.unpacked` directory of one archive, when it is
+ * cataloged and again when it is extracted, together with the archives nested
+ * in it. Links and hard links let many entries name one large file, so the
+ * size of the directory does not bound the work.
+ *
+ * @type {number}
+ */
+export declare const MAX_ASAR_UNPACKED_BYTES: number;
+/**
  * Synchronously checks if a file is a valid Electron ASAR archive by sniffing its header.
  *
  * @param {string} archivePath - Path to the file to check
@@ -46,20 +55,35 @@ export declare function rewriteExtractedArchivePaths(subject: Object | any[], ex
  * @param {Map<string, Object|null>} [options.asarPlistCache] Per-scan cache of
  * the ElectronAsarIntegrity table of each Electron Info.plist, keyed by path, shared across the archives
  * of one bundle
+ * @param {string} [options.scanRoot] Directory being scanned. The unpacked
+ * entries are read from a real directory inside it, and an Info.plist above it
+ * only within the allowed paths. Defaults to the directory of the archive
+ * @param {{remainingBytes: number}} [options.asarUnpackedBudget] Bytes that may
+ * still be read from unpacked directories, shared by an archive and those
+ * nested in it, and lowered by every read. Defaults to
+ * MAX_ASAR_UNPACKED_BYTES for this call
  * @returns {Promise<Object>} Parsed archive analysis result
  */
 export declare function parseAsarArchive(archivePath: string, options?: {
     asarVirtualPath?: string;
     specVersion?: number;
     asarPlistCache?: Map<string, Object | null>;
+    scanRoot?: string;
+    asarUnpackedBudget?: {
+        remainingBytes: number;
+    };
 }): Promise<Object>;
 /**
  * Synchronously extracts an Electron ASAR archive to a temporary directory.
  *
+ * An unpacked entry that may not be read is left out.
+ *
  * @param {string} archivePath - Path to the ASAR archive to extract
+ * @param {Object} [options={}] The `scanRoot` and `asarUnpackedBudget` options
+ * of parseAsarArchive
  * @returns {Promise<string|undefined>} Resolves to the path of the temporary directory, or undefined if extraction fails
  */
-export declare function extractAsarToTempDir(archivePath: string): Promise<string | undefined>;
+export declare function extractAsarToTempDir(archivePath: string, options?: Object): Promise<string | undefined>;
 /**
  * Cleans up a temporary directory that was used for ASAR extraction.
  *
