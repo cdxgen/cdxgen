@@ -403,7 +403,7 @@ The Java dependencies were not installed because installation is disabled.
 
 **What to do:** Remove --no-install-deps to resolve the full dependency tree.
 
-## CDX1213
+## CDX1215
 
 Java, Gradle, Maven and sbt, warning.
 
