@@ -4,6 +4,30 @@
  */
 import "../../core/directoryOrder.js";
 /**
+ * Whether a certificate component is an OpenSSH certificate and not an X.509
+ * one. A `cdx:crypto:ssh:*` property or the stated format settles it. A
+ * `cdx:crypto:sourceType` of `ssh` counts only when neither a format nor a
+ * subject or issuer is stated, because an X.509 file found in an ssh
+ * directory has that sourceType too. Everything else, including a component
+ * of another tool that states no format, is taken as X.509.
+ *
+ * @param {object} component Certificate component
+ * @returns {boolean} true for an OpenSSH certificate
+ */
+export declare function isOpenSshCertificate(component: object): boolean;
+/**
+ * The words that name a certificate at the start of a finding. An X.509
+ * certificate is named by its subject, else by its subjectAlternativeName,
+ * else by the component name. An OpenSSH certificate is named by its kind,
+ * its key ID (its type when it has none), its principals and the file it was
+ * found in. Every value except the X.509 subject goes through the limits of
+ * boundUntrustedName, whichever tool wrote the BOM.
+ *
+ * @param {object} component Certificate component
+ * @returns {string} text such as `Certificate for Subject 'CN=example.org'`
+ */
+export declare function certificateLabel(component: object): string;
+/**
  * Turn the approved agent marketplace sources into a clean list: an array or
  * a comma-separated string, trimmed, lowercased and without empty entries.
  * When the caller passes nothing, CDXGEN_ALLOWED_AGENT_MARKETPLACES is read,

@@ -884,7 +884,7 @@ Rules that evaluate cryptographic assets in a CBOM for weak or deprecated algori
 | ------- | -------- | ---------------------------------------------------------------------------------------------------------------- |
 | CBS-001 | high     | Weak or deprecated cryptographic algorithm such as MD5, SHA-1, RC4, DES, or Blowfish, DSA (FIPS 186-5 no longer approves signature generation), or a composite signature with a weak digest (sha1WithRSAEncryption, md5WithRSAEncryption, dsa-with-sha1, ecdsa-with-SHA1) |
 | CBS-002 | high     | Algorithm uses ECB mode, or CBC without authenticated encryption. The CBC part of a composite JOSE label such as `A128CBC-HS256`, marked `cdx:crypto:composite`, is authenticated by its HMAC sibling (RFC 7518 section 5.2) and is not flagged |
-| CBS-003 | high     | Symmetric security level below 128 bits, an asymmetric key algorithm below the 112 bits SP 800-57 still allows (an RSA or DSA key of 2048 bits or less at the lowest approved sizes), or an RSA private key below 2048 bits |
+| CBS-003 | high     | Symmetric security level below 128 bits, an asymmetric algorithm below the 112 bits SP 800-57 still allows, or a private or public key too short for its algorithm family: below 2048 bits for RSA, DSA, ElGamal and finite-field DH, below 224 bits for elliptic, Edwards and Montgomery curves. See [How CBS-003 judges a key](#how-cbs-003-judges-a-key) |
 | CBS-004 | critical | Outdated TLS or DTLS protocol version such as SSL, TLS 1.0, or TLS 1.1                                           |
 | CBS-005 | high     | RSA encryption run with `RSA_NO_PADDING` (`cdx:crypto:padding` of `raw` on an encrypting `rsaEncryption`)         |
 | CBS-006 | medium   | RSA encryption run with PKCS #1 v1.5 padding instead of OAEP (`cdx:crypto:padding` of `pkcs1v15` on an `rsaEncryption` whose primitive is `pke`) |
@@ -898,7 +898,7 @@ Rules that evaluate cryptographic assets in a CBOM for weak or deprecated algori
 | CBC-010 | medium   | Certificate carries a HashML-DSA public key, which RFC 9881 section 8.3 forbids in X.509 |
 | CBC-011 | high     | CA certificate whose key is ECDSA P-256, which Chrome stops trusting on 15 March 2027 |
 | CBC-012 | low      | Host trust store holds a CA certificate whose key is ECDSA P-256                                        |
-| CBC-013 | high     | Certificate issued under an ECDSA P-256 CA key, matched by `issuerSpkiSha256` or `authorityKeyId`       |
+| CBC-013 | high     | X.509 certificate issued under an ECDSA P-256 CA key, matched by `issuerSpkiSha256` or `authorityKeyId`       |
 | CBS-007 | medium   | TLS group configuration in nginx, Apache, openssl.cnf or java.security that leaves out post-quantum key exchange |
 | CBS-008 | low      | Observed TLS client offered no post-quantum key exchange (a `dynamic-<host>-<port>` service with `cdx:crypto:tls:pqOutcome` of `not-offered`) |
 | CBS-009 | high     | TLS cipher suite list with static RSA key exchange (`TLS_RSA_WITH_*`, or an OpenSSL name with no ECDHE/DHE part such as `AES128-SHA`), which has no forward secrecy |
@@ -906,6 +906,23 @@ Rules that evaluate cryptographic assets in a CBOM for weak or deprecated algori
 | CBS-011 | high     | OpenSSH KexAlgorithms, Ciphers, MACs or HostKeyAlgorithms that name a 1024-bit or SHA-1 MODP group, a CBC cipher, an MD5 or SHA-1 MAC, or an `ssh-dss` host key |
 | CBS-012 | high     | strongSwan or libreswan IKE or ESP proposal naming 3DES, MD5, SHA-1 or a 1024-bit MODP group |
 | CBS-013 | critical | Certificate with a test or sample platform-key marker ("DO NOT TRUST", "DO NOT SHIP", "Test PK", "Test Platform Key"; the PKfail class, CVE-2024-8105) in a firmware context: the BOM holds a `firmware` component, or the certificate carries a Secure Boot or UEFI variable-store property |
+
+#### How CBS-003 judges a key
+
+A key size means something only together with the family of the key: 256 bits is a normal size for an elliptic curve and far too short for RSA. CBS-003 therefore looks up the family first and then applies the smallest size that NIST SP 800-57 Part 1 Rev. 5, Table 2, gives 112 bits of security.
+
+| Family                                                        | Reported below |
+| ------------------------------------------------------------- | -------------- |
+| RSA (with RSA-PSS and RSA-OAEP), DSA, ElGamal, finite-field DH | 2048 bits      |
+| Elliptic curves, Ed25519, Ed448, X25519, X448                 | 224 bits       |
+| Post-quantum (ML-KEM, ML-DSA, SLH-DSA, LMS, XMSS and others)  | never by size  |
+| Not stated in the BOM                                         | 224 bits, and from 572 to 2047 bits |
+
+The family comes from the first of these sources that states one: `cdx:crypto:keyAlgorithmOid` or `cdx:crypto:publicKeyAlgorithmOid`, the component `algorithmRef` names, the `algorithm` entries of `relatedCryptographicAssets` in their order, and `cdx:crypto:algorithm`. A linked digest, HMAC or cipher suite names no key family and is passed over.
+
+A key whose family the BOM does not state is reported below 224 bits, because that is too short for RSA and for a curve alike, and from 572 to 2047 bits, because the largest NIST curve has 571 bits and RSA needs 2048. Between 224 and 571 bits it is not reported: the key is most likely on a curve, and an audit that marks every such key would hide the real findings.
+
+A public key is reported only when CBS-003 does not already report the algorithm it is linked to, so one weak certificate key gives one finding. The message states either the security strength of an algorithm or the size of a key, with the minimum it was compared with.
 
 CBC-008 reads `cdx:crypto:rsaPublicExponent` on public-key components (FIPS
 186-5 section 5.1 item (e) and appendix A.1.1: the exponent is odd and
@@ -936,7 +953,9 @@ CBC-013 matches the issuer the way CBC-004 matches the Go-distrusted keys:
 by `cdx:crypto:issuerSpkiSha256` or `cdx:crypto:unverifiedIssuerSpkiSha256`
 against the P-256 public-key components, and by `authorityKeyId` against a
 P-256 CA's `subjectKeyId`. A leaf whose own key is P-256 stays out: Chrome
-distrusts CA keys, not leaf keys.
+distrusts CA keys, not leaf keys. An OpenSSH certificate stays out as well,
+whatever key signed it, because ssh and sshd check it and Chrome never does.
+It does not make a P-256 CA count as deployed either.
 
 The engine's severity is static per rule, so the trust-store case the
 issue asks to keep quiet is its own rule id: CBC-011 reports a P-256 CA a
@@ -1126,6 +1145,29 @@ Rules that evaluate certificate assets in a CBOM for expiry and trust-validation
 | CBC-001 | high     | Certificate's `notValidAfter` is in the past (compared with `$now()` at audit time) |
 | CBC-002 | medium   | Certificate expires within 30 days                                                  |
 
+Both rules name an X.509 certificate by its subject, else by its
+`subjectAlternativeName` when the BOM states one, else by the component name.
+An OpenSSH certificate is named by its kind (`host` or `user`), its key ID, its
+principals and the file it was found in, for example `OpenSSH host certificate
+'lab-host' for lab.example.org in '/etc/ssh/host20.cert'`. The type takes the
+place of an empty key ID, and after the third principal only the number of the
+others is given. Findings therefore name people and hosts. The limits and
+escapes that apply to these names in a BOM of cdxgen (see
+[CBOM_CERTIFICATES.md](CBOM_CERTIFICATES.md#openssh-certificates)) apply to the
+names in a BOM of another tool as well.
+
+#### Findings on files an OS package installed
+
+In the BOM of a container or root filesystem, a finding of any `cbom` rule on
+a cryptographic asset says which OS packages own its files. The evidence has
+`installedBy` and `installedByCount`, and `locationsWithoutPackage` and
+`locationsWithoutPackageCount` for the files no package owns; the lists stop
+at five entries. The mitigation points at a package update when a package
+owns every file. The severity does not change, because an expired root is
+still in use until the package is updated. To leave out the findings that
+only a package update can settle, keep those without `installedBy` or with a
+`locationsWithoutPackageCount` above zero.
+
 ### `cbom-pqc`: post-quantum migration review (opt-in)
 
 The post-quantum migration pack reads the facts cdxgen writes about the transition (#4950 to #4959): the IR 8547 class and transition dates on each classified asset, the CNSA status, the TLS default key exchange and its migration target, the replacement algorithm and API, and the agility facts. It is an opt-in category, so a default audit cannot mix migration findings into the misuse findings; select it with `--bom-audit-categories cbom-pqc` in cdxgen or `--categories cbom-pqc` in `cdx-audit`. The `--bom-audit-policy` option of cdxgen and the `--policy` option of `cdx-audit` select the profile: `nist-ir-8547` (the default) or `cnsa-2.0`. A rule of a pack applies only when its `policy` field names the active profile; rules of every other category are unaffected, and turning the pack on leaves the `cbom-security` findings of a scan unchanged.
@@ -1196,6 +1238,8 @@ The rule engine registers custom functions for working with CycloneDX properties
 | `$safeStr(val)`               | Guarantees a trimmed string return. Converts null/undefined to "" . Ideal for regex matching and template interpolation.                        | `$match($safeStr($prop($, 'cdx:npm:versionSpecifiers')), /^\^/)`                           |
 | `$propValues(obj, name)`      | Returns every value of a repeatable property (such as `cdx:crypto:sourceType`) as an array.                                                     | `'observed-tls' in $propValues($, 'cdx:crypto:sourceType')`                                |
 | `$certEndMillis(val)`         | Certificate end of validity in epoch milliseconds. A date-only value is valid through the end of that UTC day; unparseable values give nothing. | `$certEndMillis(cryptoProperties.certificateProperties.notValidAfter) < $toMillis($now())` |
+| `$certificateLabel(obj)` | The words that name a certificate component at the start of a message, as CBC-001 and CBC-002 use them. | `$certificateLabel($)` |
+| `$isOpenSshCertificate(obj)` | `true` for an OpenSSH certificate, `false` for an X.509 one. A component that states no format counts as X.509 unless its other facts say SSH. | `$not($isOpenSshCertificate($))` |
 | `$timeMillis(val)`            | An ISO 8601 date or date-time in epoch milliseconds; a date and time without a zone is UTC. Unlike `$toMillis`, a value it cannot read gives nothing instead of an error, so the rule skips that component only. | `$timeMillis($prop($, 'cdx:npm:latestPublishTime')) < $toMillis($now())` |
 | `$startsWith(str, prefix)`    | String prefix check                                                                                                                             | `$startsWith(purl, 'pkg:nix/')`                                                            |
 | `$endsWith(str, suffix)`      | String suffix check                                                                                                                             | `$endsWith(name, '-beta')`                                                                 |
@@ -1212,6 +1256,12 @@ The `message` field supports `{{ expression }}` syntax for dynamic content. The 
 ```yaml
 message: "Package '{{ name }}@{{ version }}' from registry {{ $prop($, 'cdx:pypi:registry') }}"
 ```
+
+An expression that has no value for the matched item prints `unknown`; use
+`$firstNonEmpty()` or a condition for better words. The text stays as written
+when the expression does not compile, and when it has no value and follows a
+`$`, so that a mitigation can quote a GitHub Actions `${{ }}` expression. A
+value taken from the BOM is never evaluated as a template.
 
 ### Condition patterns
 

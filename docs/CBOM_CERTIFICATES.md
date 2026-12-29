@@ -143,6 +143,7 @@ Both readers name a key from its SubjectPublicKeyInfo, never from its size.
 | id-ecPublicKey, SM2 (`1.2.156.10197.1.301`)                      | `SM2`                                                                                                                | 256                                                                                           |
 | id-ecPublicKey, any other curve of `data/cryptography-defs.json` | `ECDSA-<first registry name>`, such as `ECDSA-brainpoolP256r1`, `ECDSA-secp256k1`, `ECDSA-prime239v1`, `ECDSA-K-163` | the digits of the name (163 for `c2pnb163v1`, 256 for FRP256v1; the WTLS curves have none)    |
 | id-ecPublicKey, unknown curve OID or explicit parameters         | `ECDSA`                                                                                                              | explicit: the prime field's bits; unknown OID: the length of an uncompressed point, else none |
+| dhKeyAgreement (PKCS#3), dhpublicnumber (X9.42)                  | `FFDH`                                                                                                               | p bits                                                                                        |
 | Ed25519, Ed448, X25519, X448                                     | the same names                                                                                                       | 256, 448, 256, 448                                                                            |
 | post-quantum algorithms                                          | `ML-DSA-65`, `SLH-DSA-SHA2-128s`, `ML-KEM-768`...                                                                    | none                                                                                          |
 | anything else                                                    | the dotted OID                                                                                                       | none                                                                                          |
@@ -159,7 +160,8 @@ The key name and the algorithm component are two different things, through the
 identity every producer shares. An **algorithm component** is one per (OID,
 parameter set), in every producer: `RSA-2048` and `RSA-3072` are separate
 components (`crypto/algorithm/RSA-2048@1.2.840.113549.1.1.1-2048`), as are
-`ECDSA-P256` and `ECDSA-P384`; the OID stays in `cryptoProperties.oid` and the
+`ECDSA-P256` and `ECDSA-P384`, and `FFDH-1024` and `FFDH-2048` for the length of
+a Diffie-Hellman prime; the OID stays in `cryptoProperties.oid` and the
 parameter set is the `parameterSetIdentifier`, or the curve for EC keys
 (`ellipticCurve`). An id-ecPublicKey key is one component whether the code
 signs or agrees with it: the ref names the key
@@ -172,7 +174,11 @@ producer never saw keeps the family-level component (`RSA@1.2.840.113549.1.1.1`,
 algorithms are one component per signature OID, named the way Go prints them
 (`SHA256-RSA`, `ECDSA-SHA256`), which is also what a JOSE `RS256` resolves to.
 RSASSA-PSS is one component whatever the key size, because its OID names both
-the key type and the scheme; the key component keeps `RSA-PSS-<bits>`.
+the key type and the scheme; the key component keeps `RSA-PSS-<bits>`. The
+RSASSA-PSS and signature components state no key size and no
+`classicalSecurityLevel`, since keys of any size share them: the `size` of the
+key component is what tells a weak key. An EC key with explicit parameters is
+judged the same way, by the size of its field.
 
 A BOM compared with one from an older cdxgen differs in algorithm refs for
 consumers that pin refs: the certificate path used to emit one component per
@@ -361,6 +367,39 @@ counts as the default version. For a container image or root filesystem
 the subject is the image, so its row lists every cryptographic asset
 the scan reports that no installed library provides, the trust-store
 certificates among them.
+
+#### Files an OS package installed
+
+In a container or rootfs scan, the occurrence of a crypto asset in a file
+that a dpkg, rpm or apk package owns names the package in its
+`additionalContext`, as `installedBy=<bom-ref>`. A CA certificate in the
+bundle of python3-botocore and in a copy under `/opt` is one component with
+an owner on the first location and none on the second. The component itself
+gets `cdx:os:installedBy` only when a package owns every location. The
+package is named even when `--component-type cryptographic-asset` leaves the
+package's own component out of the BOM. To list the files of an asset with
+their packages:
+
+```bash
+jq -r '.components[] | select(.type == "cryptographic-asset") | .name as $n
+  | .evidence.occurrences[]? | [$n, .location, (.additionalContext // "" | capture("installedBy=(?<p>[^;]+)").p) // "no package"] | @tsv' bom.json
+```
+
+Some files have no owner although the package manager names one, because
+their content does not come from the package:
+
+- The bundles `update-ca-trust` writes under `/etc/pki/ca-trust/extracted`,
+  `/etc/ca-certificates/extracted` and `/var/lib/ca-certificates` hold the
+  administrator's own CAs next to those of the distribution. The same goes
+  for `/etc/ssl/certs/ca-certificates.crt` and `/etc/ssl/cert.pem` on Alpine
+  and Wolfi once the ca-certificates package, which rewrites them, is
+  installed next to ca-certificates-bundle.
+- Debian configuration files (dpkg conffiles) are not in the package file
+  list cdxgen reads, and a package update keeps the administrator's changes
+  to them.
+
+An owner says which package put the file there, not that the file is
+unchanged: cdxgen does not compare it with the digest the package recorded.
 
 ### Merging and reference integrity
 
@@ -684,9 +723,29 @@ certificate depends on when its signature verifies), the signature algorithm,
 `cdx:crypto:ssh:certificateType` (`user` or `host`), and the validity. A start
 of zero states no `notValidBefore`; an end of 2^64 - 1 states no
 `notValidAfter` and sets `cdx:crypto:ssh:certificateNeverExpires`. It has no
-subject or issuer name, and the key id, principals, critical options,
-extensions and serial number are never read, because they name people and
-hosts.
+subject or issuer name. The critical options, extensions and serial number are
+never read.
+
+The key ID is in `cdx:crypto:ssh:keyId` and each principal in a
+`cdx:crypto:ssh:principal` property, so the BOM holds the names of the people
+and hosts the certificate was issued to. Treat it accordingly when you share
+it. The first 50 distinct principals are listed, and
+`cdx:crypto:ssh:principalCount` states how many there are. The CA chooses these
+bytes, so a name longer than 256 characters is cut and ends in
+`... (truncated)`, credentials are redacted, and characters that are invisible
+or change how text is displayed are written as escapes.
+
+A `principalCount` of `0` states only that the list is empty. What that allows
+depends on the software that checks the certificate. `PROTOCOL.certkeys` of
+OpenSSH 9.9 says that such a certificate is valid for any principal of its
+type. OpenSSH 10.3 and later refuse it, for users and for hosts, and earlier
+versions of sshd already refused it for a CA of `TrustedUserCAKeys` while they
+accepted it for a CA of `authorized_keys`.
+
+The audit rules `CBC-001` and `CBC-002` name such a certificate by its kind,
+key ID (or its type when the key ID is empty), first three principals and file,
+and `CBC-011`, `CBC-012` and `CBC-013` leave it out, because Chrome never
+validates it.
 
 The CA signature is checked with `node:crypto`. A signature that verifies gives
 `cdx:crypto:issuerSpkiSha256` (`cdx:crypto:issuerKeyBlobSha256` when the CA key
@@ -694,8 +753,8 @@ has no SPKI). One that cannot be checked, such as a composite signature, gives
 `cdx:crypto:unverifiedIssuerSpkiSha256` or
 `cdx:crypto:unverifiedIssuerKeyBlobSha256`. One that does not verify gives no
 issuer link and the parse issue `invalid-signature`. A certificate that is
-truncated, has bytes left over, or names a certificate as its CA key is one
-OpenSSH refuses to load, and gives nothing. A key revocation list is binary and
+truncated, has bytes left over, has a malformed principal list, or names a
+certificate as its CA key is one OpenSSH refuses to load, and gives nothing. A key revocation list is binary and
 is not read.
 
 A standalone ML-DSA key has the SPKI of RFC 9881, so it is the same component
@@ -791,7 +850,7 @@ first.
 | `CBC-010`           | a certificate carrying a HashML-DSA public key, which RFC 9881 section 8.3 forbids in X.509                                                                                    |
 | `CBC-011`           | a CA certificate whose key is ECDSA P-256, which Chrome stops trusting on 15 March 2027                                                                                        |
 | `CBC-012`           | a host trust store holding a CA certificate whose key is ECDSA P-256                                                                                                           |
-| `CBC-013`           | a certificate issued under an ECDSA P-256 CA key, matched by `issuerSpkiSha256` or `authorityKeyId`                                                                            |
+| `CBC-013`           | an X.509 certificate issued under an ECDSA P-256 CA key, matched by `issuerSpkiSha256` or `authorityKeyId`                                                                            |
 
 The source-analysis rules `CBS-001` to `CBS-006` and the TLS, SSH, IPsec, and
 Secure Boot configuration rules `CBS-007` to `CBS-013` fire from the same
