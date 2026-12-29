@@ -85,4 +85,18 @@ export declare function submodulePurlCoordinates(resolvedUrl: string, version?: 
         vcs_url: string;
     };
 } | null;
+/**
+ * The address of the repository a git remote names, fit to publish: no user
+ * name, password, query or fragment, and no `.git` suffix on a web URL.
+ *
+ * `http` and `https` remotes keep their scheme and port. The
+ * `git@host:owner/repo` shorthand and `ssh://` remotes on the default port are
+ * given as `https`. An `ssh://` remote on another port stays an `ssh` URL,
+ * since its port says nothing about where the host serves `https`.
+ *
+ * @param {string} url Remote URL as git config holds it
+ * @returns {string|undefined} The repository URL, or undefined for a local
+ *   path, a `file:` URL and any other form
+ */
+export declare function gitRemoteRepositoryUrl(url: string): string | undefined;
 //# sourceMappingURL=gitmodules.d.ts.map

@@ -593,6 +593,22 @@
       "protection": "Repository identifier at the gate; callers apply the package level check before passing the URL."
     },
     {
+      "file": "lib/ecosystems/goLocalVcs.js",
+      "function": "flush",
+      "callee": "execGitCommand",
+      "count": 1,
+      "sends": "none",
+      "protection": "git reads the local repository only."
+    },
+    {
+      "file": "lib/ecosystems/goLocalVcs.js",
+      "function": "goCheckout",
+      "callee": "execGitCommand",
+      "count": 2,
+      "sends": "none",
+      "protection": "git reads the local repository only."
+    },
+    {
       "file": "lib/ecosystems/goModules.js",
       "function": "listProjectGoPackages",
       "callee": "safeSpawnSync",
