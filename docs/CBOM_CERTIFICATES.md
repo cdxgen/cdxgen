@@ -368,6 +368,39 @@ the subject is the image, so its row lists every cryptographic asset
 the scan reports that no installed library provides, the trust-store
 certificates among them.
 
+#### Files an OS package installed
+
+In a container or rootfs scan, the occurrence of a crypto asset in a file
+that a dpkg, rpm or apk package owns names the package in its
+`additionalContext`, as `installedBy=<bom-ref>`. A CA certificate in the
+bundle of python3-botocore and in a copy under `/opt` is one component with
+an owner on the first location and none on the second. The component itself
+gets `cdx:os:installedBy` only when a package owns every location. The
+package is named even when `--component-type cryptographic-asset` leaves the
+package's own component out of the BOM. To list the files of an asset with
+their packages:
+
+```bash
+jq -r '.components[] | select(.type == "cryptographic-asset") | .name as $n
+  | .evidence.occurrences[]? | [$n, .location, (.additionalContext // "" | capture("installedBy=(?<p>[^;]+)").p) // "no package"] | @tsv' bom.json
+```
+
+Some files have no owner although the package manager names one, because
+their content does not come from the package:
+
+- The bundles `update-ca-trust` writes under `/etc/pki/ca-trust/extracted`,
+  `/etc/ca-certificates/extracted` and `/var/lib/ca-certificates` hold the
+  administrator's own CAs next to those of the distribution. The same goes
+  for `/etc/ssl/certs/ca-certificates.crt` and `/etc/ssl/cert.pem` on Alpine
+  and Wolfi once the ca-certificates package, which rewrites them, is
+  installed next to ca-certificates-bundle.
+- Debian configuration files (dpkg conffiles) are not in the package file
+  list cdxgen reads, and a package update keeps the administrator's changes
+  to them.
+
+An owner says which package put the file there, not that the file is
+unchanged: cdxgen does not compare it with the digest the package recorded.
+
 ### Merging and reference integrity
 
 Wherever two sightings of one identity meet, the crypto assets are merged on

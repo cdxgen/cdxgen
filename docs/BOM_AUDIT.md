@@ -1156,6 +1156,18 @@ escapes that apply to these names in a BOM of cdxgen (see
 [CBOM_CERTIFICATES.md](CBOM_CERTIFICATES.md#openssh-certificates)) apply to the
 names in a BOM of another tool as well.
 
+#### Findings on files an OS package installed
+
+In the BOM of a container or root filesystem, a finding of any `cbom` rule on
+a cryptographic asset says which OS packages own its files. The evidence has
+`installedBy` and `installedByCount`, and `locationsWithoutPackage` and
+`locationsWithoutPackageCount` for the files no package owns; the lists stop
+at five entries. The mitigation points at a package update when a package
+owns every file. The severity does not change, because an expired root is
+still in use until the package is updated. To leave out the findings that
+only a package update can settle, keep those without `installedBy` or with a
+`locationsWithoutPackageCount` above zero.
+
 ### `cbom-pqc`: post-quantum migration review (opt-in)
 
 The post-quantum migration pack reads the facts cdxgen writes about the transition (#4950 to #4959): the IR 8547 class and transition dates on each classified asset, the CNSA status, the TLS default key exchange and its migration target, the replacement algorithm and API, and the agility facts. It is an opt-in category, so a default audit cannot mix migration findings into the misuse findings; select it with `--bom-audit-categories cbom-pqc` in cdxgen or `--categories cbom-pqc` in `cdx-audit`. The `--bom-audit-policy` option of cdxgen and the `--policy` option of `cdx-audit` select the profile: `nist-ir-8547` (the default) or `cnsa-2.0`. A rule of a pack applies only when its `policy` field names the active profile; rules of every other category are unaffected, and turning the pack on leaves the `cbom-security` findings of a scan unchanged.
