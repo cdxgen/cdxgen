@@ -9,7 +9,8 @@ import process from "node:process";
 import yargs from "yargs";
 import { hideBin } from "yargs/helpers";
 
-import { installConsoleShim, restoreConsole } from "../lib/core/ui.js";
+import { reportRun, setupCommandUi } from "../lib/core/commandUi.js";
+import { reportMessage } from "../lib/core/messages.js";
 import {
   retrieveCdxgenVersion,
   safeExistsSync,
@@ -88,6 +89,35 @@ const args = _yargs
     default: false,
     description: "Pretty-print generated JSON output.",
   })
+  .option("quiet", {
+    alias: "q",
+    type: "boolean",
+    default: false,
+    description: "Show errors only. (Env: CDXGEN_LOG_LEVEL=silent)",
+  })
+  .option("verbose", {
+    count: true,
+    description: "Show more detail. Repeat for debug output.",
+  })
+  .option("progress", {
+    type: "boolean",
+    default: true,
+    description: "Live progress. Pass --no-progress for static output.",
+  })
+  .option("plain", {
+    type: "boolean",
+    description: "One line per event and nothing redrawn. (Env: CDXGEN_PLAIN)",
+  })
+  .option("color", {
+    choices: ["auto", "always", "never"],
+    default: "auto",
+    description: "When to colorize output. (Env: NO_COLOR, FORCE_COLOR)",
+  })
+  .option("log-format", {
+    choices: ["text", "json"],
+    default: "text",
+    description: "Diagnostic log format. (Env: CDXGEN_LOG_FORMAT)",
+  })
   .completion("completion", "Generate bash/zsh completion")
   .epilogue("for documentation, visit https://cdxgen.github.io/cdxgen")
   .scriptName("cdx-convert")
@@ -98,13 +128,19 @@ const args = _yargs
 // stdout carries the payload and nothing else; every diagnostic goes to the
 // live region's stream. Without the shim a `--print`/`--json` document shares
 // stdout with progress messages and cannot be piped into a parser.
-installConsoleShim();
-process.once("exit", restoreConsole);
+setupCommandUi(args);
+const startedAt = Date.now();
+
+// A failure ends in one line with a code, below the lines that explain it.
+const exitWithFailure = () => {
+  reportMessage("CDX1171", { file: args.input });
+  process.exit(1);
+};
 
 const loadCycloneDxBom = async (inputPath) => {
   if (!safeExistsSync(inputPath)) {
     console.error(`Input file '${inputPath}' not found.`);
-    process.exit(1);
+    exitWithFailure();
   }
   const isProtoInput = isProtoBomPath(inputPath);
   try {
@@ -121,7 +157,7 @@ const loadCycloneDxBom = async (inputPath) => {
     console.error(
       `Failed to parse '${inputPath}' as CycloneDX ${inputType}: ${error.message}`,
     );
-    process.exit(1);
+    exitWithFailure();
   }
 };
 
@@ -138,7 +174,7 @@ if (!isSpdxTarget && !targetSpecVersion) {
   console.error(
     `Unsupported conversion target '${args.to}'. Pass --to spdx for an SPDX 3.0.1 export, or a CycloneDX spec version such as 1.5, 1.6, 1.7 or 2.0.`,
   );
-  process.exit(1);
+  exitWithFailure();
 }
 const isCdx20Target = !isSpdxTarget && targetSpecVersion === "2.0";
 
@@ -146,7 +182,7 @@ const bomJson = await loadCycloneDxBom(args.input);
 
 if (!isCycloneDxBom(bomJson)) {
   console.error(getNonCycloneDxErrorMessage(bomJson, "cdx-convert"));
-  process.exit(1);
+  exitWithFailure();
 }
 // A 2.0 input reads into the 1.x-shaped internal model first; the losses say
 // what of the input that model (and so any 1.x or SPDX output) cannot hold.
@@ -155,7 +191,7 @@ try {
   analysis = loadBomForAnalysis(bomJson);
 } catch (err) {
   console.error(`cdx-convert: ${args.input}: ${err.message}`);
-  process.exit(1);
+  exitWithFailure();
 }
 const { internalBom, losses } = analysis;
 const isCdx20Input =
@@ -167,7 +203,7 @@ if (isCdx20Target && !CDX20_SOURCE_SPEC_VERSIONS.has(cdxSpecVersion)) {
   console.error(
     `cdx-convert --to 2.0 reads CycloneDX 1.6, 1.7 or 2.0 input, and '${args.input}' is CycloneDX ${bomJson?.specVersion ?? "(no specVersion)"}. Convert it with --to 1.7 first, then convert that file to 2.0.`,
   );
-  process.exit(1);
+  exitWithFailure();
 }
 
 // The losses are printed, whatever the target, as listReadLosses bounds them;
@@ -233,8 +269,22 @@ const failIfLost = () => {
     console.error(
       `--fail-on-loss is set and the conversion lost data (${lostCount} loss(es) above).`,
     );
+    reportMessage("CDX1172", { file: args.input });
     process.exit(2);
   }
+};
+
+// The one line that says what was written, and how much it could not carry.
+const reportConversion = (from, to, outputPath) => {
+  const lost = lostCount ? `; ${lostCount} value(s) not carried over` : "";
+  reportRun({
+    command: "cdx-convert",
+    outcome: lostCount ? "partial" : "ok",
+    headline: `Converted ${args.input}: CycloneDX ${from} to ${to}, written to ${outputPath}${lost}`,
+    total: 1,
+    unit: "BOMs",
+    elapsedMs: Date.now() - startedAt,
+  });
 };
 
 if (isSpdxTarget) {
@@ -242,7 +292,7 @@ if (isSpdxTarget) {
     console.error(
       `Unsupported CycloneDX specVersion '${bomJson?.specVersion}'. cdx-convert supports CycloneDX 1.6, 1.7 and 2.0 input and exports SPDX 3.0.1.`,
     );
-    process.exit(1);
+    exitWithFailure();
   }
   const declared = declaredRefs(internalBom);
   const lostStatements = [...dependencyStatements(internalBom)].filter(
@@ -266,12 +316,12 @@ if (isSpdxTarget) {
   const spdxJson = convertCycloneDxToSpdx(internalBom, args);
   if (!spdxJson) {
     console.error("Conversion failed: unable to generate SPDX output.");
-    process.exit(1);
+    exitWithFailure();
   }
 
   if (args.validate && !validateSpdx(spdxJson)) {
     console.error("SPDX validation failed for the converted output.");
-    process.exit(1);
+    exitWithFailure();
   }
 
   const outputPath = args.output || deriveSpdxOutputPath(args.input);
@@ -280,7 +330,7 @@ if (isSpdxTarget) {
     outputPath,
     JSON.stringify(spdxJson, null, args.jsonPretty ? 2 : null),
   );
-  console.log(`Successfully converted '${args.input}' to '${outputPath}'.`);
+  reportConversion(cdxSpecVersion, "SPDX 3.0.1", outputPath);
 } else {
   const outputPath =
     args.output || deriveSpecVersionOutputPath(args.input, targetSpecVersion);
@@ -288,7 +338,7 @@ if (isSpdxTarget) {
     console.error(
       `Refusing to overwrite the input BOM '${args.input}'. Pass an explicit -o.`,
     );
-    process.exit(1);
+    exitWithFailure();
   }
 
   // The same normalizer the postgen stage applies to freshly generated BOMs, so
@@ -390,7 +440,7 @@ if (isSpdxTarget) {
         console.error(
           `CycloneDX ${targetSpecVersion} validation failed for the converted output.`,
         );
-        process.exit(1);
+        exitWithFailure();
       }
     } else {
       console.warn(
@@ -412,7 +462,9 @@ if (isSpdxTarget) {
       JSON.stringify(convertedBomJson, null, args.jsonPretty ? 2 : null),
     );
   }
-  console.log(
-    `Successfully converted '${args.input}' from CycloneDX ${cdxSpecVersion} to CycloneDX ${targetSpecVersion} at '${outputPath}'.`,
+  reportConversion(
+    cdxSpecVersion,
+    `CycloneDX ${targetSpecVersion}`,
+    outputPath,
   );
 }

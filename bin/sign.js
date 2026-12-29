@@ -10,6 +10,8 @@ import yargs from "yargs";
 import { hideBin } from "yargs/helpers";
 
 import { startEnvironmentRun } from "../lib/cli/egressReport.js";
+import { reportRun, setupCommandUi } from "../lib/core/commandUi.js";
+import { reportMessage } from "../lib/core/messages.js";
 import { escapeControlCharacters } from "../lib/core/text.js";
 import {
   readEnvironmentVariable,
@@ -112,10 +114,49 @@ const args = _yargs
     description:
       "Attach the signed SBOM to the specified OCI image reference natively.",
   })
+  .option("quiet", {
+    alias: "q",
+    type: "boolean",
+    default: false,
+    description: "Show errors only. (Env: CDXGEN_LOG_LEVEL=silent)",
+  })
+  .option("verbose", {
+    count: true,
+    description: "Show more detail. Repeat for debug output.",
+  })
+  .option("progress", {
+    type: "boolean",
+    default: true,
+    description: "Live progress. Pass --no-progress for static output.",
+  })
+  .option("plain", {
+    type: "boolean",
+    description: "One line per event and nothing redrawn. (Env: CDXGEN_PLAIN)",
+  })
+  .option("color", {
+    choices: ["auto", "always", "never"],
+    default: "auto",
+    description: "When to colorize output. (Env: NO_COLOR, FORCE_COLOR)",
+  })
+  .option("log-format", {
+    choices: ["text", "json"],
+    default: "text",
+    description: "Diagnostic log format. (Env: CDXGEN_LOG_FORMAT)",
+  })
   .scriptName("cdx-sign")
   .version(retrieveCdxgenVersion())
   .help()
   .wrap(Math.min(120, yargs().terminalWidth())).argv;
+
+setupCommandUi(args);
+const startedAt = Date.now();
+let resultLine;
+
+// A failure ends in one line with a code, below the lines that explain it.
+function exitWithFailure() {
+  reportMessage("CDX1170", { file: args.input });
+  process.exit(1);
+}
 
 // The policy of the environment applies, and the registry of an image the
 // operator names may be asked about that image.
@@ -126,7 +167,7 @@ if (typeof args.attach === "string") {
 
 if (!safeExistsSync(args.input)) {
   console.error(`Input file '${args.input}' not found.`);
-  process.exit(1);
+  exitWithFailure();
 }
 
 let hasPrivateKey = false;
@@ -148,7 +189,7 @@ if (args.privateKey) {
     hasPrivateKey = true;
   } else {
     console.error(`Private key file '${args.privateKey}' not found.`);
-    process.exit(1);
+    exitWithFailure();
   }
 } else if (envPrivateKeyFile) {
   if (safeExistsSync(envPrivateKeyFile)) {
@@ -158,7 +199,7 @@ if (args.privateKey) {
     console.error(
       `Private key file '${envPrivateKeyFile}' from SBOM_SIGN_PRIVATE_KEY environment variable not found.`,
     );
-    process.exit(1);
+    exitWithFailure();
   }
 } else if (envPrivateKeyBase64) {
   try {
@@ -168,7 +209,7 @@ if (args.privateKey) {
     console.error(
       "Failed to decode SBOM_SIGN_PRIVATE_KEY_BASE64 environment variable.",
     );
-    process.exit(1);
+    exitWithFailure();
   }
 }
 
@@ -182,7 +223,7 @@ for (const content of [
   const reason = content && unsupportedEd448KeyReason(content, "cdx-sign");
   if (reason) {
     console.error(`SBOM signing failed: ${reason}`);
-    process.exit(1);
+    exitWithFailure();
   }
 }
 
@@ -329,10 +370,8 @@ function signJsfDocument(bomJson) {
   const outputPath = args.output || args.input;
   safeWriteSync(outputPath, JSON.stringify(signedBom, null, null));
 
-  console.log(`Successfully signed BOM and saved to '${outputPath}'`);
-  console.log(
-    `Mode: ${args.mode} | Algorithm: ${jsfAlgorithm}${args.keyId ? ` | KeyId: ${args.keyId}` : ""}`,
-  );
+  const keyId = args.keyId ? `, key id ${displayValue(args.keyId)}` : "";
+  resultLine = `Signed ${args.input}: JSF ${jsfAlgorithm}${keyId}, mode ${args.mode}, written to ${outputPath}`;
   const rootSignature = signedBom.signature;
   const newEntry =
     rootSignature?.signers?.at(-1) ??
@@ -506,8 +545,7 @@ function signJssDocument(bomJson) {
       label = "chain (first signature)";
     }
   }
-  console.log(`Mode: ${label} | Format: JSS | Algorithm: ${algorithm}`);
-  return signedBom;
+  return { signedBom, algorithm, label };
 }
 
 try {
@@ -516,7 +554,7 @@ try {
     console.error(
       escapeControlCharacters(getNonCycloneDxErrorMessage(bomJson, "cdx-sign")),
     );
-    process.exit(1);
+    exitWithFailure();
   }
 
   let signedBom = bomJson;
@@ -527,10 +565,11 @@ try {
     ) {
       // A CycloneDX 2.0 document signs with JSS (ITU-T X.590); the JSF
       // signer below is 1.x only.
-      signedBom = signJssDocument(bomJson);
+      const signed = signJssDocument(bomJson);
+      signedBom = signed.signedBom;
       const jssOutputPath = args.output || args.input;
       safeWriteSync(jssOutputPath, JSON.stringify(signedBom, null, null));
-      console.log(`Successfully signed BOM and saved to '${jssOutputPath}'`);
+      resultLine = `Signed ${args.input}: JSS ${signed.algorithm}, mode ${signed.label}, written to ${jssOutputPath}`;
     } else {
       signedBom = signJsfDocument(bomJson);
     }
@@ -539,21 +578,27 @@ try {
       console.error(
         "Private key not provided, and the BOM does not contain any signatures.",
       );
-      process.exit(1);
+      exitWithFailure();
     }
-    console.log(
-      "Private key not provided. BOM contains existing signature(s); skipping signing step.",
-    );
+    resultLine = `Kept the existing signature(s) of ${args.input}: no private key was given, so nothing was signed`;
   }
 
   if (args.attach) {
     const { attachBomNative } = await import("../lib/managers/oci.js");
     await attachBomNative(args.attach, signedBom);
   }
+  reportRun({
+    command: "cdx-sign",
+    outcome: "ok",
+    headline: resultLine,
+    total: 1,
+    unit: "BOMs",
+    elapsedMs: Date.now() - startedAt,
+  });
 } catch (error) {
   console.error(
     "SBOM signing failed:",
     escapeControlCharacters(String(error?.message)),
   );
-  process.exit(1);
+  exitWithFailure();
 }

@@ -291,6 +291,30 @@ The file {file} could not be read or is larger than the limit, so it was skipped
 
 **What to do:** Check that it is a regular file inside the project that the current user can read.
 
+## CDX1170
+
+Output, validation and signing, error.
+
+cdx-sign did not finish for {file}.
+
+**What to do:** Correct the problem named above and run cdx-sign again.
+
+## CDX1171
+
+Output, validation and signing, error.
+
+cdx-convert did not write an output for {file}.
+
+**What to do:** Correct the problem named above and run cdx-convert again.
+
+## CDX1172
+
+Output, validation and signing, error.
+
+Converting {file} would lose data, so --fail-on-loss stopped it.
+
+**What to do:** Leave out --fail-on-loss to write the output with these losses.
+
 ## CDX1201
 
 Java, Gradle, Maven and sbt, error.
