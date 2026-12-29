@@ -69,13 +69,15 @@ export declare function isBloodWorkspaceMember(members: string[], dir: string): 
  * @param {string[]} workspaceFiles Paths of the `workspace.blood` files
  * @param {string} scanRoot Directory being scanned
  * @param {boolean} [rootOnly] Leave out projects below the scanned directory
- * @returns {{ pkgList: object[], dependencies: object[], parentComponent: object }}
- * Fetched components, the dependency graph and the parent component, which is
- * empty when no manifest could be read
+ * @returns {{ pkgList: object[], dependencies: object[], parentComponent: object, formulationList: object[] }}
+ * Fetched components, the dependency graph, the parent component, which is
+ * empty when no manifest could be read, and the native build settings for the
+ * formulation section
  */
 export declare function resolveBloodProjects(packageFiles: string[], workspaceFiles: string[], scanRoot: string, rootOnly?: boolean): {
     pkgList: object[];
     dependencies: object[];
     parentComponent: object;
+    formulationList: object[];
 };
 //# sourceMappingURL=parsers-blood.d.ts.map

@@ -1,4 +1,9 @@
 Package {
     name: "shared"
     version: "0.1.0"
+    ffi: Ffi {
+        symbols: ["shared_*"]
+        common: Link { c_flags: ["-std=c11", "-Wall"] }
+        linux: Link { libs: ["m"], ld_flags: ["-L/usr/local/lib"] }
+    }
 }
