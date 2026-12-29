@@ -80,7 +80,7 @@ RUN set -e; \
     && microdnf install -y php php-curl php-zip php-bcmath php-json php-pear php-mbstring php-devel make gcc libatomic git-core \
         python3 python3-devel python3-pip glibc-common glibc-all-langpacks \
         openssl-devel libffi-devel libyaml zlib-devel openldap-devel cyrus-sasl-devel libxml2-devel libxslt-devel \
-        pcre2 which tar gzip zip unzip bzip2 sudo ncurses ncurses-devel gnupg2 dotnet-sdk-10.0 rust cargo \
+        pcre2 which tar gzip zip unzip bzip2 ncurses ncurses-devel gnupg2 dotnet-sdk-10.0 rust cargo \
     && ruby --version \
     && which ruby \
     && /usr/bin/python3 --version \
@@ -194,6 +194,7 @@ RUN cd /opt/cdxgen && corepack enable pnpm && pnpm config set global-bin-dir /op
     && mkdir -p ${NODE_COMPILE_CACHE} \
     && chown -R cyclonedx:cyclonedx /opt/cdxgen ${NODE_COMPILE_CACHE} ${CDXGEN_TEMP_DIR} \
     && chmod a-w -R /opt \
+    && find / -xdev -type f -perm /6000 -exec chmod a-s {} + \
     && rm -rf /var/cache/yum /root/.cache/pypoetry /root/.cache/node \
     && microdnf clean all
 USER cyclonedx

@@ -135,6 +135,8 @@ ENV CDXGEN_IN_CONTAINER=true \
 COPY --from=cdxgen-builder /opt/cdxgen /opt/cdxgen
 COPY --from=cdxgen-builder /opt/cdxgen-node-cache /opt/cdxgen-node-cache
 
+RUN find / -xdev -type f -perm /6000 -exec chmod a-s {} +
+
 WORKDIR /app
 
 ENTRYPOINT ["node", "/opt/cdxgen/bin/cdxgen.js"]

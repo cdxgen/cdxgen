@@ -15,6 +15,12 @@ services:
       dockerfile: ./ci/Dockerfile
       context: .
     # image: ghcr.io/cdxgen/cdxgen
+    # A scan can run the build tools of the scanned project. These two settings
+    # keep that code from gaining root inside the container.
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
     ports:
       - "9090:9090"
     volumes:

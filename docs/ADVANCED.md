@@ -1699,11 +1699,11 @@ need a cdxgen image
    |
    +--> just need a broad default image?
    |        |
-   |        +--> use ghcr.io/cdxgen/cdxgen:master
+   |        +--> use ghcr.io/cdxgen/cdxgen:latest
    |
    +--> need stricter runtime permissions?
    |        |
-   |        +--> use cdxgen-secure:master or cdxgen-deno:master
+   |        +--> use cdxgen-secure:latest or cdxgen-deno:latest
    |
    +--> need a specific SDK version?
    |        |
@@ -1719,7 +1719,7 @@ need a cdxgen image
 ```mermaid
 flowchart TD
     A[choose a cdxgen image] --> B{need the default broad toolset?}
-    B -->|yes| C[ghcr.io/cdxgen/cdxgen:master]
+    B -->|yes| C[ghcr.io/cdxgen/cdxgen:latest]
     B -->|no| D{need stronger permission defaults?}
     D -->|yes| E[cdxgen-secure or cdxgen-deno]
     D -->|no| F{need a specific SDK or runtime version?}
@@ -1733,9 +1733,9 @@ flowchart TD
 
 | Scenario                                                         | Recommended image                                                      |
 | ---------------------------------------------------------------- | ---------------------------------------------------------------------- |
-| you want the least thinking and broadest compatibility           | `ghcr.io/cdxgen/cdxgen:master`                                         |
-| you want Node.js permission restrictions by default              | `ghcr.io/cdxgen/cdxgen-secure:master`                                  |
-| you prefer Deno runtime and permissions                          | `ghcr.io/cdxgen/cdxgen-deno:master`                                    |
+| you want the least thinking and broadest compatibility           | `ghcr.io/cdxgen/cdxgen:latest`                                         |
+| you want Node.js permission restrictions by default              | `ghcr.io/cdxgen/cdxgen-secure:latest`                                  |
+| you prefer Deno runtime and permissions                          | `ghcr.io/cdxgen/cdxgen-deno:latest`                                    |
 | you need an exact Java, .NET, Python, Ruby, Go, or Swift runtime | the matching language-specific image from the table below              |
 | you care a lot about image size                                  | an Alpine variant if the ecosystem and native dependencies tolerate it |
 
@@ -1747,9 +1747,9 @@ These are the best starting point for most teams. They trade image size for conv
 
 | Image                                 | Best for                                              |
 | ------------------------------------- | ----------------------------------------------------- |
-| `ghcr.io/cdxgen/cdxgen:master`        | general use, local experimentation, broad CI coverage |
-| `ghcr.io/cdxgen/cdxgen-deno:master`   | users who want Deno runtime behavior                  |
-| `ghcr.io/cdxgen/cdxgen-secure:master` | environments that prefer stricter runtime permissions |
+| `ghcr.io/cdxgen/cdxgen:latest`        | general use, local experimentation, broad CI coverage |
+| `ghcr.io/cdxgen/cdxgen-deno:latest`   | users who want Deno runtime behavior                  |
+| `ghcr.io/cdxgen/cdxgen-secure:latest` | environments that prefer stricter runtime permissions |
 
 ### 2. Language-specific images
 
@@ -1770,7 +1770,7 @@ They are a weaker choice when the workflow depends on native extensions or tooli
 If your repo is mostly lockfile-driven and does not need an exact old SDK, start with:
 
 ```bash
-docker run --rm -v $(pwd):/app ghcr.io/cdxgen/cdxgen:master -r /app -t java -o bom.json
+docker run --rm -v $(pwd):/app ghcr.io/cdxgen/cdxgen:latest -r /app -t java -o bom.json
 ```
 
 ### Scenario B: legacy Java project
@@ -1786,7 +1786,7 @@ docker run --rm -v $(pwd):/app ghcr.io/cdxgen/cdxgen-java11:v13 -r /app -t java 
 If the runtime environment itself is highly controlled, prefer an image whose permission posture matches that expectation.
 
 ```bash
-docker run --rm -v $(pwd):/app ghcr.io/cdxgen/cdxgen-secure:master -r /app -t js -o bom.json
+docker run --rm -v $(pwd):/app ghcr.io/cdxgen/cdxgen-secure:latest -r /app -t js -o bom.json
 ```
 
 ### Scenario D: exact Python version alignment
@@ -1803,7 +1803,7 @@ Classic .NET Framework support is a special case. If the project truly depends o
 
 If you are still undecided, use this order.
 
-1. start with `ghcr.io/cdxgen/cdxgen:master`
+1. start with `ghcr.io/cdxgen/cdxgen:latest`
 2. switch to a language-specific image only if runtime alignment clearly matters
 3. switch to `secure` or `deno` if the environment requires that permission model
 4. switch to Alpine only after confirming native-dependency behavior is acceptable
@@ -1814,9 +1814,9 @@ Below table summarizes all available container image versions. These images incl
 
 | Language | Version                      | Container Image Tags                                                                                                                                                     | Comments                                                                                                                                  |
 | -------- | ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| Java     | 25                           | ghcr.io/cdxgen/cdxgen:master                                                                                                                                             | Default all-in-one container image with all the latest and greatest tools with Node 26 runtime. Permission model is opt-in.               |
-| Java     | 25                           | ghcr.io/cdxgen/cdxgen-deno:master                                                                                                                                        | Default all-in-one container image with all the latest and greatest tools with deno runtime. Uses deno permissions model by default.      |
-| Java     | 25                           | ghcr.io/cdxgen/cdxgen-secure:master                                                                                                                                      | Secure all-in-one container image with all the latest and greatest tools with Node 26 runtime. Uses Node.js permissions model by default. |
+| Java     | 25                           | ghcr.io/cdxgen/cdxgen:latest                                                                                                                                             | Default all-in-one container image with all the latest and greatest tools with Node 26 runtime. Permission model is opt-in.               |
+| Java     | 25                           | ghcr.io/cdxgen/cdxgen-deno:latest                                                                                                                                        | Default all-in-one container image with all the latest and greatest tools with deno runtime. Uses deno permissions model by default.      |
+| Java     | 25                           | ghcr.io/cdxgen/cdxgen-secure:latest                                                                                                                                      | Secure all-in-one container image with all the latest and greatest tools with Node 26 runtime. Uses Node.js permissions model by default. |
 | Java     | 8                            | ghcr.io/cdxgen/cdxgen-temurin-java8:v13                                                                                                                                  | Java 8 version.                                                                                                                           |
 | Java     | 11                           | ghcr.io/cdxgen/cdxgen-java11-slim:v13, ghcr.io/cdxgen/cdxgen-java11:v13                                                                                                  | Java 11 version.                                                                                                                          |
 | Java     | 17                           | ghcr.io/cdxgen/cdxgen-java17-slim:v13, ghcr.io/cdxgen/cdxgen-java17:v13                                                                                                  | Java 17 version.                                                                                                                          |
@@ -1845,7 +1845,7 @@ Below table summarizes all available container image versions. These images incl
 | Python   | 3.14                         | ghcr.io/cdxgen/cdxgen-alpine-python314:v13, ghcr.io/cdxgen/cdxgen-debian-python314:v13                                                                                   |                                                                                                                                           |
 | Node.js  | 24                           | ghcr.io/cdxgen/cdxgen-alpine-node24:v13, ghcr.io/cdxgen/cdxgen-debian-node24:v13                                                                                         | Node.js 24 is the secondary supported runtime.                                                                                            |
 | Node.js  | 25                           | ghcr.io/cdxgen/cdxgen-alpine-node25:v13                                                                                                                                  |                                                                                                                                           |
-| Node.js  | 26                           | ghcr.io/cdxgen/cdxgen:master, ghcr.io/cdxgen/cdxgen-alpine-node26:v13, ghcr.io/cdxgen/cdxgen-debian-node26:v13, ghcr.io/cdxgen/cdxgen-node:v13                           | Primary runtime. Includes rolling alias `cdxgen-node`.                                                                                    |
+| Node.js  | 26                           | ghcr.io/cdxgen/cdxgen:latest, ghcr.io/cdxgen/cdxgen-alpine-node26:v13, ghcr.io/cdxgen/cdxgen-debian-node26:v13, ghcr.io/cdxgen/cdxgen-node:v13                           | Primary runtime. Includes rolling alias `cdxgen-node`.                                                                                    |
 | Ruby     | 4.0.x                        | ghcr.io/cdxgen/cdxgen:v13                                                                                                                                                | Supports automatic Ruby installation for 3.4.x. Example: Pass `-t ruby3.4.1` to install Ruby 3.4.1.                                       |
 | Ruby     | 3.3.6                        | ghcr.io/cdxgen/cdxgen-debian-ruby33:v13, ghcr.io/cdxgen/cdxgen-alpine-ruby33:v13                                                                                         | Supports automatic Ruby installation for 3.3.x. Example: Pass `-t ruby3.3.1` to install Ruby 3.3.1.                                       |
 | Ruby     | 3.4.x                        | ghcr.io/cdxgen/cdxgen-debian-ruby34:v13                                                                                                                                  | Supports automatic Ruby installation for 3.4.x. Example: Pass `-t ruby3.4.0` to install Ruby 3.4.0.                                       |
