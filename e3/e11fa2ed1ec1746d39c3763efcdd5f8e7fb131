@@ -1,0 +1,537 @@
+lib/inventory/openwrtPackages.js
+  s_bd6432572bb3c2::t_552fafd841bbfa 8,18-19,399-442,451-454,456-459,476-482,489-492,499-501,509,512-513,523,525,527-528
+  s_bd6432572bb3c2::t_1c8c80fc049750 1-7,9-12,17,20-255,258-277,282-398,443-450,455,484-488,493-498,502-507,510-511,514-522,524,526,529-532
+  s_bd6432572bb3c2::t_1707c39c92e1c9 256-257,278-281
+  s_bd6432572bb3c2::t_ecbf34a6d1f62e 13-16
+  s_bd6432572bb3c2::t_9a3efe02c6d03b 460-475,483
+  s_bd6432572bb3c2::t_4ccb3896172406 508
+test/data/firmware/linux/openwrt/usr/lib/opkg/status
+  s_bd6432572bb3c2::t_ccc2d9c55b0d99 1-103
+lib/inventory/firmwareKeys.poku.js
+  s_bd6432572bb3c2::t_9f862f8f0cb196 180
+  s_bd6432572bb3c2::t_70a650c26749a7 1-179,181-210
+docs/_sidebar.md
+  s_bd6432572bb3c2::t_7b136ce8cc8cca 4
+bin/hbom.js
+  s_bd6432572bb3c2::t_67f4973ce53c50 168
+lib/ecosystems/romi.poku.js
+  s_bd6432572bb3c2::t_216b84c760d93c 1-164
+test/data/firmware/linux/WHENCE
+  s_bd6432572bb3c2::t_ccc2d9c55b0d99 1-129
+lib/cli/options/hbom.js
+  s_bd6432572bb3c2::t_67f4973ce53c50 100-106
+types/lib/cli/scanProgress.d.ts
+  s_bd6432572bb3c2::t_76ae8a7ceecf7b 20
+docs/BOM_AUDIT.md
+  s_bd6432572bb3c2::t_2694dfcec1f69e 23-28,108,203-204,826-856
+  s_bd6432572bb3c2::t_2de11932b98d4c 753-754
+  s_bd6432572bb3c2::t_d43772f6031210 857
+types/lib/inventory/firmwareHostLink.d.ts
+  s_bd6432572bb3c2::t_76ae8a7ceecf7b 1-95
+lib/inventory/firmwareDetect.js
+  s_bd6432572bb3c2::t_1c8c80fc049750 166
+  s_bd6432572bb3c2::t_87c904b2ab5062 1-165,167-445
+lib/ecosystems/romi.js
+  s_bd6432572bb3c2::t_1109f85fa48d50 173-175,189
+  s_bd6432572bb3c2::t_b9e44b3768f20d 1-108,110-172,176-188,190-192
+  s_bd6432572bb3c2::t_2b92783a487e88 109
+test/data/firmware/linux/openwrt/usr/lib/opkg/info/cgi-io.control
+  s_bd6432572bb3c2::t_ccc2d9c55b0d99 1-12
+types/lib/cli/firmwareInPackages.d.ts
+  s_bd6432572bb3c2::t_76ae8a7ceecf7b 1-30
+lib/inventory/firmwarePartFacts.js
+  s_bd6432572bb3c2::t_71339c0527486d 1-219
+lib/inventory/firmwareHostLink.js
+  s_bd6432572bb3c2::t_61e36f50a11d1a 1-479,481-482,484,486-490,497
+  s_bd6432572bb3c2::t_76ae8a7ceecf7b 480,483,485,491-496
+types/lib/inventory/auditCategories.d.ts
+  s_bd6432572bb3c2::t_76ae8a7ceecf7b 3-6,52,105-106
+lib/inventory/firmwareDetect.poku.js
+  s_bd6432572bb3c2::t_216b84c760d93c 1-205
+bin/replFirmware.poku.js
+  s_bd6432572bb3c2::t_253b0a2543671f 1-137
+types/lib/inventory/openwrtPackages.d.ts
+  s_bd6432572bb3c2::t_76ae8a7ceecf7b 1-128
+types/lib/inventory/firmwareSbomDocuments.d.ts
+  s_bd6432572bb3c2::t_76ae8a7ceecf7b 1-39
+lib/stages/postgen/auditBom.js
+  s_bd6432572bb3c2::t_47b52fb0e90957 182
+  s_bd6432572bb3c2::t_801a75e6d4dd68 24-25,118-123,125-130,135,141,143-144,151-155,157-167,187
+data/rules/firmware-security.yaml
+  s_bd6432572bb3c2::t_ea347cb455315d 1-56,58-64,67,71-79,82-104,106-116,118-158,160-193,195-203,206-230,232-240,243-270,272-287,289-300,303-330,332-338,340-343,346-374,376-413,417-452,455-495,497-499
+  s_bd6432572bb3c2::t_dc7be8fecb16a2 105
+  s_bd6432572bb3c2::t_ba0a2ed3da09ee 65-66,68-69
+  s_bd6432572bb3c2::t_253b0a2543671f 57,331,339,345
+  s_bd6432572bb3c2::t_a78d8a0321d79d 70,194,231
+  s_bd6432572bb3c2::t_f5a50b005f90ae 288
+  s_bd6432572bb3c2::t_45c51ab8504474 80-81,117,159,204-205,241-242,271,301-302,344,375,414-416,453-454,496
+types/lib/inventory/firmwareReportIndex.d.ts
+  s_bd6432572bb3c2::t_76ae8a7ceecf7b 1-44
+lib/inventory/firmwareParts.js
+  s_bd6432572bb3c2::t_9cdc4f0fc8c986 1-6,9-53,56-76,82-140,144-170,174-185,191-199,201-218,220-269,271-273,275-290,295-310,314-463
+  s_bd6432572bb3c2::t_152c01c10c51a5 7,54-55,141-143,171-173,186-190,200,219,291-294,311-313
+  s_bd6432572bb3c2::t_71339c0527486d 8,77-81,270,274
+test/data/firmware/linux/openwrt/usr/lib/opkg/info/tcpdump.list
+  s_bd6432572bb3c2::t_ccc2d9c55b0d99 1
+types/lib/inventory/firmwareSboms.d.ts
+  s_bd6432572bb3c2::t_76ae8a7ceecf7b 1-28
+docs/FIRMWARE.md
+  s_bd6432572bb3c2::t_7b136ce8cc8cca 11,13-52,54-74,76-94,97-100,186,190-192,194,200,213-240
+  s_bd6432572bb3c2::t_b53e1e27e5c2ca 179
+  s_bd6432572bb3c2::t_82c483c5861a77 202
+  s_bd6432572bb3c2::t_9f94f402c9b33d 181,206
+  s_bd6432572bb3c2::t_76ae8a7ceecf7b 53,75,95-96
+  s_bd6432572bb3c2::t_2de11932b98d4c 241-244
+  s_bd6432572bb3c2::t_0f7eba66c7b02e 1-10,12,101-178,180,182-185,187-189,193,195-199,201,203-205,207-212
+agent-plugin/skills/os-hardware-inventory/SKILL.md
+  s_bd6432572bb3c2::t_2694dfcec1f69e 15
+test/data/firmware/linux/openwrt/usr/lib/opkg/info/libubox20240329.list
+  s_bd6432572bb3c2::t_ccc2d9c55b0d99 1
+lib/managers/binary.poku.js
+  s_bd6432572bb3c2::t_713204dad20747 2,5,5522-5608,5615-5682
+  s_bd6432572bb3c2::t_82ff44200b82dd 5609-5614
+lib/inventory/linuxFirmwareWhence.js
+  s_bd6432572bb3c2::t_ecbf34a6d1f62e 1-7,10-211
+  s_bd6432572bb3c2::t_a2a90edc03afbb 8-9
+types/lib/inventory/firmwareEdk2.d.ts
+  s_bd6432572bb3c2::t_76ae8a7ceecf7b 1-61
+lib/stages/postgen/postgen.poku.js
+  s_bd6432572bb3c2::t_df991279f2cb13 3141-3174
+types/lib/inventory/firmwareKeys.d.ts
+  s_bd6432572bb3c2::t_76ae8a7ceecf7b 1-23
+test/data/firmware/keys/test-key.json
+  s_bd6432572bb3c2::t_7f29bf3b49cb51 1-380
+lib/cli/cliOptions.js
+  s_bd6432572bb3c2::t_f5a50b005f90ae 123-127
+lib/inventory/opkgInstalledDb.js
+  s_bd6432572bb3c2::t_552fafd841bbfa 1-11,14-345
+  s_bd6432572bb3c2::t_a2a90edc03afbb 12-13
+types/lib/cli/firmwareBom.d.ts
+  s_bd6432572bb3c2::t_76ae8a7ceecf7b 1-54
+data/README.md
+  s_bd6432572bb3c2::t_2a1a603945a4cc 34
+types/lib/inventory/linuxFirmwareWhence.d.ts
+  s_bd6432572bb3c2::t_76ae8a7ceecf7b 1-28
+test/data/firmware/keys/microsoft-keys.json
+  s_bd6432572bb3c2::t_7f29bf3b49cb51 1-524
+test/data/firmware/rules/uefi.bom.json
+  s_bd6432572bb3c2::t_430fc2659b565f 1-664,666-876
+  s_bd6432572bb3c2::t_efc41ed5997bfe 665
+test/data/firmware/sboms/volume.json
+  s_bd6432572bb3c2::t_7f29bf3b49cb51 1-742
+lib/inventory/firmwareReportShape.js
+  s_bd6432572bb3c2::t_0b114352a739d0 1-101,105-188,195-311
+  s_bd6432572bb3c2::t_152c01c10c51a5 102-104,189-194
+test/data/firmware/rules/uefi.view.txt
+  s_bd6432572bb3c2::t_430fc2659b565f 1-14,18-38,40
+  s_bd6432572bb3c2::t_efc41ed5997bfe 15-17,39
+lib/inventory/firmwareView.poku.js
+  s_bd6432572bb3c2::t_253b0a2543671f 1-155,158-233,235-244
+  s_bd6432572bb3c2::t_2694dfcec1f69e 156-157,234
+docs/REPL.md
+  s_bd6432572bb3c2::t_2a1a603945a4cc 135-138,265-268
+  s_bd6432572bb3c2::t_f5405dc72e6ea3 132,139-140
+  s_bd6432572bb3c2::t_2e0e9fab857b22 133-134
+docs/HBOM.md
+  s_bd6432572bb3c2::t_4ccb3896172406 180,191-212,214-221
+  s_bd6432572bb3c2::t_76ae8a7ceecf7b 213
+  s_bd6432572bb3c2::t_6a7cddc3f6818b 222
+test/data/firmware/linux/openwrt/usr/lib/opkg/info/libubus20250102.control
+  s_bd6432572bb3c2::t_ccc2d9c55b0d99 1-14
+types/lib/inventory/firmwareParts.d.ts
+  s_bd6432572bb3c2::t_76ae8a7ceecf7b 1-42
+types/lib/inventory/osPackagePurl.d.ts
+  s_bd6432572bb3c2::t_76ae8a7ceecf7b 99-120
+lib/cli/firmwareBom.js
+  s_bd6432572bb3c2::t_2a1d8a50233234 18,289-291
+  s_bd6432572bb3c2::t_2694dfcec1f69e 71-86,248
+  s_bd6432572bb3c2::t_fab31feae13251 22,24-25,168
+  s_bd6432572bb3c2::t_2701bebb8fd21d 23,256-265,271,273-276
+  s_bd6432572bb3c2::t_90a5ffef52cab6 1-5,7-17,19-21,26-33,35-37,39-50,60-70,87-123,125-167,170-247,249-255,266-270,272,277-288,292-293
+  s_bd6432572bb3c2::t_f89e225db1bf47 6,34,51-59,124
+  s_bd6432572bb3c2::t_2a14489c0f0bcf 38,169
+lib/inventory/firmwareReportIndex.js
+  s_bd6432572bb3c2::t_71339c0527486d 1-110
+types/lib/cli/index.d.ts
+  s_bd6432572bb3c2::t_76ae8a7ceecf7b 5
+test/data/firmware/sboms/coreboot.json
+  s_bd6432572bb3c2::t_7f29bf3b49cb51 1-278
+lib/inventory/firmwareModel.poku.js
+  s_bd6432572bb3c2::t_ae6e8bd7be2285 1-37
+lib/inventory/firmwareView.js
+  s_bd6432572bb3c2::t_f5a50b005f90ae 2
+  s_bd6432572bb3c2::t_47b52fb0e90957 92-94
+  s_bd6432572bb3c2::t_d90ddead704dea 36-42,82,202
+  s_bd6432572bb3c2::t_efc41ed5997bfe 182-183
+  s_bd6432572bb3c2::t_8965a3c505c9e1 1,3-35,43-81,83-91,95-181,184-201,203-500
+test/data/firmware/linux/openwrt/usr/lib/opkg/info/libubus20250102.list
+  s_bd6432572bb3c2::t_ccc2d9c55b0d99 1
+lib/inventory/plugins.js
+  s_bd6432572bb3c2::t_b9e44b3768f20d 25,49,451
+lib/inventory/linuxFirmware.poku.js
+  s_bd6432572bb3c2::t_9a3efe02c6d03b 31,71,86,147,155,158,165-166,176,180,187,194-195,272,275-277,291,293-306
+  s_bd6432572bb3c2::t_76a2df05f26fe6 1-30,32-70,72-85,87-146,148-154,156-157,159-164,167-175,177-179,181-186,188-193,196-271,273-274,278-290,292,307-313
+lib/stages/postgen/postgen.js
+  s_bd6432572bb3c2::t_4f402a58d9a7da 1112
+  s_bd6432572bb3c2::t_df991279f2cb13 1113
+types/lib/inventory/firmwareSbomMerge.d.ts
+  s_bd6432572bb3c2::t_76ae8a7ceecf7b 1-18
+lib/inventory/auditCategories.js
+  s_bd6432572bb3c2::t_801a75e6d4dd68 10-24,101,216-217,247-253
+  s_bd6432572bb3c2::t_bb5e8206b8e8e5 254
+test/data/firmware/rules/embedded-linux.view.txt
+  s_bd6432572bb3c2::t_430fc2659b565f 1-17
+lib/inventory/firmwareSboms.js
+  s_bd6432572bb3c2::t_861ce3ca9ee6aa 23,30,32-33,58-64,91-93,281-284,286-290,303,318-319,321,323-331,333-335
+  s_bd6432572bb3c2::t_e3440f195eba94 1-22,24-29,31,34-52,56-57,65-66,68-90,94-280,285,291-302,304-317,320,322,332,336-442
+  s_bd6432572bb3c2::t_2f2f481ec6c242 53-55,67
+types/lib/ecosystems/romi.d.ts
+  s_bd6432572bb3c2::t_76ae8a7ceecf7b 1-68
+lib/inventory/firmwareSboms.poku.js
+  s_bd6432572bb3c2::t_9f862f8f0cb196 307,334-340,344,347,398,403,405,414-415,419
+  s_bd6432572bb3c2::t_fe0b2a3513200f 1-306,308-333,341-343,345-346,348-397,399-402,404,406-413,416-418,420-567
+lib/cli/options/cdxgen.js
+  s_bd6432572bb3c2::t_2694dfcec1f69e 501-512
+  s_bd6432572bb3c2::t_67f4973ce53c50 859-865
+lib/inventory/linuxFirmware.js
+  s_bd6432572bb3c2::t_f60fefe9121995 29
+  s_bd6432572bb3c2::t_9a3efe02c6d03b 18,93,97
+  s_bd6432572bb3c2::t_ecbf34a6d1f62e 1-14,17,19-28,30-92,94-96,98-143,145-191,193-490
+  s_bd6432572bb3c2::t_a2a90edc03afbb 15-16
+  s_bd6432572bb3c2::t_f05120bd204755 144,192
+test/data/firmware/linux/openwrt/usr/lib/opkg/info/kernel.control
+  s_bd6432572bb3c2::t_ccc2d9c55b0d99 1-13
+lib/core/messages.js
+  s_bd6432572bb3c2::t_76ae8a7ceecf7b 1110-1114
+  s_bd6432572bb3c2::t_3a7d6e4da4baaf 1109
+types/lib/inventory/firmwareRootfs.d.ts
+  s_bd6432572bb3c2::t_76ae8a7ceecf7b 2-26
+  s_bd6432572bb3c2::t_b6e068cb217a64 1
+test/data/firmware/core/qemu-efi-aarch64.romi.json
+  s_bd6432572bb3c2::t_7af4dca7091ccd 1-430
+test/data/firmware/linux/openwrt/usr/lib/opkg/info/dropbear.control
+  s_bd6432572bb3c2::t_ccc2d9c55b0d99 1-15
+lib/cli/runFacts.js
+  s_bd6432572bb3c2::t_0dd8a5e74702ed 13
+  s_bd6432572bb3c2::t_7b136ce8cc8cca 273-279,281-282,285
+lib/inventory/firmwareEdk2.poku.js
+  s_bd6432572bb3c2::t_ae6e8bd7be2285 1-116
+test/data/firmware/linux/openwrt/usr/lib/opkg/info/busybox.list
+  s_bd6432572bb3c2::t_ccc2d9c55b0d99 1-6
+test/data/firmware/sboms/python-uswid.cdx.json
+  s_bd6432572bb3c2::t_7f29bf3b49cb51 1-144
+lib/inventory/firmwareRootfs.js
+  s_bd6432572bb3c2::t_9a3efe02c6d03b 10,476
+  s_bd6432572bb3c2::t_60db8c69fcc843 148-150,433
+  s_bd6432572bb3c2::t_99280527df6dfd 1-7,11-16,22-95,97-147,151-432,434-475,477-480
+  s_bd6432572bb3c2::t_f60fefe9121995 17-21,96
+  s_bd6432572bb3c2::t_a2a90edc03afbb 8-9
+types/lib/cli/firmwareInputs.d.ts
+  s_bd6432572bb3c2::t_76ae8a7ceecf7b 1-45
+test/data/firmware/linux/openwrt-apk/etc/os-release
+  s_bd6432572bb3c2::t_ccc2d9c55b0d99 1-6
+docs/CLI.md
+  s_bd6432572bb3c2::t_ae6e8bd7be2285 501-502
+  s_bd6432572bb3c2::t_7b136ce8cc8cca 662,836
+test/data/firmware/linux/openwrt/usr/lib/opkg/info/base-files.list
+  s_bd6432572bb3c2::t_ccc2d9c55b0d99 1-6
+test/data/firmware/linux/openwrt/usr/lib/opkg/info/libubox20240329.control
+  s_bd6432572bb3c2::t_ccc2d9c55b0d99 1-14
+docs/PROJECT_TYPES.md
+  s_bd6432572bb3c2::t_ae6e8bd7be2285 71
+test/data/firmware/hostlink/host.hbom.json
+  s_bd6432572bb3c2::t_5d19865f10c7fb 1-157
+lib/inventory/firmwareSbomMerge.js
+  s_bd6432572bb3c2::t_861ce3ca9ee6aa 1-4,7-42,44-89,92-162
+  s_bd6432572bb3c2::t_7f16c463f48031 5-6,43,90-91
+lib/inventory/firmwareModel.js
+  s_bd6432572bb3c2::t_64375c74dae011 1-106
+agent-plugin/skills/bom-explore/SKILL.md
+  s_bd6432572bb3c2::t_2694dfcec1f69e 116-126,153-155
+  s_bd6432572bb3c2::t_693857445f21d5 156
+lib/inventory/opkgInstalledDb.poku.js
+  s_bd6432572bb3c2::t_1707c39c92e1c9 130,132,135,146,151,156,161,165,173,182-183,186,201-210,220
+  s_bd6432572bb3c2::t_9a3efe02c6d03b 123,137,140,174,177,187,190,212,215,224,240-247,249,255,336,345,364,370
+  s_bd6432572bb3c2::t_54ff53b3a33d10 1-122,124-129,131,133-134,136,138-139,141-145,147-150,152-155,157-160,162-164,166-172,175-176,178-181,184-185,188-189,191-200,211,213-214,216-219,221-223,225-239,248,250-254,256-335,337-344,346-363,365-369,371
+lib/managers/binary.js
+  s_bd6432572bb3c2::t_84dd885bf39cf3 2021,2035-2036,2043-2044,2317-2322,2366-2378,2474,2484,2496,2645-2649,2701-2706
+  s_bd6432572bb3c2::t_f8f5ac1e4a6fef 78,128-131,139-140,1761-1768,1795,1989-2020,2022-2034,2037-2042,2045-2070
+lib/core/messages.poku.js
+  s_bd6432572bb3c2::t_a2a90edc03afbb 185
+test/data/firmware/linux/openwrt/usr/lib/opkg/info/tcpdump.control
+  s_bd6432572bb3c2::t_ccc2d9c55b0d99 1-10
+lib/inventory/firmwareFacts.js
+  s_bd6432572bb3c2::t_ba0a2ed3da09ee 10-11,43-49,52,93-102,118,127-128,130-134,138,149-151,153
+  s_bd6432572bb3c2::t_8965a3c505c9e1 54-56,144-147
+  s_bd6432572bb3c2::t_f5a50b005f90ae 59-61
+  s_bd6432572bb3c2::t_ea347cb455315d 1-9,12-42,50-51,53,57-58,62-92,110-116,119-126,129,135-137,139-143,148,154-161
+  s_bd6432572bb3c2::t_47b52fb0e90957 103-109
+  s_bd6432572bb3c2::t_9690a18664213b 117,152
+test/data/firmware/linux/openwrt/usr/lib/opkg/info/libc.control
+  s_bd6432572bb3c2::t_ccc2d9c55b0d99 1-15
+lib/inventory/firmwareTestKeys.js
+  s_bd6432572bb3c2::t_801a75e6d4dd68 1-8,10-38,40-86,88-102
+  s_bd6432572bb3c2::t_ea347cb455315d 9,87
+  s_bd6432572bb3c2::t_152c01c10c51a5 39
+lib/inventory/firmwareReport.js
+  s_bd6432572bb3c2::t_152c01c10c51a5 1-5,7-13,21-50,64-365,369-373
+  s_bd6432572bb3c2::t_71339c0527486d 6,14-20
+  s_bd6432572bb3c2::t_90a5ffef52cab6 51-63
+  s_bd6432572bb3c2::t_355e98abfbf344 366-368
+lib/inventory/firmwareEdk2.js
+  s_bd6432572bb3c2::t_152c01c10c51a5 117,218-220,234-237
+  s_bd6432572bb3c2::t_71339c0527486d 199
+  s_bd6432572bb3c2::t_0b114352a739d0 146
+  s_bd6432572bb3c2::t_8b33e0021aa322 1-116,118-145,147-198,200-217,221-233,238-252
+lib/core/env.js
+  s_bd6432572bb3c2::t_2694dfcec1f69e 544
+  s_bd6432572bb3c2::t_1ee4acab878160 929-936
+types/lib/inventory/linuxFirmware.d.ts
+  s_bd6432572bb3c2::t_76ae8a7ceecf7b 1-42
+types/lib/inventory/firmwareModel.d.ts
+  s_bd6432572bb3c2::t_76ae8a7ceecf7b 1-60
+types/lib/inventory/apkInstalledDb.d.ts
+  s_bd6432572bb3c2::t_76ae8a7ceecf7b 17-18,35
+lib/inventory/firmwareFacts.poku.js
+  s_bd6432572bb3c2::t_6451edaa531bc7 1-20,25-74,80-94,96-139
+  s_bd6432572bb3c2::t_f5a50b005f90ae 95
+  s_bd6432572bb3c2::t_9207591f225c25 21-24,75-79
+types/lib/core/env.d.ts
+  s_bd6432572bb3c2::t_76ae8a7ceecf7b 189
+data/firmware-test-keys.json
+  s_bd6432572bb3c2::t_edb5729cef31a1 1-13,15-61
+  s_bd6432572bb3c2::t_801a75e6d4dd68 14
+types/lib/inventory/firmwareTestKeys.d.ts
+  s_bd6432572bb3c2::t_76ae8a7ceecf7b 1-27
+lib/inventory/firmwareReport.poku.js
+  s_bd6432572bb3c2::t_ae6e8bd7be2285 1-329
+types/lib/inventory/opkgInstalledDb.d.ts
+  s_bd6432572bb3c2::t_76ae8a7ceecf7b 2-45
+  s_bd6432572bb3c2::t_6245fbc73a01ae 1
+test/data/firmware/linux/openwrt-apk/lib/apk/db/installed
+  s_bd6432572bb3c2::t_ccc2d9c55b0d99 1-136
+docs/MESSAGES.md
+  s_bd6432572bb3c2::t_76ae8a7ceecf7b 1366-1373
+lib/cli/firmwarePackages.js
+  s_bd6432572bb3c2::t_f5a50b005f90ae 98,113-116,118-120,126-128,148-150,160-161,224,226,243-245,250-253
+  s_bd6432572bb3c2::t_1109f85fa48d50 1-9,13,18-97,99-112,117,121-125,129-147,151-159,162-187,192-196,199-223,225,227-230,236-240,242,254-256
+  s_bd6432572bb3c2::t_90a5ffef52cab6 10-11,14-17,231-235,241
+  s_bd6432572bb3c2::t_1ab73ba1bae0e9 188-191,197-198,246-249
+  s_bd6432572bb3c2::t_56f620fb5959cf 12
+lib/inventory/osPackagePurl.js
+  s_bd6432572bb3c2::t_1c8c80fc049750 245-274
+test/data/egress-sites.json
+  s_bd6432572bb3c2::t_76ae8a7ceecf7b 827-842
+lib/inventory/osPackagePurl.poku.js
+  s_bd6432572bb3c2::t_713204dad20747 5,648-667
+  s_bd6432572bb3c2::t_298a8bfe096c67 668
+lib/inventory/auditCategories.poku.js
+  s_bd6432572bb3c2::t_801a75e6d4dd68 24-29,127-140
+lib/cli/firmwareInPackages.js
+  s_bd6432572bb3c2::t_f89e225db1bf47 1-5,8-16,18-21,23,30-66,68,71,82-87,93-100,105-169
+  s_bd6432572bb3c2::t_3635fbde762aac 17,22,24-29,67,69-70,72-81
+  s_bd6432572bb3c2::t_76ae8a7ceecf7b 6-7
+  s_bd6432572bb3c2::t_f5a50b005f90ae 88-92,101-104
+test/data/firmware/hostlink/capsule-29.cdx.json
+  s_bd6432572bb3c2::t_5d19865f10c7fb 1-235
+types/lib/inventory/firmwareReport.d.ts
+  s_bd6432572bb3c2::t_76ae8a7ceecf7b 1-53
+test/data/firmware/linux/openwrt/usr/lib/opkg/info/libc.list
+  s_bd6432572bb3c2::t_ccc2d9c55b0d99 1-3
+test/data/firmware/linux/openwrt/usr/lib/opkg/info/dropbear.list
+  s_bd6432572bb3c2::t_ccc2d9c55b0d99 1-6
+types/lib/inventory/firmwareCoswid.d.ts
+  s_bd6432572bb3c2::t_76ae8a7ceecf7b 1-55
+lib/inventory/firmwareCoswid.js
+  s_bd6432572bb3c2::t_c707154e42b3d2 1-8,10-41,45-315
+  s_bd6432572bb3c2::t_ae444297bf3b62 9
+  s_bd6432572bb3c2::t_152c01c10c51a5 42-44
+lib/inventory/firmwareSbomDocuments.js
+  s_bd6432572bb3c2::t_73471302ecf633 27,31-32,117-120,188-190
+  s_bd6432572bb3c2::t_152c01c10c51a5 126-128
+  s_bd6432572bb3c2::t_ae444297bf3b62 1-26,28-30,33-116,121-125,129-187,191-247
+docs/ENV.md
+  s_bd6432572bb3c2::t_7b136ce8cc8cca 169
+agent-plugin/skills/container-sbom/SKILL.md
+  s_bd6432572bb3c2::t_2694dfcec1f69e 3,66-80,171-172
+lib/cli/firmwareBom.poku.js
+  s_bd6432572bb3c2::t_3635fbde762aac 265
+  s_bd6432572bb3c2::t_270b134373a7de 133-134,157,201,215,217,222-224,253,259,292,316,352,377,401,452-453
+  s_bd6432572bb3c2::t_216b84c760d93c 1-132,135-156,158-200,202-214,216,218-221,225-252,254-258,260-264,266-291,293-315,317-351,353-376,378-400,402-451,454-463
+test/data/firmware/linux/openwrt/usr/lib/opkg/info/kernel.list
+  s_bd6432572bb3c2::t_ccc2d9c55b0d99 1-2
+test/data/firmware/linux/openwrt/usr/lib/opkg/info/cgi-io.list
+  s_bd6432572bb3c2::t_ccc2d9c55b0d99 1-5
+types/lib/inventory/firmwareFacts.d.ts
+  s_bd6432572bb3c2::t_76ae8a7ceecf7b 1-38
+lib/cli/index.js
+  s_bd6432572bb3c2::t_2694dfcec1f69e 1270,1730-1735,1738-1740,2332-2346,3427-3436,3599,3850-3851
+  s_bd6432572bb3c2::t_606b2d45e3c826 52
+  s_bd6432572bb3c2::t_2701bebb8fd21d 1736-1737
+  s_bd6432572bb3c2::t_67f4973ce53c50 108,110,3149-3152,3158
+  s_bd6432572bb3c2::t_76ae8a7ceecf7b 109,3153-3157
+  s_bd6432572bb3c2::t_f5a50b005f90ae 176-177,206
+  s_bd6432572bb3c2::t_d0069494f3dad3 107,2347,3159,3852
+test/data/firmware/sboms/extracted/sboms/0.3.0.0.0.json
+  s_bd6432572bb3c2::t_7f29bf3b49cb51 1
+data/rules/hbom-security.yaml
+  s_bd6432572bb3c2::t_5d19865f10c7fb 249-276,278-391
+  s_bd6432572bb3c2::t_c0b0753f4d175a 277
+types/lib/inventory/firmwarePartFacts.d.ts
+  s_bd6432572bb3c2::t_76ae8a7ceecf7b 1-32
+test/data/firmware/sboms/extracted/sboms/0.4.0.0.0.json
+  s_bd6432572bb3c2::t_7f29bf3b49cb51 1
+bin/repl.js
+  s_bd6432572bb3c2::t_d90ddead704dea 66-71,670-686,759-763,1384-1453
+  s_bd6432572bb3c2::t_7f7bb156cfde55 65
+types/lib/inventory/firmwareView.d.ts
+  s_bd6432572bb3c2::t_76ae8a7ceecf7b 1-86
+types/lib/inventory/firmwareDetect.d.ts
+  s_bd6432572bb3c2::t_76ae8a7ceecf7b 1-31
+test/data/firmware/linux/openwrt/etc/os-release
+  s_bd6432572bb3c2::t_ccc2d9c55b0d99 1-7
+lib/inventory/firmwareKeys.js
+  s_bd6432572bb3c2::t_ff8c2f0931f45f 1-288
+lib/cli/firmwareInputs.js
+  s_bd6432572bb3c2::t_1109f85fa48d50 1-218
+test/data/firmware/linux/openwrt/usr/lib/opkg/info/base-files.control
+  s_bd6432572bb3c2::t_ccc2d9c55b0d99 1-12
+test/data/firmware/linux/openwrt/usr/lib/opkg/info/busybox.control
+  s_bd6432572bb3c2::t_ccc2d9c55b0d99 1-19
+docs/CUSTOM_PROPERTIES.md
+  s_bd6432572bb3c2::t_7b136ce8cc8cca 2485-2487,2785-2795,3081-3133
+  s_bd6432572bb3c2::t_6e7cdd976a6f24 145,3134
+lib/inventory/firmwareHostLink.poku.js
+  s_bd6432572bb3c2::t_76ae8a7ceecf7b 17-156
+  s_bd6432572bb3c2::t_6da212c8b5b632 1-16,157-316
+types/lib/inventory/firmwareReportShape.d.ts
+  s_bd6432572bb3c2::t_76ae8a7ceecf7b 1-16
+lib/stages/postgen/firmwareRules.poku.js
+  s_bd6432572bb3c2::t_6451edaa531bc7 1-77,92,94-130,134-432
+  s_bd6432572bb3c2::t_253b0a2543671f 78-91,93,131-133
+test/data/firmware/rules/embedded-linux.bom.json
+  s_bd6432572bb3c2::t_430fc2659b565f 1-224
+types/lib/cli/firmwarePackages.d.ts
+  s_bd6432572bb3c2::t_76ae8a7ceecf7b 1-53
+lib/inventory/firmwareRootfs.poku.js
+  s_bd6432572bb3c2::t_9a3efe02c6d03b 75-81
+  s_bd6432572bb3c2::t_b6ffcac565f35f 1-74,82-239
+lib/cli/bomAssembly.js
+  s_bd6432572bb3c2::t_3ce1269a025d18 342
+lib/cli/scanProgress.js
+  s_bd6432572bb3c2::t_ea0abbe515a9f9 32,124
+lib/core/projectConfig.js
+  s_bd6432572bb3c2::t_1218357e8a7cf2 170-172
+lib/inventory/apkInstalledDb.js
+  s_bd6432572bb3c2::t_05d25829a3a408 54-58,84,87,130,133,169-170,234
+lib/stages/postgen/hbomNetworkBoot.poku.js
+  s_bd6432572bb3c2::t_fd30b03521161e 1-209
+lib/stages/postgen/rulePropertyAudit.poku.js
+  s_bd6432572bb3c2::t_4f7f99e717c118 113-137
+types/bin/repl.d.ts.map
+  s_bd6432572bb3c2::t_5a3523b3772dca 1
+types/lib/cli/bomAssembly.d.ts.map
+  s_bd6432572bb3c2::t_d2a219a62e888f 1
+types/lib/cli/cliOptions.d.ts.map
+  s_bd6432572bb3c2::t_8b13c086308536 1
+types/lib/cli/firmwareBom.d.ts.map
+  s_bd6432572bb3c2::t_0c334bf4b7ac9d 1
+types/lib/cli/firmwareInPackages.d.ts.map
+  s_bd6432572bb3c2::t_79ac0f42ce1d0a 1
+types/lib/cli/firmwareInputs.d.ts.map
+  s_bd6432572bb3c2::t_2d81d5297e2d2f 1
+types/lib/cli/firmwarePackages.d.ts.map
+  s_bd6432572bb3c2::t_66c34a7c9c9e1b 1
+types/lib/cli/index.d.ts.map
+  s_bd6432572bb3c2::t_4bf8d145bf1273 1
+types/lib/cli/options/cdxgen.d.ts.map
+  s_bd6432572bb3c2::t_3f2994eb51008f 1
+types/lib/cli/options/hbom.d.ts.map
+  s_bd6432572bb3c2::t_72664f42be0b5b 1
+types/lib/cli/runFacts.d.ts.map
+  s_bd6432572bb3c2::t_d8210aed250943 1
+types/lib/cli/scanProgress.d.ts.map
+  s_bd6432572bb3c2::t_3f425bd2334404 1
+types/lib/core/env.d.ts.map
+  s_bd6432572bb3c2::t_4d8d3fae4ee16e 1
+types/lib/core/messages.d.ts.map
+  s_bd6432572bb3c2::t_fd39115b2bf455 1
+types/lib/core/projectConfig.d.ts.map
+  s_bd6432572bb3c2::t_1033986379fc6e 1
+types/lib/ecosystems/romi.d.ts.map
+  s_bd6432572bb3c2::t_d35e4723dfb4f3 1
+types/lib/inventory/apkInstalledDb.d.ts.map
+  s_bd6432572bb3c2::t_6b0f9bbe3aa6e8 1
+types/lib/inventory/auditCategories.d.ts.map
+  s_bd6432572bb3c2::t_6eadd8dc57a13e 1
+types/lib/inventory/firmwareCoswid.d.ts.map
+  s_bd6432572bb3c2::t_4ca63a34c1c7f1 1
+types/lib/inventory/firmwareDetect.d.ts.map
+  s_bd6432572bb3c2::t_777c3e82e295aa 1
+types/lib/inventory/firmwareEdk2.d.ts.map
+  s_bd6432572bb3c2::t_5b4effb9b37212 1
+types/lib/inventory/firmwareFacts.d.ts.map
+  s_bd6432572bb3c2::t_98b8534c14ec28 1
+types/lib/inventory/firmwareHostLink.d.ts.map
+  s_bd6432572bb3c2::t_78b265bd5fb117 1
+types/lib/inventory/firmwareKeys.d.ts.map
+  s_bd6432572bb3c2::t_90750e9e4bb419 1
+types/lib/inventory/firmwareModel.d.ts.map
+  s_bd6432572bb3c2::t_fc4af677780846 1
+types/lib/inventory/firmwarePartFacts.d.ts.map
+  s_bd6432572bb3c2::t_e1ee4f3641e141 1
+types/lib/inventory/firmwareParts.d.ts.map
+  s_bd6432572bb3c2::t_3a36f47d73eedb 1
+types/lib/inventory/firmwareReport.d.ts.map
+  s_bd6432572bb3c2::t_4ec27f3948727e 1
+types/lib/inventory/firmwareReportIndex.d.ts.map
+  s_bd6432572bb3c2::t_f5b62160992eb8 1
+types/lib/inventory/firmwareReportShape.d.ts.map
+  s_bd6432572bb3c2::t_c7a6192a0ca415 1
+types/lib/inventory/firmwareRootfs.d.ts.map
+  s_bd6432572bb3c2::t_93542aabcce339 1
+types/lib/inventory/firmwareSbomDocuments.d.ts.map
+  s_bd6432572bb3c2::t_8d10efed54ed5e 1
+types/lib/inventory/firmwareSbomMerge.d.ts.map
+  s_bd6432572bb3c2::t_09bdcca4e19dca 1
+types/lib/inventory/firmwareSboms.d.ts.map
+  s_bd6432572bb3c2::t_447c19da1d886a 1
+types/lib/inventory/firmwareTestKeys.d.ts.map
+  s_bd6432572bb3c2::t_fd5f8d682ea745 1
+types/lib/inventory/firmwareView.d.ts.map
+  s_bd6432572bb3c2::t_20325e8dddaafa 1
+types/lib/inventory/linuxFirmware.d.ts.map
+  s_bd6432572bb3c2::t_7f1096cf3b63cc 1
+types/lib/inventory/linuxFirmwareWhence.d.ts.map
+  s_bd6432572bb3c2::t_df52cd1c8e1a51 1
+types/lib/inventory/openwrtPackages.d.ts.map
+  s_bd6432572bb3c2::t_8b69d9a0ca6799 1
+types/lib/inventory/opkgInstalledDb.d.ts.map
+  s_bd6432572bb3c2::t_fc2d326c86aa35 1
+types/lib/inventory/osPackagePurl.d.ts.map
+  s_bd6432572bb3c2::t_53dc84a3651b33 1
+types/lib/inventory/plugins.d.ts.map
+  s_bd6432572bb3c2::t_1c5e849a78f0bb 1
+types/lib/managers/binary.d.ts.map
+  s_bd6432572bb3c2::t_c60f308c62fb27 1
+types/lib/stages/postgen/auditBom.d.ts.map
+  s_bd6432572bb3c2::t_305c29487349d7 1
+types/lib/stages/postgen/postgen.d.ts.map
+  s_bd6432572bb3c2::t_f997fc36c164c1 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "e3e11fa2ed1ec1746d39c3763efcdd5f8e7fb131",
+  "prompts": {},
+  "sessions": {
+    "s_bd6432572bb3c2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6b30c471-0558-43b2-a7f6-5da06e1a2b5e",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
