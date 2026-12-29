@@ -1,0 +1,27 @@
+lib/cli/jvmBom.containment.poku.js
+  s_e9fd247cd4503e::t_d83150795fb583 25,27-37
+lib/ecosystems/asarutils.poku.js
+  s_e9fd247cd4503e::t_bcdfcc8c2c7a73 113,115-125
+lib/ecosystems/companionFiles.containment.poku.js
+  s_e9fd247cd4503e::t_3635d70da2d13c 109-119
+lib/evinser/evinser.poku.js
+  s_e9fd247cd4503e::t_9f8289de07c1aa 230-232,248-250,266-268
+lib/inventory/scanRootReads.containment.poku.js
+  s_e9fd247cd4503e::t_c51d47469332ef 341-351
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "37475302ba8f14486e67d73d1d9034ce5b883788",
+  "prompts": {},
+  "sessions": {
+    "s_e9fd247cd4503e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "13f2e345-e3a6-447e-a725-c906e2434e16",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
