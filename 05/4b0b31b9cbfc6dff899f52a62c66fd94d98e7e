@@ -1,0 +1,23 @@
+test/helpers/gradle-e2e.js
+  s_83f4f23ad76b12::t_d1989fae1d2288 8,137-139,141-144,146,153
+test/repotests/gradle-edge-cases/gradle/wrapper/gradle-wrapper.properties
+  s_83f4f23ad76b12::t_5f4f316e0c7b6b 5-7
+test/repotests/gradle-root-named-module/gradle/wrapper/gradle-wrapper.properties
+  s_83f4f23ad76b12::t_ea49fa25ba1026 5-7
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "054b0b31b9cbfc6dff899f52a62c66fd94d98e7e",
+  "prompts": {},
+  "sessions": {
+    "s_83f4f23ad76b12": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a76bed30-cc14-4a26-8a8a-0b488f40a420",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
