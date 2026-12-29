@@ -154,6 +154,7 @@ RUN set -e; \
  && node /opt/cdxgen/bin/cdxgen.js --help \
  && rm -rf $HOME/.npmrc $HOME/.pip /root/.cache/node \
  && chmod a-w -R /opt \
+ && find / -xdev -type f -perm /6000 -exec chmod a-s {} + \
  && if [ -n "$UBUNTU_REPO" ]; then \
       sed -i "s|$UBUNTU_REPO|http://ports.ubuntu.com|g" /etc/apt/sources.list.d/ubuntu.sources; \
     fi

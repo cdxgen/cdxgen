@@ -136,3 +136,13 @@ jobs:
         if: matrix.imagefile != 'ci/images/al10/Dockerfile.ruby-builder'
         run: |
           docker run --rm --user 1000:1000 --cap-drop=ALL -e HOME=/tmp cdxgen/pr-smoke:${{ matrix.platform }} --version
+      # A scan can run code of the scanned project, so the published images hold
+      # no setuid or setgid file that such code could use to become root.
+      - name: Check that the image has no setuid files
+        if: matrix.imagefile != 'ci/images/al10/Dockerfile.ruby-builder'
+        run: |
+          found="$(docker run --rm --user 0 --entrypoint find cdxgen/pr-smoke:${{ matrix.platform }} / -xdev -type f -perm /6000)"
+          if [ -n "$found" ]; then
+            echo "$found"
+            exit 1
+          fi

@@ -26,7 +26,7 @@ cdx-verify -i bom.json --public-key public.pem
 cdx-verify -i bom.json --public-key public.pem --no-deep
 
 # Verify a BOM attached to an OCI image
-cdx-verify -i ghcr.io/cdxgen/cdxgen:master --public-key public.pem
+cdx-verify -i ghcr.io/cdxgen/cdxgen:latest --public-key public.pem
 
 # Verify an HMAC (HS256, HS384, HS512) signature with a shared secret
 cdx-verify -i bom.json --secret-key shared.secret

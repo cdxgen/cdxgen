@@ -20,7 +20,7 @@
 | **Runtime**   | Node.js ≥ 24                                                                                                                                                                                                                                                                                                    |
 | **Java**      | Not required on most platforms: atom ships as a native binary on linux-amd64, linux-arm64 (glibc), linux-amd64-musl, darwin-arm64, and windows-amd64. Only the jar-based triples (darwin-amd64, windows-arm64, linux-arm64-musl) need Java ≥ 23, where older versions fail silently or produce incomplete BOMs. |
 | **Install**   | `npm i -g @cdxgen/cdxgen` or `pnpm dlx @cdxgen/cdxgen`                                                                                                                                                                                                                                                          |
-| **Container** | `docker run --rm -v $(pwd):/app:rw -t ghcr.io/cdxgen/cdxgen:master /app`                                                                                                                                                                                                                                        |
+| **Container** | `docker run --rm -v $(pwd):/app:rw -t ghcr.io/cdxgen/cdxgen:latest /app`                                                                                                                                                                                                                                        |
 
 Notes:
 
