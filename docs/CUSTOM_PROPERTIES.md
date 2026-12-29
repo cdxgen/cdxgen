@@ -142,7 +142,7 @@ CycloneDX custom properties are emitted as name/value pairs, so consumers should
 | `cdx:xmake:*`                                                                              | C/C++ xmake (`xmake-requires.lock`)                                                                                             | Build configurations (`platform \| arch`) a package was resolved for                                                                                                                                                                                                                                                                                                   | See which platforms actually pull a package in; a package resolved for one platform is not in every build                                                                                                                                                 | [Package manager and language ecosystems](#inventory-packages)       | -                                                                      |
 | `cdx:mojo:*`                                                                               | Mojo (`mojoproject.toml`)                                                                                                       | Declared Mojo package dependencies alongside the conda/PyPI packages pixi resolves                                                                                                                                                                                                                                                                                     | Distinguish Mojo's own packages from the conda/PyPI packages carried in the same lock                                                                                                                                                                     | [Package manager and language ecosystems](#inventory-packages)       | [3](#example-3)                                                        |
 | `cdx:bazel:*`                                                                              | Bazel bzlmod                                                                                                                    | Source ecosystem of each resolved dependency, BCR module name and registry URL, generated repository name                                                                                                                                                                                                                                                              | Confirm dependencies were mapped to their true ecosystem rather than a Bazel-shaped identity, enforce an approved module registry, trace a component back to the repository the build sees                                                                | [Package manager and language ecosystems](#inventory-packages)       | [4](#example-4)                                                        |
-| `cdx:purl:proposedType`                                                                    | Ecosystems with no registered purl type                                                                                         | The purl type cdxgen would use if one were registered upstream (`zig`, `mojo`, `nix`, `wordpress` for WordPress core, plugins and themes read from disk, and `gitlab` for gitlab.com repositories named by a Nix flake)                                                                                                                                                                                                                                                                                  | Group `pkg:generic` components by their real ecosystem, and migrate matching rules mechanically once a type is registered                                                                                                                                 | [Package manager and language ecosystems](#inventory-packages)       | [3](#example-3)                                                        |
+| `cdx:purl:proposedType`                                                                    | Ecosystems with no registered purl type                                                                                         | The purl type cdxgen would use if one were registered upstream (`zig`, `mojo`, `nix`, `opkg` for the packages of OpenWrt and Yocto images, `wordpress` for WordPress core, plugins and themes read from disk, and `gitlab` for gitlab.com repositories named by a Nix flake)                                                                                                                                                                                                                                                                                  | Group `pkg:generic` components by their real ecosystem, and migrate matching rules mechanically once a type is registered                                                                                                                                 | [Package manager and language ecosystems](#inventory-packages)       | [3](#example-3)                                                        |
 | `cdx:swift:*`                                                                              | Swift Package Manager                                                                                                           | Logical package naming and local checkout paths                                                                                                                                                                                                                                                                                                                        | Identify local checkout dependencies vs remote source dependencies; enforce source-origin controls                                                                                                                                                        | [Package manager and language ecosystems](#inventory-packages)       | [3](#example-3)                                                        |
 | `cdx:pods:*`                                                                               | CocoaPods                                                                                                                       | Podspec location, project directory, pod/subspec mapping                                                                                                                                                                                                                                                                                                               | Distinguish local/path/git pod sourcing, trace subspec-enabled feature surface, improve provenance for iOS supply chains                                                                                                                                  | [Package manager and language ecosystems](#inventory-packages)       | [3](#example-3)                                                        |
 | `cdx:pub:*`                                                                                | Dart pub                                                                                                                        | Non-default registry URL                                                                                                                                                                                                                                                                                                                                               | Enforce approved package registry policy and detect mirror/private feed usage                                                                                                                                                                             | [Package manager and language ecosystems](#inventory-packages)       | [3](#example-3)                                                        |
@@ -2483,6 +2483,9 @@ Descriptions and examples for each `cdx:hbom:*` property are in [cdx-hbom's prop
 - `cdx:hbom:duplex`
 - `cdx:hbom:embeddedControllerVersion`
 - `cdx:hbom:encryptionMethod`
+- `cdx:hbom:esrtGuid`
+- `cdx:hbom:esrtMismatch`
+- `cdx:hbom:esrtVersion`
 - `cdx:hbom:estimatedRunTimeMinutes`
 - `cdx:hbom:evidence:command`
 - `cdx:hbom:evidence:commandCount`
@@ -2780,6 +2783,17 @@ annotation text exactly the way `cdx:audit:*` findings are:
 - `cdx:nuget:metadata_version`
 - `cdx:nuget:metadataSource`
 
+**`cdx:opkg:*`**
+
+- `cdx:opkg:abiVersion` (the `ABIVersion` field, which OpenWrt appends to the package name of a library)
+- `cdx:opkg:architecture` (`Architecture`, kept here because `pkg:generic` allows no `arch` qualifier)
+- `cdx:opkg:autoInstalled` (`true` when opkg installed the package only as a dependency)
+- `cdx:opkg:distro` (the id and version of the release, such as `openwrt-24.10.0`)
+- `cdx:opkg:installOrigin` (`rom` for a package of the image, `overlay` for one installed later)
+- `cdx:opkg:section`
+- `cdx:opkg:source` (the recipe or feed path the package was built from)
+- `cdx:opkg:sourceName`
+
 **`cdx:os:*`**
 
 - `cdx:os:modularityLabel`
@@ -3064,6 +3078,60 @@ Compose service facts use the `cdx:compose:service:` prefix on the service compo
 Helm charts add three properties. `cdx:helm:rendered` is `true` when the chart rendered and `false` otherwise, and it appears on the chart component and on each workload component from the chart. `cdx:helm:chartName` records the chart name from Chart.yaml. `cdx:helm:renderErrorClass` appears only on a failed render and holds the error class only. The classes name the stage that stopped the render: `ToolingNotAllowed` when the scan disallows project tooling or runs dry, `ChartTooLarge` when the chart copy hits the file count or byte caps, `CopyFailed` when the copy itself fails, `ExitStatus` when helm exits non-zero, and `Error` or a spawn error class name for the remaining failures. The stamp follows the chart component from that chart directory, so two charts with the same name in different directories keep their own rendered state. Render output and error text are never recorded, because both can contain values from the chart.
 
 A render runs only when project tooling is allowed for the scan, on a copy of the chart in a temporary directory, through an argv array call to `helm template`. Chart dependencies are used only when they are already vendored under `charts/` in the copy. No dependency download runs. Extra values files come only from the `helmValuesFiles` option, which is a programmatic option only: the CLI has no flag or environment variable that sets it. When the render fails, or when tooling is not allowed, the chart facts come from Chart.yaml, its declared dependencies, and values.yaml as before, with `cdx:helm:rendered=false`. A library chart with no templates renders to no manifests and carries `cdx:helm:rendered=true` with no workload components.
+
+<a id="firmware"></a>
+
+## Firmware properties
+
+`cdxgen -t firmware` writes these on the parts of a firmware image. [Firmware SBOMs](FIRMWARE.md) describes the model they belong to. All values are strings, and a property is left out when the image does not say.
+
+| Property | On | Meaning |
+| --- | --- | --- |
+| `cdx:firmware:kind` | every firmware component | `image`, `region`, `volume`, `filesystem`, `module`, `data`, `variable-store`, `certificate`, `kernel`, `bootloader`, `microcode`, `platform-blob`, `option-rom` or `sbom-component` |
+| `cdx:firmware:format` | every firmware component | Format name from romi, such as `uefi-volume` or `squashfs` |
+| `cdx:firmware:path` | parts of an image | Place in the image |
+| `cdx:firmware:container` | parts of an image | `bom-ref` of the component around it |
+| `cdx:firmware:offset` | parts of an image | Offset in the data of the parent part, in bytes |
+| `cdx:firmware:size` | every firmware component | Size in bytes |
+| `cdx:firmware:compression` | compressed parts | Compression of the nearest compressed part between the component and its container |
+| `cdx:firmware:carved` | parts found by searching | Confidence of the match: `low`, `medium` or `high` |
+| `cdx:firmware:guid` | UEFI volumes and files | GUID in upper case |
+| `cdx:firmware:fileType` | UEFI files, coreboot files | Type from romi, such as `driver` or `peim` |
+| `cdx:firmware:machine` | modules | Processor architecture |
+| `cdx:firmware:subsystem` | modules | PE subsystem, such as `efi-boot-service-driver` |
+| `cdx:firmware:edk2:release` | EDK II modules | Release as the image states it |
+| `cdx:firmware:edk2:package` | EDK II modules | Package, such as `NetworkPkg` |
+| `cdx:firmware:edk2:buildTarget` | EDK II modules | `DEBUG`, `RELEASE` or `NOOPT` from the debug path |
+| `cdx:firmware:debugPath` | modules | Path of the debug file, without the directories before the EDK II tree |
+| `cdx:firmware:depex` | modules | Dependency expression in readable form |
+| `cdx:firmware:esrtGuid` | capsule images | Image type GUID, which a host reports in its ESRT |
+| `cdx:firmware:esrtVersion` | capsule images | Update version as a decimal number |
+| `cdx:firmware:signature:status` | capsules and modules | `unsigned`, `signed` or `digest-mismatch`. cdxgen does not verify signatures |
+| `cdx:firmware:signature:signer` | signed parts | Subject of the signing certificate, or its issuer when the image has no more |
+| `cdx:firmware:sbomSource` | components from an embedded SBOM | `coswid-pe`, `uswid`, `coreboot-cbfs`, `coswid` for a tag found on its own, `cyclonedx` or `spdx` |
+| `cdx:firmware:sbomSigned` | components from an embedded SBOM | `true` when the module that carried the tag has a signature |
+| `cdx:firmware:sbom:versionScheme` | components from an embedded SBOM | Version scheme of the tag, such as `semver` |
+| `cdx:firmware:variable` | certificates | Secure Boot variable: `PK`, `KEK`, `db` or `dbx`, or its default |
+| `cdx:firmware:secureboot:<variable>:certificateCount` | variable stores | Number of certificates |
+| `cdx:firmware:secureboot:<variable>:hashCount` | variable stores | Number of hashes |
+| `cdx:firmware:secureboot:<variable>:sha256` | variable stores | Digest of the content of the variable |
+| `cdx:firmware:fileCount` | filesystems, Linux device firmware | Number of files |
+| `cdx:firmware:overlay` | filesystems | `true` for a writable filesystem over a read-only root |
+| `cdx:firmware:os:id`, `cdx:firmware:os:version`, `cdx:firmware:os:name` | filesystems | Operating system stated by the filesystem |
+| `cdx:firmware:runtime:telnetd` | filesystems | `true` when an init script or inetd starts a telnet server |
+| `cdx:firmware:runtime:networkShell` | filesystems | `true` when an init script or inetd offers a shell on a network port |
+| `cdx:firmware:rootWorldWritable` | filesystems | `true` when every user can write to the root directory. romi does not pass on the mode of the root directory yet, so a scan of an image does not set it |
+| `cdx:firmware:processorSignature` | microcode | Processor signature, as in the vendor's release notes. Repeated when a file has updates for several processors |
+| `cdx:firmware:platformFlags` | microcode | Platform flags |
+| `cdx:firmware:cpu` | microcode | Family, model and stepping, such as `06-8f-08`. Repeated in the same way |
+| `cdx:firmware:pci:vendorId`, `cdx:firmware:pci:deviceId` | option ROMs | PCI identifiers |
+| `cdx:firmware:codeType` | option ROMs | Type of the code |
+| `cdx:firmware:diagnostic` | any | Something that was not read or contradicts itself: `<code>: <message>`, repeated |
+| `cdx:firmware:complete` | image | `false` when a part was not read |
+| `cdx:firmware:embeddedSbomCount` | image | Number of SBOM documents and tags in the image |
+| `cdx:firmware:database:<name>` | the romi tool in `metadata.tools` | Edition of a name database that romi used |
+| `cdx:firmware:moduleCount` | image | Number of UEFI modules |
+| `cdx:firmware:networkStack` | image | `present` or `absent`. Left out when the image has no UEFI modules or a part was not read, because the question is then open |
 
 ## Entry template for future additions
 

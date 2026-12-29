@@ -152,8 +152,16 @@ When standard input, output and error of `tracebom` are a terminal and neither `
 
 The symbols at the start of its lines are the ones of the other commands instead of emojis, and it uses no colour when its output is piped or `NO_COLOR` is set. The prompt is `cdx> ` where Unicode is turned off. The messages of a scan started with `.create` go to standard error.
 
+## BOMs of Linux systems have more components
+
+Scans of container images and Linux root filesystems now read the package databases of opkg, used by OpenWrt and Yocto, and the apk database of OpenWrt. These packages were missing before. The scans also describe the device firmware in `/lib/firmware`, nested in the package that installed it. [docs/FIRMWARE.md](docs/FIRMWARE.md) describes these components.
+
+The purl specification has no `opkg` type, so a package of an opkg database is written as `pkg:generic/<distribution>/<name>@<version>`, such as `pkg:generic/openwrt/dropbear@2024.86-r1`, with the property `cdx:purl:proposedType`. A comparison with a BOM from v13 shows the new components as added. Create the baseline again, and check policies that count components or reject `pkg:generic`.
+
 ## Library users
 
-These are additions, and existing calls work as before. `createBom(path, { onProgress })` calls the function with the events in [docs/PROGRESS_EVENTS.md](docs/PROGRESS_EVENTS.md).
+The first two entries are additions, and existing calls work as before. `createBom(path, { onProgress })` calls the function with the events in [docs/PROGRESS_EVENTS.md](docs/PROGRESS_EVENTS.md).
 
 `ui.pause(fn)` in `lib/core/ui.js` draws nothing until `fn` has finished. Before, the display could return while `fn` was still running.
+
+The package no longer has the file `data/license-db.json`. The same content is in `data/license-db.json.gz`, which keeps the package below the size limit of JSR. Code that reads the file directly has to decompress it first.

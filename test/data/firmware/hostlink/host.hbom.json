@@ -1,0 +1,157 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "serialNumber": "urn:uuid:0d2f8f3c-3f0e-4c52-8a53-1f2b7a6c9d10",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-01-01T00:00:00Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "cdx-hbom",
+          "version": "0.9.0"
+        }
+      ]
+    },
+    "component": {
+      "type": "device",
+      "name": "example-host",
+      "bom-ref": "device:example-host",
+      "properties": [
+        {
+          "name": "cdx:hbom:platform",
+          "value": "linux"
+        },
+        {
+          "name": "cdx:hbom:identifierPolicy",
+          "value": "redacted-by-default"
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "type": "firmware",
+      "name": "Example BIOS",
+      "version": "V029",
+      "bom-ref": "hbom:firmware:example-bios",
+      "manufacturer": {
+        "name": "American Megatrends International, LLC."
+      },
+      "properties": [
+        {
+          "name": "cdx:hbom:hardwareClass",
+          "value": "firmware"
+        },
+        {
+          "name": "cdx:hbom:esrtGuid",
+          "value": "52bbf6bf-735d-4281-83ed-9f6848060100"
+        },
+        {
+          "name": "cdx:hbom:esrtGuidSource",
+          "value": "esrt"
+        },
+        {
+          "name": "cdx:hbom:esrtVersion",
+          "value": "29"
+        },
+        {
+          "name": "cdx:hbom:esrtVersionSource",
+          "value": "fwupd, esrt"
+        },
+        {
+          "name": "cdx:hbom:esrtLowestSupportedVersion",
+          "value": "1"
+        },
+        {
+          "name": "cdx:hbom:esrtLowestSupportedVersionSource",
+          "value": "esrt"
+        },
+        {
+          "name": "cdx:hbom:lastAttemptStatus",
+          "value": "success"
+        },
+        {
+          "name": "cdx:hbom:lastAttemptStatusSource",
+          "value": "fwupd, esrt"
+        },
+        {
+          "name": "cdx:hbom:lastAttemptVersion",
+          "value": "29"
+        },
+        {
+          "name": "cdx:hbom:lastAttemptVersionSource",
+          "value": "esrt"
+        },
+        {
+          "name": "cdx:hbom:uefiBootStatus",
+          "value": "available"
+        },
+        {
+          "name": "cdx:hbom:uefiBootSource",
+          "value": "efivars"
+        },
+        {
+          "name": "cdx:hbom:bootCurrent",
+          "value": "0000"
+        },
+        {
+          "name": "cdx:hbom:bootOrder",
+          "value": "0001, 0002, 0000, 0003"
+        },
+        {
+          "name": "cdx:hbom:bootEntryCount",
+          "value": "4"
+        },
+        {
+          "name": "cdx:hbom:networkBootPresent",
+          "value": "true"
+        },
+        {
+          "name": "cdx:hbom:networkBootActive",
+          "value": "true"
+        },
+        {
+          "name": "cdx:hbom:networkBootBeforeCurrent",
+          "value": "true"
+        },
+        {
+          "name": "cdx:hbom:networkBootCurrent",
+          "value": "false"
+        },
+        {
+          "name": "cdx:hbom:networkBootIpVersions",
+          "value": "IPv4, IPv6"
+        },
+        {
+          "name": "cdx:hbom:bootEntry",
+          "value": "{\"number\":\"0000\",\"description\":\"debian\",\"active\":true,\"order\":3,\"class\":\"disk\"}"
+        },
+        {
+          "name": "cdx:hbom:bootEntry",
+          "value": "{\"number\":\"0001\",\"description\":\"UEFI: PXE IPv4 Example Ethernet\",\"active\":true,\"order\":1,\"class\":\"network-pxe\",\"ipVersions\":[\"IPv4\"],\"macAddress\":\"redacted:0:01\"}"
+        },
+        {
+          "name": "cdx:hbom:bootEntry",
+          "value": "{\"number\":\"0002\",\"description\":\"UEFI: PXE IPv6 Example Ethernet\",\"active\":true,\"order\":2,\"class\":\"network-pxe\",\"ipVersions\":[\"IPv6\"],\"macAddress\":\"redacted:0:01\"}"
+        },
+        {
+          "name": "cdx:hbom:bootEntry",
+          "value": "{\"number\":\"0003\",\"description\":\"UEFI: HTTP IPv4 Example Ethernet\",\"active\":true,\"order\":4,\"class\":\"network-http\",\"ipVersions\":[\"IPv4\"],\"macAddress\":\"redacted:0:01\"}"
+        }
+      ]
+    },
+    {
+      "type": "device",
+      "name": "Example Ethernet",
+      "bom-ref": "hbom:network:eth0",
+      "properties": [
+        {
+          "name": "cdx:hbom:hardwareClass",
+          "value": "network-interface"
+        }
+      ]
+    }
+  ]
+}

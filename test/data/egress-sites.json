@@ -825,6 +825,22 @@
       "protection": "mayAskHuggingFace in the caller decides huggingFaceLookupAllowed."
     },
     {
+      "file": "lib/ecosystems/romi.js",
+      "function": "runRomi",
+      "callee": "safeSpawnSync",
+      "count": 1,
+      "sends": "none",
+      "protection": "Analyzer program over one local image file. romi makes no network requests."
+    },
+    {
+      "file": "lib/ecosystems/romi.js",
+      "function": "versionOf",
+      "callee": "safeSpawnSync",
+      "count": 1,
+      "sends": "none",
+      "protection": "Version or help probe that names no package."
+    },
+    {
       "file": "lib/ecosystems/rubyutils.js",
       "function": "collectGemModuleNames",
       "callee": "safeSpawnSync",

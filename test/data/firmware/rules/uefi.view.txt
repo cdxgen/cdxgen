@@ -1,0 +1,40 @@
+.firmware
+board-1.2.fd 1.2 [image, composite, 4 MiB]
+│   ! NOT READ COMPLETELY: parts of this image are missing here
+├── UEFI volume [volume, uefi-volume, 2 MiB]
+│   ├── 64074AFE-340A-4BE6-94BA-91B5B4D0F71E [volume, uefi-volume, 8.6 MiB, lzma]
+│   │   ├── DxeCore edk2-2024.02 [module, ffs-file, 24 KiB] pkg:github/tianocore/edk2@edk2-stable202402#MdeModulePkg/DxeCore
+│   │   ├── UefiPxeBcDxe edk2-2024.02 [module, ffs-file, 24 KiB] pkg:github/tianocore/edk2@edk2-stable202402#NetworkPkg/UefiPxeBcDxe
+│   │   ├── Ip4Dxe edk2-2024.02 [module, ffs-file, 24 KiB] pkg:github/tianocore/edk2@edk2-stable202402#NetworkPkg/Ip4Dxe
+│   │   ├── Shell edk2-2024.02 [module, ffs-file, 24 KiB] pkg:github/tianocore/edk2@edk2-stable202402#ShellPkg/Shell
+│   │   ├── 1B2C3D4E-0001-4002-8003-0123456789AB [module, ffs-file, 4 KiB]
+│   │   └── openssl 3.0.13 [sbom-component, coswid] pkg:swid/openssl@3.0.13?tag_id=openssl-3.0.13
+│   └── Vendor volume [volume, uefi-volume, 64 KiB]
+│           ! NOT READ encrypted: the volume is encrypted
+└── UEFI variable store [variable-store, uefi-variables, 256 KiB]
+    ├── Microsoft Corporation UEFI CA 2011 [certificate, x509, 1.5 KiB]
+    ├── Microsoft UEFI CA 2023 [certificate, x509, 1.5 KiB]
+    └── Microsoft Corporation KEK 2K CA 2023 [certificate, x509, 1.5 KiB]
+
+.firmwaremodules
+Name | GUID | Type | Release | Package | Signature | Identified by
+DxeCore | D6A2CB7F-6A18-4E2F-B43B-9920A733700A | dxe-core | edk2-2024.02 | MdeModulePkg | unsigned | debug-path
+UefiPxeBcDxe | B95E9FDA-26DE-48D2-8807-1F9107AC5E3A | driver | edk2-2024.02 | NetworkPkg | unsigned | debug-path
+Ip4Dxe | 9FB1A1F3-3B71-4324-B39A-745CBB015FFF | driver | edk2-2024.02 | NetworkPkg | unsigned | debug-path
+Shell | 7C04A583-9E3E-4F1C-AD65-E05268D0B4D1 | application | edk2-2024.02 | ShellPkg | unsigned | debug-path
+1B2C3D4E-0001-4002-8003-0123456789AB | 1B2C3D4E-0001-4002-8003-0123456789AB | driver |  |  | unsigned | 
+
+.firmwaresboms
+Source | Component | Version | Signed | Part of the image | Tag
+uswid | UefiPxeBcDxe | edk2-2024.02 | no | UefiPxeBcDxe (0.1.0.2) | pkg:github/tianocore/edk2@edk2-stable202402#NetworkPkg/UefiPxeBcDxe
+uswid | openssl | 3.0.13 | no | 64074AFE-340A-4BE6-94BA-91B5B4D0F71E (0.1.0) | pkg:swid/openssl@3.0.13?tag_id=openssl-3.0.13
+
+.firmwarekeys
+Variable | Certificates | Hashes | SHA-256 of the content | Store
+KEK | 1 | 0 | cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc | 0.2
+db | 2 | 0 | dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd | 0.2
+dbx | 0 | 267 | eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee | 0.2
+Variable | Subject | Issuer | Valid until | Key | SHA-256 fingerprint | Warning
+KEK | CN=Microsoft Corporation KEK 2K CA 2023,O=Microsoft Corporation,C=US | CN=Microsoft RSA Devices Root CA 2021,O=Microsoft Corporation,C=US | 2038-03-02T20:31:35Z | RSA 2048 | 3cd3f0309edae228767a976dd40d9f4affc4fbd5218f2e8cc3c9dd97e8ac6f9d | 
+db | CN=Microsoft Corporation UEFI CA 2011,O=Microsoft Corporation,C=US | CN=Microsoft Corporation Third Party Marketplace Root,O=Microsoft Corporation,L=Redmond,ST=Washington,C=US | 2026-06-27T21:32:45Z | RSA 2048 | 48e99b991f57fc52f76149599bff0a58c47154229b9f8d603ac40d3500248507 | 
+db | CN=Microsoft UEFI CA 2023,O=Microsoft Corporation,C=US | CN=Microsoft RSA Devices Root CA 2021,O=Microsoft Corporation,C=US | 2038-06-13T19:31:47Z | RSA 2048 | f6124e34125bee3fe6d79a574eaa7b91c0e7bd9d929c1a321178efd611dad901 | 

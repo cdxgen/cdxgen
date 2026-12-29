@@ -1363,6 +1363,14 @@ dosai was stopped by {name} before it finished, so its evidence for {path} is mi
 
 **What to do:** A SIGKILL usually means the system ran out of memory; free memory or scan a smaller tree.
 
+## CDX1918
+
+Source and binary analysis, warning.
+
+A firmware image could not be linked to this host: {reason}
+
+**What to do:** Pass BOMs of cdxgen -t firmware to --firmware-image-boms, from update capsules for this device.
+
 ## CDX1950
 
 Source and binary analysis, warning.

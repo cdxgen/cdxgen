@@ -1,0 +1,524 @@
+{
+ "schema": "romi/1",
+ "romi": {
+  "version": "4.8.0",
+  "databases": {
+   "edk2Guids": "edk2-stable201903..edk2-stable202611, 782 entries"
+  }
+ },
+ "input": {
+  "name": "AAVMF_VARS.ms.fd",
+  "size": 67108864,
+  "sha256": "bdd5b6f03eecf9b18e395925012764c9100cdcf164a0e5aa4373017d3d75534b"
+ },
+ "nodes": [
+  {
+   "id": "0",
+   "kind": "volume",
+   "format": "uefi-volume",
+   "size": 67108864,
+   "sha256": "bdd5b6f03eecf9b18e395925012764c9100cdcf164a0e5aa4373017d3d75534b",
+   "attributes": {
+    "attributes": "0x0004feff",
+    "blockMap": [
+     {
+      "count": 3,
+      "size": 262144
+     }
+    ],
+    "fileSystem": "FFF12B8D-7696-4C8B-A985-2747075B4F50",
+    "fileSystemName": "nv-data",
+    "revision": 2,
+    "volumeLength": 786432
+   }
+  },
+  {
+   "id": "0.0",
+   "parent": "0",
+   "kind": "region",
+   "format": "uefi-variables",
+   "offset": 72,
+   "size": 786360,
+   "sha256": "493b0c76fa59ad1f9da321c7fa8e22f53c10b7211711c480f9c26fd200613648",
+   "attributes": {
+    "storeFormat": "0x5a",
+    "storeSize": 262072,
+    "storeState": "0xfe",
+    "storeType": "edk2-authenticated",
+    "variableCount": 34
+   }
+  },
+  {
+   "id": "0.0.0",
+   "parent": "0.0",
+   "kind": "variable",
+   "format": "uefi-variable",
+   "name": "CustomMode",
+   "offset": 28,
+   "size": 83,
+   "sha256": "f39ee17ebd0dbce57c7aff91cb1736d5e3bd81336c5f50b94867d70dca329203",
+   "attributes": {
+    "attributeNames": [
+     "nonVolatile",
+     "bootServiceAccess"
+    ],
+    "attributes": "0x3",
+    "dataSha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+    "dataSize": 1,
+    "monotonicCount": 0,
+    "publicKeyIndex": 0,
+    "state": "deleted",
+    "stateValue": "0x3c",
+    "vendorGuid": "C076EC0C-7028-4399-A072-71EE5C448B9F"
+   }
+  },
+  {
+   "id": "0.0.1",
+   "parent": "0.0",
+   "kind": "variable",
+   "format": "uefi-variable",
+   "name": "certdb",
+   "offset": 112,
+   "size": 78,
+   "sha256": "028b1e40c6dd0e808a21b2d0723c10b062d0ca3eb3ab1bd0ca9dc81fb8740fe2",
+   "attributes": {
+    "attributeNames": [
+     "nonVolatile",
+     "bootServiceAccess",
+     "runtimeAccess",
+     "timeBasedAuthenticatedWriteAccess"
+    ],
+    "attributes": "0x27",
+    "dataSha256": "fb5e512425fc9449316ec95969ebe71e2d576dbab833d61e2a5b9330fd70ee02",
+    "dataSize": 4,
+    "monotonicCount": 0,
+    "publicKeyIndex": 0,
+    "state": "added",
+    "stateValue": "0x3f",
+    "vendorGuid": "D9BEE56E-75DC-49D9-B4D7-B534210F637A"
+   }
+  },
+  {
+   "id": "0.0.27",
+   "parent": "0.0",
+   "kind": "variable",
+   "format": "uefi-variable",
+   "name": "CustomMode",
+   "offset": 3404,
+   "size": 83,
+   "sha256": "ef1d20363be4cb6e865502afcd94f9d4f0f15578dd94ed5d6d340b4a10a00737",
+   "attributes": {
+    "attributeNames": [
+     "nonVolatile",
+     "bootServiceAccess"
+    ],
+    "attributes": "0x3",
+    "dataSha256": "4bf5122f344554c53bde2ebb8cd2b7e3d1600ad631c385a5d7cce23c7785459a",
+    "dataSize": 1,
+    "monotonicCount": 0,
+    "publicKeyIndex": 0,
+    "state": "deleted",
+    "stateValue": "0x3c",
+    "vendorGuid": "C076EC0C-7028-4399-A072-71EE5C448B9F"
+   }
+  },
+  {
+   "id": "0.0.28",
+   "parent": "0.0",
+   "kind": "variable",
+   "format": "uefi-variable",
+   "name": "db",
+   "offset": 3488,
+   "size": 7702,
+   "sha256": "74fa5c7ada928e32e8616501740c43ea442294d9c066b489bb06ce185a0a03da",
+   "attributes": {
+    "attributeNames": [
+     "nonVolatile",
+     "bootServiceAccess",
+     "runtimeAccess",
+     "timeBasedAuthenticatedWriteAccess"
+    ],
+    "attributes": "0x27",
+    "authenticationTime": "2026-09-28T11:18:17Z",
+    "dataSha256": "e1358e2030c849295e59502050b21d4782a026d51f27ff82eca3df77e4f306db",
+    "dataSize": 7636,
+    "monotonicCount": 0,
+    "publicKeyIndex": 0,
+    "signatureCount": 5,
+    "signatureTypes": [
+     {
+      "count": 5,
+      "type": "x509"
+     }
+    ],
+    "state": "added",
+    "stateValue": "0x3f",
+    "vendorGuid": "D719B2CB-3D3A-4596-A3BC-DAD00E67656F"
+   }
+  },
+  {
+   "id": "0.0.28.0",
+   "parent": "0.0.28",
+   "kind": "blob",
+   "format": "x509",
+   "name": "Microsoft Windows Production PCA 2011",
+   "offset": 110,
+   "size": 1499,
+   "sha256": "e8e95f0733a55e8bad7be0a1413ee23c51fcea64b3c8fa6a786935fddcc71961",
+   "attributes": {
+    "isCa": true,
+    "issuer": "C=US, ST=Washington, L=Redmond, O=Microsoft Corporation, CN=Microsoft Root Certificate Authority 2010",
+    "notAfter": "2026-10-19T18:51:42Z",
+    "notBefore": "2011-10-19T18:41:42Z",
+    "publicExponent": "65537",
+    "publicKeyAlgorithm": "RSA",
+    "publicKeySize": 2048,
+    "serialNumber": "61077656000000000008",
+    "sha256Fingerprint": "e8e95f0733a55e8bad7be0a1413ee23c51fcea64b3c8fa6a786935fddcc71961",
+    "signatureAlgorithm": "sha256WithRSAEncryption",
+    "signatureOwner": "77FA9ABD-0359-4D32-BD60-28F4E78F784B",
+    "subject": "C=US, ST=Washington, L=Redmond, O=Microsoft Corporation, CN=Microsoft Windows Production PCA 2011"
+   }
+  },
+  {
+   "id": "0.0.28.1",
+   "parent": "0.0.28",
+   "kind": "blob",
+   "format": "x509",
+   "name": "Microsoft Corporation UEFI CA 2011",
+   "offset": 1653,
+   "size": 1556,
+   "sha256": "48e99b991f57fc52f76149599bff0a58c47154229b9f8d603ac40d3500248507",
+   "attributes": {
+    "isCa": true,
+    "issuer": "C=US, ST=Washington, L=Redmond, O=Microsoft Corporation, CN=Microsoft Corporation Third Party Marketplace Root",
+    "notAfter": "2026-06-27T21:32:45Z",
+    "notBefore": "2011-06-27T21:22:45Z",
+    "publicExponent": "65537",
+    "publicKeyAlgorithm": "RSA",
+    "publicKeySize": 2048,
+    "serialNumber": "6108d3c4000000000004",
+    "sha256Fingerprint": "48e99b991f57fc52f76149599bff0a58c47154229b9f8d603ac40d3500248507",
+    "signatureAlgorithm": "sha256WithRSAEncryption",
+    "signatureOwner": "77FA9ABD-0359-4D32-BD60-28F4E78F784B",
+    "subject": "C=US, ST=Washington, L=Redmond, O=Microsoft Corporation, CN=Microsoft Corporation UEFI CA 2011"
+   }
+  },
+  {
+   "id": "0.0.28.2",
+   "parent": "0.0.28",
+   "kind": "blob",
+   "format": "x509",
+   "name": "Microsoft UEFI CA 2023",
+   "offset": 3253,
+   "size": 1448,
+   "sha256": "f6124e34125bee3fe6d79a574eaa7b91c0e7bd9d929c1a321178efd611dad901",
+   "attributes": {
+    "isCa": true,
+    "issuer": "C=US, O=Microsoft Corporation, CN=Microsoft RSA Devices Root CA 2021",
+    "notAfter": "2038-06-13T19:31:47Z",
+    "notBefore": "2023-06-13T19:21:47Z",
+    "publicExponent": "65537",
+    "publicKeyAlgorithm": "RSA",
+    "publicKeySize": 2048,
+    "serialNumber": "330000001636bf36899f1575cc000000000016",
+    "sha256Fingerprint": "f6124e34125bee3fe6d79a574eaa7b91c0e7bd9d929c1a321178efd611dad901",
+    "signatureAlgorithm": "sha256WithRSAEncryption",
+    "signatureOwner": "77FA9ABD-0359-4D32-BD60-28F4E78F784B",
+    "subject": "C=US, O=Microsoft Corporation, CN=Microsoft UEFI CA 2023"
+   }
+  },
+  {
+   "id": "0.0.28.3",
+   "parent": "0.0.28",
+   "kind": "blob",
+   "format": "x509",
+   "name": "Microsoft Option ROM UEFI CA 2023",
+   "offset": 4745,
+   "size": 1459,
+   "sha256": "e5be3e64c6e66a281457ecdece0d6d0787577aad2a3a0144262c10c14ba8d8f1",
+   "attributes": {
+    "isCa": true,
+    "issuer": "C=US, O=Microsoft Corporation, CN=Microsoft RSA Devices Root CA 2021",
+    "notAfter": "2038-10-26T19:12:20Z",
+    "notBefore": "2023-10-26T19:02:20Z",
+    "publicExponent": "65537",
+    "publicKeyAlgorithm": "RSA",
+    "publicKeySize": 2048,
+    "serialNumber": "3300000017b3ec4d8f01e27005000000000017",
+    "sha256Fingerprint": "e5be3e64c6e66a281457ecdece0d6d0787577aad2a3a0144262c10c14ba8d8f1",
+    "signatureAlgorithm": "sha256WithRSAEncryption",
+    "signatureOwner": "77FA9ABD-0359-4D32-BD60-28F4E78F784B",
+    "subject": "C=US, O=Microsoft Corporation, CN=Microsoft Option ROM UEFI CA 2023"
+   }
+  },
+  {
+   "id": "0.0.28.4",
+   "parent": "0.0.28",
+   "kind": "blob",
+   "format": "x509",
+   "name": "Windows UEFI CA 2023",
+   "offset": 6248,
+   "size": 1454,
+   "sha256": "076f1fea90ac29155ebf77c17682f75f1fdd1be196da302dc8461e350a9ae330",
+   "attributes": {
+    "isCa": true,
+    "issuer": "C=US, ST=Washington, L=Redmond, O=Microsoft Corporation, CN=Microsoft Root Certificate Authority 2010",
+    "notAfter": "2035-06-13T19:08:29Z",
+    "notBefore": "2023-06-13T18:58:29Z",
+    "publicExponent": "65537",
+    "publicKeyAlgorithm": "RSA",
+    "publicKeySize": 2048,
+    "serialNumber": "330000001a888b9800562284c100000000001a",
+    "sha256Fingerprint": "076f1fea90ac29155ebf77c17682f75f1fdd1be196da302dc8461e350a9ae330",
+    "signatureAlgorithm": "sha256WithRSAEncryption",
+    "signatureOwner": "77FA9ABD-0359-4D32-BD60-28F4E78F784B",
+    "subject": "C=US, O=Microsoft Corporation, CN=Windows UEFI CA 2023"
+   }
+  },
+  {
+   "id": "0.0.29",
+   "parent": "0.0",
+   "kind": "variable",
+   "format": "uefi-variable",
+   "name": "dbx",
+   "offset": 11192,
+   "size": 144,
+   "sha256": "f7c041d50752247a233b3aee52b9cec43d8915046b74116616db9af9c2e97f51",
+   "attributes": {
+    "attributeNames": [
+     "nonVolatile",
+     "bootServiceAccess",
+     "runtimeAccess",
+     "timeBasedAuthenticatedWriteAccess"
+    ],
+    "attributes": "0x27",
+    "authenticationTime": "2026-09-28T11:18:18Z",
+    "dataSha256": "6cc1e93b2b3f263e5442e1717348ab721230c33d9f69a7265e8480fd7f087ff9",
+    "dataSize": 76,
+    "monotonicCount": 0,
+    "publicKeyIndex": 0,
+    "signatureCount": 1,
+    "signatureTypes": [
+     {
+      "count": 1,
+      "samples": [
+       {
+        "owner": "A0BAA8A3-041D-48A8-BC87-C36D121B5E3D",
+        "value": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+       }
+      ],
+      "type": "sha256"
+     }
+    ],
+    "state": "added",
+    "stateValue": "0x3f",
+    "vendorGuid": "D719B2CB-3D3A-4596-A3BC-DAD00E67656F"
+   }
+  },
+  {
+   "id": "0.0.30",
+   "parent": "0.0",
+   "kind": "variable",
+   "format": "uefi-variable",
+   "name": "KEK",
+   "offset": 11336,
+   "size": 4004,
+   "sha256": "8544c59d4dbb5ecc21c96e4aa92ebc67040132179f9244d51112818d05c3bf08",
+   "attributes": {
+    "attributeNames": [
+     "nonVolatile",
+     "bootServiceAccess",
+     "runtimeAccess",
+     "timeBasedAuthenticatedWriteAccess"
+    ],
+    "attributes": "0x27",
+    "authenticationTime": "2026-09-28T11:18:18Z",
+    "dataSha256": "0cb7f6d41aad423066a7bf52cbc9ad379bcfe18f1de24f56c90b6d826c4c76da",
+    "dataSize": 3936,
+    "monotonicCount": 0,
+    "publicKeyIndex": 0,
+    "signatureCount": 3,
+    "signatureTypes": [
+     {
+      "count": 3,
+      "type": "x509"
+     }
+    ],
+    "state": "added",
+    "stateValue": "0x3f",
+    "vendorGuid": "8BE4DF61-93CA-11D2-AA0D-00E098032B8C"
+   }
+  },
+  {
+   "id": "0.0.30.0",
+   "parent": "0.0.30",
+   "kind": "blob",
+   "format": "x509",
+   "name": "Ubuntu OVMF Secure Boot (PK/KEK key)",
+   "offset": 112,
+   "size": 826,
+   "sha256": "258c6e9c3b21a5d7f121636070127d4194d1b66c2bd67dbaa734d34fa8147b17",
+   "attributes": {
+    "isCa": false,
+    "issuer": "CN=Ubuntu OVMF Secure Boot (PK/KEK key), emailAddress=ubuntu-devel@lists.ubuntu.com",
+    "notAfter": "2028-06-17T21:48:46Z",
+    "notBefore": "2018-06-20T21:48:46Z",
+    "publicExponent": "65537",
+    "publicKeyAlgorithm": "RSA",
+    "publicKeySize": 2048,
+    "serialNumber": "94cbaf49cd56a7d8",
+    "sha256Fingerprint": "258c6e9c3b21a5d7f121636070127d4194d1b66c2bd67dbaa734d34fa8147b17",
+    "signatureAlgorithm": "sha256WithRSAEncryption",
+    "signatureOwner": "A0BAA8A3-041D-48A8-BC87-C36D121B5E3D",
+    "subject": "CN=Ubuntu OVMF Secure Boot (PK/KEK key), emailAddress=ubuntu-devel@lists.ubuntu.com"
+   }
+  },
+  {
+   "id": "0.0.30.1",
+   "parent": "0.0.30",
+   "kind": "blob",
+   "format": "x509",
+   "name": "Microsoft Corporation KEK CA 2011",
+   "offset": 982,
+   "size": 1516,
+   "sha256": "a1117f516a32cefcba3f2d1ace10a87972fd6bbe8fe0d0b996e09e65d802a503",
+   "attributes": {
+    "isCa": true,
+    "issuer": "C=US, ST=Washington, L=Redmond, O=Microsoft Corporation, CN=Microsoft Corporation Third Party Marketplace Root",
+    "notAfter": "2026-06-24T20:51:29Z",
+    "notBefore": "2011-06-24T20:41:29Z",
+    "publicExponent": "65537",
+    "publicKeyAlgorithm": "RSA",
+    "publicKeySize": 2048,
+    "serialNumber": "610ad188000000000003",
+    "sha256Fingerprint": "a1117f516a32cefcba3f2d1ace10a87972fd6bbe8fe0d0b996e09e65d802a503",
+    "signatureAlgorithm": "sha256WithRSAEncryption",
+    "signatureOwner": "77FA9ABD-0359-4D32-BD60-28F4E78F784B",
+    "subject": "C=US, ST=Washington, L=Redmond, O=Microsoft Corporation, CN=Microsoft Corporation KEK CA 2011"
+   }
+  },
+  {
+   "id": "0.0.30.2",
+   "parent": "0.0.30",
+   "kind": "blob",
+   "format": "x509",
+   "name": "Microsoft Corporation KEK 2K CA 2023",
+   "offset": 2542,
+   "size": 1462,
+   "sha256": "3cd3f0309edae228767a976dd40d9f4affc4fbd5218f2e8cc3c9dd97e8ac6f9d",
+   "attributes": {
+    "isCa": true,
+    "issuer": "C=US, O=Microsoft Corporation, CN=Microsoft RSA Devices Root CA 2021",
+    "notAfter": "2038-03-02T20:31:35Z",
+    "notBefore": "2023-03-02T20:21:35Z",
+    "publicExponent": "65537",
+    "publicKeyAlgorithm": "RSA",
+    "publicKeySize": 2048,
+    "serialNumber": "33000000131416b8616d82824b000000000013",
+    "sha256Fingerprint": "3cd3f0309edae228767a976dd40d9f4affc4fbd5218f2e8cc3c9dd97e8ac6f9d",
+    "signatureAlgorithm": "sha256WithRSAEncryption",
+    "signatureOwner": "77FA9ABD-0359-4D32-BD60-28F4E78F784B",
+    "subject": "C=US, O=Microsoft Corporation, CN=Microsoft Corporation KEK 2K CA 2023"
+   }
+  },
+  {
+   "id": "0.0.31",
+   "parent": "0.0",
+   "kind": "variable",
+   "format": "uefi-variable",
+   "name": "PK",
+   "offset": 15340,
+   "size": 936,
+   "sha256": "66ad9bac9788b0fff9dcd7eca639c3ea25a726649dc97c8987945566d492a9ef",
+   "attributes": {
+    "attributeNames": [
+     "nonVolatile",
+     "bootServiceAccess",
+     "runtimeAccess",
+     "timeBasedAuthenticatedWriteAccess"
+    ],
+    "attributes": "0x27",
+    "authenticationTime": "2026-09-28T11:18:18Z",
+    "dataSha256": "ab1d8b6e26655916068cb81506e50f5973b74c750e432ef0ba0a1d3baf61e7b0",
+    "dataSize": 870,
+    "monotonicCount": 0,
+    "publicKeyIndex": 0,
+    "signatureCount": 1,
+    "signatureTypes": [
+     {
+      "count": 1,
+      "type": "x509"
+     }
+    ],
+    "state": "added",
+    "stateValue": "0x3f",
+    "vendorGuid": "8BE4DF61-93CA-11D2-AA0D-00E098032B8C"
+   }
+  },
+  {
+   "id": "0.0.31.0",
+   "parent": "0.0.31",
+   "kind": "blob",
+   "format": "x509",
+   "name": "Ubuntu OVMF Secure Boot (PK/KEK key)",
+   "offset": 110,
+   "size": 826,
+   "sha256": "258c6e9c3b21a5d7f121636070127d4194d1b66c2bd67dbaa734d34fa8147b17",
+   "attributes": {
+    "isCa": false,
+    "issuer": "CN=Ubuntu OVMF Secure Boot (PK/KEK key), emailAddress=ubuntu-devel@lists.ubuntu.com",
+    "notAfter": "2028-06-17T21:48:46Z",
+    "notBefore": "2018-06-20T21:48:46Z",
+    "publicExponent": "65537",
+    "publicKeyAlgorithm": "RSA",
+    "publicKeySize": 2048,
+    "serialNumber": "94cbaf49cd56a7d8",
+    "sha256Fingerprint": "258c6e9c3b21a5d7f121636070127d4194d1b66c2bd67dbaa734d34fa8147b17",
+    "signatureAlgorithm": "sha256WithRSAEncryption",
+    "signatureOwner": "8BE4DF61-93CA-11D2-AA0D-00E098032B8C",
+    "subject": "CN=Ubuntu OVMF Secure Boot (PK/KEK key), emailAddress=ubuntu-devel@lists.ubuntu.com"
+   }
+  },
+  {
+   "id": "0.0.33",
+   "parent": "0.0",
+   "kind": "variable",
+   "format": "uefi-variable",
+   "name": "CustomMode",
+   "offset": 16372,
+   "size": 83,
+   "sha256": "f11e28230da10dcbea6bb8ca9b7a4ac6fd506f161d74c1b70de82025b73790bf",
+   "attributes": {
+    "attributeNames": [
+     "nonVolatile",
+     "bootServiceAccess"
+    ],
+    "attributes": "0x3",
+    "dataSha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+    "dataSize": 1,
+    "monotonicCount": 0,
+    "publicKeyIndex": 0,
+    "state": "added",
+    "stateValue": "0x3f",
+    "vendorGuid": "C076EC0C-7028-4399-A072-71EE5C448B9F"
+   }
+  }
+ ],
+ "identities": [],
+ "sboms": [],
+ "diagnostics": [],
+ "stats": {
+  "complete": true,
+  "nodes": 19,
+  "decodedBytes": 0,
+  "entryBytes": 0,
+  "formats": {
+   "uefi-volume": 1,
+   "uefi-variables": 1,
+   "uefi-variable": 8,
+   "x509": 9
+  },
+  "diagnostics": {}
+ }
+}

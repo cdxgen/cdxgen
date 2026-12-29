@@ -1,6 +1,7 @@
 - [Home](/)
 - [CLI Usage](CLI.md)
 - [HBOM Guide](HBOM.md)
+- [Firmware SBOMs](FIRMWARE.md)
 - [cdx-audit: Predictive supply-chain audit](CDX_AUDIT.md)
 - [cdx-convert: CycloneDX converter](CDX_CONVERT.md)
 - [cdx-sign: Sign a CycloneDX BOM](CDX_SIGN.md)

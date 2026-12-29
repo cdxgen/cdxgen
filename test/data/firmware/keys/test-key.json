@@ -1,0 +1,380 @@
+{
+ "schema": "romi/1",
+ "romi": {
+  "version": "4.8.0",
+  "databases": {
+   "edk2Guids": "edk2-stable201903..edk2-stable202611, 782 entries"
+  }
+ },
+ "input": {
+  "name": "AAVMF_VARS.snakeoil.fd",
+  "size": 67108864,
+  "sha256": "e2e72be7530027ae13d52ba03edacf5976be9a022fcf30bf6220618adaff3b0b"
+ },
+ "nodes": [
+  {
+   "id": "0",
+   "kind": "volume",
+   "format": "uefi-volume",
+   "size": 67108864,
+   "sha256": "e2e72be7530027ae13d52ba03edacf5976be9a022fcf30bf6220618adaff3b0b",
+   "attributes": {
+    "attributes": "0x0004feff",
+    "blockMap": [
+     {
+      "count": 3,
+      "size": 262144
+     }
+    ],
+    "fileSystem": "FFF12B8D-7696-4C8B-A985-2747075B4F50",
+    "fileSystemName": "nv-data",
+    "revision": 2,
+    "volumeLength": 786432
+   }
+  },
+  {
+   "id": "0.0",
+   "parent": "0",
+   "kind": "region",
+   "format": "uefi-variables",
+   "offset": 72,
+   "size": 786360,
+   "sha256": "bca5b4bc97a0b015f197449823e6f4028f8ec98c26ba85217fa4cc6f057da849",
+   "attributes": {
+    "storeFormat": "0x5a",
+    "storeSize": 262072,
+    "storeState": "0xfe",
+    "storeType": "edk2-authenticated",
+    "variableCount": 34
+   }
+  },
+  {
+   "id": "0.0.0",
+   "parent": "0.0",
+   "kind": "variable",
+   "format": "uefi-variable",
+   "name": "CustomMode",
+   "offset": 28,
+   "size": 83,
+   "sha256": "f39ee17ebd0dbce57c7aff91cb1736d5e3bd81336c5f50b94867d70dca329203",
+   "attributes": {
+    "attributeNames": [
+     "nonVolatile",
+     "bootServiceAccess"
+    ],
+    "attributes": "0x3",
+    "dataSha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+    "dataSize": 1,
+    "monotonicCount": 0,
+    "publicKeyIndex": 0,
+    "state": "deleted",
+    "stateValue": "0x3c",
+    "vendorGuid": "C076EC0C-7028-4399-A072-71EE5C448B9F"
+   }
+  },
+  {
+   "id": "0.0.1",
+   "parent": "0.0",
+   "kind": "variable",
+   "format": "uefi-variable",
+   "name": "certdb",
+   "offset": 112,
+   "size": 78,
+   "sha256": "028b1e40c6dd0e808a21b2d0723c10b062d0ca3eb3ab1bd0ca9dc81fb8740fe2",
+   "attributes": {
+    "attributeNames": [
+     "nonVolatile",
+     "bootServiceAccess",
+     "runtimeAccess",
+     "timeBasedAuthenticatedWriteAccess"
+    ],
+    "attributes": "0x27",
+    "dataSha256": "fb5e512425fc9449316ec95969ebe71e2d576dbab833d61e2a5b9330fd70ee02",
+    "dataSize": 4,
+    "monotonicCount": 0,
+    "publicKeyIndex": 0,
+    "state": "added",
+    "stateValue": "0x3f",
+    "vendorGuid": "D9BEE56E-75DC-49D9-B4D7-B534210F637A"
+   }
+  },
+  {
+   "id": "0.0.27",
+   "parent": "0.0",
+   "kind": "variable",
+   "format": "uefi-variable",
+   "name": "CustomMode",
+   "offset": 3404,
+   "size": 83,
+   "sha256": "ef1d20363be4cb6e865502afcd94f9d4f0f15578dd94ed5d6d340b4a10a00737",
+   "attributes": {
+    "attributeNames": [
+     "nonVolatile",
+     "bootServiceAccess"
+    ],
+    "attributes": "0x3",
+    "dataSha256": "4bf5122f344554c53bde2ebb8cd2b7e3d1600ad631c385a5d7cce23c7785459a",
+    "dataSize": 1,
+    "monotonicCount": 0,
+    "publicKeyIndex": 0,
+    "state": "deleted",
+    "stateValue": "0x3c",
+    "vendorGuid": "C076EC0C-7028-4399-A072-71EE5C448B9F"
+   }
+  },
+  {
+   "id": "0.0.28",
+   "parent": "0.0",
+   "kind": "variable",
+   "format": "uefi-variable",
+   "name": "db",
+   "offset": 3488,
+   "size": 1097,
+   "sha256": "78ff8d0987172ab8c58022cf3580f8ba4fa1c2c1e8f7e78c5a59a7e4aa4e1a32",
+   "attributes": {
+    "attributeNames": [
+     "nonVolatile",
+     "bootServiceAccess",
+     "runtimeAccess",
+     "timeBasedAuthenticatedWriteAccess"
+    ],
+    "attributes": "0x27",
+    "authenticationTime": "2026-09-28T11:18:29Z",
+    "dataSha256": "e7f332a0f996573f737e61057dd7b7314c173f503200559a8e09736c08b4ce47",
+    "dataSize": 1031,
+    "monotonicCount": 0,
+    "publicKeyIndex": 0,
+    "signatureCount": 1,
+    "signatureTypes": [
+     {
+      "count": 1,
+      "type": "x509"
+     }
+    ],
+    "state": "added",
+    "stateValue": "0x3f",
+    "vendorGuid": "D719B2CB-3D3A-4596-A3BC-DAD00E67656F"
+   }
+  },
+  {
+   "id": "0.0.28.0",
+   "parent": "0.0.28",
+   "kind": "blob",
+   "format": "x509",
+   "name": "SnakeOil Test Key for EFI Secure Boot",
+   "offset": 110,
+   "size": 987,
+   "sha256": "5e2a886d7d56dc918f16806366d4c2e1c0de23a6f1026ba5df14f0370f0e19a0",
+   "attributes": {
+    "isCa": true,
+    "issuer": "C=US, ST=Colorado, L=Fort Collins, O=SnakeOil, CN=SnakeOil Test Key for EFI Secure Boot",
+    "notAfter": "2053-05-17T23:11:45Z",
+    "notBefore": "2023-05-19T23:11:45Z",
+    "publicExponent": "65537",
+    "publicKeyAlgorithm": "RSA",
+    "publicKeySize": 2048,
+    "serialNumber": "0cc1bbc461843e3f8006f6df9629b43cd6ff968a",
+    "sha256Fingerprint": "5e2a886d7d56dc918f16806366d4c2e1c0de23a6f1026ba5df14f0370f0e19a0",
+    "signatureAlgorithm": "sha256WithRSAEncryption",
+    "signatureOwner": "A0BAA8A3-041D-48A8-BC87-C36D121B5E3D",
+    "subject": "C=US, ST=Colorado, L=Fort Collins, O=SnakeOil, CN=SnakeOil Test Key for EFI Secure Boot"
+   }
+  },
+  {
+   "id": "0.0.29",
+   "parent": "0.0",
+   "kind": "variable",
+   "format": "uefi-variable",
+   "name": "dbx",
+   "offset": 4588,
+   "size": 144,
+   "sha256": "ecf1aac432b28e739edc5d4c611e29156d0d69d4aff5c9a19c6bdb7a38783561",
+   "attributes": {
+    "attributeNames": [
+     "nonVolatile",
+     "bootServiceAccess",
+     "runtimeAccess",
+     "timeBasedAuthenticatedWriteAccess"
+    ],
+    "attributes": "0x27",
+    "authenticationTime": "2026-09-28T11:18:29Z",
+    "dataSha256": "6cc1e93b2b3f263e5442e1717348ab721230c33d9f69a7265e8480fd7f087ff9",
+    "dataSize": 76,
+    "monotonicCount": 0,
+    "publicKeyIndex": 0,
+    "signatureCount": 1,
+    "signatureTypes": [
+     {
+      "count": 1,
+      "samples": [
+       {
+        "owner": "A0BAA8A3-041D-48A8-BC87-C36D121B5E3D",
+        "value": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+       }
+      ],
+      "type": "sha256"
+     }
+    ],
+    "state": "added",
+    "stateValue": "0x3f",
+    "vendorGuid": "D719B2CB-3D3A-4596-A3BC-DAD00E67656F"
+   }
+  },
+  {
+   "id": "0.0.30",
+   "parent": "0.0",
+   "kind": "variable",
+   "format": "uefi-variable",
+   "name": "KEK",
+   "offset": 4732,
+   "size": 1099,
+   "sha256": "9cb69f55c8f58f77b26288e534b4a9f29ad9cc58ccf184c183531e4d525d7380",
+   "attributes": {
+    "attributeNames": [
+     "nonVolatile",
+     "bootServiceAccess",
+     "runtimeAccess",
+     "timeBasedAuthenticatedWriteAccess"
+    ],
+    "attributes": "0x27",
+    "authenticationTime": "2026-09-28T11:18:29Z",
+    "dataSha256": "e7f332a0f996573f737e61057dd7b7314c173f503200559a8e09736c08b4ce47",
+    "dataSize": 1031,
+    "monotonicCount": 0,
+    "publicKeyIndex": 0,
+    "signatureCount": 1,
+    "signatureTypes": [
+     {
+      "count": 1,
+      "type": "x509"
+     }
+    ],
+    "state": "added",
+    "stateValue": "0x3f",
+    "vendorGuid": "8BE4DF61-93CA-11D2-AA0D-00E098032B8C"
+   }
+  },
+  {
+   "id": "0.0.30.0",
+   "parent": "0.0.30",
+   "kind": "blob",
+   "format": "x509",
+   "name": "SnakeOil Test Key for EFI Secure Boot",
+   "offset": 112,
+   "size": 987,
+   "sha256": "5e2a886d7d56dc918f16806366d4c2e1c0de23a6f1026ba5df14f0370f0e19a0",
+   "attributes": {
+    "isCa": true,
+    "issuer": "C=US, ST=Colorado, L=Fort Collins, O=SnakeOil, CN=SnakeOil Test Key for EFI Secure Boot",
+    "notAfter": "2053-05-17T23:11:45Z",
+    "notBefore": "2023-05-19T23:11:45Z",
+    "publicExponent": "65537",
+    "publicKeyAlgorithm": "RSA",
+    "publicKeySize": 2048,
+    "serialNumber": "0cc1bbc461843e3f8006f6df9629b43cd6ff968a",
+    "sha256Fingerprint": "5e2a886d7d56dc918f16806366d4c2e1c0de23a6f1026ba5df14f0370f0e19a0",
+    "signatureAlgorithm": "sha256WithRSAEncryption",
+    "signatureOwner": "A0BAA8A3-041D-48A8-BC87-C36D121B5E3D",
+    "subject": "C=US, ST=Colorado, L=Fort Collins, O=SnakeOil, CN=SnakeOil Test Key for EFI Secure Boot"
+   }
+  },
+  {
+   "id": "0.0.31",
+   "parent": "0.0",
+   "kind": "variable",
+   "format": "uefi-variable",
+   "name": "PK",
+   "offset": 5832,
+   "size": 1097,
+   "sha256": "59bfb8a64bacea5b7a1bbcc84e1d270f19bbd2a11cacc7ba7d19e187dbc71d43",
+   "attributes": {
+    "attributeNames": [
+     "nonVolatile",
+     "bootServiceAccess",
+     "runtimeAccess",
+     "timeBasedAuthenticatedWriteAccess"
+    ],
+    "attributes": "0x27",
+    "authenticationTime": "2026-09-28T11:18:29Z",
+    "dataSha256": "6057fff6d9f9ea13247dcd50285b0d840c230f79110bc66ee3901f57e416f6f1",
+    "dataSize": 1031,
+    "monotonicCount": 0,
+    "publicKeyIndex": 0,
+    "signatureCount": 1,
+    "signatureTypes": [
+     {
+      "count": 1,
+      "type": "x509"
+     }
+    ],
+    "state": "added",
+    "stateValue": "0x3f",
+    "vendorGuid": "8BE4DF61-93CA-11D2-AA0D-00E098032B8C"
+   }
+  },
+  {
+   "id": "0.0.31.0",
+   "parent": "0.0.31",
+   "kind": "blob",
+   "format": "x509",
+   "name": "SnakeOil Test Key for EFI Secure Boot",
+   "offset": 110,
+   "size": 987,
+   "sha256": "5e2a886d7d56dc918f16806366d4c2e1c0de23a6f1026ba5df14f0370f0e19a0",
+   "attributes": {
+    "isCa": true,
+    "issuer": "C=US, ST=Colorado, L=Fort Collins, O=SnakeOil, CN=SnakeOil Test Key for EFI Secure Boot",
+    "notAfter": "2053-05-17T23:11:45Z",
+    "notBefore": "2023-05-19T23:11:45Z",
+    "publicExponent": "65537",
+    "publicKeyAlgorithm": "RSA",
+    "publicKeySize": 2048,
+    "serialNumber": "0cc1bbc461843e3f8006f6df9629b43cd6ff968a",
+    "sha256Fingerprint": "5e2a886d7d56dc918f16806366d4c2e1c0de23a6f1026ba5df14f0370f0e19a0",
+    "signatureAlgorithm": "sha256WithRSAEncryption",
+    "signatureOwner": "8BE4DF61-93CA-11D2-AA0D-00E098032B8C",
+    "subject": "C=US, ST=Colorado, L=Fort Collins, O=SnakeOil, CN=SnakeOil Test Key for EFI Secure Boot"
+   }
+  },
+  {
+   "id": "0.0.33",
+   "parent": "0.0",
+   "kind": "variable",
+   "format": "uefi-variable",
+   "name": "CustomMode",
+   "offset": 7028,
+   "size": 83,
+   "sha256": "f11e28230da10dcbea6bb8ca9b7a4ac6fd506f161d74c1b70de82025b73790bf",
+   "attributes": {
+    "attributeNames": [
+     "nonVolatile",
+     "bootServiceAccess"
+    ],
+    "attributes": "0x3",
+    "dataSha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+    "dataSize": 1,
+    "monotonicCount": 0,
+    "publicKeyIndex": 0,
+    "state": "added",
+    "stateValue": "0x3f",
+    "vendorGuid": "C076EC0C-7028-4399-A072-71EE5C448B9F"
+   }
+  }
+ ],
+ "identities": [],
+ "sboms": [],
+ "diagnostics": [],
+ "stats": {
+  "complete": true,
+  "nodes": 13,
+  "decodedBytes": 0,
+  "entryBytes": 0,
+  "formats": {
+   "uefi-volume": 1,
+   "uefi-variables": 1,
+   "uefi-variable": 8,
+   "x509": 3
+  },
+  "diagnostics": {}
+ }
+}

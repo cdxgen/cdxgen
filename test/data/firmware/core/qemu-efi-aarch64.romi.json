@@ -1,0 +1,430 @@
+{
+  "schema": "romi/1",
+  "romi": {
+    "version": "4.8.0",
+    "databases": {
+      "edk2Guids": "edk2-stable201903..edk2-stable202611, 782 entries"
+    }
+  },
+  "input": {
+    "name": "QEMU_EFI.fd",
+    "size": 2097152,
+    "sha256": "d2d1228a664adbaed2148c2661e30c930af9bf09f03b6d5aa2a8bbc9cb5cab43"
+  },
+  "nodes": [
+    {
+      "id": "0",
+      "kind": "region",
+      "format": "composite",
+      "size": 2097152,
+      "sha256": "d2d1228a664adbaed2148c2661e30c930af9bf09f03b6d5aa2a8bbc9cb5cab43"
+    },
+    {
+      "id": "0.1",
+      "parent": "0",
+      "kind": "volume",
+      "format": "uefi-volume",
+      "offset": 4096,
+      "size": 2093056,
+      "sha256": "a8f396517843f5de8f082b8e93fe220155957db437b43a26fcce32d7a94efa07",
+      "carved": "high",
+      "attributes": {
+        "attributes": "0x000cfeff",
+        "blockMap": [
+          {
+            "count": 511,
+            "size": 4096
+          }
+        ],
+        "fileSystem": "8C8CE578-8A3D-4F1C-9935-896185C32DD3",
+        "fileSystemName": "ffs2",
+        "revision": 2,
+        "volumeLength": 2093056
+      }
+    },
+    {
+      "id": "0.1.2",
+      "parent": "0.1",
+      "kind": "file",
+      "format": "ffs-file",
+      "offset": 76024,
+      "size": 1776,
+      "sha256": "245ae7386f93d0cd2776d258285033b490015853c6cc04f79112e786f97f206b",
+      "attributes": {
+        "attributes": "0x00",
+        "guid": "FFFFFFFF-FFFF-FFFF-FFFF-FFFFFFFFFFFF",
+        "state": "data-valid",
+        "type": "pad",
+        "typeCode": "0xf0"
+      }
+    },
+    {
+      "id": "0.1.18",
+      "parent": "0.1",
+      "kind": "file",
+      "format": "ffs-file",
+      "offset": 168248,
+      "size": 1381518,
+      "sha256": "9806ada16f97ff416fb19c28a8a1de7472f9149f1595946726e8842c872e9dae",
+      "attributes": {
+        "attributes": "0x00",
+        "guid": "9E21FD93-9C72-4C15-8C4B-E77F1DB2D792",
+        "state": "data-valid",
+        "type": "firmware-volume-image",
+        "typeCode": "0x0b"
+      }
+    },
+    {
+      "id": "0.1.18.0",
+      "parent": "0.1.18",
+      "kind": "section",
+      "format": "ffs-section",
+      "offset": 24,
+      "size": 1381494,
+      "sha256": "5195334bca86c922682a55b300a4538aa8497582345f7ace478a171153566800",
+      "compression": "lzma",
+      "decodedSize": 9047440,
+      "decodedSha256": "99dab446fc031f39c9792eae71dc3b854c8ce07ba12a9ee77fdda76719ebe162",
+      "attributes": {
+        "attributes": "0x0001",
+        "guid": "EE4E5898-3914-4259-9D6E-DC7BD79403CF",
+        "type": "guid-defined",
+        "typeCode": "0x02"
+      }
+    },
+    {
+      "id": "0.1.18.0.1",
+      "parent": "0.1.18.0",
+      "kind": "section",
+      "format": "ffs-section",
+      "offset": 12,
+      "size": 9047428,
+      "sha256": "b616b6b2531b615e8dc61a736006d6b58b452edf108e810e68b968f85c9a3e5e",
+      "attributes": {
+        "type": "firmware-volume-image",
+        "typeCode": "0x17"
+      }
+    },
+    {
+      "id": "0.1.18.0.1.0",
+      "parent": "0.1.18.0.1",
+      "kind": "volume",
+      "format": "uefi-volume",
+      "offset": 4,
+      "size": 9047424,
+      "sha256": "31305fdb31c6dc75933092aba315c58ae278e50123de806dcf2bb92df89d68af",
+      "attributes": {
+        "attributes": "0x0004feff",
+        "blockMap": [
+          {
+            "count": 141366,
+            "size": 64
+          }
+        ],
+        "fileSystem": "8C8CE578-8A3D-4F1C-9935-896185C32DD3",
+        "fileSystemName": "ffs2",
+        "revision": 2,
+        "volumeLength": 9047424,
+        "volumeName": "64074AFE-340A-4BE6-94BA-91B5B4D0F71E"
+      }
+    },
+    {
+      "id": "0.1.18.0.1.0.39",
+      "parent": "0.1.18.0.1.0",
+      "kind": "file",
+      "format": "ffs-file",
+      "name": "Shell",
+      "offset": 4989328,
+      "size": 860232,
+      "sha256": "c4072642c86fb3420d0a4473cbb4adc673ad34cadce1169953282de1ff8121aa",
+      "attributes": {
+        "attributes": "0x00",
+        "guid": "7C04A583-9E3E-4F1C-AD65-E05268D0B4D1",
+        "state": "data-valid",
+        "type": "application",
+        "typeCode": "0x09"
+      }
+    },
+    {
+      "id": "0.1.18.0.1.0.39.0",
+      "parent": "0.1.18.0.1.0.39",
+      "kind": "section",
+      "format": "ffs-section",
+      "offset": 24,
+      "size": 16,
+      "sha256": "17fec8159d767925601740057b4fe1fd67ea52e5590faf446ed70741406cab89",
+      "attributes": {
+        "type": "user-interface",
+        "typeCode": "0x15",
+        "userInterfaceName": "Shell"
+      }
+    },
+    {
+      "id": "0.1.18.0.1.0.39.1",
+      "parent": "0.1.18.0.1.0.39",
+      "kind": "section",
+      "format": "ffs-section",
+      "offset": 40,
+      "size": 28,
+      "sha256": "d68a07a5e2cb1d6f56743a624c7fa93663938f921466651ae79ef5b83d7d7ab7",
+      "attributes": {
+        "type": "raw",
+        "typeCode": "0x19"
+      }
+    },
+    {
+      "id": "0.1.18.0.1.0.39.1.0",
+      "parent": "0.1.18.0.1.0.39.1",
+      "kind": "blob",
+      "format": "unknown",
+      "offset": 4,
+      "size": 24,
+      "sha256": "4909ac98df6f5f1d9ca2a410dd42bb6e1e0d5b13bea3af3c5836721cc976f32f"
+    },
+    {
+      "id": "0.1.18.0.1.0.39.2",
+      "parent": "0.1.18.0.1.0.39",
+      "kind": "section",
+      "format": "ffs-section",
+      "offset": 68,
+      "size": 860164,
+      "sha256": "a1e340e8392564a0907584d01a9133b6e30a05a87ad916966efeaae7e3f45cfe",
+      "attributes": {
+        "type": "pe32",
+        "typeCode": "0x10"
+      }
+    },
+    {
+      "id": "0.1.18.0.1.0.39.2.0",
+      "parent": "0.1.18.0.1.0.39.2",
+      "kind": "blob",
+      "format": "pe",
+      "name": "Shell",
+      "offset": 4,
+      "size": 860160,
+      "sha256": "8b8d8db7ec7282afacfaa913358d68df1559a5ac94bafdb0d03467466c2455f9",
+      "attributes": {
+        "debugPath": "/build/edk2-Y5IMbl/edk2-2024.02/Build/ArmVirtQemu-AARCH64/RELEASE_GCC5/AARCH64/ShellPkg/Application/Shell/Shell/DEBUG/Shell.dll",
+        "imageType": "pe32+",
+        "machine": "aarch64",
+        "machineCode": "0xaa64",
+        "sections": [
+          ".text",
+          ".data",
+          ".reloc"
+        ],
+        "subsystem": "efi-application",
+        "subsystemCode": 10
+      }
+    },
+    {
+      "id": "0.1.18.0.1.0.64",
+      "parent": "0.1.18.0.1.0",
+      "kind": "file",
+      "format": "ffs-file",
+      "name": "UefiPxeBcDxe",
+      "offset": 7040128,
+      "size": 65834,
+      "sha256": "33f04d67942a7e18135f5f5ca1e400beda10bbb97ba95660ebeeaa419d4d3fa9",
+      "attributes": {
+        "attributes": "0x00",
+        "guid": "B95E9FDA-26DE-48D2-8807-1F9107AC5E3A",
+        "state": "data-valid",
+        "type": "driver",
+        "typeCode": "0x07"
+      }
+    },
+    {
+      "id": "0.1.18.0.1.0.64.0",
+      "parent": "0.1.18.0.1.0.64",
+      "kind": "section",
+      "format": "ffs-section",
+      "offset": 24,
+      "size": 238,
+      "sha256": "49c9399a15f73e2b9a3ecf3d9fbebe779bad35fa08f039f7e03454a061078da2",
+      "attributes": {
+        "expression": [
+          "PUSH E11FACA0-4710-4C8E-A7A2-01BAA2591B4C",
+          "PUSH 665E3FF6-46CC-11D4-9A38-0090273FC14D",
+          "PUSH 26BACCB1-6F42-11D4-BCE7-0080C73C8881",
+          "PUSH 26BACCB2-6F42-11D4-BCE7-0080C73C8881",
+          "PUSH 1DA97072-BDDC-4B30-99F1-72A0B56FFF2A",
+          "PUSH 27CFAC87-46CC-11D4-9A38-0090273FC14D",
+          "PUSH 27CFAC88-46CC-11D4-9A38-0090273FC14D",
+          "PUSH B7DFB4E1-052F-449F-87BE-9818FC91B733",
+          "PUSH A46423E3-4617-49F1-B9FF-D1BFA9115839",
+          "PUSH 26BACCB3-6F42-11D4-BCE7-0080C73C8881",
+          "PUSH 6441F818-6362-4E44-B570-7DBA31DD2453",
+          "PUSH 1E5668E2-8481-11D4-BCF1-0080C73C8881",
+          "PUSH 665E3FF5-46CC-11D4-9A38-0090273FC14D",
+          "AND",
+          "AND",
+          "AND",
+          "AND",
+          "AND",
+          "AND",
+          "AND",
+          "AND",
+          "AND",
+          "AND",
+          "AND",
+          "AND",
+          "END"
+        ],
+        "type": "dxe-depex",
+        "typeCode": "0x13"
+      }
+    },
+    {
+      "id": "0.1.18.0.1.0.64.1",
+      "parent": "0.1.18.0.1.0.64",
+      "kind": "section",
+      "format": "ffs-section",
+      "offset": 264,
+      "size": 65540,
+      "sha256": "db56273f844e37bfe919e3fc32a7928a7f28ee4fcb786a48447ebe76f7014070",
+      "attributes": {
+        "type": "pe32",
+        "typeCode": "0x10"
+      }
+    },
+    {
+      "id": "0.1.18.0.1.0.64.1.0",
+      "parent": "0.1.18.0.1.0.64.1",
+      "kind": "blob",
+      "format": "pe",
+      "name": "UefiPxeBcDxe",
+      "offset": 4,
+      "size": 65536,
+      "sha256": "cba3b40958520f61ef0cc352e3785098ea25516f0175d07d62d491f5d2e60817",
+      "attributes": {
+        "debugPath": "/build/edk2-Y5IMbl/edk2-2024.02/Build/ArmVirtQemu-AARCH64/RELEASE_GCC5/AARCH64/NetworkPkg/UefiPxeBcDxe/UefiPxeBcDxe/DEBUG/UefiPxeBcDxe.dll",
+        "imageType": "pe32+",
+        "machine": "aarch64",
+        "machineCode": "0xaa64",
+        "sections": [
+          ".text",
+          ".data",
+          ".reloc"
+        ],
+        "subsystem": "efi-boot-service-driver",
+        "subsystemCode": 11
+      }
+    },
+    {
+      "id": "0.1.18.0.1.0.64.2",
+      "parent": "0.1.18.0.1.0.64",
+      "kind": "section",
+      "format": "ffs-section",
+      "offset": 65804,
+      "size": 30,
+      "sha256": "8dd0ba6f92156f558826f0e4a048cf2ac9f2dc51a722d9923aee179578b2b465",
+      "attributes": {
+        "type": "user-interface",
+        "typeCode": "0x15",
+        "userInterfaceName": "UefiPxeBcDxe"
+      }
+    }
+  ],
+  "identities": [
+    {
+      "node": "0.1.18.0.1.0.39",
+      "subject": "module",
+      "name": "Shell",
+      "version": "edk2-2024.02",
+      "group": "ShellPkg",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "source": "debug-path",
+          "technique": "binary-analysis",
+          "confidence": 0.9,
+          "value": "/build/edk2-Y5IMbl/edk2-2024.02/Build/ArmVirtQemu-AARCH64/RELEASE_GCC5/AARCH64/ShellPkg/Application/Shell/Shell/DEBUG/Shell.dll"
+        },
+        {
+          "source": "ui-section",
+          "technique": "manifest-analysis",
+          "confidence": 0.6,
+          "value": "Shell"
+        },
+        {
+          "source": "guid-database",
+          "technique": "hash-comparison",
+          "confidence": 0.5,
+          "value": "7C04A583-9E3E-4F1C-AD65-E05268D0B4D1 is Shell (UEFI_APPLICATION, ShellPkg/Application/Shell/Shell.inf) in edk2-stable201903 to edk2-stable202611"
+        },
+        {
+          "source": "guid-database",
+          "technique": "hash-comparison",
+          "confidence": 0.5,
+          "value": "7C04A583-9E3E-4F1C-AD65-E05268D0B4D1 is Shell (UEFI_APPLICATION, ShellBinPkg/MinUefiShell/MinUefiShell.inf) in edk2-stable201903 to edk2-stable201903"
+        },
+        {
+          "source": "guid-database",
+          "technique": "hash-comparison",
+          "confidence": 0.5,
+          "value": "7C04A583-9E3E-4F1C-AD65-E05268D0B4D1 is Shell (UEFI_APPLICATION, ShellBinPkg/UefiShell/UefiShell.inf) in edk2-stable201903 to edk2-stable201903"
+        },
+        {
+          "source": "pe-header",
+          "technique": "binary-analysis",
+          "confidence": 0.1,
+          "value": "aarch64 efi-application"
+        }
+      ]
+    },
+    {
+      "node": "0.1.18.0.1.0.64",
+      "subject": "module",
+      "name": "UefiPxeBcDxe",
+      "version": "edk2-2024.02",
+      "group": "NetworkPkg",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "source": "debug-path",
+          "technique": "binary-analysis",
+          "confidence": 0.9,
+          "value": "/build/edk2-Y5IMbl/edk2-2024.02/Build/ArmVirtQemu-AARCH64/RELEASE_GCC5/AARCH64/NetworkPkg/UefiPxeBcDxe/UefiPxeBcDxe/DEBUG/UefiPxeBcDxe.dll"
+        },
+        {
+          "source": "ui-section",
+          "technique": "manifest-analysis",
+          "confidence": 0.6,
+          "value": "UefiPxeBcDxe"
+        },
+        {
+          "source": "guid-database",
+          "technique": "hash-comparison",
+          "confidence": 0.5,
+          "value": "B95E9FDA-26DE-48D2-8807-1F9107AC5E3A is UefiPxeBcDxe (UEFI_DRIVER, NetworkPkg/UefiPxeBcDxe/UefiPxeBcDxe.inf) in edk2-stable201903 to edk2-stable202611"
+        },
+        {
+          "source": "pe-header",
+          "technique": "binary-analysis",
+          "confidence": 0.1,
+          "value": "aarch64 efi-boot-service-driver"
+        }
+      ]
+    }
+  ],
+  "sboms": [],
+  "diagnostics": [],
+  "stats": {
+    "complete": true,
+    "nodes": 566,
+    "decodedBytes": 9047440,
+    "entryBytes": 0,
+    "formats": {
+      "composite": 1,
+      "ffs-file": 118,
+      "ffs-section": 306,
+      "padding": 2,
+      "pe": 99,
+      "te": 10,
+      "uefi-volume": 2,
+      "unknown": 28
+    },
+    "diagnostics": {}
+  }
+}

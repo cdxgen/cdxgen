@@ -20,6 +20,12 @@ cdxgen /absolute/path/to/rootfs -t rootfs -o bom.json --bom-audit --bom-audit-ca
 # Generate and audit a host HBOM with the built-in HBOM rule packs
 cdxgen -t hbom -o hbom.json --bom-audit .
 
+# Generate and audit the BOM of a firmware image
+cdxgen -t firmware -o firmware.json --bom-audit /absolute/path/to/firmware.bin
+
+# Audit a saved firmware BOM
+cdx-audit --bom firmware.json --direct-bom-audit --categories firmware
+
 # Generate and audit an AI/ML BOM with the preferred AI-BOM alias
 cdxgen -r --include-formulation -o aibom.json --bom-audit --bom-audit-categories ai-bom .
 
@@ -99,6 +105,7 @@ The categories that work best in dry-run mode are the formulation-centric ones:
 - `scala-compliance`
 - `rusi-security`
 - `kosi-security`
+- `firmware-security` (only FWS-007, since a dry run does not read the image)
 - `hbom-security`
 - `hbom-performance`
 - `hbom-compliance`
@@ -192,6 +199,8 @@ Passing both trusted switches together is invalid and causes cdxgen to exit with
 HBOM-only runs are intentionally different: when `projectType` is `hbom`/`hardware` (or you use the dedicated `hbom` command), cdxgen skips the predictive dependency audit entirely and defaults the audit categories to `hbom-security,hbom-performance,hbom-compliance`.
 
 When you also pass `--include-runtime`, cdxgen keeps the same predictive-audit skip behavior but extends the default categories to `hbom-security,hbom-performance,hbom-compliance,host-topology`.
+
+For the project type `firmware` and its aliases `uefi`, `bios`, `rom` and `fw`, the default audit category is `firmware-security`.
 
 ## Built-in rule categories
 
@@ -742,6 +751,8 @@ You can also use the alias `hbom` with `--bom-audit-categories` to enable the fu
 | HBS-004 | medium   | HBOM exposes raw hardware identifiers                          |
 | HBS-005 | high     | External expansion bus reports permissive security posture     |
 | HBS-006 | medium   | HBOM exposes raw cellular or subscriber identifiers            |
+| HBS-007 | medium   | Network boot is tried before the installed system |
+| HBS-008 | low      | Network boot is active as a fallback |
 
 Typical reviewer actions:
 
@@ -812,6 +823,38 @@ Windows HBOMs are covered by the same packs, driven by the properties the Window
 - HBC-004 and HBC-007 advice names the Windows recovery steps: a local or elevated session, and `--privileged` from an elevated prompt for BitLocker, TPM and reliability data.
 - HBC-008 (`fwupdmgr`) and the EDID and DRM ids behind HBC-010 stay Linux-only: Windows has no such command whose absence could be reported.
 - HMX-003 does not fire on a Windows host view whose drive-letter volumes link to the osquery `logical_drives` rows.
+
+### `firmware-security`: Firmware image review
+
+Rules that evaluate the BOM of a firmware image, as `cdxgen -t firmware` writes it (see [Firmware SBOMs](FIRMWARE.md)). `cdxgen -t firmware --bom-audit` runs this category by default, and `firmware` is an alias of it for `--bom-audit-categories` and `cdx-audit --categories`.
+
+| Rule    | Severity | Description                                                                 |
+| ------- | -------- | --------------------------------------------------------------------------- |
+| FWS-001 | low      | The network boot stack (PXE, HTTP boot or iPXE) is present                  |
+| FWS-002 | medium   | Modules come from a DEBUG or NOOPT build                                    |
+| FWS-003 | medium   | The UEFI Shell, or a test or diagnostic application, is present             |
+| FWS-004 | high     | An update capsule has a payload without a signature                         |
+| FWS-005 | high     | The digest in a signature differs from the digest of the signed content     |
+| FWS-006 | low      | The image has software and no embedded SBOM                                 |
+| FWS-007 | low      | Part of the image was not read, so the BOM is incomplete                    |
+| FWS-008 | high     | An embedded Linux filesystem starts a telnet server or a network shell      |
+| FWS-009 | medium   | The root directory of a filesystem is world-writable                        |
+| FWS-010 | critical | The Secure Boot PK or KEK is a known test key (PKfail, CVE-2024-8105)       |
+| FWS-011 | low      | Microsoft certificates of 2011 are present without their 2023 replacements  |
+| FWS-012 | medium   | A trusted Secure Boot certificate has a short RSA key or a SHA-1 signature  |
+
+Each rule reports one finding for each image and names at most twelve of the parts it is about. The rules with severity `low` give information and do not claim a weakness: a finding that the network stack is present does not say that the modules in it are vulnerable.
+
+How to read the results:
+
+- FWS-004 reads update capsules only. Modules inside a volume, coreboot images and raw flash images are normally not signed one by one, so a missing signature there is not reported.
+- FWS-005 compares digests. cdxgen does not verify the signatures of an image, so a signature without a finding is not proven to be valid.
+- FWS-007 also limits the other rules. Where part of an image was not read, the absence of a finding proves nothing. `.firmware` in `cdxi` shows which part it was.
+- FWS-010 compares the subject and the SHA-256 fingerprint of a certificate with the list in [`data/firmware-test-keys.json`](https://github.com/cdxgen/cdxgen/blob/master/data/firmware-test-keys.json), which names a public source for each entry. A test key that is not in the list is not found.
+- FWS-011 is about dates that have passed: the certificates ended between June and October 2026. Firmware does not check these dates at boot, so systems keep starting. They need the 2023 certificates for boot loaders and database updates that are signed with the new keys.
+- FWS-012 leaves out `dbx`, whose certificates are refused and not trusted. No rule judges whether `dbx` is up to date, because the current list is not part of cdxgen.
+
+The rules refer to NIST SP 800-53 (`nist-800-53`), to the firmware resiliency guidelines NIST SP 800-193 (`nist-800-193`), and to Annex I of the EU Cyber Resilience Act (`eu-cra`).
 
 ### `rootfs-hardening`: Offline host and golden-image hardening review
 

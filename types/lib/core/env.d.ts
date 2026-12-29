@@ -186,6 +186,7 @@ export declare const PROJECT_TYPE_ALIASES: {
     blood: string[];
     gleam: string[];
     caxa: string[];
+    firmware: string[];
     asar: string[];
     "vscode-extension": string[];
     "chrome-extension": string[];

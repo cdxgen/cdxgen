@@ -1,0 +1,129 @@
+             **********
+             * WHENCE *
+             **********
+
+This file attempts to document the origin and licensing information,
+if known, for each piece of firmware distributed for use with the Linux
+kernel.
+
+--------------------------------------------------------------------------
+
+Driver: advansys - AdvanSys SCSI
+
+File: advansys/mcode.bin
+File: advansys/3550.bin
+File: advansys/38C0800.bin
+File: advansys/38C1600.bin
+
+Licence: Redistributable. See LICENCE.advansys for details
+SPDX-License-Identifier: LicenseRef-LICENCE.advansys
+
+Found in hex form in kernel source.
+
+
+--------------------------------------------------------------------------
+
+Driver: emi26 - EMI 2|6 USB Audio interface
+
+File: emi26/bitstream.fw
+Version: 1.1.1.131
+Info: DATE=2001dec06
+
+File: emi26/firmware.fw
+Version: 1.0.2.916
+Info: DATE=12.02.2002
+
+File: emi26/loader.fw
+
+Converted from Intel HEX files, used in our binary representation of ihex.
+
+Licence: Redistributable. See LICENCE.emi26 for details
+SPDX-License-Identifier: LicenseRef-LICENCE.emi26
+
+--------------------------------------------------------------------------
+
+Driver: cxgb3 - Chelsio Terminator 3 1G/10G Ethernet adapter
+
+File: cxgb3/t3b_psram-1.1.0.bin
+File: cxgb3/t3c_psram-1.1.0.bin
+File: cxgb3/t3fw-7.0.0.bin
+File: cxgb3/t3fw-7.1.0.bin
+File: cxgb3/t3fw-7.4.0.bin
+File: cxgb3/t3fw-7.10.0.bin
+File: cxgb3/t3fw-7.12.0.bin
+
+Licence: GPLv2 or OpenIB.org BSD license, no source visible
+SPDX-License-Identifier: GPL-2.0-only OR BSD-2-Clause
+
+
+--------------------------------------------------------------------------
+
+Driver: cxgb3 - Chelsio Terminator 3 1G/10G Ethernet adapter
+
+File: cxgb3/ael2005_opt_edc.bin
+File: cxgb3/ael2005_twx_edc.bin
+File: cxgb3/ael2020_twx_edc.bin
+
+Licence: Redistributable. See LICENCE.cxgb3 for details
+SPDX-License-Identifier: LicenseRef-LICENCE.cxgb3
+
+Found in hex form in kernel source.
+
+
+--------------------------------------------------------------------------
+
+
+Driver: iwlwifi - Intel Wireless Wifi
+
+File: intel/iwlwifi/iwlwifi-3945-2.ucode
+Link: iwlwifi-3945-2.ucode -> intel/iwlwifi/iwlwifi-3945-2.ucode
+Version: 15.32.2.9
+
+File: intel/iwlwifi/iwlwifi-4965-2.ucode
+Link: iwlwifi-4965-2.ucode -> intel/iwlwifi/iwlwifi-4965-2.ucode
+Version: 228.61.2.24
+
+File: intel/iwlwifi/iwlwifi-5000-5.ucode
+Link: iwlwifi-5000-5.ucode -> intel/iwlwifi/iwlwifi-5000-5.ucode
+
+Licence: Redistributable. See LICENCE.iwlwifi_firmware for details
+SPDX-License-Identifier: LicenseRef-LICENCE.iwlwifi_firmware
+
+--------------------------------------------------------------------------
+
+Driver: brcmfmac - Broadcom 802.11n fullmac wireless LAN driver.
+
+File: brcm/bcm4329-fullmac-4.bin
+File: brcm/brcmfmac43236b.bin
+File: brcm/brcmfmac4329-sdio.bin
+File: brcm/brcmfmac4330-sdio.bin
+File: brcm/brcmfmac4334-sdio.bin
+File: brcm/brcmfmac4335-sdio.bin
+File: brcm/brcmfmac43241b0-sdio.bin
+File: brcm/brcmfmac43241b4-sdio.bin
+File: brcm/brcmfmac43241b5-sdio.bin
+File: brcm/brcmfmac43242a.bin
+File: brcm/brcmfmac43143.bin
+
+Licence: GPLv2. See GPL-2.0 for details.
+SPDX-License-Identifier: GPL-2.0-only
+
+--------------------------------------------------------------------------
+
+Driver: microcode_amd - AMD CPU Microcode Update Driver for Linux
+
+RawFile: amd-ucode/microcode_amd.bin
+Version: 2013-07-10
+RawFile: amd-ucode/microcode_amd_fam15h.bin
+Version: 2018-05-24
+RawFile: amd-ucode/microcode_amd_fam16h.bin
+Version: 2014-10-28
+RawFile: amd-ucode/microcode_amd_fam17h.bin
+Version: 2024-11-21
+RawFile: amd-ucode/microcode_amd_fam19h.bin
+Version: 2025-10-27
+RawFile: amd-ucode/microcode_amd_fam1ah.bin
+
+License: Redistributable. See LICENSE.amd-ucode for details
+SPDX-License-Identifier: LicenseRef-LICENSE.amd-ucode
+

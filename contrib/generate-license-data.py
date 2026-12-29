@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+import gzip
 import os
 import json
 import re
@@ -131,17 +132,16 @@ def main():
             "homepage_url": ref.get("homepage_url")
         }
         
-    db_path = DATA_DIR / "license-db.json"
-    with open(db_path, "w") as f:
-        # One license per line without indentation: JSR limits the package to 20 MiB.
-        f.write("{\n")
-        f.write(
-            ",\n".join(
-                f"{json.dumps(key)}:{json.dumps(entry, separators=(',', ':'))}"
-                for key, entry in license_db.items()
-            )
-        )
-        f.write("\n}\n")
+    db_path = DATA_DIR / "license-db.json.gz"
+    # One license per line. JSR limits the package to 20 MiB, so the file is compressed.
+    rows = ",\n".join(
+        f"{json.dumps(key)}:{json.dumps(entry, separators=(',', ':'))}"
+        for key, entry in license_db.items()
+    )
+    # A zero mtime and a fixed OS byte keep the header the same on every run and platform.
+    compressed = bytearray(gzip.compress(f"{{\n{rows}\n}}\n".encode(), 9, mtime=0))
+    compressed[9] = 3
+    db_path.write_bytes(compressed)
     print(f"Wrote {db_path}")
     
     # 3. Build license-aliases.json

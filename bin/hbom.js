@@ -165,6 +165,7 @@ const options = {
   print: args.print,
   privileged: args.privileged,
   exportProto: args.exportProto,
+  firmwareImageBoms: args.firmwareImageBoms,
   protoBinFile: resolve(args.protoBinFile),
   projectType: [requestedTypes[0]],
   sensitive: args.sensitive,

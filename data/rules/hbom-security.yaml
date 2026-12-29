@@ -246,3 +246,146 @@
       "ownNumbers": $prop($, 'cdx:hbom:ownNumbers'),
       "identifierPolicy": $firstNonEmpty($prop($, 'cdx:hbom:identifierPolicy'), $prop(metadata.component, 'cdx:hbom:identifierPolicy'))
     }
+
+# HBS-007 and HBS-008 report the same setting at two severities. The part they
+# share is the anchored `variables` of the first one:
+#   entries   function: the active network entries of a firmware component, in
+#             boot order. An entry is a JSON text, and a quote inside a
+#             description is escaped there, so the patterns only match keys.
+#   describe  function: the finding for a component and some of its entries
+#
+# The properties come from cdx-hbom on Linux hosts. One that is missing means
+# that the answer is not known, so a rule only fires on a value of `true`. The
+# comments of BOM-Links to firmware images are written by
+# lib/inventory/firmwareHostLink.js.
+- id: HBS-007
+  name: "Network boot is tried before the installed system"
+  description: "An active network boot entry comes before the entry that the host booted from, or is that entry. The firmware network stack then handles data from the network on every boot, before an operating system and its protections run."
+  severity: medium
+  category: hbom-security
+  dry-run-support: full
+  standards:
+    nist-800-53:
+      - "CM-7 Least Functionality"
+  variables: &network-boot
+    entries: |
+      function($component) {
+        $append([], $propValues($component, 'cdx:hbom:bootEntry')[
+          $contains($, /"active":\s*true/) and $contains($, /"class":\s*"network-/)
+        ].{
+          "number": $match($, /"number":\s*"([0-9A-Fa-f]{4})"/)[0].groups[0],
+          "description": $match($, /"description":\s*"((?:[^"\x5c]|\x5c.)*)"/)[0].groups[0],
+          "order": $safeNumber($match($, /"order":\s*(\d{1,5})/)[0].groups[0]),
+          "ip": $replace($safeStr($match($, /"ipVersions":\s*\[([^\]]*)\]/)[0].groups[0]), /"/, '')
+        })^($exists(order) ? order : 100000)
+      }
+    describe: |
+      function($component, $listed) {
+        (
+          $labels := $append([], $listed.(
+            "'" & $substring($firstNonEmpty(description, 'no description'), 0, 100) & "' (Boot"
+              & $firstNonEmpty(number, ' number unknown') & ', '
+              & $firstNonEmpty($join($split(ip, /\s*,\s*/), ' and '), 'IP version not stated') & ')'
+          ));
+          $versions := $firstNonEmpty($prop($component, 'cdx:hbom:networkBootIpVersions'), 'not stated');
+          $guid := $prop($component, 'cdx:hbom:esrtGuid');
+          $esrtVersion := $prop($component, 'cdx:hbom:esrtVersion');
+          $comments := $append([], $component.externalReferences[
+            type = 'bom' and $startsWith(url, 'urn:cdx:') and $startsWith(comment, 'Firmware image ')
+          ].comment);
+          $ordered := $append(
+            $comments[$contains($, 'The host runs the same version')],
+            $comments[$not($contains($, 'The host runs the same version'))]
+          );
+          {
+            "bom-ref": $component.`bom-ref`,
+            "purl": $component.purl,
+            "name": $component.name,
+            "entryText": $count($labels) > 0
+              ? $join($labels[[0..5]], ', ') & ($count($labels) > 6 ? ' and ' & ($count($labels) - 6) & ' more' : '')
+              : 'entries not listed in the HBOM, IP versions: ' & $versions,
+            "firmwareText": $join($append([
+              $join($append([], [$component.manufacturer.name, $firstNonEmpty($component.name, 'unnamed'), $component.version]), ' '),
+              $guid ? 'ESRT GUID ' & $guid : 'no ESRT GUID recorded'
+            ], $esrtVersion ? 'ESRT version ' & $esrtVersion : []), ', '),
+            "imageText": $count($ordered) > 0
+              ? ' ' & $join($ordered[[0..1]].$substring($, 0, 1500), ' ') & ($count($ordered) > 2 ? ' ' & ($count($ordered) - 2) & ' more firmware images are linked.' : '')
+              : '',
+            "details": {
+              "bootCurrent": $prop($component, 'cdx:hbom:bootCurrent'),
+              "bootOrder": $prop($component, 'cdx:hbom:bootOrder'),
+              "networkBootIpVersions": $prop($component, 'cdx:hbom:networkBootIpVersions'),
+              "activeNetworkEntries": $append([], $entries($component).number),
+              "firmwareVersion": $component.version,
+              "esrtGuid": $guid,
+              "esrtVersion": $esrtVersion,
+              "firmwareImages": $append([], $component.externalReferences[
+                type = 'bom' and $startsWith(url, 'urn:cdx:') and $startsWith(comment, 'Firmware image ')
+              ].url)
+            }
+          }
+        )
+      }
+  condition: |
+    components[
+      type = 'firmware'
+      and $safeStr($prop($, 'cdx:hbom:networkBootActive')) = 'true'
+      and (
+        $safeStr($prop($, 'cdx:hbom:networkBootBeforeCurrent')) = 'true'
+        or $safeStr($prop($, 'cdx:hbom:networkBootCurrent')) = 'true'
+      )
+    ].(
+      $current := $prop($, 'cdx:hbom:bootCurrent');
+      $position := $append([], $split($safeStr($prop($, 'cdx:hbom:bootOrder')), /\s*,\s*/));
+      $before := $count($position[$ = $current]) > 0
+        ? $filter($position, function($number, $index) { $not($current in $position[[0..$index]]) })
+        : [];
+      $first := $entries($)[number in $before or number = $current];
+      $merge([$describe($, $first), {
+        "situation": $safeStr($prop($, 'cdx:hbom:networkBootCurrent')) = 'true'
+          ? 'This host booted from the network'
+          : 'The firmware tries network boot before the entry that this host booted from'
+      }])
+    )
+  location: |
+    { "bomRef": $firstNonEmpty(`bom-ref`, bom.serialNumber) }
+  message: "{{ situation }}: {{ entryText }}. Firmware: {{ firmwareText }}.{{ imageText }}"
+  mitigation: "Turn off network boot in the firmware settings where it is not needed, or put the disk first. Look up the firmware version and the ESRT GUID in the advisories of the manufacturer. This finding is about the boot order and does not say that the firmware is vulnerable."
+  evidence: |
+    details
+
+- id: HBS-008
+  name: "Network boot is active as a fallback"
+  description: "The boot order has an active network boot entry that does not come before the entry that the host booted from. The firmware reaches it when the earlier entries fail, or when somebody selects it."
+  severity: low
+  category: hbom-security
+  dry-run-support: full
+  standards:
+    nist-800-53:
+      - "CM-7 Least Functionality"
+  variables: *network-boot
+  condition: |
+    components[
+      type = 'firmware'
+      and $safeStr($prop($, 'cdx:hbom:networkBootActive')) = 'true'
+      and $safeStr($prop($, 'cdx:hbom:networkBootBeforeCurrent')) != 'true'
+      and $safeStr($prop($, 'cdx:hbom:networkBootCurrent')) != 'true'
+    ].(
+      $active := $entries($);
+      $listed := $active[$exists(order)];
+      $orderKnown := $hasProp($, 'cdx:hbom:bootOrder');
+      $orderKnown and $count($active) > 0 and $count($listed) = 0 ? undefined : $merge([
+        $describe($, $orderKnown ? $listed : $active),
+        {
+          "situation": $safeStr($prop($, 'cdx:hbom:networkBootBeforeCurrent')) = 'false'
+            ? 'Network boot is active later in the boot order than the entry that this host booted from'
+            : 'Network boot is active, and its place relative to the entry that this host booted from is not known'
+        }
+      ])
+    )
+  location: |
+    { "bomRef": $firstNonEmpty(`bom-ref`, bom.serialNumber) }
+  message: "{{ situation }}: {{ entryText }}. Firmware: {{ firmwareText }}.{{ imageText }}"
+  mitigation: "This is information about the boot order and does not say that the firmware is vulnerable. Turn off network boot in the firmware settings where it is not needed, and look up the firmware version and the ESRT GUID in the advisories of the manufacturer."
+  evidence: |
+    details

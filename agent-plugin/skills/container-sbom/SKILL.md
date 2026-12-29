@@ -1,6 +1,6 @@
 ---
 name: container-sbom
-description: Generates CycloneDX BOMs for container images, OCI archives, mounted root filesystems, Electron ASAR archives, caxa executables, binaries, and Kubernetes or Dockerfile manifests using OWASP cdxgen post-build scanning. Use when asked to scan a Docker or OCI image, produce an SBOM for a container or golden image, inventory a rootfs, audit a packaged Electron app, or analyse Dockerfiles and Kubernetes manifests.
+description: Generates CycloneDX BOMs for container images, OCI archives, mounted root filesystems, Electron ASAR archives, caxa executables, binaries, firmware images (UEFI, BIOS, coreboot, embedded Linux), and Kubernetes or Dockerfile manifests using OWASP cdxgen post-build scanning. Use when asked to scan a Docker or OCI image, produce an SBOM for a container or golden image, inventory a rootfs, audit a packaged Electron app, describe a firmware or BIOS image file, or analyse Dockerfiles and Kubernetes manifests.
 ---
 
 # Container, image, and binary BOMs
@@ -62,6 +62,21 @@ cdxgen /absolute/path/to/rootfs -t rootfs \
 
 The `rootfs-hardening` category checks repository trust, privileged helpers, and
 service drift offline.
+
+## Firmware images
+
+```bash
+cdxgen -t firmware -o /absolute/path/to/bom.json --bom-audit /absolute/path/to/firmware.bin
+```
+
+The types `uefi`, `bios`, `rom` and `fw` are aliases. The input is an image
+file or a directory of them: a UEFI or coreboot ROM, an update capsule, or the
+image of an embedded Linux device. `--bom-audit` runs the `firmware-security`
+rules by default. Explore the result in `cdxi` with `.firmware`,
+`.firmwaremodules`, `.firmwaresboms` and `.firmwarekeys`.
+
+Check `cdx:firmware:complete` on the image before saying that something is
+absent. When it is `false`, part of the image was not read.
 
 ## What container and rootfs scans include beyond packages
 
@@ -153,7 +168,8 @@ cdxgen -t oci myimage:latest \
 ```
 
 Relevant categories here: `container-risk`, `rootfs-hardening`,
-`asar-archive`, `package-integrity`, `dependency-source`. See `bom-audit`.
+`firmware-security`, `asar-archive`, `package-integrity`,
+`dependency-source`. See `bom-audit`.
 
 ## Practical notes
 

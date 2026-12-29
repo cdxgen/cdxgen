@@ -1,0 +1,278 @@
+{
+ "schema": "romi/1",
+ "romi": {
+  "version": "4.8.0",
+  "databases": {
+   "edk2Guids": "edk2-stable201903..edk2-stable202611, 782 entries"
+  }
+ },
+ "input": {
+  "name": "cb.rom",
+  "size": 8388608,
+  "sha256": "0922aec5f9ffce9257365038d37be9c9d594ebb55db2c7a4d8834c2e90532d0b"
+ },
+ "nodes": [
+  {
+   "id": "0",
+   "kind": "image",
+   "format": "fmap",
+   "size": 8388608,
+   "sha256": "0922aec5f9ffce9257365038d37be9c9d594ebb55db2c7a4d8834c2e90532d0b",
+   "attributes": {
+    "areaCount": 4,
+    "base": "0xff800000",
+    "fmapName": "FLASH",
+    "fmapOffset": 262144,
+    "fmapVersion": "1.1"
+   }
+  },
+  {
+   "id": "0.0",
+   "parent": "0",
+   "kind": "region",
+   "format": "fmap-area",
+   "name": "BIOS",
+   "offset": 0,
+   "size": 8388608,
+   "sha256": "0922aec5f9ffce9257365038d37be9c9d594ebb55db2c7a4d8834c2e90532d0b",
+   "attributes": {
+    "flagNames": [],
+    "flags": "0x0000",
+    "flashOffset": "0x0"
+   }
+  },
+  {
+   "id": "0.0.2",
+   "parent": "0.0",
+   "kind": "volume",
+   "format": "cbfs",
+   "name": "COREBOOT",
+   "offset": 262656,
+   "size": 8125952,
+   "sha256": "ebe0e603e4172e884460901ecf8afecc0622870cf7802e76ec3237ac24c80d36",
+   "attributes": {
+    "corebootVersion": "24.02.01-518-g26c5df903750",
+    "fileCount": 13,
+    "flagNames": [],
+    "flags": "0x0000",
+    "flashOffset": "0x40200",
+    "gitRevision": "26c5df903750",
+    "mainboardPartNumber": "QEMU x86 q35/ich9",
+    "mainboardVendor": "Emulation"
+   }
+  },
+  {
+   "id": "0.0.2.10",
+   "parent": "0.0.2",
+   "kind": "image",
+   "format": "uswid",
+   "name": "sbom",
+   "offset": 1890688,
+   "size": 549,
+   "sha256": "ae65f644b0dfdc41e608677c860f9e9be467340a9d4a00ae40a342a59128b70e",
+   "attributes": {
+    "flags": "0x01",
+    "headerOffset": 1890624,
+    "headerSize": 24,
+    "headerVersion": 2,
+    "length": 549,
+    "payloadCompression": "zlib",
+    "payloadFormat": "coswid",
+    "payloadSize": 525,
+    "type": "raw",
+    "typeCode": "0x50"
+   }
+  },
+  {
+   "id": "0.0.2.10.0",
+   "parent": "0.0.2.10",
+   "kind": "blob",
+   "format": "coswid",
+   "offset": 24,
+   "size": 525,
+   "sha256": "fdc4278853a15d11e1fd39084fd97564a9fd6d70cc15a15eeb86f4f5afd2f7dc",
+   "compression": "zlib",
+   "decodedSize": 643,
+   "decodedSha256": "9bc60b7151c1dba23bb035205a41b70669b02ad589af8a7a23e8ccc8a0b68e86",
+   "attributes": {
+    "tagCount": 2
+   }
+  },
+  {
+   "id": "0.0.2.10.0.0",
+   "parent": "0.0.2.10.0",
+   "kind": "blob",
+   "format": "coswid",
+   "name": "HughskiColorHug",
+   "offset": 0,
+   "size": 551,
+   "sha256": "cf403af36fadb9b4a2ba255fca3b679ceaebc534c5b63b9ac84fa892218d1951",
+   "extractedTo": "sboms/0.0.2.10.0.0-HughskiColorHug.coswid",
+   "attributes": {
+    "softwareName": "HughskiColorHug",
+    "softwareVersion": "1.2.3",
+    "tagId": "acbd84ff-9898-4922-8ade-dd4bbe2e40ba"
+   }
+  },
+  {
+   "id": "0.0.2.10.0.1",
+   "parent": "0.0.2.10.0",
+   "kind": "blob",
+   "format": "coswid",
+   "name": "gcc",
+   "offset": 551,
+   "size": 92,
+   "sha256": "4dfd1818965e9015042bc6da42095f27678e645400a1ee3e34fd9307971c19e1",
+   "extractedTo": "sboms/0.0.2.10.0.1-gcc.coswid",
+   "attributes": {
+    "softwareName": "gcc",
+    "softwareVersion": "12.1.1",
+    "tagId": "077b4576-92f7-52fd-94eb-af9fc3d52c58"
+   }
+  }
+ ],
+ "identities": [
+  {
+   "node": "0.0.2",
+   "subject": "firmware",
+   "name": "coreboot",
+   "version": "24.02.01-518-g26c5df903750",
+   "confidence": 0.95,
+   "evidence": [
+    {
+     "source": "version-string",
+     "technique": "manifest-analysis",
+     "confidence": 0.95,
+     "value": "build_info COREBOOT_VERSION 24.02.01-518-g26c5df903750"
+    }
+   ]
+  }
+ ],
+ "sboms": [
+  {
+   "node": "0.0.2.10.0.0",
+   "format": "coswid",
+   "size": 551,
+   "sha256": "cf403af36fadb9b4a2ba255fca3b679ceaebc534c5b63b9ac84fa892218d1951",
+   "document": {
+    "corpus": true,
+    "entity": [
+     {
+      "entityName": "Hughski Limited",
+      "regId": "hughski.com",
+      "role": [
+       "tag-creator"
+      ]
+     },
+     {
+      "entityName": "Richard Hughes",
+      "regId": "hughsie.com",
+      "role": [
+       "distributor",
+       "licensor",
+       "maintainer",
+       "software-creator",
+       "aggregator"
+      ]
+     }
+    ],
+    "evidence": {
+     "date": "2023-09-15T12:34:56Z",
+     "deviceId": "this-machine"
+    },
+    "lang": "en-US",
+    "link": [
+     {
+      "href": "swid:077b4576-92f7-52fd-94eb-af9fc3d52c58",
+      "rel": -1,
+      "uswidRel": "compiler"
+     },
+     {
+      "href": "https://spdx.org/licenses/GPL-2.0-or-later.html",
+      "rel": -2,
+      "uswidRel": "license"
+     },
+     {
+      "href": "https://github.com/hughsie/colorhug-firmware",
+      "rel": "see-also"
+     },
+     {
+      "href": "swid:3aab57c3-5661-5731-800d-db5a7f0886c1",
+      "rel": "requires"
+     }
+    ],
+    "payload": {
+     "file": [
+      {
+       "fsName": "ColorHug1.efi",
+       "hash": {
+        "algorithm": "sha-256",
+        "value": "5525fbd0911b8dcbdc6f0c081ac27fd55b75d6d261c62fa05b9bdc0b72b481f6"
+       },
+       "size": 21
+      }
+     ]
+    },
+    "softwareMeta": [
+     {
+      "colloquialVersion": "b2ed6f1ed8587bf01a2951d74512a70f1a512d38",
+      "edition": "v2021+",
+      "generator": "uSWID",
+      "persistentId": "com.hughski.colorhug",
+      "product": "ColorHug",
+      "revision": "1.hughski",
+      "summary": "Open Source Display Colorimeter"
+     }
+    ],
+    "softwareName": "HughskiColorHug",
+    "softwareVersion": "1.2.3",
+    "tagId": "acbd84ff-9898-4922-8ade-dd4bbe2e40ba",
+    "tagVersion": 2,
+    "versionScheme": "multipartnumeric"
+   }
+  },
+  {
+   "node": "0.0.2.10.0.1",
+   "format": "coswid",
+   "size": 92,
+   "sha256": "4dfd1818965e9015042bc6da42095f27678e645400a1ee3e34fd9307971c19e1",
+   "document": {
+    "corpus": true,
+    "entity": [
+     {
+      "entityName": "Hughski Limited",
+      "regId": "hughski.com",
+      "role": [
+       "tag-creator"
+      ]
+     }
+    ],
+    "lang": "en-US",
+    "softwareMeta": [
+     {
+      "generator": "uSWID"
+     }
+    ],
+    "softwareName": "gcc",
+    "softwareVersion": "12.1.1",
+    "tagId": "077b4576-92f7-52fd-94eb-af9fc3d52c58",
+    "versionScheme": "semver"
+   }
+  }
+ ],
+ "diagnostics": [],
+ "stats": {
+  "complete": true,
+  "nodes": 7,
+  "decodedBytes": 14879171,
+  "entryBytes": 0,
+  "formats": {
+   "fmap": 1,
+   "fmap-area": 1,
+   "cbfs": 1,
+   "uswid": 1,
+   "coswid": 3
+  },
+  "diagnostics": {}
+ }
+}

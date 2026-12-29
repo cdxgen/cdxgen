@@ -1,0 +1,235 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "serialNumber": "urn:uuid:7c1f0a52-94f5-4a0b-9d0e-5b6a3f2e1c29",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-01-01T00:00:00Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "cdxgen",
+          "version": "14.0.0"
+        }
+      ]
+    },
+    "component": {
+      "type": "firmware",
+      "name": "example-V029.cap",
+      "bom-ref": "firmware:2929292929292929292929292929292929292929292929292929292929292929",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "2929292929292929292929292929292929292929292929292929292929292929"
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:firmware:kind",
+          "value": "image"
+        },
+        {
+          "name": "cdx:firmware:format",
+          "value": "uefi-capsule"
+        },
+        {
+          "name": "cdx:firmware:size",
+          "value": "16777216"
+        },
+        {
+          "name": "cdx:firmware:esrtGuid",
+          "value": "52BBF6BF-735D-4281-83ED-9F6848060100"
+        },
+        {
+          "name": "cdx:firmware:esrtVersion",
+          "value": "29"
+        },
+        {
+          "name": "cdx:firmware:moduleCount",
+          "value": "4"
+        },
+        {
+          "name": "cdx:firmware:networkStack",
+          "value": "present"
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "type": "firmware",
+      "name": "UEFI volume",
+      "bom-ref": "firmware:2929292929292929292929292929292929292929292929292929292929292929#0.0",
+      "properties": [
+        {
+          "name": "cdx:firmware:kind",
+          "value": "volume"
+        },
+        {
+          "name": "cdx:firmware:format",
+          "value": "uefi-volume"
+        },
+        {
+          "name": "cdx:firmware:path",
+          "value": "0.0"
+        },
+        {
+          "name": "cdx:firmware:container",
+          "value": "firmware:2929292929292929292929292929292929292929292929292929292929292929"
+        },
+        {
+          "name": "cdx:firmware:size",
+          "value": "8388608"
+        }
+      ],
+      "components": [
+        {
+          "type": "device-driver",
+          "name": "DxeCore",
+          "version": "edk2-2024.02",
+          "bom-ref": "firmware:2929292929292929292929292929292929292929292929292929292929292929#0.0.1",
+          "properties": [
+            {
+              "name": "cdx:firmware:kind",
+              "value": "module"
+            },
+            {
+              "name": "cdx:firmware:format",
+              "value": "ffs-file"
+            },
+            {
+              "name": "cdx:firmware:path",
+              "value": "0.0.1"
+            },
+            {
+              "name": "cdx:firmware:container",
+              "value": "firmware:2929292929292929292929292929292929292929292929292929292929292929#0.0"
+            },
+            {
+              "name": "cdx:firmware:size",
+              "value": "4096"
+            },
+            {
+              "name": "cdx:firmware:guid",
+              "value": "D6A2CB7F-6A18-4E2F-B43B-9920A733700A"
+            },
+            {
+              "name": "cdx:firmware:edk2:package",
+              "value": "MdeModulePkg"
+            }
+          ]
+        },
+        {
+          "type": "device-driver",
+          "name": "UefiPxeBcDxe",
+          "version": "edk2-2024.02",
+          "bom-ref": "firmware:2929292929292929292929292929292929292929292929292929292929292929#0.0.2",
+          "properties": [
+            {
+              "name": "cdx:firmware:kind",
+              "value": "module"
+            },
+            {
+              "name": "cdx:firmware:format",
+              "value": "ffs-file"
+            },
+            {
+              "name": "cdx:firmware:path",
+              "value": "0.0.2"
+            },
+            {
+              "name": "cdx:firmware:container",
+              "value": "firmware:2929292929292929292929292929292929292929292929292929292929292929#0.0"
+            },
+            {
+              "name": "cdx:firmware:size",
+              "value": "4096"
+            },
+            {
+              "name": "cdx:firmware:guid",
+              "value": "B95E9FDA-26DE-48D2-8807-1F9107AC5E3A"
+            },
+            {
+              "name": "cdx:firmware:edk2:package",
+              "value": "NetworkPkg"
+            }
+          ]
+        },
+        {
+          "type": "device-driver",
+          "name": "Ip4Dxe",
+          "version": "edk2-2024.02",
+          "bom-ref": "firmware:2929292929292929292929292929292929292929292929292929292929292929#0.0.3",
+          "properties": [
+            {
+              "name": "cdx:firmware:kind",
+              "value": "module"
+            },
+            {
+              "name": "cdx:firmware:format",
+              "value": "ffs-file"
+            },
+            {
+              "name": "cdx:firmware:path",
+              "value": "0.0.3"
+            },
+            {
+              "name": "cdx:firmware:container",
+              "value": "firmware:2929292929292929292929292929292929292929292929292929292929292929#0.0"
+            },
+            {
+              "name": "cdx:firmware:size",
+              "value": "4096"
+            },
+            {
+              "name": "cdx:firmware:guid",
+              "value": "9FB1A1F3-3B71-4324-B39A-745CBB015FFF"
+            },
+            {
+              "name": "cdx:firmware:edk2:package",
+              "value": "NetworkPkg"
+            }
+          ]
+        },
+        {
+          "type": "device-driver",
+          "name": "Dhcp6Dxe",
+          "version": "edk2-2024.02",
+          "bom-ref": "firmware:2929292929292929292929292929292929292929292929292929292929292929#0.0.4",
+          "properties": [
+            {
+              "name": "cdx:firmware:kind",
+              "value": "module"
+            },
+            {
+              "name": "cdx:firmware:format",
+              "value": "ffs-file"
+            },
+            {
+              "name": "cdx:firmware:path",
+              "value": "0.0.4"
+            },
+            {
+              "name": "cdx:firmware:container",
+              "value": "firmware:2929292929292929292929292929292929292929292929292929292929292929#0.0"
+            },
+            {
+              "name": "cdx:firmware:size",
+              "value": "4096"
+            },
+            {
+              "name": "cdx:firmware:guid",
+              "value": "95E3669D-34BE-4775-A651-7EA41B69D89E"
+            },
+            {
+              "name": "cdx:firmware:edk2:package",
+              "value": "NetworkPkg"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "dependencies": []
+}

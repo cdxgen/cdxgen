@@ -289,8 +289,8 @@ importers:
         specifier: 2.0.12
         version: 2.0.12
       '@cdxgen/cdx-hbom':
-        specifier: 0.8.1
-        version: 0.8.1
+        specifier: 0.9.0
+        version: 0.9.0
       '@cdxgen/cdx-proto':
         specifier: 2.3.1
         version: 2.3.1
@@ -539,8 +539,8 @@ packages:
   '@bufbuild/protobuf@2.17.0':
     resolution: {integrity: sha512-hcPkSz6D7MiTU/5VBBhK+kxaYDoOdQ6yJRFJ3kS8Nydp+VZXfg1vrpABKPNod8bXMufsVCmiUJVIKFzCzta4uw==, tarball: https://registry.npmjs.org/@bufbuild/protobuf/-/protobuf-2.17.0.tgz}
 
-  '@cdxgen/cdx-hbom@0.8.1':
-    resolution: {integrity: sha512-NWwoN6DoPOT46UQRE7g3M/2NGS046hfFwAR6p+GLhEdcF01+gEkSYaQmzMEPleHoTZtRLEPiiy1OwBVCnrEuHQ==, tarball: https://registry.npmjs.org/@cdxgen/cdx-hbom/-/cdx-hbom-0.8.1.tgz}
+  '@cdxgen/cdx-hbom@0.9.0':
+    resolution: {integrity: sha512-xBCQANdLoBpHBbnTa+cuGFyy7V3OU8e8XRKZ6lJxDj1oYiFck1AYECI/12kHhZb+W3pYdf0+8Mtikwsuc9+RvA==, tarball: https://registry.npmjs.org/@cdxgen/cdx-hbom/-/cdx-hbom-0.9.0.tgz}
     engines: {node: '>=20'}
     hasBin: true
 
@@ -1574,7 +1574,7 @@ snapshots:
   '@bufbuild/protobuf@2.17.0':
     optional: true
 
-  '@cdxgen/cdx-hbom@0.8.1':
+  '@cdxgen/cdx-hbom@0.9.0':
     optional: true
 
   '@cdxgen/cdx-proto@2.3.1':

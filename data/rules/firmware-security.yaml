@@ -1,0 +1,499 @@
+# Firmware Security Rules
+# Category: firmware-security
+# Evaluates the BOM of a firmware image (cdxgen -t firmware) for update
+# signatures, Secure Boot keys, debug and diagnostic modules, the network boot
+# stack, and the basics of an embedded Linux filesystem.
+#
+# Each rule reports one finding per image and names at most twelve of the
+# parts it is about. The audit lists nested components beside the top-level
+# ones, so `components` holds every part of an image. The part of a rule that
+# all of them share is the anchored `variables` of the first rule:
+#   images   the firmware images of the BOM
+#   all      function: an image and every part inside it
+#   finding  function: the finding for an image and the parts it is about
+#
+# The rule engine knows no severity below `low`, so a finding that only
+# informs has the severity `low`.
+
+- id: FWS-001
+  name: "Network boot stack is present"
+  description: "The image holds modules that boot over the network, PXE, HTTP boot or iPXE, with the protocol drivers below them. These modules parse data from the network before an operating system runs, so advisories on them matter to this image. That a module is present says nothing about whether it is vulnerable."
+  severity: low
+  category: firmware-security
+  dry-run-support: no
+  standards:
+    nist-800-53:
+      - "CM-7 Least Functionality"
+    eu-cra:
+      - "Annex I, Part I (2)(j): limit attack surfaces, including external interfaces"
+  variables: &firmware
+    images: |
+      $append([metadata.component], components)[
+        $hasProp($, 'cdx:firmware:kind', 'image')
+        and $not($hasProp($, 'cdx:firmware:container'))
+      ]
+    parts: |
+      $count($images) > 0 ? $append([], components[$hasProp($, 'cdx:firmware:container')]) : []
+    all: |
+      function($image) {
+        (
+          $ref := $image.`bom-ref`;
+          $append([$image], $count($images) = 1 ? $parts : $parts[(
+            $container := $prop($, 'cdx:firmware:container');
+            $container = $ref or $startsWith($container, $ref & '#')
+          )])
+        )
+      }
+    finding: |
+      function($image, $affected, $details) {
+        (
+          $names := $distinct($affected.$substring($firstNonEmpty(name, `bom-ref`, 'unnamed'), 0, 80));
+          $merge([{
+            "bom-ref": $image.`bom-ref`,
+            "purl": $image.purl,
+            "name": $substring($firstNonEmpty($image.name, 'unnamed'), 0, 120),
+            "affected": $join($names[[0..11]], ', ') & ($count($names) > 12 ? ' and ' & ($count($names) - 12) & ' more' : ''),
+            "affectedCount": $count($affected),
+            "affectedRefs": $append([], ($affected.`bom-ref`)[[0..11]])
+          }, $details])
+        )
+      }
+  condition: |
+    $images.(
+      $image := $;
+      $stack := $all($image)[
+        $prop($, 'cdx:firmware:kind') in ['module', 'data', 'bootloader', 'option-rom']
+        and $contains($safeStr(name), /^(arpdxe|dhcp4dxe|dhcp6dxe|dnsdxe|dpcdxe|httpbootdxe|httpdxe|httputilitiesdxe|iscsidxe|ip4dxe|ip6dxe|(.*\/)?i?pxe(\.[a-z]+)?|mnpdxe|mtftp4dxe|mtftp6dxe|snpdxe|tcpdxe|tlsauthconfigdxe|tlsdxe|udp4dxe|udp6dxe|uefipxebcdxe|vlanconfigdxe|wificonnectionmanagerdxe)$/i)
+      ];
+      $boot := $stack[$contains(name, /^(uefipxebcdxe|httpbootdxe|(.*\/)?i?pxe(\.[a-z]+)?)$/i)];
+      $count($boot) > 0 ? $finding($image, $append($boot, $stack[$not($contains(name, /^(uefipxebcdxe|httpbootdxe|(.*\/)?i?pxe(\.[a-z]+)?)$/i))]), {
+        "releases": $append([], $distinct($stack[$hasProp($, 'cdx:firmware:edk2:release')].$prop($, 'cdx:firmware:edk2:release')))[[0..4]]
+      })
+    )
+  location: |
+    { "bomRef": `bom-ref`, "purl": purl }
+  message: "Firmware image '{{ name }}' can boot over the network with {{ affected }}"
+  mitigation: "This is information, not a vulnerability. Compare the release of the modules with the EDK II advisories (https://github.com/tianocore/edk2/security/advisories), such as those of PixieFail (CVE-2023-45229 to CVE-2023-45237), and ask the vendor which fixes the image has. Leave network boot out of the build, or turn it off, where it is not used."
+  evidence: |
+    {
+      "affectedCount": affectedCount,
+      "affectedRefs": $append([], affectedRefs),
+      "releases": $append([], releases)
+    }
+
+- id: FWS-002
+  name: "Firmware modules are debug builds"
+  description: "Modules were built with the EDK II target DEBUG or NOOPT. Such builds have assertions and debug messages, often write to a serial port, and can include features that a release leaves out."
+  severity: medium
+  category: firmware-security
+  dry-run-support: no
+  standards:
+    nist-800-53:
+      - "CM-7 Least Functionality"
+    eu-cra:
+      - "Annex I, Part I (2)(b): secure by default configuration"
+      - "Annex I, Part I (2)(j): limit attack surfaces, including external interfaces"
+  variables: *firmware
+  condition: |
+    $images.(
+      $image := $;
+      $debug := $all($image)[
+        $hasProp($, 'cdx:firmware:kind', 'module')
+        and (
+          $prop($, 'cdx:firmware:edk2:buildTarget') in ['DEBUG', 'NOOPT']
+          or ($not($hasProp($, 'cdx:firmware:edk2:buildTarget'))
+            and $contains($safeStr($prop($, 'cdx:firmware:debugPath')), /(^|[^A-Za-z0-9_])(DEBUG|NOOPT)_[A-Z]/))
+        )
+      ];
+      $count($debug) > 0 ? $finding($image, $debug, {})
+    )
+  location: |
+    { "bomRef": `bom-ref`, "purl": purl }
+  message: "Firmware image '{{ name }}' has {{ affectedCount }} module(s) from a DEBUG or NOOPT build: {{ affected }}"
+  mitigation: "Ship an image built with the RELEASE target. When the image is a development build, keep it out of production devices."
+  evidence: |
+    {
+      "affectedCount": affectedCount,
+      "affectedRefs": $append([], affectedRefs)
+    }
+
+- id: FWS-003
+  name: "UEFI Shell or diagnostic application is present"
+  description: "The image holds the UEFI Shell, or an application made for tests or diagnosis. Someone at the console can use them to read and change variables, memory and disks before the operating system starts."
+  severity: medium
+  category: firmware-security
+  dry-run-support: no
+  standards:
+    nist-800-193:
+      - "4.2.1.3 Non-Bypassability: disabling development and diagnostic interfaces in production devices"
+    nist-800-53:
+      - "CM-7 Least Functionality"
+    eu-cra:
+      - "Annex I, Part I (2)(j): limit attack surfaces, including external interfaces"
+  variables: *firmware
+  condition: |
+    $images.(
+      $image := $;
+      $tools := $all($image)[
+        $hasProp($, 'cdx:firmware:kind', 'module')
+        and (
+          $uppercase($safeStr($prop($, 'cdx:firmware:guid'))) in [
+            '7C04A583-9E3E-4F1C-AD65-E05268D0B4D1',
+            'C57AD6B7-0515-40A8-9D21-551652854E37'
+          ]
+          or (type = 'application' and (
+            $contains($safeStr(name), /^((full|min|uefi|efi|edk|ebl)?shell(full|bin)?|dumpdynpcd|helloworld|memoryprofileinfo|smihandlerprofileinfo|variableinfo)$/i)
+            or $contains($safeStr(name), /(Test|Diag)/)
+          ))
+        )
+      ];
+      $count($tools) > 0 ? $finding($image, $tools, {})
+    )
+  location: |
+    { "bomRef": `bom-ref`, "purl": purl }
+  message: "Firmware image '{{ name }}' includes shell, test or diagnostic applications: {{ affected }}"
+  mitigation: "Leave the UEFI Shell and test applications out of production images. Where the shell has to stay, make sure that Secure Boot is on and that a setup password protects the boot order."
+  evidence: |
+    {
+      "affectedCount": affectedCount,
+      "affectedRefs": $append([], affectedRefs)
+    }
+
+- id: FWS-004
+  name: "Update capsule is not signed"
+  description: "The image is an update capsule, or contains one, whose payload has no signature. A device that accepts it cannot tell an update of its vendor from a changed one. The rule reads capsules only: modules inside a volume, coreboot images and raw flash images are normally not signed one by one."
+  severity: high
+  category: firmware-security
+  dry-run-support: no
+  attack:
+    tactics: [TA0003]
+    techniques: [T1542.001]
+  standards:
+    nist-800-193:
+      - "4.2.1.1 Authenticated Update Mechanism"
+    nist-800-53:
+      - "SI-7(15) Software, Firmware, and Information Integrity | Code Authentication"
+      - "CM-14 Signed Components"
+    eu-cra:
+      - "Annex I, Part I (2)(f): protect the integrity of commands, programs and configuration"
+      - "Annex I, Part II (7): mechanisms to securely distribute updates"
+  variables: *firmware
+  condition: |
+    $images.(
+      $image := $;
+      $capsules := $all($image)[
+        $prop($, 'cdx:firmware:format') in ['uefi-capsule', 'fmp-payload']
+        or $hasProp($, 'cdx:firmware:esrtGuid')
+      ][$hasProp($, 'cdx:firmware:signature:status')];
+      /* The wrapper of an FMP capsule has no signature of its own. */
+      $payloads := $capsules[$prop($, 'cdx:firmware:format') != 'uefi-capsule' or $hasProp($, 'cdx:firmware:esrtGuid')];
+      $unsigned := ($count($payloads) > 0 ? $payloads : $capsules)[
+        $prop($, 'cdx:firmware:signature:status') = 'unsigned'
+      ];
+      $count($unsigned) > 0 ? $finding($image, $unsigned, {
+        "esrtGuids": $append([], $unsigned[$hasProp($, 'cdx:firmware:esrtGuid')].$prop($, 'cdx:firmware:esrtGuid'))[[0..11]]
+      })
+    )
+  location: |
+    { "bomRef": `bom-ref`, "purl": purl }
+  message: "Firmware update '{{ name }}' has an unsigned capsule payload: {{ affected }}"
+  mitigation: "Get the signed update from the vendor and do not install this one. A vendor signs each FMP payload, for example with GenerateCapsule of EDK II, and the device has to refuse a payload without a valid signature."
+  evidence: |
+    {
+      "affectedCount": affectedCount,
+      "affectedRefs": $append([], affectedRefs),
+      "esrtGuids": $append([], esrtGuids)
+    }
+
+- id: FWS-005
+  name: "Signature does not match the signed content"
+  description: "The digest inside a signature differs from the digest of the module or capsule that carries it, so the content changed after it was signed, or was damaged. cdxgen compares digests and does not verify signatures."
+  severity: high
+  category: firmware-security
+  dry-run-support: no
+  attack:
+    tactics: [TA0003]
+    techniques: [T1542.001]
+  standards:
+    nist-800-193:
+      - "4.2.1.1 Authenticated Update Mechanism"
+      - "4.3.1 Detection of Corrupted Code"
+    nist-800-53:
+      - "SI-7 Software, Firmware, and Information Integrity"
+    eu-cra:
+      - "Annex I, Part I (2)(f): protect the integrity of commands, programs and configuration"
+  variables: *firmware
+  condition: |
+    $images.(
+      $image := $;
+      $changed := $all($image)[$hasProp($, 'cdx:firmware:signature:status', 'digest-mismatch')];
+      $count($changed) > 0 ? $finding($image, $changed, {
+        "signers": $append([], $distinct($changed[$hasProp($, 'cdx:firmware:signature:signer')].$prop($, 'cdx:firmware:signature:signer')))[[0..4]]
+      })
+    )
+  location: |
+    { "bomRef": `bom-ref`, "purl": purl }
+  message: "Firmware image '{{ name }}' has signed content that changed after signing: {{ affected }}"
+  mitigation: "Get the image again from the vendor and compare its hash with the published one. When it is the same, report the affected parts to the vendor and do not install the image."
+  evidence: |
+    {
+      "affectedCount": affectedCount,
+      "affectedRefs": $append([], affectedRefs),
+      "signers": $append([], signers)
+    }
+
+- id: FWS-006
+  name: "No embedded SBOM"
+  description: "No uSWID, CoSWID, CycloneDX or SPDX document was found in the image, so what it contains is only known from its analysis. This is a hint for the vendor of the firmware."
+  severity: low
+  category: firmware-security
+  dry-run-support: no
+  standards:
+    nist-800-53:
+      - "CM-8 System Component Inventory"
+      - "SR-4 Provenance"
+    eu-cra:
+      - "Annex I, Part II (1): software bill of materials"
+  variables: *firmware
+  condition: |
+    $images[$hasProp($, 'cdx:firmware:embeddedSbomCount', '0')].(
+      $image := $;
+      $software := $all($image)[$prop($, 'cdx:firmware:kind') in ['module', 'bootloader', 'kernel', 'filesystem']];
+      $count($software) > 0 ? $finding($image, [$image], {})
+    )
+  location: |
+    { "bomRef": `bom-ref`, "purl": purl }
+  message: "Firmware image '{{ name }}' carries no embedded SBOM"
+  mitigation: "Vendors can add uSWID or CoSWID data to each component at build time, as described in the Firmware Embedded SBOM specification (https://sbomspec.osfw.foundation/). As a user, ask the vendor for an SBOM of this release."
+  evidence: |
+    {
+      "affectedCount": affectedCount,
+      "affectedRefs": $append([], affectedRefs)
+    }
+
+- id: FWS-007
+  name: "Part of the image was not read"
+  description: "Some content could not be opened, because it is encrypted, damaged, in a format that is not supported, or above a limit. The BOM is incomplete, and the absence of a component or a finding proves nothing for this image."
+  severity: low
+  category: firmware-security
+  dry-run-support: full
+  standards:
+    nist-800-53:
+      - "CM-8 System Component Inventory"
+  variables: *firmware
+  condition: |
+    $images[$hasProp($, 'cdx:firmware:complete', 'false')].(
+      $image := $;
+      $unread := $all($image)[$count($propValues($, 'cdx:firmware:diagnostic')[
+        $not($contains($, /^(digest-mismatch|duplicate-entry|identity-conflict|special-file|unsafe-link|unsafe-path)(:|$)/))
+      ]) > 0];
+      $finding($image, $count($unread) > 0 ? $unread : [$image], {
+        "diagnostics": $append([], $distinct($unread.$propValues($, 'cdx:firmware:diagnostic').$substring($, 0, 200)))[[0..11]]
+      })
+    )
+  location: |
+    { "bomRef": `bom-ref`, "purl": purl }
+  message: "Firmware image '{{ name }}' was not read completely: {{ $firstNonEmpty($join($append([], diagnostics)[[0..2]], '; '), 'no reason is recorded') }}"
+  mitigation: "Read the cdx:firmware:diagnostic properties. Install the firmware helper when it is missing, raise the limit that was reached, or ask the vendor for an image that is not encrypted."
+  evidence: |
+    {
+      "affectedCount": affectedCount,
+      "affectedRefs": $append([], affectedRefs),
+      "diagnostics": $append([], diagnostics)
+    }
+
+- id: FWS-008
+  name: "Filesystem starts a telnet server or a network shell"
+  description: "An init script or inetd of an embedded Linux filesystem starts a telnet server or offers a shell on a network port. Telnet sends passwords in clear text, and a shell on a port gives control of the device to whoever connects."
+  severity: high
+  category: firmware-security
+  dry-run-support: no
+  attack:
+    tactics: [TA0008]
+    techniques: [T1021]
+  standards:
+    nist-800-53:
+      - "CM-7 Least Functionality"
+      - "AC-17 Remote Access"
+    eu-cra:
+      - "Annex I, Part I (2)(b): secure by default configuration"
+      - "Annex I, Part I (2)(d): protection from unauthorised access"
+      - "Annex I, Part I (2)(j): limit attack surfaces, including external interfaces"
+  variables: *firmware
+  condition: |
+    $images.(
+      $image := $;
+      $open := $all($image)[
+        $hasProp($, 'cdx:firmware:runtime:telnetd', 'true')
+        or $hasProp($, 'cdx:firmware:runtime:networkShell', 'true')
+      ];
+      $count($open) > 0 ? $finding($image, $open, {
+        "openServices": $append(
+          $count($open[$hasProp($, 'cdx:firmware:runtime:telnetd', 'true')]) > 0 ? ['a telnet server'] : [],
+          $count($open[$hasProp($, 'cdx:firmware:runtime:networkShell', 'true')]) > 0 ? ['a network shell'] : []
+        )
+      })
+    )
+  location: |
+    { "bomRef": `bom-ref`, "purl": purl }
+  message: "Firmware image '{{ name }}' starts {{ $join($append([], openServices), ' and ') }} from its filesystem {{ affected }}"
+  mitigation: "Remove the service from the init scripts and from the inetd configuration. Use SSH with keys that are created on each device where remote access is needed."
+  evidence: |
+    {
+      "affectedCount": affectedCount,
+      "affectedRefs": $append([], affectedRefs),
+      "services": $append([], openServices)
+    }
+
+- id: FWS-009
+  name: "Root directory is world-writable"
+  description: "Every user of the device can write to the root directory of a filesystem in the image. A process without privileges can then replace directories and files that the system uses."
+  severity: medium
+  category: firmware-security
+  dry-run-support: no
+  standards:
+    nist-800-53:
+      - "AC-6 Least Privilege"
+      - "CM-6 Configuration Settings"
+    eu-cra:
+      - "Annex I, Part I (2)(b): secure by default configuration"
+      - "Annex I, Part I (2)(d): protection from unauthorised access"
+  variables: *firmware
+  condition: |
+    $images.(
+      $image := $;
+      $writable := $all($image)[$hasProp($, 'cdx:firmware:rootWorldWritable', 'true')];
+      $count($writable) > 0 ? $finding($image, $writable, {})
+    )
+  location: |
+    { "bomRef": `bom-ref`, "purl": purl }
+  message: "Firmware image '{{ name }}' has a filesystem whose root directory every user can write to: {{ affected }}"
+  mitigation: "Set the mode of the root directory to 0755 and its owner to root when the filesystem is built, and look for other directories with the same mistake."
+  evidence: |
+    {
+      "affectedCount": affectedCount,
+      "affectedRefs": $append([], affectedRefs)
+    }
+
+- id: FWS-010
+  name: "Secure Boot trusts a test key"
+  description: "The platform key (PK) or a key exchange key (KEK) is a known test or sample key. Whoever has the private key can replace the Secure Boot databases and start any code before the operating system. This is PKfail (CVE-2024-8105). The names and fingerprints, with their sources, are in data/firmware-test-keys.json."
+  severity: critical
+  category: firmware-security
+  dry-run-support: no
+  attack:
+    tactics: [TA0003]
+    techniques: [T1542.003]
+  standards:
+    nist-800-53:
+      - "SC-12 Cryptographic Key Establishment and Management"
+      - "SC-17 Public Key Infrastructure Certificates"
+    eu-cra:
+      - "Annex I, Part I (2)(b): secure by default configuration"
+      - "Annex I, Part I (2)(f): protect the integrity of commands, programs and configuration"
+  variables: *firmware
+  condition: |
+    $images.(
+      $image := $;
+      $keys := $all($image)[
+        $prop($, 'cdx:firmware:variable') in ['PK', 'KEK', 'PKDefault', 'KEKDefault']
+        and $hasProp($, 'internal:firmwareTestKey')
+      ];
+      $count($keys) > 0 ? $finding($image, $keys, {
+        "variables": $append([], $distinct($keys.$prop($, 'cdx:firmware:variable'))),
+        "reasons": $append([], $distinct($keys.$prop($, 'internal:firmwareTestKey')))
+      })
+    )
+  location: |
+    { "bomRef": `bom-ref`, "purl": purl }
+  message: "Firmware image '{{ name }}' trusts a test key in {{ $join($append([], variables), ', ') }}: {{ affected }} ({{ $join($append([], reasons), '; ') }})"
+  mitigation: "Install an update of the vendor that has a production platform key, or enrol keys of your own. Vendors create the platform key in a hardware security module, one for each product line, and never ship the sample key of the firmware kit."
+  evidence: |
+    {
+      "affectedCount": affectedCount,
+      "affectedRefs": $append([], affectedRefs),
+      "variables": $append([], variables),
+      "reasons": $append([], reasons)
+    }
+
+- id: FWS-011
+  name: "Microsoft certificates of 2011 without their 2023 replacements"
+  description: "The KEK or db variable has a Microsoft certificate of 2011 and lacks the 2023 certificate that replaces it. The KEK CA 2011 was valid until 24 June 2026, the UEFI CA 2011 until 27 June 2026 and the Windows Production PCA 2011 until 19 October 2026. Firmware does not check these dates at boot, so software that is already signed keeps starting. Boot loaders that are signed only with a 2023 certificate do not start, and updates of db and dbx that are signed with the 2023 KEK are refused."
+  severity: low
+  category: firmware-security
+  dry-run-support: no
+  standards:
+    nist-800-53:
+      - "SC-12 Cryptographic Key Establishment and Management"
+      - "SC-17 Public Key Infrastructure Certificates"
+  variables: *firmware
+  condition: |
+    $images.(
+      $image := $;
+      $trusted := $all($image)[$prop($, 'cdx:firmware:variable') in ['KEK', 'db', 'KEKDefault', 'dbDefault']];
+      $named := function($text) {
+        $trusted[$contains($lowercase($safeStr(name) & ' ' & $safeStr(cryptoProperties.certificateProperties.subjectName)), $text)]
+      };
+      $pairs := $count($trusted) > 0 ? [
+        { "old": "microsoft corporation kek ca 2011", "new": "Microsoft Corporation KEK 2K CA 2023" },
+        { "old": "microsoft corporation uefi ca 2011", "new": "Microsoft UEFI CA 2023" },
+        { "old": "microsoft windows production pca 2011", "new": "Windows UEFI CA 2023" }
+      ].{ "found": $append([], $named(old)), "lacks": $count($named($lowercase(new))) = 0, "new": new }[$count(found) > 0 and lacks] : [];
+      $count($pairs) > 0 ? $finding($image, $pairs.found, {
+        "missing": $append([], $pairs.new)
+      })
+    )
+  location: |
+    { "bomRef": `bom-ref`, "purl": purl }
+  message: "Firmware image '{{ name }}' has {{ affected }}, whose validity ended in 2026, and lacks {{ $join($append([], missing), ', ') }}"
+  mitigation: "Install a firmware update that adds the 2023 certificates to KEK and db, also to their defaults, so that a reset of the keys keeps them. See https://support.microsoft.com/help/5062710 for the replacement of each certificate."
+  evidence: |
+    {
+      "affectedCount": affectedCount,
+      "affectedRefs": $append([], affectedRefs),
+      "missing": $append([], missing)
+    }
+
+- id: FWS-012
+  name: "Weak key or signature in a Secure Boot database"
+  description: "A certificate that Secure Boot trusts (PK, KEK, db or dbt) has an RSA key shorter than 2048 bits, or is signed with SHA-1. NIST SP 800-131A disallows both for new signatures. Entries of dbx are left out, because a certificate there is refused and not trusted."
+  severity: medium
+  category: firmware-security
+  dry-run-support: no
+  standards:
+    nist-800-53:
+      - "SC-12 Cryptographic Key Establishment and Management"
+      - "SC-13 Cryptographic Protection"
+    eu-cra:
+      - "Annex I, Part I (2)(f): protect the integrity of commands, programs and configuration"
+  variables: *firmware
+  condition: |
+    $images.(
+      $image := $;
+      $trusted := $all($image)[$prop($, 'cdx:firmware:variable') in ['PK', 'KEK', 'db', 'dbt', 'PKDefault', 'KEKDefault', 'dbDefault', 'dbtDefault']];
+      $short := $trusted[
+        ($contains($safeStr($prop($, 'cdx:crypto:algorithm')), /rsa/i)
+          or $prop($, 'cdx:crypto:publicKeyAlgorithmOid') = '1.2.840.113549.1.1.1')
+        and $safeNumber($prop($, 'cdx:crypto:keyStrength')) < 2048
+      ];
+      $sha1 := $trusted[
+        $contains($safeStr($prop($, 'cdx:crypto:signatureAlgorithm')), /sha-?1([^0-9]|$)/i)
+        or $prop($, 'cdx:crypto:signatureAlgorithmOid') in ['1.2.840.113549.1.1.5', '1.3.14.3.2.29', '1.2.840.10045.4.1', '1.2.840.10040.4.3']
+      ];
+      $weak := $trusted[`bom-ref` in $append($short.`bom-ref`, $sha1.`bom-ref`)];
+      $count($weak) > 0 ? $finding($image, $weak, {
+        "shortKeyCount": $count($short),
+        "sha1SignatureCount": $count($sha1)
+      })
+    )
+  location: |
+    { "bomRef": `bom-ref`, "purl": purl }
+  message: "Firmware image '{{ name }}' trusts weak Secure Boot certificates: {{ affected }} ({{ shortKeyCount }} with a short RSA key, {{ sha1SignatureCount }} signed with SHA-1)"
+  mitigation: "Replace the certificates with ones that have an RSA key of at least 2048 bits and a SHA-256 signature. The SHA-1 signature of a self-signed certificate is not used to trust it, so replace short keys first."
+  evidence: |
+    {
+      "affectedCount": affectedCount,
+      "affectedRefs": $append([], affectedRefs),
+      "shortKeyCount": shortKeyCount,
+      "sha1SignatureCount": sha1SignatureCount
+    }

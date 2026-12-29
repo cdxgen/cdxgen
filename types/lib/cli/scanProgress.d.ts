@@ -17,6 +17,7 @@ export declare const STEP_NAMES: Readonly<{
     ai: "AI inventory";
     android: "Android";
     asar: "Electron";
+    firmware: "Firmware";
     binary: "Binaries";
     blood: "Blood";
     c: "C/C++";

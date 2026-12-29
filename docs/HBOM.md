@@ -177,7 +177,7 @@ See [Permissions](PERMISSIONS.md#hbom-permissions) for the three Windows session
 
 When you run `cdxgen -t hbom --bom-audit` without specifying categories, cdxgen automatically enables the three built-in HBOM review packs:
 
-- `hbom-security`: encryption, removable media, weak wireless security, and raw identifier exposure
+- `hbom-security`: encryption, removable media, weak wireless security, raw identifier exposure, and network boot in the firmware boot order
 - `hbom-performance`: storage headroom, storage wear/health, thermal pressure, battery degradation, wired-link negotiation, and memory-online drift
 - `hbom-compliance`: asset identity completeness, firmware/board provenance, collector evidence completeness, storage encryption evidence, and identifier-policy governance
   - including command-diagnostic checks for missing native utilities and permission-denied enrichments that should be rerun with `--privileged` only where policy allows
@@ -187,6 +187,38 @@ When you add `--include-runtime`, cdxgen also enables:
 - `host-topology`: higher-confidence findings derived from strict HBOM ↔ OBOM topology links such as live runtime addresses attached to weak wireless or degraded wired links, mounted storage devices with degraded health, and explicit Secure Boot trust anchors tied to runtime certificate evidence
 
 You can also use `--bom-audit-categories hbom` as a shorthand alias for the three HBOM-only packs, or `--bom-audit-categories host` for `hbom-security,hbom-performance,hbom-compliance,host-topology`.
+
+### Network boot
+
+On Linux hosts with UEFI, cdx-hbom can record the boot entries on the `firmware` component. Two rules of `hbom-security` read them:
+
+- `HBS-007` (`medium`) reports an active network boot entry that comes before the entry the host booted from, or a host that itself booted from the network. The firmware network stack then runs on every boot.
+- `HBS-008` (`low`) reports an active network boot entry that comes later in the boot order, or whose place is not known.
+
+Both name the entries, their IP versions, the firmware version and the ESRT GUID and version, so that you can look them up in the advisories of the manufacturer. They describe the boot order and do not say that the firmware is vulnerable.
+
+Neither rule reports anything when the HBOM has no boot data, which is the case for hosts without UEFI and for cdx-hbom releases that do not write these properties. No finding therefore does not prove that network boot is off. Look for `cdx:hbom:networkBootActive` with the value `false` to be sure that every entry was read.
+
+## Link the firmware of a host to a firmware image BOM
+
+An HBOM says which firmware a host runs, and a [firmware BOM](FIRMWARE.md) says what is inside an image. Pass the BOMs of the images your hosts may run to connect the two:
+
+```shell
+cdxgen -t firmware -o board-v29.cdx.json board-v29.cap
+cdxgen -t hbom --firmware-image-boms board-v29.cdx.json --bom-audit -o hbom.json .
+```
+
+Repeat the flag for several files. The `hbom` command has the same option.
+
+An image matches when its `cdx:firmware:esrtGuid` equals the `cdx:hbom:esrtGuid` of the host. The firmware component of the HBOM then gets an external reference of type `bom` with a BOM-Link, `urn:cdx:<serial>/<version>#<bom-ref>`, to the image. A `#` inside the `bom-ref` is written as `%23`. The comment of the reference says how the versions compare:
+
+- The host runs the same version as the image.
+- The host runs an older or a newer version. This is common while an update is rolled out, and the modules named are those of the image, not necessarily those of the host.
+- The versions cannot be compared, because one is missing or the sources of the host disagree.
+
+The comment also names the network stack modules of the image, and `HBS-007` and `HBS-008` repeat it. When several images have the same GUID, each gets a link. When the HBOM has no ESRT GUID, cdxgen says that the firmware is unknown. It does not report this as a missing match.
+
+An image BOM can have up to 64 MiB, and up to 200 are read. A BOM without a valid serial number cannot be linked and is named in a message.
 
 ## Merged host topology model
 
