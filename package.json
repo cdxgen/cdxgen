@@ -125,6 +125,8 @@
   "scripts": {
     "check:agent-plugin": "node contrib/check-agent-plugin.js",
     "check:boundaries": "node contrib/check-boundaries.js",
+    "check:console-calls": "node contrib/check-console-calls.mjs --only=console",
+    "check:escape-codes": "node contrib/check-console-calls.mjs --only=escapes",
     "check:lib-paths": "node contrib/check-lib-paths.js && node contrib/check-self-location.js",
     "check:messages": "node contrib/gen-messages-doc.mjs --check",
     "check:validators": "node contrib/gen-validators.mjs --check",
