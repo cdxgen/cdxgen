@@ -105,13 +105,27 @@ export declare function renderBar(theme: Theme, value: number, max: number, widt
  * smallest are left out.
  *
  * @param {Theme} theme Theme
- * @param {{value: number}[]} parts Values, in drawing order
+ * @param {{value: number, tone?: string}[]} parts Values, in drawing order. A
+ *   tone names the role of the theme to draw with instead of a bar colour
  * @param {number} width Width in cells
  * @returns {string} Bar of exactly `width` cells
  */
 export declare function renderShareBar(theme: Theme, parts: {
     value: number;
+    tone?: string;
 }[], width: number): string;
+/**
+ * Cells of one part of a share bar, also used as its mark in the legend.
+ *
+ * @param {Theme} theme Theme
+ * @param {{tone?: string}} part Part
+ * @param {number} index Position of the part in the bar
+ * @param {number} [cells=1] Number of cells
+ * @returns {string} Styled cells
+ */
+export declare function partStyle(theme: Theme, part: {
+    tone?: string;
+}, index: number, cells?: number): string;
 /**
  * Cut text to a width, ending in the ellipsis when something was removed.
  * Escape sequences take no width and are kept whole.

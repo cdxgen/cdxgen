@@ -5,22 +5,13 @@
  * Layer 0 and pure: the facts and the theme are arguments.
  */
 /**
- * A path as the reader would type it: relative to the current directory when
- * the file is below it, and as given otherwise.
- *
- * @param {string} path Path
- * @param {string} [cwd] Current directory
- * @returns {string} Path to show
- */
-export declare function displayPath(path: string, cwd?: string): string;
-/**
  * Render the closing summary for a terminal.
  *
  * @param {Object} facts What happened in the run
  * @param {string} [facts.command] Command name
  * @param {"ok"|"partial"|"failed"|"empty"} facts.outcome Result of the run
  * @param {string} [facts.headline] First line, replacing the default sentence
- * @param {{label: string, value: number}[]} [facts.figures] Shares for the bar and legend
+ * @param {{label: string, value: number, tone?: string}[]} [facts.figures] Shares for the bar and legend, largest first unless they have a tone
  * @param {number} facts.total Number of things found
  * @param {string} [facts.unit="components"] Plural name of those things
  * @param {number} [facts.ecosystems] Number of ecosystems with results
@@ -45,6 +36,7 @@ export declare function renderRunSummary(facts: {
     figures?: {
         label: string;
         value: number;
+        tone?: string;
     }[];
     total: number;
     unit?: string;

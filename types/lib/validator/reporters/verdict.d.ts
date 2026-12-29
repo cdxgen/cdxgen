@@ -9,13 +9,14 @@
  * Count items by severity, in the order of importance.
  *
  * @param {{severity?: string}[]} items Findings or results
- * @returns {{label: string, value: number}[]} Figures for the severity bar
+ * @returns {{label: string, value: number, tone: string}[]} Figures for the severity bar
  */
 export declare function severityFigures(items: {
     severity?: string;
 }[]): {
     label: string;
     value: number;
+    tone: string;
 }[];
 /**
  * Fold findings by rule: the highest severity, how many components are
@@ -43,11 +44,13 @@ export declare function groupFindings(items: {
  * The verdict in words, with the reason next to it.
  *
  * @param {Object} theme Theme from `resolveTheme`
- * @param {{ok: boolean, text: string, reason?: string}} verdict Verdict
+ * @param {{ok: boolean, partial?: boolean, text: string, reason?: string}} verdict
+ *   Verdict, where `partial` marks one that does not cover everything
  * @returns {string} One line, never cut
  */
-export declare function verdictLine(theme: Object, { ok, text, reason }: {
+export declare function verdictLine(theme: Object, { ok, partial, text, reason }: {
     ok: boolean;
+    partial?: boolean;
     text: string;
     reason?: string;
 }): string;
