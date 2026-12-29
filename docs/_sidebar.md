@@ -46,6 +46,7 @@
 - [Deprecations](DEPRECATIONS.md)
 - **Guides**
 - [Troubleshooting](TROUBLESHOOTING.md)
+- [Messages](MESSAGES.md)
 - [Large and Complex Projects](MONOREPO.md)
 - **Tutorials**
 - [Tutorials - Java](LESSON1.md)
