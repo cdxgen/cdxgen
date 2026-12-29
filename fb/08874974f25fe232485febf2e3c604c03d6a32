@@ -1,0 +1,23 @@
+lib/ecosystems/parsers-python.js
+  s_6429439dfa8e09::t_279eb4c131a1bf 1943
+lib/cli/jvmBom.js
+  s_6429439dfa8e09::t_b6fd6144f11946 1418
+lib/ecosystems/gradleutils.js
+  s_6429439dfa8e09::t_7c4b9f7af6ee58 703
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "fb08874974f25fe232485febf2e3c604c03d6a32",
+  "prompts": {},
+  "sessions": {
+    "s_6429439dfa8e09": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "70da418f-1632-407f-8af9-367f20200ffc",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
