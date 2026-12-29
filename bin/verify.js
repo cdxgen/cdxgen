@@ -37,10 +37,7 @@ import { isProtoBomPath } from "../lib/inventory/protobomLoader.js";
 import { addImageScanTarget } from "../lib/managers/docker.js";
 import { getBomWithOras } from "../lib/managers/oci.js";
 import { parseStrictJson } from "../lib/parsers/strictJson.js";
-import {
-  logProgressRecords,
-  verdictLine,
-} from "../lib/validator/reporters/verdict.js";
+import { verdictLine } from "../lib/validator/reporters/verdict.js";
 
 const dirName = dirNameStr;
 
@@ -154,7 +151,6 @@ if (readEnvironmentVariable("CDXGEN_NODE_OPTIONS")) {
 }
 
 const commandUi = setupCommandUi(args);
-logProgressRecords(commandUi);
 const startedAt = Date.now();
 
 // The messages below quote text from the BOM, such as member names, key ids

@@ -58,7 +58,6 @@ import { formatSummary } from "../lib/validator/reporters/console.js";
 import { render as renderReport } from "../lib/validator/reporters/index.js";
 import {
   groupFindings,
-  logProgressRecords,
   renderJudgement,
   severityFigures,
   verdictLine,
@@ -207,7 +206,6 @@ if (typeof (args.input ?? args._?.[0]) === "string") {
 // stdout carries the report and nothing else; messages from the validators
 // go to the diagnostic stream so `-r json` and `-r sarif` stay parseable.
 const commandUi = setupCommandUi(args);
-logProgressRecords(commandUi);
 const startedAt = Date.now();
 
 /**

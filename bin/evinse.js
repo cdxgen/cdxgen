@@ -49,7 +49,6 @@ import {
   printServices,
 } from "../lib/inventory/display.js";
 import { validateBom } from "../lib/validator/bomValidator.js";
-import { logProgressRecords } from "../lib/validator/reporters/verdict.js";
 
 const args = yargs(hideBin(process.argv))
   .env("EVINSE")
@@ -451,7 +450,6 @@ const args = yargs(hideBin(process.argv))
 // The diagnostic stream carries progress and messages. Standard output holds
 // only the tables of --print.
 const commandUi = setupCommandUi(args);
-logProgressRecords(commandUi);
 const startedAt = Date.now();
 args.reportSteps = true;
 

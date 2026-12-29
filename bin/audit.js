@@ -39,7 +39,6 @@ import {
   safeMkdirSync,
   safeWriteSync,
 } from "../lib/ecosystems/utils.js";
-import { logProgressRecords } from "../lib/validator/reporters/verdict.js";
 
 const args = yargs(hideBin(process.argv))
   .option("bom", {
@@ -273,7 +272,6 @@ const args = yargs(hideBin(process.argv))
 
 // Standard output carries the report and nothing else.
 const commandUi = setupCommandUi(args);
-logProgressRecords(commandUi);
 
 // One policy covers the whole run, built before anything is asked of a
 // registry so that a mistake in a pattern stops the run.
