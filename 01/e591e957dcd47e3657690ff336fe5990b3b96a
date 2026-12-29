@@ -1,0 +1,41 @@
+types/lib/ecosystems/parsers-blood.d.ts
+  s_e4bffa3192817f::t_8d3c41f915166e 72-75,81
+lib/ecosystems/parsers-blood.poku.js
+  s_e4bffa3192817f::t_8d3c41f915166e 109-115,125-175
+  s_e4bffa3192817f::t_30df2aa1b52f1e 176-177
+lib/cli/ecosystemDispatch.poku.js
+  s_e4bffa3192817f::t_8d3c41f915166e 142-153
+lib/cli/nativeBom.js
+  s_e4bffa3192817f::t_1253c978edfd68 3966-3972,3981
+docs/CUSTOM_PROPERTIES.md
+  s_e4bffa3192817f::t_8d3c41f915166e 618,630
+test/data/blood-smoke/shared/package.blood
+  s_e4bffa3192817f::t_8d3c41f915166e 4-8
+lib/cli/index.js
+  s_e4bffa3192817f::t_1253c978edfd68 1712-1713
+lib/ecosystems/parsers-blood.js
+  s_e4bffa3192817f::t_1253c978edfd68 4,6-9,393-427,431-469,476,487-491,868-872,875,877-895,897-900,1126-1129,1142-1147,1221-1223
+  s_e4bffa3192817f::t_8d3c41f915166e 428-430,873-874,876,896
+types/lib/cli/index.d.ts.map
+  s_e4bffa3192817f::t_0da2f63ebb25a9 1
+types/lib/cli/nativeBom.d.ts.map
+  s_e4bffa3192817f::t_969d0afa462524 1
+types/lib/ecosystems/parsers-blood.d.ts.map
+  s_e4bffa3192817f::t_762600387a11d9 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "01e591e957dcd47e3657690ff336fe5990b3b96a",
+  "prompts": {},
+  "sessions": {
+    "s_e4bffa3192817f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5b791e18-989c-4c8c-85d2-47effab9d80d",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
