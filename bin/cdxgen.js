@@ -2223,7 +2223,7 @@ withPackagePolicy(packagePolicy, async () => {
       }
       process.exit(1);
     } else {
-      validatePhase.succeed(`valid (${validation.source})`);
+      validatePhase.succeed("valid");
       recordActivity({
         kind: "validate",
         reason: `Validated the BOM against the CycloneDX schema using the ${validation.source} validator.`,

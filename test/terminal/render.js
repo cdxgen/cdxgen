@@ -249,7 +249,7 @@ function rowSvg(cells) {
     }
     const length = run.wide ? 2 : end - first;
     out.push(
-      `<text x="${xOf(run.column + first)}" y="14" textLength="${xOf(length)}"${run.attributes}>${escapeXml(run.chars.slice(first, end).join(""))}</text>`,
+      `<text x="${xOf(run.column + first)}" y="14" textLength="${xOf(length)}"${run.attributes}>${escapeXml(run.chars.slice(first, end).join("")).replaceAll(" ", "\u00a0")}</text>`,
     );
   }
   return out.join("");

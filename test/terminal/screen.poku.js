@@ -211,7 +211,10 @@ await describe("neutral values in pictures", async () => {
       });
       writeFrames(directory, recording, { identity });
       for (const name of ["still", "animated", "frame-00000"]) {
-        const svg = readFileSync(join(directory, `${name}.svg`), "utf8");
+        const svg = readFileSync(
+          join(directory, `${name}.svg`),
+          "utf8",
+        ).replaceAll("\u00a0", " ");
         assert.ok(svg.includes("/home/user user@host"), name);
         assert.strictEqual(svg.includes("jane"), false, name);
       }
