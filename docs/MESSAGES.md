@@ -187,6 +187,14 @@ The current user cannot read every directory, so the OBOM is incomplete.
 
 **What to do:** Run cdxgen with elevated rights to inventory the whole system.
 
+## CDX1022
+
+Command line and input, warning.
+
+{tool} {name} could not be installed, so the scan uses the tools already present.
+
+**What to do:** Check the version and that the install directory is writable, and run with --verbose to see the error.
+
 ## CDX1101
 
 Output, validation and signing, error.
@@ -395,6 +403,14 @@ The Java dependencies were not installed because installation is disabled.
 
 **What to do:** Remove --no-install-deps to resolve the full dependency tree.
 
+## CDX1213
+
+Java, Gradle, Maven and sbt, warning.
+
+Maven could not copy the dependencies of {path}, so their class names are not recorded.
+
+**What to do:** Run mvn compile package there, or pass extra arguments with MVN_ARGS.
+
 ## CDX1301
 
 JavaScript, warning.
@@ -589,7 +605,7 @@ Go, Rust and .NET, warning.
 
 go mod graph failed for {path}.
 
-**What to do:** Check that the module builds with go build, and set GOPRIVATE and credentials for private modules.
+**What to do:** Check that the module builds with go build, and set GOPRIVATE and credentials for private modules. Run with --verbose to see the output of go.
 
 ## CDX1502
 
@@ -597,7 +613,7 @@ Go, Rust and .NET, warning.
 
 go list failed for {path}.
 
-**What to do:** Check that the module builds with go build, or scan the built binary with -t binary --lifecycle post-build.
+**What to do:** Check that the module builds with go build, or scan the built binary with -t binary --lifecycle post-build. Run with --verbose to see the output of go.
 
 ## CDX1503
 
@@ -615,13 +631,29 @@ The Go dependencies come from go.sum only, which may be inaccurate.
 
 **What to do:** Install Go and keep go.mod in the scanned directory.
 
+## CDX1505
+
+Go, Rust and .NET, warning.
+
+{path} has no Cargo.toml of its own, so rusi analyzes one crate only.
+
+**What to do:** Scan each crate directory to get evidence for: {name}.
+
+## CDX1506
+
+Go, Rust and .NET, warning.
+
+Some Cargo workspace members of {file} were left out: {reason}
+
+**What to do:** Keep the workspace patterns inside the project and narrow them.
+
 ## CDX1531
 
 Go, Rust and .NET, warning.
 
 cargo metadata failed, so the dependency graph may be incomplete.
 
-**What to do:** Run cargo metadata in the project and fix the error it reports.
+**What to do:** Run cargo metadata in the project and fix the error it reports, or run with --verbose to see it here.
 
 ## CDX1532
 
@@ -629,7 +661,7 @@ Go, Rust and .NET, error.
 
 A cargo command failed.
 
-**What to do:** Check that cargo is installed and can build the project.
+**What to do:** Check that cargo is installed and can build the project. Run with --verbose to see the output.
 
 ## CDX1533
 
@@ -653,7 +685,7 @@ Go, Rust and .NET, warning.
 
 The .NET dependencies could not be restored, so the BOM may be incomplete.
 
-**What to do:** Run {tool} restore before the scan, or use the image {image}.
+**What to do:** Run {tool} restore before the scan, or use the image {image}. Run with --verbose to see the output.
 
 `{image}` is `ghcr.io/cdxgen/cdxgen-debian-dotnet9`.
 
@@ -697,7 +729,7 @@ Ruby, PHP, Swift and other languages, error.
 
 bundle install failed.
 
-**What to do:** Check that bundle is installed and the gems build, or commit Gemfile.lock and pass --lifecycle pre-build.
+**What to do:** Check that bundle is installed and the gems build, or commit Gemfile.lock and pass --lifecycle pre-build. Run with --verbose to see the output.
 
 ## CDX1602
 
@@ -749,11 +781,11 @@ Ruby, PHP, Swift and other languages, error.
 
 composer install failed.
 
-**What to do:** Run composer install in the project and fix the error it reports.
+**What to do:** Run composer install in the project and fix the error it reports, or run with --verbose to see it here.
 
 ## CDX1633
 
-Ruby, PHP, Swift and other languages, warning.
+Ruby, PHP, Swift and other languages, error.
 
 The composer file {file} is not valid.
 
@@ -765,11 +797,11 @@ Ruby, PHP, Swift and other languages, warning.
 
 Swift could not resolve the package in {path}.
 
-**What to do:** Scan the directory with the full sources, or build on macOS.
+**What to do:** Scan the directory with the full sources, or build on macOS. Run with --verbose to see the output of swift.
 
 ## CDX1662
 
-Ruby, PHP, Swift and other languages, warning.
+Ruby, PHP, Swift and other languages, error.
 
 No Podfile.lock was found for {path}, so CocoaPods dependencies are missing.
 
@@ -783,13 +815,21 @@ CocoaPods could not resolve the Podfile, so pods are listed without their target
 
 **What to do:** Run pod install in the project, and set CDXGEN_DEBUG_MODE=debug to see the error.
 
+## CDX1664
+
+Ruby, PHP, Swift and other languages, error.
+
+Swift could not resolve the package in {path}, so its dependencies are missing.
+
+**What to do:** Commit Package.resolved, scan the directory with the full sources, or build on macOS. Run with --verbose to see the output of swift.
+
 ## CDX1681
 
 Ruby, PHP, Swift and other languages, warning.
 
 {tool} did not work, so the manifest was read by hand.
 
-**What to do:** Install {tool} and put it on the PATH.
+**What to do:** Install {tool} and put it on the PATH. Run with --verbose to see its output.
 
 ## CDX1682
 
@@ -1047,6 +1087,14 @@ A git server redirected, which cdxgen does not follow under the host allow list.
 
 **What to do:** Use the current URL of the repository.
 
+## CDX1819
+
+Downloads, registries and submission, security.
+
+{name} has no checksum that can be checked, {reason}.
+
+**What to do:** Check the source of the file before you use it.
+
 ## CDX1901
 
 Source and binary analysis, warning.
@@ -1114,3 +1162,75 @@ Source and binary analysis, warning.
 The native helper cdxrs could not be used, so the JavaScript path ran.
 
 **What to do:** Nothing is needed. Set CDXGEN_NO_RUST to skip the helper.
+
+## CDX1909
+
+Source and binary analysis, warning.
+
+The {tool} analysis of {path} failed ({reason}), so its evidence is missing from the BOM.
+
+**What to do:** Check that @cdxgen/cdxgen-plugins-bin is installed, and run with --verbose to see the output.
+
+## CDX1910
+
+Source and binary analysis, warning.
+
+The installed {tool} has no {name} mode, so those findings are missing.
+
+**What to do:** Update @cdxgen/cdxgen-plugins-bin.
+
+## CDX1911
+
+Source and binary analysis, warning.
+
+The {tool} report could not be kept at {path} ({reason}); this run still uses it.
+
+**What to do:** Choose a path that the current user can write to and that holds no other file.
+
+## CDX1912
+
+Source and binary analysis, security.
+
+golem ran with cgo enabled on {name}, so #cgo directives in the analysed repository could run commands on this host.
+
+**What to do:** Update Go to {version} or later, or scan only repositories you trust.
+
+## CDX1913
+
+Source and binary analysis, warning.
+
+The {tool} report is incomplete: {reason}.
+
+**What to do:** See the cdx:{tool}:diagnostic metadata properties of the BOM.
+
+## CDX1914
+
+Source and binary analysis, warning.
+
+{reason}, so dosai could not run and the .NET evidence it provides is missing.
+
+**What to do:** Install the .NET runtime or SDK from https://dotnet.microsoft.com/download, or set DOSAI_CMD to the self-contained dosai (-full suffix) from https://github.com/owasp-dep-scan/dosai/releases.
+
+## CDX1915
+
+Source and binary analysis, warning.
+
+dosai did not finish within {reason} and was stopped, so its evidence for {path} is missing or incomplete.
+
+**What to do:** Allow more time with CDXGEN_TIMEOUT_MS (milliseconds, every external command).
+
+## CDX1916
+
+Source and binary analysis, warning.
+
+dosai wrote more console output than CDXGEN_MAX_BUFFER allows and was stopped, so its evidence for {path} is missing or incomplete.
+
+**What to do:** Raise CDXGEN_MAX_BUFFER (bytes).
+
+## CDX1917
+
+Source and binary analysis, warning.
+
+dosai was stopped by {name} before it finished, so its evidence for {path} is missing or incomplete.
+
+**What to do:** A SIGKILL usually means the system ran out of memory; free memory or scan a smaller tree.
