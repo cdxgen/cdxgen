@@ -1,0 +1,163 @@
+bin/cdxgen.js
+  s_e9fd247cd4503e::t_0903889f01ab75 182,1805-1809
+lib/evinser/evinser.js
+  s_e9fd247cd4503e::t_126878327bc9d1 25-26,29,666-671,675,1061-1065,1183,1191-1193,1657-1661,3541
+lib/evinser/evinser.poku.js
+  s_e9fd247cd4503e::t_8c6f6855f41b67 12,230-231,245,261,266-267
+lib/evinser/swiftsem.js
+  s_e9fd247cd4503e::t_ea16af79fb091e 1,19,667-685,695-698,1567,2058,2113,2183,2215-2217,2521
+lib/inventory/aiProvenanceCollector.js
+  s_e9fd247cd4503e::t_e2e2fa731329c0 3,6-11,297-299,301-302,305,308-326,328,330,591,593-602,612,614-628,630-632,663,692,719,721-733
+lib/inventory/analyzer.js
+  s_e9fd247cd4503e::t_5a5b8fae8310ad 328-329,2276,2336-2339,3429,3569
+lib/inventory/cbomutils.js
+  s_e9fd247cd4503e::t_ba7e4dd865ddf0 6,1919-1921,1933-1937
+lib/inventory/deps.js
+  s_e9fd247cd4503e::t_63d4e84d868d70 22,250-252,322-331,333
+lib/inventory/osPackageResolver.js
+  s_e9fd247cd4503e::t_213cdb274ff6c8 3,9,513-514,560-563,716-719
+lib/inventory/osPackageResolver.poku.js
+  s_e9fd247cd4503e::t_8df1ead9edee96 15,284-285,287
+lib/inventory/osinfo.js
+  s_e9fd247cd4503e::t_76490a968a828d 4-6,227-255,272-273,277-279
+lib/inventory/scanRootReads.containment.poku.js
+  s_e9fd247cd4503e::t_dcf32e27907468 1-358
+lib/inventory/source.js
+  s_e9fd247cd4503e::t_55efafb27aaa38 21,24,1175-1176,2213-2231,2316-2325,2439-2442
+lib/inventory/tlsGroupConfig.js
+  s_e9fd247cd4503e::t_b0ded87c625850 118-119
+lib/inventory/toolRequirements.js
+  s_e9fd247cd4503e::t_6624558090c21f 9,19-25,876-885
+lib/managers/binary.js
+  s_e9fd247cd4503e::t_282b98b1b6acbf 202-203,2531-2532,2541,3952-3956
+lib/managers/docker.js
+  s_e9fd247cd4503e::t_c07bc1760b1410 55,2355-2357
+lib/parsers/installHardening.js
+  s_e9fd247cd4503e::t_fe341bda9688f3 877-881
+lib/server/server.js
+  s_e9fd247cd4503e::t_9c4868b443311e 68,949,951,953
+lib/stages/postgen/introspection/commandFacts.js
+  s_e9fd247cd4503e::t_507d978670cd52 17,22-24,102-105,140-143,210
+lib/stages/pregen/pregen.js
+  s_e9fd247cd4503e::t_e911ee62ecae9f 3,27,310-312,1537-1541,1820-1825
+types/lib/cli/jsBom.d.ts.map
+  s_e9fd247cd4503e::t_13a22740e8db65 1
+types/lib/cli/jvmBom.d.ts.map
+  s_e9fd247cd4503e::t_7ab4c8b86c9f9d 1
+types/lib/cli/managedBom.d.ts.map
+  s_e9fd247cd4503e::t_bb6307c8a1f40a 1
+types/lib/cli/nativeBom.d.ts.map
+  s_e9fd247cd4503e::t_e6457e91a131db 1
+types/lib/core/boundedFile.d.ts
+  s_e9fd247cd4503e::t_3087116fd87886 35-43
+types/lib/core/boundedFile.d.ts.map
+  s_e9fd247cd4503e::t_e7cc40330e9e1e 1
+types/lib/core/fs.d.ts
+  s_e9fd247cd4503e::t_a6aa31338b4119 331-347,402-414
+types/lib/core/fs.d.ts.map
+  s_e9fd247cd4503e::t_4d9008275ba91e 1
+types/lib/ecosystems/asarutils.d.ts
+  s_e9fd247cd4503e::t_a24b5685659f5d 1-9,58-64,71-74,79-80,82-83,86
+types/lib/ecosystems/asarutils.d.ts.map
+  s_e9fd247cd4503e::t_9e7ae176927154 1
+types/lib/ecosystems/cargoCache.d.ts.map
+  s_e9fd247cd4503e::t_ae44035d91eab6 1
+types/lib/ecosystems/caxa.d.ts.map
+  s_e9fd247cd4503e::t_f096250271ab60 1
+types/lib/ecosystems/chromextutils.d.ts
+  s_e9fd247cd4503e::t_9b98249f4d3adb 42-43
+types/lib/ecosystems/chromextutils.d.ts.map
+  s_e9fd247cd4503e::t_5c2b64a770068b 1
+types/lib/ecosystems/denoutils.d.ts.map
+  s_e9fd247cd4503e::t_63f71923cb2770 1
+types/lib/ecosystems/ecosystems.d.ts
+  s_e9fd247cd4503e::t_a7e220ee69e0cd 352-354,358
+types/lib/ecosystems/ecosystems.d.ts.map
+  s_e9fd247cd4503e::t_06f2abe72804da 1
+types/lib/ecosystems/gradleutils.d.ts.map
+  s_e9fd247cd4503e::t_2e1ecd32b5a524 1
+types/lib/ecosystems/parsers-go.d.ts
+  s_e9fd247cd4503e::t_07cd118ab5e2a0 206-207,216
+types/lib/ecosystems/parsers-go.d.ts.map
+  s_e9fd247cd4503e::t_ea0a407d9754c7 1
+types/lib/ecosystems/parsers-js.d.ts.map
+  s_e9fd247cd4503e::t_4e46ed6a98b4d7 1
+types/lib/ecosystems/parsers-jvm.d.ts.map
+  s_e9fd247cd4503e::t_0cc187a8c00f1c 1
+types/lib/ecosystems/pep770.d.ts
+  s_e9fd247cd4503e::t_54edc2ff6c9028 20-21,26,29
+types/lib/ecosystems/pep770.d.ts.map
+  s_e9fd247cd4503e::t_2e79fbd6845dc6 1
+types/lib/ecosystems/preflight/gradle.d.ts.map
+  s_e9fd247cd4503e::t_f239d05b984a06 1
+types/lib/ecosystems/preflight/maven.d.ts
+  s_e9fd247cd4503e::t_fe9754dbad4b81 52-56
+types/lib/ecosystems/preflight/maven.d.ts.map
+  s_e9fd247cd4503e::t_fe71048b7dcc8c 1
+types/lib/ecosystems/pythonutils.d.ts
+  s_e9fd247cd4503e::t_c888cf53b35634 80-81,84
+types/lib/ecosystems/pythonutils.d.ts.map
+  s_e9fd247cd4503e::t_d490e19ad043e7 1
+types/lib/ecosystems/rubyutils.d.ts.map
+  s_e9fd247cd4503e::t_ae4f2880d571ec 1
+types/lib/ecosystems/sbtutils.d.ts
+  s_e9fd247cd4503e::t_ca0352a0a86d54 26-28,31-32,34
+types/lib/ecosystems/sbtutils.d.ts.map
+  s_e9fd247cd4503e::t_6698f41fb1eba1 1
+types/lib/ecosystems/scalasem.d.ts.map
+  s_e9fd247cd4503e::t_e63e5749d85f26 1
+types/lib/evinser/evinser.d.ts.map
+  s_e9fd247cd4503e::t_2727530bc04544 1
+types/lib/evinser/swiftsem.d.ts.map
+  s_e9fd247cd4503e::t_6831e326d4414a 1
+types/lib/inventory/aiProvenanceCollector.d.ts.map
+  s_e9fd247cd4503e::t_ace5f4a0736c33 1
+types/lib/inventory/analyzer.d.ts.map
+  s_e9fd247cd4503e::t_821f34b50b7c44 1
+types/lib/inventory/cbomutils.d.ts.map
+  s_e9fd247cd4503e::t_783450a6765599 1
+types/lib/inventory/deps.d.ts.map
+  s_e9fd247cd4503e::t_532a1657e8d960 1
+types/lib/inventory/jvmLocalRepos.d.ts.map
+  s_e9fd247cd4503e::t_30ed0dd3a1f3a4 1
+types/lib/inventory/osPackageResolver.d.ts.map
+  s_e9fd247cd4503e::t_d9778693c57c29 1
+types/lib/inventory/osinfo.d.ts.map
+  s_e9fd247cd4503e::t_7a5b9d525db6af 1
+types/lib/inventory/source.d.ts
+  s_e9fd247cd4503e::t_a82c5b361a805b 329-340
+types/lib/inventory/source.d.ts.map
+  s_e9fd247cd4503e::t_2e032fd93393b3 1
+types/lib/inventory/tlsGroupConfig.d.ts.map
+  s_e9fd247cd4503e::t_c6a03de0c750fc 1
+types/lib/inventory/toolRequirements.d.ts.map
+  s_e9fd247cd4503e::t_c5b522c5055316 1
+types/lib/managers/binary.d.ts.map
+  s_e9fd247cd4503e::t_5c3d8db8be036b 1
+types/lib/managers/docker.d.ts.map
+  s_e9fd247cd4503e::t_b4f4725aef397f 1
+types/lib/parsers/installHardening.d.ts.map
+  s_e9fd247cd4503e::t_f68a2d31454a92 1
+types/lib/server/server.d.ts.map
+  s_e9fd247cd4503e::t_7e7a5ee802b2bf 1
+types/lib/stages/postgen/introspection/commandFacts.d.ts.map
+  s_e9fd247cd4503e::t_30e2a539088fac 1
+types/lib/stages/pregen/pregen.d.ts.map
+  s_e9fd247cd4503e::t_53dab152acde43 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "153c9e3124a3ce3e421574fd323e071747fc48dd",
+  "prompts": {},
+  "sessions": {
+    "s_e9fd247cd4503e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "13f2e345-e3a6-447e-a725-c906e2434e16",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
