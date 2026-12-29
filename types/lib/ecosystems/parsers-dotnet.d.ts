@@ -168,8 +168,8 @@ export declare function parseCsPkgData(pkgData: string, pkgFile: string, pkgName
  * @param {Object} [cache] Per-scan cache
  * @param {string} [scanRoot] Directory being scanned. Defaults to the directory
  *        of the project file.
- * @returns {{file: string, properties: Object, artifactsPathFile: (string|undefined),
- *          packageReferences: Object[], globalReferences: Object[]}|undefined}
+ * @returns {{file: string, properties: Object,
+ *          artifactsPathFile: (string|undefined)}|undefined}
  *          `properties` maps lowercased names to their candidate values. Undefined
  *          when no such file applies.
  */
@@ -177,14 +177,66 @@ export declare function getImportedProps(projFile: string, fileName: string, cac
     file: string;
     properties: Object;
     artifactsPathFile: (string | undefined);
-    packageReferences: Object[];
-    globalReferences: Object[];
 } | undefined;
 /**
+ * Evaluate an MSBuild condition with three values. It is read by a parser of
+ * its own and never run as code.
+ *
+ * @param {string} [condition] Condition text; an absent or empty one holds
+ * @param {Object} [context] What the condition can ask for
+ * @param {Function} [context.property] Value of a property by name: its text,
+ *        empty when unset, or null when unknown
+ * @param {Function} [context.exists] Whether a path exists, or null when that
+ *        is not to be looked up
+ * @param {Map} [parsed] Syntax trees of conditions already read
+ * @returns {boolean|null} True, false, or null when it cannot be decided
+ */
+export declare function evaluateMsbuildCondition(condition?: string, { property, exists }?: {
+    property?: Function;
+    exists?: Function;
+}, parsed?: Map<any, any>): boolean | null;
+/**
+ * What MSBuild would make of the package references of a project that has no
+ * restore output, from the project file, Directory.Build.props,
+ * Directory.Packages.props and Directory.Build.targets. A condition that the
+ * scanned files do not decide is left open: an inherited package under one is
+ * left out, and a change to a reference of the project file is not made.
+ *
+ * @param {string} projFile Project file
+ * @param {Object} [cache] Per-scan cache
+ * @param {string} [scanRoot] Directory being scanned. Defaults to the directory
+ *        of the project file.
+ * @param {string} [projectData] Text of the project file, when already read
+ * @returns {{inherited: {include: string, version: (string|undefined),
+ *          versionOverride: (string|undefined), srcFile: string}[],
+ *          own: Map<string, {version: (string|undefined),
+ *          versionOverride: (string|undefined)}[]>,
+ *          property: Function}} `inherited` holds the packages the project
+ *          file does not declare. `own` holds, for each reference it does
+ *          declare, the versions that replace the written ones, one entry per
+ *          distinct outcome and none when the targets remove it. `property`
+ *          gives the value of a property: its text, null when the frameworks
+ *          disagree, or undefined when unknown.
+ */
+export declare function evaluateDotnetProject(projFile: string, cache?: Object, scanRoot?: string, projectData?: string): {
+    inherited: {
+        include: string;
+        version: (string | undefined);
+        versionOverride: (string | undefined);
+        srcFile: string;
+    }[];
+    own: Map<string, {
+        version: (string | undefined);
+        versionOverride: (string | undefined);
+    }[]>;
+    property: Function;
+};
+/**
  * The packages a project gets without naming them: PackageReference items of
- * its Directory.Build.props and GlobalPackageReference items of its
- * Directory.Packages.props. Items under a condition are left out. Restore output
- * and lock files already list them, so this is for a project that has neither.
+ * its Directory.Build.props and Directory.Build.targets, and
+ * GlobalPackageReference items. Restore output and lock files already list
+ * them, so this is for a project that has neither. See
+ * {@link evaluateDotnetProject} for how conditions are decided.
  *
  * @param {string} projFile Project file
  * @param {Object} [cache] Per-scan cache
@@ -295,6 +347,10 @@ export declare function lookupNugetVersion(versions: Object, name: string): stri
  * @param {{name: string, version: (string|undefined)}} [projectIdentity] Package id and
  *        version this project's project.assets.json records for the project. They name the
  *        project in place of what the project file states.
+ * @param {Object} [evaluation] What MSBuild would make of the references of a
+ *        project without restore output: the packages it gets without naming
+ *        them, the changes to the ones it names and the property values. See
+ *        {@link evaluateDotnetProject}.
  *
  * @returns {Object} Containing parent component, package, dependencies, and the
  *   `$(Name)` version labels left unresolved without msbuild
@@ -302,7 +358,7 @@ export declare function lookupNugetVersion(versions: Object, name: string): stri
 export declare function parseCsProjData(csProjData: string, projFile: string, pkgNameVersions?: Object, msbuildInstalled?: boolean, pkgVersionLabelCandidates?: Object, centralVersions?: Object, fallbackVersions?: Object, restoredNames?: Object, projectIdentity?: {
     name: string;
     version: (string | undefined);
-}, inheritedReferences?: Object[]): Object;
+}, evaluation?: Object): Object;
 /**
  * Whether a file of a NuGet package is an assembly a consuming project can
  * reference: a .dll, .exe, or .so under lib/, ref/, or runtimes/.
