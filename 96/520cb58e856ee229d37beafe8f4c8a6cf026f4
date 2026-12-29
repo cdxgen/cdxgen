@@ -1,0 +1,45 @@
+types/lib/core/runSummary.d.ts
+  s_6429439dfa8e09::t_6f3a0b14d6947a 14,39
+types/lib/validator/reporters/verdict.d.ts
+  s_6429439dfa8e09::t_6f3a0b14d6947a 12,19,47-48,51,53
+types/lib/core/displayPath.d.ts
+  s_6429439dfa8e09::t_6f3a0b14d6947a 1-24
+types/lib/core/theme.d.ts
+  s_6429439dfa8e09::t_6f3a0b14d6947a 108-109,115,117-128
+types/lib/audit/judgement.d.ts.map
+  s_6429439dfa8e09::t_3dd03f6cc6708e 1
+types/lib/audit/progress.d.ts.map
+  s_6429439dfa8e09::t_25a26574dffd59 1
+types/lib/cli/jvmBom.d.ts.map
+  s_6429439dfa8e09::t_0c195398dba713 1
+types/lib/cli/nativeBom.d.ts.map
+  s_6429439dfa8e09::t_3c1abc52b25505 1
+types/lib/cli/runFacts.d.ts.map
+  s_6429439dfa8e09::t_dc1016cacaaffc 1
+types/lib/core/displayPath.d.ts.map
+  s_6429439dfa8e09::t_33af1fc399b31e 1
+types/lib/core/notes.d.ts.map
+  s_6429439dfa8e09::t_e92e6bdad4e257 1
+types/lib/core/runSummary.d.ts.map
+  s_6429439dfa8e09::t_527f91a4bc6722 1
+types/lib/core/theme.d.ts.map
+  s_6429439dfa8e09::t_5314c6d550fc0a 1
+types/lib/validator/reporters/verdict.d.ts.map
+  s_6429439dfa8e09::t_25d03799fab808 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "96520cb58e856ee229d37beafe8f4c8a6cf026f4",
+  "prompts": {},
+  "sessions": {
+    "s_6429439dfa8e09": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "70da418f-1632-407f-8af9-367f20200ffc",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
