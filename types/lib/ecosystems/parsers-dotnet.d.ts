@@ -117,6 +117,9 @@ export declare function indexPropsProperties(propsFiles?: string[]): {
 export declare function projectPropertyCandidates(projFile: string, propsIndex?: {
     byDir: Object;
     treeWide: Object;
+}, { packagesProps, buildProps }?: {
+    packagesProps?: Object;
+    buildProps?: Object;
 }): Object;
 /**
  * The version of each package that every manifest of a scan agrees on, keyed by
@@ -154,6 +157,61 @@ export declare function parseNuspecData(nupkgFile: string, nuspecData: string): 
  * @returns {Object[]} Array of NuGet package objects with purl, name, and version
  */
 export declare function parseCsPkgData(pkgData: string, pkgFile: string, pkgNameVersions?: Object): Object[];
+/**
+ * The settings MSBuild imports for a project from the nearest props file of a
+ * name, beside the project or above it. A file further up counts only when the
+ * nearer one imports it. The walk and its limits are those of
+ * {@link getCentralPackageVersions}.
+ *
+ * @param {string} projFile Project file
+ * @param {string} fileName `Directory.Build.props` or `Directory.Packages.props`
+ * @param {Object} [cache] Per-scan cache
+ * @param {string} [scanRoot] Directory being scanned. Defaults to the directory
+ *        of the project file.
+ * @returns {{file: string, properties: Object, artifactsPathFile: (string|undefined),
+ *          packageReferences: Object[], globalReferences: Object[]}|undefined}
+ *          `properties` maps lowercased names to their candidate values. Undefined
+ *          when no such file applies.
+ */
+export declare function getImportedProps(projFile: string, fileName: string, cache?: Object, scanRoot?: string): {
+    file: string;
+    properties: Object;
+    artifactsPathFile: (string | undefined);
+    packageReferences: Object[];
+    globalReferences: Object[];
+} | undefined;
+/**
+ * The packages a project gets without naming them: PackageReference items of
+ * its Directory.Build.props and GlobalPackageReference items of its
+ * Directory.Packages.props. Items under a condition are left out. Restore output
+ * and lock files already list them, so this is for a project that has neither.
+ *
+ * @param {string} projFile Project file
+ * @param {Object} [cache] Per-scan cache
+ * @param {string} [scanRoot] Directory being scanned
+ * @returns {{include: string, version: (string|undefined),
+ *          versionOverride: (string|undefined), srcFile: string}[]} References
+ */
+export declare function getInheritedPackageReferences(projFile: string, cache?: Object, scanRoot?: string): {
+    include: string;
+    version: (string | undefined);
+    versionOverride: (string | undefined);
+    srcFile: string;
+}[];
+/**
+ * The project.assets.json of a project built with the artifacts output layout,
+ * where restore writes to `artifacts/obj/<project>/` beside
+ * Directory.Build.props, or below ArtifactsPath.
+ *
+ * The caller still has to check that the file names this project.
+ *
+ * @param {string} projFile Project file
+ * @param {Object} [cache] Per-scan cache
+ * @param {string} [scanRoot] Directory being scanned
+ * @returns {string|undefined} The assets file, or undefined when the layout
+ *          does not apply, its path cannot be told, or there is no such file
+ */
+export declare function dotnetArtifactsAssetsFile(projFile: string, cache?: Object, scanRoot?: string): string | undefined;
 /**
  * Parse a Directory.Packages.props file and return the package versions it declares
  * centrally via NuGet Central Package Management.
@@ -244,7 +302,7 @@ export declare function lookupNugetVersion(versions: Object, name: string): stri
 export declare function parseCsProjData(csProjData: string, projFile: string, pkgNameVersions?: Object, msbuildInstalled?: boolean, pkgVersionLabelCandidates?: Object, centralVersions?: Object, fallbackVersions?: Object, restoredNames?: Object, projectIdentity?: {
     name: string;
     version: (string | undefined);
-}): Object;
+}, inheritedReferences?: Object[]): Object;
 /**
  * Whether a file of a NuGet package is an assembly a consuming project can
  * reference: a .dll, .exe, or .so under lib/, ref/, or runtimes/.
