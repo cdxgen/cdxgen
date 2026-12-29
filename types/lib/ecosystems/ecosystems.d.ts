@@ -349,10 +349,13 @@ export declare function normalizeCargoIntegrity(integrity: string): string | und
  * @param {string} jarFile Path to jar file
  * @param {string} tempDir Temporary directory to use for extraction
  * @param {object} jarNSMapping Jar class names mapping object
+ * @param {object[]|null} [embeddedSboms] Collects the graphs of embedded SBOMs
+ * @param {string} [scanRoot] Directory being scanned, which a POM beside the
+ *   archive must resolve inside; the directory of the archive when not given
  *
  * @return pkgList Package list
  */
-export declare function extractJarArchive(jarFile: string, tempDir: string, jarNSMapping?: object, embeddedSboms?: null): Promise<any[]>;
+export declare function extractJarArchive(jarFile: string, tempDir: string, jarNSMapping?: object, embeddedSboms?: object[] | null, scanRoot?: string): Promise<any[]>;
 /**
  * Method to retrieve metadata for nuget packages
  *

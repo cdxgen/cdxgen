@@ -178,6 +178,7 @@ import {
   maybeRemotePath,
   PURL_REGISTRY_LOOKUP_WARNING,
   parseGitTreeUrl,
+  resolveCloneSubdirectory,
   resolveGitUrlFromPurl,
   resolvePurlSourceDirectory,
   sanitizeRemoteUrlForLogs,
@@ -2417,13 +2418,11 @@ withPackagePolicy(packagePolicy, async () => {
       }
     }
     if (gitTreeSource?.subdirectory) {
-      const treeSubDir = join(srcDir, ...gitTreeSource.subdirectory.split("/"));
-      const relativeDir = relative(resolve(srcDir), resolve(treeSubDir));
-      if (
-        relativeDir.startsWith("..") ||
-        isAbsolute(relativeDir) ||
-        !safeExistsSync(treeSubDir)
-      ) {
+      const treeSubDir = resolveCloneSubdirectory(
+        srcDir,
+        gitTreeSource.subdirectory,
+      );
+      if (!treeSubDir) {
         console.error(
           `The subdirectory '${gitTreeSource.subdirectory}' of the cloned repository does not exist.`,
         );

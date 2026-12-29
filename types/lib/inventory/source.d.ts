@@ -327,6 +327,18 @@ export declare function findGitRefForPurlVersionAsync(repoUrl: string, purlResol
  */
 export declare function xmlTagText(block: string, tag: string): string | undefined;
 /**
+ * The path of a subdirectory of a cloned repository to scan. A repository can
+ * hold a symbolic link of that name to any path of the host, and a scan started
+ * there would take the link's target as its root, so the subdirectory must
+ * really lie inside the clone.
+ *
+ * @param {string} cloneDir Directory the repository was cloned into
+ * @param {string} subdirectory Path below it, separated by `/`
+ * @returns {string|undefined} The path, or undefined when it does not exist or
+ *   leads out of the clone
+ */
+export declare function resolveCloneSubdirectory(cloneDir: string, subdirectory: string): string | undefined;
+/**
  * Find the best source directory for purl-based monorepo scans.
  *
  * Beyond npm's package.json walk, the narrowing reads the manifests of
