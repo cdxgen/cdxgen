@@ -16,11 +16,16 @@ import {
 } from "../lib/cli/egressReport.js";
 import { detectRoutesForRun } from "../lib/cli/packageRun.js";
 import { readEnvironmentVariable } from "../lib/core/activity.js";
+import { reportRun, setupCommandUi } from "../lib/core/commandUi.js";
 import { INTERNAL_PACKAGE_OPTIONS } from "../lib/core/internalPackageOptions.js";
+import { reportMessage } from "../lib/core/messages.js";
+import { getNoteGroups } from "../lib/core/notes.js";
 import {
   createPackagePolicy,
   withPackagePolicy,
 } from "../lib/core/packagePolicy.js";
+import { onProgress } from "../lib/core/progress.js";
+import { restoreConsole } from "../lib/core/ui.js";
 import { safeExistsSync } from "../lib/ecosystems/utils.js";
 import {
   analyzeProject,
@@ -29,6 +34,8 @@ import {
   prepareDB,
   reportEvinseInputLosses,
 } from "../lib/evinser/evinser.js";
+import { evidenceStep } from "../lib/evinser/progress.js";
+import { evidenceFacts } from "../lib/evinser/summary.js";
 import {
   getNonCycloneDxErrorMessage,
   isCycloneDx20SpecVersion,
@@ -42,6 +49,7 @@ import {
   printServices,
 } from "../lib/inventory/display.js";
 import { validateBom } from "../lib/validator/bomValidator.js";
+import { logProgressRecords } from "../lib/validator/reporters/verdict.js";
 
 const args = yargs(hideBin(process.argv))
   .env("EVINSE")
@@ -404,6 +412,34 @@ const args = yargs(hideBin(process.argv))
     INTERNAL_PACKAGE_OPTIONS["internal-registry-only"],
   )
   .option("egress-report", INTERNAL_PACKAGE_OPTIONS["egress-report"])
+  .option("quiet", {
+    alias: "q",
+    type: "boolean",
+    description: "Show errors only.",
+  })
+  .option("verbose", {
+    count: true,
+    description: "Show more detail.",
+  })
+  .option("progress", {
+    type: "boolean",
+    default: true,
+    description: "Live progress. Pass --no-progress for static lines.",
+  })
+  .option("plain", {
+    type: "boolean",
+    description: "One line per event and nothing redrawn.",
+  })
+  .option("color", {
+    choices: ["auto", "always", "never"],
+    default: "auto",
+    description: "When to colour the output.",
+  })
+  .option("log-format", {
+    choices: ["text", "json"],
+    default: "text",
+    description: "Format of the messages on the diagnostic stream.",
+  })
   .completion("completion", "Generate bash/zsh completion")
   .epilogue("for documentation, visit https://cdxgen.github.io/cdxgen")
   .scriptName("evinse")
@@ -412,14 +448,35 @@ const args = yargs(hideBin(process.argv))
   .alias("h", "help")
   .wrap(Math.min(120, yargs().terminalWidth())).argv;
 
-const evinseArt = `
-███████╗██╗   ██╗██╗███╗   ██╗███████╗███████╗
-██╔════╝██║   ██║██║████╗  ██║██╔════╝██╔════╝
-█████╗  ██║   ██║██║██╔██╗ ██║███████╗█████╗
-██╔══╝  ╚██╗ ██╔╝██║██║╚██╗██║╚════██║██╔══╝
-███████╗ ╚████╔╝ ██║██║ ╚████║███████║███████╗
-╚══════╝  ╚═══╝  ╚═╝╚═╝  ╚═══╝╚══════╝╚══════╝
-`;
+// The diagnostic stream carries progress and messages. Standard output holds
+// only the tables of --print.
+const commandUi = setupCommandUi(args);
+logProgressRecords(commandUi);
+const startedAt = Date.now();
+args.reportSteps = true;
+
+// Each step is a phase of the console, committed with the time it took.
+const phases = new Map();
+let toolName;
+let toolMs = 0;
+onProgress((event) => {
+  if (event.type === "step.started") {
+    phases.set(event.id, commandUi.phase(event.name || event.id));
+  } else if (event.type === "step.finished") {
+    const tool = event.name?.split(" with ")[1];
+    if (tool) {
+      toolName = tool;
+      toolMs += event.elapsedMs || 0;
+    }
+    const phase = phases.get(event.id);
+    phases.delete(event.id);
+    if (event.outcome === "failed") {
+      phase?.fail(event.reason);
+    } else {
+      phase?.succeed(event.outcome === "empty" ? "no result" : undefined);
+    }
+  }
+});
 
 if (readEnvironmentVariable("CDXGEN_NODE_OPTIONS")) {
   process.env.NODE_OPTIONS = `${process.env.NODE_OPTIONS || ""} ${process.env.CDXGEN_NODE_OPTIONS}`;
@@ -455,7 +512,6 @@ reportOnExit(packagePolicy, {
   command: "evinse",
   reportPath: args.egressReport || environmentReportPath(),
 });
-console.log(evinseArt);
 function ensureCycloneDxInput(inputFile) {
   if (!safeExistsSync(inputFile)) {
     return;
@@ -464,7 +520,7 @@ function ensureCycloneDxInput(inputFile) {
   try {
     bomJson = JSON.parse(fs.readFileSync(inputFile, "utf8"));
   } catch (error) {
-    console.error(`Unable to parse '${inputFile}' as JSON: ${error.message}`);
+    reportMessage("CDX1151", { file: inputFile, reason: error.message });
     process.exit(1);
   }
   if (!isCycloneDxBom(bomJson)) {
@@ -493,23 +549,57 @@ withPackagePolicy(packagePolicy, async () => {
   // The routes of the project are known before the first package tool.
   detectRoutesForRun(args._?.[0] || process.cwd());
   // First, prepare the database by cataloging jars and other libraries
-  const dbObjMap = await prepareDB(args);
+  const dbObjMap = await evidenceStep(
+    args,
+    { id: "prepare", name: "Preparing" },
+    () => prepareDB(args),
+  );
   if (dbObjMap) {
     // Analyze the project using atom. Convert package namespaces to purl using the db
     const sliceArtefacts = await analyzeProject(dbObjMap, args);
     // Create the SBOM with Evidence
-    const bomJson = await createEvinseFile(sliceArtefacts, args);
+    const bomJson = await evidenceStep(
+      args,
+      { id: "match", name: "Matching the results to components" },
+      () => createEvinseFile(sliceArtefacts, args),
+    );
     // Validate our final SBOM
     if (!(await validateBom(bomJson))) {
+      reportMessage("CDX1103");
       process.exit(1);
     }
+    // The counts and the print helpers walk the 1.x shape; a 2.0 result is
+    // read back.
+    const printBom = loadBomForAnalysis(bomJson).internalBom;
+    const summary = evidenceFacts({
+      bomJson: printBom,
+      sliceArtefacts,
+      tool: toolName || "atom",
+      toolMs,
+      elapsedMs: Date.now() - startedAt,
+      output: args.output,
+    });
+    // The closing summary states the reason itself, so these are not listed
+    // again among its notes.
+    const reported = [];
+    if (summary.outcome === "empty") {
+      reported.push("CDX1950");
+      reportMessage("CDX1950", { reason: summary.reason });
+    } else if (summary.outcome === "failed") {
+      reported.push("CDX1903");
+      reportMessage("CDX1903");
+    }
     if (args.print) {
-      // The print helpers walk the 1.x shape; a 2.0 result is read back.
-      const printBom = loadBomForAnalysis(bomJson).internalBom;
+      // The tables are a result and stay on standard output.
+      restoreConsole();
       printOccurrences(printBom);
       printCallStack(printBom);
       printReachables(sliceArtefacts);
       printServices(printBom);
     }
+    reportRun({
+      ...summary,
+      notes: getNoteGroups().filter((group) => !reported.includes(group.kind)),
+    });
   }
 });

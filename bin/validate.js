@@ -26,8 +26,9 @@ import yargs from "yargs";
 import { hideBin } from "yargs/helpers";
 
 import { startEnvironmentRun } from "../lib/cli/egressReport.js";
+import { reportRun, setupCommandUi } from "../lib/core/commandUi.js";
+import { reportMessage } from "../lib/core/messages.js";
 import { escapeControlCharacters } from "../lib/core/text.js";
-import { installConsoleShim, restoreConsole } from "../lib/core/ui.js";
 import {
   dirNameStr,
   retrieveCdxgenVersion,
@@ -53,7 +54,15 @@ import { addImageScanTarget } from "../lib/managers/docker.js";
 import { getBomWithOras } from "../lib/managers/oci.js";
 import { parseStrictJson } from "../lib/parsers/strictJson.js";
 import { shouldFail, validateBomAdvanced } from "../lib/validator/index.js";
+import { formatSummary } from "../lib/validator/reporters/console.js";
 import { render as renderReport } from "../lib/validator/reporters/index.js";
+import {
+  groupFindings,
+  logProgressRecords,
+  renderJudgement,
+  severityFigures,
+  verdictLine,
+} from "../lib/validator/reporters/verdict.js";
 
 const _yargs = yargs(hideBin(process.argv));
 
@@ -152,6 +161,35 @@ const args = _yargs
     description:
       "Treat a failing schema or deep validation as a non-zero exit (code 2).",
   })
+  .option("quiet", {
+    alias: "q",
+    type: "boolean",
+    description: "Show errors only, apart from the report.",
+  })
+  .option("verbose", {
+    count: true,
+    description:
+      "Show more detail, including the full tables of the console report.",
+  })
+  .option("progress", {
+    type: "boolean",
+    default: true,
+    description: "Live progress. Pass --no-progress for static lines.",
+  })
+  .option("plain", {
+    type: "boolean",
+    description: "One line per event and nothing redrawn.",
+  })
+  .option("color", {
+    choices: ["auto", "always", "never"],
+    default: "auto",
+    description: "When to colour the output.",
+  })
+  .option("log-format", {
+    choices: ["text", "json"],
+    default: "text",
+    description: "Format of the messages on the diagnostic stream.",
+  })
   .completion("completion", "Generate bash/zsh completion")
   .epilogue("for documentation, visit https://cdxgen.github.io/cdxgen")
   .scriptName("cdx-validate")
@@ -168,8 +206,9 @@ if (typeof (args.input ?? args._?.[0]) === "string") {
 
 // stdout carries the report and nothing else; messages from the validators
 // go to the diagnostic stream so `-r json` and `-r sarif` stay parseable.
-installConsoleShim();
-process.once("exit", restoreConsole);
+const commandUi = setupCommandUi(args);
+logProgressRecords(commandUi);
+const startedAt = Date.now();
 
 /**
  * Loads the BOM. When signatures are verified, the text must also pass
@@ -196,9 +235,7 @@ async function loadBom(input, platform, strict, requireSignature) {
       }
       return { bomJson };
     } catch (err) {
-      console.error(
-        escapeControlCharacters(`Failed to parse ${input}: ${err.message}`),
-      );
+      reportMessage("CDX1151", { file: input, reason: err.message });
       process.exit(1);
     }
   }
@@ -208,14 +245,17 @@ async function loadBom(input, platform, strict, requireSignature) {
     input.includes("ghcr")
   ) {
     let strictError;
+    const download = commandUi.phase("Downloading the attached BOM");
     try {
       const bom = await getBomWithOras(
         input,
         platform,
         strict ? { checkBytes: parseStrictJson } : {},
       );
+      download.succeed();
       if (bom) return { bomJson: bom };
     } catch (err) {
+      download.fail();
       if (requireSignature) {
         console.error(
           escapeControlCharacters(
@@ -231,7 +271,7 @@ async function loadBom(input, platform, strict, requireSignature) {
       if (bom) return { bomJson: bom, strictError };
     }
   }
-  console.error(`Input '${input}' is not a readable SBOM.`);
+  reportMessage("CDX1150", { path: `'${input}'` });
   process.exit(1);
   return undefined;
 }
@@ -239,16 +279,21 @@ async function loadBom(input, platform, strict, requireSignature) {
 function loadKeyFile(path, label, encoding) {
   if (path === undefined) return null;
   if (typeof path !== "string" || !path.trim()) {
-    console.error(`cdx-validate: ${label} needs exactly one file path.`);
+    reportMessage("CDX1006", {
+      reason: `${label} needs exactly one file path`,
+    });
     process.exit(1);
   }
   if (!safeExistsSync(path)) {
-    console.error(`${label} '${path}' not found.`);
+    reportMessage("CDX1152", { file: `'${path}'`, reason: "not found" });
     process.exit(1);
   }
   const content = fs.readFileSync(path, encoding);
   if (!content.toString().trim()) {
-    console.error(`${label} '${path}' is empty.`);
+    reportMessage("CDX1152", {
+      file: `'${path}'`,
+      reason: "the file is empty",
+    });
     process.exit(1);
   }
   return content;
@@ -329,9 +374,10 @@ const requireSignature = args.requireSignature ?? keyGiven;
 if (requireSignature && !keyGiven) {
   // Without a trusted key nothing is verified, so the requirement could never
   // be met; refuse to run rather than silently pass, as cdx-verify does.
-  console.error(
-    "cdx-validate: --require-signature needs the trusted key. Name it with --public-key <file>, or --secret-key <file> for HMAC signatures.",
-  );
+  reportMessage("CDX1006", {
+    reason:
+      "--require-signature needs the trusted key, --public-key <file> or --secret-key <file>",
+  });
   process.exit(1);
 }
 const { bomJson, strictError } = await loadBom(
@@ -341,7 +387,9 @@ const { bomJson, strictError } = await loadBom(
   requireSignature,
 );
 if (args.publicKey !== undefined && args.secretKey !== undefined) {
-  console.error("cdx-validate: use either --public-key or --secret-key.");
+  reportMessage("CDX1006", {
+    reason: "use either --public-key or --secret-key",
+  });
   process.exit(1);
 }
 const publicKeyStr = loadKeyFile(args.publicKey, "Public key", "utf8");
@@ -385,6 +433,115 @@ if (strictError && verificationRequested) {
   };
 }
 
+const { shouldFail: fail, reason } = shouldFail(report, {
+  failSeverity: args.failSeverity,
+  strict: args.strict,
+  requireSignature,
+});
+const failing = report.findings.filter(
+  (finding) => finding.status === "fail" || finding.severity === "critical",
+);
+const verdict = judge();
+// A terminal gets the verdict and the findings by rule. A pipe or a file gets
+// the whole report.
+const onTerminal =
+  args.report === "console" && !args.reportFile && process.stdout.isTTY;
+
+/**
+ * The verdict in words, in the order of precedence of the exit status.
+ *
+ * @returns {{ok: boolean, text: string, reason: string, partial?: boolean}}
+ */
+function judge() {
+  const failed = (why) => ({ ok: false, text: "Failed", reason: why });
+  if (!isBom) {
+    return failed("the document is not a CycloneDX BOM");
+  }
+  if (requireSignature && report.signatureVerified !== true) {
+    return failed(
+      `signature not verified, ${report.signatureDetails?.error || "no matching key"}`,
+    );
+  }
+  if (args.strict && report.schemaValid === false) {
+    return failed("schema validation failed");
+  }
+  if (fail) {
+    return failed(reason.replace(/\.$/, ""));
+  }
+  const problems = [];
+  if (report.schemaValid === false) {
+    problems.push("the schema check failed");
+  }
+  if (report.deepValid === false) {
+    problems.push("the deep checks failed");
+  }
+  if (verificationRequested && report.signatureVerified !== true) {
+    problems.push("the signature was not verified");
+  }
+  return problems.length
+    ? {
+        ok: true,
+        partial: true,
+        text: "Passed",
+        reason: `but ${problems.join(" and ")}`,
+      }
+    : {
+        ok: true,
+        text: "Passed",
+        reason: `no failing control at ${args.failSeverity} severity or above`,
+      };
+}
+
+/**
+ * The verdict, the counts and the findings by rule, on one screen.
+ *
+ * @returns {string} Report text
+ */
+function judgementText() {
+  const manual = report.findings.filter(
+    (finding) => finding.status === "manual",
+  );
+  const scores = (report.benchmarks || []).map(
+    (benchmark) => `${benchmark.id} ${benchmark.scorePct}%`,
+  );
+  const facts = [formatSummary(report.summary)];
+  if (scores.length) {
+    facts.push(`Automatable scores: ${scores.join(", ")}`);
+  }
+  if (manual.length) {
+    facts.push(`${manual.length} controls need a manual review`);
+  }
+  for (const error of report.validationErrors || []) {
+    facts.push(`Validator error during ${error.stage}: ${error.message}`);
+  }
+  return renderJudgement(
+    {
+      verdict,
+      facts,
+      groups: groupFindings(
+        failing.map((finding) => ({
+          rule: finding.ruleId,
+          severity: finding.severity,
+          message: finding.message,
+          count:
+            Object.entries(finding.evidence || {}).find(([key]) =>
+              /^missing\w*Count$/.test(key),
+            )?.[1] || 0,
+          names: (finding.locations || []).map(
+            (location) => location.purl || location.bomRef || location.file,
+          ),
+        })),
+      ),
+      hint: "--verbose shows the full tables, -o <file> writes the whole report",
+    },
+    {
+      theme: commandUi.theme,
+      columns: process.stdout.columns,
+      rows: process.stdout.rows,
+    },
+  );
+}
+
 let output;
 try {
   const { version: pkgVersion } = JSON.parse(
@@ -396,6 +553,12 @@ try {
     toolVersion: pkgVersion,
     pretty: true,
   });
+  if (onTerminal) {
+    output =
+      commandUi.level > 1
+        ? `${verdictLine(commandUi.theme, verdict)}\n${output}`
+        : judgementText();
+  }
 } catch (err) {
   console.error(escapeControlCharacters(err.message));
   process.exit(1);
@@ -445,12 +608,6 @@ if (report.readLosses?.length) {
   thoughtLogReadLosses("cdx-validate", report.readLosses);
 }
 
-const { shouldFail: fail, reason } = shouldFail(report, {
-  failSeverity: args.failSeverity,
-  strict: args.strict,
-  requireSignature,
-});
-
 // The checks below claim the exit code in this order of precedence.
 let exitStatus;
 if (!isBom) {
@@ -497,3 +654,12 @@ if (exitStatus === undefined && fail) {
 // exitCode instead of process.exit lets a report written to a pipe drain
 // before the process ends, as bin/audit.js does.
 process.exitCode = exitStatus ?? 0;
+reportRun({
+  command: "cdx-validate",
+  outcome: verdict.ok ? (verdict.partial ? "partial" : "ok") : "failed",
+  headline: `${verdict.text}: ${escapeControlCharacters(verdict.reason)}`,
+  figures: severityFigures(failing),
+  unit: "findings",
+  elapsedMs: Date.now() - startedAt,
+  outputs: args.reportFile ? [{ label: "Report", path: args.reportFile }] : [],
+});

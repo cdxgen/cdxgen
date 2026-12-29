@@ -291,6 +291,38 @@ The file {file} could not be read or is larger than the limit, so it was skipped
 
 **What to do:** Check that it is a regular file inside the project that the current user can read.
 
+## CDX1150
+
+Output, validation and signing, error.
+
+{path} is not a readable BOM.
+
+**What to do:** Name a CycloneDX JSON or protobuf file, or an image with an attached BOM.
+
+## CDX1151
+
+Output, validation and signing, error.
+
+Failed to parse {file}: {reason}
+
+**What to do:** Check that the file is complete CycloneDX JSON.
+
+## CDX1152
+
+Output, validation and signing, error.
+
+The key file {file} cannot be used: {reason}
+
+**What to do:** Name a readable key file with --public-key or --secret-key.
+
+## CDX1153
+
+Output, validation and signing, error.
+
+The audit could not run: {reason}
+
+**What to do:** Fix the problem named here and run cdx-audit again.
+
 ## CDX1201
 
 Java, Gradle, Maven and sbt, error.
@@ -1114,3 +1146,11 @@ Source and binary analysis, warning.
 The native helper cdxrs could not be used, so the JavaScript path ran.
 
 **What to do:** Nothing is needed. Set CDXGEN_NO_RUST to skip the helper.
+
+## CDX1950
+
+Source and binary analysis, warning.
+
+The analysis gave no evidence for any component: {reason}
+
+**What to do:** Check that the source directory and -l match the BOM, and run again with CDXGEN_DEBUG_MODE=debug.

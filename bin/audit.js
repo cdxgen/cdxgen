@@ -15,12 +15,20 @@ import {
   splitCliList,
   timeBudgetUsageError,
 } from "../lib/audit/index.js";
+import {
+  judgeAuditReport,
+  renderAuditJudgement,
+  withVerdict,
+} from "../lib/audit/judgement.js";
 import { createProgressTracker } from "../lib/audit/progress.js";
 import {
   environmentReportPath,
   reportOnExit,
 } from "../lib/cli/egressReport.js";
+import { reportRun, setupCommandUi } from "../lib/core/commandUi.js";
 import { INTERNAL_PACKAGE_OPTIONS } from "../lib/core/internalPackageOptions.js";
+import { reportMessage } from "../lib/core/messages.js";
+import { getNoteGroups } from "../lib/core/notes.js";
 import {
   createPackagePolicy,
   withPackagePolicy,
@@ -31,6 +39,7 @@ import {
   safeMkdirSync,
   safeWriteSync,
 } from "../lib/ecosystems/utils.js";
+import { logProgressRecords } from "../lib/validator/reporters/verdict.js";
 
 const args = yargs(hideBin(process.argv))
   .option("bom", {
@@ -226,12 +235,45 @@ const args = yargs(hideBin(process.argv))
     INTERNAL_PACKAGE_OPTIONS["internal-registry-only"],
   )
   .option("egress-report", INTERNAL_PACKAGE_OPTIONS["egress-report"])
+  .option("quiet", {
+    alias: "q",
+    type: "boolean",
+    description: "Show errors only, apart from the report.",
+  })
+  .option("verbose", {
+    count: true,
+    description:
+      "Show more detail, including the full tables of the console report.",
+  })
+  .option("progress", {
+    type: "boolean",
+    default: true,
+    description: "Live progress. Pass --no-progress for static lines.",
+  })
+  .option("plain", {
+    type: "boolean",
+    description: "One line per event and nothing redrawn.",
+  })
+  .option("color", {
+    choices: ["auto", "always", "never"],
+    default: "auto",
+    description: "When to colour the output.",
+  })
+  .option("log-format", {
+    choices: ["text", "json"],
+    default: "text",
+    description: "Format of the messages on the diagnostic stream.",
+  })
   .completion("completion", "Generate bash/zsh completion")
   .epilogue("for documentation, visit https://cdxgen.github.io/cdxgen")
   .scriptName("cdx-audit")
   .version(retrieveCdxgenVersion())
   .help()
   .wrap(Math.min(120, yargs().terminalWidth())).argv;
+
+// Standard output carries the report and nothing else.
+const commandUi = setupCommandUi(args);
+logProgressRecords(commandUi);
 
 // One policy covers the whole run, built before anything is asked of a
 // registry so that a mistake in a pattern stops the run.
@@ -279,7 +321,9 @@ function writeOrPrint(output, outputPath) {
 }
 
 withPackagePolicy(packagePolicy, async () => {
+  const startedAt = Date.now();
   const progressTracker = createProgressTracker();
+  let summary;
   try {
     const reportFile = args.reportFile || args.output;
     const report = await runAudit({
@@ -321,15 +365,58 @@ withPackagePolicy(packagePolicy, async () => {
       minSeverity: args.minSeverity,
       report: args.report,
     });
-    writeOrPrint(finalized.output, reportFile);
+    const judged = judgeAuditReport(report, {
+      exitCode: finalized.exitCode,
+      failSeverity: args.failSeverity,
+      minSeverity: args.minSeverity,
+    });
+    // A terminal gets the verdict and the findings by rule. A pipe or a file
+    // gets the whole report.
+    let output = finalized.output;
+    if (args.report === "console" && !reportFile && process.stdout.isTTY) {
+      output =
+        commandUi.level > 1
+          ? withVerdict(judged, output, commandUi.theme)
+          : renderAuditJudgement(judged, {
+              theme: commandUi.theme,
+              columns: process.stdout.columns,
+              rows: process.stdout.rows,
+            });
+    }
+    progressTracker.stop();
+    writeOrPrint(output, reportFile);
+    summary = {
+      command: "cdx-audit",
+      outcome: judged.outcome,
+      headline: `${judged.verdict.text}: ${judged.verdict.reason}`,
+      figures: judged.figures,
+      unit: judged.unit,
+      elapsedMs: Date.now() - startedAt,
+      notes: getNoteGroups(),
+      outputs: reportFile ? [{ label: "Report", path: reportFile }] : [],
+    };
     // exitCode instead of process.exit lets a piped stdout write drain before
     // the process ends, and the finally block below still runs.
     process.exitCode = finalized.exitCode;
   } catch (error) {
-    console.error(error.message);
+    progressTracker.stop();
+    const message = reportMessage("CDX1153", { reason: error.message });
+    // The catalogue bounds a value, so a long error is also printed whole.
+    if (!message.what.includes(error.message.replace(/\s+/g, " ").trim())) {
+      console.error(error.message);
+    }
+    summary = {
+      command: "cdx-audit",
+      outcome: "failed",
+      headline: "Not audited: the audit could not run",
+      elapsedMs: Date.now() - startedAt,
+    };
     // exitCode instead of process.exit lets pending stderr output drain.
     process.exitCode = 1;
   } finally {
     progressTracker.stop();
+    if (summary) {
+      reportRun(summary);
+    }
   }
 });
