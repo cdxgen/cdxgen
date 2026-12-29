@@ -13,9 +13,10 @@ import { startEnvironmentRun } from "../lib/cli/egressReport.js";
 import { exitOnHelpRequest } from "../lib/cli/help.js";
 import { createHBom } from "../lib/cli/index.js";
 import { hbomOptions } from "../lib/cli/options/hbom.js";
+import { reportRun, setupCommandUi } from "../lib/core/commandUi.js";
 import { invokedCommandPath } from "../lib/core/invocation.js";
 import { thoughtLog } from "../lib/core/logger.js";
-import { installConsoleShim, restoreConsole } from "../lib/core/ui.js";
+import { getNoteGroups } from "../lib/core/notes.js";
 import {
   DEBUG_MODE,
   isDryRun,
@@ -40,6 +41,7 @@ import {
   listHbomCommands,
 } from "../lib/inventory/hbom.js";
 import {
+  getHbomHardwareClassCounts,
   getHbomPrivilegeGuidance,
   getHbomSummary,
 } from "../lib/inventory/hbomAnalysis.js";
@@ -119,8 +121,7 @@ startEnvironmentRun("hbom");
 // stdout carries the payload and nothing else; every diagnostic goes to the
 // live region's stream. Without the shim a `--print`/`--json` document shares
 // stdout with progress messages and cannot be piped into a parser.
-installConsoleShim();
-process.once("exit", restoreConsole);
+setupCommandUi(args);
 
 if (args.help) {
   console.log(`${retrieveCdxgenVersion()}\n`);
@@ -228,26 +229,62 @@ function buildFormattedDiagnosticLines(groupedEntries = []) {
   });
 }
 
-function printHbomDiagnosticNotice(bomJson) {
-  const hbomSummary = getHbomSummary(bomJson);
-  if (!hbomSummary.actionableDiagnosticCount) {
-    return;
-  }
-  const detailParts = [];
-  if (hbomSummary.missingCommandCount) {
-    detailParts.push(`${hbomSummary.missingCommandCount} missing command`);
-  }
-  if (hbomSummary.permissionDeniedCount) {
-    detailParts.push(
-      `${hbomSummary.permissionDeniedCount} permission-denied enrichment`,
+// What the collectors could not read, each with the way to include it.
+function describeGaps(summary) {
+  const gaps = [];
+  const names = (values) => values.join(", ");
+  if (summary.permissionDeniedCount) {
+    const guidance =
+      summary.platform === "darwin"
+        ? "Run with sudo to include it."
+        : getHbomPrivilegeGuidance(summary.platform);
+    gaps.push(
+      `${summary.permissionDeniedCount} enrichment(s) need more rights (${names(summary.permissionDeniedCommands)}). ${guidance}`,
     );
   }
+  if (summary.missingCommandCount) {
+    gaps.push(
+      `${summary.missingCommandCount} command(s) are not installed (${names(summary.missingCommands)}).`,
+    );
+  }
+  return gaps;
+}
+
+function reportHbomRun(bomJson, startedAt) {
+  const summary = getHbomSummary(bomJson);
+  const total = summary.componentCount;
+  const gaps = describeGaps(summary);
   const followUpCommand = options.print
     ? `${hbomCommandName} diagnostics`
     : `${hbomCommandName} diagnostics --input ${options.output}`;
-  console.error(
-    `HBOM collector reported ${hbomSummary.actionableDiagnosticCount} actionable diagnostic(s) (${detailParts.join(", ")}). Run '${followUpCommand}' for detailed install and privilege guidance.`,
-  );
+  let outcome = "ok";
+  if (!total) {
+    outcome = "empty";
+  } else if (summary.actionableDiagnosticCount) {
+    outcome = "partial";
+  }
+  reportRun({
+    command: hbomCommandName,
+    outcome,
+    total,
+    unit: "components",
+    figures: getHbomHardwareClassCounts(bomJson.components).map((entry) => ({
+      label: entry.hardwareClass,
+      value: entry.count,
+    })),
+    elapsedMs: Date.now() - startedAt,
+    notes: getNoteGroups(),
+    outputs: options.dryRun
+      ? []
+      : [
+          ...(options.print ? [] : [{ label: "HBOM", path: options.output }]),
+          ...(options.exportProto
+            ? [{ label: "Protobuf", path: options.protoBinFile }]
+            : []),
+        ],
+    next: summary.actionableDiagnosticCount ? followUpCommand : undefined,
+    gaps,
+  });
 }
 
 async function loadBomFromInputFile(inputFile) {
@@ -401,6 +438,7 @@ async function runDiagnosticsCommand() {
       "Let's also collect the runtime inventory so I can build a merged HBOM+OBOM host view without guessing relationships.",
     );
   }
+  const startedAt = Date.now();
   const { bomJson } = await createHBom(process.cwd(), options);
   if (options.validate && !(await validateBom(bomJson))) {
     process.exit(1);
@@ -431,7 +469,7 @@ async function runDiagnosticsCommand() {
       `Let's also save the HBOM protobuf binary to '${options.protoBinFile}'.`,
     );
   }
-  printHbomDiagnosticNotice(bomJson);
+  reportHbomRun(bomJson, startedAt);
   if (options.dryRun || DEBUG_MODE) {
     printActivitySummary();
   }

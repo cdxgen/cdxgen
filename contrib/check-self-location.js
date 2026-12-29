@@ -46,6 +46,9 @@ const ALLOWED = {
   // A worker script, which is code and not a data file. cdxgen starts no
   // workers under Bun.
   "lib/inventory/analyzer.js": ['new URL("./astWorker.js", import.meta.url)'],
+  // The worker script that draws progress. The main thread draws when a
+  // bundled executable does not carry it.
+  "lib/core/ui.js": ['new URL("./uiWorker.js", import.meta.url)'],
   // Looks for a cdx-hbom checkout beside the source tree and does without
   // it when there is none.
   "lib/inventory/hbomLoader.js": [
