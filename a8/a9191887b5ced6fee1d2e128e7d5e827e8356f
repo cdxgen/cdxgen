@@ -1,0 +1,218 @@
+docs/SERVER.md
+  s_22236b687e9d98::t_5f10ade97e6ec6 212
+  s_22236b687e9d98::t_32ffd949e41a34 23,202-211,213
+.github/workflows/build-image.yml
+  s_552a39e115d5e6::t_6a756463e272e2 139-148
+README.md
+  s_22236b687e9d98::t_bb39558c112418 275,281,287
+SKILL.md
+  s_22236b687e9d98::t_a6dad717d24fb5 23
+agent-plugin/README.md
+  s_22236b687e9d98::t_b19ed945178524 52
+agent-plugin/reference/commands.md
+  s_22236b687e9d98::t_15e9da7dd009e5 39
+agent-plugin/skills/bom-evidence/SKILL.md
+  s_22236b687e9d98::t_89168699123c5a 70
+agent-plugin/skills/container-sbom/SKILL.md
+  s_22236b687e9d98::t_1339523a1e74c1 30,162
+agent-plugin/skills/sbom-generate/SKILL.md
+  s_22236b687e9d98::t_309ede0dea35ef 53
+ci/Dockerfile
+  s_22236b687e9d98::t_804b7bc12f0cc6 83,197
+ci/Dockerfile-bun
+  s_22236b687e9d98::t_1073a46f58e890 93,197
+ci/Dockerfile-deno
+  s_22236b687e9d98::t_b0841ecae26b07 100,221
+ci/Dockerfile-ppc64
+  s_22236b687e9d98::t_5b0137f0f7a540 84,135
+ci/Dockerfile-secure
+  s_22236b687e9d98::t_609560ccbc3a29 4
+ci/images/Dockerfile.dotnet8
+  s_22236b687e9d98::t_71f4f8a4e9baa8 126
+ci/images/Dockerfile.dotnet9
+  s_22236b687e9d98::t_ce68a6b9f13d15 126
+ci/images/Dockerfile.java11
+  s_22236b687e9d98::t_f04f0e20a955f5 158
+ci/images/Dockerfile.java17
+  s_22236b687e9d98::t_051efb872dfcf3 173
+ci/images/Dockerfile.java21
+  s_22236b687e9d98::t_5b68ecdafd2a75 173
+ci/images/Dockerfile.java25
+  s_22236b687e9d98::t_07981693aaf69e 182
+ci/images/Dockerfile.python3.11
+  s_22236b687e9d98::t_36fce1242964e5 225
+ci/images/Dockerfile.python3.12
+  s_22236b687e9d98::t_e01117237c1a72 214
+ci/images/Dockerfile.python3.13
+  s_22236b687e9d98::t_840d10ff910a7f 209
+ci/images/Dockerfile.python3.6
+  s_22236b687e9d98::t_a56cc09b549f80 197
+ci/images/Dockerfile.ruby2.5
+  s_22236b687e9d98::t_1347e0a8494a7e 159
+ci/images/README.md
+  s_22236b687e9d98::t_04eab6862561b2 27-28,57-61,85-89
+ci/images/alpine/Dockerfile.dotnet10
+  s_22236b687e9d98::t_feaa172293a8e0 59-60
+ci/images/alpine/Dockerfile.dotnet11
+  s_22236b687e9d98::t_32d0070095b5f6 57-58
+ci/images/alpine/Dockerfile.dotnet9
+  s_22236b687e9d98::t_4f13ea89991794 59-60
+ci/images/alpine/Dockerfile.elixir1
+  s_22236b687e9d98::t_f3d6bf07be1ccd 68-69
+ci/images/alpine/Dockerfile.golang1.23
+  s_22236b687e9d98::t_956c69394bf062 52-53
+ci/images/alpine/Dockerfile.golang1.24
+  s_22236b687e9d98::t_27359fc1e4f191 52-53
+ci/images/alpine/Dockerfile.golang1.25
+  s_22236b687e9d98::t_d768470ed8b14a 52-53
+ci/images/alpine/Dockerfile.golang1.26
+  s_22236b687e9d98::t_30fa8d9875a712 52-53
+ci/images/alpine/Dockerfile.golang1.27
+  s_22236b687e9d98::t_4cab4001fc7ab6 52-53
+ci/images/alpine/Dockerfile.java21
+  s_22236b687e9d98::t_239958150ad06d 84-85
+ci/images/alpine/Dockerfile.java24
+  s_22236b687e9d98::t_daf8503b674101 84-85
+ci/images/alpine/Dockerfile.java25
+  s_22236b687e9d98::t_7656a2b6e97f58 94-95
+ci/images/alpine/Dockerfile.java26
+  s_22236b687e9d98::t_7a8a514dffe5fc 94-95
+ci/images/alpine/Dockerfile.java27
+  s_22236b687e9d98::t_1abc00becb171f 94-95
+ci/images/alpine/Dockerfile.node24
+  s_22236b687e9d98::t_dd56dec7cbec30 74-75
+ci/images/alpine/Dockerfile.node25
+  s_22236b687e9d98::t_09d6e2934e8bb7 75-76
+ci/images/alpine/Dockerfile.node26
+  s_22236b687e9d98::t_391cbfaa7b6258 75-76
+ci/images/alpine/Dockerfile.php8.3
+  s_22236b687e9d98::t_dac4f1b5bce7be 104-105
+ci/images/alpine/Dockerfile.php8.4
+  s_22236b687e9d98::t_348d2ddc94cb74 104-105
+ci/images/alpine/Dockerfile.php8.5
+  s_22236b687e9d98::t_9ebb40115ce6a7 104-105
+ci/images/alpine/Dockerfile.php8.6
+  s_22236b687e9d98::t_193622a4d0a1b8 104-105
+ci/images/alpine/Dockerfile.python3.12
+  s_22236b687e9d98::t_b10155aa7a10c1 71-72
+ci/images/alpine/Dockerfile.python3.13
+  s_22236b687e9d98::t_bb36a70824d451 71-72
+ci/images/alpine/Dockerfile.python3.14
+  s_22236b687e9d98::t_6891a5ee8cd265 71-72
+ci/images/alpine/Dockerfile.python3.15
+  s_22236b687e9d98::t_f0e640deb07606 71-72
+ci/images/alpine/Dockerfile.ruby3.3
+  s_22236b687e9d98::t_4418a3830c93b4 92-93
+ci/images/alpine/Dockerfile.ruby3.4
+  s_22236b687e9d98::t_f5a5f9663407b3 92-93
+ci/images/alpine/Dockerfile.ruby4
+  s_22236b687e9d98::t_2b0b2315e0951e 92-93
+ci/images/alpine/Dockerfile.rust1
+  s_22236b687e9d98::t_a6ba8328f5490d 65-66
+ci/images/debian/Dockerfile.dart3
+  s_22236b687e9d98::t_db94aa827a9c9e 87-88
+ci/images/debian/Dockerfile.dotnet8
+  s_22236b687e9d98::t_99ab5d693abe14 140-141
+ci/images/debian/Dockerfile.dotnet9
+  s_22236b687e9d98::t_f010b26e403477 138-139
+ci/images/debian/Dockerfile.elixir1
+  s_22236b687e9d98::t_348bebb20e18a4 87-88
+ci/images/debian/Dockerfile.golang1.23
+  s_22236b687e9d98::t_797adbeea2f243 88-89
+ci/images/debian/Dockerfile.golang1.24
+  s_22236b687e9d98::t_97eef6c63a3f18 88-89
+ci/images/debian/Dockerfile.golang1.25
+  s_22236b687e9d98::t_ca8dd396f3b5a7 88-89
+ci/images/debian/Dockerfile.golang1.26
+  s_22236b687e9d98::t_bc444995d2c44d 88-89
+ci/images/debian/Dockerfile.golang1.27
+  s_22236b687e9d98::t_f833c19f8d73d5 88-89
+ci/images/debian/Dockerfile.node24
+  s_22236b687e9d98::t_d46e1ed37f2cba 82-83
+ci/images/debian/Dockerfile.node26
+  s_22236b687e9d98::t_c1ba5cefb5c819 82-83
+ci/images/debian/Dockerfile.php8.3
+  s_22236b687e9d98::t_321679cd23b730 120-121
+ci/images/debian/Dockerfile.php8.4
+  s_22236b687e9d98::t_20c5d2fbada18f 120-121
+ci/images/debian/Dockerfile.php8.5
+  s_22236b687e9d98::t_2c8b03637b63b6 120-121
+ci/images/debian/Dockerfile.php8.6
+  s_22236b687e9d98::t_01d8706e3c02a0 120-121
+ci/images/debian/Dockerfile.python3.12
+  s_22236b687e9d98::t_61d74a3b63b7ff 83-84
+ci/images/debian/Dockerfile.python3.13
+  s_22236b687e9d98::t_2c0dbf35ba84da 83-84
+ci/images/debian/Dockerfile.python3.14
+  s_22236b687e9d98::t_316f2949535fdf 83-84
+ci/images/debian/Dockerfile.python3.15
+  s_22236b687e9d98::t_aa1ad917f4b38e 83-84
+ci/images/debian/Dockerfile.ruby2.6
+  s_22236b687e9d98::t_00a86b83e88663 110-111
+ci/images/debian/Dockerfile.ruby3.3
+  s_22236b687e9d98::t_c7efa27a732d2a 116-117
+ci/images/debian/Dockerfile.ruby3.4
+  s_22236b687e9d98::t_9ee80eb6e21e9f 111-112
+ci/images/debian/Dockerfile.ruby4
+  s_22236b687e9d98::t_6989b3e5375775 111-112
+ci/images/debian/Dockerfile.rust1
+  s_22236b687e9d98::t_3a6faa5c71e934 94-95
+ci/images/debian/Dockerfile.swift6
+  s_22236b687e9d98::t_7ff99f6abb6221 150-151
+ci/images/opensuse/Dockerfile.python3.10
+  s_22236b687e9d98::t_14a9b17726bb0c 212
+ci/images/opensuse/Dockerfile.python3.9
+  s_22236b687e9d98::t_450e0a11bedb0e 192
+ci/images/opensuse/Dockerfile.rolling
+  s_22236b687e9d98::t_f0d5cb05f70005 224
+ci/images/temurin/Dockerfile.java21
+  s_22236b687e9d98::t_cbf713a457880b 155-156
+ci/images/temurin/Dockerfile.java24
+  s_22236b687e9d98::t_25e9751245d548 155-156
+ci/images/temurin/Dockerfile.java25
+  s_22236b687e9d98::t_0da3b321feb6af 162-163
+ci/images/temurin/Dockerfile.java26
+  s_22236b687e9d98::t_92e6ee0e514d8d 162-163
+ci/images/temurin/Dockerfile.java27
+  s_22236b687e9d98::t_77f6d94a90187e 162-163
+ci/images/temurin/Dockerfile.java8
+  s_22236b687e9d98::t_7eea774f388480 151-152
+ci/images/ubuntu/Dockerfile.dotnet10
+  s_22236b687e9d98::t_c648a293db72dc 157
+ci/images/ubuntu/Dockerfile.dotnet11
+  s_22236b687e9d98::t_959964e590bd7b 156
+docker-compose.yml
+  s_22236b687e9d98::t_a88153db37e26d 18-23
+docs/ADVANCED.md
+  s_22236b687e9d98::t_ce55143d005fa0 1759,1763,1779,1793-1795,1807-1809,1830,1846,1863,1874-1876,1905
+docs/CDX_VERIFY.md
+  s_22236b687e9d98::t_dba0e5aad5a29b 29
+docs/LESSON24.md
+  s_22236b687e9d98::t_835dec8be8d1d6 231
+docs/TROUBLESHOOTING.md
+  s_22236b687e9d98::t_b2e6fe0788c11e 89
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "a8a9191887b5ced6fee1d2e128e7d5e827e8356f",
+  "prompts": {},
+  "sessions": {
+    "s_22236b687e9d98": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "bfd726fc-efb7-4a32-8a91-2ed2c8d5ef27",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    },
+    "s_552a39e115d5e6": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "fcaba7f2-fd0f-4057-bec2-d11977bb078b",
+        "model": "unknown"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
