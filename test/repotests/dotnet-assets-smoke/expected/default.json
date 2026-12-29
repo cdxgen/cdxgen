@@ -2,14 +2,138 @@
   "bomFormat": "CycloneDX",
   "components": [
     {
+      "bom-ref": "pkg:nuget/Microsoft.Extensions.DependencyInjection.Abstractions@6.0.0",
+      "evidence": {
+        "identity": [
+          {
+            "concludedValue": "$ROOT/obj/project.assets.json",
+            "confidence": 1,
+            "field": "purl",
+            "methods": [
+              {
+                "confidence": 1,
+                "technique": "manifest-analysis",
+                "value": "$ROOT/obj/project.assets.json"
+              }
+            ]
+          }
+        ]
+      },
+      "group": "",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "c65ce2d886111091f7fe6ebe954ad096e8f35fcc038ad9b84069d4bba9145d340058fb9963c8beb6270525bcdfa9a7ad2c0e8a47facee84c3f1ee603f9bc627e"
+        }
+      ],
+      "name": "Microsoft.Extensions.DependencyInjection.Abstractions",
+      "properties": [
+        {
+          "name": "internal:PackageFiles",
+          "value": "Microsoft.Extensions.DependencyInjection.Abstractions.dll"
+        },
+        {
+          "name": "internal:SrcFile",
+          "value": "$ROOT/obj/project.assets.json"
+        }
+      ],
+      "purl": "pkg:nuget/Microsoft.Extensions.DependencyInjection.Abstractions@6.0.0",
+      "type": "library",
+      "version": "6.0.0"
+    },
+    {
+      "bom-ref": "pkg:nuget/Microsoft.Extensions.DependencyInjection@6.0.0",
+      "evidence": {
+        "identity": [
+          {
+            "concludedValue": "$ROOT/obj/project.assets.json",
+            "confidence": 1,
+            "field": "purl",
+            "methods": [
+              {
+                "confidence": 1,
+                "technique": "manifest-analysis",
+                "value": "$ROOT/obj/project.assets.json"
+              }
+            ]
+          }
+        ]
+      },
+      "group": "",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "93a3d640cba80431861ce413b72a22b36bb8030c95708c0bd8b6922e54d9426d8261c275a716edea37c09e95a6cc4340ff07eb61123f5fd0d32e852413802c2f"
+        }
+      ],
+      "name": "Microsoft.Extensions.DependencyInjection",
+      "properties": [
+        {
+          "name": "internal:PackageFiles",
+          "value": "Microsoft.Extensions.DependencyInjection.dll"
+        },
+        {
+          "name": "internal:SrcFile",
+          "value": "$ROOT/obj/project.assets.json"
+        }
+      ],
+      "purl": "pkg:nuget/Microsoft.Extensions.DependencyInjection@6.0.0",
+      "type": "library",
+      "version": "6.0.0"
+    },
+    {
+      "bom-ref": "pkg:nuget/Microsoft.Extensions.Logging.Abstractions@6.0.0",
+      "evidence": {
+        "identity": [
+          {
+            "concludedValue": "$ROOT/obj/project.assets.json",
+            "confidence": 1,
+            "field": "purl",
+            "methods": [
+              {
+                "confidence": 1,
+                "technique": "manifest-analysis",
+                "value": "$ROOT/obj/project.assets.json"
+              }
+            ]
+          }
+        ]
+      },
+      "group": "",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "fc78205816d3c32f1381e6c6497e43059db89dd8738bddec1d4043bcfd48c5b643ec50e8918cdd02bebebdb5868f0d9701f476109d6c7ca528b698c79c558fc4"
+        }
+      ],
+      "name": "Microsoft.Extensions.Logging.Abstractions",
+      "properties": [
+        {
+          "name": "internal:PackageFiles",
+          "value": "Microsoft.Extensions.Logging.Abstractions.dll"
+        },
+        {
+          "name": "internal:SrcFile",
+          "value": "$ROOT/obj/project.assets.json"
+        }
+      ],
+      "purl": "pkg:nuget/Microsoft.Extensions.Logging.Abstractions@6.0.0",
+      "type": "library",
+      "version": "6.0.0"
+    },
+    {
       "bom-ref": "pkg:nuget/Microsoft.Extensions.Logging@6.0.0",
       "evidence": {
         "identity": [
           {
-            "concludedValue": "$ROOT/dotnet-assets-smoke.csproj",
-            "confidence": 0.7,
+            "confidence": 1,
             "field": "purl",
             "methods": [
+              {
+                "confidence": 1,
+                "technique": "manifest-analysis",
+                "value": "$ROOT/obj/project.assets.json"
+              },
               {
                 "confidence": 0.7,
                 "technique": "manifest-analysis",
@@ -20,14 +144,108 @@
         ]
       },
       "group": "",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "7886f28f8d100e0d4d0f3d07056d12e5fdf0acb5672969c327f26d67ec890c59c38fdd15a0fba83e616479a5ebb6efb470a9b9191030a037fe7415972b44d476"
+        }
+      ],
       "name": "Microsoft.Extensions.Logging",
       "properties": [
         {
+          "name": "internal:PackageFiles",
+          "value": "Microsoft.Extensions.Logging.dll"
+        },
+        {
           "name": "internal:SrcFile",
           "value": "$ROOT/dotnet-assets-smoke.csproj"
+        },
+        {
+          "name": "internal:SrcFile",
+          "value": "$ROOT/obj/project.assets.json"
         }
       ],
       "purl": "pkg:nuget/Microsoft.Extensions.Logging@6.0.0",
+      "type": "library",
+      "version": "6.0.0"
+    },
+    {
+      "bom-ref": "pkg:nuget/Microsoft.Extensions.Options@6.0.0",
+      "evidence": {
+        "identity": [
+          {
+            "concludedValue": "$ROOT/obj/project.assets.json",
+            "confidence": 1,
+            "field": "purl",
+            "methods": [
+              {
+                "confidence": 1,
+                "technique": "manifest-analysis",
+                "value": "$ROOT/obj/project.assets.json"
+              }
+            ]
+          }
+        ]
+      },
+      "group": "",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "7735cdd3e5750328ce7b6c5c27ce906e8db7dca1ee2c46349e37ff3f62b0f127c953e778e47352d9cb49767127ad66ccf587b678581a0b9323f68b51314e88b1"
+        }
+      ],
+      "name": "Microsoft.Extensions.Options",
+      "properties": [
+        {
+          "name": "internal:PackageFiles",
+          "value": "Microsoft.Extensions.Options.dll"
+        },
+        {
+          "name": "internal:SrcFile",
+          "value": "$ROOT/obj/project.assets.json"
+        }
+      ],
+      "purl": "pkg:nuget/Microsoft.Extensions.Options@6.0.0",
+      "type": "library",
+      "version": "6.0.0"
+    },
+    {
+      "bom-ref": "pkg:nuget/Microsoft.Extensions.Primitives@6.0.0",
+      "evidence": {
+        "identity": [
+          {
+            "concludedValue": "$ROOT/obj/project.assets.json",
+            "confidence": 1,
+            "field": "purl",
+            "methods": [
+              {
+                "confidence": 1,
+                "technique": "manifest-analysis",
+                "value": "$ROOT/obj/project.assets.json"
+              }
+            ]
+          }
+        ]
+      },
+      "group": "",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "f7e3e7ce64057c414d47d2766834df2461aea528478ceb86c38554bfe241d38e1b8921eb9e6088303fa624799bd87ed8af2adf0445c3babc50e3b80965d08a35"
+        }
+      ],
+      "name": "Microsoft.Extensions.Primitives",
+      "properties": [
+        {
+          "name": "internal:PackageFiles",
+          "value": "Microsoft.Extensions.Primitives.dll"
+        },
+        {
+          "name": "internal:SrcFile",
+          "value": "$ROOT/obj/project.assets.json"
+        }
+      ],
+      "purl": "pkg:nuget/Microsoft.Extensions.Primitives@6.0.0",
       "type": "library",
       "version": "6.0.0"
     },
@@ -36,10 +254,14 @@
       "evidence": {
         "identity": [
           {
-            "concludedValue": "$ROOT/dotnet-assets-smoke.csproj",
-            "confidence": 0.7,
+            "confidence": 1,
             "field": "purl",
             "methods": [
+              {
+                "confidence": 1,
+                "technique": "manifest-analysis",
+                "value": "$ROOT/obj/project.assets.json"
+              },
               {
                 "confidence": 0.7,
                 "technique": "manifest-analysis",
@@ -50,19 +272,165 @@
         ]
       },
       "group": "",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "a693c5a4172fc5db1f5289cd72f2132aa2e5ddbab159b0c2648cc3587ce3a5d0074457d97b40f0f47980d3ecdad7721dcab809c299034c303d7c76b13abb76d0"
+        }
+      ],
       "name": "Newtonsoft.Json",
       "properties": [
         {
+          "name": "internal:PackageFiles",
+          "value": "Newtonsoft.Json.dll"
+        },
+        {
           "name": "internal:SrcFile",
           "value": "$ROOT/dotnet-assets-smoke.csproj"
+        },
+        {
+          "name": "internal:SrcFile",
+          "value": "$ROOT/obj/project.assets.json"
         }
       ],
       "purl": "pkg:nuget/Newtonsoft.Json@13.0.1",
       "type": "library",
       "version": "13.0.1"
+    },
+    {
+      "bom-ref": "pkg:nuget/System.Diagnostics.DiagnosticSource@6.0.0",
+      "evidence": {
+        "identity": [
+          {
+            "concludedValue": "$ROOT/obj/project.assets.json",
+            "confidence": 1,
+            "field": "purl",
+            "methods": [
+              {
+                "confidence": 1,
+                "technique": "manifest-analysis",
+                "value": "$ROOT/obj/project.assets.json"
+              }
+            ]
+          }
+        ]
+      },
+      "group": "",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "7eb4037efd2b976d3d70a9b5967c138053f3362832d842a4d414b7b80bc7be505529ee5cca61b21cef928fe34bbf9545fc0847b2a3c8514c326b9a15e021cc53"
+        }
+      ],
+      "name": "System.Diagnostics.DiagnosticSource",
+      "properties": [
+        {
+          "name": "internal:PackageFiles",
+          "value": "System.Diagnostics.DiagnosticSource.dll"
+        },
+        {
+          "name": "internal:SrcFile",
+          "value": "$ROOT/obj/project.assets.json"
+        }
+      ],
+      "purl": "pkg:nuget/System.Diagnostics.DiagnosticSource@6.0.0",
+      "type": "library",
+      "version": "6.0.0"
+    },
+    {
+      "bom-ref": "pkg:nuget/System.Runtime.CompilerServices.Unsafe@6.0.0",
+      "evidence": {
+        "identity": [
+          {
+            "concludedValue": "$ROOT/obj/project.assets.json",
+            "confidence": 1,
+            "field": "purl",
+            "methods": [
+              {
+                "confidence": 1,
+                "technique": "manifest-analysis",
+                "value": "$ROOT/obj/project.assets.json"
+              }
+            ]
+          }
+        ]
+      },
+      "group": "",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "fe251e3f7b6ad52d1774d368333e42f6dc0b4ab33f4c7faa1251e45d668fbee34eb7ef7d1bbe4dad5d0e4b612a1f1e7030dee9a29623a5cf284e30b5cb5e832e"
+        }
+      ],
+      "name": "System.Runtime.CompilerServices.Unsafe",
+      "properties": [
+        {
+          "name": "internal:PackageFiles",
+          "value": "System.Runtime.CompilerServices.Unsafe.dll"
+        },
+        {
+          "name": "internal:SrcFile",
+          "value": "$ROOT/obj/project.assets.json"
+        }
+      ],
+      "purl": "pkg:nuget/System.Runtime.CompilerServices.Unsafe@6.0.0",
+      "type": "library",
+      "version": "6.0.0"
     }
   ],
   "dependencies": [
+    {
+      "dependsOn": [],
+      "ref": "pkg:nuget/Microsoft.Extensions.DependencyInjection.Abstractions@6.0.0"
+    },
+    {
+      "dependsOn": [
+        "pkg:nuget/Microsoft.Extensions.DependencyInjection.Abstractions@6.0.0",
+        "pkg:nuget/System.Runtime.CompilerServices.Unsafe@6.0.0"
+      ],
+      "ref": "pkg:nuget/Microsoft.Extensions.DependencyInjection@6.0.0"
+    },
+    {
+      "dependsOn": [],
+      "ref": "pkg:nuget/Microsoft.Extensions.Logging.Abstractions@6.0.0"
+    },
+    {
+      "dependsOn": [
+        "pkg:nuget/Microsoft.Extensions.DependencyInjection.Abstractions@6.0.0",
+        "pkg:nuget/Microsoft.Extensions.DependencyInjection@6.0.0",
+        "pkg:nuget/Microsoft.Extensions.Logging.Abstractions@6.0.0",
+        "pkg:nuget/Microsoft.Extensions.Options@6.0.0",
+        "pkg:nuget/System.Diagnostics.DiagnosticSource@6.0.0"
+      ],
+      "ref": "pkg:nuget/Microsoft.Extensions.Logging@6.0.0"
+    },
+    {
+      "dependsOn": [
+        "pkg:nuget/Microsoft.Extensions.DependencyInjection.Abstractions@6.0.0",
+        "pkg:nuget/Microsoft.Extensions.Primitives@6.0.0"
+      ],
+      "ref": "pkg:nuget/Microsoft.Extensions.Options@6.0.0"
+    },
+    {
+      "dependsOn": [
+        "pkg:nuget/System.Runtime.CompilerServices.Unsafe@6.0.0"
+      ],
+      "ref": "pkg:nuget/Microsoft.Extensions.Primitives@6.0.0"
+    },
+    {
+      "dependsOn": [],
+      "ref": "pkg:nuget/Newtonsoft.Json@13.0.1"
+    },
+    {
+      "dependsOn": [
+        "pkg:nuget/System.Runtime.CompilerServices.Unsafe@6.0.0"
+      ],
+      "ref": "pkg:nuget/System.Diagnostics.DiagnosticSource@6.0.0"
+    },
+    {
+      "dependsOn": [],
+      "ref": "pkg:nuget/System.Runtime.CompilerServices.Unsafe@6.0.0"
+    },
     {
       "dependsOn": [
         "pkg:nuget/Microsoft.Extensions.Logging@6.0.0",
