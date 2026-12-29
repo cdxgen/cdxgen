@@ -1,0 +1,23 @@
+.github/workflows/repotests.yml
+  s_6429439dfa8e09::t_c75c8885548fb9 1890-1893
+.github/workflows/repotests-quick.yml
+  s_6429439dfa8e09::t_c75c8885548fb9 143
+docs/SUPPLY_CHAIN_TRANSPARENCY.md
+  s_6429439dfa8e09::t_e5764479a476c0 228-229
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "204a7f622b9f118f291eeb1f9ff63f34d39b8ae4",
+  "prompts": {},
+  "sessions": {
+    "s_6429439dfa8e09": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "70da418f-1632-407f-8af9-367f20200ffc",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
