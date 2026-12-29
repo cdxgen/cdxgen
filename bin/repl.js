@@ -13,6 +13,7 @@ import jsonata from "jsonata";
 import { applyOperatorToolingChoice } from "../lib/cli/cliOptions.js";
 import { startEnvironmentRun } from "../lib/cli/egressReport.js";
 import { createBom } from "../lib/cli/index.js";
+import { exitOnReplArguments } from "../lib/cli/replArguments.js";
 import { readEnvironmentVariable } from "../lib/core/activity.js";
 import { withPackagePolicy } from "../lib/core/packagePolicy.js";
 import { isSecureModeActive } from "../lib/core/projectTooling.js";
@@ -103,6 +104,8 @@ const cdxArt = `
 ╚██████╗██████╔╝██╔╝ ██╗
  ╚═════╝╚═════╝ ╚═╝  ╚═╝
 `;
+
+exitOnReplArguments(process.argv.slice(2));
 
 console.log(cdxArt);
 

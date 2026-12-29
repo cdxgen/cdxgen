@@ -20,7 +20,7 @@ import process from "node:process";
 import yargs from "yargs";
 import { hideBin } from "yargs/helpers";
 
-import { describeArgumentProblems } from "../lib/cli/argumentWarnings.js";
+import { exitOnArgumentProblems } from "../lib/cli/argumentChecks.js";
 import {
   applyAdvancedOptions as applyAdvancedOptionsImpl,
   applyOperatorToolingChoice,
@@ -35,7 +35,9 @@ import {
   mayUploadBomTo,
   validateSpecVersion,
 } from "../lib/cli/cliOptions.js";
+import { completeArguments } from "../lib/cli/completion.js";
 import { reportOnExit } from "../lib/cli/egressReport.js";
+import { exitOnHelpRequest } from "../lib/cli/help.js";
 import {
   createBom,
   describeSubmissionFailure,
@@ -46,6 +48,7 @@ import {
   getDirectHuggingFaceSource,
   resolveScanRoot,
 } from "../lib/cli/inputReference.js";
+import { cdxgenOptions } from "../lib/cli/options/cdxgen.js";
 import {
   detectRoutesForRun,
   registerScanTargets,
@@ -58,10 +61,7 @@ import {
 } from "../lib/core/deferredExit.js";
 import { areAllProjectTypesPathless, getCommandName } from "../lib/core/env.js";
 import { safeMkdtempSync } from "../lib/core/fs.js";
-import {
-  INTERNAL_PACKAGE_OPTIONS,
-  internalPackageOptions,
-} from "../lib/core/internalPackageOptions.js";
+import { internalPackageOptions } from "../lib/core/internalPackageOptions.js";
 import {
   invokedCommandPath,
   selfExecutablePath,
@@ -74,13 +74,11 @@ import {
 import { isStandaloneExecutable } from "../lib/core/packagesRoot.js";
 import { resolveSourcePathArgument } from "../lib/core/pluginRun.js";
 import {
-  knownProjectTypeNames,
   PROJECT_CONFIG_FILENAMES,
   sanitizeProjectConfig,
 } from "../lib/core/projectConfig.js";
 import { isSecureModeActive } from "../lib/core/projectTooling.js";
 import { sanitizeBomUrl } from "../lib/core/propertySanitizer.js";
-import { CDXGEN_DEFAULT_AUTHOR } from "../lib/core/state.js";
 import { escapeControlCharacters } from "../lib/core/text.js";
 import {
   ui as defaultUi,
@@ -277,14 +275,19 @@ for (const configPattern of PROJECT_CONFIG_FILENAMES) {
   }
 }
 
-const _yargs = yargs(hideBin(process.argv));
 /** Actions accepted by the `cdxgen cache` subcommand. */
 const CACHE_ACTIONS = ["info", "clear"];
 // Lowercase, because Windows also starts obom.exe when OBOM is typed.
 const invokedCommandName = getCommandName(invokedCommandPath() || "cdxgen");
-const defaultComponentTypeChoices = getSupportedCycloneDxComponentTypes(
-  DEFAULT_CDX_SPEC_VERSION,
-);
+
+// Help is answered before the arguments are parsed, so nothing else runs.
+exitOnHelpRequest(invokedCommandName || "cdxgen", {
+  secureMode: isSecureMode,
+  dryRun: isDryRun,
+  debug: DEBUG_MODE,
+});
+
+const _yargs = yargs(hideBin(process.argv));
 
 // Intercept --version --verbose BEFORE yargs' built-in --version handler exits.
 if (
@@ -315,654 +318,14 @@ const args = _yargs
     "parse-numbers": true,
     "boolean-negation": true,
   })
-  .option("output", {
-    alias: "o",
-    description:
-      "Output file. Default bom.json. Use -o - to write the BOM to stdout.",
-    default: "bom.json",
-    nargs: 1,
-  })
-  .option("evinse-output", {
-    description:
-      "Create bom with evidence as a separate file. Default bom.json",
-    hidden: true,
-  })
-  .option("type", {
-    alias: "t",
-    description:
-      "Project type. Please refer to https://cdxgen.github.io/cdxgen/#/PROJECT_TYPES for supported languages/platforms.",
-  })
-  .option("exclude-type", {
-    description:
-      "Project types to exclude. Please refer to https://cdxgen.github.io/cdxgen/#/PROJECT_TYPES for supported languages/platforms.",
-  })
-  .option("recurse", {
-    alias: "r",
-    type: "boolean",
-    default: true,
-    description:
-      "Recurse mode suitable for mono-repos. Defaults to true. Pass --no-recurse to disable.",
-  })
-  .option("print", {
-    alias: "p",
-    type: "boolean",
-    description: "Print the SBOM as a table with tree.",
-  })
-  .option("resolve-class", {
-    alias: "c",
-    type: "boolean",
-    description: "Resolve class names for packages. jars only for now.",
-  })
-  .option("deep", {
-    type: "boolean",
-    description:
-      "Perform deep searches for components. Useful while scanning C/C++ apps, live OS and oci images.",
-  })
-  .option("cmake-cache", {
-    type: "string",
-    description:
-      "Path to the CMakeCache.txt of a configured C/C++ build. Overrides the lookup in the build directories of the CMake presets, build*/, out/, builddir/ and cmake-build-*/.",
-  })
-  .option("compile-commands", {
-    type: "string",
-    description:
-      "Path to the compile_commands.json of a C/C++ build, or a directory holding one. atom then parses each file with its build's include paths, macros and language. Overrides the lookup in the project root and its build directories (those of the CMake presets, build*/, out/, builddir/, cmake-build-*/), which is skipped in secure mode.",
-  })
-  .option("git-branch", {
-    description: "Git branch to clone when the source is a git URL or purl",
-    type: "string",
-  })
-  .option("purl-source", {
-    description:
-      "How a purl source is scanned: artifact downloads, verifies and extracts the release the registry publishes for the purl's version (default); repo clones the repository the registry points at",
-    choices: ["artifact", "repo"],
-    default: "artifact",
-  })
-  .option("server-url", {
-    description: "Dependency track url. Eg: https://deptrack.cyclonedx.io",
-    type: "string",
-  })
-  .option("skip-dt-tls-check", {
-    type: "boolean",
-    default: false,
-    description: "Skip TLS certificate check when calling Dependency-Track. ",
-  })
-  .option("api-key", {
-    description: "Dependency track api key",
-    type: "string",
-  })
-  .option("tea-fetch", {
-    description:
-      "Fetch upstream SBOMs for a Transparency Exchange Identifier (TEI, e.g. urn:tei:uuid:products.example.com:<uuid>) and merge them into the generated BOM.",
-    type: "string",
-  })
-  .option("tea-publish", {
-    description:
-      "Publish the generated BOM as a TEA Artifact in a Collection at the given TEA server URL (draft publisher API).",
-    type: "string",
-  })
-  .option("tea-leaf-identifier", {
-    description:
-      "UUID of the TEA leaf/release that the published Collection belongs to (required with --tea-publish).",
-    type: "string",
-  })
-  .option("tea-collection-name", {
-    description:
-      "Artifact name used with --tea-publish. Defaults to '<project> sbom'.",
-    type: "string",
-  })
-  .option("tea-reason", {
-    description:
-      "Collection update reason with --tea-publish: INITIAL_RELEASE, ARTIFACT_UPDATED, ARTIFACT_ADDED, ARTIFACT_REMOVED, or VEX_UPDATED.",
-    type: "string",
-    choices: [
-      "INITIAL_RELEASE",
-      "VEX_UPDATED",
-      "ARTIFACT_UPDATED",
-      "ARTIFACT_REMOVED",
-      "ARTIFACT_ADDED",
-    ],
-    default: "INITIAL_RELEASE",
-  })
-  .option("tea-author-name", {
-    description: "Author name recorded in the published TEA Collection.",
-    type: "string",
-  })
-  .option("tea-author-email", {
-    description: "Author email recorded in the published TEA Collection.",
-    type: "string",
-  })
-  .option("tea-artifact-url", {
-    description:
-      "Publicly reachable URL where the published BOM artifact can be downloaded. Defaults to the local output path, which a TEA server will usually not be able to fetch, so supply this whenever the BOM is hosted somewhere.",
-    type: "string",
-  })
-  .option("tea-token", {
-    description:
-      "Bearer token for TEA authentication. Sent only as an Authorization header and never logged. May also be supplied via the TEA_TOKEN environment variable.",
-    type: "string",
-    hidden: true,
-  })
-  .option("project-group", {
-    description: "Dependency track project group",
-  })
-  .option("project-name", {
-    description:
-      "Dependency track project name. Default use the directory name",
-  })
-  .option("project-version", {
-    description: "Dependency track project version",
-    default: "",
-    type: "string",
-  })
-  .option("project-tag", {
-    description: "Dependency track project tag. Multiple values allowed.",
-  })
-  .option("project-id", {
-    description:
-      "Dependency track project id. Either provide the id or the project name and version together",
-    type: "string",
-  })
-  .option("parent-project-id", {
-    description: "Dependency track parent project id",
-    type: "string",
-  })
-  .option("parent-project-name", {
-    description: "Dependency track parent project name",
-    type: "string",
-  })
-  .option("parent-project-version", {
-    description: "Dependency track parent project version",
-    type: "string",
-  })
-  .option("auto-create", {
-    description: "Dependency track autoCreate value for BOM uploads",
-    type: "boolean",
-    hidden: true,
-  })
-  .option("is-latest", {
-    description: "Dependency track isLatest value for BOM uploads",
-    type: "boolean",
-    hidden: true,
-  })
-  .option("required-only", {
-    type: "boolean",
-    description:
-      "Include only the packages with required scope on the SBOM. Would set compositions.aggregate to incomplete unless --no-auto-compositions is passed.",
-  })
-  .option("fail-on-error", {
-    type: "boolean",
-    default: isSecureMode,
-    description: "Fail if any dependency extractor fails.",
-  })
-  .option("dry-run", {
-    type: "boolean",
-    default: isDryRun,
-    description:
-      "Read-only mode. cdxgen only performs file reads and reports blocked writes, command execution, temp creation, network access, and submissions.",
-  })
-  .option("include-runtime", {
-    type: "boolean",
-    default: false,
-    description:
-      "For HBOM runs, also collect OBOM runtime inventory and emit a merged host view with strict hardware/runtime topology links.",
-  })
-  .option("activity-report", {
-    choices: ["json", "jsonl"],
-    description: "Render the activity report as JSON or JSON Lines.",
-    hidden: true,
-    type: "string",
-  })
-  .option("no-babel", {
-    type: "boolean",
-    description:
-      "Do not use babel to perform usage analysis for JavaScript/TypeScript projects.",
-  })
-  .option("generate-key-and-sign", {
-    type: "boolean",
-    description:
-      "Generate a public/private key pair for SBOM_SIGN_ALGORITHM and then sign the generated SBOM: with the JSON Signature Format (JSF, RS512 by default) at 1.x, or the JSON Signature Scheme (JSS, ITU-T X.590; Ed25519 by default) at --spec-version 2.0.",
-  })
-  .option("server", {
-    type: "boolean",
-    description: "Run cdxgen as a server",
-  })
-  .option("server-host", {
-    description: "Listen address",
-    default: "127.0.0.1",
-    type: "string",
-  })
-  .option("server-port", {
-    description: "Listen port",
-    default: 9090,
-    type: "number",
-  })
-  .option("install-deps", {
-    type: "boolean",
-    default: !isSecureMode,
-    description:
-      "Install dependencies automatically for some projects. Defaults to true but disabled for containers, oci and AI scans (the types ai, mcp and ai-skill, alone or combined), where it is opt-in. Use --no-install-deps to disable this feature.",
-  })
-  .option("package-extensions", {
-    type: "boolean",
-    default: true,
-    description:
-      "Apply npm packageExtensions manifest repairs on --deep scans. Defaults to true, matching npm. Pass --no-package-extensions to produce a BOM that reflects manifests as published.",
-  })
-  .option("validate", {
-    type: "boolean",
-    default: true,
-    description:
-      "Validate the generated SBOM using json schema. Defaults to true. Pass --no-validate to disable.",
-  })
-  .option("evidence", {
-    type: "boolean",
-    default: false,
-    description:
-      "Generate SBOM with evidence for supported languages. The cbom and saasbom commands turn this on; --no-evidence turns it off for cbom and for --include-crypto.",
-  })
-  .option("scalasem", {
-    type: "boolean",
-    default: true,
-    description:
-      "Run the Scala semantic analyzer for the evidence of Scala projects. Use --no-scalasem to skip it.",
-  })
-  .option("scalasem-command", {
-    type: "string",
-    description:
-      "Use a specific scalasem script for the Scala evidence. Defaults to SCALASEM_CMD.",
-  })
-  .option("scalasem-include-tests", {
-    type: "boolean",
-    default: false,
-    description:
-      "Include test sources in the Scala evidence, tagged with their usage scope.",
-  })
-  .option("deps-slices-file", {
-    description: "Path for the parsedeps slice file created by atom.",
-    default: "deps.slices.json",
-    hidden: true,
-  })
-  .option("usages-slices-file", {
-    description: "Path for the usages slices file created by atom.",
-    hidden: true,
-  })
-  .option("callsites-slices-file", {
-    description: "Path for the callsites slices file created by atom.",
-    hidden: true,
-  })
-  .option("data-flow-slices-file", {
-    description: "Path for the data-flow slices file created by atom.",
-    hidden: true,
-  })
-  .option("reachables-slices-file", {
-    description: "Path for the reachables slices file created by atom.",
-    hidden: true,
-  })
-  .option("semantics-slices-file", {
-    description: "Path for the semantics slices file.",
-    default: "semantics.slices.json",
-    hidden: true,
-  })
-  .option("openapi-spec-file", {
-    description: "Path for the openapi specification file (SaaSBOM).",
-    hidden: true,
-  })
-  .option("memory-safety-sarif", {
-    description:
-      "With --evidence, write the memory-safety findings of the run as one combined SARIF 2.1.0 document to this path.",
-    type: "string",
-    hidden: true,
-  })
-  .option("spec-version", {
-    description:
-      "CycloneDX Specification version to use. Defaults to 1.7. Accepted generation targets: 1.6, 1.7, 2.0. (1.4 and 1.5 are rejected as generation targets; downgrade the serialized output if a legacy document is required.)",
-    default: DEFAULT_CDX_SPEC_VERSION,
-    type: "number",
-  })
-  .option("filter", {
-    description:
-      "Filter components containing this word in purl or component.properties.value. Multiple values allowed.",
-  })
-  .option("only", {
-    description:
-      "Include components only containing this word in purl. Useful to generate BOM with first party components alone. Multiple values allowed.",
-  })
-  .option("author", {
-    description:
-      "The person(s) who created the BOM. Set this value if you're intending the modify the BOM and claim authorship.",
-    default: CDXGEN_DEFAULT_AUTHOR,
-  })
-  .option("profile", {
-    description: "BOM profile to use for generation. Default generic.",
-    default: "generic",
-    choices: [
-      "appsec",
-      "research",
-      "operational",
-      "threat-modeling",
-      "license-compliance",
-      "generic",
-      "machine-learning",
-      "ml",
-      "deep-learning",
-      "ml-deep",
-      "ml-tiny",
-      "introspect",
-    ],
-  })
-  .option("introspect", {
-    type: "boolean",
-    description:
-      "Reflect on how the build environment limited BOM completeness and write an introspection report. Enabled by --profile introspect or CDXGEN_INTROSPECT=true. Pass --no-introspect to keep it off.",
-  })
-  .option("introspect-report", {
-    description:
-      "Path for the markdown introspection report. Defaults to <output>.introspection.md; '-' writes the report to stderr.",
-  })
-  .option("introspect-json", {
-    description:
-      "Path for the JSON introspection report consumed by remediation loops. Defaults to <output>.introspection.json.",
-  })
-  .option("introspect-fail-below", {
-    type: "number",
-    description:
-      "CI gate: exit with status 4 after the BOM is written when the overall introspection score is below this 0-100 threshold. Absent means the gate never fails.",
-  })
-  .option("introspect-annotate", {
-    type: "boolean",
-    default: true,
-    description:
-      "Carry the introspection verdict inside the BOM as metadata properties and annotations. Enabled with --introspect; pass --no-introspect-annotate to keep the BOM untouched.",
-  })
-  .option("lifecycle", {
-    description: "Product lifecycle for the generated BOM.",
-    hidden: true,
-    choices: ["pre-build", "build", "post-build"],
-  })
-  .option("include-release-notes", {
-    type: "boolean",
-    default: false,
-    hidden: true,
-    description:
-      "Attach CycloneDX releaseNotes to the cdxgen tool component in metadata.",
-  })
-  .option("release-notes-current-tag", {
-    type: "string",
-    hidden: true,
-    description:
-      "Current git tag used to build CycloneDX releaseNotes for cdxgen metadata.",
-  })
-  .option("release-notes-previous-tag", {
-    type: "string",
-    hidden: true,
-    description:
-      "Previous git tag used to build CycloneDX releaseNotes for cdxgen metadata.",
-  })
-  .option("include-regex", {
-    description:
-      "glob pattern to include. This overrides the default pattern used during auto-detection.",
-    type: "string",
-  })
-  .option("exclude", {
-    alias: "exclude-regex",
-    description: "Additional glob pattern(s) to ignore",
-    nargs: 1,
-    type: "array",
-  })
-  .option("no-ignore", {
-    type: "boolean",
-    default: false,
-    description: "Disable default ignore lists during scanning.",
-  })
-  .option("caxa-app-dir", {
-    type: "string",
-    description:
-      "Directory of the app a caxa binary extracts. With -t caxa, also records the native tools, the vendored PHP, Ruby and Java packages, and the npm integrity hashes found there.",
-  })
-  .option("export-proto", {
-    type: "boolean",
-    default: false,
-    description: "Serialize and export BOM as protobuf binary.",
-  })
-  .option("format", {
-    description:
-      "Export format(s). Supports cyclonedx, spdx, repeated --format flags, or a comma-separated list such as cyclonedx,spdx.",
-  })
-  .option("proto-bin-file", {
-    description: "Path for the serialized protobuf binary.",
-    default: "bom.cdx",
-  })
-  .option("include-formulation", {
-    type: "boolean",
-    default: false,
-    description:
-      "Generate formulation section with git metadata, build tools and build inputs. On by default when CI=true, for BOM audits, the research and introspect profiles, OS project types and the cbom command; --no-include-formulation turns it off.",
-  })
-  .option("include-crypto", {
-    type: "boolean",
-    default: false,
-    description: "Include crypto libraries as components.",
-  })
-  .option("dosai-dependency-flows", {
-    type: "string",
-    choices: ["all", "reachable"],
-    description:
-      "Which package methods the dosai data-flow and crypto analysis of .NET projects follows: all analyses every method of the package assemblies, reachable only the methods the application's code reaches, which is much faster but can miss a flow. Defaults to the DOSAI_DEPENDENCY_FLOWS environment variable, and to dosai's own default when neither is set.",
-  })
-  .option("include-crypto-node-modules", {
-    type: "boolean",
-    description:
-      "Scan the JavaScript library internals under node_modules in the crypto source analysis, attributing what it finds to the package that owns it. Off by default: the source crypto scan reads the project's own files. (Env: CDXGEN_INCLUDE_CRYPTO_NODE_MODULES)",
-  })
-  .option("experimental-mcp-pinning", {
-    type: "boolean",
-    default: false,
-    hidden: true,
-    description:
-      "Experimental: record an explicit pinning state (cdx:mcp:pinning) and composition (cdx:mcp:composition) for MCP server components. Off by default; the emitted property names are subject to change until the CycloneDX agent-BOM proposal is ratified.",
-  })
-  .option("license-policy", {
-    type: "string",
-    description: "Path to a license compliance policy YAML file.",
-  })
-  .option("license-ref", {
-    type: "boolean",
-    default: false,
-    description: "Synthesize custom LicenseRef IDs for unresolved licenses.",
-  })
-  .option("metadata-property", {
-    description:
-      "Custom property to add to the BOM metadata, as name=value. Repeat the flag for several properties. Combined with the properties of the CDXGEN_METADATA_PROPERTIES environment variable and of a config file.",
-    nargs: 1,
-    type: "array",
-  })
-  .option("standard", {
-    description:
-      "The list of standards which may consist of regulations, industry or organizational-specific standards, maturity models, best practices, or any other requirements which can be evaluated against or attested to.",
-    choices: [
-      "asvs-5.0",
-      "asvs-4.0.3",
-      "bsimm-v13",
-      "masvs-2.0.0",
-      "nist_ssdf-1.1",
-      "pcissc-secure-slc-1.1",
-      "scvs-1.0.0",
-      "ssaf-DRAFT-2023-11",
-    ],
-  })
-  .option("no-banner", {
-    type: "boolean",
-    default: false,
-    hidden: true,
-    description:
-      "Do not show the donation banner. Set this attribute if you are an active sponsor for OWASP CycloneDX.",
-  })
-  .option("json-pretty", {
-    type: "boolean",
-    default: DEBUG_MODE,
-    description: "Pretty-print the generated BOM json.",
-  })
-  .option("feature-flags", {
-    description: "Experimental feature flags to enable. Advanced users only.",
-    hidden: true,
-    choices: [
-      "safe-pip-install",
-      "suggest-build-tools",
-      "ruby-docker-install",
-      "resolve-gradle-distribution",
-      "gradle-prefer-lockfile",
-      "gradle-verification-fallback",
-      "jvm-tool-setup",
-      "go-mod-only",
-      "bundler-metadata",
-    ],
-  })
-  .option("min-confidence", {
-    description:
-      "Minimum confidence needed for the identity of a component from 0 - 1, where 1 is 100% confidence.",
-    default: 0,
-    type: "number",
-  })
-  .option("technique", {
-    description: "Analysis technique to use",
-    choices: [
-      "auto",
-      "source-code-analysis",
-      "binary-analysis",
-      "manifest-analysis",
-      "hash-comparison",
-      "instrumentation",
-      "filename",
-    ],
-  })
-  .option("component-type", {
-    description:
-      "CycloneDX component type(s) to include. Choices are validated against --spec-version.",
-    choices: defaultComponentTypeChoices,
-    type: "string",
-  })
-  .option("tlp-classification", {
-    description:
-      "Traffic Light Protocol (TLP) classification recorded under metadata.distributionConstraints.tlp (CycloneDX 1.7+). One of: CLEAR, GREEN, AMBER, AMBER_AND_STRICT, RED. See https://www.first.org/tlp/ for guidance.",
-    choices: ["CLEAR", "GREEN", "AMBER", "AMBER_AND_STRICT", "RED"],
-  })
-  .option("env-audit", {
-    type: "boolean",
-    description:
-      "Display a pre-generation environment and configuration security assessment",
-    default: false,
-    hidden: true,
-  })
-  .option("bom-audit", {
-    type: "boolean",
-    description: "Perform post-generation security audit of BOM data",
-    default: false,
-    hidden: true,
-  })
-  .option("bom-audit-rules-dir", {
-    description:
-      "Directory containing additional YAML audit rules (merged with built-in)",
-    type: "string",
-    hidden: true,
-  })
-  .option("bom-audit-categories", {
-    description:
-      "Comma-separated list of rule categories to enable (default: all)",
-    type: "string",
-    hidden: true,
-  })
-  .option("bom-audit-min-severity", {
-    description:
-      "Minimum severity to report: low, medium, or high (default: low)",
-    type: "string",
-    choices: ["low", "medium", "high"],
-    default: "low",
-    hidden: true,
-  })
-  .option("bom-audit-policy", {
-    description:
-      "Post-quantum rule profile for the cbom-pqc category: nist-ir-8547 (default) or cnsa-2.0",
-    type: "string",
-    choices: ["nist-ir-8547", "cnsa-2.0"],
-    default: "nist-ir-8547",
-    hidden: true,
-  })
-  .option("bom-audit-fail-severity", {
-    description: "Severity threshold for secure mode failure (default: high)",
-    type: "string",
-    choices: ["high", "medium", "low"],
-    default: "high",
-    hidden: true,
-  })
-  .option("bom-audit-scope", {
-    description:
-      "Predictive audit target scope. Use 'required' to scan only dependencies with scope=required (missing scope is treated as required).",
-    type: "string",
-    choices: ["all", "required"],
-    default: "all",
-    hidden: true,
-  })
-  .option("bom-audit-max-targets", {
-    description:
-      "Optional upper bound for predictive audit targets. By default cdxgen scans required dependencies first and expands to at least 50 targets.",
-    type: "number",
-    hidden: true,
-  })
-  .option("allowed-agent-marketplaces", {
-    description:
-      "Comma-separated list of approved agent marketplace sources (github:owner/repo, npm:name). Mirrors the strictKnownMarketplaces and Codex allowed_sources policies. Also read from CDXGEN_ALLOWED_AGENT_MARKETPLACES.",
-    type: "string",
-  })
-  .option("bom-audit-include-bundled", {
-    description:
-      "Keep harness-bundled skills and plugins in the BOM audit. By default the audit skips content the harness itself ships.",
-    type: "boolean",
-    default: false,
-    hidden: true,
-  })
-  .option("bom-audit-include-trusted", {
-    description:
-      "Include packages already marked with trusted publishing metadata in predictive BOM audit target selection.",
-    type: "boolean",
-    default: false,
-    hidden: true,
-  })
-  .option("bom-audit-only-trusted", {
-    description:
-      "Restrict predictive BOM audit target selection to packages marked with trusted publishing metadata.",
-    type: "boolean",
-    default: false,
-    hidden: true,
-  })
-  .option("tui", {
-    type: "boolean",
-    description: "Launch the terminal user interface (cdxui)",
-    default: false,
-  })
-  .option(
-    "internal-package-prefix",
-    INTERNAL_PACKAGE_OPTIONS["internal-package-prefix"],
+  .options(
+    cdxgenOptions({
+      secureMode: isSecureMode,
+      dryRun: isDryRun,
+      debug: DEBUG_MODE,
+    }),
   )
-  .option(
-    "internal-package-prefix-file",
-    INTERNAL_PACKAGE_OPTIONS["internal-package-prefix-file"],
-  )
-  .option("internal-registry", INTERNAL_PACKAGE_OPTIONS["internal-registry"])
-  .option(
-    "internal-package-policy",
-    INTERNAL_PACKAGE_OPTIONS["internal-package-policy"],
-  )
-  .option(
-    "internal-package-detect",
-    INTERNAL_PACKAGE_OPTIONS["internal-package-detect"],
-  )
-  .option(
-    "internal-registry-only",
-    INTERNAL_PACKAGE_OPTIONS["internal-registry-only"],
-  )
-  .option("egress-report", INTERNAL_PACKAGE_OPTIONS["egress-report"])
-  .completion("completion", "Generate bash/zsh completion")
+  .completion("completion", "Generate bash/zsh completion", completeArguments)
   .array("type")
   .array("excludeType")
   .array("filter")
@@ -1006,12 +369,6 @@ const args = _yargs
     }
     return true;
   })
-  .option("auto-compositions", {
-    type: "boolean",
-    default: true,
-    description:
-      "Automatically set compositions when the BOM was filtered. Defaults to true",
-  })
   .example([
     ["$0 -t java .", "Generate a Java SBOM for the current directory"],
     [
@@ -1037,60 +394,17 @@ const args = _yargs
   .version(retrieveCdxgenVersion())
   .alias("v", "version")
   .help(false)
-  .option("help", {
-    alias: "h",
-    type: "boolean",
-    description: "Show help",
-  })
-  .option("verbose", {
-    count: true,
-    description:
-      "Increase log verbosity. Repeat for more detail: --verbose shows per-file detail, --verbose --verbose enables debug output. (Env: CDXGEN_LOG_LEVEL, CDXGEN_DEBUG_MODE)",
-  })
-  .option("quiet", {
-    alias: "q",
-    type: "boolean",
-    default: false,
-    description:
-      "Silent mode: show errors only. (Env: CDXGEN_LOG_LEVEL=silent)",
-  })
-  .option("progress", {
-    type: "boolean",
-    default: true,
-    description:
-      "Live progress region. Pass --no-progress to force static output. (Env: CDXGEN_NO_PROGRESS)",
-  })
-  .option("color", {
-    description:
-      "When to colorize output. auto detects the terminal. (Env: CDXGEN_COLOR, NO_COLOR, FORCE_COLOR)",
-    choices: ["auto", "always", "never"],
-    default: "auto",
-  })
-  .option("log-format", {
-    description:
-      "Diagnostic log format. json emits NDJSON records to stderr and disables the live region. (Env: CDXGEN_LOG_FORMAT)",
-    choices: ["text", "json"],
-    default: "text",
-  })
-  .option("rust", {
-    type: "boolean",
-    default: true,
-    description:
-      "Use Rust-native (cdxrs) acceleration where available. Pass --no-rust to force the JS path.",
-  })
-  .option("cache", {
-    type: "boolean",
-    default: true,
-    description:
-      "Use the on-disk metadata cache for registry lookups. Pass --no-cache to bypass it for this run; answers are still remembered within the run.",
-  })
-  .option("cache-ttl", {
-    type: "number",
-    description:
-      "Override the metadata cache TTL in seconds. 0 means never expire. Default: 86400 (24h).",
-  })
   .showHelpOnFail(false, "Run with --help to see the options.")
   .wrap(Math.min(120, yargs().terminalWidth())).argv;
+
+// A mistake on the command line ends the run here, before anything is written
+// or scanned. The cache subcommand takes its action as a second word.
+exitOnArgumentProblems({
+  command: invokedCommandName || "cdxgen",
+  parser: _yargs,
+  args,
+  positionals: { max: args._[0] === "cache" ? 2 : 1 },
+});
 
 if (readEnvironmentVariable("CDXGEN_NODE_OPTIONS")) {
   process.env.NODE_OPTIONS = `${process.env.NODE_OPTIONS || ""} ${process.env.CDXGEN_NODE_OPTIONS}`;
@@ -1130,11 +444,6 @@ if (args._[0] === "cache" && args._.length > 1) {
   process.exit(await runCacheCommand(action));
 }
 
-if (args.help) {
-  console.log(`${retrieveCdxgenVersion()}\n`);
-  _yargs.showHelp();
-  process.exit(0);
-}
 if (args.bomAuditIncludeTrusted && args.bomAuditOnlyTrusted) {
   console.error(
     "Use either --bom-audit-include-trusted or --bom-audit-only-trusted, not both.",
@@ -1442,23 +751,6 @@ for (const outputFile of Object.values(outputPlan.outputs)) {
   // Restore the original console when the process exits so post-IIFE output
   // (and any atexit hooks) uses the real streams.
   process.once("exit", restoreConsole);
-}
-{
-  const declared = _yargs.getOptions();
-  for (const problem of describeArgumentProblems({
-    argv: hideBin(process.argv),
-    args,
-    optionNames: [
-      ...Object.keys(declared.key),
-      ...Object.keys(declared.alias),
-      ...Object.values(declared.alias).flat(),
-      // Read by cdxgen although it is only an older name of --include-regex.
-      "include",
-    ],
-    projectTypeNames: knownProjectTypeNames(),
-  })) {
-    console.warn(`\x1b[1;35m${escapeControlCharacters(problem)}\x1b[0m`);
-  }
 }
 // HBOM validation (side-effects that must stay in the CLI entry point)
 try {

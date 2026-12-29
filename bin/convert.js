@@ -9,6 +9,9 @@ import process from "node:process";
 import yargs from "yargs";
 import { hideBin } from "yargs/helpers";
 
+import { exitOnArgumentProblems } from "../lib/cli/argumentChecks.js";
+import { exitOnHelpRequest } from "../lib/cli/help.js";
+import { convertOptions } from "../lib/cli/options/convert.js";
 import { installConsoleShim, restoreConsole } from "../lib/core/ui.js";
 import {
   retrieveCdxgenVersion,
@@ -53,47 +56,25 @@ const VALIDATABLE_SPEC_VERSIONS = new Set(["1.6", "1.7", "2.0"]);
 // shapes it does not convert (a 1.5 tools array, a single identity object).
 const CDX20_SOURCE_SPEC_VERSIONS = new Set(["1.6", "1.7", "2.0"]);
 
+exitOnHelpRequest("cdx-convert");
+
 const _yargs = yargs(hideBin(process.argv));
 
 const args = _yargs
-  .option("input", {
-    alias: "i",
-    default: "bom.json",
-    description: "Input CycloneDX BOM JSON or protobuf file.",
-  })
-  .option("output", {
-    alias: "o",
-    description:
-      "Output file. Defaults to <input>.spdx.json, or <input>-<to>.<ext> when --to names a CycloneDX version.",
-  })
-  .option("to", {
-    default: "spdx",
-    description:
-      "Conversion target. 'spdx' exports SPDX 3.0.1 JSON-LD. A CycloneDX spec version (1.5, 1.6, 1.7, 2.0) cross-converts the BOM to that version instead.",
-  })
-  .option("validate", {
-    type: "boolean",
-    default: true,
-    description:
-      "Validate the converted output against its schema. Pass --no-validate to skip.",
-  })
-  .option("fail-on-loss", {
-    type: "boolean",
-    default: false,
-    description:
-      "Exit 2, without writing the output, when the conversion loses data: a CycloneDX 2.0 input's read losses for a 1.x or SPDX target, values the 2.0 render drops, dependency references it leaves out, or field paths the target version does not define.",
-  })
-  .option("json-pretty", {
-    type: "boolean",
-    default: false,
-    description: "Pretty-print generated JSON output.",
-  })
+  .options(convertOptions())
   .completion("completion", "Generate bash/zsh completion")
   .epilogue("for documentation, visit https://cdxgen.github.io/cdxgen")
   .scriptName("cdx-convert")
   .version(retrieveCdxgenVersion())
   .help()
   .wrap(Math.min(120, yargs().terminalWidth())).argv;
+
+exitOnArgumentProblems({
+  command: "cdx-convert",
+  parser: _yargs,
+  args: args,
+  positionals: { max: 0 },
+});
 
 // stdout carries the payload and nothing else; every diagnostic goes to the
 // live region's stream. Without the shim a `--print`/`--json` document shares

@@ -9,7 +9,10 @@ import process from "node:process";
 import yargs from "yargs";
 import { hideBin } from "yargs/helpers";
 
+import { exitOnArgumentProblems } from "../lib/cli/argumentChecks.js";
 import { startEnvironmentRun } from "../lib/cli/egressReport.js";
+import { exitOnHelpRequest } from "../lib/cli/help.js";
+import { signOptions } from "../lib/cli/options/sign.js";
 import { escapeControlCharacters } from "../lib/core/text.js";
 import {
   readEnvironmentVariable,
@@ -38,84 +41,23 @@ import {
 import { addImageScanTarget } from "../lib/managers/docker.js";
 import { parseStrictJson } from "../lib/parsers/strictJson.js";
 
+exitOnHelpRequest("cdx-sign");
+
 const _yargs = yargs(hideBin(process.argv));
 
 const args = _yargs
-  .option("input", {
-    alias: "i",
-    default: "bom.json",
-    description: "Input SBOM json to sign.",
-  })
-  .option("output", {
-    alias: "o",
-    description: "Output signed SBOM json. Defaults to overwriting input.",
-  })
-  .option("private-key", {
-    alias: "k",
-    description:
-      "Private key in PEM format, or the shared secret file for HS256, HS384, and HS512.",
-  })
-  .option("algorithm", {
-    alias: "a",
-    default: readEnvironmentVariable("SBOM_SIGN_ALGORITHM"),
-    defaultDescription:
-      "SBOM_SIGN_ALGORITHM, else RS512 for JSF (1.x) or derived from the key for JSS (2.0)",
-    description:
-      "Signature algorithm (e.g., RS512, ES256, Ed25519). It must match the key type. For a CycloneDX 2.0 (JSS) document it defaults to ES256/ES384/ES512 by curve, RS256 for rsa, PS256 for rsa-pss, Ed25519 or Ed448.",
-  })
-  .option("mode", {
-    alias: "m",
-    default: readEnvironmentVariable("SBOM_SIGN_MODE") || "replace",
-    choices: ["replace", "signers", "chain"],
-    description:
-      "Signature mode. Use 'signers' for multi-signing, 'chain' for sequential chaining. At 2.0 (JSS), 'replace' removes every existing JSS signature, 'signers' appends a root signature (X.590 clause 7.1), and 'chain' countersigns the only root signature (X.590 clause 7.2).",
-  })
-  .option("verify-existing-with", {
-    type: "array",
-    string: true,
-    description:
-      "Public key (PEM) of an earlier signer. Before a new entry is appended, every existing chain entry (--mode chain), or at least one existing entry (--mode signers), must verify with one of these keys.",
-  })
-  .option("allow-unverified-history", {
-    type: "boolean",
-    default: false,
-    description:
-      "With --mode chain or signers, append even when the existing signature entries cannot be verified with --verify-existing-with.",
-  })
-  .option("embed-public-key", {
-    type: "boolean",
-    default: true,
-    description:
-      "Embed the signer's public key in the root signature, which binds the signature to that key. Not used for HMAC (HS*) algorithms. Pass --no-embed-public-key to leave it out.",
-  })
-  .option("key-id", {
-    description:
-      "Optional identifier for the key (keyId) to embed in the signature block.",
-  })
-  .option("sign-components", {
-    type: "boolean",
-    description:
-      "Sign granular components. Defaults to true, or false when appending a signers or chain signature to a signed BOM.",
-  })
-  .option("sign-services", {
-    type: "boolean",
-    description:
-      "Sign granular services. Defaults to true, or false when appending a signers or chain signature to a signed BOM.",
-  })
-  .option("sign-annotations", {
-    type: "boolean",
-    description:
-      "Sign granular annotations. Defaults to true, or false when appending a signers or chain signature to a signed BOM.",
-  })
-  .option("attach", {
-    type: "string",
-    description:
-      "Attach the signed SBOM to the specified OCI image reference natively.",
-  })
+  .options(signOptions())
   .scriptName("cdx-sign")
   .version(retrieveCdxgenVersion())
   .help()
   .wrap(Math.min(120, yargs().terminalWidth())).argv;
+
+exitOnArgumentProblems({
+  command: "cdx-sign",
+  parser: _yargs,
+  args: args,
+  positionals: { max: 0 },
+});
 
 // The policy of the environment applies, and the registry of an image the
 // operator names may be asked about that image.

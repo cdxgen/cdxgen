@@ -427,188 +427,678 @@ import { createBom, submitBom } from "npm:@cdxgen/cdxgen";
 
 ## Getting Help
 
-```text
-cdxgen [command]
+`cdxgen --help` prints the common options with examples. The rest are listed by
+topic:
 
-Commands:
-  cdxgen completion  Generate bash/zsh completion
-
-Options:
-  -o, --output                    Output file. Default bom.json                                    [default: "bom.json"]
-  -t, --type                      Project type. Please refer to https://cdxgen.github.io/cdxgen/#/PROJECT_TYPES for
-                                  supported languages/platforms.                                                 [array]
-      --exclude-type              Project types to exclude. Please refer to
-                                  https://cdxgen.github.io/cdxgen/#/PROJECT_TYPES for supported languages/platforms.
-  -r, --recurse                   Recurse mode suitable for mono-repos. Defaults to true. Pass --no-recurse to disable.
-                                                                                               [boolean] [default: true]
-  -p, --print                     Print the SBOM as a table with tree.                                         [boolean]
-      --tui                       Launch the terminal user interface (cdxui)                                   [boolean]
-  -c, --resolve-class             Resolve class names for packages. Jar projects only.                          [boolean]
-      --deep                      Perform deep searches for components. Useful while scanning C/C++ apps, live OS and
-                                  oci images.                                                                  [boolean]
-      --cmake-cache               Path to the CMakeCache.txt of a configured C/C++ build. Overrides the lookup in the
-                                  build directories of the CMake presets, build*/, out/, builddir/ and cmake-build-*/.
-                                                                                                                [string]
-      --compile-commands          Path to the compile_commands.json of a C/C++ build, or a directory holding one. atom
-                                  then parses each file with its build's include paths, macros and language. Overrides
-                                  the lookup in the project root and its build directories (those of the CMake presets,
-                                  build*/, out/, builddir/, cmake-build-*/), which is skipped in secure mode.   [string]
-      --git-branch                Git branch to clone when the source is a git URL or purl                      [string]
-      --purl-source               How a purl source is scanned: artifact downloads, verifies and extracts the
-                                  release the registry publishes for the purl's version (default); repo clones
-                                  the repository the registry points at          [choices: "artifact", "repo"] [default: "artifact"]
-      --server-url                Dependency track url. Eg: https://deptrack.cyclonedx.io                       [string]
-      --skip-dt-tls-check         Skip TLS certificate check when calling Dependency-Track.   [boolean] [default: false]
-      --api-key                   Dependency track api key                                                      [string]
-      --project-group             Dependency track project group
-      --project-name              Dependency track project name. Default use the directory name
-      --project-version           Dependency track project version                                [string] [default: ""]
-      --project-tag               Dependency track project tag. Multiple values allowed.
-      --project-id                Dependency track project id. Either provide the id or the project name and version
-                                  together                                                                      [string]
-      --parent-project-id         Dependency track parent project id                                            [string]
-      --parent-project-name       Dependency track parent project name                                          [string]
-      --parent-project-version    Dependency track parent project version                                       [string]
-      --required-only             Include only the packages with required scope on the SBOM. Would set
-                                  compositions.aggregate to incomplete unless --no-auto-compositions is passed.[boolean]
-      --fail-on-error             Fail if any dependency extractor fails.                     [boolean] [default: false]
-      --dry-run                   Read-only mode. cdxgen only performs file reads and reports blocked writes,
-                                  command execution, temp creation, network access, and submissions.
-                                                                                               [boolean] [default: false]
-      --no-babel                  Do not use babel to perform usage analysis for JavaScript/TypeScript projects.
-                                                                                                               [boolean]
-      --generate-key-and-sign     Generate a public/private key pair for SBOM_SIGN_ALGORITHM (RS512 by default) and
-                                  then sign the generated SBOM using the JSON Signature Format (JSF).          [boolean]
-      --server                    Run cdxgen as a server                                                       [boolean]
-      --server-host               Listen address                                         [string] [default: "127.0.0.1"]
-      --server-port               Listen port                                                   [number] [default: 9090]
-      --install-deps              Install dependencies automatically for some projects. Defaults to true but disabled
-                                  for containers, oci and AI scans (the types ai, mcp and ai-skill, alone or
-                                  combined), where it is opt-in. Use --no-install-deps to disable this feature.
-                                                                                               [boolean] [default: true]
-      --package-extensions        Apply npm packageExtensions manifest repairs on --deep scans. Defaults to true,
-                                  matching npm. Pass --no-package-extensions to produce a BOM that reflects manifests
-                                  as published.                                                [boolean] [default: true]
-      --validate                  Validate the generated SBOM using json schema. Defaults to true. Pass --no-validate to
-                                  disable.                                                     [boolean] [default: true]
-      --evidence                  Generate SBOM with evidence for supported languages. The cbom and saasbom commands turn
-                                  this on; --no-evidence turns it off for cbom and for --include-crypto.
-                                                                                               [boolean] [default: false]
-      --spec-version              CycloneDX Specification version to use. Defaults to 1.7. Accepted generation
-                                  targets: 1.6, 1.7, 2.0. 1.4 and 1.5 are rejected as generation targets; generate at 1.6+
-                                  and convert the output with `cdx-convert --to 1.5` if a legacy document is needed.
-                                                                        [number] [choices: 1.6, 1.7, 2.0] [default: 1.7]
-      --filter                    Filter components containing this word in purl or component.properties.value. Multiple
-                                  values allowed.                                                                [array]
-      --only                      Include components only containing this word in purl. Useful to generate BOM with
-                                  first party components alone. Multiple values allowed.                         [array]
-      --author                    The person(s) who created the BOM. Set this value if you're intending the modify the
-                                  BOM and claim authorship.                        [array] [default: "OWASP Foundation"]
-      --profile                   BOM profile to use for generation. Default generic.
-  [choices: "appsec", "research", "operational", "threat-modeling", "license-compliance", "generic", "machine-learning",
-                                     "ml", "deep-learning", "ml-deep", "ml-tiny", "introspect"] [default: "generic"]
-      --introspect                Reflect on how the build environment limited BOM completeness and write an
-                                  introspection report. Enabled by --profile introspect or CDXGEN_INTROSPECT=true.
-                                  Pass --no-introspect to keep it off.                                          [boolean]
-      --introspect-report         Path for the markdown introspection report. Defaults to
-                                  <output>.introspection.md; '-' writes the report to stderr.                    [string]
-      --introspect-json           Path for the JSON introspection report consumed by remediation loops. Defaults to
-                                  <output>.introspection.json.                                                   [string]
-      --introspect-fail-below     CI gate: exit with status 4 after the BOM is written when the overall
-                                  introspection score is below this 0-100 threshold. Absent means the gate never
-                                  fails.                                                                        [number]
-      --introspect-annotate       Carry the introspection verdict inside the BOM as metadata properties and
-                                  annotations. Enabled with --introspect; pass --no-introspect-annotate to keep the
-                                  BOM untouched.                                              [boolean] [default: true]
-      --include-regex             glob pattern to include. This overrides the default pattern used during
-                                  auto-detection.                                                               [string]
-      --exclude, --exclude-regex  Additional glob pattern(s) to ignore                                           [array]
-      --no-ignore                 Disable default ignore lists (such as .git, .hg, node_modules) during scanning.
-                                                                                              [boolean] [default: false]
-      --caxa-app-dir              Directory of the app a caxa binary extracts. With -t caxa, also records the native
-                                  tools, the vendored PHP, Ruby and Java packages, and the npm integrity hashes found
-                                  there.                                                                        [string]
-      --export-proto              Serialize and export BOM as protobuf binary.                [boolean] [default: false]
-      --format                    Export format(s). Supports cyclonedx, spdx, repeated --format flags, or a
-                                  comma-separated list such as cyclonedx,spdx.                                   [array]
-      --proto-bin-file            Path for the serialized protobuf binary.                          [default: "bom.cdx"]
-      --include-formulation       Generate formulation section with git metadata, build tools and build inputs. On by
-                                  default when CI=true, for BOM audits, the research and introspect profiles, OS project
-                                  types and the cbom command; --no-include-formulation turns it off.
-                                                                                              [boolean] [default: false]
-      --include-crypto            Include crypto libraries as components.                     [boolean] [default: false]
-      --include-crypto-node-modules  Scan the crypto use of the installed libraries under
-                                  node_modules and attribute it to each library's purl.       [boolean]
-      --dosai-dependency-flows    Which package methods the dosai data-flow and crypto analysis
-                                  of .NET projects follows: all analyses every method of the
-                                  package assemblies, reachable only the methods the
-                                  application's code reaches, which is much faster but can miss
-                                  a flow. Defaults to the DOSAI_DEPENDENCY_FLOWS environment
-                                  variable, and to dosai's own default when neither is set.
-                                                                                                  [string] [choices: "all", "reachable"]
-      --license-policy            Path to a license compliance policy YAML file.                                 [string]
-      --license-ref               Synthesize custom LicenseRef IDs for unresolved licenses.   [boolean] [default: false]
-      --metadata-property         Custom property to add to the BOM metadata, as name=value. Repeat the flag for several
-                                  properties. Combined with the properties of the CDXGEN_METADATA_PROPERTIES environment
-                                  variable and of a config file.                                                 [array]
-      --standard                  The list of standards which may consist of regulations, industry or
-                                  organizational-specific standards, maturity models, best practices, or any other
-                                  requirements which can be evaluated against or attested to.
-       [array] [choices: "asvs-5.0", "asvs-4.0.3", "bsimm-v13", "masvs-2.0.0", "nist_ssdf-1.1", "pcissc-secure-slc-1.1",
-                                                                                     "scvs-1.0.0", "ssaf-DRAFT-2023-11"]
-      --json-pretty               Pretty-print the generated BOM json.                        [boolean] [default: false]
-      --min-confidence            Minimum confidence needed for the identity of a component from 0 - 1, where 1 is 100%
-                                  confidence.                                                      [number] [default: 0]
-      --technique                 Analysis technique to use
-            [array] [choices: "auto", "source-code-analysis", "binary-analysis", "manifest-analysis", "hash-comparison",
-                                                                                          "instrumentation", "filename"]
-      --auto-compositions         Automatically set compositions when the BOM was filtered. Defaults to true
-                                                                                               [boolean] [default: true]
-  -h, --help                      Show help                                                                    [boolean]
-  -v, --version                   Show version number                                                          [boolean]
-      --verbose                   Increase log verbosity. Repeat for more detail: --verbose shows per-file detail,
-                                  --verbose --verbose enables debug output. (Env: CDXGEN_LOG_LEVEL, CDXGEN_DEBUG_MODE)
-                                                                                                                 [count]
-  -q, --quiet                     Silent mode: show errors only. (Env: CDXGEN_LOG_LEVEL=silent)
-                                                                                              [boolean] [default: false]
-      --progress                  Live progress region. Pass --no-progress to force static output. (Env:
-                                  CDXGEN_NO_PROGRESS)                                          [boolean] [default: true]
-      --color                     When to colorize output. auto detects the terminal. (Env: CDXGEN_COLOR, NO_COLOR,
-                                  FORCE_COLOR)                    [choices: "auto", "always", "never"] [default: "auto"]
-      --log-format                Diagnostic log format. json emits NDJSON records to stderr and disables the live
-                                  region. (Env: CDXGEN_LOG_FORMAT)           [choices: "text", "json"] [default: "text"]
-      --rust                      Use Rust-native (cdxrs) acceleration where available. Pass --no-rust to force the JS
-                                  path.                                                        [boolean] [default: true]
-      --cache                     Use the on-disk metadata cache for registry lookups. Pass --no-cache to bypass it for
-                                  this run; answers are still remembered within the run.       [boolean] [default: true]
-      --cache-ttl                 Override the metadata cache TTL in seconds. 0 means never expire. Default: 86400
-                                  (24h).                                                                        [number]
-      --internal-package-prefix   Package names that are internal, such as @acme/, pkg:maven/com.acme or acme-*.
-                                  Internal names are sent only to --internal-registry hosts. Repeat the flag for
-                                  several patterns.                                                              [array]
-      --internal-package-prefix-file  File with one internal package pattern per line.                           [array]
-      --internal-registry         URL or host of a registry, mirror or forge that may receive internal package names.
-                                  Repeat the flag for several.                                                   [array]
-      --internal-package-policy   How much a run gives up to keep internal names in: metadata-only, safe (default) or
-                                  strict.                                                                       [string]
-      --internal-package-detect   Treat names that the configuration routes only to another registry as internal. Pass
-                                  --no-internal-package-detect to turn this off.              [boolean] [default: true]
-      --internal-registry-only    Run package tools in a sandbox that reaches only --internal-registry hosts and
-                                  loopback. A tool that cannot be confined is skipped.       [boolean] [default: false]
-      --egress-report             Write a report of the hosts contacted and the requests withheld to this file.
-                                                                                                                [string]
-
-Examples:
-  cdxgen -t java .                       Generate a Java SBOM for the current directory
-  cdxgen -t java -t js .                 Generate a SBOM for Java and JavaScript in the current directory
-  cdxgen -t java --profile ml .          Generate a Java SBOM for machine learning purposes.
-  cdxgen -t python --profile research .  Generate a Python SBOM for appsec research.
-  cdxgen --server                        Run cdxgen as a server
-
-for documentation, visit https://cdxgen.github.io/cdxgen
+```shell
+cdxgen --help audit      # one topic
+cdxgen --help all        # every option
+cdxgen --help license    # options that mention a word
 ```
 
-All boolean arguments accept `--no` prefix to toggle the behavior.
+`evinse`, `hbom`, `tracebom` and the `cdx-` commands answer `--help` the same
+way. `aibom`, `cbom`, `obom` and `saasbom` show only the options that fit them.
+`cdxgen completion` prints a shell completion script that offers options and
+project types.
+
+A mistyped option or project type, and a path the command has no use for, end
+the run with status 1 before anything is scanned. All boolean options accept a
+`--no-` prefix.
+
+The tables below are generated from the same definitions as `--help`, by
+`node contrib/gen-cli-docs.mjs`.
+
+<!-- BEGIN generated option tables -->
+
+#### cdxgen: Input and output (`--help output`)
+
+| Option | Description |
+| ------ | ----------- |
+| `-o, --output <value>` | Output file. Default bom.json. Use -o - to write the BOM to stdout. |
+| `--evinse-output <value>` | Create bom with evidence as a separate file. Default bom.json |
+| `-p, --print` | Print the SBOM as a table with tree. |
+| `--required-only` | Include only the packages with required scope on the SBOM. Would set compositions.aggregate to incomplete unless --no-auto-compositions is passed. |
+| `--validate` | Validate the generated SBOM using json schema. Defaults to true. Pass --no-validate to disable. |
+| `--spec-version <number>` | CycloneDX Specification version to use. Defaults to 1.7. Accepted generation targets: 1.6, 1.7, 2.0. (1.4 and 1.5 are rejected as generation targets; downgrade the serialized output if a legacy document is required.) |
+| `--filter <value>` | Filter components containing this word in purl or component.properties.value. Multiple values allowed. |
+| `--only <value>` | Include components only containing this word in purl. Useful to generate BOM with first party components alone. Multiple values allowed. |
+| `--author <value>` | The person(s) who created the BOM. Set this value if you're intending the modify the BOM and claim authorship. Default: OWASP Foundation. |
+| `--lifecycle <value>` | Product lifecycle for the generated BOM. Choices: pre-build, build, post-build. |
+| `--include-release-notes` | Attach CycloneDX releaseNotes to the cdxgen tool component in metadata. |
+| `--release-notes-current-tag <value>` | Current git tag used to build CycloneDX releaseNotes for cdxgen metadata. |
+| `--release-notes-previous-tag <value>` | Previous git tag used to build CycloneDX releaseNotes for cdxgen metadata. |
+| `--export-proto` | Serialize and export BOM as protobuf binary. |
+| `--format <value>` | Export format(s). Supports cyclonedx, spdx, repeated --format flags, or a comma-separated list such as cyclonedx,spdx. |
+| `--proto-bin-file <value>` | Path for the serialized protobuf binary. Default: bom.cdx. |
+| `--include-formulation` | Generate formulation section with git metadata, build tools and build inputs. On by default when CI=true, for BOM audits, the research and introspect profiles, OS project types and the cbom command; --no-include-formulation turns it off. |
+| `--license-ref` | Synthesize custom LicenseRef IDs for unresolved licenses. |
+| `--metadata-property <value>` | Custom property to add to the BOM metadata, as name=value. Repeat the flag for several properties. Combined with the properties of the CDXGEN_METADATA_PROPERTIES environment variable and of a config file. |
+| `--json-pretty` | Pretty-print the generated BOM json. |
+| `--min-confidence <number>` | Minimum confidence needed for the identity of a component from 0 - 1, where 1 is 100% confidence. |
+| `--technique <value>` | Analysis technique to use Choices: auto, source-code-analysis, binary-analysis, manifest-analysis, hash-comparison, instrumentation, filename. |
+| `--component-type <value>` | CycloneDX component type(s) to include. Choices are validated against --spec-version. Choices: application, framework, library, container, platform, operating-system, device, device-driver, firmware, file, machine-learning-model, data, cryptographic-asset. |
+| `--tlp-classification <value>` | Traffic Light Protocol (TLP) classification recorded under metadata.distributionConstraints.tlp (CycloneDX 1.7+). One of: CLEAR, GREEN, AMBER, AMBER_AND_STRICT, RED. See https://www.first.org/tlp/ for guidance. Choices: CLEAR, GREEN, AMBER, AMBER_AND_STRICT, RED. |
+| `--auto-compositions` | Automatically set compositions when the BOM was filtered. Defaults to true |
+
+#### cdxgen: What to scan (`--help scan`)
+
+| Option | Description |
+| ------ | ----------- |
+| `-t, --type <value>` | Project type. Please refer to https://cdxgen.github.io/cdxgen/#/PROJECT_TYPES for supported languages/platforms. |
+| `--exclude-type <value>` | Project types to exclude. Please refer to https://cdxgen.github.io/cdxgen/#/PROJECT_TYPES for supported languages/platforms. |
+| `-r, --recurse` | Recurse mode suitable for mono-repos. Defaults to true. Pass --no-recurse to disable. |
+| `-c, --resolve-class` | Resolve class names for packages. jars only for now. |
+| `--deep` | Perform deep searches for components. Useful while scanning C/C++ apps, live OS and oci images. |
+| `--git-branch <value>` | Git branch to clone when the source is a git URL or purl |
+| `--purl-source <value>` | How a purl source is scanned: artifact downloads, verifies and extracts the release the registry publishes for the purl's version (default); repo clones the repository the registry points at Choices: artifact, repo. |
+| `--fail-on-error` | Fail if any dependency extractor fails. |
+| `--dry-run` | Read-only mode. cdxgen only performs file reads and reports blocked writes, command execution, temp creation, network access, and submissions. |
+| `--profile <value>` | BOM profile to use for generation. Default generic. Choices: appsec, research, operational, threat-modeling, license-compliance, generic, machine-learning, ml, deep-learning, ml-deep, ml-tiny, introspect. |
+| `--include-regex <value>` | glob pattern to include. This overrides the default pattern used during auto-detection. |
+| `--exclude, --exclude-regex <value>` | Additional glob pattern(s) to ignore |
+| `--no-ignore` | Disable default ignore lists during scanning. |
+| `--caxa-app-dir <value>` | Directory of the app a caxa binary extracts. With -t caxa, also records the native tools, the vendored PHP, Ruby and Java packages, and the npm integrity hashes found there. |
+| `--include <value>` | An older name of --include-regex. |
+
+#### cdxgen: Build tools (`--help build-tools`)
+
+| Option | Description |
+| ------ | ----------- |
+| `--cmake-cache <value>` | Path to the CMakeCache.txt of a configured C/C++ build. Overrides the lookup in the build directories of the CMake presets, build*/, out/, builddir/ and cmake-build-*/. |
+| `--compile-commands <value>` | Path to the compile_commands.json of a C/C++ build, or a directory holding one. atom then parses each file with its build's include paths, macros and language. Overrides the lookup in the project root and its build directories (those of the CMake presets, build*/, out/, builddir/, cmake-build-*/), which is skipped in secure mode. |
+| `--install-deps` | Install dependencies automatically for some projects. Defaults to true but disabled for containers, oci and AI scans (the types ai, mcp and ai-skill, alone or combined), where it is opt-in. Use --no-install-deps to disable this feature. |
+| `--package-extensions` | Apply npm packageExtensions manifest repairs on --deep scans. Defaults to true, matching npm. Pass --no-package-extensions to produce a BOM that reflects manifests as published. |
+| `--feature-flags <value>` | Experimental feature flags to enable. Advanced users only. Choices: safe-pip-install, suggest-build-tools, ruby-docker-install, resolve-gradle-distribution, gradle-prefer-lockfile, gradle-verification-fallback, jvm-tool-setup, go-mod-only, bundler-metadata. |
+
+#### cdxgen: Evidence and analysis (`--help analysis`)
+
+| Option | Description |
+| ------ | ----------- |
+| `--no-babel` | Do not use babel to perform usage analysis for JavaScript/TypeScript projects. |
+| `--evidence` | Generate SBOM with evidence for supported languages. The cbom and saasbom commands turn this on; --no-evidence turns it off for cbom and for --include-crypto. |
+| `--scalasem` | Run the Scala semantic analyzer for the evidence of Scala projects. Use --no-scalasem to skip it. Default: true. |
+| `--scalasem-command <value>` | Use a specific scalasem script for the Scala evidence. Defaults to SCALASEM_CMD. |
+| `--scalasem-include-tests` | Include test sources in the Scala evidence, tagged with their usage scope. |
+| `--deps-slices-file <value>` | Path for the parsedeps slice file created by atom. Default: deps.slices.json. |
+| `--usages-slices-file <value>` | Path for the usages slices file created by atom. |
+| `--callsites-slices-file <value>` | Path for the callsites slices file created by atom. |
+| `--data-flow-slices-file <value>` | Path for the data-flow slices file created by atom. |
+| `--reachables-slices-file <value>` | Path for the reachables slices file created by atom. |
+| `--semantics-slices-file <value>` | Path for the semantics slices file. Default: semantics.slices.json. |
+| `--openapi-spec-file <value>` | Path for the openapi specification file (SaaSBOM). |
+| `--memory-safety-sarif <value>` | With --evidence, write the memory-safety findings of the run as one combined SARIF 2.1.0 document to this path. |
+| `--introspect` | Reflect on how the build environment limited BOM completeness and write an introspection report. Enabled by --profile introspect or CDXGEN_INTROSPECT=true. Pass --no-introspect to keep it off. |
+| `--introspect-report <value>` | Path for the markdown introspection report. Defaults to &lt;output>.introspection.md; '-' writes the report to stderr. |
+| `--introspect-json <value>` | Path for the JSON introspection report consumed by remediation loops. Defaults to &lt;output>.introspection.json. |
+| `--introspect-fail-below <number>` | CI gate: exit with status 4 after the BOM is written when the overall introspection score is below this 0-100 threshold. Absent means the gate never fails. |
+| `--introspect-annotate` | Carry the introspection verdict inside the BOM as metadata properties and annotations. Enabled with --introspect; pass --no-introspect-annotate to keep the BOM untouched. Default: true. |
+| `--include-crypto` | Include crypto libraries as components. |
+| `--dosai-dependency-flows <value>` | Which package methods the dosai data-flow and crypto analysis of .NET projects follows: all analyses every method of the package assemblies, reachable only the methods the application's code reaches, which is much faster but can miss a flow. Defaults to the DOSAI_DEPENDENCY_FLOWS environment variable, and to dosai's own default when neither is set. Choices: all, reachable. |
+| `--include-crypto-node-modules` | Scan the JavaScript library internals under node_modules in the crypto source analysis, attributing what it finds to the package that owns it. Off by default: the source crypto scan reads the project's own files. (Env: CDXGEN_INCLUDE_CRYPTO_NODE_MODULES) |
+| `--experimental-mcp-pinning` | Experimental: record an explicit pinning state (cdx:mcp:pinning) and composition (cdx:mcp:composition) for MCP server components. Off by default; the emitted property names are subject to change until the CycloneDX agent-BOM proposal is ratified. |
+| `--with-data-flow` | Enable inter-procedural data-flow slicing. |
+| `--with-reachables` | Enable auto-tagged reachable slicing. Requires SBOM generated with --deep mode. |
+| `--with-deep-jar-collector` | Enable collection of all jars from maven cache directory. Useful to improve the recall for callstack evidence. |
+| `--skip-maven-collector` | Skip collecting jars from maven and gradle caches. Can speedup re-runs if the data was cached previously. |
+| `--annotate` | Include contents of atom slices as annotations |
+| `--force` | Force creation of the database |
+| `--golem-command <value>` | Use a specific golem binary for Go Evinse analysis. |
+| `--golem-callgraph <value>` | Golem call graph mode for Go Evinse analysis. |
+| `--golem-dataflow <value>` | Golem data-flow mode for Go Evinse analysis. Defaults to all with --with-data-flow, research profile, or --deep, and none otherwise. |
+| `--golem-dataflow-callgraph <value>` | Golem call graph mode used only for data-flow dynamic summary replay. |
+| `--golem-dataflow-patterns <value>` | Custom Golem data-flow pattern JSON file. |
+| `--golem-dataflow-pattern-packs <value>` | Comma-separated Golem data-flow pattern packs: all, base, http, frameworks, data, filesystem, process, crypto, native, config, cloud. |
+| `--golem-dataflow-max-slices <number>` | Maximum Golem data-flow slices to emit. |
+| `--golem-dataflow-workers <number>` | Golem data-flow worker count. Defaults to a capped CPU count for predictable performance. |
+| `--golem-dataflow-large-repo-functions <number>` | Function count at which Golem large-repo data-flow safeguards apply. |
+| `--golem-dataflow-max-function-instructions <number>` | Skip Golem per-function data-flow materialization above this SSA instruction count in large repos. |
+| `--golem-dataflow-max-trace-nodes <number>` | Maximum ordered Golem data-flow node IDs retained per trace. |
+| `--golem-dataflow-max-trace-edges <number>` | Maximum ordered Golem data-flow edge IDs retained per trace. |
+| `--golem-dataflow-skip-generated` | Skip generated files during Golem data-flow analysis. |
+| `--golem-dataflow-skip-tests` | Skip test/example/benchmark files during Golem data-flow analysis. |
+| `--golem-max-procs <number>` | Maximum Go scheduler threads for Golem. Defaults to a capped CPU count when data-flow is enabled. |
+| `--golem-memory-limit <value>` | Optional Golem Go soft memory limit such as 4GiB or 800MiB. |
+| `--golem-progress` | Emit coarse Golem progress logs to stderr during analysis. |
+| `--golem-patterns <value>` | Comma-separated go/packages patterns for golem. |
+| `--golem-tags <value>` | Comma-separated Go build tags for golem. |
+| `--golem-tests` | Include Go test variants in golem analysis. |
+| `--golem-include-stdlib` | Include the Go standard library in golem analysis. |
+| `--golem-cgo` | Let golem load Go packages with cgo enabled, which runs the host C compiler with flags taken from the analysed code. Off by default; a Go toolchain older than go1.26.11 or go1.27.4 turns #cgo directives into commands run on the scanning host. |
+| `--golem-memory-safety` | Run golem's memory-safety inventory for Go projects, whose findings follow the shared rusi/golem/kosi contract. Needs a golem whose analyze help documents --memory-safety; an older one analyzes without the inventory. Implied by --memory-safety-sarif. |
+| `--rusi-command <value>` | Use a specific rusi binary for Rust Evinse analysis. |
+| `--rusi-mode <value>` | Rusi analysis mode. |
+| `--rusi-backend <value>` | Rusi analysis backend. |
+| `--rusi-toolchain <value>` | Rust toolchain for the Rusi compiler backend (e.g., auto, nightly, stable). |
+| `--rusi-callgraph <value>` | Rusi call graph mode. |
+| `--rusi-dataflow <value>` | Rusi data-flow mode. Defaults to security with --with-data-flow, research profile, or --deep, and none otherwise. |
+| `--rusi-patterns <value>` | Custom Rusi data-flow pattern JSON file. |
+| `--rusi-deps` | Analyze the resolved dependency crates too, so a call into a dependency resolves into dependency evidence and reuse of the dependency analysis between runs pays off. Implied by --profile research; needs a rusi that documents --deps. The dependency package cache lives under the cdxgen cache directory unless RUSI_CACHE_DIR is set, and is disabled by --no-cache and in secure mode. |
+| `--rusi-memory-safety` | Run rusi's memory-safety analysis for Rust projects, whose findings follow the shared rusi/golem/kosi contract. Needs a rusi that documents the memory-safety command; the compiler backend it drives makes the pass slower than the analyze run. |
+
+#### cdxgen: Audit and compliance (`--help audit`)
+
+| Option | Description |
+| ------ | ----------- |
+| `--license-policy <value>` | Path to a license compliance policy YAML file. |
+| `--standard <value>` | The list of standards which may consist of regulations, industry or organizational-specific standards, maturity models, best practices, or any other requirements which can be evaluated against or attested to. Choices: asvs-5.0, asvs-4.0.3, bsimm-v13, masvs-2.0.0, nist_ssdf-1.1, pcissc-secure-slc-1.1, scvs-1.0.0, ssaf-DRAFT-2023-11. |
+| `--env-audit` | Display a pre-generation environment and configuration security assessment |
+| `--bom-audit` | Perform post-generation security audit of BOM data |
+| `--bom-audit-rules-dir <value>` | Directory containing additional YAML audit rules (merged with built-in) |
+| `--bom-audit-categories <value>` | Comma-separated list of rule categories to enable (default: all) |
+| `--bom-audit-min-severity <value>` | Minimum severity to report: low, medium, or high (default: low) Choices: low, medium, high. |
+| `--bom-audit-policy <value>` | Post-quantum rule profile for the cbom-pqc category: nist-ir-8547 (default) or cnsa-2.0 Choices: nist-ir-8547, cnsa-2.0. |
+| `--bom-audit-fail-severity <value>` | Severity threshold for secure mode failure (default: high) Choices: high, medium, low. |
+| `--bom-audit-scope <value>` | Predictive audit target scope. Use 'required' to scan only dependencies with scope=required (missing scope is treated as required). Choices: all, required. Default: all. |
+| `--bom-audit-max-targets <number>` | Optional upper bound for predictive audit targets. By default cdxgen scans required dependencies first and expands to at least 50 targets. |
+| `--allowed-agent-marketplaces <value>` | Comma-separated list of approved agent marketplace sources (github:owner/repo, npm:name). Mirrors the strictKnownMarketplaces and Codex allowed_sources policies. Also read from CDXGEN_ALLOWED_AGENT_MARKETPLACES. |
+| `--bom-audit-include-bundled` | Keep harness-bundled skills and plugins in the BOM audit. By default the audit skips content the harness itself ships. |
+| `--bom-audit-include-trusted` | Include packages already marked with trusted publishing metadata in predictive BOM audit target selection. |
+| `--bom-audit-only-trusted` | Restrict predictive BOM audit target selection to packages marked with trusted publishing metadata. |
+
+#### cdxgen: Signing (`--help signing`)
+
+| Option | Description |
+| ------ | ----------- |
+| `--generate-key-and-sign` | Generate a public/private key pair for SBOM_SIGN_ALGORITHM and then sign the generated SBOM: with the JSON Signature Format (JSF, RS512 by default) at 1.x, or the JSON Signature Scheme (JSS, ITU-T X.590; Ed25519 by default) at --spec-version 2.0. |
+
+#### cdxgen: Dependency-Track (`--help dependency-track`)
+
+| Option | Description |
+| ------ | ----------- |
+| `--server-url <value>` | Dependency track url. Eg: https://deptrack.cyclonedx.io |
+| `--skip-dt-tls-check` | Skip TLS certificate check when calling Dependency-Track. |
+| `--api-key <value>` | Dependency track api key |
+| `--project-group <value>` | Dependency track project group |
+| `--project-name <value>` | Dependency track project name. Default use the directory name |
+| `--project-version <value>` | Dependency track project version |
+| `--project-tag <value>` | Dependency track project tag. Multiple values allowed. |
+| `--project-id <value>` | Dependency track project id. Either provide the id or the project name and version together |
+| `--parent-project-id <value>` | Dependency track parent project id |
+| `--parent-project-name <value>` | Dependency track parent project name |
+| `--parent-project-version <value>` | Dependency track parent project version |
+| `--auto-create` | Dependency track autoCreate value for BOM uploads |
+| `--is-latest` | Dependency track isLatest value for BOM uploads |
+
+#### cdxgen: Transparency Exchange (TEA) (`--help tea`)
+
+| Option | Description |
+| ------ | ----------- |
+| `--tea-fetch <value>` | Fetch upstream SBOMs for a Transparency Exchange Identifier (TEI, e.g. urn:tei:uuid:products.example.com:&lt;uuid>) and merge them into the generated BOM. |
+| `--tea-publish <value>` | Publish the generated BOM as a TEA Artifact in a Collection at the given TEA server URL (draft publisher API). |
+| `--tea-leaf-identifier <value>` | UUID of the TEA leaf/release that the published Collection belongs to (required with --tea-publish). |
+| `--tea-collection-name <value>` | Artifact name used with --tea-publish. Defaults to '&lt;project> sbom'. |
+| `--tea-reason <value>` | Collection update reason with --tea-publish: INITIAL_RELEASE, ARTIFACT_UPDATED, ARTIFACT_ADDED, ARTIFACT_REMOVED, or VEX_UPDATED. Choices: INITIAL_RELEASE, VEX_UPDATED, ARTIFACT_UPDATED, ARTIFACT_REMOVED, ARTIFACT_ADDED. Default: INITIAL_RELEASE. |
+| `--tea-author-name <value>` | Author name recorded in the published TEA Collection. |
+| `--tea-author-email <value>` | Author email recorded in the published TEA Collection. |
+| `--tea-artifact-url <value>` | Publicly reachable URL where the published BOM artifact can be downloaded. Defaults to the local output path, which a TEA server will usually not be able to fetch, so supply this whenever the BOM is hosted somewhere. |
+| `--tea-token <value>` | Bearer token for TEA authentication. Sent only as an Authorization header and never logged. May also be supplied via the TEA_TOKEN environment variable. |
+
+#### cdxgen: Internal package names (`--help internal-packages`)
+
+| Option | Description |
+| ------ | ----------- |
+| `--internal-package-prefix <value>` | Package names that are internal, such as @acme/, pkg:maven/com.acme or acme-*. Internal names are sent only to --internal-registry hosts. Repeat the flag for several patterns. |
+| `--internal-package-prefix-file <value>` | File with one internal package pattern per line. |
+| `--internal-registry <value>` | URL or host of a registry, mirror or forge that may receive internal package names. Repeat the flag for several. |
+| `--internal-package-policy <value>` | How much a run gives up to keep internal names in: metadata-only, safe (default) or strict. |
+| `--internal-package-detect` | Treat names that the configuration routes only to another registry as internal. Pass --no-internal-package-detect to turn this off. Default: true. |
+| `--internal-registry-only` | Run package tools in a sandbox that reaches only --internal-registry hosts and loopback. A tool that cannot be confined is skipped. |
+| `--egress-report <value>` | Write a report of the hosts contacted and the requests withheld to this file. |
+
+#### cdxgen: Hardware inventory (`--help hardware`)
+
+| Option | Description |
+| ------ | ----------- |
+| `--include-runtime` | For HBOM runs, also collect OBOM runtime inventory and emit a merged host view with strict hardware/runtime topology links. |
+| `--platform <value>` | Platform of the image to scan with -t oci or docker, or the platform HBOM collection targets with -t hbom. |
+| `--arch <value>` | Override the architecture for -t hbom. |
+| `--sensitive` | For -t hbom, include raw identifiers instead of redacted defaults. |
+| `--privileged` | For -t hbom, enable privileged enrichment: sudo retries on Linux, the elevated-only batch on Windows. |
+| `--plist-enrichment` | For -t hbom, enable plist-based enrichment (macOS only). |
+| `--command-enrichment` | For -t hbom, run optional command-based enrichment. Pass --no-command-enrichment to disable it. |
+| `--strict` | For -t hbom, fail instead of returning partial results when enrichment fails. |
+| `--allow-partial` | For -t hbom, return partial results when enrichment fails. |
+| `--timeout <number>` | For -t hbom, per-command timeout in milliseconds. |
+
+#### cdxgen: Dynamic tracing (`--help tracing`)
+
+| Option | Description |
+| ------ | ----------- |
+| `--trace-cmd <value>` | Command to run and trace. See tracebom. |
+| `--trace-working-dir <value>` | Working directory of the traced command. See tracebom. |
+| `--trace-period <number>` | Stop tracing after this many seconds. See tracebom. |
+| `--trace-timeout-ms <number>` | Trace timeout in milliseconds. See tracebom. |
+| `--trace-max-processes <number>` | Maximum processes in the sandbox. See tracebom. |
+| `--trace-crypto` | Trace cryptographic libraries. See tracebom. |
+| `--trace-crypto-probe-mode <value>` | tls-only or operations. See tracebom. |
+| `--trace-exec` | Log every child process. See tracebom. |
+| `--trace-dry-run` | Deny every write and network connection. See tracebom. |
+| `--trace-strict` | Treat sandbox setup warnings as errors. See tracebom. |
+| `--trace-disable-network` | Disable network in the sandbox. See tracebom. |
+| `--trace-enable-diff` | Track filesystem changes. See tracebom. |
+| `--trace-block-fork` | Prevent the command from forking. See tracebom. |
+| `--trace-block-interpreters` | Block exempted interpreters. See tracebom. |
+| `--trace-deny-persistence-writes` | Deny writes to persistence locations. See tracebom. |
+| `--trace-private-tmp` | Use private temporary directories. See tracebom. |
+| `--trace-protect-home <value>` | Isolate the home directory. See tracebom. |
+| `--trace-proxy-egress` | Route traffic through the egress proxy. See tracebom. |
+| `--trace-allow-loopback` | Allow loopback connections. See tracebom. |
+| `--trace-allow-hidden` | Allow hidden files. See tracebom. |
+| `--trace-policy <value>` | Named safer-exec ecosystem policy. See tracebom. |
+| `--trace-policy-file <value>` | safer-exec JSON policy file. See tracebom. |
+
+#### cdxgen: Server mode (`--help server`)
+
+| Option | Description |
+| ------ | ----------- |
+| `--server` | Run cdxgen as a server |
+| `--server-host <value>` | Listen address Default: 127.0.0.1. |
+| `--server-port <number>` | Listen port Default: 9090. |
+
+#### cdxgen: General (`--help general`)
+
+| Option | Description |
+| ------ | ----------- |
+| `--activity-report <value>` | Render the activity report as JSON or JSON Lines. Choices: json, jsonl. |
+| `--no-banner` | Do not show the donation banner. Set this attribute if you are an active sponsor for OWASP CycloneDX. |
+| `--tui` | Launch the terminal user interface (cdxui) |
+| `-h, --help` | Show help |
+| `--verbose` | Show more detail. Give it twice for debug output. (Env: CDXGEN_LOG_LEVEL, CDXGEN_DEBUG_MODE) |
+| `-q, --quiet` | Show errors only, apart from a requested result. (Env: CDXGEN_LOG_LEVEL=silent) |
+| `--progress` | Live progress region. Pass --no-progress to force static output. (Env: CDXGEN_NO_PROGRESS) Default: true. |
+| `--plain` | One line per event and nothing redrawn, for screen readers and logs. (Env: CDXGEN_PLAIN) |
+| `--color <value>` | When to colorize output. auto detects the terminal. (Env: CDXGEN_COLOR, NO_COLOR, FORCE_COLOR) Choices: auto, always, never. Default: auto. |
+| `--log-format <value>` | Diagnostic log format. json emits NDJSON records to stderr and disables the live region. (Env: CDXGEN_LOG_FORMAT) Choices: text, json. Default: text. |
+| `--rust` | Use Rust-native (cdxrs) acceleration where available. Pass --no-rust to force the JS path. Default: true. |
+| `--cache` | Use the on-disk metadata cache for registry lookups. Pass --no-cache to bypass it for this run; answers are still remembered within the run. Default: true. |
+| `--cache-ttl <number>` | Override the metadata cache TTL in seconds. 0 means never expire. Default: 86400 (24h). |
+
+#### evinse: Input and output (`--help output`)
+
+| Option | Description |
+| ------ | ----------- |
+| `-i, --input <value>` | Input SBOM file. Default bom.json |
+| `-o, --output <value>` | Output file. Default bom.evinse.json |
+| `-p, --print` | Print the evidences as table |
+
+#### evinse: Evidence and analysis (`--help analysis`)
+
+| Option | Description |
+| ------ | ----------- |
+| `-l, --language <value>` | Application language Choices: java, jar, kotlin, kt, js, ts, javascript, nodejs, py, python, android, go, golang, rust, rs, rust-lang, csharp, cs, c, cpp, dotnet, php, swift, ios, ruby, scala, vb, vbnet, visualbasic, f#, fs, fsharp. Default: java. |
+| `--profile <value>` | Evidence profile. The research profile enables data-flow and crypto analysis where supported. Choices: generic, research. Default: generic. |
+| `--deep` | Enable deeper evidence collection. For Go, this enables Golem data-flow with performance safeguards so crypto flows can be captured. |
+| `--compile-commands <value>` | Path to the compile_commands.json of a C/C++ build, or a directory holding one, for atom to parse each file as its build does. Overrides the lookup in the project root and its build directories (those of the CMake presets, build*/, out/, builddir/, cmake-build-*/), which is skipped in secure mode. |
+| `--golem-command <value>` | Use a specific golem binary for Go Evinse analysis. |
+| `--golem-callgraph <value>` | Golem call graph mode for Go Evinse analysis. Choices: none, static, cha, rta, vta. Default: static. |
+| `--golem-dataflow <value>` | Golem data-flow mode for Go Evinse analysis. Defaults to all with --with-data-flow, research profile, or --deep, and none otherwise. Choices: none, security, crypto, all. |
+| `--golem-dataflow-callgraph <value>` | Golem call graph mode used only for data-flow dynamic summary replay. Choices: none, static, cha, rta, vta. Default: static. |
+| `--golem-dataflow-patterns <value>` | Custom Golem data-flow pattern JSON file. |
+| `--golem-dataflow-pattern-packs <value>` | Comma-separated Golem data-flow pattern packs: all, base, http, frameworks, data, filesystem, process, crypto, native, config, cloud. |
+| `--golem-dataflow-max-slices <number>` | Maximum Golem data-flow slices to emit. |
+| `--golem-dataflow-workers <number>` | Golem data-flow worker count. Defaults to a capped CPU count for predictable performance. |
+| `--golem-dataflow-large-repo-functions <number>` | Function count at which Golem large-repo data-flow safeguards apply. |
+| `--golem-dataflow-max-function-instructions <number>` | Skip Golem per-function data-flow materialization above this SSA instruction count in large repos. |
+| `--golem-dataflow-max-trace-nodes <number>` | Maximum ordered Golem data-flow node IDs retained per trace. |
+| `--golem-dataflow-max-trace-edges <number>` | Maximum ordered Golem data-flow edge IDs retained per trace. |
+| `--golem-dataflow-skip-generated` | Skip generated files during Golem data-flow analysis. |
+| `--golem-dataflow-skip-tests` | Skip test/example/benchmark files during Golem data-flow analysis. |
+| `--golem-max-procs <number>` | Maximum Go scheduler threads for Golem. Defaults to a capped CPU count when data-flow is enabled. |
+| `--golem-memory-limit <value>` | Optional Golem Go soft memory limit such as 4GiB or 800MiB. |
+| `--golem-progress` | Emit coarse Golem progress logs to stderr during analysis. |
+| `--golem-patterns <value>` | Comma-separated go/packages patterns for golem. Default: ./.... |
+| `--golem-tags <value>` | Comma-separated Go build tags for golem. |
+| `--golem-tests` | Include Go test variants in golem analysis. |
+| `--golem-include-stdlib` | Include the Go standard library in golem analysis. |
+| `--golem-cgo` | Let golem load Go packages with cgo enabled, which runs the host C compiler with flags taken from the analysed code. Off by default; a Go toolchain older than go1.26.11 or go1.27.4 turns #cgo directives into commands run on the scanning host. |
+| `--golem-memory-safety` | Run golem's memory-safety inventory for Go projects, whose findings follow the shared rusi/golem/kosi contract. Needs a golem whose analyze help documents --memory-safety; an older one analyzes without the inventory. Implied by --memory-safety-sarif. |
+| `--rusi-command <value>` | Use a specific rusi binary for Rust Evinse analysis. |
+| `--rusi-mode <value>` | Rusi analysis mode. Choices: analyze, cryptos. Default: analyze. |
+| `--rusi-backend <value>` | Rusi analysis backend. Choices: stable, compiler. Default: stable. |
+| `--rusi-toolchain <value>` | Rust toolchain for the Rusi compiler backend (e.g., auto, nightly, stable). Default: auto. |
+| `--rusi-callgraph <value>` | Rusi call graph mode. Choices: none, static. Default: static. |
+| `--rusi-dataflow <value>` | Rusi data-flow mode. Defaults to security with --with-data-flow, research profile, or --deep, and none otherwise. Choices: none, security, security-deps. |
+| `--rusi-patterns <value>` | Custom Rusi data-flow pattern JSON file. |
+| `--rusi-deps` | Analyze the resolved dependency crates too, so a call into a dependency resolves into dependency evidence and reuse of the dependency analysis between runs pays off. Implied by --profile research; needs a rusi that documents --deps. The dependency package cache lives under the cdxgen cache directory unless RUSI_CACHE_DIR is set, and is disabled by --no-cache and in secure mode. |
+| `--rusi-memory-safety` | Run rusi's memory-safety analysis for Rust projects, whose findings follow the shared rusi/golem/kosi contract. Needs a rusi that documents the memory-safety command; the compiler backend it drives makes the pass slower than the analyze run. |
+| `--memory-safety-sarif <value>` | Write the memory-safety findings of the run as one combined SARIF 2.1.0 document (one run per tool that produced findings) to this path, alongside the enriched BOM. For Go it implies --golem-memory-safety. |
+| `--skip-maven-collector` | Skip collecting jars from maven and gradle caches. Can speedup re-runs if the data was cached previously. |
+| `--install-deps` | Let evinse run the project's own build tools, such as Maven and SwiftPM, to collect evidence. On by default, and off in secure mode. Pass --no-install-deps for projects you do not trust. |
+| `--with-deep-jar-collector` | Enable collection of all jars from maven cache directory. Useful to improve the recall for callstack evidence. |
+| `--annotate` | Include contents of atom slices as annotations |
+| `--with-data-flow` | Enable inter-procedural data-flow slicing. |
+| `--with-reachables` | Enable auto-tagged reachable slicing. Requires SBOM generated with --deep mode. |
+| `--exclude, --exclude-regex <value>` | Additional glob pattern(s) to ignore during Atom evidence generation. |
+| `--no-ignore` | Disable default ignore lists during scanning. |
+| `--dosai-dependency-flows <value>` | Which package methods the dosai data-flow and crypto analysis of .NET projects follows: all analyses every method of the package assemblies, reachable only the methods the application's code reaches, which is much faster but can miss a flow. Defaults to the DOSAI_DEPENDENCY_FLOWS environment variable, and to dosai's own default when neither is set. Choices: all, reachable. |
+| `--usages-slices-file <value>` | Use an existing usages slices file. Default: usages.slices.json. |
+| `--callsites-slices-file <value>` | Use an existing callsites slices file. |
+| `--scalasem-command <value>` | Use a specific scalasem script for Scala evidence analysis. Defaults to SCALASEM_CMD. |
+| `--scalasem-include-tests` | Include test sources in the Scala semantic evidence, tagged with their usage scope. |
+| `--scalasem` | Run the Scala semantic analyzer for Scala projects. Use --no-scalasem to skip it and keep the plain BOM. Default: true. |
+| `--data-flow-slices-file <value>` | Use an existing data-flow slices file. Default: data-flow.slices.json. |
+| `--reachables-slices-file <value>` | Use an existing reachables slices file. Default: reachables.slices.json. |
+| `--semantics-slices-file <value>` | Use an existing semantics slices file. Default: semantics.slices.json. |
+| `--openapi-spec-file <value>` | Use an existing openapi specification file (SaaSBOM). Default: openapi.json. |
+
+#### evinse: Internal package names (`--help internal-packages`)
+
+| Option | Description |
+| ------ | ----------- |
+| `--internal-package-prefix <value>` | Package names that are internal, such as @acme/, pkg:maven/com.acme or acme-*. Internal names are sent only to --internal-registry hosts. Repeat the flag for several patterns. |
+| `--internal-package-prefix-file <value>` | File with one internal package pattern per line. |
+| `--internal-registry <value>` | URL or host of a registry, mirror or forge that may receive internal package names. Repeat the flag for several. |
+| `--internal-package-policy <value>` | How much a run gives up to keep internal names in: metadata-only, safe (default) or strict. |
+| `--internal-package-detect` | Treat names that the configuration routes only to another registry as internal. Pass --no-internal-package-detect to turn this off. Default: true. |
+| `--internal-registry-only` | Run package tools in a sandbox that reaches only --internal-registry hosts and loopback. A tool that cannot be confined is skipped. |
+| `--egress-report <value>` | Write a report of the hosts contacted and the requests withheld to this file. |
+
+#### evinse: General (`--help general`)
+
+| Option | Description |
+| ------ | ----------- |
+| `--cache` | Use on-disk caches, such as rusi's dependency package cache. Pass --no-cache to run without them. Default: true. |
+| `--force` | Force creation of the database |
+| `--verbose` | Show more detail. Give it twice for debug output. (Env: CDXGEN_LOG_LEVEL, CDXGEN_DEBUG_MODE) |
+| `-q, --quiet` | Show errors only, apart from a requested result. (Env: CDXGEN_LOG_LEVEL=silent) |
+| `--progress` | Live progress region. Pass --no-progress to force static output. (Env: CDXGEN_NO_PROGRESS) Default: true. |
+| `--plain` | One line per event and nothing redrawn, for screen readers and logs. (Env: CDXGEN_PLAIN) |
+| `--color <value>` | When to colorize output. auto detects the terminal. (Env: CDXGEN_COLOR, NO_COLOR, FORCE_COLOR) Choices: auto, always, never. Default: auto. |
+| `--log-format <value>` | Diagnostic log format. json emits NDJSON records to stderr and disables the live region. (Env: CDXGEN_LOG_FORMAT) Choices: text, json. Default: text. |
+
+#### hbom: Input and output (`--help output`)
+
+| Option | Description |
+| ------ | ----------- |
+| `-o, --output <value>` | Output file. Default hbom.json |
+| `-p, --print` | Print the generated HBOM to stdout instead of writing a file. |
+| `--pretty` | Pretty-print the generated HBOM JSON. Default: true. |
+| `--validate` | Validate the generated HBOM using the CycloneDX schema. Default: true. |
+| `--export-proto` | Serialize and export the generated HBOM as a protobuf binary. |
+| `--proto-bin-file <value>` | Path for the serialized protobuf HBOM binary. Default: hbom.cdx. |
+| `--spec-version <number>` | CycloneDX specification version to use. HBOM currently supports 1.7 only. Choices: 1.7. Default: 1.7. |
+| `-i, --input <value>` | Read an existing HBOM JSON or protobuf file instead of collecting a fresh live inventory. Primarily useful with the diagnostics command. |
+| `--json` | Print the diagnostics summary as JSON instead of human-readable text. Only applies to the diagnostics command. |
+
+#### hbom: Hardware inventory (`--help hardware`)
+
+| Option | Description |
+| ------ | ----------- |
+| `--dry-run` | Read-only mode. Report the requested HBOM collection and block host probing plus filesystem writes. |
+| `--platform <value>` | Override platform selection. |
+| `--arch <value>` | Override architecture selection. |
+| `--sensitive` | Include raw identifiers instead of redacted defaults. |
+| `--no-command-enrichment` | Disable optional command-based enrichment. |
+| `--include-runtime` | Collect OBOM runtime inventory alongside the HBOM and emit a merged host view with strict topology links. |
+| `--privileged` | Enable privileged enrichment for documented permission-sensitive sources. Linux: privileged enrichment and non-interactive sudo retries. Windows: the TPM, BitLocker, storage-reliability and Secure Boot batch, which only an already-elevated (Run as administrator) session can read; HBOM never prompts for UAC and records permission-denied diagnostics otherwise. No effect on macOS. |
+| `--plist-enrichment` | Enable additional plist-based enrichment. Darwin only; ignored on Linux and Windows. |
+| `--strict` | Fail instead of returning partial results when enrichment fails. |
+| `--timeout <number>` | Per-command timeout in milliseconds. Increase this on slower hosts such as Raspberry Pi systems. |
+| `--type <value>` | Compatibility project type flag. Only 'hbom' or 'hardware' are accepted. |
+
+#### hbom: General (`--help general`)
+
+| Option | Description |
+| ------ | ----------- |
+| `--verbose` | Show more detail. Give it twice for debug output. (Env: CDXGEN_LOG_LEVEL, CDXGEN_DEBUG_MODE) |
+| `-q, --quiet` | Show errors only, apart from a requested result. (Env: CDXGEN_LOG_LEVEL=silent) |
+| `--progress` | Live progress region. Pass --no-progress to force static output. (Env: CDXGEN_NO_PROGRESS) Default: true. |
+| `--plain` | One line per event and nothing redrawn, for screen readers and logs. (Env: CDXGEN_PLAIN) |
+| `--color <value>` | When to colorize output. auto detects the terminal. (Env: CDXGEN_COLOR, NO_COLOR, FORCE_COLOR) Choices: auto, always, never. Default: auto. |
+| `--log-format <value>` | Diagnostic log format. json emits NDJSON records to stderr and disables the live region. (Env: CDXGEN_LOG_FORMAT) Choices: text, json. Default: text. |
+| `-h, --help` | Show help |
+
+#### tracebom: Input and output (`--help output`)
+
+| Option | Description |
+| ------ | ----------- |
+| `-o, --output <value>` | Output SBOM file path. Default: bom.json. |
+| `--spec-version <number>` | CycloneDX specification version. Default: 1.7. |
+| `--project-name <value>` | Override component name. |
+| `--project-version <value>` | Override component version. |
+| `--print` | Print BOM to stdout. |
+
+#### tracebom: Dynamic tracing (`--help tracing`)
+
+| Option | Description |
+| ------ | ----------- |
+| `--cmd <value>` | Command to execute and trace for dynamic library SBOM generation. |
+| `-d, --working-dir <value>` | Working directory for the traced process. |
+| `--read-paths <value>` | Comma-separated extra filesystem read paths for the sandbox. |
+| `--write-paths <value>` | Comma-separated sandbox write paths (overrides default of OS tmpdir). |
+| `--max-memory <number>` | Max memory MB for sandbox. Defaults to 512, except under --strict, which applies no default. 0 requests no limit. |
+| `--max-processes <number>` | Max process count for sandbox. Defaults to 64, except under --strict, which applies no default. 0 requests no limit. |
+| `--timeout <number>` | Trace timeout in milliseconds. Defaults to 60000. |
+| `--disable-network` | Disable network inside sandbox. This is the default, unless --trace-http-urls, --proxy-egress or --allow-host is set. |
+| `--trace-http-urls` | Enable eBPF-based HTTP URL tracing (Linux only, kernel >= 5.8). Requires CAP_BPF. |
+| `--trace-period <number>` | Stop tracing after N seconds (for long-running or persistent commands). |
+| `--max-cpu <number>` | Max CPU cores as fractional number (e.g. 0.5 for half a core). |
+| `--allow-envs <value>` | Comma-separated list of host environment variables allowed to pass through the sandbox. |
+| `--allow-hidden` | Allow reading and writing to hidden files and directories. Default: true. |
+| `--allow-listen <value>` | Comma-separated IP addresses or ip:port strings to allow the sandboxed process to bind/listen to. |
+| `--crypto-probe-mode <value>` | Crypto tracing depth: tls-only, or operations to also record digest and cipher calls, including those a TLS library makes by itself (Linux only). Choices: tls-only, operations. Default: tls-only. |
+| `--diff` | Enable filesystem mutation diffing (tracks created/modified/deleted files). |
+| `--strict` | Treat sandbox setup warnings as hard errors. |
+| `--allow-host <value>` | Comma-separated hostnames to allow network access to. Every other host stays blocked: egress goes through --proxy-egress unless another network option is set. |
+| `--allow-port <value>` | Comma-separated TCP ports to allow network access to. |
+| `--allow-url <value>` | Comma-separated URL allow rules for fine-grained HTTP access control (Linux only, requires --trace-http-urls). |
+| `--block-fork` | Prevent the traced process from forking new processes. |
+| `--trace-exec` | Log every child process spawned by the traced command. |
+| `--allow-exec <value>` | Comma-separated list of executables the traced command is allowed to run. |
+| `--block-exec <value>` | Comma-separated list of executables to block from running. |
+| `--trace-crypto` | Trace cryptographic libraries and TLS parameters: eBPF on Linux, crypto DLLs on Windows (elevated prompt), and TLS handshakes through --proxy-egress on every platform. Default: true. |
+| `--proxy-egress` | Route all outbound traffic through safer-exec's hostname-pinning egress proxy. Only --allow-host (and --allow-url) hosts are reachable; allowed and denied targets are recorded as services. Enables the network. This is the default when --allow-host is set without --disable-network, --trace-http-urls or --sandbox-dry-run. |
+| `--allow-loopback` | Allow the traced process to connect to loopback addresses. |
+| `--sandbox-dry-run` | Deny every filesystem write and network connection and record the attempted operations as counts in the BOM metadata. |
+| `--policy <value>` | Apply a named safer-exec ecosystem policy (for example npm, pnpm, pypi, uv, maven, cargo, gomod, nuget) before the other sandbox options. |
+| `--policy-file <value>` | Apply a safer-exec JSON policy file. |
+| `--block-interpreters` | Block interpreters that carry sandbox or task-port exemptions (macOS only). |
+| `--deny-persistence-writes` | Deny writes to auto-execution and persistence locations such as LaunchAgents, shell rc files and cron directories. Paths in --write-paths stay writable. |
+| `--private-tmp` | Give the traced process private /tmp and /var/tmp mounts (Linux only). |
+| `--protect-home <value>` | Isolate $HOME inside the sandbox (Linux only). Choices: off, read-only, tmpfs. Default: off. |
+
+#### tracebom: General (`--help general`)
+
+| Option | Description |
+| ------ | ----------- |
+| `--verbose` | Show more detail. Give it twice for debug output. (Env: CDXGEN_LOG_LEVEL, CDXGEN_DEBUG_MODE) |
+| `-q, --quiet` | Show errors only, apart from a requested result. (Env: CDXGEN_LOG_LEVEL=silent) |
+| `--progress` | Live progress region. Pass --no-progress to force static output. (Env: CDXGEN_NO_PROGRESS) Default: true. |
+| `--plain` | One line per event and nothing redrawn, for screen readers and logs. (Env: CDXGEN_PLAIN) |
+| `--color <value>` | When to colorize output. auto detects the terminal. (Env: CDXGEN_COLOR, NO_COLOR, FORCE_COLOR) Choices: auto, always, never. Default: auto. |
+| `--log-format <value>` | Diagnostic log format. json emits NDJSON records to stderr and disables the live region. (Env: CDXGEN_LOG_FORMAT) Choices: text, json. Default: text. |
+| `-h, --help` | Show help |
+
+#### cdx-audit: Input and output (`--help output`)
+
+| Option | Description |
+| ------ | ----------- |
+| `--bom <value>` | Path to a CycloneDX JSON BOM file. |
+| `--bom-dir <value>` | Directory containing one or more CycloneDX JSON BOM files. |
+| `--workspace-dir <value>` | Optional directory to reuse git clones for purl-to-source enrichment. With --direct-bom-audit, the git history under this directory is also read for AI provenance. |
+| `--reports-dir <value>` | Optional directory to store generated per-purl SBOMs and findings. |
+| `--report <value>` | Output format. Choices: console, json, sarif, markdown. Default: console. |
+| `-o, --report-file <value>` | Write the report to this file. Defaults to stdout. |
+| `--output <value>` | An older name of --report-file. |
+
+#### cdx-audit: Audit and compliance (`--help audit`)
+
+| Option | Description |
+| ------ | ----------- |
+| `--direct-bom-audit` | Evaluate audit rules directly against the supplied BOM(s) instead of running only the predictive dependency audit. |
+| `--ai-provenance` | Detect AI/LLM/agent authorship and tool-use signals during audit. Enabled by default. Pass --no-ai-provenance to disable. |
+| `--git-ai-notes-ref <value>` | Git notes reference path for git-ai line-level attribution. AI human-oversight / process-rigor evaluation runs automatically alongside AI provenance. Set GITHUB_TOKEN / GITLAB_TOKEN to enrich with pull/merge request review data. Default: refs/notes/ai. |
+| `--rules-dir <value>` | Directory containing additional YAML audit rules (merged with built-in). Applies to direct BOM audit and predictive child-SBOM rule evaluation. |
+| `--categories <value>` | Comma-separated rule categories. In predictive mode this applies to generated child SBOMs (default: ai-agent, ci-permission, dependency-source, package-integrity). In direct BOM audit mode it applies to the supplied BOM(s) themselves (default: obom-runtime for OBOMs, all categories otherwise). |
+| `--min-severity <value>` | Minimum final target severity to include in console, SARIF or markdown output. Choices: low, medium, high, critical. Default: low. |
+| `--fail-severity <value>` | Exit with code 3 when any target reaches this final severity or above. Choices: low, medium, high, critical. Default: high. |
+| `--max-targets <number>` | Optional safety limit for the number of unique npm/PyPI purls to analyze. |
+| `--scope <value>` | Target selection scope. Use 'required' to scan only components with CycloneDX scope=required (missing scope is treated as required). Choices: all, required. Default: all. |
+| `--include-trusted` | Include packages already marked with trusted publishing metadata in predictive audit target selection. |
+| `--only-trusted` | Restrict predictive audit target selection to packages marked with trusted publishing metadata. |
+| `--prioritize-direct-runtime` | Prioritize direct runtime dependencies ahead of optional, development-only, or platform-specific transitive packages during target selection. Default: true. |
+| `--allowlist-file <value>` | Optional JSON array or newline-delimited file of purl prefixes to exclude from predictive audit target selection in addition to the built-in well-known allowlist. |
+| `--private-namespace <value>` | Comma-separated private package namespaces or name prefixes; repeat the option to add more. An npm scope (@acme, or acme for a scoped package) matches that scope exactly; other names match exactly or at a -, _, . or / boundary, PyPI names after PEP 503 normalisation and Cargo names with _ read as -. In direct BOM audit mode the public registry is asked about each matching name and one it holds is reported as a dependency-confusion finding. Predictive mode only marks the matching components and counts them in its summary; it does not ask the public registries, so it reports no finding for them. |
+| `--fetch-registry-metadata` | Direct BOM audit mode: look the BOM's npm, PyPI and Cargo components up in their registries before the rules run, so the rules that read registry metadata (deprecation, yanked releases, missing versions, package age) can evaluate a BOM generated without it. Makes network requests; ignored with --offline. |
+| `--offline` | Run without any network access. Direct BOM audit mode skips the registry lookups, the OCI registry probes and the forge API requests of AI oversight, and still reads the local git history for AI provenance; predictive mode plans its targets and reports every target as skipped with the reason. |
+| `--time-budget-minutes <number>` | Stop starting new work once this many minutes have passed since the run began. The clock covers the registry lookups too. Predictive mode reports the targets it did not start as skipped and skips default-branch rechecks; direct BOM audit mode skips the remaining registry and public-registry lookups. The summary sets timeBudgetExhausted and counts what was cut. |
+| `--skip-default-branch-recheck` | Skip rechecking critical/high findings against the default branch to detect issues already fixed upstream. |
+| `--policy <value>` | Post-quantum rule profile for the cbom-pqc category: nist-ir-8547 (default) or cnsa-2.0. The profile selects which pack rules apply; every other category is unaffected. Choices: nist-ir-8547, cnsa-2.0. |
+| `--license-policy <value>` | Path to a license compliance policy YAML file. Evaluates every component license in the BOM(s) and reports prohibited and warning-level violations as a separate table. Error-level (prohibited) violations cause a non-zero exit. |
+| `--introspect` | Include a build-fidelity introspection verdict for each audited BOM. The BOM was not generated by this run, so the verdict rests on BOM structure alone. |
+
+#### cdx-audit: Internal package names (`--help internal-packages`)
+
+| Option | Description |
+| ------ | ----------- |
+| `--internal-package-prefix <value>` | Package names that are internal, such as @acme/, pkg:maven/com.acme or acme-*. Internal names are sent only to --internal-registry hosts. Repeat the flag for several patterns. |
+| `--internal-package-prefix-file <value>` | File with one internal package pattern per line. |
+| `--internal-registry <value>` | URL or host of a registry, mirror or forge that may receive internal package names. Repeat the flag for several. |
+| `--internal-package-policy <value>` | How much a run gives up to keep internal names in: metadata-only, safe (default) or strict. |
+| `--internal-package-detect` | Treat names that the configuration routes only to another registry as internal. Pass --no-internal-package-detect to turn this off. Default: true. |
+| `--internal-registry-only` | Run package tools in a sandbox that reaches only --internal-registry hosts and loopback. A tool that cannot be confined is skipped. |
+| `--egress-report <value>` | Write a report of the hosts contacted and the requests withheld to this file. |
+
+#### cdx-audit: General (`--help general`)
+
+| Option | Description |
+| ------ | ----------- |
+| `--verbose` | Show more detail. Give it twice for debug output. (Env: CDXGEN_LOG_LEVEL, CDXGEN_DEBUG_MODE) |
+| `-q, --quiet` | Show errors only, apart from a requested result. (Env: CDXGEN_LOG_LEVEL=silent) |
+| `--progress` | Live progress region. Pass --no-progress to force static output. (Env: CDXGEN_NO_PROGRESS) Default: true. |
+| `--plain` | One line per event and nothing redrawn, for screen readers and logs. (Env: CDXGEN_PLAIN) |
+| `--color <value>` | When to colorize output. auto detects the terminal. (Env: CDXGEN_COLOR, NO_COLOR, FORCE_COLOR) Choices: auto, always, never. Default: auto. |
+| `--log-format <value>` | Diagnostic log format. json emits NDJSON records to stderr and disables the live region. (Env: CDXGEN_LOG_FORMAT) Choices: text, json. Default: text. |
+
+#### cdx-convert: Input and output (`--help output`)
+
+| Option | Description |
+| ------ | ----------- |
+| `-i, --input <value>` | Input CycloneDX BOM JSON or protobuf file. Default: bom.json. |
+| `-o, --output <value>` | Output file. Defaults to &lt;input>.spdx.json, or &lt;input>-&lt;to>.&lt;ext> when --to names a CycloneDX version. |
+| `--to <value>` | Conversion target. 'spdx' exports SPDX 3.0.1 JSON-LD. A CycloneDX spec version (1.5, 1.6, 1.7, 2.0) cross-converts the BOM to that version instead. Default: spdx. |
+| `--validate` | Validate the converted output against its schema. Pass --no-validate to skip. Default: true. |
+| `--fail-on-loss` | Exit 2, without writing the output, when the conversion loses data: a CycloneDX 2.0 input's read losses for a 1.x or SPDX target, values the 2.0 render drops, dependency references it leaves out, or field paths the target version does not define. |
+| `--json-pretty` | Pretty-print generated JSON output. |
+
+#### cdx-convert: General (`--help general`)
+
+| Option | Description |
+| ------ | ----------- |
+| `--verbose` | Show more detail. Give it twice for debug output. (Env: CDXGEN_LOG_LEVEL, CDXGEN_DEBUG_MODE) |
+| `-q, --quiet` | Show errors only, apart from a requested result. (Env: CDXGEN_LOG_LEVEL=silent) |
+| `--progress` | Live progress region. Pass --no-progress to force static output. (Env: CDXGEN_NO_PROGRESS) Default: true. |
+| `--plain` | One line per event and nothing redrawn, for screen readers and logs. (Env: CDXGEN_PLAIN) |
+| `--color <value>` | When to colorize output. auto detects the terminal. (Env: CDXGEN_COLOR, NO_COLOR, FORCE_COLOR) Choices: auto, always, never. Default: auto. |
+| `--log-format <value>` | Diagnostic log format. json emits NDJSON records to stderr and disables the live region. (Env: CDXGEN_LOG_FORMAT) Choices: text, json. Default: text. |
+
+#### cdx-sign: Input and output (`--help output`)
+
+| Option | Description |
+| ------ | ----------- |
+| `-i, --input <value>` | Input SBOM json to sign. Default: bom.json. |
+| `-o, --output <value>` | Output signed SBOM json. Defaults to overwriting input. |
+| `--attach <value>` | Attach the signed SBOM to the specified OCI image reference natively. |
+
+#### cdx-sign: Signing (`--help signing`)
+
+| Option | Description |
+| ------ | ----------- |
+| `-k, --private-key <value>` | Private key in PEM format, or the shared secret file for HS256, HS384, and HS512. |
+| `-a, --algorithm <value>` | Signature algorithm (e.g., RS512, ES256, Ed25519). It must match the key type. For a CycloneDX 2.0 (JSS) document it defaults to ES256/ES384/ES512 by curve, RS256 for rsa, PS256 for rsa-pss, Ed25519 or Ed448. |
+| `-m, --mode <value>` | Signature mode. Use 'signers' for multi-signing, 'chain' for sequential chaining. At 2.0 (JSS), 'replace' removes every existing JSS signature, 'signers' appends a root signature (X.590 clause 7.1), and 'chain' countersigns the only root signature (X.590 clause 7.2). Choices: replace, signers, chain. Default: replace. |
+| `--verify-existing-with <value>` | Public key (PEM) of an earlier signer. Before a new entry is appended, every existing chain entry (--mode chain), or at least one existing entry (--mode signers), must verify with one of these keys. |
+| `--allow-unverified-history` | With --mode chain or signers, append even when the existing signature entries cannot be verified with --verify-existing-with. |
+| `--embed-public-key` | Embed the signer's public key in the root signature, which binds the signature to that key. Not used for HMAC (HS*) algorithms. Pass --no-embed-public-key to leave it out. Default: true. |
+| `--key-id <value>` | Optional identifier for the key (keyId) to embed in the signature block. |
+| `--sign-components` | Sign granular components. Defaults to true, or false when appending a signers or chain signature to a signed BOM. |
+| `--sign-services` | Sign granular services. Defaults to true, or false when appending a signers or chain signature to a signed BOM. |
+| `--sign-annotations` | Sign granular annotations. Defaults to true, or false when appending a signers or chain signature to a signed BOM. |
+
+#### cdx-sign: General (`--help general`)
+
+| Option | Description |
+| ------ | ----------- |
+| `--verbose` | Show more detail. Give it twice for debug output. (Env: CDXGEN_LOG_LEVEL, CDXGEN_DEBUG_MODE) |
+| `-q, --quiet` | Show errors only, apart from a requested result. (Env: CDXGEN_LOG_LEVEL=silent) |
+| `--progress` | Live progress region. Pass --no-progress to force static output. (Env: CDXGEN_NO_PROGRESS) Default: true. |
+| `--plain` | One line per event and nothing redrawn, for screen readers and logs. (Env: CDXGEN_PLAIN) |
+| `--color <value>` | When to colorize output. auto detects the terminal. (Env: CDXGEN_COLOR, NO_COLOR, FORCE_COLOR) Choices: auto, always, never. Default: auto. |
+| `--log-format <value>` | Diagnostic log format. json emits NDJSON records to stderr and disables the live region. (Env: CDXGEN_LOG_FORMAT) Choices: text, json. Default: text. |
+
+#### cdx-validate: Input and output (`--help output`)
+
+| Option | Description |
+| ------ | ----------- |
+| `-i, --input <value>` | Input SBOM JSON or protobuf file, or an OCI reference. Default: bom.json. |
+| `--platform <value>` | Platform to use when resolving an OCI reference (passed to oras). |
+| `-r, --report <value>` | Output format. Choices: console, json, sarif, annotations. Default: console. |
+| `-o, --report-file <value>` | Write the report to this file. Defaults to stdout. Required for the 'annotations' reporter when you want to save the annotated BOM. |
+
+#### cdx-validate: Audit and compliance (`--help audit`)
+
+| Option | Description |
+| ------ | ----------- |
+| `--schema` | Run the CycloneDX JSON-schema validation. Pass --no-schema to skip. Default: true. |
+| `--deep` | Run the deep purl/ref/metadata checks from lib/validator/bomValidator.js. Pass --no-deep to skip. Default: true. |
+| `-b, --benchmark <value>` | Comma-separated list of compliance benchmark aliases to include in the scorecards (scvs, scvs-l1, scvs-l2, scvs-l3, cra, cisa, cisa-ai, cbom-completeness). Defaults to all; cbom-completeness is scored by default only for a BOM with cryptographic assets. |
+| `--categories <value>` | Comma-separated list of compliance rule categories to evaluate (compliance-scvs, compliance-cra, compliance-cisa, compliance-cisa-ai, cbom-completeness). Defaults to all; the cbom-completeness rules run by default only on a BOM with cryptographic assets. |
+| `--min-severity <value>` | Drop findings below this severity from the output (benchmark scoring is unaffected). Choices: info, low, medium, high, critical. Default: info. |
+| `--fail-severity <value>` | Exit with code 3 when any failing finding is at or above this severity. Choices: info, low, medium, high, critical. Default: high. |
+| `--include-manual` | Include non-automatable manual-review findings in the output. Pass --no-include-manual to hide them. Default: true. |
+| `--include-pass` | Include passing findings in the output (useful for audits). Defaults to false. |
+| `--strict` | Treat a failing schema or deep validation as a non-zero exit (code 2). |
+
+#### cdx-validate: Signing (`--help signing`)
+
+| Option | Description |
+| ------ | ----------- |
+| `--public-key <value>` | Path to a PEM public key. When set, cdx-validate also verifies the BOM signature. |
+| `--secret-key <value>` | Path to the shared secret for HMAC (HS256, HS384, HS512) signatures. HMAC signatures are only accepted with this option. |
+| `--nested-signatures` | Also verify component, service, and annotation signatures, as cdx-verify does. Pass --no-nested-signatures to verify only the root signature. Default: true. |
+| `--require-signature` | Exit non-zero (4) when signature verification fails. Needs --public-key or --secret-key, and is on by default when one is given; pass --no-require-signature to only report the result. |
+
+#### cdx-validate: General (`--help general`)
+
+| Option | Description |
+| ------ | ----------- |
+| `--verbose` | Show more detail. Give it twice for debug output. (Env: CDXGEN_LOG_LEVEL, CDXGEN_DEBUG_MODE) |
+| `-q, --quiet` | Show errors only, apart from a requested result. (Env: CDXGEN_LOG_LEVEL=silent) |
+| `--progress` | Live progress region. Pass --no-progress to force static output. (Env: CDXGEN_NO_PROGRESS) Default: true. |
+| `--plain` | One line per event and nothing redrawn, for screen readers and logs. (Env: CDXGEN_PLAIN) |
+| `--color <value>` | When to colorize output. auto detects the terminal. (Env: CDXGEN_COLOR, NO_COLOR, FORCE_COLOR) Choices: auto, always, never. Default: auto. |
+| `--log-format <value>` | Diagnostic log format. json emits NDJSON records to stderr and disables the live region. (Env: CDXGEN_LOG_FORMAT) Choices: text, json. Default: text. |
+
+#### cdx-verify: Input and output (`--help output`)
+
+| Option | Description |
+| ------ | ----------- |
+| `-i, --input <value>` | Input CycloneDX JSON or protobuf BOM to verify. Default bom.json |
+| `--platform <value>` | The platform to validate. No default |
+
+#### cdx-verify: Signing (`--help signing`)
+
+| Option | Description |
+| ------ | ----------- |
+| `--public-key <value>` | Trusted public key in PEM format. Repeat to trust several keys; a signature entry verifies when one of them verifies it. CycloneDX 2.0 (JSS) documents need at least one: the public_key embedded in a JSS entry is never trusted on its own, and an entry whose public_key is one of these keys must verify with it. |
+| `--secret-key <value>` | File holding the shared secret for HMAC (HS256, HS384, HS512) signatures. HMAC signatures are only accepted with this option. Not supported for CycloneDX 2.0 (JSS) documents. |
+| `--deep` | Strictly verify all nested component, service, and annotation signatures against the provided keys (at 2.0: inventories, their components, compositions, and annotations). Pass --no-deep to verify only the root signature. Default: true. |
+| `--require-all` | Require every entry of a signers or chain signature to verify with one of the keys, instead of at least one. At 2.0 every JSS signature object, countersignatures included, must verify with one of the keys, and every key must verify a root signature object. |
+| `--allow-nested-only` | Accept a BOM without a root signature when every component, service, and annotation carries a signature that verifies (at 2.0: every inventory, inventory component, composition, and annotation). No signature then covers the other members of the BOM. |
+
+#### cdx-verify: General (`--help general`)
+
+| Option | Description |
+| ------ | ----------- |
+| `--verbose` | Show more detail. Give it twice for debug output. (Env: CDXGEN_LOG_LEVEL, CDXGEN_DEBUG_MODE) |
+| `-q, --quiet` | Show errors only, apart from a requested result. (Env: CDXGEN_LOG_LEVEL=silent) |
+| `--progress` | Live progress region. Pass --no-progress to force static output. (Env: CDXGEN_NO_PROGRESS) Default: true. |
+| `--plain` | One line per event and nothing redrawn, for screen readers and logs. (Env: CDXGEN_PLAIN) |
+| `--color <value>` | When to colorize output. auto detects the terminal. (Env: CDXGEN_COLOR, NO_COLOR, FORCE_COLOR) Choices: auto, always, never. Default: auto. |
+| `--log-format <value>` | Diagnostic log format. json emits NDJSON records to stderr and disables the live region. (Env: CDXGEN_LOG_FORMAT) Choices: text, json. Default: text. |
+| `-h, --help` | Show help |
+
+<!-- END generated option tables -->
 
 ## Internal package names
 
