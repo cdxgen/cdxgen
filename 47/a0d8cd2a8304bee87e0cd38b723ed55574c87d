@@ -1,0 +1,21 @@
+lib/core/boundedFile.js
+  s_e9fd247cd4503e::t_ce44a381b7c49a 158-159,170,182-206
+lib/core/fs.js
+  s_e9fd247cd4503e::t_745a7cba42ad00 53,2438-2464
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "47a0d8cd2a8304bee87e0cd38b723ed55574c87d",
+  "prompts": {},
+  "sessions": {
+    "s_e9fd247cd4503e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "13f2e345-e3a6-447e-a725-c906e2434e16",
+        "model": "unknown"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
