@@ -395,7 +395,7 @@ Gradle could not read the version catalog of the project.
 
 Java, Gradle, Maven and sbt, error.
 
-Maven could not build the dependency tree of {path}.
+Maven could not build the dependency tree of {path}, so only its direct dependencies are listed.
 
 **What to do:** Run with --verbose to see the Maven output. Run mvn compile package there, pass arguments with MVN_ARGS, or use the image {image}.
 
