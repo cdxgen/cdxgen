@@ -1,0 +1,224 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "component": {
+      "type": "firmware",
+      "name": "router-sysupgrade.bin",
+      "version": "23.05.5",
+      "bom-ref": "firmware:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:firmware:kind",
+          "value": "image"
+        },
+        {
+          "name": "cdx:firmware:format",
+          "value": "uimage"
+        },
+        {
+          "name": "cdx:firmware:size",
+          "value": "8388608"
+        },
+        {
+          "name": "cdx:firmware:moduleCount",
+          "value": "0"
+        },
+        {
+          "name": "cdx:firmware:embeddedSbomCount",
+          "value": "0"
+        },
+        {
+          "name": "cdx:firmware:complete",
+          "value": "true"
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "type": "operating-system",
+      "name": "linux",
+      "version": "5.15.167",
+      "bom-ref": "firmware:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb#0.0",
+      "cpe": "cpe:2.3:o:linux:linux_kernel:5.15.167:*:*:*:*:*:*:*",
+      "properties": [
+        {
+          "name": "cdx:firmware:kind",
+          "value": "kernel"
+        },
+        {
+          "name": "cdx:firmware:format",
+          "value": "linux-kernel"
+        },
+        {
+          "name": "cdx:firmware:path",
+          "value": "0.0"
+        },
+        {
+          "name": "cdx:firmware:container",
+          "value": "firmware:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        },
+        {
+          "name": "cdx:firmware:size",
+          "value": "6291456"
+        },
+        {
+          "name": "cdx:firmware:compression",
+          "value": "lzma"
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "0.0"
+          }
+        ]
+      }
+    },
+    {
+      "type": "firmware",
+      "name": "rootfs",
+      "bom-ref": "firmware:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb#0.1",
+      "properties": [
+        {
+          "name": "cdx:firmware:kind",
+          "value": "filesystem"
+        },
+        {
+          "name": "cdx:firmware:format",
+          "value": "squashfs"
+        },
+        {
+          "name": "cdx:firmware:path",
+          "value": "0.1"
+        },
+        {
+          "name": "cdx:firmware:container",
+          "value": "firmware:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        },
+        {
+          "name": "cdx:firmware:size",
+          "value": "5242880"
+        },
+        {
+          "name": "cdx:firmware:compression",
+          "value": "xz"
+        },
+        {
+          "name": "cdx:firmware:fileCount",
+          "value": "1180"
+        },
+        {
+          "name": "cdx:firmware:os:id",
+          "value": "openwrt"
+        },
+        {
+          "name": "cdx:firmware:os:version",
+          "value": "23.05.5"
+        },
+        {
+          "name": "cdx:firmware:runtime:telnetd",
+          "value": "true"
+        },
+        {
+          "name": "cdx:firmware:rootWorldWritable",
+          "value": "true"
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "0.1"
+          }
+        ]
+      },
+      "components": [
+        {
+          "type": "library",
+          "name": "busybox",
+          "version": "1.36.1-1",
+          "purl": "pkg:opkg/openwrt/busybox@1.36.1-1?arch=mips_24kc",
+          "bom-ref": "pkg:opkg/openwrt/busybox@1.36.1-1?arch=mips_24kc",
+          "properties": [
+            {
+              "name": "cdx:firmware:container",
+              "value": "firmware:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb#0.1"
+            },
+            {
+              "name": "cdx:firmware:path",
+              "value": "0.1"
+            }
+          ]
+        },
+        {
+          "type": "library",
+          "name": "dropbear",
+          "version": "2022.83-2",
+          "purl": "pkg:opkg/openwrt/dropbear@2022.83-2?arch=mips_24kc",
+          "bom-ref": "pkg:opkg/openwrt/dropbear@2022.83-2?arch=mips_24kc",
+          "properties": [
+            {
+              "name": "cdx:firmware:container",
+              "value": "firmware:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb#0.1"
+            },
+            {
+              "name": "cdx:firmware:path",
+              "value": "0.1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "firmware",
+      "name": "rootfs_data",
+      "bom-ref": "firmware:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb#0.2",
+      "properties": [
+        {
+          "name": "cdx:firmware:kind",
+          "value": "filesystem"
+        },
+        {
+          "name": "cdx:firmware:format",
+          "value": "jffs2"
+        },
+        {
+          "name": "cdx:firmware:path",
+          "value": "0.2"
+        },
+        {
+          "name": "cdx:firmware:container",
+          "value": "firmware:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        },
+        {
+          "name": "cdx:firmware:size",
+          "value": "65536"
+        },
+        {
+          "name": "cdx:firmware:fileCount",
+          "value": "0"
+        },
+        {
+          "name": "cdx:firmware:overlay",
+          "value": "true"
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "0.2"
+          }
+        ]
+      }
+    }
+  ],
+  "dependencies": []
+}

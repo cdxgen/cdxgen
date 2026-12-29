@@ -96,4 +96,26 @@ export declare function buildOsPackagePurl(pkg: {
     distroId?: string;
     distroName?: string;
 }): string | null;
+/**
+ * Build the purl of a package that opkg installed.
+ *
+ * The purl specification has no `opkg` type: the proposal
+ * (package-url/purl-spec pull request 279) is open and its qualifiers are not
+ * agreed. The registered `yocto` type names recipes and layers, which an opkg
+ * database does not record. The package is therefore named with the registered
+ * `generic` type, with the distribution as the namespace, and the component
+ * carries `cdx:purl:proposedType=opkg`. The generic type permits neither
+ * `arch` nor `distro` as a qualifier, so both are component properties.
+ *
+ * The purl stays the same when `opkg` is registered later, because stored
+ * BOMs and advisories refer to it. That is why the type is not looked up.
+ *
+ * @param {{name: string, version?: string}} pkg Package as opkg names it
+ * @param {string} [namespace] Distribution id, such as `openwrt` or `poky`
+ * @returns {string|null} The purl, or null when the parts do not form a valid one
+ */
+export declare function buildOpkgPackagePurl(pkg: {
+    name: string;
+    version?: string;
+}, namespace?: string): string | null;
 //# sourceMappingURL=osPackagePurl.d.ts.map

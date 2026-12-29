@@ -1,0 +1,7 @@
+NAME="OpenWrt"
+VERSION="24.10.0"
+ID="openwrt"
+ID_LIKE="lede openwrt"
+PRETTY_NAME="OpenWrt 24.10.0"
+VERSION_ID="24.10.0"
+OPENWRT_BUILD_DATE="1738624177"

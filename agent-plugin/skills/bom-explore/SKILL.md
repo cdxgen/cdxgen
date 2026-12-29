@@ -113,6 +113,17 @@ Work top-down: summary, then hotspots, then coverage, and only then
 Start with `.hbomsummary`; use `.hbomdiagnostics` when the HBOM looks sparse.
 See `os-hardware-inventory`.
 
+### Firmware BOM
+
+`.firmware`, `.firmwaremodules [name or GUID]`, `.firmwaresboms`,
+`.firmwarekeys`
+
+Start with `.firmware`, which draws the image as a tree and marks the parts
+that were not read. `.firmwaremodules pxe` lists the modules whose name or GUID
+contains `pxe`. `.firmwaresboms` shows the SBOM data inside the image, and
+`.firmwarekeys` the Secure Boot variables and their certificates.
+See `container-sbom`.
+
 ### Operating system BOM
 
 `.osinfocategories`, `.obomtips`, `.instrumented`
@@ -138,6 +149,10 @@ and Chainguard, read from the apk database), `.homebrew_packages`,
 
 **"What should I look at first in this container image?"**
 `.summary` → `.unpackagedbins` → `.unpackagedlibs` → `.trusted`
+
+**"Is a UEFI module in this firmware?"**
+`.firmwaremodules <name>` → `.firmware` (a module can be missing from the list
+because its part of the image was not read)
 
 **"What did the audit find?"**
 `.auditfindings` → `.auditactions`

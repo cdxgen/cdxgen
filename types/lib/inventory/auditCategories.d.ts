@@ -1,5 +1,9 @@
 /** Frozen list of hardware-bill-of-materials (HBOM) audit categories. */
 export declare const HBOM_AUDIT_CATEGORIES: readonly string[];
+/** Frozen list of firmware audit categories. */
+export declare const FIRMWARE_AUDIT_CATEGORIES: readonly string[];
+/** Comma-separated default category string of a firmware scan. */
+export declare const DEFAULT_FIRMWARE_AUDIT_CATEGORIES: string;
 /** Frozen list of cryptographic-bill-of-materials (CBOM) audit categories.
  * The post-quantum migration pack (cbom-pqc) is not in this list: it is an
  * opt-in category, so a default audit cannot mix migration findings into
@@ -45,6 +49,7 @@ export declare const BOM_AUDIT_CATEGORY_ALIASES: Readonly<{
     cargo: string[];
     cbom: string[];
     "crypto-bom": string[];
+    firmware: string[];
     golem: string[];
     hbom: string[];
     kosi: string[];
@@ -97,7 +102,8 @@ export declare function validateBomAuditCategories(categories: string | string[]
  * Determine the default BOM audit categories for the current CLI invocation.
  *
  * OBOM-focused runs should default to the runtime-specific rule pack unless the
- * user explicitly requests other categories.
+ * user explicitly requests other categories. HBOM and firmware runs default to
+ * their own rule packs.
  *
  * @param {object} options CLI options
  * @param {string} [commandPath] Invoked command path or name

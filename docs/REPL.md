@@ -129,6 +129,15 @@ If `bom.json` exists in the current directory, `cdxi` imports it automatically.
 .obomtips
 ```
 
+### Firmware investigation pivots
+
+```text
+.firmware
+.firmwaremodules
+.firmwaresboms
+.firmwarekeys
+```
+
 ### HBOM investigation pivots
 
 ```text
@@ -253,6 +262,10 @@ It works on a BOM generated with `evinse -l scala` or `cdxgen --evidence` for a 
 
 | Command            | Description                                                                             |
 | ------------------ | --------------------------------------------------------------------------------------- |
+| `.firmware`        | Show the parts of a firmware image as a tree, with sizes and unread parts              |
+| `.firmwaremodules` | List UEFI modules. Give a name or GUID to filter, as in `.firmwaremodules UefiPxeBcDxe` |
+| `.firmwaresboms`   | List the SBOMs embedded in a firmware image and what they describe                     |
+| `.firmwarekeys`    | List the Secure Boot variables and their certificates                                  |
 | `.hbomsummary`     | Summarize HBOM host metadata, evidence coverage, class mix, and diagnostics             |
 | `.hbomclasses`     | Show component counts by HBOM hardware class                                            |
 | `.hbomevidence`    | Show collector profile plus command and observed-file evidence                          |

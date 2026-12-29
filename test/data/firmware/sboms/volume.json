@@ -1,0 +1,742 @@
+{
+ "schema": "romi/1",
+ "romi": {
+  "version": "4.8.0",
+  "databases": {
+   "edk2Guids": "edk2-stable201903..edk2-stable202611, 782 entries"
+  }
+ },
+ "input": {
+  "name": "fv.fd",
+  "size": 327680,
+  "sha256": "669a694e23f5ca795b588ec8f7e7c4b2eae8cdfc951446e23534301311c5bee7"
+ },
+ "nodes": [
+  {
+   "id": "0",
+   "kind": "volume",
+   "format": "uefi-volume",
+   "size": 327680,
+   "sha256": "669a694e23f5ca795b588ec8f7e7c4b2eae8cdfc951446e23534301311c5bee7",
+   "attributes": {
+    "attributes": "0x0004feff",
+    "blockMap": [
+     {
+      "count": 5,
+      "size": 65536
+     }
+    ],
+    "fileSystem": "8C8CE578-8A3D-4F1C-9935-896185C32DD3",
+    "fileSystemName": "ffs2",
+    "revision": 2,
+    "volumeLength": 327680
+   }
+  },
+  {
+   "id": "0.0",
+   "parent": "0",
+   "kind": "file",
+   "format": "ffs-file",
+   "name": "ColorHugDxe",
+   "offset": 72,
+   "size": 141972,
+   "sha256": "b4193d0f5d84ae1c0540c9e0a9b7eb4f04b227686745ddfd850b4800ea9418c4",
+   "attributes": {
+    "attributes": "0x00",
+    "guid": "11111111-2222-3333-4444-000000000001",
+    "state": "data-valid",
+    "type": "driver",
+    "typeCode": "0x07"
+   }
+  },
+  {
+   "id": "0.0.0",
+   "parent": "0.0",
+   "kind": "section",
+   "format": "ffs-section",
+   "offset": 24,
+   "size": 141919,
+   "sha256": "d821308cc035b275e1548606926b7be9fe14400bbb4b89ba77543ee7b9cfd5d6",
+   "attributes": {
+    "type": "pe32",
+    "typeCode": "0x10"
+   }
+  },
+  {
+   "id": "0.0.0.0",
+   "parent": "0.0.0",
+   "kind": "blob",
+   "format": "pe",
+   "name": "ColorHugDxe",
+   "offset": 4,
+   "size": 141915,
+   "sha256": "98362cec88bc7fb7f8987021284c13300672e24521e9fb4d7faa5d96123dd6e6",
+   "attributes": {
+    "imageType": "pe32+",
+    "machine": "x86-64",
+    "machineCode": "0x8664",
+    "sections": [
+     ".sbom",
+     ".text",
+     ".reloc",
+     ".data",
+     ".dynamic",
+     ".rela",
+     ".dynsym",
+     ".sdmagic",
+     ".sbat",
+     ".osrel"
+    ],
+    "subsystem": "efi-application",
+    "subsystemCode": 10,
+    "timestamp": 1798222617
+   }
+  },
+  {
+   "id": "0.0.0.0.0",
+   "parent": "0.0.0.0",
+   "kind": "blob",
+   "format": "coswid",
+   "name": ".sbom",
+   "offset": 1024,
+   "size": 643,
+   "sha256": "9bc60b7151c1dba23bb035205a41b70669b02ad589af8a7a23e8ccc8a0b68e86",
+   "attributes": {
+    "tagCount": 2
+   }
+  },
+  {
+   "id": "0.0.0.0.0.0",
+   "parent": "0.0.0.0.0",
+   "kind": "blob",
+   "format": "coswid",
+   "name": "HughskiColorHug",
+   "offset": 0,
+   "size": 551,
+   "sha256": "cf403af36fadb9b4a2ba255fca3b679ceaebc534c5b63b9ac84fa892218d1951",
+   "extractedTo": "sboms/0.0.0.0.0.0-HughskiColorHug.coswid",
+   "attributes": {
+    "softwareName": "HughskiColorHug",
+    "softwareVersion": "1.2.3",
+    "tagId": "acbd84ff-9898-4922-8ade-dd4bbe2e40ba"
+   }
+  },
+  {
+   "id": "0.0.0.0.0.1",
+   "parent": "0.0.0.0.0",
+   "kind": "blob",
+   "format": "coswid",
+   "name": "gcc",
+   "offset": 551,
+   "size": 92,
+   "sha256": "4dfd1818965e9015042bc6da42095f27678e645400a1ee3e34fd9307971c19e1",
+   "extractedTo": "sboms/0.0.0.0.0.1-gcc.coswid",
+   "attributes": {
+    "softwareName": "gcc",
+    "softwareVersion": "12.1.1",
+    "tagId": "077b4576-92f7-52fd-94eb-af9fc3d52c58"
+   }
+  },
+  {
+   "id": "0.0.1",
+   "parent": "0.0",
+   "kind": "section",
+   "format": "ffs-section",
+   "offset": 141944,
+   "size": 28,
+   "sha256": "04388df33f6ea949c614a5fe44fcbc2d24841b65f5532915650197c7d5c9d8a7",
+   "attributes": {
+    "type": "user-interface",
+    "typeCode": "0x15",
+    "userInterfaceName": "ColorHugDxe"
+   }
+  },
+  {
+   "id": "0.1",
+   "parent": "0",
+   "kind": "file",
+   "format": "ffs-file",
+   "name": "PlainDxe",
+   "offset": 142048,
+   "size": 140942,
+   "sha256": "1c03229b581db581f75ed3e5c71f9236114ce772c45899e0643ae1a81bae6f3a",
+   "attributes": {
+    "attributes": "0x00",
+    "guid": "11111111-2222-3333-4444-000000000002",
+    "state": "data-valid",
+    "type": "driver",
+    "typeCode": "0x07"
+   }
+  },
+  {
+   "id": "0.1.0",
+   "parent": "0.1",
+   "kind": "section",
+   "format": "ffs-section",
+   "offset": 24,
+   "size": 140895,
+   "sha256": "ec77d95b62222d0a275d2da6f18fb9fc2087864a4298fad9f0ff0faa9a5bfd4c",
+   "attributes": {
+    "type": "pe32",
+    "typeCode": "0x10"
+   }
+  },
+  {
+   "id": "0.1.0.0",
+   "parent": "0.1.0",
+   "kind": "blob",
+   "format": "pe",
+   "name": "PlainDxe",
+   "offset": 4,
+   "size": 140891,
+   "sha256": "10288fece5e90ce3ba3e7160f49695b022d648f7ef41774678db8c77774db167",
+   "attributes": {
+    "imageType": "pe32+",
+    "machine": "x86-64",
+    "machineCode": "0x8664",
+    "sections": [
+     ".text",
+     ".reloc",
+     ".data",
+     ".dynamic",
+     ".rela",
+     ".dynsym",
+     ".sdmagic",
+     ".sbat",
+     ".osrel"
+    ],
+    "subsystem": "efi-application",
+    "subsystemCode": 10
+   }
+  },
+  {
+   "id": "0.1.1",
+   "parent": "0.1",
+   "kind": "section",
+   "format": "ffs-section",
+   "offset": 140920,
+   "size": 22,
+   "sha256": "5caf7852eaed70de96cc3da6ee946e788265049b18163c39fbfac92f0efdb5e6",
+   "attributes": {
+    "type": "user-interface",
+    "typeCode": "0x15",
+    "userInterfaceName": "PlainDxe"
+   }
+  },
+  {
+   "id": "0.2",
+   "parent": "0",
+   "kind": "file",
+   "format": "ffs-file",
+   "offset": 282992,
+   "size": 695,
+   "sha256": "e65824ecf218c48bc8ffd79ee1303394395809d15cb458390243da85eed27acb",
+   "attributes": {
+    "attributes": "0x00",
+    "guid": "11111111-2222-3333-4444-000000000003",
+    "state": "data-valid",
+    "type": "freeform",
+    "typeCode": "0x02"
+   }
+  },
+  {
+   "id": "0.2.0",
+   "parent": "0.2",
+   "kind": "section",
+   "format": "ffs-section",
+   "offset": 24,
+   "size": 671,
+   "sha256": "e3828019863cb55ff1e0ac439396a80171be104c4ac76b0f418b8c4df6b0f727",
+   "attributes": {
+    "type": "raw",
+    "typeCode": "0x19"
+   }
+  },
+  {
+   "id": "0.2.0.0",
+   "parent": "0.2.0",
+   "kind": "image",
+   "format": "uswid",
+   "offset": 4,
+   "size": 667,
+   "sha256": "ab74d0de0edc0de9aa2187d6028288b0c09959133138c050242ed1ead11be75c",
+   "attributes": {
+    "flags": "0x00",
+    "headerSize": 24,
+    "headerVersion": 2,
+    "payloadCompression": "none",
+    "payloadFormat": "coswid",
+    "payloadSize": 643
+   }
+  },
+  {
+   "id": "0.2.0.0.0",
+   "parent": "0.2.0.0",
+   "kind": "blob",
+   "format": "coswid",
+   "offset": 24,
+   "size": 643,
+   "sha256": "9bc60b7151c1dba23bb035205a41b70669b02ad589af8a7a23e8ccc8a0b68e86",
+   "attributes": {
+    "tagCount": 2
+   }
+  },
+  {
+   "id": "0.2.0.0.0.0",
+   "parent": "0.2.0.0.0",
+   "kind": "blob",
+   "format": "coswid",
+   "name": "HughskiColorHug",
+   "offset": 0,
+   "size": 551,
+   "sha256": "cf403af36fadb9b4a2ba255fca3b679ceaebc534c5b63b9ac84fa892218d1951",
+   "extractedTo": "sboms/0.2.0.0.0.0-HughskiColorHug.coswid",
+   "attributes": {
+    "softwareName": "HughskiColorHug",
+    "softwareVersion": "1.2.3",
+    "tagId": "acbd84ff-9898-4922-8ade-dd4bbe2e40ba"
+   }
+  },
+  {
+   "id": "0.2.0.0.0.1",
+   "parent": "0.2.0.0.0",
+   "kind": "blob",
+   "format": "coswid",
+   "name": "gcc",
+   "offset": 551,
+   "size": 92,
+   "sha256": "4dfd1818965e9015042bc6da42095f27678e645400a1ee3e34fd9307971c19e1",
+   "extractedTo": "sboms/0.2.0.0.0.1-gcc.coswid",
+   "attributes": {
+    "softwareName": "gcc",
+    "softwareVersion": "12.1.1",
+    "tagId": "077b4576-92f7-52fd-94eb-af9fc3d52c58"
+   }
+  },
+  {
+   "id": "0.3",
+   "parent": "0",
+   "kind": "file",
+   "format": "ffs-file",
+   "offset": 283688,
+   "size": 1035,
+   "sha256": "0eb2dcde8ed59a4bfa5dffadd7af019e7ee48a26d0f1a1c0cb8a7918ec7b0804",
+   "attributes": {
+    "attributes": "0x00",
+    "guid": "11111111-2222-3333-4444-000000000004",
+    "state": "data-valid",
+    "type": "freeform",
+    "typeCode": "0x02"
+   }
+  },
+  {
+   "id": "0.3.0",
+   "parent": "0.3",
+   "kind": "section",
+   "format": "ffs-section",
+   "offset": 24,
+   "size": 1011,
+   "sha256": "3e781dfc850a86d4cf1fdb76508f6f7da17e1d3f45b1e4c1b459bd004c8f36bf",
+   "attributes": {
+    "type": "raw",
+    "typeCode": "0x19"
+   }
+  },
+  {
+   "id": "0.3.0.0",
+   "parent": "0.3.0",
+   "kind": "image",
+   "format": "uswid",
+   "offset": 4,
+   "size": 1007,
+   "sha256": "57c659ae32e90dc338fd4d8becc9a82c46b373b3dd4cf97a879313619c902a57",
+   "attributes": {
+    "flags": "0x01",
+    "headerSize": 26,
+    "headerVersion": 4,
+    "payloadCompression": "zlib",
+    "payloadFormat": "cyclonedx",
+    "payloadSize": 981
+   }
+  },
+  {
+   "id": "0.3.0.0.0",
+   "parent": "0.3.0.0",
+   "kind": "blob",
+   "format": "cyclonedx",
+   "offset": 26,
+   "size": 981,
+   "sha256": "c46d1bdc7f8255f9a7707abdd94143e896eeb1e9f2a567ea24dce5a68210d8f9",
+   "compression": "zlib",
+   "decodedSize": 3170,
+   "decodedSha256": "bf07a8460f9da0d3239fa804a76de47d56b15b4324a9ba75b03d65c393ca8069",
+   "extractedTo": "sboms/0.3.0.0.0.json",
+   "attributes": {
+    "componentCount": 3,
+    "serialNumber": "urn:uuid:8177b099-4364-4870-934d-788718dccee3",
+    "specVersion": "1.6"
+   }
+  },
+  {
+   "id": "0.4",
+   "parent": "0",
+   "kind": "file",
+   "format": "ffs-file",
+   "offset": 284728,
+   "size": 705,
+   "sha256": "c4068177b7c76470d951fd4337bedd51c1411382621a379261d8e4e65f3a7a51",
+   "attributes": {
+    "attributes": "0x00",
+    "guid": "11111111-2222-3333-4444-000000000005",
+    "state": "data-valid",
+    "type": "freeform",
+    "typeCode": "0x02"
+   }
+  },
+  {
+   "id": "0.4.0",
+   "parent": "0.4",
+   "kind": "section",
+   "format": "ffs-section",
+   "offset": 24,
+   "size": 681,
+   "sha256": "93e6bb94a5836fd4b2bc6533531c7dcbb80496dc103354c629ef98c700159400",
+   "attributes": {
+    "type": "raw",
+    "typeCode": "0x19"
+   }
+  },
+  {
+   "id": "0.4.0.0",
+   "parent": "0.4.0",
+   "kind": "image",
+   "format": "uswid",
+   "offset": 4,
+   "size": 677,
+   "sha256": "2fb8a21ab38e7522ffa420b7b363322e9e97f3f07dc172acf281ec7391861ccd",
+   "attributes": {
+    "flags": "0x01",
+    "headerSize": 26,
+    "headerVersion": 4,
+    "payloadCompression": "zlib",
+    "payloadFormat": "spdx",
+    "payloadSize": 651
+   }
+  },
+  {
+   "id": "0.4.0.0.0",
+   "parent": "0.4.0.0",
+   "kind": "blob",
+   "format": "spdx",
+   "offset": 26,
+   "size": 651,
+   "sha256": "7f67311ce6df84e437d93028de8b84ca609fb4a2978b9019e501036c60476d5e",
+   "compression": "zlib",
+   "decodedSize": 1463,
+   "decodedSha256": "cbee27e97062be31edb3b9bfca6c1cc7868dcdab5dc8d5e3461e3816ff04a867",
+   "extractedTo": "sboms/0.4.0.0.0.json",
+   "attributes": {
+    "componentCount": 2,
+    "documentName": "NOASSERTION",
+    "serialNumber": "urn:uuid:30155e00-2b38-488e-91a5-0573e609066a",
+    "specVersion": "2.3"
+   }
+  }
+ ],
+ "identities": [
+  {
+   "node": "0.0",
+   "subject": "module",
+   "name": "ColorHugDxe",
+   "confidence": 0.6,
+   "evidence": [
+    {
+     "source": "ui-section",
+     "technique": "manifest-analysis",
+     "confidence": 0.6,
+     "value": "ColorHugDxe"
+    },
+    {
+     "source": "pe-header",
+     "technique": "binary-analysis",
+     "confidence": 0.1,
+     "value": "x86-64 efi-application"
+    }
+   ]
+  },
+  {
+   "node": "0.1",
+   "subject": "module",
+   "name": "PlainDxe",
+   "confidence": 0.6,
+   "evidence": [
+    {
+     "source": "ui-section",
+     "technique": "manifest-analysis",
+     "confidence": 0.6,
+     "value": "PlainDxe"
+    },
+    {
+     "source": "pe-header",
+     "technique": "binary-analysis",
+     "confidence": 0.1,
+     "value": "x86-64 efi-application"
+    }
+   ]
+  }
+ ],
+ "sboms": [
+  {
+   "node": "0.0.0.0.0.0",
+   "format": "coswid",
+   "size": 551,
+   "sha256": "cf403af36fadb9b4a2ba255fca3b679ceaebc534c5b63b9ac84fa892218d1951",
+   "document": {
+    "corpus": true,
+    "entity": [
+     {
+      "entityName": "Hughski Limited",
+      "regId": "hughski.com",
+      "role": [
+       "tag-creator"
+      ]
+     },
+     {
+      "entityName": "Richard Hughes",
+      "regId": "hughsie.com",
+      "role": [
+       "distributor",
+       "licensor",
+       "maintainer",
+       "software-creator",
+       "aggregator"
+      ]
+     }
+    ],
+    "evidence": {
+     "date": "2023-09-15T12:34:56Z",
+     "deviceId": "this-machine"
+    },
+    "lang": "en-US",
+    "link": [
+     {
+      "href": "swid:077b4576-92f7-52fd-94eb-af9fc3d52c58",
+      "rel": -1,
+      "uswidRel": "compiler"
+     },
+     {
+      "href": "https://spdx.org/licenses/GPL-2.0-or-later.html",
+      "rel": -2,
+      "uswidRel": "license"
+     },
+     {
+      "href": "https://github.com/hughsie/colorhug-firmware",
+      "rel": "see-also"
+     },
+     {
+      "href": "swid:3aab57c3-5661-5731-800d-db5a7f0886c1",
+      "rel": "requires"
+     }
+    ],
+    "payload": {
+     "file": [
+      {
+       "fsName": "ColorHug1.efi",
+       "hash": {
+        "algorithm": "sha-256",
+        "value": "5525fbd0911b8dcbdc6f0c081ac27fd55b75d6d261c62fa05b9bdc0b72b481f6"
+       },
+       "size": 21
+      }
+     ]
+    },
+    "softwareMeta": [
+     {
+      "colloquialVersion": "b2ed6f1ed8587bf01a2951d74512a70f1a512d38",
+      "edition": "v2021+",
+      "generator": "uSWID",
+      "persistentId": "com.hughski.colorhug",
+      "product": "ColorHug",
+      "revision": "1.hughski",
+      "summary": "Open Source Display Colorimeter"
+     }
+    ],
+    "softwareName": "HughskiColorHug",
+    "softwareVersion": "1.2.3",
+    "tagId": "acbd84ff-9898-4922-8ade-dd4bbe2e40ba",
+    "tagVersion": 2,
+    "versionScheme": "multipartnumeric"
+   }
+  },
+  {
+   "node": "0.0.0.0.0.1",
+   "format": "coswid",
+   "size": 92,
+   "sha256": "4dfd1818965e9015042bc6da42095f27678e645400a1ee3e34fd9307971c19e1",
+   "document": {
+    "corpus": true,
+    "entity": [
+     {
+      "entityName": "Hughski Limited",
+      "regId": "hughski.com",
+      "role": [
+       "tag-creator"
+      ]
+     }
+    ],
+    "lang": "en-US",
+    "softwareMeta": [
+     {
+      "generator": "uSWID"
+     }
+    ],
+    "softwareName": "gcc",
+    "softwareVersion": "12.1.1",
+    "tagId": "077b4576-92f7-52fd-94eb-af9fc3d52c58",
+    "versionScheme": "semver"
+   }
+  },
+  {
+   "node": "0.2.0.0.0.0",
+   "format": "coswid",
+   "size": 551,
+   "sha256": "cf403af36fadb9b4a2ba255fca3b679ceaebc534c5b63b9ac84fa892218d1951",
+   "document": {
+    "corpus": true,
+    "entity": [
+     {
+      "entityName": "Hughski Limited",
+      "regId": "hughski.com",
+      "role": [
+       "tag-creator"
+      ]
+     },
+     {
+      "entityName": "Richard Hughes",
+      "regId": "hughsie.com",
+      "role": [
+       "distributor",
+       "licensor",
+       "maintainer",
+       "software-creator",
+       "aggregator"
+      ]
+     }
+    ],
+    "evidence": {
+     "date": "2023-09-15T12:34:56Z",
+     "deviceId": "this-machine"
+    },
+    "lang": "en-US",
+    "link": [
+     {
+      "href": "swid:077b4576-92f7-52fd-94eb-af9fc3d52c58",
+      "rel": -1,
+      "uswidRel": "compiler"
+     },
+     {
+      "href": "https://spdx.org/licenses/GPL-2.0-or-later.html",
+      "rel": -2,
+      "uswidRel": "license"
+     },
+     {
+      "href": "https://github.com/hughsie/colorhug-firmware",
+      "rel": "see-also"
+     },
+     {
+      "href": "swid:3aab57c3-5661-5731-800d-db5a7f0886c1",
+      "rel": "requires"
+     }
+    ],
+    "payload": {
+     "file": [
+      {
+       "fsName": "ColorHug1.efi",
+       "hash": {
+        "algorithm": "sha-256",
+        "value": "5525fbd0911b8dcbdc6f0c081ac27fd55b75d6d261c62fa05b9bdc0b72b481f6"
+       },
+       "size": 21
+      }
+     ]
+    },
+    "softwareMeta": [
+     {
+      "colloquialVersion": "b2ed6f1ed8587bf01a2951d74512a70f1a512d38",
+      "edition": "v2021+",
+      "generator": "uSWID",
+      "persistentId": "com.hughski.colorhug",
+      "product": "ColorHug",
+      "revision": "1.hughski",
+      "summary": "Open Source Display Colorimeter"
+     }
+    ],
+    "softwareName": "HughskiColorHug",
+    "softwareVersion": "1.2.3",
+    "tagId": "acbd84ff-9898-4922-8ade-dd4bbe2e40ba",
+    "tagVersion": 2,
+    "versionScheme": "multipartnumeric"
+   }
+  },
+  {
+   "node": "0.2.0.0.0.1",
+   "format": "coswid",
+   "size": 92,
+   "sha256": "4dfd1818965e9015042bc6da42095f27678e645400a1ee3e34fd9307971c19e1",
+   "document": {
+    "corpus": true,
+    "entity": [
+     {
+      "entityName": "Hughski Limited",
+      "regId": "hughski.com",
+      "role": [
+       "tag-creator"
+      ]
+     }
+    ],
+    "lang": "en-US",
+    "softwareMeta": [
+     {
+      "generator": "uSWID"
+     }
+    ],
+    "softwareName": "gcc",
+    "softwareVersion": "12.1.1",
+    "tagId": "077b4576-92f7-52fd-94eb-af9fc3d52c58",
+    "versionScheme": "semver"
+   }
+  },
+  {
+   "node": "0.3.0.0.0",
+   "format": "cyclonedx",
+   "specVersion": "1.6",
+   "size": 1932,
+   "sha256": "e845cd88c096665e75c40daece2fb69012c648dafe1a04e0d125d00d0f7cae43"
+  },
+  {
+   "node": "0.4.0.0.0",
+   "format": "spdx",
+   "specVersion": "2.3",
+   "size": 1122,
+   "sha256": "a39a78a623c0af2b30a643ab8bd7cc6223d34b581f1e1dd7bbec0391c2d2ca9e"
+  }
+ ],
+ "diagnostics": [],
+ "stats": {
+  "complete": true,
+  "nodes": 26,
+  "decodedBytes": 4633,
+  "entryBytes": 0,
+  "formats": {
+   "uefi-volume": 1,
+   "ffs-file": 5,
+   "ffs-section": 7,
+   "pe": 2,
+   "coswid": 6,
+   "uswid": 3,
+   "cyclonedx": 1,
+   "spdx": 1
+  },
+  "diagnostics": {}
+ }
+}

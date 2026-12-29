@@ -1,0 +1,144 @@
+{
+ "bomFormat": "CycloneDX",
+ "specVersion": "1.6",
+ "serialNumber": "urn:uuid:dac6dcd7-f5bd-4d5a-adb2-5999aa64af00",
+ "version": 2,
+ "metadata": {
+  "timestamp": "2026-12-25T18:14:19.302130+00:00",
+  "tools": [
+   {
+    "vendor": "uSWID Authors",
+    "name": "uSWID",
+    "version": "0.4.0"
+   }
+  ],
+  "authors": [
+   {
+    "name": "Hughski Limited"
+   }
+  ],
+  "lifecycles": [
+   {
+    "phase": "build"
+   }
+  ]
+ },
+ "components": [
+  {
+   "type": "firmware",
+   "group": "com.hughski.colorhug",
+   "name": "HughskiColorHug",
+   "version": "1.2.3",
+   "description": "Open Source Display Colorimeter",
+   "bom-ref": "acbd84ff-9898-4922-8ade-dd4bbe2e40ba",
+   "swid": {
+    "tagId": "acbd84ff-9898-4922-8ade-dd4bbe2e40ba",
+    "name": "HughskiColorHug",
+    "version": "1.2.3",
+    "tagVersion": 2
+   },
+   "externalReferences": [
+    {
+     "type": "vcs",
+     "url": "https://github.com/hughsie/colorhug-firmware",
+     "hashes": [
+      {
+       "content": "v2021+"
+      }
+     ]
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "url": "https://spdx.org/licenses/GPL-2.0-or-later.html",
+      "id": "GPL-2.0-or-later"
+     }
+    }
+   ],
+   "supplier": {
+    "name": "Richard Hughes",
+    "url": [
+     "hughsie.com"
+    ]
+   },
+   "publisher": {
+    "name": "Richard Hughes",
+    "url": [
+     "hughsie.com"
+    ]
+   },
+   "authors": [
+    {
+     "name": "Richard Hughes",
+     "url": [
+      "hughsie.com"
+     ]
+    }
+   ],
+   "manufacturer": {
+    "name": "Richard Hughes",
+    "url": [
+     "hughsie.com"
+    ]
+   },
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "5525fbd0911b8dcbdc6f0c081ac27fd55b75d6d261c62fa05b9bdc0b72b481f6"
+    }
+   ],
+   "annotations": [
+    {
+     "subjects": [
+      "acbd84ff-9898-4922-8ade-dd4bbe2e40ba"
+     ],
+     "annotator": "component",
+     "timestamp": "2023-09-15T12:34:56",
+     "text": "this-machine"
+    }
+   ],
+   "properties": [
+    {
+     "name": "colloquialVersion",
+     "value": "b2ed6f1ed8587bf01a2951d74512a70f1a512d38"
+    },
+    {
+     "name": "product",
+     "value": "ColorHug"
+    },
+    {
+     "name": "revision",
+     "value": "1.hughski"
+    },
+    {
+     "name": "versionScheme",
+     "value": "multipartnumeric"
+    }
+   ]
+  },
+  {
+   "type": "firmware",
+   "name": "swid:077b4576-92f7-52fd-94eb-af9fc3d52c58",
+   "bom-ref": "compiler"
+  },
+  {
+   "type": "firmware",
+   "name": "gcc",
+   "version": "12.1.1",
+   "bom-ref": "077b4576-92f7-52fd-94eb-af9fc3d52c58",
+   "properties": [
+    {
+     "name": "versionScheme",
+     "value": "semver"
+    }
+   ]
+  }
+ ],
+ "dependencies": [
+  {
+   "ref": "acbd84ff-9898-4922-8ade-dd4bbe2e40ba",
+   "dependsOn": "compiler"
+  }
+ ]
+}

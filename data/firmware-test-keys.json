@@ -1,0 +1,61 @@
+{
+  "description": "Certificates and names of Secure Boot keys that must not be in a shipped product, because the private key is public or was handed out for testing. Read by lib/inventory/firmwareTestKeys.js. Every entry names a public source. A fingerprint is the SHA-256 of the DER certificate, taken from the certificate in the named source.",
+  "markers": {
+    "DO NOT TRUST": {
+      "reason": "test platform key (PKfail, CVE-2024-8105)",
+      "source": "https://github.com/binarly-io/Vulnerability-REsearch/blob/main/PKfail/BRLY-2024-005.md"
+    },
+    "DO NOT SHIP": {
+      "reason": "test platform key (PKfail, CVE-2024-8105)",
+      "source": "https://github.com/binarly-io/Vulnerability-REsearch/blob/main/PKfail/BRLY-2024-005.md"
+    },
+    "AMI Test PK": {
+      "reason": "AMI test platform key (PKfail, CVE-2024-8105)",
+      "source": "https://github.com/binarly-io/Vulnerability-REsearch/blob/main/PKfail/BRLY-2024-005.md"
+    },
+    "SnakeOil Test Key": {
+      "reason": "snakeoil key of the Debian and Ubuntu OVMF packages, whose private key is public",
+      "source": "https://salsa.debian.org/qemu-team/edk2/-/blob/debian/latest/debian/PkKek-1-snakeoil.pem"
+    }
+  },
+  "certificates": {
+    "01adaf2c334e76a6479516daf618381898323d8f5e7a57bed12bad7ab229209d": {
+      "name": "DO NOT TRUST - AMI Test PK",
+      "validity": "2017-11-08 to 2021-11-08",
+      "serialNumber": "55:fb:ef:87:81:23:00:84:47:17:0b:b3:cd:87:3a:f4",
+      "reason": "AMI test platform key (PKfail, CVE-2024-8105)",
+      "source": "https://github.com/CERTCC/PKfail/blob/7930e42e05618d86ce63e9911251a172186ab8d8/AmiTestPk00.p7",
+      "advisory": "https://github.com/binarly-io/Vulnerability-REsearch/blob/main/PKfail/BRLY-2024-005.md"
+    },
+    "d7ddc0ac61513b51601e76673826cd44187b5ff85f6c29eacdf8d1e37c52388a": {
+      "name": "DO NOT TRUST - AMI Test PK",
+      "validity": "2021-09-08 to 2025-09-08",
+      "serialNumber": "-08:c2:d1:c3:6c:9b:51:4f:b3:7c:6a:02:08:12:cd:59",
+      "reason": "AMI test platform key (PKfail, CVE-2024-8105)",
+      "source": "https://github.com/CERTCC/PKfail/blob/7930e42e05618d86ce63e9911251a172186ab8d8/AmiTestPk01.p7",
+      "advisory": "https://github.com/binarly-io/Vulnerability-REsearch/blob/main/PKfail/BRLY-2024-005.md"
+    },
+    "cca4e3f3170230030dc3e33d1e3fa7d1383de8b3367430892e93cbccde034ce0": {
+      "name": "DO NOT TRUST - AMI Test PK",
+      "validity": "2013-03-06 to 2017-03-06",
+      "serialNumber": "-15:fe:0d:04:9b:3b:74:70:bc:6f:1a:d2:96:ed:c4:7b",
+      "reason": "AMI test platform key (PKfail, CVE-2024-8105)",
+      "source": "https://github.com/CERTCC/PKfail/blob/7930e42e05618d86ce63e9911251a172186ab8d8/AmiTestPk02.p7",
+      "advisory": "https://github.com/binarly-io/Vulnerability-REsearch/blob/main/PKfail/BRLY-2024-005.md"
+    },
+    "617f9a3582de92b19a14bf45cd7041950f365b1e49bac2633fd02bb106902c8d": {
+      "name": "DO NOT TRUST - AMI Test PK",
+      "validity": "2013-04-30 to 2017-04-30",
+      "serialNumber": "-1b:ed:93:e2:59:4e:2b:60:be:6b:1f:01:c9:af:a6:37",
+      "reason": "AMI test platform key (PKfail, CVE-2024-8105)",
+      "source": "https://github.com/CERTCC/PKfail/blob/7930e42e05618d86ce63e9911251a172186ab8d8/AmiTestPk03.p7",
+      "advisory": "https://github.com/binarly-io/Vulnerability-REsearch/blob/main/PKfail/BRLY-2024-005.md"
+    },
+    "5e2a886d7d56dc918f16806366d4c2e1c0de23a6f1026ba5df14f0370f0e19a0": {
+      "name": "SnakeOil Test Key for EFI Secure Boot",
+      "validity": "2023-05-19 to 2053-05-17",
+      "reason": "snakeoil key of the Debian and Ubuntu OVMF packages, whose private key is public",
+      "source": "https://salsa.debian.org/qemu-team/edk2/-/blob/debian/latest/debian/PkKek-1-snakeoil.pem"
+    }
+  }
+}

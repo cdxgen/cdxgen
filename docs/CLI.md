@@ -498,6 +498,8 @@ The tables below are generated from the same definitions as `--help`, by
 | `--exclude, --exclude-regex <value>` | Additional glob pattern(s) to ignore |
 | `--no-ignore` | Disable default ignore lists during scanning. |
 | `--caxa-app-dir <value>` | Directory of the app a caxa binary extracts. With -t caxa, also records the native tools, the vendored PHP, Ruby and Java packages, and the npm integrity hashes found there. |
+| `--firmware-max-bytes <number>` | Largest firmware image to open, in bytes. Larger images in a directory are named in the BOM and not opened. Defaults to 4 GiB. |
+| `--firmware-max-depth <number>` | How many levels of nested parts are opened in a firmware image. Defaults to the limit of romi, which is 64. |
 | `--include <value>` | An older name of --include-regex. |
 
 #### cdxgen: Build tools (`--help build-tools`)
@@ -657,6 +659,7 @@ The tables below are generated from the same definitions as `--help`, by
 | `--plist-enrichment` | For -t hbom, enable plist-based enrichment (macOS only). |
 | `--command-enrichment` | For -t hbom, run optional command-based enrichment. Pass --no-command-enrichment to disable it. |
 | `--strict` | For -t hbom, fail instead of returning partial results when enrichment fails. |
+| `--firmware-image-boms <value>` | For -t hbom, BOM of a firmware image, written by cdxgen -t firmware, to link to the firmware of this host by ESRT GUID. Repeat the flag for several files. |
 | `--allow-partial` | For -t hbom, return partial results when enrichment fails. |
 | `--timeout <number>` | For -t hbom, per-command timeout in milliseconds. |
 
@@ -830,6 +833,7 @@ The tables below are generated from the same definitions as `--help`, by
 | `--sensitive` | Include raw identifiers instead of redacted defaults. |
 | `--no-command-enrichment` | Disable optional command-based enrichment. |
 | `--include-runtime` | Collect OBOM runtime inventory alongside the HBOM and emit a merged host view with strict topology links. |
+| `--firmware-image-boms <value>` | BOM of a firmware image, written by cdxgen -t firmware, to link to the firmware of this host by ESRT GUID. Repeat the flag for several files. |
 | `--privileged` | Enable privileged enrichment for documented permission-sensitive sources. Linux: privileged enrichment and non-interactive sudo retries. Windows: the TPM, BitLocker, storage-reliability and Secure Boot batch, which only an already-elevated (Run as administrator) session can read; HBOM never prompts for UAC and records permission-denied diagnostics otherwise. No effect on macOS. |
 | `--plist-enrichment` | Enable additional plist-based enrichment. Darwin only; ignored on Linux and Windows. |
 | `--strict` | Fail instead of returning partial results when enrichment fails. |

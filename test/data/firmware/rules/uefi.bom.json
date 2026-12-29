@@ -1,0 +1,876 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "component": {
+      "type": "firmware",
+      "name": "board-1.2.fd",
+      "version": "1.2",
+      "bom-ref": "firmware:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:firmware:kind",
+          "value": "image"
+        },
+        {
+          "name": "cdx:firmware:format",
+          "value": "composite"
+        },
+        {
+          "name": "cdx:firmware:size",
+          "value": "4194304"
+        },
+        {
+          "name": "cdx:firmware:moduleCount",
+          "value": "5"
+        },
+        {
+          "name": "cdx:firmware:embeddedSbomCount",
+          "value": "1"
+        },
+        {
+          "name": "cdx:firmware:complete",
+          "value": "false"
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "type": "firmware",
+      "name": "UEFI volume",
+      "bom-ref": "firmware:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa#0.1",
+      "properties": [
+        {
+          "name": "cdx:firmware:kind",
+          "value": "volume"
+        },
+        {
+          "name": "cdx:firmware:format",
+          "value": "uefi-volume"
+        },
+        {
+          "name": "cdx:firmware:path",
+          "value": "0.1"
+        },
+        {
+          "name": "cdx:firmware:container",
+          "value": "firmware:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        {
+          "name": "cdx:firmware:size",
+          "value": "2097152"
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "0.1"
+          }
+        ]
+      },
+      "components": [
+        {
+          "type": "firmware",
+          "name": "64074AFE-340A-4BE6-94BA-91B5B4D0F71E",
+          "bom-ref": "firmware:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa#0.1.0",
+          "properties": [
+            {
+              "name": "cdx:firmware:kind",
+              "value": "volume"
+            },
+            {
+              "name": "cdx:firmware:format",
+              "value": "uefi-volume"
+            },
+            {
+              "name": "cdx:firmware:path",
+              "value": "0.1.0"
+            },
+            {
+              "name": "cdx:firmware:container",
+              "value": "firmware:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa#0.1"
+            },
+            {
+              "name": "cdx:firmware:size",
+              "value": "9017753"
+            },
+            {
+              "name": "cdx:firmware:compression",
+              "value": "lzma"
+            },
+            {
+              "name": "cdx:firmware:guid",
+              "value": "64074AFE-340A-4BE6-94BA-91B5B4D0F71E"
+            }
+          ],
+          "evidence": {
+            "occurrences": [
+              {
+                "location": "0.1.0"
+              }
+            ]
+          },
+          "components": [
+            {
+              "type": "device-driver",
+              "name": "DxeCore",
+              "version": "edk2-2024.02",
+              "bom-ref": "firmware:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa#0.1.0.1",
+              "purl": "pkg:github/tianocore/edk2@edk2-stable202402#MdeModulePkg/DxeCore",
+              "properties": [
+                {
+                  "name": "cdx:firmware:kind",
+                  "value": "module"
+                },
+                {
+                  "name": "cdx:firmware:format",
+                  "value": "ffs-file"
+                },
+                {
+                  "name": "cdx:firmware:path",
+                  "value": "0.1.0.1"
+                },
+                {
+                  "name": "cdx:firmware:container",
+                  "value": "firmware:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa#0.1.0"
+                },
+                {
+                  "name": "cdx:firmware:size",
+                  "value": "24576"
+                },
+                {
+                  "name": "cdx:firmware:guid",
+                  "value": "D6A2CB7F-6A18-4E2F-B43B-9920A733700A"
+                },
+                {
+                  "name": "cdx:firmware:fileType",
+                  "value": "dxe-core"
+                },
+                {
+                  "name": "cdx:firmware:machine",
+                  "value": "aarch64"
+                },
+                {
+                  "name": "cdx:firmware:edk2:release",
+                  "value": "edk2-2024.02"
+                },
+                {
+                  "name": "cdx:firmware:edk2:package",
+                  "value": "MdeModulePkg"
+                },
+                {
+                  "name": "cdx:firmware:edk2:buildTarget",
+                  "value": "RELEASE"
+                },
+                {
+                  "name": "cdx:firmware:signature:status",
+                  "value": "unsigned"
+                }
+              ],
+              "evidence": {
+                "identity": [
+                  {
+                    "field": "purl",
+                    "confidence": 0.9,
+                    "methods": [
+                      {
+                        "technique": "hash-comparison",
+                        "confidence": 0.5,
+                        "value": "guid-database: D6A2CB7F-6A18-4E2F-B43B-9920A733700A is DxeCore"
+                      },
+                      {
+                        "technique": "binary-analysis",
+                        "confidence": 0.9,
+                        "value": "debug-path: MdeModulePkg/DxeCore/DxeCore/DEBUG/DxeCore.dll"
+                      }
+                    ]
+                  }
+                ],
+                "occurrences": [
+                  {
+                    "location": "0.1.0.1"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "device-driver",
+              "name": "UefiPxeBcDxe",
+              "version": "edk2-2024.02",
+              "bom-ref": "firmware:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa#0.1.0.2",
+              "purl": "pkg:github/tianocore/edk2@edk2-stable202402#NetworkPkg/UefiPxeBcDxe",
+              "properties": [
+                {
+                  "name": "cdx:firmware:kind",
+                  "value": "module"
+                },
+                {
+                  "name": "cdx:firmware:format",
+                  "value": "ffs-file"
+                },
+                {
+                  "name": "cdx:firmware:path",
+                  "value": "0.1.0.2"
+                },
+                {
+                  "name": "cdx:firmware:container",
+                  "value": "firmware:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa#0.1.0"
+                },
+                {
+                  "name": "cdx:firmware:size",
+                  "value": "24576"
+                },
+                {
+                  "name": "cdx:firmware:guid",
+                  "value": "B95E9FDA-26DE-48D2-8807-1F9107AC5E3A"
+                },
+                {
+                  "name": "cdx:firmware:fileType",
+                  "value": "driver"
+                },
+                {
+                  "name": "cdx:firmware:machine",
+                  "value": "aarch64"
+                },
+                {
+                  "name": "cdx:firmware:edk2:release",
+                  "value": "edk2-2024.02"
+                },
+                {
+                  "name": "cdx:firmware:edk2:package",
+                  "value": "NetworkPkg"
+                },
+                {
+                  "name": "cdx:firmware:edk2:buildTarget",
+                  "value": "RELEASE"
+                },
+                {
+                  "name": "cdx:firmware:signature:status",
+                  "value": "unsigned"
+                },
+                {
+                  "name": "cdx:firmware:sbomSource",
+                  "value": "uswid"
+                },
+                {
+                  "name": "cdx:firmware:sbomSigned",
+                  "value": "false"
+                }
+              ],
+              "evidence": {
+                "identity": [
+                  {
+                    "field": "purl",
+                    "confidence": 0.9,
+                    "methods": [
+                      {
+                        "technique": "hash-comparison",
+                        "confidence": 0.5,
+                        "value": "guid-database: B95E9FDA-26DE-48D2-8807-1F9107AC5E3A is UefiPxeBcDxe"
+                      },
+                      {
+                        "technique": "binary-analysis",
+                        "confidence": 0.9,
+                        "value": "debug-path: NetworkPkg/UefiPxeBcDxe/UefiPxeBcDxe/DEBUG/UefiPxeBcDxe.dll"
+                      }
+                    ]
+                  }
+                ],
+                "occurrences": [
+                  {
+                    "location": "0.1.0.2"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "device-driver",
+              "name": "Ip4Dxe",
+              "version": "edk2-2024.02",
+              "bom-ref": "firmware:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa#0.1.0.3",
+              "purl": "pkg:github/tianocore/edk2@edk2-stable202402#NetworkPkg/Ip4Dxe",
+              "properties": [
+                {
+                  "name": "cdx:firmware:kind",
+                  "value": "module"
+                },
+                {
+                  "name": "cdx:firmware:format",
+                  "value": "ffs-file"
+                },
+                {
+                  "name": "cdx:firmware:path",
+                  "value": "0.1.0.3"
+                },
+                {
+                  "name": "cdx:firmware:container",
+                  "value": "firmware:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa#0.1.0"
+                },
+                {
+                  "name": "cdx:firmware:size",
+                  "value": "24576"
+                },
+                {
+                  "name": "cdx:firmware:guid",
+                  "value": "9FB1A1F3-3B71-4324-B39A-745CBB015FFF"
+                },
+                {
+                  "name": "cdx:firmware:fileType",
+                  "value": "driver"
+                },
+                {
+                  "name": "cdx:firmware:machine",
+                  "value": "aarch64"
+                },
+                {
+                  "name": "cdx:firmware:edk2:release",
+                  "value": "edk2-2024.02"
+                },
+                {
+                  "name": "cdx:firmware:edk2:package",
+                  "value": "NetworkPkg"
+                },
+                {
+                  "name": "cdx:firmware:edk2:buildTarget",
+                  "value": "RELEASE"
+                },
+                {
+                  "name": "cdx:firmware:signature:status",
+                  "value": "unsigned"
+                }
+              ],
+              "evidence": {
+                "identity": [
+                  {
+                    "field": "purl",
+                    "confidence": 0.9,
+                    "methods": [
+                      {
+                        "technique": "hash-comparison",
+                        "confidence": 0.5,
+                        "value": "guid-database: 9FB1A1F3-3B71-4324-B39A-745CBB015FFF is Ip4Dxe"
+                      },
+                      {
+                        "technique": "binary-analysis",
+                        "confidence": 0.9,
+                        "value": "debug-path: NetworkPkg/Ip4Dxe/Ip4Dxe/DEBUG/Ip4Dxe.dll"
+                      }
+                    ]
+                  }
+                ],
+                "occurrences": [
+                  {
+                    "location": "0.1.0.3"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "application",
+              "name": "Shell",
+              "version": "edk2-2024.02",
+              "bom-ref": "firmware:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa#0.1.0.4",
+              "purl": "pkg:github/tianocore/edk2@edk2-stable202402#ShellPkg/Shell",
+              "properties": [
+                {
+                  "name": "cdx:firmware:kind",
+                  "value": "module"
+                },
+                {
+                  "name": "cdx:firmware:format",
+                  "value": "ffs-file"
+                },
+                {
+                  "name": "cdx:firmware:path",
+                  "value": "0.1.0.4"
+                },
+                {
+                  "name": "cdx:firmware:container",
+                  "value": "firmware:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa#0.1.0"
+                },
+                {
+                  "name": "cdx:firmware:size",
+                  "value": "24576"
+                },
+                {
+                  "name": "cdx:firmware:guid",
+                  "value": "7C04A583-9E3E-4F1C-AD65-E05268D0B4D1"
+                },
+                {
+                  "name": "cdx:firmware:fileType",
+                  "value": "application"
+                },
+                {
+                  "name": "cdx:firmware:machine",
+                  "value": "aarch64"
+                },
+                {
+                  "name": "cdx:firmware:edk2:release",
+                  "value": "edk2-2024.02"
+                },
+                {
+                  "name": "cdx:firmware:edk2:package",
+                  "value": "ShellPkg"
+                },
+                {
+                  "name": "cdx:firmware:edk2:buildTarget",
+                  "value": "RELEASE"
+                },
+                {
+                  "name": "cdx:firmware:signature:status",
+                  "value": "unsigned"
+                }
+              ],
+              "evidence": {
+                "identity": [
+                  {
+                    "field": "purl",
+                    "confidence": 0.9,
+                    "methods": [
+                      {
+                        "technique": "hash-comparison",
+                        "confidence": 0.5,
+                        "value": "guid-database: 7C04A583-9E3E-4F1C-AD65-E05268D0B4D1 is Shell"
+                      },
+                      {
+                        "technique": "binary-analysis",
+                        "confidence": 0.9,
+                        "value": "debug-path: ShellPkg/Shell/Shell/DEBUG/Shell.dll"
+                      }
+                    ]
+                  }
+                ],
+                "occurrences": [
+                  {
+                    "location": "0.1.0.4"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "device-driver",
+              "name": "1B2C3D4E-0001-4002-8003-0123456789AB",
+              "bom-ref": "firmware:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa#0.1.0.5",
+              "properties": [
+                {
+                  "name": "cdx:firmware:kind",
+                  "value": "module"
+                },
+                {
+                  "name": "cdx:firmware:format",
+                  "value": "ffs-file"
+                },
+                {
+                  "name": "cdx:firmware:path",
+                  "value": "0.1.0.5"
+                },
+                {
+                  "name": "cdx:firmware:container",
+                  "value": "firmware:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa#0.1.0"
+                },
+                {
+                  "name": "cdx:firmware:size",
+                  "value": "4096"
+                },
+                {
+                  "name": "cdx:firmware:guid",
+                  "value": "1B2C3D4E-0001-4002-8003-0123456789AB"
+                },
+                {
+                  "name": "cdx:firmware:fileType",
+                  "value": "driver"
+                },
+                {
+                  "name": "cdx:firmware:signature:status",
+                  "value": "unsigned"
+                }
+              ],
+              "evidence": {
+                "occurrences": [
+                  {
+                    "location": "0.1.0.5"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "library",
+              "name": "openssl",
+              "version": "3.0.13",
+              "bom-ref": "firmware:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa#0.1.0.6",
+              "purl": "pkg:swid/openssl@3.0.13?tag_id=openssl-3.0.13",
+              "properties": [
+                {
+                  "name": "cdx:firmware:kind",
+                  "value": "sbom-component"
+                },
+                {
+                  "name": "cdx:firmware:format",
+                  "value": "coswid"
+                },
+                {
+                  "name": "cdx:firmware:path",
+                  "value": "0.1.0.6"
+                },
+                {
+                  "name": "cdx:firmware:container",
+                  "value": "firmware:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa#0.1.0"
+                },
+                {
+                  "name": "cdx:firmware:sbomSource",
+                  "value": "uswid"
+                },
+                {
+                  "name": "cdx:firmware:sbomSigned",
+                  "value": "false"
+                }
+              ],
+              "evidence": {
+                "occurrences": [
+                  {
+                    "location": "0.1.0.6"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "type": "firmware",
+          "name": "Vendor volume",
+          "bom-ref": "firmware:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa#0.1.1",
+          "properties": [
+            {
+              "name": "cdx:firmware:kind",
+              "value": "volume"
+            },
+            {
+              "name": "cdx:firmware:format",
+              "value": "uefi-volume"
+            },
+            {
+              "name": "cdx:firmware:path",
+              "value": "0.1.1"
+            },
+            {
+              "name": "cdx:firmware:container",
+              "value": "firmware:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa#0.1"
+            },
+            {
+              "name": "cdx:firmware:size",
+              "value": "65536"
+            },
+            {
+              "name": "cdx:firmware:diagnostic",
+              "value": "encrypted: the volume is encrypted"
+            }
+          ],
+          "evidence": {
+            "occurrences": [
+              {
+                "location": "0.1.1"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "type": "data",
+      "name": "UEFI variable store",
+      "bom-ref": "firmware:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa#0.2",
+      "properties": [
+        {
+          "name": "cdx:firmware:kind",
+          "value": "variable-store"
+        },
+        {
+          "name": "cdx:firmware:format",
+          "value": "uefi-variables"
+        },
+        {
+          "name": "cdx:firmware:path",
+          "value": "0.2"
+        },
+        {
+          "name": "cdx:firmware:container",
+          "value": "firmware:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        {
+          "name": "cdx:firmware:size",
+          "value": "262144"
+        },
+        {
+          "name": "cdx:firmware:secureboot:db:certificateCount",
+          "value": "2"
+        },
+        {
+          "name": "cdx:firmware:secureboot:db:hashCount",
+          "value": "0"
+        },
+        {
+          "name": "cdx:firmware:secureboot:db:sha256",
+          "value": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+        },
+        {
+          "name": "cdx:firmware:secureboot:KEK:certificateCount",
+          "value": "1"
+        },
+        {
+          "name": "cdx:firmware:secureboot:KEK:hashCount",
+          "value": "0"
+        },
+        {
+          "name": "cdx:firmware:secureboot:KEK:sha256",
+          "value": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        },
+        {
+          "name": "cdx:firmware:secureboot:dbx:certificateCount",
+          "value": "0"
+        },
+        {
+          "name": "cdx:firmware:secureboot:dbx:hashCount",
+          "value": "267"
+        },
+        {
+          "name": "cdx:firmware:secureboot:dbx:sha256",
+          "value": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "0.2"
+          }
+        ]
+      },
+      "components": [
+        {
+          "type": "cryptographic-asset",
+          "name": "Microsoft Corporation UEFI CA 2011",
+          "version": "48e99b991f57fc52f76149599bff0a58c47154229b9f8d603ac40d3500248507",
+          "bom-ref": "firmware:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa#0.2.0.0",
+          "cryptoProperties": {
+            "assetType": "certificate",
+            "certificateProperties": {
+              "subjectName": "CN=Microsoft Corporation UEFI CA 2011,O=Microsoft Corporation,C=US",
+              "issuerName": "CN=Microsoft Corporation Third Party Marketplace Root,O=Microsoft Corporation,L=Redmond,ST=Washington,C=US",
+              "notValidAfter": "2026-06-27T21:32:45Z",
+              "certificateFormat": "X.509",
+              "fingerprint": {
+                "alg": "SHA-256",
+                "content": "48e99b991f57fc52f76149599bff0a58c47154229b9f8d603ac40d3500248507"
+              }
+            }
+          },
+          "properties": [
+            {
+              "name": "cdx:firmware:kind",
+              "value": "certificate"
+            },
+            {
+              "name": "cdx:firmware:format",
+              "value": "x509"
+            },
+            {
+              "name": "cdx:firmware:path",
+              "value": "0.2.0.0"
+            },
+            {
+              "name": "cdx:firmware:container",
+              "value": "firmware:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa#0.2"
+            },
+            {
+              "name": "cdx:firmware:size",
+              "value": "1500"
+            },
+            {
+              "name": "cdx:firmware:variable",
+              "value": "db"
+            },
+            {
+              "name": "cdx:crypto:fingerprint",
+              "value": "48e99b991f57fc52f76149599bff0a58c47154229b9f8d603ac40d3500248507"
+            },
+            {
+              "name": "cdx:crypto:algorithm",
+              "value": "RSA"
+            },
+            {
+              "name": "cdx:crypto:keyStrength",
+              "value": "2048"
+            },
+            {
+              "name": "cdx:crypto:signatureAlgorithm",
+              "value": "sha256WithRSAEncryption"
+            },
+            {
+              "name": "cdx:crypto:signatureAlgorithmOid",
+              "value": "1.2.840.113549.1.1.11"
+            }
+          ],
+          "evidence": {
+            "occurrences": [
+              {
+                "location": "0.2.0.0"
+              }
+            ]
+          }
+        },
+        {
+          "type": "cryptographic-asset",
+          "name": "Microsoft UEFI CA 2023",
+          "version": "f6124e34125bee3fe6d79a574eaa7b91c0e7bd9d929c1a321178efd611dad901",
+          "bom-ref": "firmware:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa#0.2.0.1",
+          "cryptoProperties": {
+            "assetType": "certificate",
+            "certificateProperties": {
+              "subjectName": "CN=Microsoft UEFI CA 2023,O=Microsoft Corporation,C=US",
+              "issuerName": "CN=Microsoft RSA Devices Root CA 2021,O=Microsoft Corporation,C=US",
+              "notValidAfter": "2038-06-13T19:31:47Z",
+              "certificateFormat": "X.509",
+              "fingerprint": {
+                "alg": "SHA-256",
+                "content": "f6124e34125bee3fe6d79a574eaa7b91c0e7bd9d929c1a321178efd611dad901"
+              }
+            }
+          },
+          "properties": [
+            {
+              "name": "cdx:firmware:kind",
+              "value": "certificate"
+            },
+            {
+              "name": "cdx:firmware:format",
+              "value": "x509"
+            },
+            {
+              "name": "cdx:firmware:path",
+              "value": "0.2.0.1"
+            },
+            {
+              "name": "cdx:firmware:container",
+              "value": "firmware:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa#0.2"
+            },
+            {
+              "name": "cdx:firmware:size",
+              "value": "1500"
+            },
+            {
+              "name": "cdx:firmware:variable",
+              "value": "db"
+            },
+            {
+              "name": "cdx:crypto:fingerprint",
+              "value": "f6124e34125bee3fe6d79a574eaa7b91c0e7bd9d929c1a321178efd611dad901"
+            },
+            {
+              "name": "cdx:crypto:algorithm",
+              "value": "RSA"
+            },
+            {
+              "name": "cdx:crypto:keyStrength",
+              "value": "2048"
+            },
+            {
+              "name": "cdx:crypto:signatureAlgorithm",
+              "value": "sha256WithRSAEncryption"
+            },
+            {
+              "name": "cdx:crypto:signatureAlgorithmOid",
+              "value": "1.2.840.113549.1.1.11"
+            }
+          ],
+          "evidence": {
+            "occurrences": [
+              {
+                "location": "0.2.0.1"
+              }
+            ]
+          }
+        },
+        {
+          "type": "cryptographic-asset",
+          "name": "Microsoft Corporation KEK 2K CA 2023",
+          "version": "3cd3f0309edae228767a976dd40d9f4affc4fbd5218f2e8cc3c9dd97e8ac6f9d",
+          "bom-ref": "firmware:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa#0.2.1.0",
+          "cryptoProperties": {
+            "assetType": "certificate",
+            "certificateProperties": {
+              "subjectName": "CN=Microsoft Corporation KEK 2K CA 2023,O=Microsoft Corporation,C=US",
+              "issuerName": "CN=Microsoft RSA Devices Root CA 2021,O=Microsoft Corporation,C=US",
+              "notValidAfter": "2038-03-02T20:31:35Z",
+              "certificateFormat": "X.509",
+              "fingerprint": {
+                "alg": "SHA-256",
+                "content": "3cd3f0309edae228767a976dd40d9f4affc4fbd5218f2e8cc3c9dd97e8ac6f9d"
+              }
+            }
+          },
+          "properties": [
+            {
+              "name": "cdx:firmware:kind",
+              "value": "certificate"
+            },
+            {
+              "name": "cdx:firmware:format",
+              "value": "x509"
+            },
+            {
+              "name": "cdx:firmware:path",
+              "value": "0.2.1.0"
+            },
+            {
+              "name": "cdx:firmware:container",
+              "value": "firmware:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa#0.2"
+            },
+            {
+              "name": "cdx:firmware:size",
+              "value": "1500"
+            },
+            {
+              "name": "cdx:firmware:variable",
+              "value": "KEK"
+            },
+            {
+              "name": "cdx:crypto:fingerprint",
+              "value": "3cd3f0309edae228767a976dd40d9f4affc4fbd5218f2e8cc3c9dd97e8ac6f9d"
+            },
+            {
+              "name": "cdx:crypto:algorithm",
+              "value": "RSA"
+            },
+            {
+              "name": "cdx:crypto:keyStrength",
+              "value": "2048"
+            },
+            {
+              "name": "cdx:crypto:signatureAlgorithm",
+              "value": "sha256WithRSAEncryption"
+            },
+            {
+              "name": "cdx:crypto:signatureAlgorithmOid",
+              "value": "1.2.840.113549.1.1.11"
+            }
+          ],
+          "evidence": {
+            "occurrences": [
+              {
+                "location": "0.2.1.0"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "dependencies": []
+}

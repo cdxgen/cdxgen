@@ -1,0 +1,17 @@
+.firmware
+router-sysupgrade.bin 23.05.5 [image, uimage, 8 MiB]
+├── linux 5.15.167 [kernel, linux-kernel, 6 MiB, lzma] cpe:2.3:o:linux:linux_kernel:5.15.167:*:*:*:*:*:*:*
+├── rootfs [filesystem, squashfs, 5 MiB, xz]
+│   ├── busybox 1.36.1-1 [library] pkg:opkg/openwrt/busybox@1.36.1-1?arch=mips_24kc
+│   └── dropbear 2022.83-2 [library] pkg:opkg/openwrt/dropbear@2022.83-2?arch=mips_24kc
+└── rootfs_data [filesystem, jffs2, 64 KiB]
+
+.firmwaremodules
+Name | GUID | Type | Release | Package | Signature | Identified by
+
+.firmwaresboms
+Source | Component | Version | Signed | Part of the image | Tag
+
+.firmwarekeys
+Variable | Certificates | Hashes | SHA-256 of the content | Store
+Variable | Subject | Issuer | Valid until | Key | SHA-256 fingerprint | Warning

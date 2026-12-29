@@ -1,0 +1,6 @@
+/bin/dmesg
+/usr/bin/id
+/bin/login
+/bin/rm
+/sbin/ip
+/bin/sh

@@ -2,6 +2,7 @@ import "../core/directoryOrder.js";
 import "../ecosystems/preflight/index.js";
 export { summarizeAiInventory } from "../inventory/aiInventory.js";
 export { createAndroidBom, createBinaryBom, dedupeBom, listComponents, } from "./bomAssembly.js";
+export { createFirmwareBom } from "./firmwareBom.js";
 export { createAsarBom, createCaxaBom, createChromeExtensionBom, createNodejsBom, createVscodeExtensionBom, } from "./jsBom.js";
 export { createJarBom, createJavaBom } from "./jvmBom.js";
 export { createCloudBuildBom, createCryptoCertsBom, createCsharpBom, createGitHubBom, createHelmBom, createJenkinsBom, createPerlBom, createPHPBom, createPixiBom, createPythonBom, createRBom, createRubyBom, createTerraformBom, } from "./managedBom.js";

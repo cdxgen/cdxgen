@@ -14,6 +14,8 @@ export declare const APK_INSTALLED_DB_PATHS: string[];
  * @param {Set<string>} [options.wantedFiles] Absolute paths whose owner is
  *   wanted. A package comes back with the ones it owns in `files`; the other
  *   files of a package are only counted, so a large database stays small.
+ * @param {boolean} [options.relations] Whether a package also has the text of
+ *   its `D:` and `p:` lines, as `depends` and `provides`
  * @param {number} [options.maxBytes] Largest database to read, 64 MiB by default
  * @param {number} [options.maxPackages] Most packages to accept, 100000 by default
  * @param {string} [options.platform] `linux` by default for the process; an apk
@@ -30,6 +32,7 @@ export declare function readApkInstalledDb(options?: {
     rootPath?: string;
     databaseFile?: string;
     wantedFiles?: Set<string>;
+    relations?: boolean;
     maxBytes?: number;
     maxPackages?: number;
     platform?: string;

@@ -12,6 +12,7 @@ Two distinct documents, two distinct commands. Do not mix them.
 | Software on a running machine     | `obom` (`cdxgen -t os`)          |
 | Physical hardware of the host     | `hbom`                           |
 | Offline host from a mounted disk  | `-t rootfs` (see `container-sbom`) |
+| Contents of a firmware image file | `-t firmware` (see `container-sbom`) |
 
 Read [reference/safety.md](../../reference/safety.md) first. Live host
 collection reads far more of the machine than a project scan, so the

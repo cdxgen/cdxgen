@@ -63,6 +63,13 @@ import {
   printVulnerabilities,
 } from "../lib/inventory/display.js";
 import {
+  firmwareEmbeddedSboms,
+  firmwareKeys,
+  firmwareModules,
+  firmwareTreeLines,
+  isFirmwareBom,
+} from "../lib/inventory/firmwareView.js";
+import {
   formatHbomHardwareClassSummary,
   getHbomSummary,
   isHbomLikeBom,
@@ -660,6 +667,23 @@ function getInteractiveHbomOrWarn(replContext) {
   return interactiveBom;
 }
 
+function getInteractiveFirmwareBomOrWarn(replContext) {
+  const interactiveBom = getInteractiveBom();
+  if (!interactiveBom) {
+    warn("No BOM is loaded. Use .import command to import an existing BOM");
+    replContext.displayPrompt();
+    return undefined;
+  }
+  if (!isFirmwareBom(interactiveBom)) {
+    console.log(
+      "This BOM does not describe firmware. Import a BOM generated with 'cdxgen -t firmware' to use this view.",
+    );
+    replContext.displayPrompt();
+    return undefined;
+  }
+  return interactiveBom;
+}
+
 function filterHbomComponentsByProperties(
   bom,
   propertyNames,
@@ -730,6 +754,11 @@ export const importSbom = async (sbomOrPath) => {
       if (isLikelyHbom(sbom)) {
         hint(
           "HBOM detected. Try .hbomsummary, .hbomevidence, .hbomdiagnostics, or .hbomtips",
+        );
+      }
+      if (isFirmwareBom(sbom)) {
+        hint(
+          "Firmware BOM detected. Try .firmware, .firmwaremodules, .firmwaresboms, or .firmwarekeys",
         );
       }
       if (isLikelyObom(sbom)) {
@@ -1348,6 +1377,76 @@ cdxgenRepl.defineCommand("hbompower", {
       undefined,
       undefined,
       `Found ${powerComponents.length} power or battery component(s) with detailed runtime telemetry.`,
+    );
+    this.displayPrompt();
+  },
+});
+cdxgenRepl.defineCommand("firmware", {
+  help: "show what a firmware image contains as a tree, with sizes, compression, identity, and the parts that were not read",
+  action() {
+    const interactiveBom = getInteractiveFirmwareBomOrWarn(this);
+    if (!interactiveBom) {
+      return;
+    }
+    for (const line of firmwareTreeLines(interactiveBom, {
+      unicode: view.unicode,
+    })) {
+      console.log(line);
+    }
+    this.displayPrompt();
+  },
+});
+cdxgenRepl.defineCommand("firmwaremodules", {
+  help: "list the executable modules of a firmware image (.firmwaremodules [part of a name or GUID])",
+  action(filter) {
+    const interactiveBom = getInteractiveFirmwareBomOrWarn(this);
+    if (!interactiveBom) {
+      return;
+    }
+    const { rows, total, complete } = firmwareModules(interactiveBom, filter);
+    const found = rows.length - 1;
+    printAuditTable("Firmware modules", rows);
+    console.log(`${found} of ${total} module(s) listed.`);
+    if (!complete) {
+      warn(
+        "Part of the image was not read, so a module that is not listed can still be in it. Type .firmware to see which part.",
+      );
+    }
+    this.displayPrompt();
+  },
+});
+cdxgenRepl.defineCommand("firmwaresboms", {
+  help: "show the SBOM documents and tags inside a firmware image and the parts they describe",
+  action() {
+    const interactiveBom = getInteractiveFirmwareBomOrWarn(this);
+    if (!interactiveBom) {
+      return;
+    }
+    const { rows, documents } = firmwareEmbeddedSboms(interactiveBom);
+    printAuditTable("Embedded SBOMs", rows);
+    console.log(
+      `${documents} embedded SBOM document(s) or tag(s), ${rows.length - 1} component(s) described by them.`,
+    );
+    this.displayPrompt();
+  },
+});
+cdxgenRepl.defineCommand("firmwarekeys", {
+  help: "show the Secure Boot variables of a firmware image and the certificates in them",
+  action() {
+    const interactiveBom = getInteractiveFirmwareBomOrWarn(this);
+    if (!interactiveBom) {
+      return;
+    }
+    const { variables, certificates } = firmwareKeys(interactiveBom);
+    if (variables.length === 1 && certificates.length === 1) {
+      console.log("No Secure Boot variables were found in the image.");
+      this.displayPrompt();
+      return;
+    }
+    printAuditTable("Secure Boot variables", variables);
+    printAuditTable("Secure Boot certificates", certificates);
+    hint(
+      "Type .certs or .cryptos for the same certificates in the CBOM views.",
     );
     this.displayPrompt();
   },
