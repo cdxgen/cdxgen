@@ -264,7 +264,7 @@ jobs:
         run: |
           cdx-audit --bom bom.evinse.json --direct-bom-audit \
             --categories cbom-security,cbom-compliance \
-            -r sarif -o cbom-audit.sarif || true
+            --report sarif -o cbom-audit.sarif || true
       - uses: actions/upload-artifact@v4
         with:
           name: dotnet-cbom

@@ -107,6 +107,23 @@ export declare function parseGradleProperties(rawOutput: string, gradleModuleNam
  */
 export declare function executeParallelGradleProperties(dir: string, allProjectsStr: array, extraArgs?: array, options?: {}): string;
 /**
+ * Report a failed Gradle invocation with the message that fits its output.
+ *
+ * @param {Object} result Result of the spawn. Only the text is classified.
+ * @param {string} dir Directory Gradle ran in
+ * @returns {string} The code reported
+ */
+export declare function reportGradleFailure(result: Object, dir: string): string;
+/**
+ * Name the Java and build tool versions of the cdxgen image this run is in. The
+ * images state them in the environment, so the text cannot fall behind them.
+ *
+ * @param {string} toolVariable Variable that holds the build tool's version
+ * @param {string} toolName Name of the build tool
+ * @returns {string} A sentence with a leading space, or "" outside an image
+ */
+export declare function describeImageToolchain(toolVariable: string, toolName: string): string;
+/**
  * Forget the causes diagnosed so far, so a process that generates more than
  * one BOM diagnoses each run on its own.
  *

@@ -293,8 +293,8 @@ MVN_CMD=/nonexistent cdxgen --profile introspect --introspect-fail-below 70 \
 The run falls back to parsing `pom.xml`, then prints:
 
 ```text
-Falling back to parsing pom.xml files. Only direct dependencies would get included!
-Multiple errors occurred while building this project with maven. The SBOM is therefore incomplete!
+CDX1205 Maven could not build the dependency tree of <path>, so only its direct dependencies are listed. (what to do)
+CDX1206 Maven failed on some modules, so the BOM is incomplete. (what to do)
 ✔ Generating BOM  58 components  0.2s
 Build introspection: overall manifest (45/100), confidence high
 Build introspection: 2 remediation(s) ranked

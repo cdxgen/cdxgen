@@ -218,7 +218,7 @@ cdxgen -t hbom -o /absolute/path/to/hbom.json --bom-audit .
 cdx-audit --bom /absolute/path/to/hbom.json --direct-bom-audit --categories hbom
 ```
 
-`hbom` itself has no `--bom-audit` flag (it would be accepted and ignored), so
+`hbom` itself has no `--bom-audit` flag (it ends with an unknown option error), so
 audit through `cdxgen -t hbom` or `cdx-audit`. The `hbom` alias expands to the
 full HBOM review pack in one switch.
 

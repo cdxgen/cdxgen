@@ -12,6 +12,7 @@
 - [Scala Evinse with scalasem](SCALA_EVINSE.md)
 - [REPL / cdxi](REPL.md)
 - [Server Usage](SERVER.md)
+- [Scan progress events](PROGRESS_EVENTS.md)
 - [Internal package names](INTERNAL_PACKAGES.md)
 - [Getting Started - Development](GETTING_STARTED.md)
 - [Supported Project Types](PROJECT_TYPES.md)
@@ -46,6 +47,7 @@
 - [Deprecations](DEPRECATIONS.md)
 - **Guides**
 - [Troubleshooting](TROUBLESHOOTING.md)
+- [Messages](MESSAGES.md)
 - [Large and Complex Projects](MONOREPO.md)
 - **Tutorials**
 - [Tutorials - Java](LESSON1.md)

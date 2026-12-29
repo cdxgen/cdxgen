@@ -340,7 +340,7 @@ describe("bin commands over a CycloneDX document", () => {
 
   it("cdx-convert downgrades a CycloneDX document to an older spec version", async () => {
     const outFile = join(workDir, "bom-1_6.json");
-    const { status, stdout, stderr } = await run([
+    const { status, stderr } = await run([
       binFor("convert"),
       "-i",
       BOM_FIXTURE,
@@ -356,7 +356,10 @@ describe("bin commands over a CycloneDX document", () => {
     // 1.7-only root elements never reach a 1.6 document.
     assert.strictEqual(bomJson.citations, undefined);
     assert.ok(bomJson.components.length > 0);
-    assert.match(stdout + stderr, /Successfully converted/);
+    assert.match(
+      stderr,
+      /Converted .*: CycloneDX 1\.\d to CycloneDX 1\.6, written to /,
+    );
   });
 
   it("cdx-convert refuses an unknown conversion target", async () => {
@@ -1979,7 +1982,7 @@ describe("JSS (ITU-T X.590) signing and verification commands at 2.0", () => {
   it("signs with cdx-sign and verifies with the signer's --public-key", async () => {
     const signed = await signWith("bom20.json", "alice.json", "alice");
     assert.strictEqual(signed.status, 0, signed.stderr);
-    assert.match(signed.stdout, /Format: JSS \| Algorithm: Ed25519/);
+    assert.match(signed.stderr, /: JSS Ed25519, mode /);
     const document = readJson("alice.json");
     assert.strictEqual(document.signatures.length, 1);
     assert.ok(document.inventories[0].components[0].signatures.length);
@@ -2241,7 +2244,7 @@ describe("JSS (ITU-T X.590) signing and verification commands at 2.0", () => {
       "chain",
     );
     assert.strictEqual(first.status, 0, first.stderr);
-    assert.match(first.stdout, /chain \(first signature\)/);
+    assert.match(first.stderr, /chain \(first signature\)/);
 
     const allowed = await signWith(
       "rootless.json",

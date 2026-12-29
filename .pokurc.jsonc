@@ -5,7 +5,8 @@
     "bin",
     "test/scala-evinse-accuracy",
     "test/internal-packages",
-    "test/cbom-corpus/lib"
+    "test/cbom-corpus/lib",
+    "test/terminal"
   ],
   "filter": ".poku.js",
   "envFile": "test/poku.env",

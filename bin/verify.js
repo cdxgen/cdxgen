@@ -9,8 +9,12 @@ import process from "node:process";
 import yargs from "yargs";
 import { hideBin } from "yargs/helpers";
 
+import { exitOnArgumentProblems } from "../lib/cli/argumentChecks.js";
 import { startEnvironmentRun } from "../lib/cli/egressReport.js";
+import { exitOnHelpRequest } from "../lib/cli/help.js";
+import { verifyOptions } from "../lib/cli/options/verify.js";
 import { readEnvironmentVariable } from "../lib/core/activity.js";
+import { reportRun, setupCommandUi } from "../lib/core/commandUi.js";
 import { escapeControlCharacters } from "../lib/core/text.js";
 import {
   dirNameStr,
@@ -36,61 +40,29 @@ import { isProtoBomPath } from "../lib/inventory/protobomLoader.js";
 import { addImageScanTarget } from "../lib/managers/docker.js";
 import { getBomWithOras } from "../lib/managers/oci.js";
 import { parseStrictJson } from "../lib/parsers/strictJson.js";
+import { verdictLine } from "../lib/validator/reporters/verdict.js";
 
 const dirName = dirNameStr;
+
+exitOnHelpRequest("cdx-verify");
 
 const _yargs = yargs(hideBin(process.argv));
 
 const args = _yargs
-  .option("input", {
-    alias: "i",
-    default: "bom.json",
-    description:
-      "Input CycloneDX JSON or protobuf BOM to verify. Default bom.json",
-  })
-  .option("platform", {
-    description: "The platform to validate. No default",
-  })
-  .option("public-key", {
-    type: "array",
-    string: true,
-    description:
-      "Trusted public key in PEM format. Repeat to trust several keys; a signature entry verifies when one of them verifies it. CycloneDX 2.0 (JSS) documents need at least one: the public_key embedded in a JSS entry is never trusted on its own, and an entry whose public_key is one of these keys must verify with it.",
-  })
-  .option("secret-key", {
-    type: "string",
-    description:
-      "File holding the shared secret for HMAC (HS256, HS384, HS512) signatures. HMAC signatures are only accepted with this option. Not supported for CycloneDX 2.0 (JSS) documents.",
-  })
-  .option("deep", {
-    type: "boolean",
-    default: true,
-    description:
-      "Strictly verify all nested component, service, and annotation signatures against the provided keys (at 2.0: inventories, their components, compositions, and annotations). Pass --no-deep to verify only the root signature.",
-  })
-  .option("require-all", {
-    type: "boolean",
-    default: false,
-    description:
-      "Require every entry of a signers or chain signature to verify with one of the keys, instead of at least one. At 2.0 every JSS signature object, countersignatures included, must verify with one of the keys, and every key must verify a root signature object.",
-  })
-  .option("allow-nested-only", {
-    type: "boolean",
-    default: false,
-    description:
-      "Accept a BOM without a root signature when every component, service, and annotation carries a signature that verifies (at 2.0: every inventory, inventory component, composition, and annotation). No signature then covers the other members of the BOM.",
-  })
+  .options(verifyOptions())
   .completion("completion", "Generate bash/zsh completion")
   .epilogue("for documentation, visit https://cdxgen.github.io/cdxgen")
   .scriptName("cdx-verify")
   .version(retrieveCdxgenVersion())
   .help(false)
-  .option("help", {
-    alias: "h",
-    type: "boolean",
-    description: "Show help",
-  })
   .wrap(Math.min(120, yargs().terminalWidth())).argv;
+
+exitOnArgumentProblems({
+  command: "cdx-verify",
+  parser: _yargs,
+  args: args,
+  positionals: { max: 0 },
+});
 
 // The policy of the environment applies, and the registry of an image the
 // operator names may be asked about that image.
@@ -120,26 +92,73 @@ if (readEnvironmentVariable("CDXGEN_NODE_OPTIONS")) {
   process.env.NODE_OPTIONS = `${process.env.NODE_OPTIONS || ""} ${process.env.CDXGEN_NODE_OPTIONS}`;
 }
 
+const commandUi = setupCommandUi(args);
+const startedAt = Date.now();
+
 // The messages below quote text from the BOM, such as member names, key ids
-// and algorithm names. cdx-verify prints no colour, so every control
-// character is written as an escape and cannot rewrite what the terminal shows.
+// and algorithm names. They are printed without colour on standard output, so
+// every control character is written as an escape and cannot rewrite what the
+// terminal shows.
 function printLine(message) {
-  console.log(escapeControlCharacters(String(message)));
+  process.stdout.write(`${escapeControlCharacters(String(message))}\n`);
+}
+
+/**
+ * Say the verdict before the details of the verification, on a terminal.
+ *
+ * @param {boolean} ok Whether the signatures verified
+ * @param {string} [reason] Why not
+ */
+function announce(ok, reason) {
+  if (commandUi.interactive && commandUi.level > 0) {
+    commandUi.print(
+      verdictLine(commandUi.theme, {
+        ok,
+        text: ok ? "Verified" : "Not verified",
+        reason,
+      }),
+    );
+  }
+}
+
+/**
+ * Report the verdict as the last lines on the diagnostic stream.
+ *
+ * @param {boolean} ok Whether the signatures verified
+ * @param {string} [reason] Why not, or what else the reader should know
+ * @param {boolean} [partial] Verified, with signatures that did not verify
+ */
+function conclude(ok, reason, partial = false) {
+  const text = ok ? "Verified" : "Not verified";
+  const why = reason?.replace(/\.$/, "");
+  reportRun({
+    command: "cdx-verify",
+    outcome: ok ? (partial ? "partial" : "ok") : "failed",
+    headline: escapeControlCharacters(
+      why ? `${text}: ${why}` : `${text}: the signatures match the key`,
+    ),
+    elapsedMs: Date.now() - startedAt,
+  });
+}
+
+/** Print why the BOM cannot be verified, and stop. */
+function refuse(message) {
+  printLine(message);
+  conclude(false, message);
+  process.exit(1);
 }
 
 async function getBom(args) {
   if (safeExistsSync(args.input)) {
     if (isProtoBomPath(args.input)) {
-      printLine(
+      refuse(
         "cdx-verify: protobuf BOM input does not currently preserve JSF signature blocks. Verify signatures against the source JSON BOM instead.",
       );
-      process.exit(1);
     }
     try {
       return parseStrictJson(fs.readFileSync(args.input));
     } catch (error) {
-      printLine(`Failed to parse '${args.input}': ${error.message}`);
-      process.exit(1);
+      refuse(`Failed to parse '${args.input}': ${error.message}`);
     }
   }
   if (
@@ -152,10 +171,9 @@ async function getBom(args) {
         checkBytes: parseStrictJson,
       });
     } catch (error) {
-      printLine(
+      refuse(
         `Failed to parse the BOM attached to '${args.input}': ${error.message}`,
       );
-      process.exit(1);
     }
   }
   return undefined;
@@ -163,46 +181,40 @@ async function getBom(args) {
 
 const publicKeyFiles = args.publicKey || [];
 if (publicKeyFiles.length && args.secretKey) {
-  printLine("Use either --public-key or --secret-key, not both.");
-  process.exit(1);
+  refuse("Use either --public-key or --secret-key, not both.");
 }
 if (!publicKeyFiles.length && !args.secretKey) {
-  printLine(
+  refuse(
     "Name the trusted key with --public-key <file>, or --secret-key <file> for HMAC signatures.",
   );
-  process.exit(1);
 }
 
 const bomJson = await getBom(args);
 
 if (!bomJson) {
-  printLine(`${args.input} is invalid!`);
-  process.exit(1);
+  refuse(`${args.input} is invalid!`);
 }
 if (!isCycloneDxBom(bomJson)) {
-  printLine(getNonCycloneDxErrorMessage(bomJson, "cdx-verify"));
-  process.exit(1);
+  refuse(getNonCycloneDxErrorMessage(bomJson, "cdx-verify"));
 }
 // A CycloneDX 2.0 document carries JSS signatures (ITU-T X.590).
 const isJssBom =
   isCycloneDx20SpecVersion(bomJson.specVersion) ||
   bomJson.specFormat !== undefined;
 if (isJssBom && args.secretKey) {
-  printLine(
+  refuse(
     "--secret-key is not supported for CycloneDX 2.0 (JSS) signatures: X.590 clause 6.2.2 says HMAC algorithms SHOULD NOT be used, and cdx-verify does not verify them. Pass the signer's --public-key instead.",
   );
-  process.exit(1);
 }
 
 const verificationKeys = [];
 for (const keyFile of args.secretKey ? [args.secretKey] : publicKeyFiles) {
   if (!safeExistsSync(keyFile)) {
-    printLine(
+    refuse(
       args.secretKey
         ? `Shared secret '${keyFile}' for signature verification is missing!`
         : `Public key '${keyFile}' for signature verification is missing!`,
     );
-    process.exit(1);
   }
   if (!args.secretKey) {
     const reason = unsupportedEd448KeyReason(
@@ -210,8 +222,7 @@ for (const keyFile of args.secretKey ? [args.secretKey] : publicKeyFiles) {
       "cdx-verify",
     );
     if (reason) {
-      printLine(`Unable to use '${keyFile}': ${reason}`);
-      process.exit(1);
+      refuse(`Unable to use '${keyFile}': ${reason}`);
     }
   }
   try {
@@ -221,8 +232,7 @@ for (const keyFile of args.secretKey ? [args.secretKey] : publicKeyFiles) {
         : loadVerificationKey(fs.readFileSync(keyFile, "utf8")),
     );
   } catch (error) {
-    printLine(`Unable to use '${keyFile}': ${error.message}`);
-    process.exit(1);
+    refuse(`Unable to use '${keyFile}': ${error.message}`);
   }
 }
 
@@ -282,9 +292,20 @@ if (isJssBom) {
       allowNestedOnly: args.allowNestedOnly,
     });
   } catch (error) {
-    printLine(`JSS verification failed: ${error.message}`);
-    process.exit(1);
+    refuse(`JSS verification failed: ${error.message}`);
   }
+  const jssResults = [
+    ...jssReport.results,
+    ...jssReport.nested.flatMap((item) => item.results),
+  ];
+  const jssFailure = jssReport.valid
+    ? undefined
+    : jssReport.errors[0] ||
+      jssReport.root?.reasons?.[0] ||
+      jssReport.nested.find((item) => !item.valid)?.reasons?.[0] ||
+      jssResults.find((result) => result.status !== "verified")?.reason ||
+      "no signature matched the key";
+  announce(jssReport.valid, jssFailure);
   for (const error of jssReport.errors) {
     printLine(error);
   }
@@ -334,12 +355,12 @@ if (isJssBom) {
     }
   }
   if (!jssReport.valid) {
+    conclude(false, jssFailure);
     process.exit(1);
   }
-  const unverified = [
-    ...jssReport.results,
-    ...jssReport.nested.flatMap((item) => item.results),
-  ].filter((result) => result.status !== "verified");
+  const unverified = jssResults.filter(
+    (result) => result.status !== "verified",
+  );
   if (unverified.length) {
     printLine(
       `Warning: ${unverified.length} JSS signature object(s) did not verify with the given key(s). Pass --require-all to fail in that case.`,
@@ -349,6 +370,13 @@ if (isJssBom) {
     printLine(`✓ ${jssReport.nested.length} nested signature(s) are valid!`);
   }
   printLine("JSS signature(s) verified successfully.");
+  conclude(
+    true,
+    unverified.length
+      ? `${unverified.length} other signature object(s) did not verify with the given key(s)`
+      : undefined,
+    unverified.length > 0,
+  );
   process.exit(0);
 }
 
@@ -357,6 +385,20 @@ const report = verifyBomSignatures(bomJson, verificationKeys, {
   allowNestedOnly: args.allowNestedOnly,
   requireAll: args.requireAll,
 });
+
+const failure = report.verified
+  ? undefined
+  : report.errors[0] ||
+    report.root?.reasons?.[0] ||
+    report.root?.entries.find((entry) => !entry.verified)?.reasons[0] ||
+    report.nested.find((item) => !item.verified)?.reasons?.[0] ||
+    report.nested
+      .flatMap((item) => item.entries)
+      .find((entry) => !entry.verified)?.reasons[0] ||
+    (bomJson.signature
+      ? "no signature matched the key"
+      : "the BOM has no root signature");
+announce(report.verified, failure);
 
 for (const error of report.errors) {
   printLine(error);
@@ -409,6 +451,7 @@ for (const notice of report.notices) {
   printLine(`Note: ${notice}`);
 }
 if (!report.verified) {
+  conclude(false, failure);
   process.exit(1);
 }
 
@@ -452,3 +495,13 @@ if (unverifiedNested.length) {
     printLine(`  - and ${unverifiedNested.length - MAX_LISTED_ENTRIES} more`);
   }
 }
+const unverifiedCount =
+  unverifiedNested.length +
+  (report.root?.entries.filter((entry) => !entry.verified).length || 0);
+conclude(
+  true,
+  unverifiedCount
+    ? `${unverifiedCount} other signature entries did not verify with the given key(s)`
+    : undefined,
+  unverifiedCount > 0,
+);

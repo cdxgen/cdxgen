@@ -95,7 +95,7 @@ Guides:
 - Security and quality: [BOM Audit](docs/BOM_AUDIT.md), [cdx-audit](docs/CDX_AUDIT.md), [cdx-validate](docs/CDX_VALIDATE.md), [cdx-sign](docs/CDX_SIGN.md), [cdx-verify](docs/CDX_VERIFY.md), [cdx-convert](docs/CDX_CONVERT.md), [tracebom](docs/TRACEBOM.md), [Custom Properties](docs/CUSTOM_PROPERTIES.md)
 - Ops and safety: [Permissions][docs-permissions], [Threat Model](docs/THREAT_MODEL.md), [Security Policy](SECURITY.md), [Deprecations](docs/DEPRECATIONS.md), [Support][docs-support]
 
-For AI agents that drive cdxgen, see the [Coding Agent Plugin](agent-plugin/README.md), the [installation guide](docs/AGENT_PLUGINS.md), the [agent CI recipes](docs/AGENT_CI.md), and the [Migration to v13](MIGRATING-TO-V13.md) notes. The tutorials are hands-on lessons that grow with every release, from [your first Java SBOM](docs/LESSON1.md) to [critiquing a finished BOM](docs/LESSON36.md); the full list lives in the documentation sidebar.
+For AI agents that drive cdxgen, see the [Coding Agent Plugin](agent-plugin/README.md), the [installation guide](docs/AGENT_PLUGINS.md), the [agent CI recipes](docs/AGENT_CI.md), and the migration notes for [v14](MIGRATING-TO-V14.md) and [v13](MIGRATING-TO-V13.md). The tutorials are hands-on lessons that grow with every release, from [your first Java SBOM](docs/LESSON1.md) to [critiquing a finished BOM](docs/LESSON36.md); the full list lives in the documentation sidebar.
 
 ## Installing
 

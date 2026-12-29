@@ -123,14 +123,14 @@ manifests the build system produces:
   latest resolved tree.
 - **Xcode projects.** A `.xcodeproj` or `.xcworkspace` that uses SwiftPM produces
   a `Package.resolved`, which `createSwiftBom` picks up via the `**/` glob when
-  `--multiProject` is set. Raw Xcode projects without SwiftPM or CocoaPods are
+  recursion is on, which is the default. Raw Xcode projects without SwiftPM or CocoaPods are
   not a source cdxgen can scan, so export a resolved file first.
 
 For a mixed Swift and Objective-C app, scan with both types in a multi-project
 pass so each manifest contributes:
 
 ```bash
-cdxgen -t swift,cocoa --multiProject --deep -o bom.json .
+cdxgen -t swift,cocoa --deep -o bom.json .
 ```
 
 ## 5) iOS versus macOS targeting

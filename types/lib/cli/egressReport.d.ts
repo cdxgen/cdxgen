@@ -37,6 +37,14 @@ export declare function strictMessage({ skippedTools, refusedRequests }: {
     refusedRequests: number;
 }): string;
 /**
+ * Whether the policy did anything the reader should know of. The default level
+ * stays silent when it withheld, skipped and refused nothing.
+ *
+ * @param {Object} summary `policy.summary()`
+ * @returns {boolean}
+ */
+export declare function hasPolicyResult(summary: Object): boolean;
+/**
  * The one line printed at the end of a run that has patterns.
  *
  * @param {Object} summary `policy.summary()`

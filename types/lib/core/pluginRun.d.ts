@@ -82,9 +82,10 @@ export declare function resolvePluginSourceDir(src: string, markerFiles?: string
  * @param {Object} run.result The spawn result.
  * @param {string} run.outputFile The report file the plugin should have written.
  * @param {Object} [run.options] CLI options, for the `--fail-on-error` contract.
+ * @param {string} [run.reason] What the plugin said went wrong.
  * @returns {void}
  */
-export declare function reportPluginRunFailure({ tool, ecosystem, executable, args, dir, result, outputFile, options, }: {
+export declare function reportPluginRunFailure({ tool, ecosystem, executable, args, dir, result, outputFile, options, reason, }: {
     tool: string;
     ecosystem: string;
     executable: string;
@@ -93,5 +94,6 @@ export declare function reportPluginRunFailure({ tool, ecosystem, executable, ar
     result: Object;
     outputFile: string;
     options?: Object;
+    reason?: string;
 }): void;
 //# sourceMappingURL=pluginRun.d.ts.map

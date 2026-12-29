@@ -7,6 +7,10 @@
  * update is a single `write` and a crashed process can never leave a torn frame
  * on screen.
  *
+ * While the region is on, a worker thread animates it, so that it keeps moving
+ * while a synchronous child process blocks this thread. `uiWorker.js` builds
+ * the frames for both threads and describes which of them may write when.
+ *
  * The UX layer on top is the phase model: `ui.phase(label)` returns a handle
  * whose `detail`/`progress`/`succeed`/`fail`/`skip` calls drive the region. In
  * non-interactive mode the same calls emit at most one plain line per state
@@ -18,17 +22,26 @@
  *
  * `FORCE_COLOR` non-empty wins over `isatty()`; `TERM` in {dumb, unknown}
  * forces non-interactive; `NO_COLOR` non-empty disables color but not the live
- * region; `CDXGEN_NO_PROGRESS` and `CI=true` disable the live region. A worker
- * thread needs no special case: its stdio is a pipe, so `isTTY` is undefined.
+ * region; `CDXGEN_NO_PROGRESS` and `CI=true` disable the live region. Plain mode
+ * (`CDXGEN_PLAIN` or the `plain` override) disables it too, leaving colour as it
+ * would be. A worker thread needs no special case: its stdio is a pipe, so
+ * `isTTY` is undefined.
  *
  * @param {object} [overrides] Overrides for stream, env, and resolved flags
- * @returns {{stream: object, interactive: boolean, color: boolean, unicode: boolean, glyphs: object, columns: () => number, rows: () => number}} Capability snapshot
+ * @returns {{stream: object, interactive: boolean, plain: boolean, color: boolean, depth: 16|256, unicode: boolean, features: {tabProgress: boolean, links: boolean, syncOutput: boolean}, glyphs: object, columns: () => number, rows: () => number}} Capability snapshot
  */
 export declare function detectCapabilities(overrides?: object): {
     stream: object;
     interactive: boolean;
+    plain: boolean;
     color: boolean;
+    depth: 16 | 256;
     unicode: boolean;
+    features: {
+        tabProgress: boolean;
+        links: boolean;
+        syncOutput: boolean;
+    };
     glyphs: object;
     columns: () => number;
     rows: () => number;
@@ -43,7 +56,9 @@ export declare function detectCapabilities(overrides?: object): {
  * @param {boolean} [options.noProgress] Force-disable the live region
  * @param {boolean} [options.color] Force color on or off
  * @param {boolean} [options.interactive] Force the live region on or off
- * @param {() => number} [options.now] Clock, injectable for tests
+ * @param {boolean} [options.plain] One line per event and no redrawing
+ * @param {boolean} [options.worker] Set to false to draw on this thread only
+ * @param {() => number} [options.now] Clock, injectable for tests; it keeps the drawing on this thread
  * @returns {object} Controller
  */
 export declare function createUi(options?: {
@@ -53,6 +68,8 @@ export declare function createUi(options?: {
     noProgress?: boolean;
     color?: boolean;
     interactive?: boolean;
+    plain?: boolean;
+    worker?: boolean;
     now?: () => number;
 }): object;
 /**

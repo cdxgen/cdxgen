@@ -9,7 +9,12 @@ import process from "node:process";
 import yargs from "yargs";
 import { hideBin } from "yargs/helpers";
 
+import { exitOnArgumentProblems } from "../lib/cli/argumentChecks.js";
 import { startEnvironmentRun } from "../lib/cli/egressReport.js";
+import { exitOnHelpRequest } from "../lib/cli/help.js";
+import { signOptions } from "../lib/cli/options/sign.js";
+import { reportRun, setupCommandUi } from "../lib/core/commandUi.js";
+import { reportFailure } from "../lib/core/messages.js";
 import { escapeControlCharacters } from "../lib/core/text.js";
 import {
   readEnvironmentVariable,
@@ -38,84 +43,33 @@ import {
 import { addImageScanTarget } from "../lib/managers/docker.js";
 import { parseStrictJson } from "../lib/parsers/strictJson.js";
 
+exitOnHelpRequest("cdx-sign");
+
 const _yargs = yargs(hideBin(process.argv));
 
 const args = _yargs
-  .option("input", {
-    alias: "i",
-    default: "bom.json",
-    description: "Input SBOM json to sign.",
-  })
-  .option("output", {
-    alias: "o",
-    description: "Output signed SBOM json. Defaults to overwriting input.",
-  })
-  .option("private-key", {
-    alias: "k",
-    description:
-      "Private key in PEM format, or the shared secret file for HS256, HS384, and HS512.",
-  })
-  .option("algorithm", {
-    alias: "a",
-    default: readEnvironmentVariable("SBOM_SIGN_ALGORITHM"),
-    defaultDescription:
-      "SBOM_SIGN_ALGORITHM, else RS512 for JSF (1.x) or derived from the key for JSS (2.0)",
-    description:
-      "Signature algorithm (e.g., RS512, ES256, Ed25519). It must match the key type. For a CycloneDX 2.0 (JSS) document it defaults to ES256/ES384/ES512 by curve, RS256 for rsa, PS256 for rsa-pss, Ed25519 or Ed448.",
-  })
-  .option("mode", {
-    alias: "m",
-    default: readEnvironmentVariable("SBOM_SIGN_MODE") || "replace",
-    choices: ["replace", "signers", "chain"],
-    description:
-      "Signature mode. Use 'signers' for multi-signing, 'chain' for sequential chaining. At 2.0 (JSS), 'replace' removes every existing JSS signature, 'signers' appends a root signature (X.590 clause 7.1), and 'chain' countersigns the only root signature (X.590 clause 7.2).",
-  })
-  .option("verify-existing-with", {
-    type: "array",
-    string: true,
-    description:
-      "Public key (PEM) of an earlier signer. Before a new entry is appended, every existing chain entry (--mode chain), or at least one existing entry (--mode signers), must verify with one of these keys.",
-  })
-  .option("allow-unverified-history", {
-    type: "boolean",
-    default: false,
-    description:
-      "With --mode chain or signers, append even when the existing signature entries cannot be verified with --verify-existing-with.",
-  })
-  .option("embed-public-key", {
-    type: "boolean",
-    default: true,
-    description:
-      "Embed the signer's public key in the root signature, which binds the signature to that key. Not used for HMAC (HS*) algorithms. Pass --no-embed-public-key to leave it out.",
-  })
-  .option("key-id", {
-    description:
-      "Optional identifier for the key (keyId) to embed in the signature block.",
-  })
-  .option("sign-components", {
-    type: "boolean",
-    description:
-      "Sign granular components. Defaults to true, or false when appending a signers or chain signature to a signed BOM.",
-  })
-  .option("sign-services", {
-    type: "boolean",
-    description:
-      "Sign granular services. Defaults to true, or false when appending a signers or chain signature to a signed BOM.",
-  })
-  .option("sign-annotations", {
-    type: "boolean",
-    description:
-      "Sign granular annotations. Defaults to true, or false when appending a signers or chain signature to a signed BOM.",
-  })
-  .option("attach", {
-    type: "string",
-    description:
-      "Attach the signed SBOM to the specified OCI image reference natively.",
-  })
+  .options(signOptions())
   .scriptName("cdx-sign")
   .version(retrieveCdxgenVersion())
   .help()
   .wrap(Math.min(120, yargs().terminalWidth())).argv;
+
+exitOnArgumentProblems({
+  command: "cdx-sign",
+  parser: _yargs,
+  args: args,
+  positionals: { max: 0 },
+});
+
+setupCommandUi(args);
+const startedAt = Date.now();
+let resultLine;
+
+/** Say why the BOM was not signed, and stop. */
+function exitWithFailure(reason) {
+  reportFailure("CDX1170", { file: args.input, reason });
+  process.exit(1);
+}
 
 // The policy of the environment applies, and the registry of an image the
 // operator names may be asked about that image.
@@ -125,8 +79,7 @@ if (typeof args.attach === "string") {
 }
 
 if (!safeExistsSync(args.input)) {
-  console.error(`Input file '${args.input}' not found.`);
-  process.exit(1);
+  exitWithFailure(`Input file '${args.input}' not found.`);
 }
 
 let hasPrivateKey = false;
@@ -147,28 +100,25 @@ if (args.privateKey) {
     privateKeyContent = fs.readFileSync(args.privateKey);
     hasPrivateKey = true;
   } else {
-    console.error(`Private key file '${args.privateKey}' not found.`);
-    process.exit(1);
+    exitWithFailure(`Private key file '${args.privateKey}' not found.`);
   }
 } else if (envPrivateKeyFile) {
   if (safeExistsSync(envPrivateKeyFile)) {
     privateKeyContent = fs.readFileSync(envPrivateKeyFile);
     hasPrivateKey = true;
   } else {
-    console.error(
+    exitWithFailure(
       `Private key file '${envPrivateKeyFile}' from SBOM_SIGN_PRIVATE_KEY environment variable not found.`,
     );
-    process.exit(1);
   }
 } else if (envPrivateKeyBase64) {
   try {
     privateKeyContent = Buffer.from(envPrivateKeyBase64, "base64");
     hasPrivateKey = true;
   } catch {
-    console.error(
+    exitWithFailure(
       "Failed to decode SBOM_SIGN_PRIVATE_KEY_BASE64 environment variable.",
     );
-    process.exit(1);
   }
 }
 
@@ -181,8 +131,7 @@ for (const content of [
 ]) {
   const reason = content && unsupportedEd448KeyReason(content, "cdx-sign");
   if (reason) {
-    console.error(`SBOM signing failed: ${reason}`);
-    process.exit(1);
+    exitWithFailure(reason);
   }
 }
 
@@ -329,10 +278,8 @@ function signJsfDocument(bomJson) {
   const outputPath = args.output || args.input;
   safeWriteSync(outputPath, JSON.stringify(signedBom, null, null));
 
-  console.log(`Successfully signed BOM and saved to '${outputPath}'`);
-  console.log(
-    `Mode: ${args.mode} | Algorithm: ${jsfAlgorithm}${args.keyId ? ` | KeyId: ${args.keyId}` : ""}`,
-  );
+  const keyId = args.keyId ? `, key id ${displayValue(args.keyId)}` : "";
+  resultLine = `Signed ${args.input}: JSF ${jsfAlgorithm}${keyId}, mode ${args.mode}, written to ${outputPath}`;
   const rootSignature = signedBom.signature;
   const newEntry =
     rootSignature?.signers?.at(-1) ??
@@ -506,17 +453,13 @@ function signJssDocument(bomJson) {
       label = "chain (first signature)";
     }
   }
-  console.log(`Mode: ${label} | Format: JSS | Algorithm: ${algorithm}`);
-  return signedBom;
+  return { signedBom, algorithm, label };
 }
 
 try {
   const bomJson = parseStrictJson(fs.readFileSync(args.input));
   if (!isCycloneDxBom(bomJson)) {
-    console.error(
-      escapeControlCharacters(getNonCycloneDxErrorMessage(bomJson, "cdx-sign")),
-    );
-    process.exit(1);
+    exitWithFailure(getNonCycloneDxErrorMessage(bomJson, "cdx-sign"));
   }
 
   let signedBom = bomJson;
@@ -527,33 +470,35 @@ try {
     ) {
       // A CycloneDX 2.0 document signs with JSS (ITU-T X.590); the JSF
       // signer below is 1.x only.
-      signedBom = signJssDocument(bomJson);
+      const signed = signJssDocument(bomJson);
+      signedBom = signed.signedBom;
       const jssOutputPath = args.output || args.input;
       safeWriteSync(jssOutputPath, JSON.stringify(signedBom, null, null));
-      console.log(`Successfully signed BOM and saved to '${jssOutputPath}'`);
+      resultLine = `Signed ${args.input}: JSS ${signed.algorithm}, mode ${signed.label}, written to ${jssOutputPath}`;
     } else {
       signedBom = signJsfDocument(bomJson);
     }
   } else {
     if (!hasAnySignature(bomJson)) {
-      console.error(
+      exitWithFailure(
         "Private key not provided, and the BOM does not contain any signatures.",
       );
-      process.exit(1);
     }
-    console.log(
-      "Private key not provided. BOM contains existing signature(s); skipping signing step.",
-    );
+    resultLine = `Kept the existing signature(s) of ${args.input}: no private key was given, so nothing was signed`;
   }
 
   if (args.attach) {
     const { attachBomNative } = await import("../lib/managers/oci.js");
     await attachBomNative(args.attach, signedBom);
   }
+  reportRun({
+    command: "cdx-sign",
+    outcome: "ok",
+    headline: resultLine,
+    total: 1,
+    unit: "BOMs",
+    elapsedMs: Date.now() - startedAt,
+  });
 } catch (error) {
-  console.error(
-    "SBOM signing failed:",
-    escapeControlCharacters(String(error?.message)),
-  );
-  process.exit(1);
+  exitWithFailure(String(error?.message));
 }

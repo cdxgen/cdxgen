@@ -111,10 +111,14 @@ export declare function createHBom(_path: string, options: Object): Promise<Obje
  *
  * @param {string|string[]} path Source path, or a list of paths
  * @param {Object} options CLI options
+ * @param {(event: Object) => void} [options.onProgress] Called with each
+ *   progress event of this call, as docs/PROGRESS_EVENTS.md describes them
  * @returns {Promise<{bomJson?: Object, exportFailure?: string, [key: string]: any}>}
  *   BOM data, or the reason no BOM was produced
  */
-export declare function createBom(path: string | string[], options: Object): Promise<{
+export declare function createBom(path: string | string[], options: {
+    onProgress?: (event: Object) => void;
+}): Promise<{
     bomJson?: Object;
     exportFailure?: string;
     [key: string]: any;
@@ -132,6 +136,19 @@ export declare function createBom(path: string | string[], options: Object): Pro
 export declare function createBomForProjectType(path: string, options: Object, projectType: string[], state: {
     viaMultiType: boolean;
 }): Promise<Object>;
+/**
+ * Say in one line why a submission to Dependency-Track failed.
+ *
+ * @param {Error & {code?: string, response?: {statusCode?: number, body?: unknown}}} error What submitBom() threw
+ * @returns {string} The status and the server's answer, or the connection error
+ */
+export declare function describeSubmissionFailure(error: Error & {
+    code?: string;
+    response?: {
+        statusCode?: number;
+        body?: unknown;
+    };
+}): string;
 /**
  * Method to submit the generated bom to dependency-track or cyclonedx server
  *

@@ -47,8 +47,7 @@ cdxgen -t nodejs -o bom.json --export-proto --proto-bin-file bom.cdx .
 # Builder signs the SBOM (signs both root and granular components)
 cdx-sign -i bom.json -k builder_private.pem -a RS512 --key-id "builder-system"
 
-# Successfully signed BOM and saved to 'bom.json'
-# Mode: replace | Algorithm: RS512 | KeyId: builder-system
+# Signed bom.json: JSF RS512, key id builder-system, mode replace, written to bom.json
 ```
 
 Verify that the Builder's signature is valid:
@@ -77,8 +76,7 @@ cdx-sign -i bom.json \
   --mode signers \
   --verify-existing-with builder_public.pem
 
-# Successfully signed BOM and saved to 'bom.json'
-# Mode: signers | Algorithm: ES256 | KeyId: auditor-system
+# Signed bom.json: JSF ES256, key id auditor-system, mode signers, written to bom.json
 ```
 
 If you open `bom.json` now, you will see the `signature` object has changed from a flat object into a `"signers": [ ... ]` array containing both the Builder and Auditor signatures.

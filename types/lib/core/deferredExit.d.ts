@@ -54,12 +54,12 @@ export declare function isDeferredFailOnError(err: unknown): boolean;
 export declare function getDeferredFailures(): Array<Object>;
 /**
  * Handle a failing extractor on behalf of a `options.failOnError &&
- * process.exit(1)` site. Without `fail-on-error` the run continues exactly
- * as it would have. With the flag and no introspection the process exits 1,
- * unchanged. On an introspected run the failure is recorded — including one
- * ledger observation on the ecosystem row the failure cost evidence — and
- * the deferral signal is thrown so the extractor stops where it is without
- * taking any incomplete-result fallback.
+ * process.exit(1)` site. The failure is always published as a `note` event.
+ * Without `fail-on-error` the run then continues. With the flag and no
+ * introspection the process exits 1. On an introspected run the failure is
+ * recorded, including one ledger observation on the ecosystem row the failure
+ * cost evidence, and the deferral signal is thrown so the extractor stops where
+ * it is without taking any incomplete-result fallback.
  *
  * @param {Object} options CLI options.
  * @param {Object} failure What failed, for the operator message and the report.
