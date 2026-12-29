@@ -731,15 +731,15 @@ The lock file {file} could not be parsed, so the locked dependencies are missing
 
 Go, Rust and .NET, warning.
 
-go mod graph failed for {path}.
+go mod graph failed for {path}, so the dependency tree of the module is incomplete.
 
 **What to do:** Check that the module builds with go build, and set GOPRIVATE and credentials for private modules. Run with --verbose to see the output of go.
 
 ## CDX1502
 
-Go, Rust and .NET, warning.
+Go, Rust and .NET, error.
 
-go list failed for {path}.
+go list failed for {path}, so only what go.mod and go mod graph name is listed.
 
 **What to do:** Check that the module builds with go build, or scan the built binary with -t binary --lifecycle post-build. Run with --verbose to see the output of go.
 
