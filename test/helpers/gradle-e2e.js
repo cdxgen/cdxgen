@@ -5,7 +5,7 @@
  * mirroring the introspection e2e gating.
  */
 import { spawnSync } from "node:child_process";
-import { cpSync, mkdtempSync, rmSync } from "node:fs";
+import { cpSync, existsSync, mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
@@ -134,17 +134,23 @@ export function prepareGradleE2e(fixture, minimumGradle = "0") {
     }
   };
   // Toolchain probe: a plain `help` only fails when the JDK/Gradle pair
-  // cannot build the fixture at all.
+  // cannot build the fixture at all. A fixture with a wrapper is probed
+  // through it, because cdxgen runs the wrapper too: when its distribution
+  // cannot be downloaded, cdxgen still exits 0 but finds no modules.
   const probeProject = scratchFixture(fixture);
+  const wrapper = join(
+    probeProject,
+    process.platform === "win32" ? "gradlew.bat" : "gradlew",
+  );
   const probe = spawnChild(
-    "gradle",
+    existsSync(wrapper) ? wrapper : "gradle",
     ["--no-daemon", "--console", "plain", "help"],
     { cwd: probeProject, timeout: 180000 },
   );
   rmSync(join(probeProject, ".."), { recursive: true, force: true });
   if (probe.status !== 0) {
     return {
-      skipReason: `the local gradle/JDK pair cannot build the fixture: ${`${probe.stderr || probe.stdout || ""}`.slice(-200)}`,
+      skipReason: `the local gradle/JDK pair cannot build the fixture: ${`${probe.error?.message || probe.stderr || probe.stdout || ""}`.slice(0, 200)}`,
     };
   }
   return { facts, spawnChild };
