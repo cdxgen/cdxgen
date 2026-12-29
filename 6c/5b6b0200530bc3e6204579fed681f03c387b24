@@ -1,0 +1,14 @@
+test/repotests/dotnet-assets-smoke/expected/default.json
+  h_6a4cc5cdf68def 4-123,129,132-136,147-152,155-158,162-165,172-251,257,260-264,275-280,283-286,290-293,299-378,382-433
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "6c5b6b0200530bc3e6204579fed681f03c387b24",
+  "prompts": {},
+  "humans": {
+    "h_6a4cc5cdf68def": {
+      "author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
