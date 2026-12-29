@@ -14,9 +14,10 @@ import {
 } from "./recorder.js";
 import { cursorHiddenAtEnd, finalScreen, longestPause } from "./screen.js";
 
-// The spinner is drawn from the main thread, so it stands still while a child
-// process blocks. Lower this to 200 once drawing runs on a worker thread.
-const ALLOWED_PAUSE_MS = Number.POSITIVE_INFINITY;
+// Frames drawn in the two seconds during which the child blocks the main thread.
+// A counter holds on a slow machine where a limit on a single pause does not.
+const MIN_FRAMES_WHILE_BLOCKED = 10;
+const SPINNER = /[⠋⠙⠹⠸⠼⠴⠦⠧⠇⠏]/gu;
 
 const size = { columns: 80, rows: 24 };
 
@@ -58,7 +59,12 @@ async function main() {
         assert.strictEqual(recording.status, 0);
         const screen = finalScreen(recording.chunks, size);
         assert.ok(screen.text().includes("Resolving dependencies"));
-        assert.ok(longestPause(recording.chunks) <= ALLOWED_PAUSE_MS);
+        const drawn = recording.chunks.map(({ data }) => `${data}`).join("");
+        const spinners = drawn.match(SPINNER) || [];
+        const changes = spinners.filter(
+          (glyph, index) => glyph !== spinners[index - 1],
+        );
+        assert.ok(changes.length >= MIN_FRAMES_WHILE_BLOCKED);
       });
     });
 

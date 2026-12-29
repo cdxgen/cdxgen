@@ -55,3 +55,7 @@ Other messages are written as records with only `ts`, `level` and `msg`. With `-
 ## Compatibility
 
 A minor release may add event types, add fields to an event or record, add values to `kind`, and reword `msg`, `message`, `action` and `reason`. It does not remove an event type or field, or change what one means. Readers should ignore types and fields they do not know.
+
+## The closing record
+
+With `--log-format json` every command that ends in a summary writes one last record with the event `run.summary`. It holds the `command`, the `outcome` (`ok`, `partial`, `failed` or `empty`), the `headline`, `total`, `unit`, `ecosystems`, `elapsedMs`, the `figures` as pairs of `label` and `value`, the `notes` grouped by kind with their `count` and `subjects`, the `outputs`, and the suggested `next` command. It is a record of the log only and is not passed to `onProgress`.
