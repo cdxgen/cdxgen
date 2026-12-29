@@ -1,0 +1,39 @@
+lib/stages/postgen/ruleEngine.poku.js
+  s_e9fd247cd4503e::t_5ed13a76b1ec66 2,9,52-73,75-81,83-112
+  s_e9fd247cd4503e::t_3d67a00c5ee66c 74,82
+  s_e9fd247cd4503e::t_b58859d87095e1 113-114
+docs/CBOM_CERTIFICATES.md
+  s_e9fd247cd4503e::t_3d67a00c5ee66c 695-697,802
+lib/stages/postgen/ruleEngine.js
+  s_e9fd247cd4503e::t_a4bac87a51972a 17,192-290,734-739,1082-1084,1087-1091,1116-1118,1121
+data/rules/cbom-security.yaml
+  s_e9fd247cd4503e::t_5ed13a76b1ec66 356,385
+  s_e9fd247cd4503e::t_a4bac87a51972a 349-350,353,357,378-379,382,386,735,742,749,818,825,832,893,917
+  s_e9fd247cd4503e::t_d24825c1b096cb 354-355,383-384,714-715
+lib/inventory/sshCertificates.poku.js
+  s_e9fd247cd4503e::t_5ed13a76b1ec66 11,16,25-30,550-888
+  s_e9fd247cd4503e::t_5db71c6da94bca 889-890
+docs/BOM_AUDIT.md
+  s_e9fd247cd4503e::t_3d67a00c5ee66c 901,956-958,1148-1153,1224-1225,1243-1247
+  s_e9fd247cd4503e::t_421f34b19461cb 1248
+types/lib/stages/postgen/ruleEngine.d.ts
+  s_e9fd247cd4503e::t_3d67a00c5ee66c 6-29
+types/lib/stages/postgen/ruleEngine.d.ts.map
+  s_e9fd247cd4503e::t_706403a0c8c4fd 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "a531c8842acba959484856add39a37b10cf63dd6",
+  "prompts": {},
+  "sessions": {
+    "s_e9fd247cd4503e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "13f2e345-e3a6-447e-a725-c906e2434e16",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
