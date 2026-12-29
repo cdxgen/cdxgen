@@ -146,6 +146,23 @@ export declare function parseGoModDirectives(goModData: string): {
     godebug: (Map<any, any> | undefined);
 };
 /**
+ * The directories a go.mod or go.work file names: its `use` directives and the
+ * replace directives whose replacement is a directory.
+ *
+ * @param {string} data Contents of a go.mod or go.work file
+ * @returns {{modulePath: (string|undefined), uses: string[],
+ *   replacements: {path: string, dir: string}[]}} The module the file declares,
+ *   and the directories as written, relative to the file
+ */
+export declare function parseGoModuleDirs(data: string): {
+    modulePath: (string | undefined);
+    uses: string[];
+    replacements: {
+        path: string;
+        dir: string;
+    }[];
+};
+/**
  * Parses a Go modules text file (e.g. vendor/modules.txt) and returns a list of
  * Go package components. Cross-references the go.sum map for integrity hashes and
  * sets scope and confidence based on hash availability.
