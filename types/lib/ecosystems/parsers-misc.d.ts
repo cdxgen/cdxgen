@@ -312,6 +312,24 @@ export declare function mergeNixDependencies(dependencies: Object[]): Object[];
  */
 export declare function parseFlakeLock(flakeLockFile: string): Object;
 /**
+ * The repository a git or mercurial remote names, without credentials, query
+ * or `.git`. The transport stays what the remote uses (https, http, ssh or
+ * git), with its port. The `git` account of an ssh remote is the
+ * conventional name of the shared user, not a secret, and stays in `url`;
+ * any other user name is dropped.
+ *
+ * @param {string} urlString Remote URL (`https://...`, `ssh://git@host/...`)
+ * @returns {{ transport: string, host: string, path: string, url: string }|undefined}
+ * The parts of the repository address and the address, or undefined for a
+ * local or malformed remote
+ */
+export declare function nixRemoteRepository(urlString: string): {
+    transport: string;
+    host: string;
+    path: string;
+    url: string;
+} | undefined;
+/**
  * The sources a Nix component names by locator: a repository (tool, host,
  * path, `dir`) or an archive (scheme, host, path, `dir`), as read from the
  * reference. The revision is not part of it: a flake.nix names a branch and

@@ -140,6 +140,17 @@ export declare function createNixBom(path: string, options: Object): Promise<Obj
  */
 export declare function createZigBom(path: string, options: Object): Promise<Object>;
 /**
+ * Function to create bom string for Blood projects.
+ *
+ * Everything comes from `package.blood`, `workspace.blood` and `package.lock`;
+ * the `blood` command is not run and nothing is downloaded.
+ *
+ * @param {string} path to the project
+ * @param {Object} options Parse options from the cli
+ * @returns {Promise<Object>} BOM object
+ */
+export declare function createBloodBom(path: string, options: Object): Promise<Object>;
+/**
  * Function to create bom string for Gleam projects.
  *
  * Gleam resolves through Hex, so packages carry `pkg:hex/...` purls and no new
