@@ -1,0 +1,43 @@
+docs/ENV.md
+  s_e9fd247cd4503e::t_ba5edcb6b4592a 285
+lib/cli/builderCompanions.containment.poku.js
+  s_e9fd247cd4503e::t_f64fc72dccf3d7 1-326
+lib/ecosystems/pep770.js
+  s_e9fd247cd4503e::t_7085ec9475e7db 23-29,259-261,264,267-270,285,288,322-323,331,429-430,450-455
+lib/ecosystems/rubyutils.js
+  s_e9fd247cd4503e::t_7085ec9475e7db 955-958,960
+  s_e9fd247cd4503e::t_fe289a84175443 23-28
+docs/PROJECT_TYPES.md
+  s_e9fd247cd4503e::t_ba5edcb6b4592a 101
+lib/ecosystems/parsers-go.js
+  s_e9fd247cd4503e::t_7085ec9475e7db 15,1524-1544,1564-1565,1628-1636
+lib/cli/managedBom.js
+  s_e9fd247cd4503e::t_f64fc72dccf3d7 241
+  s_e9fd247cd4503e::t_7085ec9475e7db 2648-2654,2656-2660,4083-4097,4100
+  s_e9fd247cd4503e::t_ba5edcb6b4592a 41,906
+  s_e9fd247cd4503e::t_fe289a84175443 39
+lib/ecosystems/pythonutils.js
+  s_e9fd247cd4503e::t_fe289a84175443 39,42,47
+  s_e9fd247cd4503e::t_7085ec9475e7db 782-783,786-791,817-818,821,829-830,832-838,1015,1065,1306-1308
+  s_e9fd247cd4503e::t_f64fc72dccf3d7 32,863-864,869-872,881-882
+lib/ecosystems/cargoCache.js
+  s_e9fd247cd4503e::t_7085ec9475e7db 293-294
+lib/cli/nativeBom.js
+  s_e9fd247cd4503e::t_7085ec9475e7db 783
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "9e042ebf438cc7be987b43437448436b741c1607",
+  "prompts": {},
+  "sessions": {
+    "s_e9fd247cd4503e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "13f2e345-e3a6-447e-a725-c906e2434e16",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
