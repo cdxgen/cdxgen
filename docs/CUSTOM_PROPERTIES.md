@@ -2822,7 +2822,8 @@ annotation text exactly the way `cdx:audit:*` findings are:
 **`cdx:pyproject:*`**
 
 - `cdx:pyproject:dependencyGroupMember`
-- `cdx:pyproject:extra`
+- `cdx:pyproject:extra`: extra of the project that needs the package
+- `cdx:pyproject:group`: dependency group that needs the package, from `pyproject.toml` or from the `groups` of its `poetry.lock` or `pdm.lock` entry
 
 **`cdx:rpm:*`**
 
