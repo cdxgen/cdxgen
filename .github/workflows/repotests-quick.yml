@@ -53,9 +53,11 @@ jobs:
         env:
           EVENT_NAME: ${{ github.event_name }}
 
+  # Any self-hosted Ubuntu runner may take this job, arm64 included. The job
+  # keeps its name because it is a required status check on master.
   cli-tests-quick-amd64:
     needs: [lane]
-    runs-on: ["self-hosted", "ubuntu", "amd64"]
+    runs-on: ["self-hosted", "ubuntu"]
     timeout-minutes: 90
     if: ${{ !cancelled() && !contains(github.event.pull_request.labels.*.name, 'ci:skip-repotests') }}
     steps:
