@@ -1,0 +1,98 @@
+lib/core/terminalFeatures.js
+  s_f7d8846c4f9450::t_849fef62ad896c 249,307,309-310,313
+types/lib/core/terminalFeatures.d.ts
+  s_6429439dfa8e09::t_5b29057961ce00 91,99-102
+types/lib/core/fs.d.ts.map
+  s_9442979b2ee947::t_ee023be3f004c0 1
+lib/core/ui.js
+  s_f7d8846c4f9450::t_0c58be3d4f19fe 33-39,56-86,309-311,550,575-576,579-597,615-623,625-629,632-691,697-700,702,714-715,717,1052,1087
+  s_f7d8846c4f9450::t_86f7533961c68e 1088
+test/terminal/recorder.js
+  s_6429439dfa8e09::t_2c114e5c646407 87,90
+  s_6429439dfa8e09::t_c0ee0ba9621bdc 91-92
+  s_f7d8846c4f9450::t_a2d289cb876f94 16-18,104,137
+test/terminal/recorded.poku.js
+  s_6429439dfa8e09::t_d73d185eecd714 1,13,32-47,62-65,72-79,101-102,106-107,111,117-218,227,232,234
+  s_6429439dfa8e09::t_d87071bedde1d7 219-221,224-226
+  s_6429439dfa8e09::t_d661c38f7c0a8c 228-231
+  s_6429439dfa8e09::t_099c52d1051623 233
+  s_6429439dfa8e09::t_041fb7745a2d42 235-236
+  s_f7d8846c4f9450::t_80276535ffe203 222-223
+lib/core/fs.spawn-env.poku.js
+  s_790aedb3119d39::t_51d27067c82e41 162
+  s_790aedb3119d39::t_849fffe1087b4c 9-10
+  s_790aedb3119d39::t_99176d2344ae58 159-161
+  s_f7d8846c4f9450::t_1ab36b33375b33 135-158
+types/lib/core/terminalFeatures.d.ts.map
+  s_6429439dfa8e09::t_1a08e99039ca97 1
+test/terminal/record.py
+  s_6429439dfa8e09::t_118d04cb865833 7,21,33-35,62-68,91,99-108,251-255
+lib/core/terminalSignals.js
+  s_f7d8846c4f9450::t_72b74838ddcc62 1-75
+types/lib/core/ui.d.ts.map
+  s_6429439dfa8e09::t_ee543b58c71069 1
+lib/core/fs.js
+  s_000e4234adb03e::t_25d6e60c21cbeb 1621-1627
+docs/ADVANCED.md
+  s_f7d8846c4f9450::t_6e2f1b6303faa6 599-617
+lib/core/terminalSignals.poku.js
+  s_f7d8846c4f9450::t_2d9d4fbd0c4b12 1-420
+test/terminal/fixtures/child-chain.js
+  s_f7d8846c4f9450::t_1e439fa3d09990 1-23
+test/terminal/fixtures/two-controllers.js
+  s_f7d8846c4f9450::t_12d53f506e8de0 1-7
+test/terminal/fixtures/vanished-terminal.js
+  s_f7d8846c4f9450::t_89045fc72fc3d1 1-31
+types/lib/core/terminalSignals.d.ts
+  s_f7d8846c4f9450::t_7c6ae2f684b92e 1-43
+types/lib/core/terminalSignals.d.ts.map
+  s_f7d8846c4f9450::t_e0d955e30a614b 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "98334afaa601d76f266c2632456e4b02ba89ebb9",
+  "prompts": {},
+  "sessions": {
+    "s_000e4234adb03e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "02037648-4bba-493b-a180-b7ddf3261a96",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    },
+    "s_6429439dfa8e09": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "70da418f-1632-407f-8af9-367f20200ffc",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    },
+    "s_790aedb3119d39": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_ad434648-2a8a-4978-84cb-207d4726798d",
+        "model": "GLM-5.3"
+      },
+      "human_author": null
+    },
+    "s_9442979b2ee947": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "04a6509b-50cc-45c1-b333-72366e66caa9",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    },
+    "s_f7d8846c4f9450": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "dbf9933d-6514-47ef-803e-9bdfda901b5d",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
