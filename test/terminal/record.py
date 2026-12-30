@@ -78,7 +78,7 @@ def run_command(spec):
 def lead_session(spec, slave, report, release):
     """Session leader: run the command, report how it ended, wait to be released."""
     set_controlling_terminal(slave)
-    for name in ("SIGINT", "SIGQUIT", "SIGTERM", "SIGTSTP"):
+    for name in ("SIGINT", "SIGQUIT", "SIGTERM", "SIGHUP", "SIGTSTP"):
         signal.signal(getattr(signal, name), signal.SIG_IGN)
     before = terminal_settings()
     pid = os.fork()

@@ -595,8 +595,10 @@ While the live region is on, a worker thread draws it, so it keeps moving while
 cdxgen waits for a build tool such as Maven, Gradle, Go or npm. Where a worker
 cannot start, for example under `node --permission` without `--allow-worker`,
 cdxgen draws on the main thread and the region stands still during such waits.
-The region is cleared while a child process writes to the terminal itself, and
-on exit, Ctrl-C and errors.
+The region is cleared while a child process writes to the terminal itself.
+On exit, Ctrl-C, SIGTERM or an uncaught error, cdxgen clears the region and
+tab progress and restores the cursor. On Unix it also does this for SIGHUP
+if the terminal is still writable. SIGKILL cannot be caught, so no cleanup runs.
 
 ### Plain mode and screen readers
 

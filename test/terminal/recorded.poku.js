@@ -12,7 +12,12 @@ import {
   runtimeArgs,
   terminalEnv,
 } from "./recorder.js";
-import { cursorHiddenAtEnd, finalScreen, longestPause } from "./screen.js";
+import {
+  cursorHiddenAtEnd,
+  finalScreen,
+  longestPause,
+  tabProgressLeftOn,
+} from "./screen.js";
 
 // Frames drawn in the two seconds during which the child blocks the main thread.
 // A counter holds on a slow machine where a limit on a single pause does not.
@@ -79,6 +84,27 @@ async function main() {
         },
       );
     });
+
+    for (const signal of ["SIGHUP", "SIGTERM"]) {
+      await it(`restores the terminal and clears progress on ${signal}`, async () => {
+        await withRecording(
+          "long-phase.js",
+          (home) => ({
+            env: terminalEnv(home, {
+              TERM_PROGRAM: "ghostty",
+              TERM_PROGRAM_VERSION: "1.2.0",
+            }),
+            input: [{ waitFor: "\x1b]9;4;3;0", signal }],
+          }),
+          (recording) => {
+            assert.strictEqual(recording.signal, signal);
+            assert.strictEqual(tabProgressLeftOn(recording.chunks), false);
+            const screen = finalScreen(recording.chunks, size);
+            assert.strictEqual(screen.syncing, false);
+          },
+        );
+      });
+    }
 
     await it("lets a child prompt for input", async () => {
       await withRecording(
