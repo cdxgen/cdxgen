@@ -1,0 +1,8 @@
+[project]
+name = "poetryapp"
+version = "1.0.0"
+requires-python = ">=3.9"
+dependencies = ["contourpy (>=1.3)", "six (>=1.16)"]
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^8.0"
