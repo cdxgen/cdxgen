@@ -791,6 +791,14 @@ Some Cargo workspace members of {file} were left out: {reason}
 
 **What to do:** Keep the workspace patterns inside the project and narrow them.
 
+## CDX1507
+
+Go, Rust and .NET, error.
+
+The Go build of {path} could not be listed with the given build settings ({reason}), so its components can include modules that the build does not have.
+
+**What to do:** Check that go build works there with the same --golem-overlay, --golem-mod, --golem-tags, --golem-goexperiment and --golem-patterns.
+
 ## CDX1531
 
 Go, Rust and .NET, warning.

@@ -1,5 +1,27 @@
 import "../core/directoryOrder.js";
 /**
+ * The settings the project is built with, from `--golem-overlay`,
+ * `--golem-mod`, `--golem-tags` and `--golem-goexperiment`, for the go commands
+ * that read its packages.
+ *
+ * go puts GOEXPERIMENT in the environment and has no flag for it. The overlay
+ * is resolved against the working directory of cdxgen, because the go commands
+ * run in the directory of the module.
+ *
+ * @param {Object} [options] CLI options
+ * @returns {{flags: string[], overlayFlags: string[], env: Object, patterns: string[]}|undefined}
+ *   The flags of `go list`, those of them `go mod graph` accepts, the variables
+ *   to add to the environment, and the packages `--golem-patterns` names; or
+ *   undefined when none of the four settings was given
+ * @throws {Error} When `--golem-mod` is not a module mode of the go command
+ */
+export declare function goBuildSettings(options?: Object): {
+    flags: string[];
+    overlayFlags: string[];
+    env: Object;
+    patterns: string[];
+} | undefined;
+/**
  * Order the go.mod files of a scan and leave out the ones that belong to no
  * module of the project, so every reader of a Go tree works on the same list.
  *
@@ -52,12 +74,12 @@ export declare function findLeftOutGoDirs(moduleDir: string, scanDir: string, ex
  * @param {Set<string>} leftOut Directories from findLeftOutGoDirs
  * @param {Object} [options] Options
  * @param {Object} [options.env] Environment of the go command
- * @param {string} [options.tags] Build tags
+ * @param {string[]} [options.flags] Build flags from {@link goBuildSettings}
  * @returns {string[]|undefined} Import paths, empty when every package is left
  *   out, or undefined when go lists no package and `./...` has to report why
  */
-export declare function listProjectGoPackages(moduleDir: string, leftOut: Set<string>, { env, tags }?: {
+export declare function listProjectGoPackages(moduleDir: string, leftOut: Set<string>, { env, flags }?: {
     env?: Object;
-    tags?: string;
+    flags?: string[];
 }): string[] | undefined;
 //# sourceMappingURL=goModules.d.ts.map
