@@ -1,0 +1,19 @@
+V12-UNFIXED-CVES.md
+  s_10cfac6b78cfda::t_44c00d025efbef 147,149-303
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "1d7b48b91b7369bd99a18e9de3c146fd52a807c7",
+  "prompts": {},
+  "sessions": {
+    "s_10cfac6b78cfda": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "aa5d0886-2a5a-4efc-bdfa-980516de5a18",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
