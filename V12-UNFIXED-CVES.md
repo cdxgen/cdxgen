@@ -304,48 +304,7 @@ The published binaries are stripped, so scanners can only compare versions. To f
 
 ### .NET: dosai
 
-The `dosai` 3.0.5 binaries contain the .NET runtime 10.0.2, which 38 published advisories cover. Its bundled NuGet packages have none.
-
-| CVE | Advisory | Severity | Platforms | Summary |
-| --- | --- | --- | --- | --- |
-| CVE-2026-135352 | [GHSA-xgmw-vgg5-rr4v](https://github.com/advisories/GHSA-xgmw-vgg5-rr4v) | critical | Windows | Microsoft QUIC Remote Code Execution Vulnerability |
-| CVE-2026-111497 | [GHSA-p3jp-9v83-76w9](https://github.com/advisories/GHSA-p3jp-9v83-76w9) | high | all | .NET Brotli Decoder Out-of-bounds Write Vulnerability |
-| CVE-2026-114151 | [GHSA-fpxj-5c99-g7vj](https://github.com/advisories/GHSA-fpxj-5c99-g7vj) | high | Windows | Visual Studio Remote Code Execution Vulnerability |
-| CVE-2026-114152 | [GHSA-xf35-v9jh-g65w](https://github.com/advisories/GHSA-xf35-v9jh-g65w) | high | Windows | Visual Studio Remote Code Execution Vulnerability |
-| CVE-2026-114158 | [GHSA-r8h3-p8p6-ggp7](https://github.com/advisories/GHSA-r8h3-p8p6-ggp7) | high | Windows | Visual Studio Remote Code Execution Vulnerability |
-| CVE-2026-114159 | [GHSA-3cgx-w6gm-fqrx](https://github.com/advisories/GHSA-3cgx-w6gm-fqrx) | high | Windows | Visual Studio Remote Code Execution Vulnerability |
-| CVE-2026-118745 | [GHSA-x8x8-p968-x646](https://github.com/advisories/GHSA-x8x8-p968-x646) | high | Windows | Visual Studio Remote Code Execution Vulnerability |
-| CVE-2026-128145 | [GHSA-jhxf-6qff-p2jg](https://github.com/advisories/GHSA-jhxf-6qff-p2jg) | high | all | .NET Denial of Service Vulnerability |
-| CVE-2026-133284 | [GHSA-qq45-j3hf-6c4j](https://github.com/advisories/GHSA-qq45-j3hf-6c4j) | high | Linux | .NET Security Feature Bypass Vulnerability |
-| CVE-2026-133285 | [GHSA-v6gj-8rrw-2vg5](https://github.com/advisories/GHSA-v6gj-8rrw-2vg5) | high | all | .NET Denial of Service Vulnerability |
-| CVE-2026-133290 | [GHSA-h75v-rcgg-854x](https://github.com/advisories/GHSA-h75v-rcgg-854x) | high | Linux | ASP.NET Core Elevation of Privilege Vulnerability |
-| CVE-2026-133293 | [GHSA-f3q6-ghr7-mw27](https://github.com/advisories/GHSA-f3q6-ghr7-mw27) | high | Windows | .NET Remote Code Execution Vulnerability |
-| CVE-2026-136570 | [GHSA-mr7c-36pq-2g89](https://github.com/advisories/GHSA-mr7c-36pq-2g89) | high | all | .NET Denial of Service Vulnerability |
-| CVE-2026-139922 | [GHSA-g8h8-gjm6-rcx9](https://github.com/advisories/GHSA-g8h8-gjm6-rcx9) | high | Windows | Microsoft QUIC Remote Code Execution Vulnerability |
-| CVE-2026-26127 | [GHSA-73j8-2gch-69rq](https://github.com/advisories/GHSA-73j8-2gch-69rq) | high | all | .NET Denial of Service Vulnerability |
-| CVE-2026-26131 | [GHSA-crjq-wm6x-6qx7](https://github.com/advisories/GHSA-crjq-wm6x-6qx7) | high | Linux | .NET Elevation of Privilege Vulnerability |
-| CVE-2026-32175 | [GHSA-rg75-q538-x34v](https://github.com/advisories/GHSA-rg75-q538-x34v) | high | Windows | .NET Core Tampering Vulnerability |
-| CVE-2026-47302 | [GHSA-cvvh-rhrc-wg4q](https://github.com/advisories/GHSA-cvvh-rhrc-wg4q) | high | all | .NET Denial of Service Vulnerability |
-| CVE-2026-50524 | [GHSA-w7cw-xp7h-6j5j](https://github.com/advisories/GHSA-w7cw-xp7h-6j5j) | high | all | .NET Denial of Service Vulnerability |
-| CVE-2026-50528 | [GHSA-qvw7-jm5c-6hqw](https://github.com/advisories/GHSA-qvw7-jm5c-6hqw) | high | all | .NET Security Feature Bypass Vulnerability |
-| CVE-2026-50651 | [GHSA-wp74-jgxh-gv4q](https://github.com/advisories/GHSA-wp74-jgxh-gv4q) | high | all | .NET Denial of Service Vulnerability |
-| CVE-2026-57108 | [GHSA-rp2p-6cmp-jxj9](https://github.com/advisories/GHSA-rp2p-6cmp-jxj9) | high | Linux and macOS | .NET Denial of Service Vulnerability |
-| CVE-2026-58280 | [GHSA-mc4q-93x5-f6hj](https://github.com/advisories/GHSA-mc4q-93x5-f6hj) | high | all | .NET and Visual Studio Denial of Service Vulnerability |
-| CVE-2026-62898 | [GHSA-c494-m2fq-59mx](https://github.com/advisories/GHSA-c494-m2fq-59mx) | high | Windows | .NET Information Disclosure Vulnerability |
-| CVE-2026-62901 | [GHSA-m93f-wj8c-rp8p](https://github.com/advisories/GHSA-m93f-wj8c-rp8p) | high | all | .NET Denial of Service Vulnerability |
-| CVE-2026-69651 | [GHSA-3rxq-g8rj-r2cf](https://github.com/advisories/GHSA-3rxq-g8rj-r2cf) | high | all | .NET and Visual Studio Denial of Service Vulnerability |
-| CVE-2026-70197 | [GHSA-4mpw-cpwj-hxxj](https://github.com/advisories/GHSA-4mpw-cpwj-hxxj) | high | Windows | .NET and Visual Studio Remote Code Execution Vulnerability |
-| CVE-2026-96225 | [GHSA-w6wh-p4g7-mpj2](https://github.com/advisories/GHSA-w6wh-p4g7-mpj2) | high | Linux and macOS | .NET and Visual Studio Elevation of Privilege Vulnerability |
-| CVE-2026-96231 | [GHSA-2j93-m82w-73j2](https://github.com/advisories/GHSA-2j93-m82w-73j2) | high | Linux and macOS | .NET and Visual Studio Elevation of Privilege Vulnerability |
-| CVE-2026-96233 | [GHSA-87vj-4hqv-22p9](https://github.com/advisories/GHSA-87vj-4hqv-22p9) | high | all | .NET and Visual Studio Denial of Service Vulnerability |
-| CVE-2026-109475 | [GHSA-3g4v-f5gv-c7xf](https://github.com/advisories/GHSA-3g4v-f5gv-c7xf) | moderate | Linux and macOS | .NET Denial of Service Vulnerability |
-| CVE-2026-133301 | [GHSA-jwwr-vjj5-fwh3](https://github.com/advisories/GHSA-jwwr-vjj5-fwh3) | moderate | Linux | .NET Security Feature Bypass Vulnerability |
-| CVE-2026-45491 | [GHSA-7q4v-2mr6-5gpx](https://github.com/advisories/GHSA-7q4v-2mr6-5gpx) | moderate | all | .NET Tampering Vulnerability |
-| CVE-2026-50659 | [GHSA-74jp-vm22-8q8x](https://github.com/advisories/GHSA-74jp-vm22-8q8x) | moderate | all | .NET Spoofing Vulnerability |
-| CVE-2026-62899 | [GHSA-r6mh-95jw-g7qg](https://github.com/advisories/GHSA-r6mh-95jw-g7qg) | moderate | Linux and macOS | .NET Security Feature Bypass Vulnerability |
-| CVE-2026-62909 | [GHSA-9mr8-pwpw-3j2w](https://github.com/advisories/GHSA-9mr8-pwpw-3j2w) | moderate | Linux and macOS | .NET Elevation of Privilege Vulnerability |
-| CVE-2026-66822 | [GHSA-wxxw-5cvc-53j7](https://github.com/advisories/GHSA-wxxw-5cvc-53j7) | moderate | all | .NET and Visual Studio Information Disclosure Vulnerability |
-| CVE-2026-32178 | [GHSA-vmwf-m9c5-3jvc](https://github.com/advisories/GHSA-vmwf-m9c5-3jvc) | low | all | .NET Spoofing Vulnerability |
+`dosai` 3.0.5 does not contain a .NET runtime. It runs on the .NET 10 runtime that is installed on the computer, so the vulnerabilities of that runtime depend on its version there. Keep it updated. No advisories were found for the NuGet packages inside `dosai`.
 
 ### Java and Rust libraries: atom, rusi and cdxui
 
