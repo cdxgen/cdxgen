@@ -13,18 +13,22 @@ export declare function parsePubLockData(pubLockData: any, lockFile: any): Objec
  * a single component object with name, description, version, homepage, and purl.
  *
  * @param {string} pubYamlData Raw YAML string contents of a pubspec.yaml file
+ * @param {string} [pubYamlFile] File the contents were read from
  * @returns {Object[]} List containing a single Dart package component object
  */
-export declare function parsePubYamlData(pubYamlData: string): Object[];
+export declare function parsePubYamlData(pubYamlData: string, pubYamlFile?: string): Object[];
 /**
  * Parses Helm chart YAML data (Chart.yaml or repository index.yaml) and returns
  * a list of Helm chart component objects including the chart itself and any
  * declared dependencies or index entries.
  *
  * @param {string} helmData Raw YAML string contents of a Helm Chart.yaml or index.yaml file
+ * @param {string} [helmFile] File the contents were read from. A YAML file
+ *   other than a chart file can be a template, which is not valid YAML until it
+ *   is rendered, so only a chart file is reported when it cannot be parsed.
  * @returns {Object[]} List of Helm chart component objects with name, version, and optional homepage/repository
  */
-export declare function parseHelmYamlData(helmData: string): Object[];
+export declare function parseHelmYamlData(helmData: string, helmFile?: string): Object[];
 /**
  * Recursively walks a parsed YAML/JSON object structure to find container image
  * references stored under common keys (image, repository, dockerImage, etc.) and
@@ -133,11 +137,12 @@ export declare function parseOpenapiSpecData(oaData: string): Object[];
  */
 export declare function parseCabalData(cabalData: string): Object[];
 /**
- * Parses an Elixir mix.lock file and extracts Hex package name and version pairs
- * from lines containing ":hex".
+ * Parses an Elixir mix.lock file and lists the Hex packages and the git
+ * checkouts it locks.
  *
  * @param {string} mixData Raw string contents of a mix.lock file
- * @returns {Object[]} List of package objects with name and version fields
+ * @returns {Object[]} List of package objects with name and version fields,
+ *   the checksum of a Hex package and the purl of a git checkout
  */
 export declare function parseMixLockData(mixData: string): Object[];
 /**
@@ -188,9 +193,10 @@ export declare function parseCloudBuildData(cbwData: string): Object[];
  * optional, since only the host requirements ship.
  *
  * @param {string} conanLockData Raw JSON string of the Conan lock file
+ * @param {string} [conanLockFile] File the contents were read from
  * @returns {{ pkgList: Object[], dependencies: Object, parentComponentDependencies: string[] }}
  */
-export declare function parseConanLockData(conanLockData: string): {
+export declare function parseConanLockData(conanLockData: string, conanLockFile?: string): {
     pkgList: Object[];
     dependencies: Object;
     parentComponentDependencies: string[];

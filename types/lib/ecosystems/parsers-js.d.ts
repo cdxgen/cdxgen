@@ -161,7 +161,7 @@ export declare function yarnLockToIdentMap(lockData: string): {};
 export declare function parseYarnLock(yarnLockFile: string, parentComponent?: Object, workspacePackages?: any, workspaceSrcFiles?: Object, workspaceDirectDeps?: Object, depsWorkspaceRefs?: Object, scanRoot?: undefined): Promise<{
     pkgList: any[];
     dependenciesList: {
-        ref: string;
+        ref: any;
         dependsOn: any[];
     }[];
 }>;
@@ -200,32 +200,15 @@ export declare function stripPnpmPeerSuffix(version: string): string;
  * {@link stripPnpmPeerSuffix}.
  *
  * @param {string|object} depPkg Dependency version string or package object.
- * @param {string} relativePath Base path for resolving link/file references:
- *   the directory of the importer that declares the dependency. Without it the
- *   path is tried against the working directory, which only works when cdxgen
- *   runs from the lock file's directory.
+ * @param {string} relativePath Directory a link/file path is relative to: that
+ *   of the importer that declares the dependency, or that of the lock file for
+ *   a dependency of a locked package.
  * @param {string} [projectRoot] Directory a linked package.json must
  *   resolve inside, links included. Without it any path is read.
- * @returns {Promise<string|undefined>} The resolved published version.
+ * @returns {Promise<string|undefined>} The published version, undefined when
+ *   the package.json has none, or the path when there is no package.json to read
  */
 export declare function getVersionNumPnpm(depPkg: string | object, relativePath: string, projectRoot?: string): Promise<string | undefined>;
-/**
- * Resolve a pnpm dependency to its PURL string.
- *
- * Moved here from npmutils.js to break the npmutils ↔ parsers-js cycle.
- * Only callers are in this file.
- *
- * @param {string|object} depPkg Dependency package version or object
- * @param {string} packageName Package name
- * @param {object} gitPkgRefs Git package refs map
- * @param {string} relativePath Relative path for resolution
- * @param {string} githubServerHost GitHub server host
- * @param {object} [npmrcConfig={}] npmrc configuration
- * @param {string} [projectRoot] Directory a linked package.json must resolve
- *   inside
- * @returns {Promise<string>} Decoded PURL string
- */
-export declare function getPnpmDepPurl(depPkg: string | object, packageName: string, gitPkgRefs: object, relativePath: string, githubServerHost: string, npmrcConfig?: object, projectRoot?: string): Promise<string>;
 /**
  * Parse pnpm workspace file
  *
@@ -242,7 +225,8 @@ export declare function parsePnpmWorkspace(workspaceFile: string, scanRoot?: str
  * @param {string} packageJsonFile Path to the package.json file to parse
  * @param {string} [scanRoot] When set, the file is read only when it is a
  *   regular file that resolves inside this directory
- * @returns {Object} Object with a packages array of workspace glob patterns, or an empty object on error
+ * @returns {Object} Object with a packages array of workspace glob patterns and
+ *   an excludePackages array of the negated ones, or an empty object on error
  */
 export declare function parseYarnWorkspace(packageJsonFile: string, scanRoot?: string): Object;
 /**
