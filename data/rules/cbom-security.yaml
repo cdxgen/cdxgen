@@ -636,8 +636,8 @@
     }
 
 - id: CBC-009
-  name: "Certificate a strict parser refuses or no reader could parse"
-  description: "The certificate carries cdx:crypto:parseIssues, so a strict parser (Go, rustls and BoringSSL-based clients refuse what OpenSSL still reads), or cdx:crypto:certificateReadable is false and no reader could parse the entry at all. The inventory lists it, but TLS clients built on a strict stack will not accept it."
+  name: "Certificate with an encoding or key defect, or one no reader could parse"
+  description: "The certificate carries cdx:crypto:parseIssues, or cdx:crypto:certificateReadable is false and no reader could parse the entry at all. For most codes a strict parser (Go, rustls and BoringSSL-based clients refuse what OpenSSL still reads) refuses the certificate, so TLS clients built on a strict stack will not accept it. The code invalid-public-key also covers keys such a parser does not check, for example an X25519 or ML-KEM key of the wrong length: the certificate then parses, but its key cannot be used. A certificate whose only codes are low-order-public-key or zero-public-key is well formed and is reported by CBC-014 instead."
   severity: low
   category: cbom-compliance
   dry-run-support: full
@@ -645,7 +645,7 @@
     components[
       cryptoProperties.assetType = 'certificate'
       and (
-        $length($safeStr($prop($, 'cdx:crypto:parseIssues'))) > 0
+        $count($propList($, 'cdx:crypto:parseIssues')[$not($ in ['low-order-public-key', 'zero-public-key'])]) > 0
         or $safeStr($prop($, 'cdx:crypto:certificateReadable')) = 'false'
       )
     ]
@@ -653,8 +653,8 @@
     {
       "bomRef": $firstNonEmpty($."bom-ref", bom.serialNumber)
     }
-  message: "Certificate '{{ name }}' {{ $safeStr($prop($, 'cdx:crypto:certificateReadable')) = 'false' ? 'could not be parsed' : 'is refused by strict parsers' }} ({{ $firstNonEmpty($prop($, 'cdx:crypto:parseIssues'), 'malformed-encoding') }})"
-  mitigation: "Re-issue the certificate with a conformant encoding, or confirm that every client that must trust it accepts it."
+  message: "Certificate '{{ name }}' {{ $safeStr($prop($, 'cdx:crypto:certificateReadable')) = 'false' ? 'could not be parsed' : $propList($, 'cdx:crypto:parseIssues') = ['invalid-public-key'] ? 'carries an invalid public key' : 'is refused by strict parsers' }} ({{ $firstNonEmpty($prop($, 'cdx:crypto:parseIssues'), 'malformed-encoding') }})"
+  mitigation: "Re-issue the certificate with a conformant encoding and a valid key, or confirm that every client that must trust it accepts it."
   evidence: |
     {
       "parseIssues": $prop($, 'cdx:crypto:parseIssues'),
@@ -937,6 +937,48 @@
       "authorityKeyId": $prop($, 'cdx:crypto:authorityKeyId'),
       "issuerSpkiSha256": properties[name = 'cdx:crypto:issuerSpkiSha256' or name = 'cdx:crypto:unverifiedIssuerSpkiSha256'].value,
       "subject": cryptoProperties.certificateProperties.subjectName
+    }
+
+# A key that decodes but gives no security: an X25519, X448, Ed25519 or Ed448
+# point of small order (RFC 7748 section 7 describes the constant shared
+# secret), an ML-DSA key whose t1 is zero or an ML-KEM key whose t is zero.
+# The code is on the public-key component when a key file holds the key, and
+# on the certificate when a certificate holds it. The finding belongs to the
+# key, so a certificate is reported only when no reported public-key component
+# has its SPKI SHA-256.
+- id: CBC-014
+  name: "Public key that gives no security"
+  description: "The key decodes, but it is a point of small order (low-order-public-key) or its polynomial vector is all zero (zero-public-key). Anyone can compute a secret shared with it or write a signature that verifies under it, without a private key. Parsers accept such a key. It comes from a broken generator, a zeroed buffer or someone who planted it."
+  severity: high
+  category: cbom-security
+  dry-run-support: full
+  standards:
+    nist-800-53:
+      - "SC-12 Cryptographic Key Establishment and Management"
+      - "SC-13 Cryptographic Protection"
+  condition: |
+    (
+      $broken := components[
+        cryptoProperties.assetType in ['certificate', 'related-crypto-material']
+        and $count($propList($, 'cdx:crypto:parseIssues')[$ in ['low-order-public-key', 'zero-public-key']]) > 0
+      ];
+      $keySpkis := $broken[cryptoProperties.assetType = 'related-crypto-material'].properties[name = 'cdx:crypto:spkiSha256'].value;
+      $broken[
+        cryptoProperties.assetType = 'related-crypto-material'
+        or $not($prop($, 'cdx:crypto:spkiSha256') in $keySpkis)
+      ]
+    )
+  location: |
+    {
+      "bomRef": $firstNonEmpty($."bom-ref", bom.serialNumber)
+    }
+  message: "{{ cryptoProperties.assetType = 'certificate' ? 'The public key of certificate' : 'Public key' }} '{{ name }}' {{ $listContains($propList($, 'cdx:crypto:parseIssues'), 'zero-public-key') ? 'is all zero' : 'is a point of small order' }}, so it protects nothing"
+  mitigation: "Stop trusting the key, revoke the certificates that carry it, generate a new key pair and find out how the old one was made."
+  evidence: |
+    {
+      "parseIssues": $prop($, 'cdx:crypto:parseIssues'),
+      "spkiSha256": $prop($, 'cdx:crypto:spkiSha256'),
+      "locations": evidence.occurrences[[0..4]].location
     }
 
 # TLS key-exchange group configuration, read from nginx, Apache, openssl.cnf
