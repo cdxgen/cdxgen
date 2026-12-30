@@ -369,7 +369,7 @@ npm ci --ignore-scripts
 cdxgen -t js --deep --no-install-deps -o bom.json .
 ```
 
-[blint](https://github.com/owasp-dep-scan/blint) reads the programs. Install it with `pip install blint`, set `BLINT_CMD` when it is not on the `PATH`, or use the cdxgen container image. cdxgen reads the archives and the text files itself. Without blint it still lists those, and one warning says how many programs were not read.
+The programs are read only when the project type `binary` is named as well, as in `cdxgen -t js -t binary --deep`, because this can add a minute or more to a scan. [blint](https://github.com/owasp-dep-scan/blint) reads them. Install it with `pip install blint`, set `BLINT_CMD` when it is not on the `PATH`, or use the cdxgen container image. cdxgen reads the archives and the text files itself, without `-t binary` and without blint. When `-t binary` is passed and blint is missing, one warning says how many programs were not read.
 
 Each added component has a `cdx:npm:bundledIn` property with the purl of the npm package that ships it, and that npm package depends on it in the `dependencies` of the BOM. The occurrences in its evidence are the files that hold it. Two versions of a module in two programs are two components. A component that is in the BOM already is not listed again and only gains the property.
 
@@ -377,7 +377,7 @@ An added component has the scope of the npm package that ships it. Packages with
 
 What a program states about itself counts for more than a CycloneDX document beside it. When every Go program of a package names its modules, the Go modules that only the document lists are left out. When the document lists a declared dependency of the package, it describes the installed dependencies, and its npm packages are left out.
 
-A program that was packed, for example with UPX, says nothing about its contents until it is unpacked, which neither blint nor cdxgen does. The BOM does not mark such programs. When a package has one, or one that blint could not read, all Go modules of its document are listed.
+A program that was packed, for example with UPX, says nothing about its contents until it is unpacked, which neither blint nor cdxgen does. The BOM does not mark such programs. When a package has one, or one that was not read, all Go modules of its document are listed.
 
 Everything the installed package holds is read, because all of it was shipped. That includes programs and archives in folders for tests, examples and documentation. `--exclude "**/test/**"` leaves them out, together with everything else below folders of that name.
 
