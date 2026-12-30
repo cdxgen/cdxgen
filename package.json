@@ -190,7 +190,11 @@
       "iconv-lite": "0.7.2",
       "yargs": "18.2.1",
       "type-detect": "4.1.0",
-      "on-finished": "2.4.1"
+      "on-finished": "2.4.1",
+      "glob": "15.0.11",
+      "minimatch": "11.0.28",
+      "parse5": "8.1.1",
+      "css-what": "8.1.0"
     },
     "onlyBuiltDependencies": [
       "@biomejs/biome"
