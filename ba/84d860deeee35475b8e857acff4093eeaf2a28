@@ -1,0 +1,23 @@
+lib/core/terminalFeatures.js
+  s_f7d8846c4f9450::t_849fef62ad896c 249,307,309-310,313
+lib/core/terminalSignals.js
+  s_f7d8846c4f9450::t_72b74838ddcc62 1-73
+lib/core/ui.js
+  s_f7d8846c4f9450::t_0c58be3d4f19fe 33-39,56-58,281-283,522,547-548,551-565,583-586,588-644,652-653,655,667-668,670,1039
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "ba84d860deeee35475b8e857acff4093eeaf2a28",
+  "prompts": {},
+  "sessions": {
+    "s_f7d8846c4f9450": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "dbf9933d-6514-47ef-803e-9bdfda901b5d",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
