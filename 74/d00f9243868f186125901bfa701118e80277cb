@@ -1,0 +1,39 @@
+docs/PROJECT_TYPES.md
+  s_9442979b2ee947::t_ca051b2cb206b3 131
+lib/cli/managedBom.js
+  s_9442979b2ee947::t_d6a82ca5264f7f 17,78-79,85,3134-3136,3145-3147,3149,3152-3153,3155-3157,3161-3173,3175-3185,4152-4156
+lib/cli/managedBomDotnet.poku.js
+  s_9442979b2ee947::t_310502df13f90f 184-191,193,218-304
+lib/ecosystems/parsers-dotnet.js
+  s_9442979b2ee947::t_21e8b54baa5e95 8-9,35,47-48,957,998-999,1176,1223,1282-1286,1483-1545,1551-1557,1559,1563-1572,1581-1588,1597,1655,1737-1738,1744,1754,1876-1931,2003-2010,2012,2019-2024,2037-2182,2205,2229-2234,2243-2255,2260-2261,2267-2275,2307,2309,2311,2327-2383,2386-2388,2394-2396,2402-2409,2667-2669,2673,2684-2707,2709-2713,2718,2720-2721,2726,2728-2729,2734,2737-2749,2959-3066,3068-3089,3094-3096,3098,3103-3104,3108-3113,3115-3117,3122-3124,3134,3140-3145
+lib/ecosystems/parsers-dotnet.poku.js
+  s_9442979b2ee947::t_916570f32c111e 23-24,35,2707-2714,2717,2721,2743,2753-2766,2770-2771,2773-2778,3013-3739
+lib/inventory/dotnetRestore.js
+  s_9442979b2ee947::t_a35a43f4241fd2 1-65
+types/lib/cli/managedBom.d.ts.map
+  s_9442979b2ee947::t_4c989dc4163fff 1
+types/lib/ecosystems/parsers-dotnet.d.ts
+  s_9442979b2ee947::t_ee4a4a84a2284b 1-2,158,195-196,200,203,242-258,260-267,272-274,276,279-281
+types/lib/ecosystems/parsers-dotnet.d.ts.map
+  s_9442979b2ee947::t_565680e20c9192 1
+types/lib/inventory/dotnetRestore.d.ts
+  s_9442979b2ee947::t_1409cf69aef85a 1-23
+types/lib/inventory/dotnetRestore.d.ts.map
+  s_9442979b2ee947::t_24a6069607cc7a 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "74d00f9243868f186125901bfa701118e80277cb",
+  "prompts": {},
+  "sessions": {
+    "s_9442979b2ee947": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "04a6509b-50cc-45c1-b333-72366e66caa9",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
