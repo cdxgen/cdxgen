@@ -145,7 +145,7 @@ _*Footnotes:*_
 
 ## Programs and archives in npm packages
 
-For a JavaScript project with an installed `node_modules`, `--deep` also lists the Go modules, NuGet packages, crates and Maven packages inside the programs and Java archives that npm packages ship. It works with npm, pnpm, Yarn and Bun. See [Code inside npm packages](ADVANCED.md#code-inside-npm-packages) for what is read, and for `--bundled-components` and `--no-bundled-components`, which switch it on and off whatever `--deep` says.
+For a JavaScript project with an installed `node_modules`, `--deep` also lists the Go modules, NuGet packages, crates and Maven packages inside the programs and Java archives that npm packages ship. It works with npm, pnpm, Yarn and Bun. blint has to be installed for the programs. See [Code inside npm packages](ADVANCED.md#code-inside-npm-packages) for what is read, and for `--bundled-components` and `--no-bundled-components`, which switch it on and off whatever `--deep` says.
 
 ## Minified JavaScript
 

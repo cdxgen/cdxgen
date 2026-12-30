@@ -522,7 +522,7 @@ const args = _yargs
   .option("bundled-components", {
     type: "boolean",
     description:
-      "List the Go modules, NuGet packages, crates and Java archives that installed npm packages carry in compiled programs and archives. Defaults to the value of --deep. Pass --no-bundled-components to leave them out of a --deep scan.",
+      "List the Go modules, NuGet packages, crates and Java archives that installed npm packages carry in compiled programs and archives. The programs are read with blint. Defaults to the value of --deep. Pass --no-bundled-components to leave them out of a --deep scan.",
   })
   .option("generate-key-and-sign", {
     type: "boolean",
