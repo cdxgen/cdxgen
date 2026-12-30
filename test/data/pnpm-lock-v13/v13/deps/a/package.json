@@ -1,0 +1,13 @@
+{
+  "name": "a",
+  "version": "1.0.0",
+  "dependencies": {
+    "b": "file:../b",
+    "linked": "link:../linked",
+    "renamed": "file:../@scope/c(1)"
+  },
+  "peerDependencies": {
+    "@org/noversion": "*",
+    "member": "*"
+  }
+}

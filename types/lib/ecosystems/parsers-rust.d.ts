@@ -63,9 +63,10 @@ export declare function parseCargoManifestDependencyData(cargoTomlFile: string, 
  * array of objects mapping each package purl to the purls it directly depends on.
  *
  * @param {string} cargoLockData Raw TOML string contents of a Cargo.lock file
+ * @param {string} [cargoLockFile] File the contents were read from
  * @returns {Object[]} Array of dependency relationship objects with ref and dependsOn fields
  */
-export declare function parseCargoDependencyData(cargoLockData: string): Object[];
+export declare function parseCargoDependencyData(cargoLockData: string, cargoLockFile?: string): Object[];
 /**
  * Normalize a cargo dependency kind to the vocabulary used by the cargo
  * manifest parsers.

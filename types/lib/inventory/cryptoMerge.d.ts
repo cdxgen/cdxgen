@@ -36,6 +36,31 @@ export declare function downgradeTagverFunctions(cryptoFunctions: string[]): {
  */
 export declare function unionOccurrences(occurrences: Object[]): Object[];
 /**
+ * Split a `<file>:<line>:<column>` location. The line and the column are
+ * undefined where the location does not state them.
+ *
+ * @param {string} location a `cdx:crypto:sourceLocation` value
+ * @returns {{file: string, line: string|undefined, column: string|undefined}} its parts
+ */
+export declare function parseSourceLocation(location: string): {
+    file: string;
+    line: string | undefined;
+    column: string | undefined;
+};
+/**
+ * Merge the properties of a second sighting of an asset into the first. This
+ * is the one definition of which properties repeat, for every merge of crypto
+ * components: a repeatable property keeps each distinct value, a list property
+ * joins its entries, and any other property keeps the value of the first. A
+ * place stated with and without its column is listed once, with the column.
+ * It runs while the evidence of the two is still separate.
+ *
+ * @param {object} existing component that stays, changed in place
+ * @param {object} incoming component whose properties are added
+ * @returns {void}
+ */
+export declare function mergeCryptoProperties(existing: object, incoming: object): void;
+/**
  * Add the crypto components one analyzer found to those already known. An
  * asset both name keeps one component, with the lines and the properties of
  * both. What is known about the algorithm, and about a line, stays as it is.
