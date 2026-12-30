@@ -144,150 +144,163 @@ These advisories have no CVE identifiers.
 
 ### Go: trivy, golem, trustinspector and safer-exec
 
-`govulncheck` found 140 advisories whose vulnerable functions are present in the binaries: 136 in trivy (0.68.2), 31 in golem, 48 in trustinspector and 32 in the safer-exec runtime for Linux. golem, trivy and trustinspector are built with Go 1.25.11, and safer-exec with Go 1.26.4. A function that is present is not always called by the tool. The Linux, macOS and Windows builds were compared, and the differences are marked.
+The Go version and module versions recorded in the binaries match 151 advisories in the Go vulnerability database: 147 for trivy (0.68.2), 31 for golem, 48 for trustinspector and 32 for the safer-exec runtime for Linux. golem, trivy and trustinspector are built with Go 1.25.11, and safer-exec with Go 1.26.4.
 
-| CVE or advisory | Package | Fixed in | Tools | Summary |
-| --- | --- | --- | --- | --- |
-| CVE-2026-111943 | Go standard library | 1.26.10 | golem, safer-exec, trivy, trustinspector | Distrust compromised intermediate certificates in crypto/x509 |
-| CVE-2026-33818 | Go standard library | 1.25.13 | golem, safer-exec, trivy, trustinspector | Enforce maximum recursion depth in encoding/asn1 |
-| CVE-2026-39821 | Go standard library | 1.25.13 | golem, safer-exec, trivy, trustinspector | Invoking failure to reject ASCII-only Punycode-encoded labels in golang.org/x/net/idna |
-| CVE-2026-39822 | Go standard library | 1.25.12 | golem, safer-exec, trivy, trustinspector | Root escape via symlink plus trailing slash in os |
-| CVE-2026-42505 | Go standard library | 1.25.12 | golem, safer-exec, trivy, trustinspector | Invoking Encrypted Client Hello privacy leak in crypto/tls |
-| CVE-2026-56853 | Go standard library | 1.25.13 | golem, safer-exec, trivy, trustinspector | Apply ReadHeaderTimeout when doing unencrypted HTTP/2 check in net/http |
-| CVE-2026-56857 | Go standard library | 1.26.9 | golem, trivy, trustinspector | Root.Mkdir(All) can follow junctions out of the root on Windows in os |
-| CVE-2026-56858 | Go standard library | 1.25.13 | golem, safer-exec, trivy, trustinspector | Fix Javascript regexp context tracking in html/template |
-| CVE-2026-56859 | Go standard library | 1.25.13 | golem, safer-exec, trivy, trustinspector | Add recursion depth guard during decode in encoding/xml |
-| CVE-2026-56860 | Go standard library | 1.25.13 | golem, safer-exec, trivy, trustinspector | Avoid quadratic complexity in resolvePath in net/url |
-| CVE-2026-56862 | Go standard library | 1.25.13 | golem, safer-exec, trivy, trustinspector | Limit handshake messages we are willing to accept post-handshake in crypto/tls |
-| CVE-2026-56866 | Go standard library | 1.26.9 | golem, safer-exec, trivy, trustinspector | HTTP/1 client connection desynchronization after CONNECT rejection in net/http |
-| CVE-2026-78659 | Go standard library | 1.26.9 | golem, safer-exec, trivy, trustinspector | HTTP/2 server memory exhaustion due to Trailer headers in net/http |
-| CVE-2026-78660 | Go standard library | 1.26.9 | golem, safer-exec, trivy, trustinspector | HTTP/2 transport accepts malformed framing-related headers in net/http |
-| CVE-2026-78663 | Go standard library | 1.26.9 | golem, safer-exec, trivy, trustinspector | Double flow control refund on HTTP/2 server streams in net/http |
-| CVE-2026-78667 | Go standard library | 1.26.9 | golem, safer-exec, trivy, trustinspector | Lack of limit on size of parsed Range headers in net/http |
-| CVE-2026-78669 | Go standard library | 1.26.9 | golem, safer-exec, trivy, trustinspector | Excessive CPU consumption from repeated initial window changes in net/http |
-| CVE-2026-94439 | Go standard library | 1.26.9 | golem, safer-exec, trivy, trustinspector | HTTP/1 server connection desynchronization after 2xx CONNECT response in net/http |
-| CVE-2026-94440 | Go standard library | 1.26.9 | golem, safer-exec, trivy, trustinspector | Memory limit bypass when parsing MIME headers in net/textproto, mime/multipart |
-| CVE-2026-94448 | Go standard library | 1.26.9 | golem, safer-exec, trivy, trustinspector | Reset context tracking on consecutive template expressions in html/template |
-| CVE-2026-97030 | Go standard library | 1.26.9 | golem, safer-exec, trivy, trustinspector | Recognize yield as regexp preceder keyword in html/template |
-| CVE-2026-97031 | Go standard library | 1.26.9 | golem, safer-exec, trivy, trustinspector | Reject malformed ECH outer extension references in crypto/tls |
-| CVE-2026-97032 | Go standard library | 1.26.9 | golem, safer-exec, trivy, trustinspector | HTTP/2 server crash due to HPACK encoder race in net/http |
-| CVE-2026-97044 | Go standard library | 1.26.12 | golem, safer-exec, trivy, trustinspector | Excessive CPU consumption in IDNA processing in net/http |
-| CVE-2026-97047 | Go standard library | 1.26.12 | golem, safer-exec, trivy, trustinspector | Excessive CPU usage in ReverseProxy when forwarding many trailers in net/http/httputil |
-| CVE-2026-97048 | Go standard library | 1.26.12 | golem, safer-exec, trivy, trustinspector | Excessive allocations in media type parsing in net/http, net/http/httputil, and mime/multipart |
-| CVE-2026-97049 | Go standard library | 1.26.12 | golem, safer-exec, trivy, trustinspector | Small field names can pin large Content-Disposition headers in memory in mime/multipart |
-| CVE-2026-97053 | Go standard library | 1.26.12 | golem, safer-exec, trivy, trustinspector | HTTPS proxy HTTP/2 connection pooled under target authority in net/http |
-| CVE-2026-97054 | Go standard library | 1.26.11 | golem, safer-exec, trivy, trustinspector | HTTP/1 server crash due to MaxBytesReader header race in net/http |
-| CVE-2026-54448 | github.com/aquasecurity/trivy | 0.71.0 | trivy | Trivy: Helm chart tar bomb causes OOM via unbounded io.ReadAll in parser in github.com/aquasecurity/trivy |
-| CVE-2026-55092 | github.com/aquasecurity/trivy | 0.71.1 | trivy | Path traversal via crafted vulnerability database or other downloaded artifacts in github.com/aquasecurity/trivy |
-| CVE-2026-63328 | github.com/aquasecurity/trivy | 0.72.0 | trivy | Trivy Plugin Manager has Path Traversal that Allows Arbitrary File Write in github.com/aquasecurity/trivy |
-| CVE-2026-10722 | github.com/cilium/ebpf | 0.22.0 | safer-exec | Integer overflow in BTF parsing in github.com/cilium/ebpf |
-| CVE-2026-46680 | github.com/containerd/containerd | none | trivy | containerd user ID handling bypass allows runAsNonRoot evasion in github.com/containerd/containerd |
-| CVE-2026-47262 | github.com/containerd/containerd | none | trivy | containerd image-triggered runtime DoS via unbounded group parsing in github.com/containerd/containerd |
-| CVE-2026-50195 | github.com/containerd/containerd | none | trivy | CRI checkpoint import allows local image tag poisoning in github.com/containerd/containerd/v2 |
-| CVE-2026-53488 | github.com/containerd/containerd | none | trivy | containerd CRI , image-config `LABEL` flows to restart-monitor `binary://` logger: host-root command execution from an image pull in github.com/containerd/containerd |
-| CVE-2026-53489 | github.com/containerd/containerd | none | trivy | Arbitrary host CRI log file read via symlink following in CRI checkpoint restore in github.com/containerd/containerd/v2 |
-| CVE-2026-53492 | github.com/containerd/containerd | none | trivy | CRI checkpoint restore CDI annotation smuggling in github.com/containerd/containerd/v2 |
-| CVE-2026-53493 | github.com/containerd/containerd | none | trivy | Containerd has image-pull DoS via crafted OCI index graph amplification in github.com/containerd/containerd |
-| CVE-2026-53495 | github.com/containerd/containerd | none | trivy | containerd: CRI ExecSync Goroutine Leak Leads to Node-Level Denial of Service in github.com/containerd/containerd |
-| CVE-2026-95837 | github.com/containerd/containerd | none | trivy | Checkpoint restore bypasses destination security context in github.com/containerd/containerd/v2 |
-| CVE-2026-95838 | github.com/containerd/containerd | none | trivy | containerd: Unpack DoS via repeated opaque whiteouts in github.com/containerd/containerd |
-| CVE-2026-95839 | github.com/containerd/containerd | none | trivy | containerd image-triggered daemon crash via malformed digest in subject-annotated descriptor in github.com/containerd/containerd/v2 |
-| CVE-2025-15558 | github.com/docker/cli | 29.2.0+incompatible | trivy | Docker CLI Plugins: Uncontrolled Search Path Element Leads to Local Privilege Escalation on Windows in github.com/docker/cli |
-| CVE-2026-85747 | github.com/docker/distribution | 2.8.4-0.20260923142519-db037680f2ac+incompatible | trivy | Distribution: Client does not verify returned content against requested digest in github.com/distribution/distribution |
-| CVE-2026-33997 | github.com/docker/docker | none | trivy | Moby has an Off-by-one error in its plugin privilege validation in github.com/docker/docker |
-| CVE-2026-34040 | github.com/docker/docker | none | trivy | Moby has AuthZ plugin bypass when provided oversized request bodies in github.com/docker/docker |
-| CVE-2026-41567 | github.com/docker/docker | none | trivy | Docker: 'PUT /containers/{id}/archive' executes container binary on the host in github.com/docker/docker |
-| CVE-2026-41568 | github.com/docker/docker | none | trivy | Race condition in 'docker cp' in github.com/docker/docker allows creation of arbitrary files |
-| CVE-2026-42306 | github.com/docker/docker | none | trivy | Race condition in 'docker cp' in github.com/docker/docker allows bind mount redirection |
-| CVE-2026-92542 | github.com/docker/docker | none | trivy (Linux) | Moby allows unprivileged local users to inject frames into encrypted Swarm overlay networks in github.com/docker/docker |
-| GHSA-3fxj-6jh8-hvhx | github.com/go-chi/chi/v5 | 5.3.0 | trivy | Chi has an IP spoofing vulnerability in middleware.RealIP in github.com/go-chi/chi |
-| GHSA-9g5q-2w5x-hmxf | github.com/go-chi/chi/v5 | 5.3.0 | trivy | Chi Middleware vulnerable to IP spoofing via X-Forwarded-For header in github.com/go-chi/chi |
-| GHSA-mqqf-5wvp-8fh8 | github.com/go-chi/chi/v5 | 5.2.4 | trivy | Open redirect vulnerability in the RedirectSlashes middleware in github.com/go-chi/chi |
-| GHSA-rjr7-jggh-pgcp | github.com/go-chi/chi/v5 | 5.3.0 | trivy | Chi's RealIP Middleware allows IP spoofing via unvalidated X-Forwarded-For header in github.com/go-chi/chi |
-| GHSA-rqrp-8cg2-5958 | github.com/go-chi/chi/v5 | 5.5.0 | trivy | Route context mutation in SupressNotFound middleware in github.com/go-chi/chi |
-| CVE-2026-44740 | github.com/go-git/go-billy/v5 | 5.9.0 | trivy | Go-billy: Symlink resolution lack of cycle detection leads to infinite loop in github.com/go-git/go-billy |
-| CVE-2026-44973 | github.com/go-git/go-billy/v5 | 5.9.0 | trivy | Go-billy has path traversal vulnerabilities in github.com/go-git/go-billy |
-| CVE-2026-25934 | github.com/go-git/go-git/v5 | 5.16.5 | trivy | Improper verification of data integrity values for .idx and .pack files in github.com/go-git/go-git |
-| CVE-2026-33762 | github.com/go-git/go-git/v5 | 5.17.1 | trivy | Missing validation decoding Index v4 files leads to panic in github.com/go-git/go-git |
-| CVE-2026-34165 | github.com/go-git/go-git/v5 | 5.17.1 | trivy | Maliciously crafted idx file can cause asymmetric memory consumption in github.com/go-git/go-git |
-| CVE-2026-41506 | github.com/go-git/go-git/v5 | 5.18.0 | trivy | Go-git: Credential leak via cross-host redirect in smart HTTP transport in github.com/go-git/go-git |
-| CVE-2026-45022 | github.com/go-git/go-git/v5 | 5.19.0 | trivy | Go-git: Improper parsing of specially crafted objects may lead to inconsistent interpretation in github.com/go-git/go-git |
-| CVE-2026-45570 | github.com/go-git/go-git/v5 | 5.19.1 | trivy | Improper single-quote escaping in go-git SSH transport in github.com/go-git/go-git |
-| CVE-2026-45571 | github.com/go-git/go-git/v5 | 5.19.1 | trivy | Go-git: Crafted repositories may modify main and submodule .git directories in github.com/go-git/go-git |
-| CVE-2026-71556 | github.com/go-git/go-git/v5 | 5.19.2 | trivy | Worktree operations may follow symlinks in github.com/go-git/go-git |
-| CVE-2026-71557 | github.com/go-git/go-git/v5 | 5.19.2 | trivy | Path traversal via crafted reference names in github.com/go-git/go-git |
-| GHSA-w5pp-99ch-qj29 | github.com/go-git/go-git/v5 | 5.19.1 | trivy | Go-git: Malformed Git object data may cause panics or resource exhaustion in github.com/go-git/go-git |
-| CVE-2026-34986 | github.com/go-jose/go-jose/v4 | 4.1.4 | trivy | Go JOSE Panics in JWE decryption in github.com/go-jose/go-jose |
-| GHSA-4w3g-jfj2-cw2q | github.com/go-jose/go-jose/v4 | 4.1.5 | trivy | Panic during CBC-HMAC processing in github.com/go-jose/go-jose |
-| GHSA-6mp9-8xrw-74r4 | github.com/go-jose/go-jose/v4 | 4.1.5 | trivy | Panics in JSON parsing and CBC-HMAC processing in github.com/go-jose/go-jose |
-| GHSA-mgcc-cww5-fp2q | github.com/go-jose/go-jose/v4 | 4.1.6 | trivy | Denial of service when parsing JWKs with RSA keys in github.com/go-jose/go-jose |
-| GHSA-vvm8-gf78-28g4 | github.com/go-jose/go-jose/v4 | 4.1.5 | trivy | Stack exhaustion when parsing deeply nested JSON in github.com/go-jose/go-jose |
-| CVE-2026-116591 | github.com/klauspost/compress | 1.20.2 | trivy | Panic on two-block frames in github.com/klauspost/compress |
-| GHSA-259r-337f-4rfw | github.com/klauspost/compress | 1.18.7 | trivy | OOB read in github.com/klauspost/compress/s2 |
-| CVE-2026-33747 | github.com/moby/buildkit | 0.28.1 | trivy | BuildKit's Malicious frontend can cause file escape outside of storage root in github.com/moby/buildkit |
-| CVE-2026-33748 | github.com/moby/buildkit | 0.28.1 | trivy | BuildKit Git URL subdir component can cause access to restricted files in github.com/moby/buildkit |
-| CVE-2026-61711 | github.com/moby/buildkit | 0.31.1 | trivy | BuildKit: Custom frontend could bypass Seccomp/AppArmor in github.com/moby/buildkit |
-| CVE-2026-61712 | github.com/moby/buildkit | 0.31.1 | trivy | BuildKit has a possible runtime DoS via unbounded group parsing in github.com/moby/buildkit |
-| CVE-2026-35469 | github.com/moby/spdystream | 0.5.1 | trivy | Uncontrolled resource consumption when parsing SPDY frames in github.com/moby/spdystream |
-| CVE-2026-61801 | github.com/moby/sys/user | 0.4.1 | trivy | Possible DoS via unbounded parsing of user and group database files in github.com/moby/sys/user |
-| CVE-2026-24137 | github.com/sigstore/sigstore | 1.10.4 | trivy | Sigstore legacy TUF client allows for arbitrary file writes with target cache path traversal in github.com/sigstore/sigstore |
-| CVE-2025-66564 | github.com/sigstore/timestamp-authority | none | trivy | Sigstore Timestamp Authority allocates excessive memory during request parsing in github.com/sigstore/timestamp-authority |
-| CVE-2026-39984 | github.com/sigstore/timestamp-authority | none | trivy | Sigstore Timestamp Authority has Improper Certificate Validation in verifier in github.com/sigstore/timestamp-authority |
-| CVE-2026-49835 | github.com/sigstore/timestamp-authority | none | trivy | Sigstore Timestamp Authority has OOM due to unbounded metric label cardinality in github.com/sigstore/timestamp-authority |
-| CVE-2026-2303 | go.mongodb.org/mongo-driver | 1.17.7 | trivy | Mongo-go-driver: Heap Out-of-Bounds Read in GSSAPI Error Handling in go.mongodb.org/mongo-driver |
-| CVE-2026-128086 | go.opentelemetry.io/otel | 1.47.0 | trivy | Memory allocation amplification in W3C baggage parsing in go.opentelemetry.io/otel |
-| CVE-2026-29181 | go.opentelemetry.io/otel | 1.41.0 | trivy | OpenTelemetry-Go: Multi-value baggage header extraction causes excessive allocations in go.opentelemetry.io/otel |
-| CVE-2026-24051 | go.opentelemetry.io/otel/sdk | 1.40.0 | trivy | OpenTelemetry Go SDK Vulnerable to Arbitrary Code Execution via PATH Hijacking in go.opentelemetry.io/otel/sdk |
-| CVE-2026-39883 | go.opentelemetry.io/otel/sdk | 1.43.0 | trivy | Opentelemetry-go: BSD kenv command not using absolute path enables PATH hijacking in go.opentelemetry.io/otel/sdk |
-| CVE-2026-81870 | go.opentelemetry.io/otel/sdk | 1.45.0 | trivy | OpenTelemetry-Go: Exporter config logging may leak endpoint URLs in info logs in go.opentelemetry.io/otel/exporters/otlp/otlptrace |
-| CVE-2026-128085 | go.opentelemetry.io/otel/trace | 1.47.0 | trivy | AttributeValueLengthLimit bypass via U+FFFD runes in go.opentelemetry.io/otel/sdk |
-| CVE-2025-47913 | golang.org/x/crypto | 0.43.0 | trustinspector | Potential denial of service in golang.org/x/crypto/ssh/agent |
-| CVE-2025-47914 | golang.org/x/crypto | 0.45.0 | trustinspector | Malformed constraint may cause denial of service in golang.org/x/crypto/ssh/agent |
-| CVE-2025-58181 | golang.org/x/crypto | 0.45.0 | trustinspector | Unbounded memory consumption in golang.org/x/crypto/ssh |
-| CVE-2026-39827 | golang.org/x/crypto | 0.52.0 | trivy, trustinspector | Invoking memory leak when rejecting channels can lead to DoS in golang.org/x/crypto/ssh |
-| CVE-2026-39828 | golang.org/x/crypto | 0.52.0 | trivy, trustinspector | Invoking bypass of certificate restrictions in golang.org/x/crypto/ssh |
-| CVE-2026-39829 | golang.org/x/crypto | 0.52.0 | trivy, trustinspector | Invoking pathological RSA/DSA parameters may cause DoS in golang.org/x/crypto/ssh |
-| CVE-2026-39830 | golang.org/x/crypto | 0.52.0 | trivy, trustinspector | Invoking client can cause server deadlock on unexpected responses in golang.org/x/crypto/ssh |
-| CVE-2026-39831 | golang.org/x/crypto | 0.52.0 | trivy, trustinspector | Invoking bypass of FIDO/U2F security keys physical interaction in golang.org/x/crypto/ssh |
-| CVE-2026-39832 | golang.org/x/crypto | 0.52.0 | trivy, trustinspector | Invoking agent constraints dropped when forwarding keys in golang.org/x/crypto/ssh/agent |
-| CVE-2026-39833 | golang.org/x/crypto | 0.52.0 | trivy, trustinspector | Invoking key constraints not enforced in golang.org/x/crypto/ssh/agent |
-| CVE-2026-39834 | golang.org/x/crypto | 0.52.0 | trivy, trustinspector | Invoking infinite loop on large channel writes in golang.org/x/crypto/ssh |
-| CVE-2026-39835 | golang.org/x/crypto | 0.52.0 | trivy, trustinspector | Invoking server panic during CheckHostKey/Authenticate in golang.org/x/crypto/ssh |
-| CVE-2026-42508 | golang.org/x/crypto | 0.52.0 | trivy, trustinspector | Invoking auth bypass via unenforced `@revoked` status in golang.org/x/crypto/ssh/knownhosts |
-| CVE-2026-46595 | golang.org/x/crypto | 0.52.0 | trivy | Invoking VerifiedPublicKeyCallback permissions skip enforcement in golang.org/x/crypto/ssh |
-| CVE-2026-46597 | golang.org/x/crypto | 0.52.0 | trivy, trustinspector | Invoking byte arithmetic causes underflow and panic in golang.org/x/crypto/ssh |
-| CVE-2026-46598 | golang.org/x/crypto | 0.52.0 | trivy, trustinspector | Invoking pathological inputs can lead to client panic in golang.org/x/crypto/ssh/agent |
-| CVE-2026-56854 | golang.org/x/crypto | 0.55.0 | trivy, trustinspector | Source-address critical option not enforced for non-public-key auth callbacks in golang.org/x/crypto/ssh |
-| CVE-2026-56855 | golang.org/x/crypto | 0.56.0 | trivy, trustinspector | Prevent DoS on deadlocked established channel in golang.org/x/crypto/ssh |
-| CVE-2026-78662 | golang.org/x/crypto | 0.56.0 | trivy, trustinspector | Prevent DoS on deadlocked undecided channel in golang.org/x/crypto/ssh |
-| GO-2026-5932 | golang.org/x/crypto | 0.58.1-0.20261009181718-2f1f834330b2 | trivy, trustinspector | The golang.org/x/crypto/openpgp package is unmaintained, unsafe by design, and has known security issues |
-| CVE-2026-56864 | golang.org/x/mod | 0.40.0 | golem, trivy | Ignore unrelated, unauthenticated hashes in Lookup in golang.org/x/mod/sumdb |
-| CVE-2026-56865 | golang.org/x/mod | 0.40.0 | golem, trivy | Fix transparency log tile verification bypass in golang.org/x/mod/sumdb/tlog |
-| CVE-2026-25680 | golang.org/x/net | 0.55.0 | trivy | Invoking denial of service when parsing arbitrary HTML in golang.org/x/net/html |
-| CVE-2026-25681 | golang.org/x/net | 0.55.0 | trivy | Invoking incorrect handling of character references in DOCTYPE nodes in golang.org/x/net/html |
-| CVE-2026-27136 | golang.org/x/net | 0.55.0 | trivy | Invoking duplicate attributes can cause XSS in golang.org/x/net/html |
-| CVE-2026-33814 | golang.org/x/net | 0.53.0 | trivy | Infinite loop in HTTP/2 transport when given bad SETTINGS_MAX_FRAME_SIZE in net/http/internal/http2 in golang.org/x/net |
-| CVE-2026-42502 | golang.org/x/net | 0.55.0 | trivy | Invoking incorrect handling of HTML elements in foreign content in golang.org/x/net/html |
-| CVE-2026-42506 | golang.org/x/net | 0.55.0 | trivy | Invoking incorrect handling of namespaced elements in foreign content in golang.org/x/net/html |
-| CVE-2026-46600 | golang.org/x/net | 0.56.0 | safer-exec, trivy | Parsing an invalid SVCB or HTTPS RR can panic in golang.org/x/net/dns/dnsmessage |
-| CVE-2026-78661 | golang.org/x/net | 0.62.0 | safer-exec, trivy | Avoid quadratic complexity when coalescing text nodes in html in golang.org/x/net |
-| CVE-2026-97045 | golang.org/x/net | 0.62.0 | safer-exec, trivy | Check all ancestor namespace transitions when rendering raw text in html in golang.org/x/net |
-| CVE-2026-39824 | golang.org/x/sys | 0.44.0 | trivy (Windows) | Invoking integer overflow in NewNTUnicodeString in golang.org/x/sys/windows |
-| CVE-2026-56851 | golang.org/x/text | 0.41.0 | trivy | Panic parsing crafted input in x/text/secure/precis in golang.org/x/text |
-| CVE-2026-56852 | golang.org/x/text | 0.39.0 | trivy | Infinite loop on invalid input in golang.org/x/text |
-| CVE-2026-33186 | google.golang.org/grpc | 1.79.3 | trivy | Authorization bypass in gRPC-Go via missing leading slash in :path in google.golang.org/grpc |
-| CVE-2026-84303 | google.golang.org/grpc | 1.83.1 | trivy | Bypass of xDS RBAC HTTP filter header matching in google.golang.org/grpc |
-| CVE-2026-84304 | google.golang.org/grpc | 1.83.1 | trivy | Heap Memory Exhaustion (OOM) via HTTP/2 DATA Frame Fragmentation in google.golang.org/grpc |
-| CVE-2026-84445 | google.golang.org/grpc | 1.82.2 | trivy | Server panic via missing authority or Host headers in google.golang.org/grpc |
-| GHSA-hrxh-6v49-42gf | google.golang.org/grpc | 1.82.1 | trivy | Vulnerabilities in the xDS RBAC authorization engine and the HTTP/2 transport server implementation in google.golang.org/grpc |
-| CVE-2026-35206 | helm.sh/helm/v3 | 3.20.2 | trivy | Helm Chart extraction output directory collapse via Chart.yaml name dot-segment in helm.sh/helm |
-| CVE-2026-48978 | oras.land/oras-go/v2 | 2.6.1 | trivy | Oras-go: Malicious registry can hijack Bearer token realm to exfiltrate credentials and refresh tokens in oras.land/oras-go |
-| CVE-2026-50151 | oras.land/oras-go/v2 | 2.6.1 | trivy | Oras-go: Blob upload vulnerable to credential forwarding via unvalidated Location header in oras.land/oras-go |
-| CVE-2026-50162 | oras.land/oras-go/v2 | 2.6.1 | trivy | Oras-go: File store write outside workingDir via symlink traversal in oras.land/oras-go |
-| CVE-2026-50163 | oras.land/oras-go/v2 | 2.6.2 | trivy | Hardlink path traversal during tar extraction in oras.land/oras-go |
-| CVE-2026-85731 | oras.land/oras-go/v2 | 2.6.2 | trivy | Arbitrary file write outside file.Store root via symlink-chain bypass in tar extraction (pushDir) in oras.land/oras-go |
-| CVE-2026-85732 | oras.land/oras-go/v2 | 2.6.2 | trivy | Blind SSRF via unvalidated Link header URL in pagination allows internal network probing in oras.land/oras-go |
-| GHSA-vh4v-2xq2-g5cg | oras.land/oras-go/v2 | 2.6.1 | trivy | ORAS Go forwards registry credentials across registry redirects in oras.land/oras-go |
+The published binaries are stripped, so scanners can only compare versions. To find out which vulnerable functions are really in them, the same sources were built again for linux-amd64 with their symbol tables and checked with `govulncheck`. The vulnerable functions of 97 advisories are linked into trivy, 2 into trustinspector, 1 into safer-exec and none into golem. Where an advisory names no function, any code from the affected module counts. A linked function is not always called by the tool.
+
+| CVE or advisory | Package | Fixed in | Affected version in | Function linked into | Summary |
+| --- | --- | --- | --- | --- | --- |
+| CVE-2026-111943 | Go standard library | 1.26.10 | golem, safer-exec, trivy, trustinspector | trivy | Distrust compromised intermediate certificates in crypto/x509 |
+| CVE-2026-33818 | Go standard library | 1.25.13 | golem, safer-exec, trivy, trustinspector | trivy, trustinspector | Enforce maximum recursion depth in encoding/asn1 |
+| CVE-2026-39821 | Go standard library | 1.25.13 | golem, safer-exec, trivy, trustinspector | trivy | Invoking failure to reject ASCII-only Punycode-encoded labels in golang.org/x/net/idna |
+| CVE-2026-39822 | Go standard library | 1.25.12 | golem, safer-exec, trivy, trustinspector | none | Root escape via symlink plus trailing slash in os |
+| CVE-2026-42505 | Go standard library | 1.25.12 | golem, safer-exec, trivy, trustinspector | trivy | Invoking Encrypted Client Hello privacy leak in crypto/tls |
+| CVE-2026-56853 | Go standard library | 1.25.13 | golem, safer-exec, trivy, trustinspector | trivy | Apply ReadHeaderTimeout when doing unencrypted HTTP/2 check in net/http |
+| CVE-2026-56857 | Go standard library | 1.26.9 | golem, trivy, trustinspector | none | Root.Mkdir(All) can follow junctions out of the root on Windows in os |
+| CVE-2026-56858 | Go standard library | 1.25.13 | golem, safer-exec, trivy, trustinspector | trivy | Fix Javascript regexp context tracking in html/template |
+| CVE-2026-56859 | Go standard library | 1.25.13 | golem, safer-exec, trivy, trustinspector | trivy | Add recursion depth guard during decode in encoding/xml |
+| CVE-2026-56860 | Go standard library | 1.25.13 | golem, safer-exec, trivy, trustinspector | trivy | Avoid quadratic complexity in resolvePath in net/url |
+| CVE-2026-56862 | Go standard library | 1.25.13 | golem, safer-exec, trivy, trustinspector | trivy | Limit handshake messages we are willing to accept post-handshake in crypto/tls |
+| CVE-2026-56866 | Go standard library | 1.26.9 | golem, safer-exec, trivy, trustinspector | trivy | HTTP/1 client connection desynchronization after CONNECT rejection in net/http |
+| CVE-2026-78659 | Go standard library | 1.26.9 | golem, safer-exec, trivy, trustinspector | trivy | HTTP/2 server memory exhaustion due to Trailer headers in net/http |
+| CVE-2026-78660 | Go standard library | 1.26.9 | golem, safer-exec, trivy, trustinspector | trivy | HTTP/2 transport accepts malformed framing-related headers in net/http |
+| CVE-2026-78663 | Go standard library | 1.26.9 | golem, safer-exec, trivy, trustinspector | trivy | Double flow control refund on HTTP/2 server streams in net/http |
+| CVE-2026-78667 | Go standard library | 1.26.9 | golem, safer-exec, trivy, trustinspector | none | Lack of limit on size of parsed Range headers in net/http |
+| CVE-2026-78669 | Go standard library | 1.26.9 | golem, safer-exec, trivy, trustinspector | trivy | Excessive CPU consumption from repeated initial window changes in net/http |
+| CVE-2026-94439 | Go standard library | 1.26.9 | golem, safer-exec, trivy, trustinspector | trivy | HTTP/1 server connection desynchronization after 2xx CONNECT response in net/http |
+| CVE-2026-94440 | Go standard library | 1.26.9 | golem, safer-exec, trivy, trustinspector | trivy | Memory limit bypass when parsing MIME headers in net/textproto, mime/multipart |
+| CVE-2026-94448 | Go standard library | 1.26.9 | golem, safer-exec, trivy, trustinspector | trivy | Reset context tracking on consecutive template expressions in html/template |
+| CVE-2026-97030 | Go standard library | 1.26.9 | golem, safer-exec, trivy, trustinspector | trivy | Recognize yield as regexp preceder keyword in html/template |
+| CVE-2026-97031 | Go standard library | 1.26.9 | golem, safer-exec, trivy, trustinspector | trivy | Reject malformed ECH outer extension references in crypto/tls |
+| CVE-2026-97032 | Go standard library | 1.26.9 | golem, safer-exec, trivy, trustinspector | trivy | HTTP/2 server crash due to HPACK encoder race in net/http |
+| CVE-2026-97044 | Go standard library | 1.26.12 | golem, safer-exec, trivy, trustinspector | trivy | Excessive CPU consumption in IDNA processing in net/http |
+| CVE-2026-97047 | Go standard library | 1.26.12 | golem, safer-exec, trivy, trustinspector | trivy | Excessive CPU usage in ReverseProxy when forwarding many trailers in net/http/httputil |
+| CVE-2026-97048 | Go standard library | 1.26.12 | golem, safer-exec, trivy, trustinspector | trivy | Excessive allocations in media type parsing in net/http, net/http/httputil, and mime/multipart |
+| CVE-2026-97049 | Go standard library | 1.26.12 | golem, safer-exec, trivy, trustinspector | trivy | Small field names can pin large Content-Disposition headers in memory in mime/multipart |
+| CVE-2026-97053 | Go standard library | 1.26.12 | golem, safer-exec, trivy, trustinspector | trivy | HTTPS proxy HTTP/2 connection pooled under target authority in net/http |
+| CVE-2026-97054 | Go standard library | 1.26.11 | golem, safer-exec, trivy, trustinspector | trivy | HTTP/1 server crash due to MaxBytesReader header race in net/http |
+| CVE-2026-54448 | github.com/aquasecurity/trivy | 0.71.0 | trivy | trivy | Trivy: Helm chart tar bomb causes OOM via unbounded io.ReadAll in parser in github.com/aquasecurity/trivy |
+| CVE-2026-55092 | github.com/aquasecurity/trivy | 0.71.1 | trivy | trivy | Path traversal via crafted vulnerability database or other downloaded artifacts in github.com/aquasecurity/trivy |
+| CVE-2026-63328 | github.com/aquasecurity/trivy | 0.72.0 | trivy | trivy | Trivy Plugin Manager has Path Traversal that Allows Arbitrary File Write in github.com/aquasecurity/trivy |
+| GHSA-xmrv-pmrh-hhx2 | github.com/aws/aws-sdk-go-v2/service/s3 | 1.97.3 | trivy | trivy | DoS due to Panic in AWS SDK for Go v2 SDK EventStream Decoder in github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream |
+| CVE-2026-10722 | github.com/cilium/ebpf | 0.22.0 | safer-exec | safer-exec | Integer overflow in BTF parsing in github.com/cilium/ebpf |
+| CVE-2026-1229 | github.com/cloudflare/circl | 1.6.3 | trivy | trivy | CIRCL has an incorrect calculation in secp384r1 CombinedMult in github.com/cloudflare/circl |
+| CVE-2026-46680 | github.com/containerd/containerd | none | trivy | trivy | containerd user ID handling bypass allows runAsNonRoot evasion in github.com/containerd/containerd |
+| CVE-2026-47262 | github.com/containerd/containerd | none | trivy | trivy | containerd image-triggered runtime DoS via unbounded group parsing in github.com/containerd/containerd |
+| CVE-2026-50195 | github.com/containerd/containerd | none | trivy | none | CRI checkpoint import allows local image tag poisoning in github.com/containerd/containerd/v2 |
+| CVE-2026-53488 | github.com/containerd/containerd | none | trivy | trivy | containerd CRI , image-config `LABEL` flows to restart-monitor `binary://` logger: host-root command execution from an image pull in github.com/containerd/containerd |
+| CVE-2026-53489 | github.com/containerd/containerd | none | trivy | none | Arbitrary host CRI log file read via symlink following in CRI checkpoint restore in github.com/containerd/containerd/v2 |
+| CVE-2026-53492 | github.com/containerd/containerd | none | trivy | none | CRI checkpoint restore CDI annotation smuggling in github.com/containerd/containerd/v2 |
+| CVE-2026-53493 | github.com/containerd/containerd | none | trivy | trivy | Containerd has image-pull DoS via crafted OCI index graph amplification in github.com/containerd/containerd |
+| CVE-2026-53495 | github.com/containerd/containerd | none | trivy | trivy | containerd: CRI ExecSync Goroutine Leak Leads to Node-Level Denial of Service in github.com/containerd/containerd |
+| CVE-2026-95837 | github.com/containerd/containerd | none | trivy | none | Checkpoint restore bypasses destination security context in github.com/containerd/containerd/v2 |
+| CVE-2026-95838 | github.com/containerd/containerd | none | trivy | trivy | containerd: Unpack DoS via repeated opaque whiteouts in github.com/containerd/containerd |
+| CVE-2026-95839 | github.com/containerd/containerd | none | trivy | trivy | containerd image-triggered daemon crash via malformed digest in subject-annotated descriptor in github.com/containerd/containerd/v2 |
+| CVE-2025-15558 | github.com/docker/cli | 29.2.0+incompatible | trivy | none | Docker CLI Plugins: Uncontrolled Search Path Element Leads to Local Privilege Escalation on Windows in github.com/docker/cli |
+| CVE-2026-85747 | github.com/docker/distribution | 2.8.4-0.20260923142519-db037680f2ac+incompatible | trivy | none | Distribution: Client does not verify returned content against requested digest in github.com/distribution/distribution |
+| CVE-2026-33997 | github.com/docker/docker | none | trivy | none | Moby has an Off-by-one error in its plugin privilege validation in github.com/docker/docker |
+| CVE-2026-34040 | github.com/docker/docker | none | trivy | none | Moby has AuthZ plugin bypass when provided oversized request bodies in github.com/docker/docker |
+| CVE-2026-41567 | github.com/docker/docker | none | trivy | none | Docker: 'PUT /containers/{id}/archive' executes container binary on the host in github.com/docker/docker |
+| CVE-2026-41568 | github.com/docker/docker | none | trivy | none | Race condition in 'docker cp' in github.com/docker/docker allows creation of arbitrary files |
+| CVE-2026-42306 | github.com/docker/docker | none | trivy | none | Race condition in 'docker cp' in github.com/docker/docker allows bind mount redirection |
+| CVE-2026-92542 | github.com/docker/docker | none | trivy (Linux) | none | Moby allows unprivileged local users to inject frames into encrypted Swarm overlay networks in github.com/docker/docker |
+| GHSA-3fxj-6jh8-hvhx | github.com/go-chi/chi/v5 | 5.3.0 | trivy | none | Chi has an IP spoofing vulnerability in middleware.RealIP in github.com/go-chi/chi |
+| GHSA-9g5q-2w5x-hmxf | github.com/go-chi/chi/v5 | 5.3.0 | trivy | none | Chi Middleware vulnerable to IP spoofing via X-Forwarded-For header in github.com/go-chi/chi |
+| GHSA-mqqf-5wvp-8fh8 | github.com/go-chi/chi/v5 | 5.2.4 | trivy | none | Open redirect vulnerability in the RedirectSlashes middleware in github.com/go-chi/chi |
+| GHSA-rjr7-jggh-pgcp | github.com/go-chi/chi/v5 | 5.3.0 | trivy | none | Chi's RealIP Middleware allows IP spoofing via unvalidated X-Forwarded-For header in github.com/go-chi/chi |
+| GHSA-rqrp-8cg2-5958 | github.com/go-chi/chi/v5 | 5.5.0 | trivy | none | Route context mutation in SupressNotFound middleware in github.com/go-chi/chi |
+| CVE-2026-44740 | github.com/go-git/go-billy/v5 | 5.9.0 | trivy | trivy | Go-billy: Symlink resolution lack of cycle detection leads to infinite loop in github.com/go-git/go-billy |
+| CVE-2026-44973 | github.com/go-git/go-billy/v5 | 5.9.0 | trivy | trivy | Go-billy has path traversal vulnerabilities in github.com/go-git/go-billy |
+| CVE-2026-25934 | github.com/go-git/go-git/v5 | 5.16.5 | trivy | trivy | Improper verification of data integrity values for .idx and .pack files in github.com/go-git/go-git |
+| CVE-2026-33762 | github.com/go-git/go-git/v5 | 5.17.1 | trivy | trivy | Missing validation decoding Index v4 files leads to panic in github.com/go-git/go-git |
+| CVE-2026-34165 | github.com/go-git/go-git/v5 | 5.17.1 | trivy | trivy | Maliciously crafted idx file can cause asymmetric memory consumption in github.com/go-git/go-git |
+| CVE-2026-41506 | github.com/go-git/go-git/v5 | 5.18.0 | trivy | trivy | Go-git: Credential leak via cross-host redirect in smart HTTP transport in github.com/go-git/go-git |
+| CVE-2026-45022 | github.com/go-git/go-git/v5 | 5.19.0 | trivy | trivy | Go-git: Improper parsing of specially crafted objects may lead to inconsistent interpretation in github.com/go-git/go-git |
+| CVE-2026-45570 | github.com/go-git/go-git/v5 | 5.19.1 | trivy | trivy | Improper single-quote escaping in go-git SSH transport in github.com/go-git/go-git |
+| CVE-2026-45571 | github.com/go-git/go-git/v5 | 5.19.1 | trivy | trivy | Go-git: Crafted repositories may modify main and submodule .git directories in github.com/go-git/go-git |
+| CVE-2026-71556 | github.com/go-git/go-git/v5 | 5.19.2 | trivy | trivy | Worktree operations may follow symlinks in github.com/go-git/go-git |
+| CVE-2026-71557 | github.com/go-git/go-git/v5 | 5.19.2 | trivy | trivy | Path traversal via crafted reference names in github.com/go-git/go-git |
+| GHSA-w5pp-99ch-qj29 | github.com/go-git/go-git/v5 | 5.19.1 | trivy | trivy | Go-git: Malformed Git object data may cause panics or resource exhaustion in github.com/go-git/go-git |
+| CVE-2026-34986 | github.com/go-jose/go-jose/v4 | 4.1.4 | trivy | trivy | Go JOSE Panics in JWE decryption in github.com/go-jose/go-jose |
+| GHSA-4w3g-jfj2-cw2q | github.com/go-jose/go-jose/v4 | 4.1.5 | trivy | none | Panic during CBC-HMAC processing in github.com/go-jose/go-jose |
+| GHSA-6mp9-8xrw-74r4 | github.com/go-jose/go-jose/v4 | 4.1.5 | trivy | trivy | Panics in JSON parsing and CBC-HMAC processing in github.com/go-jose/go-jose |
+| GHSA-mgcc-cww5-fp2q | github.com/go-jose/go-jose/v4 | 4.1.6 | trivy | trivy | Denial of service when parsing JWKs with RSA keys in github.com/go-jose/go-jose |
+| GHSA-vvm8-gf78-28g4 | github.com/go-jose/go-jose/v4 | 4.1.5 | trivy | trivy | Stack exhaustion when parsing deeply nested JSON in github.com/go-jose/go-jose |
+| CVE-2026-85280 | github.com/go-openapi/swag/yamlutils | 0.27.1 | trivy | trivy | go-openapi swag: Uncontrolled resource consumption via YAML anchor/alias expansion in YAMLToJSON ("billion laughs") (DoS) in github.com/go-openapi/swag/yamlutils |
+| CVE-2026-4660 | github.com/hashicorp/go-getter | 1.8.6 | trivy | trivy | HashiCorp's go-getter library may allow arbitrary file reads in github.com/hashicorp/go-getter |
+| GHSA-pmwq-pjrm-6p5r | github.com/in-toto/in-toto-golang | 0.11.0 | trivy | none | in-toto-golang and in-toto-python have inconsistent negation behavior in github.com/in-toto/in-toto-golang |
+| CVE-2026-116591 | github.com/klauspost/compress | 1.20.2 | trivy | trivy | Panic on two-block frames in github.com/klauspost/compress |
+| GHSA-259r-337f-4rfw | github.com/klauspost/compress | 1.18.7 | trivy | none | OOB read in github.com/klauspost/compress/s2 |
+| CVE-2026-33747 | github.com/moby/buildkit | 0.28.1 | trivy | trivy | BuildKit's Malicious frontend can cause file escape outside of storage root in github.com/moby/buildkit |
+| CVE-2026-33748 | github.com/moby/buildkit | 0.28.1 | trivy | trivy | BuildKit Git URL subdir component can cause access to restricted files in github.com/moby/buildkit |
+| CVE-2026-61711 | github.com/moby/buildkit | 0.31.1 | trivy | trivy | BuildKit: Custom frontend could bypass Seccomp/AppArmor in github.com/moby/buildkit |
+| CVE-2026-61712 | github.com/moby/buildkit | 0.31.1 | trivy | none | BuildKit has a possible runtime DoS via unbounded group parsing in github.com/moby/buildkit |
+| CVE-2026-35469 | github.com/moby/spdystream | 0.5.1 | trivy | trivy | Uncontrolled resource consumption when parsing SPDY frames in github.com/moby/spdystream |
+| CVE-2026-61801 | github.com/moby/sys/user | 0.4.1 | trivy | none | Possible DoS via unbounded parsing of user and group database files in github.com/moby/sys/user |
+| CVE-2026-22703 | github.com/sigstore/cosign/v2 | 2.6.2 | trivy | trivy | Cosign verification accepts any valid Rekor entry under certain conditions in github.com/sigstore/cosign |
+| CVE-2026-24122 | github.com/sigstore/cosign/v2 | none | trivy | trivy | Cosign considered signatures valid with expired intermediate certificates when transparency log verification is skipped in github.com/sigstore/cosign |
+| CVE-2026-39395 | github.com/sigstore/cosign/v2 | 2.6.3 | trivy | trivy | Cosign's verify-blob-attestation reports false positive when payload parsing fails in github.com/sigstore/cosign |
+| CVE-2026-23831 | github.com/sigstore/rekor | 1.5.0 | trivy | trivy | Rekor's COSE v0.0.1 entry type nil pointer dereference in Canonicalize via empty Message in github.com/sigstore/rekor |
+| CVE-2026-24117 | github.com/sigstore/rekor | 1.5.0 | trivy | trivy | Rekor affected by Server-Side Request Forgery (SSRF) via provided public key URL in github.com/sigstore/rekor |
+| CVE-2026-48702 | github.com/sigstore/rekor | 1.5.2 | trivy | trivy | Rekor has an OOM Condition due to Unbounded gzip Decompression in Alpine APK Parsing Logic in github.com/sigstore/rekor |
+| CVE-2026-24137 | github.com/sigstore/sigstore | 1.10.4 | trivy | none | Sigstore legacy TUF client allows for arbitrary file writes with target cache path traversal in github.com/sigstore/sigstore |
+| CVE-2025-66564 | github.com/sigstore/timestamp-authority | none | trivy | none | Sigstore Timestamp Authority allocates excessive memory during request parsing in github.com/sigstore/timestamp-authority |
+| CVE-2026-39984 | github.com/sigstore/timestamp-authority | none | trivy | trivy | Sigstore Timestamp Authority has Improper Certificate Validation in verifier in github.com/sigstore/timestamp-authority |
+| CVE-2026-49835 | github.com/sigstore/timestamp-authority | none | trivy | trivy | Sigstore Timestamp Authority has OOM due to unbounded metric label cardinality in github.com/sigstore/timestamp-authority |
+| CVE-2026-2303 | go.mongodb.org/mongo-driver | 1.17.7 | trivy | none | Mongo-go-driver: Heap Out-of-Bounds Read in GSSAPI Error Handling in go.mongodb.org/mongo-driver |
+| CVE-2026-128086 | go.opentelemetry.io/otel | 1.47.0 | trivy | none | Memory allocation amplification in W3C baggage parsing in go.opentelemetry.io/otel |
+| CVE-2026-29181 | go.opentelemetry.io/otel | 1.41.0 | trivy | trivy | OpenTelemetry-Go: Multi-value baggage header extraction causes excessive allocations in go.opentelemetry.io/otel |
+| CVE-2026-24051 | go.opentelemetry.io/otel/sdk | 1.40.0 | trivy | trivy | OpenTelemetry Go SDK Vulnerable to Arbitrary Code Execution via PATH Hijacking in go.opentelemetry.io/otel/sdk |
+| CVE-2026-39883 | go.opentelemetry.io/otel/sdk | 1.43.0 | trivy | none | Opentelemetry-go: BSD kenv command not using absolute path enables PATH hijacking in go.opentelemetry.io/otel/sdk |
+| CVE-2026-81870 | go.opentelemetry.io/otel/sdk | 1.45.0 | trivy | trivy | OpenTelemetry-Go: Exporter config logging may leak endpoint URLs in info logs in go.opentelemetry.io/otel/exporters/otlp/otlptrace |
+| CVE-2026-128085 | go.opentelemetry.io/otel/trace | 1.47.0 | trivy | trivy | AttributeValueLengthLimit bypass via U+FFFD runes in go.opentelemetry.io/otel/sdk |
+| CVE-2025-47913 | golang.org/x/crypto | 0.43.0 | trustinspector | none | Potential denial of service in golang.org/x/crypto/ssh/agent |
+| CVE-2025-47914 | golang.org/x/crypto | 0.45.0 | trustinspector | none | Malformed constraint may cause denial of service in golang.org/x/crypto/ssh/agent |
+| CVE-2025-58181 | golang.org/x/crypto | 0.45.0 | trustinspector | none | Unbounded memory consumption in golang.org/x/crypto/ssh |
+| CVE-2026-39827 | golang.org/x/crypto | 0.52.0 | trivy, trustinspector | trivy | Invoking memory leak when rejecting channels can lead to DoS in golang.org/x/crypto/ssh |
+| CVE-2026-39828 | golang.org/x/crypto | 0.52.0 | trivy, trustinspector | none | Invoking bypass of certificate restrictions in golang.org/x/crypto/ssh |
+| CVE-2026-39829 | golang.org/x/crypto | 0.52.0 | trivy, trustinspector | trivy | Invoking pathological RSA/DSA parameters may cause DoS in golang.org/x/crypto/ssh |
+| CVE-2026-39830 | golang.org/x/crypto | 0.52.0 | trivy, trustinspector | trivy | Invoking client can cause server deadlock on unexpected responses in golang.org/x/crypto/ssh |
+| CVE-2026-39831 | golang.org/x/crypto | 0.52.0 | trivy, trustinspector | trivy | Invoking bypass of FIDO/U2F security keys physical interaction in golang.org/x/crypto/ssh |
+| CVE-2026-39832 | golang.org/x/crypto | 0.52.0 | trivy, trustinspector | trivy | Invoking agent constraints dropped when forwarding keys in golang.org/x/crypto/ssh/agent |
+| CVE-2026-39833 | golang.org/x/crypto | 0.52.0 | trivy, trustinspector | none | Invoking key constraints not enforced in golang.org/x/crypto/ssh/agent |
+| CVE-2026-39834 | golang.org/x/crypto | 0.52.0 | trivy, trustinspector | trivy | Invoking infinite loop on large channel writes in golang.org/x/crypto/ssh |
+| CVE-2026-39835 | golang.org/x/crypto | 0.52.0 | trivy, trustinspector | trivy | Invoking server panic during CheckHostKey/Authenticate in golang.org/x/crypto/ssh |
+| CVE-2026-42508 | golang.org/x/crypto | 0.52.0 | trivy, trustinspector | trivy | Invoking auth bypass via unenforced `@revoked` status in golang.org/x/crypto/ssh/knownhosts |
+| CVE-2026-46595 | golang.org/x/crypto | 0.52.0 | trivy | none | Invoking VerifiedPublicKeyCallback permissions skip enforcement in golang.org/x/crypto/ssh |
+| CVE-2026-46597 | golang.org/x/crypto | 0.52.0 | trivy, trustinspector | trivy | Invoking byte arithmetic causes underflow and panic in golang.org/x/crypto/ssh |
+| CVE-2026-46598 | golang.org/x/crypto | 0.52.0 | trivy, trustinspector | none | Invoking pathological inputs can lead to client panic in golang.org/x/crypto/ssh/agent |
+| CVE-2026-56854 | golang.org/x/crypto | 0.55.0 | trivy, trustinspector | none | Source-address critical option not enforced for non-public-key auth callbacks in golang.org/x/crypto/ssh |
+| CVE-2026-56855 | golang.org/x/crypto | 0.56.0 | trivy, trustinspector | trivy | Prevent DoS on deadlocked established channel in golang.org/x/crypto/ssh |
+| CVE-2026-78662 | golang.org/x/crypto | 0.56.0 | trivy, trustinspector | trivy | Prevent DoS on deadlocked undecided channel in golang.org/x/crypto/ssh |
+| GO-2026-5932 | golang.org/x/crypto | 0.58.1-0.20261009181718-2f1f834330b2 | trivy, trustinspector | trivy, trustinspector | The golang.org/x/crypto/openpgp package is unmaintained, unsafe by design, and has known security issues |
+| CVE-2026-56864 | golang.org/x/mod | 0.40.0 | golem, trivy | none | Ignore unrelated, unauthenticated hashes in Lookup in golang.org/x/mod/sumdb |
+| CVE-2026-56865 | golang.org/x/mod | 0.40.0 | golem, trivy | none | Fix transparency log tile verification bypass in golang.org/x/mod/sumdb/tlog |
+| CVE-2026-25680 | golang.org/x/net | 0.55.0 | trivy | none | Invoking denial of service when parsing arbitrary HTML in golang.org/x/net/html |
+| CVE-2026-25681 | golang.org/x/net | 0.55.0 | trivy | none | Invoking incorrect handling of character references in DOCTYPE nodes in golang.org/x/net/html |
+| CVE-2026-27136 | golang.org/x/net | 0.55.0 | trivy | none | Invoking duplicate attributes can cause XSS in golang.org/x/net/html |
+| CVE-2026-33814 | golang.org/x/net | 0.53.0 | trivy | trivy | Infinite loop in HTTP/2 transport when given bad SETTINGS_MAX_FRAME_SIZE in net/http/internal/http2 in golang.org/x/net |
+| CVE-2026-42502 | golang.org/x/net | 0.55.0 | trivy | none | Invoking incorrect handling of HTML elements in foreign content in golang.org/x/net/html |
+| CVE-2026-42506 | golang.org/x/net | 0.55.0 | trivy | none | Invoking incorrect handling of namespaced elements in foreign content in golang.org/x/net/html |
+| CVE-2026-46600 | golang.org/x/net | 0.56.0 | safer-exec, trivy | none | Parsing an invalid SVCB or HTTPS RR can panic in golang.org/x/net/dns/dnsmessage |
+| CVE-2026-78661 | golang.org/x/net | 0.62.0 | safer-exec, trivy | none | Avoid quadratic complexity when coalescing text nodes in html in golang.org/x/net |
+| CVE-2026-97045 | golang.org/x/net | 0.62.0 | safer-exec, trivy | none | Check all ancestor namespace transitions when rendering raw text in html in golang.org/x/net |
+| CVE-2026-39824 | golang.org/x/sys | 0.44.0 | trivy (Windows) | none | Invoking integer overflow in NewNTUnicodeString in golang.org/x/sys/windows |
+| CVE-2026-56851 | golang.org/x/text | 0.41.0 | trivy | none | Panic parsing crafted input in x/text/secure/precis in golang.org/x/text |
+| CVE-2026-56852 | golang.org/x/text | 0.39.0 | trivy | trivy | Infinite loop on invalid input in golang.org/x/text |
+| CVE-2026-33186 | google.golang.org/grpc | 1.79.3 | trivy | trivy | Authorization bypass in gRPC-Go via missing leading slash in :path in google.golang.org/grpc |
+| CVE-2026-84303 | google.golang.org/grpc | 1.83.1 | trivy | trivy | Bypass of xDS RBAC HTTP filter header matching in google.golang.org/grpc |
+| CVE-2026-84304 | google.golang.org/grpc | 1.83.1 | trivy | trivy | Heap Memory Exhaustion (OOM) via HTTP/2 DATA Frame Fragmentation in google.golang.org/grpc |
+| CVE-2026-84445 | google.golang.org/grpc | 1.82.2 | trivy | trivy | Server panic via missing authority or Host headers in google.golang.org/grpc |
+| GHSA-hrxh-6v49-42gf | google.golang.org/grpc | 1.82.1 | trivy | trivy | Vulnerabilities in the xDS RBAC authorization engine and the HTTP/2 transport server implementation in google.golang.org/grpc |
+| CVE-2026-35206 | helm.sh/helm/v3 | 3.20.2 | trivy | none | Helm Chart extraction output directory collapse via Chart.yaml name dot-segment in helm.sh/helm |
+| CVE-2026-48978 | oras.land/oras-go/v2 | 2.6.1 | trivy | trivy | Oras-go: Malicious registry can hijack Bearer token realm to exfiltrate credentials and refresh tokens in oras.land/oras-go |
+| CVE-2026-50151 | oras.land/oras-go/v2 | 2.6.1 | trivy | trivy | Oras-go: Blob upload vulnerable to credential forwarding via unvalidated Location header in oras.land/oras-go |
+| CVE-2026-50162 | oras.land/oras-go/v2 | 2.6.1 | trivy | none | Oras-go: File store write outside workingDir via symlink traversal in oras.land/oras-go |
+| CVE-2026-50163 | oras.land/oras-go/v2 | 2.6.2 | trivy | none | Hardlink path traversal during tar extraction in oras.land/oras-go |
+| CVE-2026-85731 | oras.land/oras-go/v2 | 2.6.2 | trivy | trivy | Arbitrary file write outside file.Store root via symlink-chain bypass in tar extraction (pushDir) in oras.land/oras-go |
+| CVE-2026-85732 | oras.land/oras-go/v2 | 2.6.2 | trivy | trivy | Blind SSRF via unvalidated Link header URL in pagination allows internal network probing in oras.land/oras-go |
+| GHSA-vh4v-2xq2-g5cg | oras.land/oras-go/v2 | 2.6.1 | trivy | trivy | ORAS Go forwards registry credentials across registry redirects in oras.land/oras-go |
 
 ### .NET: dosai
 
