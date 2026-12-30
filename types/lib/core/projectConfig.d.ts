@@ -24,7 +24,8 @@ export declare const PROJECT_CONFIG_OPTIONS: Set<string>;
  * back as the project's evidence, so neither is the scanned project's to
  * choose either. A directory of BOM audit rules is operator-only too: its
  * JSONata conditions run synchronously, so a project that names one could keep
- * the scan busy. A config file that sets one is told so and ignored.
+ * the scan busy. The golem options name the build of a Go project, which
+ * decides the components its BOM lists. A config file that sets one is told so and ignored.
  */
 export declare const OPERATOR_ONLY_OPTIONS: Set<string>;
 /**
