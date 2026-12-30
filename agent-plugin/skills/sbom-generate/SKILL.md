@@ -50,7 +50,7 @@ cdxgen from the image instead of the local CLI, with the project mounted at
 
 ```bash
 docker run --rm -v /absolute/path/to/project:/app:rw \
-  ghcr.io/cdxgen/cdxgen:master /app -o /app/bom.json
+  ghcr.io/cdxgen/cdxgen:latest /app -o /app/bom.json
 ```
 
 Apply the dry-run-first rule to this form too, by adding `--dry-run

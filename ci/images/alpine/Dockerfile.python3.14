@@ -68,7 +68,8 @@ ENV CDXGEN_IN_CONTAINER=true \
 COPY --from=cdxgen-builder /opt/cdxgen /opt/cdxgen
 COPY --from=cdxgen-builder /opt/cdxgen-node-cache /opt/cdxgen-node-cache
 
-RUN chmod a-w -R /opt
+RUN chmod a-w -R /opt \
+    && find / -xdev -type f -perm /6000 -exec chmod a-s {} +
 
 WORKDIR /app
 

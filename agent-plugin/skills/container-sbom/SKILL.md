@@ -27,7 +27,7 @@ applies.
 
 When the spec version is set, add `--spec-version <value>` to the real run,
 unless the user asks for another version. When the runtime is `container`, use
-the `ghcr.io/cdxgen/cdxgen:master` image as described at the end of this skill.
+the `ghcr.io/cdxgen/cdxgen:latest` image as described at the end of this skill.
 
 ## Container images
 
@@ -175,5 +175,5 @@ Relevant categories here: `container-risk`, `rootfs-hardening`,
 
 - `--deep` improves OS and OCI parsing but costs time; enable it when the user cares about completeness over speed.
 - Image scans need the image present locally or pullable. Confirm registry access before blaming cdxgen.
-- The cdxgen container image is often the easier path for scanning images, since the helper binaries are preinstalled: `docker run --rm -v $(pwd):/app:rw -t ghcr.io/cdxgen/cdxgen:master /app`.
+- The cdxgen container image is often the easier path for scanning images, since the helper binaries are preinstalled: `docker run --rm -v $(pwd):/app:rw -t ghcr.io/cdxgen/cdxgen:latest /app`.
 - For golden-image and offline host review, prefer the `rootfs` + `rootfs-hardening` combination over attempting live collection.

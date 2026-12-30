@@ -209,6 +209,7 @@ RUN set -e; \
  && rm -rf $HOME/.npmrc $HOME/.pip /root/.cache/node \
  && zypper clean -a \
  && chmod a-w -R /opt \
+ && find / -xdev -type f -perm /6000 -exec chmod a-s {} + \
  && if [ -n "$OPENSUSE_REPO" ]; then \
       sed -i "s|$OPENSUSE_CODECS_REPO|http://codecs.opensuse.org|g" /etc/zypp/repos.d/*; \
       sed -i "s|$OPENSUSE_REPO|http://download.opensuse.org|g" /etc/zypp/repos.d/*; \
