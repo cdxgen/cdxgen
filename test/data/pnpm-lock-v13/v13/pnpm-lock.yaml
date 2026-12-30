@@ -1,0 +1,324 @@
+---
+lockfileVersion: '9.0'
+
+importers:
+
+  .:
+    configDependencies:
+      is-positive:
+        specifier: 3.1.0
+        version: 3.1.0
+
+packages:
+
+  is-positive@3.1.0:
+    resolution: {integrity: sha512-8ND1j3y9/HP94TOvGzr69/FgbkX2ruOldhLEsTWwcJVfo4oRjwemJmJxt7RJkKYH8tz7vYBP9JcKQY8CLuJ90Q==}
+
+snapshots:
+
+  is-positive@3.1.0: {}
+
+---
+{
+	"lockfileVersion": "13.0",
+
+	"settings": {
+		"autoDedupe": false,
+		"autoInstallPeers": false,
+		"dedupeInjectedDeps": true,
+		"dedupePeerDependents": true,
+		"excludeLinksFromLockfile": false,
+		"linkWorkspacePackages": false,
+		"catalogs": {
+			"default": {
+				"is-odd": "3.0.1",
+				"num": {
+					"specifier": "npm:is-number@^6.0.0",
+					"version": "6.0.0",
+				},
+			},
+			"old": {
+				"is-odd": "0.1.2",
+			},
+		},
+		"patchedDependencies": {
+			"ms@2.1.3": "a284b7c7a44d8449a8e613ce576f17c9530ef49b9c76f7d350c1da226ef4172d",
+		},
+	},
+
+	"projects": {
+		".": {
+			"dependencies": {
+				"@org/noversion": "workspace:*",
+				"@types/react": "18.3.12",
+				"a": "file:deps/a",
+				"dom": "npm:@types/react-dom@18.3.5",
+				"injected": {
+					"specifier": "workspace:*",
+					"injected": true,
+				},
+				"is-odd": "catalog:",
+				"member": "workspace:*",
+				"num": "catalog:",
+				"react": "18.3.1",
+				"use-sync-external-store": "1.2.2",
+			},
+			"devDependencies": {
+				"ms": "2.1.3",
+			},
+			"optionalDependencies": {
+				"git": {
+					"specifier": "github:jonschlinkert/is-number#7.0.0",
+					"version": "is-number@https://codeload.github.com/jonschlinkert/is-number/tar.gz/98e8ff1da1a89f93d1397a24d7413ed15421c139",
+				},
+				"opt": "file:deps/opt",
+				"tar": {
+					"specifier": "https://registry.npmjs.org/kind-of/-/kind-of-6.0.3.tgz",
+					"version": "kind-of@6.0.3",
+				},
+			},
+		},
+
+		"packages/injected": {
+			"dependencies": {
+				"is-odd": "catalog:old",
+			},
+		},
+
+		"packages/member": {
+			"name": "member",
+			"dependencies": {
+				"react": "17.0.2",
+				"use-sync-external-store": "1.2.2",
+			},
+			"devDependencies": {
+				"is-odd": "catalog:old",
+			},
+			"optionalDependencies": {
+				"fsevents": "2.3.3",
+			},
+		},
+
+		"packages/noversion": {
+			"name": "@org/noversion",
+			"dependencies": {
+				"alias": "workspace:member@*",
+				"ms": "2.1.3",
+			},
+		},
+	},
+
+	"packages": {
+		"@scope/c@file:deps/@scope/c(1)/": {
+			"resolution": {"directory": "deps/@scope/c(1)", "type": "directory"},
+			"dependencies": {
+				"is-number": "7.0.0",
+			},
+		},
+
+		"@types/prop-types@15.7.15": {
+			"integrity": "sha512-F6bEyamV9jKGAFBEmlQnesRPGOQqS2+Uwi0Em15xenOxHaf2hv6L8YCVn3rPdPJOiJfPiCnLIRyvwVaqMY3MIw==",
+		},
+
+		"@types/react-dom@18.3.5": {
+			"integrity": "sha512-P4t6saawp+b/dFrUr2cvkVsfvPguwsxtH6dNIYRllMsefqFzkZk5UIjzyDOv5g1dXIPdG4Sp1yCR4Z6RCUsG/Q==",
+			"peerDependencies": {
+				"@types/react": {
+					"specifier": "^18.0.0",
+					"version": "18.3.12",
+				},
+			},
+		},
+
+		"@types/react@18.3.12": {
+			"integrity": "sha512-D2wOSq/d6Agt28q7rSI3jhU7G6aiuzljDGZ2hTZHIkrTLUI+AF3WMeKkEZ9nN2fkBAlcktT6vcZjDFiIhMYEQw==",
+			"dependencies": {
+				"@types/prop-types": "15.7.15",
+				"csstype": "3.2.4",
+			},
+		},
+
+		"a@file:deps/a": {
+			"peerDependencies": {
+				"@org/noversion": {
+					"specifier": "*",
+					"version": "link:packages/noversion",
+				},
+				"member": {
+					"specifier": "*",
+					"version": "link:packages/member",
+				},
+			},
+			"dependencies": {
+				"b": {
+					"specifier": "file:../b",
+					"version": "file:deps/b",
+				},
+				"linked": {
+					"specifier": "link:../linked",
+					"version": "link:deps/linked",
+				},
+				"renamed": {
+					"specifier": "file:../@scope/c(1)",
+					"version": "@scope/c@file:deps/@scope/c(1)/",
+				},
+			},
+		},
+
+		"b@file:deps/b": {},
+
+		"csstype@3.2.4": {
+			"integrity": "sha512-PoKaoPzQapnEoqUSnHx1u6W6ku8CVEgKsnpmmzU3m1nwkidpPBQ8V/Zq2+bWNrsOKoKLwTGdbx6xF7BXP1zLVQ==",
+		},
+
+		"fsevents@2.3.3": {
+			"integrity": "sha512-5xoDfX+fL7faATnagmWPpbFtwh/R77WmMMqqHGS65C3vvB0YHrgF+B1YmZ3441tMj5n63k0212XNoJwzlhffQw==",
+			"engines": {"node": "^8.16.0 || ^10.6.0 || >=11.0.0"},
+			"os": ["darwin"],
+			"optional": true,
+		},
+
+		"injected@file:packages/injected": {
+			"peerDependencies": {
+				"react": {
+					"specifier": "*",
+					"version": "18.3.1",
+				},
+			},
+			"dependencies": {
+				"is-odd": {
+					"specifier": "catalog:old",
+					"version": "0.1.2",
+				},
+			},
+		},
+
+		"is-buffer@1.1.6": {
+			"integrity": "sha512-NcdALwpXkTm5Zvvbk7owOUSvVvBKDgKP5/ewfXEznmQFfs4ZRmanOeKBTjRVjka3QFoN6XJ+9F3USqfHqTaU5w==",
+		},
+
+		"is-number@3.0.0": {
+			"integrity": "sha512-4cboCqIpliH+mAvFNegjZQ4kgKc3ZUhQVr3HvWbSh5q3WH2v82ct+T2Y1hdU5Gdtorx/cLifQjqCbL7bpznLTg==",
+			"engines": {"node": ">=0.10.0"},
+			"dependencies": {
+				"kind-of": "3.2.2",
+			},
+		},
+
+		"is-number@6.0.0": {
+			"integrity": "sha512-Wu1VHeILBK8KAWJUAiSZQX94GmOE45Rg6/538fKwiloUu21KncEkYGPqob2oSZ5mUT73vLGrHQjKw3KMPwfDzg==",
+			"engines": {"node": ">=0.10.0"},
+		},
+
+		"is-number@7.0.0": {
+			"integrity": "sha512-41Cifkg6e8TylSpdtTpeLVMqvSBEVzTttHvERD741+pnZ8ANv0004MRL43QKPDlK9cGvNp6NZWZUBlbGXYxxng==",
+			"engines": {"node": ">=0.12.0"},
+		},
+
+		"is-number@https://codeload.github.com/jonschlinkert/is-number/tar.gz/98e8ff1da1a89f93d1397a24d7413ed15421c139": {
+			"resolution": {"gitHosted": true, "tarball": "https://codeload.github.com/jonschlinkert/is-number/tar.gz/98e8ff1da1a89f93d1397a24d7413ed15421c139"},
+			"integrity": "sha512-i6H8exN6+GNlQil/h332wpAVudv+/oZHE+RB5X5II0plCyeoaTz0ajgHZMF/FEU1kTCLcSVo6a7Be/oOPr5ivg==",
+			"version": "7.0.0",
+			"engines": {"node": ">=0.12.0"},
+			"optional": true,
+		},
+
+		"is-odd@0.1.2": {
+			"integrity": "sha512-Ri7C2K7o5IrUU9UEI8losXJCCD/UtsaIrkR5sxIcFg4xQ9cRJXlWA5DQvTE0yDc0krvSNLsRGXN11UPS6KyfBw==",
+			"engines": {"node": ">=0.10.0"},
+			"dependencies": {
+				"is-number": "3.0.0",
+			},
+		},
+
+		"is-odd@3.0.1": {
+			"integrity": "sha512-CQpnWPrDwmP1+SMHXZhtLtJv90yiyVfluGsX5iNCVkrhQtU3TQHsUWPG9wkdk9Lgd5yNpAg9jQEo90CBaXgWMA==",
+			"engines": {"node": ">=4"},
+			"dependencies": {
+				"is-number": "6.0.0",
+			},
+		},
+
+		"js-tokens@4.0.0": {
+			"integrity": "sha512-RdJUflcE3cUzKiMqQgsCu06FPu9UdIJO0beYbPhHN4k6apgJtifcoCtT9bcxOpYBtpD2kCM6Sbzg4CausW/PKQ==",
+		},
+
+		"kind-of@3.2.2": {
+			"integrity": "sha512-NOW9QQXMoZGg/oqnVNoNTTIFEIid1627WCffUBJEdMxYApq7mNE7CpzucIPc+ZQg25Phej7IJSmX3hO+oblOtQ==",
+			"engines": {"node": ">=0.10.0"},
+			"dependencies": {
+				"is-buffer": "1.1.6",
+			},
+		},
+
+		"kind-of@6.0.3": {
+			"integrity": "sha512-dcS1ul+9tmeD95T+x28/ehLgd9mENa3LsvDTtzm3vyBEO7RPptvAD+t44WVXaUjTBRcrpFeFlC8WCruUR456hw==",
+			"engines": {"node": ">=0.10.0"},
+			"optional": true,
+		},
+
+		"loose-envify@1.4.0": {
+			"integrity": "sha512-lyuxPGr/Wfhrlem2CL/UcnUc1zcqKAImBDzukY7Y5F/yQiNdko6+fRLevlw1HgMySw7f611UIY408EtxRSoK3Q==",
+			"hasBin": true,
+			"dependencies": {
+				"js-tokens": "4.0.0",
+			},
+		},
+
+		"ms@2.1.3": {
+			"integrity": "sha512-6FlzubTLZG3J2a/NVCAleEhjzq5oxgHyaCU9yYXvcLsvoVaHJq/s5xXI6/XXP6tz7R9xAOtHnSO/tXtF3WRTlA==",
+		},
+
+		"object-assign@4.1.1": {
+			"integrity": "sha512-rJgTQnkUnH1sFw8yT6VSU3zD3sWmu6sZhIseY8VX+GRu3P6F7Fu+JNDoXfklElbLJSnc3FUQHVe4cU5hj+BcUg==",
+			"engines": {"node": ">=0.10.0"},
+		},
+
+		"opt@file:deps/opt": {
+			"optional": true,
+			"dependencies": {
+				"is-odd": "0.1.2",
+			},
+		},
+
+		"react@17.0.2": {
+			"integrity": "sha512-gnhPt75i/dq/z3/6q/0asP78D0u592D5L1pd7M8P+dck6Fu/jJeL6iVVK23fptSUZj8Vjf++7wXA8UNclGQcbA==",
+			"engines": {"node": ">=0.10.0"},
+			"dependencies": {
+				"loose-envify": "1.4.0",
+				"object-assign": "4.1.1",
+			},
+		},
+
+		"react@18.3.1": {
+			"integrity": "sha512-wS+hAgJShR0KhEvPJArfuPVN1+Hz1t0Y6n5jLrGQbkb4urgPE/0Rve+1kMB1v/oWgHgm4WIcV+i7F2pTVj+2iQ==",
+			"engines": {"node": ">=0.10.0"},
+			"dependencies": {
+				"loose-envify": "1.4.0",
+			},
+		},
+
+		"use-sync-external-store@1.2.2": {
+			"integrity": "sha512-PElTlVMwpblvbNqQ82d2n6RjStvdSoNe9FG28kNfz3WiXilJm4DdNkEzRhCZuIDwY8U08WVihhGR5iRqAwfDiw==",
+			"peerDependencies": {
+				"react": "^16.8.0 || ^17.0.0 || ^18.0.0",
+			},
+			"snapshots": [
+				{
+					"peerDependencies": {
+						"react": {
+							"version": "17.0.2",
+						},
+					},
+				},
+				{
+					"peerDependencies": {
+						"react": {
+							"version": "18.3.1",
+						},
+					},
+				},
+			],
+		},
+	},
+}
