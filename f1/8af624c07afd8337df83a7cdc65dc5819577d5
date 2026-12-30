@@ -1,0 +1,71 @@
+lib/inventory/certificateEntries.js
+  s_e9fd247cd4503e::t_62326c284cbe82 13,25-33,558-571,590,608-611,613,617,620-649,657-662,685,699,702,705-710,723,736-738
+types/lib/inventory/certificateEntries.d.ts
+  s_e9fd247cd4503e::t_e6500aa8aa2474 3-7,113-121
+test/cbom-corpus/baseline.json
+  s_e9fd247cd4503e::t_62326c284cbe82 614-615,890-891
+types/lib/inventory/cryptoIdentity.d.ts
+  s_e9fd247cd4503e::t_e6500aa8aa2474 208-209
+data/crypto-classical-strength.json
+  s_e9fd247cd4503e::t_86b804c5de4be4 2,40,46-48
+data/crypto-oid.json
+  s_e9fd247cd4503e::t_9c198518b12342 2098-2101
+docs/CBOM_CERTIFICATES.md
+  s_e9fd247cd4503e::t_83cd642d55be7e 146,163-164,177-181
+docs/CUSTOM_PROPERTIES.md
+  s_e9fd247cd4503e::t_7862bec91c9e27 2972,2996
+lib/cli/cryptoKeyMaterial.poku.js
+  s_e9fd247cd4503e::t_f171d912c5219b 27,123-232
+lib/inventory/analyzer.js
+  s_e9fd247cd4503e::t_5e94658fed607c 7167-7180,11303-11306,11397
+lib/inventory/cbomutils.js
+  s_e9fd247cd4503e::t_e4aacd892d79d4 12,1596-1598,1601,2529-2531,2533-2536,3289-3292
+lib/inventory/cbomutils.poku.js
+  s_e9fd247cd4503e::t_539682e6867320 1508-1523,3699-3758
+lib/inventory/certificateEntries.poku.js
+  s_e9fd247cd4503e::t_486c7744560653 9-13,18,23,665-797
+lib/inventory/certificateParse.js
+  s_e9fd247cd4503e::t_aba4eb5a48974a 61-62,395-396
+lib/inventory/cryptoAlgorithmFamily.js
+  s_e9fd247cd4503e::t_a10be2fd9cd206 247-250,525-548,589,592-596,598-599,607-608,893,1043-1050,1108-1110
+lib/inventory/cryptoAlgorithmFamily.poku.js
+  s_e9fd247cd4503e::t_f0a175c4ea91b4 19,251-349,417,773
+lib/inventory/cryptoIdentity.js
+  s_e9fd247cd4503e::t_409931ca1226eb 816-817,982-989,992,1005
+lib/inventory/cryptoIdentity.poku.js
+  s_e9fd247cd4503e::t_52274d67009487 1124-1147
+lib/inventory/cryptoRegistryNames.js
+  s_e9fd247cd4503e::t_f524fe0fcbdba9 54
+lib/inventory/keyMaterial.js
+  s_e9fd247cd4503e::t_026acee0baf365 210
+lib/inventory/publicKeys.js
+  s_e9fd247cd4503e::t_b20bd5592220b6 33-37,796
+types/lib/inventory/certificateEntries.d.ts.map
+  s_e9fd247cd4503e::t_039264fcb5c5a8 1
+types/lib/inventory/certificateParse.d.ts.map
+  s_e9fd247cd4503e::t_9bc42842c37bb9 1
+types/lib/inventory/cryptoAlgorithmFamily.d.ts.map
+  s_e9fd247cd4503e::t_5cbd7b62c72ced 1
+types/lib/inventory/cryptoIdentity.d.ts.map
+  s_e9fd247cd4503e::t_a3fc74487141aa 1
+types/lib/inventory/keyMaterial.d.ts.map
+  s_e9fd247cd4503e::t_74349a780f5381 1
+types/lib/inventory/publicKeys.d.ts.map
+  s_e9fd247cd4503e::t_23fd3e416fa577 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "f18af624c07afd8337df83a7cdc65dc5819577d5",
+  "prompts": {},
+  "sessions": {
+    "s_e9fd247cd4503e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "13f2e345-e3a6-447e-a725-c906e2434e16",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}

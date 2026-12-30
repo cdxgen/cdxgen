@@ -1,0 +1,14 @@
+lib/cli/nativeBom.poku.js
+  h_6a4cc5cdf68def 2542
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "173733b87a4f0286ccb4c122b06978dd62c533be",
+  "prompts": {},
+  "humans": {
+    "h_6a4cc5cdf68def": {
+      "author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}

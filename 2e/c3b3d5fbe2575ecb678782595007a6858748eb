@@ -1,0 +1,67 @@
+lib/evinser/evinser.js
+  s_95758262e25f32::t_c0ff46c06c2a98 97,166,2285-2293,4719,4814
+test/cbom-corpus/baseline.json
+  s_95758262e25f32::t_420bb43b51e50d 615,631
+  s_95758262e25f32::t_cc8c9dd3d53a8e 614,630
+lib/inventory/pythonCryptoUsages.poku.js
+  s_95758262e25f32::t_11be52d5b8f079 319-335,337-338
+  s_95758262e25f32::t_7fa0b20a75f98a 87,202-249,265-294
+  s_95758262e25f32::t_6b5e38a40b9178 1-86,88-201,295-318,339-361,372-415
+  s_95758262e25f32::t_cc8c9dd3d53a8e 336
+  s_95758262e25f32::t_4e282931ecccd8 250-264,362-371
+AGENTS.md
+  s_95758262e25f32::t_420bb43b51e50d 327
+lib/inventory/pythonCryptoUsages.js
+  s_95758262e25f32::t_c0ff46c06c2a98 1-13,15-20,22-51,54-68,76-87,93-123,127-129,131-133,138-140,144-158,160-176,181-226,240-250,252-268,272-281,299,304-308,310-316,326-350,352-354,402,404-439,445-452,456,458-476,478-481,483-487,497,499-536,547-551,553-554
+  s_95758262e25f32::t_cc8c9dd3d53a8e 317-325,351,537-546
+  s_95758262e25f32::t_7205799fff6e9f 21,52-53,69-75,130,134-137,141,180,227-230,239,251,269,271,282-298,300-303,309,440-444,453-455,457
+  s_95758262e25f32::t_4e282931ecccd8 14,88-92,231-238,270
+  s_95758262e25f32::t_aeb9fef7e8ab2d 124-126,142-143,159,177-179,403,488-496,498
+  s_95758262e25f32::t_11be52d5b8f079 355-401,477,482,552
+lib/validator/cbomInvariants.js
+  s_95758262e25f32::t_c0ff46c06c2a98 184-185
+lib/evinser/evinser.poku.js
+  s_95758262e25f32::t_6b5e38a40b9178 4057-4100
+lib/inventory/pythonCrypto.js
+  s_95758262e25f32::t_7205799fff6e9f 225,249,442-455,458,461,464,519,532,535-537,542,545-547,555,561,565-567,574,588-589,593,596,599,603,628,633,641,643-645,648,657,660,671,688-690,751
+  s_95758262e25f32::t_c0ff46c06c2a98 19,78,87,89-90,92,106-113,267,282-299,309,315-319,343,347-357,359,372,558-560,562-564,570,586,600-602,667,687,701,705-706,728-731,754,764,815,843-845
+  s_95758262e25f32::t_77cefc9edeb62b 114-115
+docs/EVINSE.md
+  s_95758262e25f32::t_7205799fff6e9f 170
+  s_95758262e25f32::t_6b5e38a40b9178 164,166-169,176
+types/lib/inventory/pythonCrypto.d.ts
+  s_95758262e25f32::t_032648d9d771f5 9-13,21
+  s_95758262e25f32::t_ba7270a0b77828 1,14-20,23-24,36,40-41,48
+lib/inventory/cbomutils.js
+  s_95758262e25f32::t_c0ff46c06c2a98 3609-3642
+types/lib/evinser/evinser.d.ts.map
+  s_95758262e25f32::t_cdfc08c37823e9 1
+types/lib/inventory/cbomutils.d.ts
+  s_95758262e25f32::t_bed40c63a03cab 153-162
+types/lib/inventory/cbomutils.d.ts.map
+  s_95758262e25f32::t_b43fd4a1aadcae 1
+types/lib/inventory/pythonCrypto.d.ts.map
+  s_95758262e25f32::t_09ecca77aa2dcb 1
+types/lib/inventory/pythonCryptoUsages.d.ts
+  s_95758262e25f32::t_bd5c8b2defb1c7 1-13
+types/lib/inventory/pythonCryptoUsages.d.ts.map
+  s_95758262e25f32::t_a8497798b2f4bb 1
+types/lib/validator/cbomInvariants.d.ts.map
+  s_95758262e25f32::t_0cb5f46a9476a4 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "2ec3b3d5fbe2575ecb678782595007a6858748eb",
+  "prompts": {},
+  "sessions": {
+    "s_95758262e25f32": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2ff3ba12-13a3-4a3b-a9ff-649d96c18699",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}

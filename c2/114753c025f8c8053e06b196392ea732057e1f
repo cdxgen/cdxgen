@@ -1,0 +1,14 @@
+lib/inventory/sshCertificates.poku.js
+  h_6a4cc5cdf68def 619-626,663-667
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "c2114753c025f8c8053e06b196392ea732057e1f",
+  "prompts": {},
+  "humans": {
+    "h_6a4cc5cdf68def": {
+      "author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}

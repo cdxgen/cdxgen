@@ -1,0 +1,239 @@
+test/data/sibling-manifests/python-setup-cfg/sibling/setup.cfg
+  s_8ed7e3a90eb10d::t_ed2785c6c3fe69 1-6
+test/data/sibling-manifests/crystal/project/shard.yml
+  s_8ed7e3a90eb10d::t_ed2785c6c3fe69 1-5
+types/lib/ecosystems/denoutils.d.ts
+  s_8ed7e3a90eb10d::t_c2c5e94a46793f 18-19,22,27-28,31
+test/data/sibling-manifests/perl/project/cpanfile.snapshot
+  s_8ed7e3a90eb10d::t_ed2785c6c3fe69 1-8
+lib/ecosystems/parsers-js.containment.poku.js
+  s_8ed7e3a90eb10d::t_bf9b62a405cbcb 1-5,7-55,61-234,239-354,384-417
+  s_8ed7e3a90eb10d::t_27efdf08902557 235-238
+  s_8ed7e3a90eb10d::t_57b0be1e44199e 6,56-60
+  s_8ed7e3a90eb10d::t_c2c5e94a46793f 355-383
+lib/cli/siblingManifests.poku.js
+  s_8ed7e3a90eb10d::t_e909afc7b5b8b4 1-12,14-42,44,46-50,57-80,87-120,123-129,136-137,142-144,146-147,149-159
+  s_8ed7e3a90eb10d::t_38bad063e3a825 13,43
+  s_8ed7e3a90eb10d::t_57b0be1e44199e 45,55-56
+  s_8ed7e3a90eb10d::t_46602caffd8b68 51-54
+  s_8ed7e3a90eb10d::t_e09da135891e0d 81-86,131-135,139-141,148
+  s_8ed7e3a90eb10d::t_2a9d93c69a7e74 121-122,130,138,145
+test/data/sibling-manifests/gleam/project/gleam.toml
+  s_8ed7e3a90eb10d::t_ed2785c6c3fe69 1-2
+test/data/sibling-manifests/perl/sibling/cpanfile
+  s_8ed7e3a90eb10d::t_57b0be1e44199e 1
+test/data/sibling-manifests/cpp-cmake/project/conanfile.txt
+  s_8ed7e3a90eb10d::t_ed2785c6c3fe69 1-2
+docs/THREAT_MODEL.md
+  s_8ed7e3a90eb10d::t_841b751351e27d 157
+test/data/sibling-manifests/python-setup-cfg/project/setup.py
+  s_8ed7e3a90eb10d::t_ed2785c6c3fe69 1-3
+test/data/sibling-manifests/gleam/sibling/manifest.toml
+  s_8ed7e3a90eb10d::t_ed2785c6c3fe69 1-6
+test/data/sibling-manifests/nim/project/demo.nimble
+  s_8ed7e3a90eb10d::t_46602caffd8b68 1-3
+types/lib/ecosystems/parsers-misc.d.ts
+  s_8ed7e3a90eb10d::t_c2c5e94a46793f 627-629,705-706,741-743,746
+docs/ENV.md
+  s_8ed7e3a90eb10d::t_841b751351e27d 18
+test/data/sibling-manifests/cpp-xmake/project/conanfile.txt
+  s_8ed7e3a90eb10d::t_ed2785c6c3fe69 1-2
+test/data/sibling-manifests/dotnet/sibling/Directory.Packages.props
+  s_8ed7e3a90eb10d::t_ed2785c6c3fe69 1-8
+test/data/sibling-manifests/python-poetry/sibling/pyproject.toml
+  s_8ed7e3a90eb10d::t_ed2785c6c3fe69 1-6
+lib/ecosystems/parsers-rust.containment.poku.js
+  s_8ed7e3a90eb10d::t_b2a0482edbb607 209,211-223
+  s_8ed7e3a90eb10d::t_b70287c5596420 111,176,190,201,275,291,307,489
+  s_8ed7e3a90eb10d::t_d301b88f3907bb 3,14,25-27,437-463
+  s_8ed7e3a90eb10d::t_7a08d7f17e88b6 1-2,4-13,15-24,28-110,112-113,116-122,124-133,135-144,146-147,153-163,165-175,177-179,181-189,191-193,195-200,202-206,210,224-231,233-245,247-248,254-265,267-274,276-278,280-288,293-295,297-306,308-311,313-332,334-352,354-373,375-395,397-416,418-435,465-488,490-498
+  s_8ed7e3a90eb10d::t_28b068b079fb36 114-115,123,134,145,148-152,164,180,194,207-208,232,246,249-253,266,279,289-290,292,296,312,333,353,374,396,417,436,464
+test/data/sibling-manifests/cocoa-package-json/sibling/package.json
+  s_8ed7e3a90eb10d::t_ed2785c6c3fe69 1
+lib/ecosystems/npmutils.js
+  s_8ed7e3a90eb10d::t_8fd1ded06f4807 8
+  s_8ed7e3a90eb10d::t_46614ad50fde6b 1,7,581-587,743-744,747,755
+lib/ecosystems/parsers-python.js
+  s_8ed7e3a90eb10d::t_32982a8c852e99 10-15,1680-1681,1721-1724,3978-3979,3982-3986,3988,4015,4023,4046-4049
+types/lib/core/fs.d.ts
+  s_8ed7e3a90eb10d::t_c2c5e94a46793f 361-384
+  s_8ed7e3a90eb10d::t_a61416bbadc982 400-402,405
+test/data/sibling-manifests/meson/project/meson.build
+  s_8ed7e3a90eb10d::t_ed2785c6c3fe69 1-2
+test/data/sibling-manifests/meson/sibling/subprojects/zlib.wrap
+  s_8ed7e3a90eb10d::t_57b0be1e44199e 1-8
+test/data/sibling-manifests/elm/sibling/elm-stuff/exact-dependencies.json
+  s_8ed7e3a90eb10d::t_46602caffd8b68 1-3
+test/data/sibling-manifests/python-mojo/project/README.md
+  s_8ed7e3a90eb10d::t_ed2785c6c3fe69 1
+lib/cli/jsBom.js
+  s_8ed7e3a90eb10d::t_10e072bea1d227 3-9,767-771
+  s_8ed7e3a90eb10d::t_46614ad50fde6b 31-36,228,542,550,978,1088,1174-1177,1183,1281-1282,1297,1363,1366,1448,1500,1621,1668,1712,1715,1775
+types/lib/ecosystems/parsers-rust.d.ts
+  s_8ed7e3a90eb10d::t_c2c5e94a46793f 17-20,24-26,54-55,58-60,122-123,126-128
+lib/cli/managedBom.js
+  s_8ed7e3a90eb10d::t_32982a8c852e99 41,342,357,366-367,371,383-384,488,492,494,500,627,712,716,956,977,2084,2172-2175,2177,2296,2317,2498,2598-2601,5368
+test/data/sibling-manifests/cocoa/project/Podfile
+  s_8ed7e3a90eb10d::t_ed2785c6c3fe69 1-3
+test/data/sibling-manifests/python-mojo/sibling/mojoproject.toml
+  s_8ed7e3a90eb10d::t_ed2785c6c3fe69 1-6
+lib/core/globPatterns.js
+  s_8ed7e3a90eb10d::t_702e3985743309 3-5,8-9,44-88,90-102,104-105
+  s_8ed7e3a90eb10d::t_2761fcb6f0de73 89
+  s_8ed7e3a90eb10d::t_04908ef763099a 103,106
+types/lib/ecosystems/parsers-python.d.ts
+  s_8ed7e3a90eb10d::t_c2c5e94a46793f 166-167,354-355,358,376,380
+test/data/sibling-manifests/python-pixi/project/README.md
+  s_8ed7e3a90eb10d::t_ed2785c6c3fe69 1
+test/data/sibling-manifests/cpp-cmake/sibling/CMakeLists.txt
+  s_8ed7e3a90eb10d::t_ed2785c6c3fe69 1-2
+lib/ecosystems/parsers-rust.js
+  s_8ed7e3a90eb10d::t_adf3db45704954 10,581,590-595,601-602,678-679,684-685
+  s_8ed7e3a90eb10d::t_1d4b8aca7fc520 3,12-22,26,335-337,343-345,350-357,361-371,381,385-447,507,513,517-528,530-541,549,569-580,582-589,596-600,603-611,614,616-618,641,643-661,663-673,677,688-696,905,918,932,989,1017,1021-1024,1367-1370,1471,1624,1637,1844-1845,1880,1966,1975,2188-2189
+  s_8ed7e3a90eb10d::t_e60eece39efe46 687
+types/lib/ecosystems/parsers-js.d.ts
+  s_8ed7e3a90eb10d::t_c2c5e94a46793f 117-118,121,132-134,136-138,161,172,174,233-234,237,243-244,247
+test/data/sibling-manifests/elm/project/elm-package.json
+  s_8ed7e3a90eb10d::t_46602caffd8b68 1-10
+types/lib/core/globPatterns.d.ts
+  s_8ed7e3a90eb10d::t_c2c5e94a46793f 8-21
+  s_8ed7e3a90eb10d::t_0d57531287f9b0 7
+lib/core/fs.js
+  s_8ed7e3a90eb10d::t_702e3985743309 53,55,2231,2346-2384,2504-2528,2530
+  s_8ed7e3a90eb10d::t_adf3db45704954 2394-2395,2399-2400,2402,2405-2418,2431-2434,2457-2459,2462,2474,2531-2543
+types/lib/ecosystems/parsers-dotnet.d.ts
+  s_8ed7e3a90eb10d::t_c2c5e94a46793f 180-182
+test/data/sibling-manifests/julia/sibling/Manifest.toml
+  s_8ed7e3a90eb10d::t_ed2785c6c3fe69 1-5
+lib/cli/nativeBom.js
+  s_8ed7e3a90eb10d::t_c582e3b18e98c2 31
+  s_8ed7e3a90eb10d::t_46602caffd8b68 2899
+  s_8ed7e3a90eb10d::t_44cacfe9ed2910 2293
+  s_8ed7e3a90eb10d::t_3e7393117df8c6 3370-3373
+  s_8ed7e3a90eb10d::t_1d4b8aca7fc520 1363,1373,1503,1805,1859,1881
+  s_8ed7e3a90eb10d::t_4a3d6725fa607e 4012
+  s_8ed7e3a90eb10d::t_bd5fc79da8c070 3325-3331,3334
+  s_8ed7e3a90eb10d::t_0800bc0a2961fb 2957,4199,4305
+  s_8ed7e3a90eb10d::t_59d23d817b2db1 4251
+  s_8ed7e3a90eb10d::t_41cf75824b004b 3943
+  s_8ed7e3a90eb10d::t_c2c5e94a46793f 4384
+test/data/sibling-manifests/stack/sibling/stack.yaml
+  s_8ed7e3a90eb10d::t_46602caffd8b68 1-3
+test/data/sibling-manifests/lua/project/demo-1.0-1.rockspec
+  s_8ed7e3a90eb10d::t_46602caffd8b68 1-4
+lib/ecosystems/denoutils.js
+  s_8ed7e3a90eb10d::t_46614ad50fde6b 15,149-150,153-154,180-181,184-186,188,192,819-822
+test/data/sibling-manifests/cocoa-package-json/project/Podfile
+  s_8ed7e3a90eb10d::t_ed2785c6c3fe69 1-3
+lib/ecosystems/cppEvidence.js
+  s_8ed7e3a90eb10d::t_32982a8c852e99 24,569,579-583
+test/data/sibling-manifests/julia/project/Project.toml
+  s_8ed7e3a90eb10d::t_ed2785c6c3fe69 1-3
+test/data/sibling-manifests/dotnet/project/app.csproj
+  s_8ed7e3a90eb10d::t_ed2785c6c3fe69 1-8
+lib/ecosystems/bunutils.js
+  s_8ed7e3a90eb10d::t_0800bc0a2961fb 476
+test/data/sibling-manifests/php/sibling/composer.json
+  s_8ed7e3a90eb10d::t_ed2785c6c3fe69 1
+lib/ecosystems/parsers-dotnet.js
+  s_8ed7e3a90eb10d::t_32982a8c852e99 19,906-908,946,948,954-955
+types/lib/ecosystems/npmutils.d.ts
+  s_8ed7e3a90eb10d::t_c2c5e94a46793f 224-225,228
+lib/core/globPatterns.poku.js
+  s_8ed7e3a90eb10d::t_42cf8bbfc637da 12,319-342,344-359
+  s_8ed7e3a90eb10d::t_ed2785c6c3fe69 343
+  s_8ed7e3a90eb10d::t_6af68ea4667b8e 360
+lib/ecosystems/parsers-js.js
+  s_8ed7e3a90eb10d::t_d2d732d1747e58 18,55-56,1190-1191,1194,1203,1271,1273,1278-1281,1284,1396-1423,1427-1429,1431-1440,1462-1465,1467-1469,1471-1475,1477-1486,1490-1554,1557-1558,1560-1587,1589-1610,1612-1624,1626,1628-1630,1635-1641,1647-1649,1657-1659,1662,1665,1692-1693,1734,2046,2397-2404,2410-2418,2424-2442,2445-2446,2455,2462,2465,2488,2513-2522,2531,2576,2920,2923-2927,3057,3067,3644,3646,3648,3893-3895,4070-4071,4074-4077,4133-4134,4137-4140,4660,4791,4799,5188,5236,5370,5372,5374,5377,5390-5398,5458,5463-5467
+  s_8ed7e3a90eb10d::t_adf3db45704954 31,1454-1461
+  s_8ed7e3a90eb10d::t_10e072bea1d227 1611,1632
+  s_8ed7e3a90eb10d::t_27efdf08902557 1631,1633-1634
+  s_8ed7e3a90eb10d::t_0800bc0a2961fb 28-30,32-37,468,1424-1426,1430,1441-1453,1466,1470,1476,1487-1489,1555-1556,1559,1588,2405-2409,2419-2423,2443-2444,2450
+  s_8ed7e3a90eb10d::t_57b0be1e44199e 1625,1627
+  s_8ed7e3a90eb10d::t_46614ad50fde6b 25,3095-3099,5056
+lib/ecosystems/parsers-misc.js
+  s_8ed7e3a90eb10d::t_32982a8c852e99 29,31,8761-8762,8764,8770-8771,8798-8799,8808-8809,8811,9638-9639,9692,9750,9753,9766-9770,10007-10009,10016,10046-10049
+  s_8ed7e3a90eb10d::t_2f2f9f70598b48 24
+  s_8ed7e3a90eb10d::t_b08b4161468c59 8758-8759,8765-8769,8800,8810
+lib/core/fs.poku.js
+  s_8ed7e3a90eb10d::t_42cf8bbfc637da 44,1745-1802,1805-1807
+  s_8ed7e3a90eb10d::t_ccae600aab0e86 1808-1837
+  s_8ed7e3a90eb10d::t_f38cf5e8ce9fc4 29,46
+  s_8ed7e3a90eb10d::t_51e643c9dcd030 1803-1804
+test/data/cargo-containment/private/crate/Cargo.toml
+  s_8ed7e3a90eb10d::t_82761e4f03116a 1-8
+test/data/cargo-containment/private/dep/Cargo.toml
+  s_8ed7e3a90eb10d::t_313fb4c1e54c44 1-8
+test/data/cargo-containment/repo/Cargo.toml
+  s_8ed7e3a90eb10d::t_3501ff12b6df36 1-10
+test/data/cargo-containment/repo/crates/inside/Cargo.toml
+  s_8ed7e3a90eb10d::t_447c86ee4a0ee6 1-3
+test/data/js-containment/package-lock.json
+  s_8ed7e3a90eb10d::t_a8a4a5e1ecca44 1-19
+test/data/js-containment/pnpm-lock.yaml
+  s_8ed7e3a90eb10d::t_e3505dc62c1611 1-24
+test/data/sibling-manifests/cocoa-package-json/project/Podfile.lock
+  s_8ed7e3a90eb10d::t_baba984b885aa5 1-11
+test/data/sibling-manifests/cocoa/sibling/Podfile.lock
+  s_8ed7e3a90eb10d::t_61f8cfa5af4f01 1-7
+test/data/sibling-manifests/cpp-xmake/sibling/xmake-requires.lock
+  s_8ed7e3a90eb10d::t_2038db425e035e 1-15
+test/data/sibling-manifests/crystal/sibling/shard.lock
+  s_8ed7e3a90eb10d::t_a7779186bbeb25 1-5
+test/data/sibling-manifests/lua/sibling/luarocks.lock
+  s_8ed7e3a90eb10d::t_df108c971e5747 1-5
+test/data/sibling-manifests/nim/sibling/nimble.lock
+  s_8ed7e3a90eb10d::t_3391d61d52a988 1-13
+test/data/sibling-manifests/php/project/composer.lock
+  s_8ed7e3a90eb10d::t_7a379d0242a325 1-4
+test/data/sibling-manifests/python-pixi/sibling/pixi.lock
+  s_8ed7e3a90eb10d::t_9ad2bd3ec7056a 1-11
+test/data/sibling-manifests/python-poetry/project/poetry.lock
+  s_8ed7e3a90eb10d::t_c23a903fa7cfcf 1-12
+test/data/sibling-manifests/stack/project/stack.yaml.lock
+  s_8ed7e3a90eb10d::t_4dd9b8082df3ea 1-9
+types/lib/cli/jsBom.d.ts.map
+  s_8ed7e3a90eb10d::t_e5de67d2280983 1
+types/lib/cli/managedBom.d.ts.map
+  s_8ed7e3a90eb10d::t_ca97b1ee11087a 1
+types/lib/cli/nativeBom.d.ts.map
+  s_8ed7e3a90eb10d::t_11e54d61dcbc4a 1
+types/lib/core/fs.d.ts.map
+  s_8ed7e3a90eb10d::t_80e80370d9011a 1
+types/lib/core/globPatterns.d.ts.map
+  s_8ed7e3a90eb10d::t_f7d1a4564e0469 1
+types/lib/ecosystems/cppEvidence.d.ts.map
+  s_8ed7e3a90eb10d::t_dbba9487666368 1
+types/lib/ecosystems/denoutils.d.ts.map
+  s_8ed7e3a90eb10d::t_7663d8e8a14be0 1
+types/lib/ecosystems/npmutils.d.ts.map
+  s_8ed7e3a90eb10d::t_0462ee6398b6d0 1
+types/lib/ecosystems/parsers-dotnet.d.ts.map
+  s_8ed7e3a90eb10d::t_e76d8c7db50e98 1
+types/lib/ecosystems/parsers-js.d.ts.map
+  s_8ed7e3a90eb10d::t_b8c47cb36d905e 1
+types/lib/ecosystems/parsers-misc.d.ts.map
+  s_8ed7e3a90eb10d::t_f9ff4d787ef510 1
+types/lib/ecosystems/parsers-python.d.ts.map
+  s_8ed7e3a90eb10d::t_483ab34d675d92 1
+types/lib/ecosystems/parsers-rust.d.ts.map
+  s_8ed7e3a90eb10d::t_dc1dce1627262c 1
+types/lib/evinser/evinser.d.ts.map
+  s_8ed7e3a90eb10d::t_aa084f34303782 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "7934408c99b872a2ddbd78db9f5befae17c93fc2",
+  "prompts": {},
+  "sessions": {
+    "s_8ed7e3a90eb10d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6a35f9ae-7660-4cea-8add-f9b1dc771caa",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}

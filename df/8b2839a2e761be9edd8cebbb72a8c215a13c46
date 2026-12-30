@@ -1,0 +1,23 @@
+lib/inventory/cnsa.js
+  s_8895faac883b95::t_35e338ff1ae2c4 34,436-505,537
+lib/inventory/cnsa.poku.js
+  s_8895faac883b95::t_35e338ff1ae2c4 478-554
+docs/CUSTOM_PROPERTIES.md
+  s_8895faac883b95::t_35e338ff1ae2c4 181
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "df8b2839a2e761be9edd8cebbb72a8c215a13c46",
+  "prompts": {},
+  "sessions": {
+    "s_8895faac883b95": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6cdcefdc-cf45-48cf-b608-3d1083e3c0c7",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}

@@ -1,0 +1,45 @@
+lib/inventory/hbom.js
+  s_2425167468525c::t_1ea19c63a98e44 260-262,766-789
+  s_2425167468525c::t_8b11834542fe3d 790-791
+docs/LESSON13.md
+  s_2425167468525c::t_1ea19c63a98e44 90,93-94,98-99,103
+docs/ALLOWED_HOSTS_AND_COMMANDS.md
+  s_2425167468525c::t_1ea19c63a98e44 54,61
+docs/HBOM.md
+  s_2425167468525c::t_1ea19c63a98e44 53-60,76,227-228,246-293
+  s_2425167468525c::t_f234342fc9f522 294
+lib/inventory/hbom.poku.js
+  s_2425167468525c::t_1ea19c63a98e44 11,669-670,810-884
+docs/ENV.md
+  s_2425167468525c::t_1ea19c63a98e44 43
+docs/THREAT_MODEL.md
+  s_2425167468525c::t_1ea19c63a98e44 253
+docs/PERMISSIONS.md
+  s_2425167468525c::t_1ea19c63a98e44 145,148-149,164,169
+docs/CLI.md
+  s_2425167468525c::t_1ea19c63a98e44 36,69
+bin/hbom.js
+  s_2425167468525c::t_63cf5aef8d6a86 37,73-76,206-208,485-491
+bin/hbomDiagnostics.poku.js
+  s_2425167468525c::t_06e36ff220be97 6,71-101
+types/lib/inventory/hbom.d.ts
+  s_2425167468525c::t_eabaf377cbc0c6 62-68
+types/lib/inventory/hbom.d.ts.map
+  s_2425167468525c::t_ad03efe2610083 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "a9985abfca1e11c7bb9350b4479bd9600f9dd15e",
+  "prompts": {},
+  "sessions": {
+    "s_2425167468525c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b922fc39-c2f2-4d7f-883b-649a5c10a6d7",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}

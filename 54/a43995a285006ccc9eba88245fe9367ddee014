@@ -1,0 +1,55 @@
+lib/ecosystems/cargoPortable.poku.js
+  s_1bf157f241c2c0::t_fde7be1c00e378 70,72-76,78
+  s_1bf157f241c2c0::t_6c0d9993af4ae6 1-69,71,77,79-157
+lib/core/env.js
+  s_1bf157f241c2c0::t_f42af698de3037 268-286,295,297-298
+  s_1bf157f241c2c0::t_f3714907828463 267
+lib/inventory/ciParsers/githubActions.poku.js
+  s_1bf157f241c2c0::t_6c0d9993af4ae6 1092-1136
+docs/CUSTOM_PROPERTIES.md
+  s_1bf157f241c2c0::t_6c0d9993af4ae6 593,798,1023,2354
+  s_1bf157f241c2c0::t_69e540852ae1e6 2355
+lib/core/env.poku.js
+  s_1bf157f241c2c0::t_6c0d9993af4ae6 4,660-674
+  s_1bf157f241c2c0::t_b925245482679a 675
+docs/PROJECT_TYPES.md
+  s_1bf157f241c2c0::t_6c0d9993af4ae6 116
+lib/inventory/ciParsers/githubActions.js
+  s_1bf157f241c2c0::t_f42af698de3037 143,728,737,739-740,742
+  s_1bf157f241c2c0::t_70c005c89e0937 712-714,727,735-736,738,741,743-747
+  s_1bf157f241c2c0::t_23a8a9f4683dc6 715-726
+docs/ENV.md
+  s_1bf157f241c2c0::t_6c0d9993af4ae6 302
+lib/cli/nativeBom.js
+  s_1bf157f241c2c0::t_bc0db2e1999606 45,1885-1888
+lib/ecosystems/cargoPortable.js
+  s_1bf157f241c2c0::t_7466e9d85b9489 1-245
+types/lib/cli/nativeBom.d.ts.map
+  s_1bf157f241c2c0::t_202d2f55470a10 1
+types/lib/core/env.d.ts
+  s_1bf157f241c2c0::t_6d00b27f947bb8 97-106
+types/lib/core/env.d.ts.map
+  s_1bf157f241c2c0::t_2fe51bc6b49d1d 1
+types/lib/ecosystems/cargoPortable.d.ts
+  s_1bf157f241c2c0::t_5bbd637942112a 1-11
+types/lib/ecosystems/cargoPortable.d.ts.map
+  s_1bf157f241c2c0::t_5faf231674e7e9 1
+types/lib/inventory/ciParsers/githubActions.d.ts.map
+  s_1bf157f241c2c0::t_ba7095cd519498 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "54a43995a285006ccc9eba88245fe9367ddee014",
+  "prompts": {},
+  "sessions": {
+    "s_1bf157f241c2c0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "8e6b90f3-034c-434f-a790-29e448c71fa7",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}

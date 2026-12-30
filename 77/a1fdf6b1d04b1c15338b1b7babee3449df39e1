@@ -1,0 +1,29 @@
+contrib/gen-messages-doc.mjs
+  s_6429439dfa8e09::t_fdcd4ddfe47165 1-90
+docs/MESSAGES.md
+  s_6429439dfa8e09::t_d9aa55fb5e71cc 1-1116
+docs/_sidebar.md
+  s_6429439dfa8e09::t_1938c0bf8932af 49
+lib/core/messages.js
+  s_6429439dfa8e09::t_81dc4161805d7e 1-1041
+lib/core/messages.poku.js
+  s_6429439dfa8e09::t_578e67dacaf17d 1-286
+package.json
+  s_6429439dfa8e09::t_71ca2f94f3cd60 129
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "77a1fdf6b1d04b1c15338b1b7babee3449df39e1",
+  "prompts": {},
+  "sessions": {
+    "s_6429439dfa8e09": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "70da418f-1632-407f-8af9-367f20200ffc",
+        "model": "unknown"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}

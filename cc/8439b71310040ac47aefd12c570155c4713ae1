@@ -1,0 +1,21 @@
+lib/evinser/jsCryptoFlows.js
+  s_56ce8ef38b43d7::t_f9087fe3208a14 572-605,613
+lib/evinser/jsCryptoFlows.poku.js
+  s_56ce8ef38b43d7::t_01e466e75021fd 295-324
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "cc8439b71310040ac47aefd12c570155c4713ae1",
+  "prompts": {},
+  "sessions": {
+    "s_56ce8ef38b43d7": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "01cb8432-112e-4cac-98f9-317ab8c92759",
+        "model": "unknown"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}

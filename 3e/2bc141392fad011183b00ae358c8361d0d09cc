@@ -1,0 +1,14 @@
+.github/workflows/repotests.yml
+  h_6a4cc5cdf68def 2958-2959
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "3e2bc141392fad011183b00ae358c8361d0d09cc",
+  "prompts": {},
+  "humans": {
+    "h_6a4cc5cdf68def": {
+      "author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}

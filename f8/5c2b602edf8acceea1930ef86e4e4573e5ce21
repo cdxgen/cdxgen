@@ -1,0 +1,41 @@
+lib/ecosystems/dotnetApplications.poku.js
+  s_deaba334931452::t_950faeea57b605 1-155
+types/lib/ecosystems/dotnetApplications.d.ts
+  s_deaba334931452::t_950faeea57b605 1-89
+lib/managers/binary.js
+  s_deaba334931452::t_e53451d4e57d9b 1897,1900,1908-1924,5294-5333
+  s_deaba334931452::t_59a54ac81f7cc6 5334-5335
+  s_deaba334931452::t_950faeea57b605 72-76
+docs/CUSTOM_PROPERTIES.md
+  s_deaba334931452::t_950faeea57b605 1110
+lib/managers/binary.poku.js
+  s_deaba334931452::t_950faeea57b605 371-432
+docs/PROJECT_TYPES.md
+  s_deaba334931452::t_950faeea57b605 121
+types/lib/managers/binary.d.ts
+  s_deaba334931452::t_d4fd813625dac7 220
+  s_deaba334931452::t_950faeea57b605 221-228
+lib/ecosystems/dotnetApplications.js
+  s_deaba334931452::t_e53451d4e57d9b 1-20,22-200
+  s_deaba334931452::t_950faeea57b605 21
+types/lib/ecosystems/dotnetApplications.d.ts.map
+  s_deaba334931452::t_89b878e4eef8a7 1
+types/lib/managers/binary.d.ts.map
+  s_deaba334931452::t_7e50b0c5669774 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "f85c2b602edf8acceea1930ef86e4e4573e5ce21",
+  "prompts": {},
+  "sessions": {
+    "s_deaba334931452": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "0ae1fd1b-46d6-48cc-90a0-f5cbd7c9c3b4",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}

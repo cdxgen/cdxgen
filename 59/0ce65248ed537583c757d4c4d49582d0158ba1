@@ -1,0 +1,44 @@
+types/lib/ecosystems/composerVendor.d.ts
+  s_c2b70952bd4137::t_497034d73ae9db 63-70
+  s_c2b70952bd4137::t_a56d2e5d173759 15-19,26-27,38-39
+  s_965021117f2c93::t_257d89f8015185 62
+docs/PROJECT_TYPES.md
+  s_c2b70952bd4137::t_60a469c90ce2e8 118
+types/lib/ecosystems/composerVendor.d.ts.map
+  s_c2b70952bd4137::t_76a4782e1981fc 1
+lib/ecosystems/composerVendor.js
+  s_c2b70952bd4137::t_6d942bfa831b2a 5,8,25-26,42-43,60,63-65,132-144,152,155-165,207
+  s_c2b70952bd4137::t_60a469c90ce2e8 98-131
+lib/cli/managedBom.js
+  s_c2b70952bd4137::t_60a469c90ce2e8 59,2071-2073,2079-2082,2117,2121,2126-2127,2129-2136,2139,2372
+  s_c2b70952bd4137::t_b8cfe778d5cef2 2078,2083-2085,2088,2113-2116,2118-2120,2122-2124,2371,2373-2374
+types/lib/cli/managedBom.d.ts.map
+  s_c2b70952bd4137::t_7891606f359e6a 1
+lib/cli/composerVendor.poku.js
+  s_c2b70952bd4137::t_08d170c23563cb 9,406-611,613-615,617-621,627,641-702
+  s_c2b70952bd4137::t_60a469c90ce2e8 612,616,622-626,628-640
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "590ce65248ed537583c757d4c4d49582d0158ba1",
+  "prompts": {},
+  "sessions": {
+    "s_965021117f2c93": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1d9d0a60-b00d-4e8a-b40b-5dd40905a130",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    },
+    "s_c2b70952bd4137": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9c471f68-c3d9-42aa-a7ed-e3dd8624eccd",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": null
+    }
+  }
+}

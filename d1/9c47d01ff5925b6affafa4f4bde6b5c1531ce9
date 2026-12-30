@@ -1,0 +1,32 @@
+.cursor-plugin/marketplace.json
+  h_6a4cc5cdf68def 9,16
+README.md
+  h_6a4cc5cdf68def 192,206,220,245
+agent-plugin/.claude-plugin/plugin.json
+  h_6a4cc5cdf68def 4
+agent-plugin/gemini-extension.json
+  h_6a4cc5cdf68def 3
+agent-plugin/plugin.json
+  h_6a4cc5cdf68def 5
+deno.json
+  h_6a4cc5cdf68def 3
+jsr.json
+  h_6a4cc5cdf68def 3
+package.json
+  h_6a4cc5cdf68def 3
+pyproject.toml
+  h_6a4cc5cdf68def 3
+uv.lock
+  h_6a4cc5cdf68def 323
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "d19c47d01ff5925b6affafa4f4bde6b5c1531ce9",
+  "prompts": {},
+  "humans": {
+    "h_6a4cc5cdf68def": {
+      "author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}

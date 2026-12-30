@@ -1,0 +1,23 @@
+lib/managers/binary.js
+  s_deaba334931452::t_39aafa0fd103c4 5306,5308,5333-5335
+lib/managers/binary.poku.js
+  s_deaba334931452::t_6c86500f396d7f 411
+types/lib/managers/binary.d.ts.map
+  s_deaba334931452::t_60e6f4bd78216c 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "42d8178d6f95e632f811be4af7c6beb78b8932ad",
+  "prompts": {},
+  "sessions": {
+    "s_deaba334931452": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "0ae1fd1b-46d6-48cc-90a0-f5cbd7c9c3b4",
+        "model": "unknown"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}

@@ -1,0 +1,60 @@
+lib/ecosystems/gradleutils.js
+  s_292d24df4505a8::t_053b091b4a70a3 687,693,696,731-749
+  s_292d24df4505a8::t_f7b68377b1ea10 750-751
+bin/cdxgen.js
+  s_292d24df4505a8::t_053b091b4a70a3 23,39-43,1090,1407-1414,1444-1460,2155,3148-3153
+  s_292d24df4505a8::t_113f8893c9727c 77
+lib/cli/jvmBom.js
+  s_292d24df4505a8::t_113f8893c9727c 53
+  s_292d24df4505a8::t_053b091b4a70a3 1364
+lib/stages/postgen/introspection/reflect.js
+  s_292d24df4505a8::t_053b091b4a70a3 1084-1088,1103-1115
+  s_292d24df4505a8::t_3658d1dfb93a6c 1116
+lib/core/projectConfig.js
+  s_292d24df4505a8::t_053b091b4a70a3 365,368,384-385,387,389,397-408,410
+lib/inventory/display.js
+  s_292d24df4505a8::t_053b091b4a70a3 1884,1887,1890-1893,1911
+lib/cli/index.js
+  s_292d24df4505a8::t_053b091b4a70a3 3585-3604
+types/lib/cli/argumentWarnings.d.ts
+  s_292d24df4505a8::t_2f1eaf055c4ff2 1-38
+lib/cli/argumentWarnings.poku.js
+  s_292d24df4505a8::t_bc5a9b7081be3b 1-147
+types/lib/core/projectConfig.d.ts
+  s_292d24df4505a8::t_2f1eaf055c4ff2 36-58
+types/lib/ecosystems/gradleutils.d.ts
+  s_292d24df4505a8::t_2f1eaf055c4ff2 110-117
+  s_292d24df4505a8::t_f80eb556d609b7 109
+lib/cli/argumentWarnings.js
+  s_292d24df4505a8::t_053b091b4a70a3 1-190
+types/lib/cli/index.d.ts
+  s_292d24df4505a8::t_2f1eaf055c4ff2 136-147
+  s_292d24df4505a8::t_a0cb9b53200bf3 135
+lib/cli/argumentWarnings.cli.poku.js
+  s_292d24df4505a8::t_bc5a9b7081be3b 1-78,81,84-124
+  s_292d24df4505a8::t_2f1eaf055c4ff2 79-80,82-83
+types/lib/inventory/display.d.ts
+  s_292d24df4505a8::t_2f1eaf055c4ff2 236,239,242
+lib/core/ui.js
+  s_292d24df4505a8::t_053b091b4a70a3 790-801,803
+lib/inventory/display.poku.js
+  s_292d24df4505a8::t_ec8ab3de721a7c 813-829
+lib/stages/postgen/introspection/reflect.poku.js
+  s_292d24df4505a8::t_a7d71b8368c2de 35,657-685
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "bc4e92804f84cb12dd500aa7d9e750804d505196",
+  "prompts": {},
+  "sessions": {
+    "s_292d24df4505a8": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c5fe184a-e39c-43bb-8ec5-4c323286afaa",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}

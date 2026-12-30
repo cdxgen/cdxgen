@@ -1,0 +1,42 @@
+lib/inventory/dosaiParsers.js
+  s_e9399d418be8b3::t_f404557c75cc11 19,338-340,351-357,468,590-620,625-626,644-647
+  s_9442979b2ee947::t_e52d5cd4b92349 19,338-340,351-357,468,590-620,625-626,644-647
+lib/inventory/dosaiParsers.poku.js
+  s_e9399d418be8b3::t_60c8aa701fff69 245-308
+  s_9442979b2ee947::t_45ac7a654d9285 245-308
+types/lib/inventory/dosaiParsers.d.ts.map
+  s_d9484b000d276e::t_fc7f6f21c1d598 1
+  s_9442979b2ee947::t_4100dbac62e016 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "bc6521d8cc21ec526f3b7a0ce0cc8c60f4240b80",
+  "prompts": {},
+  "sessions": {
+    "s_9442979b2ee947": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "04a6509b-50cc-45c1-b333-72366e66caa9",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    },
+    "s_d9484b000d276e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b0f0680a-0f29-43a1-9d7d-1ef4caf423c6",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    },
+    "s_e9399d418be8b3": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b93c261f-e57e-4291-b7a9-40f9a61003f5",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}

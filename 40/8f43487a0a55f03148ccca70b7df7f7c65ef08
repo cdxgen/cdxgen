@@ -1,0 +1,64 @@
+docs/PROJECT_TYPES.md
+  s_9442979b2ee947::t_9a053cd0cc65ec 135
+lib/cli/managedBomDotnet.poku.js
+  s_9442979b2ee947::t_8f17d186b9ae9c 185-192,194,219-305
+lib/ecosystems/parsers-dotnet.js
+  s_9442979b2ee947::t_8e468e66479287 8-9,36,48-49,960,1001-1002,1179,1226,1285-1289,1486-1548,1554-1560,1562,1566-1575,1584-1591,1600,1658,1740-1741,1747,1757,1879-1934,2014-2021,2023,2030-2035,2048-2193,2216,2240-2245,2254-2266,2271-2272,2278-2286,2318,2320,2322,2338-2394,2397-2399,2405-2407,2413-2420,2678-2680,2684,2695-2718,2720-2724,2729,2731-2732,2737,2739-2740,2745,2748-2760,2970-3077,3079-3100,3105-3107,3109,3114-3115,3119-3124,3126-3128,3133-3135,3145,3151-3156
+lib/inventory/dotnetRestore.js
+  s_9442979b2ee947::t_3d5ee27dc2cbb0 1-65
+lib/ecosystems/parsers-dotnet.poku.js
+  s_9442979b2ee947::t_b236c1288edb5f 23-24,35,2707-2714,2717,2721,2743,2753-2766,2770-2771,2773-2778,3013-3739
+lib/cli/managedBom.js
+  s_9442979b2ee947::t_624c4e590b261f 80-81,87,3134-3136,3145-3147,3149,3151,3153-3162,3164-3166,3170-3176,4087-4091
+lib/inventory/dosaiParsers.js
+  s_cc3ac20205c0f7::t_fe451f8fe69e67 338-340,351-357
+  s_0e400cbf229c2b::t_1a483c54bfc5bb 590-620,625-626,644-647
+  s_9442979b2ee947::t_80aab00772700c 19,468
+lib/inventory/dosaiParsers.poku.js
+  s_9442979b2ee947::t_f806596b7a899e 248-308
+  s_0e400cbf229c2b::t_08e05d001f0a01 245-247
+types/lib/cli/managedBom.d.ts.map
+  s_9442979b2ee947::t_85d02d9bb38a23 1
+types/lib/ecosystems/parsers-dotnet.d.ts
+  s_9442979b2ee947::t_51140e962740d0 1-2,158,195-196,200,203,242-258,260-267,272-274,276,279-281
+types/lib/ecosystems/parsers-dotnet.d.ts.map
+  s_9442979b2ee947::t_361b3724e4a305 1
+types/lib/inventory/dosaiParsers.d.ts.map
+  s_9442979b2ee947::t_418de05fd0bfe3 1
+types/lib/inventory/dotnetRestore.d.ts
+  s_9442979b2ee947::t_88b3a5c4fbf7e5 1-23
+types/lib/inventory/dotnetRestore.d.ts.map
+  s_9442979b2ee947::t_85dbd21ca7e447 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "408f43487a0a55f03148ccca70b7df7f7c65ef08",
+  "prompts": {},
+  "sessions": {
+    "s_0e400cbf229c2b": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_ad1c01b6-5666-4da6-9a34-d3e9e8b41de6",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    },
+    "s_9442979b2ee947": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "04a6509b-50cc-45c1-b333-72366e66caa9",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    },
+    "s_cc3ac20205c0f7": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d8a8c3fa-9c04-4188-8d5e-e28b5f0838c1",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}

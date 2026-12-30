@@ -1,0 +1,158 @@
+types/lib/cli/bundleBom.d.ts
+  s_cec83f092e495f::t_5d49c0cbb17a4f 1-14
+test/fixtures/bundler/issue-5239/layer/package.json
+  s_cec83f092e495f::t_ed7431295861d1 1
+test/fixtures/bundler/reduce.mjs
+  s_cec83f092e495f::t_453885fef80d01 1-107
+lib/cli/index.js
+  s_cec83f092e495f::t_ae863341a516dd 1418
+test/fixtures/bundler/pnpm/esbuild.json
+  s_cec83f092e495f::t_6375baf6cfaee7 1-672
+lib/parsers/bundleMetadata.js
+  s_cec83f092e495f::t_46b5762cbf032c 1-576
+test/fixtures/bundler/npm/rspack-production.json
+  s_cec83f092e495f::t_4b687d4d8d9e3f 1-2021
+test/fixtures/bundler/npm/deploy/package-lock.json
+  s_cec83f092e495f::t_55ea8fdd59182b 1-106
+test/fixtures/bundler/pnpm/source/pnpm-lock.yaml
+  s_cec83f092e495f::t_88b0c37ba3c37f 1-194
+lib/ecosystems/bundlePackages.js
+  s_cec83f092e495f::t_a0e5a125fc91b8 1-57,60-644
+  s_c2b70952bd4137::t_6dc323d5093a47 58-59
+types/lib/stages/postgen/postgen.d.ts.map
+  s_cec83f092e495f::t_4b47e6b54c79e7 1
+test/fixtures/bundler/issue-5239/layer/package-lock.json
+  s_cec83f092e495f::t_2f8008fbb9d452 1-24
+types/lib/cli/index.d.ts.map
+  s_cec83f092e495f::t_966e51210c63fb 1
+test/fixtures/bundler/npm/source/packages/lib/package.json
+  s_cec83f092e495f::t_7b4366cdc4891f 1
+types/lib/ecosystems/bundlePackages.d.ts
+  s_cec83f092e495f::t_e1b6ec9670dab8 1-138
+test/fixtures/bundler/pnpm/webpack-production.json
+  s_cec83f092e495f::t_43ef684a9488a7 1-2026
+types/lib/parsers/bundleMetadata.d.ts
+  s_cec83f092e495f::t_ff70eb4ca866ba 1-93
+.agents/skills/sbom-fidelity-loop/SKILL.md
+  s_cec83f092e495f::t_fdefb7a3ea222c 26
+test/fixtures/bundler/npm/webpack-development.json
+  s_cec83f092e495f::t_082b956fbeec45 1-1364
+types/lib/cli/jsBom.d.ts.map
+  s_cec83f092e495f::t_efd3a9e9197ac7 1
+bin/cdxgen.js
+  s_cec83f092e495f::t_ae863341a516dd 817
+lib/cli/jsBom.js
+  s_cec83f092e495f::t_ae863341a516dd 28,166,412-423
+  s_cec83f092e495f::t_5f0b1374f26e61 424-425
+types/lib/ecosystems/parsers-js.d.ts.map
+  s_cec83f092e495f::t_95c5e399bf1830 1
+docs/CUSTOM_PROPERTIES.md
+  s_cec83f092e495f::t_ae863341a516dd 106,586,651-656
+test/fixtures/bundler/npm/webpack-hidden-modules.json
+  s_cec83f092e495f::t_d9371d155d1c55 1-539
+test/fixtures/bundler/pnpm/webpack-development.json
+  s_cec83f092e495f::t_c71d4ce4e50687 1-1364
+lib/ecosystems/bundlePackages.poku.js
+  s_cec83f092e495f::t_94a7d03d346ef0 1-330
+lib/stages/postgen/postgen.js
+  s_cec83f092e495f::t_f177a40b8a49dc 730-752,781
+lib/parsers/bundleMetadata.poku.js
+  s_cec83f092e495f::t_61ede9dc9ec567 1-183,185-268
+  s_c2b70952bd4137::t_e5f12ff955db29 184
+docs/ADVANCED.md
+  s_cec83f092e495f::t_ae863341a516dd 354-422
+test/fixtures/bundler/npm/esbuild.json
+  s_cec83f092e495f::t_ebacf07bd62f4e 1-672
+lib/ecosystems/parsers-js.js
+  s_cec83f092e495f::t_ae863341a516dd 4309
+test/fixtures/bundler/pnpm/deploy/pnpm-lock.yaml
+  s_cec83f092e495f::t_f92ed2714db6f1 1-79
+types/lib/ecosystems/parsers-js.d.ts
+  s_cec83f092e495f::t_4224bf9d695910 248-258
+test/fixtures/bundler/pnpm/source/packages/lib/package.json
+  s_cec83f092e495f::t_6736f9ab651620 1
+test/fixtures/bundler/npm/deploy/package.json
+  s_cec83f092e495f::t_84150f4768d09b 1
+test/fixtures/bundler/npm/webpack-production.json
+  s_cec83f092e495f::t_585007ec80c9df 1-2026
+test/fixtures/bundler/issue-5239/layer/stats.json
+  s_cec83f092e495f::t_fe093dcaa628bc 1-69
+docs/ENV.md
+  s_cec83f092e495f::t_ae863341a516dd 14
+test/fixtures/bundler/npm/source/package.json
+  s_cec83f092e495f::t_74c15f0215a970 1-3
+docs/THREAT_MODEL.md
+  s_cec83f092e495f::t_ae863341a516dd 338
+lib/cli/bundleBom.poku.js
+  s_cec83f092e495f::t_51a1ff4b17f457 1-64,71-283,305-309,311-312,314,316-339,340-342
+  s_c2b70952bd4137::t_f79c967f4b0220 65-70,284-304,310,313,315
+types/lib/cli/bundleBom.d.ts.map
+  s_cec83f092e495f::t_b2451c498348d3 1
+test/fixtures/bundler/npm/source/package-lock.json
+  s_cec83f092e495f::t_87ef7437b05252 1-253
+types/lib/ecosystems/bundlePackages.d.ts.map
+  s_cec83f092e495f::t_dafaca8b9e2886 1
+data/remediations.json
+  s_cec83f092e495f::t_ae863341a516dd 382-396,402-418,424-425
+  h_6a4cc5cdf68def 397-401,419-423
+lib/cli/bundleBom.js
+  s_cec83f092e495f::t_d974f7d67ce2f1 1-13,15-115,116-225,228-247,350-404,405,407-419,421-450,456-465,467,468-504,506-514,516,522-528,529-552
+  s_c2b70952bd4137::t_fafa94c94a0088 14,226-227,248-349,406,420,451-455,466,505,515,517-521
+test/fixtures/bundler/pnpm/source/pnpm-workspace.yaml
+  s_cec83f092e495f::t_ea5c64a613fe27 1-2
+test/fixtures/bundler/pnpm/deploy/package.json
+  s_cec83f092e495f::t_deeadf73185aab 1
+test/fixtures/bundler/pnpm/source/package.json
+  s_cec83f092e495f::t_7b7ec80a3d8439 1-3
+types/lib/parsers/bundleMetadata.d.ts.map
+  s_cec83f092e495f::t_ae5194a6931a89 1
+test/fixtures/bundler/pnpm/rspack-production.json
+  s_cec83f092e495f::t_a619680455321e 1-2021
+biome.json
+  s_c2b70952bd4137::t_fa1544b6200c03 2
+deno.json
+  s_c2b70952bd4137::t_bfeecdcef0dcd7 110,115,119
+docs/HBOM.md
+  s_cec83f092e495f::t_d53ea30c101cf1 254
+docs/LESSON13.md
+  s_cec83f092e495f::t_3311eb93f08eb8 94
+docs/PERMISSIONS.md
+  s_cec83f092e495f::t_65c3b5c0660f50 149
+package.json
+  s_c2b70952bd4137::t_f4e148e3c1916f 158,164,172,183,202
+pnpm-lock.yaml
+  s_c2b70952bd4137::t_7401d249236f91 10-11,15-16,20-21,25-26,30-31,35-36,40-41,46-47,52-53,58-59,64-65,70-71,76-77,82-83,88-89,93-94,98-99,103-104,110,113,116,119,122,125,128,131,134,137,140,143,146,149,152,155,158,160-175,227-228,245-246,264-265,292-293,470-471,475-476,481-482,487-488,493-494,499-500,506-507,513-514,520-521,527-528,533-534,542-543,657-658,900-903,1062-1063,1161-1162,1231-1232,1326-1327,1531,1533-1542,1544,1547,1550,1553,1556,1559,1562,1565,1568,1571,1577,1652,1856-1859,2032,2034-2035,2125,2127-2128,2195,2320
+agent-plugin/skills/sbom-fidelity-loop/SKILL.md
+  h_6a4cc5cdf68def 26
+lib/inventory/hbom.poku.js
+  s_c2b70952bd4137::t_2ea50d61ae4876 17-18,36,47,74,90,184,258,286,390,446-448,451,504,550,574,603,627,653,690,731,747-749,765,777,797-803,805,819,826,835-848,852,871,898,917
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "cf95928b4f0031a8edf86701a254d02d471dd5a9",
+  "prompts": {},
+  "humans": {
+    "h_6a4cc5cdf68def": {
+      "author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  },
+  "sessions": {
+    "s_c2b70952bd4137": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9c471f68-c3d9-42aa-a7ed-e3dd8624eccd",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    },
+    "s_cec83f092e495f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a5f1543e-cbdf-461d-9e5d-045d994cd6c8",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}

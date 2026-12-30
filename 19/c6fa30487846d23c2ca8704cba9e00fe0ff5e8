@@ -1,0 +1,14 @@
+lib/ecosystems/rubyInstalledGems.poku.js
+  h_6a4cc5cdf68def 1-2,281-283,286
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "19c6fa30487846d23c2ca8704cba9e00fe0ff5e8",
+  "prompts": {},
+  "humans": {
+    "h_6a4cc5cdf68def": {
+      "author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}

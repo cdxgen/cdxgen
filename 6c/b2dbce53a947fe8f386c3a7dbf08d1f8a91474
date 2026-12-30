@@ -1,0 +1,19 @@
+ci/images/debian/Dockerfile.swift6
+  s_33b06b8d93a6ea::t_07e269ab4c034c 8,21
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "6cb2dbce53a947fe8f386c3a7dbf08d1f8a91474",
+  "prompts": {},
+  "sessions": {
+    "s_33b06b8d93a6ea": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4beaf727-c3db-41e4-82ed-0b01076c9006",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}

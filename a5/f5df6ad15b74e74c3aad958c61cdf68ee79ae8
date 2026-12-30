@@ -1,0 +1,160 @@
+lib/cli/builderCompanions.containment.poku.js
+  s_e9fd247cd4503e::t_f64fc72dccf3d7 1-326
+lib/ecosystems/preflight/gradle.js
+  s_e9fd247cd4503e::t_3b7e9157ae4401 42,247-250
+lib/ecosystems/parsers-js.js
+  s_e9fd247cd4503e::t_3b7e9157ae4401 468,1548-1550,1552-1554,1557,1564-1567,1574,1584,1587-1589,2452-2460,2464,2468,2476,2482
+lib/cli/nativeBom.js
+  s_e9fd247cd4503e::t_7085ec9475e7db 783
+lib/ecosystems/asarutils.js
+  s_e9fd247cd4503e::t_877e4f28e4a7dd 9,21,26,28,30,45,77-85,96-97,283-295,302-317,345,380,426-427,433-435,577,617-722,724,726-728,785,803-816,831-834,847-853,871-880,1073-1074,1161-1168,1364,1376-1380,1524-1530,1543,1545,1567,1617,1622,1624,1629-1638,1640,1647,1663-1664,1698,1797,1799,1801,1871-1875,1893-1894,1896,1901,1903-1906,1929-1930,1932-1933,1936,1944
+  s_e9fd247cd4503e::t_d2ba6239a5e102 1066-1072,1075
+  s_e9fd247cd4503e::t_7590e94a745fa2 72,907,918-922,956,960,966,973
+lib/cli/jvmBom.js
+  s_e9fd247cd4503e::t_3b7e9157ae4401 506-512,2825
+lib/managers/binary.js
+  s_e9fd247cd4503e::t_1227bca17a5869 200-201,2521-2522,2531,3942-3946
+lib/core/boundedFile.js
+  s_0683cc2ca4b79a::t_9886572fca845e 158-159,170,182-206
+docs/PROJECT_TYPES.md
+  s_e9fd247cd4503e::t_ba5edcb6b4592a 101
+lib/ecosystems/parsers-go.js
+  s_e9fd247cd4503e::t_7085ec9475e7db 15,1524-1544,1564-1565,1628-1636
+bin/cdxgen.js
+  s_e9fd247cd4503e::t_8ee9173fbdc54b 181,2421-2425
+lib/ecosystems/parsers-jvm.poku.js
+  s_e9fd247cd4503e::t_3b7e9157ae4401 1257-1258,1260,1268,1272
+docs/CUSTOM_PROPERTIES.md
+  s_e9fd247cd4503e::t_fb794120aba6b3 1902,1942
+lib/core/fs.poku.js
+  s_e9fd247cd4503e::t_6dbb4b3d4526fa 455-476
+lib/cli/jvmBom.containment.poku.js
+  s_e9fd247cd4503e::t_3b7e9157ae4401 1-40
+docs/THREAT_MODEL.md
+  s_e9fd247cd4503e::t_7590e94a745fa2 158,202,206-208
+lib/inventory/toolRequirements.js
+  s_e9fd247cd4503e::t_1227bca17a5869 9,19-25,876-885
+lib/inventory/aiProvenanceCollector.js
+  s_e9fd247cd4503e::t_1227bca17a5869 3,6-11,297-299,301-302,305,308-326,328,330,591,593-602,612,614-628,630-632,663,692,719,721-733
+lib/evinser/evinser.poku.js
+  s_e9fd247cd4503e::t_1227bca17a5869 12,230-231,245,261,266-267
+lib/core/fs.js
+  s_60ba6a14e23a8e::t_339af263455006 2239-2255,2327-2328,2338,2341-2343,2380-2387
+  s_e9fd247cd4503e::t_877e4f28e4a7dd 2079
+  s_0683cc2ca4b79a::t_317d2f285f845a 53,2450-2476
+lib/inventory/cbomutils.js
+  s_e9fd247cd4503e::t_1227bca17a5869 6,1919-1921,1933-1937
+lib/ecosystems/pep770.js
+  s_e9fd247cd4503e::t_7085ec9475e7db 23-29,259-261,264,267-270,285,288,322-323,331,429-430,450-455
+lib/stages/postgen/introspection/commandFacts.js
+  s_e9fd247cd4503e::t_1227bca17a5869 17,22-24,102-105,140-143,210
+lib/ecosystems/parsers-jvm.js
+  s_e9fd247cd4503e::t_3b7e9157ae4401 19,343-345,372-374,543,1032-1045,1048
+lib/ecosystems/cargoCache.js
+  s_e9fd247cd4503e::t_7085ec9475e7db 293-294
+lib/managers/docker.js
+  s_e9fd247cd4503e::t_1227bca17a5869 54,2327-2329
+lib/ecosystems/companionFiles.containment.poku.js
+  s_e9fd247cd4503e::t_3b7e9157ae4401 1-457
+lib/ecosystems/scalasem.js
+  s_e9fd247cd4503e::t_3b7e9157ae4401 12,226-229,3474
+lib/cli/asar.poku.js
+  s_e9fd247cd4503e::t_18c922a00aa16a 7,545-586,588-593
+  s_e9fd247cd4503e::t_e81951fbbca5bf 587
+lib/inventory/osPackageResolver.poku.js
+  s_e9fd247cd4503e::t_1227bca17a5869 15,284-285,287
+lib/ecosystems/chromextutils.js
+  s_e9fd247cd4503e::t_3b7e9157ae4401 10,493-495,497-498,504-505,509,739
+lib/inventory/analyzer.js
+  s_e9fd247cd4503e::t_1227bca17a5869 328-329,2276,2336-2339,3429,3569
+lib/cli/managedBom.js
+  s_e9fd247cd4503e::t_fe289a84175443 39
+  s_e9fd247cd4503e::t_f64fc72dccf3d7 241
+  s_e9fd247cd4503e::t_7085ec9475e7db 2648-2654,2656-2660,4083-4097,4100
+  s_e9fd247cd4503e::t_ba5edcb6b4592a 41,906
+lib/evinser/evinser.js
+  s_e9fd247cd4503e::t_1227bca17a5869 25-26,29,664-669,673,1051-1055,1164,1172-1174,1638-1642,3490
+lib/ecosystems/scalacliutils.js
+  s_e9fd247cd4503e::t_3b7e9157ae4401 6,372
+lib/inventory/scanRootReads.containment.poku.js
+  s_e9fd247cd4503e::t_1227bca17a5869 1-358
+lib/ecosystems/pythonutils.js
+  s_e9fd247cd4503e::t_f64fc72dccf3d7 32,863-864,869-872,881-882
+  s_e9fd247cd4503e::t_7085ec9475e7db 782-783,786-791,817-818,821,829-830,832-838,1015,1065,1306-1308
+  s_e9fd247cd4503e::t_fe289a84175443 39,42,47
+lib/parsers/installHardening.js
+  s_e9fd247cd4503e::t_1227bca17a5869 877-881
+lib/inventory/source.js
+  s_e9fd247cd4503e::t_1227bca17a5869 21,24,1177-1178,2210-2228,2313-2322,2436-2439
+lib/ecosystems/sbtutils.js
+  s_e9fd247cd4503e::t_3b7e9157ae4401 26,29,31-35,77,79,87-89,113,131-133,136-137,143-145,680-681,685
+lib/evinser/swiftsem.js
+  s_e9fd247cd4503e::t_1227bca17a5869 1,19,667-685,695-698,1567,2058,2113,2183,2215-2217,2521
+lib/stages/pregen/pregen.js
+  s_e9fd247cd4503e::t_1227bca17a5869 3,27,310-312,1537-1541,1820-1825
+lib/ecosystems/caxa.js
+  s_e9fd247cd4503e::t_3b7e9157ae4401 8-9,141-142,145,147-149,241,294,305,338,390,399,408,460,483
+lib/inventory/deps.js
+  s_e9fd247cd4503e::t_1227bca17a5869 22,259-261,331-340,342
+lib/ecosystems/gradleutils.js
+  s_e9fd247cd4503e::t_3b7e9157ae4401 28,2107-2109,2121-2129,2133,2165-2169
+lib/ecosystems/preflight/maven.js
+  s_e9fd247cd4503e::t_3b7e9157ae4401 185-192,197-200,393-399,440
+lib/ecosystems/ecosystems.js
+  s_e9fd247cd4503e::t_3b7e9157ae4401 37,39,3893-3895,3900-3902,3904,3909,3917,3920,3922-3924,4083-4085,4094,4109,4318-4321
+docs/ENV.md
+  s_e9fd247cd4503e::t_ba5edcb6b4592a 285
+lib/inventory/osPackageResolver.js
+  s_e9fd247cd4503e::t_1227bca17a5869 3,9,513-514,560-563,716-719
+lib/inventory/tlsGroupConfig.js
+  s_e9fd247cd4503e::t_1227bca17a5869 118-119
+lib/ecosystems/rubyutils.js
+  s_e9fd247cd4503e::t_fe289a84175443 23-28
+  s_e9fd247cd4503e::t_7085ec9475e7db 955-958,960
+lib/cli/jsBom.js
+  s_e9fd247cd4503e::t_7590e94a745fa2 34
+  s_e9fd247cd4503e::t_877e4f28e4a7dd 47,2413-2415,2512-2515,2535,2545,2585
+lib/ecosystems/asarutils.poku.js
+  s_e9fd247cd4503e::t_2e66f254cf94db 1,23,110,370-388,391-393,395-403,405-410,412-414,416-419,421-436,768-807,812,1030-1032,1043,1050
+  s_e9fd247cd4503e::t_57b7dfdaea1046 111-369,389-390,394,404,411,415
+lib/inventory/jvmLocalRepos.js
+  s_e9fd247cd4503e::t_3b7e9157ae4401 17,121-123,140,142,146-150,295-304
+lib/inventory/osinfo.js
+  s_e9fd247cd4503e::t_1227bca17a5869 4-6,227-255,272-273,277-279
+lib/ecosystems/denoutils.js
+  s_e9fd247cd4503e::t_3b7e9157ae4401 16,498
+lib/server/server.js
+  s_e9fd247cd4503e::t_1227bca17a5869 67,948,950,952
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "a5f5df6ad15b74e74c3aad958c61cdf68ee79ae8",
+  "prompts": {},
+  "sessions": {
+    "s_0683cc2ca4b79a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a61d5635-5f7b-46af-a08f-0eeeeead3b9e",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    },
+    "s_60ba6a14e23a8e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6384f819-3824-4fa1-8327-f4355a75a432",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    },
+    "s_e9fd247cd4503e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "13f2e345-e3a6-447e-a725-c906e2434e16",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}

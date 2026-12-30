@@ -1,0 +1,31 @@
+docs/CUSTOM_PROPERTIES.md
+  s_e9fd247cd4503e::t_7d3edb718c65f3 1906,1946
+docs/THREAT_MODEL.md
+  s_e9fd247cd4503e::t_6e51da65991fce 158,206-208
+lib/cli/asar.poku.js
+  s_e9fd247cd4503e::t_f9ee0ffbbc3fe1 7,545-593
+lib/cli/jsBom.js
+  s_e9fd247cd4503e::t_e2ddb72c99f08e 34,49,2415-2417,2514-2517,2537,2547,2587
+lib/core/fs.js
+  s_e9fd247cd4503e::t_c31488c2b65237 2096
+lib/ecosystems/asarutils.js
+  s_e9fd247cd4503e::t_d89e027796a0ae 9,21,26,28,30,45,72,77-85,292-307,335,370,564,604-709,711,713-715,772,790-803,818-821,834-840,858-867,894,905-909,943,947,953,960,1053-1062,1148-1155,1351,1363-1367,1511-1517,1530,1532,1554,1604,1609,1611,1616-1625,1627,1634,1650-1651,1685,1784,1786,1788,1858-1862,1880-1881,1883,1888,1890-1893,1916-1917,1919-1920,1923,1931
+lib/ecosystems/asarutils.poku.js
+  s_e9fd247cd4503e::t_70e953139fb740 1,23,110-419,421-436,991-993,1004,1011
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "80db72959cd116b76d74b0fb17b00a7f2eb846d0",
+  "prompts": {},
+  "sessions": {
+    "s_e9fd247cd4503e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "13f2e345-e3a6-447e-a725-c906e2434e16",
+        "model": "unknown"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}

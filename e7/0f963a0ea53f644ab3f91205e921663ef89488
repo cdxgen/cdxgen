@@ -1,0 +1,68 @@
+docs/CUSTOM_PROPERTIES.md
+  s_e9fd247cd4503e::t_432402b76b31ed 3008
+docs/BOM_AUDIT.md
+  s_e9fd247cd4503e::t_432402b76b31ed 1159-1169
+  s_e9fd247cd4503e::t_a490e3afa025d7 1158
+lib/inventory/osPackageResolver.js
+  s_e9fd247cd4503e::t_7742451337cf4f 18
+  s_e9fd247cd4503e::t_d0762b0d714454 833-834,909,940,946-1060
+  s_e9fd247cd4503e::t_cba36cae66f672 1061-1062
+lib/stages/postgen/ruleEngine.js
+  s_e9fd247cd4503e::t_d0762b0d714454 27-29,1200-1235,1237-1241,1243-1246,1335-1341,1353-1355
+  s_e9fd247cd4503e::t_7742451337cf4f 1236,1357
+  s_e9fd247cd4503e::t_0d4833c90d1720 1242
+lib/cli/index.js
+  s_e9fd247cd4503e::t_d0762b0d714454 115-117,2327
+  s_e9fd247cd4503e::t_6ada8d6c0f53b7 114,2328-2331
+lib/managers/binary.poku.js
+  s_e9fd247cd4503e::t_61224667ad623a 27,2846-2851,5491
+  s_e9fd247cd4503e::t_432402b76b31ed 5486-5490,5492-5509
+lib/managers/binary.js
+  s_e9fd247cd4503e::t_432402b76b31ed 2652,3970
+  s_e9fd247cd4503e::t_d0762b0d714454 3961-3969,3971-3989,3999,4015-4018
+  s_e9fd247cd4503e::t_7742451337cf4f 11
+lib/stages/postgen/ruleEngine.poku.js
+  s_e9fd247cd4503e::t_7742451337cf4f 298-349,351-353
+  s_e9fd247cd4503e::t_5b19df41ddafd0 350
+lib/inventory/osPackageResolver.poku.js
+  s_e9fd247cd4503e::t_7742451337cf4f 21,727-824
+  s_e9fd247cd4503e::t_047b799180b8ef 825
+docs/CBOM_CERTIFICATES.md
+  s_e9fd247cd4503e::t_432402b76b31ed 371-403
+types/lib/cli/index.d.ts.map
+  s_270faae2607f95::t_bffd55270ed18e 1
+types/lib/inventory/osPackageResolver.d.ts
+  s_270faae2607f95::t_7170f36b0fabe7 105-122
+types/lib/inventory/osPackageResolver.d.ts.map
+  s_270faae2607f95::t_5e1bcb060a3cbc 1
+types/lib/managers/binary.d.ts
+  s_270faae2607f95::t_10975cea1e936e 164-173
+types/lib/managers/binary.d.ts.map
+  s_270faae2607f95::t_7799028b75ffb6 1
+types/lib/stages/postgen/ruleEngine.d.ts.map
+  s_270faae2607f95::t_e24a379bce1023 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "e70f963a0ea53f644ab3f91205e921663ef89488",
+  "prompts": {},
+  "sessions": {
+    "s_270faae2607f95": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "00e0b33f-588f-4c17-a716-e0e003929d94",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    },
+    "s_e9fd247cd4503e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "13f2e345-e3a6-447e-a725-c906e2434e16",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}

@@ -1,0 +1,43 @@
+docs/ENV.md
+  s_82382dcedd2a4e::t_bc187db6aaa155 182
+lib/cli/goLocalVcs.poku.js
+  s_82382dcedd2a4e::t_883512508ca371 1-554
+lib/cli/nativeBom.js
+  s_0683cc2ca4b79a::t_3d49e94b8f42f5 26,67,924,991-999
+lib/ecosystems/goLocalVcs.js
+  s_82382dcedd2a4e::t_bc8ad5cf6b1204 1-303
+lib/ecosystems/parsers-go.js
+  s_82382dcedd2a4e::t_58b330bc0e6420 1114,1116-1117,1124-1125,1190-1196,1251-1274
+lib/parsers/gitmodules.js
+  s_82382dcedd2a4e::t_0edeff8d36919f 149-198
+types/lib/ecosystems/goLocalVcs.d.ts
+  s_82382dcedd2a4e::t_8888f341301de1 1-17
+types/lib/ecosystems/parsers-go.d.ts
+  s_82382dcedd2a4e::t_47839131fefe45 148-164
+types/lib/parsers/gitmodules.d.ts
+  s_82382dcedd2a4e::t_2b1e27a524d630 88-101
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "9f4e756ec7db82fb707bcfc81e09693e1dd52ffb",
+  "prompts": {},
+  "sessions": {
+    "s_0683cc2ca4b79a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a61d5635-5f7b-46af-a08f-0eeeeead3b9e",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    },
+    "s_82382dcedd2a4e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ae8644f2-24a4-458f-a9ca-e78f7be7f8e4",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}

@@ -1,0 +1,31 @@
+jsr.json
+  s_292d24df4505a8::t_1a229bce48e73c 3
+agent-plugin/plugin.json
+  s_292d24df4505a8::t_1a229bce48e73c 5
+agent-plugin/gemini-extension.json
+  s_292d24df4505a8::t_1a229bce48e73c 3
+.cursor-plugin/marketplace.json
+  s_292d24df4505a8::t_1a229bce48e73c 9,16
+deno.json
+  s_292d24df4505a8::t_1a229bce48e73c 3
+agent-plugin/.claude-plugin/plugin.json
+  s_292d24df4505a8::t_1a229bce48e73c 4
+uv.lock
+  s_292d24df4505a8::t_99ae21774245bf 323
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "04621d440640f32895bb9292cee7bf74e0c5e213",
+  "prompts": {},
+  "sessions": {
+    "s_292d24df4505a8": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c5fe184a-e39c-43bb-8ec5-4c323286afaa",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}

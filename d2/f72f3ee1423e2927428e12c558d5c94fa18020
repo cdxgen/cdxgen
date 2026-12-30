@@ -1,0 +1,25 @@
+lib/ecosystems/pythonutils.js
+  s_9442979b2ee947::t_c434810915797b 723-724,1514-1518
+lib/inventory/dosaiParsers.js
+  s_9442979b2ee947::t_4cdcb801c5eb32 3,17,337-339,355-357
+types/lib/ecosystems/pythonutils.d.ts.map
+  s_9442979b2ee947::t_35dfc81a5ac4b8 1
+types/lib/inventory/dosaiParsers.d.ts.map
+  s_9442979b2ee947::t_cfff5ca412ce30 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "d2f72f3ee1423e2927428e12c558d5c94fa18020",
+  "prompts": {},
+  "sessions": {
+    "s_9442979b2ee947": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "04a6509b-50cc-45c1-b333-72366e66caa9",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}

@@ -1,0 +1,23 @@
+docs/ENV.md
+  s_6d9b79d23cc192::t_32a1f6f0203d55 321
+lib/inventory/atomUtils.js
+  s_6d9b79d23cc192::t_cc182fa3880a9c 524-529,1502-1512,1523-1527,1547-1548,1553,1845-1848,1850
+lib/inventory/atomUtils.poku.js
+  s_6d9b79d23cc192::t_dfd856eddcbb8b 664-665,671-725,923-963
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "e46b32eaed5282abc9ce57996ba58b1e40bef2ae",
+  "prompts": {},
+  "sessions": {
+    "s_6d9b79d23cc192": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e8d1701a-3470-493a-83d2-bf94a6da4961",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}

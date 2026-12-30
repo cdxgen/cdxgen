@@ -1,0 +1,47 @@
+lib/inventory/osPackageResolver.js
+  s_e9fd247cd4503e::t_e04d64c049ef6b 18,833-834,909,940,946-1060
+  s_e9fd247cd4503e::t_690b1294a90e99 1061-1062
+docs/CUSTOM_PROPERTIES.md
+  s_e9fd247cd4503e::t_e04d64c049ef6b 3002
+lib/cli/index.js
+  s_e9fd247cd4503e::t_e04d64c049ef6b 113-115,2200
+  s_e9fd247cd4503e::t_2c0770e55f39ef 112,2201-2204
+lib/managers/binary.poku.js
+  s_e9fd247cd4503e::t_e04d64c049ef6b 26,2842-2847,5482-5504
+  s_e9fd247cd4503e::t_025b863865a7da 5505
+docs/CBOM_CERTIFICATES.md
+  s_e9fd247cd4503e::t_e04d64c049ef6b 371-403
+lib/stages/postgen/ruleEngine.js
+  s_e9fd247cd4503e::t_e04d64c049ef6b 27-29,1200-1246,1335-1341,1353-1355,1357
+lib/inventory/osPackageResolver.poku.js
+  s_e9fd247cd4503e::t_e04d64c049ef6b 21,727-824
+  s_e9fd247cd4503e::t_836adb73aa4bb6 825
+docs/BOM_AUDIT.md
+  s_e9fd247cd4503e::t_e04d64c049ef6b 1159-1169
+  s_e9fd247cd4503e::t_422ba6beb30b09 1158
+lib/managers/binary.js
+  s_e9fd247cd4503e::t_e04d64c049ef6b 11,2642,3951-3979,3989,4005-4008
+types/lib/inventory/osPackageResolver.d.ts
+  s_e9fd247cd4503e::t_e04d64c049ef6b 105-122
+types/lib/managers/binary.d.ts
+  s_e9fd247cd4503e::t_e04d64c049ef6b 165-173
+  s_e9fd247cd4503e::t_0e0d69ceb831f6 164
+lib/stages/postgen/ruleEngine.poku.js
+  s_e9fd247cd4503e::t_e04d64c049ef6b 298-353
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "d1b4b05d3dd47138041c7867ea07ee2da51fa3c3",
+  "prompts": {},
+  "sessions": {
+    "s_e9fd247cd4503e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "13f2e345-e3a6-447e-a725-c906e2434e16",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}

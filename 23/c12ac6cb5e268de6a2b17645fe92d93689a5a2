@@ -1,0 +1,27 @@
+lib/ecosystems/jarEmbeddedMetadata.poku.js
+  s_36e52cc582a10b::t_06eb018be0457c 9,106,121-123,306-345
+lib/inventory/sbomDocument.js
+  s_36e52cc582a10b::t_e2121bfa5a4950 3-4,8-10,268,368-386,491
+docs/PROJECT_TYPES.md
+  s_36e52cc582a10b::t_e2121bfa5a4950 85
+lib/inventory/embeddedSbom.js
+  s_36e52cc582a10b::t_e2121bfa5a4950 8-11,58-60,82,85
+lib/inventory/embeddedSbom.poku.js
+  s_36e52cc582a10b::t_06eb018be0457c 257-404
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "23c12ac6cb5e268de6a2b17645fe92d93689a5a2",
+  "prompts": {},
+  "sessions": {
+    "s_36e52cc582a10b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f85d97e3-333b-44ba-830e-f9ebd888d617",
+        "model": "unknown"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}

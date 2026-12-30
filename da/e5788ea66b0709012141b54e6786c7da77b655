@@ -1,0 +1,81 @@
+docs/PROJECT_TYPES.md
+  s_2425167468525c::t_fd5837089942d9 118
+lib/cli/bomAssembly.js
+  s_cec83f092e495f::t_5a0e6954c6fcc1 29,2033
+lib/cli/uvLockHashes.poku.js
+  s_2425167468525c::t_86648bc286d9ce 1-75
+lib/core/integrity.js
+  s_cec83f092e495f::t_fcf05085a77d6b 4-6,9-11,89-274
+lib/core/integrity.poku.js
+  s_c2b70952bd4137::t_07899e564ce026 5-11,103-231
+lib/ecosystems/ecosystems.js
+  s_cec83f092e495f::t_c43950d8857bdd 45,2730-2732,2735,2743-2745,2748,2750
+lib/ecosystems/ecosystems.poku.js
+  s_c2b70952bd4137::t_435aeb29ba5c4e 9,1613-1632
+lib/ecosystems/parsers-python.js
+  s_cec83f092e495f::t_7bdf2fc3da2e8a 17,26,1162-1188,1191,1204-1206,1211-1217,1224,1245,1247,1250,1253-1255,1466,1470-1475,2053-2062,2146
+lib/ecosystems/parsers-python.poku.js
+  s_c2b70952bd4137::t_1cdf73914eb6ab 3709-3881
+lib/ecosystems/pylockutils.js
+  s_cec83f092e495f::t_bef3399043595b 5,298
+lib/ecosystems/pylockutils.poku.js
+  s_c2b70952bd4137::t_c97eadb1579091 186-190,204-205
+lib/inventory/depsUtils.js
+  s_cec83f092e495f::t_8bb28b2299a823 2,688-712,995
+lib/inventory/depsUtils.poku.js
+  s_c2b70952bd4137::t_119144e7e48e18 1681-1709
+lib/stages/postgen/specVersionCompat.js
+  s_cec83f092e495f::t_fae5cee2137bac 827-830
+lib/stages/postgen/specVersionCompat.poku.js
+  s_c2b70952bd4137::t_4a23dfdd23dd45 199-222
+types/lib/cli/bomAssembly.d.ts.map
+  s_c2b70952bd4137::t_e3ddbe34a6e396 1
+types/lib/core/integrity.d.ts
+  s_c2b70952bd4137::t_0291f82c1467b8 22-79
+types/lib/core/integrity.d.ts.map
+  s_c2b70952bd4137::t_615b585d851a72 1
+types/lib/ecosystems/ecosystems.d.ts
+  s_c2b70952bd4137::t_e63cc96b6b40fa 179-181,184,191
+types/lib/ecosystems/ecosystems.d.ts.map
+  s_c2b70952bd4137::t_5f991bcf672687 1
+types/lib/ecosystems/parsers-python.d.ts.map
+  s_c2b70952bd4137::t_05af8fcd947efa 1
+types/lib/ecosystems/pylockutils.d.ts.map
+  s_c2b70952bd4137::t_2fed6637abea7f 1
+types/lib/inventory/depsUtils.d.ts.map
+  s_c2b70952bd4137::t_6f53eb06afbf0b 1
+types/lib/stages/postgen/specVersionCompat.d.ts.map
+  s_c2b70952bd4137::t_8f1831bd1b7ea2 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "dae5788ea66b0709012141b54e6786c7da77b655",
+  "prompts": {},
+  "sessions": {
+    "s_2425167468525c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b922fc39-c2f2-4d7f-883b-649a5c10a6d7",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    },
+    "s_c2b70952bd4137": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9c471f68-c3d9-42aa-a7ed-e3dd8624eccd",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    },
+    "s_cec83f092e495f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a5f1543e-cbdf-461d-9e5d-045d994cd6c8",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}

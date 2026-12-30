@@ -1,0 +1,31 @@
+docs/ARCHITECTURE_ECOSYSTEM_EXAMPLES.md
+  s_9442979b2ee947::t_e42160479c2852 117
+lib/cli/managedBom.js
+  s_9442979b2ee947::t_1c41cd295b839e 43,940-955,960-961,1145-1146
+lib/cli/managedBom.poku.js
+  s_9442979b2ee947::t_8ae09ba2618456 14,4691-4750
+lib/core/fs.js
+  s_9442979b2ee947::t_65231e0b31019e 31-38,2168-2187
+types/lib/cli/managedBom.d.ts.map
+  s_9442979b2ee947::t_cef98cb7a1c7a0 1
+types/lib/core/fs.d.ts
+  s_9442979b2ee947::t_6e52a2189afe7c 364-374
+types/lib/core/fs.d.ts.map
+  s_9442979b2ee947::t_2b70bdbba52e44 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "45b53c188f6d5d8a8ebd564923c4bfb500fb9082",
+  "prompts": {},
+  "sessions": {
+    "s_9442979b2ee947": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "04a6509b-50cc-45c1-b333-72366e66caa9",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}

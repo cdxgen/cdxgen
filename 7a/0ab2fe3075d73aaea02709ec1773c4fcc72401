@@ -1,0 +1,39 @@
+biome.json
+  s_c2b70952bd4137::t_3d9d0af48a795d 2
+deno.json
+  s_c2b70952bd4137::t_2cdd9f8ef9338c 110,115,119
+docs/HBOM.md
+  s_cec83f092e495f::t_f78526f3b40080 254
+docs/LESSON13.md
+  s_cec83f092e495f::t_e8db8160ab183f 94
+docs/PERMISSIONS.md
+  s_cec83f092e495f::t_4857c8a1ab93c9 149
+package.json
+  s_c2b70952bd4137::t_a7cd67712b4b1f 158,164,172,183,202
+pnpm-lock.yaml
+  s_c2b70952bd4137::t_441cf2db12b515 10-11,15-16,20-21,25-26,30-31,35-36,40-41,46-47,52-53,58-59,64-65,70-71,76-77,82-83,88-89,93-94,98-99,103-104,110,113,116,119,122,125,128,131,134,137,140,143,146,149,152,155,158,160-175,227-228,245-246,264-265,292-293,470-471,475-476,481-482,487-488,493-494,499-500,506-507,513-514,520-521,527-528,533-534,542-543,657-658,900-903,1062-1063,1161-1162,1231-1232,1326-1327,1531,1533-1542,1544,1547,1550,1553,1556,1559,1562,1565,1568,1571,1577,1652,1856-1859,2032,2034-2035,2125,2127-2128,2195,2320
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "7a0ab2fe3075d73aaea02709ec1773c4fcc72401",
+  "prompts": {},
+  "sessions": {
+    "s_c2b70952bd4137": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9c471f68-c3d9-42aa-a7ed-e3dd8624eccd",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    },
+    "s_cec83f092e495f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a5f1543e-cbdf-461d-9e5d-045d994cd6c8",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}

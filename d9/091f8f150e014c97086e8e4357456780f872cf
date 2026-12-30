@@ -1,0 +1,42 @@
+types/lib/inventory/cbomutils.d.ts
+  s_e9fd247cd4503e::t_67d5b12849a12d 62-63,83-85,93,101,119-121,124,131
+test/data/dosai/key-sizes.json
+  s_e9fd247cd4503e::t_67d5b12849a12d 1-220
+types/lib/inventory/dotnetKeySizes.d.ts
+  s_e9fd247cd4503e::t_67d5b12849a12d 1-71
+lib/inventory/dotnetKeySizes.js
+  s_e9fd247cd4503e::t_67d5b12849a12d 1-487
+lib/inventory/cbomutils.js
+  s_e9fd247cd4503e::t_67d5b12849a12d 37-40,2701-2714,2720-2723,2736,2744,2752-2755,2757-2762,2764-2769,2797-2802,2805-2808,2837,2841,2849-2860,2864-2865,2890-2892,2895-2896,2905-2911,2930,3003,3155-3198,3384,3390,3533-3535,3543,3650,3653-3657,3671,3697-3699,3702,3709,3711-3713,3719-3720,3750-3753,3758-3759,3762
+  s_e9fd247cd4503e::t_eace56f2603c5c 36
+test/data/atom-key-sizes/java-reachables.json
+  s_e9fd247cd4503e::t_67d5b12849a12d 1-228
+docs/CUSTOM_PROPERTIES.md
+  s_e9fd247cd4503e::t_67d5b12849a12d 1848,2991-2993
+lib/inventory/dotnetKeySizes.poku.js
+  s_e9fd247cd4503e::t_67d5b12849a12d 1-292
+lib/inventory/cbomutils.poku.js
+  s_e9fd247cd4503e::t_67d5b12849a12d 1686,3204,3263,3852-4139
+lib/evinser/evinser.poku.js
+  s_e9fd247cd4503e::t_67d5b12849a12d 2538-2591
+types/lib/inventory/cbomutils.d.ts.map
+  s_e9fd247cd4503e::t_911f57cf02b41e 1
+types/lib/inventory/dotnetKeySizes.d.ts.map
+  s_e9fd247cd4503e::t_fa6ce0f0dc0634 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "d9091f8f150e014c97086e8e4357456780f872cf",
+  "prompts": {},
+  "sessions": {
+    "s_e9fd247cd4503e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "13f2e345-e3a6-447e-a725-c906e2434e16",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}

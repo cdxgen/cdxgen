@@ -1,0 +1,33 @@
+lib/ecosystems/parsers-python.js
+  s_9442979b2ee947::t_ea2f911b1d270e 2,8,26-31,169-171,412-420,432,434-436,438-449,775-798,800-801,803-807,809-829,832-839,855-857,869-873,2614,2624,2629-2642,2649-2650,2652,2658,2660-2666,2689-2690,2692-2980,2991-2992,3000,3006,3008,3016,3018-3019,3021-3024,3027-3031
+lib/ecosystems/parsers-python.poku.js
+  s_9442979b2ee947::t_ee6ea5834a380f 904,954-963,1031,1188-1192,3895-4236
+lib/parsers/pipRequirements.js
+  s_9442979b2ee947::t_c5845a7c5e49ef 1,95-110,115,117-118,120-122,125,128-129,142-144,146,149-151,157,160,176,178,183,186-187,189-199,202,310-311,320,328-334,336-341,343-346,352-365,367-378,380,392-393,396-409,462,464-481,632-764,778-785,788-789,867
+lib/parsers/pipRequirements.poku.js
+  s_9442979b2ee947::t_81d690118235c6 316-321
+types/lib/ecosystems/parsers-python.d.ts
+  s_9442979b2ee947::t_ed36bb283d9efe 232-259,261-262,269-270,272,274
+types/lib/ecosystems/parsers-python.d.ts.map
+  s_9442979b2ee947::t_2f8cf9eacf747a 1
+types/lib/parsers/pipRequirements.d.ts
+  s_9442979b2ee947::t_0894204663d3c4 1-79
+types/lib/parsers/pipRequirements.d.ts.map
+  s_9442979b2ee947::t_518131d798203e 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "1a79bebdeef5db84ddbcf2725cacdb1d6b85c140",
+  "prompts": {},
+  "sessions": {
+    "s_9442979b2ee947": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "04a6509b-50cc-45c1-b333-72366e66caa9",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}

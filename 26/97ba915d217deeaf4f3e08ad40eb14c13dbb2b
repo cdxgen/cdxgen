@@ -1,0 +1,31 @@
+lib/cli/managedBom.js
+  s_82382dcedd2a4e::t_44dea2e89d498e 81,4124,5297-5300
+lib/cli/managedBomDotnet.poku.js
+  s_82382dcedd2a4e::t_f5081b267b342c 9,175-193
+lib/ecosystems/parsers-dotnet.js
+  s_82382dcedd2a4e::t_95de32303e4796 21-26,2668-2693
+lib/evinser/evinser.js
+  s_82382dcedd2a4e::t_db4ba65e93674f 64,972-975,981,986
+lib/inventory/dosai.js
+  s_82382dcedd2a4e::t_9704598d86bb5a 373-374,1422-1428,1433,1466-1467,1521-1535
+lib/inventory/dosai.poku.js
+  s_82382dcedd2a4e::t_80c96de36f9a42 1876-1922
+types/lib/ecosystems/parsers-dotnet.d.ts
+  s_82382dcedd2a4e::t_3d0d46a0726275 267-278
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "2697ba915d217deeaf4f3e08ad40eb14c13dbb2b",
+  "prompts": {},
+  "sessions": {
+    "s_82382dcedd2a4e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ae8644f2-24a4-458f-a9ca-e78f7be7f8e4",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}

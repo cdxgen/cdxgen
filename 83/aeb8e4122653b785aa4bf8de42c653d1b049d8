@@ -1,0 +1,84 @@
+lib/inventory/analyzer.poku.js
+  s_56ce8ef38b43d7::t_e87f9e56636ed6 7685-7686,7695-7698,7700-7706,7708,7715-7717,7735
+lib/inventory/unregisteredAlgorithms.js
+  s_56ce8ef38b43d7::t_e87f9e56636ed6 1-21,26-28,31-47,50-56,61-76,78-180
+  s_56ce8ef38b43d7::t_b4be9ac17eb43c 22-25,29-30,48-49,57-60,77
+lib/inventory/analyzerCryptoCalls.poku.js
+  s_56ce8ef38b43d7::t_717012d75dcb79 29-30,33-60
+  s_56ce8ef38b43d7::t_e87f9e56636ed6 1-28,61-360
+  s_56ce8ef38b43d7::t_ca15482b6683d6 31-32
+lib/validator/cbomInvariants.js
+  s_56ce8ef38b43d7::t_e87f9e56636ed6 17-19,32,192-194
+  s_56ce8ef38b43d7::t_0942225ea6a253 195-196
+test/cbom-corpus/cases/js-libraries/case.json
+  s_56ce8ef38b43d7::t_e87f9e56636ed6 1-208
+AGENTS.md
+  s_56ce8ef38b43d7::t_717012d75dcb79 327
+lib/validator/cbomInvariants.poku.js
+  s_56ce8ef38b43d7::t_e87f9e56636ed6 226-252
+data/js-crypto-libraries.json
+  s_56ce8ef38b43d7::t_e87f9e56636ed6 1-1627
+lib/inventory/cbomutils.js
+  s_56ce8ef38b43d7::t_b1f53e054f424d 1441
+  s_56ce8ef38b43d7::t_85c684b85461f0 1611,1619-1620
+  s_56ce8ef38b43d7::t_e87f9e56636ed6 16,54,480-487,513-562,643-644,648,654,664,683-691,1279-1283,1348,1371-1375,1398-1427,1454,1456-1458,2014-2016,2033,2036-2082,2142,2156-2164,2178-2181,2193-2201,2212,2273-2278,2285-2289,2294-2332,2387,2483-2484,2617,2619,3746-3747,3749,3855
+  s_56ce8ef38b43d7::t_48013db69a4f85 1428
+types/lib/inventory/cbomutils.d.ts
+  s_56ce8ef38b43d7::t_10ceb3413bf3bf 52
+lib/inventory/cbomutils.poku.js
+  s_56ce8ef38b43d7::t_e87f9e56636ed6 388,405-424,648,659,679-680,687,3601-3772
+  s_56ce8ef38b43d7::t_77ff4a2b92a008 3773
+data/README.md
+  s_56ce8ef38b43d7::t_717012d75dcb79 34
+docs/CUSTOM_PROPERTIES.md
+  s_56ce8ef38b43d7::t_10ceb3413bf3bf 2987
+  s_56ce8ef38b43d7::t_9f4df03e3b33b0 191,2965
+test/cbom-corpus/cases/js-unsized/files/app.js
+  s_56ce8ef38b43d7::t_e87f9e56636ed6 1-46
+lib/inventory/analyzer.js
+  s_56ce8ef38b43d7::t_7b3157c20e2d2f 7527-7529,7613,10902-10904,10908,10913,10915,12034-12057,12431,12624-12627
+  s_56ce8ef38b43d7::t_e87f9e56636ed6 4348-4349,4364,4573-4679,7804-7805,7820,9333-9652,9703-9722,9964,10469,10559-10573,10606-10607,10860,11007-11051,11853-11864,12407-12430,12432-12438,12450-12451,12461-12502,12560-12562,12572-12573,12583-12623,12628-12640,12989-12991
+  s_56ce8ef38b43d7::t_b4be9ac17eb43c 12563-12571
+test/cbom-corpus/cases/js-unsized/case.json
+  s_56ce8ef38b43d7::t_e87f9e56636ed6 1-161
+lib/inventory/cyclonedx20.poku.js
+  s_56ce8ef38b43d7::t_b7b52b7ed7ff66 1597-1602
+types/lib/inventory/unregisteredAlgorithms.d.ts
+  s_56ce8ef38b43d7::t_10ceb3413bf3bf 1-26
+test/cbom-corpus/cases/js-libraries/files/package.json
+  s_56ce8ef38b43d7::t_e87f9e56636ed6 1
+test/cbom-corpus/cases/js-libraries/files/app.js
+  s_56ce8ef38b43d7::t_e87f9e56636ed6 1-24
+test/cbom-corpus/cases/js-unsized/files/package.json
+  s_56ce8ef38b43d7::t_e87f9e56636ed6 1-5
+lib/inventory/depsUtils.js
+  s_56ce8ef38b43d7::t_eae0852a787e91 5,1193-1195
+types/lib/inventory/analyzer.d.ts.map
+  s_56ce8ef38b43d7::t_72c35f35d1ca67 1
+types/lib/inventory/cbomutils.d.ts.map
+  s_56ce8ef38b43d7::t_69f4e60ce5dfdc 1
+types/lib/inventory/depsUtils.d.ts.map
+  s_56ce8ef38b43d7::t_1017408edc4988 1
+types/lib/inventory/unregisteredAlgorithms.d.ts.map
+  s_56ce8ef38b43d7::t_de6600c0d5ad75 1
+types/lib/stages/postgen/postgen.d.ts.map
+  s_56ce8ef38b43d7::t_2cb9a2c6fe444e 1
+types/lib/validator/cbomInvariants.d.ts.map
+  s_56ce8ef38b43d7::t_2be35fcda03da9 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "83aeb8e4122653b785aa4bf8de42c653d1b049d8",
+  "prompts": {},
+  "sessions": {
+    "s_56ce8ef38b43d7": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "01cb8432-112e-4cac-98f9-317ab8c92759",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}

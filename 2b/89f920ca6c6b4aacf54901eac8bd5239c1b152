@@ -1,0 +1,21 @@
+lib/ecosystems/romi.poku.js
+  s_bd6432572bb3c2::t_5e02a81d942d7e 37
+lib/cli/firmwareBom.poku.js
+  s_bd6432572bb3c2::t_5e02a81d942d7e 96
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "2b89f920ca6c6b4aacf54901eac8bd5239c1b152",
+  "prompts": {},
+  "sessions": {
+    "s_bd6432572bb3c2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6b30c471-0558-43b2-a7f6-5da06e1a2b5e",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}

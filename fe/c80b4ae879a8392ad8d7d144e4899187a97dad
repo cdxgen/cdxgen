@@ -1,0 +1,36 @@
+lib/core/dataFiles.poku.js
+  s_bd6432572bb3c2::t_37eb62266cea7d 4,35-41
+  s_bd6432572bb3c2::t_08f68c346c9df9 42-43
+contrib/generate-license-data.py
+  s_bd6432572bb3c2::t_143cc36a65212b 2,135-144
+types/lib/core/dataFiles.d.ts
+  s_bd6432572bb3c2::t_143cc36a65212b 19
+lib/inventory/licenseData.js
+  s_bd6432572bb3c2::t_143cc36a65212b 24
+data/README.md
+  s_bd6432572bb3c2::t_143cc36a65212b 53
+lib/inventory/shippedData.poku.js
+  s_bd6432572bb3c2::t_143cc36a65212b 54,76
+lib/core/dataFiles.js
+  s_bd6432572bb3c2::t_143cc36a65212b 11,36,49-51
+types/lib/core/dataFiles.d.ts.map
+  s_bd6432572bb3c2::t_a7e9a6fbfdbeb0 1
+types/lib/inventory/licenseData.d.ts.map
+  s_bd6432572bb3c2::t_ad4407e029242a 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "fec80b4ae879a8392ad8d7d144e4899187a97dad",
+  "prompts": {},
+  "sessions": {
+    "s_bd6432572bb3c2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6b30c471-0558-43b2-a7f6-5da06e1a2b5e",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}

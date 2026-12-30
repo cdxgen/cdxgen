@@ -1,0 +1,59 @@
+lib/inventory/embeddedSbom.poku.js
+  s_f1dccc8c79d951::t_db8455c246e641 13,204-217,235-255
+  s_f1dccc8c79d951::t_729be56bdb3a67 220-223,225
+  s_f1dccc8c79d951::t_4ec9bea4d32fcb 218-219
+  s_f1dccc8c79d951::t_7a6b759aeba7a1 224
+  s_f1dccc8c79d951::t_f30c29300b0ea7 226-228,232-234
+  s_f1dccc8c79d951::t_bd3660f1c48db0 256
+  s_f1dccc8c79d951::t_856aceb1d82c6a 229-231
+test/data/cbom-pqcdiff/hybrid-1.7.json
+  s_f1dccc8c79d951::t_2f0df734cc94be 24
+  s_f1dccc8c79d951::t_0175819f6da29a 1-23,25-79
+bin/hbomDiagnostics.poku.js
+  s_f1dccc8c79d951::t_db8455c246e641 1-70
+lib/inventory/sbomDocument.poku.js
+  s_f1dccc8c79d951::t_db8455c246e641 3,429-498
+  s_f1dccc8c79d951::t_c0159878773d05 499
+test/data/cbom-pqcdiff/classical-1.7.json
+  s_f1dccc8c79d951::t_2f0df734cc94be 24
+  s_f1dccc8c79d951::t_0175819f6da29a 1-23,25-52
+types/lib/inventory/embeddedSbom.d.ts
+  s_f1dccc8c79d951::t_f20f21049ae92b 12-13
+lib/inventory/embeddedSbom.js
+  s_f1dccc8c79d951::t_d1107ecc79ddd5 51-52,72
+  s_f1dccc8c79d951::t_301bf674a01de5 78-79
+  s_f1dccc8c79d951::t_ef8c987c6f8498 7,76
+test/data/cbom-pqcdiff/hybrid-2.0.json
+  s_f1dccc8c79d951::t_0175819f6da29a 1-84
+docs/REPL.md
+  s_f1dccc8c79d951::t_5843b35254b9a5 74
+test/data/cbom-pqcdiff/classical-2.0.json
+  s_f1dccc8c79d951::t_0175819f6da29a 1-57
+lib/inventory/sbomDocument.js
+  s_f1dccc8c79d951::t_ef8c987c6f8498 418
+  s_f1dccc8c79d951::t_d1107ecc79ddd5 10-11,25,409,416-417,419-424,426-427,429
+bin/hbom.js
+  s_f1dccc8c79d951::t_d1107ecc79ddd5 359-368
+  s_f1dccc8c79d951::t_76fe346d28dd32 27-31
+bin/replPqcdiff.poku.js
+  s_f1dccc8c79d951::t_5843b35254b9a5 1-262
+bin/repl.js
+  s_f1dccc8c79d951::t_d1107ecc79ddd5 27,130-146,151,154-157,159-188,693,695-700,704,808,1563,1576-1586
+  s_f1dccc8c79d951::t_2f0df734cc94be 147-150,152-153,158,647,694,1573-1575
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "0f09278d6796af11a9843f35bf8d0551240adbce",
+  "prompts": {},
+  "sessions": {
+    "s_f1dccc8c79d951": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a5fd533e-b3d8-40fa-a502-b0c072b189a0",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}

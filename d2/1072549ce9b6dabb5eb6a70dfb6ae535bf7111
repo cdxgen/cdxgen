@@ -1,0 +1,26 @@
+lib/ecosystems/npmRegistryAuthors.poku.js
+  s_292d24df4505a8::t_af6620fed42e44 1-103
+lib/ecosystems/ecosystems.js
+  s_292d24df4505a8::t_67973fa7b817de 594-621,860-866
+  s_292d24df4505a8::t_69ca933c8a989a 867
+test/repotests/_registries/npm-fetch-license.json
+  s_292d24df4505a8::t_af6620fed42e44 36-39,53
+test/repotests/fetch-license-smoke/expected/fetch-license.json
+  s_292d24df4505a8::t_af6620fed42e44 5-9,117-121
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "d21072549ce9b6dabb5eb6a70dfb6ae535bf7111",
+  "prompts": {},
+  "sessions": {
+    "s_292d24df4505a8": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c5fe184a-e39c-43bb-8ec5-4c323286afaa",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}

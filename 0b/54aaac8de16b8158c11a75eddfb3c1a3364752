@@ -1,0 +1,82 @@
+lib/inventory/tlsGroupConfig.poku.js
+  s_33b06b8d93a6ea::t_b38b9ce4a8818d 526
+types/lib/inventory/tlsGroupConfig.d.ts
+  s_33b06b8d93a6ea::t_667d0b30be38d5 135,139-142,151-152
+types/lib/inventory/opensslGroupNames.d.ts
+  s_33b06b8d93a6ea::t_667d0b30be38d5 1-34
+docs/CBOM_CERTIFICATES.md
+  s_33b06b8d93a6ea::t_c8b40aaac7023e 998
+  s_33b06b8d93a6ea::t_4a9a5b093f026f 966-997
+  s_33b06b8d93a6ea::t_1079be35ccf60a 999
+types/lib/inventory/tlsServerKeyExchange.d.ts
+  s_33b06b8d93a6ea::t_667d0b30be38d5 1-46
+lib/inventory/tlsKeyExchange.js
+  s_33b06b8d93a6ea::t_52cbc9aa97890e 62-66,124-126,128-129,858,922,937-950,991,1194,1196-1204,1221,1256-1263,1291,1294-1300,1317,1385-1387,1421-1422,1424,1433-1468,1470-1495,1619-1623,1672-1676,1682,1700-1705,1714-1716,1718-1719,1721,1724-1727
+  s_33b06b8d93a6ea::t_c8b40aaac7023e 1425-1427
+  s_72762a25a57041::t_12519f0d64c627 53-54
+data/tls-key-exchange-defaults.json
+  s_33b06b8d93a6ea::t_52cbc9aa97890e 809,815
+lib/inventory/tlsConfigParsing.poku.js
+  s_33b06b8d93a6ea::t_18e9bd203af509 447-456
+lib/inventory/tlsGroupConfig.js
+  s_33b06b8d93a6ea::t_1701a92a8622dc 892-927
+  s_33b06b8d93a6ea::t_52cbc9aa97890e 708-772,774,779-780,794-796,953,958-970,1031,1035-1038,1054-1055,1087-1104,2961-2968,3005-3018
+types/lib/inventory/tlsKeyExchange.d.ts
+  s_33b06b8d93a6ea::t_667d0b30be38d5 126-130
+  s_3f7969276f10d2::t_1036ab73c188c2 53-54
+lib/inventory/tlsServerKeyExchange.js
+  s_33b06b8d93a6ea::t_52cbc9aa97890e 1-46,51,66-458
+  s_33b06b8d93a6ea::t_85e27f71154a5b 47-50,52-65
+docs/CUSTOM_PROPERTIES.md
+  s_33b06b8d93a6ea::t_4a9a5b093f026f 2971
+lib/inventory/opensslGroupNames.js
+  s_33b06b8d93a6ea::t_52cbc9aa97890e 1-153,157-163,166-177,179-184,186-189,191-192
+  s_33b06b8d93a6ea::t_a2a4c6097c3bb7 154-156,164-165,178,185,190
+lib/inventory/tlsKeyExchange.poku.js
+  s_33b06b8d93a6ea::t_c5336059a7064f 17,2158-2160
+  s_33b06b8d93a6ea::t_b38b9ce4a8818d 1-10,15-16,18,1258-1264,1279-1280,1792-2157,2161-2418
+docs/PQC_MIGRATION.md
+  s_33b06b8d93a6ea::t_4a9a5b093f026f 74-82
+  s_33b06b8d93a6ea::t_f763cfebf46d9c 46
+  s_33b06b8d93a6ea::t_794605e6b11690 83
+types/lib/inventory/opensslGroupNames.d.ts.map
+  s_3f7969276f10d2::t_b52b7c8eaee5f6 1
+types/lib/inventory/tlsGroupConfig.d.ts.map
+  s_3f7969276f10d2::t_cc46f3da5a1980 1
+types/lib/inventory/tlsKeyExchange.d.ts.map
+  s_3f7969276f10d2::t_cfb5a4af9f3394 1
+types/lib/inventory/tlsServerKeyExchange.d.ts.map
+  s_3f7969276f10d2::t_07a39dc8ab51fa 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "0b54aaac8de16b8158c11a75eddfb3c1a3364752",
+  "prompts": {},
+  "sessions": {
+    "s_33b06b8d93a6ea": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4beaf727-c3db-41e4-82ed-0b01076c9006",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    },
+    "s_3f7969276f10d2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-a323d02b3dd29956e",
+        "model": "unknown"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    },
+    "s_72762a25a57041": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-a52bc5c126f8ce75a",
+        "model": "unknown"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}

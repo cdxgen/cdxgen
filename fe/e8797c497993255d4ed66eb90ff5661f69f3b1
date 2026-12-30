@@ -1,0 +1,52 @@
+docs/PROJECT_TYPES.md
+  s_c2b70952bd4137::t_3df9b4c75e31f1 36-37
+types/lib/ecosystems/rubyutils.d.ts.map
+  s_2425167468525c::t_96104a84fe3c2f 1
+types/lib/cli/managedBom.d.ts.map
+  s_2425167468525c::t_000c7e0b8a551b 1
+lib/ecosystems/rubyInstalledGems.poku.js
+  s_cec83f092e495f::t_6d9f96adafbf6b 1-148,151-158,168-290
+  s_c2b70952bd4137::t_d9617c20c2f0b9 149-150,159-167
+lib/cli/managedBom.js
+  s_c2b70952bd4137::t_dc0032254facbd 50,145-146,151,2680-2681,2708,2739-2748,2789-2801,2847-2859
+lib/ecosystems/rubyutils.js
+  s_c2b70952bd4137::t_bbab41c2b0a7e8 2256-2258,2261-2275,2277-2279,2283-2286,2298-2318,2320-2321,2329-2331,2334-2386,2388-2390,2392-2401,2403-2412,2415,3246-3266,3269-3270,3277-3278,3315,3321,3329-3349,3367,3503-3672
+README.md
+  s_c2b70952bd4137::t_dfa1b53a7c54b0 548-549
+lib/ecosystems/rubyInstalledGemsBom.poku.js
+  s_cec83f092e495f::t_d1f1478052ae58 1-183
+types/lib/ecosystems/rubyutils.d.ts
+  s_2425167468525c::t_b34a632d27c2ca 242-258,378-422
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "fee8797c497993255d4ed66eb90ff5661f69f3b1",
+  "prompts": {},
+  "sessions": {
+    "s_2425167468525c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b922fc39-c2f2-4d7f-883b-649a5c10a6d7",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    },
+    "s_c2b70952bd4137": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9c471f68-c3d9-42aa-a7ed-e3dd8624eccd",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": null
+    },
+    "s_cec83f092e495f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a5f1543e-cbdf-461d-9e5d-045d994cd6c8",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}

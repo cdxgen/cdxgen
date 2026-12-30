@@ -1,0 +1,21 @@
+lib/ecosystems/parsers-python.js
+  s_9442979b2ee947::t_2549ac2883f958 2973-2978
+types/lib/ecosystems/parsers-python.d.ts.map
+  s_9442979b2ee947::t_af8248860d5a09 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "0a4039dcc56691ae2b3a11bc1f23734f8f121c92",
+  "prompts": {},
+  "sessions": {
+    "s_9442979b2ee947": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "04a6509b-50cc-45c1-b333-72366e66caa9",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
