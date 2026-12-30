@@ -519,6 +519,11 @@ const args = _yargs
     description:
       "Do not use babel to perform usage analysis for JavaScript/TypeScript projects.",
   })
+  .option("bundled-components", {
+    type: "boolean",
+    description:
+      "List the Go modules, NuGet packages, crates and Java archives that installed npm packages carry in compiled programs and archives. The programs are read only with -t binary, by blint. Defaults to the value of --deep. Pass --no-bundled-components to leave them out of a --deep scan.",
+  })
   .option("generate-key-and-sign", {
     type: "boolean",
     description:

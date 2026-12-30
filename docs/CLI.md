@@ -477,6 +477,10 @@ Options:
                                                                                                [boolean] [default: false]
       --no-babel                  Do not use babel to perform usage analysis for JavaScript/TypeScript projects.
                                                                                                                [boolean]
+      --bundled-components        List the Go modules, NuGet packages, crates and Java archives that installed npm
+                                  packages carry in compiled programs and archives. The programs are read only with -t binary, by blint.
+                                  Defaults to the value of --deep. Pass --no-bundled-components to leave them out of a
+                                  --deep scan.                                                                 [boolean]
       --generate-key-and-sign     Generate a public/private key pair for SBOM_SIGN_ALGORITHM (RS512 by default) and
                                   then sign the generated SBOM using the JSON Signature Format (JSF).          [boolean]
       --server                    Run cdxgen as a server                                                       [boolean]

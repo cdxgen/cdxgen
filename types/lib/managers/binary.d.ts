@@ -242,8 +242,44 @@ export declare function getAssemblyFileVersion(assemblyPath: string): string | u
  * @param {string} src Path to binary or its directory
  * @param {string} binaryBomFile Path to binary
  * @param {boolean} deepMode Deep mode flag
+ * @param {Object} [run] How to run blint
+ * @param {string} [run.cwd] Working directory, by default that of the source
+ * @param {Object} [run.env] Environment, by default that of cdxgen
+ * @param {number} [run.timeout] Milliseconds after which blint is stopped
+ * @param {(result: Object) => void} [run.onFailure] Called with the spawn
+ *   result when blint did not succeed. The caller then reports it
  *
  * @return {boolean} Result of the generation
  */
-export declare function getBinaryBom(src: string, binaryBomFile: string, deepMode: boolean): boolean;
+export declare function getBinaryBom(src: string, binaryBomFile: string, deepMode: boolean, run?: {
+    cwd?: string;
+    env?: Object;
+    timeout?: number;
+    onFailure?: (result: Object) => void;
+}): boolean;
+/**
+ * Create a reader that has blint describe one program at a time.
+ *
+ * The programs are untrusted. blint reads them and starts none of them. It
+ * runs in an empty directory, without its database, and never in deep mode,
+ * which disassembles the program. A program that is too large, takes too long
+ * or makes blint fail is skipped, and nothing more is started once blint turned
+ * out to be missing.
+ *
+ * @param {{bytes?: number, bomBytes?: number, programMs?: number, totalMs?: number}} [limits]
+ *   Bounds on the size of a program, the size of what blint writes, and the
+ *   time for one program and for all of them
+ * @returns {{read: (file: string) => Object|undefined, unread: Map<string, number>}}
+ *   `read` returns the parsed BOM of a program, or undefined when there is
+ *   none. `unread` counts the programs without one by the reason
+ */
+export declare function createProgramReader(limits?: {
+    bytes?: number;
+    bomBytes?: number;
+    programMs?: number;
+    totalMs?: number;
+}): {
+    read: (file: string) => Object | undefined;
+    unread: Map<string, number>;
+};
 //# sourceMappingURL=binary.d.ts.map

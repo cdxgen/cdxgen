@@ -265,6 +265,28 @@ export declare function genericPurl(name: string): string | null;
  */
 export declare function isValidPurl(candidate: string): boolean;
 /**
+ * Purl of the Go standard library, `pkg:golang/stdlib@1.25.11`.
+ *
+ * The Go vulnerability database and the scanners that read it name the
+ * standard library this way, with the version Go releases carry and without
+ * the `v` of a module version. It has no namespace, so cdx-purl builds and
+ * parses no such purl, and the string is put together here from a version of
+ * a checked shape. {@link isGoStdlibPurl} recognises it.
+ *
+ * @param {string} goVersion Toolchain version as Go spells it, such as
+ *   `go1.25.11` or `go1.25.11 X:jsonv2`
+ * @returns {string|undefined} The purl, or undefined for a development build,
+ *   such as `go1.26-devel_f1e2a3` or `devel go1.27-f1e2a3`
+ */
+export declare function goStdlibPurl(goVersion: string): string | undefined;
+/**
+ * Whether a string is a purl made by {@link goStdlibPurl}.
+ *
+ * @param {string} candidate String to test
+ * @returns {boolean}
+ */
+export declare function isGoStdlibPurl(candidate: string): boolean;
+/**
  * Split a purl into its components without requiring it to be well-formed.
  *
  * `Purl.parse` rejects a purl whose parts are not already escaped, which is the

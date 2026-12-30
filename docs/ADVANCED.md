@@ -351,6 +351,48 @@ cdx-audit --bom bom.evinse.json --direct-bom-audit --categories golem
 cdxi bom.evinse.json
 ```
 
+## Code inside npm packages
+
+With `--deep`, cdxgen also reads the programs and archives that installed npm packages ship. Some npm packages ship more than JavaScript. esbuild and the native TypeScript compiler are Go programs, and other packages carry .NET tools, Rust programs or Java archives. A lockfile does not list what those files were built from. When the packages of a JavaScript project are installed, a deep scan adds the components these files name:
+
+| File in the package            | What is added |
+| ------------------------------ | --- |
+| Go program (ELF, Mach-O or PE) | The compiled modules and the standard library, as `pkg:golang/stdlib@<version>` |
+| Rust program                   | The crates that `cargo auditable` recorded. Without that record, the crates whose source paths are in the program. A crate from a git repository or another registry has no purl, since the program does not name its source |
+| Any other program              | The .NET runtime, and libraries such as OpenSSL or zlib that leave their version in the program |
+| `*.deps.json`                  | The NuGet packages of a .NET program, and the .NET runtime when it is shipped with it |
+| `.jar`, `.war` or `.ear`       | The Maven package, the libraries folded into it, and the archives in `BOOT-INF/lib` and `WEB-INF/lib` |
+| `*.cdx.json` or `bom.json`     | The software components the CycloneDX document lists |
+
+```shell
+npm ci --ignore-scripts
+cdxgen -t js --deep --no-install-deps -o bom.json .
+```
+
+The programs are read only when the project type `binary` is named as well, as in `cdxgen -t js -t binary --deep`, because this can add a minute or more to a scan. [blint](https://github.com/owasp-dep-scan/blint) reads them. Install it with `pip install blint`, set `BLINT_CMD` when it is not on the `PATH`, or use the cdxgen container image. cdxgen reads the archives and the text files itself, without `-t binary` and without blint. When `-t binary` is passed and blint is missing, one warning says how many programs were not read.
+
+Each added component has a `cdx:npm:bundledIn` property with the purl of the npm package that ships it, and that npm package depends on it in the `dependencies` of the BOM. The occurrences in its evidence are the files that hold it. Two versions of a module in two programs are two components. A component that is in the BOM already is not listed again and only gains the property.
+
+An added component has the scope of the npm package that ships it. Packages with programs for one operating system are usually optional dependencies, so `--required-only` leaves out both the package and what it carries. Files matched by `--exclude` are not read.
+
+What a program states about itself counts for more than a CycloneDX document beside it. When every Go program of a package names its modules, the Go modules that only the document lists are left out. When the document lists a declared dependency of the package, it describes the installed dependencies, and its npm packages are left out.
+
+A program that was packed, for example with UPX, says nothing about its contents until it is unpacked, which neither blint nor cdxgen does. The BOM does not mark such programs. When a package has one, or one that was not read, all Go modules of its document are listed.
+
+Everything the installed package holds is read, because all of it was shipped. That includes programs and archives in folders for tests, examples and documentation. `--exclude "**/test/**"` leaves them out, together with everything else below folders of that name.
+
+When the scanned directory is also a Go project, a version of the Go standard library that both the project and an npm package use is one component, `pkg:golang/stdlib@<version>`.
+
+Only installed packages that the BOM lists are read, so a scan of a lockfile alone is unchanged. Neither cdxgen nor blint runs any of the files. cdxgen follows no link out of the scanned directory and starts blint in an empty directory, without its component database, so blint downloads nothing. The libraries that the system loads for a program and the algorithms that blint finds in it are not part of the package and are left out. A program that says nothing about its contents adds nothing, which is the case for most C and C++ programs and for packed ones.
+
+What blint reports sets the limits of what is listed. It does not read the NuGet packages inside a .NET single-file program. For a Go module with a `replace` directive it names the original module and not the replacement. The version of the main module of a Go program is not reported, so that module is listed only when a CycloneDX document in the package names it.
+
+The coordinates of a Java archive without a Maven descriptor come from its manifest and file name and have a low confidence. The zip archives that Yarn Plug'n'Play keeps in its cache are not opened, but the packages it unpacks to `.yarn/unplugged` are read. A package in the `node_modules` of another one that the BOM does not list is read only when the `bundledDependencies` of the outer package names it, and the outer package is then the one that ships its contents.
+
+The work is bounded: cdxgen visits up to 500,000 directories below the `node_modules` directories and reads files of up to 4 GB together. When one of these bounds is reached, a warning says that components are missing. blint reads one program at a time. Most take a second or two, but one of 100 MB can take most of a minute and more than 1 GB of memory. A program larger than 256 MB, or one that takes longer than two minutes, is left out, and after ten minutes no more programs are read. The warning about unread programs names the reason. A file that cannot be read costs only its own components, and `CDXGEN_DEBUG_MODE=debug` names it.
+
+The collection runs only when `--deep` is passed on the command line, in the config file, in `CDXGEN_DEEP` or as the `deep` parameter of a server request. Options that switch deep mode on themselves, such as `--evidence`, `--profile appsec`, `cbom` and `saasbom`, do not start it. `--bundled-components` starts it without a deep scan, and `--no-bundled-components` keeps it off in one.
+
 ## JavaScript bundles
 
 A bundle holds the code of some packages and loads others at run time. The lockfiles alone do not tell which: the one beside the sources lists everything the project installs, and the one beside the bundle lists only what is installed there. With the `bundler-metadata` feature flag, cdxgen reads the metadata that the bundler wrote and joins the two.

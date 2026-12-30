@@ -90,6 +90,18 @@ export declare function createHostDotnetRuntimeComponent(entry: {
  */
 export declare function collectDotnetRuntimes(rootDir: string, ownedPaths?: string[]): Object[];
 /**
+ * List the NuGet packages and the runtime packs one deps.json names.
+ *
+ * @param {Object} depsJson parsed deps.json
+ * @param {string} file path of the deps.json, or of the file that holds it,
+ *   relative to the scanned root
+ * @param {Set<string>} [claimed] files other deps.json documents of the same
+ *   directory already account for. A package that only names such files is
+ *   left out, and the files of this document are added.
+ * @returns {Object[]} library and platform components
+ */
+export declare function componentsFromDepsJson(depsJson: Object, file: string, claimed?: Set<string>): Object[];
+/**
  * List the NuGet packages and the runtime a published .NET application ships.
  *
  * `dotnet publish` writes <app>.deps.json beside the application. Its runtime
