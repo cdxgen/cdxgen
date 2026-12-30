@@ -13,6 +13,9 @@ const RECORDER = fileURLToPath(new URL("./record.py", import.meta.url));
 /** Default limit after which a recorded command counts as hung. */
 export const HANG_LIMIT_MS = 60_000;
 
+/** What appears on the terminal when a command with job control is suspended. */
+export const STOPPED = "[stopped]";
+
 let pythonUsable;
 
 /**
@@ -81,10 +84,12 @@ export function runtimeArgs(script, args = []) {
 /**
  * Run a command in a pseudo-terminal and record what it writes and when.
  *
- * Each input step is `{ waitFor?, delayMs?, send?, signal? }`. Steps run in
+ * Each input step is `{ waitFor?, delayMs?, send?, signal?, hangup? }`. Steps run in
  * order: a step waits for its text to appear in output written after the text
  * of the previous step, then for its delay, and then sends the bytes or the
- * signal. SIGINT, SIGQUIT and SIGTSTP are typed as control characters.
+ * signal. SIGINT, SIGQUIT and SIGTSTP are typed as control characters. A step
+ * with `hangup` closes the terminal without a signal to the command, and has to
+ * be the last one.
  *
  * @param {string} command Program to run
  * @param {string[]} [args] Its arguments
@@ -96,6 +101,7 @@ export function runtimeArgs(script, args = []) {
  * @param {object[]} [options.input] Scripted input
  * @param {string} [options.stdoutFile] File that receives standard output, so that only the diagnostic stream reaches the terminal
  * @param {boolean} [options.stdoutClosed] Make standard output a pipe that nothing reads
+ * @param {boolean} [options.jobControl] Give the command a process group of its own, as a shell does, so that SIGTSTP can stop it. The session leader then writes {@link STOPPED} to the terminal, and SIGCONT continues the command
  * @param {number} [options.timeoutMs] Hang limit, after which the session is killed
  * @returns {Promise<{available: boolean, chunks: {at: number, data: Buffer}[], status: number|null, signal: string|null, termiosChanged: boolean|null, timedOut: boolean, unsentInput: number}>} The recording
  */
@@ -128,6 +134,7 @@ export async function record(command, args = [], options = {}) {
         input: options.input,
         stdoutFile: options.stdoutFile,
         stdoutClosed: options.stdoutClosed,
+        jobControl: options.jobControl,
         timeoutMs,
       }),
     );

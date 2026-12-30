@@ -595,8 +595,26 @@ While the live region is on, a worker thread draws it, so it keeps moving while
 cdxgen waits for a build tool such as Maven, Gradle, Go or npm. Where a worker
 cannot start, for example under `node --permission` without `--allow-worker`,
 cdxgen draws on the main thread and the region stands still during such waits.
-The region is cleared while a child process writes to the terminal itself, and
-on exit, Ctrl-C and errors.
+The region is cleared while a child process writes to the terminal itself.
+
+When cdxgen exits, on an uncaught error and on a signal that ends it (Ctrl-C and
+SIGTERM, on Unix also SIGHUP and SIGQUIT, on Windows also Ctrl-Break), it clears
+the region and the tab progress and shows the cursor again. The signal then has
+its usual effect, so a shell still sees which one ended cdxgen. Ctrl-Z leaves a
+clean terminal too, and the region returns when the scan is continued. On Deno,
+Ctrl-Z stops the scan without this cleanup. SIGKILL cannot be caught.
+
+A signal other than Ctrl-C that arrives while cdxgen waits for a build tool ends
+cdxgen at once, without starting the next tool. The last row may then stay on
+screen and the cursor may stay hidden, which `reset` or `tput cnorm` corrects.
+Ctrl-C ends the build tool as well, after which cdxgen restores the terminal and
+ends. On Deno, Ctrl-C during a build does the same as SIGTERM: cdxgen ends at
+once, and the build tool may go on. As the first process of a container (PID 1),
+cdxgen acts on a signal only after the build tool has ended.
+
+A scan that outlives its terminal, such as a disowned job, goes on without the
+display. When a program that embeds cdxgen listens for one of these signals,
+cdxgen restores the terminal and leaves the rest to that program.
 
 ### Plain mode and screen readers
 

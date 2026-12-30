@@ -1,4 +1,4 @@
-import { mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { mkdtempSync, readdirSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import process from "node:process";
@@ -10,9 +10,14 @@ import {
   record,
   recorderAvailable,
   runtimeArgs,
+  STOPPED,
   terminalEnv,
 } from "./recorder.js";
-import { cursorHiddenAtEnd, finalScreen, longestPause } from "./screen.js";
+import {
+  cursorHiddenAtEnd,
+  finalScreen,
+  tabProgressLeftOn,
+} from "./screen.js";
 
 // Frames drawn in the two seconds during which the child blocks the main thread.
 // A counter holds on a slow machine where a limit on a single pause does not.
@@ -24,7 +29,22 @@ const size = { columns: 80, rows: 24 };
 const fixture = (name) =>
   fileURLToPath(new URL(`./fixtures/${name}`, import.meta.url));
 
-async function withRecording(name, options, check) {
+// A terminal with progress on its tab.
+const withTabProgress = (home) =>
+  terminalEnv(home, { TERM_PROGRAM: "ghostty", TERM_PROGRAM_VERSION: "1.2.0" });
+const TAB_BUSY = "\x1b]9;4;3;0";
+
+function assertNoProgress(chunks) {
+  const screen = finalScreen(chunks, size);
+  assert.strictEqual(screen.cursorVisible, true);
+  assert.strictEqual(screen.syncing, false);
+  assert.strictEqual(tabProgressLeftOn(chunks), false);
+  assert.strictEqual(screen.text().includes("Waiting for Ctrl-C"), false);
+  assert.strictEqual(screen.text().search(SPINNER), -1);
+}
+
+// With `restored: false` the state of the terminal at the end is not checked.
+async function withRecording(name, options, check, { restored = true } = {}) {
   const home = mkdtempSync(join(tmpdir(), "cdxgen-terminal-"));
   try {
     const recording = await record(
@@ -39,13 +59,23 @@ async function withRecording(name, options, check) {
     );
     assert.strictEqual(recording.unsentInput, 0, "input was not reached");
     assert.deepStrictEqual(finalScreen(recording.chunks, size).unknown, []);
-    assert.strictEqual(cursorHiddenAtEnd(recording.chunks), false);
-    assert.strictEqual(recording.termiosChanged, false);
+    if (restored) {
+      assert.strictEqual(cursorHiddenAtEnd(recording.chunks), false);
+      assert.strictEqual(recording.termiosChanged, false);
+    }
     check(recording, home);
   } finally {
     rmSync(home, { recursive: true, force: true });
   }
 }
+
+const MARKERS = ["blocking", "first-ended", "second-started", "finished"];
+
+// The marker files that a fixture has left.
+const markers = (home) =>
+  readdirSync(home)
+    .filter((name) => MARKERS.includes(name))
+    .sort();
 
 async function main() {
   if (!recorderAvailable()) {
@@ -68,15 +98,139 @@ async function main() {
       });
     });
 
-    await it("restores the terminal on Ctrl-C", async () => {
+    for (const signal of ["SIGINT", "SIGTERM", "SIGHUP", "SIGQUIT"]) {
+      await it(`clears progress and restores the terminal on ${signal}`, async () => {
+        await withRecording(
+          "long-phase.js",
+          (home) => ({
+            env: withTabProgress(home),
+            input: [{ waitFor: TAB_BUSY, signal }],
+          }),
+          (recording) => {
+            assert.strictEqual(recording.signal, signal);
+            assertNoProgress(recording.chunks);
+          },
+        );
+      });
+    }
+
+    // The child signals cdxgen alone, so that it goes on by itself.
+    for (const signal of ["SIGTERM", "SIGHUP", "SIGQUIT"]) {
+      await it(`ends at once on ${signal} while a child blocks`, async () => {
+        await withRecording(
+          "child-chain.js",
+          (home) => ({
+            env: {
+              ...terminalEnv(home),
+              MARKER_DIR: home,
+              CHILD_SENDS: signal.slice("SIG".length),
+            },
+          }),
+          (recording, home) => {
+            assert.strictEqual(recording.signal, signal);
+            assert.deepStrictEqual(markers(home), ["blocking"]);
+          },
+          { restored: false },
+        );
+      });
+    }
+
+    await it("starts no further child after Ctrl-C ended one", async () => {
+      await withRecording(
+        "child-chain.js",
+        (home) => ({
+          env: { ...withTabProgress(home), MARKER_DIR: home },
+          input: [{ waitFor: "The child is blocking", signal: "SIGINT" }],
+        }),
+        (recording, home) => {
+          assert.strictEqual(recording.signal, "SIGINT");
+          assert.deepStrictEqual(markers(home), ["blocking"]);
+          // Deno's child does not receive Ctrl-C, so cdxgen does not wait for it.
+          if (!globalThis.Deno) {
+            assertNoProgress(recording.chunks);
+          }
+        },
+        { restored: !globalThis.Deno },
+      );
+    });
+
+    await it("leaves a clean terminal on Ctrl-Z and draws again after", async () => {
       await withRecording(
         "long-phase.js",
+        (home) => ({
+          env: withTabProgress(home),
+          jobControl: true,
+          input: [
+            { waitFor: TAB_BUSY, signal: "SIGTSTP" },
+            { waitFor: STOPPED, signal: "SIGCONT" },
+            { waitFor: "Waiting for Ctrl-C", signal: "SIGINT" },
+          ],
+        }),
+        (recording) => {
+          const { chunks } = recording;
+          const stopped = chunks.findIndex(({ data }) =>
+            data.includes(STOPPED),
+          );
+          assert.ok(stopped >= 0);
+          // Deno keeps the default action, so the display is not told.
+          if (!globalThis.Deno) {
+            assertNoProgress(chunks.slice(0, stopped + 1));
+          }
+          const redrawn = chunks.findIndex(
+            ({ data }, index) =>
+              index > stopped && data.includes("Waiting for Ctrl-C"),
+          );
+          assert.ok(redrawn > stopped, "the region was not drawn again");
+          assert.strictEqual(
+            cursorHiddenAtEnd(chunks.slice(0, redrawn + 1)),
+            true,
+          );
+          assert.strictEqual(recording.signal, "SIGINT");
+          assertNoProgress(chunks);
+        },
+      );
+    });
+
+    await it("ends on Ctrl-C with two live regions", async () => {
+      await withRecording(
+        "two-controllers.js",
+        () => ({ input: [{ waitFor: "Second region", signal: "SIGINT" }] }),
+        (recording) => {
+          assert.strictEqual(recording.signal, "SIGINT");
+        },
+      );
+    });
+
+    await it("stops on Ctrl-Z with two live regions", async () => {
+      await withRecording(
+        "two-controllers.js",
         () => ({
-          input: [{ waitFor: "Waiting for Ctrl-C", signal: "SIGINT" }],
+          jobControl: true,
+          input: [
+            { waitFor: "Second region", signal: "SIGTSTP" },
+            { waitFor: STOPPED, signal: "SIGCONT" },
+            { waitFor: "Second region", signal: "SIGINT" },
+          ],
         }),
         (recording) => {
           assert.strictEqual(recording.signal, "SIGINT");
         },
+      );
+    });
+
+    await it("goes on when the terminal disappears", async () => {
+      await withRecording(
+        "vanished-terminal.js",
+        (home) => ({
+          env: { ...terminalEnv(home), MARKER_DIR: home },
+          input: [{ waitFor: "Scanning without a terminal", hangup: true }],
+        }),
+        (recording, home) => {
+          assert.strictEqual(recording.signal, null);
+          assert.strictEqual(recording.status, 0);
+          assert.deepStrictEqual(markers(home), ["finished"]);
+        },
+        { restored: false },
       );
     });
 
