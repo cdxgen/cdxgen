@@ -1,0 +1,118 @@
+test/data/pnpm-lock-v13/v13/deps/b/package.json
+  s_4761076344f9ed::t_35f17faee03bfe 1-3
+test/data/pnpm-lock-v13/v9/deps/a/package.json
+  s_4761076344f9ed::t_35f17faee03bfe 1-13
+test/data/pnpm-lock-v13/v9/packages/injected/package.json
+  s_4761076344f9ed::t_35f17faee03bfe 1-10
+lib/ecosystems/npmutils.poku.js
+  s_4761076344f9ed::t_ae7557b016f689 456
+lib/ecosystems/bundlePackages.poku.js
+  s_4761076344f9ed::t_659c3eb18b6865 205-252
+  s_4761076344f9ed::t_123ce601ca4142 14-21
+test/data/pnpm-lock-v13/v9/packages/member/package.json
+  s_4761076344f9ed::t_35f17faee03bfe 1-14
+test/data/pnpm-lock-v13/v9/deps/linked/package.json
+  s_4761076344f9ed::t_35f17faee03bfe 1-4
+lib/ecosystems/npmutils.js
+  s_4761076344f9ed::t_b764e67d638a96 13,704-705,711-713
+  s_4761076344f9ed::t_9df93699bb6757 4
+lib/ecosystems/parsers-js.poku.js
+  s_4761076344f9ed::t_4963e9200936f2 2443
+  s_4761076344f9ed::t_8b3e2e48461ba1 2779-2783,7487-7488
+test/data/pnpm-lock-v13/v13/packages/noversion/package.json
+  s_4761076344f9ed::t_35f17faee03bfe 1-8
+lib/ecosystems/pnpmLock.js
+  s_4761076344f9ed::t_36502c0e33fac9 1-109,134-150,152-161,163-353,355-417
+  s_4761076344f9ed::t_5acdd23c834a52 354
+  s_4761076344f9ed::t_b8eab38238eb02 130-132,151
+  s_4761076344f9ed::t_65ae0a81ed9e81 110-129,133,162
+lib/cli/jsBom.poku.js
+  s_4761076344f9ed::t_659c3eb18b6865 202,205-206,208-227,230-246,248-250
+  s_4761076344f9ed::t_390f9c7b578300 176-201,203-204,207,228-229,247
+test/data/pnpm-lock-v13/v13/deps/linked/package.json
+  s_4761076344f9ed::t_35f17faee03bfe 1-4
+test/data/pnpm-lock-v13/v9/packages/noversion/package.json
+  s_4761076344f9ed::t_35f17faee03bfe 1-8
+test/data/pnpm-lock-v13/v9/pnpm-workspace.yaml
+  s_4761076344f9ed::t_35f17faee03bfe 1-16
+test/data/pnpm-lock-v13/v13/packages/member/package.json
+  s_4761076344f9ed::t_35f17faee03bfe 1-14
+test/data/pnpm-lock-v13/v13/pnpm-workspace.yaml
+  s_4761076344f9ed::t_35f17faee03bfe 1-16
+lib/ecosystems/pnpmLock.poku.js
+  s_4761076344f9ed::t_539073f2d8010e 79-93,95-98,110-112
+  s_4761076344f9ed::t_7bd00a02fedfa1 16
+  s_4761076344f9ed::t_424ecd637637bb 673-689
+  s_4761076344f9ed::t_796244fdafa312 169,192,201-202
+  s_4761076344f9ed::t_84814f80107506 1-15,17-78,94,99-109,113-168,170-191,193-200,203-605,607-613,616-623,625-672,690-699
+  s_4761076344f9ed::t_34b2ea047c36b7 606,614-615,624
+test/data/pnpm-lock-v13/v13/patches/ms.patch
+  s_4761076344f9ed::t_35f17faee03bfe 1-8
+test/data/pnpm-lock-v13/v9/package.json
+  s_4761076344f9ed::t_35f17faee03bfe 1-30
+lib/ecosystems/bundlePackages.js
+  s_4761076344f9ed::t_5acdd23c834a52 17,24,120,140,161-162,176,190,197-198,200,206,208-213
+  s_4761076344f9ed::t_ab79bd2268d0c5 199
+test/data/pnpm-lock-v13/v13/packages/injected/package.json
+  s_4761076344f9ed::t_35f17faee03bfe 1-10
+test/data/pnpm-lock-v13/v13/deps/opt/package.json
+  s_4761076344f9ed::t_35f17faee03bfe 1-7
+lib/ecosystems/caxa.poku.js
+  s_4761076344f9ed::t_659c3eb18b6865 461-467,470,472-477,479,481-487,491,493,497-504
+  s_4761076344f9ed::t_d53f276353152a 468-469,471,478,480,488-490,492,494-496
+test/data/pnpm-lock-v13/v9/deps/@scope/c(1)/package.json
+  s_4761076344f9ed::t_35f17faee03bfe 1-7
+lib/ecosystems/parsers-js.js
+  s_4761076344f9ed::t_2c27835cbe19e6 5638,5664-5669
+  s_4761076344f9ed::t_b764e67d638a96 3953-3955,3958-3959,3962-3965,3969-3973,3976-3978,3983-3984,3988-3989,3991-3993,3995-4000,4002-4009,4020-4035,4037-4051,4053-4073,4807-4811,4819,4836,4923-4924,4926,4928-4929,4936-4937,4939-4943,4946-4951,4955
+  s_4761076344f9ed::t_0a29f91bd670d4 4010-4011,4013-4019,5166-5172,5226-5228,5253,5263-5269,5271,5275-5276,5279-5303,5305-5312,5316-5335,5345-5389,5394-5395,5404,5408,5413,5415-5417,5446-5467,5469-5470,5472-5473,5476,5479-5480,5483,5500-5503,5509,5519-5520,5525-5526,5529,5532-5541,5543,5546-5557,5559-5567,5569,5571,5573-5575,5577-5579,5581,5584-5587,5589,5593-5594,5597,5601-5607,5609,5612,5639-5644,5648-5649,5652-5656,5658,5694-5695
+  s_4761076344f9ed::t_384d4c528f501b 3982,5051-5052,5095-5114,5657,5659-5662,5672-5679,5681-5688,5690-5693,5696-5708,5710-5720,5723-5725,5727-5776,5778-5783,5785-5793,5795-5820,5822-5839,5841-5845,5847-5848,5850-5853,5855-5856,5860-5883,5885-5887,5889-5909,5911,6100-6101,6169-6183,6202-6205
+  s_4761076344f9ed::t_25e952335cc68a 5336-5344
+  s_4761076344f9ed::t_b8eab38238eb02 13,79-86,5645-5647
+  s_4761076344f9ed::t_4963e9200936f2 3979,5784
+  s_4761076344f9ed::t_43b882517402cb 3980-3981,5115-5116,5663,5671
+test/data/pnpm-lock-v13/v13/deps/a/package.json
+  s_4761076344f9ed::t_35f17faee03bfe 1-13
+test/data/pnpm-lock-v13/v9/deps/opt/package.json
+  s_4761076344f9ed::t_35f17faee03bfe 1-7
+test/data/pnpm-lock-v13/v9/deps/b/package.json
+  s_4761076344f9ed::t_35f17faee03bfe 1-3
+docs/PROJECT_TYPES.md
+  s_4761076344f9ed::t_ea2524da61bf5a 105
+test/data/pnpm-lock-v13/v13/package.json
+  s_4761076344f9ed::t_35f17faee03bfe 1-30
+test/data/pnpm-lock-v13/v13/deps/@scope/c(1)/package.json
+  s_4761076344f9ed::t_35f17faee03bfe 1-7
+docs/CUSTOM_PROPERTIES.md
+  s_4761076344f9ed::t_ea2524da61bf5a 722,926
+test/data/pnpm-lock-v13/v9/patches/ms.patch
+  s_4761076344f9ed::t_35f17faee03bfe 1-8
+lib/cli/jsBom.js
+  s_4761076344f9ed::t_96498d6538d2d8 1172-1174,1340
+lib/ecosystems/preflight/js.js
+  s_4761076344f9ed::t_d7575ba7bb8941 25,579-599,612-619,621-635,683
+lib/ecosystems/preflight/js.poku.js
+  s_4761076344f9ed::t_8960197723bcf6 416-502
+test/data/pnpm-lock-v13/v13/pnpm-lock.yaml
+  s_4761076344f9ed::t_eb640e2ce2b476 1-324
+test/data/pnpm-lock-v13/v9/pnpm-lock.yaml
+  s_4761076344f9ed::t_fb237ed94585cb 1-327
+test/data/pnpm-optional-edges-repotest/pnpm-lock.yaml
+  s_4761076344f9ed::t_32da27f2596a0b 63-64,68-69
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "b0c231d62504fc574acb237c230097030e42f45a",
+  "prompts": {},
+  "sessions": {
+    "s_4761076344f9ed": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c67d2f8a-c0f7-4876-9ea1-45c0a1da5a60",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
