@@ -60,11 +60,13 @@ snapshots:
 
   '@acme/squeeze@1.0.0': {}
 
-  '@acme/squeeze@2.0.0': {}
+  '@acme/squeeze@2.0.0':
+    optional: true
 
   body-reader@1.0.0: {}
 
-  body-reader@2.0.0: {}
+  body-reader@2.0.0:
+    optional: true
 
   host-lib@1.0.0: {}
 

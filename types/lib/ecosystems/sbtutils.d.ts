@@ -120,7 +120,7 @@ export declare function parseSbtLock(pkgLockFile: string): Promise<{
     group: any;
     name: string;
     version: any;
-    _integrity: string;
+    _integrity: any;
     scope: string | undefined;
     properties: {
         name: string;

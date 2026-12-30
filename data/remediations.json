@@ -1838,6 +1838,30 @@
     },
     "docs": "https://cyclonedx.github.io/cdxgen/#/PROJECT_TYPES?id=haskell"
   },
+  "manifest.file-unparseable": {
+    "ecosystem": "generic",
+    "kind": "evidence.degraded",
+    "impact": "components",
+    "title": "A manifest or lock file could not be parsed, so what it lists is missing from the BOM",
+    "targetTier": "manifest",
+    "actions": [
+      {
+        "kind": "config",
+        "detail": "Fix the syntax of the file, for instance by resolving a merge conflict left in it, or write a lock file again with the tool that made it. Scan with --verbose to see the parse error."
+      },
+      {
+        "kind": "rerun"
+      }
+    ],
+    "verify": {
+      "rules": [],
+      "expectTier": "manifest",
+      "eventsCleared": [
+        "manifest.file-unparseable"
+      ]
+    },
+    "docs": "https://cyclonedx.github.io/cdxgen/#/PROJECT_TYPES"
+  },
   "binary.paths.inferred": {
     "ecosystem": "generic",
     "kind": "fallback.engaged",

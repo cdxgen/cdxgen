@@ -67,14 +67,6 @@
           "value": "pkg:pypi/lib-a@0.2.0"
         },
         {
-          "name": "internal:workspaceRef",
-          "value": "pkg:pypi/lib-a@0.2.0"
-        },
-        {
-          "name": "internal:workspaceSrcFile",
-          "value": "packages/lib-a/pyproject.toml"
-        },
-        {
           "name": "internal:workspaceSrcFile",
           "value": "packages/lib-a/pyproject.toml"
         },
@@ -2031,14 +2023,6 @@
           "value": "pkg:pypi/lib-a@0.2.0"
         },
         {
-          "name": "internal:workspaceRef",
-          "value": "pkg:pypi/lib-a@0.2.0"
-        },
-        {
-          "name": "internal:workspaceSrcFile",
-          "value": "packages/lib-a/pyproject.toml"
-        },
-        {
           "name": "internal:workspaceSrcFile",
           "value": "packages/lib-a/pyproject.toml"
         },
@@ -2123,14 +2107,6 @@
         {
           "name": "internal:workspaceRef",
           "value": "pkg:pypi/lib-a@0.2.0"
-        },
-        {
-          "name": "internal:workspaceRef",
-          "value": "pkg:pypi/lib-a@0.2.0"
-        },
-        {
-          "name": "internal:workspaceSrcFile",
-          "value": "packages/lib-a/pyproject.toml"
         },
         {
           "name": "internal:workspaceSrcFile",
@@ -2281,14 +2257,6 @@
           "value": "pkg:pypi/lib-a@0.2.0"
         },
         {
-          "name": "internal:workspaceRef",
-          "value": "pkg:pypi/lib-a@0.2.0"
-        },
-        {
-          "name": "internal:workspaceSrcFile",
-          "value": "packages/lib-a/pyproject.toml"
-        },
-        {
           "name": "internal:workspaceSrcFile",
           "value": "packages/lib-a/pyproject.toml"
         },
@@ -2349,6 +2317,14 @@
         {
           "name": "internal:SrcFile",
           "value": "$ROOT/pyproject.toml"
+        },
+        {
+          "name": "internal:workspaceRef",
+          "value": "pkg:pypi/lib-a@0.2.0"
+        },
+        {
+          "name": "internal:workspaceSrcFile",
+          "value": "packages/lib-a/pyproject.toml"
         }
       ],
       "purl": "pkg:pypi/urllib3@2.6.3",
@@ -2448,7 +2424,7 @@
         "pkg:pypi/certifi@2026.7.22",
         "pkg:pypi/charset-normalizer@3.5.2",
         "pkg:pypi/idna@3.20",
-        "pkg:pypi/urllib3@2.8.0"
+        "pkg:pypi/urllib3@2.6.3"
       ],
       "ref": "pkg:pypi/requests@2.32.5"
     },
