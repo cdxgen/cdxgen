@@ -394,6 +394,11 @@ their content does not come from the package:
   for `/etc/ssl/certs/ca-certificates.crt` and `/etc/ssl/cert.pem` on Alpine
   and Wolfi once the ca-certificates package, which rewrites them, is
   installed next to ca-certificates-bundle.
+- An rpm `%ghost` path is a name a package reserves for a file that is
+  written on the machine, such as the keys `unbound-control-setup` creates in
+  `/etc/unbound`. cdxgen knows these paths when the trivy plugin marks them,
+  which it does from cdxgen-plugins-bin 4.8.0. With an older plugin such a
+  file still names the package, unless it is one of the bundles above.
 - Debian configuration files (dpkg conffiles) are not in the package file
   list cdxgen reads, and a package update keeps the administrator's changes
   to them.
