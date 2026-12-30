@@ -1,0 +1,14 @@
+{
+  "name": "member",
+  "version": "2.0.0",
+  "dependencies": {
+    "react": "17.0.2",
+    "use-sync-external-store": "1.2.2"
+  },
+  "devDependencies": {
+    "is-odd": "catalog:old"
+  },
+  "optionalDependencies": {
+    "fsevents": "2.3.3"
+  }
+}

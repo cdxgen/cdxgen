@@ -1,0 +1,10 @@
+{
+  "name": "injected",
+  "version": "1.2.3",
+  "dependencies": {
+    "is-odd": "catalog:old"
+  },
+  "peerDependencies": {
+    "react": "*"
+  }
+}

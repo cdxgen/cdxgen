@@ -421,12 +421,15 @@ export declare function parseCsProjAssetsData(csProjData: string, assetsJsonFile
  *
  * @param {string} csLockData Raw JSON string of the packages.lock.json file
  * @param {string} pkgLockFile Path to the packages.lock.json file, used for evidence properties
- * @returns {{ pkgList: Object[], dependenciesList: Object[], rootList: Object[] }}
+ * @returns {{ pkgList: Object[], dependenciesList: Object[], rootList: Object[], projectRefs: Map<string, string>|undefined }}
+ *   `projectRefs` maps the bom-ref of each entry of type `Project` to the
+ *   lowercased name of the project it stands for
  */
 export declare function parseCsPkgLockData(csLockData: string, pkgLockFile: string): {
     pkgList: Object[];
     dependenciesList: Object[];
     rootList: Object[];
+    projectRefs: Map<string, string> | undefined;
 };
 /**
  * Parse a Paket dependency manager lock file (paket.lock) and return the package list

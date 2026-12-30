@@ -55,6 +55,15 @@ export declare function isNpmOptionalDependency(pkg: object): boolean;
  */
 export declare function setNpmTypeOnlyProperty(pkg: object): void;
 /**
+ * The version a package.json declares, as a string. A number, as in
+ * `"version": 1`, is not a valid npm version, but such a private package still
+ * installs, and a component version is always a string.
+ *
+ * @param {object} manifest Parsed package.json, or an object with its version
+ * @returns {string|undefined} The version, or undefined when none is declared
+ */
+export declare function npmManifestVersion(manifest: object): string | undefined;
+/**
  * Clean an npm version the way `npm publish` does before it records a release.
  *
  * Publishing a directory runs the manifest through `npm pkg fix`
@@ -198,8 +207,8 @@ export declare function indexModuleNames(moduleMap: Object): (prefix: string, ex
  */
 export declare function isPkgTypeOnlyImport(allImports: Object, group: string, name: string, findImportNames?: (prefix: string, exactName?: string) => string[]): boolean;
 /**
- * Normalize a pnpm lockfile package key by stripping the leading "/@"
- * separator and any parenthetical peer-dependency suffix.
+ * Normalize a pnpm lockfile package key by cutting the slash that lockfiles
+ * before version 9 begin a registry key with, and any peer-dependency suffix.
  *
  * @param {string} lockKey Raw package key from a pnpm lockfile.
  * @returns {string} The normalized key.
@@ -294,17 +303,4 @@ export declare function parsePnpmGitLockKey(lockKey: string): {
     fullName: string;
     packageName: string;
 } | null;
-/**
- * Build external-reference/intake objects for git-resolved pnpm packages.
- *
- * Scans the lockfile `packages` and `snapshots` maps for git resolutions,
- * deriving purl, vcs_url, and distribution-intake references for each. Entries
- * are indexed under every alias of their lock key for fast lookup.
- *
- * @param {Object<string, object>} packages Lockfile `packages` map.
- * @param {Object<string, object>} snapshots Lockfile `snapshots` map.
- * @param {Object<string, string>} [npmrcConfig={}] Merged npmrc configuration.
- * @returns {Object<string, object>} Map of lookup key to git package reference.
- */
-export declare function buildPnpmGitPkgRefs(packages: Record<string, object>, snapshots: Record<string, object>, npmrcConfig?: Record<string, string>): Record<string, object>;
 //# sourceMappingURL=npmutils.d.ts.map
