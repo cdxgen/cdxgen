@@ -1,0 +1,19 @@
+ci/images/opensuse/Dockerfile.python3.10
+  s_10cfac6b78cfda::t_aee0e6b5f3a78f 97-104
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "b9c1c993a4968f2d749531c0e0978229622e0574",
+  "prompts": {},
+  "sessions": {
+    "s_10cfac6b78cfda": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "aa5d0886-2a5a-4efc-bdfa-980516de5a18",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}

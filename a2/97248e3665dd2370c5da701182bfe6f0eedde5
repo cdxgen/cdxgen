@@ -1,0 +1,14 @@
+V12-UNFIXED-CVES.md
+  h_0926447d100ad2 3,117-383,386
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "a297248e3665dd2370c5da701182bfe6f0eedde5",
+  "prompts": {},
+  "humans": {
+    "h_0926447d100ad2": {
+      "author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}

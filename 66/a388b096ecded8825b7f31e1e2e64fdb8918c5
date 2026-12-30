@@ -1,0 +1,61 @@
+.github/workflows/npm-release.yml
+  s_10cfac6b78cfda::t_72ec8aa55fc816 49,51,84,128,169,178,210,262,303,305,319,337,385,417,471,514,516,530,548,581,613,665,706,708,722,740,773,792,794,812,863,914,955,957,971,989,1022
+.github/workflows/codeql.yml
+  s_10cfac6b78cfda::t_997e6fca755285 40,55
+.github/workflows/java-reachables-test.yml
+  s_10cfac6b78cfda::t_997e6fca755285 37,42,44
+.github/workflows/repotests.yml
+  s_10cfac6b78cfda::t_bd8203427ff6ba 52,64,66,360,395,397,459,463,467,469,484,536,540,842,939,1347,1351-1352,1580,1584,1586,1753,1755,1900,1905,1907,1945,1949-1950,1953,1957,1959,1968,1998,2001
+  s_10cfac6b78cfda::t_e15b69d70c9d6a 54,362,465,1582,1955
+.github/workflows/check-renovate-dependency.yml
+  s_10cfac6b78cfda::t_997e6fca755285 22,24
+.github/workflows/deno.yml
+  s_10cfac6b78cfda::t_997e6fca755285 52,54
+.github/workflows/renovate.yml
+  s_10cfac6b78cfda::t_72ec8aa55fc816 26,31
+.github/workflows/binary-builds.yml
+  s_10cfac6b78cfda::t_997e6fca755285 142,145,380
+  s_10cfac6b78cfda::t_e15b69d70c9d6a 120
+.github/workflows/dockertests.yml
+  s_10cfac6b78cfda::t_997e6fca755285 38,40,109,111,132,134,156,158,184,186,212,214
+.github/workflows/python-atom-tests.yml
+  s_10cfac6b78cfda::t_72ec8aa55fc816 37,39,41,46
+.github/workflows/lint.yml
+  s_10cfac6b78cfda::t_997e6fca755285 31-32
+.github/workflows/nodejs.yml
+  s_10cfac6b78cfda::t_997e6fca755285 91,93,120,124,131,157,207,209
+.github/workflows/copilot-setup-steps.yml
+  s_10cfac6b78cfda::t_997e6fca755285 26,28
+.github/workflows/image-build.yml
+  s_10cfac6b78cfda::t_997e6fca755285 179,416,647,691,737,783,825,871,913,973,977,979,988,1083,1087,1089,1098
+.github/workflows/nydus-demo.yml
+  s_10cfac6b78cfda::t_72ec8aa55fc816 27,32
+.github/workflows/fix-renovate-pnpm-checksum.yml
+  s_10cfac6b78cfda::t_997e6fca755285 24,26
+.github/workflows/obom-artifacts.yml
+  s_10cfac6b78cfda::t_72ec8aa55fc816 30,32
+.github/workflows/bun.yml
+  s_10cfac6b78cfda::t_997e6fca755285 48,50
+.github/workflows/test-nodejs-nightly.yml
+  s_10cfac6b78cfda::t_bd8203427ff6ba 25,27
+.github/workflows/license-policy.yml
+  s_10cfac6b78cfda::t_997e6fca755285 31-32
+.github/workflows/actions.lock
+  s_10cfac6b78cfda::t_f56cbfe2a850f9 8,10-11,19,21,24,26,29,32-33,36,38,41,43,46,48,51-52,54,57,59,62-63,65,68-69,72-73,76-78,80-81,84,87,91,93-94,97-98,101,103,106-109,114-115,118-122,125,128-130,134-135,152-154,157-159,162-164,167-169,172-174,224-226,229-231,249-251,274,276,279-281,299-301,304-306,309-311,317-319
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "66a388b096ecded8825b7f31e1e2e64fdb8918c5",
+  "prompts": {},
+  "sessions": {
+    "s_10cfac6b78cfda": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "aa5d0886-2a5a-4efc-bdfa-980516de5a18",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
