@@ -160,7 +160,7 @@ The purl specification has no `opkg` type, so a package of an opkg database is w
 
 ## BOMs of JavaScript projects have more components
 
-When the npm packages of a project are installed, cdxgen also lists what they carry in compiled programs, Java archives and CycloneDX documents, such as the Go modules and the Go standard library inside esbuild. These components have a `cdx:npm:bundledIn` property that names the npm package. Pass `--no-bundled-components` for the previous result. [Code inside npm packages](docs/ADVANCED.md#code-inside-npm-packages) lists the files that are read.
+When the npm packages of a project are installed, cdxgen also lists what they carry in compiled programs, Java archives and CycloneDX documents, such as the Go modules and the Go standard library inside esbuild. These components have a `cdx:npm:bundledIn` property that names the npm package. blint reads the programs, which can add a minute or more to a scan. When it is not installed, the warning `CDX1320` says that they were not read. Pass `--no-bundled-components` for the previous result. [Code inside npm packages](docs/ADVANCED.md#code-inside-npm-packages) lists the files that are read.
 
 ## Library users
 

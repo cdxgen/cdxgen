@@ -51,9 +51,10 @@ export declare function coordinatesFromJarName(jarName: string, manifest: Object
  * @param {Object} context What is known about the scan
  * @param {string[]} context.projectDirs Directories that may have a node_modules
  * @param {Object[]} context.components Components of the BOM. One that an npm
- *   package also carries gains the `cdx:npm:bundledIn` property in place, and
- *   an npm package that ships packed programs the
- *   `cdx:npm:packedExecutables` property
+ *   package also carries gains the `cdx:npm:bundledIn` property in place
+ * @param {(file: string) => Object|undefined} [context.readProgram] Returns
+ *   the BOM blint writes for a program, or undefined when it writes none.
+ *   Without it no program is read
  * @param {Object} [context.options] CLI options, for `exclude`
  * @param {{directories?: number, bytes?: number, nestedJarBytes?: number}} [context.limits] Bounds on
  *   the work of the whole collection
@@ -61,9 +62,10 @@ export declare function coordinatesFromJarName(jarName: string, manifest: Object
  *   package list entries to add, the edges from the npm packages to them, and
  *   the bound that ended the collection early, if one did
  */
-export declare function collectBundledComponents(scanPath: string, { projectDirs, components, options, limits }: {
+export declare function collectBundledComponents(scanPath: string, { projectDirs, components, readProgram, options, limits }: {
     projectDirs: string[];
     components: Object[];
+    readProgram?: (file: string) => Object | undefined;
     options?: Object;
     limits?: {
         directories?: number;

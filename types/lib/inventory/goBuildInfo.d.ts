@@ -65,41 +65,4 @@ export declare function parseGoBuildModuleSettings(moduleInfo: string | undefine
     cryptoGodebug: string[];
     fips140Module: string | undefined;
 };
-/**
- * Parse the modules out of a module-info string, as `go version -m` lists
- * them.
- *
- * A `=>` line replaces the module of the line above it, and the replacement
- * is the code that was compiled. A module replaced by a directory has no
- * version of its own, so it is left out, and so is a main module that was
- * built from a checkout, whose version is `(devel)`.
- *
- * @param {string|undefined} moduleInfo raw module-info string with the
- *   16-byte sentinels Go wraps it in
- * @returns {{path: string, version: string, sum: string|undefined, main: boolean}[]}
- */
-export declare function parseGoBuildModules(moduleInfo: string | undefined): {
-    path: string;
-    version: string;
-    sum: string | undefined;
-    main: boolean;
-}[];
-/**
- * Read the toolchain and the modules of a Go program from its section table,
- * without reading the rest of the file.
- *
- * @param {{fd: number, size: number}} file Open file and its size
- * @param {Object[]} images Images from readExecutableImages
- * @returns {{goVersion: string, modules: Object[]|undefined}[]} one entry for
- *   each image that is a Go program. `modules` is undefined when the program
- *   does not state them: it was built before Go 1.18, or its module list is
- *   damaged.
- */
-export declare function readGoBuildModules(file: {
-    fd: number;
-    size: number;
-}, images: Object[]): {
-    goVersion: string;
-    modules: Object[] | undefined;
-}[];
 //# sourceMappingURL=goBuildInfo.d.ts.map

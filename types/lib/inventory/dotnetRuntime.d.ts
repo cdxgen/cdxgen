@@ -119,16 +119,4 @@ export declare function componentsFromDepsJson(depsJson: Object, file: string, c
  * @returns {Object[]} library and platform components
  */
 export declare function collectDotnetAppPackages(rootDir: string, ownedPaths?: string[]): Object[];
-/**
- * Read the deps.json out of a .NET single-file executable.
- *
- * @param {{fd: number, size: number}} file Open file and its size
- * @param {Object[]} images Images from readExecutableImages
- * @returns {Object|undefined} the parsed deps.json, or undefined when the file
- *   is not a single-file executable or its bundle cannot be read
- */
-export declare function readBundledDepsJson(file: {
-    fd: number;
-    size: number;
-}, images: Object[]): Object | undefined;
 //# sourceMappingURL=dotnetRuntime.d.ts.map

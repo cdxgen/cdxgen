@@ -355,18 +355,21 @@ cdxi bom.evinse.json
 
 Some npm packages ship more than JavaScript. esbuild and the native TypeScript compiler are Go programs, and other packages carry .NET tools, Rust programs or Java archives. A lockfile does not list what those files were built from. When the packages of a JavaScript project are installed, cdxgen reads these files and adds the components they name:
 
-| File in the package                         | What is added                                                                                                    |
-| ------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| Go program (ELF, Mach-O or PE)              | The compiled modules, with replacements applied, and the standard library as `pkg:golang/stdlib@<version>`        |
-| .NET single-file program, or `*.deps.json`  | The NuGet packages, and the .NET runtime when it is part of the program                                          |
-| Rust program built with `cargo auditable`   | The crates that were compiled in. A crate from a git repository or another registry has no purl, since the program does not name its source |
-| `.jar`, `.war` or `.ear`                    | The Maven package, the libraries folded into it, and the archives in `BOOT-INF/lib` and `WEB-INF/lib`            |
-| `*.cdx.json` or `bom.json`                  | The software components the CycloneDX document lists                                                              |
+| File in the package            | What is added |
+| ------------------------------ | --- |
+| Go program (ELF, Mach-O or PE) | The compiled modules and the standard library, as `pkg:golang/stdlib@<version>` |
+| Rust program                   | The crates that `cargo auditable` recorded. Without that record, the crates whose source paths are in the program. A crate from a git repository or another registry has no purl, since the program does not name its source |
+| Any other program              | The .NET runtime, and libraries such as OpenSSL or zlib that leave their version in the program |
+| `*.deps.json`                  | The NuGet packages of a .NET program, and the .NET runtime when it is shipped with it |
+| `.jar`, `.war` or `.ear`       | The Maven package, the libraries folded into it, and the archives in `BOOT-INF/lib` and `WEB-INF/lib` |
+| `*.cdx.json` or `bom.json`     | The software components the CycloneDX document lists |
 
 ```shell
 npm ci --ignore-scripts
 cdxgen -t js --no-install-deps -o bom.json .
 ```
+
+[blint](https://github.com/owasp-dep-scan/blint) reads the programs. Install it with `pip install blint`, set `BLINT_CMD` when it is not on the `PATH`, or use the cdxgen container image. cdxgen reads the archives and the text files itself. Without blint it still lists those, and one warning says how many programs were not read.
 
 Each added component has a `cdx:npm:bundledIn` property with the purl of the npm package that ships it, and that npm package depends on it in the `dependencies` of the BOM. The occurrences in its evidence are the files that hold it. Two versions of a module in two programs are two components. A component that is in the BOM already is not listed again and only gains the property.
 
@@ -374,15 +377,19 @@ An added component has the scope of the npm package that ships it. Packages with
 
 What a program states about itself counts for more than a CycloneDX document beside it. When every Go program of a package names its modules, the Go modules that only the document lists are left out. When the document lists a declared dependency of the package, it describes the installed dependencies, and its npm packages are left out.
 
-A program that was packed with UPX says nothing about its contents until it is unpacked, which cdxgen does not do. The npm package that ships one gets a `cdx:npm:packedExecutables` property with the paths of such files, so that the missing components can be told from a program without any. A packed program with more than 64 KB of other data appended to it is not recognised.
+A program that was packed, for example with UPX, says nothing about its contents until it is unpacked, which neither blint nor cdxgen does. The BOM does not mark such programs. When a package has one, or one that blint could not read, all Go modules of its document are listed.
 
 Everything the installed package holds is read, because all of it was shipped. That includes programs and archives in folders for tests, examples and documentation. `--exclude "**/test/**"` leaves them out, together with everything else below folders of that name.
 
 When the scanned directory is also a Go project, a version of the Go standard library that both the project and an npm package use is one component, `pkg:golang/stdlib@<version>`.
 
-Only installed packages that the BOM lists are read, so a scan of a lockfile alone is unchanged. cdxgen runs none of the files, follows no link out of the scanned directory, asks no registry about them, and reads only the headers and the sections that hold a list. A program that states nothing about its contents adds nothing, which is the case for most C, C++ and Rust programs, for Go programs built before Go 1.18 and for packed programs. The main module of a Go program is left out when it was built from a checkout and has no version. The coordinates of a Java archive without a Maven descriptor come from its manifest and file name and have a low confidence. The zip archives that Yarn Plug'n'Play keeps in its cache are not opened, but the packages it unpacks to `.yarn/unplugged` are read. A package in the `node_modules` of another one that the BOM does not list is read only when the `bundledDependencies` of the outer package names it, and the outer package is then the one that ships its contents.
+Only installed packages that the BOM lists are read, so a scan of a lockfile alone is unchanged. Neither cdxgen nor blint runs any of the files. cdxgen follows no link out of the scanned directory and starts blint in an empty directory, without its component database, so blint downloads nothing. The libraries that the system loads for a program and the algorithms that blint finds in it are not part of the package and are left out. A program that says nothing about its contents adds nothing, which is the case for most C and C++ programs and for packed ones.
 
-The work is bounded: cdxgen visits up to 500,000 directories below the `node_modules` directories and reads up to 4 GB from the files, and up to 128 MB from one program. When one of the first two bounds is reached, a warning says that components are missing. A file that cannot be read costs only its own components, and `CDXGEN_DEBUG_MODE=debug` names it.
+What blint reports sets the limits of what is listed. It does not read the NuGet packages inside a .NET single-file program. For a Go module with a `replace` directive it names the original module and not the replacement. The version of the main module of a Go program is not reported, so that module is listed only when a CycloneDX document in the package names it.
+
+The coordinates of a Java archive without a Maven descriptor come from its manifest and file name and have a low confidence. The zip archives that Yarn Plug'n'Play keeps in its cache are not opened, but the packages it unpacks to `.yarn/unplugged` are read. A package in the `node_modules` of another one that the BOM does not list is read only when the `bundledDependencies` of the outer package names it, and the outer package is then the one that ships its contents.
+
+The work is bounded: cdxgen visits up to 500,000 directories below the `node_modules` directories and reads files of up to 4 GB together. When one of these bounds is reached, a warning says that components are missing. blint reads one program at a time. Most take a second or two, but one of 100 MB can take most of a minute and more than 1 GB of memory. A program larger than 256 MB, or one that takes longer than two minutes, is left out, and after ten minutes no more programs are read. The warning about unread programs names the reason. A file that cannot be read costs only its own components, and `CDXGEN_DEBUG_MODE=debug` names it.
 
 Pass `--no-bundled-components` to switch this off.
 

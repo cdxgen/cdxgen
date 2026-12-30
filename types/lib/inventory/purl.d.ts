@@ -287,14 +287,6 @@ export declare function goStdlibPurl(goVersion: string): string | undefined;
  */
 export declare function isGoStdlibPurl(candidate: string): boolean;
 /**
- * Purl of a Go module.
- *
- * @param {string} modulePath Module path, such as `golang.org/x/crypto`
- * @param {string} version Module version with its `v`
- * @returns {string|null} The purl, or null when none can be built
- */
-export declare function goModulePurl(modulePath: string, version: string): string | null;
-/**
  * Split a purl into its components without requiring it to be well-formed.
  *
  * `Purl.parse` rejects a purl whose parts are not already escaped, which is the

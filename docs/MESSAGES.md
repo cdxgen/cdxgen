@@ -637,6 +637,14 @@ The installed npm packages were not read to the end, since {reason}, so componen
 
 **What to do:** Scan the projects in the directory one by one.
 
+## CDX1320
+
+JavaScript, warning.
+
+{count} programs in the installed npm packages were not read, so components inside them are missing: {reason}.
+
+**What to do:** Install blint with pip or set BLINT_CMD, or use the cdxgen container image.
+
 ## CDX1401
 
 Python, error.
