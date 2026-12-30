@@ -1,0 +1,161 @@
+bin/cdxgen.js
+  s_ba44fc66fe0e57::t_3d58cf6bcf2909 522-526
+docs/ADVANCED.md
+  s_ba44fc66fe0e57::t_eaba672bff0a38 354-388
+docs/CLI.md
+  s_ba44fc66fe0e57::t_8cffd5285ee399 480-482
+docs/CUSTOM_PROPERTIES.md
+  s_ba44fc66fe0e57::t_4c9505add031e1 208-209,589,806,1030
+docs/PROJECT_TYPES.md
+  s_ba44fc66fe0e57::t_b110a27b70be89 146-149
+docs/SERVER.md
+  s_ba44fc66fe0e57::t_68d278feff1a7d 44
+lib/audit/index.js
+  s_ba44fc66fe0e57::t_3dec89169b3a46 2023-2024
+lib/cli/bundledComponents.poku.js
+  s_ba44fc66fe0e57::t_14bbdf98679302 1-346
+lib/cli/cliOptions.js
+  s_ba44fc66fe0e57::t_a7a25e0bb2caed 870-872
+lib/cli/cliOptions.poku.js
+  s_ba44fc66fe0e57::t_36bdd9fbbd6105 171-192
+lib/cli/jsBom.js
+  s_ba44fc66fe0e57::t_c37ee038964877 43,79,168,2015,2025-2113
+lib/core/projectConfig.js
+  s_ba44fc66fe0e57::t_a6f801eb713342 55
+lib/ecosystems/ecosystems.js
+  s_ba44fc66fe0e57::t_aa42c1b28e7d56 3955-4068,4573-4577
+lib/ecosystems/npmBundled.js
+  s_ba44fc66fe0e57::t_59394bfdde11b3 1-1167
+lib/ecosystems/npmBundled.poku.js
+  s_ba44fc66fe0e57::t_5cbb1d67fe4efd 1-787
+lib/inventory/bundledComponents.js
+  s_ba44fc66fe0e57::t_13ac0f784ff1f4 1-64
+lib/inventory/cargoAuditable.js
+  s_ba44fc66fe0e57::t_fa5eefb57962c2 1-63
+lib/inventory/deps.js
+  s_0f33bf7bd9852c::t_3f1e04e4752e13 1-9,804-817,898-899,902-907,912,1147-1296
+lib/inventory/dotnetRuntime.js
+  s_ba44fc66fe0e57::t_39f360f5176507 21,410-507,582-616,618-624,627-633,636-653,656-721
+lib/inventory/evidenceUtils.js
+  s_0f33bf7bd9852c::t_daad805a87358b 23,78-96,109-122,163,166,168,260-264,278-279,283-288,293-296,299,301-306
+lib/inventory/executableSections.js
+  s_0f33bf7bd9852c::t_c352d88a82ef44 1-367
+lib/inventory/executableSections.poku.js
+  s_ba44fc66fe0e57::t_ad032e03d73fd9 1-371
+lib/inventory/goBuildInfo.js
+  s_ba44fc66fe0e57::t_b8f1b6487dd245 15-16,256-260,357,400-560
+lib/inventory/goBuildInfo.poku.js
+  s_ba44fc66fe0e57::t_f086baabc64e20 9,521-527
+lib/inventory/goStdlibMerge.js
+  s_ba44fc66fe0e57::t_08ddf35983aade 1-47
+lib/inventory/purl.js
+  s_0f33bf7bd9852c::t_d1764e5837026a 502-559
+lib/inventory/purl.poku.js
+  s_ba44fc66fe0e57::t_6a929323afc087 13-14,16,458-490
+lib/inventory/upxHeader.js
+  s_0f33bf7bd9852c::t_fe862b8607f29d 1-130
+lib/server/server.js
+  s_ba44fc66fe0e57::t_dde27504406cad 99,229-231
+lib/server/server.poku.js
+  s_ba44fc66fe0e57::t_eea29d33e82cb4 107-133
+lib/stages/postgen/postgen.js
+  s_ba44fc66fe0e57::t_8372dcb20558a3 38,66,782-783,1556
+lib/validator/bomValidator.js
+  s_ba44fc66fe0e57::t_48ba96a509afbe 22,798,860
+test/helpers/executableFixtures.js
+  s_ba44fc66fe0e57::t_3dde985c837a5f 1-338
+types/lib/audit/index.d.ts.map
+  s_e9399d418be8b3::t_59f27aec0c6f32 1
+types/lib/cli/cliOptions.d.ts.map
+  s_e9399d418be8b3::t_8dde2441ae265d 1
+types/lib/cli/jsBom.d.ts.map
+  s_e9399d418be8b3::t_197891d8386ca0 1
+types/lib/core/projectConfig.d.ts.map
+  s_e9399d418be8b3::t_c6ab74b3916620 1
+types/lib/ecosystems/ecosystems.d.ts
+  s_e9399d418be8b3::t_0d5a998543c356 346-367
+types/lib/ecosystems/ecosystems.d.ts.map
+  s_e9399d418be8b3::t_199e38ccf83254 1
+types/lib/ecosystems/npmBundled.d.ts
+  s_e9399d418be8b3::t_20f505a56be24a 1-78
+types/lib/ecosystems/npmBundled.d.ts.map
+  s_e9399d418be8b3::t_74e4786375fcb7 1
+types/lib/inventory/bundledComponents.d.ts
+  s_e9399d418be8b3::t_f6977bbfd2e33a 1-36
+types/lib/inventory/bundledComponents.d.ts.map
+  s_e9399d418be8b3::t_7b4c26308ad755 1
+types/lib/inventory/cargoAuditable.d.ts
+  s_e9399d418be8b3::t_1c417351e8bb64 1-22
+types/lib/inventory/cargoAuditable.d.ts.map
+  s_e9399d418be8b3::t_d2c5636285fed9 1
+types/lib/inventory/deps.d.ts
+  s_e9399d418be8b3::t_da0330a02c9ace 165-200
+types/lib/inventory/deps.d.ts.map
+  s_e9399d418be8b3::t_cc0f252b00f675 1
+types/lib/inventory/dotnetRuntime.d.ts
+  s_e9399d418be8b3::t_265cd40060c4b9 92-103,122-133
+types/lib/inventory/dotnetRuntime.d.ts.map
+  s_e9399d418be8b3::t_8c9331702f6700 1
+types/lib/inventory/evidenceUtils.d.ts
+  s_e9399d418be8b3::t_6dd007cb7b0b29 3-15
+types/lib/inventory/evidenceUtils.d.ts.map
+  s_e9399d418be8b3::t_9bf5863a10632a 1
+types/lib/inventory/executableSections.d.ts
+  s_e9399d418be8b3::t_333fb6deb6c551 1-66
+types/lib/inventory/executableSections.d.ts.map
+  s_e9399d418be8b3::t_ec7c556c804d16 1
+types/lib/inventory/goBuildInfo.d.ts
+  s_e9399d418be8b3::t_8fef4ca40cff7b 68-104
+types/lib/inventory/goBuildInfo.d.ts.map
+  s_e9399d418be8b3::t_5794ec5c401510 1
+types/lib/inventory/goStdlibMerge.d.ts
+  s_e9399d418be8b3::t_cafd52beb6f861 1-9
+types/lib/inventory/goStdlibMerge.d.ts.map
+  s_e9399d418be8b3::t_6e2bd007fe7fa5 1
+types/lib/inventory/purl.d.ts
+  s_e9399d418be8b3::t_4a32a6dd93f0e1 267-296
+types/lib/inventory/purl.d.ts.map
+  s_e9399d418be8b3::t_6fba17ad734d27 1
+types/lib/inventory/upxHeader.d.ts
+  s_e9399d418be8b3::t_e12ed193d0cc2a 1-13
+types/lib/inventory/upxHeader.d.ts.map
+  s_e9399d418be8b3::t_46fa1e0feb9dee 1
+types/lib/server/server.d.ts.map
+  s_e9399d418be8b3::t_e94dc95773b63c 1
+types/lib/stages/postgen/postgen.d.ts.map
+  s_e9399d418be8b3::t_cf57c5c877d50d 1
+types/lib/validator/bomValidator.d.ts.map
+  s_e9399d418be8b3::t_0f83eb32bddb08 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "800c117d825ca22af5c97322eaac76488d6b0bc8",
+  "prompts": {},
+  "sessions": {
+    "s_0f33bf7bd9852c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "24138b17-40ef-4d85-88ba-847259d59d5a",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    },
+    "s_ba44fc66fe0e57": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a2bf2f31-7be2-4ca8-8e04-abe412c239db",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    },
+    "s_e9399d418be8b3": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b93c261f-e57e-4291-b7a9-40f9a61003f5",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
