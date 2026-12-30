@@ -1,20 +1,8 @@
 name: Node CI
 
 on:
+  # No path filter here: a required check that never starts blocks the merge.
   pull_request:
-    paths:
-      - '.github/workflows/nodejs.yml'
-      - '.nvmrc'
-      - '.pnpmfile.cjs'
-      - '.versions/node_*'
-      - 'ci/Dockerfile-ppc64'
-      - 'bin/**'
-      - 'data/**'
-      - 'index.cjs'
-      - 'lib/**'
-      - 'package.json'
-      - 'pnpm-lock.yaml'
-      - 'devenv*'
   push:
     branches:
       - master
@@ -103,7 +91,25 @@ jobs:
         env:
           CI: true
 
+  # The result to require in branch protection. It always reports, under a name
+  # that does not change with the matrix, and fails unless every job passed.
+  unit-tests:
+    needs: [read-node-versions, matrix-unit-test]
+    if: ${{ always() }}
+    runs-on: 'ubuntu-latest'
+    steps:
+      - name: Check the result of the unit test jobs
+        run: |
+          if [ "$READ_NODE_VERSIONS_RESULT" != "success" ] || [ "$MATRIX_UNIT_TEST_RESULT" != "success" ]; then
+            echo "::error::read-node-versions: $READ_NODE_VERSIONS_RESULT, matrix-unit-test: $MATRIX_UNIT_TEST_RESULT"
+            exit 1
+          fi
+        env:
+          READ_NODE_VERSIONS_RESULT: ${{ needs.read-node-versions.result }}
+          MATRIX_UNIT_TEST_RESULT: ${{ needs.matrix-unit-test.result }}
+
   depscan:
+    if: github.event_name == 'push'
     continue-on-error: true
     runs-on: ["self-hosted", "ubuntu", "arm64"]
     permissions:

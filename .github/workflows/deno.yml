@@ -1,17 +1,8 @@
 name: Deno CI
 
 on:
+  # No path filter here: a required check that never starts blocks the merge.
   pull_request:
-    paths:
-      - '.github/workflows/deno.yml'
-      - 'bin/**'
-      - 'data/**'
-      - 'deno.json'
-      - 'index.cjs'
-      - 'lib/**'
-      - 'package.json'
-      - 'test/deno/**'
-      - 'test/data/deno-project/**'
   push:
     branches:
       - master
@@ -78,3 +69,19 @@ jobs:
         run: |
           node bin/cdxgen.js -t deno -o bomresults/bom-deno-node.json test/data/deno-project --no-recurse --fail-on-error
           node -e "const b=require('./bomresults/bom-deno-node.json'); if ((b.components||[]).length !== 14) { console.error('Expected 14 components, got', (b.components||[]).length); process.exit(1); }"
+
+  # The result to require in branch protection. It always reports, under a name
+  # that does not change with the matrix, and fails unless every job passed.
+  deno-tests:
+    needs: [deno-runtime]
+    if: ${{ always() }}
+    runs-on: 'ubuntu-latest'
+    steps:
+      - name: Check the result of the Deno jobs
+        run: |
+          if [ "$DENO_RUNTIME_RESULT" != "success" ]; then
+            echo "::error::deno-runtime: $DENO_RUNTIME_RESULT"
+            exit 1
+          fi
+        env:
+          DENO_RUNTIME_RESULT: ${{ needs.deno-runtime.result }}
