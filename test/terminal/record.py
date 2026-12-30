@@ -4,7 +4,7 @@
 Usage: python3 -I record.py SPEC.json
 
 SPEC.json holds command, args, columns, rows, env, cwd, timeoutMs, input,
-stdoutFile and stdoutClosed. Each read from the terminal becomes one JSON line
+stdoutFile, stdoutClosed and jobControl. Each read from the terminal becomes one JSON line
 on standard output, {"at": milliseconds, "data": base64}. The last line is
 {"end": {...}} with the exit status or signal and the terminal settings check.
 
@@ -18,6 +18,7 @@ import base64
 import fcntl
 import json
 import os
+import resource
 import select
 import signal
 import struct
@@ -28,6 +29,9 @@ import time
 
 # Set by the kernel while input is pending, so it says nothing about the command.
 IGNORED_LOCAL_FLAGS = getattr(termios, "PENDIN", 0)
+
+# What the session leader writes to the terminal when the command is suspended.
+STOPPED = b"[stopped]"
 
 # Signals that a terminal raises for a control character.
 TERMINAL_SIGNALS = {"SIGINT": termios.VINTR, "SIGQUIT": termios.VQUIT, "SIGTSTP": termios.VSUSP}
@@ -55,7 +59,13 @@ def set_controlling_terminal(slave):
 def run_command(spec):
     """Replace this forked process with the command. Does not return."""
     try:
-        for name in ("SIGINT", "SIGQUIT", "SIGTERM", "SIGHUP", "SIGPIPE", "SIGTSTP"):
+        if spec.get("jobControl"):
+            # SIGTTOU is still ignored here, so the terminal can be claimed.
+            os.setpgid(0, 0)
+            os.tcsetpgrp(0, os.getpid())
+        # SIGQUIT would leave a core dump of the runtime.
+        resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
+        for name in ("SIGINT", "SIGQUIT", "SIGTERM", "SIGHUP", "SIGPIPE", "SIGTSTP", "SIGTTOU"):
             signal.signal(getattr(signal, name), signal.SIG_DFL)
         if spec.get("stdoutFile"):
             fd = os.open(spec["stdoutFile"], os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o644)
@@ -78,7 +88,7 @@ def run_command(spec):
 def lead_session(spec, slave, report, release):
     """Session leader: run the command, report how it ended, wait to be released."""
     set_controlling_terminal(slave)
-    for name in ("SIGINT", "SIGQUIT", "SIGTERM", "SIGHUP", "SIGTSTP"):
+    for name in ("SIGINT", "SIGQUIT", "SIGTERM", "SIGHUP", "SIGTSTP", "SIGTTOU"):
         signal.signal(getattr(signal, name), signal.SIG_IGN)
     before = terminal_settings()
     pid = os.fork()
@@ -86,9 +96,16 @@ def lead_session(spec, slave, report, release):
         os.close(report)
         os.close(release)
         run_command(spec)
-    _, status = os.waitpid(pid, 0)
-    after = terminal_settings()
-    result = {"status": None, "signal": None, "termiosChanged": before != after}
+    _, status = os.waitpid(pid, os.WUNTRACED)
+    while os.WIFSTOPPED(status):
+        os.write(2, STOPPED)
+        _, status = os.waitpid(pid, os.WUNTRACED)
+    try:
+        changed = before != terminal_settings()
+    except termios.error:
+        # The terminal is gone.
+        changed = None
+    result = {"status": None, "signal": None, "termiosChanged": changed}
     if os.WIFSIGNALED(status):
         result["signal"] = signal.Signals(os.WTERMSIG(status)).name
     else:
@@ -231,7 +248,11 @@ def record(spec):
                             del seen[: found + len(text.encode())]
                             step_ready_at = now + step.get("delayMs", 0) / 1000
                 if step_ready_at is not None and now >= step_ready_at:
-                    if step.get("signal"):
+                    if step.get("hangup"):
+                        terminal_open = False
+                        watched.remove(master)
+                        os.close(master)
+                    elif step.get("signal"):
                         send_signal(master, step["signal"])
                     else:
                         os.write(master, step.get("send", "").encode())

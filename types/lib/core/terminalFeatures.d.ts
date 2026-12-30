@@ -88,7 +88,7 @@ export declare function endSync(features: {
 /**
  * Be told about each synchronous child process before it starts.
  *
- * @param {(sharesTerminal: boolean, child?: {command: string, args?: string[]}) => (void|(() => void))} listener Receives true when the child writes to the terminal itself, and what is started; a returned function runs after the child
+ * @param {(sharesTerminal: boolean, child?: {command: string, args?: string[]}) => (void|((result?: {status?: number|null, signal?: string|null}) => void))} listener Receives true when the child writes to the terminal itself, and what is started; a returned function runs after the child and receives the result of spawnSync, or undefined when that threw
  * @param {Object} [placement] Where the listener goes
  * @param {boolean} [placement.first] Tell this listener before those already there, so that what it reports is known to them
  * @returns {() => void} Removes the listener
@@ -96,7 +96,10 @@ export declare function endSync(features: {
 export declare function onChildProcess(listener: (sharesTerminal: boolean, child?: {
     command: string;
     args?: string[];
-}) => (void | (() => void)), { first }?: {
+}) => (void | ((result?: {
+    status?: number | null;
+    signal?: string | null;
+}) => void)), { first }?: {
     first?: boolean;
 }): () => void;
 /**
