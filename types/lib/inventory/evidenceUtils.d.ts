@@ -1,6 +1,19 @@
 export declare const FILENAME_LABEL = "Filename ";
 export declare const DECLARATION_OCCURRENCES_PROPERTY = "cdx:evidence:occurrences:declaration";
 /**
+ * Write file paths as the values of a list property. The paths are joined with
+ * commas. A path that has a comma itself becomes a property of its own, since
+ * it could not be told from two paths otherwise.
+ *
+ * @param {string} name Property name
+ * @param {string[]} paths Paths
+ * @returns {{name: string, value: string}[]} Properties
+ */
+export declare function pathListProperties(name: string, paths: string[]): {
+    name: string;
+    value: string;
+}[];
+/**
  * Locations a component's declaration-occurrence property names.
  *
  * @param {Object} component Component with optional declaration property

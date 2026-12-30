@@ -517,6 +517,7 @@ The tables below are generated from the same definitions as `--help`, by
 | Option | Description |
 | ------ | ----------- |
 | `--no-babel` | Do not use babel to perform usage analysis for JavaScript/TypeScript projects. |
+| `--bundled-components` | List the Go modules, NuGet packages, crates and Java archives that installed npm packages carry in compiled programs and archives. The programs are read only with -t binary, by blint. Defaults to true. Pass --no-bundled-components to disable. |
 | `--evidence` | Generate SBOM with evidence for supported languages. The cbom and saasbom commands turn this on; --no-evidence turns it off for cbom and for --include-crypto. |
 | `--scalasem` | Run the Scala semantic analyzer for the evidence of Scala projects. Use --no-scalasem to skip it. Default: true. |
 | `--scalasem-command <value>` | Use a specific scalasem script for the Scala evidence. Defaults to SCALASEM_CMD. |
