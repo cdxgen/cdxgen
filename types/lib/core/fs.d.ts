@@ -362,6 +362,17 @@ export declare function getDiscoveryRootDir(dirPath: string, options: Object, ro
  */
 export declare function getAllFiles(dirPath: string, pattern: string, options?: Object, rootDir?: string): any;
 /**
+ * Whether the options of the scan let a file be found: it is not excluded, and
+ * it matches the include patterns when there are any. For a file that a
+ * manifest names, which no search has filtered.
+ *
+ * @param {string} dirPath Root directory of the scan
+ * @param {string} filePath File below dirPath
+ * @param {Object} options CLI options
+ * @returns {boolean} True when a search for the file under dirPath finds it
+ */
+export declare function isDiscoverableFile(dirPath: string, filePath: string, options: Object): boolean;
+/**
  * Confine directory-walk caching to one subtree, or switch it off.
  *
  * @param {string|undefined} rootDir Subtree whose contents are fixed for the rest of the scan
