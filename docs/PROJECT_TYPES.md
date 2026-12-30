@@ -148,7 +148,7 @@ _*Footnotes:*_
 
 ## Programs and archives in npm packages
 
-For a JavaScript project with an installed `node_modules`, cdxgen also lists the Go modules, NuGet packages, crates and Maven packages inside the programs and Java archives that npm packages ship. This needs no option and works with npm, pnpm, Yarn and Bun. blint has to be installed for the programs. See [Code inside npm packages](ADVANCED.md#code-inside-npm-packages) for what is read and for `--no-bundled-components`, which switches it off.
+For a JavaScript project with an installed `node_modules`, cdxgen also lists the Go modules, NuGet packages, crates and Maven packages inside the programs and Java archives that npm packages ship. This needs no option and works with npm, pnpm, Yarn and Bun. The programs are read only when `-t binary` is passed too, and blint has to be installed for that. See [Code inside npm packages](ADVANCED.md#code-inside-npm-packages) for what is read and for `--no-bundled-components`, which switches it off.
 
 ## Minified JavaScript
 
