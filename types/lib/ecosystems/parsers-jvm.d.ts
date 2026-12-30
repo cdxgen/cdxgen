@@ -158,16 +158,18 @@ export declare function parseKVDep(rawOutput: any): any[];
  * Parse Leiningen project.clj data and extract dependency packages.
  *
  * @param {string} leinData Raw text contents of a Leiningen project.clj file
+ * @param {string} [leinFile] File the contents were read from
  * @returns {Object[]} Array of package objects with group, name, and version
  */
-export declare function parseLeiningenData(leinData: string): Object[];
+export declare function parseLeiningenData(leinData: string, leinFile?: string): Object[];
 /**
  * Parse EDN (Extensible Data Notation) deps.edn data and extract dependency packages.
  *
  * Handles Clojure deps.edn files, extracting packages listed under the `:deps` key.
  *
  * @param {string} rawEdnData Raw EDN text contents of a deps.edn file
+ * @param {string} [ednFile] File the contents were read from
  * @returns {Object[]} Array of package objects with group, name, and version
  */
-export declare function parseEdnData(rawEdnData: string): Object[];
+export declare function parseEdnData(rawEdnData: string, ednFile?: string): Object[];
 //# sourceMappingURL=parsers-jvm.d.ts.map

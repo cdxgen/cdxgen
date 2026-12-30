@@ -112,6 +112,12 @@
         ]
       },
       "group": "",
+      "hashes": [
+        {
+          "alg": "SHA-1",
+          "content": "831643081a0faa83dfcd23b51e6fbd7b962d7d7d"
+        }
+      ],
       "name": "localdep",
       "properties": [
         {

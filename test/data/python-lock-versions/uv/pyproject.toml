@@ -1,0 +1,8 @@
+[project]
+name = "forkapp"
+version = "0.1.0"
+requires-python = ">=3.9"
+dependencies = ["contourpy>=1.2", "sniffio"]
+
+[project.optional-dependencies]
+extra = ["idna==3.6"]

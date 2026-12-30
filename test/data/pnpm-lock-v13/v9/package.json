@@ -1,0 +1,30 @@
+{
+  "name": "v13-root",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "@org/noversion": "workspace:*",
+    "a": "file:deps/a",
+    "dom": "npm:@types/react-dom@18.3.5",
+    "@types/react": "18.3.12",
+    "injected": "workspace:*",
+    "is-odd": "catalog:",
+    "member": "workspace:*",
+    "num": "catalog:",
+    "react": "18.3.1",
+    "use-sync-external-store": "1.2.2"
+  },
+  "devDependencies": {
+    "ms": "2.1.3"
+  },
+  "optionalDependencies": {
+    "git": "github:jonschlinkert/is-number#7.0.0",
+    "opt": "file:deps/opt",
+    "tar": "https://registry.npmjs.org/kind-of/-/kind-of-6.0.3.tgz"
+  },
+  "dependenciesMeta": {
+    "injected": {
+      "injected": true
+    }
+  }
+}
