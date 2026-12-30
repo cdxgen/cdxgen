@@ -134,8 +134,8 @@ export declare function isValidNameString(tag: number, bytes: Buffer): boolean;
  * @param {object} nameTlv the Name SEQUENCE
  * @returns {{rdns: object[][], ok: boolean}} each attribute is
  *   `{oid, tag, bytes, full}` (`full` is the whole value element); ok is
- *   false when the structure is damaged (the attributes read before the
- *   damage are kept)
+ *   false when the structure is damaged or a type OID does not decode the way
+ *   the strict reference reads it (the attributes that can be read are kept)
  */
 export declare function parseName(der: Buffer, nameTlv: object): {
     rdns: object[][];
@@ -151,7 +151,8 @@ export declare function parseName(der: Buffer, nameTlv: object): {
  * short names; any other type prints as a dotted OID, with a string value
  * escaped and any other value as `#` and the hex of its DER element. A
  * named attribute whose value is not a string type is not printed. The last
- * common name and serial number win, as in `Name.FillFromRDNSequence`.
+ * common name and serial number win, as in `Name.FillFromRDNSequence`. An
+ * attribute whose type OID cannot be decoded is left out.
  *
  * @param {object[][]} rdns result of {@link parseName}
  * @returns {string} rendered name
