@@ -1,0 +1,59 @@
+data/rules/cbom-security.yaml
+  s_e0d0b0158c38c5::t_e830815789dfdf 639-640,648,656-657,942-983
+docs/BOM_AUDIT.md
+  s_e0d0b0158c38c5::t_64f78f016a8a1d 941,946,978-980,983-990
+docs/CBOM_CERTIFICATES.md
+  s_e0d0b0158c38c5::t_3946be8c827419 60-61,98,101-103,108,115-149,734,886,891
+docs/CUSTOM_PROPERTIES.md
+  s_e0d0b0158c38c5::t_70a85dc32c1aea 2985
+lib/cli/cryptoCertsNonconformant.poku.js
+  s_e0d0b0158c38c5::t_742af77bf164af 9,208-209,218-226
+lib/inventory/certificateFixtures.poku.js
+  s_e0d0b0158c38c5::t_8fd83cd1b217aa 44-46,195-199,277-280,594-595,640,642
+lib/inventory/certificateParse.js
+  s_e0d0b0158c38c5::t_560718714159f9 6-8,12,29-33,56,58,60,77-84,144-160,179-182,184-186,191,196-197,199-207,226-229,231-237,258,378-379,384,387-390,483,515-518,539-545,563,582,605-608,611-615,619-621,624-630,633-634,636-644,646-647,650-653,656,661-662,664,676-683,722-725,732-736,738-739,742-748,750,754-756,759-774,781-803,823-826,828,831-845,879,888-889,892-905,917-920,923-986,989-991,1002-1008,1095-1096,1166,1168-1210,1213-1220,1224-1228,1231-1235,1241-1248,1250-1251,1303-1306,1308-1312,1322,1324-1328,1332-1336,1341-1359,1362-1364,1379,1384,1388-1391,1394,1397,1401-1402,1416,1418-1423,1425-1426,1432,1434-1435,1438,1440-1441,1443-1444,1448,1451-1481
+lib/inventory/certificateStrictIssues.poku.js
+  s_e0d0b0158c38c5::t_122934cd6f864f 1-925
+lib/inventory/certificates.js
+  s_e0d0b0158c38c5::t_bd28419005afde 3330-3331,3340
+lib/inventory/certificates.poku.js
+  s_e0d0b0158c38c5::t_7e5f7d9f26f9e1 2331-2332,2440-2441,2459-2460,3376-3377
+lib/inventory/derWalk.js
+  s_e0d0b0158c38c5::t_9aeb8cd68946be 553-554,577,615-616,622
+lib/inventory/publicKeyChecks.js
+  s_e0d0b0158c38c5::t_42ab96f55a2b2a 1-277
+lib/inventory/publicKeys.poku.js
+  s_e0d0b0158c38c5::t_dcaf015ba7c352 5,430-536
+lib/stages/postgen/auditBom.poku.js
+  s_e0d0b0158c38c5::t_c1b3fd4f206731 9522-9610
+types/lib/inventory/certificateParse.d.ts
+  s_e0d0b0158c38c5::t_56464d7d763492 46-49,52-56,60,64-66,78-82
+types/lib/inventory/certificateParse.d.ts.map
+  s_e0d0b0158c38c5::t_f86a452a7dc32e 1
+types/lib/inventory/certificates.d.ts.map
+  s_e0d0b0158c38c5::t_784814014397fd 1
+types/lib/inventory/derWalk.d.ts
+  s_e0d0b0158c38c5::t_55d44d24df3422 137-138,154-155
+types/lib/inventory/derWalk.d.ts.map
+  s_e0d0b0158c38c5::t_e52025d493dcd7 1
+types/lib/inventory/publicKeyChecks.d.ts
+  s_e0d0b0158c38c5::t_44201dabb534d9 1-38
+types/lib/inventory/publicKeyChecks.d.ts.map
+  s_e0d0b0158c38c5::t_528c6814587b2a 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "7714b664bcba19ecceecb308b2e02db1c559d250",
+  "prompts": {},
+  "sessions": {
+    "s_e0d0b0158c38c5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2ee454df-0f97-4f22-b3ed-2d5b830aa8d5",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
