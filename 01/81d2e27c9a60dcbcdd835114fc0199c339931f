@@ -1,0 +1,83 @@
+docs/ADVANCED.md
+  s_ba44fc66fe0e57::t_8a188ac687a8a3 308
+docs/CLI.md
+  s_ba44fc66fe0e57::t_dd26efd0ada949 565-569,756-760
+docs/EVINSE.md
+  s_ba44fc66fe0e57::t_732aed276ece56 53-55
+docs/GO_EVINSE_GOLEM.md
+  s_ba44fc66fe0e57::t_9ae268336dd983 70-87,112-115
+docs/MESSAGES.md
+  s_ba44fc66fe0e57::t_b1e2f04d3f7128 794-801
+lib/cli/argumentChecks.cli.poku.js
+  s_ba44fc66fe0e57::t_035df223de64fa 143-156
+lib/cli/goBuildSettings.poku.js
+  s_ba44fc66fe0e57::t_272bed4634ecb6 1-322
+lib/cli/nativeBom.js
+  s_ba44fc66fe0e57::t_eebe996d5437d5 73,472,481-492,495-496,501,504-509,523-538,583,587-589,591-592,602,605,609-612,658-660,663-681,683,685,687-688,691-711,823-824,828-830,861-865,876-879,886,936-963,976,982,991-1000,1007-1012,1059-1066,1143,1159-1161,1335
+lib/cli/options/evinse.js
+  s_ba44fc66fe0e57::t_f473ac2411d2c4 185-186,191-211
+lib/cli/options/shared.js
+  s_ba44fc66fe0e57::t_5494f4b3ba6ec7 35-37,53-55,58-59,70-75
+lib/core/messages.js
+  s_ba44fc66fe0e57::t_388cd9649c9013 675-680
+lib/core/messages.poku.js
+  s_ba44fc66fe0e57::t_b08dee20bf9d97 115
+lib/ecosystems/goModules.js
+  s_ba44fc66fe0e57::t_fe9eba2ceee334 21-82,228,232-236,239
+lib/ecosystems/golem.js
+  s_ba44fc66fe0e57::t_9b130d613ebca9 41-45,2520-2574,2615,2617-2618,2647-2659,2690
+lib/ecosystems/golem.poku.js
+  s_ba44fc66fe0e57::t_484f0c615cab4b 2843-2915
+lib/ecosystems/golemModules.poku.js
+  s_ba44fc66fe0e57::t_1805dbba36730b 215,222-224,231-234,242-247
+lib/ecosystems/preflight/go.js
+  s_ba44fc66fe0e57::t_059fb8c8845a82 147-148
+lib/ecosystems/preflight/go.poku.js
+  s_ba44fc66fe0e57::t_9ba6984db46c99 123-130
+lib/evinser/evinseOptions.poku.js
+  s_ba44fc66fe0e57::t_5a5b1463eed807 91-123
+lib/evinser/evinser.js
+  s_ba44fc66fe0e57::t_9c4e82266f2d32 48,522-528
+types/lib/cli/nativeBom.d.ts.map
+  s_f08f2bd97cbd85::t_ebdb647715c76e 1
+types/lib/cli/options/evinse.d.ts.map
+  s_f08f2bd97cbd85::t_e17afbc43a5838 1
+types/lib/cli/options/shared.d.ts
+  s_f08f2bd97cbd85::t_1040699482e55f 11-12
+types/lib/cli/options/shared.d.ts.map
+  s_f08f2bd97cbd85::t_2ca8226bfb8cb5 1
+types/lib/core/messages.d.ts.map
+  s_f08f2bd97cbd85::t_d452849d8eeb2a 1
+types/lib/ecosystems/goModules.d.ts
+  s_f08f2bd97cbd85::t_73c075c21d5d21 2-23,77,81,83
+types/lib/ecosystems/goModules.d.ts.map
+  s_f08f2bd97cbd85::t_dd5de434d6588b 1
+types/lib/ecosystems/golem.d.ts.map
+  s_f08f2bd97cbd85::t_80fc53c3559643 1
+types/lib/evinser/evinser.d.ts.map
+  s_f08f2bd97cbd85::t_daf5777d92f81e 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "0181d2e27c9a60dcbcdd835114fc0199c339931f",
+  "prompts": {},
+  "sessions": {
+    "s_ba44fc66fe0e57": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a2bf2f31-7be2-4ca8-8e04-abe412c239db",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    },
+    "s_f08f2bd97cbd85": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ba2a4e75-e1ec-4887-8869-30e641977bd4",
+        "model": "unknown"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
