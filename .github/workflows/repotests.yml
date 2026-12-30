@@ -102,11 +102,7 @@ jobs:
         java-version: ['25']
         # The matrix context is not available to a job-level `if`, so the
         # ci:skip-windows label drops the windows leg from the matrix itself.
-        # Pull requests stay on hosted runners, which start at once. This job
-        # takes two hours or more, so a self-hosted leg would keep the required
-        # quick jobs waiting. Release branches and manual runs add the
-        # self-hosted leg and linux arm64.
-        os: ${{ fromJSON(github.event_name != 'pull_request' && '["self-hosted-ubuntu", "ubuntu-24.04-arm", "windows-latest", "macos-15"]' || contains(github.event.pull_request.labels.*.name, 'ci:skip-windows') && '["ubuntu-24.04", "macos-15"]' || '["ubuntu-24.04", "windows-latest", "macos-15"]') }}
+        os: ${{ fromJSON(contains(github.event.pull_request.labels.*.name, 'ci:skip-windows') && '["self-hosted-ubuntu", "ubuntu-24.04-arm", "macos-15"]' || '["self-hosted-ubuntu", "ubuntu-24.04-arm", "windows-latest", "macos-15"]') }}
     # The self-hosted leg may run on any self-hosted Ubuntu runner, arm64
     # included. matrix.os keeps its value because the steps below test it.
     runs-on: ${{ matrix.os == 'self-hosted-ubuntu' && fromJSON('["self-hosted", "ubuntu"]') || matrix.os }}
@@ -1814,8 +1810,7 @@ jobs:
         # Windows ran 73-83 minutes for what linux and macos do in 15-38: the
         # scala frontend has no windows-specific behaviour, so windows pays for
         # nothing here (cdxgen issue #4436).
-        # Pull requests use hosted runners only, as in cli-tests.
-        os: ${{ fromJSON(github.event_name != 'pull_request' && '["self-hosted-ubuntu", "ubuntu-24.04-arm", "macos-15"]' || '["ubuntu-24.04", "macos-15"]') }}
+        os: ['self-hosted-ubuntu', 'ubuntu-24.04-arm', 'macos-15']
     runs-on: ${{ matrix.os }}
     timeout-minutes: 75
     if: ${{ !contains(github.event.pull_request.labels.*.name, 'ci:skip-repotests') }}
