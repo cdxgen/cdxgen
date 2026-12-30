@@ -1,3 +1,5 @@
+import { dotnetRestoredProjectFile } from "../inventory/dotnetRestore.js";
+export { dotnetRestoredProjectFile };
 /**
  * Apply a version to a NuGet component so that the `version` field and the purl
  * always agree.
@@ -66,28 +68,6 @@ export declare function resolveInstalledNugetVersion(range: string, installedVer
  * @returns {string} Project directory
  */
 export declare function dotnetManifestProjectDir(manifestFile: string, projectPath?: string, scanRoot?: string): string;
-/**
- * The path, on this machine, of the project file a project.assets.json belongs to.
- *
- * Restore records the project file and the directory it wrote the assets file
- * to (`outputPath`) as absolute paths on the machine that ran it, which can be
- * a CI agent, a container, another operating system, or this tree reached
- * through another path. Where the project file sits relative to that
- * directory does not change when the tree moves, so the project file is that
- * offset applied to the directory the assets file is in. An assets file that
- * records no output path is taken to be in its project's `obj/`. The recorded
- * path itself is used only when no offset can be worked out, as when restore
- * wrote to another drive than the project's.
- *
- * Nothing is read from disk: the name is spelled as restore recorded it, which
- * can differ in case from the file a case-insensitive file system holds.
- *
- * @param {string} assetsFile project.assets.json path
- * @param {string} [projectPath] Project file restore recorded
- * @param {string} [outputPath] Directory restore recorded writing the assets file to
- * @returns {string|undefined} Project file path, or undefined when none can be named
- */
-export declare function dotnetRestoredProjectFile(assetsFile: string, projectPath?: string, outputPath?: string): string | undefined;
 /**
  * Index the MSBuild properties that props files define, by the directory each
  * file sits in and across the whole scan, so the candidates for every project
@@ -175,15 +155,13 @@ export declare function parseCsPkgData(pkgData: string, pkgFile: string, pkgName
  * @param {Object} [cache] Per-scan cache
  * @param {string} [scanRoot] Directory being scanned. Defaults to the directory
  *        of the project file.
- * @returns {{file: string, properties: Object,
- *          artifactsPathFile: (string|undefined)}|undefined}
+ * @returns {{file: string, properties: Object}|undefined}
  *          `properties` maps lowercased names to their candidate values. Undefined
  *          when no such file applies.
  */
 export declare function getImportedProps(projFile: string, fileName: string, cache?: Object, scanRoot?: string): {
     file: string;
     properties: Object;
-    artifactsPathFile: (string | undefined);
 } | undefined;
 /**
  * The packages a project gets without naming them: PackageReference items of
@@ -214,12 +192,15 @@ export declare function getInheritedPackageReferences(projFile: string, cache?: 
  *        empty when unset, or null when unknown
  * @param {Function} [context.exists] Whether a path exists, or null when that
  *        is not to be looked up
+ * @param {Function} [context.call] Value of a property function, as
+ *        {@link expandMsbuildText} takes it
  * @param {Map} [parsed] Syntax trees of conditions already read
  * @returns {boolean|null} True, false, or null when it cannot be decided
  */
-export declare function evaluateMsbuildCondition(condition?: string, { property, exists }?: {
+export declare function evaluateMsbuildCondition(condition?: string, { property, exists, call }?: {
     property?: Function;
     exists?: Function;
+    call?: Function;
 }, parsed?: Map<any, any>): boolean | null;
 /**
  * What MSBuild would make of the package references of a project that has no
@@ -258,23 +239,46 @@ export declare function evaluateDotnetProject(projFile: string, cache?: Object, 
     property: Function;
 };
 /**
- * The project.assets.json of a project built with the artifacts output layout,
- * where restore writes to `artifacts/obj/<project>/` beside
- * Directory.Build.props, or below ArtifactsPath.
+ * The directory `dotnet restore` writes project.assets.json to for a project:
+ * `obj/` beside it unless the scanned files say otherwise, as with the artifacts
+ * output layout, BaseIntermediateOutputPath, MSBuildProjectExtensionsPath or
+ * RestoreOutputPath. Nothing is looked up in the directory itself.
  *
- * The caller still has to check that the file names this project.
+ * @param {string} projFile Project file
+ * @param {Object} [cache] Per-scan cache
+ * @param {string} [scanRoot] Directory being scanned. Defaults to the directory
+ *        of the project file.
+ * @returns {string|undefined} The directory, or undefined when it depends on
+ *          something the scanned files do not tell
+ */
+export declare function dotnetRestoreDir(projFile: string, cache?: Object, scanRoot?: string): string | undefined;
+/**
+ * Whether an assets file records that it belongs to a different project, as
+ * when several projects restore into one folder and the last one wins. A file
+ * that cannot be read records nothing, and is left to its reader to report.
+ *
+ * @param {string} assetsFile project.assets.json path
+ * @param {string} projectFile Project file expected
+ * @returns {boolean} True when the file is another project's
+ */
+export declare function namesAnotherProject(assetsFile: string, projectFile: string): boolean;
+/**
+ * The project.assets.json restore wrote for a project, wherever the scanned
+ * files make it write. Outside the scanned directory the allowed paths apply.
  *
  * @param {string} projFile Project file
  * @param {Object} [cache] Per-scan cache
  * @param {string} [scanRoot] Directory being scanned
- * @returns {string|undefined} The assets file, or undefined when the layout
- *          does not apply, its path cannot be told, or there is no such file
+ * @returns {string|undefined} The assets file, or undefined when its directory
+ *          cannot be told, there is no such file, it may not be read, or it is
+ *          another project's
  */
-export declare function dotnetArtifactsAssetsFile(projFile: string, cache?: Object, scanRoot?: string): string | undefined;
+export declare function dotnetRestoreAssetsFile(projFile: string, cache?: Object, scanRoot?: string): string | undefined;
 /**
  * The restore output of the projects below a directory that sits outside it, as
- * with the artifacts output layout and a scan of one project folder. dosai
- * looks for restore output only below the directory it analyzes, so these files
+ * with the artifacts output layout or a moved BaseIntermediateOutputPath and a
+ * scan of one project folder. dosai looks for restore output only below the
+ * directory it analyzes, folders starting with a dot included, so these files
  * have to be named to it.
  *
  * @param {string} dir Directory being analyzed
