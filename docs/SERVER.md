@@ -20,7 +20,7 @@ cdxgen --server
 Or use the container image.
 
 ```bash
-docker run --rm -v /tmp:/tmp -p 9090:9090 -v $(pwd):/app:rw -t ghcr.io/cdxgen/cdxgen -r /app --server --server-host 0.0.0.0
+docker run --rm --security-opt no-new-privileges --cap-drop ALL -v /tmp:/tmp -p 9090:9090 -v $(pwd):/app:rw -t ghcr.io/cdxgen/cdxgen -r /app --server --server-host 0.0.0.0
 ```
 
 Use curl or your favorite tool to pass arguments to the `/sbom` route.
@@ -198,6 +198,18 @@ The server also refuses the following requests, whatever mode it runs in:
 ### 5. Internal package names
 
 Start the server with `--internal-package-prefix` and `--internal-registry`, or the `CDXGEN_INTERNAL_*` variables, to keep your package names in. A request can add patterns with `internalPackagePrefix` and raise the level with `internalPackagePolicy`, and nothing else. Under `strict`, an incomplete scan answers `422` with the BOM in the `bom` field. See [Internal package names](INTERNAL_PACKAGES.md#server-mode).
+
+### 6. Limiting what a container can do
+
+Unless installs are off, a scan can run the build tools of the scanned project, so code from a repository named in a request runs as the user of the container. Start the container with `--security-opt no-new-privileges` and `--cap-drop ALL` to keep that code from becoming root through a setuid program, which is how flaws such as CVE-2026-136270 in glibc are used. The provided `docker-compose.yml` sets both.
+
+```shell
+docker run --rm --security-opt no-new-privileges --cap-drop ALL \
+  -p 127.0.0.1:9090:9090 -v $(pwd):/app:ro \
+  -t ghcr.io/cdxgen/cdxgen --server --server-host 0.0.0.0 --no-install-deps
+```
+
+`--no-install-deps` keeps requests from running the build tools of the scanned project, but a project without a lockfile, such as most Gradle builds, may then list no dependencies. The server has no authentication, so publish its port only on an address that trusted clients can reach. The images also ship without `sudo` and without setuid or setgid files. An image that runs as root, such as `cdxgen-deno` or `cdxgen-bun`, loses the right to read or write files of other users when all capabilities are dropped, so add `--user` with the owner of the mounted directory.
 
 ## Health endpoint
 

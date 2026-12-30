@@ -36,7 +36,7 @@ reaching for flags.
 | Runtime     | Node.js >= 24                                                                  |
 | Java        | Only on jar-based atom triples (darwin-amd64, windows-arm64, linux-arm64-musl): >= 23 |
 | Install     | `npm i -g @cdxgen/cdxgen`, or run ad hoc with `pnpm dlx @cdxgen/cdxgen`       |
-| Container   | `docker run --rm -v $(pwd):/app:rw -t ghcr.io/cdxgen/cdxgen:master /app`       |
+| Container   | `docker run --rm -v $(pwd):/app:rw -t ghcr.io/cdxgen/cdxgen:latest /app`       |
 
 Prefer the container image when the host is a jar-based atom triple without
 Java 23, lacks the project's build toolchain, or when the user wants isolation

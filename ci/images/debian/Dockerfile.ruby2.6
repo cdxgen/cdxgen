@@ -107,7 +107,8 @@ COPY --from=cdxgen-builder /opt/cdxgen-node-cache /opt/cdxgen-node-cache
 RUN set -e; \
     rm -rf ${CDXGEN_GEM_HOME} \
  && mkdir -p ${CDXGEN_GEM_HOME} \
- && chmod a-w -R /opt
+ && chmod a-w -R /opt \
+ && find / -xdev -type f -perm /6000 -exec chmod a-s {} +
 
 WORKDIR /app
 

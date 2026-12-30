@@ -194,6 +194,7 @@ RUN set -e; \
  && node /opt/cdxgen/bin/cdxgen.js --help \
  && rm -rf $HOME/.npmrc $HOME/.pip /root/.cache/node \
  && chmod a-w -R /opt \
+ && find / -xdev -type f -perm /6000 -exec chmod a-s {} + \
  && zypper clean -a \
  && if [ -n "$SUSE_REPO" ]; then \
       sed -i "s|$SUSE_REPO|https://public-dl.suse.com|g" /etc/zypp/repos.d/*; \

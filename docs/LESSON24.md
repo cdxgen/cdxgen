@@ -228,7 +228,7 @@ server as a long-lived sidecar and let every pipeline hit it.
 # docker-compose.services.yml (sketch)
 services:
   cdxgen:
-    image: ghcr.io/cdxgen/cdxgen:master
+    image: ghcr.io/cdxgen/cdxgen:latest
     command: ["--server", "--server-host", "0.0.0.0"]
     ports:
       - "127.0.0.1:9090:9090"

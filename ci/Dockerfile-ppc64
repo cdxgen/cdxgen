@@ -81,7 +81,7 @@ RUN set -e; \
     esac; \
     microdnf install --nodocs -y php php-curl php-zip php-bcmath php-json php-pear php-mbstring php-devel make gcc libatomic git-core \
         python${PYTHON_VERSION} python${PYTHON_VERSION}-devel python${PYTHON_VERSION}-pip ruby ruby-devel java-21-openjdk-headless \
-        pcre2 which tar xz gzip zip unzip bzip2 sudo ncurses gnupg2 \
+        pcre2 which tar xz gzip zip unzip bzip2 ncurses gnupg2 \
     && NODE_TARBALL="node-v${NODE_VERSION}-linux-${NODE_ARCH}.tar.xz" \
     && curl -fsSLO "https://nodejs.org/dist/v${NODE_VERSION}/${NODE_TARBALL}" \
     && curl -fsSL "https://nodejs.org/dist/v${NODE_VERSION}/SHASUMS256.txt" | grep " ${NODE_TARBALL}\$" | sha256sum -c - \
@@ -132,6 +132,7 @@ COPY . /opt/cdxgen
 RUN cd /opt/cdxgen && corepack enable && corepack pnpm install:prod && corepack pnpm cache delete && rm -f /opt/cdxgen/pnpm-workspace.yaml \
     && chown -R cyclonedx:cyclonedx /opt/cdxgen \
     && chmod a-w -R /opt \
+    && find / -xdev -type f -perm /6000 -exec chmod a-s {} + \
     && rm -rf /root/.cache /var/cache/yum /root/.cargo \
     && microdnf clean all
 WORKDIR /app

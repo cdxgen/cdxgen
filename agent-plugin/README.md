@@ -49,7 +49,7 @@ npm i -g @cdxgen/cdxgen
 | ----------- | ----------------------------------------------------------------- |
 | Node.js     | >= 24                                                             |
 | Java        | Only on jar-based atom triples (darwin-amd64, windows-arm64, linux-arm64-musl): >= 23 |
-| Container   | `ghcr.io/cdxgen/cdxgen:master` (build tools preinstalled)         |
+| Container   | `ghcr.io/cdxgen/cdxgen:latest` (build tools preinstalled)         |
 
 Optional enrichment: `@cdxgen/cdxgen-plugins-bin` (Trivy, osquery, `golem`,
 `trustinspector`) and `@cdxgen/cdx-hbom` (hardware collection).

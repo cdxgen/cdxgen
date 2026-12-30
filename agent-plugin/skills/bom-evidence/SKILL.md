@@ -67,7 +67,7 @@ themselves. cdxgen itself warns about this when not running in a container.
 Recommend the container image:
 
 ```bash
-docker run --rm -v $(pwd):/app:rw -t ghcr.io/cdxgen/cdxgen:master /app --evidence -o /app/bom.json
+docker run --rm -v $(pwd):/app:rw -t ghcr.io/cdxgen/cdxgen:latest /app --evidence -o /app/bom.json
 ```
 
 Inspect results in `cdxi` with `.services` and `.occurrences`.
