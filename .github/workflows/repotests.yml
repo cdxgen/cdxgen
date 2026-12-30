@@ -103,7 +103,9 @@ jobs:
         # The matrix context is not available to a job-level `if`, so the
         # ci:skip-windows label drops the windows leg from the matrix itself.
         os: ${{ fromJSON(contains(github.event.pull_request.labels.*.name, 'ci:skip-windows') && '["self-hosted-ubuntu", "ubuntu-24.04-arm", "macos-15"]' || '["self-hosted-ubuntu", "ubuntu-24.04-arm", "windows-latest", "macos-15"]') }}
-    runs-on: ${{ matrix.os }}
+    # The self-hosted leg may run on any self-hosted Ubuntu runner, arm64
+    # included. matrix.os keeps its value because the steps below test it.
+    runs-on: ${{ matrix.os == 'self-hosted-ubuntu' && fromJSON('["self-hosted", "ubuntu"]') || matrix.os }}
     timeout-minutes: 210
     if: ${{ !contains(github.event.pull_request.labels.*.name, 'ci:skip-repotests') }}
     steps:
