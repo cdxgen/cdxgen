@@ -1,0 +1,65 @@
+bin/cdxgen.js
+  s_ba44fc66fe0e57::t_493dbd5166b787 623-653
+bin/evinse.js
+  s_ba44fc66fe0e57::t_52e080e07c3155 192-193,197-214
+docs/ADVANCED.md
+  s_ba44fc66fe0e57::t_ebdda03b9a42b1 308
+docs/EVINSE.md
+  s_ba44fc66fe0e57::t_e7ce73101f3012 53-55
+docs/GO_EVINSE_GOLEM.md
+  s_ba44fc66fe0e57::t_da170344b195fe 70-87,112-115
+lib/cli/argumentWarnings.cli.poku.js
+  s_ba44fc66fe0e57::t_fcc3b444b4208e 125-130
+lib/cli/goBuildSettings.poku.js
+  s_ba44fc66fe0e57::t_914546a6bf47d1 1-331
+lib/cli/nativeBom.js
+  s_ba44fc66fe0e57::t_4b5e6f42e3be87 70,468,477-488,491-492,497,500-505,519-534,579,583-585,587-588,598,601,605-608,654-687,695,697-702,832-833,837-839,879-883,894-897,904,954-981,994,1000,1009-1018,1025-1030,1078-1085,1162,1178-1180,1357
+lib/core/projectConfig.js
+  s_ba44fc66fe0e57::t_c5e84b9188333f 158-160,173-177
+lib/ecosystems/goModules.js
+  s_ba44fc66fe0e57::t_20a2c1a0f01c43 21-82,228,232-236,239
+lib/ecosystems/golem.js
+  s_ba44fc66fe0e57::t_ded424d4ae6d26 42-46,2517-2571,2612,2614-2615,2644-2654,2685
+lib/ecosystems/golem.poku.js
+  s_ba44fc66fe0e57::t_8d4620ca42dc5b 2846-2921
+lib/ecosystems/golemModules.poku.js
+  s_ba44fc66fe0e57::t_24ba1a8367b16c 207,214-216,223-226,234-239
+lib/ecosystems/preflight/go.js
+  s_ba44fc66fe0e57::t_74e7e9dcf38cb7 147-148
+lib/ecosystems/preflight/go.poku.js
+  s_ba44fc66fe0e57::t_1302953a87f4b5 123-130
+lib/evinser/evinseOptions.poku.js
+  s_ba44fc66fe0e57::t_2c80eb142709a0 81-113
+lib/evinser/evinser.js
+  s_ba44fc66fe0e57::t_162434bb24ad17 48,521-527
+types/lib/cli/nativeBom.d.ts.map
+  s_ba44fc66fe0e57::t_a1d325f6113384 1
+types/lib/core/projectConfig.d.ts
+  s_ba44fc66fe0e57::t_5e23d1fc036df1 27-28
+types/lib/core/projectConfig.d.ts.map
+  s_ba44fc66fe0e57::t_18b2b259ae7195 1
+types/lib/ecosystems/goModules.d.ts
+  s_ba44fc66fe0e57::t_86ed722843b669 2-23,77,81,83
+types/lib/ecosystems/goModules.d.ts.map
+  s_ba44fc66fe0e57::t_c2e24ab535859f 1
+types/lib/ecosystems/golem.d.ts.map
+  s_ba44fc66fe0e57::t_a9b3defe6bae1b 1
+types/lib/evinser/evinser.d.ts.map
+  s_ba44fc66fe0e57::t_0ca84324f2112b 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "eeae338ad44d32513ce82e817e867db5cbe50b27",
+  "prompts": {},
+  "sessions": {
+    "s_ba44fc66fe0e57": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a2bf2f31-7be2-4ca8-8e04-abe412c239db",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
