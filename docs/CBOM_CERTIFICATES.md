@@ -57,7 +57,8 @@ file, an element of a PKCS#7 certificate set, a trusted entry or a private-key
 entry's chain in a JKS or JCEKS store, or a PKCS#12 certificate bag.
 
 - **Parsed:** a strict parser (Go's `crypto/x509` is the reference both
-  readers follow) accepts the certificate.
+  readers follow) accepts the certificate. It has no parse issue unless its
+  public key has a defect the strict parser does not look for (see below).
 - **Lenient:** the strict parser refuses it, but a structural walk of
   `Certificate ::= SEQUENCE { tbsCertificate, signatureAlgorithm, signature }`
   (RFC 5280 section 4.1) reads it. The component carries every identity field
@@ -94,28 +95,58 @@ with credentials, for one).
 | `rsa-exponent-out-of-range`    | a positive public exponent the strict parser cannot hold (Go reads it into an `int`)                          |
 | `rsa-exponent-not-positive`    | the public exponent is zero or negative                                                                       |
 | `rsa-modulus-not-positive`     | the modulus is zero or negative                                                                               |
-| `invalid-public-key`           | other damage to the SubjectPublicKeyInfo: unused bits in the BIT STRING, a non-minimal RSA or DSA INTEGER, an Ed25519 or ML-DSA key with parameters or the wrong length, DSA parameters absent or not positive |
+| `invalid-public-key`           | the key does not decode: a missing or malformed BIT STRING or one with unused bits, a non-minimal RSA or DSA INTEGER, DSA parameters absent or not positive, EC parameters that are neither a curve OID nor ECParameters, parameters or a wrong length on a key of a fixed length, an ML-KEM coefficient of 3329 or more, an Ed25519 or Ed448 key that is no point of the curve |
 | `ec-unsupported-curve`         | a named curve the strict parser does not implement (brainpool, secp256k1, SM2, P-192, unknown OIDs)           |
 | `ec-explicit-parameters`       | ECParameters instead of a named curve (RFC 5480 section 2.1.1 forbids them in PKIX)                           |
-| `ec-compressed-point`          | the EC point is compressed                                                                                    |
-| `ec-invalid-point`             | the EC point is not on the curve or has the wrong length                                                      |
-| `invalid-name-string`          | a subject or issuer value is not valid for its string type                                                    |
+| `ec-compressed-point`          | the EC point starts with 02 or 03 and has the length of a compressed point; it is not decompressed            |
+| `ec-invalid-point`             | any other EC point that is not the uncompressed form of a point on the curve: the wrong length, the hybrid form, the point at infinity, a coordinate not below the field prime |
+| `invalid-name-string`          | a subject or issuer value is not valid for its string type, or an attribute type is not an OID                |
 | `duplicate-extension:<oid>`    | the extension appears twice                                                                                   |
 | `invalid-extension:<oid>`      | the extension with that OID does not parse                                                                    |
 | `malformed-extension-critical` | the criticality BOOLEAN of an extension entry is not one octet of 0x00 or 0xff                                 |
 | `malformed-serial`             | the serial number is not a minimal INTEGER                                                                    |
-| `invalid-version`              | the version is not v1, v2 or v3                                                                               |
+| `invalid-version`              | the version is not v1, v2 or v3, or is not a minimal INTEGER                                                  |
 | `malformed-validity`           | a validity time is not in a format RFC 5280 allows                                                            |
 | `signature-algorithm-mismatch` | the inner and outer signature algorithm identifiers differ                                                    |
 | `invalid-signature`            | the CA signature of an OpenSSH certificate does not verify                                                    |
 | `trailing-data`                | bytes follow the certificate inside one PEM block                                                             |
 | `non-der-encoding`             | BER lengths (a non-minimal length, an indefinite length) at any depth, a Name or the value of a modelled extension included; a public key, a signature or an unknown extension's value is not read |
 | `malformed-encoding`           | unreadable (see above)                                                                                        |
-| `rejected`                     | refused for a reason not in this table                                                                        |
+| `low-order-public-key`         | an X25519, X448, Ed25519 or Ed448 key that is a point of small order                                          |
+| `zero-public-key`              | an ML-DSA key whose `t1` is zero, or an ML-KEM key whose `t` is zero                                          |
+| `rejected`                     | refused for a reason not in this table, such as a damaged algorithm identifier, extension OID or signature BIT STRING |
 
-Go checks RSA, EC, DSA, Ed25519 and ML-DSA keys and ignores the rest, so an
-X25519 or Ed448 key with parameters or the wrong length is parsed and is not an
-issue. Names are printed as Go's `pkix.Name.String()` prints them: only the nine
+A certificate gets one code for the first thing Go refuses, in the order it
+reads the fields. `low-order-public-key`, `zero-public-key`,
+`hash-ml-dsa-key-in-certificate` and `trailing-data` are added to it when they
+apply. What Go ignores is no issue: elements after the signature,
+after the extensions, after an extension's value, after the named curve or after
+the key.
+
+Go checks the encoding of RSA, EC, DSA, Ed25519 and ML-DSA keys and ignores the
+rest. The Node reader also checks the keys Go does not, in a certificate Go
+accepts and in a key file, so a certificate with one of these three codes may
+be one a strict parser accepts:
+
+- `invalid-public-key` for an X25519, X448, Ed25519, Ed448, ML-DSA, ML-KEM or
+  SLH-DSA key with parameters or the wrong length (RFC 8410, RFC 9881, RFC
+  9935, RFC 9909), an ML-KEM key that fails the modulus check of FIPS 203
+  section 7.2, and an Ed25519 or Ed448 key that RFC 8032 sections 5.1.3 and
+  5.2.3 do not decode.
+- `low-order-public-key` for a point of small order, whichever encoding of it
+  the key holds. An X25519 or X448 exchange with it gives a secret anyone can
+  compute (RFC 7748 section 7), and an Ed25519 or Ed448 signature under it can be
+  written without a private key.
+- `zero-public-key` for an ML-DSA or ML-KEM key whose polynomial vector is
+  zero. Such a key passes every input check of FIPS 203 and FIPS 204, but
+  anyone can forge its signatures or read the secrets encapsulated to it.
+
+An X25519 or X448 value that is not reduced or lies on the twist is no issue,
+because RFC 7748 section 5 says to accept it, and neither is an Ed25519 point
+with a small-order component. A certificate read by the `trustinspector` helper
+has the codes that build of the helper writes.
+
+Names are printed as Go's `pkix.Name.String()` prints them: only the nine
 attribute types Go knows get a short name (a `DC` or `UID` attribute prints as
 its dotted OID), a value that is not one of the six string types Go parses
 prints as `#` and the hex of its DER element, and a NUL is not escaped.
@@ -700,6 +731,7 @@ in an SPKI file and an OpenSSH file, is one component with every occurrence.
 OpenSSH security keys have no SPKI equivalent: their bom-ref uses the SHA-256 of
 the key blob in place of the SPKI hash, their names are `sk-ssh-ed25519` and
 `sk-ecdsa-P256`, and their `algorithmRef` is that of Ed25519 or ECDSA on P-256.
+The point inside them is checked like that of an Ed25519 or P-256 key.
 
 An OpenSSH private key file names its algorithm in its unencrypted public
 section, so an encrypted file is described too. The types are those above,
@@ -851,11 +883,12 @@ first.
 | `CBC-006`           | a post-quantum key certified with a classical signature                                                                                                                         |
 | `CBC-007`           | an algorithm named only by its dotted OID (composite or pre-standard)                                                                                                           |
 | `CBC-008`           | an RSA public exponent FIPS 186-5 does not allow for signature keys: even, 2^16 or below, or 2^256 or above (it reads `cdx:crypto:rsaPublicExponent`)                           |
-| `CBC-009`           | a certificate with `cdx:crypto:parseIssues` or `cdx:crypto:certificateReadable=false`: strict TLS stacks (Go, rustls, BoringSSL-based clients) refuse it, so it deserves a look |
+| `CBC-009`           | a certificate with `cdx:crypto:parseIssues` or `cdx:crypto:certificateReadable=false`: strict TLS stacks (Go, rustls, BoringSSL-based clients) refuse it, or its key does not decode. The two codes of `CBC-014` alone do not count |
 | `CBC-010`           | a certificate carrying a HashML-DSA public key, which RFC 9881 section 8.3 forbids in X.509                                                                                    |
 | `CBC-011`           | a CA certificate whose key is ECDSA P-256, which Chrome stops trusting on 15 March 2027                                                                                        |
 | `CBC-012`           | a host trust store holding a CA certificate whose key is ECDSA P-256                                                                                                           |
 | `CBC-013`           | an X.509 certificate issued under an ECDSA P-256 CA key, matched by `issuerSpkiSha256` or `authorityKeyId`                                                                            |
+| `CBC-014`           | a public key with `low-order-public-key` or `zero-public-key`, reported on the public-key component when a key file holds the key and else on the certificate                   |
 
 The source-analysis rules `CBS-001` to `CBS-006` and the TLS, SSH, IPsec, and
 Secure Boot configuration rules `CBS-007` to `CBS-013` fire from the same

@@ -938,11 +938,12 @@ Rules that evaluate cryptographic assets in a CBOM for weak or deprecated algori
 | CBC-006 | medium   | Post-quantum public key certified with a classical signature (a composite, stateful or pre-hash key counts as post-quantum)  |
 | CBC-007 | low      | Key or signature algorithm known only by its dotted OID (composite or pre-standard)                              |
 | CBC-008 | medium   | RSA public exponent that FIPS 186-5 does not allow for signature keys: even, 2^16 or below, or 2^256 or above   |
-| CBC-009 | low      | Certificate with `cdx:crypto:parseIssues` or `cdx:crypto:certificateReadable=false`, which strict TLS stacks refuse |
+| CBC-009 | low      | Certificate with `cdx:crypto:parseIssues` or `cdx:crypto:certificateReadable=false`: strict TLS stacks refuse it, or its public key does not decode |
 | CBC-010 | medium   | Certificate carries a HashML-DSA public key, which RFC 9881 section 8.3 forbids in X.509 |
 | CBC-011 | high     | CA certificate whose key is ECDSA P-256, which Chrome stops trusting on 15 March 2027 |
 | CBC-012 | low      | Host trust store holds a CA certificate whose key is ECDSA P-256                                        |
 | CBC-013 | high     | X.509 certificate issued under an ECDSA P-256 CA key, matched by `issuerSpkiSha256` or `authorityKeyId`       |
+| CBC-014 | high     | Public key that decodes but gives no security: a point of small order (`low-order-public-key`) or an all-zero ML-DSA or ML-KEM vector (`zero-public-key`) |
 | CBS-007 | medium   | TLS group configuration in nginx, Apache, openssl.cnf or java.security that leaves out post-quantum key exchange |
 | CBS-008 | low      | Observed TLS client offered no post-quantum key exchange (a `dynamic-<host>-<port>` service with `cdx:crypto:tls:pqOutcome` of `not-offered`) |
 | CBS-009 | high     | TLS cipher suite list with static RSA key exchange (`TLS_RSA_WITH_*`, or an OpenSSL name with no ECDHE/DHE part such as `AES128-SHA`), which has no forward secrecy |
@@ -974,9 +975,18 @@ CBC-008 reads `cdx:crypto:rsaPublicExponent` on public-key components (FIPS
 JSONata numbers lose precision above 2^53. An exponent Go refuses but FIPS
 allows (2^64+1, 2^255+1) is not reported by CBC-008; CBC-009 reports the
 certificate instead. CBC-009 fires on a certificate that a strict parser (Go,
-rustls and BoringSSL-based clients) refuses although OpenSSL reads it, and on an
-entry no reader could parse; see the states and codes in
+rustls and BoringSSL-based clients) refuses although OpenSSL reads it, on one
+whose public key does not decode although a strict parser may accept the
+certificate, and on an entry no reader could parse; see the states and codes in
 [CBOM_CERTIFICATES.md](CBOM_CERTIFICATES.md#certificate-states-and-parse-issues).
+
+CBC-014 fires on a key that parsers accept but that anyone can break: a small-order
+X25519, X448, Ed25519 or Ed448 point, or an ML-DSA or ML-KEM key whose
+polynomial vector is zero. CBC-009 does not report a certificate for these codes
+alone. One key gives one finding where the BOM allows it: the code is on the
+public-key component when a key file holds the key, and the certificates with
+the same SPKI SHA-256 are then left out. A key that only certificates hold is
+reported on each of those certificates.
 
 CBC-010 fires on the certificate whose `cdx:crypto:parseIssues` carries
 `hash-ml-dsa-key-in-certificate`, the code both readers write for an SPKI
