@@ -1,0 +1,35 @@
+bin/cdxgen.js
+  s_ba44fc66fe0e57::t_4580f9c2066a8d 525
+docs/ADVANCED.md
+  s_ba44fc66fe0e57::t_32aa45eab8fc1a 372,380
+docs/CLI.md
+  s_ba44fc66fe0e57::t_93ad0df6f07831 481
+docs/ENV.md
+  s_ba44fc66fe0e57::t_74910e9e7e423b 165
+docs/PROJECT_TYPES.md
+  s_ba44fc66fe0e57::t_5dee74c027f209 148
+docs/SERVER.md
+  s_ba44fc66fe0e57::t_67373bb97adac7 44
+lib/cli/bundledComponents.poku.js
+  s_ba44fc66fe0e57::t_76878d01bac933 84,192-219,222,256
+lib/cli/jsBom.js
+  s_ba44fc66fe0e57::t_9caa63382efc64 30,2064-2076,2080,2094,2101,2117
+types/lib/cli/jsBom.d.ts.map
+  s_ba44fc66fe0e57::t_07c3d0b6024de9 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "0b9139b5ccc7197056a9921943d46bfd05ac4e35",
+  "prompts": {},
+  "sessions": {
+    "s_ba44fc66fe0e57": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a2bf2f31-7be2-4ca8-8e04-abe412c239db",
+        "model": "unknown"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
