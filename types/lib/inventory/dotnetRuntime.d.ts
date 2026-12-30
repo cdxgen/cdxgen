@@ -90,6 +90,18 @@ export declare function createHostDotnetRuntimeComponent(entry: {
  */
 export declare function collectDotnetRuntimes(rootDir: string, ownedPaths?: string[]): Object[];
 /**
+ * List the NuGet packages and the runtime packs one deps.json names.
+ *
+ * @param {Object} depsJson parsed deps.json
+ * @param {string} file path of the deps.json, or of the file that holds it,
+ *   relative to the scanned root
+ * @param {Set<string>} [claimed] files other deps.json documents of the same
+ *   directory already account for. A package that only names such files is
+ *   left out, and the files of this document are added.
+ * @returns {Object[]} library and platform components
+ */
+export declare function componentsFromDepsJson(depsJson: Object, file: string, claimed?: Set<string>): Object[];
+/**
  * List the NuGet packages and the runtime a published .NET application ships.
  *
  * `dotnet publish` writes <app>.deps.json beside the application. Its runtime
@@ -107,4 +119,16 @@ export declare function collectDotnetRuntimes(rootDir: string, ownedPaths?: stri
  * @returns {Object[]} library and platform components
  */
 export declare function collectDotnetAppPackages(rootDir: string, ownedPaths?: string[]): Object[];
+/**
+ * Read the deps.json out of a .NET single-file executable.
+ *
+ * @param {{fd: number, size: number}} file Open file and its size
+ * @param {Object[]} images Images from readExecutableImages
+ * @returns {Object|undefined} the parsed deps.json, or undefined when the file
+ *   is not a single-file executable or its bundle cannot be read
+ */
+export declare function readBundledDepsJson(file: {
+    fd: number;
+    size: number;
+}, images: Object[]): Object | undefined;
 //# sourceMappingURL=dotnetRuntime.d.ts.map

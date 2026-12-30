@@ -351,6 +351,41 @@ cdx-audit --bom bom.evinse.json --direct-bom-audit --categories golem
 cdxi bom.evinse.json
 ```
 
+## Code inside npm packages
+
+Some npm packages ship more than JavaScript. esbuild and the native TypeScript compiler are Go programs, and other packages carry .NET tools, Rust programs or Java archives. A lockfile does not list what those files were built from. When the packages of a JavaScript project are installed, cdxgen reads these files and adds the components they name:
+
+| File in the package                         | What is added                                                                                                    |
+| ------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| Go program (ELF, Mach-O or PE)              | The compiled modules, with replacements applied, and the standard library as `pkg:golang/stdlib@<version>`        |
+| .NET single-file program, or `*.deps.json`  | The NuGet packages, and the .NET runtime when it is part of the program                                          |
+| Rust program built with `cargo auditable`   | The crates that were compiled in. A crate from a git repository or another registry has no purl, since the program does not name its source |
+| `.jar`, `.war` or `.ear`                    | The Maven package, the libraries folded into it, and the archives in `BOOT-INF/lib` and `WEB-INF/lib`            |
+| `*.cdx.json` or `bom.json`                  | The software components the CycloneDX document lists                                                              |
+
+```shell
+npm ci --ignore-scripts
+cdxgen -t js --no-install-deps -o bom.json .
+```
+
+Each added component has a `cdx:npm:bundledIn` property with the purl of the npm package that ships it, and that npm package depends on it in the `dependencies` of the BOM. The occurrences in its evidence are the files that hold it. Two versions of a module in two programs are two components. A component that is in the BOM already is not listed again and only gains the property.
+
+An added component has the scope of the npm package that ships it. Packages with programs for one operating system are usually optional dependencies, so `--required-only` leaves out both the package and what it carries. Files matched by `--exclude` are not read.
+
+What a program states about itself counts for more than a CycloneDX document beside it. When every Go program of a package names its modules, the Go modules that only the document lists are left out. When the document lists a declared dependency of the package, it describes the installed dependencies, and its npm packages are left out.
+
+A program that was packed with UPX says nothing about its contents until it is unpacked, which cdxgen does not do. The npm package that ships one gets a `cdx:npm:packedExecutables` property with the paths of such files, so that the missing components can be told from a program without any. A packed program with more than 64 KB of other data appended to it is not recognised.
+
+Everything the installed package holds is read, because all of it was shipped. That includes programs and archives in folders for tests, examples and documentation. `--exclude "**/test/**"` leaves them out, together with everything else below folders of that name.
+
+When the scanned directory is also a Go project, a version of the Go standard library that both the project and an npm package use is one component, `pkg:golang/stdlib@<version>`.
+
+Only installed packages that the BOM lists are read, so a scan of a lockfile alone is unchanged. cdxgen runs none of the files, follows no link out of the scanned directory, asks no registry about them, and reads only the headers and the sections that hold a list. A program that states nothing about its contents adds nothing, which is the case for most C, C++ and Rust programs, for Go programs built before Go 1.18 and for packed programs. The main module of a Go program is left out when it was built from a checkout and has no version. The coordinates of a Java archive without a Maven descriptor come from its manifest and file name and have a low confidence. The zip archives that Yarn Plug'n'Play keeps in its cache are not opened, but the packages it unpacks to `.yarn/unplugged` are read. A package in the `node_modules` of another one that the BOM does not list is read only when the `bundledDependencies` of the outer package names it, and the outer package is then the one that ships its contents.
+
+The work is bounded: cdxgen visits up to 500,000 directories below the `node_modules` directories and reads up to 4 GB from the files, and up to 128 MB from one program. When one of the first two bounds is reached, a warning says that components are missing. A file that cannot be read costs only its own components, and `CDXGEN_DEBUG_MODE=debug` names it.
+
+Pass `--no-bundled-components` to switch this off.
+
 ## JavaScript bundles
 
 A bundle holds the code of some packages and loads others at run time. The lockfiles alone do not tell which: the one beside the sources lists everything the project installs, and the one beside the bundle lists only what is installed there. With the `bundler-metadata` feature flag, cdxgen reads the metadata that the bundler wrote and joins the two.

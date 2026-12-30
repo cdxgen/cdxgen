@@ -629,6 +629,14 @@ No npm shrinkwrap or pnpm lock file was found in {path}, so no JavaScript depend
 
 **What to do:** Install the dependencies with your package manager and commit its lock file.
 
+## CDX1319
+
+JavaScript, warning.
+
+The installed npm packages were not read to the end, since {reason}, so components inside them are missing.
+
+**What to do:** Scan the projects in the directory one by one.
+
 ## CDX1401
 
 Python, error.

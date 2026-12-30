@@ -158,6 +158,10 @@ Scans of container images and Linux root filesystems now read the package databa
 
 The purl specification has no `opkg` type, so a package of an opkg database is written as `pkg:generic/<distribution>/<name>@<version>`, such as `pkg:generic/openwrt/dropbear@2024.86-r1`, with the property `cdx:purl:proposedType`. A comparison with a BOM from v13 shows the new components as added. Create the baseline again, and check policies that count components or reject `pkg:generic`.
 
+## BOMs of JavaScript projects have more components
+
+When the npm packages of a project are installed, cdxgen also lists what they carry in compiled programs, Java archives and CycloneDX documents, such as the Go modules and the Go standard library inside esbuild. These components have a `cdx:npm:bundledIn` property that names the npm package. Pass `--no-bundled-components` for the previous result. [Code inside npm packages](docs/ADVANCED.md#code-inside-npm-packages) lists the files that are read.
+
 ## Library users
 
 The first two entries are additions, and existing calls work as before. `createBom(path, { onProgress })` calls the function with the events in [docs/PROGRESS_EVENTS.md](docs/PROGRESS_EVENTS.md).
