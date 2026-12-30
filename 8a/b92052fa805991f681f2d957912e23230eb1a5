@@ -1,0 +1,74 @@
+.agents/skills/sbom-fidelity-loop/SKILL.md
+  s_4761076344f9ed::t_57117b9fdc6dd9 26
+agent-plugin/skills/sbom-fidelity-loop/SKILL.md
+  s_4761076344f9ed::t_bd091ddba5d122 26
+data/remediations.json
+  s_4761076344f9ed::t_935bada50fa6e2 1841-1864
+docs/INTROSPECTION.md
+  s_4761076344f9ed::t_f4385866a8673a 97
+docs/PROJECT_TYPES.md
+  s_4761076344f9ed::t_3890d00a576ab4 120-122
+lib/cli/bomAssembly.js
+  s_4761076344f9ed::t_9336c0bc0a482b 34,526-529,1579
+lib/cli/managedBom.js
+  s_4761076344f9ed::t_1200b3d423a137 1734,1759,3807-3809,3837-3839,3933-3935,4009-4015,4084-4107
+lib/cli/nativeBom.js
+  s_4761076344f9ed::t_67c761456f6f97 44,181,1862,2083,2226,2720-2723,3035,3045-3048,3053,3400-3412,3467,3493
+lib/cli/unparseableFiles.poku.js
+  s_4761076344f9ed::t_c1d1fef16d9665 1-5,7-8,9-21,23-27,29-42,49-53,55-141,143-309
+  s_4761076344f9ed::t_c0ebd1f78a5119 6,22,28,43-48,54,142
+lib/core/unparseableFile.js
+  s_4761076344f9ed::t_b3278baf9815ab 2,3,4-36,43-71
+  s_4761076344f9ed::t_c0ebd1f78a5119 1,37-42
+lib/ecosystems/denoutils.js
+  s_4761076344f9ed::t_e4a648d50971bd 1161
+lib/ecosystems/denoutils.poku.js
+  s_4761076344f9ed::t_3b71de2f9e66c2 981-1000
+lib/ecosystems/parsers-dotnet.js
+  s_4761076344f9ed::t_323f85fdb18163 34,748-760,767-774,4492-4494,4522,4590-4592,4657
+lib/ecosystems/parsers-jvm.js
+  s_4761076344f9ed::t_50f17f03c88855 22,101-112,1376-1393,1398,1401,1410,1417,1468,1471,1476,1484-1485,1491,1494-1495
+lib/ecosystems/parsers-misc.js
+  s_4761076344f9ed::t_d8e348bed9048f 58,60-63,101,154,158-162,165,236,239,244-245,250-258,260,262,285-287,290-293,298-299,306,308,315-321,323-330,332-346,350-357,4011-4012,4015-4016,4019,4189,4192,4201-4206,4208-4213,4219-4221,4279-4286,4288,9656-9679,9692-9701,9706
+  s_4761076344f9ed::t_c0ebd1f78a5119 322
+lib/ecosystems/parsers-misc.poku.js
+  s_4761076344f9ed::t_c8fbea465a88d5 724-725,734-735
+lib/ecosystems/parsers-rust.js
+  s_4761076344f9ed::t_0a291eab13004e 25,27,208,1783-1789,1999,2002,2004-2009
+lib/ecosystems/sbtutils.js
+  s_4761076344f9ed::t_9d256a22f826da 12-15,582-588,590-596
+lib/ecosystems/zigResolver.js
+  s_4761076344f9ed::t_47fc2e110bf900 1-2,489-494
+lib/parsers/mixLock.js
+  s_4761076344f9ed::t_7db64605af2e02 1-166
+lib/parsers/mixLock.poku.js
+  s_4761076344f9ed::t_586273328ac5ba 1-60
+lib/stages/postgen/annotator.js
+  s_4761076344f9ed::t_5d03eff69eda1e 6,579
+lib/stages/postgen/annotator.poku.js
+  s_4761076344f9ed::t_fdd930e09aaa4f 1013-1025
+test/data/csharp-project-reference-lock/App/App.csproj
+  s_4761076344f9ed::t_f0c7214fa9d596 1
+test/data/csharp-project-reference-lock/App/packages.lock.json
+  s_4761076344f9ed::t_2fbd3cdbf847fc 1
+test/data/csharp-project-reference-lock/Lib/Lib.csproj
+  s_4761076344f9ed::t_89a691c8dfbfcf 1
+test/repotests/mix-smoke/expected/default.json
+  s_4761076344f9ed::t_fccb75af035c1f 7-12,21-26,35-40,49-54,63-68,77-82,91-96,105-110,119-124,133-138,147-152,161-166,175-180,189-194,203-208,217-222,231-236,245-250,259-264,273-278,287-292,301-306,315-320,329-334,343-348,357-362,371-376,385-390,399-404,413-418,427-432,441-446,455-460,469-474,483-488,497-502,511-516,525-530,539-544,553-558,565-804
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "8ab92052fa805991f681f2d957912e23230eb1a5",
+  "prompts": {},
+  "sessions": {
+    "s_4761076344f9ed": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c67d2f8a-c0f7-4876-9ea1-45c0a1da5a60",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}

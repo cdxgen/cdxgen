@@ -1,0 +1,62 @@
+lib/ecosystems/asarutils.poku.js
+  s_4761076344f9ed::t_72475c360379fc 141-151
+lib/ecosystems/asarutils.js
+  s_4761076344f9ed::t_72475c360379fc 47,1281,1283-1284,1296
+lib/ecosystems/npmutils.js
+  s_4761076344f9ed::t_72475c360379fc 234-247
+  s_4761076344f9ed::t_d1e85304a285f3 233
+lib/ecosystems/npmutils.poku.js
+  s_4761076344f9ed::t_72475c360379fc 28,203-208
+  s_4761076344f9ed::t_ebce6ac53d8ea5 209-212
+lib/ecosystems/bunutils.poku.js
+  s_4761076344f9ed::t_72475c360379fc 932-937,1228-1284
+lib/ecosystems/parsers-js.js
+  s_4761076344f9ed::t_72475c360379fc 68,671,676,688,1740-1741,1778,1805,1823,1860-1861,1863-1866,1893,1904,1911,2205,2226,2256,2273-2292,2294,2296-2301,2793-2827,2829-2831,2833-2834,2836-2871,2873-2875,2877-2879,2894-2896,2901-2904,2913,2919-2927,2929-2930,2957-2958,2970,3041-3055,3060-3062,3065-3076,3088,3091-3110,3120,3160-3169,3181-3191,3193-3195,3206-3207,3210,3214,3216-3225,3231,3234-3235,3253-3254,3261-3267,3269-3270,3274-3275,3278,3280-3294,3296-3322,3325-3331,3345,3348,3370,3378-3388,3416-3421,3423-3427,3431-3435,3437-3443,3446,3450-3458,3462-3478,3495,3715-3717,4201-4202,4224-4231,4233-4243
+lib/ecosystems/bunutils.js
+  s_4761076344f9ed::t_72475c360379fc 23,81-101,261-262,265-266,270-272,510-512,528-534,552,585,631
+lib/cli/jsBom.poku.js
+  s_000e4234adb03e::t_5db9943ef28ac1 1577
+  s_4761076344f9ed::t_72475c360379fc 2035-2114,2202-2286
+  s_000e4234adb03e::t_10b3d40e233302 1679
+  s_4ecc86970425c2::t_35d757c4894fa0 42
+  s_4761076344f9ed::t_a0b64f68c630be 2287
+lib/ecosystems/parsers-js.poku.js
+  s_4761076344f9ed::t_72475c360379fc 4404,5119,5130-5579
+  s_4761076344f9ed::t_9eb43f0eb25de0 5580
+test/repotests/yarn-classic-build-metadata-smoke/expected/default.json
+  s_4761076344f9ed::t_72475c360379fc 115-120
+lib/cli/jsBom.js
+  s_4761076344f9ed::t_72475c360379fc 81,1402-1411,1413-1423,1425-1428,1432-1442,1448,1485,1501,1525,1536,1773-1774
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "d577260b4d1edcae9e150cfa5c11493e7120237d",
+  "prompts": {},
+  "sessions": {
+    "s_000e4234adb03e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "02037648-4bba-493b-a180-b7ddf3261a96",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    },
+    "s_4761076344f9ed": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c67d2f8a-c0f7-4876-9ea1-45c0a1da5a60",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    },
+    "s_4ecc86970425c2": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_01f45c98dffe8IgQeAfhTBwAve",
+        "model": "glm-5.2"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}

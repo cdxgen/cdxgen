@@ -1,0 +1,238 @@
+test/data/pnpm-lock-v13/v9/package.json
+  s_4761076344f9ed::t_f8fe976c62e01f 1-30
+test/data/pnpm-lock-v13/v9/deps/@scope/c(1)/package.json
+  s_4761076344f9ed::t_f8fe976c62e01f 1-7
+lib/ecosystems/parsers-js.js
+  s_79cad49cabb0ad::t_a0406e7185830d 3924-3926,3929,3933-3936,3940-3944,3947-3955,3959-3960,3964,3966-3968,3976-3977,3999-4006,4008-4022,4024-4039,4043-4044
+  s_02e96a1dfa972c::t_ec82f4ee9c72fb 4772-4776,4784,4801,4888,5131-5134,5137,5192,5214,5226-5227,5230,5234-5235,5286,5296,5305,5325,5337-5338,5342,5410,5500,5504,5526,5528,5531,5647-5649,5653-5660,5662-5665,5667-5669,5671-5676,5680-5682,5684-5688,5696-5715,5718-5733,5735-5738,5740-5750,5752-5760,5762-5777,5779-5784,5800-5802,5804,5807-5810,5812-5813,5828,5830-5831,5837-5840,5842-5844,5846-5847,5849-5850,5852-5866,5868,6058,6159
+  h_6a4cc5cdf68def 5266-5267,5848
+  s_79cad49cabb0ad::t_7fa05474a050cc 5805
+  s_79cad49cabb0ad::t_30a3d98aee8201 3962,3971,3975,3990-3995
+  s_d125d44b622923::t_84a7fa875f9142 5817,5822
+  s_79cad49cabb0ad::t_e6d395a72f27d8 4040-4042
+  s_4761076344f9ed::t_0a29f91bd670d4 4889,4893-4894,4901-4902,4904-4908,4911-4916,4920,5016-5017,5060-5081,5135-5136,5191,5193,5225,5228,5255-5260,5264-5265,5268-5271,5310-5311,6135
+  s_d125d44b622923::t_fa9719da4e9d9a 5826
+  s_79cad49cabb0ad::t_3585bc239f581e 3930,3963,3969-3970,3973-3974,3978-3982,3984-3989,3996-3997,6139
+  s_4761076344f9ed::t_b8eab38238eb02 13,77-84,5261-5262
+  s_a07fc29b45e734::t_3f289dbbfe8087 4891
+  s_4761076344f9ed::t_2c27835cbe19e6 5254,5280-5285
+  s_79cad49cabb0ad::t_9d205f121e03b9 5566,5569
+  s_cfc97a8f7e6a36::t_d18538ac922077 5739,5761
+  s_d125d44b622923::t_67fdbf1e51ad55 5536,5538,5541-5544,5546,5550-5551,5554,5558-5564,5595-5606,5609-5626,5628-5636,5638-5645,6126,6132,6136
+  s_6936c3be6ae74d::t_738aabd0c9757d 5851
+  s_f6d960a9f76417::t_a7ce8ed7b32620 5224
+  s_79cad49cabb0ad::t_30973dce3e47e8 3998
+  s_8376465eb88a0d::t_d8d9cb2667147e 5238-5253
+  s_4761076344f9ed::t_384d4c528f501b 5275-5278,5288-5295,5297-5304,5306-5309,5312-5324,5326-5336,5339-5341,5343-5346,5351-5352,5361,5365,5370,5372-5374,5403-5409,5411-5424,5426-5427,5429-5430,5433,5436,5440,5457-5460,5466,5476-5477,5482-5483,5486,5489-5498,5503,5505-5514,5516-5524,5530,5716-5717,5785-5796,5798-5799,5818-5821,6131
+  s_cfc97a8f7e6a36::t_6c97cdf32e0f2c 5437
+  s_4761076344f9ed::t_43b882517402cb 5279,5287
+  s_8484550eef5946::t_4b63ae727d8833 5689-5695
+  s_85aedb622b3a40::t_83b970b2f03495 5823-5825,5827,5829
+  s_7d724ea76adc3c::t_67a321dd64cefa 5832-5836
+  s_000e4234adb03e::t_108a0c44b92597 5650-5652,5661,5670,5677
+  s_4761076344f9ed::t_d8d807c0b93731 5532,5534-5535,6057,6127-6130,6133-6134,6137-6138,6140,6160-6162
+docs/CUSTOM_PROPERTIES.md
+  s_4761076344f9ed::t_f8fe976c62e01f 720,923
+test/data/pnpm-lock-v13/v13/deps/linked/package.json
+  s_4761076344f9ed::t_f8fe976c62e01f 1-4
+lib/ecosystems/preflight/js.poku.js
+  s_4761076344f9ed::t_f8fe976c62e01f 416-502
+test/data/pnpm-lock-v13/v13/packages/injected/package.json
+  s_4761076344f9ed::t_f8fe976c62e01f 1-10
+test/data/pnpm-lock-v13/v9/deps/a/package.json
+  s_4761076344f9ed::t_f8fe976c62e01f 1-13
+lib/ecosystems/pnpmLock.js
+  s_4761076344f9ed::t_f8fe976c62e01f 1-417
+test/data/pnpm-lock-v13/v9/deps/b/package.json
+  s_4761076344f9ed::t_f8fe976c62e01f 1-3
+test/data/pnpm-lock-v13/v13/packages/member/package.json
+  s_4761076344f9ed::t_f8fe976c62e01f 1-14
+test/data/pnpm-lock-v13/v13/deps/b/package.json
+  s_4761076344f9ed::t_f8fe976c62e01f 1-3
+test/data/pnpm-lock-v13/v9/deps/linked/package.json
+  s_4761076344f9ed::t_f8fe976c62e01f 1-4
+test/data/pnpm-lock-v13/v9/patches/ms.patch
+  s_4761076344f9ed::t_f8fe976c62e01f 1-8
+lib/ecosystems/caxa.poku.js
+  s_4761076344f9ed::t_f8fe976c62e01f 461-504
+test/data/pnpm-lock-v13/v13/packages/noversion/package.json
+  s_4761076344f9ed::t_f8fe976c62e01f 1-8
+lib/ecosystems/parsers-js.poku.js
+  s_4761076344f9ed::t_4963e9200936f2 2441
+  s_4761076344f9ed::t_8b3e2e48461ba1 2777-2781
+  s_4761076344f9ed::t_f7f3b7b85b2561 7485-7486
+test/data/pnpm-lock-v13/v9/pnpm-workspace.yaml
+  s_4761076344f9ed::t_f8fe976c62e01f 1-16
+test/data/pnpm-lock-v13/v9/packages/member/package.json
+  s_4761076344f9ed::t_f8fe976c62e01f 1-14
+lib/ecosystems/npmutils.poku.js
+  s_4761076344f9ed::t_ae7557b016f689 456
+lib/ecosystems/pnpmLock.poku.js
+  s_4761076344f9ed::t_539073f2d8010e 77-91,93-96,108-110
+  s_4761076344f9ed::t_84814f80107506 1-76,92,97-107,111-166,168-189,191-198,201-409,411-481,483,486-602,604-610,613-620,622-669,687-696
+  s_4761076344f9ed::t_796244fdafa312 167,190,199-200
+  s_4761076344f9ed::t_f8fe976c62e01f 410,482,484-485
+  s_4761076344f9ed::t_34b2ea047c36b7 603,611-612,621
+  s_4761076344f9ed::t_424ecd637637bb 670-686
+lib/ecosystems/npmutils.js
+  s_4761076344f9ed::t_9df93699bb6757 4
+  s_4761076344f9ed::t_b764e67d638a96 13,704-705,711-713
+docs/PROJECT_TYPES.md
+  s_4761076344f9ed::t_f8fe976c62e01f 103
+lib/ecosystems/bundlePackages.poku.js
+  s_4761076344f9ed::t_f8fe976c62e01f 14-21,205-252
+lib/ecosystems/bundlePackages.js
+  s_4761076344f9ed::t_f8fe976c62e01f 17,24,120,140,161-162,176,190,197-200,206,208-213
+test/data/pnpm-lock-v13/v9/packages/noversion/package.json
+  s_4761076344f9ed::t_f8fe976c62e01f 1-8
+test/data/pnpm-lock-v13/v13/package.json
+  s_4761076344f9ed::t_f8fe976c62e01f 1-30
+lib/cli/jsBom.poku.js
+  s_4761076344f9ed::t_659c3eb18b6865 200,203-204,206-225,228-244,246-248
+  s_d981eca2e600d1::t_d377603f471f67 249
+  s_4761076344f9ed::t_390f9c7b578300 175-199,201-202,205,226-227,245
+test/data/pnpm-lock-v13/v13/deps/opt/package.json
+  s_4761076344f9ed::t_f8fe976c62e01f 1-7
+lib/cli/jsBom.js
+  s_4761076344f9ed::t_96498d6538d2d8 1170-1172,1336
+test/data/pnpm-lock-v13/v13/patches/ms.patch
+  s_4761076344f9ed::t_f8fe976c62e01f 1-8
+test/data/pnpm-lock-v13/v13/pnpm-workspace.yaml
+  s_4761076344f9ed::t_f8fe976c62e01f 1-16
+test/data/pnpm-lock-v13/v13/deps/a/package.json
+  s_4761076344f9ed::t_f8fe976c62e01f 1-13
+test/data/pnpm-lock-v13/v13/deps/@scope/c(1)/package.json
+  s_4761076344f9ed::t_f8fe976c62e01f 1-7
+lib/ecosystems/preflight/js.js
+  s_4761076344f9ed::t_f8fe976c62e01f 25,579-599,612-619,621-635,683
+test/data/pnpm-lock-v13/v9/deps/opt/package.json
+  s_4761076344f9ed::t_f8fe976c62e01f 1-7
+test/data/pnpm-lock-v13/v9/packages/injected/package.json
+  s_4761076344f9ed::t_f8fe976c62e01f 1-10
+test/data/pnpm-lock-v13/v13/pnpm-lock.yaml
+  s_4761076344f9ed::t_db1f2299b02669 1-324
+test/data/pnpm-lock-v13/v9/pnpm-lock.yaml
+  s_4761076344f9ed::t_f32986985e0e6f 1-327
+test/data/pnpm-optional-edges-repotest/pnpm-lock.yaml
+  s_4761076344f9ed::t_2a0113a1b96384 63-64,68-69
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "8bff45dccd52bb53007b73ad304a27124bd710fc",
+  "prompts": {},
+  "sessions": {
+    "s_000e4234adb03e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "02037648-4bba-493b-a180-b7ddf3261a96",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    },
+    "s_02e96a1dfa972c": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_050eae436ffeO6ePr46ViE6Ave",
+        "model": "glm-5.2"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    },
+    "s_4761076344f9ed": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c67d2f8a-c0f7-4876-9ea1-45c0a1da5a60",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    },
+    "s_6936c3be6ae74d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "97e50470-9988-4542-a506-43e4d9a0f6e4",
+        "model": "claude-opus-5"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    },
+    "s_79cad49cabb0ad": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_8c66fb33-ffe2-4798-87f1-76ae9d15f06e",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    },
+    "s_7d724ea76adc3c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2a0b9959-84de-46e0-a87e-11e7f1e7f1e3",
+        "model": "claude-opus-5"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    },
+    "s_8376465eb88a0d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6b944f10-f38a-4491-8809-d36fec51aaa5",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    },
+    "s_8484550eef5946": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "457f42ac-6558-4e6d-a2d9-4bf0b1c782f3",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    },
+    "s_85aedb622b3a40": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "44059939-15eb-4b1e-b801-b16809b967d4",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    },
+    "s_a07fc29b45e734": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "session_a4355731dd1d04d6c2ee19c8bc2aab72",
+        "model": "unknown"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    },
+    "s_cfc97a8f7e6a36": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_04ca2dca2ffeU1dWavBIClcKNA",
+        "model": "glm-5.2"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    },
+    "s_d125d44b622923": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "session_cd2813c8b4aa31f276a39ed97c4113e8",
+        "model": "GLM-5.3-Flash"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    },
+    "s_d981eca2e600d1": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_1165d9b3-d610-4fa0-ae96-a4c7fa82e1d6",
+        "model": "GLM-5.3"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    },
+    "s_f6d960a9f76417": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "42f27ed7-ece4-4562-ad06-cb646b54d063",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}

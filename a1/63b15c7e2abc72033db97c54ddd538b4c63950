@@ -1,0 +1,43 @@
+lib/inventory/cryptoMerge.js
+  s_4761076344f9ed::t_8c3db96b9a0ee4 48,318-324,330,456-462,464
+  s_4761076344f9ed::t_74070222d8eaf6 175-315,317,325-329,331-338,341-413,416-417,421,442,492,512
+docs/CUSTOM_PROPERTIES.md
+  s_4761076344f9ed::t_aecc4e5945bf0c 2983-2984,2991
+lib/inventory/certificates.js
+  s_4761076344f9ed::t_8c3db96b9a0ee4 46,2664-2672
+lib/inventory/depsUtils.js
+  s_4761076344f9ed::t_bb136f2ba06895 1368-1381,1383-1385,1464
+  s_4761076344f9ed::t_fe96cbeb28a99f 1465
+lib/inventory/pythonCryptoUsages.js
+  s_4761076344f9ed::t_bb136f2ba06895 393,396-397
+lib/inventory/pythonCryptoUsages.poku.js
+  s_4761076344f9ed::t_53f68a80c73485 342-343
+  s_4761076344f9ed::t_aceb36ba954403 344
+  s_4761076344f9ed::t_2f2cf7f22e9d15 321-341,345-346
+lib/cli/managedBom.js
+  s_4761076344f9ed::t_3351f7b0ebfad4 4267-4269
+  s_4761076344f9ed::t_8c3db96b9a0ee4 204-207,4265-4266
+  s_4761076344f9ed::t_d639818070e8f7 4270
+lib/cli/cryptoSharedAlgorithms.poku.js
+  s_4761076344f9ed::t_07d2ebc0a22945 1-173
+lib/inventory/cryptoMerge.poku.js
+  s_4761076344f9ed::t_409633334b43f0 3,10,194-482
+lib/inventory/depsUtils.poku.js
+  s_4761076344f9ed::t_2e5c1de671ad41 1619-1655
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "a163b15c7e2abc72033db97c54ddd538b4c63950",
+  "prompts": {},
+  "sessions": {
+    "s_4761076344f9ed": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c67d2f8a-c0f7-4876-9ea1-45c0a1da5a60",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}

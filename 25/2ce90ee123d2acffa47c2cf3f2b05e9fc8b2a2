@@ -1,0 +1,104 @@
+types/lib/cli/bomAssembly.d.ts.map
+  h_0926447d100ad2 1
+types/lib/cli/jsBom.d.ts.map
+  h_0926447d100ad2 1
+types/lib/cli/managedBom.d.ts.map
+  h_0926447d100ad2 1
+types/lib/cli/nativeBom.d.ts.map
+  h_0926447d100ad2 1
+types/lib/core/unparseableFile.d.ts
+  h_0926447d100ad2 1-25
+types/lib/core/unparseableFile.d.ts.map
+  h_0926447d100ad2 1
+types/lib/ecosystems/asarutils.d.ts.map
+  h_0926447d100ad2 1
+types/lib/ecosystems/bundlePackages.d.ts.map
+  h_0926447d100ad2 1
+types/lib/ecosystems/bunutils.d.ts.map
+  h_0926447d100ad2 1
+types/lib/ecosystems/denoutils.d.ts.map
+  h_0926447d100ad2 1
+types/lib/ecosystems/npmutils.d.ts
+  h_0926447d100ad2 57-65,210-211
+types/lib/ecosystems/npmutils.d.ts.map
+  h_0926447d100ad2 1
+types/lib/ecosystems/parsers-dotnet.d.ts
+  h_0926447d100ad2 424-426,432
+types/lib/ecosystems/parsers-dotnet.d.ts.map
+  h_0926447d100ad2 1
+types/lib/ecosystems/parsers-js.d.ts
+  h_0926447d100ad2 164,203-205,208-209,228-229
+types/lib/ecosystems/parsers-js.d.ts.map
+  h_0926447d100ad2 1
+types/lib/ecosystems/parsers-jvm.d.ts
+  h_0926447d100ad2 161,164,171,174
+types/lib/ecosystems/parsers-jvm.d.ts.map
+  h_0926447d100ad2 1
+types/lib/ecosystems/parsers-misc.d.ts
+  h_0926447d100ad2 16,19,26-28,31,140-141,144-145,196,199
+types/lib/ecosystems/parsers-misc.d.ts.map
+  h_0926447d100ad2 1
+types/lib/ecosystems/parsers-python.d.ts.map
+  h_0926447d100ad2 1
+types/lib/ecosystems/parsers-rust.d.ts
+  h_0926447d100ad2 66,69
+types/lib/ecosystems/parsers-rust.d.ts.map
+  h_0926447d100ad2 1
+types/lib/ecosystems/pnpmLock.d.ts
+  h_0926447d100ad2 1-62
+types/lib/ecosystems/pnpmLock.d.ts.map
+  h_0926447d100ad2 1
+types/lib/ecosystems/pythonLockIndex.d.ts
+  h_0926447d100ad2 1-50
+types/lib/ecosystems/pythonLockIndex.d.ts.map
+  h_0926447d100ad2 1
+types/lib/ecosystems/sbtutils.d.ts
+  h_0926447d100ad2 123
+types/lib/ecosystems/sbtutils.d.ts.map
+  h_0926447d100ad2 1
+types/lib/ecosystems/zigResolver.d.ts.map
+  h_0926447d100ad2 1
+types/lib/inventory/certificates.d.ts.map
+  h_0926447d100ad2 1
+types/lib/inventory/cryptoMerge.d.ts
+  h_0926447d100ad2 38-62
+types/lib/inventory/cryptoMerge.d.ts.map
+  h_0926447d100ad2 1
+types/lib/inventory/depsUtils.d.ts.map
+  h_0926447d100ad2 1
+types/lib/inventory/pythonCryptoUsages.d.ts.map
+  h_0926447d100ad2 1
+types/lib/parsers/mixLock.d.ts
+  h_0926447d100ad2 1-16
+types/lib/parsers/mixLock.d.ts.map
+  h_0926447d100ad2 1
+types/lib/parsers/pep440.d.ts
+  h_0926447d100ad2 1-38
+types/lib/parsers/pep440.d.ts.map
+  h_0926447d100ad2 1
+types/lib/stages/postgen/annotator.d.ts.map
+  h_0926447d100ad2 1
+lib/ecosystems/parsers-zig.js
+  s_4761076344f9ed::t_42b15767128670 79-81
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "252ce90ee123d2acffa47c2cf3f2b05e9fc8b2a2",
+  "prompts": {},
+  "humans": {
+    "h_0926447d100ad2": {
+      "author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  },
+  "sessions": {
+    "s_4761076344f9ed": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c67d2f8a-c0f7-4876-9ea1-45c0a1da5a60",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
