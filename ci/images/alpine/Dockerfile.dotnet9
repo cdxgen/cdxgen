@@ -1,5 +1,5 @@
 # Base-image
-FROM mcr.microsoft.com/dotnet/sdk:9.0-alpine@sha256:82aca1e1ba54dbe6ca55d9927c40176c5287bf901afd1ee658fcaae97f0ecf93 AS base
+FROM mcr.microsoft.com/dotnet/sdk:9.0-alpine@sha256:7bfcc502abdb2483b9b8d0ada3ac2b77fb888aa1824ffe0bb2ad400bc6a9b339 AS base
 
 ARG ALPINE_REPO
 ARG NODEJS_DIST_URL

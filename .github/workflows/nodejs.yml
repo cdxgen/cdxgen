@@ -1,20 +1,8 @@
 name: Node CI
 
 on:
+  # No path filter here: a required check that never starts blocks the merge.
   pull_request:
-    paths:
-      - '.github/workflows/nodejs.yml'
-      - '.nvmrc'
-      - '.pnpmfile.cjs'
-      - '.versions/node_*'
-      - 'ci/Dockerfile-ppc64'
-      - 'bin/**'
-      - 'data/**'
-      - 'index.cjs'
-      - 'lib/**'
-      - 'package.json'
-      - 'pnpm-lock.yaml'
-      - 'devenv*'
   push:
     branches:
       - master
@@ -88,9 +76,9 @@ jobs:
         with:
           persist-credentials: false
       - name: Setup pnpm
-        uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413  # v6.1.0
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115  # v6.1.1
       - name: Use Node.js ${{ matrix.node-version }}
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1  # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce  # v7.2.0
         with:
           node-version: ${{ matrix.node-version }}
           package-manager-cache: false
@@ -103,7 +91,25 @@ jobs:
         env:
           CI: true
 
+  # The result to require in branch protection. It always reports, under a name
+  # that does not change with the matrix, and fails unless every job passed.
+  unit-tests:
+    needs: [read-node-versions, matrix-unit-test]
+    if: ${{ always() }}
+    runs-on: 'ubuntu-latest'
+    steps:
+      - name: Check the result of the unit test jobs
+        run: |
+          if [ "$READ_NODE_VERSIONS_RESULT" != "success" ] || [ "$MATRIX_UNIT_TEST_RESULT" != "success" ]; then
+            echo "::error::read-node-versions: $READ_NODE_VERSIONS_RESULT, matrix-unit-test: $MATRIX_UNIT_TEST_RESULT"
+            exit 1
+          fi
+        env:
+          READ_NODE_VERSIONS_RESULT: ${{ needs.read-node-versions.result }}
+          MATRIX_UNIT_TEST_RESULT: ${{ needs.matrix-unit-test.result }}
+
   depscan:
+    if: github.event_name == 'push'
     continue-on-error: true
     runs-on: ["self-hosted", "ubuntu", "arm64"]
     permissions:
@@ -117,18 +123,18 @@ jobs:
         with:
           persist-credentials: false
       - name: Set up Python
-        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97  # v7.0.0
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
         with:
           python-version: 3.13
       - name: Set up JDK ${{ matrix.java-version }}
-        uses: actions/setup-java@b843ebf9b913146b38da2eaa7aeddf76074ae1ad  # v6.1.0
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880  # v6.3.0
         with:
           distribution: 'temurin'
           java-version: ${{ matrix.java-version }}
       - name: Trim CI agent
         run: rm -rf /tmp/docker-images-* /tmp/atom-* /tmp/mvn-deps*
       - name: Setup pnpm
-        uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413  # v6.1.0
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115  # v6.1.1
       - name: Setup Nexus usage
         if: github.repository == 'cdxgen/cdxgen' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.fork == false)
         run: echo "registry=$NEXUS_URL" > .npmrc
@@ -154,7 +160,7 @@ jobs:
         env:
           FETCH_LICENSE: true
       - name: Upload atom and slices
-        uses: softprops/action-gh-release@efb35369e0ad2afab669f228072c1b0d510eae64  # v3.0.3
+        uses: softprops/action-gh-release@4b16ca36ffa01f3b44351ceb81325d21f48602d5  # v3.1.1
         if: startsWith(github.ref, 'refs/tags/')
         with:
           files: |
@@ -204,9 +210,9 @@ jobs:
         with:
           persist-credentials: false
       - name: Setup pnpm
-        uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413  # v6.1.0
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115  # v6.1.1
       - name: Use Node.js
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1  # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce  # v7.2.0
         with:
           node-version-file: .nvmrc
           package-manager-cache: false
