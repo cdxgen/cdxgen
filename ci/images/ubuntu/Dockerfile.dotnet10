@@ -1,5 +1,5 @@
 # Base-image
-FROM mcr.microsoft.com/dotnet/sdk:10.0.302-noble@sha256:72dd743782f2ae7e5476fd64f6a460045e3998dc862218b80e6944cba79a01b0 AS base
+FROM mcr.microsoft.com/dotnet/sdk:10.0.405-noble@sha256:20ea3ff66cb468380b277c332b64cf816a385e44179a11f43fbd9385de4b0f60 AS base
 
 ARG GITHUB_RAW_URL=https://raw.githubusercontent.com
 ARG GITHUB_URL=https://github.com
@@ -9,7 +9,7 @@ ARG NODEJS_DIST_URL
 ARG NPM_REPO
 ARG NUGET_REPO
 ARG NVM
-ARG NVM_VERSION=${NVM:-v0.40.8}
+ARG NVM_VERSION=${NVM:-v0.42.0}
 ARG PIP_CONFIG
 ARG UBUNTU_REPO
 

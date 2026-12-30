@@ -1,5 +1,5 @@
 # Base-image
-FROM registry.suse.com/bci/dotnet-sdk:8.0.31@sha256:9a8a219375e676cb81252f13dbdb791e60d03f68df989a1bbb78b9aff8272ddc AS base
+FROM registry.suse.com/bci/dotnet-sdk:8.0.33@sha256:a3607c8da43f1af12a03de6115aff7bd33f1d8646d27ff6b6e89e103b9ab0e1a AS base
 
 # Disables the HotSpot Base64 intrinsic that Java4Shell (CVE-2026-114938) abuses on
 # x86-64 CPUs with AVX-512 VBMI. The flag is harmless on other platforms, and
