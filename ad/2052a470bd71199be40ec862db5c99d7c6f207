@@ -1,0 +1,32 @@
+lib/managers/binary.poku.js
+  s_aef3b8d4378b23::t_4d3e2d22725212 4742-4763,5529-5582
+  s_aef3b8d4378b23::t_4525f4b1305cd7 5583-5585
+lib/managers/binary.js
+  s_aef3b8d4378b23::t_053fc16158b45c 1686,2075,2120-2123,4136,4143-4145,4147-4150
+docs/CUSTOM_PROPERTIES.md
+  s_aef3b8d4378b23::t_4d3e2d22725212 3023
+lib/inventory/osPackageResolver.js
+  s_aef3b8d4378b23::t_053fc16158b45c 949-951
+docs/CBOM_CERTIFICATES.md
+  s_aef3b8d4378b23::t_4d3e2d22725212 397-401
+types/lib/inventory/osPackageResolver.d.ts.map
+  s_aef3b8d4378b23::t_5c83184049fb68 1
+types/lib/managers/binary.d.ts.map
+  s_aef3b8d4378b23::t_9cb2bcfed0b2f8 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "ad2052a470bd71199be40ec862db5c99d7c6f207",
+  "prompts": {},
+  "sessions": {
+    "s_aef3b8d4378b23": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "7987c5db-6fd9-4f08-86ff-84645680c7ee",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
