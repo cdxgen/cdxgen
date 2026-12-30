@@ -1,0 +1,7 @@
+{
+  "name": "@scope/c",
+  "version": "3.0.0",
+  "dependencies": {
+    "is-number": "7.0.0"
+  }
+}
