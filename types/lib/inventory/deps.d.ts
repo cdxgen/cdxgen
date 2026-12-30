@@ -163,6 +163,42 @@ export declare function readEmbeddedJarMetadata(jarFile: string, coordinates: {
     manifestLicenses?: string[];
 } | undefined>;
 /**
+ * Read what a Java archive says about its own identity, straight from the
+ * archive and without extracting it: the Maven descriptors, the manifest and
+ * the names of the archives it holds. Every entry is read under a size bound,
+ * because the archive is untrusted input.
+ *
+ * @param {string} jarFile Path to the archive
+ * @param {string} [jarName] File name of the archive, which tells its own
+ *   Maven descriptor from those of the libraries folded into it
+ * @returns {Promise<{own?: Object, embedded: Object[], manifest: Object, hasClasses: boolean, nestedJars: string[]}|undefined>}
+ *   the properties of the archive's own descriptor, those of the others, the
+ *   manifest, whether it holds classes, and the entry names of nested jars;
+ *   undefined when the archive cannot be read
+ */
+export declare function readJarIdentity(jarFile: string, jarName?: string): Promise<{
+    own?: Object;
+    embedded: Object[];
+    manifest: Object;
+    hasClasses: boolean;
+    nestedJars: string[];
+} | undefined>;
+/**
+ * Copy one entry of an archive to a file, giving up when more than `limit`
+ * bytes come out of it.
+ *
+ * @param {string} zipFile Path to the archive
+ * @param {string} entryName Name of the entry
+ * @param {string} target File to write
+ * @param {number} limit Size bound in bytes
+ * @returns {Promise<{copied: boolean, read: number}>} Whether the entry was
+ *   copied, and how many bytes were unpacked for it
+ */
+export declare function copyZipEntry(zipFile: string, entryName: string, target: string, limit: number): Promise<{
+    copied: boolean;
+    read: number;
+}>;
+/**
  * Read the first file entry of a zip archive whose name ends with
  * `filePattern`. The archive is untrusted input: an entry that declares more
  * than `maxEntryBytes`, or that inflates to more, is not returned.

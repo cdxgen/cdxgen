@@ -143,6 +143,10 @@ _*Footnotes:*_
 
 <img src="_media/cdxgen-tree.jpg" alt="cdxgen tree" width="256">
 
+## Programs and archives in npm packages
+
+For a JavaScript project with an installed `node_modules`, `--deep` also lists the Go modules, NuGet packages, crates and Maven packages inside the programs and Java archives that npm packages ship. It works with npm, pnpm, Yarn and Bun. See [Code inside npm packages](ADVANCED.md#code-inside-npm-packages) for what is read, and for `--bundled-components` and `--no-bundled-components`, which switch it on and off whatever `--deep` says.
+
 ## Minified JavaScript
 
 cdxgen reads `*min.js` files for the libraries their banner comments announce. It looks at the comments at the head of the file and at later `/*!`, `@license` and `@preserve` comments, which minifiers keep and which usually mark bundled libraries. A comment counts only when it pairs an npm-shaped name with a dotted version, such as `/*! jQuery v3.7.1 */`, so dates, license versions, requirements and ordinary sentences report nothing. A file without such a banner is not identified, and the components that are found carry the evidence confidence 0.25.

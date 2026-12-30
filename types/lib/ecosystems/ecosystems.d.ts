@@ -344,6 +344,28 @@ export declare function getDartMetadata(pkgList: any[], options?: {
  */
 export declare function normalizeCargoIntegrity(integrity: string): string | undefined;
 /**
+ * Work out the Maven coordinates of a jar without a Maven descriptor from its
+ * manifest and its file name.
+ *
+ * @param {Object} jarMetadata Parsed manifest. Its Bundle-SymbolicName is
+ *   cut down to the name in place
+ * @param {string} jarname File name of the jar
+ * @param {{group?: string, name?: string, version?: string, technique?: string}} known
+ *   Coordinates known so far, which are kept, and how they were found
+ * @returns {{group: string, name: string|undefined, version: string|undefined, technique: string|undefined}}
+ */
+export declare function inferJarCoordinates(jarMetadata: Object, jarname: string, known?: {
+    group?: string;
+    name?: string;
+    version?: string;
+    technique?: string;
+}): {
+    group: string;
+    name: string | undefined;
+    version: string | undefined;
+    technique: string | undefined;
+};
+/**
  * Method to extract a war or ear file
  *
  * @param {string} jarFile Path to jar file
