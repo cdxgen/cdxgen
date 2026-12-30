@@ -229,18 +229,49 @@ export declare function recordedSpecifierSet(specifierSet: string, version: stri
  * @param {string} name The name that was skipped
  */
 export declare function warnNonAsciiPythonName(name: string): void;
+export type RequirementsScan = {
+    /**
+     * Directory the included files must resolve
+     * inside, through links too. Defaults to the directory of the file.
+     */
+    scanRoot?: string;
+    /**
+     * Real paths of the files already read. A file
+     * in it is not read again, whether it is named directly or included.
+     */
+    seen?: Set<string>;
+    /**
+     * Whether an included file is
+     * part of the scan
+     */
+    accepts?: (file: string) => boolean;
+};
 /**
- * Method to parse requirements.txt file. This must be replaced with atom parsedeps.
+ * What the calls that read the requirements files of one scan share.
+ *
+ * @typedef {Object} RequirementsScan
+ * @property {string} [scanRoot] Directory the included files must resolve
+ *   inside, through links too. Defaults to the directory of the file.
+ * @property {Set<string>} [seen] Real paths of the files already read. A file
+ *   in it is not read again, whether it is named directly or included.
+ * @property {(file: string) => boolean} [accepts] Whether an included file is
+ *   part of the scan
+ */
+/**
+ * Read the packages of a requirements file and of the local files it includes
+ * with `-r`. This must be replaced with atom parsedeps.
  *
  * @param {String} reqFile Requirements.txt file
  * @param {Boolean} fetchDepsInfo Fetch dependencies info from pypi
  * @param {Object[]} [installedMetadata] Components parsed from the installed
  *   `*.dist-info/METADATA` files of this machine, which answer before PyPI
  *   is asked
+ * @param {RequirementsScan} [scan] State shared with the other requirements
+ *   files of the scan
  *
- * @returns {Promise[Array<Object>]} List of direct dependencies from the requirements file
+ * @returns {Promise<Array<Object>>} List of direct dependencies from the requirements file
  */
-export declare function parseReqFile(reqFile: string, fetchDepsInfo?: boolean, installedMetadata?: Object[]): any;
+export declare function parseReqFile(reqFile: string, fetchDepsInfo?: boolean, installedMetadata?: Object[], scan?: RequirementsScan): Promise<Array<Object>>;
 /**
  * Parse environment markers into structured format
  *
