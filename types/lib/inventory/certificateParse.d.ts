@@ -43,24 +43,27 @@ export declare function rfc3339DateTime(date: Date | string | undefined): string
  */
 export declare function readCertTime(der: Buffer, tlv: object, strict?: boolean): string | undefined;
 /**
- * List the extensions of a walked certificate.
+ * List the extensions of a walked certificate. Each Extension is read the way
+ * parseExtension of crypto/x509 reads it: the OID, the criticality when a
+ * BOOLEAN follows, the extnValue OCTET STRING, and nothing after them. An
+ * entry whose OID or value cannot be read is left out.
  *
  * @param {object} walk result of {@link walkCertificate}
- * @returns {{list: object[], ok: boolean}} `{oid, critical,
- *   criticalMalformed, start, end}` per extension (start and end bound the
- *   extnValue content; criticalMalformed is true when the criticality
- *   BOOLEAN is not one content octet of 0x00 or 0xff, which the reference
- *   refuses as "x509: malformed extension critical field")
+ * @returns {{list: object[], issue: string|undefined}} `{oid, critical,
+ *   start, end}` per extension (start and end bound the extnValue content),
+ *   and the parse issue of the first entry the reference refuses, before it
+ *   looks at any value: an unreadable entry, a criticality that is not one
+ *   octet of 0x00 or 0xff, or an OID that appeared before
  */
 export declare function readExtensions(walk: object): {
     list: object[];
-    ok: boolean;
+    issue: string | undefined;
 };
 /**
  * Read a SubjectPublicKeyInfo that is not inside a certificate (a public key
- * file) and apply the checks a strict parser makes of the key in one: the
- * result has the fields {@link readPublicKeyInfo} gives and the fixed code
- * from the shared list, or none when a strict parser accepts the key.
+ * file) and apply the checks made of the key in one: the result has the
+ * fields {@link readPublicKeyInfo} gives and the fixed code from the shared
+ * list, or none when a strict parser accepts the key and its value is sound.
  *
  * @param {Buffer} spkiDer one SubjectPublicKeyInfo, as stored
  * @returns {{info: object, issues: string[]}|undefined} the key and its
@@ -72,8 +75,11 @@ export declare function inspectSpki(spkiDer: Buffer): {
 } | undefined;
 /**
  * Say why a strict parser would refuse a walked certificate, as the first
- * fixed code from the shared list (see docs/CBOM_CERTIFICATES.md). An empty
- * list means a strict parser accepts it.
+ * fixed code from the shared list (see docs/CBOM_CERTIFICATES.md), and what
+ * else is wrong with it: a public key that does not decode although such a
+ * parser does not notice, a key that protects nothing, whether or not the
+ * certificate is refused, and bytes after the certificate. An empty list
+ * means none of these applies.
  *
  * @param {object} walk result of {@link walkCertificate}
  * @param {object} [options] `{trailing}` true when bytes followed the
