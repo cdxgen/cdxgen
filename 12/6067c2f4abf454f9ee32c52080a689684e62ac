@@ -1,0 +1,25 @@
+docs/PROJECT_TYPES.md
+  s_9442979b2ee947::t_c9f936303b61d9 118
+lib/ecosystems/pythonutils.js
+  s_9442979b2ee947::t_e668ff8c39365d 42,67,69-70,1495-1523,1570-1572,2069-2075,2090-2093
+lib/ecosystems/pythonutils.poku.js
+  s_9442979b2ee947::t_9404f0d0afcc48 1040-1117
+types/lib/ecosystems/pythonutils.d.ts.map
+  s_9442979b2ee947::t_ae4da74187ebef 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "126067c2f4abf454f9ee32c52080a689684e62ac",
+  "prompts": {},
+  "sessions": {
+    "s_9442979b2ee947": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "04a6509b-50cc-45c1-b333-72366e66caa9",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
