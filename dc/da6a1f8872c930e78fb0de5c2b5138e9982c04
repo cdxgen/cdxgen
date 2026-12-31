@@ -1,0 +1,27 @@
+.github/scripts/build-standalone.ps1
+  s_3c0da6deeee34e::t_5f5d20aaf4bfd2 59-61
+.github/scripts/build-standalone.sh
+  s_3c0da6deeee34e::t_7ef69ee740de09 54-57,59
+.github/workflows/binary-builds.yml
+  s_3c0da6deeee34e::t_3553cf4427533c 122
+docs/ENV.md
+  s_3c0da6deeee34e::t_6e80b8b84805eb 374
+docs/README.md
+  s_3c0da6deeee34e::t_8a4f6d1c3e2493 84-85
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "dcda6a1f8872c930e78fb0de5c2b5138e9982c04",
+  "prompts": {},
+  "sessions": {
+    "s_3c0da6deeee34e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "cb1cdef2-917a-40e2-9038-9305392fa1f6",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
