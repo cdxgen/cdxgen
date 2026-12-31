@@ -153,10 +153,12 @@ export declare function createBloodBom(path: string, options: Object): Promise<O
 /**
  * Function to create bom string for Gleam projects.
  *
- * Gleam resolves through Hex, so packages carry `pkg:hex/...` purls and no new
- * purl type is introduced. The `manifest.toml` lock is the source of truth for
- * resolved versions and the direct/transitive distinction; `gleam.toml` is the
- * manifest.
+ * Every `gleam.toml` found is a project. The one at the scan root, or else the
+ * first one that no other project uses as a local dependency, is the subject of
+ * the BOM. The others are its subcomponents, except that a project which
+ * another one uses is already a component, and its own dependencies are linked
+ * to that component. The packages that the build tool unpacks into
+ * `build/packages` are dependencies and not projects.
  *
  * @param {string} path to the project
  * @param {Object} options Parse options from the cli

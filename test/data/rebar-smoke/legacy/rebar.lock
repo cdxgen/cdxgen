@@ -1,1 +1,5 @@
-[{<<"goldrush">>,{pkg,<<"goldrush">>,<<"0.1.9">>},0}].
+[{<<"goldrush">>,{pkg,<<"goldrush">>,<<"0.1.9">>},1},
+ {<<"recon">>,
+  {git,"https://github.com/ferd/recon.git",
+       {ref,"c2a76855be3a226a3148c0dfc21ce000b6186ef8"}},
+  0}].

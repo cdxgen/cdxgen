@@ -1,19 +1,29 @@
 {"1.2.0",
 [{<<"cowboy">>,{pkg,<<"cowboy">>,<<"2.10.0">>},0},
- {<<"cowlib">>,{pkg,<<"cowlib">>,<<"2.13.0">>},1},
- {<<"mylib">>,
-  {git,"https://github.com/example/mylib.git",
-       {ref,"a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2"}},
+ {<<"cowlib">>,{pkg,<<"cowlib">>,<<"2.12.1">>},1},
+ {<<"opentelemetry_api">>,
+  {git_subdir,"https://github.com/open-telemetry/opentelemetry-erlang.git",
+              {ref,"c1be48a790e9033a5bee678859523ebe1a69f8f5"},
+              "apps/opentelemetry_api"},
   0},
+ {<<"quickrand">>,{pkg,<<"quickrand">>,<<"2.0.7">>},1},
  {<<"ranch">>,{pkg,<<"ranch">>,<<"1.8.0">>},1},
+ {<<"recon">>,
+  {git,"https://github.com/ferd/recon.git",
+       {ref,"c2a76855be3a226a3148c0dfc21ce000b6186ef8"}},
+  0},
  {<<"uuid">>,{pkg,<<"uuid_erl">>,<<"2.0.7">>},0}]}.
 [
 {pkg_hash,[
- {<<"cowboy">>, <<"3AFDCCB7183CC6F143CB14D3CF51FA00E53DB9EC80CDCD525482F5E99BC41D6A">>},
- {<<"cowlib">>, <<"E1E1284EED8C30F6AF1F51F1E7B2A4D06009AEDD6C121FEBE8F50D0E1E67C1A5">>},
- {<<"ranch">>, <<"D6C1F3B7F11AE8A9E5B5AE6FD8B75FDBEACD4DFB1BA1A2B9F9E9A0E4D0B4D6A7">>},
- {<<"uuid">>, <<"1FD9079C544D521063897887A1C5B3302DCA98F9BB06AADCDC6FB0663F256797">>}]},
+ {<<"cowboy">>, <<"FF9FFEFF91DAE4AE270DD975642997AFE2A1179D94B1887863E43F681A203E26">>},
+ {<<"cowlib">>, <<"A9FA9A625F1D2025FE6B462CB865881329B5CAFF8F1854D1CBC9F9533F00E1E1">>},
+ {<<"quickrand">>, <<"D2BD76676A446E6A058D678444B7FDA1387B813710D1AF6D6E29BB92186C8820">>},
+ {<<"ranch">>, <<"8C7A100A139FD57F17327B6413E4167AC559FBC04CA7448E9BE9057311597A1D">>},
+ {<<"uuid">>, <<"B2078D2CC814F53AFA52D36C91E08962C7E7373585C623F4C0EA6DFB04B2AF94">>}]},
 {pkg_hash_ext,[
- {<<"cowboy">>, <<"4643D0C74B6E1E9B2E2C2E4B4EDDD0E70A4A2E0F5C0F6DD9F0B4C2E9E9A6D0B1">>},
- {<<"cowlib">>, <<"9AAB5E1E3C3B5C5A3F1C8C7E4E5A2C0D8B6F4A2E0C8D6B4A2F0E8C6A4B2D0F8E">>}]}
+ {<<"cowboy">>, <<"3AFDCCB7183CC6F143CB14D3CF51FA00E53DB9EC80CDCD525482F5E99BC41D6B">>},
+ {<<"cowlib">>, <<"163B73F6367A7341B33C794C4E88E7DBFE6498AC42DCD69EF44C5BC5507C8DB0">>},
+ {<<"quickrand">>, <<"B8ACBF89A224BC217C3070CA8BEBC6EB236DBE7F9767993B274084EA044D35F0">>},
+ {<<"ranch">>, <<"49FBCFD3682FAB1F5D109351B61257676DA1A2FDBE295904176D5E521A2DDFE5">>},
+ {<<"uuid">>, <<"4E4C5CA3461DC47C5E157ED42AA3981A053B7A186792AF972A27B14A9489324E">>}]}
 ].
