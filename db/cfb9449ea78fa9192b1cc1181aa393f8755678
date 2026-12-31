@@ -1,0 +1,21 @@
+.github/workflows/nodejs.yml
+  s_eada0993008eba::t_fbd033165612c8 173
+AGENTS.md
+  s_eada0993008eba::t_c0221f2e9492ef 606
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "dbcfb9449ea78fa9192b1cc1181aa393f8755678",
+  "prompts": {},
+  "sessions": {
+    "s_eada0993008eba": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "0f90c604-395e-4516-ab7c-ebf78ff91027",
+        "model": "unknown"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
