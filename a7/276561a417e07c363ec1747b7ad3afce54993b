@@ -1,0 +1,58 @@
+docs/MESSAGES.md
+  s_eada0993008eba::t_7a698fe32cd035 938-944
+  s_eada0993008eba::t_729b26f8a642b0 945
+lib/core/messages.js
+  s_eada0993008eba::t_7a698fe32cd035 784-787
+  s_eada0993008eba::t_33301067b16431 783,788
+lib/core/messages.poku.js
+  s_eada0993008eba::t_7a698fe32cd035 132
+lib/ecosystems/rubyConstants.js
+  s_eada0993008eba::t_7a698fe32cd035 20-1287
+  s_eada0993008eba::t_e045c1df60ef75 1-19,1288-1340
+data/ruby-known-modules.json
+  s_eada0993008eba::t_b38ee03713ca6e 12-42,77,89-91,214-215,264-265,269,277-279
+docs/CUSTOM_PROPERTIES.md
+  s_eada0993008eba::t_9e1acb1c8a858b 69-70,594,999
+docs/ENV.md
+  s_eada0993008eba::t_b6e585fbd99b06 279,283
+docs/EVINSE.md
+  s_eada0993008eba::t_626753406aaf03 141-155
+docs/THREAT_MODEL.md
+  s_eada0993008eba::t_cf2ec55da79c3d 116-117
+lib/cli/managedBom.js
+  s_eada0993008eba::t_ad1a0dfda8c790 150,2985-2986,2991-3006,3008-3009,3019-3031,3330-3332,3885-3887,3962-3972,3992-4000
+lib/cli/toolingGateStandIns.poku.js
+  s_eada0993008eba::t_0343381f4623d9 4,360-361,402-408,418,424-429,435-437,439-441
+lib/ecosystems/parsers-misc.js
+  s_eada0993008eba::t_ac1eff6f35bff5 7522-7523
+lib/ecosystems/parsers-misc.poku.js
+  s_eada0993008eba::t_0f5eab9b52b493 7220-7222,7243,7262
+lib/ecosystems/rubyConstants.poku.js
+  s_eada0993008eba::t_83bdd4cb6fea6b 1-492
+lib/ecosystems/rubyutils.js
+  s_eada0993008eba::t_003a8f68abb9af 22,24,44-45,1514-1516,1518-1528,1530-1534,1536-1539,1541-1543,1545-1547,1549-1550,1552-1691
+lib/ecosystems/rubyutils.poku.js
+  s_eada0993008eba::t_f331dc1ba30fea 21,24,26,37,1686-1721,1725-1749
+lib/evinser/evinser.js
+  s_eada0993008eba::t_c63cc9f65d3130 208,723,731,754,757,760,778,1870,2492,2592,3987,4087,5965-5968,5981-5983,5996,6010-6013,6016,6089-6097,6148-6151,6176-6181,6233,6242-6244,6250-6252
+lib/evinser/rubyNames.js
+  s_eada0993008eba::t_ee447451314571 1-238
+lib/evinser/rubyNames.poku.js
+  s_eada0993008eba::t_63d18a35464fde 1-273
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "a7276561a417e07c363ec1747b7ad3afce54993b",
+  "prompts": {},
+  "sessions": {
+    "s_eada0993008eba": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "0f90c604-395e-4516-ab7c-ebf78ff91027",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
