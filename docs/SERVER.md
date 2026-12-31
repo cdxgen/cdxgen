@@ -175,7 +175,7 @@ cdxgen --server
 curl "http://127.0.0.1:9090/sbom?path=/mnt/work/vulnerable-aws-koa-app&multiProject=true&type=js"
 ```
 
-A .NET scan looks for `Directory.Packages.props` in the directories above the scanned one, the way MSBuild does. With allowed paths set, that search ends at the first directory they do not cover, so list the repository root when the versions of a scanned subdirectory come from a props file kept there.
+A .NET scan looks for `Directory.Packages.props` in the directories above the scanned one, the way MSBuild does. With allowed paths set, that search ends at the first directory they do not cover, so list the repository root when the versions of a scanned subdirectory come from a props file kept there. A file these import by another name is read outside the scanned directory only when it belongs to the same git repository (a home directory does not count as one) or sits beside or below the importing file, and the allowed paths cover it.
 
 ### 4. Request options cannot widen the operator's settings
 

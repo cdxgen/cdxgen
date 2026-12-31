@@ -883,6 +883,14 @@ No correct dependency tree was found in project.assets.json.
 
 **What to do:** Restore with the SDK the project needs and scan again.
 
+## CDX1566
+
+Go, Rust and .NET, warning.
+
+{file} imports {name}, which could not be read, so package versions may be missing. Packages without a version: {count}.
+
+**What to do:** Scan the directory that holds the imported file, or run dotnet restore before the scan.
+
 ## CDX1601
 
 Ruby, PHP, Swift and other languages, error.
