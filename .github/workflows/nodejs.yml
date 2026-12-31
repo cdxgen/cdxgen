@@ -171,7 +171,7 @@ jobs:
       fail-fast: false
       matrix:
         node-version: ${{ fromJSON(needs.read-node-versions.outputs.node-versions) }}
-        os: ['ubuntu-22.04', 'ubuntu-24.04', 'windows-latest', 'windows-11-arm', 'ubuntu-22.04-arm', 'ubuntu-24.04-arm', 'macos-15', 'macos-latest']
+        os: ['ubuntu-24.04', 'ubuntu-24.04-arm', 'windows-latest', 'windows-11-arm', 'macos-15']
         # Node.js 24, up to 24.24.0, can hang in process.exit()
         # (https://github.com/nodejs/node/issues/67596).
         exclude:
@@ -181,8 +181,6 @@ jobs:
             os: windows-11-arm
           - node-version: ${{ needs.read-node-versions.outputs.node-24 }}
             os: macos-15
-          - node-version: ${{ needs.read-node-versions.outputs.node-24 }}
-            os: macos-latest
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1

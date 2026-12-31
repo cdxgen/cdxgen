@@ -603,7 +603,7 @@ git diff --stat types/
 | `codeql.yml`         | Push / schedule     | CodeQL security analysis                            |
 | `build-image.yml`    | PR / push           | Docker image builds                                 |
 
-Node versions to test against are read from `.versions/node_*` files (not hardcoded). OS matrix: Ubuntu 22.04, Ubuntu 24.04, Windows, macOS (both x64 and ARM).
+Node versions to test against are read from `.versions/node_*` files (not hardcoded). OS matrix: Ubuntu 24.04 and Windows on x64 and ARM, and macOS on ARM.
 
 All GitHub Actions workflows pin action SHA digests and have `permissions: {}` at the job level (least-privilege).
 
