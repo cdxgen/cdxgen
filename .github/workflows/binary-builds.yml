@@ -53,14 +53,15 @@ jobs:
           # musl can only be built on linux
           - os: darwin
             libc: musl
+          # No Intel macOS binaries: Homebrew has no prebuilt packages for the
+          # macos-15-intel runners, so the brew install step below compiles PHP
+          # and its dependencies for hours. The npm package runs on Intel Macs.
+          - os: darwin
+            arch: amd64
           - os: windows
             libc: musl
         include:
           # Set all the runners
-          - os: darwin
-            arch: amd64
-            runner: macos-15-intel
-            ext: ''
           - os: darwin
             arch: arm64
             runner: macos-15
