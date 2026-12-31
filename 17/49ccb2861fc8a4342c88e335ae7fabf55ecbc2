@@ -1,0 +1,79 @@
+docs/CUSTOM_PROPERTIES.md
+  s_0db87d90f890f4::t_c2d67bcb08853b 126,129,607
+docs/LESSON33.md
+  s_0db87d90f890f4::t_8ec65edf94a99d 63-66
+docs/PROJECT_TYPES.md
+  s_0db87d90f890f4::t_e03def3bcd2846 52
+lib/cli/nativeBom.js
+  s_0db87d90f890f4::t_42ccf282516390 3971-3976,3987-3991,3993,3997-4028,4031-4050,4053-4062,4066,4186-4188
+lib/ecosystems/parsers-gleam.js
+  s_0db87d90f890f4::t_d76c2f24ec01b1 2,5,7-8,14-17,20-26,28-29,32-40,47-50,53-54,57-60,62-64,66-81,83-90,92-101,105-134,136,138-146,148-154,156-161,163,165,167-169,171-174,176-180,183-190,195-200,203-204,206-232,234,238,240-242,244-249,251-261,263,267,269-274,276-284,286-343,345,349-350,352-354,356-357,362-364,366-368
+lib/ecosystems/parsers-gleam.poku.js
+  s_fea106e5f186ec::t_104a5cb3454b10 1-4,7,10-33,35-54,56-60,63-83,85,89,92,94-97,99-100,102-104,106-110,112-145,147-151,153-237,239,241,243-286,288-295,300-326,328-340,344-357,365-473
+lib/ecosystems/parsers-rebar.js
+  s_0db87d90f890f4::t_7f66501235fc9a 3,5,13-14,16-20,22,24-44,46-59,75-81,84-86,89-101,103,107,109-110,112-137,139-146,148-157,161,163-175,177-181,183-192,196,198-202,204-216,220-221,223-238,240-241,243-246,249-251,255,259-261,264,267-268,270-271,273-279,282,350-353,358,371,391,405-430,436,439-452,455-456,458-459
+lib/ecosystems/parsers-rebar.poku.js
+  s_0db87d90f890f4::t_3def08a10c12fd 1-4,7-8,11-45,47-48,50-67,70-71,73-77,79-86,88-89,91,93-97,99-100,102-103,105-106,108-111,113-114,116-117,119-121,123-125,129,133,135-239,245-324
+lib/parsers/hexGit.js
+  s_0db87d90f890f4::t_208081b4a751b9 1-88
+lib/parsers/hexGit.poku.js
+  s_0db87d90f890f4::t_09e3c36fd8fc50 1-85
+lib/parsers/mixLock.js
+  s_0db87d90f890f4::t_51b49c9ef227bc 3,110,112-113,117-118
+lib/parsers/mixLock.poku.js
+  s_0db87d90f890f4::t_a6074d9d743c65 37
+test/data/gleam-legacy/gleam.toml
+  s_0db87d90f890f4::t_fb72e989d44666 1-11
+test/data/gleam-legacy/manifest.toml
+  s_0db87d90f890f4::t_7d59b7b6bebd32 1-15
+test/data/gleam-smoke/gleam.toml
+  s_0db87d90f890f4::t_d83dffe3e9c8be 1,4,8-13,15,17-18
+test/data/gleam-smoke/greeting/gleam.toml
+  s_0db87d90f890f4::t_2da6fb78b7fd82 1-11
+test/data/gleam-smoke/greeting/manifest.toml
+  s_0db87d90f890f4::t_20f22f8a9d7b06 1-18
+test/data/gleam-smoke/manifest.toml
+  s_0db87d90f890f4::t_3d9db20c17a783 1-7,10-23,27-35
+test/data/rebar-1.1.0/rebar.lock
+  s_0db87d90f890f4::t_18d2d3eed16628 1-14
+test/data/rebar-smoke/legacy/rebar.lock
+  s_0db87d90f890f4::t_6f84322d4f9949 1-5
+test/data/rebar-smoke/rebar.config
+  s_0db87d90f890f4::t_b991b01a5dd3db 1-8
+test/data/rebar-smoke/rebar.lock
+  s_0db87d90f890f4::t_edc2ce5b7471e8 3-7,9,11-14,18-22,24-28
+test/repotests/gleam-smoke/expected/default.json
+  s_0db87d90f890f4::t_6183e773c39c63 5,7-131,150,153,156-162,174-177,183,186,189,191-196,205,212,215,218,220-225,241,244,247,249-254,274,277,280,282-288,292,303-361,364-397,400,402-408,423,426,432-454,456-467,471,473,477-478,480,484,486,490,494,496-508,512-513,515,519,521,527,529-537
+test/repotests/gleam-smoke/expected/multi-project.json
+  s_0db87d90f890f4::t_333b7b457cb7f3 1-596
+test/repotests/gleam-smoke/golden.manifest.json
+  s_0db87d90f890f4::t_579c3910c780f9 2,9-13
+test/repotests/rebar-smoke/expected/default.json
+  s_0db87d90f890f4::t_57acf7dd64cef4 1-211
+test/repotests/rebar-smoke/golden.manifest.json
+  s_0db87d90f890f4::t_ef3577d342cb30 1-11
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "1749ccb2861fc8a4342c88e335ae7fabf55ecbc2",
+  "prompts": {},
+  "sessions": {
+    "s_0db87d90f890f4": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "03d9bd70-775a-41d5-9192-611e24d1dafd",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    },
+    "s_fea106e5f186ec": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b60b4498-4f7b-4ff8-847c-e1172b7ca91a",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
