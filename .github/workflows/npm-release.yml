@@ -123,7 +123,7 @@ jobs:
       - name: Generate and sign the source sbom
         run: |
           pnpm install:frozen
-          node bin/cdxgen.js -t npm -t github -o cdxgen-source.cdx.json "$GITHUB_WORKSPACE"
+          node bin/cdxgen.js -t npm -t github -o cdxgen-source.cdx.json --exclude "**/test/**" "$GITHUB_WORKSPACE"
           node bin/sign.js -i cdxgen-source.cdx.json
         env:
           CDXGEN_TEMP_DIR: ${{ runner.temp }}/cdxgen-sboms
