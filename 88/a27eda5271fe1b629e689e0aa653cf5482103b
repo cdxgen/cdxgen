@@ -1,0 +1,27 @@
+lib/cli/index.js
+  s_b8ccc3cd9851aa::t_92972192ee2623 1175-1207,2311-2314,2318-2324,2326,2329-2339
+lib/cli/jsBom.js
+  s_b8ccc3cd9851aa::t_e4dd9a88f3d500 228-230,232,234,236,238-240,243,248,1001-1032,1195-1202,1206,1286,1535-1537,1716-1718,1928,1941,1985-1991
+lib/cli/rootProjectSubject.poku.js
+  s_b8ccc3cd9851aa::t_edb1c69f54b79f 1-290
+types/lib/cli/index.d.ts.map
+  s_b8ccc3cd9851aa::t_fe345fcce96f94 1
+types/lib/cli/jsBom.d.ts.map
+  s_b8ccc3cd9851aa::t_155e0862ddcc5c 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "88a27eda5271fe1b629e689e0aa653cf5482103b",
+  "prompts": {},
+  "sessions": {
+    "s_b8ccc3cd9851aa": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "51918caa-5783-4bff-85f5-2b39b49e3f41",
+        "model": "unknown"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
