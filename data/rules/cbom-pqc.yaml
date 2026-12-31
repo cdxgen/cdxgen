@@ -613,7 +613,7 @@
 
 - id: PQC-013
   name: "Elliptic curve under 384 bits, deprecated now and disallowed after 2027"
-  description: "An algorithm runs on an elliptic curve under 384 bits. NIST deprecates P-224, P-256, K-233, B-233, K-283, B-283 and Ed25519 now and disallows them after 2027, five years before the larger curves. The NIST page does not name the other curves of 224 to 383 bits, such as X25519, secp256k1 and the brainpool curves up to 320 bits: cdxgen gives them the same dates from their size, and the cdx:crypto:pqc:source property says so. The classical half of a hybrid key exchange is left out, because the post-quantum half protects the shared secret. Key establishment beside a TLS, DTLS or QUIC protocol is reported by PQC-001 instead. An elliptic-curve algorithm that states no curve is not reported."
+  description: "An algorithm runs on an elliptic curve under 384 bits. NIST deprecates P-224, P-256, K-233, B-233, K-283, B-283 and Ed25519 now and disallows them after 2027, five years before the larger curves. The NIST page does not name the other curves of 224 to 383 bits, such as secp256k1 and the brainpool curves up to 320 bits: cdxgen gives them the same dates from their size, and the cdx:crypto:pqc:source property says so. The classical half of a hybrid key exchange is left out, because the post-quantum half protects the shared secret. Key establishment beside a TLS, DTLS or QUIC protocol is reported by PQC-001 instead. An elliptic-curve algorithm that states no curve is not reported."
   severity: medium
   category: cbom-pqc
   policy: nist-ir-8547
@@ -684,7 +684,7 @@
 # policy, takes a component away from it.
 - id: PQC-015
   name: "Algorithm NIST disallows today"
-  description: "NIST disallows the algorithm for new protection already: RSA and finite-field sizes under 2048 bits, curves under 224 bits, DSA and ANS X9.31 signing, signatures with SHA-1, MD5 or an older digest, the RFC 5114 Diffie-Hellman groups (IKE groups 22 to 24), and RSA key transport with PKCS #1 v1.5 or no padding. The classical half of a hybrid is left out, and so is key establishment beside a TLS, DTLS or QUIC protocol, which PQC-001 reports. A run that also evaluates cbom-security may report the same component as weak through CBS-001, CBS-003, CBS-005 or CBS-006."
+  description: "NIST disallows the algorithm for new protection already: RSA and finite-field sizes under 2048 bits, curves under 224 bits, DSA and ANS X9.31 signing, signatures with SHA-1, MD5 or an older digest, the RFC 5114 Diffie-Hellman groups (IKE groups 22 to 24), and RSA key transport with PKCS #1 v1.5 or no padding. The NIST page also disallows elliptic-curve Diffie-Hellman that does not conform to SP 800-56A without naming a curve, and cdxgen counts X25519 and X448 key establishment there. The classical half of a hybrid is left out, and so is key establishment beside a TLS, DTLS or QUIC protocol, which PQC-001 reports. A run that also evaluates cbom-security may report the same component as weak through CBS-001, CBS-003, CBS-005 or CBS-006."
   severity: medium
   category: cbom-pqc
   policy: nist-ir-8547

@@ -212,10 +212,9 @@
       ],
       "quantumVulnerable": true,
       "transition": {
-        "status": "deprecated",
-        "disallowedAfter": "2027"
+        "status": "disallowed"
       },
-      "note": "The page does not name X25519. Its dates here are those of the curves with the same 128 bits of security strength."
+      "note": "The page names no curve. It disallows elliptic-curve Diffie-Hellman that does not conform to SP 800-56A, whose curves do not include X25519."
     },
     {
       "id": "key-private-x25519",
@@ -370,7 +369,7 @@
       "optional": true
     },
     {
-      "rule": "PQC-013",
+      "rule": "PQC-015",
       "labels": [
         "alg-x25519"
       ]

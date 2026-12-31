@@ -461,7 +461,7 @@
       "optional": true
     },
     {
-      "rule": "PQC-013",
+      "rule": "PQC-015",
       "labels": [
         "alg-x25519-literal-js-2"
       ]
@@ -479,7 +479,7 @@
       ]
     },
     {
-      "rule": "PQC-013",
+      "rule": "PQC-015",
       "labels": [
         "alg-x25519-from-setting-js-4"
       ]
