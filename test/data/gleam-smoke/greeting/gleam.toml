@@ -1,0 +1,11 @@
+name = "greeting"
+version = "0.3.0"
+description = "A package that the fixture project depends on by path"
+licences = ["Apache-2.0"]
+
+[dependencies]
+gleam_stdlib = ">= 0.44.0 and < 2.0.0"
+jason = "~> 1.4"
+
+[dev_dependencies]
+gleeunit = "~> 1.0"

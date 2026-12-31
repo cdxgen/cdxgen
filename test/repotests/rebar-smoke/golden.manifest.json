@@ -1,0 +1,11 @@
+{
+  "description": "rebar.lock parse coverage: Hex packages with tarball checksums, an alias, a git and a git_subdir checkout. No toolchain.",
+  "fixture": "../../data/rebar-smoke",
+  "scenarios": [
+    {
+      "name": "default",
+      "projectType": ["erlang"],
+      "options": {}
+    }
+  ]
+}
