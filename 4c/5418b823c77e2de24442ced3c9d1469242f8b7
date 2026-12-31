@@ -1,0 +1,55 @@
+docs/PROJECT_TYPES.md
+  s_ba44fc66fe0e57::t_380b7ff7acf7fd 116
+lib/cli/nativeBom.js
+  s_ba44fc66fe0e57::t_cebd5ab953060c 40,48,1716,1731,1734-1738,1740,1745-1751,1753,1759-1761,1812-1820,1824-1825,1851-1872
+lib/cli/rustWorkspaces.poku.js
+  s_ba44fc66fe0e57::t_fd4e73d7bec943 1-179
+lib/ecosystems/cargoLockFiles.js
+  s_ba44fc66fe0e57::t_9e6d398664f144 1-85
+lib/ecosystems/cargoLockFiles.poku.js
+  s_ba44fc66fe0e57::t_b500115edd992b 1-84
+lib/ecosystems/parsers-misc.js
+  s_ba44fc66fe0e57::t_10a333dc41d660 9355-9359,9362-9365,9369-9374,9380-9386,9391-9425,9456-9461,9469-9470,9493-9494,9577-9627,9645-9650,9660,9667-9672
+lib/ecosystems/parsers-misc.poku.js
+  s_ba44fc66fe0e57::t_9dd9b012764c15 4171-4238
+lib/stages/postgen/postgen.js
+  s_ba44fc66fe0e57::t_6a084f7a0f3df6 59,1060-1099,1209,1218,1224-1226
+lib/stages/postgen/relativeSrcFile.poku.js
+  s_ba44fc66fe0e57::t_58f234aef209ba 56-121
+types/lib/cli/nativeBom.d.ts.map
+  s_c1b11fddc12938::t_0b1ea7e3b5e88a 1
+types/lib/ecosystems/cargoLockFiles.d.ts
+  s_c1b11fddc12938::t_ecebf72d332e89 1-25
+types/lib/ecosystems/cargoLockFiles.d.ts.map
+  s_c1b11fddc12938::t_e5a998ad7a400f 1
+types/lib/ecosystems/parsers-misc.d.ts
+  s_c1b11fddc12938::t_6eb659cb6235ea 670-675,680-681,700-705,712-717
+types/lib/ecosystems/parsers-misc.d.ts.map
+  s_c1b11fddc12938::t_82d670c83bc467 1
+types/lib/stages/postgen/postgen.d.ts.map
+  s_c1b11fddc12938::t_4a06c19f381655 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "4c5418b823c77e2de24442ced3c9d1469242f8b7",
+  "prompts": {},
+  "sessions": {
+    "s_ba44fc66fe0e57": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a2bf2f31-7be2-4ca8-8e04-abe412c239db",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    },
+    "s_c1b11fddc12938": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e52f31a8-cedb-4b40-b777-87d6e861abaf",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
