@@ -172,7 +172,7 @@
     {
       "id": "alg-pbkdf2-deploy-enc-pkcs8-key",
       "kind": "algorithm",
-      "name": "PBKDF2",
+      "name": "PBKDF2-SHA-256",
       "file": "deploy/enc-pkcs8.key",
       "quantumVulnerable": false,
       "optional": true
@@ -273,6 +273,18 @@
         "alg-hmac-sha-256-deploy-enc-pkcs8-key"
       ],
       "optional": true
+    },
+    {
+      "rule": "PQC-013",
+      "labels": [
+        "alg-ed25519-home-u-ssh-id-ed25519"
+      ]
+    },
+    {
+      "rule": "PQC-013",
+      "labels": [
+        "alg-ed25519-home-u-ssh-id-ed25519-pub"
+      ]
     }
   ]
 }

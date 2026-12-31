@@ -194,6 +194,12 @@
         "alg-x25519-src-main-rs-9"
       ],
       "optional": true
+    },
+    {
+      "rule": "PQC-015",
+      "labels": [
+        "alg-rsa-1024-src-main-rs-18"
+      ]
     }
   ]
 }

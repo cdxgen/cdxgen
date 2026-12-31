@@ -103,7 +103,10 @@
   condition: |
     components[
       cryptoProperties.assetType = 'algorithm'
-      and $lowercase(name) = 'rsaencryption'
+      and (
+        cryptoProperties.oid = '1.2.840.113549.1.1.1'
+        or $lowercase(name) in ['rsaencryption', 'rsa']
+      )
       and $exists(cryptoProperties.algorithmProperties.cryptoFunctions[$lowercase($) = 'encrypt' or $lowercase($) = 'decrypt'])
       and $exists(properties[name = 'cdx:crypto:padding'].value[$lowercase($) = 'raw'])
     ]
@@ -121,7 +124,7 @@
 
 - id: CBS-006
   name: "RSA Encryption With PKCS #1 v1.5 Padding"
-  description: "RSA encryption run with RSA_PKCS1_PADDING uses the PKCS #1 v1.5 encoding, which is vulnerable to padding-oracle attacks such as Bleichenbacher's and is deprecated for encryption. RSA encryption should use OAEP."
+  description: "RSA encryption run with RSA_PKCS1_PADDING uses the PKCS #1 v1.5 encoding, which is vulnerable to padding-oracle attacks such as Bleichenbacher's. NIST disallows it for key transport, because it does not conform to SP 800-56B, and allows it only to recover keys that were transported earlier. RSA encryption should use OAEP."
   severity: medium
   category: cbom-security
   dry-run-support: full
@@ -131,7 +134,10 @@
   condition: |
     components[
       cryptoProperties.assetType = 'algorithm'
-      and $lowercase(name) = 'rsaencryption'
+      and (
+        cryptoProperties.oid = '1.2.840.113549.1.1.1'
+        or $lowercase(name) in ['rsaencryption', 'rsa']
+      )
       and cryptoProperties.algorithmProperties.primitive = 'pke'
       and $exists(properties[name = 'cdx:crypto:padding'].value[$lowercase($) = 'pkcs1v15'])
     ]
@@ -140,7 +146,7 @@
       "bomRef": $firstNonEmpty($."bom-ref", bom.serialNumber)
     }
   message: "RSA encryption with PKCS #1 v1.5 padding detected in component '{{ name }}'"
-  mitigation: "Use RSAES-OAEP instead of RSAES-PKCS1-v1_5 for encryption."
+  mitigation: "Use RSAES-OAEP instead of RSAES-PKCS1-v1_5 for encryption. NIST disallows PKCS #1 v1.5 for transporting new keys; prefer ML-KEM-768 where the peer supports it, because RSA-OAEP is quantum-vulnerable as well."
   evidence: |
     {
       "padding": properties[name = 'cdx:crypto:padding'].value,
@@ -280,7 +286,7 @@
       "bomRef": $firstNonEmpty($."bom-ref", bom.serialNumber)
     }
   message: "Cryptographic strength is insufficient: {{ cryptoProperties.assetType = 'algorithm' ? (name & ' provides ' & cryptoProperties.algorithmProperties.classicalSecurityLevel & ' bits of security, below the required ' & $minimumLevel($)) : ($key := $assessKey($); 'the ' & $replace(cryptoProperties.relatedCryptoMaterialProperties.type, '-', ' ') & ' is ' & $key.size & ' bits long' & ($key.algorithm != '' ? ' (algorithm ' & $key.algorithm & ')' : '') & ', below the required key size of ' & $key.minimum) }} bits"
-  mitigation: "Use at least 128 bits of security for symmetric algorithms, at least 2048 bits (preferably 3072 or 4096) for RSA and finite-field keys, and at least 224 bits (preferably P-256, Ed25519 or stronger) for elliptic-curve keys."
+  mitigation: "Use at least 128 bits of security for symmetric algorithms, at least 2048 bits (preferably 3072 or 4096) for RSA and finite-field keys, and P-384 or stronger for elliptic-curve keys: 224 bits is the minimum this rule checks, but NIST disallows curves under 384 bits after 2027. For new use prefer ML-DSA for signatures and ML-KEM for key establishment."
   evidence: |
     (
       $isAlgorithm := cryptoProperties.assetType = 'algorithm';
@@ -486,19 +492,21 @@
 # algorithm is quantum-resistant when its OID is a row of the shared
 # post-quantum algorithm table (data/crypto-pq-algorithms.json): the FIPS
 # 203/204/205 sets and their pre-hash forms, the RFC 10073 composites, and
-# the stateful hash-based signatures of IR 8547 Table 3 (HSS/LMS RFC 9708,
-# XMSS and XMSS^MT RFC 9802). NIST IR 8547 (final, October 2026) Tables 2
-# and 4 disallow quantum-vulnerable signature and key-establishment
-# algorithms after 2035.
+# the stateful hash-based signatures of SP 800-208 (HSS/LMS RFC 9708,
+# XMSS and XMSS^MT RFC 9802). The NIST Cryptographic Algorithm Transitions
+# page (https://csrc.nist.gov/projects/crypto-transitions/timelines) plans to
+# disallow quantum-vulnerable signature and key-establishment algorithms
+# after 2032. The cutoff is the same for every CA, also for one on a curve
+# that NIST disallows earlier; PQC-006 has the date of each key.
 - id: CBC-005
   name: "Classical-only CA certificate valid past the post-quantum transition"
-  description: "A CA certificate whose key and signature algorithms are both classical, and neither is a row of the shared post-quantum algorithm table (the FIPS 203/204/205 sets and their pre-hash forms, the RFC 10073 composites, and the stateful hash-based signatures HSS/LMS, XMSS and XMSS^MT), stays valid past 2035 (its notValidAfter is 2036-01-01T00:00:00Z or later), after which NIST IR 8547 (final, October 2026, Tables 2 and 4) disallows quantum-vulnerable algorithms."
+  description: "A CA certificate whose key and signature algorithms are both classical, and neither is a row of the shared post-quantum algorithm table (the FIPS 203/204/205 sets and their pre-hash forms, the RFC 10073 composites, and the stateful hash-based signatures HSS/LMS, XMSS and XMSS^MT), stays valid past 2032 (its notValidAfter is 2033-01-01T00:00:00Z or later), after which NIST plans to disallow quantum-vulnerable algorithms (Cryptographic Algorithm Transitions page, December 2026)."
   severity: low
   category: cbom-security
   dry-run-support: full
   condition: |
     (
-      $cutoff := '2036-01-01T00:00:00Z';
+      $cutoff := '2033-01-01T00:00:00Z';
       components[
         cryptoProperties.assetType = 'certificate'
         and $prop($, 'cdx:crypto:certRole') in ['root', 'intermediate']
@@ -514,7 +522,7 @@
     {
       "bomRef": $firstNonEmpty($."bom-ref", bom.serialNumber)
     }
-  message: "CA certificate '{{ name }}' uses only classical algorithms but is valid past 2035, after which NIST IR 8547 disallows quantum-vulnerable algorithms"
+  message: "CA certificate '{{ name }}' uses only classical algorithms but is valid past 2032, after which NIST plans to disallow quantum-vulnerable algorithms"
   mitigation: "Plan a migration to post-quantum algorithms before the classical-only validity window ends."
   evidence: |
     {
@@ -1091,7 +1099,7 @@
   mitigation: "Add the missing entries - SSLv3, TLSv1, TLSv1.1, RC4, DES, 3DES, MD5 - to jdk.tls.disabledAlgorithms, or drop the explicit list so the JDK's shipped default applies."
 - id: CBS-011
   name: "Weak SSH algorithms in configuration"
-  description: "An OpenSSH KexAlgorithms, Ciphers or MACs list that names a 1024-bit MODP group (diffie-hellman-group1), a SHA-1 MODP group, a CBC cipher or an MD5/SHA-1 MAC, or a HostKeyAlgorithms, PubkeyAcceptedAlgorithms, CASignatureAlgorithms or HostbasedAcceptedAlgorithms list that names ssh-dss or ssh-rsa (RSA with SHA-1), in the plain or the certificate form, offers key exchange and authentication modern peers reject - and a passive observer records against a future quantum adversary. Names a list removes (-name) are not offered and are not reported."
+  description: "An OpenSSH KexAlgorithms, Ciphers or MACs list that names a 1024-bit MODP group (diffie-hellman-group1), a SHA-1 MODP group (diffie-hellman-group14-sha1 or diffie-hellman-group-exchange-sha1), a CBC cipher or an MD5/SHA-1 MAC, or a HostKeyAlgorithms, PubkeyAcceptedAlgorithms, CASignatureAlgorithms or HostbasedAcceptedAlgorithms list that names ssh-dss or ssh-rsa (RSA with SHA-1), in the plain or the certificate form, offers key exchange and authentication modern peers reject - and a passive observer records against a future quantum adversary. Names a list removes (-name) are not offered and are not reported."
   severity: high
   category: cbom-security
   dry-run-support: full
@@ -1105,6 +1113,7 @@
       and (
         $contains($lowercase($safeStr($prop($, 'cdx:crypto:ssh:kexAlgorithms'))), 'diffie-hellman-group1-')
         or $contains($lowercase($safeStr($prop($, 'cdx:crypto:ssh:kexAlgorithms'))), 'group14-sha1')
+        or 'diffie-hellman-group-exchange-sha1' in $split($lowercase($safeStr($prop($, 'cdx:crypto:ssh:kexAlgorithms'))), ',')
         or $contains($lowercase($safeStr($prop($, 'cdx:crypto:ssh:ciphers'))), '-cbc')
         or $contains($lowercase($safeStr($prop($, 'cdx:crypto:ssh:macs'))), 'hmac-md5')
         or $contains($lowercase($safeStr($prop($, 'cdx:crypto:ssh:macs'))), 'hmac-sha1')
@@ -1128,16 +1137,35 @@
       "bomRef": $firstNonEmpty($."bom-ref", bom.serialNumber)
     }
   message: "OpenSSH configuration at '{{ $prop($, 'cdx:crypto:sourceLocation') }}' offers weak SSH algorithms (kex='{{ $prop($, 'cdx:crypto:ssh:kexAlgorithms') }}', ciphers='{{ $prop($, 'cdx:crypto:ssh:ciphers') }}', macs='{{ $prop($, 'cdx:crypto:ssh:macs') }}')"
-  mitigation: "Remove diffie-hellman-group1-sha1 and group14-sha1, hmac-md5/hmac-sha1, ssh-dss and ssh-rsa from the lists (rsa-sha2-256 and rsa-sha2-512 use the same keys); prefer mlkem768x25519-sha256 (OpenSSH 10.0+) or sntrup761x25519-sha512 key exchange and AEAD ciphers (chacha20-poly1305@openssh.com, aes256-gcm@openssh.com)."
+  mitigation: "Remove diffie-hellman-group1-sha1, diffie-hellman-group14-sha1 and diffie-hellman-group-exchange-sha1, hmac-md5/hmac-sha1, ssh-dss and ssh-rsa from the lists (rsa-sha2-256 and rsa-sha2-512 use the same keys); prefer mlkem768x25519-sha256 (OpenSSH 10.0+) or sntrup761x25519-sha512 key exchange and AEAD ciphers (chacha20-poly1305@openssh.com, aes256-gcm@openssh.com)."
 - id: CBS-012
   name: "Weak IPsec IKE/ESP proposals in configuration"
-  description: "A strongSwan or libreswan IKE or ESP proposal naming 3DES, MD5, SHA-1 or a 1024-bit MODP group negotiates cryptography a passive observer can record and a modern peer rejects."
+  description: "A strongSwan or libreswan IKE or ESP proposal naming 3DES, MD5, SHA-1, a MODP group under 2048 bits (modp768, modp1024 or modp1536) or one of the RFC 5114 groups (modp1024s160, modp2048s224 or modp2048s256) negotiates cryptography a passive observer can record and a modern peer rejects. The RFC 5114 groups are IKE groups 22 to 24: their primes are FIPS 186-type parameters, not safe primes, and NIST disallows them whatever their size. The libreswan names dh1, dh2, dh5 and dh22 to dh24 stand for the same groups."
   severity: high
   category: cbom-security
   dry-run-support: full
   standards:
     nist-800-53:
       - "SC-8 Transmission Confidentiality and Integrity"
+  variables:
+    # A group is compared as a whole transform, because modp2048 is part of
+    # the name modp2048s256. An RFC 9370 additional key exchange carries a
+    # prefix, as in ke1_modp1536.
+    namesWeakGroup: |
+      function($proposals) {
+        $count(
+          $filter(
+            $split($lowercase($safeStr($proposals)), /[^a-z0-9_]+/),
+            function($transform) {
+              $replace($transform, /^ke[0-9]_/, '') in [
+                'modp768', 'modp1024', 'modp1536',
+                'modp1024s160', 'modp2048s224', 'modp2048s256',
+                'dh1', 'dh2', 'dh5', 'dh22', 'dh23', 'dh24'
+              ]
+            }
+          )
+        ) > 0
+      }
   condition: |
     components[
       cryptoProperties.assetType = 'protocol'
@@ -1148,8 +1176,8 @@
       and (
         $contains($lowercase($safeStr($prop($, 'cdx:crypto:ipsec:ikeProposals'))), '3des')
         or $contains($lowercase($safeStr($prop($, 'cdx:crypto:ipsec:espProposals'))), '3des')
-        or $contains($lowercase($safeStr($prop($, 'cdx:crypto:ipsec:ikeProposals'))), 'modp1024')
-        or $contains($lowercase($safeStr($prop($, 'cdx:crypto:ipsec:espProposals'))), 'modp1024')
+        or $namesWeakGroup($prop($, 'cdx:crypto:ipsec:ikeProposals'))
+        or $namesWeakGroup($prop($, 'cdx:crypto:ipsec:espProposals'))
         or $contains($lowercase($safeStr($prop($, 'cdx:crypto:ipsec:ikeProposals'))), 'md5')
         or $contains($lowercase($safeStr($prop($, 'cdx:crypto:ipsec:espProposals'))), 'md5')
         or $contains($lowercase($safeStr($prop($, 'cdx:crypto:ipsec:ikeProposals'))), 'sha1')
@@ -1161,7 +1189,7 @@
       "bomRef": $firstNonEmpty($."bom-ref", bom.serialNumber)
     }
   message: "IPsec configuration at '{{ $prop($, 'cdx:crypto:sourceLocation') }}' proposes weak IKE/ESP cryptography (ike='{{ $prop($, 'cdx:crypto:ipsec:ikeProposals') }}', esp='{{ $prop($, 'cdx:crypto:ipsec:espProposals') }}')"
-  mitigation: "Replace 3DES/MD5/SHA-1/modp1024 proposals with AES-GCM or ChaCha20-Poly1305 ESP and IKE with modp2048+ or ECP groups; strongSwan defaults already prefer these, so an explicit weak proposal usually only needs deleting."
+  mitigation: "Replace 3DES, MD5, SHA-1 and the weak MODP groups with AES-GCM or ChaCha20-Poly1305 for ESP, and with ecp384 or modp3072 or larger for IKE, beside mlkem768 as an additional key exchange where both peers support it; strongSwan defaults already prefer these, so an explicit weak proposal usually only needs deleting."
 - id: CBS-013
   name: "Test or sample platform key in a Secure Boot variable store"
   description: "A certificate whose subject or issuer carries a test/sample marker ('DO NOT TRUST', 'DO NOT SHIP', 'Test PK', 'Test Platform Key') is a development platform key (the PKfail class, CVE-2024-8105): devices that enrolled it as PK/KEK/db trust anything signed with the corresponding leaked private key. The rule fires only where the BOM places the certificate in firmware: the BOM holds a firmware component, or the certificate carries a Secure Boot or UEFI variable-store property. A test certificate in an application tree is not a platform key and is not reported here."

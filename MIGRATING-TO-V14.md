@@ -162,6 +162,20 @@ The purl specification has no `opkg` type, so a package of an opkg database is w
 
 When the npm packages of a project are installed, cdxgen also lists what they carry in Java archives, `*.deps.json` files and CycloneDX documents. These components have a `cdx:npm:bundledIn` property that names the npm package. With `-t js -t binary` it also lists what is in compiled programs, such as the Go modules and the Go standard library inside esbuild. blint reads the programs, which can add a minute or more to a scan. When it is not installed, the warning `CDX1320` says that they were not read. Pass `--no-bundled-components` for the previous result. [Code inside npm packages](docs/ADVANCED.md#code-inside-npm-packages) lists the files that are read.
 
+## CBOMs name the hash of PBKDF2 and HKDF
+
+A PBKDF2 component carries the hash of its pseudorandom function in its name and parameter set, such as `PBKDF2-SHA-1` or `PBKDF2-SHA-256`, where JavaScript, TypeScript, Java, Kotlin, Scala, Python or Swift source states it. It was `PBKDF2` before, and it still is where the hash cannot be read and in C#, PHP and Ruby. One `PBKDF2` component can become several. In JavaScript and TypeScript, HKDF with a hash that has no HKDF OID is now recorded as well, such as `HKDF-SHA-1`.
+
+A strongSwan or libreswan proposal with one of the IKE groups 22 to 24 gives `FFDH-modp22`, `FFDH-modp23` or `FFDH-modp24`, and one that always adds ML-KEM gives a combiner such as `x25519-ke1_mlkem768`.
+
+A comparison with a CBOM from v13 shows these components as removed and added. Create the baseline again, and check policies that match the name `PBKDF2`.
+
+## Post-quantum dates follow the NIST transitions page
+
+The `cdx:crypto:pqc:*` properties and the `cbom-pqc` rules follow NIST's Cryptographic Algorithm Transitions page of 30 December 2026 instead of the dates of NIST IR 8547. P-256 and Ed25519 are now deprecated and are disallowed after 2027. RSA from 2048 bits, P-384 and P-521 are deprecated after 2028 and disallowed after 2032. The new property `cdx:crypto:pqc:status` states the present status, and `cdx:crypto:pqc:disallowedIn` is no longer written. The policy is still named `nist-ir-8547`. [docs/PQC_MIGRATION.md](docs/PQC_MIGRATION.md#the-nist-schedules) lists the dates.
+
+The audit reports more: the rules PQC-013, PQC-014 and PQC-015 are new, and CBC-005, PQC-006 and PQC-007 report certificates that end earlier than before. Read `cdx:crypto:pqc:disallowedAfter` where a policy read `disallowedIn`.
+
 ## Library users
 
 The first two entries are additions, and existing calls work as before. `createBom(path, { onProgress })` calls the function with the events in [docs/PROGRESS_EVENTS.md](docs/PROGRESS_EVENTS.md).
