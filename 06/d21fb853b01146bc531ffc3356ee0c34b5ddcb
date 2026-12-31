@@ -1,0 +1,19 @@
+.github/workflows/nodejs.yml
+  s_b8ccc3cd9851aa::t_74438fa1d113ab 286
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "06d21fb853b01146bc531ffc3356ee0c34b5ddcb",
+  "prompts": {},
+  "sessions": {
+    "s_b8ccc3cd9851aa": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "51918caa-5783-4bff-85f5-2b39b49e3f41",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}

@@ -1,0 +1,16 @@
+.github/workflows/nodejs.yml
+  h_0926447d100ad2 285
+.github/workflows/npm-release.yml
+  h_0926447d100ad2 126
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "b2d500683a46354d02a32d88579674c5a87fc4de",
+  "prompts": {},
+  "humans": {
+    "h_0926447d100ad2": {
+      "author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
