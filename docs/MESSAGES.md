@@ -935,6 +935,14 @@ The module names of the gems could not be collected.
 
 **What to do:** Run bundle install first and set CDXGEN_GEM_HOME or GEM_HOME.
 
+## CDX1606
+
+Ruby, PHP, Swift and other languages, warning.
+
+The installed gems hold more than {size} MiB of Ruby source, so the module names of some gems are missing.
+
+**What to do:** Set CDXGEN_GEM_HOME to a directory that holds only the gems of this project.
+
 ## CDX1631
 
 Ruby, PHP, Swift and other languages, error.

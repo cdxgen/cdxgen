@@ -113,7 +113,8 @@ Trust boundary 5: cdxgen container ←→ container host
 - SwiftPM: `swift package dump-package`, `show-dependencies`, `resolve` and the evidence build; compiler plugin flags, `-vfsoverlay` and `-sdk` read from an existing `.build` directory are dropped (on macOS the SDK path implies a plugin directory and plugin server), and the host toolchain's SDK is used instead
 - CocoaPods: `pod ipc podfile-json` and `pod ipc spec` on Ruby podspecs (JSON podspecs are read directly)
 - Rust: `cargo check` and rusi under `--deep` or `--evidence`; `cargo metadata` runs from the temporary directory with `--offline`, so the project's `.cargo/config.toml` and `rust-toolchain.toml` do not apply
-- Ruby: `bundle exec` for gem module names
+
+The constants Ruby gems define are read with `--deep` from the installed `.rb` files, whether installs are on or off. No Ruby process starts for them and nothing in the files is evaluated.
 
 The toolchain version probes for formulation also run from the temporary directory, so files such as `global.json` and `rust-toolchain.toml` cannot pick the binary, and so do the `pod spec` lookups. Tools that read without running project code still run, for example `go list` and `go mod graph`, which download modules through `GOPROXY` and, for modules the proxy does not serve, from the host the module path names. Set `GOPROXY=off` to keep such a scan offline. The `go` commands have to run inside the module and atom runs in the scanned directory, so on a host where a version manager such as asdf or mise provides `go`, or a tool atom starts such as `node`, `java`, `ruby` or `php`, a `.tool-versions` file in the project can still choose the version that starts. Scan untrusted projects on a host without such shims, or in the container image. `CDXGEN_ALLOWED_COMMANDS` is a separate allowlist that applies in any mode.
 

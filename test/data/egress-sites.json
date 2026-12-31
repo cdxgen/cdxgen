@@ -842,14 +842,6 @@
     },
     {
       "file": "lib/ecosystems/rubyutils.js",
-      "function": "collectGemModuleNames",
-      "callee": "safeSpawnSync",
-      "count": 1,
-      "sends": "none",
-      "protection": "Requires an installed gem in a local ruby process."
-    },
-    {
-      "file": "lib/ecosystems/rubyutils.js",
       "function": "enrichGemFromVersionEndpoint",
       "callee": "gatedGet",
       "count": 1,
