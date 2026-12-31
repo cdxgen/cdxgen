@@ -1,0 +1,30 @@
+docs/LESSON17.md
+  s_eada0993008eba::t_6de9fb75e5953b 78-83,116-134,185-187
+lib/inventory/licenseEnhancer.poku.js
+  s_eada0993008eba::t_6de9fb75e5953b 1-3,295-302,341-342,500-685
+lib/inventory/licenseEnhancer.js
+  s_eada0993008eba::t_699ea35e7ca03e 3-4,498-508,523,564
+  s_eada0993008eba::t_71b2ab2288a67e 495-497,509-522,524-563,565-582,584-587,638-639,642-647,690-695,790,793,812-822,852-853,869-881,883-910,934-935,938,947-954,962-967,1027,1030
+contrib/license-policy.yml
+  s_eada0993008eba::t_6de9fb75e5953b 18-25,62-68
+types/lib/inventory/licenseEnhancer.d.ts
+  s_eada0993008eba::t_699ea35e7ca03e 47-48,51
+types/lib/inventory/licenseEnhancer.d.ts.map
+  s_eada0993008eba::t_1a96a6cba93bc3 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "ec48bcda4834294f1f5770461545e4f01eeda3ea",
+  "prompts": {},
+  "sessions": {
+    "s_eada0993008eba": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "0f90c604-395e-4516-ab7c-ebf78ff91027",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
