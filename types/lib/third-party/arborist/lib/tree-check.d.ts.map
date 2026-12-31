@@ -1,1 +1,1 @@
-{"version":3,"file":"tree-check.d.ts","sourceRoot":"","sources":["../../../../../lib/third-party/arborist/lib/tree-check.js"],"names":[],"mappings":"AA+JA,QAAA,IAAI,SAAS,oBAAiB,CAAC;eAGhB,SAAS"}
+{"version":3,"file":"tree-check.d.ts","sources":["../../../../../lib/third-party/arborist/lib/tree-check.js"],"names":[],"mappings":"AA+JA,QAAA,IAAI,SAAS,oBAAiB,CAAC;AAG/B,eAAe,SAAS,CAAC"}

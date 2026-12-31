@@ -1453,9 +1453,9 @@ export declare function parseSwiftJsonTreeObject(pkgList: any[], dependenciesLis
  * @param {string} pkgFile Package.swift file
  */
 export declare function parseSwiftJsonTree(rawOutput: string, pkgFile: string): {
+    rootList?: undefined;
     pkgList?: undefined;
     dependenciesList?: undefined;
-    rootList?: undefined;
 } | {
     rootList: any[];
     pkgList: any[];
@@ -1728,9 +1728,9 @@ export declare function getPipFrozenTree(basePath: string, reqOrSetupFile: strin
  * @returns List of packages from the virtual env
  */
 export declare function getPipTreeForPackages(basePath: string, pkgList: any[], tempVenvDir: string, parentComponent: Object): {
-    dependenciesList?: undefined;
-    rootList?: undefined;
     failedPkgList?: undefined;
+    rootList?: undefined;
+    dependenciesList?: undefined;
 } | {
     failedPkgList: any[];
     rootList: {

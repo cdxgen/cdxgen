@@ -1,1 +1,1 @@
-{"version":3,"file":"version-from-tgz.d.ts","sourceRoot":"","sources":["../../../../../lib/third-party/arborist/lib/version-from-tgz.js"],"names":[],"mappings":"AAKA,QAAA,MAAM,cAAc;;;QA+BnB,CAAC;eAgBa,cAAc"}
+{"version":3,"file":"version-from-tgz.d.ts","sources":["../../../../../lib/third-party/arborist/lib/version-from-tgz.js"],"names":[],"mappings":"AAKA,QAAA,MAAM,cAAc;;;QA+BnB,CAAC;AAgBF,eAAe,cAAc,CAAC"}

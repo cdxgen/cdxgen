@@ -1,1 +1,1 @@
-{"version":3,"file":"table.d.ts","sourceRoot":"","sources":["../../../lib/helpers/table.js"],"names":[],"mappings":"AAsVA,wBAAgB,KAAK,CAAC,IAAI,KAAA,EAAE,MAAM,KAAK,UAEtC;AAED,wBAAgB,YAAY,CAAC,MAAM,KAAK;;;EAqCvC"}
+{"version":3,"file":"table.d.ts","sources":["../../../lib/helpers/table.js"],"names":[],"mappings":"AAsVA,wBAAgB,KAAK,CAAC,IAAI,KAAA,EAAE,MAAM,KAAK,UAEtC;AAED,wBAAgB,YAAY,CAAC,MAAM,KAAK;;;EAqCvC"}
