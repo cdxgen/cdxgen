@@ -1,0 +1,29 @@
+lib/ecosystems/kosi.js
+  s_ba44fc66fe0e57::t_c8365ac74f4723 2136-2138,2141
+lib/ecosystems/kosi.poku.js
+  s_ba44fc66fe0e57::t_c5709e1222a58b 2631-2647
+lib/ecosystems/rusi.js
+  s_ba44fc66fe0e57::t_6403995adef5c7 969,1234-1236,1240
+lib/ecosystems/rusi.poku.js
+  s_ba44fc66fe0e57::t_5aae647c59bd44 2239-2258,2622
+types/lib/ecosystems/kosi.d.ts.map
+  s_ba44fc66fe0e57::t_76c408060c87d6 1
+types/lib/ecosystems/rusi.d.ts.map
+  s_ba44fc66fe0e57::t_a7cb283acd450a 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "c6bcf056c30eff77a8056d7d404be9575c392282",
+  "prompts": {},
+  "sessions": {
+    "s_ba44fc66fe0e57": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a2bf2f31-7be2-4ca8-8e04-abe412c239db",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
