@@ -1,0 +1,23 @@
+ci/Dockerfile
+  s_b8ccc3cd9851aa::t_fd48b01f9af44a 63
+ci/Dockerfile-deno
+  s_b8ccc3cd9851aa::t_29db9369e6cd21 71
+ci/images/al10/Dockerfile.ruby-builder
+  s_b8ccc3cd9851aa::t_ef11ccff93696a 18
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "9068aacb3a1f0aeddf9051090ec19cf718019610",
+  "prompts": {},
+  "sessions": {
+    "s_b8ccc3cd9851aa": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "51918caa-5783-4bff-85f5-2b39b49e3f41",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
