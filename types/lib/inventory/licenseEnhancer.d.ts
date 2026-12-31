@@ -44,9 +44,11 @@ export declare function enhanceComponentLicenses(component: object, opts?: objec
  * @param {object} licenseWrapper License wrapper object
  * @param {object} policy Compliance policy
  * @param {object} opts Options
+ * @param {Set<string>} [exemptLicenses] Lower-cased license identifiers the
+ *   policy accepts for the component that carries this license
  * @returns {object} Enriched license wrapper
  */
-export declare function enrichLicenseMetadata(licenseWrapper: object, policy: object, _opts?: {}): object;
+export declare function enrichLicenseMetadata(licenseWrapper: object, policy: object, _opts?: {}, exemptLicenses?: Set<string>): object;
 /**
  * Walks a whole BOM and enhances all metadata and component licenses.
  *
