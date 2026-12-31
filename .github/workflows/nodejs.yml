@@ -59,8 +59,10 @@ jobs:
       # .nvmrc alone, and ci/Dockerfile and Dockerfile-ppc64 install their own
       # pinned Node.js, so a Node.js bump that misses any of them ships the old
       # runtime. .nvmrc is
-      # the primary runtime (images and SEA binaries); .versions/node_24 is
-      # the secondary version kept for library users and the unit-test matrix.
+      # the primary runtime (images and SEA binaries). The unit-test matrix runs
+      # on every version in .versions/node_*. Node.js 24 is not among them: up to
+      # 24.24.0 it can hang in process.exit()
+      # (https://github.com/nodejs/node/issues/67596).
       - name: Check Node.js pins agree
         run: |
           NVMRC=$(tr -d '[:space:]' < .nvmrc)
