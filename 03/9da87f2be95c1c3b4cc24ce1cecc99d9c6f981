@@ -1,0 +1,37 @@
+lib/cli/gradleBesideMaven.poku.js
+  s_ba44fc66fe0e57::t_b20648d547e368 1-158
+lib/cli/jvmBom.js
+  s_ba44fc66fe0e57::t_920b6761ab8b64 792-831,1829-1833,1878,1902,1916-1917,1921,1991,2373
+lib/ecosystems/gradleutils.js
+  s_ba44fc66fe0e57::t_0ace4291466da0 2522-2523,2574-2592
+lib/ecosystems/gradleutils.poku.js
+  s_ba44fc66fe0e57::t_357ca35fda9799 1523-1545
+types/lib/cli/jvmBom.d.ts.map
+  s_c1b11fddc12938::t_0f0f0adadb2014 1
+types/lib/ecosystems/gradleutils.d.ts.map
+  s_c1b11fddc12938::t_090b9cc701d186 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "039da87f2be95c1c3b4cc24ce1cecc99d9c6f981",
+  "prompts": {},
+  "sessions": {
+    "s_ba44fc66fe0e57": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a2bf2f31-7be2-4ca8-8e04-abe412c239db",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    },
+    "s_c1b11fddc12938": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e52f31a8-cedb-4b40-b777-87d6e861abaf",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}

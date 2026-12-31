@@ -1,0 +1,19 @@
+.github/workflows/repotests.yml
+  s_f08f2bd97cbd85::t_dac031f8009632 105,1813
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "30e42c72c585e87d127c794c5802b35c84823b62",
+  "prompts": {},
+  "sessions": {
+    "s_f08f2bd97cbd85": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ba2a4e75-e1ec-4887-8869-30e641977bd4",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
