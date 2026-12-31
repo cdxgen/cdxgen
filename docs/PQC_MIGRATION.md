@@ -2,9 +2,12 @@
 
 This guide walks the six actions of the NSA advisory *Immediate Actions to
 Push Toward Post-Quantum* (2 December 2026, PP-26-4956) [1] with cdxgen
-commands. NIST IR 8547 (final, 27 October 2026) deprecates every
-quantum-vulnerable public-key algorithm after 2030 and disallows it after
-2035, at every key size [2]. Every command below was run as written against
+commands. The dates come from NIST's *Cryptographic Algorithm Transitions*
+page (last updated 30 December 2026) [2], which supersedes the transition
+dates of NIST IR 8547 and SP 800-131A. Elliptic curves under 384 bits,
+including P-256 and Ed25519, are deprecated now and disallowed after 2027; the
+other quantum-vulnerable public-key algorithms are deprecated after 2028 and
+planned to be disallowed after 2032. Every command below was run as written against
 the fixtures in `test/data/cbom-infra`, `test/data/cbom-protocol-config`
 and `test/data/cbom-key-material`.
 
@@ -14,9 +17,49 @@ why key establishment migrates before signatures. A **hybrid key exchange**
 (X25519MLKEM768) combines a classical curve with ML-KEM so the session is
 safe if either half holds. **ML-KEM** (FIPS 203) replaces key transport and
 finite-field DH; **ML-DSA** (FIPS 204) and **SLH-DSA** (FIPS 205) replace
-RSA/ECDSA/EdDSA signatures. **CNSA 2.0** is stricter than IR 8547 (ML-KEM-1024,
+RSA/ECDSA/EdDSA signatures. **CNSA 2.0** allows fewer algorithms than NIST does (ML-KEM-1024,
 ML-DSA-87, AES-256, SHA-384/512 only); cdxgen records both
-(`cdx:crypto:pqc:class` for IR 8547, `cdx:crypto:cnsa:status` for CNSA).
+(`cdx:crypto:pqc:*` for the NIST transition, `cdx:crypto:cnsa:status` for CNSA).
+
+## The NIST schedules
+
+cdxgen writes the schedule of each classified asset as
+`cdx:crypto:pqc:status`, `cdx:crypto:pqc:deprecatedAfter` and
+`cdx:crypto:pqc:disallowedAfter`. A year means "after 31 December" of that
+year. When more than one row applies, the first one in the table wins.
+
+| Algorithms | Status now | Deprecated after | Disallowed after |
+| --- | --- | --- | --- |
+| RSA and finite-field keys under 2048 bits, curves under 224 bits, DSA and ANS X9.31 signing, SHA-1 signatures, finite-field groups with FIPS 186-type parameters (IKE groups 22 to 24), RSA key transport with PKCS #1 v1.5 or no padding | disallowed | | |
+| Curves under 384 bits: P-224, P-256, K-233, B-233, K-283, B-283, Ed25519; by inference X25519, secp256k1, SM2 and brainpool curves of 224 to 320 bits | deprecated | | 2027 |
+| SHA-1 outside signatures; SHA-224, SHA-512/224 and SHA3-224, and signatures over them; HMAC, key derivation and random bit generators built on any of the four | deprecated | | 2030 |
+| K-409, B-409, K-571, B-571 | deprecated | | 2032 (planned) |
+| RSA, and finite-field DH and MQV with safe-prime groups, at 2048 bits or more; P-384, P-521, Ed448; by inference X448 and brainpool curves of 384 and 512 bits | acceptable | 2028 | 2032 (planned) |
+
+NIST describes the 2032 date as planned: after it, quantum-vulnerable
+public-key algorithms "are planned to be generally disallowed". Every status
+is the one for new protection, such as signing, encrypting or agreeing on a
+key. Legacy use remains after an algorithm is disallowed: old signatures may
+still be verified, old keys recomputed and old data decrypted, when the
+protection was applied while the algorithm was allowed. An algorithm can also
+stay as one half of a hybrid.
+
+The curves marked "by inference" are not named on the NIST page. cdxgen places
+them by size, following the page's statement that a non-NIST ECDSA curve it
+permits takes the status of its security strength. For X25519 a stricter
+reading exists: another row of the page disallows elliptic-curve Diffie-Hellman
+that does not conform to SP 800-56A, without naming a curve, and X25519 may
+fall under it. cdxgen gives X25519 the dates of P-256. MD2, MD4 and MD5 signatures
+are not named there either, and cdxgen treats them like SHA-1 signatures. An
+asset that states no curve or key size gets the last row; for an elliptic-curve
+asset, `cdx:crypto:pqc:transition` then says that a curve under 384 bits is
+deprecated now and disallowed after 2027. The page also dates HMAC and KMAC keys shorter than 128 bits,
+which cdxgen does not assess.
+
+The audit profile that follows these dates is still named `nist-ir-8547`, so
+that existing commands and policies keep working. IR 8547 [3] remains the
+reference for what the page does not cover, such as the approval of hybrid key
+establishment (section 3.2.1) and the collision strength of hash functions.
 
 ## 1. Inventory everything
 
@@ -67,9 +110,12 @@ library default table (`data/tls-key-exchange-defaults.json`, OpenSSL 3.5,
 Go 1.24, Node 22.20/24.5, NSS 3.118 and more negotiate X25519MLKEM768 by
 default), the configured group list, and a traced handshake
 (`tracebom --trace-crypto`). A classical key inside a hybrid combiner does
-not fire PQC-001: IR 8547 section 3.2.1 approves a composite with one
+not fire PQC-001, PQC-013 or PQC-015: IR 8547 section 3.2.1 approves a composite with one
 approved input, and the constituent is marked
-`cdx:crypto:pqc:hybridConstituent`.
+`cdx:crypto:pqc:hybridConstituent`. The mark also covers a classical signature
+that is only used beside ML-DSA, SLH-DSA or a stateful hash-based signature, and
+an IKE proposal that always adds ML-KEM: `x25519-ke1_mlkem768` is recorded as a
+combiner of that name with its two halves.
 
 For a server that uses the system's OpenSSL (nginx, Apache, HAProxy,
 OpenVPN) the effective fact of its configuration file is the first of these
@@ -126,7 +172,12 @@ keys linked to the repositories they sign, and Sigstore bundles with their
 transparency-log entry. `CDXGEN_KEYSTORE_PASSWORDS` (comma separated,
 environment only, never logged or written to the BOM) opens keystores the
 default passwords do not. PQC-008 reports repository keys that must rotate;
-PQC-007 reports certificates and keys valid past the 2030 deprecation.
+PQC-006 and PQC-007 report certificates and keys that outlive their NIST date:
+those still valid in 2028 when the key they hold, or the known issuer key, is on
+a curve under 384 bits, and those still valid in 2029 otherwise. A key NIST
+disallows today, such as RSA-1024 or P-192, is reported as long as its
+certificate is valid. CBC-005
+reports a classical CA certificate still valid in 2033.
 
 ## 5. Update software and remove classical defaults
 
@@ -152,7 +203,9 @@ stdlib no module derived, such as a Go binary in an image).
 `cdx:crypto:tls:hybridPqFrom` does the same for TLS stacks, and
 `cdx:crypto:ssh:hybridPqFrom` for SSH implementations: an OpenSSH below 9.0
 moves to 9.0, the first release whose default key exchange is the hybrid
-sntrup761x25519-sha512@openssh.com. An OpenSSH package inside a container
+sntrup761x25519-sha512@openssh.com. NIST has approved neither half of that
+hybrid, so an organisation that follows NIST should configure
+mlkem768x25519-sha256 instead; PQC-009 accepts both. An OpenSSH package inside a container
 moves the base image, and the view's step says so: "move the base image
 openssl-fixture:3.0 to one that ships openssl 3.5.0 or later" for a classical
 OpenSSL 3.0, or the same shape for an OpenSSH 8.9 image with openssh-server
@@ -168,6 +221,19 @@ container subject's name when none was recorded. An SSH implementation with a cl
 of the `.pqc` view beside the libraries that are not ready, and
 `cdx-audit --report markdown` groups the `cbom-pqc` findings under
 the same actions.
+Three rules of the update action report algorithms rather than libraries.
+PQC-013 (medium) reports a curve under 384 bits, which is deprecated now and
+disallowed after 2027. P-384 is only an interim step, because it is deprecated
+after 2028, so prefer ML-KEM-768 for key establishment and ML-DSA-65 for
+signatures where the peers support them. PQC-014 (low) reports hashes, MACs and
+key derivation that lose NIST approval after 2030, such as SHA-224 and
+HMAC-SHA-1; plain SHA-1 is reported by CBS-001. PQC-015 (medium) reports the
+algorithms NIST disallows today, such as RSA-1024, P-192, DSA and IKE groups 22
+to 24. PQC-013 and PQC-015 leave out key establishment in a project that uses
+TLS, DTLS or QUIC, which PQC-001 reports. When the `cbom` category runs as well,
+one component may have a finding from PQC-015 and one from CBS-001, CBS-003,
+CBS-005 or CBS-006.
+
 The audit
 mitigations render the concrete step: the version to move to, the
 configuration line to change, or the replacement API and runtime.
@@ -181,7 +247,7 @@ post-quantum key exchange is off; the change applies whatever go line the
 main module declares, and GODEBUG `tlsdemote256ecc=0` restores the
 previous order. The Go team published the reasoning and the numbers in
 *Go, 256-bit ECC, and Post-Quantum Cryptography* (17 December 2026)
-[4]. A cdxgen BOM shows the order a binary or module runs with as
+[5]. A cdxgen BOM shows the order a binary or module runs with as
 `cdx:crypto:tls:defaultGroups` and names the setting that moved it in
 `cdx:crypto:tls:defaultOverride` (`godebug:tlsdemote256ecc=0`), decided
 from the toolchain (`cdx:go:buildVersion` on a binary,
@@ -273,11 +339,13 @@ signature OID that has no name as CBC-007 (unrecognised algorithm).
 1. NSA, *Immediate Actions to Push Toward Post-Quantum*, PP-26-4956,
    2 December 2026.
    <https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF>
-2. NIST IR 8547, *Transition to Post-Quantum Cryptography Standards*,
+2. NIST, *Cryptographic Algorithm Transitions*, last updated 30 December 2026.
+   <https://csrc.nist.gov/projects/crypto-transitions/timelines>
+3. NIST IR 8547, *Transition to Post-Quantum Cryptography Standards*,
    final 27 October 2026.
    <https://csrc.nist.gov/pubs/ir/8547/final>
-3. IETF RFC 10024 (hybrid ML-KEM TLS key establishment), RFC 9881
+4. IETF RFC 10024 (hybrid ML-KEM TLS key establishment), RFC 9881
    (HashML-DSA restrictions), FIPS 203/204/205.
-4. Filippo Valsorda and Neal Patel, *Go, 256-bit ECC, and Post-Quantum
+5. Filippo Valsorda and Neal Patel, *Go, 256-bit ECC, and Post-Quantum
    Cryptography*, The Go Blog, 17 December 2026.
    <https://go.dev/blog/go-256ecc-pqc>

@@ -37,7 +37,7 @@
   },
   "namedGroups": {
     "$comment": "Group names a component may state as its parameter set, with the prime length each RFC assigns.",
-    "source": "RFC 7919 appendix A (ffdhe groups), RFC 2409 sections 6.1 and 6.2 (modp1 and modp2), RFC 3526 section 2 (modp5) and sections 3 to 7 (modp14 to modp18)",
+    "source": "RFC 7919 appendix A (ffdhe groups), RFC 2409 sections 6.1 and 6.2 (modp1 and modp2), RFC 3526 section 2 (modp5) and sections 3 to 7 (modp14 to modp18), RFC 5114 sections 2.1 to 2.3 (modp22 to modp24)",
     "ffdhe2048": 2048,
     "ffdhe3072": 3072,
     "ffdhe4096": 4096,
@@ -50,6 +50,9 @@
     "modp15": 3072,
     "modp16": 4096,
     "modp17": 6144,
-    "modp18": 8192
+    "modp18": 8192,
+    "modp22": 1024,
+    "modp23": 2048,
+    "modp24": 2048
   }
 }

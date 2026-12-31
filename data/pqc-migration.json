@@ -1,10 +1,12 @@
 {
-  "$comment": "Post-quantum migration facts for cryptographic assets (cdxgen/cdxgen#4592). Each class cites the table or section its dates and members come from: NIST IR 8547 (final, October 2026), https://csrc.nist.gov/pubs/ir/8547/final, and, for DSA, FIPS 186-5. lib/inventory/pqcMigration.js classifies an asset by algorithmFamily, then OID, then normalised name (lower case, letters and digits only), and turns the class into a risks.risks[] entry. The likelihood and impact levels are cdxgen's fixed rating per class, not values from the IR; docs/CDX_CONVERT.md (CycloneDX 2.0, post-quantum migration risks) documents them, and docs/CUSTOM_PROPERTIES.md the cdx:crypto:pqc:* properties.",
+  "$comment": "Migration facts for cryptographic assets (cdxgen/cdxgen#4592). The statuses and dates come from the NIST Cryptographic Algorithm Transitions page, whose catalog supersedes the transition guidelines of SP 800-131A and NIST IR 8547. A class says what an asset is and lists its members by algorithm family, OID and normalised name (lower case, letters and digits only). A schedule says when NIST moves it, and depends on the class, the curve, the group and the signature digest. lib/inventory/pqcMigration.js classifies an asset, gives it the first schedule of `schedules` that applies, and writes both as cdx:crypto:pqc:* properties and as a risks.risks[] entry. The likelihood and impact levels are cdxgen's fixed rating per class, not values from NIST; docs/CDX_CONVERT.md (CycloneDX 2.0, post-quantum migration risks) documents them, and docs/CUSTOM_PROPERTIES.md the properties. lib/inventory/pqcMigration.poku.js compares the schedules with the catalog in test/data/nist-crypto-transitions.",
   "source": {
-    "document": "NIST IR 8547 (final, October 2026)",
-    "url": "https://csrc.nist.gov/pubs/ir/8547/final"
+    "document": "NIST Cryptographic Algorithm Transitions, catalog version 0.1.0 (last updated 30 December 2026)",
+    "url": "https://csrc.nist.gov/projects/crypto-transitions/timelines",
+    "catalogVersion": "0.1.0",
+    "lastUpdated": "2026-12-30"
   },
-  "$excludedNote": "Not classified, because IR 8547 Tables 2 and 4 do not list them: RSAES-PKCS1 (SP 800-56B specifies RSA key transport with OAEP and KTS, not PKCS #1 v1.5 encryption) and X3DH (a Signal protocol, not an SP 800-56A scheme). Quantum-safe per IR 8547 Tables 3 and 5-8, so no risk: ML-DSA, SLH-DSA, LMS/HSS, XMSS, ML-KEM, AES, Ascon, and SHA-2/SHA-3 members with at least 128 bits of collision strength.",
+  "$excludedNote": "Not classified: X3DH (a Signal protocol, not an SP 800-56A scheme) and HMAC-MD5, neither of which the catalog lists. ML-DSA, SLH-DSA, LMS/HSS, XMSS, ML-KEM, AES, Ascon, and the SHA-2 and SHA-3 members with at least 128 bits of collision strength are acceptable with no end date, so they carry no risk.",
   "unclassifiedPrimitives": [
     "combiner"
   ],
@@ -23,7 +25,7 @@
     "HKDF"
   ],
   "minimumKeySizes": {
-    "$comment": "Smallest key size per key family with the 112 bits of classical security strength that IR 8547 Table 2 (ECDSA, RSA) and Table 4 (finite-field and elliptic-curve DH and MQV, RSA) list as the approved parameters. Key sizes for 112 bits: SP 800-57 Part 1 Rev. 5 Table 2 (RSA k = 2048, FFC L = 2048, ECC f = 224).",
+    "$comment": "Smallest key size per key family that the catalog does not disallow for new protection: a 2048-bit RSA modulus or finite-field prime, and a curve whose subgroup order has 224 bits. They are the key sizes with 112 bits of classical security strength in SP 800-57 Part 1 Rev. 5 Table 2.",
     "rsa": 2048,
     "ff": 2048,
     "ec": 224
@@ -36,15 +38,154 @@
     "ffdhe6144": 6144,
     "ffdhe8192": 8192
   },
+  "impliedCurves": {
+    "$comment": "The curve an algorithm runs on when its OID or name fixes it. A name part is looked for in the normalised name. An ecdsa-with-SHA* OID states a digest and no curve, so it is not listed.",
+    "oids": {
+      "1.3.101.110": "other/Curve25519",
+      "1.3.101.111": "other/Curve448",
+      "1.3.101.112": "other/Ed25519",
+      "1.3.101.113": "other/Ed448",
+      "1.2.156.10197.1.501": "oscaa/SM2"
+    },
+    "nameParts": {
+      "25519": "other/Curve25519",
+      "ed448": "other/Ed448",
+      "x448": "other/Curve448",
+      "curve448": "other/Curve448",
+      "sm2": "oscaa/SM2"
+    }
+  },
+  "$schedulesNote": "The schedules are ordered from the strictest to the least strict, and the first one that applies to an asset is used. A schedule applies when one member of appliesTo matches: classes (the class of the asset), signatureDigests (a signature class with that digest), algorithmFamilies and names (the algorithm itself), groups (a finite-field group), curveBits (the bit length of the curve's subgroup order, both ends included), curves (CycloneDX curve names) and unknownCurve (an elliptic-curve algorithm that states no curve). status is the status for new protection on the catalog date. deprecatedAfter and disallowedAfter mean after 31 December of that year. validityCutoff is the first moment at which a certificate or key on the schedule outlives its next change of status. For the disallowed schedule it is the catalog date, because no change is left to wait for.",
+  "schedules": [
+    {
+      "id": "disallowed",
+      "status": "disallowed",
+      "validityCutoff": "2026-12-30T00:00:00Z",
+      "transition": "Disallowed for new protection",
+      "source": "The catalog disallows RSA and finite-field sizes under 2048 bits, curves under 224 bits, DSA and ANS X9.31 signing, SHA-1 for signing, FIPS 186-type domain parameters, and RSA key establishment that does not conform to SP 800-56B. The catalog does not name MD2, MD4 or MD5: cdxgen treats signatures with them as disallowed, because NIST never approved these digests",
+      "appliesTo": {
+        "classes": [
+          "below-minimum-strength",
+          "dsa-generation-not-approved",
+          "key-transport-not-approved"
+        ],
+        "signatureDigests": [
+          "md2",
+          "md4",
+          "md5",
+          "sha1"
+        ],
+        "algorithmFamilies": [
+          "RSA-X931"
+        ],
+        "names": [
+          "rsax931"
+        ],
+        "groups": [
+          "modp1024s160",
+          "modp2048s224",
+          "modp2048s256",
+          "modp22",
+          "modp23",
+          "modp24",
+          "dh22",
+          "dh23",
+          "dh24"
+        ]
+      }
+    },
+    {
+      "id": "curve-under-384",
+      "status": "deprecated",
+      "disallowedAfter": "2027",
+      "validityCutoff": "2028-01-01T00:00:00Z",
+      "transition": "Deprecated now; disallowed after 2027",
+      "source": "The catalog deprecates P-224, P-256, K-233, B-233, K-283, B-283 and Ed25519 and disallows them after 2027. For any other curve of 224 to 383 bits (X25519, secp256k1, the brainpool curves up to 320 bits, SM2) this is cdxgen's inference from the curve size: the catalog does not name those curves, and says of ECDSA that a curve meeting FIPS 140 IG Annex C.A takes the status of its security strength. The catalog also has a row that disallows elliptic-curve Diffie-Hellman that does not conform to SP 800-56A. That row names no curve, and a stricter reading would put X25519 there",
+      "appliesTo": {
+        "curveBits": {
+          "min": 224,
+          "max": 383
+        }
+      }
+    },
+    {
+      "id": "hash-112-bit",
+      "status": "deprecated",
+      "disallowedAfter": "2030",
+      "transition": "Deprecated now; disallowed after 2030",
+      "source": "The catalog deprecates SHA-1 outside signatures, SHA-224, SHA-512/224 and SHA3-224, and the HMACs, key derivation functions and random bit generators built on them, and disallows them after 2030",
+      "appliesTo": {
+        "classes": [
+          "hash-sha1",
+          "symmetric-112-bit",
+          "legacy-hash-construction"
+        ],
+        "signatureDigests": [
+          "sha224",
+          "sha512224",
+          "sha3224"
+        ]
+      }
+    },
+    {
+      "id": "binary-curve-384-up",
+      "status": "deprecated",
+      "disallowedAfter": "2032",
+      "transition": "Deprecated now; disallowed after 2032",
+      "source": "The catalog deprecates the binary curves K-409, B-409, K-571 and B-571 and disallows them from 2033",
+      "appliesTo": {
+        "curves": [
+          "nist/K-409",
+          "nist/B-409",
+          "nist/K-571",
+          "nist/B-571",
+          "secg/sect409k1",
+          "secg/sect409r1",
+          "secg/sect571k1",
+          "secg/sect571r1",
+          "x963/ansit409k1",
+          "x963/ansit409r1",
+          "x963/ansit571k1",
+          "x963/ansit571r1",
+          "x962/c2tnb431r1"
+        ]
+      }
+    },
+    {
+      "id": "quantum-vulnerable-unknown-curve",
+      "status": "acceptable",
+      "deprecatedAfter": "2028",
+      "disallowedAfter": "2032",
+      "validityCutoff": "2029-01-01T00:00:00Z",
+      "transition": "Acceptable now; deprecated after 2028; disallowed after 2032. No curve is stated: a curve under 384 bits is deprecated now and disallowed after 2027",
+      "source": "The dates are those of P-384 and P-521, because the asset does not state its curve",
+      "appliesTo": {
+        "unknownCurve": true
+      }
+    },
+    {
+      "id": "quantum-vulnerable",
+      "status": "acceptable",
+      "deprecatedAfter": "2028",
+      "disallowedAfter": "2032",
+      "validityCutoff": "2029-01-01T00:00:00Z",
+      "transition": "Acceptable now; deprecated after 2028; disallowed after 2032",
+      "source": "The catalog accepts RSA and safe-prime finite-field sizes of at least 2048 bits, P-384, P-521 and Ed448, deprecates them after 2028 and disallows them from 2033. For X448, brainpool curves of 384 and 512 bits and any other curve of that size this is cdxgen's inference from the curve size",
+      "appliesTo": {
+        "classes": [
+          "quantum-vulnerable-signature",
+          "quantum-vulnerable-key-establishment",
+          "quantum-vulnerable-public-key"
+        ]
+      }
+    }
+  ],
   "classes": {
     "quantum-vulnerable-signature": {
-      "source": "NIST IR 8547 Table 2 (quantum-vulnerable digital signature algorithms): ECDSA and RSA at >= 112 bits, EdDSA at >= 128 bits of classical security strength [FIPS186]; the SM2 rows are not in Table 2 but section 4.1.1 governs them all the same: a public-key signature over a pre-quantum public key is deprecated after 2030 and disallowed after 2035",
-      "transition": "Deprecated after 2030; disallowed after 2035",
-      "deprecatedAfter": "2030",
-      "disallowedAfter": "2035",
+      "source": "Digital signatures: RSASSA-PKCS1-v1_5, RSASSA-PSS, RSA (ANS X9.31), ECDSA and EdDSA",
       "riskName": "Post-quantum migration",
-      "statement": "This digital signature algorithm is quantum-vulnerable; NIST IR 8547 (Table 2, and section 4.1.1 for the schemes no table row names) deprecates it after 2030 and disallows it after 2035.",
-      "rationale": "{algorithm} is a quantum-vulnerable digital signature algorithm: NIST IR 8547 Table 2 lists it, or section 4.1.1 governs it, and either way it is deprecated after 2030 and disallowed after 2035.",
+      "statement": "This digital signature algorithm is quantum-vulnerable. NIST status for new signatures: {transition}.",
+      "rationale": "{algorithm} is a quantum-vulnerable digital signature algorithm. NIST status for new signatures: {transition}.",
       "likelihood": "high",
       "impact": "major",
       "families": {
@@ -91,17 +232,17 @@
         "ed448": null,
         "rsapss": "rsa",
         "rsassapss": "rsa",
-        "rsassapkcs1": "rsa"
+        "rsassapkcs1": "rsa",
+        "rsax931": "rsa",
+        "sm2withsm3": "ec",
+        "sm3withsm2": "ec"
       }
     },
     "quantum-vulnerable-key-establishment": {
-      "source": "NIST IR 8547 Table 4 (quantum-vulnerable key-establishment schemes): finite-field DH and MQV, elliptic-curve DH and MQV [SP80056A] and RSA [SP80056B], at >= 112 bits of classical security strength",
-      "transition": "Deprecated after 2030; disallowed after 2035",
-      "deprecatedAfter": "2030",
-      "disallowedAfter": "2035",
+      "source": "Key establishment: finite-field DH and MQV, ECDH and ECMQV, and RSA key establishment of SP 800-56B",
       "riskName": "Post-quantum migration",
-      "statement": "This key-establishment scheme is quantum-vulnerable; NIST IR 8547 Table 4 deprecates it after 2030 and disallows it after 2035.",
-      "rationale": "{algorithm} is a quantum-vulnerable key-establishment scheme listed in NIST IR 8547 Table 4: deprecated after 2030, disallowed after 2035.",
+      "statement": "This key-establishment scheme is quantum-vulnerable. NIST status for establishing new keys: {transition}.",
+      "rationale": "{algorithm} is a quantum-vulnerable key-establishment scheme. NIST status for establishing new keys: {transition}.",
       "likelihood": "high",
       "impact": "major",
       "families": {
@@ -133,17 +274,39 @@
         "ffdhe3072": "ff",
         "ffdhe4096": "ff",
         "ffdhe6144": "ff",
-        "ffdhe8192": "ff"
+        "ffdhe8192": "ff",
+        "modp1": "ff",
+        "modp2": "ff",
+        "modp5": "ff",
+        "modp14": "ff",
+        "modp15": "ff",
+        "modp16": "ff",
+        "modp17": "ff",
+        "modp18": "ff",
+        "modp768": "ff",
+        "modp1024": "ff",
+        "modp1536": "ff",
+        "modp2048": "ff",
+        "modp3072": "ff",
+        "modp4096": "ff",
+        "modp6144": "ff",
+        "modp8192": "ff",
+        "modp1024s160": "ff",
+        "modp2048s224": "ff",
+        "modp2048s256": "ff",
+        "modp22": "ff",
+        "modp23": "ff",
+        "modp24": "ff",
+        "dh22": "ff",
+        "dh23": "ff",
+        "dh24": "ff"
       }
     },
     "quantum-vulnerable-public-key": {
-      "source": "NIST IR 8547 Table 2 (ECDSA, RSA [FIPS186]) and Table 4 (elliptic-curve DH and MQV [SP80056A], RSA [SP80056B]): the key algorithm alone does not say which use applies, and both tables give the same transition",
-      "transition": "Deprecated after 2030; disallowed after 2035",
-      "deprecatedAfter": "2030",
-      "disallowedAfter": "2035",
+      "source": "Digital signatures and Key establishment: the key algorithm alone does not say which use applies, and the catalog gives both the same dates for one curve or key size",
       "riskName": "Post-quantum migration",
-      "statement": "This public-key algorithm is quantum-vulnerable whether it signs (NIST IR 8547 Table 2) or establishes keys (Table 4); both tables deprecate it after 2030 and disallow it after 2035.",
-      "rationale": "{algorithm} is a quantum-vulnerable public-key algorithm listed in NIST IR 8547 Table 2 and Table 4: deprecated after 2030, disallowed after 2035.",
+      "statement": "This public-key algorithm is quantum-vulnerable whether it signs or establishes keys. NIST status for both uses: {transition}.",
+      "rationale": "{algorithm} is a quantum-vulnerable public-key algorithm. NIST status for signing and for establishing new keys: {transition}.",
       "likelihood": "high",
       "impact": "major",
       "families": {},
@@ -156,25 +319,47 @@
         "rsaencryption": "rsa",
         "ec": "ec",
         "ecpublickey": "ec",
-        "idecpublickey": "ec"
+        "idecpublickey": "ec",
+        "sm2": "ec"
+      }
+    },
+    "key-transport-not-approved": {
+      "source": "Key establishment: RSA key establishment not conforming to SP 800-56B, for which the catalog gives RSAES-PKCS1-v1_5 as the common case",
+      "riskName": "Key transport not approved",
+      "statement": "This RSA key transport does not conform to SP 800-56B, and it is quantum-vulnerable. NIST status for establishing new keys: {transition}.",
+      "rationale": "{algorithm} transports keys with PKCS #1 v1.5 encryption or with no padding, which SP 800-56B does not specify. NIST status for establishing new keys: {transition}; recovering keys that were transported earlier is legacy use.",
+      "likelihood": "high",
+      "impact": "major",
+      "$encryptionNote": "An rsaEncryption algorithm belongs to this class when its primitive is `primitive` and one of its cdx:crypto:padding values is in `paddings`.",
+      "encryption": {
+        "primitive": "pke",
+        "paddings": [
+          "pkcs1v15",
+          "raw"
+        ]
+      },
+      "families": {
+        "RSAES-PKCS1": "rsa"
+      },
+      "oids": {},
+      "names": {
+        "rsaecbpkcs1padding": "rsa",
+        "rsa15": "rsa"
       }
     },
     "below-minimum-strength": {
-      "source": "NIST IR 8547 Table 2 and Table 4 list only parameters with >= 112 bits of classical security strength; key sizes per SP 800-57 Part 1 Rev. 5 Table 2",
-      "transition": "Below the minimum strength of the currently approved parameters in NIST IR 8547 Table 2 and Table 4",
+      "source": "Digital signatures and Key establishment: RSA moduli and finite-field primes under 2048 bits, and curves under 224 bits; 112 bits of classical security strength per SP 800-57 Part 1 Rev. 5 Table 2",
       "riskName": "Key below the approved strength",
-      "statement": "This key is below the 112 bits of classical security strength that NIST IR 8547 Tables 2 and 4 list for the currently approved quantum-vulnerable public-key algorithms.",
-      "rationale": "{algorithm} uses a {size}-bit key, below the {minimum}-bit minimum (112 bits of classical security strength) of the parameters NIST IR 8547 Table 2 and Table 4 list.",
+      "statement": "This key is below the 112 bits of classical security strength that NIST requires of a public-key algorithm. NIST status for new protection: {transition}.",
+      "rationale": "{algorithm} uses a {size}-bit key, below the {minimum}-bit minimum (112 bits of classical security strength). NIST status for new protection: {transition}.",
       "likelihood": "very-high",
       "impact": "major"
     },
     "hash-sha1": {
-      "source": "NIST IR 8547 Table 8 (hash functions and XOFs), footnote 4",
-      "transition": "Currently deprecated for all remaining technical applications; disallowed for use in FIPS-validated cryptographic modules after 2030",
-      "disallowedAfter": "2030",
+      "source": "Hash functions and XOFs: SHA-1, other protection",
       "riskName": "Deprecated hash function",
-      "statement": "SHA-1 is currently deprecated for all remaining technical applications and will be disallowed for use in FIPS-validated cryptographic modules after 2030 (NIST IR 8547 Table 8, footnote 4).",
-      "rationale": "{algorithm} is SHA-1, whose collision security strength is below 80 bits (NIST IR 8547 Table 8); it is currently deprecated and disallowed in FIPS-validated modules after 2030.",
+      "statement": "SHA-1 is a deprecated hash function. NIST status outside signatures: {transition}. NIST already disallows it for signing.",
+      "rationale": "{algorithm} is SHA-1, whose collision security strength is below 80 bits. NIST status outside signatures: {transition}. NIST already disallows it for signing.",
       "likelihood": "high",
       "impact": "moderate",
       "families": {
@@ -188,12 +373,10 @@
       }
     },
     "symmetric-112-bit": {
-      "source": "NIST IR 8547 Section 4.1.3 and Table 8: SHA-224, SHA-512/224 and SHA3-224 have 112 bits of collision security strength",
-      "transition": "Disallowed in 2030",
-      "disallowedIn": "2030",
+      "source": "Hash functions and XOFs: SHA-224, SHA-512/224 and SHA3-224, signing and other protection",
       "riskName": "112-bit security strength",
-      "statement": "This algorithm provides 112 bits of security; NIST IR 8547 section 4.1.3 says NIST's symmetric standards at the 112-bit security level will be disallowed in 2030.",
-      "rationale": "{algorithm} has 112 bits of collision security strength (NIST IR 8547 Table 8); section 4.1.3 says the 112-bit symmetric standards will be disallowed in 2030.",
+      "statement": "This hash function provides 112 bits of collision security strength. NIST status for new protection: {transition}.",
+      "rationale": "{algorithm} has 112 bits of collision security strength. NIST status for new protection: {transition}.",
       "likelihood": "medium",
       "impact": "moderate",
       "families": {},
@@ -205,16 +388,65 @@
       "names": {
         "sha224": null,
         "sha512224": null,
-        "sha3224": null
+        "sha3224": null,
+        "sha2224": null
       }
     },
+    "legacy-hash-construction": {
+      "source": "Message authentication, Key derivation and Random bit generation: HMAC, PBKDF, the SP 800-108 and SP 800-56C key derivation functions, Hash_DRBG and HMAC_DRBG with SHA-1, SHA-224, SHA-512/224 or SHA3-224. HKDF is an HMAC-based two-step key derivation of SP 800-56C",
+      "riskName": "Construction on a deprecated hash function",
+      "statement": "This message authentication code, key derivation function or random bit generator is built on a hash function that NIST deprecates. NIST status for new protection: {transition}.",
+      "rationale": "{algorithm} is built on SHA-1 or on a hash function with 224 bits of output. NIST status for new protection: {transition}.",
+      "likelihood": "medium",
+      "impact": "moderate",
+      "$constructionNote": "An asset belongs to this class when its family is in `families` or its normalised name contains one of `nameParts`, and its name or parameter set states one of `digests`. PBKDF2 or HMAC with no stated digest is not classified.",
+      "construction": {
+        "families": [
+          "HMAC",
+          "HKDF",
+          "PBKDF2",
+          "Hash_DRBG",
+          "HMAC_DRBG",
+          "SP800-108"
+        ],
+        "nameParts": [
+          "hmac",
+          "hkdf",
+          "pbkdf2",
+          "hashdrbg",
+          "sp800108",
+          "sp80056c",
+          "kbkdf",
+          "sskdf",
+          "concatkdf",
+          "onestepkdf",
+          "onestepkdm",
+          "twostepkdf",
+          "twostepkdm"
+        ],
+        "digests": [
+          "sha1",
+          "sha224",
+          "sha512224",
+          "sha3224"
+        ]
+      },
+      "families": {},
+      "oids": {
+        "1.2.840.113549.2.7": null,
+        "1.2.840.113549.2.8": null,
+        "1.2.840.113549.2.12": null,
+        "2.16.840.1.101.3.4.2.13": null,
+        "1.3.6.1.5.5.8.1.2": null
+      },
+      "names": {}
+    },
     "dsa-generation-not-approved": {
-      "source": "FIPS 186-5 (February 2023), section 4 (The Digital Signature Algorithm) and Appendix E: DSA is no longer approved for digital signature generation and may be used to verify signatures generated prior to the implementation date of FIPS 186-5; NIST IR 8547 Table 2 does not list it",
+      "source": "Digital signatures: DSA signing; FIPS 186-5 (February 2023), section 4, no longer approves DSA for signature generation",
       "url": "https://csrc.nist.gov/pubs/fips/186-5/final",
-      "transition": "No longer approved for digital signature generation; may be used only to verify signatures generated prior to the implementation date of FIPS 186-5",
       "riskName": "Signature algorithm no longer approved",
-      "statement": "FIPS 186-5 no longer approves DSA for digital signature generation; DSA may be used only to verify signatures generated prior to the implementation date of FIPS 186-5 (section 4).",
-      "rationale": "{algorithm} is DSA, which FIPS 186-5 (section 4) no longer approves for digital signature generation; it may be used only to verify signatures generated prior to the implementation date of FIPS 186-5.",
+      "statement": "DSA is no longer approved for digital signature generation (FIPS 186-5, section 4). NIST status for new signatures: {transition}. Verifying signatures generated while DSA was approved is legacy use.",
+      "rationale": "{algorithm} is DSA, which FIPS 186-5 (section 4) no longer approves for digital signature generation. NIST status for new signatures: {transition}. Verifying signatures generated while DSA was approved is legacy use.",
       "likelihood": "high",
       "impact": "moderate",
       "families": {
