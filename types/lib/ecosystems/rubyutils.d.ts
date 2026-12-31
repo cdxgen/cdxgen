@@ -320,6 +320,21 @@ export declare function parseGemfileLockData(gemLockData: object, lockFile: stri
     projectGemRefs: any[];
 }>;
 /**
+ * Find the Ruby program that an installed npm package ships. Such a package
+ * keeps a directory named after the program, with a Gemfile that installs the gem
+ * from its git repository: `plugins/rubyastgen` for `ruby_ast_gen`. The gem is
+ * returned only when every lockfile of the scan is below `node_modules`, in a
+ * directory of that name, and the lockfiles agree on one version. Any other gem
+ * from a git repository is a dependency like the rest.
+ *
+ * @param {string} path Scanned directory
+ * @param {string[]} lockFiles Lockfiles of the scan
+ * @param {object[]} pkgList Components of the lockfiles
+ * @param {string[]} rootList bom-refs of the direct dependencies
+ * @returns {object|undefined} Component of the gem
+ */
+export declare function findBundledProgramGem(path: string, lockFiles: string[], pkgList: object[], rootList: string[]): object | undefined;
+/**
  * Describe the gem a project builds in its parent component.
  *
  * A gem project sees its own gem more than once: in its gemspec, in the `PATH`

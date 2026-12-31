@@ -119,7 +119,7 @@ jobs:
             node-download-url: https://unofficial-builds.nodejs.org/download/release
             ext: ''
             prepare: |
-              # binutils provides strip, which caxa 4 uses to strip the bundled
+              # binutils provides strip, which caxa uses to strip the bundled
               # node binary; without it caxa bundles node unstripped.
               apk add --no-cache bash curl libstdc++ xz binutils
               ARCH="amd64"

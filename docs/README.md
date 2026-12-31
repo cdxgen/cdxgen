@@ -81,6 +81,8 @@ winget install cdxgen
 
 The standalone binaries are self-extracting [caxa](https://github.com/cdxgen/caxa) executables. The first run of a release extracts it into a cache directory, `caxa` under the system temp directory, and later runs start from there. Set `CAXA_TEMP_DIR` to use another directory, for example when the temp directory is read-only or mounted `noexec`.
 
+A binary runs what it finds in this directory, so nobody else may be able to write to it. On Linux and macOS, the binaries of 13.12.1 and later use the default directory only when it belongs to you or to root and only its owner can write to it. Otherwise they use `caxa-<uid>` next to it, and stop with an error when that directory does not qualify either. A directory that you name in `CAXA_TEMP_DIR` is used without these checks. The binaries of earlier releases do not check the default directory, which lets another local user run a program as you on a shared Linux machine ([GHSA-m335-99mq-8vv6](https://github.com/cdxgen/cdxgen/security/advisories/GHSA-m335-99mq-8vv6)). Set `TMPDIR` to a private directory if you have to use one of them.
+
 On Linux and macOS, the large native plugins such as atom, trivy and osquery are extracted the first time a scan runs them, so the first run stays short. A low-priority background process then extracts the rest; set `CAXA_PREFETCH=0` to turn it off. Windows binaries extract everything on the first run.
 
 Each release extracts into a directory of its own, and old ones are never removed automatically. To reclaim the space, delete the `caxa` cache directory while no cdxgen binary is running; the next run extracts again.
