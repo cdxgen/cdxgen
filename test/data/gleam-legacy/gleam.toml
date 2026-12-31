@@ -1,0 +1,11 @@
+name = "gleam_legacy"
+version = "0.2.0"
+description = "A small Gleam project locked by an early release of Gleam"
+
+[dependencies]
+gleam_stdlib = "~> 0.25"
+gleam_erlang = "~> 0.17"
+certifi = "~> 2.8"
+
+[dev-dependencies]
+gleeunit = "~> 0.7"

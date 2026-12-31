@@ -1,12 +1,18 @@
-name = "gleam-smoke"
+name = "gleam_smoke"
 version = "1.2.0"
 description = "A small Gleam project for cdxgen fixture tests"
+licences = ["Apache-2.0"]
 target = "erlang"
 
 [dependencies]
-gleam_stdlib = ">= 1.0.0 and < 2.0.0"
-gleam_http = "~> 3.6"
-shared_target = { version = "~> 1.0", target = "javascript" }
+gleam_stdlib = ">= 0.44.0 and < 2.0.0"
+gleam_http = { git = "https://github.com/gleam-lang/http.git", ref = "b82e133" }
+beryl_protocol = { git = "https://github.com/tylerbutler/beryl.git", ref = "a2d45d7e4d6c47084fa5571461dc19e6a5ef95b2", path = "packages/beryl_protocol" }
+greeting = { path = "./greeting" }
+cowboy = ">= 2.12.0 and < 3.0.0"
+hpack_erl = "~> 0.3"
 
-[dev-dependencies]
+[dev_dependencies]
 gleeunit = "~> 1.0"
+gleam_json = "~> 3.0"
+simplifile = "~> 2.0"
