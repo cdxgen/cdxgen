@@ -51,9 +51,12 @@ COMMON_SBOM_ARGS=(
   --exclude "test/**"
 )
 
+# Before 5.0.2, a binary ran what another local user had put into /tmp/caxa on
+# a shared Linux machine (GHSA-w95w-rhvj-hvh5).
+CAXA_PACKAGE="${CAXA_PACKAGE:-@cdxgen/caxa@^5.0.2}"
+
 case "$STANDALONE_RUNTIME" in
-  node) CAXA_PACKAGE="${CAXA_PACKAGE:-@cdxgen/caxa@^4.0.0}" ;;
-  bun) CAXA_PACKAGE="${CAXA_PACKAGE:-@cdxgen/caxa@^5.0.1}" ;;
+  node | bun) ;;
   *)
     echo "STANDALONE_RUNTIME must be node or bun, not '$STANDALONE_RUNTIME'." >&2
     exit 1
