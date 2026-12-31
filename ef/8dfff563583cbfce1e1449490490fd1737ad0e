@@ -1,0 +1,67 @@
+.github/workflows/repotests.yml
+  s_ba44fc66fe0e57::t_a669f03cc90f48 1517
+ci/Dockerfile
+  s_ba44fc66fe0e57::t_acccc2e11834b3 88
+ci/Dockerfile-bun
+  s_ba44fc66fe0e57::t_1b1d8e1e013307 99
+ci/Dockerfile-deno
+  s_ba44fc66fe0e57::t_d3d14458bdaccd 145
+ci/images/Dockerfile.dotnet8
+  s_ba44fc66fe0e57::t_262b128031689c 70
+ci/images/Dockerfile.dotnet9
+  s_ba44fc66fe0e57::t_324bc246252128 69
+ci/images/Dockerfile.python3.12
+  s_ba44fc66fe0e57::t_8351cb48795540 125
+ci/images/debian/Dockerfile.dart3
+  s_ba44fc66fe0e57::t_6a48c39c00f955 49
+ci/images/debian/Dockerfile.dotnet8
+  s_ba44fc66fe0e57::t_08bf9615eecee6 72
+ci/images/debian/Dockerfile.dotnet9
+  s_ba44fc66fe0e57::t_3e5202629e5db5 70
+ci/images/debian/Dockerfile.elixir1
+  s_ba44fc66fe0e57::t_551539456fc777 49
+ci/images/debian/Dockerfile.golang1.23
+  s_ba44fc66fe0e57::t_982db21288e834 51
+ci/images/debian/Dockerfile.golang1.24
+  s_ba44fc66fe0e57::t_b9085a2ff72f81 51
+ci/images/debian/Dockerfile.golang1.25
+  s_ba44fc66fe0e57::t_fe12a18f6494dc 51
+ci/images/debian/Dockerfile.golang1.26
+  s_ba44fc66fe0e57::t_c9129c28587b24 51
+ci/images/debian/Dockerfile.golang1.27
+  s_ba44fc66fe0e57::t_d24a21e4a42e4e 51
+ci/images/debian/Dockerfile.rust1
+  s_ba44fc66fe0e57::t_00b51a0b9c05fa 55
+ci/images/debian/Dockerfile.swift6
+  s_ba44fc66fe0e57::t_5299174f9f6eb8 108
+ci/images/opensuse/Dockerfile.rolling
+  s_ba44fc66fe0e57::t_b54244b9eb3004 150
+ci/images/ubuntu/Dockerfile.dotnet10
+  s_ba44fc66fe0e57::t_b11232e2c7db28 80
+ci/images/ubuntu/Dockerfile.dotnet11
+  s_ba44fc66fe0e57::t_4f6c50b2a11df8 80
+contrib/lima/cdxgen-opensuse.yaml
+  s_ba44fc66fe0e57::t_62c92a32f102e2 47
+contrib/lima/cdxgen-ubuntu.yaml
+  s_ba44fc66fe0e57::t_b301ab4d38e3ca 50
+pyproject.toml
+  s_ba44fc66fe0e57::t_5d7869ab8e3f0d 9
+uv.lock
+  s_ba44fc66fe0e57::t_84ce08f3a02c4c 2,295,316,318,334,1919,1921,1923
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "ef8dfff563583cbfce1e1449490490fd1737ad0e",
+  "prompts": {},
+  "sessions": {
+    "s_ba44fc66fe0e57": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a2bf2f31-7be2-4ca8-8e04-abe412c239db",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
