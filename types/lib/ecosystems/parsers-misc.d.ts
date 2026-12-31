@@ -667,13 +667,18 @@ export declare function parseCUsageSlice(sliceData: object): Record<string, Set<
  *
  * @param {String} dfile .d file path
  * @param {Object} [context] Optional context
- * @param {String} [context.crateRoot] Crate root directory; absolute sources
- *   under it are recorded relative to it
+ * @param {String|String[]} [context.crateRoot] Crate root directory; absolute
+ *   sources under it are recorded relative to it. With several directories,
+ *   the first one that holds the source is used.
+ * @param {String[]} [context.sourceRoots] Workspace roots a relative source
+ *   path can start from. Such a path is located below its workspace first, and
+ *   then recorded relative to the crate root like an absolute one.
  *
  * @returns {Object} pkgFilesMap Object with crate name and list of files
  */
 export declare function parseMakeDFile(dfile: string, context?: {
-    crateRoot?: string;
+    crateRoot?: string | string[];
+    sourceRoots?: string[];
 }): Object;
 /**
  * Collect the dep-info files a scan found into a map keyed by package name,
@@ -692,15 +697,24 @@ export declare function parseMakeDFile(dfile: string, context?: {
  *   names from `cargo metadata`
  * @param {Set<string>|Array<string>} [context.knownPackages] Package names
  *   the scan resolved
- * @param {String} [context.crateRoot] Crate root directory passed through to
- *   parseMakeDFile
+ * @param {String|String[]} [context.crateRoot] Crate root directories passed
+ *   through to parseMakeDFile
+ * @param {Array<{root: string, buildDirectories: string[], members: Set<string>}>} [context.workspaces]
+ *   Workspaces of the scan, with the directories cargo builds each one in and
+ *   the package names of its members. A source path that is relative to its
+ *   workspace root is resolved through them.
  *
  * @returns {Object} pkgFilesMap Object with package name and list of files
  */
 export declare function collectCargoDepInfoFiles(makeDFiles: Array<string>, context?: {
     crateToPackage?: Map<string, string>;
     knownPackages?: Set<string> | Array<string>;
-    crateRoot?: string;
+    crateRoot?: string | string[];
+    workspaces?: Array<{
+        root: string;
+        buildDirectories: string[];
+        members: Set<string>;
+    }>;
 }): Object;
 /**
  * Parse the contents of a 'Podfile.lock'
