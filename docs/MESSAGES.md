@@ -1063,6 +1063,14 @@ This image can only be scanned with tools that are missing here.
 
 **What to do:** Run the scan on a machine with that runtime, or export the image and scan the tar file.
 
+## CDX1711
+
+Containers and operating system packages, security.
+
+The login in {name} was not sent to {host}, because it belongs to another registry.
+
+**What to do:** If the login is for {host}, set DOCKER_SERVER_ADDRESS to that host, and correct the serveraddress inside DOCKER_AUTH_CONFIG when it has one. Otherwise log in to {host} with docker login.
+
 ## CDX1731
 
 Containers and operating system packages, warning.
