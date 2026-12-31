@@ -1,5 +1,5 @@
 {
-  "$comment": "Maps the JOSE algorithm labels of RFC 7518, RFC 8037 and the IANA JOSE registries, plus the labels the jose library accepts, to the algorithm names of data/crypto-oid.json. A label carries every algorithm its use performs: the table name and OID of the label itself, the elliptic curve of an EC label, and the companion algorithms a composite name adds (the digest of an RSASSA-PSS label, the AES key wrap of an ECDH-ES+A128KW encryption, the PBKDF2, its HMAC PRF and the key wrap of a PBES2 label, the HMAC a CBC-HS composite authenticates with). A composite label is marked `composite`. The operation is the CycloneDX cryptoFunctions value the label's own use performs. Consumers keep the mapping here rather than in code so the labels, their sizes and their companions read as one table.",
+  "$comment": "Maps the JOSE algorithm labels of RFC 7518, RFC 8037 and the IANA JOSE registries, plus the labels the jose library accepts, to the algorithm names of data/crypto-oid.json. A label carries every algorithm its use performs: the table name and OID of the label itself, the elliptic curve of an EC label, the digest of the PBKDF2 a PBES2 label runs, and the companion algorithms a composite name adds (the digest of an RSASSA-PSS label, the AES key wrap of an ECDH-ES+A128KW encryption, the PBKDF2, its HMAC PRF and the key wrap of a PBES2 label, the HMAC a CBC-HS composite authenticates with). A composite label is marked `composite`. The operation is the CycloneDX cryptoFunctions value the label's own use performs. Consumers keep the mapping here rather than in code so the labels, their sizes and their companions read as one table.",
   "lastUpdated": "2026-12-11T00:00:00Z",
   "algorithms": {
     "HS256": {
@@ -224,6 +224,7 @@
     },
     "PBES2-HS256+A128KW": {
       "table": "PBKDF2",
+      "hash": "SHA-256",
       "operation": "keyderive",
       "companions": [
         {
@@ -237,6 +238,7 @@
     },
     "PBES2-HS384+A192KW": {
       "table": "PBKDF2",
+      "hash": "SHA-384",
       "operation": "keyderive",
       "companions": [
         {
@@ -250,6 +252,7 @@
     },
     "PBES2-HS512+A256KW": {
       "table": "PBKDF2",
+      "hash": "SHA-512",
       "operation": "keyderive",
       "companions": [
         {

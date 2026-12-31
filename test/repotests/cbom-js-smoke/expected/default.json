@@ -122,13 +122,14 @@
       "type": "cryptographic-asset"
     },
     {
-      "bom-ref": "cryptographic-asset:PBKDF2:",
+      "bom-ref": "cryptographic-asset:PBKDF2-SHA-256:",
       "cryptoProperties": {
         "algorithmProperties": {
           "algorithmFamily": "PBKDF2",
           "cryptoFunctions": [
             "keyderive"
           ],
+          "parameterSetIdentifier": "SHA-256",
           "primitive": "kdf"
         },
         "assetType": "algorithm",
@@ -138,7 +139,7 @@
       "evidence": {
         "identity": [
           {
-            "concludedValue": "PBKDF2",
+            "concludedValue": "PBKDF2-SHA-256",
             "confidence": 1,
             "field": "name",
             "methods": [
@@ -159,7 +160,7 @@
           }
         ]
       },
-      "name": "PBKDF2",
+      "name": "PBKDF2-SHA-256",
       "properties": [
         {
           "name": "cdx:crypto:primitive",
@@ -375,7 +376,7 @@
       "provides": [
         "crypto/algorithm/AES-256-GCM@2.16.840.1.101.3.4.1.46",
         "crypto/algorithm/HMAC-SHA-256@1.2.840.113549.2.9",
-        "crypto/algorithm/PBKDF2@1.2.840.113549.1.5.12",
+        "crypto/algorithm/PBKDF2-SHA-256@1.2.840.113549.1.5.12-SHA-256",
         "crypto/algorithm/SHA-256@2.16.840.1.101.3.4.2.1",
         "crypto/algorithm/SHA-512@2.16.840.1.101.3.4.2.3",
         "crypto/related-crypto-material/secret-key/js:src/crypto.js:4:9"
