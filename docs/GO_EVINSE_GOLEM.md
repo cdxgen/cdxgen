@@ -67,6 +67,24 @@ golem exits successfully with an empty report when it cannot load anything, for 
 
 Without `--golem-patterns`, golem analyzes `./...`. A module with Go files below `node_modules`, or in directories that `--exclude` covers, is analyzed with the import paths of its other packages, so those files contribute no evidence. When that list is too long for a Windows command line, golem keeps `./...`.
 
+## Build settings
+
+Some projects are released with an overlay, vendored modules, build tags or a `GOEXPERIMENT`. A plain load of such a project finds packages, and so modules, that the released program does not hold. Pass the settings of the release build to cdxgen, and both the Go components of the BOM and the golem analysis are those of that build:
+
+```bash
+CGO_ENABLED=0 cdxgen -t go --evidence -o bom.json \
+  --golem-mod vendor --golem-overlay .overlay/overlay.json \
+  --golem-goexperiment jsonv2 --golem-patterns . .
+```
+
+cdxgen runs neither `make` nor any other code of the project to find the settings or to prepare the build. Create the overlay file and the vendor directory first. A relative `--golem-overlay` starts at the working directory of cdxgen. Relative paths inside the overlay file start at the directory of the module, where go and golem run. The Go toolchain, the platform and cgo come from the environment: set `GOTOOLCHAIN`, `GOOS`, `GOARCH` and `CGO_ENABLED` as for the build. golem loads without cgo unless `--golem-cgo` is given, whatever `CGO_ENABLED` says. A module that only one of the two modes uses is otherwise in the component list and not in the golem report, or the other way round. golem names the packages that only cgo files import in `runtime.cgoOnlyImports` of its report, so that their modules are not taken for modules the build does not have.
+
+When one of `--golem-overlay`, `--golem-mod`, `--golem-tags` and `--golem-goexperiment` is given, cdxgen passes all of them to `go list -deps`, and the modules of its answer are the Go components. A module that `vendor/modules.txt` or `go.mod` names but the build does not use is left out, and so are its edges in the dependency tree. The packages of `--golem-patterns` decide which modules a build has, so with one of the four settings the component list follows the patterns too, and only the module in the scanned directory is read. Without any of the four settings the patterns apply to golem alone and the component list does not change.
+
+If go cannot list the build, for example because the overlay file is missing or the vendor directory does not match `go.mod`, cdxgen reports it, fails under `--fail-on-error`, and reads the components from `go.mod`. That list can hold modules the build does not have. The `cdx:go:dependencySource` property is then `go-mod-graph` or `go-mod` and not `go-list`.
+
+A golem whose `analyze` help does not document `--overlay`, `--mod` or `--goexperiment` is not run when that setting is given, because it would analyze another build. `evinse` passes the settings to golem and does not change the components of its input, so create the input BOM with the same settings. With `--golem-mod mod`, go may download modules and update `go.mod` and `go.sum`, as `go build -mod=mod` does.
+
 ## Which component gets the evidence
 
 A package belongs to the module with the longest path above it, and the version is the one the using module selects: two modules of a project may require different versions of one dependency, and each use is recorded on the version it was compiled against. When golem names a version that the BOM does not have, the evidence goes to the module's component if the BOM holds exactly one version of it, and is left out if it holds several.
@@ -91,7 +109,11 @@ These options are accepted by `evinse` when `--language go` or `--language golan
 | `--golem-dataflow-skip-tests`                    | `true` unless tests enabled   | Skip test/example/benchmark files during data-flow materialization.                                                       |
 | `--golem-memory-limit`                           | none                          | Optional Go soft memory limit such as `4GiB` or `800MiB`.                                                                 |
 | `--golem-patterns`                               | `./...`                       | Comma-separated Go package patterns passed to Golem.                                                                      |
-| `--golem-tags`                                   | none                          | Comma-separated Go build tags.                                                                                            |
+| `--golem-tags`                                   | none                          | Comma-separated Go build tags. See [Build settings](#build-settings).                                                     |
+| `--golem-overlay`                                | none                          | Overlay file of `go build -overlay`, relative to the working directory.                                                   |
+| `--golem-mod`                                    | none                          | Module mode of `go build -mod`: `vendor`, `readonly`, or `mod`.                                                           |
+| `--golem-goexperiment`                           | none                          | `GOEXPERIMENT` value, such as `jsonv2`.                                                                                   |
+| `--no-golem-include-stdlib`                      | included                      | Leave the Go standard library out. Its functions are part of the call graph by default, so that a call path to one named by an advisory of the Go toolchain is found. |
 | `--golem-tests`                                  | `false`                       | Include Go test variants in package loading and evidence.                                                                 |
 | `--golem-cgo`                                    | `false`                       | Load Go packages with cgo enabled, which runs the host C compiler with flags taken from the analysed code.                |
 | `--golem-memory-safety`                          | `false`, on with `--memory-safety-sarif` | Run Golem's memory-safety inventory (`analyze --memory-safety`), whose findings follow the shared rusi/golem/kosi contract; see [Memory-safety findings](EVINSE.md#memory-safety-findings). A Golem whose `analyze` help does not document `--memory-safety` analyzes without the inventory. |

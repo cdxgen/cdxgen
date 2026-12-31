@@ -6,12 +6,13 @@
  */
 export declare function isGolemGoLanguage(language: string): boolean;
 /**
- * Read and parse a golem analysis JSON report file.
+ * Read and parse a golem analysis JSON report file. A report too large for one
+ * JavaScript string is read in pieces and holds only the fields cdxgen uses.
  *
  * @param {string} jsonFile Path to the golem JSON report.
  * @returns {object|undefined} Parsed report object, or undefined when the file
- *   is missing, cannot be parsed, or holds something other than a JSON object
- *   such as `null`.
+ *   is missing, cannot be parsed, needs more memory than this process may use,
+ *   or holds something other than a JSON object such as `null`.
  */
 export declare function readGolemJsonFile(jsonFile: string): object | undefined;
 /**

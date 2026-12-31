@@ -67,7 +67,7 @@ RUN set -e; \
       --target ${PYTHONPATH} \
       --upgrade \
         atom-tools \
-        "blint>=4.2.0" \
+        "blint>=4.2.3" \
  && dotnet --list-sdks \
  && npm install -g \
       corepack \

@@ -483,6 +483,14 @@ Maven could not copy the dependencies of {path}, so their class names are not re
 
 **What to do:** Run mvn compile package there, or pass extra arguments with MVN_ARGS.
 
+## CDX1216
+
+Java, Gradle, Maven and sbt, warning.
+
+Maven found no usable POM for {libraries} in {path}, so their dependencies are missing from the BOM.
+
+**What to do:** Run mvn -U dependency:tree there until it no longer warns about a POM, or pass extra arguments with MVN_ARGS, and scan again.
+
 ## CDX1301
 
 JavaScript, error.
@@ -790,6 +798,14 @@ Go, Rust and .NET, warning.
 Some Cargo workspace members of {file} were left out: {reason}
 
 **What to do:** Keep the workspace patterns inside the project and narrow them.
+
+## CDX1507
+
+Go, Rust and .NET, error.
+
+The Go build of {path} could not be listed with the given build settings ({reason}), so its components can include modules that the build does not have.
+
+**What to do:** Check that go build works there with the same --golem-overlay, --golem-mod, --golem-tags, --golem-goexperiment and --golem-patterns.
 
 ## CDX1531
 
@@ -1394,6 +1410,14 @@ Source and binary analysis, warning.
 A firmware image could not be linked to this host: {reason}
 
 **What to do:** Pass BOMs of cdxgen -t firmware to --firmware-image-boms, from update capsules for this device.
+
+## CDX1919
+
+Source and binary analysis, warning.
+
+cargo changed {file} during the scan, and the file could not be put back.
+
+**What to do:** Check that the current user can write to it, and restore it from version control.
 
 ## CDX1950
 

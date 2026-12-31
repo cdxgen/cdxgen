@@ -8,7 +8,8 @@
 export declare const EVINSE_PASS_THROUGH: readonly string[];
 /**
  * Copy option definitions without their defaults and choices, so that declaring
- * them changes neither a value nor what is accepted.
+ * them changes neither a value nor what is accepted. The options in
+ * CHECKED_PASS_THROUGH, which cdxgen reads too, keep their choices.
  *
  * @param {Record<string, object>} definitions Option definitions by name
  * @param {readonly string[]} names Options to copy

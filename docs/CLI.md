@@ -562,10 +562,13 @@ The tables below are generated from the same definitions as `--help`, by
 | `--golem-max-procs <number>` | Maximum Go scheduler threads for Golem. Defaults to a capped CPU count when data-flow is enabled. |
 | `--golem-memory-limit <value>` | Optional Golem Go soft memory limit such as 4GiB or 800MiB. |
 | `--golem-progress` | Emit coarse Golem progress logs to stderr during analysis. |
-| `--golem-patterns <value>` | Comma-separated go/packages patterns for golem. |
-| `--golem-tags <value>` | Comma-separated Go build tags for golem. |
+| `--golem-patterns <value>` | Comma-separated go/packages patterns for golem, and for the Go components of the BOM when --golem-overlay, --golem-mod, --golem-tags or --golem-goexperiment is given. |
+| `--golem-tags <value>` | Comma-separated Go build tags for golem and for the Go components of the BOM. |
+| `--golem-overlay <value>` | JSON file that the project is built with as go build -overlay, relative to the working directory. The Go components of the BOM and the golem analysis are then those of that build. |
+| `--golem-mod <value>` | Module mode that the project is built with as go build -mod. The Go components of the BOM and the golem analysis are then those of that build. Choices: vendor, readonly, mod. |
+| `--golem-goexperiment <value>` | GOEXPERIMENT value that the project is built with, such as jsonv2. The Go components of the BOM and the golem analysis are then those of that build. |
 | `--golem-tests` | Include Go test variants in golem analysis. |
-| `--golem-include-stdlib` | Include the Go standard library in golem analysis. |
+| `--golem-include-stdlib` | Include the Go standard library in golem analysis. On by default; --no-golem-include-stdlib leaves it out, for a smaller report. |
 | `--golem-cgo` | Let golem load Go packages with cgo enabled, which runs the host C compiler with flags taken from the analysed code. Off by default; a Go toolchain older than go1.26.11 or go1.27.4 turns #cgo directives into commands run on the scanning host. |
 | `--golem-memory-safety` | Run golem's memory-safety inventory for Go projects, whose findings follow the shared rusi/golem/kosi contract. Needs a golem whose analyze help documents --memory-safety; an older one analyzes without the inventory. Implied by --memory-safety-sarif. |
 | `--rusi-command <value>` | Use a specific rusi binary for Rust Evinse analysis. |
@@ -750,10 +753,13 @@ The tables below are generated from the same definitions as `--help`, by
 | `--golem-max-procs <number>` | Maximum Go scheduler threads for Golem. Defaults to a capped CPU count when data-flow is enabled. |
 | `--golem-memory-limit <value>` | Optional Golem Go soft memory limit such as 4GiB or 800MiB. |
 | `--golem-progress` | Emit coarse Golem progress logs to stderr during analysis. |
-| `--golem-patterns <value>` | Comma-separated go/packages patterns for golem. Default: ./.... |
-| `--golem-tags <value>` | Comma-separated Go build tags for golem. |
+| `--golem-patterns <value>` | Comma-separated go/packages patterns for golem, and for the Go components of the BOM when --golem-overlay, --golem-mod, --golem-tags or --golem-goexperiment is given. Default: ./.... |
+| `--golem-tags <value>` | Comma-separated Go build tags for golem and for the Go components of the BOM. |
+| `--golem-overlay <value>` | JSON file that the project is built with as go build -overlay, relative to the working directory. The Go components of the BOM and the golem analysis are then those of that build. |
+| `--golem-mod <value>` | Module mode that the project is built with as go build -mod. The Go components of the BOM and the golem analysis are then those of that build. Choices: vendor, readonly, mod. |
+| `--golem-goexperiment <value>` | GOEXPERIMENT value that the project is built with, such as jsonv2. The Go components of the BOM and the golem analysis are then those of that build. |
 | `--golem-tests` | Include Go test variants in golem analysis. |
-| `--golem-include-stdlib` | Include the Go standard library in golem analysis. |
+| `--golem-include-stdlib` | Include the Go standard library in golem analysis. On by default; --no-golem-include-stdlib leaves it out, for a smaller report. |
 | `--golem-cgo` | Let golem load Go packages with cgo enabled, which runs the host C compiler with flags taken from the analysed code. Off by default; a Go toolchain older than go1.26.11 or go1.27.4 turns #cgo directives into commands run on the scanning host. |
 | `--golem-memory-safety` | Run golem's memory-safety inventory for Go projects, whose findings follow the shared rusi/golem/kosi contract. Needs a golem whose analyze help documents --memory-safety; an older one analyzes without the inventory. Implied by --memory-safety-sarif. |
 | `--rusi-command <value>` | Use a specific rusi binary for Rust Evinse analysis. |

@@ -202,7 +202,7 @@
     },
     {
       "file": "lib/cli/nativeBom.js",
-      "function": "createRustBom",
+      "function": "createCargoProjectBom",
       "callee": "safeSpawnSync",
       "count": 1,
       "sends": "name",

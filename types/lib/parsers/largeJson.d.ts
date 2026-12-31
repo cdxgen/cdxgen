@@ -5,6 +5,22 @@
  */
 export declare const MAX_JSON_TEXT_BYTES: any;
 /**
+ * Whether a file is too large to be decoded from one JavaScript string.
+ *
+ * @param {string} filePath JSON file
+ * @returns {boolean} True for a file above MAX_JSON_TEXT_BYTES
+ */
+export declare function isLargeJsonFile(filePath: string): boolean;
+/**
+ * Whether the heap of this process has room for so many more bytes. V8 ends the
+ * process when its heap is full, which no caller can catch, so a reader of large
+ * files asks first.
+ *
+ * @param {number} bytes Heap a reader is going to need
+ * @returns {boolean} True when they fit below the heap limit
+ */
+export declare function heapCanHold(bytes: number): boolean;
+/**
  * Locate the value of each member of the top-level object in a JSON file,
  * without decoding any of them.
  *

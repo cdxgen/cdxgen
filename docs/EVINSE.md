@@ -50,6 +50,10 @@ evinse -i bom.json -o bom.evinse.json -l java --with-data-flow .
 | `--golem-memory-limit`           | none                     | Optional Golem soft memory limit such as `4GiB`                                                                      |
 | `--golem-patterns`               | `./...`                  | Comma-separated Go package patterns                                                                                  |
 | `--golem-tags`                   | none                     | Comma-separated Go build tags                                                                                        |
+| `--golem-overlay`                | none                     | Overlay file of `go build -overlay`; see [Build settings](GO_EVINSE_GOLEM.md#build-settings)                         |
+| `--golem-mod`                    | none                     | Module mode of `go build -mod`: `vendor`, `readonly`, or `mod`                                                       |
+| `--golem-goexperiment`           | none                     | `GOEXPERIMENT` value, such as `jsonv2`                                                                               |
+| `--no-golem-include-stdlib`      | included                 | Leave the Go standard library out. Its functions are part of the call graph by default, so that a call path to one named by an advisory of the Go toolchain is found. |
 | `--golem-tests`                  | off                      | Include Go test variants in Golem analysis                                                                           |
 | `--golem-cgo`                    | off                      | Load Go packages with cgo enabled, which runs the host C compiler with flags taken from the analysed code            |
 | `--golem-memory-safety`          | off, on with `--memory-safety-sarif` | Run Golem's memory-safety inventory for Go projects, whose findings follow the shared rusi/golem/kosi contract. Needs a Golem whose `analyze` help documents `--memory-safety`; an older one analyzes without the inventory. |
