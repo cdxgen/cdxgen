@@ -1,0 +1,35 @@
+docs/ADVANCED.md
+  s_eada0993008eba::t_da53effd03fc73 942-943
+lib/cli/jvmBom.js
+  s_eada0993008eba::t_3e3bdc7dea1003 4,97,120,122,125-126,128,301,1029-1030,1101,1107,1109-1111,1175-1178,1180,1184,1303-1305,1307,1325-1352,1431-1433,1449-1453,1455-1456,1634-1668
+lib/cli/jvmBomPartialCopy.poku.js
+  s_eada0993008eba::t_114f5279879161 1-326
+lib/evinser/evinser.js
+  s_eada0993008eba::t_9a3d78cdf498fa 121-126,650-656,713-714,718-719,727,750,756,758-774,777-779
+lib/evinser/evinserMavenDeps.poku.js
+  s_eada0993008eba::t_74d00671e8f3b9 1-86
+lib/inventory/buildToolRateLimit.js
+  s_eada0993008eba::t_b3deafeb0558db 22
+lib/inventory/buildToolRateLimit.poku.js
+  s_eada0993008eba::t_ad48cf147a11c0 51-64
+lib/inventory/deps.js
+  s_eada0993008eba::t_0ee29584d4d281 8,23-27,30,41,52,55,156-335,339-347,353-356,363,375-440,452-453,455-622
+lib/inventory/depsMavenCopy.poku.js
+  s_eada0993008eba::t_77e4e75b6a2270 1-510
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "156cdee4e50e4e6df262fb77c5e193e39cbc524d",
+  "prompts": {},
+  "sessions": {
+    "s_eada0993008eba": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "0f90c604-395e-4516-ab7c-ebf78ff91027",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
