@@ -1,0 +1,144 @@
+test/cbom-corpus/cases/php-openssl/case.json
+  s_1815f360411bc5::t_52edbf81425d79 154
+test/cbom-corpus/cases/java-nist-pbkdf2/case.json
+  s_1815f360411bc5::t_52edbf81425d79 1-138
+test/cbom-corpus/case.schema.json
+  s_1815f360411bc5::t_52edbf81425d79 59-65,173-183,228
+test/cbom-corpus/cases/js-nist-keys/files/package.json
+  s_1815f360411bc5::t_52edbf81425d79 1
+test/cbom-corpus/cases/js-nist-digests/files/transport.js
+  s_1815f360411bc5::t_52edbf81425d79 1-23
+test/cbom-corpus/cases/kotlin-259/case.json
+  s_1815f360411bc5::t_52edbf81425d79 129-140
+test/cbom-corpus/lib/cases.poku.js
+  s_1815f360411bc5::t_52edbf81425d79 50-55
+test/cbom-corpus/cases/planted-tls-hybrid-mlkem-config/case.json
+  s_1815f360411bc5::t_52edbf81425d79 221-240
+test/cbom-corpus/cases/cert-nist-cutoffs/files/etc/tls/web.crt
+  s_1815f360411bc5::t_52edbf81425d79 1-11
+test/cbom-corpus/cases/js-5015-issue/case.json
+  s_1815f360411bc5::t_52edbf81425d79 462-515
+test/cbom-corpus/cases/py-nist-pbkdf2/files/pyca.py
+  s_1815f360411bc5::t_52edbf81425d79 1-19
+test/cbom-corpus/cases/js-nist-digests/case.json
+  s_1815f360411bc5::t_52edbf81425d79 1-403
+test/data/nist-crypto-transitions/.gitattributes
+  s_1815f360411bc5::t_52edbf81425d79 1-2
+test/cbom-corpus/cases/ssh-certs/case.json
+  s_1815f360411bc5::t_52edbf81425d79 1015-1094
+test/cbom-corpus/lib/names.js
+  s_1815f360411bc5::t_52edbf81425d79 22-25,42-44,55-57
+test/cbom-corpus/cases/js-nist-keys/files/keys.js
+  s_1815f360411bc5::t_52edbf81425d79 1-41
+test/cbom-corpus/cases/cfg-nist-strongswan/files/etc/swanctl/swanctl.conf
+  s_1815f360411bc5::t_52edbf81425d79 1-11
+test/cbom-corpus/cases/rust-261/case.json
+  s_1815f360411bc5::t_52edbf81425d79 197-202
+test/cbom-corpus/cases/py-nist-pbkdf2/files/stdlib.py
+  s_1815f360411bc5::t_52edbf81425d79 1-15
+test/cbom-corpus/run.js
+  s_1815f360411bc5::t_52edbf81425d79 74-78,87-95,97-102,196,286,304
+test/cbom-corpus/cases/cert-nist-cutoffs/case.json
+  s_1815f360411bc5::t_52edbf81425d79 1-299
+test/cbom-corpus/cases/cfg-nist-strongswan/files/srv/hybrid/etc/swanctl/swanctl.conf
+  s_1815f360411bc5::t_52edbf81425d79 1-11
+test/cbom-corpus/cases/py-nist-pbkdf2/case.json
+  s_1815f360411bc5::t_52edbf81425d79 1-258
+test/cbom-corpus/cases/planted-code-python/case.json
+  s_1815f360411bc5::t_52edbf81425d79 221-234
+test/cbom-corpus/cases/cfg-nist-strongswan/files/etc/strongswan/ipsec.conf
+  s_1815f360411bc5::t_52edbf81425d79 1-5
+test/cbom-corpus/baseline.json
+  s_1815f360411bc5::t_52edbf81425d79 39-110,253-260,441-447
+test/cbom-corpus/lib/match.js
+  s_1815f360411bc5::t_52edbf81425d79 20-21,150-159,194-201
+  s_1815f360411bc5::t_2a63b29819e517 202-203
+test/cbom-corpus/cases/ts-primitives/case.json
+  s_1815f360411bc5::t_52edbf81425d79 75
+test/cbom-corpus/README.md
+  s_1815f360411bc5::t_52edbf81425d79 93-96,117,132-138,142-144
+test/cbom-corpus/cases/fixture-key-material/case.json
+  s_1815f360411bc5::t_52edbf81425d79 175,276-287
+test/cbom-corpus/cases/scala-jca/case.json
+  s_1815f360411bc5::t_52edbf81425d79 138
+test/cbom-corpus/cases/js-nist-keys/case.json
+  s_1815f360411bc5::t_52edbf81425d79 1-419
+test/cbom-corpus/cases/cfg-nist-strongswan/files/etc/ipsec.conf
+  s_1815f360411bc5::t_52edbf81425d79 1-5
+test/cbom-corpus/cases/js-nist-digests/files/package.json
+  s_1815f360411bc5::t_52edbf81425d79 1
+test/cbom-corpus/cases/go-source/case.json
+  s_1815f360411bc5::t_52edbf81425d79 135-140
+test/data/nist-crypto-transitions/README.md
+  s_1815f360411bc5::t_52edbf81425d79 1-23
+test/cbom-corpus/lib/match.poku.js
+  s_1815f360411bc5::t_52edbf81425d79 4,139-147,204-229
+  s_1815f360411bc5::t_63789e40ad80fa 230
+test/cbom-corpus/cases/go-stdlib/case.json
+  s_1815f360411bc5::t_52edbf81425d79 180-185
+test/cbom-corpus/cases/js-5015-comments/case.json
+  s_1815f360411bc5::t_52edbf81425d79 444-479
+test/data/nist-crypto-transitions/crypto-status.csv
+  s_1815f360411bc5::t_52edbf81425d79 1-197
+test/cbom-corpus/cases/cfg-nist-strongswan/case.json
+  s_1815f360411bc5::t_52edbf81425d79 1-440
+test/cbom-corpus/cases/cfg-wireguard/case.json
+  s_1815f360411bc5::t_52edbf81425d79 109-114
+test/cbom-corpus/cases/java-nist-pbkdf2/files/src/main/java/demo/Passwords.java
+  s_1815f360411bc5::t_52edbf81425d79 1-27
+test/cbom-corpus/cases/cfg-ssh-client/case.json
+  s_1815f360411bc5::t_52edbf81425d79 142-147
+test/cbom-corpus/cases/cert-nist-cutoffs/files/etc/tls/api.crt
+  s_1815f360411bc5::t_52edbf81425d79 1-11
+test/cbom-corpus/cases/cfg-nist-sshd/case.json
+  s_1815f360411bc5::t_52edbf81425d79 1-282
+test/cbom-corpus/cases/js-nist-digests/files/digests.js
+  s_1815f360411bc5::t_52edbf81425d79 1-36
+test/cbom-corpus/cases/ruby-openssl/case.json
+  s_1815f360411bc5::t_52edbf81425d79 154
+test/cbom-corpus/cases/swift-cryptokit/case.json
+  s_1815f360411bc5::t_52edbf81425d79 152
+test/cbom-corpus/cases/cfg-sshd/case.json
+  s_1815f360411bc5::t_52edbf81425d79 177-190
+test/cbom-corpus/lib/normalize.js
+  s_1815f360411bc5::t_52edbf81425d79 186-189,202-213,274-291,347
+test/cbom-corpus/cases/cert-nist-cutoffs/files/etc/tls/mail.crt
+  s_1815f360411bc5::t_52edbf81425d79 1-15
+test/cbom-corpus/cases/ssh-5093/case.json
+  s_1815f360411bc5::t_52edbf81425d79 211-222
+test/cbom-corpus/cases/cfg-nist-sshd/files/etc/ssh/sshd_config
+  s_1815f360411bc5::t_52edbf81425d79 1-5
+test/cbom-corpus/cases/planted-keys-on-disk/case.json
+  s_1815f360411bc5::t_52edbf81425d79 203-234
+test/cbom-corpus/cases/cfg-nist-strongswan/files/srv/libreswan/etc/ipsec.conf
+  s_1815f360411bc5::t_52edbf81425d79 1-5
+test/cbom-corpus/cases/planted-code-node/case.json
+  s_1815f360411bc5::t_52edbf81425d79 223-236
+test/cbom-corpus/lib/normalize.poku.js
+  s_1815f360411bc5::t_52edbf81425d79 154-184,243-263
+  s_1815f360411bc5::t_a84446c8ac5c6a 264
+test/cbom-corpus/cases/js-libraries/case.json
+  s_1815f360411bc5::t_52edbf81425d79 206-217
+test/cbom-corpus/cases/cert-nist-cutoffs/files/etc/tls/ca.crt
+  s_1815f360411bc5::t_52edbf81425d79 1-12
+test/cbom-corpus/cases/csharp-bcl/case.json
+  s_1815f360411bc5::t_52edbf81425d79 173
+test/cbom-corpus/cases/py-negatives/case.json
+  s_1815f360411bc5::t_52edbf81425d79 30
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "09f1d04ce0039054bc0cfbd10b94cfca1433f171",
+  "prompts": {},
+  "sessions": {
+    "s_1815f360411bc5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d071a9d8-1f10-46ba-9111-66af75090d29",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
