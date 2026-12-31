@@ -94,4 +94,14 @@ export declare function reportPluginRunFailure({ tool, ecosystem, executable, ar
     outputFile: string;
     options?: Object;
 }): void;
+/**
+ * Copy a report too large for one JavaScript string to the path it is kept at,
+ * without reading it into memory. A file already there is replaced and never
+ * written through, since it can be a link into a scanned repository.
+ *
+ * @param {string} outputFile Report the plugin wrote
+ * @param {string} durablePath Path to keep it at
+ * @returns {void}
+ */
+export declare function copyLargeReport(outputFile: string, durablePath: string): void;
 //# sourceMappingURL=pluginRun.d.ts.map
