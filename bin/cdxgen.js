@@ -620,6 +620,37 @@ const args = _yargs
     type: "string",
     hidden: true,
   })
+  .option("golem-patterns", {
+    description:
+      "Comma-separated go/packages patterns for golem, and for the Go components of the BOM when --golem-overlay, --golem-mod, --golem-tags or --golem-goexperiment is given.",
+    type: "string",
+    hidden: true,
+  })
+  .option("golem-tags", {
+    description:
+      "Comma-separated Go build tags for golem and for the Go components of the BOM.",
+    type: "string",
+    hidden: true,
+  })
+  .option("golem-overlay", {
+    description:
+      "JSON file that the project is built with as go build -overlay, relative to the working directory. The Go components of the BOM and the golem analysis are then those of that build.",
+    type: "string",
+    hidden: true,
+  })
+  .option("golem-mod", {
+    description:
+      "Module mode that the project is built with as go build -mod. The Go components of the BOM and the golem analysis are then those of that build.",
+    choices: ["vendor", "readonly", "mod"],
+    type: "string",
+    hidden: true,
+  })
+  .option("golem-goexperiment", {
+    description:
+      "GOEXPERIMENT value that the project is built with, such as jsonv2. The Go components of the BOM and the golem analysis are then those of that build.",
+    type: "string",
+    hidden: true,
+  })
   .option("spec-version", {
     description:
       "CycloneDX Specification version to use. Defaults to 1.7. Accepted generation targets: 1.6, 1.7, 2.0. (1.4 and 1.5 are rejected as generation targets; downgrade the serialized output if a legacy document is required.)",

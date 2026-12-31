@@ -51,6 +51,7 @@ jobs:
     runs-on: 'ubuntu-latest'
     outputs:
       node-versions: ${{ steps.read-versions.outputs.versions }}
+      node-24: ${{ steps.read-versions.outputs.node-24 }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
@@ -83,6 +84,7 @@ jobs:
         run: |
           VERSIONS=[`awk 'BEGIN {ORS=""}; NR>2 && NR%2==0 {print ","}; FNR==2 {print "'\''"$1"'\''"}' .versions/node_*`]
           echo "versions=$VERSIONS" >> "$GITHUB_OUTPUT"
+          echo "node-24=$(awk 'FNR==2 {print $1}' .versions/node_24)" >> "$GITHUB_OUTPUT"
 
   # Decides whether the change touches only files no test reads, see
   # .github/scripts/docs-only.mjs. The jobs that need it still run and still
@@ -169,6 +171,17 @@ jobs:
       matrix:
         node-version: ${{ fromJSON(needs.read-node-versions.outputs.node-versions) }}
         os: ['ubuntu-22.04', 'ubuntu-24.04', 'windows-latest', 'windows-11-arm', 'ubuntu-22.04-arm', 'ubuntu-24.04-arm', 'macos-15', 'macos-latest']
+        # Node.js 24, up to 24.24.0, can hang in process.exit()
+        # (https://github.com/nodejs/node/issues/67596).
+        exclude:
+          - node-version: ${{ needs.read-node-versions.outputs.node-24 }}
+            os: windows-latest
+          - node-version: ${{ needs.read-node-versions.outputs.node-24 }}
+            os: windows-11-arm
+          - node-version: ${{ needs.read-node-versions.outputs.node-24 }}
+            os: macos-15
+          - node-version: ${{ needs.read-node-versions.outputs.node-24 }}
+            os: macos-latest
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1

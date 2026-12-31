@@ -189,11 +189,29 @@ const args = yargs(hideBin(process.argv))
     type: "boolean",
   })
   .option("golem-patterns", {
-    description: "Comma-separated go/packages patterns for golem.",
+    description:
+      "Comma-separated go/packages patterns for golem, and for the Go components of the BOM when --golem-overlay, --golem-mod, --golem-tags or --golem-goexperiment is given.",
     default: "./...",
   })
   .option("golem-tags", {
-    description: "Comma-separated Go build tags for golem.",
+    description:
+      "Comma-separated Go build tags for golem and for the Go components of the BOM.",
+  })
+  .option("golem-overlay", {
+    description:
+      "JSON file that the project is built with as go build -overlay, relative to the working directory. The Go components of the BOM and the golem analysis are then those of that build.",
+    type: "string",
+  })
+  .option("golem-mod", {
+    description:
+      "Module mode that the project is built with as go build -mod. The Go components of the BOM and the golem analysis are then those of that build.",
+    choices: ["vendor", "readonly", "mod"],
+    type: "string",
+  })
+  .option("golem-goexperiment", {
+    description:
+      "GOEXPERIMENT value that the project is built with, such as jsonv2. The Go components of the BOM and the golem analysis are then those of that build.",
+    type: "string",
   })
   .option("golem-tests", {
     description: "Include Go test variants in golem analysis.",

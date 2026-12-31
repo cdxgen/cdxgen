@@ -79,6 +79,34 @@
     },
     "docs": "https://cyclonedx.github.io/cdxgen/#/PROJECT_TYPES?id=java"
   },
+  "jvm.maven.partial-tree": {
+    "ecosystem": "java",
+    "kind": "evidence.degraded",
+    "impact": "transitive-deps",
+    "title": "Maven found no usable POM for some libraries, so their dependencies are missing",
+    "targetTier": "resolved",
+    "actions": [
+      {
+        "kind": "build",
+        "command": "{{mvn}} -U dependency:tree"
+      },
+      {
+        "kind": "config",
+        "command": "If the warning about the POM stays, give Maven access to the repository that holds it, for example with a settings.xml named in MVN_ARGS."
+      },
+      {
+        "kind": "rerun"
+      }
+    ],
+    "verify": {
+      "rules": [],
+      "expectTier": "resolved",
+      "eventsCleared": [
+        "jvm.maven.partial-tree"
+      ]
+    },
+    "docs": "https://cyclonedx.github.io/cdxgen/#/PROJECT_TYPES?id=java"
+  },
   "jvm.maven.tree-unparseable": {
     "ecosystem": "java",
     "kind": "command.failed",
