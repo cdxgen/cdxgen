@@ -28,6 +28,9 @@ export declare function probeHostPhp(options?: {
         apkInstalledFile?: string;
         rpmDatabaseDirectories?: string[];
     };
+    "": Function;
+    packageComponents?: Object[];
+    maxProbes?: number;
 }): {
     components: Object[];
     dependencies: Object[];

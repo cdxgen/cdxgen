@@ -1,1 +1,1 @@
-{"version":3,"file":"signals.d.ts","sourceRoot":"","sources":["../../../../../lib/third-party/arborist/lib/signals.js"],"names":[],"mappings":"AAyBA,QAAA,MAAM,OAAO,UAAwD,CAAC;eAsBvD,OAAO"}
+{"version":3,"file":"signals.d.ts","sources":["../../../../../lib/third-party/arborist/lib/signals.js"],"names":[],"mappings":"AAyBA,QAAA,MAAM,OAAO,UAAwD,CAAC;AAsBtE,eAAe,OAAO,CAAC"}

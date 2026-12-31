@@ -1,1 +1,1 @@
-{"version":3,"file":"dep-valid.d.ts","sourceRoot":"","sources":["../../../../../lib/third-party/arborist/lib/dep-valid.js"],"names":[],"mappings":"AA8JA,QAAA,MAAM,WAAW,kEAE0D,CAAC;eAE7D,WAAW"}
+{"version":3,"file":"dep-valid.d.ts","sources":["../../../../../lib/third-party/arborist/lib/dep-valid.js"],"names":[],"mappings":"AA8JA,QAAA,MAAM,WAAW,kEAE0D,CAAC;AAE5E,eAAe,WAAW,CAAC"}

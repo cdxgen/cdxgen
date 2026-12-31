@@ -114,28 +114,23 @@ export declare function initFromSbom(components: any, language: any): {
  * @param {Object} options Command line options
  */
 export declare function analyzeProject(dbObjMap: Object, options: Object): Promise<{
-    tempDir?: undefined;
-    tempDirOwned?: undefined;
-    atomFile?: undefined;
-    openapiSpecFile?: undefined;
-    semanticsSlicesFile?: undefined;
     purlLocationMap: {};
     servicesMap: {};
     dataFlowFrames: {};
     userDefinedTypesMap: {};
     componentPropertiesMap?: undefined;
     metadataProperties?: undefined;
+    atomFile?: undefined;
     usagesSlicesFile?: undefined;
     dataFlowSlicesFile?: undefined;
     reachablesSlicesFile?: undefined;
-    cryptoComponents?: undefined;
-    cryptoGeneratePurls?: undefined;
-} | {
+    semanticsSlicesFile?: undefined;
     tempDir?: undefined;
     tempDirOwned?: undefined;
-    atomFile?: undefined;
+    cryptoComponents?: undefined;
+    cryptoGeneratePurls?: undefined;
     openapiSpecFile?: undefined;
-    semanticsSlicesFile?: undefined;
+} | {
     purlLocationMap: any;
     dataFlowFrames: any;
     componentPropertiesMap: any;
@@ -144,12 +139,15 @@ export declare function analyzeProject(dbObjMap: Object, options: Object): Promi
     cryptoGeneratePurls: any;
     servicesMap: {};
     userDefinedTypesMap: {};
+    atomFile?: undefined;
     usagesSlicesFile?: undefined;
     dataFlowSlicesFile?: undefined;
     reachablesSlicesFile?: undefined;
-} | {
-    atomFile?: undefined;
+    semanticsSlicesFile?: undefined;
+    tempDir?: undefined;
+    tempDirOwned?: undefined;
     openapiSpecFile?: undefined;
+} | {
     componentPropertiesMap?: undefined;
     metadataProperties?: undefined;
     usagesSlicesFile: any;
@@ -163,7 +161,9 @@ export declare function analyzeProject(dbObjMap: Object, options: Object): Promi
     userDefinedTypesMap: {};
     cryptoComponents: any[];
     cryptoGeneratePurls: {};
+    atomFile?: undefined;
     reachablesSlicesFile?: undefined;
+    openapiSpecFile?: undefined;
 } | {
     componentPropertiesMap?: undefined;
     metadataProperties?: undefined;

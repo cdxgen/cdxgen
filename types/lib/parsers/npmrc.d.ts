@@ -90,6 +90,7 @@ export declare function npmOperatorConfigEnv(keys: string[], options?: {
     env?: Object;
     userConfig?: Object;
     nullDevice?: string;
+    "": Function;
 }): Object;
 /**
  * Parse .npmrc content into a plain key-value object.
