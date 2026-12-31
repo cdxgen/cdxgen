@@ -6,15 +6,101 @@
  */
 export declare function isDocumentationJar(jarName: string): boolean;
 /**
+ * The Maven option that keeps a run going after a module fails. Nothing is
+ * added when the user or the project already names a fail mode.
+ *
+ * `--fail-never` also runs the modules that depend on the failed one, but
+ * Maven then exits with 0 and only its output tells of the failure. When that
+ * output goes to a log file, `--fail-at-end` is used, which keeps the exit
+ * code.
+ *
+ * @param {string} projectDir Directory Maven starts in
+ * @param {string} [mode] Wanted option, `-fn` or `-fae`
+ * @returns {string[]} Arguments to add
+ */
+export declare function mavenFailModeArgs(projectDir: string, mode?: string): string[];
+/**
+ * How a Maven run ended that was started with {@link mavenFailModeArgs}.
+ *
+ * With `--fail-never` an exit code of 0 proves nothing, so the output must
+ * show a success: Maven, its wrapper and mvnd print BUILD SUCCESS, and a quiet
+ * run prints no error. A run that shows neither is `unproven`.
+ *
+ * @param {Object} result Result of the spawned Maven
+ * @param {string} projectDir Directory Maven started in
+ * @returns {"complete"|"failed"|"unproven"}
+ */
+export declare function mavenRunState(result: Object, projectDir: string): "complete" | "failed" | "unproven";
+/**
+ * Report that Maven did not copy the dependencies of every module.
+ *
+ * @param {string} basePath Path to the maven project
+ * @param {string} found How many jars were read, such as "3 of 4"
+ * @returns {void}
+ */
+export declare function reportIncompleteMavenCopy(basePath: string, found: string): void;
+/**
  * Collect maven dependencies
+ *
+ * Maven resolves a module of the project from the local repository unless the
+ * module was packaged in the same run, so in a project that was not installed
+ * the copy fails for each module that depends on another one. The run goes on
+ * after such a failure: Maven still downloads the other dependencies of the
+ * failed module, and {@link collectMavenRepositoryJars} reads them from the
+ * local repository. Packaging or compiling the modules first would let Maven
+ * copy more by itself, but it runs the project's own build steps and writes to
+ * the project directory.
  *
  * @param {string} mavenCmd Maven command to use
  * @param {string} basePath Path to the maven project. Without it Maven is not
  *   run, and only the local repository is read when includeCacheDir is set.
  * @param {boolean} cleanup Remove temporary directories
  * @param {boolean} includeCacheDir Include maven and gradle cache directories
+ * @param {Object} [outcome] Receives `incomplete: true` unless Maven is known
+ *   to have copied the dependencies of every module, and `rateLimited: true` when its
+ *   repository refused further requests. A caller that passes it reports the
+ *   loss itself, once it knows what else was found.
  */
-export declare function collectMvnDependencies(mavenCmd: string, basePath: string, cleanup?: boolean, includeCacheDir?: boolean): Promise<{}>;
+export declare function collectMvnDependencies(mavenCmd: string, basePath: string, cleanup?: boolean, includeCacheDir?: boolean, outcome?: Object): Promise<{}>;
+/**
+ * Read the jars of resolved packages from the user's own caches. Only the jar
+ * of each package is read; the rest of a cache is never walked.
+ *
+ * @param {Object[]} pkgList Packages with purl, group, name and version
+ * @param {Object} known Jar namespace mapping already collected. Packages it
+ *   covers are skipped.
+ * @param {Function} locateJar Returns the path of a package's jar, or nothing
+ * @returns {Promise<Object>} Jar namespace mapping keyed by package purl
+ */
+export declare function collectComponentJars(pkgList: Object[], known: Object, locateJar: Function): Promise<Object>;
+/**
+ * Read the jars of Maven components that a run of
+ * {@link collectMvnDependencies} did not copy, from the local repository Maven
+ * downloaded them to.
+ *
+ * @param {Object[]} components Components of the BOM
+ * @param {Object} [known] Jar namespace mapping already collected
+ * @param {Object} [opts]
+ * @param {string} [opts.projectDir] Project directory, for `.mvn/maven.config`
+ * @returns {Promise<Object>} Jar namespace mapping keyed by component purl
+ */
+export declare function collectMavenRepositoryJars(components: Object[], known?: Object, { projectDir }?: {
+    projectDir?: string;
+}): Promise<Object>;
+/**
+ * Count the libraries whose jar was read, among those that have one. The
+ * modules of the project are not libraries: they have no jar before the
+ * project is built.
+ *
+ * @param {Object[]} components Components of the BOM
+ * @param {Object} jarNSMapping Jar namespace mapping
+ * @param {Iterable<string>} [pomFiles] The POMs of the project's modules
+ * @returns {{found: number, total: number}}
+ */
+export declare function countMavenJarsRead(components: Object[], jarNSMapping: Object, pomFiles?: Iterable<string>): {
+    found: number;
+    total: number;
+};
 /**
  * Method to collect class names from all jars and Android libraries in a
  * directory

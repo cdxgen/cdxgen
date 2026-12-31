@@ -138,12 +138,15 @@ export declare function readNamespaceMap(dirPath: string, options?: Object): Obj
  * `Namespaces` model.
  *
  * @param {string} dirPath Project directory scanned by evinse
- * @param {Object<string, string>} purlsJars Map populated with purl -> jar file path
+ * @param {Object<string, string>} purlsJars Map populated with purl -> jar file path. A jar
+ *   Maven copied is read from a temporary directory, so it has no path here.
  * @param {Object} Namespaces Sequelize-like Namespaces model used to persist pom and namespaces
  * @param {object} options CLI options
+ * @param {Object[]} [components] Components of the SBOM. The jars of those Maven could not
+ *   copy are read from the local repository.
  * @returns {Promise<void>}
  */
-export declare function catalogMavenDeps(dirPath: string, purlsJars: Record<string, string>, Namespaces: Object, options?: object): Promise<void>;
+export declare function catalogMavenDeps(dirPath: string, purlsJars: Record<string, string>, Namespaces: Object, options?: object, components?: Object[]): Promise<void>;
 /**
  * Collect Gradle cache jar namespace mappings for the purls found in the SBOM.
  *
@@ -328,6 +331,7 @@ export declare function analyzeProject(dbObjMap: Object, options: Object): Promi
     dataFlowSlicesFile?: undefined;
     reachablesSlicesFile?: undefined;
     semanticsSlicesFile?: undefined;
+    gemNamesFrom?: undefined;
     clearedOccurrencePurls?: undefined;
     tempDir?: undefined;
     tempDirOwned?: undefined;
@@ -351,6 +355,7 @@ export declare function analyzeProject(dbObjMap: Object, options: Object): Promi
     dataFlowSlicesFile?: undefined;
     reachablesSlicesFile?: undefined;
     semanticsSlicesFile?: undefined;
+    gemNamesFrom?: undefined;
     clearedOccurrencePurls?: undefined;
     tempDir?: undefined;
     tempDirOwned?: undefined;
@@ -385,6 +390,7 @@ export declare function analyzeProject(dbObjMap: Object, options: Object): Promi
     dataFlowSlicesFile?: undefined;
     reachablesSlicesFile?: undefined;
     semanticsSlicesFile?: undefined;
+    gemNamesFrom?: undefined;
     clearedOccurrencePurls?: undefined;
     tempDir?: undefined;
     tempDirOwned?: undefined;
@@ -417,6 +423,7 @@ export declare function analyzeProject(dbObjMap: Object, options: Object): Promi
     dataFlowSlicesFile?: undefined;
     reachablesSlicesFile?: undefined;
     semanticsSlicesFile?: undefined;
+    gemNamesFrom?: undefined;
     clearedOccurrencePurls?: undefined;
     tempDir?: undefined;
     tempDirOwned?: undefined;
@@ -445,6 +452,7 @@ export declare function analyzeProject(dbObjMap: Object, options: Object): Promi
     atomFile?: undefined;
     callsitesSlicesFile?: undefined;
     reachablesSlicesFile?: undefined;
+    gemNamesFrom?: undefined;
     clearedOccurrencePurls?: undefined;
     openapiSpecFile?: undefined;
     jsCryptoSlices?: undefined;
@@ -462,6 +470,7 @@ export declare function analyzeProject(dbObjMap: Object, options: Object): Promi
     semanticsSlicesFile: any;
     purlLocationMap: Record<string, Set<any>>;
     purlSymbolMap: Record<string, Record<string, string>>;
+    gemNamesFrom: {};
     clearedOccurrencePurls: Set<any>;
     servicesMap: any;
     dataFlowFrames: {};
@@ -810,7 +819,10 @@ export declare function attributeJsCallsites(callsitesSlice: Object, purlImports
  * (`jsPackageOfModule`, every purl of the package); pypi, composer and gem
  * through the import or namespace claims of the input BOM's components, by
  * longest prefix; maven through the namespaces the evidence database holds
- * for the BOM's jars; C and C++ through the include resolver. JavaScript keeps
+ * for the BOM's jars; C and C++ through the include resolver. A gem without
+ * collected names is matched by its own name (see `rubyNames.js`), and a
+ * `builtin` Ruby record goes to the gem that replaces the library it names,
+ * such as `date` or `json`, when the BOM lists one. JavaScript keeps
  * `attributeJsCallsites` and its own version resolution, since atom leaves the
  * purl out for npm packages installed in several versions.
  *
@@ -823,9 +835,12 @@ export declare function attributeJsCallsites(callsitesSlice: Object, purlImports
  * @param {Object} dbObjMap DB models handle, for the maven namespaces
  * @param {string} dirPath Project directory
  * @param {Object} options CLI options
+ * @param {Object} [ruby] For Ruby: `userDefinedTypesMap`, the types the sources
+ *   declare, and `gemNamesFrom`, purl -> Set of the sources of the constant
+ *   names its records were matched by, filled in place
  * @returns {Promise<Object>} Counts of the records attributed by each rule
  */
-export declare function attributeCallsites(callsitesSlice: Object, language: string, components: Object[], purlImportsMap: Object, purlLocationMap: Object, purlSymbolMap: Object, dbObjMap: Object, dirPath: string, options?: Object): Promise<Object>;
+export declare function attributeCallsites(callsitesSlice: Object, language: string, components: Object[], purlImportsMap: Object, purlLocationMap: Object, purlSymbolMap: Object, dbObjMap: Object, dirPath: string, options?: Object, { userDefinedTypesMap, gemNamesFrom }?: Object): Promise<Object>;
 /**
  * Point the slice file options of a temporary scan at a directory the run
  * owns.
