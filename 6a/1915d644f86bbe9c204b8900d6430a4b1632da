@@ -1,0 +1,63 @@
+docs/PROJECT_TYPES.md
+  s_ba44fc66fe0e57::t_ab2a68ce2c1cce 118
+lib/cli/nativeBom.js
+  s_e9399d418be8b3::t_c46ede25e8fd53 41,50,1693,1708,1711-1715,1717,1722-1728,1730,1736-1738,1789-1797,1801-1802,1828-1849
+lib/cli/rustWorkspaces.poku.js
+  s_ba44fc66fe0e57::t_68cbf14804a885 1-179
+lib/ecosystems/cargoLockFiles.js
+  s_e9399d418be8b3::t_735925e2ecc61c 1-85
+lib/ecosystems/cargoLockFiles.poku.js
+  s_ba44fc66fe0e57::t_ece7f68696976c 1-84
+lib/ecosystems/parsers-misc.js
+  s_ba44fc66fe0e57::t_effb7a338815d3 9383-9387,9390-9393,9397-9402,9408-9414,9419-9453,9484-9489,9497-9498,9521-9522,9605-9655,9673-9678,9688,9695-9700
+lib/ecosystems/parsers-misc.poku.js
+  s_ba44fc66fe0e57::t_00dd3f27792984 4171-4238
+lib/stages/postgen/postgen.js
+  s_e9399d418be8b3::t_dfe82fa25b69dd 59,1060-1099,1210,1219,1225-1227
+lib/stages/postgen/relativeSrcFile.poku.js
+  s_ba44fc66fe0e57::t_0c436a7a24afed 56-121
+types/lib/cli/nativeBom.d.ts.map
+  s_c1b11fddc12938::t_7dcb103f10876c 1
+types/lib/ecosystems/cargoLockFiles.d.ts
+  s_c1b11fddc12938::t_2236f662cdbafd 1-25
+types/lib/ecosystems/cargoLockFiles.d.ts.map
+  s_c1b11fddc12938::t_4220ba81d2eb69 1
+types/lib/ecosystems/parsers-misc.d.ts
+  s_c1b11fddc12938::t_b3f4e227cf1982 688-693,698-699,718-723,730-735
+types/lib/ecosystems/parsers-misc.d.ts.map
+  s_c1b11fddc12938::t_4c1c2d6782018a 1
+types/lib/stages/postgen/postgen.d.ts.map
+  s_c1b11fddc12938::t_e15ab17a0c790e 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "6a1915d644f86bbe9c204b8900d6430a4b1632da",
+  "prompts": {},
+  "sessions": {
+    "s_ba44fc66fe0e57": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a2bf2f31-7be2-4ca8-8e04-abe412c239db",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    },
+    "s_c1b11fddc12938": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e52f31a8-cedb-4b40-b777-87d6e861abaf",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    },
+    "s_e9399d418be8b3": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b93c261f-e57e-4291-b7a9-40f9a61003f5",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
