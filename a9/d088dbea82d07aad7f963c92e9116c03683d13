@@ -1,0 +1,63 @@
+.github/scripts/build-standalone.ps1
+  s_ba44fc66fe0e57::t_78da87463d1ed0 59-61
+.github/scripts/build-standalone.sh
+  s_ba44fc66fe0e57::t_c7f7754c06834e 54-57,59
+.github/workflows/binary-builds.yml
+  s_ba44fc66fe0e57::t_364d3ed82d8431 122
+.github/workflows/npm-release.yml
+  s_ba44fc66fe0e57::t_42f94b0a0f92c0 126
+docs/ENV.md
+  s_ba44fc66fe0e57::t_e93297c87e10c8 149,153,155-156,159,375
+docs/MESSAGES.md
+  s_ba44fc66fe0e57::t_c52ee65a5aafb1 1082-1089
+docs/README.md
+  s_ba44fc66fe0e57::t_12c31a76c6de3f 84-85
+docs/THREAT_MODEL.md
+  s_ba44fc66fe0e57::t_86584f64101ae0 484
+lib/cli/index.js
+  s_ba44fc66fe0e57::t_72cc99c25caf3d 2278-2291,2294-2300
+lib/cli/managedBom.js
+  s_ba44fc66fe0e57::t_83d3ad268e7395 157,2868-2880
+lib/cli/rubyBundleSubject.poku.js
+  s_ba44fc66fe0e57::t_8c0ee8412552fc 1-243
+lib/core/messages.js
+  s_ba44fc66fe0e57::t_88f69518fb464d 893-898
+lib/core/messages.poku.js
+  s_ba44fc66fe0e57::t_bfd914567ac323 150
+lib/ecosystems/rubyutils.js
+  s_ba44fc66fe0e57::t_cd8dd9eb916724 3023-3060
+lib/managers/docker.js
+  s_ba44fc66fe0e57::t_23f8229f5019b0 65,217-230,232-236,238-248,293-347,549-554,557-559,562,590-595,616-637,641-666,668-675,853,862,1030,4303-4304,4329-4333,4335-4337
+lib/managers/docker.poku.js
+  s_ba44fc66fe0e57::t_02179f76471bff 1627,1632,1690,1731,1738,1792-2116
+types/lib/cli/index.d.ts.map
+  s_ba44fc66fe0e57::t_26303298e814f5 1
+types/lib/cli/managedBom.d.ts.map
+  s_ba44fc66fe0e57::t_43129d26b4b8da 1
+types/lib/core/messages.d.ts.map
+  s_ba44fc66fe0e57::t_3a1bc14a57eee8 1
+types/lib/ecosystems/rubyutils.d.ts
+  s_ba44fc66fe0e57::t_9577086798d42c 322-336
+types/lib/ecosystems/rubyutils.d.ts.map
+  s_ba44fc66fe0e57::t_2a71e94e35ffa8 1
+types/lib/managers/docker.d.ts
+  s_ba44fc66fe0e57::t_41efe0a5fd5dc3 317-318
+types/lib/managers/docker.d.ts.map
+  s_ba44fc66fe0e57::t_605799e2bdef59 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "a9d088dbea82d07aad7f963c92e9116c03683d13",
+  "prompts": {},
+  "sessions": {
+    "s_ba44fc66fe0e57": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a2bf2f31-7be2-4ca8-8e04-abe412c239db",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
