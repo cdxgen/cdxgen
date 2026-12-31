@@ -1,15 +1,4 @@
 {
-  "abstractcontroller": [
-    "AbstractController",
-    "AbstractController::Caching",
-    "AbstractController::Callbacks",
-    "AbstractController::Collector",
-    "AbstractController::Helpers",
-    "AbstractController::Railties",
-    "AbstractController::Rendering",
-    "AbstractController::Translation",
-    "AbstractController::UrlFor"
-  ],
   "actioncable": [
     "ActionCable",
     "ActionCable::Channel",
@@ -20,7 +9,37 @@
     "ActionCable::TestHelper",
     "ActionCable::VERSION"
   ],
-  "actioncontroller": [
+  "actionmailbox": [
+    "ActionMailbox",
+    "ActionMailbox::Callbacks",
+    "ActionMailbox::Ingresses",
+    "ActionMailbox::Routing",
+    "ActionMailbox::TestHelper",
+    "ActionMailbox::VERSION"
+  ],
+  "actionmailer": [
+    "ActionMailer",
+    "ActionMailer::Callbacks",
+    "ActionMailer::DeliveryMethods",
+    "ActionMailer::FormBuilder",
+    "ActionMailer::MailHelper",
+    "ActionMailer::Parameterized",
+    "ActionMailer::Previews",
+    "ActionMailer::QueuedDelivery",
+    "ActionMailer::Rescuable",
+    "ActionMailer::TestHelper",
+    "ActionMailer::VERSION"
+  ],
+  "actionpack": [
+    "AbstractController",
+    "AbstractController::Caching",
+    "AbstractController::Callbacks",
+    "AbstractController::Collector",
+    "AbstractController::Helpers",
+    "AbstractController::Railties",
+    "AbstractController::Rendering",
+    "AbstractController::Translation",
+    "AbstractController::UrlFor",
     "ActionController",
     "ActionController::AllowBrowser",
     "ActionController::ApiRendering",
@@ -55,9 +74,7 @@
     "ActionController::Streaming",
     "ActionController::StrongParameters",
     "ActionController::Testing",
-    "ActionController::UrlFor"
-  ],
-  "actiondispatch": [
+    "ActionController::UrlFor",
     "ActionDispatch",
     "ActionDispatch::Assertions",
     "ActionDispatch::Constants",
@@ -69,30 +86,10 @@
     "ActionDispatch::Session",
     "ActionDispatch::SystemTesting",
     "ActionDispatch::TestHelpers",
-    "ActionDispatch::TestProcess"
+    "ActionDispatch::TestProcess",
+    "ActionPack",
+    "Mime"
   ],
-  "actionmailbox": [
-    "ActionMailbox",
-    "ActionMailbox::Callbacks",
-    "ActionMailbox::Ingresses",
-    "ActionMailbox::Routing",
-    "ActionMailbox::TestHelper",
-    "ActionMailbox::VERSION"
-  ],
-  "actionmailer": [
-    "ActionMailer",
-    "ActionMailer::Callbacks",
-    "ActionMailer::DeliveryMethods",
-    "ActionMailer::FormBuilder",
-    "ActionMailer::MailHelper",
-    "ActionMailer::Parameterized",
-    "ActionMailer::Previews",
-    "ActionMailer::QueuedDelivery",
-    "ActionMailer::Rescuable",
-    "ActionMailer::TestHelper",
-    "ActionMailer::VERSION"
-  ],
-  "actionpack": ["ActionPack"],
   "actiontext": [
     "ActionText",
     "ActionText::Attachable",
@@ -214,7 +211,8 @@
     "ActiveRecord::Translation",
     "ActiveRecord::Type",
     "ActiveRecord::VERSION",
-    "ActiveRecord::Validations"
+    "ActiveRecord::Validations",
+    "Arel"
   ],
   "activestorage": [
     "ActiveStorage",
@@ -263,13 +261,12 @@
     "ActiveSupport::VERSION",
     "ActiveSupport::XmlMini",
     "ActiveSupport::XmlMini_LibXMLSAX",
-    "ActiveSupport::XmlMini_NokogiriSAX"
+    "ActiveSupport::XmlMini_NokogiriSAX",
+    "Digest::UUID"
   ],
   "mail": ["Mail"],
-  "mime": ["Mime"],
   "minitest": ["Minitest"],
-  "rails": ["Rails"],
-  "railties": ["Railtie"],
+  "railties": ["Rails"],
   "mini_portile2": ["MiniPortile"],
   "rubocop": ["RuboCop"],
   "rubyzip": ["Zip"],
@@ -277,5 +274,7 @@
   "solid_cache": ["SolidCache"],
   "solid_queue": ["SolidQueue"],
   "globalid": ["GlobalID"],
-  "tzinfo": ["TZInfo"]
+  "tzinfo": ["TZInfo"],
+  "rails-settings-cached": ["RailsSettings"],
+  "ruby-openai": ["OpenAI"]
 }
