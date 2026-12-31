@@ -56,6 +56,13 @@
         }
       }
     },
+    "securityRules": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^CBS-[0-9]{3}$" },
+      "description": "Rules of data/rules/cbom-security.yaml that are scored for this case too. The findings of the others are ignored."
+    },
     "labels": { "type": "array", "items": { "$ref": "#/$defs/label" } },
     "absent": { "type": "array", "items": { "$ref": "#/$defs/absent" } },
     "rules": { "type": "array", "items": { "$ref": "#/$defs/rule" } }
@@ -163,6 +170,17 @@
           },
           "description": "The entry function, its file, or both, that one frame of evidence.callstack must name. Scored apart from the asset."
         },
+        "transition": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["status"],
+          "properties": {
+            "status": { "enum": ["disallowed", "deprecated", "acceptable"] },
+            "deprecatedAfter": { "type": "string", "pattern": "^20[0-9]{2}$" },
+            "disallowedAfter": { "type": "string", "pattern": "^20[0-9]{2}$" }
+          },
+          "description": "The status NIST gives the algorithm for new protection, and the years after which it is deprecated and disallowed. A year that is left out must not be stated. Scored apart from the asset."
+        },
         "optional": {
           "type": "boolean",
           "description": "An asset a BOM may list without being wrong, and may leave out without being wrong. It counts neither for recall nor against precision."
@@ -207,7 +225,7 @@
       "additionalProperties": false,
       "required": ["rule", "labels"],
       "properties": {
-        "rule": { "type": "string", "pattern": "^PQC-[0-9]{3}$" },
+        "rule": { "type": "string", "pattern": "^(PQC|CBS)-[0-9]{3}$" },
         "labels": {
           "type": "array",
           "minItems": 1,

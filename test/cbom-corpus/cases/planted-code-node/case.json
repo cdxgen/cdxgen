@@ -220,6 +220,20 @@
         "key-secret-app-js-18"
       ],
       "optional": true
+    },
+    {
+      "rule": "PQC-013",
+      "labels": [
+        "alg-ec-p256-app-js-13"
+      ]
+    },
+    {
+      "rule": "PQC-013",
+      "labels": [
+        "alg-ecdsa-sha256-app-js-14"
+      ],
+      "optional": true,
+      "note": "The BOM need not say on which curve an ECDSA signature runs; the key here is P-256."
     }
   ]
 }

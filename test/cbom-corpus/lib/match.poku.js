@@ -1,6 +1,7 @@
 import { assert, describe, it } from "poku";
 
 import { differences, factsOf, matchFindings, violates } from "./match.js";
+import { canonicalCurve } from "./names.js";
 
 const label = (id, fields) => ({
   id,
@@ -135,6 +136,15 @@ await describe("matchFindings", () => {
     assert.strictEqual(missed.length, 0);
   });
 
+  it("compares a binary curve under its NIST and its SECG name", () => {
+    const curve = label("a", { name: "EC-K409", curve: "K-409" });
+    const named = (name) =>
+      differences(curve, finding({ name, curve: canonicalCurve("sect409k1") }));
+    assert.deepStrictEqual(named("ECDSA-sect409k1"), []);
+    assert.deepStrictEqual(named("EC-K-409"), []);
+    assert.strictEqual(named("ECDSA-sect571k1").length, 1);
+  });
+
   it("recognises a finding a case forbids", () => {
     assert.strictEqual(
       violates({ name: "rsa-2048", file: "a.js" }, finding()),
@@ -189,6 +199,33 @@ await describe("factsOf", () => {
       judged(stack, finding({ callstack: [] })).found,
       undefined,
     );
+  });
+
+  it("judges the status and both years of a transition", () => {
+    const target = label("a", {
+      transition: { status: "deprecated", disallowedAfter: "2027" },
+    });
+    const stated = (transition) => judged(target, finding({ transition }));
+    assert.strictEqual(
+      stated({ status: "deprecated", disallowedAfter: "2027" }).correct,
+      true,
+    );
+    for (const transition of [
+      { status: "acceptable", disallowedAfter: "2027" },
+      { status: "deprecated", disallowedAfter: "2032" },
+      // A year the label leaves out must not be stated.
+      {
+        status: "deprecated",
+        deprecatedAfter: "2028",
+        disallowedAfter: "2027",
+      },
+      { disallowedAfter: "2027" },
+      { status: "deprecated" },
+    ]) {
+      assert.strictEqual(stated(transition).correct, false);
+    }
+    assert.strictEqual(stated(undefined).found, undefined);
+    assert.strictEqual(judged(target, undefined).found, undefined);
   });
 
   it("scores nothing for a label that states no fact", () => {

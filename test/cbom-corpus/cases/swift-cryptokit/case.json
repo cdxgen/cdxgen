@@ -149,7 +149,7 @@
     {
       "id": "alg-pbkdf2-sources-cryptofx-main-swift-24",
       "kind": "algorithm",
-      "name": "PBKDF2",
+      "name": "PBKDF2-SHA-512",
       "file": "Sources/CryptoFx/main.swift",
       "line": 24,
       "oid": "1.2.840.113549.1.5.12",

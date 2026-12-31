@@ -135,7 +135,7 @@
     {
       "id": "alg-pbkdf2-src-main-scala-demo-app-scala-37",
       "kind": "algorithm",
-      "name": "PBKDF2",
+      "name": "PBKDF2-SHA-512",
       "file": "src/main/scala/demo/App.scala",
       "line": 37,
       "oid": "1.2.840.113549.1.5.12",

@@ -1,0 +1,299 @@
+{
+  "id": "cert-nist-cutoffs",
+  "title": "Certificates that end on either side of the NIST transition dates of their keys",
+  "types": [
+    "js"
+  ],
+  "producers": [
+    "trustinspector"
+  ],
+  "truth": "Generated with OpenSSL 4.1.1: a self-signed P-384 CA (openssl req -x509 -sha384 -not_before 20261201000000Z -not_after 20321231235959Z, critical keyCertSign and cRLSign) that signs three leaf certificates (openssl x509 -req -sha384 with CA:FALSE and the same start): web with a P-256 key and api with a P-384 key, both until 20280630235959Z, and mail with an RSA-2048 key until 20290630235959Z. The private keys were not kept. Labels checked with openssl x509 -text. The transitions follow the NIST Cryptographic Algorithm Transitions page, https://csrc.nist.gov/projects/crypto-transitions/timelines, as updated on December 30, 2026.",
+  "requires": [
+    "trustinspector"
+  ],
+  "variants": [
+    "trustinspector",
+    "certificate-reader"
+  ],
+  "labels": [
+    {
+      "id": "cert-ca",
+      "kind": "certificate",
+      "name": "nist-cutoffs-ca",
+      "file": "etc/tls/ca.crt",
+      "subjectKey": "EC-P384",
+      "signature": "ECDSA-SHA384",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "key-public-ca",
+      "kind": "key",
+      "name": "EC-P384",
+      "file": "etc/tls/ca.crt",
+      "keyType": "public",
+      "size": 384,
+      "curve": "P384",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "alg-key-ca",
+      "kind": "algorithm",
+      "name": "EC-P384",
+      "file": "etc/tls/ca.crt",
+      "oid": "1.2.840.10045.2.1",
+      "curve": "P384",
+      "quantumVulnerable": true,
+      "transition": {
+        "status": "acceptable",
+        "deprecatedAfter": "2028",
+        "disallowedAfter": "2032"
+      }
+    },
+    {
+      "id": "alg-signature-ca",
+      "kind": "algorithm",
+      "name": "ECDSA-SHA384",
+      "file": "etc/tls/ca.crt",
+      "oid": "1.2.840.10045.4.3.3",
+      "quantumVulnerable": true,
+      "transition": {
+        "status": "acceptable",
+        "deprecatedAfter": "2028",
+        "disallowedAfter": "2032"
+      }
+    },
+    {
+      "id": "cert-web",
+      "kind": "certificate",
+      "name": "web.example.test",
+      "file": "etc/tls/web.crt",
+      "subjectKey": "EC-P256",
+      "signature": "ECDSA-SHA384",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "key-public-web",
+      "kind": "key",
+      "name": "EC-P256",
+      "file": "etc/tls/web.crt",
+      "keyType": "public",
+      "size": 256,
+      "curve": "P256",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "alg-key-web",
+      "kind": "algorithm",
+      "name": "EC-P256",
+      "file": "etc/tls/web.crt",
+      "oid": "1.2.840.10045.2.1",
+      "curve": "P256",
+      "quantumVulnerable": true,
+      "transition": {
+        "status": "deprecated",
+        "disallowedAfter": "2027"
+      }
+    },
+    {
+      "id": "alg-signature-web",
+      "kind": "algorithm",
+      "name": "ECDSA-SHA384",
+      "file": "etc/tls/web.crt",
+      "oid": "1.2.840.10045.4.3.3",
+      "quantumVulnerable": true,
+      "transition": {
+        "status": "acceptable",
+        "deprecatedAfter": "2028",
+        "disallowedAfter": "2032"
+      }
+    },
+    {
+      "id": "cert-api",
+      "kind": "certificate",
+      "name": "api.example.test",
+      "file": "etc/tls/api.crt",
+      "subjectKey": "EC-P384",
+      "signature": "ECDSA-SHA384",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "key-public-api",
+      "kind": "key",
+      "name": "EC-P384",
+      "file": "etc/tls/api.crt",
+      "keyType": "public",
+      "size": 384,
+      "curve": "P384",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "alg-key-api",
+      "kind": "algorithm",
+      "name": "EC-P384",
+      "file": "etc/tls/api.crt",
+      "oid": "1.2.840.10045.2.1",
+      "curve": "P384",
+      "quantumVulnerable": true,
+      "transition": {
+        "status": "acceptable",
+        "deprecatedAfter": "2028",
+        "disallowedAfter": "2032"
+      }
+    },
+    {
+      "id": "alg-signature-api",
+      "kind": "algorithm",
+      "name": "ECDSA-SHA384",
+      "file": "etc/tls/api.crt",
+      "oid": "1.2.840.10045.4.3.3",
+      "quantumVulnerable": true,
+      "transition": {
+        "status": "acceptable",
+        "deprecatedAfter": "2028",
+        "disallowedAfter": "2032"
+      }
+    },
+    {
+      "id": "cert-mail",
+      "kind": "certificate",
+      "name": "mail.example.test",
+      "file": "etc/tls/mail.crt",
+      "subjectKey": "RSA-2048",
+      "signature": "ECDSA-SHA384",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "key-public-mail",
+      "kind": "key",
+      "name": "RSA-2048",
+      "file": "etc/tls/mail.crt",
+      "keyType": "public",
+      "size": 2048,
+      "quantumVulnerable": true
+    },
+    {
+      "id": "alg-key-mail",
+      "kind": "algorithm",
+      "name": "RSA-2048",
+      "file": "etc/tls/mail.crt",
+      "oid": "1.2.840.113549.1.1.1",
+      "parameterSet": "2048",
+      "quantumVulnerable": true,
+      "transition": {
+        "status": "acceptable",
+        "deprecatedAfter": "2028",
+        "disallowedAfter": "2032"
+      }
+    },
+    {
+      "id": "alg-signature-mail",
+      "kind": "algorithm",
+      "name": "ECDSA-SHA384",
+      "file": "etc/tls/mail.crt",
+      "oid": "1.2.840.10045.4.3.3",
+      "quantumVulnerable": true,
+      "transition": {
+        "status": "acceptable",
+        "deprecatedAfter": "2028",
+        "disallowedAfter": "2032"
+      }
+    }
+  ],
+  "rules": [
+    {
+      "rule": "PQC-006",
+      "labels": [
+        "cert-ca"
+      ],
+      "note": "A CA certificate with a P-384 key that expires on 2032-12-31, after the 2028 deprecation."
+    },
+    {
+      "rule": "PQC-007",
+      "labels": [
+        "cert-web"
+      ],
+      "note": "A P-256 key, disallowed after 2027, in a certificate that expires on 2028-06-30. cert-api has the same dates and a P-384 key, so the rule must not fire on it."
+    },
+    {
+      "rule": "PQC-007",
+      "labels": [
+        "cert-mail"
+      ],
+      "note": "An RSA-2048 key, deprecated after 2028, in a certificate that expires on 2029-06-30."
+    },
+    {
+      "rule": "PQC-013",
+      "labels": [
+        "alg-key-web"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-key-web"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-key-mail"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "key-public-web"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "key-public-mail"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "cert-web"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "cert-mail"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-signature-ca"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-signature-web"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-signature-api"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-signature-mail"
+      ],
+      "optional": true
+    }
+  ]
+}

@@ -169,7 +169,7 @@ const args = yargs(hideBin(process.argv))
   .option("policy", {
     default: "nist-ir-8547",
     description:
-      "Post-quantum rule profile for the cbom-pqc category: nist-ir-8547 (default) or cnsa-2.0. The profile selects which pack rules apply; every other category is unaffected.",
+      "Post-quantum rule profile for the cbom-pqc category: nist-ir-8547 (default), which follows the NIST Cryptographic Algorithm Transitions page that supersedes the IR 8547 dates, or cnsa-2.0. The profile selects which pack rules apply; every other category is unaffected.",
     type: "string",
     choices: ["nist-ir-8547", "cnsa-2.0"],
   })

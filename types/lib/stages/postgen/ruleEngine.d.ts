@@ -3,6 +3,8 @@
  * Loads YAML rules and evaluates them against CycloneDX BOMs
  */
 import "../../core/directoryOrder.js";
+import { parseCertificateEndMillis } from "../../core/certificateTime.js";
+export { parseCertificateEndMillis };
 /**
  * Whether a certificate component is an OpenSSH certificate and not an X.509
  * one. A `cdx:crypto:ssh:*` property or the stated format settles it. A
@@ -57,14 +59,6 @@ export declare function parseSafeNumber(value: any): number | undefined;
  * @returns {number | undefined} epoch milliseconds
  */
 export declare function parseTimeMillis(value: unknown): number | undefined;
-/**
- * Parse a certificate notValidAfter value.
- *
- * @param {*} value timestamp or date-only string
- * @returns {number|undefined} epoch milliseconds, or undefined when the value
- *   does not parse
- */
-export declare function parseCertificateEndMillis(value: any): number | undefined;
 /**
  * Load and validate rules from a directory of YAML files
  *

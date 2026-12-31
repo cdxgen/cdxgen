@@ -8,7 +8,7 @@
  */
 /**
  * A copy of a BOM classified the way postProcess classifies a generated
- * one: the IR 8547 class, hybrid-constituent marks, replacement and CNSA
+ * one: the migration class, hybrid-constituent marks, replacement and CNSA
  * status of every asset, computed again rather than trusted. A BOM another
  * tool wrote carries none of these, so the migration view and the diff
  * read this copy; the BOM passed in is not changed.
@@ -32,7 +32,8 @@ export declare const PQC_MIGRATION_ACTIONS: readonly {
  * under the TLS action, the certificate and signing rules under the CA and
  * re-issue actions, the SSH and CNSA rules under updating software and
  * triage, and the Go toolchain rules (checksum-database signatures and
- * tlsauth=pq) under updating software.
+ * tlsauth=pq) and the rules on short curves, deprecated hashes and disallowed
+ * algorithms under updating software.
  */
 export declare const PQC_RULE_ACTIONS: Readonly<{
     "PQC-001": "tls";
@@ -47,6 +48,9 @@ export declare const PQC_RULE_ACTIONS: Readonly<{
     "PQC-010": "triage";
     "PQC-011": "update";
     "PQC-012": "update";
+    "PQC-013": "update";
+    "PQC-014": "update";
+    "PQC-015": "update";
 }>;
 /**
  * Groups a CBOM's migration items under the advisory actions.

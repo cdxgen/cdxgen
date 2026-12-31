@@ -194,26 +194,48 @@ have no risks yet gains them on `--to 2.0`; that is an addition, not a loss.
 
 `risks.risks[]` gets one entry per cryptographic asset with a `bom-ref` that
 falls into a class of `data/pqc-migration.json`. The classes and their members
-come from NIST IR 8547 (final, October 2026) and, for DSA, FIPS 186-5:
+come from NIST's
+[Cryptographic Algorithm Transitions](https://csrc.nist.gov/projects/crypto-transitions/timelines)
+page (last updated 30 December 2026), which supersedes the dates of NIST IR
+8547 and SP 800-131A, and, for DSA, from FIPS 186-5:
 
-| Class                                  | Source                                                         | Transition the source states                                                                 | Likelihood | Impact   |
-| -------------------------------------- | -------------------------------------------------------------- | -------------------------------------------------------------------------------------------- | ---------- | -------- |
-| `quantum-vulnerable-signature`         | IR 8547 Table 2: ECDSA, EdDSA, RSA [FIPS186]                   | Deprecated after 2030; disallowed after 2035                                                 | high       | major    |
-| `quantum-vulnerable-key-establishment` | IR 8547 Table 4: finite-field and EC DH and MQV, RSA [SP80056B] | Deprecated after 2030; disallowed after 2035                                                 | high       | major    |
-| `quantum-vulnerable-public-key`        | IR 8547 Tables 2 and 4 (rsaEncryption, id-ecPublicKey)         | Deprecated after 2030; disallowed after 2035                                                 | high       | major    |
-| `below-minimum-strength`               | IR 8547 Tables 2 and 4 list only >= 112-bit parameters         | Below the minimum strength of the currently approved parameters                              | very-high  | major    |
-| `hash-sha1`                            | IR 8547 Table 8, footnote 4                                    | Currently deprecated; disallowed in FIPS-validated modules after 2030                       | high       | moderate |
-| `symmetric-112-bit`                    | IR 8547 Section 4.1.3 and Table 8 (SHA-224, SHA-512/224, SHA3-224) | Disallowed in 2030                                                                       | medium     | moderate |
-| `dsa-generation-not-approved`          | FIPS 186-5 Section 4                                           | No longer approved for signature generation; may verify signatures generated before FIPS 186-5 | high       | moderate |
+| Class | Members | Status and dates | Likelihood | Impact |
+| --- | --- | --- | --- | --- |
+| `quantum-vulnerable-signature` | ECDSA, EdDSA, RSA signatures, SM2 | By schedule | high | major |
+| `quantum-vulnerable-key-establishment` | Finite-field and elliptic-curve DH and MQV, RSA with OAEP | By schedule | high | major |
+| `quantum-vulnerable-public-key` | rsaEncryption, id-ecPublicKey, when the use is not stated | By schedule | high | major |
+| `key-transport-not-approved` | RSAES-PKCS1-v1_5, and rsaEncryption that encrypts with `cdx:crypto:padding` of `pkcs1v15` or `raw` | Disallowed | high | major |
+| `below-minimum-strength` | RSA and finite-field keys under 2048 bits, curves under 224 bits | Disallowed | very-high | major |
+| `hash-sha1` | SHA-1 outside signatures | Deprecated; disallowed after 2030 | high | moderate |
+| `symmetric-112-bit` | SHA-224, SHA-512/224, SHA3-224 | Deprecated; disallowed after 2030 | medium | moderate |
+| `legacy-hash-construction` | HMAC, HKDF, PBKDF2, Hash_DRBG, HMAC_DRBG and the SP 800-108 and SP 800-56C key derivation functions on SHA-1, SHA-224, SHA-512/224 or SHA3-224 | Deprecated; disallowed after 2030 | medium | moderate |
+| `dsa-generation-not-approved` | DSA | Disallowed for signing | high | moderate |
+
+"By schedule" means that the size of the key, the curve and the digest decide.
+The `schedules` list in `data/pqc-migration.json` is ordered from the strictest
+to the least strict, and the first schedule that applies wins: disallowed now,
+then curves under 384 bits (deprecated now, disallowed after 2027), then 112-bit
+hashes (deprecated now, disallowed after 2030), then the binary curves from 409
+bits (deprecated now, disallowed after 2032), then every other
+quantum-vulnerable algorithm (acceptable now, deprecated after 2028, disallowed
+after 2032). A signature over SHA-1 is therefore disallowed whatever its key,
+and ECDSA on P-384 over SHA-224 is disallowed after 2030, while ECDSA on P-256 over
+SHA-224 follows its curve and is disallowed after 2027. An algorithm that states
+no curve or key size gets the last schedule. The
+[table of schedules](PQC_MIGRATION.md#the-nist-schedules) lists the algorithms
+of each one, and says which curves cdxgen places by inference.
 
 An algorithm asset is classified by `algorithmFamily`, then by OID
 (rsaEncryption, id-ecPublicKey, the RSA, ECDSA, EdDSA and DSA signature OIDs,
 X25519 and X448, X9.42 and PKCS #3 DH, SHA-1, SHA-224, SHA-512/224, SHA3-224),
-then by its name in lower case with only letters and digits kept. A
+then by its name in lower case with only letters and digits kept, and last by the
+curve or group its name states (`ECMQV-P-256`, `FFDH-modp14`, `nistp256`). A
 quantum-safe family (ML-DSA, SLH-DSA, LMS, XMSS, ML-KEM, AES, Ascon, SHA-2 and
-SHA-3 at 128 bits and more, HMAC, HKDF, KMAC) gets no entry, and neither does a
-hybrid combiner (IR 8547 Section 3.2.1) or a scheme the IR does not list
-(RSAES-PKCS1, X3DH). A signature name such as `SHA256withDSA` or
+SHA-3 at 128 bits and more, HMAC, HKDF, KMAC) gets no entry, unless its name or
+OID states one of the hashes of `legacy-hash-construction`. An HMAC or PBKDF2
+that states no hash is not classified, because the default would be a guess.
+Neither a hybrid combiner (IR 8547 Section 3.2.1) nor a scheme the NIST page does
+not list (X3DH, HMAC-MD5) gets an entry. A signature name such as `SHA256withDSA` or
 `dsa-with-sha256` is classified by its signature algorithm, not its digest. An
 RSA or finite-field key under 2048 bits and an elliptic-curve key under 224 bits
 (112 bits of strength, SP 800-57 Part 1 Table 2) is `below-minimum-strength`:
@@ -225,8 +247,8 @@ digest size, not the key size.
 Each entry has `refId`, `name`, the class `statement`, `domains`
 `[{type: "security"}]`, `affects` (the asset), `inherentRisk` with the
 likelihood and impact levels above and the class rationale, the `cdx:crypto:pqc:*`
-properties (see [CUSTOM_PROPERTIES.md](CUSTOM_PROPERTIES.md)) and the source
-document as an external reference. The levels are cdxgen's fixed rating per
+properties (see [CUSTOM_PROPERTIES.md](CUSTOM_PROPERTIES.md)) and the NIST page
+as an external reference, with FIPS 186-5 beside it for DSA. The levels are cdxgen's fixed rating per
 class. No `confidence`, owner, status or response is emitted.
 
 ##### Declared coding agents

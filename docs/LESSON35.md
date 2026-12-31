@@ -144,7 +144,7 @@ signature algorithm the tables cannot assess.
 | `inventory` | what is used, where, and what was not assessed                   |
 | `tls`    | TLS stacks and configurations whose key exchange is classical      |
 | `ca`     | certificates signed or keyed with quantum-vulnerable algorithms    |
-| `resign` | long-lived signing keys and certificates to renew before 2030      |
+| `resign` | long-lived signing keys and certificates to renew before their NIST date |
 | `update` | libraries below their first post-quantum version                   |
 | `triage` | remaining quantum-vulnerable key establishment outside TLS         |
 
@@ -164,7 +164,11 @@ cdx-audit --bom cbom.json --direct-bom-audit --categories cbom-pqc
 The pack is opt-in: a default audit never mixes migration findings into
 misuse findings. Two policy profiles select which rules apply,
 `nist-ir-8547` (the default) and `cnsa-2.0`, chosen with `--policy` in
-`cdx-audit` or `--bom-audit-policy` during generation. Each finding names the
+`cdx-audit` or `--bom-audit-policy` during generation. The first follows NIST's
+algorithm transitions page and keeps its older name for compatibility: curves
+under 384 bits, such as P-256 and Ed25519, are disallowed after 2027, and other
+quantum-vulnerable algorithms are deprecated after 2028 and planned to be
+disallowed after 2032 (see [the schedules](PQC_MIGRATION.md#the-nist-schedules)). Each finding names the
 advisory action it belongs to, so the report can be attached to a migration
 ticket as is. A CBOM written by another tool is classified on read, both by
 the audit and by `.pqc`, so the migration view works on documents cdxgen did
@@ -184,8 +188,9 @@ cdxi cbom-v2.json
 ```
 
 The output lists assets added, removed, and changed since the earlier
-document, with the exact facts that moved (`pqcClass (none) -> quantum-safe`,
-`effectiveKeyExchange secp256r1 -> X25519MLKEM768`). Both sides are classified on read, so a
+document, with the exact facts that moved (for an nginx configuration that
+moved to a hybrid group, `configuredGroups secp256r1 -> X25519MLKEM768` and
+`effectiveKeyExchange classical -> hybrid-pq`). Both sides are classified on read, so a
 foreign CBOM that carries no classification does not show every asset as
 changed. For a ticket system or a spreadsheet, `.cryptocsv` prints one row
 per algorithm use, which is the granularity a migration plan is executed at.

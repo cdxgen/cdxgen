@@ -1644,7 +1644,12 @@ on for ARIA, SM3, SM4, BLAKE2, AES-XTS and the other spellings. WebCrypto
 algorithm objects map with their hash and key length: `{ name: "ECDSA" }` with a
 curve is an `ecPublicKey`, with `hash: "SHA-384"` it is `ecdsaWithSHA384`, and
 `RSA-OAEP`, `RSA-PSS`, `RSASSA-PKCS1-v1_5`, `HMAC`, `HKDF` and `AES-KW` follow
-the same pattern. jsonwebtoken calls contribute the names in `algorithm` and
+the same pattern. PBKDF2 has one OID
+for every hash, so the hash is its parameter set and part of the name
+(`PBKDF2-SHA-256`), and a PBKDF2 call whose hash cannot be read stays `PBKDF2`.
+HKDF with SHA-256, SHA-384 or SHA-512 has an OID of its own
+(`hkdfWithSha256`); with another hash it is recorded by name, as `HKDF-SHA-1`.
+jsonwebtoken calls contribute the names in `algorithm` and
 `algorithms`, and a `jwt.sign` call that names no algorithm records HS256,
 the library's default, with the source type `jsonwebtoken.sign:default`.
 
