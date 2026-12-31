@@ -183,7 +183,10 @@ function uniquePlaces(places) {
 function quantumVulnerableOf(component) {
   const algorithm = component.cryptoProperties?.algorithmProperties ?? {};
   const verdict = firstProperty(component, "cdx:crypto:pqc:class");
-  if (verdict?.startsWith("quantum-vulnerable")) {
+  if (
+    verdict?.startsWith("quantum-vulnerable") ||
+    verdict === "key-transport-not-approved"
+  ) {
     return true;
   }
   if (algorithm.nistQuantumSecurityLevel > 0) {
@@ -194,6 +197,18 @@ function quantumVulnerableOf(component) {
     asymmetric.includes(algorithm.primitive)
     ? true
     : undefined;
+}
+
+/** The NIST status an algorithm states, with the years it changes after. */
+function transitionOf(component) {
+  const transition = {};
+  for (const field of ["status", "deprecatedAfter", "disallowedAfter"]) {
+    const value = firstProperty(component, `cdx:crypto:pqc:${field}`);
+    if (value !== undefined) {
+      transition[field] = value;
+    }
+  }
+  return Object.keys(transition).length ? transition : undefined;
 }
 
 const KEY_TYPES = new Map([
@@ -256,6 +271,24 @@ export function normalizeBom(bom, options = {}) {
       protocolPlaces.set(ref, places);
     }
   }
+  // A protocol names a hybrid key exchange by its combiner, whose dependencies
+  // are the halves, so the halves take the places of the combiner.
+  for (const { ref, dependsOn } of list(bom?.dependencies)) {
+    const places = protocolPlaces.get(ref);
+    if (
+      !places ||
+      byRef.get(ref)?.cryptoProperties?.algorithmProperties?.primitive !==
+        "combiner"
+    ) {
+      continue;
+    }
+    for (const half of list(dependsOn)) {
+      protocolPlaces.set(half, [
+        ...(protocolPlaces.get(half) ?? []),
+        ...places,
+      ]);
+    }
+  }
   const producerNames = (component, extra) => {
     const producers = producersOf(component);
     if (producers.delete("certificate")) {
@@ -311,6 +344,7 @@ export function normalizeBom(bom, options = {}) {
               ? place.functions
               : list(algorithm.cryptoFunctions),
             quantumVulnerable: quantumVulnerableOf(component),
+            transition: transitionOf(component),
           },
           extra,
         );

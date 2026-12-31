@@ -72,7 +72,7 @@
     {
       "id": "alg-pbkdf2-index-ts-8",
       "kind": "algorithm",
-      "name": "PBKDF2",
+      "name": "PBKDF2-SHA-512",
       "file": "index.ts",
       "line": 8,
       "function": [

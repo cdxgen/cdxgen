@@ -174,6 +174,20 @@
         "alg-sha-256-etc-ssh-sshd-config"
       ],
       "optional": true
+    },
+    {
+      "rule": "PQC-013",
+      "labels": [
+        "alg-ed25519-etc-ssh-sshd-config"
+      ]
+    },
+    {
+      "rule": "PQC-013",
+      "labels": [
+        "alg-x25519-etc-ssh-sshd-config"
+      ],
+      "optional": true,
+      "note": "curve25519-sha256 names it alone; it is also the classical half of the hybrid."
     }
   ]
 }

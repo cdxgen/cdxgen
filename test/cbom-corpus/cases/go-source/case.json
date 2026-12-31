@@ -132,6 +132,12 @@
         "alg-sha-1-main-go-32"
       ],
       "optional": true
+    },
+    {
+      "rule": "PQC-014",
+      "labels": [
+        "alg-hmac-sha-1-main-go-17"
+      ]
     }
   ]
 }

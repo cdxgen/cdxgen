@@ -139,6 +139,12 @@
         "alg-sha-256-etc-ssh-ssh-config"
       ],
       "optional": true
+    },
+    {
+      "rule": "PQC-014",
+      "labels": [
+        "alg-hmac-sha-1-etc-ssh-ssh-config"
+      ]
     }
   ]
 }

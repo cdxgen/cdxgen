@@ -71,7 +71,11 @@ function scanEnvironment(extra) {
   };
 }
 
-async function ruleFindingsOf(bom) {
+/**
+ * The findings of both policies of the migration rules, and of the misuse
+ * rules a case asks for.
+ */
+async function ruleFindingsOf(bom, securityRules = []) {
   const findings = [];
   const seen = new Set();
   const byRef = new Map(
@@ -80,12 +84,22 @@ async function ruleFindingsOf(bom) {
       component,
     ]),
   );
-  for (const policy of ["nist-ir-8547", "cnsa-2.0"]) {
-    const found = await auditBom(structuredClone(bom), {
-      bomAuditCategories: "cbom-pqc",
-      bomAuditPolicy: policy,
-    });
+  const audits = ["nist-ir-8547", "cnsa-2.0"].map((policy) => ({
+    bomAuditCategories: "cbom-pqc",
+    bomAuditPolicy: policy,
+  }));
+  if (securityRules.length) {
+    audits.push({ bomAuditCategories: "cbom-security" });
+  }
+  for (const audit of audits) {
+    const found = await auditBom(structuredClone(bom), audit);
     for (const finding of found) {
+      if (
+        audit.bomAuditCategories === "cbom-security" &&
+        !securityRules.includes(finding.ruleId)
+      ) {
+        continue;
+      }
       const ref = finding.location?.bomRef;
       const key = `${finding.ruleId}\u0000${ref}`;
       if (seen.has(key)) {
@@ -179,7 +193,7 @@ async function scan(testCase, variant) {
         // In a run without the plugin nothing can come from the plugin.
         defaultProducer: testCase.variants ? variant : testCase.producers[0],
       }),
-      ruleFindings: await ruleFindingsOf(bom),
+      ruleFindings: await ruleFindingsOf(bom, testCase.securityRules),
     };
   } catch (error) {
     return { variant, findings: [], notRun: error.message };
@@ -269,7 +283,7 @@ function report(results, totals, comparison) {
       ]),
   );
   printTable(
-    "Facts of the labels that state them (how chosen, call stack)",
+    "Facts of the labels that state them (how chosen, call stack, transition)",
     ["producer", "fact", "labels", "recall", "stated", "precision"],
     Object.entries(totals.facts)
       .sort()
@@ -287,7 +301,7 @@ function report(results, totals, comparison) {
       ),
   );
   printTable(
-    "Rules of data/rules/cbom-pqc.yaml",
+    "Rules of data/rules/cbom-pqc.yaml and cbom-security.yaml",
     ["rule", "expected", "found", "false", "recall", "precision"],
     Object.entries(totals.rules)
       .sort()

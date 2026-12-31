@@ -1,0 +1,282 @@
+{
+  "id": "cfg-nist-sshd",
+  "title": "sshd_config with a SHA-1 group exchange and a P-256 host key beside current names",
+  "types": [
+    "js"
+  ],
+  "producers": [
+    "config"
+  ],
+  "truth": "sshd_config(5), RFC 4419 (group exchange) and RFC 5656 (ecdsa-sha2-nistp256). Labels written from the file by hand. The transitions follow the NIST Cryptographic Algorithm Transitions page, https://csrc.nist.gov/projects/crypto-transitions/timelines, as updated on December 30, 2026.",
+  "securityRules": [
+    "CBS-011"
+  ],
+  "labels": [
+    {
+      "id": "kex-mlkem768x25519-sha256",
+      "kind": "protocol-setting",
+      "name": "mlkem768x25519-sha256",
+      "file": "etc/ssh/sshd_config",
+      "line": 2,
+      "protocol": "ssh",
+      "setting": "kex"
+    },
+    {
+      "id": "kex-curve25519-sha256",
+      "kind": "protocol-setting",
+      "name": "curve25519-sha256",
+      "file": "etc/ssh/sshd_config",
+      "line": 2,
+      "protocol": "ssh",
+      "setting": "kex"
+    },
+    {
+      "id": "kex-diffie-hellman-group-exchange-sha1",
+      "kind": "protocol-setting",
+      "name": "diffie-hellman-group-exchange-sha1",
+      "file": "etc/ssh/sshd_config",
+      "line": 2,
+      "protocol": "ssh",
+      "setting": "kex"
+    },
+    {
+      "id": "cipher-aes256-gcm",
+      "kind": "protocol-setting",
+      "name": "aes256-gcm@openssh.com",
+      "file": "etc/ssh/sshd_config",
+      "line": 3,
+      "protocol": "ssh",
+      "setting": "cipher"
+    },
+    {
+      "id": "mac-hmac-sha2-512-etm",
+      "kind": "protocol-setting",
+      "name": "hmac-sha2-512-etm@openssh.com",
+      "file": "etc/ssh/sshd_config",
+      "line": 4,
+      "protocol": "ssh",
+      "setting": "mac"
+    },
+    {
+      "id": "hostkey-ecdsa-sha2-nistp256",
+      "kind": "protocol-setting",
+      "name": "ecdsa-sha2-nistp256",
+      "file": "etc/ssh/sshd_config",
+      "line": 5,
+      "protocol": "ssh",
+      "setting": "hostkey"
+    },
+    {
+      "id": "hostkey-rsa-sha2-512",
+      "kind": "protocol-setting",
+      "name": "rsa-sha2-512",
+      "file": "etc/ssh/sshd_config",
+      "line": 5,
+      "protocol": "ssh",
+      "setting": "hostkey"
+    },
+    {
+      "id": "alg-aes-256-gcm",
+      "kind": "algorithm",
+      "name": "AES-256-GCM",
+      "file": "etc/ssh/sshd_config",
+      "oid": "2.16.840.1.101.3.4.1.46",
+      "quantumVulnerable": false
+    },
+    {
+      "id": "alg-hmac-sha-512",
+      "kind": "algorithm",
+      "name": "HMAC-SHA-512",
+      "file": "etc/ssh/sshd_config",
+      "oid": "1.2.840.113549.2.11",
+      "quantumVulnerable": false
+    },
+    {
+      "id": "alg-ecdsa-p256",
+      "kind": "algorithm",
+      "name": "ECDSA-P256",
+      "file": "etc/ssh/sshd_config",
+      "oid": "1.2.840.10045.2.1",
+      "curve": "P256",
+      "quantumVulnerable": true,
+      "transition": {
+        "status": "deprecated",
+        "disallowedAfter": "2027"
+      }
+    },
+    {
+      "id": "alg-rsa",
+      "kind": "algorithm",
+      "name": "RSA",
+      "file": "etc/ssh/sshd_config",
+      "oid": "1.2.840.113549.1.1.1",
+      "parameterSet": null,
+      "quantumVulnerable": true,
+      "transition": {
+        "status": "acceptable",
+        "deprecatedAfter": "2028",
+        "disallowedAfter": "2032"
+      },
+      "note": "The size of the host key is not in the file. The dates are those of a key of at least 2048 bits."
+    },
+    {
+      "id": "alg-ffdh",
+      "kind": "algorithm",
+      "name": "FFDH",
+      "file": "etc/ssh/sshd_config",
+      "oid": "1.2.840.113549.1.3.1",
+      "parameterSet": null,
+      "quantumVulnerable": true,
+      "optional": true,
+      "note": "The server chooses the group from its moduli file."
+    },
+    {
+      "id": "alg-x25519",
+      "kind": "algorithm",
+      "name": "X25519",
+      "file": "etc/ssh/sshd_config",
+      "oid": "1.3.101.110",
+      "quantumVulnerable": true,
+      "optional": true
+    },
+    {
+      "id": "alg-x25519mlkem768",
+      "kind": "algorithm",
+      "name": "X25519MLKEM768",
+      "file": "etc/ssh/sshd_config",
+      "quantumVulnerable": false,
+      "optional": true
+    },
+    {
+      "id": "alg-ml-kem-768",
+      "kind": "algorithm",
+      "name": "ML-KEM-768",
+      "file": "etc/ssh/sshd_config",
+      "oid": "2.16.840.1.101.3.4.4.2",
+      "quantumVulnerable": false,
+      "optional": true
+    },
+    {
+      "id": "alg-sha-1",
+      "kind": "algorithm",
+      "name": "SHA-1",
+      "file": "etc/ssh/sshd_config",
+      "oid": "1.3.14.3.2.26",
+      "quantumVulnerable": false,
+      "optional": true
+    },
+    {
+      "id": "alg-sha-256",
+      "kind": "algorithm",
+      "name": "SHA-256",
+      "file": "etc/ssh/sshd_config",
+      "oid": "2.16.840.1.101.3.4.2.1",
+      "quantumVulnerable": false,
+      "optional": true
+    },
+    {
+      "id": "alg-sha-512",
+      "kind": "algorithm",
+      "name": "SHA-512",
+      "file": "etc/ssh/sshd_config",
+      "oid": "2.16.840.1.101.3.4.2.3",
+      "quantumVulnerable": false,
+      "optional": true
+    }
+  ],
+  "rules": [
+    {
+      "rule": "CBS-011",
+      "labels": [
+        "kex-diffie-hellman-group-exchange-sha1"
+      ]
+    },
+    {
+      "rule": "PQC-009",
+      "labels": [
+        "kex-mlkem768x25519-sha256",
+        "kex-curve25519-sha256",
+        "kex-diffie-hellman-group-exchange-sha1",
+        "hostkey-ecdsa-sha2-nistp256",
+        "hostkey-rsa-sha2-512"
+      ],
+      "note": "Both host key algorithms are classical. The key exchange list has a hybrid."
+    },
+    {
+      "rule": "PQC-013",
+      "labels": [
+        "alg-ecdsa-p256"
+      ]
+    },
+    {
+      "rule": "PQC-013",
+      "labels": [
+        "alg-x25519"
+      ],
+      "optional": true,
+      "note": "curve25519-sha256 names it alone; it is also the classical half of the hybrid."
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-ecdsa-p256"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-hmac-sha-512"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-rsa"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-ffdh"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-x25519"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-x25519mlkem768"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-ml-kem-768"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-sha-1"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-sha-256"
+      ],
+      "optional": true
+    }
+  ]
+}

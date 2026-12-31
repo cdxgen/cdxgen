@@ -1,0 +1,440 @@
+{
+  "id": "cfg-nist-strongswan",
+  "title": "strongSwan and libreswan proposals with a group below 2048 bits, an RFC 5114 group, a safe-prime group and P-256 beside ML-KEM-768",
+  "types": [
+    "js"
+  ],
+  "producers": [
+    "config"
+  ],
+  "truth": "strongSwan proposal keywords, libreswan ipsec.conf(5) (alternatives joined with +, and dhN for IKE group N), RFC 3526 (groups 5 and 14) RFC 5114 (group 24) and RFC 9370 (additional key exchanges, ke1_ in strongSwan). The groups are required here because the case is about them. Each gateway has a file of its own, since a rule fires on the settings of a file: CBS-012 must not fire on swanctl.conf, which only names modp2048. The transitions follow the NIST Cryptographic Algorithm Transitions page, https://csrc.nist.gov/projects/crypto-transitions/timelines, as updated on December 30, 2026.",
+  "securityRules": [
+    "CBS-012"
+  ],
+  "labels": [
+    {
+      "id": "ike-modp1536",
+      "kind": "protocol-setting",
+      "name": "aes256-sha256-modp1536",
+      "file": "etc/ipsec.conf",
+      "line": 3,
+      "protocol": "ipsec",
+      "setting": "ike-proposal"
+    },
+    {
+      "id": "esp-modp1536",
+      "kind": "protocol-setting",
+      "name": "aes256gcm16",
+      "file": "etc/ipsec.conf",
+      "line": 4,
+      "protocol": "ipsec",
+      "setting": "esp-proposal"
+    },
+    {
+      "id": "alg-ffdh-modp1536",
+      "kind": "algorithm",
+      "name": "FFDH-1536",
+      "file": "etc/ipsec.conf",
+      "oid": "1.2.840.113549.1.3.1",
+      "quantumVulnerable": true,
+      "transition": {
+        "status": "disallowed"
+      }
+    },
+    {
+      "id": "alg-aes-256-cbc-modp1536",
+      "kind": "algorithm",
+      "name": "AES-256-CBC",
+      "file": "etc/ipsec.conf",
+      "oid": "2.16.840.1.101.3.4.1.42",
+      "quantumVulnerable": false
+    },
+    {
+      "id": "alg-hmac-sha-256-modp1536",
+      "kind": "algorithm",
+      "name": "HMAC-SHA-256",
+      "file": "etc/ipsec.conf",
+      "oid": "1.2.840.113549.2.9",
+      "quantumVulnerable": false
+    },
+    {
+      "id": "alg-aes-256-gcm-modp1536",
+      "kind": "algorithm",
+      "name": "AES-256-GCM",
+      "file": "etc/ipsec.conf",
+      "oid": "2.16.840.1.101.3.4.1.46",
+      "quantumVulnerable": false
+    },
+    {
+      "id": "ike-modp2048s256",
+      "kind": "protocol-setting",
+      "name": "aes256-sha256-modp2048s256",
+      "file": "etc/strongswan/ipsec.conf",
+      "line": 3,
+      "protocol": "ipsec",
+      "setting": "ike-proposal"
+    },
+    {
+      "id": "esp-modp2048s256",
+      "kind": "protocol-setting",
+      "name": "aes256gcm16",
+      "file": "etc/strongswan/ipsec.conf",
+      "line": 4,
+      "protocol": "ipsec",
+      "setting": "esp-proposal"
+    },
+    {
+      "id": "alg-ffdh-modp2048s256",
+      "kind": "algorithm",
+      "name": "FFDH-modp24",
+      "file": "etc/strongswan/ipsec.conf",
+      "oid": "1.2.840.113549.1.3.1",
+      "quantumVulnerable": true,
+      "transition": {
+        "status": "disallowed"
+      },
+      "note": "Group 24 of RFC 5114, modp24 in the CycloneDX registry: a 2048-bit prime with a 256-bit subgroup, FIPS 186-type parameters and not a safe prime. FFDH-2048 would name group 14."
+    },
+    {
+      "id": "alg-aes-256-cbc-modp2048s256",
+      "kind": "algorithm",
+      "name": "AES-256-CBC",
+      "file": "etc/strongswan/ipsec.conf",
+      "oid": "2.16.840.1.101.3.4.1.42",
+      "quantumVulnerable": false
+    },
+    {
+      "id": "alg-hmac-sha-256-modp2048s256",
+      "kind": "algorithm",
+      "name": "HMAC-SHA-256",
+      "file": "etc/strongswan/ipsec.conf",
+      "oid": "1.2.840.113549.2.9",
+      "quantumVulnerable": false
+    },
+    {
+      "id": "alg-aes-256-gcm-modp2048s256",
+      "kind": "algorithm",
+      "name": "AES-256-GCM",
+      "file": "etc/strongswan/ipsec.conf",
+      "oid": "2.16.840.1.101.3.4.1.46",
+      "quantumVulnerable": false
+    },
+    {
+      "id": "ike-modp2048",
+      "kind": "protocol-setting",
+      "name": "aes256-sha256-modp2048",
+      "file": "etc/swanctl/swanctl.conf",
+      "line": 4,
+      "protocol": "ipsec",
+      "setting": "ike-proposal"
+    },
+    {
+      "id": "esp-modp2048",
+      "kind": "protocol-setting",
+      "name": "aes256gcm16",
+      "file": "etc/swanctl/swanctl.conf",
+      "line": 7,
+      "protocol": "ipsec",
+      "setting": "esp-proposal"
+    },
+    {
+      "id": "alg-ffdh-modp2048",
+      "kind": "algorithm",
+      "name": "FFDH-2048",
+      "file": "etc/swanctl/swanctl.conf",
+      "oid": "1.2.840.113549.1.3.1",
+      "quantumVulnerable": true,
+      "transition": {
+        "status": "acceptable",
+        "deprecatedAfter": "2028",
+        "disallowedAfter": "2032"
+      }
+    },
+    {
+      "id": "alg-aes-256-cbc-modp2048",
+      "kind": "algorithm",
+      "name": "AES-256-CBC",
+      "file": "etc/swanctl/swanctl.conf",
+      "oid": "2.16.840.1.101.3.4.1.42",
+      "quantumVulnerable": false
+    },
+    {
+      "id": "alg-hmac-sha-256-modp2048",
+      "kind": "algorithm",
+      "name": "HMAC-SHA-256",
+      "file": "etc/swanctl/swanctl.conf",
+      "oid": "1.2.840.113549.2.9",
+      "quantumVulnerable": false
+    },
+    {
+      "id": "alg-aes-256-gcm-modp2048",
+      "kind": "algorithm",
+      "name": "AES-256-GCM",
+      "file": "etc/swanctl/swanctl.conf",
+      "oid": "2.16.840.1.101.3.4.1.46",
+      "quantumVulnerable": false
+    },
+    {
+      "id": "ike-libreswan",
+      "kind": "protocol-setting",
+      "name": "aes256-sha2_256+sha2_512-dh14+dh5",
+      "file": "srv/libreswan/etc/ipsec.conf",
+      "line": 3,
+      "protocol": "ipsec",
+      "setting": "ike-proposal",
+      "note": "The quotes are the syntax of the file and not part of the proposal."
+    },
+    {
+      "id": "esp-libreswan",
+      "kind": "protocol-setting",
+      "name": "aes_gcm256",
+      "file": "srv/libreswan/etc/ipsec.conf",
+      "line": 4,
+      "protocol": "ipsec",
+      "setting": "esp-proposal"
+    },
+    {
+      "id": "alg-ffdh-libreswan-dh14",
+      "kind": "algorithm",
+      "name": "FFDH-2048",
+      "file": "srv/libreswan/etc/ipsec.conf",
+      "oid": "1.2.840.113549.1.3.1",
+      "quantumVulnerable": true,
+      "transition": {
+        "status": "acceptable",
+        "deprecatedAfter": "2028",
+        "disallowedAfter": "2032"
+      }
+    },
+    {
+      "id": "alg-ffdh-libreswan-dh5",
+      "kind": "algorithm",
+      "name": "FFDH-1536",
+      "file": "srv/libreswan/etc/ipsec.conf",
+      "oid": "1.2.840.113549.1.3.1",
+      "quantumVulnerable": true,
+      "transition": {
+        "status": "disallowed"
+      }
+    },
+    {
+      "id": "alg-aes-256-cbc-libreswan",
+      "kind": "algorithm",
+      "name": "AES-256-CBC",
+      "file": "srv/libreswan/etc/ipsec.conf",
+      "oid": "2.16.840.1.101.3.4.1.42",
+      "quantumVulnerable": false
+    },
+    {
+      "id": "alg-hmac-sha-256-libreswan",
+      "kind": "algorithm",
+      "name": "HMAC-SHA-256",
+      "file": "srv/libreswan/etc/ipsec.conf",
+      "oid": "1.2.840.113549.2.9",
+      "quantumVulnerable": false
+    },
+    {
+      "id": "alg-hmac-sha-512-libreswan",
+      "kind": "algorithm",
+      "name": "HMAC-SHA-512",
+      "file": "srv/libreswan/etc/ipsec.conf",
+      "oid": "1.2.840.113549.2.11",
+      "quantumVulnerable": false
+    },
+    {
+      "id": "alg-aes-256-gcm-libreswan",
+      "kind": "algorithm",
+      "name": "AES-256-GCM",
+      "file": "srv/libreswan/etc/ipsec.conf",
+      "oid": "2.16.840.1.101.3.4.1.46",
+      "quantumVulnerable": false
+    },
+    {
+      "id": "ike-hybrid",
+      "kind": "protocol-setting",
+      "name": "aes256-sha384-ecp256-ke1_mlkem768",
+      "file": "srv/hybrid/etc/swanctl/swanctl.conf",
+      "line": 4,
+      "protocol": "ipsec",
+      "setting": "ike-proposal"
+    },
+    {
+      "id": "esp-hybrid",
+      "kind": "protocol-setting",
+      "name": "aes256gcm16",
+      "file": "srv/hybrid/etc/swanctl/swanctl.conf",
+      "line": 7,
+      "protocol": "ipsec",
+      "setting": "esp-proposal"
+    },
+    {
+      "id": "alg-hybrid",
+      "kind": "algorithm",
+      "name": "ecp256-ke1_mlkem768",
+      "file": "srv/hybrid/etc/swanctl/swanctl.conf",
+      "quantumVulnerable": false,
+      "optional": true,
+      "note": "RFC 9370 derives the keys from both shared secrets, so the pair may be listed as one hybrid key exchange beside its halves."
+    },
+    {
+      "id": "alg-ecdh-p256-hybrid",
+      "kind": "algorithm",
+      "name": "ECDH-P256",
+      "file": "srv/hybrid/etc/swanctl/swanctl.conf",
+      "oid": "1.3.132.1.12",
+      "quantumVulnerable": true,
+      "transition": {
+        "status": "deprecated",
+        "disallowedAfter": "2027"
+      },
+      "note": "The first key exchange of a hybrid: the additional exchange ke1 with ML-KEM-768 follows in the same proposal, so PQC-013 must not report it."
+    },
+    {
+      "id": "alg-ml-kem-768-hybrid",
+      "kind": "algorithm",
+      "name": "ML-KEM-768",
+      "file": "srv/hybrid/etc/swanctl/swanctl.conf",
+      "oid": "2.16.840.1.101.3.4.4.2",
+      "quantumVulnerable": false
+    },
+    {
+      "id": "alg-aes-256-cbc-hybrid",
+      "kind": "algorithm",
+      "name": "AES-256-CBC",
+      "file": "srv/hybrid/etc/swanctl/swanctl.conf",
+      "oid": "2.16.840.1.101.3.4.1.42",
+      "quantumVulnerable": false
+    },
+    {
+      "id": "alg-hmac-sha-384-hybrid",
+      "kind": "algorithm",
+      "name": "HMAC-SHA-384",
+      "file": "srv/hybrid/etc/swanctl/swanctl.conf",
+      "oid": "1.2.840.113549.2.10",
+      "quantumVulnerable": false
+    },
+    {
+      "id": "alg-aes-256-gcm-hybrid",
+      "kind": "algorithm",
+      "name": "AES-256-GCM",
+      "file": "srv/hybrid/etc/swanctl/swanctl.conf",
+      "oid": "2.16.840.1.101.3.4.1.46",
+      "quantumVulnerable": false
+    }
+  ],
+  "rules": [
+    {
+      "rule": "CBS-012",
+      "labels": [
+        "ike-modp1536"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-ffdh-modp1536"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-hmac-sha-256-modp1536"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "CBS-012",
+      "labels": [
+        "ike-modp2048s256"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-ffdh-modp2048s256"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-hmac-sha-256-modp2048s256"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-ffdh-modp2048"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-hmac-sha-256-modp2048"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "CBS-012",
+      "labels": [
+        "ike-libreswan"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-ffdh-libreswan-dh14"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-ffdh-libreswan-dh5"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-hmac-sha-256-libreswan"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-hmac-sha-512-libreswan"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-ecdh-p256-hybrid"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-ml-kem-768-hybrid"
+      ]
+    },
+    {
+      "rule": "PQC-015",
+      "labels": [
+        "alg-ffdh-modp1536"
+      ]
+    },
+    {
+      "rule": "PQC-015",
+      "labels": [
+        "alg-ffdh-modp2048s256"
+      ]
+    },
+    {
+      "rule": "PQC-015",
+      "labels": [
+        "alg-ffdh-libreswan-dh5"
+      ]
+    }
+  ]
+}

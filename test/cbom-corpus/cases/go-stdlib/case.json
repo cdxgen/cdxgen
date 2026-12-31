@@ -177,6 +177,12 @@
       "labels": [
         "alg-sha-256-main-go-23"
       ]
+    },
+    {
+      "rule": "PQC-013",
+      "labels": [
+        "alg-x25519-main-go-21"
+      ]
     }
   ]
 }

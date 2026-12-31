@@ -126,6 +126,18 @@
         "alg-ml-kem-src-main-kotlin-demo-kpg-kt-22"
       ],
       "optional": true
+    },
+    {
+      "rule": "PQC-013",
+      "labels": [
+        "alg-x25519-src-main-kotlin-demo-kpg-kt-16"
+      ]
+    },
+    {
+      "rule": "PQC-015",
+      "labels": [
+        "alg-rsa-1024-src-main-kotlin-demo-kpg-kt-9"
+      ]
     }
   ]
 }

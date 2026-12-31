@@ -218,6 +218,26 @@
       "labels": [
         "alg-x25519-etc-planted-openssl-cnf"
       ]
+    },
+    {
+      "rule": "PQC-013",
+      "labels": [
+        "alg-ec-p256-etc-tls-server-key"
+      ]
+    },
+    {
+      "rule": "PQC-013",
+      "labels": [
+        "alg-ec-p256-etc-tls-server-crt"
+      ]
+    },
+    {
+      "rule": "PQC-013",
+      "labels": [
+        "alg-ecdsa-sha256-etc-tls-server-crt"
+      ],
+      "optional": true,
+      "note": "The BOM need not say on which curve an ECDSA signature runs; the key here is P-256."
     }
   ]
 }

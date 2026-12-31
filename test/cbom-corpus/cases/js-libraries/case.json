@@ -203,6 +203,18 @@
       "labels": [
         "alg-ecdsa-app-js-20"
       ]
+    },
+    {
+      "rule": "PQC-013",
+      "labels": [
+        "alg-ed25519-app-js-17"
+      ]
+    },
+    {
+      "rule": "PQC-013",
+      "labels": [
+        "alg-ecdsa-app-js-20"
+      ]
     }
   ]
 }

@@ -459,6 +459,60 @@
         "key-private-ec-p256-signing-pem"
       ],
       "optional": true
+    },
+    {
+      "rule": "PQC-013",
+      "labels": [
+        "alg-x25519-literal-js-2"
+      ]
+    },
+    {
+      "rule": "PQC-013",
+      "labels": [
+        "alg-ed25519-literal-js-3"
+      ]
+    },
+    {
+      "rule": "PQC-013",
+      "labels": [
+        "alg-ec-p256-literal-js-4"
+      ]
+    },
+    {
+      "rule": "PQC-013",
+      "labels": [
+        "alg-x25519-from-setting-js-4"
+      ]
+    },
+    {
+      "rule": "PQC-013",
+      "labels": [
+        "alg-ed25519-from-setting-js-5"
+      ]
+    },
+    {
+      "rule": "PQC-013",
+      "labels": [
+        "alg-ec-p256-from-setting-js-6"
+      ]
+    },
+    {
+      "rule": "PQC-013",
+      "labels": [
+        "alg-ed25519-ed25519-jwk-json"
+      ]
+    },
+    {
+      "rule": "PQC-013",
+      "labels": [
+        "alg-ec-p256-ec-jwk-json"
+      ]
+    },
+    {
+      "rule": "PQC-013",
+      "labels": [
+        "alg-ec-p256-signing-pem"
+      ]
     }
   ]
 }
