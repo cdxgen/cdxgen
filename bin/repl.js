@@ -9,7 +9,11 @@ import repl from "node:repl";
 import jsonata from "jsonata";
 
 import { createBom } from "../lib/cli/index.js";
-import { isSpdxJsonLd } from "../lib/helpers/bomUtils.js";
+import {
+  isInstrumentedComponent,
+  isSpdxJsonLd,
+  normalizeIdentities,
+} from "../lib/helpers/bomUtils.js";
 import {
   printAiBomDatasets,
   printAiBomInsights,
@@ -812,10 +816,8 @@ cdxgenRepl.defineCommand("instrumented", {
       this.displayPrompt();
       return;
     }
-    const instrumentedList = (interactiveBom.components || []).filter((c) =>
-      c.evidence?.identity?.some((id) =>
-        id.methods?.some((m) => m.technique === "instrumentation"),
-      ),
+    const instrumentedList = (interactiveBom.components || []).filter(
+      isInstrumentedComponent,
     );
     if (!instrumentedList.length) {
       console.log(
@@ -828,7 +830,7 @@ cdxgenRepl.defineCommand("instrumented", {
     for (const comp of instrumentedList) {
       const pathProp =
         comp.properties?.find((p) => p.name === "cdx:file_path")?.value || "";
-      const confidence = comp.evidence?.identity?.[0]?.confidence || "";
+      const confidence = normalizeIdentities(comp)[0]?.confidence || "";
       rows.push([
         comp.name,
         comp.version || "unknown",
