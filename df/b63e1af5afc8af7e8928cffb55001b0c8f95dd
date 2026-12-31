@@ -1,0 +1,59 @@
+lib/core/pluginRun.js
+  s_ba44fc66fe0e57::t_29b4f0aa521bda 6,12,190-205
+lib/ecosystems/golem.js
+  s_ba44fc66fe0e57::t_c8b052d5c070dc 1,19,36,44,2422-2423,2427-2428,2435-2437,2754-2755,2796,2824-2826,2830,2837,2848-2852,2854,2861,2864-2872,2913-2924,2926-2933,2943-2948
+lib/ecosystems/golemModules.js
+  s_ba44fc66fe0e57::t_a1ae2f58ecec41 175-176
+lib/ecosystems/golemModules.poku.js
+  s_ba44fc66fe0e57::t_aee94c9e09b078 1,20,43,68,505-595
+lib/ecosystems/golemReport.js
+  s_ba44fc66fe0e57::t_e62a6712a5ef90 1-199
+lib/ecosystems/golemReport.poku.js
+  s_ba44fc66fe0e57::t_f12fa6e0050e02 1-403
+lib/ecosystems/rusi.js
+  s_ba44fc66fe0e57::t_5c528af340fa2b 1,26,53-57,1387-1390,1392-1394,1404-1409,1839-1843,1861-1865
+lib/ecosystems/rusi.poku.js
+  s_ba44fc66fe0e57::t_e9b60f9d343f7f 23,951-990
+lib/parsers/largeJson.js
+  s_ba44fc66fe0e57::t_246dfcf33b7071 8,10,19-42
+lib/parsers/largeJson.poku.js
+  s_ba44fc66fe0e57::t_c6f677c77ff4b6 7,12,17,19,309-332
+types/lib/core/pluginRun.d.ts
+  s_ba44fc66fe0e57::t_bb5b39ddc9ddb3 97-106
+types/lib/core/pluginRun.d.ts.map
+  s_ba44fc66fe0e57::t_2039983b91e840 1
+types/lib/ecosystems/golem.d.ts
+  s_ba44fc66fe0e57::t_f46342d63a9b81 9-10,14-15
+types/lib/ecosystems/golem.d.ts.map
+  s_ba44fc66fe0e57::t_8fa58970016760 1
+types/lib/ecosystems/golemModules.d.ts.map
+  s_ba44fc66fe0e57::t_61b6afebd48f02 1
+types/lib/ecosystems/golemReport.d.ts
+  s_ba44fc66fe0e57::t_6a78485d7ad6bd 1-160
+types/lib/ecosystems/golemReport.d.ts.map
+  s_ba44fc66fe0e57::t_4ddebbfc593ea7 1
+types/lib/ecosystems/rusi.d.ts
+  s_ba44fc66fe0e57::t_1e8f497b872ac9 27-29
+types/lib/ecosystems/rusi.d.ts.map
+  s_ba44fc66fe0e57::t_6d5c8e1c3feceb 1
+types/lib/parsers/largeJson.d.ts
+  s_ba44fc66fe0e57::t_75e07004d9b45f 7-22
+types/lib/parsers/largeJson.d.ts.map
+  s_ba44fc66fe0e57::t_976fc3b8e7af14 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "dfb63e1af5afc8af7e8928cffb55001b0c8f95dd",
+  "prompts": {},
+  "sessions": {
+    "s_ba44fc66fe0e57": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a2bf2f31-7be2-4ca8-8e04-abe412c239db",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
