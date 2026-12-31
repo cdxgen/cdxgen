@@ -1,0 +1,37 @@
+docs/ENV.md
+  s_e6fbc75abc9993::t_fb3834ec4d1518 149,153,155-156,159
+docs/MESSAGES.md
+  s_e6fbc75abc9993::t_4c948f2930ec9b 1066-1073
+docs/THREAT_MODEL.md
+  s_e6fbc75abc9993::t_e0a499d7f1ffbf 484
+lib/core/messages.js
+  s_e6fbc75abc9993::t_4bee8771d5e706 881-886
+lib/core/messages.poku.js
+  s_e6fbc75abc9993::t_08a4c1ef3be623 148
+lib/managers/docker.js
+  s_e6fbc75abc9993::t_3bde2a6ac1e363 65,217-230,232-236,238-248,293-347,549-554,557-559,562,590-595,616-637,641-666,668-675,853,862,1030,4303-4304,4329-4333,4335-4337
+lib/managers/docker.poku.js
+  s_e6fbc75abc9993::t_df3aeb2bcedd87 1627,1632,1690,1731,1738,1792-2105
+types/lib/core/messages.d.ts.map
+  s_e6fbc75abc9993::t_e561a9bd337961 1
+types/lib/managers/docker.d.ts
+  s_e6fbc75abc9993::t_68f4afb1d9c0ab 317-318
+types/lib/managers/docker.d.ts.map
+  s_e6fbc75abc9993::t_af06566b722754 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "79016e2d6099754c0695da732247febace4403ed",
+  "prompts": {},
+  "sessions": {
+    "s_e6fbc75abc9993": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "586fbb2a-335b-49fb-8111-79cf9b468794",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
