@@ -1,0 +1,41 @@
+docs/CLI.md
+  s_ba44fc66fe0e57::t_2898ab58591cdd 571,762
+docs/EVINSE.md
+  s_ba44fc66fe0e57::t_6794e9e90c6228 56
+docs/GO_EVINSE_GOLEM.md
+  s_ba44fc66fe0e57::t_f5eefa115e8eaf 116
+lib/cli/options/evinse.js
+  s_ba44fc66fe0e57::t_4cf9a66a36e95b 221-223
+lib/ecosystems/golem.js
+  s_ba44fc66fe0e57::t_e830adfe767449 1-2,2695-2697,2744-2761,2787-2788,2814-2824
+lib/ecosystems/golem.poku.js
+  s_ba44fc66fe0e57::t_c53b3e5f7682d0 2859-2874
+lib/ecosystems/golemModules.poku.js
+  s_ba44fc66fe0e57::t_dcae3180cbf574 1,8,514-576
+lib/evinser/evinseOptions.poku.js
+  s_ba44fc66fe0e57::t_085a23b5262869 124-133
+lib/evinser/evinser.js
+  s_ba44fc66fe0e57::t_9a59d1ec415ddf 528
+types/lib/cli/options/evinse.d.ts.map
+  s_ba44fc66fe0e57::t_77e6d6e590a65d 1
+types/lib/ecosystems/golem.d.ts.map
+  s_ba44fc66fe0e57::t_92b813cd0982b9 1
+types/lib/evinser/evinser.d.ts.map
+  s_ba44fc66fe0e57::t_3b48e9d8bb2752 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "addfb310e85a28c66b837b8bc4d7222218572f97",
+  "prompts": {},
+  "sessions": {
+    "s_ba44fc66fe0e57": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a2bf2f31-7be2-4ca8-8e04-abe412c239db",
+        "model": "unknown"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
