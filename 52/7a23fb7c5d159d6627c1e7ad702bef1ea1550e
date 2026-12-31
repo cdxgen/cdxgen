@@ -1,0 +1,60 @@
+lib/evinser/evinser.poku.js
+  s_1815f360411bc5::t_52edbf81425d79 4142
+lib/inventory/cryptoIdentity.js
+  s_1815f360411bc5::t_52edbf81425d79 995,997
+lib/inventory/cbomutils.js
+  s_1815f360411bc5::t_52edbf81425d79 28,401,502-505,532,549-552,1033-1046,1048-1053,1096-1099,1173-1175,3429-3430
+lib/inventory/cbomutils.poku.js
+  s_1815f360411bc5::t_52edbf81425d79 1587-1598,2079,3658-3689
+  s_1815f360411bc5::t_930a40b2e451a6 3690
+lib/ecosystems/kosi.poku.js
+  s_1815f360411bc5::t_52edbf81425d79 1875,1878-1879
+lib/ecosystems/scalasem.js
+  s_1815f360411bc5::t_52edbf81425d79 40,1988-1992,2881-2886
+data/jose-algorithms.json
+  s_1815f360411bc5::t_52edbf81425d79 2,227,241,255
+lib/inventory/unregisteredAlgorithms.js
+  s_1815f360411bc5::t_52edbf81425d79 86-88,141-143
+  s_1815f360411bc5::t_4c85c561ade839 144
+lib/inventory/pythonCrypto.js
+  s_1815f360411bc5::t_52edbf81425d79 456-485,622-632,661,767,805
+lib/inventory/pythonCryptoUsages.poku.js
+  s_1815f360411bc5::t_52edbf81425d79 3-4,428-477
+  s_1815f360411bc5::t_4ad6d74e05b087 478
+lib/inventory/jcaAlgorithms.poku.js
+  s_1815f360411bc5::t_52edbf81425d79 22-39
+lib/inventory/swiftCrypto.js
+  s_1815f360411bc5::t_52edbf81425d79 28,308-310,443-456
+lib/inventory/swiftCrypto.poku.js
+  s_1815f360411bc5::t_52edbf81425d79 225-254
+lib/inventory/analyzer.js
+  s_1815f360411bc5::t_52edbf81425d79 6302-6303,9603-9605,9615-9617,9627-9645,11082-11098
+lib/ecosystems/scalasem.poku.js
+  s_1815f360411bc5::t_52edbf81425d79 1505-1512
+test/repotests/cbom-js-smoke/expected/default.json
+  s_1815f360411bc5::t_52edbf81425d79 125,132,142,163,379
+lib/inventory/jcaAlgorithms.js
+  s_1815f360411bc5::t_52edbf81425d79 19-20,105-115,154-155,157-161,201
+types/lib/inventory/analyzer.d.ts.map
+  s_1815f360411bc5::t_2f0fe4e2e29028 1
+types/lib/inventory/cbomutils.d.ts.map
+  s_1815f360411bc5::t_868c0efd115ee5 1
+types/lib/inventory/unregisteredAlgorithms.d.ts.map
+  s_1815f360411bc5::t_e0f97ac07164e3 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "527a23fb7c5d159d6627c1e7ad702bef1ea1550e",
+  "prompts": {},
+  "sessions": {
+    "s_1815f360411bc5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d071a9d8-1f10-46ba-9111-66af75090d29",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
