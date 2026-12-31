@@ -30,7 +30,7 @@ year. When more than one row applies, the first one in the table wins.
 
 | Algorithms | Status now | Deprecated after | Disallowed after |
 | --- | --- | --- | --- |
-| RSA and finite-field keys under 2048 bits, curves under 224 bits, DSA and ANS X9.31 signing, SHA-1 signatures, finite-field groups with FIPS 186-type parameters (IKE groups 22 to 24), RSA key transport with PKCS #1 v1.5 or no padding; by inference X25519 and X448 key establishment | disallowed | | |
+| RSA and finite-field keys under 2048 bits, curves under 224 bits, DSA and ANS X9.31 signing, SHA-1 signatures, finite-field groups with FIPS 186-type parameters (IKE groups 22 to 24), RSA key transport with PKCS #1 v1.5 or no padding; X25519 and X448 key establishment outside a hybrid | disallowed | | |
 | Curves under 384 bits: P-224, P-256, K-233, B-233, K-283, B-283, Ed25519; by inference secp256k1, SM2 and brainpool curves of 224 to 320 bits | deprecated | | 2027 |
 | SHA-1 outside signatures; SHA-224, SHA-512/224 and SHA3-224, and signatures over them; HMAC, key derivation and random bit generators built on any of the four | deprecated | | 2030 |
 | K-409, B-409, K-571, B-571 | deprecated | | 2032 (planned) |
@@ -46,13 +46,19 @@ stay as one half of a hybrid.
 
 The curves marked "by inference" are not named on the NIST page. cdxgen places
 them by size, following the page's statement that a non-NIST ECDSA curve it
-permits takes the status of its security strength. Another
-row of the page disallows elliptic-curve Diffie-Hellman that does not conform to
-SP 800-56A, without naming a curve. cdxgen counts X25519 and X448 key
-establishment there, because SP 800-56A does not list those curves. As the
-classical half of a hybrid with ML-KEM, such as X25519MLKEM768, they remain
-allowed. MD2, MD4 and MD5 signatures
-are not named there either, and cdxgen treats them like SHA-1 signatures. An
+permits takes the status of its security strength. MD2, MD4 and MD5 signatures
+are not named there either, and cdxgen treats them like SHA-1 signatures.
+
+X25519 and X448 key establishment is disallowed although the page does not name
+it: the page disallows elliptic-curve Diffie-Hellman that does not conform to
+SP 800-56A, and NIST's FIPS 140-3 guidance says in IG C.K that X25519 and X448
+do not conform [6]. IG D.S allows them inside a hybrid with an approved ML-KEM,
+such as X25519MLKEM768. The catalog's data file quotes Edwards25519 and
+Edwards448 as examples in its rows for elliptic-curve Diffie-Hellman, with the
+end dates 2027 and 2032. cdxgen follows the explicit statement of the guidance.
+Ed25519 signatures are approved, and keep the 2027 date.
+
+An
 asset that states no curve or key size gets the last row; for an elliptic-curve
 asset, `cdx:crypto:pqc:transition` then says that a curve under 384 bits is
 deprecated now and disallowed after 2027. The page also dates HMAC and KMAC keys shorter than 128 bits,
@@ -351,3 +357,6 @@ signature OID that has no name as CBC-007 (unrecognised algorithm).
 5. Filippo Valsorda and Neal Patel, *Go, 256-bit ECC, and Post-Quantum
    Cryptography*, The Go Blog, 17 December 2026.
    <https://go.dev/blog/go-256ecc-pqc>
+6. NIST, *Implementation Guidance for FIPS 140-3 and the Cryptographic Module
+   Validation Program*, 3 December 2026, sections C.K and D.S.
+   <https://csrc.nist.gov/csrc/media/Projects/cryptographic-module-validation-program/documents/fips%20140-3/FIPS%20140-3%20IG.pdf>

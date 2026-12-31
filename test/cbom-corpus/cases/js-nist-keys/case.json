@@ -214,7 +214,7 @@
       "transition": {
         "status": "disallowed"
       },
-      "note": "The page names no curve. It disallows elliptic-curve Diffie-Hellman that does not conform to SP 800-56A, whose curves do not include X25519."
+      "note": "The page names no curve. It disallows elliptic-curve Diffie-Hellman that does not conform to SP 800-56A, and the FIPS 140-3 Implementation Guidance (IG C.K) says that X25519 does not."
     },
     {
       "id": "key-private-x25519",
