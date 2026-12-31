@@ -1,0 +1,29 @@
+lib/cli/index.js
+  s_0db87d90f890f4::t_ef3d7b94718882 1380-1397,1398-1400,1403-1411,1412-1415,1417,1744-1745,2172-2174,2189,2193,2197-2198,2200-2205
+lib/cli/multiTypeEcosystems.poku.js
+  s_0db87d90f890f4::t_e0909cbe1d79c7 1-149
+lib/cli/multiXBomSteps.poku.js
+  s_0db87d90f890f4::t_716697f6dc6268 15-16,53-54,56,58,66,69-71,74-76,78,80,82,157-168,178-231
+lib/cli/nativeBom.js
+  s_0db87d90f890f4::t_c0cec2da904fad 4155-4156,4163-4168,4447,4477,4515
+lib/inventory/parentSelection.js
+  s_0db87d90f890f4::t_12c9ad6297e60a 16,112-136,152-155,181-182,190,197
+lib/inventory/parentSelection.poku.js
+  s_0db87d90f890f4::t_787a862850ba0c 180-211
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "6acd2c55f4420d4bf6667dbdb1c985076a8e0747",
+  "prompts": {},
+  "sessions": {
+    "s_0db87d90f890f4": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "03d9bd70-775a-41d5-9192-611e24d1dafd",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
