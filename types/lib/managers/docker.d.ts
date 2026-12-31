@@ -313,7 +313,8 @@ export declare const removeImage: (fullImageName: string, force?: boolean) => Pr
  * @param {string} exeSuffix Credential helper name suffix (e.g. "osxkeychain", "wincred", "pass")
  * @param {string} serverAddress Registry server address (e.g. "https://index.docker.io/v1/")
  * @returns {string|undefined} Base64url-encoded JSON auth token, or `undefined`
- *   if the helper is unavailable or returns an error
+ *   if the helper is unavailable, returns an error, or gives no username or
+ *   no secret
  */
 export declare const getCredsFromHelper: (exeSuffix: string, serverAddress: string) => string | undefined;
 /**
