@@ -1,0 +1,47 @@
+bin/repl.js
+  s_7cc329df0ae660::t_377793a196033a 12-16,819-820,833
+lib/helpers/bomUtils.js
+  s_7cc329df0ae660::t_62852ba19e23af 269-302
+lib/helpers/bomUtils.poku.js
+  s_7cc329df0ae660::t_10985c64f486f9 13,17,176-199
+lib/helpers/display.js
+  s_7cc329df0ae660::t_966f56a66af999 6,504-505
+lib/helpers/display.poku.js
+  s_7cc329df0ae660::t_612d35344e5df8 357-401
+lib/stages/postgen/annotator.js
+  s_7cc329df0ae660::t_83750cb210c96c 5,748-749
+lib/stages/postgen/annotator.poku.js
+  s_7cc329df0ae660::t_ff42fe1ee76f3f 441-483
+lib/stages/postgen/postgen.js
+  s_7cc329df0ae660::t_c2c936edb1448e 18,927-935,1158-1161
+lib/stages/postgen/postgen.poku.js
+  s_7cc329df0ae660::t_7c12f69a31abe6 1494-1606
+types/bin/repl.d.ts.map
+  s_7cc329df0ae660::t_48d6bf824146dd 1
+types/lib/helpers/bomUtils.d.ts
+  s_7cc329df0ae660::t_33116bf5331adf 41-57
+types/lib/helpers/bomUtils.d.ts.map
+  s_7cc329df0ae660::t_a7627675766767 1
+types/lib/helpers/display.d.ts.map
+  s_7cc329df0ae660::t_2db52469bc1554 1
+types/lib/stages/postgen/annotator.d.ts.map
+  s_7cc329df0ae660::t_9d0a9cb1fcfa81 1
+types/lib/stages/postgen/postgen.d.ts.map
+  s_7cc329df0ae660::t_102eaa76493138 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "5ec4944b015ecf40e0eba38f9c5061cfd31c98fe",
+  "prompts": {},
+  "sessions": {
+    "s_7cc329df0ae660": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ffd338fe-d133-457e-878f-cad08d90896b",
+        "model": "unknown"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
