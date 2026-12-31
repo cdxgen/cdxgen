@@ -27,7 +27,7 @@
     {
       "id": "alg-pbkdf2-app-py-12",
       "kind": "algorithm",
-      "name": "PBKDF2",
+      "name": "PBKDF2-SHA-512",
       "file": "app.py",
       "line": 12,
       "function": [

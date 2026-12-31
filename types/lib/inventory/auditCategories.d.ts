@@ -9,7 +9,11 @@ export declare const DEFAULT_FIRMWARE_AUDIT_CATEGORIES: string;
  * opt-in category, so a default audit cannot mix migration findings into
  * the misuse findings (cdxgen/cdxgen#4960). */
 export declare const CBOM_AUDIT_CATEGORIES: readonly string[];
-/** The profiles that select the cbom-pqc rules, and the default one. */
+/**
+ * The profiles that select the cbom-pqc rules, and the default one. The
+ * nist-ir-8547 profile follows the NIST Cryptographic Algorithm Transitions
+ * page, whose dates supersede those of NIST IR 8547.
+ */
 export declare const BOM_AUDIT_POLICIES: readonly string[];
 export declare const DEFAULT_BOM_AUDIT_POLICY = "nist-ir-8547";
 /** Frozen list of host-topology audit categories. */

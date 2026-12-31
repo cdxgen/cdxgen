@@ -151,6 +151,37 @@ await describe("normalizeBom", () => {
     assert.strictEqual(aes.file, "nginx.conf");
     assert.deepStrictEqual(aes.producers, ["config"]);
   });
+
+  it("places the halves of a hybrid pair in the file of the protocol", () => {
+    const algorithm = (ref, primitive) =>
+      asset(ref, ref, {
+        assetType: "algorithm",
+        algorithmProperties: { primitive },
+      });
+    const findings = normalizeBom({
+      components: [
+        asset(
+          "ipsec",
+          "ipsec",
+          {
+            assetType: "protocol",
+            protocolProperties: {
+              type: "ipsec",
+              relatedCryptographicAssets: [{ type: "algorithm", ref: "pair" }],
+            },
+          },
+          { evidence: { occurrences: [{ location: "swanctl.conf" }] } },
+        ),
+        algorithm("pair", "combiner"),
+        algorithm("x25519", "key-agree"),
+        algorithm("other", "key-agree"),
+      ],
+      dependencies: [{ ref: "pair", dependsOn: ["x25519"] }],
+    });
+    const fileOf = (ref) => findings.find((entry) => entry.ref === ref)?.file;
+    assert.strictEqual(fileOf("x25519"), "swanctl.conf");
+    assert.strictEqual(fileOf("other"), undefined);
+  });
 });
 
 await describe("what an occurrence says about one use", () => {
@@ -207,6 +238,28 @@ await describe("what an occurrence says about one use", () => {
     assert.deepStrictEqual(found.callstack, [
       { function: "handle", file: "a.js" },
     ]);
+  });
+
+  it("reads the transition an algorithm states", () => {
+    const transitionOf = (properties) => {
+      const component = use("SHA-224", "js-ast:node:crypto.createHash", [""]);
+      component.properties.push(
+        ...Object.entries(properties).map(([name, value]) => ({
+          name: `cdx:crypto:pqc:${name}`,
+          value,
+        })),
+      );
+      return normalizeBom({ components: [component] })[0].transition;
+    };
+    assert.deepStrictEqual(
+      transitionOf({
+        class: "symmetric-112-bit",
+        status: "deprecated",
+        disallowedAfter: "2030",
+      }),
+      { status: "deprecated", disallowedAfter: "2030" },
+    );
+    assert.strictEqual(transitionOf({ class: "x" }), undefined);
   });
 
   it("credits dosai and the Swift reader with their assets", () => {

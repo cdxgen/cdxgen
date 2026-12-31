@@ -271,6 +271,14 @@ export declare function suiteConstituentNames(suite: string): string[];
  */
 export declare function suiteForwardSecret(suite: string): boolean | undefined;
 /**
+ * Whether a name is the one cdxgen gives the combiner of an IKE hybrid key
+ * exchange. No OID names such a pair.
+ *
+ * @param {string} name A component name
+ * @returns {boolean} true for a name such as `x25519-ke1_mlkem768`
+ */
+export declare function isIkeCombinerName(name: string): boolean;
+/**
  * The algorithm components a protocol configuration names: the constituents
  * of its TLS cipher suites, its SSH ciphers/MACs/host-key algorithms, or
  * the ciphers and digests of its IPsec proposals.

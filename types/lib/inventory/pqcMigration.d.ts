@@ -1,12 +1,15 @@
 /**
- * Post-quantum migration risk for cryptographic assets (cdxgen/cdxgen#4592).
+ * Migration status of cryptographic assets (cdxgen/cdxgen#4592).
  *
- * The facts come from data/pqc-migration.json: the classes of NIST IR 8547
- * (final, October 2026) Tables 2, 4 and 8 and section 4.1.3, plus FIPS 186-5
- * for DSA, each with its members (algorithm families, OIDs and normalised
- * names), the transition the source states and the rationale text. This
- * module classifies a component and builds the risk entry; it adds no fact of
- * its own.
+ * The facts come from data/pqc-migration.json, which records the statuses and
+ * dates of the NIST Cryptographic Algorithm Transitions page. The page
+ * supersedes the transition guidelines of SP 800-131A and NIST IR 8547;
+ * IR 8547 remains the source for what the page does not say, such as the
+ * treatment of hybrid schemes. The data file holds two things: classes, which
+ * say what an asset is and list its members (algorithm families, OIDs and
+ * normalised names), and schedules, which say when NIST deprecates and
+ * disallows it. This module classifies a component, selects its schedule and
+ * builds the properties and the risk entry; it holds no date or status.
  *
  * Classification of an algorithm asset (cryptoProperties.assetType
  * `algorithm`), first match wins. A hybrid combiner (primitive `combiner`) is
@@ -23,21 +26,36 @@
  *    name that resolves to a hash family but names a DSA, RSA or ECDSA
  *    signature ("SHA256withDSA", "dsa-with-sha256", "RSA-SHA-512") is that
  *    signature algorithm, not its digest.
+ * 4. The scheme in front of a curve or group ("ECMQV-P-256", "FFDH-modp14"),
+ *    or an elliptic curve as the whole name or OID ("nistp256"). For a curve
+ *    alone the primitive says whether it signs or establishes keys.
+ *
+ * Two classes depend on more than the algorithm. An HMAC, key derivation
+ * function or DRBG is a `legacy-hash-construction` when its OID, name or
+ * parameter set states SHA-1 or a 224-bit hash; a construction that states no
+ * hash is not classified, because no default is guessed. An rsaEncryption
+ * that encrypts with PKCS #1 v1.5 or no padding is
+ * `key-transport-not-approved`, as RSAES-PKCS1-v1_5 is.
  *
  * A class whose members have a key family (rsa, ff, ec) is checked against
- * the minimum key size of IR 8547 Tables 2 and 4 (112 bits of classical
+ * the smallest key size that NIST does not disallow (112 bits of classical
  * strength: RSA and finite-field 2048, elliptic curve 224). An algorithm with
  * a known smaller key, and a public or private key asset
  * (`related-crypto-material`) whose size is smaller, is classed
- * `below-minimum-strength` instead. The key size of an algorithm comes from
- * the first of these that gives a plausible key size (at least 512 for rsa
- * and ff, 160 to 571 for ec): a trailing number in its name ("RSA-1024")
- * unless it follows a hash token ("RSASSA-PSS-SHA-512",
- * "sha512WithRSAEncryption-512"), an RFC 7919 group name ("ffdhe2048"), its
- * `parameterSetIdentifier` (a digest size such as "256" on an RSA signature
- * is not a key size) or the bit size in its curve name. A key asset is
- * checked with its own size against the base class of its algorithm, so a
- * 4096-bit key of an algorithm named "RSA-1024" is not reported again.
+ * `below-minimum-strength` instead. The key size of an RSA or finite-field
+ * algorithm comes from the first of these that gives a plausible key size (at
+ * least 512): a trailing number in its name ("RSA-1024") unless it follows a
+ * hash token ("RSASSA-PSS-SHA-512", "sha512WithRSAEncryption-512"), a group
+ * name ("ffdhe2048", "modp2048"), or its `parameterSetIdentifier` (a digest
+ * size such as "256" on an RSA signature is not a key size). The size of an
+ * elliptic-curve algorithm is the subgroup order of its curve, see
+ * algorithmCurve. A key asset is checked with its own size against the base
+ * class of its algorithm, so a 4096-bit key of an algorithm named "RSA-1024"
+ * is not reported again.
+ *
+ * The schedules are ordered from the strictest to the least strict and the
+ * first that applies is used, so ECDSA with SHA-1 on P-384 is disallowed by
+ * its digest, and ECDSA with SHA-224 on P-256 follows its curve.
  *
  * The likelihood and impact levels are the fixed per-class rating the data
  * file records. No confidence is emitted (the rating is not a measurement)
@@ -58,7 +76,8 @@ export declare function namedGroupKeySize(name: string): number | undefined;
  * design: a post-quantum OID (FIPS 203/204/205, a composite, LMS or XMSS),
  * or a family data/pqc-migration.json lists as quantum-safe (ML-KEM,
  * ML-DSA, SLH-DSA, AES, SHA-2, ...), read from algorithmFamily or resolved
- * from the name. Such an asset carries no IR 8547 class.
+ * from the name. Quantum-safe is not the same as approved: SHA-224, or HMAC
+ * with SHA-1, is quantum-safe and still has a class.
  *
  * @param {Object} component An algorithm component
  * @returns {boolean} true for a quantum-safe algorithm
@@ -93,8 +112,9 @@ export declare function namedKeySize(name: string): number | undefined;
 export declare function algorithmKeySize(component: object, keyFamily: string): number | undefined;
 /**
  * Classify one cryptographic-asset component. Algorithm assets get their
- * IR 8547 class; key assets are classified only when their size is below the
- * IR 8547 minimum (the algorithm asset carries the quantum risk).
+ * class and the id of the schedule that applies to them; key assets are
+ * classified only when their size is below the minimum NIST requires (the
+ * algorithm asset carries the quantum risk).
  *
  * @param {object} component A component with cryptoProperties
  * @param {Map<string, object>} [algorithmsByRef] Components by bom-ref, to
@@ -103,14 +123,15 @@ export declare function algorithmKeySize(component: object, keyFamily: string): 
  *   algorithm a key referred to so far. Pass the same map for every asset of
  *   one BOM so that an algorithm is classified once, however many keys refer
  *   to it
- * @returns {{className: string, keyFamily?: string, keySize?: number, minimumKeySize?: number}|undefined}
- *   The class, or undefined when the asset is quantum-safe or unclassified
+ * @returns {{className: string, keyFamily?: string, keySize?: number, minimumKeySize?: number, schedule: string}|undefined}
+ *   The class and schedule, or undefined when the asset is unclassified
  */
 export declare function classifyPqcCryptoAsset(component: object, algorithmsByRef?: Map<string, object>, baseClasses?: Map<object, object | undefined>): {
     className: string;
     keyFamily?: string;
     keySize?: number;
     minimumKeySize?: number;
+    schedule: string;
 } | undefined;
 /**
  * The cryptographic-asset components of a BOM, nested ones included.
@@ -141,8 +162,8 @@ export declare function collectPqcRisks(internalBom: object): object[];
  */
 export declare function componentLanguage(component: object): string | undefined;
 /**
- * Write the migration target of every quantum-vulnerable asset: the
- * replacement algorithm its IR 8547 class calls for, and, when the
+ * Write the migration target of every quantum-vulnerable public-key asset: the
+ * replacement algorithm its class calls for, and, when the
  * component's language is known, the replacement API and the first runtime
  * version that provides it (cdxgen/cdxgen#4958). Runs once per BOM from
  * postProcess, after applyPqcComponentProperties, and again when evinse
@@ -155,17 +176,17 @@ export declare function componentLanguage(component: object): string | undefined
  */
 export declare function applyPqcReplacementProperties(bomJson: Object): Object;
 /**
- * Write the IR 8547 classification of every classified asset onto the asset
- * itself, as the cdx:crypto:pqc:* properties the 2.0 risk entries carry
+ * Write the classification of every classified asset onto the asset itself,
+ * as the cdx:crypto:pqc:* properties the 2.0 risk entries carry
  * (cdxgen/cdxgen#4950). Runs once per BOM from postProcess, so a CycloneDX
- * 1.5 to 1.7 document says which IR 8547 table applies and when the
- * algorithm is deprecated and disallowed, and an audit rule that reads
- * `cdx:crypto:pqc:class` works on every spec version. Quantum-safe and
- * unclassified assets gain nothing, matching the risks section.
+ * 1.5 to 1.7 document says what NIST's status for new protection is and when
+ * the algorithm is deprecated and disallowed, and an audit rule that reads
+ * `cdx:crypto:pqc:class` works on every spec version. An unclassified asset
+ * gains nothing, matching the risks section.
  *
  * The properties repeat the risk entry's, so both outputs stay one fact set.
  * Classification properties a component already carries (the class, its
- * dates, source and transition, and the hybrid-constituent mark) are
+ * status, dates, source and transition, and the hybrid-constituent mark) are
  * removed and computed again, so a foreign BOM cannot hand-write its own
  * exemption and a second run gives the same result as the first. The
  * hybrid-constituent marks are then written by
@@ -195,14 +216,17 @@ export declare function cryptoReferences(component: Object): string[];
  */
 export declare function isHybridCombiner(component: Object): boolean;
 /**
- * Marks the classical half of a hybrid combiner (#5051): a
- * quantum-vulnerable key-establishment algorithm whose every use in the BOM
- * is as a half of a combiner with a post-quantum partner (the x25519 of an
- * X25519MLKEM768 combiner a TLS protocol then depends on) gains
- * `cdx:crypto:pqc:hybridConstituent=<partner OID or name>`. IR 8547 section
- * 3.2.1 approves a composite scheme with one approved input, so that half is
- * not a quantum-vulnerable key establishment on its own; the migration rules
- * read the mark and stay silent on it.
+ * Marks the classical half of a hybrid combiner (#5051): a quantum-vulnerable
+ * algorithm whose every use in the BOM is as a half of a combiner with a
+ * post-quantum partner gains
+ * `cdx:crypto:pqc:hybridConstituent=<partner OID or name>`. The partner of a
+ * key-establishment algorithm is ML-KEM (the x25519 of an X25519MLKEM768
+ * combiner a TLS protocol then depends on, or of an IKE proposal with
+ * `ke1_mlkem768`). The partner of a signature algorithm is ML-DSA, SLH-DSA or
+ * a stateful hash-based signature. A plain public-key algorithm takes either.
+ * IR 8547 section 3.2 allows a hybrid scheme with one approved part, so that
+ * half is not a quantum-vulnerable use on its own; the migration rules read
+ * the mark and stay silent on it.
  *
  * A use is a `dependsOn` entry of the dependency graph, a cipher suite's
  * algorithms or IKEv2 transform, an `algorithmRef` or other `*Ref` field, a
@@ -224,4 +248,46 @@ export declare function isHybridCombiner(component: Object): boolean;
  * @returns {Object} The same BOM
  */
 export declare function applyHybridConstituentProperties(bomJson: Object, byRef?: Map<string, Object>): Object;
+/**
+ * The lookups transitionValidityCutoff needs, built once per BOM. The facts of
+ * a component are kept after the first read, because any number of keys can
+ * name one algorithm and any number of certificates one key or one issuer:
+ * the cutoffs of all of them then cost time linear in the size of the BOM.
+ *
+ * @param {Object} bomJson A BOM
+ * @returns {{byRef: Map<string, Object>, keysBySpki: Map<string, Object>, dependsOn: Map<string, string[]>, keyFacts: Map<Object, Object>, certifiedCutoffs: Map<Object, string|undefined>}}
+ *   The index
+ */
+export declare function createTransitionIndex(bomJson: Object): {
+    byRef: Map<string, Object>;
+    keysBySpki: Map<string, Object>;
+    dependsOn: Map<string, string[]>;
+    keyFacts: Map<Object, Object>;
+    certifiedCutoffs: Map<Object, string | undefined>;
+};
+/**
+ * The first moment at which a certificate or key outlives the next change of
+ * its NIST status. It is the `validityCutoff` of the schedule its key is on: a
+ * key NIST disallows today (RSA-1024, P-192, DSA) has a cutoff that has
+ * passed, a key on a curve under 384 bits has that of the `curve-under-384`
+ * schedule (disallowed after 2027), and every other key that of the
+ * `quantum-vulnerable` schedule (deprecated after 2028). A certificate takes
+ * the earliest cutoff of its own key and of its issuer's key, when the BOM
+ * says which that is. The digest of the signature does not count. Whether the
+ * asset is quantum-vulnerable at all is for the caller to decide.
+ *
+ * @param {Object} asset A certificate, key or algorithm component
+ * @param {ReturnType<typeof createTransitionIndex>} index The index of its BOM
+ * @returns {string|undefined} An RFC 3339 timestamp, or undefined when the
+ *   asset is not a cryptographic asset
+ */
+export declare function transitionValidityCutoff(asset: Object, index: ReturnType<typeof createTransitionIndex>): string | undefined;
+/**
+ * Whether a cutoff is the one of the keys NIST disallows today, rather than
+ * the date of a coming change.
+ *
+ * @param {string} cutoff A value transitionValidityCutoff returned
+ * @returns {boolean} true for a key that is disallowed already
+ */
+export declare function isDisallowedCutoff(cutoff: string): boolean;
 //# sourceMappingURL=pqcMigration.d.ts.map

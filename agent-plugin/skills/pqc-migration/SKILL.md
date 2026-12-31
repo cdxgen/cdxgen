@@ -1,6 +1,6 @@
 ---
 name: pqc-migration
-description: Plans a post-quantum cryptography migration from a CycloneDX CBOM with cdxgen, following the six actions of the December 2026 NSA advisory (inventory, TLS 1.3 with hybrid key establishment, post-quantum CAs, re-issuing certificates and re-signing, updating software, triage). Runs cbom, cdx-audit --categories cbom-pqc and the cdxi .pqc view, and proposes version bumps, configuration lines and replacement APIs as a plan. Use when asked which TLS stacks are still classical, which signing keys or certificates to re-issue first, how ready a project or image is for ML-KEM and ML-DSA, NIST IR 8547 or CNSA 2.0 deadlines, or to compare two CBOMs for migration progress.
+description: Plans a post-quantum cryptography migration from a CycloneDX CBOM with cdxgen, following the six actions of the December 2026 NSA advisory (inventory, TLS 1.3 with hybrid key establishment, post-quantum CAs, re-issuing certificates and re-signing, updating software, triage). Runs cbom, cdx-audit --categories cbom-pqc and the cdxi .pqc view, and proposes version bumps, configuration lines and replacement APIs as a plan. Use when asked which TLS stacks are still classical, which signing keys or certificates to re-issue first, how ready a project or image is for ML-KEM and ML-DSA, NIST (IR 8547 and the algorithm transitions page) or CNSA 2.0 deadlines, or to compare two CBOMs for migration progress.
 ---
 
 # Post-quantum migration
@@ -28,8 +28,9 @@ cbom -t rootfs -o /absolute/path/to/rootfs-cbom.json /absolute/path/to/rootfs
 
 For a container image use the `container-sbom` skill with `--include-crypto`.
 Every algorithm, certificate, protocol and key becomes a
-`cryptographic-asset` component carrying `cdx:crypto:pqc:class` (NIST IR
-8547) and `cdx:crypto:cnsa:status` (CNSA 2.0). "Not assessed" is not the
+`cryptographic-asset` component carrying `cdx:crypto:pqc:class`,
+`cdx:crypto:pqc:status` and the transition years (NIST), and
+`cdx:crypto:cnsa:status` (CNSA 2.0). "Not assessed" is not the
 same as "none found": say which languages or areas had no producer.
 
 ## 2. Read the migration view
@@ -42,7 +43,7 @@ cdxi /absolute/path/to/cbom.json
 .pqc            the six actions, with counts and the step for each item
 .pqc tls        TLS stacks and configurations whose key exchange is classical
 .pqc ca         certificates signed or keyed with quantum-vulnerable algorithms
-.pqc resign     signing keys and certificates to renew before 2030
+.pqc resign     signing keys and certificates to renew before their NIST date
 .pqc update     libraries below their first post-quantum version
 .pqc triage     classical key establishment outside TLS
 .pqcdiff /absolute/path/to/old-cbom.json   progress since an earlier CBOM
@@ -59,6 +60,12 @@ cdx-audit --bom /absolute/path/to/cbom.json --direct-bom-audit \
   --report markdown --report-file /absolute/path/to/migration.md
 ```
 
+The `nist-ir-8547` policy follows NIST's algorithm transitions page, which
+supersedes the IR 8547 dates. Curves under 384 bits (P-256, Ed25519)
+are deprecated now and disallowed after 2027. RSA from 2048 bits, P-384 and
+P-521 are deprecated after 2028 and planned to be disallowed after 2032. Quote
+the years the BOM states, not remembered ones.
+
 Use `--policy cnsa-2.0` for a National Security System. The Markdown report
 groups the `cbom-pqc` findings under the six actions. `cdx-validate -i
 /absolute/path/to/cbom.json --benchmark cbom-completeness` says which fields
@@ -67,7 +74,9 @@ the CBOM is missing before the plan can be trusted.
 ## 4. Propose the plan
 
 Order the plan the way the advisory does: key establishment first (harvest
-now, decrypt later), then certificates and signatures. For each item, give
+now, decrypt later), then certificates and signatures. Within each group, put
+`cdx:crypto:pqc:status=disallowed` first, then the earliest
+`cdx:crypto:pqc:disallowedAfter`. For each item, give
 the fact the BOM states and the step it implies:
 
 | Fact in the BOM | Step to propose |
@@ -77,6 +86,8 @@ the fact the BOM states and the step it implies:
 | `cdx:crypto:pqc:libraryHasPqApi=false` | Move to the `cdx:crypto:pqc:libraryReadyFrom` version |
 | `cdx:crypto:pqc:replacement`, `replacementApi`, `replacementMinRuntime` | Replace the call with that API on that runtime |
 | A certificate or key in `.pqc resign` | Re-issue under ML-DSA or a composite signer, by its owner |
+| `cdx:crypto:pqc:disallowedAfter=2027` on a signing or agreement algorithm | Replace it first; P-384 is only an interim step, and ML-DSA or ML-KEM is the target |
+| `cdx:crypto:pqc:class=key-transport-not-approved` | Move to ML-KEM-768; RSA-OAEP is the interim step |
 | `cdx:crypto:pqc:hybridConstituent` | No action: the classical half of a hybrid group |
 
 Present the plan as text for the user to review. Do not edit configuration
