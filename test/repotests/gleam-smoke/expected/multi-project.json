@@ -1,0 +1,596 @@
+{
+  "bomFormat": "CycloneDX",
+  "components": [
+    {
+      "bom-ref": "pkg:generic/greeting@0.3.0",
+      "group": "",
+      "name": "greeting",
+      "properties": [
+        {
+          "name": "cdx:gleam:build_type",
+          "value": "gleam"
+        },
+        {
+          "name": "cdx:gleam:dependency",
+          "value": "direct"
+        },
+        {
+          "name": "cdx:gleam:source",
+          "value": "local"
+        },
+        {
+          "name": "internal:SrcFile",
+          "value": "$ROOT/manifest.toml"
+        }
+      ],
+      "purl": "pkg:generic/greeting@0.3.0",
+      "scope": "required",
+      "type": "library",
+      "version": "0.3.0"
+    },
+    {
+      "bom-ref": "pkg:hex/beryl_protocol@a2d45d7e4d6c47084fa5571461dc19e6a5ef95b2_vcs_url_git%2Bhttps:%2F%2Fgithub.com%2Ftylerbutler%2Fberyl%40a2d45d7e4d6c47084fa5571461dc19e6a5ef95b2_packages/beryl_protocol",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/tylerbutler/beryl"
+        }
+      ],
+      "group": "",
+      "name": "beryl_protocol",
+      "properties": [
+        {
+          "name": "cdx:gleam:build_type",
+          "value": "gleam"
+        },
+        {
+          "name": "cdx:gleam:dependency",
+          "value": "direct"
+        },
+        {
+          "name": "cdx:gleam:source",
+          "value": "git"
+        },
+        {
+          "name": "internal:SrcFile",
+          "value": "$ROOT/manifest.toml"
+        }
+      ],
+      "purl": "pkg:hex/beryl_protocol@a2d45d7e4d6c47084fa5571461dc19e6a5ef95b2?vcs_url=git%2Bhttps:%2F%2Fgithub.com%2Ftylerbutler%2Fberyl%40a2d45d7e4d6c47084fa5571461dc19e6a5ef95b2#packages/beryl_protocol",
+      "scope": "required",
+      "type": "library",
+      "version": "a2d45d7e4d6c47084fa5571461dc19e6a5ef95b2"
+    },
+    {
+      "bom-ref": "pkg:hex/cowboy@2.23.0",
+      "group": "",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "40b15386b441034566ff84ec98323a7d526ffdbe9ae7211931996773b6a1ce4d"
+        }
+      ],
+      "name": "cowboy",
+      "properties": [
+        {
+          "name": "cdx:gleam:build_type",
+          "value": "make,rebar3"
+        },
+        {
+          "name": "cdx:gleam:dependency",
+          "value": "direct"
+        },
+        {
+          "name": "internal:SrcFile",
+          "value": "$ROOT/manifest.toml"
+        }
+      ],
+      "purl": "pkg:hex/cowboy@2.23.0",
+      "scope": "required",
+      "type": "library",
+      "version": "2.23.0"
+    },
+    {
+      "bom-ref": "pkg:hex/cowlib@2.24.0",
+      "group": "",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "08b5f7b5f3d71d338f049765349012fdd32ce3d00c37c9830e2feb0fe1c58897"
+        }
+      ],
+      "name": "cowlib",
+      "properties": [
+        {
+          "name": "cdx:gleam:build_type",
+          "value": "make,rebar3"
+        },
+        {
+          "name": "cdx:gleam:dependency",
+          "value": "transitive"
+        },
+        {
+          "name": "internal:SrcFile",
+          "value": "$ROOT/manifest.toml"
+        }
+      ],
+      "purl": "pkg:hex/cowlib@2.24.0",
+      "scope": "required",
+      "type": "library",
+      "version": "2.24.0"
+    },
+    {
+      "bom-ref": "pkg:hex/filepath@1.1.2",
+      "group": "",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b06a9af0bf10e51401d64b98e4b627f1d2e48c154967da7af4d0914780a6d40a"
+        }
+      ],
+      "name": "filepath",
+      "properties": [
+        {
+          "name": "cdx:gleam:build_type",
+          "value": "gleam"
+        },
+        {
+          "name": "cdx:gleam:dependency",
+          "value": "transitive"
+        },
+        {
+          "name": "cdx:gleam:scope",
+          "value": "development"
+        },
+        {
+          "name": "internal:SrcFile",
+          "value": "$ROOT/manifest.toml"
+        }
+      ],
+      "purl": "pkg:hex/filepath@1.1.2",
+      "scope": "optional",
+      "type": "library",
+      "version": "1.1.2"
+    },
+    {
+      "bom-ref": "pkg:hex/gleam_http@b82e133eee035d3c367370b2e1fee83e372decd5_vcs_url_git%2Bhttps:%2F%2Fgithub.com%2Fgleam-lang%2Fhttp%40b82e133eee035d3c367370b2e1fee83e372decd5",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/gleam-lang/http"
+        }
+      ],
+      "group": "",
+      "name": "gleam_http",
+      "properties": [
+        {
+          "name": "cdx:gleam:build_type",
+          "value": "gleam"
+        },
+        {
+          "name": "cdx:gleam:dependency",
+          "value": "direct"
+        },
+        {
+          "name": "cdx:gleam:source",
+          "value": "git"
+        },
+        {
+          "name": "internal:SrcFile",
+          "value": "$ROOT/manifest.toml"
+        }
+      ],
+      "purl": "pkg:hex/gleam_http@b82e133eee035d3c367370b2e1fee83e372decd5?vcs_url=git%2Bhttps:%2F%2Fgithub.com%2Fgleam-lang%2Fhttp%40b82e133eee035d3c367370b2e1fee83e372decd5",
+      "scope": "required",
+      "type": "library",
+      "version": "b82e133eee035d3c367370b2e1fee83e372decd5"
+    },
+    {
+      "bom-ref": "pkg:hex/gleam_json@3.1.0",
+      "group": "",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "44fdaa8847be8fc48ca7a1c089706bd54badcc4c45b237a992eddf9f2cdb2836"
+        }
+      ],
+      "name": "gleam_json",
+      "properties": [
+        {
+          "name": "cdx:gleam:build_type",
+          "value": "gleam"
+        },
+        {
+          "name": "cdx:gleam:dependency",
+          "value": "direct"
+        },
+        {
+          "name": "internal:SrcFile",
+          "value": "$ROOT/manifest.toml"
+        }
+      ],
+      "purl": "pkg:hex/gleam_json@3.1.0",
+      "scope": "required",
+      "type": "library",
+      "version": "3.1.0"
+    },
+    {
+      "bom-ref": "pkg:hex/gleam_stdlib@1.3.2",
+      "group": "",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "04442c1ccacfab10349d5cc4fca0ce6bef23234731499be2e24fddfd0f9dfaf3"
+        }
+      ],
+      "name": "gleam_stdlib",
+      "properties": [
+        {
+          "name": "cdx:gleam:build_type",
+          "value": "gleam"
+        },
+        {
+          "name": "cdx:gleam:dependency",
+          "value": "direct"
+        },
+        {
+          "name": "internal:SrcFile",
+          "value": "$ROOT/greeting/manifest.toml"
+        },
+        {
+          "name": "internal:SrcFile",
+          "value": "$ROOT/manifest.toml"
+        }
+      ],
+      "purl": "pkg:hex/gleam_stdlib@1.3.2",
+      "scope": "required",
+      "type": "library",
+      "version": "1.3.2"
+    },
+    {
+      "bom-ref": "pkg:hex/gleeunit@1.11.0",
+      "group": "",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "ec31aba74256aea531edf8169931d775bbb384fed0a8a1bdc4dd9354e3e21826"
+        }
+      ],
+      "name": "gleeunit",
+      "properties": [
+        {
+          "name": "cdx:gleam:build_type",
+          "value": "gleam"
+        },
+        {
+          "name": "cdx:gleam:dependency",
+          "value": "direct"
+        },
+        {
+          "name": "cdx:gleam:scope",
+          "value": "development"
+        },
+        {
+          "name": "internal:SrcFile",
+          "value": "$ROOT/greeting/manifest.toml"
+        },
+        {
+          "name": "internal:SrcFile",
+          "value": "$ROOT/manifest.toml"
+        }
+      ],
+      "purl": "pkg:hex/gleeunit@1.11.0",
+      "scope": "optional",
+      "type": "library",
+      "version": "1.11.0"
+    },
+    {
+      "bom-ref": "pkg:hex/hpack_erl@0.3.0",
+      "group": "",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "d6137d7079169d8c485c6962dfe261af5b9ef60fbc557344511c1e65e3d95fb0"
+        }
+      ],
+      "name": "hpack_erl",
+      "properties": [
+        {
+          "name": "cdx:gleam:build_type",
+          "value": "rebar3"
+        },
+        {
+          "name": "cdx:gleam:dependency",
+          "value": "direct"
+        },
+        {
+          "name": "internal:SrcFile",
+          "value": "$ROOT/manifest.toml"
+        }
+      ],
+      "purl": "pkg:hex/hpack_erl@0.3.0",
+      "scope": "required",
+      "type": "library",
+      "version": "0.3.0"
+    },
+    {
+      "bom-ref": "pkg:hex/jason@1.4.5",
+      "group": "",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b0c823996102bcd0239b3c2444eb00409b72f6a140c1950bc8b457d836b30684"
+        }
+      ],
+      "name": "jason",
+      "properties": [
+        {
+          "name": "cdx:gleam:build_type",
+          "value": "mix"
+        },
+        {
+          "name": "cdx:gleam:dependency",
+          "value": "direct"
+        },
+        {
+          "name": "cdx:gleam:dependency",
+          "value": "transitive"
+        },
+        {
+          "name": "internal:SrcFile",
+          "value": "$ROOT/greeting/manifest.toml"
+        },
+        {
+          "name": "internal:SrcFile",
+          "value": "$ROOT/manifest.toml"
+        }
+      ],
+      "purl": "pkg:hex/jason@1.4.5",
+      "scope": "required",
+      "type": "library",
+      "version": "1.4.5"
+    },
+    {
+      "bom-ref": "pkg:hex/ranch@2.5.0",
+      "group": "",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "5b9f52f3200503d71e214799bbe0e53e3be60c03ed95fb5593c8b930f87c3f35"
+        }
+      ],
+      "name": "ranch",
+      "properties": [
+        {
+          "name": "cdx:gleam:build_type",
+          "value": "make,rebar3"
+        },
+        {
+          "name": "cdx:gleam:dependency",
+          "value": "transitive"
+        },
+        {
+          "name": "internal:SrcFile",
+          "value": "$ROOT/manifest.toml"
+        }
+      ],
+      "purl": "pkg:hex/ranch@2.5.0",
+      "scope": "required",
+      "type": "library",
+      "version": "2.5.0"
+    },
+    {
+      "bom-ref": "pkg:hex/simplifile@2.7.0",
+      "group": "",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "a2727627b063e87351934c7f7f008f2d1fdb16f6de0b8c79f9e46459cfc9c164"
+        }
+      ],
+      "name": "simplifile",
+      "properties": [
+        {
+          "name": "cdx:gleam:build_type",
+          "value": "gleam"
+        },
+        {
+          "name": "cdx:gleam:dependency",
+          "value": "direct"
+        },
+        {
+          "name": "cdx:gleam:scope",
+          "value": "development"
+        },
+        {
+          "name": "internal:SrcFile",
+          "value": "$ROOT/manifest.toml"
+        }
+      ],
+      "purl": "pkg:hex/simplifile@2.7.0",
+      "scope": "optional",
+      "type": "library",
+      "version": "2.7.0"
+    },
+    {
+      "bom-ref": "pkg:hex/splitter@1.3.0",
+      "group": "",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "8f1485306e0d59168a39e12ed8844f9f616ec59c3c63afcfdae04dbd68690cbc"
+        }
+      ],
+      "name": "splitter",
+      "properties": [
+        {
+          "name": "cdx:gleam:build_type",
+          "value": "gleam"
+        },
+        {
+          "name": "cdx:gleam:dependency",
+          "value": "transitive"
+        },
+        {
+          "name": "internal:SrcFile",
+          "value": "$ROOT/manifest.toml"
+        }
+      ],
+      "purl": "pkg:hex/splitter@1.3.0",
+      "scope": "required",
+      "type": "library",
+      "version": "1.3.0"
+    }
+  ],
+  "dependencies": [
+    {
+      "dependsOn": [
+        "pkg:generic/greeting@0.3.0",
+        "pkg:hex/beryl_protocol@a2d45d7e4d6c47084fa5571461dc19e6a5ef95b2_vcs_url_git%2Bhttps:%2F%2Fgithub.com%2Ftylerbutler%2Fberyl%40a2d45d7e4d6c47084fa5571461dc19e6a5ef95b2_packages/beryl_protocol",
+        "pkg:hex/cowboy@2.23.0",
+        "pkg:hex/gleam_http@b82e133eee035d3c367370b2e1fee83e372decd5_vcs_url_git%2Bhttps:%2F%2Fgithub.com%2Fgleam-lang%2Fhttp%40b82e133eee035d3c367370b2e1fee83e372decd5",
+        "pkg:hex/gleam_json@3.1.0",
+        "pkg:hex/gleam_stdlib@1.3.2",
+        "pkg:hex/gleeunit@1.11.0",
+        "pkg:hex/hpack_erl@0.3.0",
+        "pkg:hex/simplifile@2.7.0"
+      ],
+      "ref": "application:gleam_smoke:1.2.0"
+    },
+    {
+      "dependsOn": [
+        "pkg:hex/gleam_stdlib@1.3.2",
+        "pkg:hex/gleeunit@1.11.0",
+        "pkg:hex/jason@1.4.5"
+      ],
+      "ref": "pkg:generic/greeting@0.3.0"
+    },
+    {
+      "dependsOn": [
+        "pkg:hex/gleam_json@3.1.0",
+        "pkg:hex/gleam_stdlib@1.3.2"
+      ],
+      "ref": "pkg:hex/beryl_protocol@a2d45d7e4d6c47084fa5571461dc19e6a5ef95b2_vcs_url_git%2Bhttps:%2F%2Fgithub.com%2Ftylerbutler%2Fberyl%40a2d45d7e4d6c47084fa5571461dc19e6a5ef95b2_packages/beryl_protocol"
+    },
+    {
+      "dependsOn": [
+        "pkg:hex/cowlib@2.24.0",
+        "pkg:hex/ranch@2.5.0"
+      ],
+      "ref": "pkg:hex/cowboy@2.23.0"
+    },
+    {
+      "dependsOn": [],
+      "ref": "pkg:hex/cowlib@2.24.0"
+    },
+    {
+      "dependsOn": [
+        "pkg:hex/gleam_stdlib@1.3.2"
+      ],
+      "ref": "pkg:hex/filepath@1.1.2"
+    },
+    {
+      "dependsOn": [
+        "pkg:hex/gleam_stdlib@1.3.2",
+        "pkg:hex/splitter@1.3.0"
+      ],
+      "ref": "pkg:hex/gleam_http@b82e133eee035d3c367370b2e1fee83e372decd5_vcs_url_git%2Bhttps:%2F%2Fgithub.com%2Fgleam-lang%2Fhttp%40b82e133eee035d3c367370b2e1fee83e372decd5"
+    },
+    {
+      "dependsOn": [
+        "pkg:hex/gleam_stdlib@1.3.2"
+      ],
+      "ref": "pkg:hex/gleam_json@3.1.0"
+    },
+    {
+      "dependsOn": [],
+      "ref": "pkg:hex/gleam_stdlib@1.3.2"
+    },
+    {
+      "dependsOn": [
+        "pkg:hex/gleam_stdlib@1.3.2"
+      ],
+      "ref": "pkg:hex/gleeunit@1.11.0"
+    },
+    {
+      "dependsOn": [],
+      "ref": "pkg:hex/hpack_erl@0.3.0"
+    },
+    {
+      "dependsOn": [],
+      "ref": "pkg:hex/jason@1.4.5"
+    },
+    {
+      "dependsOn": [],
+      "ref": "pkg:hex/ranch@2.5.0"
+    },
+    {
+      "dependsOn": [
+        "pkg:hex/filepath@1.1.2",
+        "pkg:hex/gleam_stdlib@1.3.2"
+      ],
+      "ref": "pkg:hex/simplifile@2.7.0"
+    },
+    {
+      "dependsOn": [
+        "pkg:hex/gleam_stdlib@1.3.2"
+      ],
+      "ref": "pkg:hex/splitter@1.3.0"
+    }
+  ],
+  "metadata": {
+    "authors": [],
+    "component": {
+      "bom-ref": "application:gleam_smoke:1.2.0",
+      "description": "A small Gleam project for cdxgen fixture tests",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://opensource.org/licenses/Apache-2.0"
+          }
+        }
+      ],
+      "name": "gleam_smoke",
+      "properties": [
+        {
+          "name": "cdx:gleam:target",
+          "value": "erlang"
+        },
+        {
+          "name": "internal:SrcFile",
+          "value": "$ROOT/gleam.toml"
+        }
+      ],
+      "type": "application",
+      "version": "1.2.0"
+    },
+    "lifecycles": [
+      {
+        "phase": "pre-build"
+      }
+    ],
+    "timestamp": "1970-01-01T00:00:00.000Z",
+    "tools": {
+      "components": [
+        {
+          "authors": [
+            {
+              "name": "OWASP Foundation"
+            }
+          ],
+          "bom-ref": "pkg:npm/%40cdxgen/cdxgen@0.0.0-normalized",
+          "group": "@cdxgen",
+          "name": "cdxgen",
+          "publisher": "OWASP Foundation",
+          "purl": "pkg:npm/%40cdxgen/cdxgen@0.0.0-normalized",
+          "type": "application",
+          "version": "0.0.0-normalized"
+        }
+      ]
+    }
+  },
+  "serialNumber": "urn:uuid:00000000-0000-0000-0000-000000000000",
+  "specVersion": "1.7",
+  "version": 1
+}

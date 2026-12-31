@@ -1,0 +1,211 @@
+{
+  "bomFormat": "CycloneDX",
+  "components": [
+    {
+      "bom-ref": "pkg:hex/cowboy@2.10.0",
+      "group": "",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "3afdccb7183cc6f143cb14d3cf51fa00e53db9ec80cdcd525482f5e99bc41d6b"
+        }
+      ],
+      "name": "cowboy",
+      "properties": [
+        {
+          "name": "cdx:rebar:dependency",
+          "value": "direct"
+        },
+        {
+          "name": "internal:SrcFile",
+          "value": "$ROOT/rebar.lock"
+        }
+      ],
+      "purl": "pkg:hex/cowboy@2.10.0",
+      "scope": "required",
+      "type": "library",
+      "version": "2.10.0"
+    },
+    {
+      "bom-ref": "pkg:hex/cowlib@2.12.1",
+      "group": "",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "163b73f6367a7341b33c794c4e88e7dbfe6498ac42dcd69ef44c5bc5507c8db0"
+        }
+      ],
+      "name": "cowlib",
+      "properties": [
+        {
+          "name": "cdx:rebar:dependency",
+          "value": "transitive"
+        },
+        {
+          "name": "internal:SrcFile",
+          "value": "$ROOT/rebar.lock"
+        }
+      ],
+      "purl": "pkg:hex/cowlib@2.12.1",
+      "scope": "required",
+      "type": "library",
+      "version": "2.12.1"
+    },
+    {
+      "bom-ref": "pkg:hex/opentelemetry_api@c1be48a790e9033a5bee678859523ebe1a69f8f5_vcs_url_git%2Bhttps:%2F%2Fgithub.com%2Fopen-telemetry%2Fopentelemetry-erlang%40c1be48a790e9033a5bee678859523ebe1a69f8f5_apps/opentelemetry_api",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/open-telemetry/opentelemetry-erlang"
+        }
+      ],
+      "group": "",
+      "name": "opentelemetry_api",
+      "properties": [
+        {
+          "name": "cdx:rebar:dependency",
+          "value": "direct"
+        },
+        {
+          "name": "internal:SrcFile",
+          "value": "$ROOT/rebar.lock"
+        }
+      ],
+      "purl": "pkg:hex/opentelemetry_api@c1be48a790e9033a5bee678859523ebe1a69f8f5?vcs_url=git%2Bhttps:%2F%2Fgithub.com%2Fopen-telemetry%2Fopentelemetry-erlang%40c1be48a790e9033a5bee678859523ebe1a69f8f5#apps/opentelemetry_api",
+      "scope": "required",
+      "type": "library",
+      "version": "c1be48a790e9033a5bee678859523ebe1a69f8f5"
+    },
+    {
+      "bom-ref": "pkg:hex/quickrand@2.0.7",
+      "group": "",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b8acbf89a224bc217c3070ca8bebc6eb236dbe7f9767993b274084ea044d35f0"
+        }
+      ],
+      "name": "quickrand",
+      "properties": [
+        {
+          "name": "cdx:rebar:dependency",
+          "value": "transitive"
+        },
+        {
+          "name": "internal:SrcFile",
+          "value": "$ROOT/rebar.lock"
+        }
+      ],
+      "purl": "pkg:hex/quickrand@2.0.7",
+      "scope": "required",
+      "type": "library",
+      "version": "2.0.7"
+    },
+    {
+      "bom-ref": "pkg:hex/ranch@1.8.0",
+      "group": "",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "49fbcfd3682fab1f5d109351b61257676da1a2fdbe295904176d5e521a2ddfe5"
+        }
+      ],
+      "name": "ranch",
+      "properties": [
+        {
+          "name": "cdx:rebar:dependency",
+          "value": "transitive"
+        },
+        {
+          "name": "internal:SrcFile",
+          "value": "$ROOT/rebar.lock"
+        }
+      ],
+      "purl": "pkg:hex/ranch@1.8.0",
+      "scope": "required",
+      "type": "library",
+      "version": "1.8.0"
+    },
+    {
+      "bom-ref": "pkg:hex/recon@c2a76855be3a226a3148c0dfc21ce000b6186ef8_vcs_url_git%2Bhttps:%2F%2Fgithub.com%2Fferd%2Frecon%40c2a76855be3a226a3148c0dfc21ce000b6186ef8",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/ferd/recon"
+        }
+      ],
+      "group": "",
+      "name": "recon",
+      "properties": [
+        {
+          "name": "cdx:rebar:dependency",
+          "value": "direct"
+        },
+        {
+          "name": "internal:SrcFile",
+          "value": "$ROOT/rebar.lock"
+        }
+      ],
+      "purl": "pkg:hex/recon@c2a76855be3a226a3148c0dfc21ce000b6186ef8?vcs_url=git%2Bhttps:%2F%2Fgithub.com%2Fferd%2Frecon%40c2a76855be3a226a3148c0dfc21ce000b6186ef8",
+      "scope": "required",
+      "type": "library",
+      "version": "c2a76855be3a226a3148c0dfc21ce000b6186ef8"
+    },
+    {
+      "bom-ref": "pkg:hex/uuid_erl@2.0.7",
+      "group": "",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "4e4c5ca3461dc47c5e157ed42aa3981a053b7a186792af972a27b14a9489324e"
+        }
+      ],
+      "name": "uuid_erl",
+      "properties": [
+        {
+          "name": "cdx:rebar:dependency",
+          "value": "direct"
+        },
+        {
+          "name": "internal:SrcFile",
+          "value": "$ROOT/rebar.lock"
+        }
+      ],
+      "purl": "pkg:hex/uuid_erl@2.0.7",
+      "scope": "required",
+      "type": "library",
+      "version": "2.0.7"
+    }
+  ],
+  "dependencies": [],
+  "metadata": {
+    "authors": [],
+    "lifecycles": [
+      {
+        "phase": "pre-build"
+      }
+    ],
+    "timestamp": "1970-01-01T00:00:00.000Z",
+    "tools": {
+      "components": [
+        {
+          "authors": [
+            {
+              "name": "OWASP Foundation"
+            }
+          ],
+          "bom-ref": "pkg:npm/%40cdxgen/cdxgen@0.0.0-normalized",
+          "group": "@cdxgen",
+          "name": "cdxgen",
+          "publisher": "OWASP Foundation",
+          "purl": "pkg:npm/%40cdxgen/cdxgen@0.0.0-normalized",
+          "type": "application",
+          "version": "0.0.0-normalized"
+        }
+      ]
+    }
+  },
+  "serialNumber": "urn:uuid:00000000-0000-0000-0000-000000000000",
+  "specVersion": "1.7",
+  "version": 1
+}

@@ -60,8 +60,10 @@ packages. One requirement never becomes an edge: the R runtime itself, which
 renv writes as `R (>= 3.6)` and which the lock pins separately under its own
 version. Compare that with a rebar lock, which is a flat closure with one
 pleasant exception. Hex publishes SHA-256 digests of every package tarball,
-and rebar writes them into the lock, so those digests go straight into the
-CycloneDX `hashes` array where scanners can use them.
+and rebar3 3.14 and later write them into the lock as `pkg_hash_ext`, so those
+digests go straight into the CycloneDX `hashes` array where scanners can use
+them. The older `pkg_hash` value covers only the contents of the tarball and
+matches no file you can download, so it is left out.
 
 Contrast that with the renv hash. It covers the package DESCRIPTION file, not
 the artifact bytes, so it is recorded as a `cdx:renv:hash` property instead.
