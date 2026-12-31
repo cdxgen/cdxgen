@@ -1,0 +1,30 @@
+types/lib/cli/nativeBom.d.ts
+  h_0926447d100ad2 145-150
+types/lib/cli/nativeBom.d.ts.map
+  h_0926447d100ad2 1
+types/lib/ecosystems/parsers-gleam.d.ts
+  h_0926447d100ad2 7-10,15-16
+types/lib/ecosystems/parsers-gleam.d.ts.map
+  h_0926447d100ad2 1
+types/lib/ecosystems/parsers-rebar.d.ts
+  h_0926447d100ad2 11-13,16,19
+types/lib/ecosystems/parsers-rebar.d.ts.map
+  h_0926447d100ad2 1
+types/lib/parsers/hexGit.d.ts
+  h_0926447d100ad2 1-36
+types/lib/parsers/hexGit.d.ts.map
+  h_0926447d100ad2 1
+types/lib/parsers/mixLock.d.ts.map
+  h_0926447d100ad2 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "905802a4dc61ac35e2304d2cd5b1fb8d9e6ea4b0",
+  "prompts": {},
+  "humans": {
+    "h_0926447d100ad2": {
+      "author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
