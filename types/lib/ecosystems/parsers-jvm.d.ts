@@ -90,6 +90,18 @@ export declare function parseMavenTreeJson(rawOutput: any, pomFile: any): {
     dependenciesList: [];
 };
 /**
+ * Find the libraries of a dependency tree whose POM Maven could not read.
+ * Maven warns about them and still succeeds, but the tree has nothing below
+ * them. It prints the same warning for the POMs of build plugins and of
+ * versions that the tree does not use, which cost the tree nothing, so only
+ * libraries of the tree are reported.
+ *
+ * @param {string|Buffer|undefined} output Output of the Maven run
+ * @param {Object[]} pkgList Components of the tree
+ * @returns {string[]} The libraries as sorted `group:name:version`
+ */
+export declare function findUnreadMavenPoms(output: string | Buffer | undefined, pkgList: Object[]): string[];
+/**
  * Parse maven tree output
  * @param {string} rawOutput Raw string output
  * @param {string} pomFile .pom file for evidence
