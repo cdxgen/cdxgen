@@ -282,7 +282,7 @@ jobs:
       - name: Generate atom and slices
         if: startsWith(github.ref, 'refs/tags/')
         run: |
-          node bin/cdxgen.js -t js -t php -t jar -t ruby -t github -o $(pwd)/reports/sbom-build.cdx.json --include-formulation --export-proto --proto-bin-file $(pwd)/reports/sbom-build.cdx.proto --exclude "**/test/**" --project-group @cdxgen --project-name cdxgen --project-version "$(node -p "require('./package.json').version")" $(pwd)
+          node bin/cdxgen.js -t js -t php -t jar -t ruby -t github -o $(pwd)/reports/sbom-build.cdx.json --include-formulation --export-proto --proto-bin-file $(pwd)/reports/sbom-build.cdx.proto --exclude "**/test/**" $(pwd)
         env:
           FETCH_LICENSE: true
       - name: Upload atom and slices
