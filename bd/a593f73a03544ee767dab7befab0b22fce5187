@@ -1,0 +1,381 @@
+types/bin/audit.d.ts.map
+  s_e6fbc75abc9993::t_468b1a6bf53dce 1
+types/bin/cdxgen.d.ts.map
+  s_e6fbc75abc9993::t_5c5743445cdd54 1
+types/bin/convert.d.ts.map
+  s_e6fbc75abc9993::t_3c264eadd32501 1
+types/bin/evinse.d.ts.map
+  s_e6fbc75abc9993::t_1bbc9c4b1ef348 1
+types/bin/hbom.d.ts.map
+  s_e6fbc75abc9993::t_c931d9874ec50f 1
+types/bin/repl.d.ts.map
+  s_e6fbc75abc9993::t_f23e413f3148a0 1
+types/bin/replCreate.poku.d.ts.map
+  s_e6fbc75abc9993::t_dad42fd8a3a22f 1
+types/bin/sign.d.ts.map
+  s_e6fbc75abc9993::t_49e664daefb45d 1
+types/bin/tracebom.d.ts.map
+  s_e6fbc75abc9993::t_e361a0add0a4d7 1
+types/bin/tracebom.poku.d.ts.map
+  s_e6fbc75abc9993::t_69740955aefb6f 1
+types/bin/validate.d.ts.map
+  s_e6fbc75abc9993::t_f9699057a102ff 1
+types/bin/verify.d.ts.map
+  s_e6fbc75abc9993::t_01f4b13883f25b 1
+types/lib/audit/index.d.ts.map
+  s_e6fbc75abc9993::t_ec87aa00ff08ef 1
+types/lib/audit/progress.d.ts.map
+  s_e6fbc75abc9993::t_01a6ac75e93ca5 1
+types/lib/audit/reporters.d.ts.map
+  s_e6fbc75abc9993::t_00cbd532fec8a4 1
+types/lib/audit/scoring.d.ts.map
+  s_e6fbc75abc9993::t_d5d2a1e24f29cc 1
+types/lib/audit/targets.d.ts.map
+  s_e6fbc75abc9993::t_6067bd2c16a4fe 1
+types/lib/cli/cliOptions.d.ts.map
+  s_e6fbc75abc9993::t_5d0ced96e707ba 1
+types/lib/cli/index.d.ts.map
+  s_e6fbc75abc9993::t_8916eff1022b42 1
+types/lib/evinser/db.d.ts.map
+  s_e6fbc75abc9993::t_e507a638f1c9fd 1
+types/lib/evinser/evinser.d.ts
+  s_e6fbc75abc9993::t_02be9271be1943 123,127,130-131,133,142,146-148,150,164,166
+types/lib/evinser/evinser.d.ts.map
+  s_e6fbc75abc9993::t_0d3d0308ce6f9e 1
+types/lib/evinser/scalasem.d.ts.map
+  s_e6fbc75abc9993::t_201b19d74bab4b 1
+types/lib/evinser/swiftsem.d.ts.map
+  s_e6fbc75abc9993::t_5f50ff5fd28907 1
+types/lib/helpers/agentFormulationParser.d.ts.map
+  s_e6fbc75abc9993::t_b6ef52ccd39350 1
+types/lib/helpers/aiCollector.d.ts.map
+  s_e6fbc75abc9993::t_76aa3fcf2baa67 1
+types/lib/helpers/aiInventory.d.ts.map
+  s_e6fbc75abc9993::t_1192af552f3f03 1
+types/lib/helpers/aiModelVariants.d.ts.map
+  s_e6fbc75abc9993::t_446cee048922dc 1
+types/lib/helpers/aiOversightCollector.d.ts.map
+  s_e6fbc75abc9993::t_2a9dd76f19dc24 1
+types/lib/helpers/aiProvenanceCollector.d.ts.map
+  s_e6fbc75abc9993::t_12b4ba0a8af6b3 1
+types/lib/helpers/analyzer.d.ts.map
+  s_e6fbc75abc9993::t_f1b5415ef9c0c4 1
+types/lib/helpers/analyzerScope.d.ts.map
+  s_e6fbc75abc9993::t_f6636641f8fe5d 1
+types/lib/helpers/annotationFormatter.d.ts.map
+  s_e6fbc75abc9993::t_a5793f33d1bda9 1
+types/lib/helpers/asarutils.d.ts.map
+  s_e6fbc75abc9993::t_8b53c1e9c346fe 1
+types/lib/helpers/atomUtils.d.ts.map
+  s_e6fbc75abc9993::t_3e70e26a46f679 1
+types/lib/helpers/auditCategories.d.ts.map
+  s_e6fbc75abc9993::t_5c01871269a4db 1
+types/lib/helpers/bomSigner.d.ts.map
+  s_e6fbc75abc9993::t_a2c79964db95fc 1
+types/lib/helpers/bomUtils.d.ts.map
+  s_e6fbc75abc9993::t_38836db5a0e14a 1
+types/lib/helpers/bunutils.d.ts.map
+  s_e6fbc75abc9993::t_dd79562aae5b1a 1
+types/lib/helpers/caxa.d.ts.map
+  s_e6fbc75abc9993::t_a4baefcb20838b 1
+types/lib/helpers/cbomutils.d.ts.map
+  s_e6fbc75abc9993::t_4e0b34938b2944 1
+types/lib/helpers/chromextutils.d.ts.map
+  s_e6fbc75abc9993::t_ab03b56f856606 1
+types/lib/helpers/ciParsers/azurePipelines.d.ts.map
+  s_e6fbc75abc9993::t_53dd0eaa561736 1
+types/lib/helpers/ciParsers/circleCi.d.ts.map
+  s_e6fbc75abc9993::t_1031f381f48a6e 1
+types/lib/helpers/ciParsers/common.d.ts.map
+  s_e6fbc75abc9993::t_59a4ba971d6b6d 1
+types/lib/helpers/ciParsers/githubActions.d.ts.map
+  s_e6fbc75abc9993::t_d828c00ad74e4f 1
+types/lib/helpers/ciParsers/gitlabCi.d.ts.map
+  s_e6fbc75abc9993::t_7219c9f7dda523 1
+types/lib/helpers/ciParsers/jenkins.d.ts.map
+  s_e6fbc75abc9993::t_99a7629e5ad97e 1
+types/lib/helpers/communityAiConfigParser.d.ts.map
+  s_e6fbc75abc9993::t_6adfc955be938a 1
+types/lib/helpers/containerRisk.d.ts.map
+  s_e6fbc75abc9993::t_de51587106ff7f 1
+types/lib/helpers/denoutils.d.ts.map
+  s_e6fbc75abc9993::t_67c96dbb3633a1 1
+types/lib/helpers/depsUtils.d.ts.map
+  s_e6fbc75abc9993::t_696c9251a8a1e6 1
+types/lib/helpers/display.d.ts.map
+  s_e6fbc75abc9993::t_3425eb958a027c 1
+types/lib/helpers/dosai.d.ts.map
+  s_e6fbc75abc9993::t_4aa3967dc80f57 1
+types/lib/helpers/dosaiParsers.d.ts.map
+  s_e6fbc75abc9993::t_b13e7f2527c188 1
+types/lib/helpers/dotnetutils.d.ts.map
+  s_e6fbc75abc9993::t_50620e56881487 1
+types/lib/helpers/dynamic.d.ts.map
+  s_e6fbc75abc9993::t_7057c2f8670093 1
+types/lib/helpers/envcontext.d.ts.map
+  s_e6fbc75abc9993::t_3f7dfe4d09b4b6 1
+types/lib/helpers/evidenceUtils.d.ts.map
+  s_e6fbc75abc9993::t_063671a1ab1fe9 1
+types/lib/helpers/exportUtils.d.ts.map
+  s_e6fbc75abc9993::t_805dcd79223a7f 1
+types/lib/helpers/forgeEnricher.d.ts.map
+  s_e6fbc75abc9993::t_14c2bbee5e064b 1
+types/lib/helpers/formulationParsers.d.ts.map
+  s_e6fbc75abc9993::t_cc385c9e054e92 1
+types/lib/helpers/globPatterns.d.ts.map
+  s_e6fbc75abc9993::t_4e195e1497922a 1
+types/lib/helpers/golem.d.ts.map
+  s_e6fbc75abc9993::t_b289f1e4598ed0 1
+types/lib/helpers/gradleutils.d.ts.map
+  s_e6fbc75abc9993::t_f2913760ffcac6 1
+types/lib/helpers/gtfobins.d.ts.map
+  s_e6fbc75abc9993::t_b95dca5b054a49 1
+types/lib/helpers/hbom.d.ts.map
+  s_e6fbc75abc9993::t_11fac92b9d1940 1
+types/lib/helpers/hbomAnalysis.d.ts.map
+  s_e6fbc75abc9993::t_e05d0eea992063 1
+types/lib/helpers/hbomLoader.d.ts.map
+  s_e6fbc75abc9993::t_59bd51477e34da 1
+types/lib/helpers/hostTopology.d.ts.map
+  s_e6fbc75abc9993::t_fec4f8b3e46280 1
+types/lib/helpers/httpClient.d.ts.map
+  s_e6fbc75abc9993::t_25766c8d21a3f3 1
+types/lib/helpers/huggingfaceUtils.d.ts.map
+  s_e6fbc75abc9993::t_f6519716edfcee 1
+types/lib/helpers/inventoryStats.d.ts.map
+  s_e6fbc75abc9993::t_14beb85b63fb23 1
+types/lib/helpers/jsonLike.d.ts.map
+  s_e6fbc75abc9993::t_2bb73ab3b4bcbb 1
+types/lib/helpers/licenseEnhancer.d.ts.map
+  s_e6fbc75abc9993::t_5a7681952d27fb 1
+types/lib/helpers/logger.d.ts.map
+  s_e6fbc75abc9993::t_fcbe1c6a447c90 1
+types/lib/helpers/lolbas.d.ts.map
+  s_e6fbc75abc9993::t_824e0386b7114e 1
+types/lib/helpers/mcp.d.ts.map
+  s_e6fbc75abc9993::t_310177fa7af617 1
+types/lib/helpers/mcpConfigParser.d.ts.map
+  s_e6fbc75abc9993::t_eaa410c71960d4 1
+types/lib/helpers/mcpDiscovery.d.ts.map
+  s_e6fbc75abc9993::t_632730ea329591 1
+types/lib/helpers/npmutils.d.ts.map
+  s_e6fbc75abc9993::t_52018356698140 1
+types/lib/helpers/osPackageResolver.d.ts.map
+  s_e6fbc75abc9993::t_97db902b03f6bc 1
+types/lib/helpers/osinfo.d.ts.map
+  s_e6fbc75abc9993::t_01e2d7bfe42ff4 1
+types/lib/helpers/osqueryTransform.d.ts.map
+  s_e6fbc75abc9993::t_8c84c8d0d5f691 1
+types/lib/helpers/phpBuildInfo.d.ts.map
+  s_e6fbc75abc9993::t_e5f26c9eecd611 1
+types/lib/helpers/phpHostProbe.d.ts
+  s_e6fbc75abc9993::t_c04f01854c2dbc 31-33
+types/lib/helpers/phpHostProbe.d.ts.map
+  s_e6fbc75abc9993::t_e2c35e67421ff0 1
+types/lib/helpers/plugins.d.ts.map
+  s_e6fbc75abc9993::t_0ff1f00c69aa4d 1
+types/lib/helpers/projectConfig.d.ts.map
+  s_e6fbc75abc9993::t_e8e36d239f2572 1
+types/lib/helpers/projectTooling.d.ts.map
+  s_e6fbc75abc9993::t_63e9a2fb7089f5 1
+types/lib/helpers/propertySanitizer.d.ts.map
+  s_e6fbc75abc9993::t_85e4be2189c98d 1
+types/lib/helpers/protobom.d.ts.map
+  s_e6fbc75abc9993::t_37d7d909fce0ce 1
+types/lib/helpers/protobomLoader.d.ts.map
+  s_e6fbc75abc9993::t_e748e0e8cbfecb 1
+types/lib/helpers/provenanceUtils.d.ts.map
+  s_e6fbc75abc9993::t_eb4f8ebb402521 1
+types/lib/helpers/pylockutils.d.ts.map
+  s_e6fbc75abc9993::t_726aeceaf28e25 1
+types/lib/helpers/pythonutils.d.ts.map
+  s_e6fbc75abc9993::t_cab66293938a83 1
+types/lib/helpers/registryProvenance.d.ts.map
+  s_e6fbc75abc9993::t_0ce65e69596779 1
+types/lib/helpers/remote/dependency-track.d.ts.map
+  s_e6fbc75abc9993::t_0ae5b46277ff06 1
+types/lib/helpers/remote/huggingface.d.ts.map
+  s_e6fbc75abc9993::t_dd6735957bd8ad 1
+types/lib/helpers/rubyutils.d.ts.map
+  s_e6fbc75abc9993::t_52eb26407e3eff 1
+types/lib/helpers/rusi.d.ts.map
+  s_e6fbc75abc9993::t_e212ce97601ae7 1
+types/lib/helpers/rustFormulationParser.d.ts.map
+  s_e6fbc75abc9993::t_6dff986fcebbea 1
+types/lib/helpers/sbtutils.d.ts.map
+  s_e6fbc75abc9993::t_8cf13fe5635cea 1
+types/lib/helpers/source.d.ts.map
+  s_e6fbc75abc9993::t_8cf2c1c3a26473 1
+types/lib/helpers/spdxExpression.d.ts.map
+  s_e6fbc75abc9993::t_9374c32fe298eb 1
+types/lib/helpers/spdxUtils.d.ts.map
+  s_e6fbc75abc9993::t_f6d967a7204683 1
+types/lib/helpers/table.d.ts.map
+  s_e6fbc75abc9993::t_ec362598da57a6 1
+types/lib/helpers/traceRunner.d.ts.map
+  s_e6fbc75abc9993::t_1021130abf94f6 1
+types/lib/helpers/unicodeScan.d.ts.map
+  s_e6fbc75abc9993::t_fb01a99061cbb8 1
+types/lib/helpers/utils.d.ts
+  s_e6fbc75abc9993::t_0edf6d8b4044f6 1456,1732-1733
+types/lib/helpers/utils.d.ts.map
+  s_e6fbc75abc9993::t_c0929cc78d39e1 1
+types/lib/helpers/versutils.d.ts.map
+  s_e6fbc75abc9993::t_d073ad989f19d1 1
+types/lib/helpers/vsixutils.d.ts.map
+  s_e6fbc75abc9993::t_8b41207d542aab 1
+types/lib/managers/binary.d.ts.map
+  s_e6fbc75abc9993::t_a7ec85f6e0b91e 1
+types/lib/managers/containerutils.d.ts.map
+  s_e6fbc75abc9993::t_039422381b9d8b 1
+types/lib/managers/dockerConnection.d.ts.map
+  s_e6fbc75abc9993::t_e3a76a92f2387e 1
+types/lib/managers/oci.d.ts
+  s_e6fbc75abc9993::t_c4e1081ec2219c 11-13
+types/lib/managers/oci.d.ts.map
+  s_e6fbc75abc9993::t_99d32579b9913a 1
+types/lib/managers/piptree.d.ts.map
+  s_e6fbc75abc9993::t_0f9ee6e5c0e57c 1
+types/lib/parsers/gguf.d.ts.map
+  s_e6fbc75abc9993::t_1c77c25e4f05c1 1
+types/lib/parsers/gitAiNotes.d.ts.map
+  s_e6fbc75abc9993::t_7c88980bf073b6 1
+types/lib/parsers/huggingfaceManifest.d.ts.map
+  s_e6fbc75abc9993::t_3d953b5193038e 1
+types/lib/parsers/iri.d.ts.map
+  s_e6fbc75abc9993::t_426069dffc1cfa 1
+types/lib/parsers/npmrc.d.ts
+  s_e6fbc75abc9993::t_5b17aabef816d0 93
+types/lib/parsers/npmrc.d.ts.map
+  s_e6fbc75abc9993::t_243082a7bdad43 1
+types/lib/parsers/ollama.d.ts.map
+  s_e6fbc75abc9993::t_2f7f400b69b613 1
+types/lib/parsers/strictJson.d.ts.map
+  s_e6fbc75abc9993::t_acce1bf81f669e 1
+types/lib/server/server.d.ts.map
+  s_e6fbc75abc9993::t_2b87d3d93afdc7 1
+types/lib/stages/postgen/annotator.d.ts.map
+  s_e6fbc75abc9993::t_afbf6fc53a3878 1
+types/lib/stages/postgen/auditBom.d.ts.map
+  s_e6fbc75abc9993::t_ae4ffb89cb3123 1
+types/lib/stages/postgen/postgen.d.ts.map
+  s_e6fbc75abc9993::t_3a9e308bbe0882 1
+types/lib/stages/postgen/ruleEngine.d.ts.map
+  s_e6fbc75abc9993::t_b95ca0a5c0a435 1
+types/lib/stages/postgen/spdxConverter.d.ts.map
+  s_e6fbc75abc9993::t_44d312b8d02405 1
+types/lib/stages/pregen/envAudit.d.ts.map
+  s_e6fbc75abc9993::t_c5afc664bd5ce8 1
+types/lib/stages/pregen/pregen.d.ts.map
+  s_e6fbc75abc9993::t_c094d5079e33a5 1
+types/lib/third-party/arborist/lib/arborist/index.d.ts.map
+  s_e6fbc75abc9993::t_9b4dca91d7323e 1
+types/lib/third-party/arborist/lib/arborist/load-actual.d.ts.map
+  s_e6fbc75abc9993::t_ab3184beed956b 1
+types/lib/third-party/arborist/lib/arborist/load-virtual.d.ts.map
+  s_e6fbc75abc9993::t_e49a9b939e2b62 1
+types/lib/third-party/arborist/lib/bin-links.d.ts.map
+  s_e6fbc75abc9993::t_d49a18841f66db 1
+types/lib/third-party/arborist/lib/calc-dep-flags.d.ts.map
+  s_e6fbc75abc9993::t_8cc8f706a48a29 1
+types/lib/third-party/arborist/lib/can-place-dep.d.ts.map
+  s_e6fbc75abc9993::t_6ee3e97444a255 1
+types/lib/third-party/arborist/lib/case-insensitive-map.d.ts.map
+  s_e6fbc75abc9993::t_38587b4f2dcd19 1
+types/lib/third-party/arborist/lib/consistent-resolve.d.ts.map
+  s_e6fbc75abc9993::t_dc41cf41bafe0c 1
+types/lib/third-party/arborist/lib/debug.d.ts.map
+  s_e6fbc75abc9993::t_98a2e4aef8f944 1
+types/lib/third-party/arborist/lib/deepest-nesting-target.d.ts.map
+  s_e6fbc75abc9993::t_b2c41ecd9817cf 1
+types/lib/third-party/arborist/lib/dep-valid.d.ts.map
+  s_e6fbc75abc9993::t_abf594ca5998a1 1
+types/lib/third-party/arborist/lib/diff.d.ts.map
+  s_e6fbc75abc9993::t_215dbcf785873a 1
+types/lib/third-party/arborist/lib/edge.d.ts.map
+  s_e6fbc75abc9993::t_e20d34de49cfad 1
+types/lib/third-party/arborist/lib/from-path.d.ts.map
+  s_e6fbc75abc9993::t_2a58e71b5880ab 1
+types/lib/third-party/arborist/lib/gather-dep-set.d.ts.map
+  s_e6fbc75abc9993::t_7fb30628c3125f 1
+types/lib/third-party/arborist/lib/index.d.ts.map
+  s_e6fbc75abc9993::t_68f68f2de538d8 1
+types/lib/third-party/arborist/lib/inventory.d.ts.map
+  s_e6fbc75abc9993::t_821feafb8108fa 1
+types/lib/third-party/arborist/lib/link.d.ts.map
+  s_e6fbc75abc9993::t_dc3c30181363cd 1
+types/lib/third-party/arborist/lib/node.d.ts.map
+  s_e6fbc75abc9993::t_c1bd823fd2876b 1
+types/lib/third-party/arborist/lib/optional-set.d.ts.map
+  s_e6fbc75abc9993::t_460abad9fc6793 1
+types/lib/third-party/arborist/lib/override-resolves.d.ts.map
+  s_e6fbc75abc9993::t_29c236b451211a 1
+types/lib/third-party/arborist/lib/override-set.d.ts.map
+  s_e6fbc75abc9993::t_c3ddfb3b2d0d9f 1
+types/lib/third-party/arborist/lib/peer-entry-sets.d.ts.map
+  s_e6fbc75abc9993::t_dd2dd9c9f4b78d 1
+types/lib/third-party/arborist/lib/place-dep.d.ts.map
+  s_e6fbc75abc9993::t_9112987aa63cdb 1
+types/lib/third-party/arborist/lib/printable.d.ts.map
+  s_e6fbc75abc9993::t_a0be08483341be 1
+types/lib/third-party/arborist/lib/realpath.d.ts.map
+  s_e6fbc75abc9993::t_e5b4211e0e6ed0 1
+types/lib/third-party/arborist/lib/relpath.d.ts.map
+  s_e6fbc75abc9993::t_ca9e31e9138c80 1
+types/lib/third-party/arborist/lib/reset-dep-flags.d.ts.map
+  s_e6fbc75abc9993::t_df9da8aaf1a489 1
+types/lib/third-party/arborist/lib/retire-path.d.ts.map
+  s_e6fbc75abc9993::t_81204a64afb3e1 1
+types/lib/third-party/arborist/lib/shrinkwrap.d.ts.map
+  s_e6fbc75abc9993::t_7596da4f74db25 1
+types/lib/third-party/arborist/lib/signal-handling.d.ts.map
+  s_e6fbc75abc9993::t_1034a82019bcd4 1
+types/lib/third-party/arborist/lib/signals.d.ts.map
+  s_e6fbc75abc9993::t_71558d232d30c2 1
+types/lib/third-party/arborist/lib/spec-from-lock.d.ts.map
+  s_e6fbc75abc9993::t_1ea3b2d3c975b2 1
+types/lib/third-party/arborist/lib/tracker.d.ts.map
+  s_e6fbc75abc9993::t_0769d57d6ed3b5 1
+types/lib/third-party/arborist/lib/tree-check.d.ts.map
+  s_e6fbc75abc9993::t_ed41d6b925462f 1
+types/lib/third-party/arborist/lib/version-from-tgz.d.ts.map
+  s_e6fbc75abc9993::t_067d3490b83380 1
+types/lib/third-party/arborist/lib/yarn-lock.d.ts.map
+  s_e6fbc75abc9993::t_06437970c72b1b 1
+types/lib/validator/bomValidator.d.ts.map
+  s_e6fbc75abc9993::t_027ef54f3ceab9 1
+types/lib/validator/complianceEngine.d.ts.map
+  s_e6fbc75abc9993::t_1614763fa5a65d 1
+types/lib/validator/complianceRules.d.ts.map
+  s_e6fbc75abc9993::t_6270ba9e4ac8f8 1
+types/lib/validator/index.d.ts.map
+  s_e6fbc75abc9993::t_84cda454378f8c 1
+types/lib/validator/reporters/annotations.d.ts.map
+  s_e6fbc75abc9993::t_febb47839bb0d6 1
+types/lib/validator/reporters/console.d.ts.map
+  s_e6fbc75abc9993::t_f023c04184488a 1
+types/lib/validator/reporters/index.d.ts.map
+  s_e6fbc75abc9993::t_7825245fc9c89b 1
+types/lib/validator/reporters/json.d.ts.map
+  s_e6fbc75abc9993::t_63d46c088555f3 1
+types/lib/validator/reporters/sarif.d.ts.map
+  s_e6fbc75abc9993::t_cf1f12f8443e3a 1
+types/test/helpers/standInTool.d.ts.map
+  s_e6fbc75abc9993::t_2d5d09de7b26de 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "bda593f73a03544ee767dab7befab0b22fce5187",
+  "prompts": {},
+  "sessions": {
+    "s_e6fbc75abc9993": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "586fbb2a-335b-49fb-8111-79cf9b468794",
+        "model": "unknown"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
