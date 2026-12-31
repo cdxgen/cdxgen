@@ -30,11 +30,11 @@ year. When more than one row applies, the first one in the table wins.
 
 | Algorithms | Status now | Deprecated after | Disallowed after |
 | --- | --- | --- | --- |
-| RSA and finite-field keys under 2048 bits, curves under 224 bits, DSA and ANS X9.31 signing, SHA-1 signatures, finite-field groups with FIPS 186-type parameters (IKE groups 22 to 24), RSA key transport with PKCS #1 v1.5 or no padding | disallowed | | |
-| Curves under 384 bits: P-224, P-256, K-233, B-233, K-283, B-283, Ed25519; by inference X25519, secp256k1, SM2 and brainpool curves of 224 to 320 bits | deprecated | | 2027 |
+| RSA and finite-field keys under 2048 bits, curves under 224 bits, DSA and ANS X9.31 signing, SHA-1 signatures, finite-field groups with FIPS 186-type parameters (IKE groups 22 to 24), RSA key transport with PKCS #1 v1.5 or no padding; by inference X25519 and X448 key establishment | disallowed | | |
+| Curves under 384 bits: P-224, P-256, K-233, B-233, K-283, B-283, Ed25519; by inference secp256k1, SM2 and brainpool curves of 224 to 320 bits | deprecated | | 2027 |
 | SHA-1 outside signatures; SHA-224, SHA-512/224 and SHA3-224, and signatures over them; HMAC, key derivation and random bit generators built on any of the four | deprecated | | 2030 |
 | K-409, B-409, K-571, B-571 | deprecated | | 2032 (planned) |
-| RSA, and finite-field DH and MQV with safe-prime groups, at 2048 bits or more; P-384, P-521, Ed448; by inference X448 and brainpool curves of 384 and 512 bits | acceptable | 2028 | 2032 (planned) |
+| RSA, and finite-field DH and MQV with safe-prime groups, at 2048 bits or more; P-384, P-521, Ed448; by inference brainpool curves of 384 and 512 bits | acceptable | 2028 | 2032 (planned) |
 
 NIST describes the 2032 date as planned: after it, quantum-vulnerable
 public-key algorithms "are planned to be generally disallowed". Every status
@@ -46,10 +46,12 @@ stay as one half of a hybrid.
 
 The curves marked "by inference" are not named on the NIST page. cdxgen places
 them by size, following the page's statement that a non-NIST ECDSA curve it
-permits takes the status of its security strength. For X25519 a stricter
-reading exists: another row of the page disallows elliptic-curve Diffie-Hellman
-that does not conform to SP 800-56A, without naming a curve, and X25519 may
-fall under it. cdxgen gives X25519 the dates of P-256. MD2, MD4 and MD5 signatures
+permits takes the status of its security strength. Another
+row of the page disallows elliptic-curve Diffie-Hellman that does not conform to
+SP 800-56A, without naming a curve. cdxgen counts X25519 and X448 key
+establishment there, because SP 800-56A does not list those curves. As the
+classical half of a hybrid with ML-KEM, such as X25519MLKEM768, they remain
+allowed. MD2, MD4 and MD5 signatures
 are not named there either, and cdxgen treats them like SHA-1 signatures. An
 asset that states no curve or key size gets the last row; for an elliptic-curve
 asset, `cdx:crypto:pqc:transition` then says that a curve under 384 bits is
@@ -228,8 +230,8 @@ after 2028, so prefer ML-KEM-768 for key establishment and ML-DSA-65 for
 signatures where the peers support them. PQC-014 (low) reports hashes, MACs and
 key derivation that lose NIST approval after 2030, such as SHA-224 and
 HMAC-SHA-1; plain SHA-1 is reported by CBS-001. PQC-015 (medium) reports the
-algorithms NIST disallows today, such as RSA-1024, P-192, DSA and IKE groups 22
-to 24. PQC-013 and PQC-015 leave out key establishment in a project that uses
+algorithms NIST disallows today, such as RSA-1024, P-192, DSA, IKE groups 22 to
+24, and X25519 outside a hybrid. PQC-013 and PQC-015 leave out key establishment in a project that uses
 TLS, DTLS or QUIC, which PQC-001 reports. When the `cbom` category runs as well,
 one component may have a finding from PQC-015 and one from CBS-001, CBS-003,
 CBS-005 or CBS-006.

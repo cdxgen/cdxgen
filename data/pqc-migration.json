@@ -55,14 +55,14 @@
       "sm2": "oscaa/SM2"
     }
   },
-  "$schedulesNote": "The schedules are ordered from the strictest to the least strict, and the first one that applies to an asset is used. A schedule applies when one member of appliesTo matches: classes (the class of the asset), signatureDigests (a signature class with that digest), algorithmFamilies and names (the algorithm itself), groups (a finite-field group), curveBits (the bit length of the curve's subgroup order, both ends included), curves (CycloneDX curve names) and unknownCurve (an elliptic-curve algorithm that states no curve). status is the status for new protection on the catalog date. deprecatedAfter and disallowedAfter mean after 31 December of that year. validityCutoff is the first moment at which a certificate or key on the schedule outlives its next change of status. For the disallowed schedule it is the catalog date, because no change is left to wait for.",
+  "$schedulesNote": "The schedules are ordered from the strictest to the least strict, and the first one that applies to an asset is used. A schedule applies when one member of appliesTo matches: classes (the class of the asset), signatureDigests (a signature class with that digest), algorithmFamilies and names (the algorithm itself), groups (a finite-field group), keyEstablishmentCurves (a key-establishment class on that curve), curveBits (the bit length of the curve's subgroup order, both ends included), curves (CycloneDX curve names) and unknownCurve (an elliptic-curve algorithm that states no curve). status is the status for new protection on the catalog date. deprecatedAfter and disallowedAfter mean after 31 December of that year. validityCutoff is the first moment at which a certificate or key on the schedule outlives its next change of status. For the disallowed schedule it is the catalog date, because no change is left to wait for.",
   "schedules": [
     {
       "id": "disallowed",
       "status": "disallowed",
       "validityCutoff": "2026-12-30T00:00:00Z",
       "transition": "Disallowed for new protection",
-      "source": "The catalog disallows RSA and finite-field sizes under 2048 bits, curves under 224 bits, DSA and ANS X9.31 signing, SHA-1 for signing, FIPS 186-type domain parameters, and RSA key establishment that does not conform to SP 800-56B. The catalog does not name MD2, MD4 or MD5: cdxgen treats signatures with them as disallowed, because NIST never approved these digests",
+      "source": "The catalog disallows RSA and finite-field sizes under 2048 bits, curves under 224 bits, DSA and ANS X9.31 signing, SHA-1 for signing, FIPS 186-type domain parameters, and RSA key establishment that does not conform to SP 800-56B. It also disallows elliptic-curve Diffie-Hellman that does not conform to SP 800-56A, without naming a curve: cdxgen reads X25519 and X448 key establishment as such, because they are not among the curves of SP 800-56A. The catalog does not name MD2, MD4 or MD5: cdxgen treats signatures with them as disallowed, because NIST never approved these digests",
       "appliesTo": {
         "classes": [
           "below-minimum-strength",
@@ -80,6 +80,10 @@
         ],
         "names": [
           "rsax931"
+        ],
+        "keyEstablishmentCurves": [
+          "other/Curve25519",
+          "other/Curve448"
         ],
         "groups": [
           "modp1024s160",
@@ -100,7 +104,7 @@
       "disallowedAfter": "2027",
       "validityCutoff": "2028-01-01T00:00:00Z",
       "transition": "Deprecated now; disallowed after 2027",
-      "source": "The catalog deprecates P-224, P-256, K-233, B-233, K-283, B-283 and Ed25519 and disallows them after 2027. For any other curve of 224 to 383 bits (X25519, secp256k1, the brainpool curves up to 320 bits, SM2) this is cdxgen's inference from the curve size: the catalog does not name those curves, and says of ECDSA that a curve meeting FIPS 140 IG Annex C.A takes the status of its security strength. The catalog also has a row that disallows elliptic-curve Diffie-Hellman that does not conform to SP 800-56A. That row names no curve, and a stricter reading would put X25519 there",
+      "source": "The catalog deprecates P-224, P-256, K-233, B-233, K-283, B-283 and Ed25519 and disallows them after 2027. For any other curve of 224 to 383 bits (secp256k1, the brainpool curves up to 320 bits, SM2) this is cdxgen's inference from the curve size: the catalog does not name those curves, and says of ECDSA that a curve meeting FIPS 140 IG Annex C.A takes the status of its security strength.",
       "appliesTo": {
         "curveBits": {
           "min": 224,
@@ -170,7 +174,7 @@
       "disallowedAfter": "2032",
       "validityCutoff": "2029-01-01T00:00:00Z",
       "transition": "Acceptable now; deprecated after 2028; disallowed after 2032",
-      "source": "The catalog accepts RSA and safe-prime finite-field sizes of at least 2048 bits, P-384, P-521 and Ed448, deprecates them after 2028 and disallows them from 2033. For X448, brainpool curves of 384 and 512 bits and any other curve of that size this is cdxgen's inference from the curve size",
+      "source": "The catalog accepts RSA and safe-prime finite-field sizes of at least 2048 bits, P-384, P-521 and Ed448, deprecates them after 2028 and disallows them from 2033. For brainpool curves of 384 and 512 bits and any other curve of that size this is cdxgen's inference from the curve size",
       "appliesTo": {
         "classes": [
           "quantum-vulnerable-signature",

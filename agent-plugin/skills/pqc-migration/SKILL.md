@@ -61,7 +61,7 @@ cdx-audit --bom /absolute/path/to/cbom.json --direct-bom-audit \
 ```
 
 The `nist-ir-8547` policy follows NIST's algorithm transitions page, which
-supersedes the IR 8547 dates. Curves under 384 bits (P-256, Ed25519, X25519)
+supersedes the IR 8547 dates. Curves under 384 bits (P-256, Ed25519)
 are deprecated now and disallowed after 2027. RSA from 2048 bits, P-384 and
 P-521 are deprecated after 2028 and planned to be disallowed after 2032. Quote
 the years the BOM states, not remembered ones.

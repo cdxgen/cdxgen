@@ -443,19 +443,19 @@
       "optional": true
     },
     {
-      "rule": "PQC-013",
+      "rule": "PQC-015",
       "labels": [
         "alg-x25519-helper-return-js-3"
       ]
     },
     {
-      "rule": "PQC-013",
+      "rule": "PQC-015",
       "labels": [
         "alg-x25519-helper-index-js-3"
       ]
     },
     {
-      "rule": "PQC-013",
+      "rule": "PQC-015",
       "labels": [
         "alg-x25519-destructure-js-3"
       ]
@@ -473,7 +473,7 @@
       ]
     },
     {
-      "rule": "PQC-013",
+      "rule": "PQC-015",
       "labels": [
         "alg-x25519-flag-js-3"
       ]

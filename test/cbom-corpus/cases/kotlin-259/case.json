@@ -128,7 +128,7 @@
       "optional": true
     },
     {
-      "rule": "PQC-013",
+      "rule": "PQC-015",
       "labels": [
         "alg-x25519-src-main-kotlin-demo-kpg-kt-16"
       ]
