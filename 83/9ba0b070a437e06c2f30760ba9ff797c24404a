@@ -1,0 +1,67 @@
+lib/core/pluginRun.js
+  s_ba44fc66fe0e57::t_9242f78f238fe0 6,11,191-206
+lib/ecosystems/golem.js
+  s_ba44fc66fe0e57::t_ac07e3f4668ec6 18,35,43,2425-2426,2430-2431,2438-2440,2763-2764,2774-2775,2805,2831-2833,2837,2844,2855-2859,2861,2868,2871-2879,2920-2933,2935-2942,2952-2957
+lib/ecosystems/golemModules.js
+  s_ba44fc66fe0e57::t_5199a2e649c4a5 175-176
+lib/ecosystems/golemModules.poku.js
+  s_ba44fc66fe0e57::t_5b36d7bef0e5dc 1,22,45,70,516-530,532-541,543,546-550,552-558,561-572,574-603
+lib/ecosystems/golemReport.js
+  s_1815f360411bc5::t_b5d5cecc1e93ba 1-199
+lib/ecosystems/golemReport.poku.js
+  s_ba44fc66fe0e57::t_723259e49ef038 1-403
+lib/ecosystems/rusi.js
+  s_ba44fc66fe0e57::t_bb84ddd37f5bdb 1,27,54-58,1388-1391,1393-1395,1405-1410,1853-1863,1881-1885
+lib/ecosystems/rusi.poku.js
+  s_ba44fc66fe0e57::t_67de47447b2ac5 25,941-980
+lib/parsers/largeJson.js
+  s_ba44fc66fe0e57::t_52f7ce2328277c 8,10,19-42
+lib/parsers/largeJson.poku.js
+  s_ba44fc66fe0e57::t_3395b58e63d54e 7,12,17,19,309-332
+types/lib/core/pluginRun.d.ts
+  s_ba44fc66fe0e57::t_75b272247a6f22 99-108
+types/lib/core/pluginRun.d.ts.map
+  s_ba44fc66fe0e57::t_e0eca31e96f2ee 1
+types/lib/ecosystems/golem.d.ts
+  s_ba44fc66fe0e57::t_e16dc6a99e4f7f 9-10,14-15
+types/lib/ecosystems/golem.d.ts.map
+  s_ba44fc66fe0e57::t_ef3f117a4f73d4 1
+types/lib/ecosystems/golemModules.d.ts.map
+  s_ba44fc66fe0e57::t_0343cbc94517bc 1
+types/lib/ecosystems/golemReport.d.ts
+  s_ba44fc66fe0e57::t_20285812ff4f53 1-160
+types/lib/ecosystems/golemReport.d.ts.map
+  s_ba44fc66fe0e57::t_3861c6305b355f 1
+types/lib/ecosystems/rusi.d.ts
+  s_ba44fc66fe0e57::t_8857b8f98f65db 27-29
+types/lib/ecosystems/rusi.d.ts.map
+  s_ba44fc66fe0e57::t_c5282085ca9049 1
+types/lib/parsers/largeJson.d.ts
+  s_ba44fc66fe0e57::t_4602843abaa4a3 7-22
+types/lib/parsers/largeJson.d.ts.map
+  s_ba44fc66fe0e57::t_c702e711bff87b 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "839ba0b070a437e06c2f30760ba9ff797c24404a",
+  "prompts": {},
+  "sessions": {
+    "s_1815f360411bc5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d071a9d8-1f10-46ba-9111-66af75090d29",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    },
+    "s_ba44fc66fe0e57": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a2bf2f31-7be2-4ca8-8e04-abe412c239db",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
