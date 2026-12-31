@@ -483,6 +483,14 @@ Maven could not copy the dependencies of {path}, so their class names are not re
 
 **What to do:** Run mvn compile package there, or pass extra arguments with MVN_ARGS.
 
+## CDX1216
+
+Java, Gradle, Maven and sbt, warning.
+
+Maven found no usable POM for {libraries} in {path}, so their dependencies are missing from the BOM.
+
+**What to do:** Run mvn -U dependency:tree there until it no longer warns about a POM, or pass extra arguments with MVN_ARGS, and scan again.
+
 ## CDX1301
 
 JavaScript, error.
