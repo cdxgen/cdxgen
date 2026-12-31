@@ -1,0 +1,66 @@
+lib/ecosystems/parsers-dotnet.js
+  s_eada0993008eba::t_bf87d5e642a417 3295-3297,3308-3311
+  s_eada0993008eba::t_e513839f7efac7 1-4,897-905,1016-1023,1666-1690,1693-1699,1709,1721-1728,1916-1992,1995,2034-2042,2094-2098,2113-2114,2135-2149,2165,2175-2184,2201-2209,2225,2228-2231,2244-2246,2248-2290,2292-2306,2309-2311,2313-2326,2330-2359,2361-2363,2365,2367-2467,2469-2515,2517-2541,2545-2549,2553-2565,2567,2569-2570,2574,2577-2578,2580-2585,2588-2614,2801,2839-2924,2948-2955,2972-2973,2975-2982,2984-2998,3000-3012,3047-3064,3066-3077,3081,3084,3092-3096,3100-3103,3113-3114,3132,3146-3156,3158,3169-3174,3201-3290,3294,3315-3316,3324-3329,3334-3358,3417,3431-3432,3623-3641,3652-3655,3663-3665,3669-3670,3688-3691,3696,3698-3705,3991-3993,4082,4393-4395,4638-4639
+lib/core/messages.poku.js
+  s_eada0993008eba::t_7a698fe32cd035 126
+lib/core/messages.js
+  s_eada0993008eba::t_bf87d5e642a417 743-744
+  s_eada0993008eba::t_626dcda6fe8f9f 745-748
+docs/MESSAGES.md
+  s_eada0993008eba::t_bf87d5e642a417 886-889
+  s_eada0993008eba::t_75a7059146e01f 890-893
+docs/ADVANCED.md
+  s_eada0993008eba::t_3830c2a1a8c748 363,372,388,1324
+docs/CUSTOM_PROPERTIES.md
+  s_eada0993008eba::t_0f27b4db59d015 1115
+docs/PROJECT_TYPES.md
+  s_eada0993008eba::t_7ad6926e72d11e 128,138
+docs/SERVER.md
+  s_eada0993008eba::t_63b2e57b60570d 178
+docs/THREAT_MODEL.md
+  s_eada0993008eba::t_ec1dbae2306e9f 158
+lib/cli/managedBom.js
+  s_eada0993008eba::t_baa50e8d86b283 3330-3332,3885-3887,3962-3972,3992-4000
+lib/cli/managedBomDotnet.poku.js
+  s_eada0993008eba::t_20336772a81212 774-819
+lib/ecosystems/dotnetApplications.js
+  s_eada0993008eba::t_0138f5f0562c7c 25,67-70,124-149,214-217,228-232
+lib/ecosystems/dotnetApplications.poku.js
+  s_eada0993008eba::t_8a9867b7cf1789 23,94-116,179-200
+lib/ecosystems/npmBundled.js
+  s_eada0993008eba::t_90c2c3f68f7176 7-10,47-51,904-917
+lib/ecosystems/npmBundled.poku.js
+  s_eada0993008eba::t_dca25d7c3698ff 21-24,344-405
+lib/ecosystems/parsers-dotnet.poku.js
+  s_eada0993008eba::t_9673edcd987a0c 3740-4740
+lib/inventory/dotnetBundle.js
+  s_eada0993008eba::t_45769b91963b30 1-562
+lib/inventory/dotnetBundle.poku.js
+  s_eada0993008eba::t_223cd277373d76 1-470
+lib/inventory/dotnetRuntime.js
+  s_eada0993008eba::t_288c32f7ac2b6f 15-16,21-27,69,394-397,414-415,420-437,450-451,533-557,571-575,578-583,586-590,597-599,601,611-618,642-683,686-690,694-695,698-703,705
+lib/inventory/dotnetRuntime.poku.js
+  s_eada0993008eba::t_c603ab2104764a 749-780
+lib/managers/binary.js
+  s_eada0993008eba::t_fee6bd5340b6f9 51,78,80,107,818-819,1932-1942,1953-1956,1959-1961,5542-5578
+lib/managers/binary.poku.js
+  s_eada0993008eba::t_5a4912d2704731 24-27,393-410,413-414,421,454-463
+test/helpers/dotnetBundleFixture.js
+  s_eada0993008eba::t_4a64d4c68527f8 1-174
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "d3bc047e8ef8225448ee799ea4b4b70109f13bc3",
+  "prompts": {},
+  "sessions": {
+    "s_eada0993008eba": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "0f90c604-395e-4516-ab7c-ebf78ff91027",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
