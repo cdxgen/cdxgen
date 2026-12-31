@@ -1,0 +1,66 @@
+lib/inventory/jcaAlgorithms.js
+  s_1815f360411bc5::t_d4898bd12c53d2 19-20,105-115,154-155,157-161,201
+test/repotests/cbom-js-smoke/expected/default.json
+  s_1815f360411bc5::t_591748f85f54a7 125,132,142,163,379
+lib/ecosystems/scalasem.poku.js
+  s_1815f360411bc5::t_c0ce8033599bed 1513-1520
+lib/inventory/cbomutils.js
+  s_1815f360411bc5::t_b67732d622fd10 28
+  s_1815f360411bc5::t_d4898bd12c53d2 3429-3430
+  s_1815f360411bc5::t_be2cd2e0de4cfa 401,502-505,532,549-552,1033-1046,1048-1053,1096-1099
+  s_1815f360411bc5::t_7d2f44844d4c5f 1173-1175
+lib/inventory/swiftCrypto.poku.js
+  s_1815f360411bc5::t_f32c108ba775c8 225-254
+lib/inventory/pythonCryptoUsages.poku.js
+  s_1815f360411bc5::t_f32c108ba775c8 428-478
+  s_1815f360411bc5::t_7a09acf6e126ad 3-4
+lib/ecosystems/kosi.poku.js
+  s_1815f360411bc5::t_fc1a862b8008b3 1876,1879-1880
+lib/inventory/unregisteredAlgorithms.js
+  s_1815f360411bc5::t_be2cd2e0de4cfa 86-88,141-143
+  s_1815f360411bc5::t_b9c4aaf6d17c97 144
+lib/inventory/jcaAlgorithms.poku.js
+  s_1815f360411bc5::t_f32c108ba775c8 22-39
+data/jose-algorithms.json
+  s_1815f360411bc5::t_7d2f44844d4c5f 2,227,241,255
+lib/inventory/swiftCrypto.js
+  s_1815f360411bc5::t_d4898bd12c53d2 28,308-310,443-456
+lib/evinser/evinser.poku.js
+  s_1815f360411bc5::t_fc1a862b8008b3 4142
+lib/ecosystems/scalasem.js
+  s_1815f360411bc5::t_fc1a862b8008b3 41,1994-1998,2887-2892
+lib/inventory/analyzer.js
+  s_1815f360411bc5::t_be2cd2e0de4cfa 9676-9678,9688-9690,9700-9718,11155-11171
+  s_1815f360411bc5::t_2127a718ecf654 6375-6376
+lib/inventory/cryptoIdentity.js
+  s_1815f360411bc5::t_be2cd2e0de4cfa 995,997
+lib/inventory/pythonCrypto.js
+  s_1815f360411bc5::t_3745d7829c84e6 456-469,472-484,623-632,661,767,805
+  s_1815f360411bc5::t_d4898bd12c53d2 470-471,485,622
+lib/inventory/cbomutils.poku.js
+  s_1815f360411bc5::t_eecc0a69bdf26e 2079
+  s_1815f360411bc5::t_538727308f1249 3658-3690
+  s_1815f360411bc5::t_f32c108ba775c8 1587-1598
+types/lib/inventory/analyzer.d.ts.map
+  s_1815f360411bc5::t_954f55d05c2456 1
+types/lib/inventory/cbomutils.d.ts.map
+  s_1815f360411bc5::t_faea866b3c933d 1
+types/lib/inventory/unregisteredAlgorithms.d.ts.map
+  s_1815f360411bc5::t_e2a1f36bf56601 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "822f90e93a5a52356219f71fc12a55f502220484",
+  "prompts": {},
+  "sessions": {
+    "s_1815f360411bc5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d071a9d8-1f10-46ba-9111-66af75090d29",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
