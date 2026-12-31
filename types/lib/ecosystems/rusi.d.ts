@@ -1,9 +1,6 @@
 /**
  * Most versions of one crate an import is credited to when the dependency
- * graph does not pick between them. Both the imports in the sources and the
- * versions in the lock files come from the scanned project, and crediting each
- * import to each version multiplies them. Past this many, an import says
- * nothing about which version is used, and none is credited.
+ * graph does not pick between them.
  */
 export declare const MAX_UNDECIDED_CRATE_VERSIONS = 32;
 /**
