@@ -270,7 +270,7 @@ export declare function displaySelfThreatModel(filePath: string, config: Object,
 export declare function printCertificatesTable(bomJson: Object): void;
 /**
  * Print the post-quantum migration view: every algorithm component with an
- * IR 8547 class or a CNSA status, its replacement and its agility facts,
+ * NIST migration class or a CNSA status, its replacement and its agility facts,
  * followed by the project agility summary the metadata component carries.
  */
 export declare function printPqcMigrationTable(bomJson: any): void;

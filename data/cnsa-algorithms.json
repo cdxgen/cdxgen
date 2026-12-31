@@ -268,7 +268,7 @@
     {
       "family": "SHA-1",
       "status": "outside-cnsa",
-      "source": "CNSA 2.0 FAQ: the suites name SHA-384 and SHA-512; SHA-1 is deprecated (NIST IR 8547 Table 8) and in neither suite"
+      "source": "CNSA 2.0 FAQ: the suites name SHA-384 and SHA-512; SHA-1 is deprecated (NIST Cryptographic Algorithm Transitions, catalog version 0.1.0) and in neither suite"
     },
     {
       "family": "MD5",

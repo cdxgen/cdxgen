@@ -3,6 +3,9 @@
 # --categories cbom-pqc does. Each rule carries the profile that selects it:
 # the `policy` field is nist-ir-8547 (the default profile) or cnsa-2.0, and
 # a run with --policy cnsa-2.0 evaluates only the rules that name it. The
+# nist-ir-8547 profile follows the NIST Cryptographic Algorithm Transitions
+# page (https://csrc.nist.gov/projects/crypto-transitions/timelines), whose
+# dates supersede those of NIST IR 8547. The
 # severities stay below the cbom-security misuse rules on purpose: these are
 # migration findings about cryptography that is correct today. Every
 # mitigation names the concrete step, reading the migration-target facts
@@ -12,20 +15,20 @@
 
 - id: PQC-001
   name: "Quantum-vulnerable key establishment beside a TLS endpoint or listener"
-  description: "A quantum-vulnerable key-establishment algorithm (ECDH, finite-field DH, RSA key transport) is inventoried in a project that configures or serves TLS, so the connections it protects are encrypted with secrets a large quantum computer could recover later. Harvest-now-decrypt-later makes today's traffic part of the migration, not only its long-lived data. The finding is on the algorithm component, one per algorithm. A protocol whose cipherSuites[].tlsGroups state a classical group that no such component stands for (cdx:crypto:pqc:vulnerableGroups) is reported on the protocol, one per protocol."
+  description: "A quantum-vulnerable key-establishment algorithm (ECDH, finite-field DH, RSA key transport with OAEP, or the PKCS #1 v1.5 and unpadded RSA key transport that NIST disallows) is inventoried in a project that configures or serves TLS, so the connections it protects are encrypted with secrets a large quantum computer could recover later. Harvest-now-decrypt-later makes today's traffic part of the migration, not only its long-lived data. The finding is on the algorithm component, one per algorithm. A protocol whose cipherSuites[].tlsGroups state a classical group that no such component stands for (cdx:crypto:pqc:vulnerableGroups) is reported on the protocol, one per protocol."
   severity: medium
   category: cbom-pqc
   policy: nist-ir-8547
   dry-run-support: full
   standards:
     nist-ir-8547:
-      - "Table 4: quantum-vulnerable key-establishment schemes"
+      - "NIST Cryptographic Algorithm Transitions: Key establishment"
   condition: |
     $append(
       $exists(components[cryptoProperties.assetType = 'protocol' and cryptoProperties.protocolProperties.type in ['tls', 'dtls', 'quic']])
       ? components[
           cryptoProperties.assetType = 'algorithm'
-          and $prop($, 'cdx:crypto:pqc:class') = 'quantum-vulnerable-key-establishment'
+          and $prop($, 'cdx:crypto:pqc:class') in ['quantum-vulnerable-key-establishment', 'key-transport-not-approved']
           and $not($exists(properties[name = 'cdx:crypto:pqc:hybridConstituent'].value))
         ]
       : [],
@@ -38,11 +41,13 @@
     {
       "bomRef": $firstNonEmpty($."bom-ref", bom.serialNumber)
     }
-  message: "{{ name }} {{ $prop($, 'cdx:crypto:pqc:vulnerableGroups') ? ('states the classical key-exchange groups ' & $prop($, 'cdx:crypto:pqc:vulnerableGroups') & ' in its TLS groups') : 'establishes keys with a quantum-vulnerable algorithm in a project that uses TLS' }}"
+  message: "{{ name }} {{ $prop($, 'cdx:crypto:pqc:vulnerableGroups') ? ('states the classical key-exchange groups ' & $prop($, 'cdx:crypto:pqc:vulnerableGroups') & ' in its TLS groups') : ('establishes keys with a quantum-vulnerable algorithm in a project that uses TLS' & ($prop($, 'cdx:crypto:pqc:transition') ? ('. NIST status for establishing new keys: ' & $prop($, 'cdx:crypto:pqc:transition')) : '')) }}"
   mitigation: "{{ $prop($, 'cdx:crypto:pqc:vulnerableGroups') ? 'Offer X25519MLKEM768 as the first key-exchange group, and remove the classical groups once every peer negotiates a hybrid one. ' : '' }}Replace the key agreement with {{ $firstNonEmpty($prop($, 'cdx:crypto:pqc:replacement'), 'ML-KEM-768') }}{{ $prop($, 'cdx:crypto:pqc:replacementApi') ? (' through ' & $prop($, 'cdx:crypto:pqc:replacementApi') & ($prop($, 'cdx:crypto:pqc:replacementMinRuntime') ? (' (' & $prop($, 'cdx:crypto:pqc:replacementMinRuntime') & ' or later)') : '')) : '' }}, and move TLS to a stack whose default includes X25519MLKEM768: the cdx:crypto:tls:hybridPqFrom property of the TLS library names the first version with a hybrid default."
   evidence: |
     {
       "class": $prop($, 'cdx:crypto:pqc:class'),
+      "status": $prop($, 'cdx:crypto:pqc:status'),
+      "transition": $prop($, 'cdx:crypto:pqc:transition'),
       "vulnerableGroups": $prop($, 'cdx:crypto:pqc:vulnerableGroups'),
       "replacement": $prop($, 'cdx:crypto:pqc:replacement'),
       "replacementApi": $prop($, 'cdx:crypto:pqc:replacementApi'),
@@ -58,7 +63,7 @@
   dry-run-support: full
   standards:
     nist-ir-8547:
-      - "Section 4.2: transition to quantum-resistant algorithms for key establishment"
+      - "NIST Cryptographic Algorithm Transitions: Key establishment"
   condition: |
     (
       $listed := components[
@@ -101,7 +106,7 @@
   dry-run-support: full
   standards:
     nist-ir-8547:
-      - "Section 4.2: transition to quantum-resistant algorithms for key establishment"
+      - "NIST Cryptographic Algorithm Transitions: Key establishment"
   variables:
     hybridStacks: |
       components[$prop($, 'cdx:crypto:tls:defaultKeyExchange') = 'hybrid-pq']
@@ -215,7 +220,7 @@
   dry-run-support: full
   standards:
     nist-ir-8547:
-      - "Section 3.2.1: hybrid schemes combine an approved classical and a quantum-resistant algorithm"
+      - "NIST IR 8547, Section 3.2.1: hybrid schemes combine an approved classical and a quantum-resistant algorithm"
   condition: |
     (
       $preStandard := function($c) {
@@ -251,18 +256,39 @@
     }
 
 - id: PQC-006
-  name: "Long-lived signing authority is quantum-vulnerable and valid past 2030"
-  description: "A root or intermediate CA certificate, or a code-signing certificate (extended key usage codeSigning), whose key and signature algorithms are both classical stays valid past 2030 (its notValidAfter is 2031-01-01T00:00:00Z or later, the same after-YEAR reading the IR 8547 dates get), the year NIST IR 8547 deprecates the quantum-vulnerable algorithms. Classical means outside the shared post-quantum algorithm table: the FIPS 203/204/205 sets and their pre-hash forms, the RFC 10073 composites, and the stateful hash-based signatures HSS/LMS, XMSS and XMSS^MT of IR 8547 Table 3 are all quantum-resistant here. A CA or code-signing key cannot be replaced quickly, and what it signs is verified for years, so this is the migration to start first."
+  name: "Long-lived signing authority is quantum-vulnerable and valid past its NIST transition date"
+  description: "A root or intermediate CA certificate, or a code-signing certificate (extended key usage codeSigning), whose key and signature algorithms are both classical stays valid past the NIST transition date of its key. When its key, or its issuer's key where the BOM records it, is on a curve under 384 bits, the date is the end of 2027, after which NIST disallows those curves (a notValidAfter of 2028-01-01T00:00:00Z or later). For every other classical key it is the end of 2028, after which NIST deprecates RSA, P-384 and P-521 (2029-01-01T00:00:00Z or later). A key that NIST disallows today, such as RSA-1024 or P-192, is reported while the certificate is valid at all after the catalog date, 2026-12-30, and the message then says so instead of naming a year. An ecdsa-with-SHA* signature OID names no curve, so it does not move the date. Classical means outside the shared post-quantum algorithm table: the FIPS 203/204/205 sets and their pre-hash forms, the RFC 10073 composites, and the stateful hash-based signatures HSS/LMS, XMSS and XMSS^MT of SP 800-208 are all quantum-resistant here. A CA or code-signing key cannot be replaced quickly, and what it signs is verified for years, so this is the migration to start first."
   severity: medium
   category: cbom-pqc
   policy: nist-ir-8547
   dry-run-support: full
   standards:
     nist-ir-8547:
-      - "Table 2: deprecation after 2030"
+      - "NIST Cryptographic Algorithm Transitions: Digital signatures"
+  variables:
+    # The wording that follows from the cutoff of a certificate or key. It is
+    # built here because a variable is compiled once per rule and a template
+    # once per finding. The catalog disallows a key whose cutoff lies before
+    # 2027 already, so no year is named for it.
+    describe: |
+      function($c) {
+        (
+          $cutoff := $transitionCutoff($c);
+          $year := $number($substring($cutoff, 0, 4)) - 1;
+          $change := $year = 2027 ? 'disallows curves under 384 bits' : 'deprecates classical public-key algorithms';
+          {
+            "cutoff": $cutoff,
+            "deadline": $year < 2027 ? 'now' : 'before the end of ' & $year,
+            "message": $c.name & ' (' & $firstNonEmpty($prop($c, 'cdx:crypto:certRole'), 'code signing') & ') is ' & (
+              $year < 2027
+                ? 'still valid with classical algorithms only, and its key or its issuer key is disallowed now by NIST'
+                : 'valid past ' & $year & ' with classical algorithms only. After that year NIST ' & $change
+            )
+          }
+        )
+      }
   condition: |
     (
-      $cutoff := '2031-01-01T00:00:00Z';
       components[
         cryptoProperties.assetType = 'certificate'
         and (
@@ -277,43 +303,64 @@
         and $not($quantumResistantOid($prop($, 'cdx:crypto:publicKeyAlgorithmOid')))
         and $not($quantumResistantOid($prop($, 'cdx:crypto:signatureAlgorithmOid')))
         and $certEndMillis(cryptoProperties.certificateProperties.notValidAfter) != null
-        and $certEndMillis(cryptoProperties.certificateProperties.notValidAfter) >= $toMillis($cutoff)
+        and $certEndMillis(cryptoProperties.certificateProperties.notValidAfter) >= $toMillis($transitionCutoff($))
       ]
     )
   location: |
     {
       "bomRef": $firstNonEmpty($."bom-ref", bom.serialNumber)
     }
-  message: "{{ name }} ({{ $firstNonEmpty($prop($, 'cdx:crypto:certRole'), 'code signing') }}) is valid past 2030 with classical algorithms only"
-  mitigation: "Plan the CA replacement now: issue the new authority under a post-quantum or composite scheme, publish the chain, and re-issue every leaf it signed before the classical key's 2030 deprecation. ML-DSA-65 is the general-purpose signature replacement; the replacement properties of the algorithm components name the API per runtime."
+  message: "{{ $describe($).message }}"
+  mitigation: "Plan the CA replacement now: issue the new authority under a post-quantum or composite scheme, publish the chain, and re-issue every leaf it signed {{ $describe($).deadline }}. ML-DSA-65 is the general-purpose signature replacement; the replacement properties of the algorithm components name the API per runtime."
   evidence: |
     {
       "certRole": $prop($, 'cdx:crypto:certRole'),
       "keyAlgorithmOid": $prop($, 'cdx:crypto:publicKeyAlgorithmOid'),
       "signatureAlgorithmOid": $prop($, 'cdx:crypto:signatureAlgorithmOid'),
-      "notValidAfter": cryptoProperties.certificateProperties.notValidAfter
+      "notValidAfter": cryptoProperties.certificateProperties.notValidAfter,
+      "transitionCutoff": $transitionCutoff($)
     }
 
 - id: PQC-007
-  name: "Classical certificate or key valid past its IR 8547 transition date"
-  description: "A leaf certificate's signature algorithm or public key, or the algorithm of a key, is quantum-vulnerable and the certificate or key stays valid past the date NIST IR 8547 gives the class (an end of 2031-01-01T00:00:00Z or later is past 2030, the same after-YEAR reading the IR dates get): deprecation after 2030 for the signature and key-establishment algorithms of Tables 2 and 4, disallowance after 2035. Quantum-resistant means a row of the shared post-quantum algorithm table: the FIPS 203/204/205 sets and their pre-hash forms, the RFC 10073 composites, and the stateful hash-based signatures HSS/LMS, XMSS and XMSS^MT. An SSH certificate that never expires counts as valid past the date. Renewals planned only at expiry will run past the date. Root and intermediate CA certificates are reported by PQC-006 instead."
+  name: "Classical certificate or key valid past its NIST transition date"
+  description: "A leaf certificate's signature algorithm or public key, or the algorithm of a key, is quantum-vulnerable and the certificate or key stays valid past the NIST transition date of that key. When the key, or the issuer's key where the BOM records it, is on a curve under 384 bits, the date is the end of 2027, after which NIST disallows those curves (an end of 2028-01-01T00:00:00Z or later). For every other classical key it is the end of 2028, after which NIST deprecates RSA, finite-field DH, P-384 and P-521 (2029-01-01T00:00:00Z or later). A key that NIST disallows today, such as RSA-1024 or P-192, is reported while the certificate or key is valid at all after the catalog date, 2026-12-30, and the message then says so instead of naming a year. Quantum-resistant means a row of the shared post-quantum algorithm table: the FIPS 203/204/205 sets and their pre-hash forms, the RFC 10073 composites, and the stateful hash-based signatures HSS/LMS, XMSS and XMSS^MT. An SSH certificate that never expires counts as valid past the date. Renewals planned only at expiry will run past the date. Root and intermediate CA certificates are reported by PQC-006 instead."
   severity: low
   category: cbom-pqc
   policy: nist-ir-8547
   dry-run-support: full
   standards:
     nist-ir-8547:
-      - "Table 2 and Table 4: deprecated after 2030, disallowed after 2035"
+      - "NIST Cryptographic Algorithm Transitions: Digital signatures and Key establishment"
   variables:
     vulnerableAlgorithmRefs: |
       components[
         cryptoProperties.assetType = 'algorithm'
-        and $prop($, 'cdx:crypto:pqc:class') in ['quantum-vulnerable-public-key', 'quantum-vulnerable-signature', 'quantum-vulnerable-key-establishment']
+        and $prop($, 'cdx:crypto:pqc:class') in ['quantum-vulnerable-public-key', 'quantum-vulnerable-signature', 'quantum-vulnerable-key-establishment', 'key-transport-not-approved', 'below-minimum-strength', 'dsa-generation-not-approved']
         and $not($exists(properties[name = 'cdx:crypto:pqc:hybridConstituent'].value))
       ]."bom-ref"
+    # The wording that follows from the cutoff of a certificate or key. It is
+    # built here because a variable is compiled once per rule and a template
+    # once per finding. The catalog disallows a key whose cutoff lies before
+    # 2027 already, so no year is named for it.
+    describe: |
+      function($c) {
+        (
+          $cutoff := $transitionCutoff($c);
+          $year := $number($substring($cutoff, 0, 4)) - 1;
+          $change := $year = 2027 ? 'disallows curves under 384 bits' : 'deprecates classical public-key algorithms';
+          {
+            "cutoff": $cutoff,
+            "deadline": $year < 2027 ? 'now' : 'before the end of ' & $year,
+            "message": "'" & $c.name & "' uses a classical algorithm and " & (
+              $year < 2027
+                ? 'is still valid, although its key or its issuer key is disallowed now by NIST'
+                : 'stays valid past ' & $year & ', after which NIST ' & $change
+            )
+          }
+        )
+      }
   condition: |
     (
-      $cutoff := '2031-01-01T00:00:00Z';
       components[
         (
           cryptoProperties.assetType = 'certificate'
@@ -332,7 +379,7 @@
             $prop($, 'cdx:crypto:ssh:certificateNeverExpires') = 'true'
             or (
               $certEndMillis(cryptoProperties.certificateProperties.notValidAfter) != null
-              and $certEndMillis(cryptoProperties.certificateProperties.notValidAfter) >= $toMillis($cutoff)
+              and $certEndMillis(cryptoProperties.certificateProperties.notValidAfter) >= $toMillis($transitionCutoff($))
             )
           )
         )
@@ -343,7 +390,7 @@
             or $count(cryptoProperties.relatedCryptoMaterialProperties.relatedCryptographicAssets[type = 'algorithm' and ref in $vulnerableAlgorithmRefs]) > 0
           )
           and $certEndMillis(cryptoProperties.relatedCryptoMaterialProperties.expirationDate) != null
-          and $certEndMillis(cryptoProperties.relatedCryptoMaterialProperties.expirationDate) >= $toMillis($cutoff)
+          and $certEndMillis(cryptoProperties.relatedCryptoMaterialProperties.expirationDate) >= $toMillis($transitionCutoff($))
         )
       ]
     )
@@ -351,13 +398,14 @@
     {
       "bomRef": $firstNonEmpty($."bom-ref", bom.serialNumber)
     }
-  message: "'{{ name }}' uses a classical algorithm and stays valid past the 2030 deprecation"
-  mitigation: "Re-issue the certificate, or rotate the key, under a post-quantum or composite signature scheme at its next renewal, before the IR 8547 deprecation in 2030 (disallowance 2035). Automate the renewal so validity never crosses the date again."
+  message: "{{ $describe($).message }}"
+  mitigation: "Re-issue the certificate, or rotate the key, under a post-quantum or composite signature scheme {{ $describe($).deadline }}. NIST plans to disallow every quantum-vulnerable public-key algorithm after 2032. Automate the renewal so validity never crosses the date again."
   evidence: |
     {
       "signatureAlgorithmOid": $prop($, 'cdx:crypto:signatureAlgorithmOid'),
       "publicKeyAlgorithmOid": $prop($, 'cdx:crypto:publicKeyAlgorithmOid'),
-      "notValidAfter": $firstNonEmpty(cryptoProperties.certificateProperties.notValidAfter, cryptoProperties.relatedCryptoMaterialProperties.expirationDate)
+      "notValidAfter": $firstNonEmpty(cryptoProperties.certificateProperties.notValidAfter, cryptoProperties.relatedCryptoMaterialProperties.expirationDate),
+      "transitionCutoff": $transitionCutoff($)
     }
 
 - id: PQC-008
@@ -369,12 +417,12 @@
   dry-run-support: full
   standards:
     nist-ir-8547:
-      - "Table 2: quantum-vulnerable digital signature algorithms"
+      - "NIST Cryptographic Algorithm Transitions: Digital signatures"
   variables:
     vulnerableAlgorithmRefs: |
       components[
         cryptoProperties.assetType = 'algorithm'
-        and $prop($, 'cdx:crypto:pqc:class') in ['quantum-vulnerable-public-key', 'quantum-vulnerable-signature']
+        and $prop($, 'cdx:crypto:pqc:class') in ['quantum-vulnerable-public-key', 'quantum-vulnerable-signature', 'key-transport-not-approved']
         and $not($exists(properties[name = 'cdx:crypto:pqc:hybridConstituent'].value))
       ]."bom-ref"
     repositoryKeyRefs: |
@@ -405,14 +453,14 @@
 
 - id: PQC-009
   name: "SSH key exchange offers no post-quantum hybrid"
-  description: "The SSH configuration's effective key-exchange list offers neither mlkem768x25519-sha256 (the OpenSSH 10.0 default, available since 9.9) nor sntrup761x25519-sha512 (the OpenSSH 9.0 default), or an SSH host key is a quantum-vulnerable algorithm (ssh-rsa, rsa-sha2-*, ssh-dss, ssh-ed25519, ssh-ed448, ecdsa-sha2-* and the FIDO sk- variants). The post-quantum types ssh-mldsa-44, ssh-mldsa-65, ssh-mldsa-87 and ssh-mldsa44-ed25519 do not fire it. A plain KexAlgorithms list is judged as written. A list that starts with + or ^ keeps the built-in default in the effective list, and a list that starts with - removes from it, so those are judged by the cdx:crypto:ssh:effectiveKeyExchange fact resolved against the OpenSSH default of the same BOM and stay quiet when it is hybrid-pq or when no default could be resolved. The facts are the ones the sshd_config and ssh_config reader writes on the protocol component. The message names only the part that fired."
+  description: "The SSH configuration's effective key-exchange list offers neither mlkem768x25519-sha256 (the OpenSSH 10.0 default, available since 9.9) nor sntrup761x25519-sha512 (the OpenSSH 9.0 default), or an SSH host key is a quantum-vulnerable algorithm (ssh-rsa, rsa-sha2-*, ssh-dss, ssh-ed25519, ssh-ed448, ecdsa-sha2-* and the FIDO sk- variants). The post-quantum types ssh-mldsa-44, ssh-mldsa-65, ssh-mldsa-87 and ssh-mldsa44-ed25519 do not fire it. A plain KexAlgorithms list is judged as written. A list that starts with + or ^ keeps the built-in default in the effective list, and a list that starts with - removes from it, so those are judged by the cdx:crypto:ssh:effectiveKeyExchange fact resolved against the OpenSSH default of the same BOM and stay quiet when it is hybrid-pq or when no default could be resolved. The facts are the ones the sshd_config and ssh_config reader writes on the protocol component. The message names only the part that fired. NIST has approved neither half of the sntrup761 hybrid (Streamlined NTRU Prime and X25519), so sntrup761x25519-sha512 satisfies this rule as protection against later decryption, while mlkem768x25519-sha256, whose ML-KEM half is FIPS 203, is the choice that follows NIST."
   severity: low
   category: cbom-pqc
   policy: nist-ir-8547
   dry-run-support: full
   standards:
     nist-ir-8547:
-      - "Section 4.2: transition to quantum-resistant algorithms for key establishment"
+      - "NIST Cryptographic Algorithm Transitions: Key establishment"
   variables:
     kexFires: |
       function($c) {
@@ -446,7 +494,7 @@
       "bomRef": $firstNonEmpty($."bom-ref", bom.serialNumber)
     }
   message: "SSH {{ $join([$kexFires($) ? ($prop($, 'cdx:crypto:ssh:kexAlgorithmsMode') ? ('key exchange list modified with ' & $prop($, 'cdx:crypto:ssh:kexAlgorithmsMode') & ' leaves a classical effective key exchange, with no post-quantum hybrid offered') : ('key exchange offers ' & $prop($, 'cdx:crypto:ssh:kexAlgorithms') & ' without a post-quantum hybrid')) : '', $hostKeyFires($) ? ('host key ' & $prop($, 'cdx:crypto:ssh:hostKeyAlgorithms') & ' is a quantum-vulnerable algorithm') : ''][$ != ''], '; ') }}"
-  mitigation: "Add mlkem768x25519-sha256 (OpenSSH 9.9 and later; the default from 10.0) to the KexAlgorithms line of sshd_config and the clients' config, ahead of the classical exchanges; sntrup761x25519-sha512 is the earlier hybrid, offered by default since OpenSSH 9.0. OpenSSH 10.6 and later accepts the ssh-mldsa44-ed25519 composite host key: give clients its public key first, then prefer it in HostKeyAlgorithms in place of the classical key."
+  mitigation: "Add mlkem768x25519-sha256 (OpenSSH 9.9 and later; the default from 10.0) to the KexAlgorithms line of sshd_config and the clients' config, ahead of the classical exchanges; sntrup761x25519-sha512 is the earlier hybrid, offered by default since OpenSSH 9.0, and NIST has approved neither of its halves. OpenSSH 10.6 and later accepts the ssh-mldsa44-ed25519 composite host key: give clients its public key first, then prefer it in HostKeyAlgorithms in place of the classical key."
   evidence: |
     {
       "kexAlgorithms": $prop($, 'cdx:crypto:ssh:kexAlgorithms'),
@@ -495,7 +543,7 @@
   dry-run-support: full
   standards:
     nist-ir-8547:
-      - "Section 4.2: transition to quantum-resistant algorithms for key establishment"
+      - "NIST Cryptographic Algorithm Transitions: Digital signatures"
   condition: |
     (
       $mc := metadata.component;
@@ -561,4 +609,110 @@
     {
       "resolvedToolchain": $prop($, 'cdx:go:resolvedToolchain'),
       "godebug": $prop($, 'cdx:go:godebug')
+    }
+
+- id: PQC-013
+  name: "Elliptic curve under 384 bits, deprecated now and disallowed after 2027"
+  description: "An algorithm runs on an elliptic curve under 384 bits. NIST deprecates P-224, P-256, K-233, B-233, K-283, B-283 and Ed25519 now and disallows them after 2027, five years before the larger curves. The NIST page does not name the other curves of 224 to 383 bits, such as X25519, secp256k1 and the brainpool curves up to 320 bits: cdxgen gives them the same dates from their size, and the cdx:crypto:pqc:source property says so. The classical half of a hybrid key exchange is left out, because the post-quantum half protects the shared secret. Key establishment beside a TLS, DTLS or QUIC protocol is reported by PQC-001 instead. An elliptic-curve algorithm that states no curve is not reported."
+  severity: medium
+  category: cbom-pqc
+  policy: nist-ir-8547
+  dry-run-support: full
+  standards:
+    nist-ir-8547:
+      - "NIST Cryptographic Algorithm Transitions: Digital signatures and Key establishment"
+  condition: |
+    (
+      $reportedByPqc001 := $exists(components[cryptoProperties.assetType = 'protocol' and cryptoProperties.protocolProperties.type in ['tls', 'dtls', 'quic']])
+        ? ['quantum-vulnerable-key-establishment', 'key-transport-not-approved']
+        : [];
+      components[
+        cryptoProperties.assetType = 'algorithm'
+        and $prop($, 'cdx:crypto:pqc:disallowedAfter') = '2027'
+        and $not($exists(properties[name = 'cdx:crypto:pqc:hybridConstituent'].value))
+        and $not($prop($, 'cdx:crypto:pqc:class') in $reportedByPqc001)
+      ]
+    )
+  location: |
+    {
+      "bomRef": $firstNonEmpty($."bom-ref", bom.serialNumber)
+    }
+  message: "{{ name }} uses an elliptic curve under 384 bits. NIST status for new protection: {{ $prop($, 'cdx:crypto:pqc:transition') }}"
+  mitigation: "Move to {{ $firstNonEmpty($prop($, 'cdx:crypto:pqc:replacement'), 'ML-KEM-768 (key establishment) or ML-DSA-65 (signatures)') }} before the end of 2027{{ $prop($, 'cdx:crypto:pqc:replacementApi') ? (', through ' & $prop($, 'cdx:crypto:pqc:replacementApi') & ($prop($, 'cdx:crypto:pqc:replacementMinRuntime') ? (' (' & $prop($, 'cdx:crypto:pqc:replacementMinRuntime') & ' or later)') : '')) : '' }}. Where a peer cannot use a post-quantum algorithm yet, P-384 or P-521 is acceptable until NIST deprecates them after 2028."
+  evidence: |
+    {
+      "class": $prop($, 'cdx:crypto:pqc:class'),
+      "status": $prop($, 'cdx:crypto:pqc:status'),
+      "disallowedAfter": $prop($, 'cdx:crypto:pqc:disallowedAfter'),
+      "ellipticCurve": $firstNonEmpty(cryptoProperties.algorithmProperties.ellipticCurve, cryptoProperties.algorithmProperties.curve),
+      "source": $prop($, 'cdx:crypto:pqc:source')
+    }
+
+- id: PQC-014
+  name: "Hash, MAC or key derivation that loses NIST approval after 2030"
+  description: "SHA-224, SHA-512/224 or SHA3-224 is used, or an HMAC, a key derivation function (HKDF, PBKDF2, SP 800-108, SP 800-56C) or a random bit generator is built on one of them or on SHA-1. NIST deprecates these now and disallows them for new protection after 2030. A construction that states no hash is not reported. Plain SHA-1 and SHA-1 signatures are reported by CBS-001."
+  severity: low
+  category: cbom-pqc
+  policy: nist-ir-8547
+  dry-run-support: full
+  standards:
+    nist-ir-8547:
+      - "NIST Cryptographic Algorithm Transitions: Hash functions and XOFs, Message authentication, Key derivation and Random bit generation"
+  condition: |
+    components[
+      cryptoProperties.assetType = 'algorithm'
+      and $prop($, 'cdx:crypto:pqc:class') in ['symmetric-112-bit', 'legacy-hash-construction']
+    ]
+  location: |
+    {
+      "bomRef": $firstNonEmpty($."bom-ref", bom.serialNumber)
+    }
+  message: "{{ name }} {{ $prop($, 'cdx:crypto:pqc:class') = 'symmetric-112-bit' ? 'is a hash function with 224 bits of output' : 'is built on SHA-1 or on a hash function with 224 bits of output' }}. NIST status for new protection: {{ $prop($, 'cdx:crypto:pqc:transition') }}"
+  mitigation: "Use SHA-256 or stronger before the end of 2030: {{ $prop($, 'cdx:crypto:pqc:class') = 'symmetric-112-bit' ? 'SHA-256, SHA-384 or SHA3-256 in place of the 224-bit hash' : 'the same construction with SHA-256, SHA-384 or SHA-512, such as HMAC-SHA-256 or PBKDF2 with HMAC-SHA-256' }}. Checking a value that was made earlier is legacy use, so keep the old hash only for that."
+  evidence: |
+    {
+      "class": $prop($, 'cdx:crypto:pqc:class'),
+      "status": $prop($, 'cdx:crypto:pqc:status'),
+      "disallowedAfter": $prop($, 'cdx:crypto:pqc:disallowedAfter')
+    }
+
+# A rule reads the BOM and not the categories of the run, so it cannot tell
+# whether cbom-security is evaluated beside it. CBS-001, CBS-003, CBS-005 and
+# CBS-006 report some of the same components for being weak. PQC-015 reports
+# them too: a second finding in another category is better than none in a run
+# of cbom-pqc alone. Only PQC-001, which is in this pack and under the same
+# policy, takes a component away from it.
+- id: PQC-015
+  name: "Algorithm NIST disallows today"
+  description: "NIST disallows the algorithm for new protection already: RSA and finite-field sizes under 2048 bits, curves under 224 bits, DSA and ANS X9.31 signing, signatures with SHA-1, MD5 or an older digest, the RFC 5114 Diffie-Hellman groups (IKE groups 22 to 24), and RSA key transport with PKCS #1 v1.5 or no padding. The classical half of a hybrid is left out, and so is key establishment beside a TLS, DTLS or QUIC protocol, which PQC-001 reports. A run that also evaluates cbom-security may report the same component as weak through CBS-001, CBS-003, CBS-005 or CBS-006."
+  severity: medium
+  category: cbom-pqc
+  policy: nist-ir-8547
+  dry-run-support: full
+  standards:
+    nist-ir-8547:
+      - "NIST Cryptographic Algorithm Transitions: Digital signatures and Key establishment"
+  condition: |
+    (
+      $reportedByPqc001 := $exists(components[cryptoProperties.assetType = 'protocol' and cryptoProperties.protocolProperties.type in ['tls', 'dtls', 'quic']])
+        ? ['quantum-vulnerable-key-establishment', 'key-transport-not-approved']
+        : [];
+      components[
+        cryptoProperties.assetType = 'algorithm'
+        and $prop($, 'cdx:crypto:pqc:status') = 'disallowed'
+        and $not($exists(properties[name = 'cdx:crypto:pqc:hybridConstituent'].value))
+        and $not($prop($, 'cdx:crypto:pqc:class') in $reportedByPqc001)
+      ]
+    )
+  location: |
+    {
+      "bomRef": $firstNonEmpty($."bom-ref", bom.serialNumber)
+    }
+  message: "{{ name }} is an algorithm that NIST disallows today for new protection"
+  mitigation: "Stop using it for new protection and move to {{ $firstNonEmpty($prop($, 'cdx:crypto:pqc:replacement'), 'ML-DSA-65 (signatures) or ML-KEM-768 (key establishment)') }}. Legacy use remains: verifying signatures, recomputing keys and recovering data that were protected earlier."
+  evidence: |
+    {
+      "class": $prop($, 'cdx:crypto:pqc:class'),
+      "status": $prop($, 'cdx:crypto:pqc:status'),
+      "source": $prop($, 'cdx:crypto:pqc:source')
     }
