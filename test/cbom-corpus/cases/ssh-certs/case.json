@@ -1012,6 +1012,86 @@
       "labels": [
         "alg-ca-composite-by-ed25519"
       ]
+    },
+    {
+      "rule": "PQC-013",
+      "labels": [
+        "alg-subject-ecdsa-p256"
+      ]
+    },
+    {
+      "rule": "PQC-013",
+      "labels": [
+        "alg-subject-host-forever"
+      ]
+    },
+    {
+      "rule": "PQC-013",
+      "labels": [
+        "alg-subject-user-expired"
+      ]
+    },
+    {
+      "rule": "PQC-013",
+      "labels": [
+        "alg-subject-user-forever"
+      ]
+    },
+    {
+      "rule": "PQC-013",
+      "labels": [
+        "alg-subject-user-from-only"
+      ]
+    },
+    {
+      "rule": "PQC-013",
+      "labels": [
+        "alg-subject-user-future"
+      ]
+    },
+    {
+      "rule": "PQC-013",
+      "labels": [
+        "alg-subject-user-until-only"
+      ]
+    },
+    {
+      "rule": "PQC-013",
+      "labels": [
+        "alg-subject-user-valid"
+      ]
+    },
+    {
+      "rule": "PQC-013",
+      "labels": [
+        "alg-ca-composite-by-ed25519"
+      ]
+    },
+    {
+      "rule": "PQC-013",
+      "labels": [
+        "alg-signature-ecdsa-p256"
+      ],
+      "optional": true,
+      "note": "The BOM need not say on which curve an ECDSA signature runs; the key here is P-256."
+    },
+    {
+      "rule": "PQC-015",
+      "labels": [
+        "alg-subject-dsa-user"
+      ]
+    },
+    {
+      "rule": "PQC-015",
+      "labels": [
+        "alg-signature-dsa-user"
+      ]
+    },
+    {
+      "rule": "PQC-015",
+      "labels": [
+        "alg-signature-rsa-sha1"
+      ]
     }
   ]
 }

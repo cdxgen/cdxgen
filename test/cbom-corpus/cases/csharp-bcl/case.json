@@ -170,7 +170,7 @@
     {
       "id": "alg-pbkdf2-program-cs-26",
       "kind": "algorithm",
-      "name": "PBKDF2",
+      "name": "PBKDF2-SHA-512",
       "file": "Program.cs",
       "line": 26,
       "oid": "1.2.840.113549.1.5.12",

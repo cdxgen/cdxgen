@@ -1,0 +1,2 @@
+# The README states the digest of the CSV, which has CRLF line ends.
+*.csv -text

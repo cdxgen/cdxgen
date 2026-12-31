@@ -1,0 +1,403 @@
+{
+  "id": "js-nist-digests",
+  "title": "Digests, MACs, key derivation and RSA encryption that NIST retires, beside those it keeps, in Node.js",
+  "types": [
+    "js"
+  ],
+  "producers": [
+    "js"
+  ],
+  "truth": "Node.js crypto documentation; node runs every function. The transitions follow the NIST Cryptographic Algorithm Transitions page, https://csrc.nist.gov/projects/crypto-transitions/timelines, as updated on December 30, 2026.",
+  "requires": [
+    "atom"
+  ],
+  "securityRules": [
+    "CBS-006"
+  ],
+  "labels": [
+    {
+      "id": "alg-hmac-sha-1",
+      "kind": "algorithm",
+      "name": "HMAC-SHA-1",
+      "file": "digests.js",
+      "line": 6,
+      "oid": "1.2.840.113549.2.7",
+      "function": [
+        "tag"
+      ],
+      "quantumVulnerable": false,
+      "transition": {
+        "status": "deprecated",
+        "disallowedAfter": "2030"
+      }
+    },
+    {
+      "id": "alg-sha-1-in-hmac",
+      "kind": "algorithm",
+      "name": "SHA-1",
+      "file": "digests.js",
+      "line": 6,
+      "oid": "1.3.14.3.2.26",
+      "quantumVulnerable": false,
+      "optional": true
+    },
+    {
+      "id": "key-secret-hmac-sha-1",
+      "kind": "key",
+      "file": "digests.js",
+      "line": 6,
+      "keyType": "secret",
+      "optional": true
+    },
+    {
+      "id": "alg-hmac-sha-256",
+      "kind": "algorithm",
+      "name": "HMAC-SHA-256",
+      "file": "digests.js",
+      "line": 10,
+      "oid": "1.2.840.113549.2.9",
+      "function": [
+        "tag"
+      ],
+      "quantumVulnerable": false
+    },
+    {
+      "id": "alg-sha-256-in-hmac",
+      "kind": "algorithm",
+      "name": "SHA-256",
+      "file": "digests.js",
+      "line": 10,
+      "oid": "2.16.840.1.101.3.4.2.1",
+      "quantumVulnerable": false,
+      "optional": true
+    },
+    {
+      "id": "key-secret-hmac-sha-256",
+      "kind": "key",
+      "file": "digests.js",
+      "line": 10,
+      "keyType": "secret",
+      "optional": true
+    },
+    {
+      "id": "alg-pbkdf2-sha-1",
+      "kind": "algorithm",
+      "name": "PBKDF2-SHA-1",
+      "file": "digests.js",
+      "line": 14,
+      "oid": "1.2.840.113549.1.5.12",
+      "function": [
+        "keyderive"
+      ],
+      "quantumVulnerable": false,
+      "transition": {
+        "status": "deprecated",
+        "disallowedAfter": "2030"
+      }
+    },
+    {
+      "id": "alg-hmac-sha-1-in-pbkdf2",
+      "kind": "algorithm",
+      "name": "HMAC-SHA-1",
+      "file": "digests.js",
+      "line": 14,
+      "oid": "1.2.840.113549.2.7",
+      "quantumVulnerable": false,
+      "optional": true
+    },
+    {
+      "id": "alg-sha-1-in-pbkdf2",
+      "kind": "algorithm",
+      "name": "SHA-1",
+      "file": "digests.js",
+      "line": 14,
+      "oid": "1.3.14.3.2.26",
+      "quantumVulnerable": false,
+      "optional": true
+    },
+    {
+      "id": "alg-pbkdf2-sha-512",
+      "kind": "algorithm",
+      "name": "PBKDF2-SHA-512",
+      "file": "digests.js",
+      "line": 18,
+      "oid": "1.2.840.113549.1.5.12",
+      "function": [
+        "keyderive"
+      ],
+      "quantumVulnerable": false
+    },
+    {
+      "id": "alg-hmac-sha-512-in-pbkdf2",
+      "kind": "algorithm",
+      "name": "HMAC-SHA-512",
+      "file": "digests.js",
+      "line": 18,
+      "oid": "1.2.840.113549.2.11",
+      "quantumVulnerable": false,
+      "optional": true
+    },
+    {
+      "id": "alg-sha-512-in-pbkdf2",
+      "kind": "algorithm",
+      "name": "SHA-512",
+      "file": "digests.js",
+      "line": 18,
+      "oid": "2.16.840.1.101.3.4.2.3",
+      "quantumVulnerable": false,
+      "optional": true
+    },
+    {
+      "id": "alg-sha-224",
+      "kind": "algorithm",
+      "name": "SHA-224",
+      "file": "digests.js",
+      "line": 22,
+      "oid": "2.16.840.1.101.3.4.2.4",
+      "function": [
+        "digest"
+      ],
+      "quantumVulnerable": false,
+      "transition": {
+        "status": "deprecated",
+        "disallowedAfter": "2030"
+      }
+    },
+    {
+      "id": "alg-rsa-sha-1",
+      "kind": "algorithm",
+      "name": "RSA-SHA1",
+      "file": "digests.js",
+      "line": 26,
+      "oid": "1.2.840.113549.1.1.5",
+      "function": [
+        "sign"
+      ],
+      "quantumVulnerable": true,
+      "transition": {
+        "status": "disallowed"
+      }
+    },
+    {
+      "id": "alg-sha-1-in-signature",
+      "kind": "algorithm",
+      "name": "SHA-1",
+      "file": "digests.js",
+      "line": 26,
+      "oid": "1.3.14.3.2.26",
+      "quantumVulnerable": false,
+      "optional": true
+    },
+    {
+      "id": "alg-rsa-pkcs1-v1-5",
+      "kind": "algorithm",
+      "name": "RSA",
+      "file": "transport.js",
+      "line": 6,
+      "oid": "1.2.840.113549.1.1.1",
+      "parameterSet": null,
+      "function": [
+        "encrypt"
+      ],
+      "quantumVulnerable": true,
+      "transition": {
+        "status": "disallowed"
+      },
+      "note": "RSAES-PKCS1-v1_5 has no object identifier of its own: RFC 8017 and RFC 3370 use rsaEncryption for it. The size of the key is not in the source."
+    },
+    {
+      "id": "alg-rsa-oaep",
+      "kind": "algorithm",
+      "name": "RSA-OAEP",
+      "file": "transport.js",
+      "line": 13,
+      "oid": "1.2.840.113549.1.1.7",
+      "function": [
+        "encrypt"
+      ],
+      "quantumVulnerable": true,
+      "transition": {
+        "status": "acceptable",
+        "deprecatedAfter": "2028",
+        "disallowedAfter": "2032"
+      },
+      "note": "The size of the key is not in the source. The dates are those of a key of at least 2048 bits."
+    },
+    {
+      "id": "alg-sha-256-in-oaep",
+      "kind": "algorithm",
+      "name": "SHA-256",
+      "file": "transport.js",
+      "line": 13,
+      "oid": "2.16.840.1.101.3.4.2.1",
+      "quantumVulnerable": false,
+      "optional": true
+    }
+  ],
+  "absent": [
+    {
+      "kind": "algorithm",
+      "name": "RSA-OAEP",
+      "file": "transport.js",
+      "line": 6,
+      "reason": "The call names RSA_PKCS1_PADDING."
+    }
+  ],
+  "rules": [
+    {
+      "rule": "PQC-014",
+      "labels": [
+        "alg-hmac-sha-1"
+      ]
+    },
+    {
+      "rule": "PQC-014",
+      "labels": [
+        "alg-pbkdf2-sha-1",
+        "alg-hmac-sha-1-in-pbkdf2"
+      ],
+      "note": "On the derivation, or on the HMAC-SHA-1 it is built on."
+    },
+    {
+      "rule": "PQC-014",
+      "labels": [
+        "alg-sha-224"
+      ]
+    },
+    {
+      "rule": "CBS-006",
+      "labels": [
+        "alg-rsa-pkcs1-v1-5"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-sha-224"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-rsa-sha-1"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-hmac-sha-1"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-sha-1-in-hmac"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "key-secret-hmac-sha-1"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-hmac-sha-256"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-sha-256-in-hmac"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "key-secret-hmac-sha-256"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-pbkdf2-sha-1"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-hmac-sha-1-in-pbkdf2"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-sha-1-in-pbkdf2"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-pbkdf2-sha-512"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-hmac-sha-512-in-pbkdf2"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-sha-1-in-signature"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-rsa-pkcs1-v1-5"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-rsa-oaep"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-sha-256-in-oaep"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-015",
+      "labels": [
+        "alg-rsa-sha-1"
+      ]
+    },
+    {
+      "rule": "PQC-015",
+      "labels": [
+        "alg-rsa-pkcs1-v1-5"
+      ]
+    }
+  ]
+}

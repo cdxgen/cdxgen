@@ -218,6 +218,20 @@
         "key-secret-app-py-22"
       ],
       "optional": true
+    },
+    {
+      "rule": "PQC-013",
+      "labels": [
+        "alg-ec-p256-app-py-17"
+      ]
+    },
+    {
+      "rule": "PQC-013",
+      "labels": [
+        "alg-ecdsa-sha256-app-py-18"
+      ],
+      "optional": true,
+      "note": "The BOM need not say on which curve an ECDSA signature runs; the key here is P-256."
     }
   ]
 }
