@@ -1,0 +1,27 @@
+deno.json
+  s_7cc329df0ae660::t_a22d0ade3bce49 3
+jsr.json
+  s_7cc329df0ae660::t_ddf90a7c9c245d 3
+package.json
+  s_7cc329df0ae660::t_763fba34ca68a2 3
+pyproject.toml
+  s_7cc329df0ae660::t_3835628c1a3b35 3
+uv.lock
+  s_7cc329df0ae660::t_b47863d1e94951 186
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "d30320adb91a7ee956a939abaa177618f18ec01f",
+  "prompts": {},
+  "sessions": {
+    "s_7cc329df0ae660": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ffd338fe-d133-457e-878f-cad08d90896b",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
