@@ -1,0 +1,35 @@
+.github/workflows/nodejs.yml
+  s_b8ccc3cd9851aa::t_25925a395a6f59 286
+lib/cli/index.js
+  s_b8ccc3cd9851aa::t_3c63565829c771 2278-2291,2294-2300
+lib/cli/managedBom.js
+  s_b8ccc3cd9851aa::t_9032e03cb3dd7a 157,2868-2880
+lib/cli/rubyBundleSubject.poku.js
+  s_b8ccc3cd9851aa::t_b04c9223bf53e9 1-243
+lib/ecosystems/rubyutils.js
+  s_b8ccc3cd9851aa::t_73a1de977bb21a 3023-3060
+types/lib/cli/index.d.ts.map
+  s_b8ccc3cd9851aa::t_91cd9bbee0d002 1
+types/lib/cli/managedBom.d.ts.map
+  s_b8ccc3cd9851aa::t_52ff123dfae816 1
+types/lib/ecosystems/rubyutils.d.ts
+  s_b8ccc3cd9851aa::t_0a1872689a9c57 322-336
+types/lib/ecosystems/rubyutils.d.ts.map
+  s_b8ccc3cd9851aa::t_77b5513d52b7ce 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "7b6d54c409d6cb958372b5ce0b3da0bd66998783",
+  "prompts": {},
+  "sessions": {
+    "s_b8ccc3cd9851aa": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "51918caa-5783-4bff-85f5-2b39b49e3f41",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
