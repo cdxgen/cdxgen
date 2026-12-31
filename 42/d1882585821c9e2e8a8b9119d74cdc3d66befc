@@ -1,0 +1,49 @@
+data/ruby-known-modules.json
+  s_eada0993008eba::t_2625103e518e71 12-42,77,89-91,214-215,264-265,269,277-279
+docs/CUSTOM_PROPERTIES.md
+  s_eada0993008eba::t_3b2159d9324911 69-70,593,996
+docs/ENV.md
+  s_eada0993008eba::t_271bbbfb99b3a9 278,282
+docs/EVINSE.md
+  s_eada0993008eba::t_65e85159aa69e0 140-154
+docs/THREAT_MODEL.md
+  s_eada0993008eba::t_c35c861de15243 117-118
+lib/cli/managedBom.js
+  s_eada0993008eba::t_4cb0c5b1f14012 148,2985-2986,2991-3006,3008-3009,3011,3013-3025,3327-3329,3937-3939,4014-4024,4044-4051
+lib/cli/toolingGateStandIns.poku.js
+  s_eada0993008eba::t_fb6aaa6c172ab9 4,360-361,402-408,418,424-429,435-437,439-441
+lib/ecosystems/parsers-misc.js
+  s_eada0993008eba::t_564c43986c0c28 7502-7503
+lib/ecosystems/parsers-misc.poku.js
+  s_eada0993008eba::t_2bb59e6b27925e 7220-7222,7243,7262
+lib/ecosystems/rubyConstants.js
+  s_eada0993008eba::t_c449f66d0093b9 1-1337
+lib/ecosystems/rubyConstants.poku.js
+  s_eada0993008eba::t_3934af429c96c2 1-492
+lib/ecosystems/rubyutils.js
+  s_eada0993008eba::t_ae46b97595adfc 51-52,1520-1700,1711-1713,1736-1739,1742
+lib/ecosystems/rubyutils.poku.js
+  s_eada0993008eba::t_3ff9bb64544fd1 21,24,26,37,1686-1749,1771-1790
+lib/evinser/evinser.js
+  s_eada0993008eba::t_7957d9eab87fd8 207,720,728,751,754,757,775,1850,2440,2540,3935,4035,5913-5916,5929-5931,5944,5958-5961,5964,6037-6045,6096-6099,6124-6129,6181,6190-6192,6198-6200
+lib/evinser/rubyNames.js
+  s_eada0993008eba::t_9a7cc7510f31a1 1-238
+lib/evinser/rubyNames.poku.js
+  s_eada0993008eba::t_a83c55dfac37f0 1-273
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "42d1882585821c9e2e8a8b9119d74cdc3d66befc",
+  "prompts": {},
+  "sessions": {
+    "s_eada0993008eba": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "0f90c604-395e-4516-ab7c-ebf78ff91027",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
