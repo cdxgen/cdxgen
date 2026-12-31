@@ -62,7 +62,7 @@
       "status": "disallowed",
       "validityCutoff": "2026-12-30T00:00:00Z",
       "transition": "Disallowed for new protection",
-      "source": "The catalog disallows RSA and finite-field sizes under 2048 bits, curves under 224 bits, DSA and ANS X9.31 signing, SHA-1 for signing, FIPS 186-type domain parameters, and RSA key establishment that does not conform to SP 800-56B. It also disallows elliptic-curve Diffie-Hellman that does not conform to SP 800-56A, without naming a curve: cdxgen reads X25519 and X448 key establishment as such, because they are not among the curves of SP 800-56A. The catalog does not name MD2, MD4 or MD5: cdxgen treats signatures with them as disallowed, because NIST never approved these digests",
+      "source": "The catalog disallows RSA and finite-field sizes under 2048 bits, curves under 224 bits, DSA and ANS X9.31 signing, SHA-1 for signing, FIPS 186-type domain parameters, and RSA key establishment that does not conform to SP 800-56B. It also disallows elliptic-curve Diffie-Hellman that does not conform to SP 800-56A, without naming a curve. X25519 and X448 are such schemes: the FIPS 140-3 Implementation Guidance (IG C.K) says that they are not compliant to SP 800-56A Rev. 3, and IG D.S allows them only inside a hybrid with an approved ML-KEM. The catalog does not name MD2, MD4 or MD5: cdxgen treats signatures with them as disallowed, because NIST never approved these digests",
       "appliesTo": {
         "classes": [
           "below-minimum-strength",
