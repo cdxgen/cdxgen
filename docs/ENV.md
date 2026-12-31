@@ -372,7 +372,7 @@ The standalone binaries are self-extracting caxa executables. These variables ar
 
 | Variable      | Description                                                                                                                                                                                                   |
 | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| CAXA_TEMP_DIR | Directory the standalone binaries extract themselves into on their first run. Defaults to `caxa` under the system temp directory. Set it when the temp directory is read-only or mounted `noexec`.            |
+| CAXA_TEMP_DIR | Directory the standalone binaries extract themselves into on their first run. Defaults to `caxa` under the system temp directory. Set it when the temp directory is read-only or mounted `noexec`. It is used without checking who can write to it, so choose a private directory. |
 | CAXA_PREFETCH | Set to `0` to stop the Linux and macOS binaries from extracting the remaining native plugins in a low-priority background process after startup. Each plugin is then extracted the first time a scan runs it. |
 
 A binary compiled by Bun and packaged with caxa keeps its own code inside the executable, and finds atom, the plugins and the other installed packages in the directory caxa extracts. caxa sets these two variables; they are not meant to be set by hand.
