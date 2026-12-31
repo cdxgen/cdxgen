@@ -1,0 +1,51 @@
+agent-plugin/skills/pqc-migration/SKILL.md
+  s_1815f360411bc5::t_9b8a2706cd77dc 64
+data/pqc-migration.json
+  s_1815f360411bc5::t_50050a0e800c57 58,65,103,173
+data/rules/cbom-pqc.yaml
+  s_1815f360411bc5::t_299e05229b5cdd 616,687
+docs/BOM_AUDIT.md
+  s_1815f360411bc5::t_24c0b58866215b 1258
+docs/PQC_MIGRATION.md
+  s_1815f360411bc5::t_66dd29ba88af3a 33-34,37,49-50,229-230
+lib/inventory/pqcMigration.js
+  s_1815f360411bc5::t_5de6ac414c6a11 636
+lib/inventory/pqcMigration.poku.js
+  s_1815f360411bc5::t_e058735fb0b353 665,703,727-728,1021
+lib/stages/postgen/auditBomPqc.poku.js
+  s_1815f360411bc5::t_1ead00ac3a81ae 2577,2584,2587,2595,2605,2622,2642
+test/cbom-corpus/cases/cfg-nist-sshd/case.json
+  s_1815f360411bc5::t_df343e62996a59 212
+test/cbom-corpus/cases/cfg-sshd/case.json
+  s_1815f360411bc5::t_5bd9fe6143490e 185
+test/cbom-corpus/cases/cfg-wireguard/case.json
+  s_1815f360411bc5::t_116c2e13c98e80 111
+test/cbom-corpus/cases/go-stdlib/case.json
+  s_1815f360411bc5::t_f4b58d856baf53 182
+test/cbom-corpus/cases/js-5015-comments/case.json
+  s_1815f360411bc5::t_55155cd99629bc 446,452,458,476
+test/cbom-corpus/cases/js-5015-issue/case.json
+  s_1815f360411bc5::t_3525594c380c53 464,482
+test/cbom-corpus/cases/js-nist-keys/case.json
+  s_1815f360411bc5::t_8fcd3cdfe08c4a 215-216,218,373
+test/cbom-corpus/cases/kotlin-259/case.json
+  s_1815f360411bc5::t_f6c84d6d6e174b 131
+types/lib/inventory/pqcMigration.d.ts.map
+  s_1815f360411bc5::t_f194f866095e12 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "bd4d16bf9c555bfba4ccb0fca7aee381fb89e841",
+  "prompts": {},
+  "sessions": {
+    "s_1815f360411bc5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d071a9d8-1f10-46ba-9111-66af75090d29",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
