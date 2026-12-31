@@ -1,0 +1,62 @@
+.github/workflows/repotests.yml
+  h_6a4cc5cdf68def 1513
+ci/Dockerfile
+  h_6a4cc5cdf68def 88
+ci/Dockerfile-bun
+  h_6a4cc5cdf68def 99
+ci/Dockerfile-deno
+  h_6a4cc5cdf68def 145
+ci/images/Dockerfile.dotnet8
+  h_6a4cc5cdf68def 70
+ci/images/Dockerfile.dotnet9
+  h_6a4cc5cdf68def 69
+ci/images/Dockerfile.python3.12
+  h_6a4cc5cdf68def 125
+ci/images/debian/Dockerfile.dart3
+  h_6a4cc5cdf68def 49
+ci/images/debian/Dockerfile.dotnet8
+  h_6a4cc5cdf68def 72
+ci/images/debian/Dockerfile.dotnet9
+  h_6a4cc5cdf68def 70
+ci/images/debian/Dockerfile.elixir1
+  h_6a4cc5cdf68def 49
+ci/images/debian/Dockerfile.golang1.23
+  h_6a4cc5cdf68def 51
+ci/images/debian/Dockerfile.golang1.24
+  h_6a4cc5cdf68def 51
+ci/images/debian/Dockerfile.golang1.25
+  h_6a4cc5cdf68def 51
+ci/images/debian/Dockerfile.golang1.26
+  h_6a4cc5cdf68def 51
+ci/images/debian/Dockerfile.golang1.27
+  h_6a4cc5cdf68def 51
+ci/images/debian/Dockerfile.rust1
+  h_6a4cc5cdf68def 55
+ci/images/debian/Dockerfile.swift6
+  h_6a4cc5cdf68def 108
+ci/images/opensuse/Dockerfile.rolling
+  h_6a4cc5cdf68def 150
+ci/images/ubuntu/Dockerfile.dotnet10
+  h_6a4cc5cdf68def 80
+ci/images/ubuntu/Dockerfile.dotnet11
+  h_6a4cc5cdf68def 80
+contrib/lima/cdxgen-opensuse.yaml
+  h_6a4cc5cdf68def 47
+contrib/lima/cdxgen-ubuntu.yaml
+  h_6a4cc5cdf68def 50
+pyproject.toml
+  h_6a4cc5cdf68def 9
+uv.lock
+  h_6a4cc5cdf68def 2,295,316,318,334,1919,1921,1923
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "5d1cfbb138a21459b01708961c04def2ecddfa44",
+  "prompts": {},
+  "humans": {
+    "h_6a4cc5cdf68def": {
+      "author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
