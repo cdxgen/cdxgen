@@ -1,0 +1,305 @@
+MIGRATING-TO-V14.md
+  s_ba44fc66fe0e57::t_1671201b7a8de4 165-178
+agent-plugin/skills/pqc-migration/SKILL.md
+  s_ba44fc66fe0e57::t_99799e3d317904 3,31-33,46,63-68,77-79,89-90
+data/cnsa-algorithms.json
+  s_ba44fc66fe0e57::t_6d1a061e24302f 271
+data/crypto-classical-strength.json
+  s_ba44fc66fe0e57::t_b327d03bbebbc7 40,53-56
+data/jose-algorithms.json
+  s_ba44fc66fe0e57::t_85f9ce67887715 2,227,241,255
+data/pqc-migration.json
+  s_ba44fc66fe0e57::t_85d23b435428d0 2,4-7,9,28,41-186,189,191-192,239-242,246,248-249,281-306,310,312-313,326-351,355,357-358,363,365-366,380,382-383,395-396,399-447,449,452-453
+data/rules/cbom-pqc.yaml
+  s_ba44fc66fe0e57::t_ead3c11c2d5e29 6-8,18,25,31,44,49-50,66,109,223,259-260,267-289,306,313-314,320-321,325-326,333,338,341-361,382,393,401-402,407-408,420,425,456,463,497,546,613-718
+data/rules/cbom-security.yaml
+  s_ba44fc66fe0e57::t_6d7af94157e499 106-109,127,137-140,149,289,495-500,503,509,525,1102,1116,1140,1143,1150-1168,1179-1180,1192
+docs/ADVANCED.md
+  s_ba44fc66fe0e57::t_3cb68c25bd2e5a 1722-1727
+docs/BOM_AUDIT.md
+  s_ba44fc66fe0e57::t_07c2f188574f4a 172,934,937,951-952,1072-1085,1240,1244,1249-1250,1252,1256-1258,1311,1314
+docs/CBOM_CERTIFICATES.md
+  s_ba44fc66fe0e57::t_6df5f8a652f3dd 882,905-906
+docs/CDX_AUDIT.md
+  s_ba44fc66fe0e57::t_749f8a2982afe4 211
+docs/CDX_CONVERT.md
+  s_ba44fc66fe0e57::t_b51d39cd5b72e5 197-226,231-232,234-238,250-251
+docs/CLI.md
+  s_ba44fc66fe0e57::t_65f38cf0bd60a0 595,957
+docs/CUSTOM_PROPERTIES.md
+  s_ba44fc66fe0e57::t_cec698c185e400 182,185-186,1795,1798,3010
+docs/LESSON35.md
+  s_ba44fc66fe0e57::t_94f52c9e2552c0 147,167-171,191-193
+docs/PQC_MIGRATION.md
+  s_ba44fc66fe0e57::t_f39eec6f19ee47 5-10,20,22-70,121,123-126,183-188,214-216,232-244,258,350-352,355,357,360-362
+docs/REPL.md
+  s_ba44fc66fe0e57::t_63c506e33a522e 74
+lib/audit/index.poku.js
+  s_ba44fc66fe0e57::t_639b9ac9a5b8d4 4108-4158
+lib/cli/options/audit.js
+  s_ba44fc66fe0e57::t_d44175b243067e 174
+lib/cli/options/cdxgen.js
+  s_ba44fc66fe0e57::t_76de2b422c4bf2 698
+lib/core/certificateTime.js
+  s_ba44fc66fe0e57::t_e3a098be7eac94 1-43
+lib/core/certificateTime.poku.js
+  s_ba44fc66fe0e57::t_941e5f3a749c90 1-32
+lib/ecosystems/kosi.poku.js
+  s_ba44fc66fe0e57::t_6e5a350b3dc620 1862,1865-1866
+lib/ecosystems/scalasem.js
+  s_ba44fc66fe0e57::t_0c2e8cb49ba7ef 41,1994-1998,2887-2892
+lib/ecosystems/scalasem.poku.js
+  s_ba44fc66fe0e57::t_a2aaaee6a93e8a 1513-1520
+lib/evinser/evinser.poku.js
+  s_ba44fc66fe0e57::t_59a90dccc367c1 4142
+lib/inventory/analyzer.js
+  s_ba44fc66fe0e57::t_5c7a8f3bbd1e5b 6375-6376,9676-9678,9688-9690,9700-9718,11155-11171
+lib/inventory/auditCategories.js
+  s_ba44fc66fe0e57::t_ef647681da9238 34-38
+lib/inventory/cbomutils.js
+  s_ba44fc66fe0e57::t_da4505b188d13a 28,401,502-505,532,549-552,1033-1046,1048-1053,1096-1099,1173-1175,3429-3430
+lib/inventory/cbomutils.poku.js
+  s_ba44fc66fe0e57::t_082b6244b8dfba 1587-1598,2079,3658-3690
+lib/inventory/certificateDerivedProps.js
+  s_ba44fc66fe0e57::t_d7834b16a4c08b 36-38,42,429,453
+lib/inventory/cryptoIdentity.js
+  s_ba44fc66fe0e57::t_41741556781f25 995,997
+lib/inventory/cyclonedx20.poku.js
+  s_ba44fc66fe0e57::t_84d2afa94332b8 1598-1601
+lib/inventory/display.js
+  s_ba44fc66fe0e57::t_981d03b29d6672 2378,2427
+lib/inventory/display.poku.js
+  s_ba44fc66fe0e57::t_f5ca36cf8fac81 1322
+lib/inventory/jcaAlgorithms.js
+  s_ba44fc66fe0e57::t_67f1f2441ae218 19-20,105-115,154-155,157-161,201
+lib/inventory/jcaAlgorithms.poku.js
+  s_ba44fc66fe0e57::t_d54eee6d771666 22-39
+lib/inventory/pqcMigration.js
+  s_ba44fc66fe0e57::t_33a8f5c6866801 2,4-12,29-38,41,45-58,69,72,75,88-143,180-181,187-188,192-193,206-230,401-403,405,423-645,659-721,724,728-730,733,735,737-748,750-776,779-794,796,799-801,804-822,828-839,844,850,858-859,864,869-871,876-878,887-888,895,897,958,968,1008-1010,1033,1065-1066,1105,1121-1122,1124-1127,1131,1157-1159,1242-1261,1263-1269,1272-1280,1292-1293,1299-1309,1355,1363,1378,1414,1440-1446,1451-1452,1455-1459,1461-1464,1468,1476,1481,1494-1495,1497,1516,1520-1529,1535-1536,1538-1544,1553-1556,1561,1571,1575-1729,1732-1865
+lib/inventory/pqcMigration.poku.js
+  s_ba44fc66fe0e57::t_5116f16c06b69b 1-9,15,27,30,33,35,69-75,78,137,177,187,304-306,374,397,415,455,477,484,491-493,496-497,501,507,514-515,523-544,546-547,564,626-711,713-736,738-743,745-764,766-794,796-797,801-810,812-834,836-843,845-847,851-1048,1050-1179,1181-1191,1193-1217,1221,1223-1224,1227-1247,1250-1411,1413-1424,1426-1601,1607-1759,1778-1955,2166,2204,2208,2213,2260-2261,2864-2980
+lib/inventory/pqcView.js
+  s_ba44fc66fe0e57::t_899259e9fe2117 10,31,34-35,45-50,55,65,198-199,225-226,241-243,300-302,311,405-421,439,519-521,544-550,582,584,880-882,888-889
+lib/inventory/pqcView.poku.js
+  s_ba44fc66fe0e57::t_db4ba66bd166a8 1145-1207
+lib/inventory/pythonCrypto.js
+  s_ba44fc66fe0e57::t_d86dedc09dbe80 456-485,622-632,661,767,805
+lib/inventory/pythonCryptoUsages.poku.js
+  s_ba44fc66fe0e57::t_4b14de20cee3bc 3-4,428-478
+lib/inventory/statedTlsGroups.js
+  s_ba44fc66fe0e57::t_465bbf5f0d95ce 174,187,189
+lib/inventory/swiftCrypto.js
+  s_ba44fc66fe0e57::t_c3605e2396a0cc 28,308-310,443-456
+lib/inventory/swiftCrypto.poku.js
+  s_ba44fc66fe0e57::t_cc1af4365cf80e 225-254
+lib/inventory/tlsGroupConfig.js
+  s_ba44fc66fe0e57::t_60374dfc4aa9d3 2067-2068,2072-2073,2303-2309,2447-2449,2453-2459,2475-2582,2587-2588,2590-2592,2599-2607,2644-2646,2649-2652,2666-2682,2703,2793-2795,2800-2804,2806-2807,2900-2901,2904-2906
+lib/inventory/tlsGroupConfig.poku.js
+  s_ba44fc66fe0e57::t_4752deeef87f26 18-19,875-893,1057-1140,1152-1168,1177
+lib/inventory/unregisteredAlgorithms.js
+  s_ba44fc66fe0e57::t_33018afe87a9bb 86-88,141-144
+lib/stages/postgen/auditBom.poku.js
+  s_ba44fc66fe0e57::t_b83cca06d06d24 7768-7769,8239,8261-8263,8265,8268,8274,8276,8278-8287,8294,8297
+lib/stages/postgen/auditBomPqc.poku.js
+  s_ba44fc66fe0e57::t_3ebc7f3e0067db 2-10,15,24-27,85,100-102,296-332,458-487,506-508,1053-1055,1067,1072,1086,1111,1115-1117,1119,1124,1134,1178,1182,1185-1192,1310,2382-3038
+lib/stages/postgen/postgen.js
+  s_ba44fc66fe0e57::t_77e000909de106 825,833
+lib/stages/postgen/ruleEngine.js
+  s_ba44fc66fe0e57::t_b5012169f91f7b 13,27-32,769,787-797,1238-1241,1244-1247
+lib/stages/postgen/ruleEngine.poku.js
+  s_ba44fc66fe0e57::t_b028b0d04f7c3c 354-415
+lib/validator/cbomInvariants.js
+  s_ba44fc66fe0e57::t_b2b77943dd9ad6 31,175-177,180-181
+lib/validator/complianceRules.js
+  s_ba44fc66fe0e57::t_c21040792ad783 3362
+lib/validator/complianceRules.poku.js
+  s_ba44fc66fe0e57::t_485fa5c15030c7 1151-1156
+test/cbom-corpus/README.md
+  s_ba44fc66fe0e57::t_3ed9d956cdeb79 93-96,117,132-138,142-144
+test/cbom-corpus/baseline.json
+  s_ba44fc66fe0e57::t_46330b8ada4676 39-110,253-260,441-447
+test/cbom-corpus/case.schema.json
+  s_ba44fc66fe0e57::t_1f3b2aef6bd640 59-65,173-183,228
+test/cbom-corpus/cases/cert-nist-cutoffs/case.json
+  s_ba44fc66fe0e57::t_b1ddc569c815d2 1-299
+test/cbom-corpus/cases/cert-nist-cutoffs/files/etc/tls/api.crt
+  s_ba44fc66fe0e57::t_177cc943db16e8 1-11
+test/cbom-corpus/cases/cert-nist-cutoffs/files/etc/tls/ca.crt
+  s_ba44fc66fe0e57::t_6d9b33e7a8b86f 1-12
+test/cbom-corpus/cases/cert-nist-cutoffs/files/etc/tls/mail.crt
+  s_ba44fc66fe0e57::t_aa8a3b07ebcaee 1-15
+test/cbom-corpus/cases/cert-nist-cutoffs/files/etc/tls/web.crt
+  s_ba44fc66fe0e57::t_82364f99a53035 1-11
+test/cbom-corpus/cases/cfg-nist-sshd/case.json
+  s_ba44fc66fe0e57::t_8f49e87cecd92f 1-282
+test/cbom-corpus/cases/cfg-nist-sshd/files/etc/ssh/sshd_config
+  s_ba44fc66fe0e57::t_18ac367d319f07 1-5
+test/cbom-corpus/cases/cfg-nist-strongswan/case.json
+  s_ba44fc66fe0e57::t_d62077647d13f2 1-440
+test/cbom-corpus/cases/cfg-nist-strongswan/files/etc/ipsec.conf
+  s_ba44fc66fe0e57::t_467148938bb26c 1-5
+test/cbom-corpus/cases/cfg-nist-strongswan/files/etc/strongswan/ipsec.conf
+  s_ba44fc66fe0e57::t_841db8ad231696 1-5
+test/cbom-corpus/cases/cfg-nist-strongswan/files/etc/swanctl/swanctl.conf
+  s_ba44fc66fe0e57::t_bdcbc023629b76 1-11
+test/cbom-corpus/cases/cfg-nist-strongswan/files/srv/hybrid/etc/swanctl/swanctl.conf
+  s_ba44fc66fe0e57::t_035e3a08787664 1-11
+test/cbom-corpus/cases/cfg-nist-strongswan/files/srv/libreswan/etc/ipsec.conf
+  s_ba44fc66fe0e57::t_b01854a5fd377a 1-5
+test/cbom-corpus/cases/cfg-ssh-client/case.json
+  s_ba44fc66fe0e57::t_be1b7295488ca9 142-147
+test/cbom-corpus/cases/cfg-sshd/case.json
+  s_ba44fc66fe0e57::t_7ed7fbf7c0c9f6 177-190
+test/cbom-corpus/cases/cfg-wireguard/case.json
+  s_ba44fc66fe0e57::t_e6a8374ba485d9 109-114
+test/cbom-corpus/cases/csharp-bcl/case.json
+  s_ba44fc66fe0e57::t_16a379056b1910 173
+test/cbom-corpus/cases/fixture-key-material/case.json
+  s_ba44fc66fe0e57::t_8cc74b8435cbec 175,276-287
+test/cbom-corpus/cases/go-source/case.json
+  s_ba44fc66fe0e57::t_c18e62fa60fbff 135-140
+test/cbom-corpus/cases/go-stdlib/case.json
+  s_ba44fc66fe0e57::t_54b072a99f5b49 180-185
+test/cbom-corpus/cases/java-nist-pbkdf2/case.json
+  s_ba44fc66fe0e57::t_fedd54b50050a5 1-138
+test/cbom-corpus/cases/java-nist-pbkdf2/files/src/main/java/demo/Passwords.java
+  s_ba44fc66fe0e57::t_fc2767a7fcf234 1-27
+test/cbom-corpus/cases/js-5015-comments/case.json
+  s_ba44fc66fe0e57::t_0d8c164da2f248 444-479
+test/cbom-corpus/cases/js-5015-issue/case.json
+  s_ba44fc66fe0e57::t_dc5d6ca3fbe9dc 462-515
+test/cbom-corpus/cases/js-libraries/case.json
+  s_ba44fc66fe0e57::t_d981dc6ab09e25 206-217
+test/cbom-corpus/cases/js-nist-digests/case.json
+  s_ba44fc66fe0e57::t_b1345eca4df0da 1-403
+test/cbom-corpus/cases/js-nist-digests/files/digests.js
+  s_ba44fc66fe0e57::t_532f7325484713 1-36
+test/cbom-corpus/cases/js-nist-digests/files/package.json
+  s_ba44fc66fe0e57::t_0882ee6e882599 1
+test/cbom-corpus/cases/js-nist-digests/files/transport.js
+  s_ba44fc66fe0e57::t_c1876e825b9cd7 1-23
+test/cbom-corpus/cases/js-nist-keys/case.json
+  s_ba44fc66fe0e57::t_629c667ce40aaa 1-418
+test/cbom-corpus/cases/js-nist-keys/files/keys.js
+  s_ba44fc66fe0e57::t_1cd5b6b48a0f3d 1-41
+test/cbom-corpus/cases/js-nist-keys/files/package.json
+  s_ba44fc66fe0e57::t_8101ddcbf07b83 1
+test/cbom-corpus/cases/kotlin-259/case.json
+  s_ba44fc66fe0e57::t_cca631adde047f 129-140
+test/cbom-corpus/cases/php-openssl/case.json
+  s_ba44fc66fe0e57::t_8c91673d8ac3fd 154
+test/cbom-corpus/cases/planted-code-node/case.json
+  s_ba44fc66fe0e57::t_ff19d07e17b46a 223-236
+test/cbom-corpus/cases/planted-code-python/case.json
+  s_ba44fc66fe0e57::t_f9073b67de7d24 221-234
+test/cbom-corpus/cases/planted-keys-on-disk/case.json
+  s_ba44fc66fe0e57::t_7390e28436e558 203-234
+test/cbom-corpus/cases/planted-tls-hybrid-mlkem-config/case.json
+  s_ba44fc66fe0e57::t_9baef61353d117 221-240
+test/cbom-corpus/cases/py-negatives/case.json
+  s_ba44fc66fe0e57::t_6ca821c3c16fa7 30
+test/cbom-corpus/cases/py-nist-pbkdf2/case.json
+  s_ba44fc66fe0e57::t_5d18141ae359d3 1-258
+test/cbom-corpus/cases/py-nist-pbkdf2/files/pyca.py
+  s_ba44fc66fe0e57::t_b5a0de22102aea 1-19
+test/cbom-corpus/cases/py-nist-pbkdf2/files/stdlib.py
+  s_ba44fc66fe0e57::t_a98281dfa4e53c 1-15
+test/cbom-corpus/cases/ruby-openssl/case.json
+  s_ba44fc66fe0e57::t_92e5291fe8d434 154
+test/cbom-corpus/cases/rust-261/case.json
+  s_ba44fc66fe0e57::t_3d796e8feb7082 197-202
+test/cbom-corpus/cases/scala-jca/case.json
+  s_ba44fc66fe0e57::t_1927f6fb890042 138
+test/cbom-corpus/cases/ssh-5093/case.json
+  s_ba44fc66fe0e57::t_22057db960a92a 211-222
+test/cbom-corpus/cases/ssh-certs/case.json
+  s_ba44fc66fe0e57::t_f06ef44158f4d4 1015-1094
+test/cbom-corpus/cases/swift-cryptokit/case.json
+  s_ba44fc66fe0e57::t_e03e6164ae1dcf 152
+test/cbom-corpus/cases/ts-primitives/case.json
+  s_ba44fc66fe0e57::t_4e0c007d2673e5 75
+test/cbom-corpus/lib/cases.poku.js
+  s_ba44fc66fe0e57::t_31ed649e72c06a 50-55
+test/cbom-corpus/lib/match.js
+  s_ba44fc66fe0e57::t_3ec440a45ca51c 20-21,150-159,194-203
+test/cbom-corpus/lib/match.poku.js
+  s_ba44fc66fe0e57::t_6df20e552a1231 4,139-147,204-230
+test/cbom-corpus/lib/names.js
+  s_ba44fc66fe0e57::t_d122e6585e5ef9 22-25,42-44,55-57
+test/cbom-corpus/lib/normalize.js
+  s_ba44fc66fe0e57::t_8d664e7436b086 186-189,202-213,274-291,347
+test/cbom-corpus/lib/normalize.poku.js
+  s_ba44fc66fe0e57::t_156f8802c97251 154-184,243-264
+test/cbom-corpus/run.js
+  s_ba44fc66fe0e57::t_e1448e114ba044 74-78,87-95,97-102,196,286,304
+test/data/nist-crypto-transitions/.gitattributes
+  s_ba44fc66fe0e57::t_1e3fea7fb050b0 1-2
+test/data/nist-crypto-transitions/README.md
+  s_ba44fc66fe0e57::t_1cf893854b6f12 1-23
+test/data/nist-crypto-transitions/crypto-status.csv
+  s_ba44fc66fe0e57::t_bffb0f5087bdb1 1-197
+test/repotests/cbom-js-smoke/expected/default.json
+  s_ba44fc66fe0e57::t_2cc4d717be7afe 125,132,142,163,379
+types/lib/core/certificateTime.d.ts
+  s_ba44fc66fe0e57::t_a49cde66c74888 1-16
+types/lib/core/certificateTime.d.ts.map
+  s_ba44fc66fe0e57::t_1a208508995707 1
+types/lib/ecosystems/scalasem.d.ts.map
+  s_ba44fc66fe0e57::t_ee51039063b0e1 1
+types/lib/inventory/analyzer.d.ts.map
+  s_ba44fc66fe0e57::t_6714e8d9daaaf5 1
+types/lib/inventory/auditCategories.d.ts
+  s_ba44fc66fe0e57::t_b0a0d802ad7cdd 12-16
+types/lib/inventory/auditCategories.d.ts.map
+  s_ba44fc66fe0e57::t_393b7b5346f9b1 1
+types/lib/inventory/cbomutils.d.ts.map
+  s_ba44fc66fe0e57::t_b94babf6eb8747 1
+types/lib/inventory/display.d.ts
+  s_ba44fc66fe0e57::t_b782bc18f35ee7 273
+types/lib/inventory/jcaAlgorithms.d.ts
+  s_ba44fc66fe0e57::t_d735f2c2309fa5 9,14
+types/lib/inventory/jcaAlgorithms.d.ts.map
+  s_ba44fc66fe0e57::t_9aa62f3bda08c8 1
+types/lib/inventory/pqcMigration.d.ts
+  s_ba44fc66fe0e57::t_82409c073cf5e3 2,4-12,29-38,41,45-58,79-80,115-117,126-127,134,165-166,179-180,182-185,189,219-229,251-292
+types/lib/inventory/pqcMigration.d.ts.map
+  s_ba44fc66fe0e57::t_4a708e6f50388a 1
+types/lib/inventory/pqcView.d.ts
+  s_ba44fc66fe0e57::t_1fe883912ab22e 11,35-36,51-53
+types/lib/inventory/pqcView.d.ts.map
+  s_ba44fc66fe0e57::t_9ef0b368cbdf07 1
+types/lib/inventory/pythonCrypto.d.ts.map
+  s_ba44fc66fe0e57::t_7ac040dafbae95 1
+types/lib/inventory/statedTlsGroups.d.ts
+  s_ba44fc66fe0e57::t_559408ea4fa752 59
+types/lib/inventory/swiftCrypto.d.ts.map
+  s_ba44fc66fe0e57::t_87096da8e5c7aa 1
+types/lib/inventory/tlsGroupConfig.d.ts
+  s_ba44fc66fe0e57::t_f1751546e6090a 273-280
+types/lib/inventory/tlsGroupConfig.d.ts.map
+  s_ba44fc66fe0e57::t_8dc1b95828cf27 1
+types/lib/inventory/unregisteredAlgorithms.d.ts.map
+  s_ba44fc66fe0e57::t_015bc4aa01684f 1
+types/lib/stages/postgen/ruleEngine.d.ts
+  s_ba44fc66fe0e57::t_ed10879a672cc9 6-7
+types/lib/stages/postgen/ruleEngine.d.ts.map
+  s_ba44fc66fe0e57::t_7a9f70399dd378 1
+types/lib/validator/cbomInvariants.d.ts.map
+  s_ba44fc66fe0e57::t_4fd4f605ef3579 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "4b665218572bdb5e00981c0a0d58721cf52a4791",
+  "prompts": {},
+  "sessions": {
+    "s_ba44fc66fe0e57": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a2bf2f31-7be2-4ca8-8e04-abe412c239db",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
