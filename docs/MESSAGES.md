@@ -1395,6 +1395,14 @@ A firmware image could not be linked to this host: {reason}
 
 **What to do:** Pass BOMs of cdxgen -t firmware to --firmware-image-boms, from update capsules for this device.
 
+## CDX1919
+
+Source and binary analysis, warning.
+
+cargo changed {file} during the scan, and the file could not be put back.
+
+**What to do:** Check that the current user can write to it, and restore it from version control.
+
 ## CDX1950
 
 Source and binary analysis, warning.
