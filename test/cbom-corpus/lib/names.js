@@ -19,6 +19,10 @@ const CURVES = new Map([
   ["SECP521R1", "P521"],
   ["NISTP521", "P521"],
   ["NIST/P521", "P521"],
+  ["K409", "K409"],
+  ["SECT409K1", "K409"],
+  ["NISTK409", "K409"],
+  ["SECG/SECT409K1", "K409"],
   ["SECP256K1", "SECP256K1"],
   ["SECG/SECP256K1", "SECP256K1"],
   ["X25519", "CURVE25519"],
@@ -35,6 +39,9 @@ const CURVES = new Map([
 
 // Alternative spellings of one signature or group name.
 const ALIASES = new Map([
+  ["SHA1RSA", "RSASHA1"],
+  ["SHA1WITHRSA", "RSASHA1"],
+  ["SHA1WITHRSAENCRYPTION", "RSASHA1"],
   ["SHA256RSA", "RSASHA256"],
   ["SHA256WITHRSA", "RSASHA256"],
   ["SHA256WITHRSAENCRYPTION", "RSASHA256"],
@@ -45,6 +52,9 @@ const ALIASES = new Map([
   ["ECDSAWITHSHA256", "ECDSASHA256"],
   ["ECDSAWITHSHA384", "ECDSASHA384"],
   ["ECDSAWITHSHA512", "ECDSASHA512"],
+  ["ECSECT409K1", "ECK409"],
+  ["ECDSASECT409K1", "ECDSAK409"],
+  ["ECDHSECT409K1", "ECDHK409"],
 ]);
 
 const squash = (value) =>

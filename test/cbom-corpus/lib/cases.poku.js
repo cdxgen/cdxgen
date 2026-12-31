@@ -47,6 +47,12 @@ await describe("the cases", () => {
         for (const id of rule.labels.filter((entry) => !ids.has(entry))) {
           problems.push(`${testCase.id}: a rule names no label ${id}`);
         }
+        if (
+          rule.rule.startsWith("CBS-") &&
+          !testCase.securityRules?.includes(rule.rule)
+        ) {
+          problems.push(`${testCase.id}: ${rule.rule} is not in securityRules`);
+        }
       }
     }
     assert.deepStrictEqual(problems, []);

@@ -37,6 +37,78 @@
       "reason": "The algorithms derived from a cipher suite leave out its authentication algorithm."
     },
     {
+      "case": "cfg-nist-sshd",
+      "variant": "default",
+      "type": "partial",
+      "key": "cipher-aes256-gcm",
+      "detail": "line: expected 3, found 2",
+      "reason": "A protocol component has one source line, that of its first directive."
+    },
+    {
+      "case": "cfg-nist-sshd",
+      "variant": "default",
+      "type": "partial",
+      "key": "hostkey-ecdsa-sha2-nistp256",
+      "detail": "line: expected 5, found 2",
+      "reason": "A protocol component has one source line, that of its first directive."
+    },
+    {
+      "case": "cfg-nist-sshd",
+      "variant": "default",
+      "type": "partial",
+      "key": "hostkey-rsa-sha2-512",
+      "detail": "line: expected 5, found 2",
+      "reason": "A protocol component has one source line, that of its first directive."
+    },
+    {
+      "case": "cfg-nist-sshd",
+      "variant": "default",
+      "type": "partial",
+      "key": "mac-hmac-sha2-512-etm",
+      "detail": "line: expected 4, found 2",
+      "reason": "A protocol component has one source line, that of its first directive."
+    },
+    {
+      "case": "cfg-nist-strongswan",
+      "variant": "default",
+      "type": "partial",
+      "key": "esp-hybrid",
+      "detail": "line: expected 7, found 4",
+      "reason": "A protocol component has one source line, that of its first proposal."
+    },
+    {
+      "case": "cfg-nist-strongswan",
+      "variant": "default",
+      "type": "partial",
+      "key": "esp-libreswan",
+      "detail": "line: expected 4, found 3",
+      "reason": "A protocol component has one source line, that of its first proposal."
+    },
+    {
+      "case": "cfg-nist-strongswan",
+      "variant": "default",
+      "type": "partial",
+      "key": "esp-modp1536",
+      "detail": "line: expected 4, found 3",
+      "reason": "A protocol component has one source line, that of its first proposal."
+    },
+    {
+      "case": "cfg-nist-strongswan",
+      "variant": "default",
+      "type": "partial",
+      "key": "esp-modp2048",
+      "detail": "line: expected 7, found 4",
+      "reason": "A protocol component has one source line, that of its first proposal."
+    },
+    {
+      "case": "cfg-nist-strongswan",
+      "variant": "default",
+      "type": "partial",
+      "key": "esp-modp2048s256",
+      "detail": "line: expected 4, found 3",
+      "reason": "A protocol component has one source line, that of its first proposal."
+    },
+    {
       "case": "cfg-openvpn",
       "variant": "default",
       "type": "missed",
@@ -177,6 +249,14 @@
       "type": "missed",
       "key": "key-private-rsa-3072-program-cs-22",
       "reason": "dosai 5.1.0 reports no key material for a key that a framework call generates."
+    },
+    {
+      "case": "csharp-bcl",
+      "variant": "default",
+      "type": "partial",
+      "key": "alg-pbkdf2-program-cs-26",
+      "detail": "name: expected PBKDF2SHA512, found PBKDF2",
+      "reason": "dosai 5.1.0 names the derivation PBKDF2 and lists SHA-512 as an asset of its own; only the code text of its report ties the two together, and cdxgen does not read the hash from it."
     },
     {
       "case": "csharp-bcl",
@@ -357,6 +437,13 @@
       "key": "alg-hmac-sha-256-main-go-25",
       "detail": "name: expected HMACSHA256, found HMAC; oid: expected 1.2.840.113549.2.9, found none",
       "reason": "golem 4.7.2 names HMAC without the hash when the hash is a function value, so only one unnamed HMAC is at the line."
+    },
+    {
+      "case": "go-source",
+      "variant": "default",
+      "type": "rule-missed",
+      "key": "PQC-014|alg-hmac-sha-1-main-go-17",
+      "reason": "golem names the HMAC without its hash, which reaches hmac.New as a parameter, so the HMAC asset does not say that it runs on SHA-1."
     },
     {
       "case": "go-source",

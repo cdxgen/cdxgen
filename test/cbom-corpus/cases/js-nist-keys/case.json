@@ -1,0 +1,418 @@
+{
+  "id": "js-nist-keys",
+  "title": "Key pairs on each NIST transition schedule, in Node.js",
+  "types": [
+    "js"
+  ],
+  "producers": [
+    "js"
+  ],
+  "truth": "Node.js crypto documentation and crypto.getCurves(); node runs every function. sect409k1 is K-409 in SP 800-186. The transitions follow the NIST Cryptographic Algorithm Transitions page, https://csrc.nist.gov/projects/crypto-transitions/timelines, as updated on December 30, 2026.",
+  "requires": [
+    "atom"
+  ],
+  "labels": [
+    {
+      "id": "alg-ec-p256",
+      "kind": "algorithm",
+      "name": "EC-P256",
+      "file": "keys.js",
+      "line": 6,
+      "oid": "1.2.840.10045.2.1",
+      "curve": "P256",
+      "function": [
+        "keygen"
+      ],
+      "quantumVulnerable": true,
+      "transition": {
+        "status": "deprecated",
+        "disallowedAfter": "2027"
+      }
+    },
+    {
+      "id": "key-private-ec-p256",
+      "kind": "key",
+      "name": "EC-P256",
+      "file": "keys.js",
+      "line": 6,
+      "keyType": "private",
+      "curve": "P256",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "key-public-ec-p256",
+      "kind": "key",
+      "name": "EC-P256",
+      "file": "keys.js",
+      "line": 6,
+      "keyType": "public",
+      "curve": "P256",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "alg-ec-p384",
+      "kind": "algorithm",
+      "name": "EC-P384",
+      "file": "keys.js",
+      "line": 10,
+      "oid": "1.2.840.10045.2.1",
+      "curve": "P384",
+      "function": [
+        "keygen"
+      ],
+      "quantumVulnerable": true,
+      "transition": {
+        "status": "acceptable",
+        "deprecatedAfter": "2028",
+        "disallowedAfter": "2032"
+      }
+    },
+    {
+      "id": "key-private-ec-p384",
+      "kind": "key",
+      "name": "EC-P384",
+      "file": "keys.js",
+      "line": 10,
+      "keyType": "private",
+      "curve": "P384",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "key-public-ec-p384",
+      "kind": "key",
+      "name": "EC-P384",
+      "file": "keys.js",
+      "line": 10,
+      "keyType": "public",
+      "curve": "P384",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "alg-ec-k409",
+      "kind": "algorithm",
+      "name": "EC-K409",
+      "file": "keys.js",
+      "line": 14,
+      "oid": "1.2.840.10045.2.1",
+      "curve": "K-409",
+      "function": [
+        "keygen"
+      ],
+      "quantumVulnerable": true,
+      "transition": {
+        "status": "deprecated",
+        "disallowedAfter": "2032"
+      }
+    },
+    {
+      "id": "key-private-ec-k409",
+      "kind": "key",
+      "name": "EC-K409",
+      "file": "keys.js",
+      "line": 14,
+      "keyType": "private",
+      "curve": "K-409",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "key-public-ec-k409",
+      "kind": "key",
+      "name": "EC-K409",
+      "file": "keys.js",
+      "line": 14,
+      "keyType": "public",
+      "curve": "K-409",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "alg-ed25519",
+      "kind": "algorithm",
+      "name": "Ed25519",
+      "file": "keys.js",
+      "line": 18,
+      "oid": "1.3.101.112",
+      "curve": "Ed25519",
+      "function": [
+        "keygen"
+      ],
+      "quantumVulnerable": true,
+      "transition": {
+        "status": "deprecated",
+        "disallowedAfter": "2027"
+      }
+    },
+    {
+      "id": "key-private-ed25519",
+      "kind": "key",
+      "name": "Ed25519",
+      "file": "keys.js",
+      "line": 18,
+      "keyType": "private",
+      "curve": "Ed25519",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "key-public-ed25519",
+      "kind": "key",
+      "name": "Ed25519",
+      "file": "keys.js",
+      "line": 18,
+      "keyType": "public",
+      "curve": "Ed25519",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "alg-ed448",
+      "kind": "algorithm",
+      "name": "Ed448",
+      "file": "keys.js",
+      "line": 22,
+      "oid": "1.3.101.113",
+      "curve": "Ed448",
+      "function": [
+        "keygen"
+      ],
+      "quantumVulnerable": true,
+      "transition": {
+        "status": "acceptable",
+        "deprecatedAfter": "2028",
+        "disallowedAfter": "2032"
+      }
+    },
+    {
+      "id": "key-private-ed448",
+      "kind": "key",
+      "name": "Ed448",
+      "file": "keys.js",
+      "line": 22,
+      "keyType": "private",
+      "curve": "Ed448",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "key-public-ed448",
+      "kind": "key",
+      "name": "Ed448",
+      "file": "keys.js",
+      "line": 22,
+      "keyType": "public",
+      "curve": "Ed448",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "alg-x25519",
+      "kind": "algorithm",
+      "name": "X25519",
+      "file": "keys.js",
+      "line": 26,
+      "oid": "1.3.101.110",
+      "curve": "X25519",
+      "function": [
+        "keygen"
+      ],
+      "quantumVulnerable": true,
+      "transition": {
+        "status": "disallowed"
+      },
+      "note": "The page names no curve. It disallows elliptic-curve Diffie-Hellman that does not conform to SP 800-56A, and the FIPS 140-3 Implementation Guidance (IG C.K) says that X25519 does not."
+    },
+    {
+      "id": "key-private-x25519",
+      "kind": "key",
+      "name": "X25519",
+      "file": "keys.js",
+      "line": 26,
+      "keyType": "private",
+      "curve": "X25519",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "key-public-x25519",
+      "kind": "key",
+      "name": "X25519",
+      "file": "keys.js",
+      "line": 26,
+      "keyType": "public",
+      "curve": "X25519",
+      "quantumVulnerable": true
+    },
+    {
+      "id": "alg-rsa-2048",
+      "kind": "algorithm",
+      "name": "RSA-2048",
+      "file": "keys.js",
+      "line": 30,
+      "oid": "1.2.840.113549.1.1.1",
+      "parameterSet": "2048",
+      "function": [
+        "keygen"
+      ],
+      "quantumVulnerable": true,
+      "transition": {
+        "status": "acceptable",
+        "deprecatedAfter": "2028",
+        "disallowedAfter": "2032"
+      }
+    },
+    {
+      "id": "key-private-rsa-2048",
+      "kind": "key",
+      "name": "RSA-2048",
+      "file": "keys.js",
+      "line": 30,
+      "keyType": "private",
+      "size": 2048,
+      "quantumVulnerable": true
+    },
+    {
+      "id": "key-public-rsa-2048",
+      "kind": "key",
+      "name": "RSA-2048",
+      "file": "keys.js",
+      "line": 30,
+      "keyType": "public",
+      "size": 2048,
+      "quantumVulnerable": true
+    }
+  ],
+  "rules": [
+    {
+      "rule": "PQC-013",
+      "labels": [
+        "alg-ec-p256"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-ec-p256"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "key-private-ec-p256"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "key-public-ec-p256"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-ec-k409"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "key-private-ec-k409"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "key-public-ec-k409"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-013",
+      "labels": [
+        "alg-ed25519"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-ed25519"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "key-private-ed25519"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "key-public-ed25519"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-ed448"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "key-private-ed448"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "key-public-ed448"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-015",
+      "labels": [
+        "alg-x25519"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-x25519"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "key-private-x25519"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "key-public-x25519"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "alg-rsa-2048"
+      ]
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "key-private-rsa-2048"
+      ],
+      "optional": true
+    },
+    {
+      "rule": "PQC-010",
+      "labels": [
+        "key-public-rsa-2048"
+      ],
+      "optional": true
+    }
+  ]
+}

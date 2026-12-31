@@ -56,7 +56,7 @@ export declare function algorithmGroupKeys(component: Object): string[];
 /**
  * Write what each protocol asset states in its tlsGroups. Every property is
  * removed first and computed again, on every component, so a BOM cannot
- * hand-write its own result. Runs after the IR 8547 classes and the
+ * hand-write its own result. Runs after the migration classes and the
  * hybrid-constituent marks are on the algorithm components: a classical group
  * an algorithm component already reports is left out of vulnerableGroups, so
  * one use is not reported twice.

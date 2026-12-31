@@ -6,10 +6,11 @@
  * means.
  *
  * @param {string} name a JCA algorithm or transformation name
- * @returns {{name?: string, oid?: string}|undefined} identity context
+ * @returns {{name?: string, oid?: string, parameterSet?: string}|undefined} identity context
  */
 export declare function jcaAlgorithmContext(name: string): {
     name?: string;
     oid?: string;
+    parameterSet?: string;
 } | undefined;
 //# sourceMappingURL=jcaAlgorithms.d.ts.map

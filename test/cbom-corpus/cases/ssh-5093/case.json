@@ -208,6 +208,18 @@
       "labels": [
         "alg-mldsa65-root-ssh-authorized-keys"
       ]
+    },
+    {
+      "rule": "PQC-013",
+      "labels": [
+        "alg-ed25519-home-builder-ssh-known-hosts"
+      ]
+    },
+    {
+      "rule": "PQC-013",
+      "labels": [
+        "alg-ecdsa-home-builder-ssh-known-hosts"
+      ]
     }
   ]
 }

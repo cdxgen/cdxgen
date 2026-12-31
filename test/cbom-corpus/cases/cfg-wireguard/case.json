@@ -106,6 +106,12 @@
         "alg-blake2s-wireguard-wg0-conf"
       ],
       "optional": true
+    },
+    {
+      "rule": "PQC-015",
+      "labels": [
+        "alg-x25519-wireguard-wg0-conf"
+      ]
     }
   ]
 }

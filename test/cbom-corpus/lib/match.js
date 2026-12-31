@@ -17,8 +17,8 @@ import {
  * say what the key is for (id-ecPublicKey), so ECDSA and ECDH name it too.
  */
 function findingName(labelName, name) {
-  return canonicalName(labelName).startsWith("ECP")
-    ? canonicalName(name).replace(/^(ECDSA|ECDH)(?=P|SECP)/u, "EC")
+  return /^EC(?:P|[KB]\d)/u.test(canonicalName(labelName))
+    ? canonicalName(name).replace(/^(ECDSA|ECDH)(?=P|SECP|[KB]\d)/u, "EC")
     : canonicalName(name);
 }
 
@@ -147,6 +147,16 @@ const namesEntry = (entry, frame) =>
     frame.file === entry.file ||
     Boolean(frame.file?.endsWith(`/${entry.file}`)));
 
+/** A transition in words: the status, then the years it changes after. */
+function transitionText(transition) {
+  return [
+    transition.status ?? "no status",
+    ...["deprecatedAfter", "disallowedAfter"]
+      .filter((field) => transition[field] !== undefined)
+      .map((field) => `${field} ${transition[field]}`),
+  ].join(", ");
+}
+
 /**
  * The optional facts a label states, each judged on the finding that took the
  * label. They are scored apart from the asset, so they never change a match.
@@ -179,6 +189,16 @@ export function factsOf(label, finding) {
       expected: [name, file].filter(Boolean).join(" in "),
       found: frames.length ? `frames of ${names.join(", ")}` : undefined,
       correct: frames.some((frame) => namesEntry(label.callstack, frame)),
+    });
+  }
+  if (label.transition) {
+    const expected = transitionText(label.transition);
+    const found = finding?.transition && transitionText(finding.transition);
+    facts.push({
+      fact: "transition",
+      expected,
+      found,
+      correct: found === expected,
     });
   }
   return facts;

@@ -200,6 +200,38 @@
         "alg-ecdsa-sha384-srv-app-keys-ec-p256-crt"
       ],
       "optional": true
+    },
+    {
+      "rule": "PQC-013",
+      "labels": [
+        "alg-ec-p256-srv-app-keys-ec-p256-pk8-pem"
+      ]
+    },
+    {
+      "rule": "PQC-013",
+      "labels": [
+        "alg-ec-p256-srv-app-keys-ec-p256-sec1-pem"
+      ]
+    },
+    {
+      "rule": "PQC-013",
+      "labels": [
+        "alg-ed25519-srv-app-keys-ed25519-pem"
+      ]
+    },
+    {
+      "rule": "PQC-013",
+      "labels": [
+        "alg-ec-p256-srv-app-keys-ec-p256-crt"
+      ]
+    },
+    {
+      "rule": "PQC-013",
+      "labels": [
+        "alg-ecdsa-sha384-srv-app-keys-ec-p256-crt"
+      ],
+      "optional": true,
+      "note": "The BOM need not say on which curve an ECDSA signature runs; the key here is P-256."
     }
   ]
 }

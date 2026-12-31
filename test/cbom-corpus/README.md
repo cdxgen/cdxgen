@@ -90,6 +90,10 @@ keytool, ssh-keygen), never from what cdxgen prints. These are the conventions:
   a finding that does is wrong.
 - `rules` lists, for each rule of `data/rules/cbom-pqc.yaml`, the assets it
   should fire on under its own description. Both policies are evaluated.
+- `securityRules` names rules of `data/rules/cbom-security.yaml` that are
+  scored for the case as well, with their assets in `rules`. The findings of the
+  other rules of that file are ignored. It is for a case about a boundary that
+  such a rule draws, such as a Diffie-Hellman group that is not weak.
 
 The names of algorithms, curves and groups are compared through the table in
 `names.js` (beside the matcher), which is separate from cdxgen's own naming on purpose.
@@ -110,7 +114,7 @@ trustinspector plugin and without it, to tell the two apart.
 
 ## Facts about one use
 
-An algorithm label can state two more things. They are scored apart, so they
+An algorithm label can state three more things. They are scored apart, so they
 change neither the match of the asset nor its recall and precision, and a label
 without them is not scored.
 
@@ -125,12 +129,19 @@ without them is not scored.
   `computed-member` as conditional.
 - `callstack` is an object with the entry `function`, its `file`, or both. One
   frame of `evidence.callstack.frames` of the component must name them.
+- `transition` is an object with the `status` that NIST gives the algorithm for
+  new protection (`disallowed`, `deprecated` or `acceptable`) and, where NIST
+  gives them, the years `deprecatedAfter` and `disallowedAfter`. All three must
+  equal the `cdx:crypto:pqc:` properties of the same names, so a year the label
+  leaves out must not be in the BOM. Take the values from
+  https://csrc.nist.gov/projects/crypto-transitions/timelines, not from
+  cdxgen's data file.
 
 For each analyzer the report gives the recall of each fact, over the labels
 that state it, and the precision, over the matched findings that state
-anything. A fact that is missing or wrong is a baseline entry of type `source`
-or `callstack`, also when the asset itself is missed, so that an analyzer that
-starts to find the asset is not read as a new failure.
+anything. A fact that is missing or wrong is a baseline entry of type
+`source`, `callstack` or `transition`, also when the asset itself is missed, so
+that an analyzer that starts to find the asset is not read as a new failure.
 
 ## Baseline
 
