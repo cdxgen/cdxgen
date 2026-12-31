@@ -1014,6 +1014,8 @@ A bonus of this mode is that the resulting SBOM would have a property called `in
 
 Android libraries published as `.aar` files are read too. Their class names come from `classes.jar` and every jar under `libs/` inside the `.aar`, and the hashes are those of the `.aar` file itself. Each inner jar is copied to a temporary file to be read, so a dry run lists no class names for an `.aar`.
 
+A `--deep` or `--resolve-class` scan of a Maven project gets the same property. In a project of several modules that was not installed with `mvn install`, Maven cannot copy the dependencies of a module that uses another one. cdxgen then reads the jars Maven did copy, and the others from the local Maven repository, where Maven has downloaded them. The modules themselves have no class names until they are built, and a message says how many jars were read when one of a library is missing.
+
 ### Generate evidence of usage
 
 After generating an SBOM from a cache, you can look for evidence of direct usage with evinse.
