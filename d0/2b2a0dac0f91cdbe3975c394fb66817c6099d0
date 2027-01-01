@@ -1,0 +1,45 @@
+lib/ecosystems/goModules.js
+  s_e2efdd49f2b559::t_c3024d164ec7be 83-140
+types/lib/ecosystems/goModules.d.ts
+  s_e2efdd49f2b559::t_a48bcb36637f4d 25-31
+  s_e2efdd49f2b559::t_f394feed769e97 24
+lib/cli/goVendoredScopes.poku.js
+  s_e2efdd49f2b559::t_16b073257b8b2a 269-274,276-342
+  s_e2efdd49f2b559::t_48c8c0c26c5e48 275
+docs/ADVANCED.md
+  s_e2efdd49f2b559::t_f9a624056b17f2 316-317
+docs/GO_EVINSE_GOLEM.md
+  s_e2efdd49f2b559::t_44153c2a3da6bd 84-85
+lib/ecosystems/goModules.poku.js
+  s_e2efdd49f2b559::t_c46e00747cfce2 7-11,95-130
+types/lib/cli/nativeBom.d.ts.map
+  s_e2efdd49f2b559::t_e6de811dad3c91 1
+types/lib/ecosystems/goModules.d.ts.map
+  s_e2efdd49f2b559::t_1df96660d5f615 1
+lib/cli/nativeBom.js
+  s_cf66ed0b7bd55f::t_283b5472a8b01a 78,581-595,963,1108-1116,1134,1137,1184,1186-1187,1190
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "d02b2a0dac0f91cdbe3975c394fb66817c6099d0",
+  "prompts": {},
+  "sessions": {
+    "s_cf66ed0b7bd55f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-a6919d36b2ee0aa34",
+        "model": "unknown"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    },
+    "s_e2efdd49f2b559": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "37b9288b-9568-4149-9642-87554adec5cf",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
