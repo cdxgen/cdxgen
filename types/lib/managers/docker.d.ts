@@ -1,5 +1,6 @@
 import "../core/directoryOrder.js";
 import { Buffer } from "node:buffer";
+import { LayerFiles } from "./imageFiles.js";
 /** True when the current operating system is Windows. */
 export declare const isWin: boolean;
 /**
@@ -254,6 +255,10 @@ export type LayerTreeFacts = {
         sha1: string;
         sha256: string;
     } | undefined>;
+    /**
+     * Files that are not extracted
+     */
+    layerFiles: LayerFiles;
 };
 /**
  * Parse a Docker/containerd manifest file and extract all image layers into a
