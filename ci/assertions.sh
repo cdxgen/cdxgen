@@ -34,11 +34,12 @@ assert_container_audit_bom() {
 
 container_file_inventory_signature() {
   local bom_file="$1"
-  jq -c '{
+  # A file in the provides of a package is not an unpackaged one.
+  jq -c '([.dependencies[]?.provides[]? | {key: ., value: true}] | from_entries) as $provided | {
     metadataExecutableCount: (([.metadata.properties[]? | select(.name == "cdx:container:unpackagedExecutableCount") | (.value | tonumber?)] | first) // 0),
     metadataSharedLibraryCount: (([.metadata.properties[]? | select(.name == "cdx:container:unpackagedSharedLibraryCount") | (.value | tonumber?)] | first) // 0),
-    actualExecutableCount: (([.components[]? | select(.type == "file" and ((.properties // []) | any(.name == "internal:is_executable" and .value == "true")))]) | length),
-    actualSharedLibraryCount: (([.components[]? | select(.type == "file" and ((.properties // []) | any(.name == "internal:is_shared_library" and .value == "true")))]) | length)
+    actualExecutableCount: (([.components[]? | select(.type == "file" and ((.properties // []) | any(.name == "internal:is_executable" and .value == "true")) and ($provided[."bom-ref" // ""] | not))]) | length),
+    actualSharedLibraryCount: (([.components[]? | select(.type == "file" and ((.properties // []) | any(.name == "internal:is_shared_library" and .value == "true")) and ($provided[."bom-ref" // ""] | not))]) | length)
   }' "$bom_file"
 }
 
