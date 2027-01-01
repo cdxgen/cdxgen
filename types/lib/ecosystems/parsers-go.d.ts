@@ -164,6 +164,18 @@ export declare function parseGoModuleDirs(data: string): {
     }[];
 };
 /**
+ * The replace directives of a go.mod or go.work file that put a module version
+ * in the place of a module.
+ *
+ * @param {string} data Contents of a go.mod or go.work file
+ * @returns {{path: string, newPath: string}[]} The path of each replaced module
+ *   and of its replacement
+ */
+export declare function parseGoModuleReplacements(data: string): {
+    path: string;
+    newPath: string;
+}[];
+/**
  * Parses a Go modules text file (e.g. vendor/modules.txt) and returns a list of
  * Go package components. Cross-references the go.sum map for integrity hashes,
  * whose availability decides the confidence.

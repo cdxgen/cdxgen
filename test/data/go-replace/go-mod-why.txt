@@ -46,6 +46,10 @@ github.com/klauspost/compress/gzip
 example.com/app
 github.com/mholt/archiver/v3
 github.com/klauspost/pgzip
+=== github.com/mholt/archiver/v3
+# github.com/mholt/archiver/v3
+example.com/app
+github.com/mholt/archiver/v3
 === github.com/moby/term
 # github.com/moby/term
 example.com/app
