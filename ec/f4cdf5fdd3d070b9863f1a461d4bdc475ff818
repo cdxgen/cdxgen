@@ -1,0 +1,25 @@
+lib/stages/postgen/postgen.poku.js
+  s_e2efdd49f2b559::t_4aee5a030cc2e1 2674-2720
+  s_e2efdd49f2b559::t_f18722ab03f754 8
+lib/core/rootfsLinks.js
+  s_e2efdd49f2b559::t_f89726b16cf1ea 124
+  s_e2efdd49f2b559::t_f69e14c137824b 125-143
+lib/stages/postgen/postgen.js
+  s_e2efdd49f2b559::t_752dde18ae5806 26,175-176,178-182,187-188
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "ecf4cdf5fdd3d070b9863f1a461d4bdc475ff818",
+  "prompts": {},
+  "sessions": {
+    "s_e2efdd49f2b559": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "37b9288b-9568-4149-9642-87554adec5cf",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
