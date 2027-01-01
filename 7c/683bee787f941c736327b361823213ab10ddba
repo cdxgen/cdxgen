@@ -1,0 +1,29 @@
+contrib/generate-license-data.py
+  s_e2efdd49f2b559::t_5c87edac75bad1 6,14-15,17-31,50-165,167-174,234,272-273
+data/license-aliases.json
+  s_e2efdd49f2b559::t_3a5b0c94416bf1 136,193,295-296,307-309,374,383,781,860,901,1043,1084,1099-1100,1117-1118,1160,1164,1245-1246,1251,1385,1457,1510,1533-1534,1650,1659-1660
+data/license-deprecations.json
+  s_e2efdd49f2b559::t_0aa9bc499c482f 28-29,32-35,44-45,50-51,54-57,60-61,66-67,72-73,76-79,84-87,90-91,94-103,110-111,118-119,122-123,134-135,138-141,144-145,148-151,156-157,162-167,176-177,182-183,188-191,194-195,198-199,202-207,210-211,218-221,228-235,238-241,250-251,258-259,266-269,272-273,278-279,282-285,288-289,292-299,301-307
+lib/inventory/licenseEnhancer.poku.js
+  s_e2efdd49f2b559::t_c219d6bded5ef2 7,687-739
+lib/inventory/spdxExpression.js
+  s_e2efdd49f2b559::t_514d349b10d69e 447-455
+lib/inventory/spdxExpression.poku.js
+  s_e2efdd49f2b559::t_4d12e8fded3b76 142
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "7c683bee787f941c736327b361823213ab10ddba",
+  "prompts": {},
+  "sessions": {
+    "s_e2efdd49f2b559": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "37b9288b-9568-4149-9642-87554adec5cf",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
