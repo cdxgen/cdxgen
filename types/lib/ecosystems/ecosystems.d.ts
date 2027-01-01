@@ -344,6 +344,23 @@ export declare function getDartMetadata(pkgList: any[], options?: {
  */
 export declare function normalizeCargoIntegrity(integrity: string): string | undefined;
 /**
+ * The Maven coordinates that an archive states without a Maven descriptor: in
+ * the manifest title the Nebula plugins for Gradle write, or in the file name
+ * of a library in a Quarkus application, `<groupId>.<artifactId>-<version>.jar`.
+ * The same file name elsewhere can belong to an artifact with dots in its name.
+ *
+ * @param {Object} jarMetadata Parsed manifest
+ * @param {string} jarFile Path of the archive in the scanned tree
+ * @returns {{group: string, name: string, version: string, classifier?: string, technique: string}|undefined}
+ */
+export declare function statedJarCoordinates(jarMetadata: Object, jarFile: string): {
+    group: string;
+    name: string;
+    version: string;
+    classifier?: string;
+    technique: string;
+} | undefined;
+/**
  * Work out the Maven coordinates of a jar without a Maven descriptor from its
  * manifest and its file name.
  *

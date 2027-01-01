@@ -43,7 +43,10 @@ export declare function hasGoFlagsBuildSettings(goflags?: string): boolean;
  * @param {string[]} goModFiles Paths of the go.mod files found below it
  * @param {Object} [options] Options
  * @param {boolean} [options.keepAll] Only order the files. Container root
- *   file systems keep projects in directories such as `/build`.
+ *   file systems keep projects in directories such as `/build`. A module of a
+ *   Go toolchain is left out when its dependencies are not in its `vendor`
+ *   directory: the toolchain ships the source of its code generators without
+ *   the modules they need.
  * @returns {string[]} The go.mod files to read, the shallowest first
  */
 export declare function selectGoModFiles(scanDir: string, goModFiles: string[], options?: {
