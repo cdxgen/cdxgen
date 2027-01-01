@@ -1,0 +1,90 @@
+[
+ {
+  "name": "bash",
+  "version": "5.2.15",
+  "arch": "x86_64",
+  "release": "2.mga9",
+  "source": "bash-5.2.15-2.mga9.src.rpm",
+  "vendor": "Mageia.Org"
+ },
+ {
+  "name": "filesystem",
+  "version": "2.1.9",
+  "arch": "x86_64",
+  "release": "36.mga9",
+  "source": "filesystem-2.1.9-36.mga9.src.rpm",
+  "vendor": "Mageia.Org"
+ },
+ {
+  "name": "glibc",
+  "version": "2.36",
+  "arch": "x86_64",
+  "epoch": "6",
+  "release": "59.mga9",
+  "source": "glibc-2.36-59.mga9.src.rpm",
+  "vendor": "Mageia.Org"
+ },
+ {
+  "name": "gpg-pubkey",
+  "version": "80420f66",
+  "arch": "(none)",
+  "release": "4d4fe123"
+ },
+ {
+  "name": "grep",
+  "version": "3.11",
+  "arch": "x86_64",
+  "release": "4.mga9",
+  "source": "grep-3.11-4.mga9.src.rpm",
+  "vendor": "Mageia.Org"
+ },
+ {
+  "name": "lib64openssl3",
+  "version": "3.0.22",
+  "arch": "x86_64",
+  "release": "1.mga9",
+  "source": "openssl-3.0.22-1.mga9.src.rpm",
+  "vendor": "Mageia.Org"
+ },
+ {
+  "name": "lib64xcrypt1",
+  "version": "4.4.33",
+  "arch": "x86_64",
+  "release": "3.mga9",
+  "source": "libxcrypt-4.4.33-3.mga9.src.rpm",
+  "vendor": "Mageia.Org"
+ },
+ {
+  "name": "libstdc++6",
+  "version": "12.3.0",
+  "arch": "x86_64",
+  "release": "3.mga9",
+  "source": "gcc-12.3.0-3.mga9.src.rpm",
+  "vendor": "Mageia.Org"
+ },
+ {
+  "name": "sed",
+  "version": "4.9",
+  "arch": "x86_64",
+  "release": "1.1.mga9",
+  "source": "sed-4.9-1.1.mga9.src.rpm",
+  "vendor": "Mageia.Org"
+ },
+ {
+  "name": "setup",
+  "version": "2.7.25",
+  "arch": "noarch",
+  "release": "2.mga9",
+  "source": "setup-2.7.25-2.mga9.src.rpm",
+  "vendor": "Mageia.Org"
+ },
+ {
+  "name": "shadow-utils",
+  "version": "4.13",
+  "arch": "x86_64",
+  "epoch": "3",
+  "release": "1.1.mga9",
+  "source": "shadow-utils-4.13-1.1.mga9.src.rpm",
+  "vendor": "Mageia.Org"
+ }
+]
