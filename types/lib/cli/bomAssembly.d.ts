@@ -31,6 +31,14 @@ export declare const createDefaultParentComponent: (path: string, type?: string,
     type: string;
 };
 /**
+ * Create the component of a container image from its inspect data.
+ *
+ * @param {object|undefined} inspectData Inspect data of the image
+ * @returns {object|undefined} Component, or undefined when the image has no
+ *   repository digest
+ */
+export declare const createImageComponent: (inspectData: object | undefined) => object | undefined;
+/**
  * Builds the parent (metadata.component) for the BOM from the
  * `--project-name`/`--project-version`/`--project-group` CLI options,
  * constructing a purl and bom-ref. Returns the caller-supplied
