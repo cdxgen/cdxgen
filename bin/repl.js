@@ -1830,6 +1830,7 @@ cdxgenRepl.defineCommand("unpackagedbins", {
     }
     const unpackagedExecutables = getUnpackagedExecutableComponents(
       interactiveBom.components,
+      interactiveBom.dependencies,
     );
     if (!unpackagedExecutables.length) {
       console.log(
@@ -1858,6 +1859,7 @@ cdxgenRepl.defineCommand("unpackagedlibs", {
     }
     const unpackagedSharedLibraries = getUnpackagedSharedLibraryComponents(
       interactiveBom.components,
+      interactiveBom.dependencies,
     );
     if (!unpackagedSharedLibraries.length) {
       console.log(
