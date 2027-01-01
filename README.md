@@ -1,6 +1,5 @@
 [![SBOM](https://img.shields.io/badge/SBOM-with_%E2%9D%A4%EF%B8%8F_by_cdxgen-FF753D)](https://github.com/cdxgen/cdxgen)
 [![AI-DECLARATION: pair](https://img.shields.io/badge/䷼%20AI--DECLARATION-pair-ffedd5?labelColor=ffedd5)](./AI-DECLARATION.md)
-[![JSR][badge-jsr]][jsr-cdxgen]
 [![NPM][badge-npm]][npmjs-cdxgen]
 [![GitHub Releases][badge-github-releases]][github-releases]
 [![NPM Downloads][badge-npm-downloads]][npmjs-cdxgen]
@@ -928,7 +927,6 @@ Copy the below block to your markdown files to show your support for cdxgen.
 [badge-github-contributors]: https://img.shields.io/github/contributors/cdxgen/cdxgen
 [badge-github-license]: https://img.shields.io/github/license/cdxgen/cdxgen
 [badge-github-releases]: https://img.shields.io/github/v/release/cdxgen/cdxgen
-[badge-jsr]: https://img.shields.io/jsr/v/%40cdxgen/cdxgen
 [badge-npm]: https://img.shields.io/npm/v/%40cdxgen%2Fcdxgen
 [badge-npm-downloads]: https://img.shields.io/npm/dy/%40cdxgen%2Fcdxgen
 [badge-swh]: https://archive.softwareheritage.org/badge/origin/https://github.com/cdxgen/cdxgen/
@@ -959,7 +957,6 @@ Copy the below block to your markdown files to show your support for cdxgen.
 [homebrew-homepage]: https://brew.sh
 [homebrew-cdxgen]: https://formulae.brew.sh/formula/cdxgen
 [winget-homepage]: https://learn.microsoft.com/en-us/windows/package-manager/winget/
-[jsr-cdxgen]: https://jsr.io/@cdxgen/cdxgen
 [librariesio]: https://libraries.io/npm/@cdxgen%2Fcdxgen
 [npmjs-cdxgen]: https://www.npmjs.com/package/@cdxgen/cdxgen
 [npmjs-cdxgen-v12]: https://www.npmjs.com/package/@cyclonedx/cdxgen

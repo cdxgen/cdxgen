@@ -9,7 +9,7 @@ was never tested against, so the order below is not a suggestion.
 | Repository | Publishes | Registry |
 | ---------- | --------- | -------- |
 | `cdxgen/cdxgen-plugins-bin` | `@cdxgen/cdxgen-plugins-bin` (bundles the `cdxrs` binary and the other plugin binaries) | npm |
-| `cdxgen/cdxgen` | `@cdxgen/cdxgen` | npm + JSR |
+| `cdxgen/cdxgen` | `@cdxgen/cdxgen` | npm |
 | `cdxgen/cdxgen` | ~30 container images | `ghcr.io/cdxgen/*` |
 | `cyclonedx/cdxgen-packages` | mirrors of those images | `ghcr.io/cyclonedx/*` |
 
@@ -19,7 +19,7 @@ was never tested against, so the order below is not a suggestion.
    resolves it at install time; releasing cdxgen first leaves a window where
    `pnpm install` fails or silently picks an older binary.
 2. **`cdxgen`** — tag `v<version>`. The `npm-release.yml` workflow publishes to
-   npm and JSR and builds every container image from the same tag.
+   npm and builds every container image from the same tag.
 3. **Mirror** — the `cyclonedx/cdxgen-packages` schedule picks the new images up
    within 12 hours, or run its workflow by hand.
 
@@ -54,16 +54,14 @@ existing install silently drops to the JS path on upgrade.
 
 ## Trusted publishing
 
-Both registries authenticate the release workflow with the GitHub Actions OIDC
-token. No npm token is stored in this repository.
+npm authenticates the release workflow with the GitHub Actions OIDC token. No
+npm token is stored in this repository. The trusted publisher is registered
+against `@cdxgen/cdxgen` for repository `cdxgen/cdxgen` and workflow
+`npm-release.yml`. The workflow filename must keep matching; a rename surfaces
+as a 403 that does not say which field is wrong.
 
-- **npm** — the trusted publisher is registered against `@cdxgen/cdxgen` for
-  repository `cdxgen/cdxgen` and workflow `npm-release.yml`. The workflow
-  filename must keep matching; a rename surfaces as a 403 that does not say
-  which field is wrong.
-- **JSR** — the package is linked to the same repository. JSR checks the
-  repository claim on the token, so any workflow in the repo with
-  `id-token: write` can publish.
+Version 14 and later are not published to JSR. The 13.x releases still are, by
+the workflow on the `release/13.x` branch.
 
 Two things in `npm-release.yml` exist specifically to keep this working, and
 both look removable if you do not know why they are there:
@@ -96,13 +94,14 @@ Tags come from `docker/metadata-action`:
 
 | Pattern | Produces |
 | ------- | -------- |
-| `type=semver,pattern={{version}}` | `13.0.0` |
-| `type=semver,pattern=v{{major}}.{{minor}}` | `v13.0` |
-| `type=semver,pattern=v{{major}}` | `v13` |
+| `type=semver,pattern={{version}}` | `14.0.0` |
+| `type=semver,pattern=v{{major}}.{{minor}}` | `v14.0` |
+| `type=semver,pattern=v{{major}}` | `v14` |
 | `type=raw,value=latest` | `latest` on any tag push |
-| `type=raw,value=master` | `master` on the default branch |
+| `type=ref,event=branch` | `master` on the default branch |
+| `type=raw,value=${{ env.MASTER_TAG }}` | `v14` on the default branch |
 
-`latest` moves on **any** tag push, so publishing a v12 patch after v13 would
+`latest` moves on **any** tag push, so publishing a v13 patch after v14 would
 move `latest` backwards. Release the older series with
 `rebuild-images-only`, or repoint `latest` afterwards.
 
@@ -112,10 +111,27 @@ master builder, so the rebuilt tag carries that builder's Ruby instead of the
 version its own Dockerfile pinned, and `:master` always reflects a master
 checkout.
 
+The language images are also built every night from master and on every push to
+a release branch. Those builds publish the major version tag set as `TAG` in
+`image-build.yml`, so `TAG` has to name the major version of its branch. Change
+it on master as soon as a release branch is made for the previous major version.
+Otherwise the nightly build puts the code of the new version under the old tag.
+
+`npm-release.yml` builds the main image and its variants from master every
+Wednesday, as `master` and as the tag set in `MASTER_TAG`, and publishes no
+package. Change `MASTER_TAG` together with `TAG`. Builds of a branch never
+publish `latest`. Once a major version is released, its major tag holds the
+release until the next weekly build of master replaces it. To keep it on
+releases only, remove the `MASTER_TAG` rules.
+
 The image catalogue is in [images/README.md](images/README.md).
 
 ## Before tagging
 
+- [ ] No run started by `rebuild-release-images.yml` is still building. It starts
+      on Saturdays at 16:00 UTC and rebuilds the last release, including its
+      major version tag and `latest`. If it finishes after the new release, it
+      moves those tags back.
 - [ ] `@cdxgen/cdxgen-plugins-bin` released and the version in `package.json`
       points at it.
 - [ ] `CDXRS_VERSION_MAJOR` matches the released binary's major.
@@ -126,8 +142,7 @@ The image catalogue is in [images/README.md](images/README.md).
 - [ ] The packed tarball installs and runs on Linux, macOS and Windows — a real
       `npm pack` install, not just CI green.
 - [ ] The Deno workflow is green. It compacts the data files with
-      `ci/compact-data-files.js` and checks the size of the JSR package, both as
-      the release job does. To repeat it locally, use a separate checkout,
+      `ci/compact-data-files.js`, as the release job does. To repeat it locally, use a separate checkout,
       because the script changes the files in place.
 - [ ] `MIGRATING-TO-V14.md` covers anything that changes component counts,
       purls, licences or audit scores.
@@ -136,8 +151,7 @@ The image catalogue is in [images/README.md](images/README.md).
 
 - [ ] `npm view @cdxgen/cdxgen dist-tags` shows the new version as `latest`.
 - [ ] `npm view @cdxgen/cdxgen dist.attestations` is non-empty.
-- [ ] JSR shows the new version.
-- [ ] `ghcr.io/cdxgen/cdxgen:v13` resolves and runs.
+- [ ] `ghcr.io/cdxgen/cdxgen:v14` resolves and runs.
 - [ ] The mirror ran, or was triggered by hand.
 - [ ] For the first release under a new name, drop any bootstrap dist-tag:
       `npm dist-tag rm @cdxgen/cdxgen placeholder`.

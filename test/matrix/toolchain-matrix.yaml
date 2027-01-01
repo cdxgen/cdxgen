@@ -32,7 +32,7 @@ cells:
 
   - id: golang-ipsw
     group: C
-    image: ghcr.io/cdxgen/cdxgen-golang:v13
+    image: ghcr.io/cdxgen/cdxgen-golang:v14
     project: ~/sandbox/ipsw
     type: go
     expect:
@@ -44,7 +44,7 @@ cells:
 
   - id: python-poetry
     group: C
-    image: ghcr.io/cdxgen/cdxgen-python:v13
+    image: ghcr.io/cdxgen/cdxgen-python:v14
     project: ~/sandbox/v13-corpus/poetry
     type: python
     expect:
@@ -56,7 +56,7 @@ cells:
 
   - id: dotnet10-eshop
     group: C
-    image: ghcr.io/cdxgen/cdxgen-ubuntu-dotnet10:v13
+    image: ghcr.io/cdxgen/cdxgen-ubuntu-dotnet10:v14
     project: ~/sandbox/v13-corpus/eShop
     type: csharp
     expect:
@@ -89,7 +89,7 @@ cells:
   # on the JDKs Gradle 8 cannot run.
   - id: java8-javaseccode
     group: A
-    image: ghcr.io/cdxgen/cdxgen-temurin-java8:v13
+    image: ghcr.io/cdxgen/cdxgen-temurin-java8:v14
     project: ~/sandbox/java-sec-code
     type: java
     expect:
@@ -101,7 +101,7 @@ cells:
 
   - id: java21-javaseccode
     group: A
-    image: ghcr.io/cdxgen/cdxgen-temurin-java21:v13
+    image: ghcr.io/cdxgen/cdxgen-temurin-java21:v14
     project: ~/sandbox/java-sec-code
     type: java
     expect:
@@ -113,7 +113,7 @@ cells:
 
   - id: java24-javaseccode
     group: A
-    image: ghcr.io/cdxgen/cdxgen-temurin-java24:v13
+    image: ghcr.io/cdxgen/cdxgen-temurin-java24:v14
     project: ~/sandbox/java-sec-code
     type: java
     expect:
@@ -125,7 +125,7 @@ cells:
 
   - id: java26-javaseccode
     group: A
-    image: ghcr.io/cdxgen/cdxgen-temurin-java26:v13
+    image: ghcr.io/cdxgen/cdxgen-temurin-java26:v14
     project: ~/sandbox/java-sec-code
     type: java
     expect:
@@ -149,7 +149,7 @@ cells:
   # empty BOM.
   - id: java8-gradlefixture
     group: A
-    image: ghcr.io/cdxgen/cdxgen-temurin-java8:v13
+    image: ghcr.io/cdxgen/cdxgen-temurin-java8:v14
     project: repo://introspect-gradle-manifest
     type: gradle
     env:
@@ -166,7 +166,7 @@ cells:
 
   - id: java24-gradlefixture
     group: A
-    image: ghcr.io/cdxgen/cdxgen-temurin-java24:v13
+    image: ghcr.io/cdxgen/cdxgen-temurin-java24:v14
     project: repo://introspect-gradle-manifest
     type: gradle
     env:
@@ -184,7 +184,7 @@ cells:
 
   - id: java26-gradlefixture
     group: A
-    image: ghcr.io/cdxgen/cdxgen-temurin-java26:v13
+    image: ghcr.io/cdxgen/cdxgen-temurin-java26:v14
     project: repo://introspect-gradle-manifest
     type: gradle
     env:
@@ -206,7 +206,7 @@ cells:
   # documented no-tree-support end of the fleet.
   - id: python36-poetry
     group: A
-    image: ghcr.io/cdxgen/cdxgen-python36:v13
+    image: ghcr.io/cdxgen/cdxgen-python36:v14
     project: ~/sandbox/v13-corpus/poetry
     type: python
     expect:
@@ -219,7 +219,7 @@ cells:
 
   - id: python311-poetry
     group: A
-    image: ghcr.io/cdxgen/cdxgen-python311:v13
+    image: ghcr.io/cdxgen/cdxgen-python311:v14
     project: ~/sandbox/v13-corpus/poetry
     type: python
     expect:
@@ -231,7 +231,7 @@ cells:
 
   - id: python313-poetry
     group: A
-    image: ghcr.io/cdxgen/cdxgen-python313:v13
+    image: ghcr.io/cdxgen/cdxgen-python313:v14
     project: ~/sandbox/v13-corpus/poetry
     type: python
     expect:
@@ -244,7 +244,7 @@ cells:
   # Node. lockfileVersion handling across the three shipped runtimes.
   - id: node24-npmsmoke
     group: A
-    image: ghcr.io/cdxgen/cdxgen-alpine-node24:v13
+    image: ghcr.io/cdxgen/cdxgen-alpine-node24:v14
     project: repo://npm-smoke
     type: js
     expect:
@@ -256,7 +256,7 @@ cells:
 
   - id: node26-npmsmoke
     group: A
-    image: ghcr.io/cdxgen/cdxgen-alpine-node26:v13
+    image: ghcr.io/cdxgen/cdxgen-alpine-node26:v14
     project: repo://npm-smoke
     type: js
     expect:
@@ -273,7 +273,7 @@ cells:
   # is the declared match.
   - id: golang123-ipsw
     group: A
-    image: ghcr.io/cdxgen/cdxgen-debian-golang123:v13
+    image: ghcr.io/cdxgen/cdxgen-debian-golang123:v14
     project: ~/sandbox/ipsw
     type: go
     expect:
@@ -292,7 +292,7 @@ cells:
 
   - id: golang126-ipsw
     group: A
-    image: ghcr.io/cdxgen/cdxgen-debian-golang126:v13
+    image: ghcr.io/cdxgen/cdxgen-debian-golang126:v14
     project: ~/sandbox/ipsw
     type: go
     expect:
@@ -309,7 +309,7 @@ cells:
   # presumed skew. The dotnet8/9 images are amd64-only, hence the platform.
   - id: dotnet8-eshop
     group: A
-    image: ghcr.io/cdxgen/cdxgen-dotnet8:v13
+    image: ghcr.io/cdxgen/cdxgen-dotnet8:v14
     platform: linux/amd64
     project: ~/sandbox/v13-corpus/eShop
     type: csharp
@@ -323,7 +323,7 @@ cells:
 
   - id: dotnet9-eshop
     group: A
-    image: ghcr.io/cdxgen/cdxgen-dotnet9:v13
+    image: ghcr.io/cdxgen/cdxgen-dotnet9:v14
     platform: linux/amd64
     project: ~/sandbox/v13-corpus/eShop
     type: csharp
@@ -340,7 +340,7 @@ cells:
   # rows must not degrade the vendored fixture. ruby25 is amd64-only.
   - id: ruby25-rubysmoke
     group: A
-    image: ghcr.io/cdxgen/cdxgen-ruby25:v13
+    image: ghcr.io/cdxgen/cdxgen-ruby25:v14
     platform: linux/amd64
     project: repo://ruby-smoke
     type: ruby
@@ -353,7 +353,7 @@ cells:
 
   - id: ruby33-rubysmoke
     group: A
-    image: ghcr.io/cdxgen/cdxgen-debian-ruby33:v13
+    image: ghcr.io/cdxgen/cdxgen-debian-ruby33:v14
     project: repo://ruby-smoke
     type: ruby
     expect:
@@ -365,7 +365,7 @@ cells:
 
   - id: ruby4-rubysmoke
     group: A
-    image: ghcr.io/cdxgen/cdxgen-debian-ruby4:v13
+    image: ghcr.io/cdxgen/cdxgen-debian-ruby4:v14
     project: repo://ruby-smoke
     type: ruby
     expect:
@@ -385,7 +385,7 @@ cells:
   # runtime and the verdict must not crash or nag.
   - id: default-pnpm
     group: B
-    image: ghcr.io/cdxgen/cdxgen:v13
+    image: ghcr.io/cdxgen/cdxgen:v14
     project: repo://pnpm-smoke
     type: js
     expect:
@@ -397,7 +397,7 @@ cells:
 
   - id: default-poetry
     group: B
-    image: ghcr.io/cdxgen/cdxgen:v13
+    image: ghcr.io/cdxgen/cdxgen:v14
     project: repo://poetry-smoke
     type: python
     expect:
@@ -409,7 +409,7 @@ cells:
 
   - id: default-cargo
     group: B
-    image: ghcr.io/cdxgen/cdxgen:v13
+    image: ghcr.io/cdxgen/cdxgen:v14
     project: repo://cargo-smoke
     type: rust
     expect:
@@ -428,7 +428,7 @@ cells:
   # the container's own deno cache instead keeps the mount read-only.
   - id: deno-pnpm
     group: B
-    image: ghcr.io/cdxgen/cdxgen-deno:v13
+    image: ghcr.io/cdxgen/cdxgen-deno:v14
     runtime: deno
     runtimeArgs:
       - --node-modules-dir=none
@@ -444,7 +444,7 @@ cells:
 
   - id: bun-pnpm
     group: B
-    image: ghcr.io/cdxgen/cdxgen-bun:v13
+    image: ghcr.io/cdxgen/cdxgen-bun:v14
     runtime: bun
     project: repo://pnpm-smoke
     type: js
@@ -479,7 +479,7 @@ cells:
   # instead of aborting before any output.
   - id: secure-maven-shipped
     group: D
-    image: ghcr.io/cdxgen/cdxgen-secure:v13
+    image: ghcr.io/cdxgen/cdxgen-secure:v14
     mountPrefix: /app
     project: repo://maven-smoke
     type: java
@@ -499,7 +499,7 @@ cells:
 
   - id: secure-maven-policy
     group: D
-    image: ghcr.io/cdxgen/cdxgen:v13
+    image: ghcr.io/cdxgen/cdxgen:v14
     project: repo://maven-smoke
     type: java
     env:
@@ -521,7 +521,7 @@ cells:
 
   - id: secure-maven-policy-nofee
     group: D
-    image: ghcr.io/cdxgen/cdxgen:v13
+    image: ghcr.io/cdxgen/cdxgen:v14
     project: repo://maven-smoke
     type: java
     env:
@@ -551,7 +551,7 @@ cells:
   # exist there. Each note records the measured master behaviour.
   - id: D-evidence-maven-offline
     group: D
-    image: ghcr.io/cdxgen/cdxgen-temurin-java21:v13
+    image: ghcr.io/cdxgen/cdxgen-temurin-java21:v14
     network: none
     project: ~/sandbox/java-sec-code
     type: java
@@ -573,7 +573,7 @@ cells:
 
   - id: D-evidence-gradle-javaskew
     group: D
-    image: ghcr.io/cdxgen/cdxgen-temurin-java8:v13
+    image: ghcr.io/cdxgen/cdxgen-temurin-java8:v14
     project: ~/sandbox/gradle-sample-app
     type: gradle
     expect:
@@ -597,7 +597,7 @@ cells:
 
   - id: D-redaction-secret
     group: D
-    image: ghcr.io/cdxgen/cdxgen:v13
+    image: ghcr.io/cdxgen/cdxgen:v14
     needsFixture: true
     project: repo://introspect-redaction-secret
     type: java
@@ -624,7 +624,7 @@ cells:
 
   - id: D-version-gradle-javaskew
     group: D
-    image: ghcr.io/cdxgen/cdxgen-temurin-java8:v13
+    image: ghcr.io/cdxgen/cdxgen-temurin-java8:v14
     project: repo://introspect-gradle-javaskew
     type: gradle
     env:
@@ -661,7 +661,7 @@ cells:
 
   - id: D-shape-maven-wrapper
     group: D
-    image: ghcr.io/cdxgen/cdxgen-temurin-java21:v13
+    image: ghcr.io/cdxgen/cdxgen-temurin-java21:v14
     project: repo://introspect-maven-wrapper
     type: java
     expect:
@@ -684,7 +684,7 @@ cells:
 
   - id: D-shape-gradle-wrapper
     group: D
-    image: ghcr.io/cdxgen/cdxgen-temurin-java8:v13
+    image: ghcr.io/cdxgen/cdxgen-temurin-java8:v14
     project: ~/sandbox/gradle-sample-app
     type: gradle
     expect:
@@ -707,7 +707,7 @@ cells:
 
   - id: D-shape-uv-lockfile
     group: D
-    image: ghcr.io/cdxgen/cdxgen-python:v13
+    image: ghcr.io/cdxgen/cdxgen-python:v14
     project: repo://introspect-uv-lockfile
     type: python
     expect:
@@ -737,7 +737,7 @@ cells:
 
   - id: D-formulation-foreign
     group: D
-    image: ghcr.io/cdxgen/cdxgen-alpine-node24:v13
+    image: ghcr.io/cdxgen/cdxgen-alpine-node24:v14
     entry: audit
     project: repo://introspect-formulation-foreign
     bomFile: foreign.bom.json
@@ -761,7 +761,7 @@ cells:
 
   - id: D-formulation-samerun-neutral
     group: D
-    image: ghcr.io/cdxgen/cdxgen-golang:v13
+    image: ghcr.io/cdxgen/cdxgen-golang:v14
     project: ~/sandbox/ipsw
     type: go
     expect:
@@ -788,7 +788,7 @@ cells:
 
   - id: D-go-notoolchain
     group: D
-    image: ghcr.io/cdxgen/cdxgen-alpine-node24:v13
+    image: ghcr.io/cdxgen/cdxgen-alpine-node24:v14
     project: ~/sandbox/ipsw
     type: go
     expect:
@@ -810,7 +810,7 @@ cells:
 
   - id: D-rust-notoolchain
     group: D
-    image: ghcr.io/cdxgen/cdxgen-alpine-node24:v13
+    image: ghcr.io/cdxgen/cdxgen-alpine-node24:v14
     project: repo://introspect-cargo-lockless
     type: rust
     expect:

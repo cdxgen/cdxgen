@@ -1,7 +1,7 @@
 /**
- * Language of a source file for masking. Notebooks, Vue and Svelte templates,
- * shell wrappers and prompt files are not masked: their text is not plain
- * Python or JavaScript.
+ * Language of a source file for masking. Shell wrappers and prompt files have
+ * none. Neither do notebooks, Vue and Svelte components, whose text holds the
+ * code of other languages: aiEmbeddedSource.js takes it out and masks it.
  *
  * @param {string} filePath Path of the source file
  * @returns {"python"|"javascript"|undefined} Language, or undefined
