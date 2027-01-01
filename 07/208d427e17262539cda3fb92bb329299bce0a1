@@ -1,0 +1,235 @@
+.github/scripts/determine-rebuild-tags.test.mjs
+  s_e2efdd49f2b559::t_e603f6adbafc0c 1,3-4,6,9,11-12,15-20,22-29,32-76
+.github/workflows/build-images.yml
+  s_e2efdd49f2b559::t_e0e8a5939c7274 322
+.github/workflows/deno.yml
+  s_e2efdd49f2b559::t_39e682ff2554cb 99-100
+.github/workflows/determine-rebuild-tags.js
+  s_e2efdd49f2b559::t_9443f0291b1c8a 1-5,8-31,33-35,37
+.github/workflows/image-build.yml
+  s_e2efdd49f2b559::t_9c1eac8e9af8ce 48,263,324,498,559,805,903
+.github/workflows/java-reachables-test.yml
+  s_e2efdd49f2b559::t_2787c71c47aa9a 119,125,156,162,168
+.github/workflows/lint.yml
+  s_e2efdd49f2b559::t_9fed462fe874cc 46-47
+.github/workflows/npm-release.yml
+  s_e2efdd49f2b559::t_057098aae6f8f6 8-10,14,34-36,44,70,135,180,223-226,237,243,250,255,263,294,312,343,361,396,401,403,421-424,474,505,525,556,576,611,616,618,672,703,721,752,770,805,810,812,907,912,914,927,957,975,1005,1023,1058,1063,1065
+.github/workflows/rebuild-release-images.yml
+  s_e2efdd49f2b559::t_6d9d731bb7705a 3-11,14-15,18-19,21-22,26-28,31-32,34-36,41,43-51,53,56-57,60,62,64-87,89
+MIGRATING-TO-V14.md
+  s_e2efdd49f2b559::t_8b04d09f1fd6bc 156-159,184-197,204
+ci/RELEASING.md
+  s_e2efdd49f2b559::t_6fce6b9ebf9d28 12,22,57-61,63-64,97-99,101-102,104,114-126,131-134,145,154
+ci/compact-data-files.js
+  s_e2efdd49f2b559::t_af16efe74b96e7 5-6
+ci/images/README.md
+  s_e2efdd49f2b559::t_1a9bc01f942230 85-89,91-125,127-137,157-159,164,170,177,183,189,195,201,207,213,218,227,233,241,247,255,261,267,273,279,304,307,312,315,321,326,333,341,347,353,359,365-366,371,380,385,391,396,399,404,407,415,432,525
+contrib/bulk-generate/README.md
+  s_e2efdd49f2b559::t_0d15d6e5053f63 17
+contrib/check-agent-plugin.js
+  s_e2efdd49f2b559::t_60fb378698604b 5
+contrib/deno/deps.ts
+  s_e2efdd49f2b559::t_62ee59b4681b21 2
+contrib/gen-validators.mjs
+  s_e2efdd49f2b559::t_4683a46ed90f88 30
+contrib/generate-license-data.py
+  s_e2efdd49f2b559::t_d3f121bdb576ea 136
+docs/ADVANCED.md
+  s_e2efdd49f2b559::t_798f43cd75efdc 1172,1177,1203,1905,1919,1944-1979,1981-1991
+docs/AI_BOM.md
+  s_e2efdd49f2b559::t_2cfd9658195e06 82-87,90-92
+docs/CUSTOM_PROPERTIES.md
+  s_e2efdd49f2b559::t_c51458f54b5b04 1604,1641
+docs/LESSON2.md
+  s_e2efdd49f2b559::t_c9ae8ebe8eed11 45,49
+docs/LESSON26.md
+  s_e2efdd49f2b559::t_27e12767c5b340 42,253,285
+docs/MESSAGES.md
+  s_e2efdd49f2b559::t_7a9ef6cb2f4756 1470-1477
+lib/audit/reporters.js
+  s_e2efdd49f2b559::t_cc4fd71a1b1a36 602,747
+lib/cli/aibomModelReferences.poku.js
+  s_e2efdd49f2b559::t_f3177099b032dd 1-164
+lib/core/messages.js
+  s_e2efdd49f2b559::t_9547a20dc04625 1187-1192
+lib/core/messages.poku.js
+  s_e2efdd49f2b559::t_3b569f5b7eaf9b 198
+lib/core/paths.js
+  s_e2efdd49f2b559::t_4d6f1778f0f5a1 12-14
+lib/inventory/aiCatalog.js
+  s_e2efdd49f2b559::t_20468f0c1221cc 370
+lib/inventory/aiCollector.js
+  s_e2efdd49f2b559::t_e640a95bd954e7 25,71-75,81-82,87-93,98,106,349,364,434,1103-1105,1109-1111,1115,1118-1122,1124,1127,2444-2447,2473-2474,2883-2898,2905-2906,2909-2910,2912,2919-2925,2940,3062-3083,3086,3089-3109,3113-3117,3470-3481,3525-3620,3627,3631,3634-3637,3640-3651,3658-3693,3696,3816-3818,3903-3909,3925-3927,4022-4223,4227,4235-4237,4247,4274-4277,4815-5055,5061,5067-5070,5081,5088-5089,5091,5127,5135-5144,5160,5181,5195,5199-5208,5220,5232,5234-5245,5257,5260-5266,5268-5275,5277,5290,5372,5377-5381,5384-5388,5390-5402,5431,5435-5436,5439,5443,5454,5495-5496,5498-5499,5504,5572,5579,5583-5584,5600,5669,5680-5687,5763,5766,5770-5771,5784,5893,5946,5950-5951,6000,6031,6035-6036,6039,6043,6046,6048,6052-6053,6061,6064,6066,6070-6071,6074,6077,6079-6083,6206
+lib/inventory/aiEmbeddedSource.js
+  s_e2efdd49f2b559::t_4a7d1c15872039 1-966
+lib/inventory/aiEmbeddedSource.poku.js
+  s_e2efdd49f2b559::t_cd3ed4c21bb061 1-339
+lib/inventory/aiEmbeddedSource.repo.poku.js
+  s_e2efdd49f2b559::t_0ad40703dea2d5 1-165
+lib/inventory/aiEndpoints.js
+  s_e2efdd49f2b559::t_a0aea461eddf5e 176-281
+lib/inventory/aiEndpoints.poku.js
+  s_e2efdd49f2b559::t_e76a63b216863a 14-15,194-247
+lib/inventory/aiModelCalls.js
+  s_e2efdd49f2b559::t_da6436c3c79dd0 1-847
+lib/inventory/aiModelCalls.poku.js
+  s_e2efdd49f2b559::t_212a9b89efc6a8 1-185
+lib/inventory/aiModelReferences.js
+  s_e2efdd49f2b559::t_d0046db349b06e 1-1268
+lib/inventory/aiModelReferences.poku.js
+  s_e2efdd49f2b559::t_241990a1624618 1-131
+lib/inventory/aiProjectImports.js
+  s_e2efdd49f2b559::t_20be76c82a1c23 1-202
+lib/inventory/aiProviders.js
+  s_e2efdd49f2b559::t_7ad441291c8d21 121-125,235
+lib/inventory/aiSourceMask.js
+  s_e2efdd49f2b559::t_aee35b86e04803 55-57,124-143,145-154,157-160,162-173,211,230,232-236,280-282
+lib/inventory/aiSourceMask.poku.js
+  s_e2efdd49f2b559::t_8dcd9ee29511e9 21-67
+lib/inventory/aiSourceStructure.js
+  s_e2efdd49f2b559::t_5dacbfd07f0deb 1-1694
+lib/inventory/aiSourceStructure.poku.js
+  s_e2efdd49f2b559::t_ed232e519c41d5 1-65
+lib/inventory/cyclonedx20.poku.js
+  s_e2efdd49f2b559::t_8ae039d9d9eafb 193
+lib/inventory/svelteUtils.js
+  s_e2efdd49f2b559::t_c2de8f511296a5 40-45,53-54,58-60,63,65,69-79,81-89,253,371
+lib/inventory/svelteUtils.poku.js
+  s_e2efdd49f2b559::t_1b98b4da8ce800 24-34
+lib/validator/reporters/sarif.js
+  s_e2efdd49f2b559::t_52d832cf984fc0 147
+test/data/aibom-embedded/addresses/inference.js
+  s_e2efdd49f2b559::t_281a45fec04138 1-7
+test/data/aibom-embedded/addresses/web.js
+  s_e2efdd49f2b559::t_b6adea29e2dd1b 1-8
+test/data/aibom-embedded/components/Chat.svelte
+  s_e2efdd49f2b559::t_340a9666f227b9 1-14
+test/data/aibom-embedded/components/Chat.vue
+  s_e2efdd49f2b559::t_8aa2ea4ecb7f53 1-18
+test/data/aibom-embedded/model-cards/bad/README.md
+  s_e2efdd49f2b559::t_2460558acfc9b4 1-6
+test/data/aibom-embedded/model-cards/good/README.md
+  s_e2efdd49f2b559::t_cbc82c267044ad 1-6
+test/data/aibom-embedded/notebooks/broken.ipynb
+  s_e2efdd49f2b559::t_bc26e3ee9888ad 1
+test/data/aibom-embedded/notebooks/chat.ipynb
+  s_e2efdd49f2b559::t_86a64b86adf246 1-128
+test/data/aibom-embedded/notebooks/deno.ipynb
+  s_e2efdd49f2b559::t_e4984f3d751bbb 1-29
+test/data/aibom-embedded/notebooks/format3.ipynb
+  s_e2efdd49f2b559::t_d1f7b372f4cac0 1-33
+test/data/aibom-embedded/notebooks/one-line.ipynb
+  s_e2efdd49f2b559::t_ba2fe4cf72ee97 1
+test/data/aibom-embedded/prompts/agents/helper.md
+  s_e2efdd49f2b559::t_3059ab8c4fb2fb 1-4
+test/data/aibom-embedded/prompts/agents/reviewer.md
+  s_e2efdd49f2b559::t_7efa070334a2ea 1-11
+test/data/aibom-embedded/prompts/run.sh
+  s_e2efdd49f2b559::t_2f513726ca65a4 1-4
+test/data/aibom-embedded/prompts/schema.yaml
+  s_e2efdd49f2b559::t_75e4691915f0e0 1-11
+test/data/aibom-model-references/01-literal/app.py
+  s_e2efdd49f2b559::t_93bd4b5d71db43 1-4
+test/data/aibom-model-references/02-lowercase-variable/app.py
+  s_e2efdd49f2b559::t_d0648e86eb67ac 1-5
+test/data/aibom-model-references/03-uppercase-constant/app.py
+  s_e2efdd49f2b559::t_64f4c020cdf2c8 1-5
+test/data/aibom-model-references/04-prefixed-name/app.py
+  s_e2efdd49f2b559::t_7d23ec2a5f6456 1-5
+test/data/aibom-model-references/05-getenv-default/app.py
+  s_e2efdd49f2b559::t_25d04b5b652b66 1-8
+test/data/aibom-model-references/06-js-constant/app.js
+  s_e2efdd49f2b559::t_d67037f2d7de7f 1-4
+test/data/aibom-model-references/07-js-env-default/app.js
+  s_e2efdd49f2b559::t_86bc3d5227766b 1-6
+test/data/aibom-model-references/08-from-pretrained-literal/app.py
+  s_e2efdd49f2b559::t_b5096050ea1891 1-3
+test/data/aibom-model-references/09-from-pretrained-constant/app.py
+  s_e2efdd49f2b559::t_f52162d9d43acb 1-4
+test/data/aibom-model-references/10-sentence-transformer/app.py
+  s_e2efdd49f2b559::t_f6ddec795b76d9 1-3
+test/data/aibom-model-references/11-constant-inline-client/app.py
+  s_e2efdd49f2b559::t_fb20b612acc590 1-4
+test/data/aibom-model-references/bedrock/app.py
+  s_e2efdd49f2b559::t_fb1ad1cdcd64c3 1-9
+test/data/aibom-model-references/environment-only/app.py
+  s_e2efdd49f2b559::t_1fa22e62317c68 1-6
+test/data/aibom-model-references/other-file-js/src/app.ts
+  s_e2efdd49f2b559::t_1c801da1c41b88 1-9
+test/data/aibom-model-references/other-file-js/src/models.ts
+  s_e2efdd49f2b559::t_a167c20a8e083c 1
+test/data/aibom-model-references/other-file-python/app/config.py
+  s_e2efdd49f2b559::t_5242d646dc0a10 1-7
+test/data/aibom-model-references/other-file-python/app/main.py
+  s_e2efdd49f2b559::t_4f1e0ccb08c24c 1-7
+test/data/aibom-model-references/request-body/app.py
+  s_e2efdd49f2b559::t_3a84285efa18d7 1-5
+test/data/aibom-model-references/sentence-transformer-short/app.py
+  s_e2efdd49f2b559::t_50089c56a3bd71 1-5
+test/data/aibom-model-references/unrelated/cars.js
+  s_e2efdd49f2b559::t_5e7035d17c43bb 1-6
+test/data/aibom-model-references/unrelated/garage.py
+  s_e2efdd49f2b559::t_2184de8b2a3156 1-9
+test/data/aibom-model-references/unrelated/hub.py
+  s_e2efdd49f2b559::t_51e885b2bd1c1c 1-6
+test/matrix/toolchain-matrix.yaml
+  s_e2efdd49f2b559::t_e16236e5f61e7a 35,47,59,92,104,116,128,152,169,187,209,222,234,247,259,276,295,312,326,343,356,368,388,400,412,431,447,482,502,524,554,576,600,627,664,687,710,740,764,791,813
+types/lib/core/messages.d.ts.map
+  s_e2efdd49f2b559::t_32ad23dea5ce59 1
+types/lib/core/paths.d.ts
+  s_e2efdd49f2b559::t_4a11808e6d448b 12-14
+types/lib/inventory/aiCatalog.d.ts.map
+  s_e2efdd49f2b559::t_aa4f96294847d4 1
+types/lib/inventory/aiCollector.d.ts.map
+  s_e2efdd49f2b559::t_f17fc65bd640e9 1
+types/lib/inventory/aiEmbeddedSource.d.ts
+  s_e2efdd49f2b559::t_2332c815cd88eb 1-65
+types/lib/inventory/aiEmbeddedSource.d.ts.map
+  s_e2efdd49f2b559::t_e81655f0b15822 1
+types/lib/inventory/aiEndpoints.d.ts
+  s_e2efdd49f2b559::t_40cf5ff49d9209 100-124
+types/lib/inventory/aiEndpoints.d.ts.map
+  s_e2efdd49f2b559::t_d39e2029f61fa2 1
+types/lib/inventory/aiModelCalls.d.ts
+  s_e2efdd49f2b559::t_f847f29c4ae8af 1-79
+types/lib/inventory/aiModelCalls.d.ts.map
+  s_e2efdd49f2b559::t_a3b3529451e977 1
+types/lib/inventory/aiModelReferences.d.ts
+  s_e2efdd49f2b559::t_03caa30dbbaffc 1-25
+types/lib/inventory/aiModelReferences.d.ts.map
+  s_e2efdd49f2b559::t_5d9bc22da07be3 1
+types/lib/inventory/aiProjectImports.d.ts
+  s_e2efdd49f2b559::t_d3d1edc20154d0 1-19
+types/lib/inventory/aiProjectImports.d.ts.map
+  s_e2efdd49f2b559::t_df06995a80aa9a 1
+types/lib/inventory/aiProviders.d.ts.map
+  s_e2efdd49f2b559::t_abc03c9cd01a27 1
+types/lib/inventory/aiSourceMask.d.ts
+  s_e2efdd49f2b559::t_1f3e3ffe9213e8 2-4
+types/lib/inventory/aiSourceMask.d.ts.map
+  s_e2efdd49f2b559::t_6606a5d0606edd 1
+types/lib/inventory/aiSourceStructure.d.ts
+  s_e2efdd49f2b559::t_051948b205538e 1-13
+types/lib/inventory/aiSourceStructure.d.ts.map
+  s_e2efdd49f2b559::t_8ec85b1a87dfd9 1
+types/lib/inventory/svelteUtils.d.ts
+  s_e2efdd49f2b559::t_5c204ae47462cf 1-25
+types/lib/inventory/svelteUtils.d.ts.map
+  s_e2efdd49f2b559::t_11b4df43d5943f 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "07208d427e17262539cda3fb92bb329299bce0a1",
+  "prompts": {},
+  "sessions": {
+    "s_e2efdd49f2b559": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "37b9288b-9568-4149-9642-87554adec5cf",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
