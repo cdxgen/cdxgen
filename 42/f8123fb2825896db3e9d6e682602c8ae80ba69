@@ -1,0 +1,27 @@
+lib/managers/binary.js
+  s_e2efdd49f2b559::t_d75f5033b1c001 1464-1467,4604-4606,4608,6634-6656,6660
+lib/managers/docker.js
+  s_e2efdd49f2b559::t_2c1ec705875c3d 4,7,10,17,19,53,2028-2030,2035-2037,2052-2059,2061,2063,2066,2087,2089-2094,2096-2098,2103,2106-2112,2114-2119,2123-2143,2145,2148-2150,2152-2155,2159,2171-2206,2208-2210,2212-2213,2215-2243,2267-2268,3393,3427-3428,3451,3519,3538,3564,3574,3581,3639-3642,3656-3657,3668,3729,3785-3797,3914-4157,4180-4189,4197-4206,4284,4350,4364,4368,4399,4509
+lib/managers/imageExtraction.poku.js
+  s_e2efdd49f2b559::t_7b7590c58b2220 1-455
+types/lib/managers/docker.d.ts
+  s_e2efdd49f2b559::t_e82c9bec1ad5ba 238-258
+types/lib/managers/docker.d.ts.map
+  s_e2efdd49f2b559::t_222d9f7d4ad0d7 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "42f8123fb2825896db3e9d6e682602c8ae80ba69",
+  "prompts": {},
+  "sessions": {
+    "s_e2efdd49f2b559": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "37b9288b-9568-4149-9642-87554adec5cf",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
