@@ -25,7 +25,7 @@ export declare const APK_INSTALLED_DB_PATHS: string[];
  *   database that could not be read in full) or `skipped` (a dry run).
  *   `malformed` counts the records left out for having no name or version.
  *   Each package has `name`, `version` and `fileCount`, `files`, and, when the
- *   record has them, `arch`, `origin`, `maintainer`, `license`, `url` and
+ *   record has them, `arch`, `origin`, `commit`, `maintainer`, `license`, `url` and
  *   `description`.
  */
 export declare function readApkInstalledDb(options?: {
@@ -42,4 +42,19 @@ export declare function readApkInstalledDb(options?: {
     packages: Object[];
     malformed: number;
 };
+/**
+ * The versions of the source packages that apk packages were built from.
+ *
+ * The database names the source of a package (`o:`) without its version, and a
+ * subpackage can have a version of its own: ruby4.0-irb 1.16.0-r5 is built from
+ * ruby-4.0 4.0.10-r5. Within one build, which a commit identifies, the package
+ * named like the source has its version. Without it, the source has the version
+ * that all installed packages of the build share. Packages that disagree leave
+ * it unknown.
+ *
+ * @param {Object[]} packages Packages from readApkInstalledDb()
+ * @returns {Map<string, string|undefined>} Version of the source, by
+ *   `<name>@<version>` of each package that names a source
+ */
+export declare function apkSourceVersions(packages: Object[]): Map<string, string | undefined>;
 //# sourceMappingURL=apkInstalledDb.d.ts.map
