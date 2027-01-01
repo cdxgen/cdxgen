@@ -1,0 +1,29 @@
+lib/cli/index.js
+  s_e2efdd49f2b559::t_5913d7fb7a3cfc 1134-1136,1144-1149
+lib/cli/index.poku.js
+  s_e2efdd49f2b559::t_d69a58553f3bd4 1759
+lib/inventory/depsUtils.js
+  s_e2efdd49f2b559::t_a88465b3a634b1 1011,1014-1017
+lib/inventory/depsUtils.poku.js
+  s_e2efdd49f2b559::t_c12e3eaa0ebb4a 478-499
+lib/managers/binary.js
+  s_e2efdd49f2b559::t_576d11632ec54e 1835-1843,1848-1849,1861-1868,1901-1902
+lib/managers/binary.poku.js
+  s_e2efdd49f2b559::t_033446db43989c 4089,4091-4092,4107-4108,4174-4183
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "0d6dc69fa0e94bf16ed9171a2bb4a0fb3efa96a9",
+  "prompts": {},
+  "sessions": {
+    "s_e2efdd49f2b559": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "37b9288b-9568-4149-9642-87554adec5cf",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
