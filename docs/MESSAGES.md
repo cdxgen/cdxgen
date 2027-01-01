@@ -1135,6 +1135,14 @@ Containers and operating system packages, error.
 
 **What to do:** Pass --platform as os/architecture, such as linux/amd64 or linux/arm/v7.
 
+## CDX1715
+
+Containers and operating system packages, warning.
+
+The image has more than {count} system files that no package owns, and only these were listed.
+
+**What to do:** Set CDXGEN_MAX_UNPACKAGED_FILES to a larger number.
+
 ## CDX1731
 
 Containers and operating system packages, warning.
