@@ -216,6 +216,18 @@ You can also pass `-t docker` for simple labels. Only the `latest` tag would be 
 cdxgen ghcr.io/owasp-dep-scan/depscan:nightly -o bom.json -t docker
 ```
 
+### Images for several platforms
+
+An image that is present for the platform of the host is scanned for that platform. When the local image store holds it only for others, for example after `docker pull --platform linux/amd64` on an arm64 Mac, cdxgen scans one of those and says which in the log. It prefers linux, then amd64, then arm64, and then goes by name. Pass `--platform` to choose. A platform that is not present is pulled, and cdxgen never scans another one in its place.
+
+```shell
+cdxgen -t docker --platform linux/amd64 openeuler/openeuler:24.03-lts -o bom.json
+```
+
+The option also applies to an image archive with several platforms and to the images that a scanned Dockerfile, compose file or Kubernetes manifest names. The SBOM records the platform in the properties `oci:image:Architecture` and `oci:image:Os`.
+
+Docker with the containerd image store needs version 28 (API version 1.48) or later to export a platform other than the host's. With an older one, pull the image for the host's platform. The classic image store and Podman keep one platform for each image name, so a pull for another platform replaces it.
+
 For offline or staged scans, point cdxgen at a locally reconstructed root filesystem directory. The container pipeline accepts `-t docker`, `-t rootfs`, or `-t oci-dir` for this mode.
 
 ```shell

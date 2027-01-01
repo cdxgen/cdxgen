@@ -1594,14 +1594,6 @@
     },
     {
       "file": "lib/managers/docker.js",
-      "function": "exportImage",
-      "callee": "safeSpawnSync",
-      "count": 1,
-      "sends": "name",
-      "protection": "Container CLI: the pre-flight judges the image reference of a pull; inspect and save are local."
-    },
-    {
-      "file": "lib/managers/docker.js",
       "function": "getCredsFromHelper",
       "callee": "safeSpawnSync",
       "count": 1,
@@ -1612,9 +1604,17 @@
       "file": "lib/managers/docker.js",
       "function": "getImage",
       "callee": "safeSpawnSync",
-      "count": 3,
+      "count": 4,
       "sends": "name",
       "protection": "Container CLI: the pre-flight judges the image reference of a pull; inspect and save are local."
+    },
+    {
+      "file": "lib/managers/docker.js",
+      "function": "inspectOtherPlatforms",
+      "callee": "safeSpawnSync",
+      "count": 1,
+      "sends": "name",
+      "protection": "Container CLI: inspects an image that is already local."
     },
     {
       "file": "lib/managers/docker.js",
@@ -1631,6 +1631,22 @@
       "count": 1,
       "sends": "none",
       "protection": "Version or help probe that names no package."
+    },
+    {
+      "file": "lib/managers/docker.js",
+      "function": "save",
+      "callee": "safeSpawnSync",
+      "count": 1,
+      "sends": "name",
+      "protection": "Container CLI: saves an image that is already local."
+    },
+    {
+      "file": "lib/managers/docker.js",
+      "function": "saveImageWithCli",
+      "callee": "safeSpawnSync",
+      "count": 2,
+      "sends": "name",
+      "protection": "Container CLI: the pre-flight judges the image reference of a pull; inspect and save are local."
     },
     {
       "file": "lib/managers/dockerConnection.js",
