@@ -1,0 +1,25 @@
+data/js-banner-aliases.json
+  s_e2efdd49f2b559::t_76d836b29ab24f 2-3,82,98,107,120,128,132,134,138,163,167-175,177,190-241
+docs/PROJECT_TYPES.md
+  s_e2efdd49f2b559::t_704d7b6dbde825 161
+lib/ecosystems/minjs.js
+  s_e2efdd49f2b559::t_fc1b804cb3414f 16-20,160-162,180
+lib/ecosystems/minjs.poku.js
+  s_e2efdd49f2b559::t_bf1ad6d9c6782b 31,56,106-121
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "b9cb48b89698a0d58464213c6be6b54ab0d2002b",
+  "prompts": {},
+  "sessions": {
+    "s_e2efdd49f2b559": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "37b9288b-9568-4149-9642-87554adec5cf",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
