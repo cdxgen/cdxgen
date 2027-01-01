@@ -1,0 +1,14 @@
+test/repotests/container-rootfs-smoke/expected/default.json
+  h_6a4cc5cdf68def 174-179
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "7807c7bc1c605db21f76a94e157ccdcd1ec40bae",
+  "prompts": {},
+  "humans": {
+    "h_6a4cc5cdf68def": {
+      "author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
