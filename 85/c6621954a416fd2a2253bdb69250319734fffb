@@ -1,0 +1,35 @@
+docs/BOM_AUDIT.md
+  s_e2efdd49f2b559::t_1470574e8edf16 821
+docs/ENV.md
+  s_e2efdd49f2b559::t_2d05df725dceac 31
+docs/README.md
+  s_e2efdd49f2b559::t_6bdf9c159dbbb9 291,295-298
+lib/cli/index.js
+  s_e2efdd49f2b559::t_ee5778e9458dc4 1264,1287,1330
+lib/managers/binary.js
+  s_e2efdd49f2b559::t_d8ff530d15f758 209-214,1453,1471-1478,1894-1897,2193-2200,2220,4461-4462,4466,4468-4470,4510,4512-4547,4564,4577-4580,4611,4668-4756,4763,4766,4771-4779,4784-4791,4835-4837,4872-4875
+lib/managers/binaryTrivy.poku.js
+  s_e2efdd49f2b559::t_40789490fc66fd 107,110,129-130,133-134,283-360
+lib/managers/docker.js
+  s_e2efdd49f2b559::t_8aa027ca4c689c 70-76,2042,2238-2252,3872,3894,3981,4048-4049,4061-4062,4074,4077,4082,4093,4103-4117,4135,4147,4170-4195,4357-4359,4486-4487
+lib/managers/imageExtraction.poku.js
+  s_e2efdd49f2b559::t_7b1847b134976b 21,457-752
+lib/managers/imageFiles.js
+  s_e2efdd49f2b559::t_6a1c623157b4af 1-539
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "85c6621954a416fd2a2253bdb69250319734fffb",
+  "prompts": {},
+  "sessions": {
+    "s_e2efdd49f2b559": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "37b9288b-9568-4149-9642-87554adec5cf",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
