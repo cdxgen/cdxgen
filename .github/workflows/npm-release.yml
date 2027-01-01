@@ -244,9 +244,10 @@ jobs:
         with:
           outputs: |-
             image-uri: ghcr.io/cdxgen/cdxgen-ruby-builder@${{ steps.build.outputs.digest }}
-  # Runs even when the builder jobs above are skipped for a rebuild, so the
-  # image jobs below keep a satisfied needs chain. Its steps no-op in that
-  # case, and it is still skipped whenever a builder job actually failed.
+  # Runs even when the builder jobs above are skipped for a rebuild. The image
+  # jobs below need `!failure()` too: without it, a job is skipped when any job
+  # further up its needs chain was skipped. The steps of this job do nothing
+  # in that case, and it is still skipped when a builder job failed.
   containers-ruby-builder-deploy-manifest:
     if: github.repository == 'cdxgen/cdxgen' && always() && !failure() && !cancelled()
     runs-on: ubuntu-24.04
@@ -283,7 +284,7 @@ jobs:
             ${{ needs.containers-ruby-builder-amd64.outputs.image-uri }}
             ${{ needs.containers-ruby-builder-arm64.outputs.image-uri }}
   containers-amd64:
-    if: github.repository == 'cdxgen/cdxgen'
+    if: github.repository == 'cdxgen/cdxgen' && !failure() && !cancelled()
     runs-on: ubuntu-latest
     needs: [containers-ruby-builder-deploy-manifest]
     outputs:
@@ -314,6 +315,7 @@ jobs:
           images: |
             ghcr.io/cdxgen/cdxgen
           flavor: latest=false,suffix=-amd64
+          tags: type=raw,value=${{ github.event.inputs.tag || github.ref_name }}
       - name: Build and push Docker images
         uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc  # v7.4.0
         id: build
@@ -331,7 +333,7 @@ jobs:
             image-uri: ghcr.io/cdxgen/cdxgen@${{ steps.build.outputs.digest }}
 
   containers-arm64:
-    if: github.repository == 'cdxgen/cdxgen'
+    if: github.repository == 'cdxgen/cdxgen' && !failure() && !cancelled()
     runs-on: ubuntu-24.04-arm
     needs: [containers-ruby-builder-deploy-manifest]
     outputs:
@@ -362,6 +364,7 @@ jobs:
           images: |
             ghcr.io/cdxgen/cdxgen
           flavor: latest=false,suffix=-arm64
+          tags: type=raw,value=${{ github.event.inputs.tag || github.ref_name }}
       - name: Build and push Docker images
         uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc  # v7.4.0
         id: build
@@ -379,7 +382,7 @@ jobs:
             image-uri: ghcr.io/cdxgen/cdxgen@${{ steps.build.outputs.digest }}
 
   containers-deploy-manifest:
-    if: github.repository == 'cdxgen/cdxgen'
+    if: github.repository == 'cdxgen/cdxgen' && !failure() && !cancelled()
     runs-on: ubuntu-latest
     needs: [containers-amd64, containers-arm64]
     permissions:
@@ -492,7 +495,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
   containers-secure-amd64:
-    if: github.repository == 'cdxgen/cdxgen'
+    if: github.repository == 'cdxgen/cdxgen' && !failure() && !cancelled()
     runs-on: ubuntu-latest
     needs: [containers-amd64, containers-deploy-manifest]
     outputs:
@@ -523,6 +526,7 @@ jobs:
           images: |
             ghcr.io/cdxgen/cdxgen-secure
           flavor: latest=false,suffix=-amd64
+          tags: type=raw,value=${{ github.event.inputs.tag || github.ref_name }}
       - name: Build and push Docker images
         uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc  # v7.4.0
         id: build
@@ -542,7 +546,7 @@ jobs:
             image-uri: ghcr.io/cdxgen/cdxgen-secure@${{ steps.build.outputs.digest }}
 
   containers-secure-arm64:
-    if: github.repository == 'cdxgen/cdxgen'
+    if: github.repository == 'cdxgen/cdxgen' && !failure() && !cancelled()
     runs-on: ubuntu-24.04-arm
     needs: [containers-arm64, containers-deploy-manifest]
     outputs:
@@ -573,6 +577,7 @@ jobs:
           images: |
             ghcr.io/cdxgen/cdxgen-secure
           flavor: latest=false,suffix=-arm64
+          tags: type=raw,value=${{ github.event.inputs.tag || github.ref_name }}
       - name: Build and push Docker images
         uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc  # v7.4.0
         id: build
@@ -592,7 +597,7 @@ jobs:
             image-uri: ghcr.io/cdxgen/cdxgen-secure@${{ steps.build.outputs.digest }}
 
   containers-secure-deploy-manifest:
-    if: github.repository == 'cdxgen/cdxgen'
+    if: github.repository == 'cdxgen/cdxgen' && !failure() && !cancelled()
     runs-on: ubuntu-latest
     needs: [containers-secure-amd64, containers-secure-arm64]
     permissions:
@@ -688,7 +693,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
   containers-deno-amd64:
-    if: github.repository == 'cdxgen/cdxgen'
+    if: github.repository == 'cdxgen/cdxgen' && !failure() && !cancelled()
     runs-on: ubuntu-latest
     needs: [containers-ruby-builder-deploy-manifest]
     outputs:
@@ -719,6 +724,7 @@ jobs:
           images: |
             ghcr.io/cdxgen/cdxgen-deno
           flavor: latest=false,suffix=-amd64
+          tags: type=raw,value=${{ github.event.inputs.tag || github.ref_name }}
       - name: Build and push Docker images
         uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc  # v7.4.0
         id: build
@@ -736,7 +742,7 @@ jobs:
             image-uri: ghcr.io/cdxgen/cdxgen-deno@${{ steps.build.outputs.digest }}
 
   containers-deno-arm64:
-    if: github.repository == 'cdxgen/cdxgen'
+    if: github.repository == 'cdxgen/cdxgen' && !failure() && !cancelled()
     runs-on: ubuntu-24.04-arm
     needs: [containers-ruby-builder-deploy-manifest]
     outputs:
@@ -767,6 +773,7 @@ jobs:
           images: |
             ghcr.io/cdxgen/cdxgen-deno
           flavor: latest=false,suffix=-arm64
+          tags: type=raw,value=${{ github.event.inputs.tag || github.ref_name }}
       - name: Build and push Docker images
         uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc  # v7.4.0
         id: build
@@ -784,7 +791,7 @@ jobs:
             image-uri: ghcr.io/cdxgen/cdxgen-deno@${{ steps.build.outputs.digest }}
 
   containers-deno-deploy-manifest:
-    if: github.repository == 'cdxgen/cdxgen'
+    if: github.repository == 'cdxgen/cdxgen' && !failure() && !cancelled()
     runs-on: ubuntu-latest
     needs: [containers-deno-amd64, containers-deno-arm64]
     permissions:
@@ -941,7 +948,7 @@ jobs:
           cache-from: type=gha,scope=cdxgen-ppc64
           cache-to: type=gha,mode=max,scope=cdxgen-ppc64
   containers-bun-amd64:
-    if: github.repository == 'cdxgen/cdxgen'
+    if: github.repository == 'cdxgen/cdxgen' && !failure() && !cancelled()
     runs-on: ubuntu-latest
     outputs:
       image-uri: ghcr.io/cdxgen/cdxgen-bun@${{ steps.build.outputs.digest }}
@@ -971,6 +978,7 @@ jobs:
           images: |
             ghcr.io/cdxgen/cdxgen-bun
           flavor: latest=false,suffix=-amd64
+          tags: type=raw,value=${{ github.event.inputs.tag || github.ref_name }}
       - name: Build and push Docker images
         uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc  # v7.4.0
         id: build
@@ -988,7 +996,7 @@ jobs:
             image-uri: ghcr.io/cdxgen/cdxgen-bun@${{ steps.build.outputs.digest }}
 
   containers-bun-arm64:
-    if: github.repository == 'cdxgen/cdxgen'
+    if: github.repository == 'cdxgen/cdxgen' && !failure() && !cancelled()
     runs-on: ubuntu-24.04-arm
     outputs:
       image-uri: ghcr.io/cdxgen/cdxgen-bun@${{ steps.build.outputs.digest }}
@@ -1018,6 +1026,7 @@ jobs:
           images: |
             ghcr.io/cdxgen/cdxgen-bun
           flavor: latest=false,suffix=-arm64
+          tags: type=raw,value=${{ github.event.inputs.tag || github.ref_name }}
       - name: Build and push Docker images
         uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc  # v7.4.0
         id: build
@@ -1035,7 +1044,7 @@ jobs:
             image-uri: ghcr.io/cdxgen/cdxgen-bun@${{ steps.build.outputs.digest }}
 
   containers-bun-deploy-manifest:
-    if: github.repository == 'cdxgen/cdxgen'
+    if: github.repository == 'cdxgen/cdxgen' && !failure() && !cancelled()
     runs-on: ubuntu-latest
     needs: [containers-bun-amd64, containers-bun-arm64]
     permissions:
