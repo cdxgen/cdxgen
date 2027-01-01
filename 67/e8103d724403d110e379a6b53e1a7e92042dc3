@@ -1,0 +1,57 @@
+AGENTS.md
+  s_e2efdd49f2b559::t_2cd23c74b73a65 315-318
+docs/CUSTOM_PROPERTIES.md
+  s_e2efdd49f2b559::t_f84c3740711fb9 600
+lib/ecosystems/parsers-bazel.js
+  s_e2efdd49f2b559::t_9359ced314b1ad 4-7,500-504
+lib/ecosystems/parsers-bazel.poku.js
+  s_e2efdd49f2b559::t_72e2a9e3ea7112 232-244
+lib/ecosystems/parsers-go.js
+  s_e2efdd49f2b559::t_044edcc165ea59 17-20,639-640,722-724,1671
+lib/ecosystems/parsers-go.poku.js
+  s_e2efdd49f2b559::t_85ffe5115da99b 201,211,221,231,1007,1287-1327
+lib/inventory/depsUtils.poku.js
+  s_e2efdd49f2b559::t_2b3c44bebccef6 798-819
+lib/inventory/goModuleHash.js
+  s_e2efdd49f2b559::t_756f56d6c2f464 1-36
+lib/managers/binary.js
+  s_e2efdd49f2b559::t_8ef9f2d3e82c70 121,1662-1675
+lib/managers/binary.poku.js
+  s_e2efdd49f2b559::t_c52f5125e94acf 2069-2166
+types/lib/ecosystems/parsers-bazel.d.ts.map
+  s_0cb376f166bfad::t_70f357b1d56cf7 1
+types/lib/ecosystems/parsers-go.d.ts
+  s_0cb376f166bfad::t_542ca79959037e 72-73
+types/lib/ecosystems/parsers-go.d.ts.map
+  s_0cb376f166bfad::t_a4d9d3a8d73812 1
+types/lib/inventory/goModuleHash.d.ts
+  s_0cb376f166bfad::t_c2678826d5e315 1-22
+types/lib/inventory/goModuleHash.d.ts.map
+  s_0cb376f166bfad::t_8383c51a9586f3 1
+types/lib/managers/binary.d.ts.map
+  s_0cb376f166bfad::t_f9699f48c7819f 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "67e8103d724403d110e379a6b53e1a7e92042dc3",
+  "prompts": {},
+  "sessions": {
+    "s_0cb376f166bfad": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "fe27f5f6-4694-4b85-b55d-421de68e0181",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    },
+    "s_e2efdd49f2b559": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "37b9288b-9568-4149-9642-87554adec5cf",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
