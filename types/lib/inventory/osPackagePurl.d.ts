@@ -124,8 +124,9 @@ export declare function buildOpkgPackagePurl(pkg: {
  *
  * Trivy knows a fixed list of os-release IDs. It reads the package database of
  * every other distro too, but names its packages with a UUID and no purl. The
- * vendor is the ID of the distro itself, never its `ID_LIKE` parent, since the
- * packages are not the parent's. A package whose type or distro cannot be told
+ * vendor is the ID of the distro itself, or the namespace that
+ * OS_NAMESPACE_ALIAS has for it, never its `ID_LIKE` parent, since the packages
+ * are not the parent's. A package whose type or distro cannot be told
  * stays without a purl, and so does a package that is not an OS package.
  *
  * @param {Object} bom CycloneDX document that trivy wrote for the filesystem
