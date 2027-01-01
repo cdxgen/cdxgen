@@ -17,11 +17,9 @@ on:
       - '.github/workflows/deno.yml'
       - 'bin/**'
       - 'ci/compact-data-files.js'
-      - 'contrib/check-jsr-size.js'
       - 'data/**'
       - 'deno.json'
       - 'index.cjs'
-      - 'jsr.json'
       - 'lib/**'
       - 'package.json'
       - 'test/deno/**'
@@ -98,14 +96,11 @@ jobs:
         if: runner.os != 'Windows'
         shell: bash
         run: pnpm run test:deno:unit
-      # The packages are published with compact data files, so the size check
-      # and the runs below read them in that form. The unit tests come first,
+      # The npm package is published with compact data files, so the runs below
+      # read them in that form. The unit tests come first,
       # because the drift guards compare the files as the repository has them.
       - name: Compact the data files
         run: node ci/compact-data-files.js
-      - name: JSR package stays under the registry size limit
-        if: runner.os == 'Linux'
-        run: node contrib/check-jsr-size.js --top 10
       - name: cdxgen runs under the deno runtime
         shell: bash
         run: |

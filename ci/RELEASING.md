@@ -9,7 +9,7 @@ was never tested against, so the order below is not a suggestion.
 | Repository | Publishes | Registry |
 | ---------- | --------- | -------- |
 | `cdxgen/cdxgen-plugins-bin` | `@cdxgen/cdxgen-plugins-bin` (bundles the `cdxrs` binary and the other plugin binaries) | npm |
-| `cdxgen/cdxgen` | `@cdxgen/cdxgen` | npm + JSR |
+| `cdxgen/cdxgen` | `@cdxgen/cdxgen` | npm |
 | `cdxgen/cdxgen` | ~30 container images | `ghcr.io/cdxgen/*` |
 | `cyclonedx/cdxgen-packages` | mirrors of those images | `ghcr.io/cyclonedx/*` |
 
@@ -19,7 +19,7 @@ was never tested against, so the order below is not a suggestion.
    resolves it at install time; releasing cdxgen first leaves a window where
    `pnpm install` fails or silently picks an older binary.
 2. **`cdxgen`** — tag `v<version>`. The `npm-release.yml` workflow publishes to
-   npm and JSR and builds every container image from the same tag.
+   npm and builds every container image from the same tag.
 3. **Mirror** — the `cyclonedx/cdxgen-packages` schedule picks the new images up
    within 12 hours, or run its workflow by hand.
 
@@ -54,16 +54,14 @@ existing install silently drops to the JS path on upgrade.
 
 ## Trusted publishing
 
-Both registries authenticate the release workflow with the GitHub Actions OIDC
-token. No npm token is stored in this repository.
+npm authenticates the release workflow with the GitHub Actions OIDC token. No
+npm token is stored in this repository. The trusted publisher is registered
+against `@cdxgen/cdxgen` for repository `cdxgen/cdxgen` and workflow
+`npm-release.yml`. The workflow filename must keep matching; a rename surfaces
+as a 403 that does not say which field is wrong.
 
-- **npm** — the trusted publisher is registered against `@cdxgen/cdxgen` for
-  repository `cdxgen/cdxgen` and workflow `npm-release.yml`. The workflow
-  filename must keep matching; a rename surfaces as a 403 that does not say
-  which field is wrong.
-- **JSR** — the package is linked to the same repository. JSR checks the
-  repository claim on the token, so any workflow in the repo with
-  `id-token: write` can publish.
+Version 14 and later are not published to JSR. The 13.x releases still are, by
+the workflow on the `release/13.x` branch.
 
 Two things in `npm-release.yml` exist specifically to keep this working, and
 both look removable if you do not know why they are there:
@@ -126,8 +124,7 @@ The image catalogue is in [images/README.md](images/README.md).
 - [ ] The packed tarball installs and runs on Linux, macOS and Windows — a real
       `npm pack` install, not just CI green.
 - [ ] The Deno workflow is green. It compacts the data files with
-      `ci/compact-data-files.js` and checks the size of the JSR package, both as
-      the release job does. To repeat it locally, use a separate checkout,
+      `ci/compact-data-files.js`, as the release job does. To repeat it locally, use a separate checkout,
       because the script changes the files in place.
 - [ ] `MIGRATING-TO-V14.md` covers anything that changes component counts,
       purls, licences or audit scores.
@@ -136,7 +133,6 @@ The image catalogue is in [images/README.md](images/README.md).
 
 - [ ] `npm view @cdxgen/cdxgen dist-tags` shows the new version as `latest`.
 - [ ] `npm view @cdxgen/cdxgen dist.attestations` is non-empty.
-- [ ] JSR shows the new version.
 - [ ] `ghcr.io/cdxgen/cdxgen:v13` resolves and runs.
 - [ ] The mirror ran, or was triggered by hand.
 - [ ] For the first release under a new name, drop any bootstrap dist-tag:

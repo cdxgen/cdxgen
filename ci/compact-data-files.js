@@ -2,9 +2,8 @@
 // compact-data-files.js: remove the whitespace from the JSON files in data/.
 //
 // The repository keeps these files indented so that changes to them can be
-// reviewed. The npm and JSR packages do not need the indentation, and JSR
-// rejects a package over 20 MiB, so CI runs this script in its own checkout
-// before it measures or publishes a package. It changes the files in place: do
+// reviewed. The npm package does not need the indentation, so CI runs this
+// script in its own checkout before it publishes the package. It changes the files in place: do
 // not commit the result.
 //
 // Only the whitespace between tokens is removed. Strings, numbers, the order of

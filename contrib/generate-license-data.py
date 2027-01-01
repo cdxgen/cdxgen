@@ -133,7 +133,7 @@ def main():
         }
         
     db_path = DATA_DIR / "license-db.json.gz"
-    # One license per line. JSR limits the package to 20 MiB, so the file is compressed.
+    # One license per line. The file is compressed to keep the package small.
     rows = ",\n".join(
         f"{json.dumps(key)}:{json.dumps(entry, separators=(',', ':'))}"
         for key, entry in license_db.items()
