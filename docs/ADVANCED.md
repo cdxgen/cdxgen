@@ -311,6 +311,8 @@ npm packages can ship Go files that are no part of the module around them. `aws-
 
 `go list` answers for the GOOS, GOARCH and build tags of the host that runs the scan, so one commit can give different components on Linux and on macOS. A dependency that only a `linux` file imports is absent from a scan made on macOS. When `go list` matches no package of a module, that module is read from its `go.mod` and `go mod graph` too. This happens when only the manifests were checked out, and when every Go file is excluded for the host, for example by a `//go:build windows` line on Linux or by `import "C"` with `CGO_ENABLED=0`. In the second case cdxgen prints a warning that names the module, because the components can include modules this host does not build. Set `GOOS`, `GOARCH`, `CGO_ENABLED` or `GOFLAGS=-tags=...` to scan for another target.
 
+A project with a `vendor` directory also keeps the modules that `vendor/modules.txt` names and `go list` does not. Tests, other platforms or unset build tags use them, or nothing does, so they are scoped `optional` and `--required-only` leaves them out. When `go list` cannot answer, and with the `go-mod-only` feature flag, the scopes come from `go.mod`: a direct requirement is `required` and an `// indirect` one is `optional`. A direct requirement for which `vendor/modules.txt` lists no package is `optional` too, because nothing in the project imports it on any platform.
+
 For components that depend on the repository alone, use the `go-mod-only` feature flag:
 
 ```shell
