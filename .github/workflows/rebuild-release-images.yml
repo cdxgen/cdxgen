@@ -1,86 +1,90 @@
 name: Rebuild release images
 
+# Rebuilds the container images of the last release every week, so that they
+# pick up updated base images and packages. This workflow only starts the two
+# workflows that build the images. A second run on Sunday fails if one of them
+# did not succeed, because nobody is notified about a run that was started with
+# the workflow token.
+#
+# Older releases cannot be rebuilt here. build-images.yml runs as it was at the
+# release tag, where it also publishes `latest` and the major version tag.
+
 on:
   schedule:
-    - cron: "0 16 * * 6"  # Saturdays at 16:00 UTC
+    - cron: "0 16 * * 6"  # Saturdays at 16:00 UTC: start the rebuild
+    - cron: "0 6 * * 0"  # Sundays at 06:00 UTC: check the result
   workflow_dispatch:
     inputs:
-      versions:
-        description: 'Comma-separated or single version to rebuild (e.g., v13.0.0, v13.1.0). If empty, standard automatic selection is used.'
+      check-only:
+        description: 'Only check the rebuild that was started in the last 24 hours'
         required: false
-        default: ''
+        type: boolean
+        default: false
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 
-permissions:
-  contents: read    # to read releases via API
+permissions: {}
+
 jobs:
-  fetch-releases:
+  rebuild:
+    if: github.repository == 'cdxgen/cdxgen' && (github.event.schedule == '0 16 * * 6' || (github.event_name == 'workflow_dispatch' && !inputs.check-only))
     runs-on: ubuntu-latest
-    outputs:
-      tags: ${{ steps.determine-tags.outputs.tags }}
-      latest-tag: ${{ steps.determine-tags.outputs.latest-tag }}
+    permissions:
+      actions: write  # needed to start the build workflows
+      contents: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           persist-credentials: false
-      - name: Determine which tags to rebuild
-        id: determine-tags
+      - name: Start the rebuild of the last release
         run: |
-          # Fetch releases from API
-          gh api -H 'Accept: application/vnd.github+json' \
-            -H 'X-GitHub-Api-Version: 2022-11-28' \
-            /repos/${{ github.repository }}/releases > releases.json
-          
-          # Run the script to extract tags and write to $GITHUB_OUTPUT
-          node .github/workflows/determine-rebuild-tags.js releases.json
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          INPUT_VERSIONS: ${{ github.event.inputs.versions }}
+          gh release list --limit 1000 --json tagName,isDraft,isPrerelease > "${RUNNER_TEMP}/releases.json"
+          tag="$(node .github/workflows/determine-rebuild-tags.js "${RUNNER_TEMP}/releases.json")"
+          echo "Rebuilding the images of ${tag}" | tee -a "$GITHUB_STEP_SUMMARY"
 
-  rebuild:
-    needs: fetch-releases
+          gh workflow run build-images.yml --ref "refs/tags/${tag}" -f latest=true
+          gh workflow run npm-release.yml --ref "$GITHUB_REF_NAME" \
+            -f rebuild-images-only=true \
+            -f latest=true \
+            -f tag="$tag"
+        env:
+          GH_REPO: ${{ github.repository }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  check:
+    if: github.repository == 'cdxgen/cdxgen' && (github.event.schedule == '0 6 * * 0' || (github.event_name == 'workflow_dispatch' && inputs.check-only))
     runs-on: ubuntu-latest
     permissions:
-      contents: read
-      actions: write
-    strategy:
-      fail-fast: false
-      matrix:
-        tag: ${{ fromJSON(needs.fetch-releases.outputs.tags) }}
+      actions: read  # needed to list the runs
     steps:
-      - name: Validate tag format
+      - name: Check the runs that the rebuild started
         run: |
-          if [[ ! "${MATRIX_TAG}" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-[a-zA-Z0-9.]+)?$ ]]; then
-            echo "Invalid tag format: ${MATRIX_TAG}"
-            exit 1
-          fi
+          since="$(date -u -d '24 hours ago' +%Y-%m-%dT%H:%M:%SZ)"
+          failed=0
+          for workflow in build-images.yml npm-release.yml; do
+            run="$(gh run list --workflow "$workflow" --event workflow_dispatch \
+              --user 'github-actions[bot]' --created ">=${since}" --limit 1 \
+              --json status,conclusion,url --jq '.[] | "\(.status) \(.conclusion) \(.url)"')"
+            echo "${workflow}: ${run:-not started}" | tee -a "$GITHUB_STEP_SUMMARY"
+            if [[ "$run" != "completed success "* ]]; then
+              echo "::error::The rebuild with ${workflow} did not succeed: ${run:-it was not started}"
+              failed=1
+              continue
+            fi
+            # A run also succeeds when image jobs were skipped. Only the jobs
+            # of the Ruby builder image are meant to be skipped in a rebuild.
+            skipped="$(gh run view "${run##*/}" --json jobs --jq '[.jobs[]
+              | select(.conclusion == "skipped") | .name
+              | select(startswith("containers-") and (startswith("containers-ruby-builder-") | not))]
+              | join(" ")')"
+            if [[ -n "$skipped" ]]; then
+              echo "::error::${workflow} skipped these images: ${skipped}"
+              failed=1
+            fi
+          done
+          exit "$failed"
         env:
-          MATRIX_TAG: ${{ matrix.tag }}
-
-      - name: Trigger rebuild workflows
-        run: |
-          IS_LATEST="false"
-          if [[ "${MATRIX_TAG}" == "${NEEDS_FETCH_RELEASES_OUTPUTS_LATEST_TAG}" ]]; then
-            IS_LATEST="true"
-          fi
-          
-          echo "Triggering build-images.yml for tag: ${MATRIX_TAG} (latest=$IS_LATEST)"
-          gh workflow run build-images.yml \
-            -R ${{ github.repository }} \
-            -r refs/tags/${MATRIX_TAG} \
-            -f latest=$IS_LATEST
-
-          echo "Triggering npm-release.yml for tag: ${MATRIX_TAG}"
-          gh workflow run npm-release.yml \
-            -R ${{ github.repository }} \
-            -r ${GITHUB_REF_NAME} \
-            -f rebuild-images-only=true \
-            -f latest=$IS_LATEST \
-            -f tag=${MATRIX_TAG}
-        env:
+          GH_REPO: ${{ github.repository }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          MATRIX_TAG: ${{ matrix.tag }}
-          NEEDS_FETCH_RELEASES_OUTPUTS_LATEST_TAG: ${{ needs.fetch-releases.outputs.latest-tag }}

@@ -161,7 +161,7 @@ Every container image is built and tagged automatically with multiple tag format
 
 ### Automatic Rebuilds
 
-A scheduled workflow runs weekly to rebuild container images for the last 2 patch releases (if available) of the last two minor releases. This keeps dependencies, base OS packages, and security fixes up-to-date in published release containers. Only the workflow run corresponding to the absolute latest version publishes the `:latest` tag, ensuring it is never accidentally overwritten by older patch rebuilds.
+A scheduled workflow rebuilds the container images of the last release every Saturday, so that the published images pick up updated base images, packages and security fixes. The last release is the stable release with the highest version number, even if a patch for an older series was published after it. The rebuild replaces the image tags of that release, including its major version tag and `latest`. Images of older releases are not rebuilt.
 
 ## cdxgen variants
 

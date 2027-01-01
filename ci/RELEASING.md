@@ -128,6 +128,10 @@ The image catalogue is in [images/README.md](images/README.md).
 
 ## Before tagging
 
+- [ ] No run started by `rebuild-release-images.yml` is still building. It starts
+      on Saturdays at 16:00 UTC and rebuilds the last release, including its
+      major version tag and `latest`. If it finishes after the new release, it
+      moves those tags back.
 - [ ] `@cdxgen/cdxgen-plugins-bin` released and the version in `package.json`
       points at it.
 - [ ] `CDXRS_VERSION_MAJOR` matches the released binary's major.
