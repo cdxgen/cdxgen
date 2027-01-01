@@ -1,0 +1,85 @@
+types/lib/managers/imagePlatform.d.ts
+  s_e2efdd49f2b559::t_dff20413fb4b5a 1-107
+lib/core/messages.poku.js
+  s_e2efdd49f2b559::t_3853f7a64fddf9 154-156
+lib/managers/dockerConnection.poku.js
+  s_e2efdd49f2b559::t_dfb0774d73beea 336
+lib/managers/dockerConnection.js
+  s_e2efdd49f2b559::t_3231941040abf4 32-34,124,129
+lib/managers/docker.js
+  s_e2efdd49f2b559::t_51fb67d08dd462 68-79,1546-1730,1733-1737,1739,1748-1754,1756,1763-1765,1767,1772-1780,1794-1801,1813-1817,1844-1846,1857-1858,1868,1873,1875-1877,1886-1892,1907,1917,1919,1926-1950,1968-1995,2540-2790,2792,2802-2814,2845,2850-2855,2858-2867,2884-2905,2921-2925,2957,2968,2973,2987,3028-3031,3919-3949,3964,3977,3990,4174,4224-4226,4229-4238,4241-4471,4510-4514,4516-4519,4524-4526,4528,4531-4565,4572,4583-4584,4586-4591,4604-4613,4616-4620,4628-4635,4646,4648-4678,4681,4719,4723-4724,4728-4731
+  s_e6fbc75abc9993::t_3bde2a6ac1e363 230,237,240-246
+lib/cli/index.js
+  s_e2efdd49f2b559::t_bcee4e33653b87 893
+types/lib/core/messages.d.ts.map
+  s_e2efdd49f2b559::t_3c072879d314ea 1
+test/data/egress-sites.json
+  s_0006fa0aacffc5::t_745dc3c1b789eb 1607,1611-1618,1635-1650
+lib/managers/imagePlatform.js
+  s_2c71fd598f6a89::t_2791320ba07a4e 1-282
+docs/MESSAGES.md
+  s_e2efdd49f2b559::t_089d446c689cb9 1114-1137
+types/lib/cli/index.d.ts.map
+  s_e2efdd49f2b559::t_65d422b4d15a0b 1
+lib/managers/dockerPlatform.poku.js
+  s_e2efdd49f2b559::t_a7cfc4abfabcd8 1-925
+lib/managers/imagePlatform.poku.js
+  s_e2efdd49f2b559::t_58c3a16f17f8fd 1-153
+types/lib/managers/docker.d.ts
+  s_e2efdd49f2b559::t_ff83eeac9c371c 137-141,143,252,258,275
+lib/cli/index.poku.js
+  s_e2efdd49f2b559::t_c6d7ce30044d19 2865,2868-2869,2871
+types/lib/managers/docker.d.ts.map
+  s_e2efdd49f2b559::t_bbca9af6543b96 1
+lib/core/messages.js
+  s_e2efdd49f2b559::t_33d0d4236b14e3 917-934
+docs/README.md
+  s_e2efdd49f2b559::t_452207bb693a41 219-230
+types/lib/managers/imagePlatform.d.ts.map
+  s_e2efdd49f2b559::t_d2afb6888f9755 1
+types/lib/managers/dockerConnection.d.ts.map
+  s_e2efdd49f2b559::t_588802c75d0958 1
+lib/managers/docker.poku.js
+  s_e2efdd49f2b559::t_12947fc0dab841 5478-5482
+  s_e2efdd49f2b559::t_f25b9b30391d76 1851-1881
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "606a8ac8ce17dd42ef38814002e9be9c97a92310",
+  "prompts": {},
+  "sessions": {
+    "s_0006fa0aacffc5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d3c4075b-78ba-4fe0-9c8d-5a3ae8ca2085",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    },
+    "s_2c71fd598f6a89": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "80fa9ce9-896e-4bb5-ae64-46c66bf5bfd8",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    },
+    "s_e2efdd49f2b559": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "37b9288b-9568-4149-9642-87554adec5cf",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    },
+    "s_e6fbc75abc9993": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "586fbb2a-335b-49fb-8111-79cf9b468794",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
