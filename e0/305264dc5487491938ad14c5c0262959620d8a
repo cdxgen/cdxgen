@@ -1,0 +1,31 @@
+lib/ecosystems/goModules.js
+  s_e2efdd49f2b559::t_cd16765c199ed5 84-86,121
+docs/GO_EVINSE_GOLEM.md
+  s_e2efdd49f2b559::t_b88c982869f543 84
+lib/cli/goVendoredScopes.poku.js
+  s_e2efdd49f2b559::t_8f13878f55fa83 287,301-302,336
+docs/ADVANCED.md
+  s_e2efdd49f2b559::t_65259bcffd381f 316
+types/lib/ecosystems/goModules.d.ts
+  s_e2efdd49f2b559::t_b080efa48d3ca2 25
+lib/ecosystems/goModules.poku.js
+  s_e2efdd49f2b559::t_6501df723942fd 118-119
+types/lib/ecosystems/goModules.d.ts.map
+  s_e2efdd49f2b559::t_ffd1aeb5e4c1d2 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "e0305264dc5487491938ad14c5c0262959620d8a",
+  "prompts": {},
+  "sessions": {
+    "s_e2efdd49f2b559": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "37b9288b-9568-4149-9642-87554adec5cf",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
