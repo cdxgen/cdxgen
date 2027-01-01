@@ -41,8 +41,9 @@ export declare function createContainerSpecLikeBom(path: string, options: Object
 export declare function summarizeCounts(entries: Array<[number, string, string]>): string;
 /**
  * Count the packages in the list getOSPackages returns. It also holds the
- * certificates, keys and package repositories of the image, and names a source
- * package once for each of its binary packages.
+ * certificates, keys and package repositories of the image and the modules of
+ * its Go programs, and names a source package once for each of its binary
+ * packages.
  *
  * @param {object[]} components Components of the image
  * @returns {number} Number of packages
