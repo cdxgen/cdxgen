@@ -31,7 +31,7 @@ export declare function parseXbpsFiles(text: string, maxFiles?: number): string[
  *
  * The purl specification has no `xbps` type, and no proposal for one. A
  * package is therefore named with the registered `generic` type and the
- * distribution as the namespace, and carries
+ * distribution as the namespace, as the packages of opkg are, and carries
  * `cdx:purl:proposedType=xbps`. The generic type permits neither `arch` nor
  * `distro` as a qualifier, so both are properties.
  *
