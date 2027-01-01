@@ -1111,6 +1111,30 @@ The login in {name} was not sent to {host}, because it belongs to another regist
 
 **What to do:** If the login is for {host}, set DOCKER_SERVER_ADDRESS to that host, and correct the serveraddress inside DOCKER_AUTH_CONFIG when it has one. Otherwise log in to {host} with docker login.
 
+## CDX1712
+
+Containers and operating system packages, error.
+
+No platform of the image {name} is complete in the local copy.
+
+**What to do:** Run {command}, then scan it again.
+
+## CDX1713
+
+Containers and operating system packages, error.
+
+The image {name} is not available for the platform {platform}.
+
+**What to do:** Try {command}.
+
+## CDX1714
+
+Containers and operating system packages, error.
+
+{name} is not an image platform.
+
+**What to do:** Pass --platform as os/architecture, such as linux/amd64 or linux/arm/v7.
+
 ## CDX1731
 
 Containers and operating system packages, warning.
