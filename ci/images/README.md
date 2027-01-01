@@ -156,7 +156,7 @@ Every container image is built and tagged automatically with multiple tag format
 
 - **Exact Version Tag (e.g., `14.0.0`)**: Resolves to the exact patch release. Recommended for production pipelines where reproducibility is critical.
 - **Minor Version Tracking Tag (e.g., `v14.0`)**: Tracks the minor release line. Users pulling this tag automatically receive patch and security updates within the minor release.
-- **Major Version Tracking Tag (e.g., `v14`)**: Tracks the major release line (consistent with earlier tags like `:v13`).
+- **Major Version Tracking Tag (e.g., `v14`)**: Tracks the major release line (consistent with earlier tags like `:v13`). Until 14.0.0 is released, `v14` is a preview built from the master branch.
 - **Latest Tag (`latest`)**: The absolute newest stable release of cdxgen.
 
 ### Automatic Rebuilds

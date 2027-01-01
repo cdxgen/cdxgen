@@ -5,6 +5,9 @@ on:
   push:
     tags:
       - 'v*'
+  schedule:
+    # Builds the images of master every week, and publishes no package.
+    - cron: "0 10 * * 3"  # Wednesdays at 10:00 UTC
   workflow_dispatch:
     inputs:
       rebuild-images-only:
@@ -28,6 +31,9 @@ concurrency:
 
 env:
   REGISTRY: ghcr.io
+  # The major version of this branch. Images built from master get this tag as
+  # well as `master`, and never `latest`.
+  MASTER_TAG: v14
   REF: ${{ github.event.inputs.tag && format('refs/tags/{0}', github.event.inputs.tag) || github.ref }}
 
 # https://docs.github.com/en/actions/writing-workflows/choosing-what-your-workflow-does/controlling-permissions-for-github_token
@@ -35,7 +41,7 @@ permissions: {}
 
 jobs:
   pkg:
-    if: github.repository == 'cdxgen/cdxgen' && github.event.inputs.rebuild-images-only != 'true'
+    if: github.repository == 'cdxgen/cdxgen' && github.event_name != 'schedule' && github.event.inputs.rebuild-images-only != 'true'
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -150,7 +156,7 @@ jobs:
   # "ruby: command not found". Rebuilds skip these jobs and build on top of
   # the published master builder instead.
   containers-ruby-builder-amd64:
-    if: github.repository == 'cdxgen/cdxgen' && github.event.inputs.rebuild-images-only != 'true' && github.event.inputs.tag == ''
+    if: github.repository == 'cdxgen/cdxgen' && github.event_name != 'schedule' && github.event.inputs.rebuild-images-only != 'true' && github.event.inputs.tag == ''
     runs-on: 'ubuntu-24.04'
     outputs:
       image-uri: ghcr.io/cdxgen/cdxgen-ruby-builder@${{ steps.build.outputs.digest }}
@@ -195,7 +201,7 @@ jobs:
             image-uri: ghcr.io/cdxgen/cdxgen-ruby-builder@${{ steps.build.outputs.digest }}
   # Skipped for rebuilds of released tags; see the comment on the amd64 job.
   containers-ruby-builder-arm64:
-    if: github.repository == 'cdxgen/cdxgen' && github.event.inputs.rebuild-images-only != 'true' && github.event.inputs.tag == ''
+    if: github.repository == 'cdxgen/cdxgen' && github.event_name != 'schedule' && github.event.inputs.rebuild-images-only != 'true' && github.event.inputs.tag == ''
     runs-on: 'ubuntu-24.04-arm'
     outputs:
       image-uri: ghcr.io/cdxgen/cdxgen-ruby-builder@${{ steps.build.outputs.digest }}
@@ -251,25 +257,25 @@ jobs:
       packages: write  # needed for uploading images to GH package registry
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
-        if: github.event.inputs.rebuild-images-only != 'true' && github.event.inputs.tag == ''
+        if: github.event_name != 'schedule' && github.event.inputs.rebuild-images-only != 'true' && github.event.inputs.tag == ''
         with:
           ref: ${{ env.REF }}
           persist-credentials: false
           fetch-depth: 0
       - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550  # v4.8.0
-        if: github.event.inputs.rebuild-images-only != 'true' && github.event.inputs.tag == ''
+        if: github.event_name != 'schedule' && github.event.inputs.rebuild-images-only != 'true' && github.event.inputs.tag == ''
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
       - uses: docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302  # v6.2.0
         id: metadata
-        if: github.event.inputs.rebuild-images-only != 'true' && github.event.inputs.tag == ''
+        if: github.event_name != 'schedule' && github.event.inputs.rebuild-images-only != 'true' && github.event.inputs.tag == ''
         with:
           images: ghcr.io/${{ github.repository }}
       - uses: int128/docker-manifest-create-action@3017ee3111145ac278bd27bf53b934f73def55af  # v2.31.0
         id: build
-        if: github.event.inputs.rebuild-images-only != 'true' && github.event.inputs.tag == ''
+        if: github.event_name != 'schedule' && github.event.inputs.rebuild-images-only != 'true' && github.event.inputs.tag == ''
         with:
           index-annotations: ${{ steps.metadata.outputs.labels }}
           tags: ghcr.io/cdxgen/cdxgen-ruby-builder:master
@@ -408,12 +414,14 @@ jobs:
         with:
           images: |
             ghcr.io/cdxgen/cdxgen
+          flavor: latest=false
           tags: |
             type=semver,pattern={{version}},value=${{ github.event.inputs.tag || github.ref_name }},enable=${{ startsWith(env.REF, 'refs/tags/v') }}
             type=semver,pattern=v{{major}}.{{minor}},value=${{ github.event.inputs.tag || github.ref_name }},enable=${{ startsWith(env.REF, 'refs/tags/v') }}
             type=semver,pattern=v{{major}},value=${{ github.event.inputs.tag || github.ref_name }},enable=${{ startsWith(env.REF, 'refs/tags/v') }}
-            type=raw,value=latest,enable=${{ github.event_name == 'push' || github.event.inputs.latest == 'true' }}
+            type=raw,value=latest,enable=${{ startsWith(env.REF, 'refs/tags/v') && (github.event_name == 'push' || github.event.inputs.latest == 'true') }}
             type=ref,event=branch,enable=${{ startsWith(env.REF, 'refs/heads/') }}
+            type=raw,value=${{ env.MASTER_TAG }},enable=${{ env.REF == 'refs/heads/master' }}
       - name: Merge and push manifest
         uses: int128/docker-manifest-create-action@3017ee3111145ac278bd27bf53b934f73def55af  # v2.31.0
         with:
@@ -431,8 +439,10 @@ jobs:
           rm -rf nydus-static-v2.3.1-linux-amd64.tgz nydus-static
       - name: nydusify
         run: |
-          nydusify convert --oci --oci-ref --source ${STEPS_META_OUTPUTS_TAGS} --target ${STEPS_META_OUTPUTS_TAGS}-nydus --prefetch-dir /opt/cdxgen
-          nydusify check --target ${STEPS_META_OUTPUTS_TAGS}-nydus
+          for tag in $STEPS_META_OUTPUTS_TAGS; do
+            nydusify convert --oci --oci-ref --source "$tag" --target "${tag}-nydus" --prefetch-dir /opt/cdxgen
+            nydusify check --target "${tag}-nydus"
+          done
         if: env.REF == 'refs/heads/master'
         continue-on-error: true
         env:
@@ -617,12 +627,14 @@ jobs:
         with:
           images: |
             ghcr.io/cdxgen/cdxgen-secure
+          flavor: latest=false
           tags: |
             type=semver,pattern={{version}},value=${{ github.event.inputs.tag || github.ref_name }},enable=${{ startsWith(env.REF, 'refs/tags/v') }}
             type=semver,pattern=v{{major}}.{{minor}},value=${{ github.event.inputs.tag || github.ref_name }},enable=${{ startsWith(env.REF, 'refs/tags/v') }}
             type=semver,pattern=v{{major}},value=${{ github.event.inputs.tag || github.ref_name }},enable=${{ startsWith(env.REF, 'refs/tags/v') }}
-            type=raw,value=latest,enable=${{ github.event_name == 'push' || github.event.inputs.latest == 'true' }}
+            type=raw,value=latest,enable=${{ startsWith(env.REF, 'refs/tags/v') && (github.event_name == 'push' || github.event.inputs.latest == 'true') }}
             type=ref,event=branch,enable=${{ startsWith(env.REF, 'refs/heads/') }}
+            type=raw,value=${{ env.MASTER_TAG }},enable=${{ env.REF == 'refs/heads/master' }}
       - name: Merge and push manifest
         uses: int128/docker-manifest-create-action@3017ee3111145ac278bd27bf53b934f73def55af  # v2.31.0
         with:
@@ -807,12 +819,14 @@ jobs:
         with:
           images: |
             ghcr.io/cdxgen/cdxgen-deno
+          flavor: latest=false
           tags: |
             type=semver,pattern={{version}},value=${{ github.event.inputs.tag || github.ref_name }},enable=${{ startsWith(env.REF, 'refs/tags/v') }}
             type=semver,pattern=v{{major}}.{{minor}},value=${{ github.event.inputs.tag || github.ref_name }},enable=${{ startsWith(env.REF, 'refs/tags/v') }}
             type=semver,pattern=v{{major}},value=${{ github.event.inputs.tag || github.ref_name }},enable=${{ startsWith(env.REF, 'refs/tags/v') }}
-            type=raw,value=latest,enable=${{ github.event_name == 'push' || github.event.inputs.latest == 'true' }}
+            type=raw,value=latest,enable=${{ startsWith(env.REF, 'refs/tags/v') && (github.event_name == 'push' || github.event.inputs.latest == 'true') }}
             type=ref,event=branch,enable=${{ startsWith(env.REF, 'refs/heads/') }}
+            type=raw,value=${{ env.MASTER_TAG }},enable=${{ env.REF == 'refs/heads/master' }}
       - name: Merge and push manifest
         uses: int128/docker-manifest-create-action@3017ee3111145ac278bd27bf53b934f73def55af  # v2.31.0
         with:
@@ -907,12 +921,14 @@ jobs:
         with:
           images: |
             ghcr.io/cdxgen/cdxgen-ppc64
+          flavor: latest=false
           tags: |
             type=semver,pattern={{version}},value=${{ github.event.inputs.tag || github.ref_name }},enable=${{ startsWith(env.REF, 'refs/tags/v') }}
             type=semver,pattern=v{{major}}.{{minor}},value=${{ github.event.inputs.tag || github.ref_name }},enable=${{ startsWith(env.REF, 'refs/tags/v') }}
             type=semver,pattern=v{{major}},value=${{ github.event.inputs.tag || github.ref_name }},enable=${{ startsWith(env.REF, 'refs/tags/v') }}
-            type=raw,value=latest,enable=${{ github.event_name == 'push' || github.event.inputs.latest == 'true' }}
+            type=raw,value=latest,enable=${{ startsWith(env.REF, 'refs/tags/v') && (github.event_name == 'push' || github.event.inputs.latest == 'true') }}
             type=ref,event=branch,enable=${{ startsWith(env.REF, 'refs/heads/') }}
+            type=raw,value=${{ env.MASTER_TAG }},enable=${{ env.REF == 'refs/heads/master' }}
       - name: Build and push Docker images
         uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc  # v7.4.0
         with:
@@ -1054,12 +1070,14 @@ jobs:
         with:
           images: |
             ghcr.io/cdxgen/cdxgen-bun
+          flavor: latest=false
           tags: |
             type=semver,pattern={{version}},value=${{ github.event.inputs.tag || github.ref_name }},enable=${{ startsWith(env.REF, 'refs/tags/v') }}
             type=semver,pattern=v{{major}}.{{minor}},value=${{ github.event.inputs.tag || github.ref_name }},enable=${{ startsWith(env.REF, 'refs/tags/v') }}
             type=semver,pattern=v{{major}},value=${{ github.event.inputs.tag || github.ref_name }},enable=${{ startsWith(env.REF, 'refs/tags/v') }}
-            type=raw,value=latest,enable=${{ github.event_name == 'push' || github.event.inputs.latest == 'true' }}
+            type=raw,value=latest,enable=${{ startsWith(env.REF, 'refs/tags/v') && (github.event_name == 'push' || github.event.inputs.latest == 'true') }}
             type=ref,event=branch,enable=${{ startsWith(env.REF, 'refs/heads/') }}
+            type=raw,value=${{ env.MASTER_TAG }},enable=${{ env.REF == 'refs/heads/master' }}
       - name: Merge and push manifest
         uses: int128/docker-manifest-create-action@3017ee3111145ac278bd27bf53b934f73def55af  # v2.31.0
         with:

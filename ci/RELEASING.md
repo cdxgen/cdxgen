@@ -100,7 +100,8 @@ Tags come from `docker/metadata-action`:
 | `type=semver,pattern=v{{major}}.{{minor}}` | `v14.0` |
 | `type=semver,pattern=v{{major}}` | `v14` |
 | `type=raw,value=latest` | `latest` on any tag push |
-| `type=raw,value=master` | `master` on the default branch |
+| `type=ref,event=branch` | `master` on the default branch |
+| `type=raw,value=${{ env.MASTER_TAG }}` | `v14` on the default branch |
 
 `latest` moves on **any** tag push, so publishing a v13 patch after v14 would
 move `latest` backwards. Release the older series with
@@ -117,6 +118,13 @@ a release branch. Those builds publish the major version tag set as `TAG` in
 `image-build.yml`, so `TAG` has to name the major version of its branch. Change
 it on master as soon as a release branch is made for the previous major version.
 Otherwise the nightly build puts the code of the new version under the old tag.
+
+`npm-release.yml` builds the main image and its variants from master every
+Wednesday, as `master` and as the tag set in `MASTER_TAG`, and publishes no
+package. Change `MASTER_TAG` together with `TAG`. Builds of a branch never
+publish `latest`. Once a major version is released, its major tag holds the
+release until the next weekly build of master replaces it. To keep it on
+releases only, remove the `MASTER_TAG` rules.
 
 The image catalogue is in [images/README.md](images/README.md).
 

@@ -155,7 +155,7 @@ The symbols at the start of its lines are the ones of the other commands instead
 
 ## Container images use the tag v14
 
-The container images of this version have the tag `v14`, such as `ghcr.io/cdxgen/cdxgen-python312:v14`. Replace `:v13` in scripts and pipelines to move to it. The tag `v13` stays on the 13.x releases.
+The container images of this version have the tag `v14`, such as `ghcr.io/cdxgen/cdxgen-python312:v14`. Replace `:v13` in scripts and pipelines to move to it. The tag `v13` stays on the 13.x releases. Until 14.0.0 is released, `v14` is a preview that is built from the master branch every week, or every night for the language images.
 
 ## BOMs of Linux systems have more components
 
