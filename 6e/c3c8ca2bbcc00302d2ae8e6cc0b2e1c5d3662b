@@ -1,0 +1,23 @@
+lib/managers/imageExtraction.poku.js
+  s_e2efdd49f2b559::t_e312f8efb69ddb 713-716
+lib/managers/imageFiles.js
+  s_e2efdd49f2b559::t_e05314f6b0a333 508-515
+types/lib/managers/imageFiles.d.ts.map
+  s_e2efdd49f2b559::t_310ae198b65150 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "6ec3c8ca2bbcc00302d2ae8e6cc0b2e1c5d3662b",
+  "prompts": {},
+  "sessions": {
+    "s_e2efdd49f2b559": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "37b9288b-9568-4149-9642-87554adec5cf",
+        "model": "unknown"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
