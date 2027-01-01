@@ -1,0 +1,21 @@
+lib/cli/nativeBom.js
+  s_e2efdd49f2b559::t_872b3fbe09b65b 12,1050,1053-1056,1143
+types/lib/cli/nativeBom.d.ts.map
+  s_e2efdd49f2b559::t_6736803a2379e4 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "ec0c1b0d94139565aee7036759534788a32423c4",
+  "prompts": {},
+  "sessions": {
+    "s_e2efdd49f2b559": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "37b9288b-9568-4149-9642-87554adec5cf",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
