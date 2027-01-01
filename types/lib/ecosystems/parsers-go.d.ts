@@ -69,7 +69,8 @@ export declare function compareGoVersions(a: string, b: string): number;
  * @param {string} group Package group (module path prefix, may be empty)
  * @param {string} name Package name (full module path when group is empty)
  * @param {string} version Package version string
- * @param {string} hash Integrity hash (e.g. "sha256-…"), used as _integrity
+ * @param {string} hash Integrity string of the module's `h1:` checksum
+ *   ("sha256-…"), used as _integrity
  * @param {Object} [options] Options
  * @param {boolean} [options.skipRegistryLookups] Leave the licence and VCS
  *   URL unset instead of asking pkg.go.dev. Used for the main module, which
