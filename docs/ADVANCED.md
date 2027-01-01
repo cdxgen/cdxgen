@@ -313,6 +313,8 @@ npm packages can ship Go files that are no part of the module around them. `aws-
 
 A project with a `vendor` directory also keeps the modules that `vendor/modules.txt` names and `go list` does not. Tests, other platforms or unset build tags use them, or nothing does, so they are scoped `optional` and `--required-only` leaves them out. When `go list` cannot answer, and with the `go-mod-only` feature flag, the scopes come from `go.mod`: a direct requirement is `required` and an `// indirect` one is `optional`. A direct requirement for which `vendor/modules.txt` lists no package is `optional` too, because nothing in the project imports it on any platform.
 
+Build settings narrow that list. When `GOFLAGS`, from the environment or from `go env -w`, holds `-tags`, `-overlay`, `-mod` or `-modfile`, or one of the `--golem-*` build settings is given, the vendored modules that `go list` does not name are left out, because the settings describe one build. If `go list` fails for the vendored module, all of its vendored modules stay. `GOOS`, `GOARCH`, `CGO_ENABLED` and `GOEXPERIMENT` from the environment do not narrow the list: they select the platform or the toolchain, CI images often set them for every command, and the modules of the other platforms stay as `optional` components. Use `--required-only` to leave them out, or `--golem-goexperiment` to describe the build of an experiment.
+
 For components that depend on the repository alone, use the `go-mod-only` feature flag:
 
 ```shell
