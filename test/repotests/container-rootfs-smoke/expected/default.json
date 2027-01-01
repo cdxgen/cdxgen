@@ -815,6 +815,12 @@
     {
       "dependsOn": [],
       "ref": "pkg:container/fixture@latest"
+    },
+    {
+      "dependsOn": [
+        "pkg:npm/left-pad@1.3.0"
+      ],
+      "ref": "pkg:npm/container-app@1.2.3"
     }
   ],
   "metadata": {
