@@ -38,9 +38,10 @@ const JSR_LIMIT = 20 * MIB;
 // 0.2 MiB of runtime code), and from 18.5 MiB for the AI provider table and
 // the gzip-compressed model index (about 0.35 MiB), and from 19 MiB for the
 // internal package policy and its checks of the package tools (about 0.5 MiB of
-// runtime code). The budget stays below the registry limit so future growth
-// still shows up in a pull request.
-const BUDGET = 19.5 * MIB;
+// runtime code), and from 19.5 MiB for the AI-BOM scan that follows constants
+// and reads notebooks (about 0.2 MiB). The budget stays below the registry limit
+// so future growth still shows up in a pull request.
+const BUDGET = 19.8 * MIB;
 
 const topArg = process.argv.indexOf("--top");
 const topCount =
