@@ -1,0 +1,65 @@
+docs/MESSAGES.md
+  s_e2efdd49f2b559::t_089d446c689cb9 1114-1137
+docs/README.md
+  s_e2efdd49f2b559::t_452207bb693a41 219-230
+lib/cli/index.js
+  s_e2efdd49f2b559::t_bcee4e33653b87 893
+lib/cli/index.poku.js
+  s_e2efdd49f2b559::t_c6d7ce30044d19 2865,2868-2869,2871
+lib/core/messages.js
+  s_e2efdd49f2b559::t_33d0d4236b14e3 917-934
+lib/core/messages.poku.js
+  s_e2efdd49f2b559::t_3853f7a64fddf9 154-156
+lib/managers/docker.js
+  s_e2efdd49f2b559::t_51fb67d08dd462 68-79,1544-1728,1731-1735,1737,1746-1752,1754,1761-1763,1765,1770-1778,1792-1799,1811-1815,1842-1844,1855-1856,1866,1871,1873-1875,1884-1890,1905,1915,1917,1924-1948,1966-1993,2538-2788,2790,2800-2812,2843,2848-2853,2856-2865,2882-2903,2919-2923,2955,2966,2971,2985,3026-3029,3917-3947,3962,3975,3988,4172,4222-4224,4227-4236,4239-4469,4508-4512,4514-4517,4522-4524,4526,4529-4563,4570,4581-4582,4584-4589,4602-4611,4614-4618,4626-4633,4644,4646-4676,4679,4717,4721-4722,4726-4729
+lib/managers/docker.poku.js
+  s_e2efdd49f2b559::t_12947fc0dab841 5447-5451
+lib/managers/dockerConnection.js
+  s_e2efdd49f2b559::t_3231941040abf4 32-34,124,129
+lib/managers/dockerConnection.poku.js
+  s_e2efdd49f2b559::t_dfb0774d73beea 336
+lib/managers/dockerPlatform.poku.js
+  s_e2efdd49f2b559::t_a7cfc4abfabcd8 1-925
+lib/managers/imagePlatform.js
+  s_2c71fd598f6a89::t_2791320ba07a4e 1-282
+lib/managers/imagePlatform.poku.js
+  s_e2efdd49f2b559::t_58c3a16f17f8fd 1-153
+types/lib/cli/index.d.ts.map
+  s_e2efdd49f2b559::t_65d422b4d15a0b 1
+types/lib/core/messages.d.ts.map
+  s_e2efdd49f2b559::t_3c072879d314ea 1
+types/lib/managers/docker.d.ts
+  s_e2efdd49f2b559::t_ff83eeac9c371c 137-141,143,252,258,275
+types/lib/managers/docker.d.ts.map
+  s_e2efdd49f2b559::t_bbca9af6543b96 1
+types/lib/managers/dockerConnection.d.ts.map
+  s_e2efdd49f2b559::t_588802c75d0958 1
+types/lib/managers/imagePlatform.d.ts
+  s_e2efdd49f2b559::t_dff20413fb4b5a 1-107
+types/lib/managers/imagePlatform.d.ts.map
+  s_e2efdd49f2b559::t_d2afb6888f9755 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "b8922d54d24fb8fd36c4877d8c22e40ca3900cfa",
+  "prompts": {},
+  "sessions": {
+    "s_2c71fd598f6a89": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "80fa9ce9-896e-4bb5-ae64-46c66bf5bfd8",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    },
+    "s_e2efdd49f2b559": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "37b9288b-9568-4149-9642-87554adec5cf",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
