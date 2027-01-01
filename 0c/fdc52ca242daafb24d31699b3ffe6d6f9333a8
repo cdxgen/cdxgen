@@ -1,0 +1,37 @@
+lib/cli/index.poku.js
+  s_e2efdd49f2b559::t_7d3851541448ea 39,1751-1761
+types/lib/cli/bomAssembly.d.ts
+  s_e2efdd49f2b559::t_10b3dc5c3d2dd2 33-40
+types/lib/cli/index.d.ts
+  s_e2efdd49f2b559::t_ac6dd36981ea31 42-50
+lib/cli/index.js
+  s_e2efdd49f2b559::t_e4125e5baf2a2f 161,1132-1147,1275,1278,1294,1297,1299,3318-3320
+types/lib/cli/bomAssembly.d.ts.map
+  s_e2efdd49f2b559::t_d46ce6f0f488ea 1
+lib/cli/bomAssembly.js
+  s_e2efdd49f2b559::t_c03c4259d2afb0 90,189-220
+lib/cli/bomAssembly.poku.js
+  s_e2efdd49f2b559::t_662e1497d18a2a 31,41-79
+types/lib/cli/index.d.ts.map
+  s_e2efdd49f2b559::t_82cccd6eeca2a5 1
+lib/managers/docker.js
+  s_e2efdd49f2b559::t_6f181408a99f95 4041-4042
+types/lib/managers/docker.d.ts.map
+  s_e2efdd49f2b559::t_ead110856ba4bf 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "0cfdc52ca242daafb24d31699b3ffe6d6f9333a8",
+  "prompts": {},
+  "sessions": {
+    "s_e2efdd49f2b559": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "37b9288b-9568-4149-9642-87554adec5cf",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
