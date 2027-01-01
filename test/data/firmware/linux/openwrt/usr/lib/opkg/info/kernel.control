@@ -1,0 +1,13 @@
+Package: kernel
+Version: 6.6.73~a21259e4f338051d27a6443a3a7f7f1f-r1
+Depends: libc
+Source: feeds/base/kernel/linux
+SourceName: kernel
+License: GPL-2.0-only
+LicenseFiles: COPYING
+Section: sys
+SourceDateEpoch: 1737808453
+URL: http://www.kernel.org/
+Architecture: x86_64
+Installed-Size: 30720
+Description:  Virtual kernel package

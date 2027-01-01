@@ -1,0 +1,6 @@
+/etc/openwrt_version
+/etc/banner.failsafe
+/etc/uci-defaults/50-root-passwd
+/etc/resolv.conf
+/etc/board.d/01_leds
+/etc/init.d/done

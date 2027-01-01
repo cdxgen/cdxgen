@@ -1,0 +1,103 @@
+Package: cgi-io
+Version: 2022.08.10~901b0f04-r21
+Depends: libc, libubox20240329, libubus20250102
+Status: install ok installed
+Architecture: x86_64
+Installed-Time: 1738624177
+Auto-Installed: yes
+
+Package: libc
+Version: 1.2.5-r4
+Depends: libgcc
+Status: install hold installed
+Essential: yes
+Architecture: x86_64
+Installed-Time: 1738624177
+Auto-Installed: yes
+
+Package: busybox
+Version: 1.36.1-r2
+Depends: libc
+Conflicts: busybox-selinux
+Status: install ok installed
+Essential: yes
+Architecture: x86_64
+Conffiles:
+ /etc/syslog.conf e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+Installed-Time: 1738624177
+Auto-Installed: yes
+
+Package: base-files
+Version: 1655~6df0e3d02a
+Depends: libc, netifd, jsonfilter, usign, openwrt-keyring, fstools, fwtool, procd, procd-seccomp, busybox
+Status: install ok installed
+Architecture: x86_64
+Conffiles:
+ /etc/ethers 56bda09b0aa3d1e88107bfa8a1c6e4449d5c1f47245dc1c4037ff9b5db163b7c
+ /etc/group 45e8cab268d4a2254d48ccb1f889630047e81758de54a614cad5449fdbebe19c
+ /etc/hosts c1a978d90673437b35fa9494e0a54294062c152bb653d490b718052ab88447fd
+ /etc/inittab f74069b98072f928523990b9868eb6b268b574cbc3e4e8411c6397ea5ff30e4a
+ /etc/iproute2/rt_protos a0712b1771c8d5f3e0dcf9a6314880e71aa3498ea1ae873535bdfcf70d814061
+ /etc/iproute2/rt_tables f771e2b81741f70e3faf658dc504f0dc048672fc8caaadea15e46c35da3de8f8
+ /etc/passwd 6a451aa33393f47ade89b8bce4d9711818c2630394c3967265ffed276bb25a55
+ /etc/profile 73a6177caf76a76d178111e57eb6ee95c3ba06ce2fc6864c7fb89cacf433c66d
+ /etc/protocols 7d551355d5540b07b9d86e623cbbc4abecbb94d2a662b3afcc917940eb0e3d52
+ /etc/rc.local 515018aa94eb4937dade12dc0d69890b352af35a5ab5fb8203f9ed10990ac06f
+ /etc/services 754ccc71ca347bc79ac4c45139d416b7cf1e65a919dad1db15613a216cd6b9cc
+ /etc/shadow 9000a74fcbf027301e784909e74e2cfff1b879707432090fadedc8527858873e
+ /etc/shells 8b35ce73c18161a7d7ed16fa244410993bd031515260e3e0c11749047df48d0a
+ /etc/shinit f633939cdda16a3116225a578f457295b2a0da824c47d5f0e90a58806c059321
+ /etc/sysctl.conf fa1403135ff66ed23c1c88163ba06d1d13d6ea9e73201728ae0180b3a6902eca
+ /etc/sysupgrade.conf 9e87b05fe2f12c84d1c465b396322748479f64bc40e5bab061887f0bd95020a6
+Installed-Time: 1738624177
+
+Package: libubus20250102
+ABIVersion: 20250102
+Version: 2025.01.02~afa57cce-r1
+Depends: libc, libubox20240329
+Provides: libubus
+Status: install ok installed
+Architecture: x86_64
+Installed-Time: 1738624177
+Auto-Installed: yes
+
+Package: dropbear
+Version: 2024.86-r1
+Depends: libc
+Status: install ok installed
+Architecture: x86_64
+Conffiles:
+ /etc/config/dropbear 40976e6fb2699a0968b3f12d0794de7f191fb161472efe028d06257f8ac07091
+Installed-Time: 1738624177
+Alternatives: 100:/usr/bin/ssh-keygen:/usr/sbin/dropbear, 100:/usr/bin/scp:/usr/sbin/dropbear, 100:/usr/bin/ssh:/usr/sbin/dropbear
+
+Package: kernel
+Version: 6.6.73~a21259e4f338051d27a6443a3a7f7f1f-r1
+Depends: libc
+Status: install ok installed
+Architecture: x86_64
+Installed-Time: 1738624177
+Auto-Installed: yes
+
+Package: libubox20240329
+ABIVersion: 20240329
+Version: 2024.03.29~eb9bcb64-r1
+Depends: libc
+Provides: libubox
+Status: install ok installed
+Architecture: x86_64
+Installed-Time: 1738624177
+Auto-Installed: yes
+
+Package: tcpdump
+Version: 4.99.5-r1
+Depends: libc, libpcap1 | libubox, missing-package, kernel (= 6.6.73~a21259e4f338051d27a6443a3a7f7f1f-r1)
+Status: install user installed
+Architecture: x86_64
+Installed-Time: 1740000000
+
+Package: removed
+Version: 1.0-r1
+Status: deinstall ok config-files
+Architecture: x86_64
+
