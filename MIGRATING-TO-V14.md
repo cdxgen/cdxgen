@@ -153,6 +153,10 @@ When standard input, output and error of `tracebom` are a terminal and neither `
 
 The symbols at the start of its lines are the ones of the other commands instead of emojis, and it uses no colour when its output is piped or `NO_COLOR` is set. The prompt is `cdx> ` where Unicode is turned off. The messages of a scan started with `.create` go to standard error.
 
+## Container images use the tag v14
+
+The container images of this version have the tag `v14`, such as `ghcr.io/cdxgen/cdxgen-python312:v14`. Replace `:v13` in scripts and pipelines to move to it. The tag `v13` stays on the 13.x releases. Until 14.0.0 is released, `v14` is a preview that is built from the master branch every week, or every night for the language images.
+
 ## BOMs of Linux systems have more components
 
 Scans of container images and Linux root filesystems now read the package databases of opkg, used by OpenWrt and Yocto, and the apk database of OpenWrt. These packages were missing before. The scans also describe the device firmware in `/lib/firmware`, nested in the package that installed it. [docs/FIRMWARE.md](docs/FIRMWARE.md) describes these components.

@@ -116,13 +116,13 @@ jobs:
 #        run: |
 #          mkdir -p $GITHUB_WORKSPACE/rubyresults/bionomia
 #          cd repotests/bionomia
-#          docker run --rm -v /tmp:/tmp -v $(pwd):/app:rw -t ghcr.io/cdxgen/cdxgen-debian-ruby33:v13 -r /app -o /app/bom.json -t ruby --profile research
+#          docker run --rm -v /tmp:/tmp -v $(pwd):/app:rw -t ghcr.io/cdxgen/cdxgen-debian-ruby33:v14 -r /app -o /app/bom.json -t ruby --profile research
 #          cp bom.json *.slices.json $GITHUB_WORKSPACE/rubyresults/bionomia
 #      - name: generate reachables sbom - railsgoat
 #        run: |
 #          mkdir -p $GITHUB_WORKSPACE/rubyresults/railsgoat
 #          cd repotests/railsgoat
-#          docker run --rm -v /tmp:/tmp -v $(pwd):/app:rw -t ghcr.io/cdxgen/cdxgen-debian-ruby26:v13 -r /app -o /app/bom.json -t ruby --profile research
+#          docker run --rm -v /tmp:/tmp -v $(pwd):/app:rw -t ghcr.io/cdxgen/cdxgen-debian-ruby26:v14 -r /app -o /app/bom.json -t ruby --profile research
 #          cp bom.json *.slices.json $GITHUB_WORKSPACE/rubyresults/railsgoat
 #      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
 #        with:
@@ -153,19 +153,19 @@ jobs:
 #        run: |
 #          mkdir -p $GITHUB_WORKSPACE/scalaresults/play-scala-rest-api-example
 #          cd repotests/play-samples/play-scala-rest-api-example
-#          docker run --rm -v /tmp:/tmp -v $(pwd):/app:rw -t ghcr.io/cdxgen/cdxgen-temurin-java21:v13 -r /app -o /app/bom.json -t scala --profile research
+#          docker run --rm -v /tmp:/tmp -v $(pwd):/app:rw -t ghcr.io/cdxgen/cdxgen-temurin-java21:v14 -r /app -o /app/bom.json -t scala --profile research
 #          cp *.json $GITHUB_WORKSPACE/scalaresults/play-scala-rest-api-example
 #      - name: generate reachables sbom - play-scala-slick-example
 #        run: |
 #          mkdir -p $GITHUB_WORKSPACE/scalaresults/play-scala-slick-example
 #          cd repotests/play-samples/play-scala-slick-example
-#          docker run --rm -v /tmp:/tmp -v $(pwd):/app:rw -t ghcr.io/cdxgen/cdxgen-temurin-java21:v13 -r /app -o /app/bom.json -t scala --profile research
+#          docker run --rm -v /tmp:/tmp -v $(pwd):/app:rw -t ghcr.io/cdxgen/cdxgen-temurin-java21:v14 -r /app -o /app/bom.json -t scala --profile research
 #          cp *.json $GITHUB_WORKSPACE/scalaresults/play-scala-slick-example
 #      - name: generate reachables sbom - play-scala-starter-example/
 #        run: |
 #          mkdir -p $GITHUB_WORKSPACE/scalaresults/play-scala-starter-example
 #          cd repotests/play-samples/play-scala-starter-example
-#          docker run --rm -v /tmp:/tmp -v $(pwd):/app:rw -t ghcr.io/cdxgen/cdxgen-temurin-java21:v13 -r /app -o /app/bom.json -t scala --profile research
+#          docker run --rm -v /tmp:/tmp -v $(pwd):/app:rw -t ghcr.io/cdxgen/cdxgen-temurin-java21:v14 -r /app -o /app/bom.json -t scala --profile research
 #          cp *.json $GITHUB_WORKSPACE/scalaresults/play-scala-starter-example
 #      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
 #        with:
