@@ -1329,6 +1329,12 @@ The affected components keep the metadata found in lockfiles, manifests and loca
 
 Container image and root filesystem scans read the `<app>.deps.json` that `dotnet publish` writes beside a .NET application and list the NuGet packages it ships as `pkg:nuget` components. A self-contained application also gets a `platform` component for each .NET runtime pack it carries. A package for which `deps.json` lists no files is left out, because the runtime replaced its files and the image does not contain them. When a class library's `deps.json` in the same folder names another version of a package, the version the application lists is kept. An application published as a single file (`PublishSingleFile`) keeps `deps.json` inside the executable. cdxgen reads it from there, without running the program, and gives the path of the executable as the location of the packages. This covers Linux, Windows and macOS programs built for .NET Core 3.0 and later, wherever they are in the image. A program compiled with Native AOT, one published without a `deps.json`, and a macOS universal binary list no packages. When the `deps.json` of an application cannot be read, `CDXGEN_DEBUG_MODE=debug` names the file and the reason.
 
+## Erlang applications in container images
+
+Container image and root filesystem scans list the compiled Erlang and Elixir applications they find, such as the plugins of RabbitMQ or the content of a mix release. Each has a resource file `ebin/<name>.app`, from which cdxgen reads the name, the version, the description and the applications it needs, without evaluating the file. Archives with the extension `.ez` are read as well. The applications are `pkg:otp/<name>@<version>` components with dependencies between them. An application is a `pkg:hex` component only when the `hex_metadata.config` of its Hex package lies beside `ebin`, because nothing else in an image says where it came from.
+
+The applications of Erlang/OTP itself are listed one by one, since each has its own version and advisories name them, for example `pkg:otp/ssh`. An installation with a `releases/<major>/OTP_VERSION` file also becomes the platform component `pkg:generic/erlang@<version>`, which depends on the applications in its `lib` directory.
+
 ## Nydus - next-generation container image
 
 [Nydus](https://github.com/dragonflyoss/nydus) enhances the current OCI image specification by improving container launch speed, image space and network bandwidth efficiency, and data integrity. cdxgen container images are available in nydus format with the `-nydus` suffix.
