@@ -1,0 +1,33 @@
+lib/inventory/apkInstalledDb.js
+  s_e2efdd49f2b559::t_3cb0c6d0b1b7b5 18,49,181,254-290
+lib/inventory/apkInstalledDb.poku.js
+  s_e2efdd49f2b559::t_f2b201eaeb3323 18,475-512
+lib/inventory/rubyBuildInfo.js
+  s_e2efdd49f2b559::t_4aa858b16851d4 847-850
+lib/inventory/rubyBuildInfo.poku.js
+  s_e2efdd49f2b559::t_a458537585be0b 634-653
+lib/managers/binary.js
+  s_e2efdd49f2b559::t_88ed09a8cbf099 86-90,156,1262-1277,1613-1617,1854-1859,2153-2156
+types/lib/inventory/apkInstalledDb.d.ts
+  s_e2efdd49f2b559::t_0809916408308e 28,45-59
+types/lib/inventory/apkInstalledDb.d.ts.map
+  s_e2efdd49f2b559::t_697011d8ff82d7 1
+types/lib/inventory/rubyBuildInfo.d.ts.map
+  s_e2efdd49f2b559::t_6d134c0729660d 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "0c82eff7aa64ca7fbb0d8cca601c548c02ba6f09",
+  "prompts": {},
+  "sessions": {
+    "s_e2efdd49f2b559": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "37b9288b-9568-4149-9642-87554adec5cf",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
