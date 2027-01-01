@@ -1,0 +1,14 @@
+ci/RELEASING.md
+  h_6a4cc5cdf68def 136
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "83f96d27710bde08d09e38626ae6d02a6b42c1dd",
+  "prompts": {},
+  "humans": {
+    "h_6a4cc5cdf68def": {
+      "author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
