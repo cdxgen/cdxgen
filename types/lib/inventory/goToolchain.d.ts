@@ -147,7 +147,8 @@ export declare function goBinaryName(platform?: string): string;
 export declare function classifyGoBinary(fileName: string): string | undefined;
 /**
  * Read the toolchain version a GOROOT reports about itself, from the first
- * line of its VERSION file. The file is read through the bounded file
+ * line of its VERSION file, or from the file its build generated when there is
+ * none. The file is read through the bounded file
  * helpers, so only a regular file inside the scan root is opened, the read
  * is capped, and nothing in the tree is executed.
  *
@@ -163,6 +164,15 @@ export declare function readGoToolchainVersion(goRoot: string, rootDir: string |
     version: string;
     source: string;
 } | undefined;
+/**
+ * The GOROOT whose source tree holds a go.mod file.
+ *
+ * @param {string} goModFile path of the go.mod
+ * @param {string} scanDir directory the scan started from, where the search ends
+ * @returns {string|undefined} directory of the GOROOT, or undefined when the
+ *   module is not part of a Go toolchain
+ */
+export declare function findGoRoot(goModFile: string, scanDir: string): string | undefined;
 /**
  * The properties a Go launcher file component carries once its GOROOT's
  * VERSION file was read. They belong on `file` components only: a toolchain a
