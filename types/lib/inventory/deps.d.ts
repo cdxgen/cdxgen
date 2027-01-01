@@ -249,6 +249,14 @@ export declare function readEmbeddedJarMetadata(jarFile: string, coordinates: {
     manifestLicenses?: string[];
 } | undefined>;
 /**
+ * Whether an entry of an archive is in a directory where web and Spring Boot
+ * applications keep their libraries.
+ *
+ * @param {string} entryName Name of the entry
+ * @returns {boolean}
+ */
+export declare function isApplicationLibraryEntry(entryName: string): boolean;
+/**
  * Read what a Java archive says about its own identity, straight from the
  * archive and without extracting it: the Maven descriptors, the manifest and
  * the names of the archives it holds. Every entry is read under a size bound,
