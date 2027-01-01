@@ -1,0 +1,43 @@
+lib/inventory/osPackageResolver.js
+  s_e2efdd49f2b559::t_24cc29e3dc5269 17-20,552-554,590-591,593-594,599-600
+lib/managers/binary.js
+  s_e2efdd49f2b559::t_24cc29e3dc5269 63,3992-4021,4031-4045,4048,4056-4077,4078-4079,4094-4099
+  s_e2efdd49f2b559::t_9e91d2f7a1d756 4022-4030
+lib/core/rootfsLinks.js
+  s_e2efdd49f2b559::t_d5da50a60f6df0 125-161
+  s_e2efdd49f2b559::t_f89726b16cf1ea 124
+docs/BOM_AUDIT.md
+  s_e2efdd49f2b559::t_cdbf5d72b79c08 821
+lib/core/rootfsLinks.poku.js
+  s_e2efdd49f2b559::t_4454575c85be82 16,121-192
+lib/managers/binary.poku.js
+  s_e2efdd49f2b559::t_d44bad89dfac05 4846,4861-4864,5745-5859
+types/lib/core/rootfsLinks.d.ts
+  s_5586c844365fbc::t_4cf25abb14142c 39-52
+types/lib/core/rootfsLinks.d.ts.map
+  s_5586c844365fbc::t_43748616bbd270 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "a73e4200488e5ed43c30cfa9cb588ffe194e716b",
+  "prompts": {},
+  "sessions": {
+    "s_5586c844365fbc": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-a75af5be15eee6997",
+        "model": "unknown"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    },
+    "s_e2efdd49f2b559": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "37b9288b-9568-4149-9642-87554adec5cf",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
