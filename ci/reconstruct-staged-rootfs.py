@@ -18,42 +18,15 @@ import sys
 import tarfile
 from pathlib import Path, PurePosixPath
 
-# Mirrors isExcludedImagePath in lib/managers/docker.js. Directories are compared
-# from the root of the image, so usr/share/coreutils/locales/nproc stays.
+# Mirrors the paths that lib/managers/docker.js neither extracts nor hashes.
+# What it hashes without extracting it, such as the manual pages below /usr and
+# media files, is written here, so that both scans must list the same files.
 EXCLUDE_ROOT_DIRS = {"dev", "proc", "sys", "logs"}
-EXCLUDE_DIRS = (
-    "root/.dotnet",
-    "root/.gnupg",
-    "usr/share/i18n",
-    "usr/share/icons",
-    "usr/share/licenses/device-mapper-libs",
-    "usr/share/man",
-    "usr/share/zoneinfo",
-)
+EXCLUDE_DIRS = ("root/.dotnet", "root/.gnupg")
 EXCLUDE_FILES = re.compile(
-    r"^(?:etc/(?:g?shadow|passwd|machine-id)|usr/lib64/libdevmapper\.so)"
-    r"|/etc/(?:g?shadow|passwd|machine-id)[-~]?$"
+    r"^etc/(?:g?shadow|passwd|machine-id)|/etc/(?:g?shadow|passwd|machine-id)[-~]?$"
 )
 DOC_DIR = "usr/share/doc"
-MEDIA_EXTENSIONS = {
-    ".jpg",
-    ".jpeg",
-    ".png",
-    ".gif",
-    ".bmp",
-    ".tiff",
-    ".ico",
-    ".svg",
-    ".mp3",
-    ".wav",
-    ".mp4",
-    ".avi",
-    ".mov",
-    ".ttf",
-    ".woff",
-    ".woff2",
-    ".eot",
-}
 SKIP_TYPES = {
     tarfile.BLKTYPE,
     tarfile.CHRTYPE,
@@ -90,9 +63,6 @@ def remove_path(path):
 
 def is_excluded(path):
     parts = path.split("/")
-    if path == DOC_DIR or path.startswith(f"{DOC_DIR}/"):
-        # Only the copyright file of each package is taken
-        return len(parts) != 5 or parts[4] != "copyright"
     return (
         parts[0] in EXCLUDE_ROOT_DIRS
         or any(path == d or path.startswith(f"{d}/") for d in EXCLUDE_DIRS)
@@ -168,8 +138,6 @@ def reconstruct_staged_rootfs(archive, extracted_dir, rootfs_dir):
         normalized = normalize_name(member.name)
         basename = PurePosixPath(normalized).name
         if basename.startswith(".wh."):
-            return True
-        if PurePosixPath(normalized).suffix.lower() in MEDIA_EXTENSIONS:
             return True
         if is_excluded(normalized):
             return True
