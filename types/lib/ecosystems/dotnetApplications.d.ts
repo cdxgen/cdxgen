@@ -12,6 +12,7 @@
  */
 import "../core/directoryOrder.js";
 export declare const DOTNET_APP_VERSION_SOURCE_PROPERTY = "cdx:dotnet:appVersionSource";
+export declare const MAX_APPLICATIONS = 16;
 /**
  * The applications cdxgen knows. `assembly` is the name of the main assembly,
  * and `versionParts` how many parts of its four-part file version the releases
@@ -40,9 +41,14 @@ export type DotnetApplication = {
     assemblyPath: string;
     /**
      * Path of the main assembly in the image, starting
-     * with a slash
+     * with a slash. The one of the executable when that holds the assembly
      */
     location: string;
+    /**
+     * Entry of the main assembly in a single-file application. `assemblyPath` is
+     * then the path of the executable
+     */
+    bundledAssembly?: import("../inventory/dotnetBundle.js").BundledFile;
 };
 /**
  * @typedef {Object} DotnetApplication
@@ -50,7 +56,10 @@ export type DotnetApplication = {
  *   Table entry
  * @property {string} assemblyPath Absolute path of the main assembly
  * @property {string} location Path of the main assembly in the image, starting
- *   with a slash
+ *   with a slash. The one of the executable when that holds the assembly
+ * @property {import("../inventory/dotnetBundle.js").BundledFile} [bundledAssembly]
+ *   Entry of the main assembly in a single-file application. `assemblyPath` is
+ *   then the path of the executable
  */
 /**
  * Find the known applications of a root filesystem. The .NET host needs an
@@ -62,6 +71,20 @@ export type DotnetApplication = {
  * @returns {DotnetApplication[]} Applications, in path order
  */
 export declare function findDotnetApplications(rootDir: string, ownedPaths?: string[]): DotnetApplication[];
+/**
+ * Tell whether a single-file application is a known one.
+ * The executable can have any name, so the application is known by the main
+ * assembly and the runtime configuration it holds.
+ *
+ * @param {string} rootDir Extracted root filesystem
+ * @param {{file: string, files: import("../inventory/dotnetBundle.js").BundledFile[]}} bundle
+ *   Single-file application that `collectDotnetAppPackages()` found
+ * @returns {DotnetApplication|undefined} The application, when it is known
+ */
+export declare function findBundledDotnetApplication(rootDir: string, { file, files }: {
+    file: string;
+    files: import("../inventory/dotnetBundle.js").BundledFile[];
+}): DotnetApplication | undefined;
 /**
  * Turn the file version of a main assembly into the version of the application.
  *
@@ -79,8 +102,10 @@ export declare function dotnetApplicationVersion(app: Object, fileVersion: unkno
  */
 export declare function createDotnetApplicationComponent(application: DotnetApplication, fileVersion: unknown): Object | undefined;
 /**
- * The NuGet packages and runtimes an application ships, which are those a
- * deps.json in its own directory lists.
+ * The NuGet packages and runtimes an application ships. Those are the ones a
+ * deps.json file in its own directory lists, or for a single-file application
+ * the ones listed inside its executable. Another program in the directory that
+ * is a single file has its own packages.
  *
  * @param {DotnetApplication} application Application found in the image
  * @param {Object[]} components Components of `collectDotnetAppPackages()`

@@ -186,17 +186,47 @@ export declare function getRubyGemsMetadata(pkgList: any[]): Promise<any[]>;
  */
 export declare function toGemModuleNames(name: any): string[];
 /**
- * Collect all namespaces for a given gem present at the given gemHome
+ * A constant path or gem name in the spelling the two are compared in: without
+ * case and separators, since neither says how the other is written. `aasm`
+ * defines `AASM`, and `rack-mini-profiler` defines `Rack::MiniProfiler`.
  *
- * @param {String} rubyCommand Ruby command to use if bundle is not available
- * @param {String} bundleCommand Bundle command to use
- * @param {String} gemHome Value to use as GEM_HOME env variable
- * @param {String} gemName Name of the gem
- * @param {String} filePath File path to the directory containing the Gemfile or .bundle directory
- *
- * @returns {Array<string>} List of module names
+ * @param {string} name Constant path, gem name or path of a Ruby file
+ * @returns {string}
  */
-export declare function collectGemModuleNames(rubyCommand: string, bundleCommand: string, gemHome: string, gemName: string, filePath: string): Array<string>;
+export declare function comparableConstant(name: string): string;
+/**
+ * The constants a gem is expected to define, judged by its name.
+ * Only `known` is certain. The other names are guesses to compare in the
+ * spelling of `comparableConstant`.
+ *
+ * @param {string} gemName Gem name
+ * @returns {{known: string[], convention: string[], wrapped: string[]}}
+ *   `known` from the table of known modules; `convention` the name in camel
+ *   case, `-` read as `::`; `wrapped` the library a `-rails` gem brings to
+ *   Rails, such as `Turbo` for `turbo-rails`, which another gem may define
+ */
+export declare function gemConventionNames(gemName: string): {
+    known: string[];
+    convention: string[];
+    wrapped: string[];
+};
+/**
+ * The default or bundled gem of Ruby that defines a constant, such as `date`
+ * for `Date::Error`.
+ *
+ * @param {string} constant Constant path, separated by `::`
+ * @returns {string|undefined} Gem name
+ */
+export declare function rubyRuntimeGem(constant: string): string | undefined;
+/**
+ * Whether a gem that declares a constant can only be reopening a module of
+ * the Ruby runtime. The gem Ruby ships that module as defines it.
+ *
+ * @param {string} constant Constant path, separated by `::`
+ * @param {string} gemName Gem that declares it
+ * @returns {boolean}
+ */
+export declare function isRuntimeConstant(constant: string, gemName: string): boolean;
 /**
  * Whether a gemspec is a default gem, one that ships with Ruby: RubyGems
  * keeps them under `specifications/default/`.

@@ -15,6 +15,14 @@
 # `pass`, "restrict"/"warn" become `warning`, and "prohibit"/"reject"/"fail"/
 # "error" become `error`. Matched alerts are emitted as the
 # `cdx:license:complianceAlert` property on each license and component.
+#
+# In an SPDX expression, `A OR B` is judged by its most acceptable option and
+# `A AND B` by its least acceptable one.
+#
+#   package_exceptions:
+#     - purl: <package url>                # without a version, covers every version
+#       license_key: <value>               # the only license accepted for the package
+#       reason: <text>                     # required, as are the other two fields
 license_policies:
   # GPL
   - license_key: GPL-1.0-only
@@ -51,3 +59,10 @@ license_policies:
     label: prohibited
   - license_key: AGPL-3.0-or-later
     label: prohibited
+package_exceptions:
+  - purl: pkg:maven/org.jetbrains.intellij.deps/trove4j@1.0.20200330
+    license_key: LGPL-2.1-only
+    reason: >-
+      Part of the Kotlin compiler bundled with kosi, a separate program in
+      cdxgen-plugins-bin that cdxgen runs as its own process. cdxgen does not
+      link to it.

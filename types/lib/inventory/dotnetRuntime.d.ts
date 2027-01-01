@@ -90,6 +90,13 @@ export declare function createHostDotnetRuntimeComponent(entry: {
  */
 export declare function collectDotnetRuntimes(rootDir: string, ownedPaths?: string[]): Object[];
 /**
+ * The entry of `targets` that lists what an application runs with.
+ *
+ * @param {Object|undefined} depsJson parsed deps.json
+ * @returns {Object|undefined} the target, or undefined when none is named
+ */
+export declare function runtimeTargetOf(depsJson: Object | undefined): Object | undefined;
+/**
  * List the NuGet packages and the runtime packs one deps.json names.
  *
  * @param {Object} depsJson parsed deps.json
@@ -114,9 +121,28 @@ export declare function componentsFromDepsJson(depsJson: Object, file: string, c
  * and it is the application's, so a library's deps.json only adds a package
  * whose files the application does not list.
  *
+ * An application published as a single file keeps its deps.json inside the
+ * executable, so every regular file large enough is checked for one, whatever
+ * its name, its folder and its mode: an image can hold a program for another
+ * system, or one that lost its mode when it was copied.
+ *
  * @param {string} rootDir extracted root file system
  * @param {string[]} [ownedPaths] root-relative paths a package database owns
+ * @param {Object} [run] what else the caller needs
+ * @param {(bundle: {file: string, files: import("./dotnetBundle.js").BundledFile[]}) => void} [run.onBundle]
+ *   called with each single-file application, by its path relative to the root.
+ *   The list of its files can be long and is not kept here
+ * @param {{left: number}} [run.budget] bytes that may be read from executables,
+ *   reduced by those that were
  * @returns {Object[]} library and platform components
  */
-export declare function collectDotnetAppPackages(rootDir: string, ownedPaths?: string[]): Object[];
+export declare function collectDotnetAppPackages(rootDir: string, ownedPaths?: string[], { onBundle, budget }?: {
+    onBundle?: (bundle: {
+        file: string;
+        files: import("./dotnetBundle.js").BundledFile[];
+    }) => void;
+    budget?: {
+        left: number;
+    };
+}): Object[];
 //# sourceMappingURL=dotnetRuntime.d.ts.map

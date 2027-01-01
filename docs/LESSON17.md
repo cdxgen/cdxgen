@@ -75,6 +75,12 @@ Labels are normalized to one of three compliance alerts:
 The result is emitted as a `cdx:license:complianceAlert` property on each license
 and rolled up to the component (the worst alert across its licenses wins).
 
+An SPDX expression is judged as a whole. Every license joined by `AND` applies,
+so the worst alert decides. With `OR` the recipient picks one license, so the
+most acceptable option decides. Under a policy that prohibits `GPL-3.0-only` and
+does not mention `MIT`, `MIT OR GPL-3.0-only` is accepted and
+`MIT AND GPL-3.0-only` is a violation.
+
 This format is compatible with ScanCode's license-policy plugin (`license_key` →
 `label`), extended to also key on `category`, so existing policy files can be
 reused.
@@ -106,6 +112,25 @@ license_policies:
   - license_key: BUSL-1.1
     label: warning
 ```
+
+**Accept a license for one package** (a reviewed exception to the rules above):
+
+```yaml
+license_policies:
+  - category: Copyleft Limited
+    label: prohibited
+package_exceptions:
+  - purl: pkg:maven/org.example/bundled-lib@1.2.3
+    license_key: LGPL-2.1-only
+    reason: Runs as a separate process and is not linked into the product.
+```
+
+An exception applies only to the named package and the named license, which is
+then reported as `pass` for that package. If the package later changes to
+another prohibited license, it is flagged again. Leave the version out of the
+`purl` to cover every version. All three fields are required, and an entry that
+lacks one of them is ignored. This list is a cdxgen addition to the ScanCode
+format.
 
 Valid categories follow the ScanCode taxonomy: `Permissive`, `Copyleft`,
 `Copyleft Limited`, `Patent License`, `Public Domain`, `CLA`, `Commercial`,
@@ -157,8 +182,9 @@ and a workflow that runs it against cdxgen's own dependencies at
 ```
 
 Because `--fail-on-error` is set, the workflow turns the `cdx:license:complianceAlert`
-annotations into a hard gate: if any dependency resolves to a GPL, LGPL, or AGPL
-license, the job exits non-zero and the pull request is blocked.
+annotations into a hard gate: if any dependency can only be used under a GPL,
+LGPL, or AGPL license and has no entry in `package_exceptions`, the job exits
+non-zero.
 
 Adapt the policy file to your own organization's allowed/disallowed lists, then
 wire the same step into your project's CI.

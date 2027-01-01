@@ -360,7 +360,7 @@ Some npm packages ship more than JavaScript. esbuild and the native TypeScript c
 | Go program (ELF, Mach-O or PE) | The compiled modules and the standard library, as `pkg:golang/stdlib@<version>` |
 | Rust program                   | The crates that `cargo auditable` recorded. Without that record, the crates whose source paths are in the program. A crate from a git repository or another registry has no purl, since the program does not name its source |
 | Any other program              | The .NET runtime, and libraries such as OpenSSL or zlib that leave their version in the program |
-| `*.deps.json`                  | The NuGet packages of a .NET program, and the .NET runtime when it is shipped with it |
+| `*.deps.json`                  | The NuGet packages of a .NET program, and the .NET runtime when it is shipped with it. The one inside a single-file program is read as well |
 | `.jar`, `.war` or `.ear`       | The Maven package, the libraries folded into it, and the archives in `BOOT-INF/lib` and `WEB-INF/lib` |
 | `*.cdx.json` or `bom.json`     | The software components the CycloneDX document lists |
 
@@ -369,7 +369,7 @@ npm ci --ignore-scripts
 cdxgen -t js --no-install-deps -o bom.json .
 ```
 
-The programs are read only when the project type `binary` is named as well, as in `cdxgen -t js -t binary`, because this can add a minute or more to a scan. [blint](https://github.com/owasp-dep-scan/blint) reads them. Install it with `pip install blint`, set `BLINT_CMD` when it is not on the `PATH`, or use the cdxgen container image. cdxgen reads the archives and the text files itself, without `-t binary` and without blint. When `-t binary` is passed and blint is missing, one warning says how many programs were not read.
+The programs are read only when the project type `binary` is named as well, as in `cdxgen -t js -t binary`, because this can add a minute or more to a scan. [blint](https://github.com/owasp-dep-scan/blint) reads them. Install it with `pip install blint`, set `BLINT_CMD` when it is not on the `PATH`, or use the cdxgen container image. cdxgen reads the archives, the text files and the `deps.json` inside a single-file .NET program itself, without `-t binary` and without blint. When `-t binary` is passed and blint is missing, one warning says how many programs were not read.
 
 Each added component has a `cdx:npm:bundledIn` property with the purl of the npm package that ships it, and that npm package depends on it in the `dependencies` of the BOM. The occurrences in its evidence are the files that hold it. Two versions of a module in two programs are two components. A component that is in the BOM already is not listed again and only gains the property.
 
@@ -385,7 +385,7 @@ When the scanned directory is also a Go project, a version of the Go standard li
 
 Only installed packages that the BOM lists are read, so a scan of a lockfile alone is unchanged. Neither cdxgen nor blint runs any of the files. cdxgen follows no link out of the scanned directory and starts blint in an empty directory, without its component database, so blint downloads nothing. The libraries that the system loads for a program and the algorithms that blint finds in it are not part of the package and are left out. A program that says nothing about its contents adds nothing, which is the case for most C and C++ programs and for packed ones.
 
-What blint reports sets the limits of what is listed. It does not read the NuGet packages inside a .NET single-file program. For a Go module with a `replace` directive it names the original module and not the replacement. The version of the main module of a Go program is not reported, so that module is listed only when a CycloneDX document in the package names it.
+What blint reports sets the limits of what is listed. For a Go module with a `replace` directive it names the original module and not the replacement. The version of the main module of a Go program is not reported, so that module is listed only when a CycloneDX document in the package names it.
 
 The coordinates of a Java archive without a Maven descriptor come from its manifest and file name and have a low confidence. The zip archives that Yarn Plug'n'Play keeps in its cache are not opened, but the packages it unpacks to `.yarn/unplugged` are read. A package in the `node_modules` of another one that the BOM does not list is read only when the `bundledDependencies` of the outer package names it, and the outer package is then the one that ships its contents.
 
@@ -1014,6 +1014,8 @@ A bonus of this mode is that the resulting SBOM would have a property called `in
 
 Android libraries published as `.aar` files are read too. Their class names come from `classes.jar` and every jar under `libs/` inside the `.aar`, and the hashes are those of the `.aar` file itself. Each inner jar is copied to a temporary file to be read, so a dry run lists no class names for an `.aar`.
 
+A `--deep` or `--resolve-class` scan of a Maven project gets the same property. In a project of several modules that was not installed with `mvn install`, Maven cannot copy the dependencies of a module that uses another one. cdxgen then reads the jars Maven did copy, and the others from the local Maven repository, where Maven has downloaded them. The modules themselves have no class names until they are built, and a message says how many jars were read when one of a library is missing.
+
 ### Generate evidence of usage
 
 After generating an SBOM from a cache, you can look for evidence of direct usage with evinse.
@@ -1321,7 +1323,7 @@ The affected components keep the metadata found in lockfiles, manifests and loca
 
 ## Published .NET applications in container images
 
-Container image and root filesystem scans read the `<app>.deps.json` that `dotnet publish` writes beside a .NET application and list the NuGet packages it ships as `pkg:nuget` components. A self-contained application also gets a `platform` component for each .NET runtime pack it carries. A package for which `deps.json` lists no files is left out, because the runtime replaced its files and the image does not contain them. When a class library's `deps.json` in the same folder names another version of a package, the version the application lists is kept. An application published as a single file keeps `deps.json` inside the executable, and its packages are not listed.
+Container image and root filesystem scans read the `<app>.deps.json` that `dotnet publish` writes beside a .NET application and list the NuGet packages it ships as `pkg:nuget` components. A self-contained application also gets a `platform` component for each .NET runtime pack it carries. A package for which `deps.json` lists no files is left out, because the runtime replaced its files and the image does not contain them. When a class library's `deps.json` in the same folder names another version of a package, the version the application lists is kept. An application published as a single file (`PublishSingleFile`) keeps `deps.json` inside the executable. cdxgen reads it from there, without running the program, and gives the path of the executable as the location of the packages. This covers Linux, Windows and macOS programs built for .NET Core 3.0 and later, wherever they are in the image. A program compiled with Native AOT, one published without a `deps.json`, and a macOS universal binary list no packages. When the `deps.json` of an application cannot be read, `CDXGEN_DEBUG_MODE=debug` names the file and the reason.
 
 ## Nydus - next-generation container image
 

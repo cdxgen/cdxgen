@@ -397,7 +397,7 @@ Java, Gradle, Maven and sbt, error.
 
 Maven could not build the dependency tree of {path}, so only its direct dependencies are listed.
 
-**What to do:** Run with --verbose to see the Maven output. Run mvn compile package there, pass arguments with MVN_ARGS, or use the image {image}.
+**What to do:** Run with --verbose to see the Maven output. Run mvn install there, pass arguments with MVN_ARGS, or use the image {image}.
 
 `{image}` is `ghcr.io/cdxgen/cdxgen-temurin-java21`.
 
@@ -479,9 +479,9 @@ Maven failed in {path}, which also holds Gradle build files.
 
 Java, Gradle, Maven and sbt, warning.
 
-Maven could not copy the dependencies of {path}, so their class names are not recorded.
+Maven could not copy the dependencies of every module in {path}. Jars read for class names: {found}.
 
-**What to do:** Run mvn compile package there, or pass extra arguments with MVN_ARGS.
+**What to do:** Run mvn install there so that the modules can find each other, or pass extra arguments with MVN_ARGS, and scan again.
 
 ## CDX1216
 
@@ -883,6 +883,14 @@ No correct dependency tree was found in project.assets.json.
 
 **What to do:** Restore with the SDK the project needs and scan again.
 
+## CDX1566
+
+Go, Rust and .NET, warning.
+
+{file} imports {name}, which could not be read, so package versions may be missing. Packages without a version: {count}.
+
+**What to do:** Scan the directory that holds the imported file, or run dotnet restore before the scan.
+
 ## CDX1601
 
 Ruby, PHP, Swift and other languages, error.
@@ -926,6 +934,14 @@ Ruby, PHP, Swift and other languages, warning.
 The module names of the gems could not be collected.
 
 **What to do:** Run bundle install first and set CDXGEN_GEM_HOME or GEM_HOME.
+
+## CDX1606
+
+Ruby, PHP, Swift and other languages, warning.
+
+The installed gems hold more than {size} MiB of Ruby source, so the module names of some gems are missing.
+
+**What to do:** Set CDXGEN_GEM_HOME to a directory that holds only the gems of this project.
 
 ## CDX1631
 

@@ -1,3 +1,4 @@
+import "../core/directoryOrder.js";
 import { dotnetRestoredProjectFile } from "../inventory/dotnetRestore.js";
 export { dotnetRestoredProjectFile };
 /**
@@ -145,25 +146,6 @@ export declare function parseNuspecData(nupkgFile: string, nuspecData: string): 
  */
 export declare function parseCsPkgData(pkgData: string, pkgFile: string, pkgNameVersions?: Object): Object[];
 /**
- * The settings MSBuild imports for a project from the nearest props file of a
- * name, beside the project or above it. A file further up counts only when the
- * nearer one imports it. The walk and its limits are those of
- * {@link getCentralPackageVersions}.
- *
- * @param {string} projFile Project file
- * @param {string} fileName `Directory.Build.props` or `Directory.Packages.props`
- * @param {Object} [cache] Per-scan cache
- * @param {string} [scanRoot] Directory being scanned. Defaults to the directory
- *        of the project file.
- * @returns {{file: string, properties: Object}|undefined}
- *          `properties` maps lowercased names to their candidate values. Undefined
- *          when no such file applies.
- */
-export declare function getImportedProps(projFile: string, fileName: string, cache?: Object, scanRoot?: string): {
-    file: string;
-    properties: Object;
-} | undefined;
-/**
  * The packages a project gets without naming them: PackageReference items of
  * its Directory.Build.props and Directory.Build.targets, and
  * GlobalPackageReference items. Restore output and lock files already list
@@ -203,11 +185,30 @@ export declare function evaluateMsbuildCondition(condition?: string, { property,
     call?: Function;
 }, parsed?: Map<any, any>): boolean | null;
 /**
+ * The settings MSBuild imports for a project from the nearest props file of a
+ * name, beside the project or above it, and from the files that one imports.
+ * The walk and its limits are those of {@link getCentralPackageVersions}.
+ *
+ * @param {string} projFile Project file
+ * @param {string} fileName `Directory.Build.props` or `Directory.Packages.props`
+ * @param {Object} [cache] Per-scan cache
+ * @param {string} [scanRoot] Directory being scanned. Defaults to the directory
+ *        of the project file.
+ * @returns {{file: string, properties: Object}|undefined}
+ *          `properties` maps lowercased names to their candidate values. Undefined
+ *          when no such file applies.
+ */
+export declare function getImportedProps(projFile: string, fileName: string, cache?: Object, scanRoot?: string): {
+    file: string;
+    properties: Object;
+} | undefined;
+/**
  * What MSBuild would make of the package references of a project that has no
  * restore output, from the project file, Directory.Build.props,
- * Directory.Packages.props and Directory.Build.targets. A condition that the
- * scanned files do not decide is left open: an inherited package under one is
- * left out, and a change to a reference of the project file is not made.
+ * Directory.Packages.props, Directory.Build.targets and the files they import. A
+ * condition that the scanned files do not decide is left open: an inherited
+ * package under one is left out, and a change to a reference of the project file
+ * is not made.
  *
  * @param {string} projFile Project file
  * @param {Object} [cache] Per-scan cache
@@ -218,12 +219,15 @@ export declare function evaluateMsbuildCondition(condition?: string, { property,
  *          versionOverride: (string|undefined), srcFile: string}[],
  *          own: Map<string, {version: (string|undefined),
  *          versionOverride: (string|undefined)}[]>,
- *          property: Function}} `inherited` holds the packages the project
- *          file does not declare. `own` holds, for each reference it does
+ *          property: Function,
+ *          unfollowedImports: {file: string, imported: string}[]}}
+ *          `inherited` holds the packages the project file does not declare.
+ *          `own` holds, for each reference it does
  *          declare, the versions that replace the written ones, one entry per
  *          distinct outcome and none when the targets remove it. `property`
  *          gives the value of a property: its text, null when the frameworks
- *          disagree, or undefined when unknown.
+ *          disagree, or undefined when unknown. `unfollowedImports` names each
+ *          import whose content is unknown, as written, and the file it is in.
  */
 export declare function evaluateDotnetProject(projFile: string, cache?: Object, scanRoot?: string, projectData?: string): {
     inherited: {
@@ -237,6 +241,10 @@ export declare function evaluateDotnetProject(projFile: string, cache?: Object, 
         versionOverride: (string | undefined);
     }[]>;
     property: Function;
+    unfollowedImports: {
+        file: string;
+        imported: string;
+    }[];
 };
 /**
  * The directory `dotnet restore` writes project.assets.json to for a project:
@@ -305,7 +313,10 @@ export declare function parseDirectoryPackagesProps(propsFile: string): Object;
  * project directory, and that file is often at the repository root - above the
  * directory cdxgen was invoked with. The walk therefore deliberately continues past
  * the scan root rather than stopping at it. A file further up counts only when
- * the nearer one imports it.
+ * the nearer one imports it. Versions can also come from any other file these
+ * and the project import, so the project is evaluated in the order MSBuild has.
+ * An id that is declared several times takes the first version, and one whose
+ * conditions leave more than one version open takes none.
  *
  * Above the scan root the walk is still bound by the allowed paths
  * (CDXGEN_ALLOWED_PATHS / CDXGEN_SERVER_ALLOWED_PATHS): it ends at the first
@@ -313,11 +324,14 @@ export declare function parseDirectoryPackagesProps(propsFile: string): Object;
  * versions from a props file the operator kept out of reach. The scanned tree
  * itself is always read, as a cloned repository is not in that list. A props
  * file that is not a regular file, or that links out of the scanned tree (above
- * it, out of its own directory), is passed over like a missing one.
+ * it, out of its own directory), is passed over like a missing one. An import
+ * that leads outside the scanned tree is bound by the same paths, and by the
+ * rules of {@link importRoot}.
  *
  * @param {String} projFile Path to a .csproj like project file
  * @param {Object} cache Optional per-scan cache keyed by props file path, so that a
- *        repository with many projects parses each props file once. The directories
+ *        repository with many projects parses each props file once and the projects
+ *        with the same versions share one map of them. The directories
  *        walked for it are remembered as well, so that the projects of a scan check
  *        each directory once between them rather than each walking up to the
  *        file-system root again when no props file exists.
@@ -376,8 +390,9 @@ export declare function lookupNugetVersion(versions: Object, name: string): stri
  *        them, the changes to the ones it names and the property values. See
  *        {@link evaluateDotnetProject}.
  *
- * @returns {Object} Containing parent component, package, dependencies, and the
- *   `$(Name)` version labels left unresolved without msbuild
+ * @returns {Object} Containing parent component, package, dependencies, the
+ *   `$(Name)` version labels left unresolved without msbuild, and the names of the
+ *   referenced packages that no source gives a version
  */
 export declare function parseCsProjData(csProjData: string, projFile: string, pkgNameVersions?: Object, msbuildInstalled?: boolean, pkgVersionLabelCandidates?: Object, centralVersions?: Object, fallbackVersions?: Object, restoredNames?: Object, projectIdentity?: {
     name: string;

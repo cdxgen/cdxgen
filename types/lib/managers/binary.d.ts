@@ -237,6 +237,17 @@ export declare function getDotnetSlices(src: string, slicesFile: string): boolea
  */
 export declare function getAssemblyFileVersion(assemblyPath: string): string | undefined;
 /**
+ * Read the file version of the main assembly of a single-file .NET application.
+ * dosai reads assemblies from disk, so this one is copied out of the executable
+ * into a temporary directory first. Nothing is run.
+ *
+ * @param {Object} application Application of `findBundledDotnetApplication()`
+ * @param {string} rootDir Extracted root the executable must stay under
+ * @returns {string|undefined} As `getAssemblyFileVersion()` returns it, and
+ *   undefined when the assembly cannot be read or in a dry run
+ */
+export declare function getBundledAssemblyFileVersion(application: Object, rootDir: string): string | undefined;
+/**
  * Method to generate binary SBOM using blint
  *
  * @param {string} src Path to binary or its directory
