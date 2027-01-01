@@ -1,6 +1,6 @@
 {
-  "description": "Banner names in minified JavaScript that are not the npm name of the library. Keys are the words before the version, in lower case. A string is the npm name; null reports nothing; majors picks by major version; files picks by the artifact a shared banner belongs to. modules lists the parts of a library that announce themselves under its name, which are not packages of their own. Read by lib/ecosystems/minjs.js.",
-  "lastUpdated": "2026-12-23",
+  "description": "Banner names in minified JavaScript that are not the npm name of the library. Keys are the words before the version, in lower case. A string is the npm name; null reports nothing; majors picks by major version; files picks by the artifact a shared banner belongs to. modules lists the parts of a library that announce themselves under its name, which are not packages of their own. js_names lists the packages whose npm name does end in .js; any other banner name with that ending reports nothing, because the package is mostly called without it and the longer name often belongs to somebody else. Read by lib/ecosystems/minjs.js.",
+  "lastUpdated": "2027-01-01",
   "modules": {
     "jquery ui": {
       "name": "jquery-ui",
@@ -79,6 +79,7 @@
       "otherwise": "angular"
     },
     "anime.js": "animejs",
+    "backbone.js": "backbone",
     "bootbox.js": "bootbox",
     "browser bundle of nunjucks": "nunjucks",
     "c3.js": "c3",
@@ -94,6 +95,7 @@
       },
       "otherwise": "fancybox"
     },
+    "filesaver.js": "file-saver",
     "flickity asnavfor": "flickity-as-nav-for",
     "flickity packaged": "flickity",
     "font awesome free": "@fortawesome/fontawesome-free",
@@ -102,6 +104,7 @@
     "fullpage": "fullpage.js",
     "getsize": "get-size",
     "hammer.js": "hammerjs",
+    "handlebars.js": "handlebars",
     "holder": "holderjs",
     "howler.js": "howler",
     "html5 shiv": "html5shiv",
@@ -114,6 +117,7 @@
     "jquery form plugin": "jquery-form",
     "jquery javascript library": "jquery",
     "jquery validation plugin": "jquery-validation",
+    "knockout.js": "knockout",
     "konva javascript framework": "konva",
     "lightbox": {
       "majors": {
@@ -121,13 +125,17 @@
       },
       "otherwise": null
     },
+    "lodash.js": "lodash",
     "lozad.js": "lozad",
     "masonry packaged": "masonry-layout",
     "materialize": "materialize-css",
+    "math.js": "mathjs",
     "moment.js": "moment",
+    "mustache.js": "mustache",
     "numeral.js": "numeral",
     "owl carousel": "owl.carousel",
     "pace.js": "pace-js",
+    "page.js": "page",
     "papa parse": "papaparse",
     "push": "push.js",
     "quill editor": "quill",
@@ -152,10 +160,21 @@
       "otherFile": null,
       "otherwise": "react"
     },
+    "sammy.js": "sammy",
     "smartmenus jquery plugin": "smartmenus",
     "socket.io": "socket.io-client",
     "sortable": "sortablejs",
+    "sortable.js": "sortablejs",
+    "svg.js": {
+      "majors": {
+        "1": "svg.js",
+        "2": "svg.js",
+        "3": "@svgdotjs/svg.js"
+      },
+      "otherwise": null
+    },
     "tabulator": "tabulator-tables",
+    "three.js": "three",
     "typeahead.js": {
       "majors": {
         "0": "typeahead.js"
@@ -168,5 +187,56 @@
     "velocityjs.org jquery shim": null,
     "vue.js": "vue",
     "wow": "wowjs"
-  }
+  },
+  "js_names": [
+    "at.js",
+    "big.js",
+    "bignumber.js",
+    "billboard.js",
+    "bn.js",
+    "brain.js",
+    "chart.js",
+    "choices.js",
+    "cleave.js",
+    "currency.js",
+    "decimal.js",
+    "face-api.js",
+    "favico.js",
+    "flv.js",
+    "fullpage.js",
+    "fuse.js",
+    "headroom.js",
+    "highlight.js",
+    "hls.js",
+    "hogan.js",
+    "html2pdf.js",
+    "impress.js",
+    "intro.js",
+    "ipaddr.js",
+    "lightgallery.js",
+    "mark.js",
+    "morris.js",
+    "particles.js",
+    "pixi.js",
+    "plotly.js",
+    "popper.js",
+    "push.js",
+    "rangeslider.js",
+    "reveal.js",
+    "shepherd.js",
+    "spin.js",
+    "sql.js",
+    "stats.js",
+    "tesseract.js",
+    "tippy.js",
+    "turn.js",
+    "twgl.js",
+    "two.js",
+    "typeahead.js",
+    "typed.js",
+    "validate.js",
+    "video.js",
+    "viz.js",
+    "wavesurfer.js"
+  ]
 }
