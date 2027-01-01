@@ -133,7 +133,7 @@ The image catalogue is in [images/README.md](images/README.md).
 
 - [ ] `npm view @cdxgen/cdxgen dist-tags` shows the new version as `latest`.
 - [ ] `npm view @cdxgen/cdxgen dist.attestations` is non-empty.
-- [ ] `ghcr.io/cdxgen/cdxgen:v13` resolves and runs.
+- [ ] `ghcr.io/cdxgen/cdxgen:v14` resolves and runs.
 - [ ] The mirror ran, or was triggered by hand.
 - [ ] For the first release under a new name, drop any bootstrap dist-tag:
       `npm dist-tag rm @cdxgen/cdxgen placeholder`.
