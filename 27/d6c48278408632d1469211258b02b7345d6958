@@ -1,0 +1,31 @@
+data/rules/cbom-pqc.yaml
+  s_e2efdd49f2b559::t_4e9a15f318c696 260,294
+data/rules/cbom-security.yaml
+  s_e2efdd49f2b559::t_927418bfec472e 503,513,716-721,737,746,754,762,780,797,817,826,834,842,876,921
+docs/BOM_AUDIT.md
+  s_e2efdd49f2b559::t_3b4d14309ca191 975,982-993,996-998,1281
+lib/stages/postgen/auditBom.poku.js
+  s_e2efdd49f2b559::t_0cdcfdbab71222 42,8501-8650
+lib/stages/postgen/ruleEngine.js
+  s_e2efdd49f2b559::t_27b5a639197f28 205-250,729-731
+types/lib/stages/postgen/ruleEngine.d.ts
+  s_e2efdd49f2b559::t_27ff73c16ee558 8-19
+types/lib/stages/postgen/ruleEngine.d.ts.map
+  s_e2efdd49f2b559::t_e07095172c94c9 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "27d6c48278408632d1469211258b02b7345d6958",
+  "prompts": {},
+  "sessions": {
+    "s_e2efdd49f2b559": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "37b9288b-9568-4149-9642-87554adec5cf",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
