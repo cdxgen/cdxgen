@@ -1,0 +1,38 @@
+lib/cli/nativeBom.poku.js
+  s_e2efdd49f2b559::t_f0b9c6892c745e 57-63,72-77,88,209-271,274-278,281-296
+  s_e2efdd49f2b559::t_c149e7ec75102b 272-273,279-280,297,1042-1045
+lib/cli/nativeBom.js
+  s_e2efdd49f2b559::t_45ea82b370c29a 1350-1352
+  s_e2efdd49f2b559::t_f0b9c6892c745e 1484
+  s_e2efdd49f2b559::t_bf6536939adc2a 4,99,1250-1349,1353-1430,1472,1478-1481,1483
+README.md
+  s_e2efdd49f2b559::t_3d1bbd73ff3ffe 773
+docs/ENV.md
+  s_e2efdd49f2b559::t_3b3596ca1e6b29 189
+types/lib/cli/nativeBom.d.ts.map
+  s_5586c844365fbc::t_dd776154a8d40f 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "90fadf576b05a4925a45d9aca07e08aa5314f973",
+  "prompts": {},
+  "sessions": {
+    "s_5586c844365fbc": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-a75af5be15eee6997",
+        "model": "unknown"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    },
+    "s_e2efdd49f2b559": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "37b9288b-9568-4149-9642-87554adec5cf",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
