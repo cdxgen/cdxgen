@@ -1,0 +1,18 @@
+lib/managers/binary.js
+  h_6a4cc5cdf68def 2231-2236,2280-2292,2388,2398,2410,2559-2563,2615-2620
+lib/managers/binary.poku.js
+  h_6a4cc5cdf68def 2,5749-5775
+types/lib/managers/binary.d.ts.map
+  h_6a4cc5cdf68def 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "0eb494533044778abdd9b2680dfb80f0ae189d5c",
+  "prompts": {},
+  "humans": {
+    "h_6a4cc5cdf68def": {
+      "author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
