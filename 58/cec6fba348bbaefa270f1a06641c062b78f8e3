@@ -1,0 +1,21 @@
+lib/cli/index.js
+  s_e2efdd49f2b559::t_713083c673e12f 3608-3611,3613-3614,3623
+lib/cli/index.poku.js
+  s_e2efdd49f2b559::t_fe34de5856c4a0 2814,2822-2834,2867-2873
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "58cec6fba348bbaefa270f1a06641c062b78f8e3",
+  "prompts": {},
+  "sessions": {
+    "s_e2efdd49f2b559": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "37b9288b-9568-4149-9642-87554adec5cf",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
