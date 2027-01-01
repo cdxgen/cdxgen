@@ -1,0 +1,47 @@
+lib/managers/docker.js
+  s_e2efdd49f2b559::t_37f67d029734cd 4,7,10,17,19,52,2016-2018,2023-2025,2040-2047,2049,2051,2054,2075,2077-2082,2084-2086,2091,2094-2100,2102-2107,2111-2131,2133,2136-2138,2140-2143,2147,2159-2194,2196-2198,2200-2201,2203-2231,2255-2256,3339,3373-3374,3397,3465,3484,3510,3520,3527,3585-3588,3602-3603,3614,3675,3731-3743,3860-4040,4043-4101,4124-4133,4141-4150,4220,4285,4294,4298,4332,4439
+lib/managers/imageExtraction.poku.js
+  s_e2efdd49f2b559::t_aaef11ff8e6780 1-455
+types/lib/managers/docker.d.ts
+  s_e2efdd49f2b559::t_01f32dfaf4a440 237-257
+docs/README.md
+  s_e2efdd49f2b559::t_ca5f3912794fa5 291-294
+lib/inventory/debianCopyright.js
+  s_e2efdd49f2b559::t_e6debd3aa86225 1-170
+lib/inventory/debianCopyright.poku.js
+  s_e2efdd49f2b559::t_6ba74d476066a1 1-150
+lib/inventory/shippedData.poku.js
+  s_e2efdd49f2b559::t_6a160e6fee08ee 83
+lib/inventory/spdxExpression.js
+  s_e2efdd49f2b559::t_d21b760bfaa8b2 104-109
+lib/inventory/spdxExpression.poku.js
+  s_e2efdd49f2b559::t_d1836c43e3dd7d 127-130
+lib/managers/binary.js
+  s_e2efdd49f2b559::t_e54330d1f6a2b9 107,1749-1758
+lib/managers/binaryTrivy.poku.js
+  s_e2efdd49f2b559::t_525a461cc274d2 60,73-76,131,240-277
+types/lib/inventory/debianCopyright.d.ts
+  s_e2efdd49f2b559::t_6c7a6223aa2f9a 1-20
+types/lib/inventory/debianCopyright.d.ts.map
+  s_e2efdd49f2b559::t_7996a21e63369f 1
+types/lib/inventory/spdxExpression.d.ts.map
+  s_e2efdd49f2b559::t_fc688077636c4f 1
+types/lib/managers/binary.d.ts.map
+  s_e2efdd49f2b559::t_f18c7d3c4c8711 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "8f648137e449f697fd076694e2ec7216135e27f3",
+  "prompts": {},
+  "sessions": {
+    "s_e2efdd49f2b559": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "37b9288b-9568-4149-9642-87554adec5cf",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
