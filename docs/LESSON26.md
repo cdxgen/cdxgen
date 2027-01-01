@@ -39,7 +39,7 @@ npm install -g @cdxgen/cdxgen-plugins-bin
 If the companion package is absent, cdxgen and evinse silently skip dosai and
 the BOM is produced without source-backed evidence. There are two fallbacks:
 
-- The official `ghcr.io/cdxgen/cdxgen-dotnet:v13` image bundles the .NET SDK
+- The official `ghcr.io/cdxgen/cdxgen-dotnet:v14` image bundles the .NET SDK
   and the plugin tooling, so it works out of the box.
 - A self-contained dosai binary (the `-full` suffix from the [dosai
   releases](https://github.com/owasp-dep-scan/dosai/releases)) can be pointed
@@ -250,7 +250,7 @@ reading the same dosai-derived evidence, just from a different angle.
 jobs:
   dotnet-cbom:
     runs-on: ubuntu-latest
-    container: ghcr.io/cdxgen/cdxgen-dotnet:v13
+    container: ghcr.io/cdxgen/cdxgen-dotnet:v14
     steps:
       - uses: actions/checkout@v4
       - name: Base SBOM
@@ -282,7 +282,7 @@ to a self-contained binary when no SDK is available.
 
 1. dosai is an optional companion binary, resolved from
    `@cdxgen/cdxgen-plugins-bin` or pointed at via `DOSAI_CMD`. The
-   `ghcr.io/cdxgen/cdxgen-dotnet:v13` image bundles everything.
+   `ghcr.io/cdxgen/cdxgen-dotnet:v14` image bundles everything.
 2. Start from a base `cdxgen -t csharp` (or `-t dotnet`) SBOM, ideally with
    `--deep` and `--spec-version 1.7`.
 3. `evinse -l csharp` attaches occurrence evidence by default;

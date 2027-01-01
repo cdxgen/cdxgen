@@ -96,13 +96,13 @@ Tags come from `docker/metadata-action`:
 
 | Pattern | Produces |
 | ------- | -------- |
-| `type=semver,pattern={{version}}` | `13.0.0` |
-| `type=semver,pattern=v{{major}}.{{minor}}` | `v13.0` |
-| `type=semver,pattern=v{{major}}` | `v13` |
+| `type=semver,pattern={{version}}` | `14.0.0` |
+| `type=semver,pattern=v{{major}}.{{minor}}` | `v14.0` |
+| `type=semver,pattern=v{{major}}` | `v14` |
 | `type=raw,value=latest` | `latest` on any tag push |
 | `type=raw,value=master` | `master` on the default branch |
 
-`latest` moves on **any** tag push, so publishing a v12 patch after v13 would
+`latest` moves on **any** tag push, so publishing a v13 patch after v14 would
 move `latest` backwards. Release the older series with
 `rebuild-images-only`, or repoint `latest` afterwards.
 
@@ -111,6 +111,12 @@ republishes `cdxgen-ruby-builder:master`. It builds on top of the published
 master builder, so the rebuilt tag carries that builder's Ruby instead of the
 version its own Dockerfile pinned, and `:master` always reflects a master
 checkout.
+
+The language images are also built every night from master and on every push to
+a release branch. Those builds publish the major version tag set as `TAG` in
+`image-build.yml`, so `TAG` has to name the major version of its branch. Change
+it on master as soon as a release branch is made for the previous major version.
+Otherwise the nightly build puts the code of the new version under the old tag.
 
 The image catalogue is in [images/README.md](images/README.md).
 
@@ -137,7 +143,7 @@ The image catalogue is in [images/README.md](images/README.md).
 - [ ] `npm view @cdxgen/cdxgen dist-tags` shows the new version as `latest`.
 - [ ] `npm view @cdxgen/cdxgen dist.attestations` is non-empty.
 - [ ] JSR shows the new version.
-- [ ] `ghcr.io/cdxgen/cdxgen:v13` resolves and runs.
+- [ ] `ghcr.io/cdxgen/cdxgen:v14` resolves and runs.
 - [ ] The mirror ran, or was triggered by hand.
 - [ ] For the first release under a new name, drop any bootstrap dist-tag:
       `npm dist-tag rm @cdxgen/cdxgen placeholder`.

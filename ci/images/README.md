@@ -82,59 +82,59 @@ Below table summarizes all available container image versions. These images incl
 
 | Language   | Version                      | Container Image Tags                                                                                                                                                                                                      | Comments                                                                                               |
 | ---------- | ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
-| All-in-One | Default (Java 25 + Node 26)  | ghcr.io/cdxgen/cdxgen:latest, ghcr.io/cdxgen/cdxgen:v13                                                                                                                                                             | Default all-in-one container image with all the latest and greatest tools. Permission model is opt-in. |
-| All-in-One | Secure (Java 25 + Node 26)   | ghcr.io/cdxgen/cdxgen-secure:latest, ghcr.io/cdxgen/cdxgen-secure:v13                                                                                                                                               | Secure all-in-one container image. Uses Node.js permissions model by default.                          |
-| All-in-One | Deno (Java 25 + Deno)        | ghcr.io/cdxgen/cdxgen-deno:latest, ghcr.io/cdxgen/cdxgen-deno:v13                                                                                                                                                   | All-in-one container image with Deno runtime. Uses Deno permissions model by default.                  |
-| All-in-One | Bun (Java 25 + Bun)          | ghcr.io/cdxgen/cdxgen-bun:latest, ghcr.io/cdxgen/cdxgen-bun:v13                                                                                                                                                     | All-in-one container image with Bun runtime.                                                           |
-| All-in-One | PowerPC (Java 25 + Node 26)  | ghcr.io/cdxgen/cdxgen-ppc64:latest, ghcr.io/cdxgen/cdxgen-ppc64:v13                                                                                                                                                 | All-in-one container image optimized for PowerPC (ppc64le) architecture.                               |
+| All-in-One | Default (Java 25 + Node 26)  | ghcr.io/cdxgen/cdxgen:latest, ghcr.io/cdxgen/cdxgen:v14                                                                                                                                                             | Default all-in-one container image with all the latest and greatest tools. Permission model is opt-in. |
+| All-in-One | Secure (Java 25 + Node 26)   | ghcr.io/cdxgen/cdxgen-secure:latest, ghcr.io/cdxgen/cdxgen-secure:v14                                                                                                                                               | Secure all-in-one container image. Uses Node.js permissions model by default.                          |
+| All-in-One | Deno (Java 25 + Deno)        | ghcr.io/cdxgen/cdxgen-deno:latest, ghcr.io/cdxgen/cdxgen-deno:v14                                                                                                                                                   | All-in-one container image with Deno runtime. Uses Deno permissions model by default.                  |
+| All-in-One | Bun (Java 25 + Bun)          | ghcr.io/cdxgen/cdxgen-bun:latest, ghcr.io/cdxgen/cdxgen-bun:v14                                                                                                                                                     | All-in-one container image with Bun runtime.                                                           |
+| All-in-One | PowerPC (Java 25 + Node 26)  | ghcr.io/cdxgen/cdxgen-ppc64:latest, ghcr.io/cdxgen/cdxgen-ppc64:v14                                                                                                                                                 | All-in-one container image optimized for PowerPC (ppc64le) architecture.                               |
 | All-in-One | Rolling (OpenSUSE)           | ghcr.io/cdxgen/cdxgen-opensuse-rolling:master                                                                                                                                                                          | Rolling all-in-one container image based on OpenSUSE. Rebuilt daily.                                   |
-| Java       | 8                            | ghcr.io/cdxgen/cdxgen-temurin-java8:v13                                                                                                                                                                                | Java 8 version.                                                                                        |
-| Java       | 11                           | ghcr.io/cdxgen/cdxgen-java11-slim:v13, ghcr.io/cdxgen/cdxgen-java11:v13, ghcr.io/cdxgen/cdxgen-java:v13, ghcr.io/cdxgen/cdxgen-java-slim:v13                                                                  | Java 11 version. Includes slim-only and standard variants.                                             |
-| Java       | 17                           | ghcr.io/cdxgen/cdxgen-java17-slim:v13, ghcr.io/cdxgen/cdxgen-java17:v13                                                                                                                                             | Java 17 version. Includes slim-only and standard variants.                                             |
-| Java       | 21                           | ghcr.io/cdxgen/cdxgen-java21-slim:v13, ghcr.io/cdxgen/cdxgen-java21:v13, ghcr.io/cdxgen/cdxgen-temurin-java21:v13, ghcr.io/cdxgen/cdxgen-alpine-java21:v13                                                          | Java 21 LTS version. Includes slim-only, standard, Temurin and Alpine-based variants.                  |
-| Java       | 24                           | ghcr.io/cdxgen/cdxgen-temurin-java24:v13, ghcr.io/cdxgen/cdxgen-alpine-java24:v13                                                                                                                                   | Java 24 version. Includes Temurin (Ubuntu-based) and Alpine-based variants.                            |
-| Java       | 25                           | ghcr.io/cdxgen/cdxgen-java25-slim:v13, ghcr.io/cdxgen/cdxgen-java25:v13, ghcr.io/cdxgen/cdxgen-temurin-java25:v13, ghcr.io/cdxgen/cdxgen-alpine-java25:v13                                                          | Java 25 LTS version. Includes slim-only, standard, Temurin and Alpine-based variants. Ships Gradle 9; Gradle 8 cannot run on Java 25. |
-| Java       | 26                           | ghcr.io/cdxgen/cdxgen-temurin-java26:v13, ghcr.io/cdxgen/cdxgen-alpine-java26:v13                                                                                                                                   | Java 26 version. Includes Temurin (Ubuntu-based) and Alpine-based variants. Ships Gradle 9; Gradle 8 cannot run on Java 26.                            |
-| Java       | 27                           | ghcr.io/cdxgen/cdxgen-temurin-java27:v13, ghcr.io/cdxgen/cdxgen-alpine-java27:v13                                                                                                                                   | Java 27 version. Includes Temurin (Ubuntu-based) and Alpine-based variants. Ships Gradle 9; Gradle 8 cannot run on Java 27. |
-| Dotnet     | .Net Framework 4.6 - 4.8     | ghcr.io/cdxgen/cdxgen-debian-dotnet8:v13                                                                                                                                                                               | Uses mono to support old .NET Framework builds.                                                        |
-| Dotnet     | .Net Core 2.1, 3.1, .Net 5.0 | ghcr.io/cdxgen/cdxgen-debian-dotnet8:v13                                                                                                                                                                               | Invoke with `--platform=linux/amd64` for better compatibility.                                         |
-| Dotnet     | .Net 6, .Net 7               | ghcr.io/cdxgen/cdxgen-debian-dotnet8:v13                                                                                                                                                                               | Uses the .Net 8 SDK with roll-forward.                                                                                        |
-| Dotnet     | .Net 8                       | ghcr.io/cdxgen/cdxgen-debian-dotnet8:v13, ghcr.io/cdxgen/cdxgen-dotnet8:v13 (amd64 only)                                                                                                                            | .Net 8 version. Debian and SLE-based variants.                                                         |
-| Dotnet     | .Net 9                       | ghcr.io/cdxgen/cdxgen-debian-dotnet9:v13, ghcr.io/cdxgen/cdxgen-alpine-dotnet9:v13, ghcr.io/cdxgen/cdxgen-dotnet9:v13 (amd64 only)                                                                               | .Net 9 version. Debian, Alpine, and SLE-based variants.                                                |
-| Dotnet     | .Net 10                      | ghcr.io/cdxgen/cdxgen-ubuntu-dotnet10:v13, ghcr.io/cdxgen/cdxgen-alpine-dotnet10:v13                                                                                                                                | .Net 10 version. Ubuntu and Alpine-based variants.                                                     |
-| Dotnet     | .Net 11                      | ghcr.io/cdxgen/cdxgen-ubuntu-dotnet11:v13, ghcr.io/cdxgen/cdxgen-alpine-dotnet11:v13                                                                                                                                | .Net 11 version. Ubuntu (resolute) and Alpine-based variants.                                           |
-| php        | 8.3                          | ghcr.io/cdxgen/cdxgen-debian-php83:v13, ghcr.io/cdxgen/cdxgen-alpine-php83:v13                                                                                                                                      | php 8.3 version. Debian and Alpine-based variants.                                                     |
-| php        | 8.4                          | ghcr.io/cdxgen/cdxgen-debian-php84:v13, ghcr.io/cdxgen/cdxgen-alpine-php84:v13                                                                                                                                      | php 8.4 version. Debian and Alpine-based variants.                                                     |
-| php        | 8.5                          | ghcr.io/cdxgen/cdxgen-debian-php85:v13, ghcr.io/cdxgen/cdxgen-alpine-php85:v13                                                                                                                                      | php 8.5 version. Debian and Alpine-based variants.                                                     |
-| php        | 8.6                          | ghcr.io/cdxgen/cdxgen-debian-php86:v13, ghcr.io/cdxgen/cdxgen-alpine-php86:v13                                                                                                                                      | php 8.6 version. Debian and Alpine-based variants.                                                     |
-| Python     | 3.6                          | ghcr.io/cdxgen/cdxgen-python36:v13                                                                                                                                                                                     | No dependency tree support. Direct dependencies only.                                                  |
-| Python     | 3.9                          | ghcr.io/cdxgen/cdxgen-opensuse-python39:v13, ghcr.io/cdxgen/cdxgen-python39:v13                                                                                                                                     | OpenSUSE-based.                                                                                        |
-| Python     | 3.10                         | ghcr.io/cdxgen/cdxgen-opensuse-python310:v13, ghcr.io/cdxgen/cdxgen-python310:v13                                                                                                                                   | OpenSUSE-based.                                                                                        |
-| Python     | 3.11                         | ghcr.io/cdxgen/cdxgen-python311:v13                                                                                                                                                                                    | Python 3.11 version.                                                                                   |
-| Python     | 3.12                         | ghcr.io/cdxgen/cdxgen-python312:v13, ghcr.io/cdxgen/cdxgen-python:v13, ghcr.io/cdxgen/cdxgen-alpine-python312:v13, ghcr.io/cdxgen/cdxgen-debian-python312:v13                                                       | Python 3.12 version. Includes rolling alias `cdxgen-python` plus Alpine and Debian-based variants.      |
-| Python     | 3.13                         | ghcr.io/cdxgen/cdxgen-python313:v13, ghcr.io/cdxgen/cdxgen-alpine-python313:v13, ghcr.io/cdxgen/cdxgen-debian-python313:v13                                                                                        | Python 3.13 version. Includes standard, Alpine-based, and Debian-based variants.                       |
-| Python     | 3.14                         | ghcr.io/cdxgen/cdxgen-alpine-python314:v13, ghcr.io/cdxgen/cdxgen-debian-python314:v13                                                                                                                              | Python 3.14 version. Includes Alpine-based and Debian-based variants.                                  |
-| Python     | 3.15                         | ghcr.io/cdxgen/cdxgen-alpine-python315:v13, ghcr.io/cdxgen/cdxgen-debian-python315:v13                                                                                                                              | Python 3.15 version. Includes Alpine-based and Debian-based variants.                                   |
-| Node.js    | 24                           | ghcr.io/cdxgen/cdxgen-alpine-node24:v13, ghcr.io/cdxgen/cdxgen-debian-node24:v13                                                                                                                                    | Node.js 24 version. Alpine and Debian-based variants. Node.js 24 is the secondary supported runtime.   |
-| Node.js    | 25                           | ghcr.io/cdxgen/cdxgen-alpine-node25:v13                                                                                                                                                                                | Node.js 25 Alpine version.                                                                             |
-| Node.js    | 26                           | ghcr.io/cdxgen/cdxgen-alpine-node26:v13, ghcr.io/cdxgen/cdxgen-debian-node26:v13, ghcr.io/cdxgen/cdxgen-node:v13                                                                                                    | Node.js 26 version. Alpine and Debian-based variants. Includes rolling alias `cdxgen-node`. Default all-in-one uses Node 26 runtime.                                    |
-| Ruby       | 4.0.x                        | ghcr.io/cdxgen/cdxgen-debian-ruby4:v13, ghcr.io/cdxgen/cdxgen-alpine-ruby4:v13                                                                                                                                      | Ruby 4.0.x. Supports automatic installation for other Ruby versions.                                   |
-| Ruby       | 3.3.x                        | ghcr.io/cdxgen/cdxgen-debian-ruby33:v13, ghcr.io/cdxgen/cdxgen-alpine-ruby33:v13                                                                                                                                    | Ruby 3.3.x. Supports automatic installation (e.g., `-t ruby3.3.1`).                                    |
-| Ruby       | 3.4.x                        | ghcr.io/cdxgen/cdxgen-debian-ruby34:v13, ghcr.io/cdxgen/cdxgen-alpine-ruby34:v13                                                                                                                                    | Ruby 3.4.x. Supports automatic installation (e.g., `-t ruby3.4.0`).                                    |
-| Ruby       | 2.5.x                        | ghcr.io/cdxgen/cdxgen-ruby25:v13 (amd64 only)                                                                                                                                                                          | Ruby 2.5.0. Supports automatic installation (e.g., `-t ruby2.5.1`).                                    |
-| Ruby       | 2.6.x                        | ghcr.io/cdxgen/cdxgen-debian-ruby26:v13 (amd64 only)                                                                                                                                                                   | Ruby 2.6.10. Supports automatic installation (e.g., `-t ruby2.6.1`).                                   |
+| Java       | 8                            | ghcr.io/cdxgen/cdxgen-temurin-java8:v14                                                                                                                                                                                | Java 8 version.                                                                                        |
+| Java       | 11                           | ghcr.io/cdxgen/cdxgen-java11-slim:v14, ghcr.io/cdxgen/cdxgen-java11:v14, ghcr.io/cdxgen/cdxgen-java:v14, ghcr.io/cdxgen/cdxgen-java-slim:v14                                                                  | Java 11 version. Includes slim-only and standard variants.                                             |
+| Java       | 17                           | ghcr.io/cdxgen/cdxgen-java17-slim:v14, ghcr.io/cdxgen/cdxgen-java17:v14                                                                                                                                             | Java 17 version. Includes slim-only and standard variants.                                             |
+| Java       | 21                           | ghcr.io/cdxgen/cdxgen-java21-slim:v14, ghcr.io/cdxgen/cdxgen-java21:v14, ghcr.io/cdxgen/cdxgen-temurin-java21:v14, ghcr.io/cdxgen/cdxgen-alpine-java21:v14                                                          | Java 21 LTS version. Includes slim-only, standard, Temurin and Alpine-based variants.                  |
+| Java       | 24                           | ghcr.io/cdxgen/cdxgen-temurin-java24:v14, ghcr.io/cdxgen/cdxgen-alpine-java24:v14                                                                                                                                   | Java 24 version. Includes Temurin (Ubuntu-based) and Alpine-based variants.                            |
+| Java       | 25                           | ghcr.io/cdxgen/cdxgen-java25-slim:v14, ghcr.io/cdxgen/cdxgen-java25:v14, ghcr.io/cdxgen/cdxgen-temurin-java25:v14, ghcr.io/cdxgen/cdxgen-alpine-java25:v14                                                          | Java 25 LTS version. Includes slim-only, standard, Temurin and Alpine-based variants. Ships Gradle 9; Gradle 8 cannot run on Java 25. |
+| Java       | 26                           | ghcr.io/cdxgen/cdxgen-temurin-java26:v14, ghcr.io/cdxgen/cdxgen-alpine-java26:v14                                                                                                                                   | Java 26 version. Includes Temurin (Ubuntu-based) and Alpine-based variants. Ships Gradle 9; Gradle 8 cannot run on Java 26.                            |
+| Java       | 27                           | ghcr.io/cdxgen/cdxgen-temurin-java27:v14, ghcr.io/cdxgen/cdxgen-alpine-java27:v14                                                                                                                                   | Java 27 version. Includes Temurin (Ubuntu-based) and Alpine-based variants. Ships Gradle 9; Gradle 8 cannot run on Java 27. |
+| Dotnet     | .Net Framework 4.6 - 4.8     | ghcr.io/cdxgen/cdxgen-debian-dotnet8:v14                                                                                                                                                                               | Uses mono to support old .NET Framework builds.                                                        |
+| Dotnet     | .Net Core 2.1, 3.1, .Net 5.0 | ghcr.io/cdxgen/cdxgen-debian-dotnet8:v14                                                                                                                                                                               | Invoke with `--platform=linux/amd64` for better compatibility.                                         |
+| Dotnet     | .Net 6, .Net 7               | ghcr.io/cdxgen/cdxgen-debian-dotnet8:v14                                                                                                                                                                               | Uses the .Net 8 SDK with roll-forward.                                                                                        |
+| Dotnet     | .Net 8                       | ghcr.io/cdxgen/cdxgen-debian-dotnet8:v14, ghcr.io/cdxgen/cdxgen-dotnet8:v14 (amd64 only)                                                                                                                            | .Net 8 version. Debian and SLE-based variants.                                                         |
+| Dotnet     | .Net 9                       | ghcr.io/cdxgen/cdxgen-debian-dotnet9:v14, ghcr.io/cdxgen/cdxgen-alpine-dotnet9:v14, ghcr.io/cdxgen/cdxgen-dotnet9:v14 (amd64 only)                                                                               | .Net 9 version. Debian, Alpine, and SLE-based variants.                                                |
+| Dotnet     | .Net 10                      | ghcr.io/cdxgen/cdxgen-ubuntu-dotnet10:v14, ghcr.io/cdxgen/cdxgen-alpine-dotnet10:v14                                                                                                                                | .Net 10 version. Ubuntu and Alpine-based variants.                                                     |
+| Dotnet     | .Net 11                      | ghcr.io/cdxgen/cdxgen-ubuntu-dotnet11:v14, ghcr.io/cdxgen/cdxgen-alpine-dotnet11:v14                                                                                                                                | .Net 11 version. Ubuntu (resolute) and Alpine-based variants.                                           |
+| php        | 8.3                          | ghcr.io/cdxgen/cdxgen-debian-php83:v14, ghcr.io/cdxgen/cdxgen-alpine-php83:v14                                                                                                                                      | php 8.3 version. Debian and Alpine-based variants.                                                     |
+| php        | 8.4                          | ghcr.io/cdxgen/cdxgen-debian-php84:v14, ghcr.io/cdxgen/cdxgen-alpine-php84:v14                                                                                                                                      | php 8.4 version. Debian and Alpine-based variants.                                                     |
+| php        | 8.5                          | ghcr.io/cdxgen/cdxgen-debian-php85:v14, ghcr.io/cdxgen/cdxgen-alpine-php85:v14                                                                                                                                      | php 8.5 version. Debian and Alpine-based variants.                                                     |
+| php        | 8.6                          | ghcr.io/cdxgen/cdxgen-debian-php86:v14, ghcr.io/cdxgen/cdxgen-alpine-php86:v14                                                                                                                                      | php 8.6 version. Debian and Alpine-based variants.                                                     |
+| Python     | 3.6                          | ghcr.io/cdxgen/cdxgen-python36:v14                                                                                                                                                                                     | No dependency tree support. Direct dependencies only.                                                  |
+| Python     | 3.9                          | ghcr.io/cdxgen/cdxgen-opensuse-python39:v14, ghcr.io/cdxgen/cdxgen-python39:v14                                                                                                                                     | OpenSUSE-based.                                                                                        |
+| Python     | 3.10                         | ghcr.io/cdxgen/cdxgen-opensuse-python310:v14, ghcr.io/cdxgen/cdxgen-python310:v14                                                                                                                                   | OpenSUSE-based.                                                                                        |
+| Python     | 3.11                         | ghcr.io/cdxgen/cdxgen-python311:v14                                                                                                                                                                                    | Python 3.11 version.                                                                                   |
+| Python     | 3.12                         | ghcr.io/cdxgen/cdxgen-python312:v14, ghcr.io/cdxgen/cdxgen-python:v14, ghcr.io/cdxgen/cdxgen-alpine-python312:v14, ghcr.io/cdxgen/cdxgen-debian-python312:v14                                                       | Python 3.12 version. Includes rolling alias `cdxgen-python` plus Alpine and Debian-based variants.      |
+| Python     | 3.13                         | ghcr.io/cdxgen/cdxgen-python313:v14, ghcr.io/cdxgen/cdxgen-alpine-python313:v14, ghcr.io/cdxgen/cdxgen-debian-python313:v14                                                                                        | Python 3.13 version. Includes standard, Alpine-based, and Debian-based variants.                       |
+| Python     | 3.14                         | ghcr.io/cdxgen/cdxgen-alpine-python314:v14, ghcr.io/cdxgen/cdxgen-debian-python314:v14                                                                                                                              | Python 3.14 version. Includes Alpine-based and Debian-based variants.                                  |
+| Python     | 3.15                         | ghcr.io/cdxgen/cdxgen-alpine-python315:v14, ghcr.io/cdxgen/cdxgen-debian-python315:v14                                                                                                                              | Python 3.15 version. Includes Alpine-based and Debian-based variants.                                   |
+| Node.js    | 24                           | ghcr.io/cdxgen/cdxgen-alpine-node24:v14, ghcr.io/cdxgen/cdxgen-debian-node24:v14                                                                                                                                    | Node.js 24 version. Alpine and Debian-based variants. Node.js 24 is the secondary supported runtime.   |
+| Node.js    | 25                           | ghcr.io/cdxgen/cdxgen-alpine-node25:v14                                                                                                                                                                                | Node.js 25 Alpine version.                                                                             |
+| Node.js    | 26                           | ghcr.io/cdxgen/cdxgen-alpine-node26:v14, ghcr.io/cdxgen/cdxgen-debian-node26:v14, ghcr.io/cdxgen/cdxgen-node:v14                                                                                                    | Node.js 26 version. Alpine and Debian-based variants. Includes rolling alias `cdxgen-node`. Default all-in-one uses Node 26 runtime.                                    |
+| Ruby       | 4.0.x                        | ghcr.io/cdxgen/cdxgen-debian-ruby4:v14, ghcr.io/cdxgen/cdxgen-alpine-ruby4:v14                                                                                                                                      | Ruby 4.0.x. Supports automatic installation for other Ruby versions.                                   |
+| Ruby       | 3.3.x                        | ghcr.io/cdxgen/cdxgen-debian-ruby33:v14, ghcr.io/cdxgen/cdxgen-alpine-ruby33:v14                                                                                                                                    | Ruby 3.3.x. Supports automatic installation (e.g., `-t ruby3.3.1`).                                    |
+| Ruby       | 3.4.x                        | ghcr.io/cdxgen/cdxgen-debian-ruby34:v14, ghcr.io/cdxgen/cdxgen-alpine-ruby34:v14                                                                                                                                    | Ruby 3.4.x. Supports automatic installation (e.g., `-t ruby3.4.0`).                                    |
+| Ruby       | 2.5.x                        | ghcr.io/cdxgen/cdxgen-ruby25:v14 (amd64 only)                                                                                                                                                                          | Ruby 2.5.0. Supports automatic installation (e.g., `-t ruby2.5.1`).                                    |
+| Ruby       | 2.6.x                        | ghcr.io/cdxgen/cdxgen-debian-ruby26:v14 (amd64 only)                                                                                                                                                                   | Ruby 2.6.10. Supports automatic installation (e.g., `-t ruby2.6.1`).                                   |
 | Ruby       | 1.8.x                        | ghcr.io/cdxgen/debian-ruby18:master                                                                                                                                                                                    | Base helper for `bundle install` only. No cdxgen equivalent with Ruby 1.8.x.                           |
-| Swift      | 6                            | ghcr.io/cdxgen/cdxgen-debian-swift6:v13, ghcr.io/cdxgen/cdxgen-debian-swift:v13                                                                                                                                     | Swift 6 version. Debian-based.                                                                         |
-| golang     | 1.23                         | ghcr.io/cdxgen/cdxgen-debian-golang123:v13, ghcr.io/cdxgen/cdxgen-alpine-golang123:v13                                                                                                                              | Go 1.23 version. Debian and Alpine-based variants.                                                     |
-| golang     | 1.24                         | ghcr.io/cdxgen/cdxgen-debian-golang124:v13, ghcr.io/cdxgen/cdxgen-alpine-golang124:v13                                                                                                                              | Go 1.24 version. Debian and Alpine-based variants.                                                     |
-| golang     | 1.25                         | ghcr.io/cdxgen/cdxgen-debian-golang125:v13, ghcr.io/cdxgen/cdxgen-alpine-golang125:v13                                                                                                                              | Go 1.25 version. Debian and Alpine-based variants.                                                     |
-| golang     | 1.26                         | ghcr.io/cdxgen/cdxgen-debian-golang126:v13, ghcr.io/cdxgen/cdxgen-alpine-golang126:v13                                                                                                                              | Go 1.26 version. Debian and Alpine-based variants.                                                     |
-| golang     | 1.27                         | ghcr.io/cdxgen/cdxgen-debian-golang127:v13, ghcr.io/cdxgen/cdxgen-debian-golang:v13, ghcr.io/cdxgen/cdxgen-golang:v13, ghcr.io/cdxgen/cdxgen-alpine-golang127:v13, ghcr.io/cdxgen/cdxgen-alpine-golang:v13 | Go 1.27 version. Debian and Alpine-based variants. Includes rolling aliases.                           |
-| Rust       | 1                            | ghcr.io/cdxgen/cdxgen-debian-rust1:v13, ghcr.io/cdxgen/cdxgen-debian-rust:v13, ghcr.io/cdxgen/cdxgen-alpine-rust1:v13                                                                                            | Rust 1 version (rolling to latest stable). Debian and Alpine-based variants.                           |
-| Elixir     | 1.20.x                       | ghcr.io/cdxgen/cdxgen-debian-elixir1:v13, ghcr.io/cdxgen/cdxgen-alpine-elixir1:v13                                                                                                                                 | Elixir 1.20 with Erlang/OTP 29 for mix/hex projects. Debian and Alpine-based variants.                 |
-| Dart       | 3.13.x                       | ghcr.io/cdxgen/cdxgen-debian-dart3:v13                                                                                                                                                                               | Dart 3 SDK for pub projects. Debian-based variant (no official Alpine Dart image exists).              |
+| Swift      | 6                            | ghcr.io/cdxgen/cdxgen-debian-swift6:v14, ghcr.io/cdxgen/cdxgen-debian-swift:v14                                                                                                                                     | Swift 6 version. Debian-based.                                                                         |
+| golang     | 1.23                         | ghcr.io/cdxgen/cdxgen-debian-golang123:v14, ghcr.io/cdxgen/cdxgen-alpine-golang123:v14                                                                                                                              | Go 1.23 version. Debian and Alpine-based variants.                                                     |
+| golang     | 1.24                         | ghcr.io/cdxgen/cdxgen-debian-golang124:v14, ghcr.io/cdxgen/cdxgen-alpine-golang124:v14                                                                                                                              | Go 1.24 version. Debian and Alpine-based variants.                                                     |
+| golang     | 1.25                         | ghcr.io/cdxgen/cdxgen-debian-golang125:v14, ghcr.io/cdxgen/cdxgen-alpine-golang125:v14                                                                                                                              | Go 1.25 version. Debian and Alpine-based variants.                                                     |
+| golang     | 1.26                         | ghcr.io/cdxgen/cdxgen-debian-golang126:v14, ghcr.io/cdxgen/cdxgen-alpine-golang126:v14                                                                                                                              | Go 1.26 version. Debian and Alpine-based variants.                                                     |
+| golang     | 1.27                         | ghcr.io/cdxgen/cdxgen-debian-golang127:v14, ghcr.io/cdxgen/cdxgen-debian-golang:v14, ghcr.io/cdxgen/cdxgen-golang:v14, ghcr.io/cdxgen/cdxgen-alpine-golang127:v14, ghcr.io/cdxgen/cdxgen-alpine-golang:v14 | Go 1.27 version. Debian and Alpine-based variants. Includes rolling aliases.                           |
+| Rust       | 1                            | ghcr.io/cdxgen/cdxgen-debian-rust1:v14, ghcr.io/cdxgen/cdxgen-debian-rust:v14, ghcr.io/cdxgen/cdxgen-alpine-rust1:v14                                                                                            | Rust 1 version (rolling to latest stable). Debian and Alpine-based variants.                           |
+| Elixir     | 1.20.x                       | ghcr.io/cdxgen/cdxgen-debian-elixir1:v14, ghcr.io/cdxgen/cdxgen-alpine-elixir1:v14                                                                                                                                 | Elixir 1.20 with Erlang/OTP 29 for mix/hex projects. Debian and Alpine-based variants.                 |
+| Dart       | 3.13.x                       | ghcr.io/cdxgen/cdxgen-debian-dart3:v14                                                                                                                                                                               | Dart 3 SDK for pub projects. Debian-based variant (no official Alpine Dart image exists).              |
 
-Replace `:v13` with a release version tag or sha256 hash for fine-grained control over the image tag.
+Replace `:v14` with a release version tag or sha256 hash for fine-grained control over the image tag.
 
 ### Deliberately missing combinations
 
@@ -154,9 +154,9 @@ but a few combinations do not exist upstream or are intentionally left out:
 
 Every container image is built and tagged automatically with multiple tag formats to support different use cases:
 
-- **Exact Version Tag (e.g., `13.0.0`)**: Resolves to the exact patch release. Recommended for production pipelines where reproducibility is critical.
-- **Minor Version Tracking Tag (e.g., `v13.0`)**: Tracks the minor release line. Users pulling this tag automatically receive patch and security updates within the minor release.
-- **Major Version Tracking Tag (e.g., `v13`)**: Tracks the major release line (consistent with earlier tags like `:v12`).
+- **Exact Version Tag (e.g., `14.0.0`)**: Resolves to the exact patch release. Recommended for production pipelines where reproducibility is critical.
+- **Minor Version Tracking Tag (e.g., `v14.0`)**: Tracks the minor release line. Users pulling this tag automatically receive patch and security updates within the minor release.
+- **Major Version Tracking Tag (e.g., `v14`)**: Tracks the major release line (consistent with earlier tags like `:v13`).
 - **Latest Tag (`latest`)**: The absolute newest stable release of cdxgen.
 
 ### Automatic Rebuilds
@@ -167,55 +167,55 @@ A scheduled workflow runs weekly to rebuild container images for the last 2 patc
 
 ### Legacy Java applications
 
-The official cdxgen image bundles Java >= 25 with the latest maven and gradle. Legacy applications that rely on Java 11 can use the custom image `ghcr.io/cdxgen/cdxgen-java11-slim:v13`. For Java 17, use `ghcr.io/cdxgen/cdxgen-java17-slim:v13`. Slim images are also available for Java 21 (`ghcr.io/cdxgen/cdxgen-java21-slim:v13`) and Java 25 (`ghcr.io/cdxgen/cdxgen-java25-slim:v13`).
+The official cdxgen image bundles Java >= 25 with the latest maven and gradle. Legacy applications that rely on Java 11 can use the custom image `ghcr.io/cdxgen/cdxgen-java11-slim:v14`. For Java 17, use `ghcr.io/cdxgen/cdxgen-java17-slim:v14`. Slim images are also available for Java 21 (`ghcr.io/cdxgen/cdxgen-java21-slim:v14`) and Java 25 (`ghcr.io/cdxgen/cdxgen-java25-slim:v14`).
 
 Example invocations:
 
 Java 11 version
 
 ```shell
-docker run --rm -e CDXGEN_DEBUG_MODE=verbose -v /tmp:/tmp -v $HOME/.m2:$HOME/.m2 -v $(pwd):/app:rw -t ghcr.io/cdxgen/cdxgen-java11-slim:v13 -r /app -o /app/bom.json -t java
+docker run --rm -e CDXGEN_DEBUG_MODE=verbose -v /tmp:/tmp -v $HOME/.m2:$HOME/.m2 -v $(pwd):/app:rw -t ghcr.io/cdxgen/cdxgen-java11-slim:v14 -r /app -o /app/bom.json -t java
 ```
 
 Java 11 version with gcc
 
 ```shell
-docker run --rm -e CDXGEN_DEBUG_MODE=verbose -v /tmp:/tmp -v $HOME/.m2:$HOME/.m2 -v $(pwd):/app:rw -t ghcr.io/cdxgen/cdxgen-java11:v13 -r /app -o /app/bom.json -t java
+docker run --rm -e CDXGEN_DEBUG_MODE=verbose -v /tmp:/tmp -v $HOME/.m2:$HOME/.m2 -v $(pwd):/app:rw -t ghcr.io/cdxgen/cdxgen-java11:v14 -r /app -o /app/bom.json -t java
 ```
 
 Java 8
 
 ```shell
-docker run --rm -e CDXGEN_DEBUG_MODE=verbose -v /tmp:/tmp -v $HOME/.m2:$HOME/.m2 -v $(pwd):/app:rw -t ghcr.io/cdxgen/cdxgen-temurin-java8:v13 -r /app -o /app/bom.json -t java
+docker run --rm -e CDXGEN_DEBUG_MODE=verbose -v /tmp:/tmp -v $HOME/.m2:$HOME/.m2 -v $(pwd):/app:rw -t ghcr.io/cdxgen/cdxgen-temurin-java8:v14 -r /app -o /app/bom.json -t java
 ```
 
 Java 17 version
 
 ```shell
-docker run --rm -e CDXGEN_DEBUG_MODE=verbose -v /tmp:/tmp -v $HOME/.m2:$HOME/.m2 -v $(pwd):/app:rw -t ghcr.io/cdxgen/cdxgen-java17-slim:v13 -r /app -o /app/bom.json -t java
+docker run --rm -e CDXGEN_DEBUG_MODE=verbose -v /tmp:/tmp -v $HOME/.m2:$HOME/.m2 -v $(pwd):/app:rw -t ghcr.io/cdxgen/cdxgen-java17-slim:v14 -r /app -o /app/bom.json -t java
 ```
 
 Java 17 version with gcc
 
 ```shell
-docker run --rm -e CDXGEN_DEBUG_MODE=verbose -v /tmp:/tmp -v $HOME/.m2:$HOME/.m2 -v $(pwd):/app:rw -t ghcr.io/cdxgen/cdxgen-java17:v13 -r /app -o /app/bom.json -t java
+docker run --rm -e CDXGEN_DEBUG_MODE=verbose -v /tmp:/tmp -v $HOME/.m2:$HOME/.m2 -v $(pwd):/app:rw -t ghcr.io/cdxgen/cdxgen-java17:v14 -r /app -o /app/bom.json -t java
 ```
 
 Java 21 version
 
 ```shell
-docker run --rm -e CDXGEN_DEBUG_MODE=verbose -v /tmp:/tmp -v $HOME/.m2:$HOME/.m2 -v $(pwd):/app:rw -t ghcr.io/cdxgen/cdxgen-temurin-java21:v13 -r /app -o /app/bom.json -t java
+docker run --rm -e CDXGEN_DEBUG_MODE=verbose -v /tmp:/tmp -v $HOME/.m2:$HOME/.m2 -v $(pwd):/app:rw -t ghcr.io/cdxgen/cdxgen-temurin-java21:v14 -r /app -o /app/bom.json -t java
 ```
 
 Java 25 version
 
 ```shell
-docker run --rm -e CDXGEN_DEBUG_MODE=verbose -v /tmp:/tmp -v $HOME/.m2:$HOME/.m2 -v $(pwd):/app:rw -t ghcr.io/cdxgen/cdxgen-java25-slim:v13 -r /app -o /app/bom.json -t java
+docker run --rm -e CDXGEN_DEBUG_MODE=verbose -v /tmp:/tmp -v $HOME/.m2:$HOME/.m2 -v $(pwd):/app:rw -t ghcr.io/cdxgen/cdxgen-java25-slim:v14 -r /app -o /app/bom.json -t java
 ```
 
 ### .Net Framework, .Net Core 3.1, and .Net 6.0 applications
 
-Use the custom image `ghcr.io/cdxgen/cdxgen-debian-dotnet8:v13`.
+Use the custom image `ghcr.io/cdxgen/cdxgen-debian-dotnet8:v14`.
 
 Example invocation:
 
@@ -224,13 +224,13 @@ Example invocation:
 A bundled version of [nuget](./nuget/) and mono is used to support .Net framework apps.
 
 ```shell
-docker run --rm --platform=linux/amd64 -e CDXGEN_DEBUG_MODE=verbose -v /tmp:/tmp -v $(pwd):/app:rw -t ghcr.io/cdxgen/cdxgen-debian-dotnet8:v13 -r /app -o /app/bom.json -t dotnet
+docker run --rm --platform=linux/amd64 -e CDXGEN_DEBUG_MODE=verbose -v /tmp:/tmp -v $(pwd):/app:rw -t ghcr.io/cdxgen/cdxgen-debian-dotnet8:v14 -r /app -o /app/bom.json -t dotnet
 ```
 
 Dotnet 3.1 or Dotnet 6.0 (debian)
 
 ```shell
-docker run --rm --platform=linux/amd64 -e CDXGEN_DEBUG_MODE=verbose -v /tmp:/tmp -v $(pwd):/app:rw -t ghcr.io/cdxgen/cdxgen-debian-dotnet8:v13 -r /app -o /app/bom.json -t dotnet
+docker run --rm --platform=linux/amd64 -e CDXGEN_DEBUG_MODE=verbose -v /tmp:/tmp -v $(pwd):/app:rw -t ghcr.io/cdxgen/cdxgen-debian-dotnet8:v14 -r /app -o /app/bom.json -t dotnet
 ```
 
 Dotnet 8.0 (debian)
@@ -238,13 +238,13 @@ Dotnet 8.0 (debian)
 Use the debian version for better performance and compatibility.
 
 ```shell
-docker run --rm -e CDXGEN_DEBUG_MODE=verbose -v /tmp:/tmp -v $(pwd):/app:rw -t ghcr.io/cdxgen/cdxgen-debian-dotnet8:v13 -r /app -o /app/bom.json -t dotnet
+docker run --rm -e CDXGEN_DEBUG_MODE=verbose -v /tmp:/tmp -v $(pwd):/app:rw -t ghcr.io/cdxgen/cdxgen-debian-dotnet8:v14 -r /app -o /app/bom.json -t dotnet
 ```
 
 Dotnet 8.0 (SLE)
 
 ```shell
-docker run --rm --platform=linux/amd64 -e CDXGEN_DEBUG_MODE=verbose -v /tmp:/tmp -v $(pwd):/app:rw -t ghcr.io/cdxgen/cdxgen-dotnet8:v13 -r /app -o /app/bom.json -t dotnet
+docker run --rm --platform=linux/amd64 -e CDXGEN_DEBUG_MODE=verbose -v /tmp:/tmp -v $(pwd):/app:rw -t ghcr.io/cdxgen/cdxgen-dotnet8:v14 -r /app -o /app/bom.json -t dotnet
 ```
 
 Dotnet 9.0 (debian)
@@ -252,31 +252,31 @@ Dotnet 9.0 (debian)
 Dotnet 9 is also bundled with the official `ghcr.io/cdxgen/cdxgen` image.
 
 ```shell
-docker run --rm -e CDXGEN_DEBUG_MODE=verbose -v /tmp:/tmp -v $(pwd):/app:rw -t ghcr.io/cdxgen/cdxgen-debian-dotnet9:v13 -r /app -o /app/bom.json -t dotnet
+docker run --rm -e CDXGEN_DEBUG_MODE=verbose -v /tmp:/tmp -v $(pwd):/app:rw -t ghcr.io/cdxgen/cdxgen-debian-dotnet9:v14 -r /app -o /app/bom.json -t dotnet
 ```
 
 Dotnet 9.0 (Alpine version)
 
 ```shell
-docker run --rm -e CDXGEN_DEBUG_MODE=verbose -v /tmp:/tmp -v $(pwd):/app:rw -t ghcr.io/cdxgen/cdxgen-alpine-dotnet9:v13 -r /app -o /app/bom.json -t dotnet
+docker run --rm -e CDXGEN_DEBUG_MODE=verbose -v /tmp:/tmp -v $(pwd):/app:rw -t ghcr.io/cdxgen/cdxgen-alpine-dotnet9:v14 -r /app -o /app/bom.json -t dotnet
 ```
 
 Dotnet 9.0 (SLE)
 
 ```shell
-docker run --rm --platform=linux/amd64 -e CDXGEN_DEBUG_MODE=verbose -v /tmp:/tmp -v $(pwd):/app:rw -t ghcr.io/cdxgen/cdxgen-dotnet9:v13 -r /app -o /app/bom.json -t dotnet
+docker run --rm --platform=linux/amd64 -e CDXGEN_DEBUG_MODE=verbose -v /tmp:/tmp -v $(pwd):/app:rw -t ghcr.io/cdxgen/cdxgen-dotnet9:v14 -r /app -o /app/bom.json -t dotnet
 ```
 
 Dotnet 11.0 (Ubuntu resolute)
 
 ```shell
-docker run --rm -e CDXGEN_DEBUG_MODE=verbose -v /tmp:/tmp -v $(pwd):/app:rw -t ghcr.io/cdxgen/cdxgen-ubuntu-dotnet11:v13 -r /app -o /app/bom.json -t dotnet11
+docker run --rm -e CDXGEN_DEBUG_MODE=verbose -v /tmp:/tmp -v $(pwd):/app:rw -t ghcr.io/cdxgen/cdxgen-ubuntu-dotnet11:v14 -r /app -o /app/bom.json -t dotnet11
 ```
 
 Dotnet 11.0 (Alpine version)
 
 ```shell
-docker run --rm -e CDXGEN_DEBUG_MODE=verbose -v /tmp:/tmp -v $(pwd):/app:rw -t ghcr.io/cdxgen/cdxgen-alpine-dotnet11:v13 -r /app -o /app/bom.json -t dotnet11
+docker run --rm -e CDXGEN_DEBUG_MODE=verbose -v /tmp:/tmp -v $(pwd):/app:rw -t ghcr.io/cdxgen/cdxgen-alpine-dotnet11:v14 -r /app -o /app/bom.json -t dotnet11
 ```
 
 NOTE: SLE dotnet images are only available for the `amd64` architecture. See this [discussion](https://github.com/SUSE/bci/discussions/41). Use `--platform=linux/amd64` as shown when using the SLE images. We highly recommend the debian images for dotnet.
@@ -301,36 +301,36 @@ Then, run cdxgen cli with the `--deep` argument.
 
 ### Swift applications
 
-Use the custom image `ghcr.io/cdxgen/cdxgen-debian-swift:v13`.
+Use the custom image `ghcr.io/cdxgen/cdxgen-debian-swift:v14`.
 
 ```shell
-docker run --rm -e CDXGEN_DEBUG_MODE=verbose -v /tmp:/tmp -v $(pwd):/app:rw -t ghcr.io/cdxgen/cdxgen-debian-swift:v13 -r /app -o /app/bom.json -t swift
+docker run --rm -e CDXGEN_DEBUG_MODE=verbose -v /tmp:/tmp -v $(pwd):/app:rw -t ghcr.io/cdxgen/cdxgen-debian-swift:v14 -r /app -o /app/bom.json -t swift
 ```
 
 ### Go applications
 
-Use the custom image `ghcr.io/cdxgen/cdxgen-debian-golang:v13`.
+Use the custom image `ghcr.io/cdxgen/cdxgen-debian-golang:v14`.
 
 ```shell
-docker run --rm -e CDXGEN_DEBUG_MODE=verbose -v /tmp:/tmp -v $(pwd):/app:rw -t ghcr.io/cdxgen/cdxgen-debian-golang:v13 -r /app -o /app/bom.json -t golang
+docker run --rm -e CDXGEN_DEBUG_MODE=verbose -v /tmp:/tmp -v $(pwd):/app:rw -t ghcr.io/cdxgen/cdxgen-debian-golang:v14 -r /app -o /app/bom.json -t golang
 ```
 
 alpine-based golang images are also available.
 
 ```shell
-docker run --rm -e CDXGEN_DEBUG_MODE=verbose -v /tmp:/tmp -v $(pwd):/app:rw -t ghcr.io/cdxgen/cdxgen-alpine-golang:v13 -r /app -o /app/bom.json -t golang
+docker run --rm -e CDXGEN_DEBUG_MODE=verbose -v /tmp:/tmp -v $(pwd):/app:rw -t ghcr.io/cdxgen/cdxgen-alpine-golang:v14 -r /app -o /app/bom.json -t golang
 ```
 
 ### Python applications
 
-Use the custom image `ghcr.io/cdxgen/cdxgen-python312:v13` or `ghcr.io/cdxgen/cdxgen-python311:v13`. This includes additional build tools and libraries to build a range of Python applications. Construction of the dependency tree is supported with Python >= 3.9.
+Use the custom image `ghcr.io/cdxgen/cdxgen-python312:v14` or `ghcr.io/cdxgen/cdxgen-python311:v14`. This includes additional build tools and libraries to build a range of Python applications. Construction of the dependency tree is supported with Python >= 3.9.
 
 Example invocation:
 
 Python 3.6 (Direct dependencies only without dependency tree)
 
 ```shell
-docker run --rm -e CDXGEN_DEBUG_MODE=verbose -v /tmp:/tmp -v $(pwd):/app:rw -t ghcr.io/cdxgen/cdxgen-python36:v13 -r /app -o /app/bom.json -t python
+docker run --rm -e CDXGEN_DEBUG_MODE=verbose -v /tmp:/tmp -v $(pwd):/app:rw -t ghcr.io/cdxgen/cdxgen-python36:v14 -r /app -o /app/bom.json -t python
 ```
 
 NOTE: dependency tree is unavailable with Python 3.6
@@ -338,37 +338,37 @@ NOTE: dependency tree is unavailable with Python 3.6
 Python 3.9
 
 ```shell
-docker run --rm -e CDXGEN_DEBUG_MODE=verbose -v /tmp:/tmp -v $(pwd):/app:rw -t ghcr.io/cdxgen/cdxgen-python39:v13 -r /app -o /app/bom.json -t python
+docker run --rm -e CDXGEN_DEBUG_MODE=verbose -v /tmp:/tmp -v $(pwd):/app:rw -t ghcr.io/cdxgen/cdxgen-python39:v14 -r /app -o /app/bom.json -t python
 ```
 
 Python 3.10
 
 ```shell
-docker run --rm -e CDXGEN_DEBUG_MODE=verbose -v /tmp:/tmp -v $(pwd):/app:rw -t ghcr.io/cdxgen/cdxgen-python310:v13 -r /app -o /app/bom.json -t python
+docker run --rm -e CDXGEN_DEBUG_MODE=verbose -v /tmp:/tmp -v $(pwd):/app:rw -t ghcr.io/cdxgen/cdxgen-python310:v14 -r /app -o /app/bom.json -t python
 ```
 
 Python 3.11
 
 ```shell
-docker run --rm -e CDXGEN_DEBUG_MODE=verbose -v /tmp:/tmp -v $(pwd):/app:rw -t ghcr.io/cdxgen/cdxgen-python311:v13 -r /app -o /app/bom.json -t python
+docker run --rm -e CDXGEN_DEBUG_MODE=verbose -v /tmp:/tmp -v $(pwd):/app:rw -t ghcr.io/cdxgen/cdxgen-python311:v14 -r /app -o /app/bom.json -t python
 ```
 
 Python 3.12
 
 ```shell
-docker run --rm -e CDXGEN_DEBUG_MODE=verbose -v /tmp:/tmp -v $(pwd):/app:rw -t ghcr.io/cdxgen/cdxgen-python312:v13 -r /app -o /app/bom.json -t python
+docker run --rm -e CDXGEN_DEBUG_MODE=verbose -v /tmp:/tmp -v $(pwd):/app:rw -t ghcr.io/cdxgen/cdxgen-python312:v14 -r /app -o /app/bom.json -t python
 ```
 
 ### Node.js applications
 
 The default image already runs Node.js 26, the primary runtime. To pin a specific
-Node.js version, use the matching variant such as `ghcr.io/cdxgen/cdxgen-alpine-node26:v13`;
-`ghcr.io/cdxgen/cdxgen-alpine-node24:v13` stays available for the secondary Node.js 24 runtime.
+Node.js version, use the matching variant such as `ghcr.io/cdxgen/cdxgen-alpine-node26:v14`;
+`ghcr.io/cdxgen/cdxgen-alpine-node24:v14` stays available for the secondary Node.js 24 runtime.
 
 Node.js 26
 
 ```shell
-docker run --rm -e CDXGEN_DEBUG_MODE=verbose -v /tmp:/tmp -v $(pwd):/app:rw -t ghcr.io/cdxgen/cdxgen-alpine-node26:v13 -r /app -o /app/bom.json -t js
+docker run --rm -e CDXGEN_DEBUG_MODE=verbose -v /tmp:/tmp -v $(pwd):/app:rw -t ghcr.io/cdxgen/cdxgen-alpine-node26:v14 -r /app -o /app/bom.json -t js
 ```
 
 Applications that only build on an older Node.js runtime can pass an install-version
@@ -377,34 +377,34 @@ target application only.
 
 ### Ruby applications
 
-Use the custom image `ghcr.io/cdxgen/cdxgen-debian-ruby34:v13`.
+Use the custom image `ghcr.io/cdxgen/cdxgen-debian-ruby34:v14`.
 
 Ruby 3.3.6 (debian version)
 
 ```shell
-docker run --rm -e CDXGEN_DEBUG_MODE=verbose -v /tmp:/tmp -v $(pwd):/app:rw -t ghcr.io/cdxgen/cdxgen-debian-ruby33:v13 -r /app -o /app/bom.json -t ruby
+docker run --rm -e CDXGEN_DEBUG_MODE=verbose -v /tmp:/tmp -v $(pwd):/app:rw -t ghcr.io/cdxgen/cdxgen-debian-ruby33:v14 -r /app -o /app/bom.json -t ruby
 ```
 
 Ruby 3.4.1 (debian version)
 
 ```shell
-docker run --rm -e CDXGEN_DEBUG_MODE=verbose -v /tmp:/tmp -v $(pwd):/app:rw -t ghcr.io/cdxgen/cdxgen-debian-ruby34:v13 -r /app -o /app/bom.json -t ruby
+docker run --rm -e CDXGEN_DEBUG_MODE=verbose -v /tmp:/tmp -v $(pwd):/app:rw -t ghcr.io/cdxgen/cdxgen-debian-ruby34:v14 -r /app -o /app/bom.json -t ruby
 ```
 
 Ruby 2.6.0 (Debian version)
 
-Use the custom image `ghcr.io/cdxgen/cdxgen-debian-ruby26:v13`.
+Use the custom image `ghcr.io/cdxgen/cdxgen-debian-ruby26:v14`.
 
 ```shell
-docker run --rm -e CDXGEN_DEBUG_MODE=verbose -v /tmp:/tmp -v $(pwd):/app:rw -t ghcr.io/cdxgen/cdxgen-debian-ruby26:v13 -r /app -o /app/bom.json -t ruby
+docker run --rm -e CDXGEN_DEBUG_MODE=verbose -v /tmp:/tmp -v $(pwd):/app:rw -t ghcr.io/cdxgen/cdxgen-debian-ruby26:v14 -r /app -o /app/bom.json -t ruby
 ```
 
 Ruby 2.5.0 (SLE version)
 
-Use the custom image `ghcr.io/cdxgen/cdxgen-ruby25:v13`.
+Use the custom image `ghcr.io/cdxgen/cdxgen-ruby25:v14`.
 
 ```shell
-docker run --rm -e CDXGEN_DEBUG_MODE=verbose -v /tmp:/tmp -v $(pwd):/app:rw -t ghcr.io/cdxgen/cdxgen-ruby25:v13 -r /app -o /app/bom.json -t ruby
+docker run --rm -e CDXGEN_DEBUG_MODE=verbose -v /tmp:/tmp -v $(pwd):/app:rw -t ghcr.io/cdxgen/cdxgen-ruby25:v14 -r /app -o /app/bom.json -t ruby
 ```
 
 Pass any Ruby version with the type argument to make cdxgen automatically install the appropriate version using `rbenv` prior to BOM generation.
@@ -412,7 +412,7 @@ Pass any Ruby version with the type argument to make cdxgen automatically instal
 Example: Pass `-t ruby3.3.1` to install Ruby 3.3.1
 
 ```shell
-docker run --rm -e CDXGEN_DEBUG_MODE=verbose -v /tmp:/tmp -v $(pwd):/app:rw -t ghcr.io/cdxgen/cdxgen-debian-ruby34:v13 -r /app -o /app/bom.json -t ruby3.3.1
+docker run --rm -e CDXGEN_DEBUG_MODE=verbose -v /tmp:/tmp -v $(pwd):/app:rw -t ghcr.io/cdxgen/cdxgen-debian-ruby34:v14 -r /app -o /app/bom.json -t ruby3.3.1
 ```
 
 Working with Ruby 1.8 applications? We have a Ruby 1.8 image that uses `debian:jessie` as the base image. Unfortunately, we couldn't find a way to install nodejs >= 20 in jessie, so we need a split workflow:
@@ -429,7 +429,7 @@ docker run --rm -v /tmp:/tmp:rw -e GEM_HOME=/tmp/gems -v $(pwd):/app:rw -w /app 
 2. Run cdxgen using ruby25 image.
 
 ```shell
-docker run --rm -e CDXGEN_DEBUG_MODE=verbose -e CDXGEN_GEM_HOME=/tmp/gems -v /tmp:/tmp -v $(pwd):/app:rw -t ghcr.io/cdxgen/cdxgen-ruby25:v13 -r /app -o /app/bom.json -t ruby --lifecycle pre-build
+docker run --rm -e CDXGEN_DEBUG_MODE=verbose -e CDXGEN_GEM_HOME=/tmp/gems -v /tmp:/tmp -v $(pwd):/app:rw -t ghcr.io/cdxgen/cdxgen-ruby25:v14 -r /app -o /app/bom.json -t ruby --lifecycle pre-build
 ```
 
 Notice the use of `GEM_HOME` and `CDXGEN_GEM_HOME` environment variables. `--deep` mode is currently not supported for Ruby 1.8.
@@ -522,7 +522,7 @@ Include the below argument with the `nerdctl run` command.
 Example:
 
 ```shell
-nerdctl run --rm --platform=linux/arm64 -e CDXGEN_DEBUG_MODE=verbose -v /tmp:/tmp -v $(pwd):/app:rw -t ghcr.io/cdxgen/cdxgen-alpine-node26:v13 -r /app -o /app/bom.json -t js
+nerdctl run --rm --platform=linux/arm64 -e CDXGEN_DEBUG_MODE=verbose -v /tmp:/tmp -v $(pwd):/app:rw -t ghcr.io/cdxgen/cdxgen-alpine-node26:v14 -r /app -o /app/bom.json -t js
 ```
 
 ## License

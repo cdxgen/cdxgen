@@ -42,11 +42,11 @@ The resulting BOM file would include components with the occurrence and call sta
 
 ### bionomia - Ruby
 
-In case of the Ruby application, usage of the container image `ghcr.io/cdxgen/cdxgen-debian-ruby33:v13` is recommended.
+In case of the Ruby application, usage of the container image `ghcr.io/cdxgen/cdxgen-debian-ruby33:v14` is recommended.
 
 ```shell
 git clone https://github.com/bionomia/bionomia
-docker run --rm -v /tmp:/tmp -v $(pwd):/app:rw -t ghcr.io/cdxgen/cdxgen-debian-ruby33:v13 -r /app -o /app/bom.json -t ruby --profile research
+docker run --rm -v /tmp:/tmp -v $(pwd):/app:rw -t ghcr.io/cdxgen/cdxgen-debian-ruby33:v14 -r /app -o /app/bom.json -t ruby --profile research
 ```
 
 cdxgen would automatically detect the version of Ruby required for this project, install, and generate an SBOM with the occurrence and call stack evidence.
