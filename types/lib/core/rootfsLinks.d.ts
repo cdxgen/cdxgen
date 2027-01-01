@@ -37,6 +37,20 @@ export declare function rootfsReadPath(rootDir: string, relativePath: string): s
  */
 export declare function rootfsEntryPath(rootDir: string, relativePath: string): string;
 /**
+ * Name the files of an unpacked root file system by the directory they are in.
+ * One directory can have several names, such as /bin and /usr/bin where /usr is
+ * merged, and two lists of files can use different ones. The links in the
+ * directory of a path are resolved, and a link at its end is kept. Each
+ * directory is resolved once, however many of its files are named.
+ *
+ * @param {string} rootDir Directory holding the root file system
+ * @returns {(filePath: string) => string|undefined} Takes a path below the root
+ *   and returns it below the real directory, with forward slashes and without a
+ *   leading one. undefined when the directory does not exist inside the root, or
+ *   its links loop
+ */
+export declare function createRootfsPathResolver(rootDir: string): (filePath: string) => string | undefined;
+/**
  * Check that a path below an unpacked root file system leads to the same
  * place for the image and for this host, so that a read by the host path
  * reads what the image would.

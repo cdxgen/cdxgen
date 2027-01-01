@@ -862,7 +862,7 @@ Rules that evaluate reconstructed root filesystems, mounted images, and other of
 
 Use this category when you want image-baseline checks that do not depend on live osquery collection.
 
-Generated image and rootfs BOMs also carry `cdx:container:unpackagedExecutableCount` and `cdx:container:unpackagedSharedLibraryCount` metadata properties, plus a metadata annotation sentence summarizing the same counts. These counts track executable and shared-library file components discovered from `collectExecutables()` and `collectSharedLibs()` after OS package ownership has been excluded.
+Generated image and rootfs BOMs also carry `cdx:container:unpackagedExecutableCount` and `cdx:container:unpackagedSharedLibraryCount` metadata properties, plus a metadata annotation sentence summarizing the same counts. These counts track executable and shared-library file components discovered from `collectExecutables()` and `collectSharedLibs()` after OS package ownership has been excluded. A package can list a file by a link to its directory, such as `/bin/cat` where `/bin` is a link to `usr/bin`, so the links between the directories of the image are followed before the paths are compared. cdxgen extracts image layers without their links. Where `/bin`, `/sbin`, `/lib*` or `/usr/sbin` is missing for that reason, the file is looked up in the directory of a merged `/usr`. A file that no package lists is still counted, also in such a directory.
 
 | Rule    | Severity | Description                                                     |
 | ------- | -------- | --------------------------------------------------------------- |
