@@ -1,0 +1,23 @@
+lib/managers/binary.js
+  s_e2efdd49f2b559::t_3bd26490095c2e 180,2832-2834,2836-2838,2841,2852-2859,2863-2871,3202-3248,3270-3272,3275-3277,3283-3290,3306-3309,3316-3318,3331-3333,3335-3343,3495-3519,3537,3539-3541
+lib/managers/binaryRootfsCerts.poku.js
+  s_e2efdd49f2b559::t_a0fb5f09be6b3a 1218-1484
+types/lib/managers/binary.d.ts.map
+  s_e2efdd49f2b559::t_f78c45f3382b24 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "d8406bd3034786a14cdb35ddf810108a4e56f3bb",
+  "prompts": {},
+  "sessions": {
+    "s_e2efdd49f2b559": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "37b9288b-9568-4149-9642-87554adec5cf",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
