@@ -1,0 +1,25 @@
+lib/parsers/propertyList.js
+  s_e2efdd49f2b559::t_579eaf5d2419df 1-164
+lib/parsers/propertyList.poku.js
+  s_e2efdd49f2b559::t_2056c9c3b17c43 1-80
+types/lib/parsers/propertyList.d.ts
+  s_e2efdd49f2b559::t_5ca881b745fbd1 1-23
+types/lib/parsers/propertyList.d.ts.map
+  s_e2efdd49f2b559::t_58a920e036c650 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "7eea545e4949abd97288a5621938edfe2f6bdc64",
+  "prompts": {},
+  "sessions": {
+    "s_e2efdd49f2b559": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "37b9288b-9568-4149-9642-87554adec5cf",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
