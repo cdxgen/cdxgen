@@ -68,6 +68,7 @@ The table below names the codes of the messages that scripts most often match.
 | Maven, sbt, Bazel and Mill failures and tips | CDX1205 to CDX1215 |
 | `npm install has failed` and its tips | CDX1301 to CDX1304 |
 | `Generating an SBOM without a lockfile is risky` | CDX1305 |
+| `Found a Deno manifest (deno.json/deno.jsonc) without a deno.lock` | CDX1321 |
 | `Package name/version spoofing detected` | CDX1308 |
 | Entries whose paths point outside the project | CDX1316, CDX1317 |
 | `Virtual env creation has failed`, and poetry, pip, uv and pixi failures | CDX1401 to CDX1411 |
