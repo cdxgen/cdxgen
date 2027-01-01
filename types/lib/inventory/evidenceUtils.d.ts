@@ -154,6 +154,15 @@ export declare function addEvidenceForDotnet(pkgList: Object[], slicesFile: stri
  */
 export declare function convertOSQueryResults(queryCategory: string, queryObj: Object, results: any[], enhance?: boolean, osPackageListers?: undefined, context?: Object): any[];
 /**
+ * Turn the licence field of an OS package into CycloneDX licences.
+ *
+ * @param {string|undefined} text Licence field
+ * @param {string} [separator] What separates the licences of a field that
+ *   lists several
+ * @returns {Object[]} Licences, or one expression; empty when there are none
+ */
+export declare function osPackageLicenses(text: string | undefined, separator?: string): Object[];
+/**
  * Convert the packages of an apk installed database into components.
  *
  * The packages are named as the container scan names an Alpine, Wolfi or
