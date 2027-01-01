@@ -1,0 +1,39 @@
+docs/README.md
+  s_e2efdd49f2b559::t_606e9d96f3cdd9 262-263
+lib/inventory/osPackagePurl.js
+  s_e2efdd49f2b559::t_93b6e9b84de892 15-22,282-394
+lib/inventory/osPackagePurl.poku.js
+  s_e2efdd49f2b559::t_08e8f3b81b7b71 1-4,9,674-841
+lib/managers/binary.js
+  s_e2efdd49f2b559::t_e20e09198c6b76 145-148,158-161,1404-1408,1482,5097
+lib/managers/binary.poku.js
+  s_e2efdd49f2b559::t_baa2bc2522447f 5171-5188,5340-5414
+test/data/bom-mageia-trivy.json
+  s_e2efdd49f2b559::t_79c139d26ef7c7 1-804
+test/data/os-release-mageia
+  s_e2efdd49f2b559::t_596e0fc48b98b0 1-11
+test/data/osquery-rpm-mageia.json
+  s_e2efdd49f2b559::t_ec7d3beb2e41bd 1-90
+types/lib/inventory/osPackagePurl.d.ts
+  s_e2efdd49f2b559::t_e0971d7b1b15e3 121-135
+types/lib/inventory/osPackagePurl.d.ts.map
+  s_e2efdd49f2b559::t_56104bbf277477 1
+types/lib/managers/binary.d.ts.map
+  s_e2efdd49f2b559::t_b123e881f0c16f 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "2efbcd703340d74ae26813c9770e9f0aecb88f12",
+  "prompts": {},
+  "sessions": {
+    "s_e2efdd49f2b559": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "37b9288b-9568-4149-9642-87554adec5cf",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
