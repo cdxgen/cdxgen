@@ -81,6 +81,8 @@ cdxgen runs neither `make` nor any other code of the project to find the setting
 
 When one of `--golem-overlay`, `--golem-mod`, `--golem-tags` and `--golem-goexperiment` is given, cdxgen passes all of them to `go list -deps`, and the modules of its answer are the Go components. A module that `vendor/modules.txt` or `go.mod` names but the build does not use is left out, and so are its edges in the dependency tree. The packages of `--golem-patterns` decide which modules a build has, so with one of the four settings the component list follows the patterns too, and only the module in the scanned directory is read. Without any of the four settings the patterns apply to golem alone and the component list does not change.
 
+The go commands also follow `-tags`, `-overlay`, `-mod` and `-modfile` in `GOFLAGS`, and with one of them the vendored modules that the build does not use are left out in the same way. `GOFLAGS` does not make the component list follow `--golem-patterns`.
+
 If go cannot list the build, for example because the overlay file is missing or the vendor directory does not match `go.mod`, cdxgen reports it, fails under `--fail-on-error`, and reads the components from `go.mod`. That list can hold modules the build does not have. The `cdx:go:dependencySource` property is then `go-mod-graph` or `go-mod` and not `go-list`.
 
 A golem whose `analyze` help does not document `--overlay`, `--mod` or `--goexperiment` is not run when that setting is given, because it would analyze another build. `evinse` passes the settings to golem and does not change the components of its input, so create the input BOM with the same settings. With `--golem-mod mod`, go may download modules and update `go.mod` and `go.sum`, as `go build -mod=mod` does.
