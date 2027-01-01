@@ -1,0 +1,42 @@
+lib/stages/postgen/postgen.poku.js
+  s_e2efdd49f2b559::t_8ab86c0f13cc85 8
+  s_e2efdd49f2b559::t_02011733fbeab4 2674-2720
+types/lib/core/rootfsLinks.d.ts.map
+  s_5586c844365fbc::t_43748616bbd270 1
+types/lib/core/rootfsLinks.d.ts
+  s_5586c844365fbc::t_4cf25abb14142c 39
+  s_e2efdd49f2b559::t_d688c792c65788 40-47
+lib/stages/postgen/postgen.js
+  s_e2efdd49f2b559::t_8886a28531abc0 26,175-176,178-182,187-188
+lib/core/rootfsLinks.js
+  s_e2efdd49f2b559::t_f89726b16cf1ea 124
+  s_e2efdd49f2b559::t_d4e214d8ea4fe8 125-143
+types/lib/managers/binary.d.ts.map
+  s_e2efdd49f2b559::t_332ec02064a813 1
+types/lib/stages/postgen/postgen.d.ts.map
+  s_e2efdd49f2b559::t_9b3a157dfd2089 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "7ac0505709678db7a0dce528161a4c99100a3175",
+  "prompts": {},
+  "sessions": {
+    "s_5586c844365fbc": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-a75af5be15eee6997",
+        "model": "unknown"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    },
+    "s_e2efdd49f2b559": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "37b9288b-9568-4149-9642-87554adec5cf",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
