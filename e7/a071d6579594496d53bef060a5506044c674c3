@@ -1,0 +1,21 @@
+ci/reconstruct-staged-rootfs.py
+  s_e2efdd49f2b559::t_f0bdcac9aed918 14,21-24,26-28,30-31,33-37,91-102,105-106,174,180-212,226-230,238-242
+lib/managers/binary.poku.js
+  s_e2efdd49f2b559::t_8f6933e0891961 3955-3977
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "e7a071d6579594496d53bef060a5506044c674c3",
+  "prompts": {},
+  "sessions": {
+    "s_e2efdd49f2b559": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "37b9288b-9568-4149-9642-87554adec5cf",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
