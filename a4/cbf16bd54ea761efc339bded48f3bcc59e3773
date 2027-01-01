@@ -1,0 +1,45 @@
+docs/LESSON26.md
+  s_2c71fd598f6a89::t_00899db060cce4 42,253,285
+.github/workflows/image-build.yml
+  s_2c71fd598f6a89::t_00899db060cce4 48
+contrib/bulk-generate/README.md
+  s_2c71fd598f6a89::t_00899db060cce4 17
+ci/images/README.md
+  s_2c71fd598f6a89::t_bfb2b71e288ce4 137
+  s_2c71fd598f6a89::t_00899db060cce4 85-89,91-125,127-135,157-159,170,177,183,189,195,201,207,213,218,227,233,241,247,255,261,267,273,279,304,307,312,315,321,326,333,341,347,353,359,365-366,371,380,385,391,396,399,404,407,415,432,525
+  s_2c71fd598f6a89::t_1deaec73ddf965 136
+.github/workflows/java-reachables-test.yml
+  s_2c71fd598f6a89::t_00899db060cce4 119,125,156,162,168
+lib/audit/reporters.js
+  s_2c71fd598f6a89::t_bfb2b71e288ce4 602,747
+ci/RELEASING.md
+  s_2c71fd598f6a89::t_00899db060cce4 99-101,105,115-120,146
+lib/validator/reporters/sarif.js
+  s_2c71fd598f6a89::t_bfb2b71e288ce4 147
+test/matrix/toolchain-matrix.yaml
+  s_2c71fd598f6a89::t_00899db060cce4 35,47,59,92,104,116,128,152,169,187,209,222,234,247,259,276,295,312,326,343,356,368,388,400,412,431,447,482,502,524,554,576,600,627,664,687,710,740,764,791,813
+MIGRATING-TO-V14.md
+  s_2c71fd598f6a89::t_bfb2b71e288ce4 156-159
+docs/LESSON2.md
+  s_2c71fd598f6a89::t_00899db060cce4 45,49
+docs/ADVANCED.md
+  s_2c71fd598f6a89::t_bfb2b71e288ce4 1991
+  s_2c71fd598f6a89::t_00899db060cce4 1172,1177,1203,1905,1919,1944-1979,1981-1989
+  s_2c71fd598f6a89::t_6e811b87768af2 1990
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "a4cbf16bd54ea761efc339bded48f3bcc59e3773",
+  "prompts": {},
+  "sessions": {
+    "s_2c71fd598f6a89": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "80fa9ce9-896e-4bb5-ae64-46c66bf5bfd8",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
