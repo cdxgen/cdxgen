@@ -1,0 +1,27 @@
+docs/CUSTOM_PROPERTIES.md
+  s_e2efdd49f2b559::t_56bbba73ad1ab2 600
+lib/cli/nativeBom.js
+  s_e2efdd49f2b559::t_c5310e038b09e9 176,181,444-455
+lib/ecosystems/goModules.js
+  s_e2efdd49f2b559::t_84a572b890241f 8-9,168-171,188-195
+lib/inventory/goToolchain.js
+  s_e2efdd49f2b559::t_b759582a418ae1 44-47,369-370,393,395,399-408,412-432
+lib/inventory/pqLibraryVersions.js
+  s_e2efdd49f2b559::t_84b833818d382f 216
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "6ab8453927924bffca8f9f7d9d5bfb4b41fa16f9",
+  "prompts": {},
+  "sessions": {
+    "s_e2efdd49f2b559": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "37b9288b-9568-4149-9642-87554adec5cf",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
