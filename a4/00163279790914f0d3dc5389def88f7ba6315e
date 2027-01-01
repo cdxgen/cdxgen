@@ -1,0 +1,34 @@
+lib/inventory/ciParsers/githubActions.poku.js
+  s_2c71fd598f6a89::t_5377e5dc7a3c61 7,16,4048-4439
+  s_2c71fd598f6a89::t_0113a86d1563f2 4440-4441
+docs/CUSTOM_PROPERTIES.md
+  s_2c71fd598f6a89::t_5377e5dc7a3c61 477,486
+types/lib/inventory/ciParsers/githubActionsLockJoin.d.ts
+  s_2c71fd598f6a89::t_5377e5dc7a3c61 12-13,50-64,70,82-83,110-118,122-125,127-129,131-134,138,156-173
+docs/PROJECT_TYPES.md
+  s_2c71fd598f6a89::t_5377e5dc7a3c61 145
+lib/inventory/ciParsers/githubActions.js
+  s_2c71fd598f6a89::t_5377e5dc7a3c61 27-28,2238,2261-2263,2416-2420,2898-2901,2917-2919
+lib/inventory/ciParsers/githubActionsLockJoin.js
+  s_2c71fd598f6a89::t_5377e5dc7a3c61 14,16-18,35-57,64-65,71,74,101-110,226-251,257-261,275-276,288-289,297-299,311-314,324-445,462-470,474-477,479-481,483-488,491-496,498,521-529,531-543,546-547,592-640,905-907,917,920,925,949-950,970-975,1037
+types/lib/inventory/ciParsers/githubActions.d.ts.map
+  s_2c71fd598f6a89::t_66a8bd0031a3e3 1
+types/lib/inventory/ciParsers/githubActionsLockJoin.d.ts.map
+  s_2c71fd598f6a89::t_8110dc7d1bd5dd 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "a400163279790914f0d3dc5389def88f7ba6315e",
+  "prompts": {},
+  "sessions": {
+    "s_2c71fd598f6a89": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "80fa9ce9-896e-4bb5-ae64-46c66bf5bfd8",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
