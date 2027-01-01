@@ -234,6 +234,27 @@ export declare const scanLayerFileModes: (layerPath: string, budget?: ExtractBud
  * @returns {Promise<Map<string, number>>} Special mode bits by in-image path, empty when any layer is unreadable to the scanner
  */
 export declare const collectLayerFileModes: (layerPaths: string[], budget?: ExtractBudget) => Promise<Map<string, number>>;
+export type LayerTreeFacts = {
+    /**
+     * Symbolic links among the
+     * documentation directories and copyright files, link path to target
+     */
+    docLinks: Map<string, string>;
+    /**
+     * On a file system
+     * that ignores case, the path of every file by its case-folded form
+     */
+    pathsByFoldedName: Map<string, string> | undefined;
+    /**
+     *   Digests of the files that share one place on such a file system, keyed by
+     *   in-image path such as `/usr/bin/demo`. Undefined means not known.
+     */
+    fileDigests: Map<string, {
+        md5: string;
+        sha1: string;
+        sha256: string;
+    } | undefined>;
+};
 /**
  * Parse a Docker/containerd manifest file and extract all image layers into a
  * single merged directory. Resolves the last layer's config to determine the
