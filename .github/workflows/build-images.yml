@@ -319,7 +319,7 @@ jobs:
       SBOM_SIGN_PRIVATE_KEY: ${{ secrets.SBOM_SIGN_PRIVATE_KEY }}
     with:
       image: ${{ toJSON(matrix.image) }}
-      latest: ${{ inputs.latest || startsWith(github.ref, 'refs/tags/') }}
+      latest: ${{ inputs.latest || (github.event_name == 'push' && startsWith(github.ref, 'refs/tags/')) }}
 
   retry:
     needs: images

@@ -2,7 +2,7 @@
 // check-agent-plugin.js — structural checks for the coding-agent plugin in
 // agent-plugin/ that `claude plugin validate` does not make.
 //
-// The release version is bumped by hand in package.json, deno.json, jsr.json
+// The release version is bumped by hand in package.json, deno.json
 // and pyproject.toml, and the plugin manifests take it from package.json
 // through contrib/gen-agent-manifests.js; the two have drifted before. Skills link to the
 // shared reference/ files with relative paths that break silently when a file
@@ -76,7 +76,6 @@ function releaseVersions(pluginManifest) {
   return {
     "package.json": readJson(path.join(REPO_ROOT, "package.json")).version,
     "deno.json": readJson(path.join(REPO_ROOT, "deno.json")).version,
-    "jsr.json": readJson(path.join(REPO_ROOT, "jsr.json")).version,
     "pyproject.toml": /^version\s*=\s*"([^"]+)"/m.exec(pyproject)?.[1],
     [path.relative(REPO_ROOT, pluginManifest)]: readJson(pluginManifest).version,
   };

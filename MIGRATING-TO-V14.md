@@ -153,6 +153,10 @@ When standard input, output and error of `tracebom` are a terminal and neither `
 
 The symbols at the start of its lines are the ones of the other commands instead of emojis, and it uses no colour when its output is piped or `NO_COLOR` is set. The prompt is `cdx> ` where Unicode is turned off. The messages of a scan started with `.create` go to standard error.
 
+## Container images use the tag v14
+
+The container images of this version have the tag `v14`, such as `ghcr.io/cdxgen/cdxgen-python312:v14`. Replace `:v13` in scripts and pipelines to move to it. The tag `v13` stays on the 13.x releases. Until 14.0.0 is released, `v14` is a preview that is built from the master branch every week, or every night for the language images.
+
 ## BOMs of Linux systems have more components
 
 Scans of container images and Linux root filesystems now read the package databases of opkg, used by OpenWrt and Yocto, and the apk database of OpenWrt. These packages were missing before. The scans also describe the device firmware in `/lib/firmware`, nested in the package that installed it. [docs/FIRMWARE.md](docs/FIRMWARE.md) describes these components.
@@ -177,10 +181,24 @@ The `cdx:crypto:pqc:*` properties and the `cbom-pqc` rules follow NIST's Cryptog
 
 The audit reports more: the rules PQC-013, PQC-014 and PQC-015 are new, and CBC-005, PQC-006 and PQC-007 report certificates that end earlier than before. Read `cdx:crypto:pqc:disallowedAfter` where a policy read `disallowedIn`.
 
+## cdxgen is no longer published to JSR
+
+Version 14 is published to npm and not to [JSR](https://jsr.io/@cdxgen/cdxgen). The versions already on JSR stay there, and new 13.x releases are still published to it. Deno can import the npm package:
+
+```ts
+// Before (v13)
+import { createBom } from "jsr:@cdxgen/cdxgen";
+
+// After (v14)
+import { createBom } from "npm:@cdxgen/cdxgen";
+```
+
+In `deno.json`, change the entry under `imports` in the same way. An import of `jsr:@cdxgen/cdxgen` without a version keeps working, but stays on 13.x. This does not change how cdxgen scans Deno projects and their `jsr:` dependencies.
+
 ## Library users
 
 The first two entries are additions, and existing calls work as before. `createBom(path, { onProgress })` calls the function with the events in [docs/PROGRESS_EVENTS.md](docs/PROGRESS_EVENTS.md).
 
 `ui.pause(fn)` in `lib/core/ui.js` draws nothing until `fn` has finished. Before, the display could return while `fn` was still running.
 
-The package no longer has the file `data/license-db.json`. The same content is in `data/license-db.json.gz`, which keeps the package below the size limit of JSR. Code that reads the file directly has to decompress it first.
+The package no longer has the file `data/license-db.json`. The same content is in `data/license-db.json.gz`, which keeps the package small. Code that reads the file directly has to decompress it first.

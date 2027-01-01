@@ -5,10 +5,13 @@ on:
   push:
     tags:
       - 'v*'
+  schedule:
+    # Builds the images of master every week, and publishes no package.
+    - cron: "0 10 * * 3"  # Wednesdays at 10:00 UTC
   workflow_dispatch:
     inputs:
       rebuild-images-only:
-        description: 'Rebuild container images only (skip NPM/JSR publish)'
+        description: 'Rebuild container images only (skip NPM publish)'
         required: false
         type: boolean
         default: true
@@ -28,6 +31,9 @@ concurrency:
 
 env:
   REGISTRY: ghcr.io
+  # The major version of this branch. Images built from master get this tag as
+  # well as `master`, and never `latest`.
+  MASTER_TAG: v14
   REF: ${{ github.event.inputs.tag && format('refs/tags/{0}', github.event.inputs.tag) || github.ref }}
 
 # https://docs.github.com/en/actions/writing-workflows/choosing-what-your-workflow-does/controlling-permissions-for-github_token
@@ -35,7 +41,7 @@ permissions: {}
 
 jobs:
   pkg:
-    if: github.repository == 'cdxgen/cdxgen' && github.event.inputs.rebuild-images-only != 'true'
+    if: github.repository == 'cdxgen/cdxgen' && github.event_name != 'schedule' && github.event.inputs.rebuild-images-only != 'true'
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -57,30 +63,13 @@ jobs:
           # carrying `_authToken`, and a credential in that file competes with
           # the OIDC exchange that trusted publishing depends on. The package
           # is published to the default registry, which is npmjs.
-      - name: Setup deno
-        # `npx jsr publish` bundles its own pinned Deno (0.14.x ships
-        # v2.6.7), which predates the minimumDependencyAge config that
-        # exempts first-party scopes (@cdxgen/*, @appthreat/*) from the
-        # dependency-freshness gate. A 2.6.7 publish ignores that exclude
-        # and rejects freshly-released first-party deps. Use a current
-        # Deno (>= 2.9) via setup-deno so deno.json's config is honored.
-        if: startsWith(github.ref, 'refs/tags/')
-        uses: denoland/setup-deno@22d081ff2d3a40755e97629de92e3bcbfa7cf2ed  # v2.0.5
-        with:
-          deno-version: v2.x
       - name: Install dependencies
         if: startsWith(github.ref, 'refs/tags/')
         run: pnpm install:frozen
       - name: Compact the data files
-        # Both packages below are published from this checkout.
+        # The package below is published from this checkout.
         if: startsWith(github.ref, 'refs/tags/')
         run: node ci/compact-data-files.js
-      - name: JSR package size check
-        # JSR rejects a package over 20 MiB only at upload time. Checking
-        # before the npm publish keeps an oversized package from leaving npm
-        # and JSR on different versions.
-        if: startsWith(github.ref, 'refs/tags/')
-        run: node contrib/check-jsr-size.js --top 10
       - name: Release npm package
         # Trusted publishing: npm exchanges the Actions OIDC token (id-token:
         # write, above) for a short-lived publish token, so no NODE_AUTH_TOKEN
@@ -90,13 +79,6 @@ jobs:
         # explanation of which field is wrong.
         if: startsWith(github.ref, 'refs/tags/')
         run: NPM_CONFIG_PROVENANCE=true pnpm publish --access=public --no-git-checks
-      - name: jsr publish
-        # JSR verifies the repository claim on the same OIDC token. A failure
-        # here leaves npm and JSR on different versions, so it fails the job
-        # rather than being swallowed as it was while JSR was best-effort.
-        if: startsWith(github.ref, 'refs/tags/')
-        run: |
-          deno publish --allow-dirty
 
   source-sbom:
     # The release ships a source SBOM next to the OCI image SBOMs, generated
@@ -150,7 +132,7 @@ jobs:
   # "ruby: command not found". Rebuilds skip these jobs and build on top of
   # the published master builder instead.
   containers-ruby-builder-amd64:
-    if: github.repository == 'cdxgen/cdxgen' && github.event.inputs.rebuild-images-only != 'true' && github.event.inputs.tag == ''
+    if: github.repository == 'cdxgen/cdxgen' && github.event_name != 'schedule' && github.event.inputs.rebuild-images-only != 'true' && github.event.inputs.tag == ''
     runs-on: 'ubuntu-24.04'
     outputs:
       image-uri: ghcr.io/cdxgen/cdxgen-ruby-builder@${{ steps.build.outputs.digest }}
@@ -195,7 +177,7 @@ jobs:
             image-uri: ghcr.io/cdxgen/cdxgen-ruby-builder@${{ steps.build.outputs.digest }}
   # Skipped for rebuilds of released tags; see the comment on the amd64 job.
   containers-ruby-builder-arm64:
-    if: github.repository == 'cdxgen/cdxgen' && github.event.inputs.rebuild-images-only != 'true' && github.event.inputs.tag == ''
+    if: github.repository == 'cdxgen/cdxgen' && github.event_name != 'schedule' && github.event.inputs.rebuild-images-only != 'true' && github.event.inputs.tag == ''
     runs-on: 'ubuntu-24.04-arm'
     outputs:
       image-uri: ghcr.io/cdxgen/cdxgen-ruby-builder@${{ steps.build.outputs.digest }}
@@ -238,9 +220,10 @@ jobs:
         with:
           outputs: |-
             image-uri: ghcr.io/cdxgen/cdxgen-ruby-builder@${{ steps.build.outputs.digest }}
-  # Runs even when the builder jobs above are skipped for a rebuild, so the
-  # image jobs below keep a satisfied needs chain. Its steps no-op in that
-  # case, and it is still skipped whenever a builder job actually failed.
+  # Runs even when the builder jobs above are skipped for a rebuild. The image
+  # jobs below need `!failure()` too: without it, a job is skipped when any job
+  # further up its needs chain was skipped. The steps of this job do nothing
+  # in that case, and it is still skipped when a builder job failed.
   containers-ruby-builder-deploy-manifest:
     if: github.repository == 'cdxgen/cdxgen' && always() && !failure() && !cancelled()
     runs-on: ubuntu-24.04
@@ -251,25 +234,25 @@ jobs:
       packages: write  # needed for uploading images to GH package registry
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
-        if: github.event.inputs.rebuild-images-only != 'true' && github.event.inputs.tag == ''
+        if: github.event_name != 'schedule' && github.event.inputs.rebuild-images-only != 'true' && github.event.inputs.tag == ''
         with:
           ref: ${{ env.REF }}
           persist-credentials: false
           fetch-depth: 0
       - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550  # v4.8.0
-        if: github.event.inputs.rebuild-images-only != 'true' && github.event.inputs.tag == ''
+        if: github.event_name != 'schedule' && github.event.inputs.rebuild-images-only != 'true' && github.event.inputs.tag == ''
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
       - uses: docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302  # v6.2.0
         id: metadata
-        if: github.event.inputs.rebuild-images-only != 'true' && github.event.inputs.tag == ''
+        if: github.event_name != 'schedule' && github.event.inputs.rebuild-images-only != 'true' && github.event.inputs.tag == ''
         with:
           images: ghcr.io/${{ github.repository }}
       - uses: int128/docker-manifest-create-action@3017ee3111145ac278bd27bf53b934f73def55af  # v2.31.0
         id: build
-        if: github.event.inputs.rebuild-images-only != 'true' && github.event.inputs.tag == ''
+        if: github.event_name != 'schedule' && github.event.inputs.rebuild-images-only != 'true' && github.event.inputs.tag == ''
         with:
           index-annotations: ${{ steps.metadata.outputs.labels }}
           tags: ghcr.io/cdxgen/cdxgen-ruby-builder:master
@@ -277,7 +260,7 @@ jobs:
             ${{ needs.containers-ruby-builder-amd64.outputs.image-uri }}
             ${{ needs.containers-ruby-builder-arm64.outputs.image-uri }}
   containers-amd64:
-    if: github.repository == 'cdxgen/cdxgen'
+    if: github.repository == 'cdxgen/cdxgen' && !failure() && !cancelled()
     runs-on: ubuntu-latest
     needs: [containers-ruby-builder-deploy-manifest]
     outputs:
@@ -308,6 +291,7 @@ jobs:
           images: |
             ghcr.io/cdxgen/cdxgen
           flavor: latest=false,suffix=-amd64
+          tags: type=raw,value=${{ github.event.inputs.tag || github.ref_name }}
       - name: Build and push Docker images
         uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc  # v7.4.0
         id: build
@@ -325,7 +309,7 @@ jobs:
             image-uri: ghcr.io/cdxgen/cdxgen@${{ steps.build.outputs.digest }}
 
   containers-arm64:
-    if: github.repository == 'cdxgen/cdxgen'
+    if: github.repository == 'cdxgen/cdxgen' && !failure() && !cancelled()
     runs-on: ubuntu-24.04-arm
     needs: [containers-ruby-builder-deploy-manifest]
     outputs:
@@ -356,6 +340,7 @@ jobs:
           images: |
             ghcr.io/cdxgen/cdxgen
           flavor: latest=false,suffix=-arm64
+          tags: type=raw,value=${{ github.event.inputs.tag || github.ref_name }}
       - name: Build and push Docker images
         uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc  # v7.4.0
         id: build
@@ -373,7 +358,7 @@ jobs:
             image-uri: ghcr.io/cdxgen/cdxgen@${{ steps.build.outputs.digest }}
 
   containers-deploy-manifest:
-    if: github.repository == 'cdxgen/cdxgen'
+    if: github.repository == 'cdxgen/cdxgen' && !failure() && !cancelled()
     runs-on: ubuntu-latest
     needs: [containers-amd64, containers-arm64]
     permissions:
@@ -408,12 +393,14 @@ jobs:
         with:
           images: |
             ghcr.io/cdxgen/cdxgen
+          flavor: latest=false
           tags: |
             type=semver,pattern={{version}},value=${{ github.event.inputs.tag || github.ref_name }},enable=${{ startsWith(env.REF, 'refs/tags/v') }}
             type=semver,pattern=v{{major}}.{{minor}},value=${{ github.event.inputs.tag || github.ref_name }},enable=${{ startsWith(env.REF, 'refs/tags/v') }}
             type=semver,pattern=v{{major}},value=${{ github.event.inputs.tag || github.ref_name }},enable=${{ startsWith(env.REF, 'refs/tags/v') }}
-            type=raw,value=latest,enable=${{ github.event_name == 'push' || github.event.inputs.latest == 'true' }}
+            type=raw,value=latest,enable=${{ startsWith(env.REF, 'refs/tags/v') && (github.event_name == 'push' || github.event.inputs.latest == 'true') }}
             type=ref,event=branch,enable=${{ startsWith(env.REF, 'refs/heads/') }}
+            type=raw,value=${{ env.MASTER_TAG }},enable=${{ env.REF == 'refs/heads/master' }}
       - name: Merge and push manifest
         uses: int128/docker-manifest-create-action@3017ee3111145ac278bd27bf53b934f73def55af  # v2.31.0
         with:
@@ -431,8 +418,10 @@ jobs:
           rm -rf nydus-static-v2.3.1-linux-amd64.tgz nydus-static
       - name: nydusify
         run: |
-          nydusify convert --oci --oci-ref --source ${STEPS_META_OUTPUTS_TAGS} --target ${STEPS_META_OUTPUTS_TAGS}-nydus --prefetch-dir /opt/cdxgen
-          nydusify check --target ${STEPS_META_OUTPUTS_TAGS}-nydus
+          for tag in $STEPS_META_OUTPUTS_TAGS; do
+            nydusify convert --oci --oci-ref --source "$tag" --target "${tag}-nydus" --prefetch-dir /opt/cdxgen
+            nydusify check --target "${tag}-nydus"
+          done
         if: env.REF == 'refs/heads/master'
         continue-on-error: true
         env:
@@ -482,7 +471,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
   containers-secure-amd64:
-    if: github.repository == 'cdxgen/cdxgen'
+    if: github.repository == 'cdxgen/cdxgen' && !failure() && !cancelled()
     runs-on: ubuntu-latest
     needs: [containers-amd64, containers-deploy-manifest]
     outputs:
@@ -513,6 +502,7 @@ jobs:
           images: |
             ghcr.io/cdxgen/cdxgen-secure
           flavor: latest=false,suffix=-amd64
+          tags: type=raw,value=${{ github.event.inputs.tag || github.ref_name }}
       - name: Build and push Docker images
         uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc  # v7.4.0
         id: build
@@ -532,7 +522,7 @@ jobs:
             image-uri: ghcr.io/cdxgen/cdxgen-secure@${{ steps.build.outputs.digest }}
 
   containers-secure-arm64:
-    if: github.repository == 'cdxgen/cdxgen'
+    if: github.repository == 'cdxgen/cdxgen' && !failure() && !cancelled()
     runs-on: ubuntu-24.04-arm
     needs: [containers-arm64, containers-deploy-manifest]
     outputs:
@@ -563,6 +553,7 @@ jobs:
           images: |
             ghcr.io/cdxgen/cdxgen-secure
           flavor: latest=false,suffix=-arm64
+          tags: type=raw,value=${{ github.event.inputs.tag || github.ref_name }}
       - name: Build and push Docker images
         uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc  # v7.4.0
         id: build
@@ -582,7 +573,7 @@ jobs:
             image-uri: ghcr.io/cdxgen/cdxgen-secure@${{ steps.build.outputs.digest }}
 
   containers-secure-deploy-manifest:
-    if: github.repository == 'cdxgen/cdxgen'
+    if: github.repository == 'cdxgen/cdxgen' && !failure() && !cancelled()
     runs-on: ubuntu-latest
     needs: [containers-secure-amd64, containers-secure-arm64]
     permissions:
@@ -617,12 +608,14 @@ jobs:
         with:
           images: |
             ghcr.io/cdxgen/cdxgen-secure
+          flavor: latest=false
           tags: |
             type=semver,pattern={{version}},value=${{ github.event.inputs.tag || github.ref_name }},enable=${{ startsWith(env.REF, 'refs/tags/v') }}
             type=semver,pattern=v{{major}}.{{minor}},value=${{ github.event.inputs.tag || github.ref_name }},enable=${{ startsWith(env.REF, 'refs/tags/v') }}
             type=semver,pattern=v{{major}},value=${{ github.event.inputs.tag || github.ref_name }},enable=${{ startsWith(env.REF, 'refs/tags/v') }}
-            type=raw,value=latest,enable=${{ github.event_name == 'push' || github.event.inputs.latest == 'true' }}
+            type=raw,value=latest,enable=${{ startsWith(env.REF, 'refs/tags/v') && (github.event_name == 'push' || github.event.inputs.latest == 'true') }}
             type=ref,event=branch,enable=${{ startsWith(env.REF, 'refs/heads/') }}
+            type=raw,value=${{ env.MASTER_TAG }},enable=${{ env.REF == 'refs/heads/master' }}
       - name: Merge and push manifest
         uses: int128/docker-manifest-create-action@3017ee3111145ac278bd27bf53b934f73def55af  # v2.31.0
         with:
@@ -676,7 +669,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
   containers-deno-amd64:
-    if: github.repository == 'cdxgen/cdxgen'
+    if: github.repository == 'cdxgen/cdxgen' && !failure() && !cancelled()
     runs-on: ubuntu-latest
     needs: [containers-ruby-builder-deploy-manifest]
     outputs:
@@ -707,6 +700,7 @@ jobs:
           images: |
             ghcr.io/cdxgen/cdxgen-deno
           flavor: latest=false,suffix=-amd64
+          tags: type=raw,value=${{ github.event.inputs.tag || github.ref_name }}
       - name: Build and push Docker images
         uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc  # v7.4.0
         id: build
@@ -724,7 +718,7 @@ jobs:
             image-uri: ghcr.io/cdxgen/cdxgen-deno@${{ steps.build.outputs.digest }}
 
   containers-deno-arm64:
-    if: github.repository == 'cdxgen/cdxgen'
+    if: github.repository == 'cdxgen/cdxgen' && !failure() && !cancelled()
     runs-on: ubuntu-24.04-arm
     needs: [containers-ruby-builder-deploy-manifest]
     outputs:
@@ -755,6 +749,7 @@ jobs:
           images: |
             ghcr.io/cdxgen/cdxgen-deno
           flavor: latest=false,suffix=-arm64
+          tags: type=raw,value=${{ github.event.inputs.tag || github.ref_name }}
       - name: Build and push Docker images
         uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc  # v7.4.0
         id: build
@@ -772,7 +767,7 @@ jobs:
             image-uri: ghcr.io/cdxgen/cdxgen-deno@${{ steps.build.outputs.digest }}
 
   containers-deno-deploy-manifest:
-    if: github.repository == 'cdxgen/cdxgen'
+    if: github.repository == 'cdxgen/cdxgen' && !failure() && !cancelled()
     runs-on: ubuntu-latest
     needs: [containers-deno-amd64, containers-deno-arm64]
     permissions:
@@ -807,12 +802,14 @@ jobs:
         with:
           images: |
             ghcr.io/cdxgen/cdxgen-deno
+          flavor: latest=false
           tags: |
             type=semver,pattern={{version}},value=${{ github.event.inputs.tag || github.ref_name }},enable=${{ startsWith(env.REF, 'refs/tags/v') }}
             type=semver,pattern=v{{major}}.{{minor}},value=${{ github.event.inputs.tag || github.ref_name }},enable=${{ startsWith(env.REF, 'refs/tags/v') }}
             type=semver,pattern=v{{major}},value=${{ github.event.inputs.tag || github.ref_name }},enable=${{ startsWith(env.REF, 'refs/tags/v') }}
-            type=raw,value=latest,enable=${{ github.event_name == 'push' || github.event.inputs.latest == 'true' }}
+            type=raw,value=latest,enable=${{ startsWith(env.REF, 'refs/tags/v') && (github.event_name == 'push' || github.event.inputs.latest == 'true') }}
             type=ref,event=branch,enable=${{ startsWith(env.REF, 'refs/heads/') }}
+            type=raw,value=${{ env.MASTER_TAG }},enable=${{ env.REF == 'refs/heads/master' }}
       - name: Merge and push manifest
         uses: int128/docker-manifest-create-action@3017ee3111145ac278bd27bf53b934f73def55af  # v2.31.0
         with:
@@ -907,12 +904,14 @@ jobs:
         with:
           images: |
             ghcr.io/cdxgen/cdxgen-ppc64
+          flavor: latest=false
           tags: |
             type=semver,pattern={{version}},value=${{ github.event.inputs.tag || github.ref_name }},enable=${{ startsWith(env.REF, 'refs/tags/v') }}
             type=semver,pattern=v{{major}}.{{minor}},value=${{ github.event.inputs.tag || github.ref_name }},enable=${{ startsWith(env.REF, 'refs/tags/v') }}
             type=semver,pattern=v{{major}},value=${{ github.event.inputs.tag || github.ref_name }},enable=${{ startsWith(env.REF, 'refs/tags/v') }}
-            type=raw,value=latest,enable=${{ github.event_name == 'push' || github.event.inputs.latest == 'true' }}
+            type=raw,value=latest,enable=${{ startsWith(env.REF, 'refs/tags/v') && (github.event_name == 'push' || github.event.inputs.latest == 'true') }}
             type=ref,event=branch,enable=${{ startsWith(env.REF, 'refs/heads/') }}
+            type=raw,value=${{ env.MASTER_TAG }},enable=${{ env.REF == 'refs/heads/master' }}
       - name: Build and push Docker images
         uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc  # v7.4.0
         with:
@@ -925,7 +924,7 @@ jobs:
           cache-from: type=gha,scope=cdxgen-ppc64
           cache-to: type=gha,mode=max,scope=cdxgen-ppc64
   containers-bun-amd64:
-    if: github.repository == 'cdxgen/cdxgen'
+    if: github.repository == 'cdxgen/cdxgen' && !failure() && !cancelled()
     runs-on: ubuntu-latest
     outputs:
       image-uri: ghcr.io/cdxgen/cdxgen-bun@${{ steps.build.outputs.digest }}
@@ -955,6 +954,7 @@ jobs:
           images: |
             ghcr.io/cdxgen/cdxgen-bun
           flavor: latest=false,suffix=-amd64
+          tags: type=raw,value=${{ github.event.inputs.tag || github.ref_name }}
       - name: Build and push Docker images
         uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc  # v7.4.0
         id: build
@@ -972,7 +972,7 @@ jobs:
             image-uri: ghcr.io/cdxgen/cdxgen-bun@${{ steps.build.outputs.digest }}
 
   containers-bun-arm64:
-    if: github.repository == 'cdxgen/cdxgen'
+    if: github.repository == 'cdxgen/cdxgen' && !failure() && !cancelled()
     runs-on: ubuntu-24.04-arm
     outputs:
       image-uri: ghcr.io/cdxgen/cdxgen-bun@${{ steps.build.outputs.digest }}
@@ -1002,6 +1002,7 @@ jobs:
           images: |
             ghcr.io/cdxgen/cdxgen-bun
           flavor: latest=false,suffix=-arm64
+          tags: type=raw,value=${{ github.event.inputs.tag || github.ref_name }}
       - name: Build and push Docker images
         uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc  # v7.4.0
         id: build
@@ -1019,7 +1020,7 @@ jobs:
             image-uri: ghcr.io/cdxgen/cdxgen-bun@${{ steps.build.outputs.digest }}
 
   containers-bun-deploy-manifest:
-    if: github.repository == 'cdxgen/cdxgen'
+    if: github.repository == 'cdxgen/cdxgen' && !failure() && !cancelled()
     runs-on: ubuntu-latest
     needs: [containers-bun-amd64, containers-bun-arm64]
     permissions:
@@ -1054,12 +1055,14 @@ jobs:
         with:
           images: |
             ghcr.io/cdxgen/cdxgen-bun
+          flavor: latest=false
           tags: |
             type=semver,pattern={{version}},value=${{ github.event.inputs.tag || github.ref_name }},enable=${{ startsWith(env.REF, 'refs/tags/v') }}
             type=semver,pattern=v{{major}}.{{minor}},value=${{ github.event.inputs.tag || github.ref_name }},enable=${{ startsWith(env.REF, 'refs/tags/v') }}
             type=semver,pattern=v{{major}},value=${{ github.event.inputs.tag || github.ref_name }},enable=${{ startsWith(env.REF, 'refs/tags/v') }}
-            type=raw,value=latest,enable=${{ github.event_name == 'push' || github.event.inputs.latest == 'true' }}
+            type=raw,value=latest,enable=${{ startsWith(env.REF, 'refs/tags/v') && (github.event_name == 'push' || github.event.inputs.latest == 'true') }}
             type=ref,event=branch,enable=${{ startsWith(env.REF, 'refs/heads/') }}
+            type=raw,value=${{ env.MASTER_TAG }},enable=${{ env.REF == 'refs/heads/master' }}
       - name: Merge and push manifest
         uses: int128/docker-manifest-create-action@3017ee3111145ac278bd27bf53b934f73def55af  # v2.31.0
         with:
