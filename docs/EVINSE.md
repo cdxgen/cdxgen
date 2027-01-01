@@ -137,6 +137,21 @@ covering claim counts: `zope.interface` wins over `zope`. A PHP PSR-0 prefix suc
 `callsites` record with a shared claim is left unattributed. For Ruby, the `usages` slice also
 credits the gems whose claims are nested below the name. An empty namespace claims nothing.
 
+A Ruby `callsites` record that atom gave no package URL is matched by its constant path, whether the
+gems are installed or not. The longest prefix of the path that a gem claims decides. On the same
+prefix, the constants read from the installed gems with `--deep` (`internal:Namespaces`) come first,
+then the table of known modules cdxgen ships, and then the name of the gem, compared without case
+and separators: `Rack::MiniProfiler` belongs to `rack-mini-profiler` and `AASM` to `aasm`. A gem
+named `<library>-rails` also stands for the library when no other gem claims it, as `turbo-rails`
+does for `Turbo`. A match by the name of the gem is a guess. It is counted in the log line, recorded
+as `naming-convention` in `cdx:gem:namesFrom`, not made for a gem whose constants were read, and
+given up for a constant the project declares itself, also in a `.rb` file that atom could not parse.
+Two gems with an equal claim leave the record unattributed. A record of a library that ships with
+Ruby, such as `Date`, `JSON`, `URI` or `Logger`, goes to the gem of that library when the BOM lists
+one that is not a default gem of the Ruby installation, because Bundler loads that release, and to
+the Ruby runtime otherwise. Classes of the interpreter, such as `String` or `Time`, always go to the
+runtime.
+
 A PHP project with an installed vendor directory (`vendor`, or `config.vendor-dir` of
 `composer.json`) is resolved the way composer's autoloader does it: `evinse` reads
 `composer/installed.json`, tries the longest PSR-4 or PSR-0 prefix of a class first, falls back to
