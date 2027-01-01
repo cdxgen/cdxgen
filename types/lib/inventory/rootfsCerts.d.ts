@@ -7,6 +7,44 @@ export declare const ROOTFS_CERT_LIMITS: Readonly<{
     maxSweepDepth: 64;
 }>;
 /**
+ * Where the package managers keep the keys they trust, by trust domain: the
+ * repository-keyring rows of the same coverage table. `fileLevel` marks the
+ * directories where a file the Node reader cannot decode is still listed, as
+ * one component for the file. `inline` marks a directory whose files carry
+ * keys inside other text, which the repository readers take out themselves.
+ */
+export declare const PACKAGE_KEY_LOCATIONS: readonly ({
+    domain: string;
+    dirs: string[];
+    files: string[];
+    fileLevel: boolean;
+    inline?: undefined;
+} | {
+    domain: string;
+    dirs: string[];
+    inline?: undefined;
+    fileLevel?: undefined;
+    files?: undefined;
+} | {
+    domain: string;
+    dirs: string[];
+    inline: boolean;
+    fileLevel?: undefined;
+    files?: undefined;
+} | {
+    inline?: undefined;
+    domain: string;
+    dirs: string[];
+    fileLevel: boolean;
+    files?: undefined;
+} | {
+    inline?: undefined;
+    dirs?: undefined;
+    fileLevel?: undefined;
+    domain: string;
+    files: string[];
+})[];
+/**
  * True when the path contains the given name as a whole directory: with
  * separators normalised to `/`, at the start of the path or after a `/`,
  * and at the end or before a `/`. `certifi` matches
@@ -19,9 +57,12 @@ export declare const ROOTFS_CERT_LIMITS: Readonly<{
  */
 export declare function pathHasWholeDirectory(filePath: string, entry: string): boolean;
 /**
- * The trust domain whose system location the path lies in: `ca-store` for
- * the CA store rows of the coverage table, `apt`, `rpm` or `apk` for the
- * repository-keyring rows, and undefined for a path outside them. A
+ * The trust domain whose system location the path lies in: `ca-distrusted`
+ * for the blocklists of a CA store, `ca-store` for the CA store rows of the
+ * coverage table, the package manager (`apt`, `rpm`, `apk`, `pacman`, `xbps`
+ * or `portage`) for the repository-keyring rows, and undefined for a path
+ * outside them or for a plain certificate file directly in a p11-kit trust
+ * source, which is listed there and not trusted. A
  * directory row matches as a whole directory and a file row only when the
  * path names the file, with separators normalised to `/`, so an absolute
  * host path, a path inside an extracted image, an in-image path without a
@@ -52,7 +93,9 @@ export declare function systemTrustDomainForPath(filePath: string): string | und
 export declare function isSystemCaStorePath(filePath: string): boolean;
 /**
  * The sourceType a crypto file found at a path carries: `ca-store` for the
- * system CA store rows, `language-bundle` for the certifi and botocore
+ * system CA store rows, `ca-blocklist` for their blocklists, `ca-deselected`
+ * for a certificate a p11-kit trust source lists without trusting it,
+ * `language-bundle` for the certifi and botocore
  * bundles, `server-config` and `java-truststore` for the server and JDK
  * locations, and `generic` for everything else. Both producers that walk a
  * tree name their files with this function, so a file found in a source
