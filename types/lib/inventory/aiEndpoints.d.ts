@@ -97,4 +97,29 @@ export declare const LOCAL_RUNTIMES_BY_PORT: Map<string, string[]>;
  * @returns {string|undefined} Display name
  */
 export declare const providerDisplayName: (provider: string) => string | undefined;
+/**
+ * Whether a loopback URL found in a text is that of an inference server. The
+ * port alone says so only where no other kind of server uses it.
+ *
+ * @param {URL} url Parsed URL on the loopback interface
+ * @param {Object} evidence What is known about the place of the URL
+ * @param {string} evidence.before Text of the line before the URL
+ * @param {boolean} evidence.hasAiImport Whether the file imports an AI package
+ * @returns {boolean} true when the URL is an inference endpoint
+ */
+export declare const isLocalInferenceUrl: (url: URL, { before, hasAiImport }: {
+    before: string;
+    hasAiImport: boolean;
+}) => boolean;
+/**
+ * Whether a URL on a host of a provider is an endpoint of its API, and not a
+ * page to read, such as news, documentation or a repository. On a host that
+ * serves the website, the URL must be below the path of the default endpoint
+ * or have a path of the inference API.
+ *
+ * @param {string} provider Provider id the host belongs to
+ * @param {URL} url Parsed URL
+ * @returns {boolean} true when the URL is an endpoint
+ */
+export declare const isProviderEndpointUrl: (provider: string, url: URL) => boolean;
 //# sourceMappingURL=aiEndpoints.d.ts.map
