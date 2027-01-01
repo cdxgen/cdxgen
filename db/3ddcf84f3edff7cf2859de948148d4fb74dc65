@@ -1,0 +1,36 @@
+lib/ecosystems/erlangApplications.js
+  s_e2efdd49f2b559::t_619f26ce41f0ff 1-420
+docs/ADVANCED.md
+  s_e2efdd49f2b559::t_5eaefd8e3082fd 1257-1262
+lib/ecosystems/erlangApplications.poku.js
+  s_e2efdd49f2b559::t_af7209fd5b9c0c 1-249
+types/lib/ecosystems/erlangApplications.d.ts
+  s_e2efdd49f2b559::t_d8f8f6a659e370 1-35
+lib/managers/binary.js
+  s_e2efdd49f2b559::t_4519196cbe1782 83,2213-2218
+lib/managers/binary.poku.js
+  s_e2efdd49f2b559::t_ea09a44ba666f4 4211-4319
+  s_e2efdd49f2b559::t_cee442d7a51295 4320-4324
+types/lib/ecosystems/erlangApplications.d.ts.map
+  s_e2efdd49f2b559::t_e9390912d3eccc 1
+docs/CUSTOM_PROPERTIES.md
+  s_e2efdd49f2b559::t_d0d5f83212fd21 3035
+types/lib/managers/binary.d.ts.map
+  s_e2efdd49f2b559::t_bde66a536062e8 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "db3ddcf84f3edff7cf2859de948148d4fb74dc65",
+  "prompts": {},
+  "sessions": {
+    "s_e2efdd49f2b559": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "37b9288b-9568-4149-9642-87554adec5cf",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
