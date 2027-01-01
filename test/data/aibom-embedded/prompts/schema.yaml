@@ -1,0 +1,11 @@
+# model: commented-name
+# model: "commented-model"
+properties:
+  model:
+    type: string
+  other: { model: string }
+request:
+  model: string
+routes:
+  - model: gpt-4o-mini
+  - { name: fast, model: claude-haiku-4-5 }
