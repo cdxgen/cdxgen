@@ -1,0 +1,49 @@
+types/lib/cli/jsBom.d.ts.map
+  s_e2efdd49f2b559::t_06b3b7eca4b5c3 1
+types/lib/cli/managedBom.d.ts.map
+  s_e2efdd49f2b559::t_a740d51b3f0c5b 1
+types/lib/ecosystems/ecosystems.d.ts
+  s_e2efdd49f2b559::t_51ea617229f239 156,158,393-395
+types/lib/ecosystems/ecosystems.d.ts.map
+  s_e2efdd49f2b559::t_eb93d10bcb8103 1
+types/lib/ecosystems/installedDependencies.d.ts
+  s_e2efdd49f2b559::t_ada6894d651343 1-52
+types/lib/ecosystems/installedDependencies.d.ts.map
+  s_e2efdd49f2b559::t_a6c10942e5c3f0 1
+types/lib/ecosystems/minjs.d.ts.map
+  s_e2efdd49f2b559::t_827f185d0027a9 1
+types/lib/ecosystems/npmBundled.d.ts.map
+  s_e2efdd49f2b559::t_63c23d41577f40 1
+types/lib/ecosystems/parsers-js.d.ts
+  s_e2efdd49f2b559::t_a8d216be90610b 42-43,51
+types/lib/ecosystems/parsers-js.d.ts.map
+  s_e2efdd49f2b559::t_43d880a63bb033 1
+types/lib/ecosystems/parsers-python.d.ts
+  s_e2efdd49f2b559::t_07e40a69b95b6f 275-286
+types/lib/ecosystems/parsers-python.d.ts.map
+  s_e2efdd49f2b559::t_1e06b9c4661e08 1
+types/lib/inventory/deps.d.ts
+  s_e2efdd49f2b559::t_63aad8291d4caa 251-258
+types/lib/inventory/deps.d.ts.map
+  s_e2efdd49f2b559::t_6fdac38f2ba17d 1
+types/lib/inventory/osPackageResolver.d.ts.map
+  s_e2efdd49f2b559::t_75adac840a66c8 1
+types/lib/inventory/spdxExpression.d.ts.map
+  s_e2efdd49f2b559::t_fe443cf9b4de1e 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "592620a0e561efa168be522bcd629cd4fdd25672",
+  "prompts": {},
+  "sessions": {
+    "s_e2efdd49f2b559": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "37b9288b-9568-4149-9642-87554adec5cf",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
