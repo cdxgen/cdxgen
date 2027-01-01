@@ -1,0 +1,41 @@
+bin/repl.js
+  s_e2efdd49f2b559::t_0966cb5847e666 1729,1758
+ci/assertions.sh
+  s_e2efdd49f2b559::t_93796fae38ebb4 37-38,41-42
+docs/BOM_AUDIT.md
+  s_e2efdd49f2b559::t_4e53303e03317b 821
+docs/BOM_PIPELINE.md
+  s_e2efdd49f2b559::t_507cee666cfad4 218
+lib/inventory/inventoryStats.js
+  s_e2efdd49f2b559::t_276e2e1ce927e6 41-43,45-48,50-56,60-80,88,90,92-99,128,131-142
+lib/inventory/inventoryStats.poku.js
+  s_e2efdd49f2b559::t_d81ad2d3c1167f 85-111
+lib/stages/postgen/annotator.js
+  s_e2efdd49f2b559::t_51920fcc8a765a 506-531,568
+lib/stages/postgen/postgen.js
+  s_e2efdd49f2b559::t_1b05d4ef1907c6 524-533,538,794-796,809-816,923
+lib/stages/postgen/postgen.poku.js
+  s_e2efdd49f2b559::t_8ff2b26a196bb6 14,1607-1707
+types/lib/inventory/inventoryStats.d.ts
+  s_e2efdd49f2b559::t_7bc15435060668 13,15,17,22,24,26,38,41
+types/lib/inventory/inventoryStats.d.ts.map
+  s_e2efdd49f2b559::t_7ebae360dc1f12 1
+types/lib/stages/postgen/annotator.d.ts.map
+  s_e2efdd49f2b559::t_34b4c3908501f5 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "47cd02fa806d7ee0f563e633e156a54ffa2b7526",
+  "prompts": {},
+  "sessions": {
+    "s_e2efdd49f2b559": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "37b9288b-9568-4149-9642-87554adec5cf",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
