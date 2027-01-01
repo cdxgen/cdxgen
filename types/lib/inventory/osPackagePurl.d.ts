@@ -129,6 +129,10 @@ export declare function buildOpkgPackagePurl(pkg: {
  * are not the parent's. A package whose type or distro cannot be told
  * stays without a purl, and so does a package that is not an OS package.
  *
+ * Docker Hardened Images (`ID=dhi`) hold packages of two vendors. Those that
+ * Docker built get the namespace `dhi`, also when trivy took the image for
+ * Debian and named them, and the others `alpine` or `debian`.
+ *
  * @param {Object} bom CycloneDX document that trivy wrote for the filesystem
  * @param {string} rootDir Root filesystem that trivy scanned
  * @returns {void}
