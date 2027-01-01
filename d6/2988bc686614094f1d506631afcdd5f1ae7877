@@ -1,0 +1,51 @@
+lib/inventory/apkInstalledDb.js
+  s_e2efdd49f2b559::t_5c2ac8ca9532a8 54-58,84,87,130,133,169-170,234
+lib/inventory/firmwareModel.js
+  s_e2efdd49f2b559::t_d7ba7a7c2e5e6a 1-29
+lib/inventory/openwrtPackages.js
+  s_e2efdd49f2b559::t_935764ab8ca9f2 1-4,6-9,11,13-25,27,29,32-87,89-105,109,111-112,114-137,142-145,147-148,150-218,224-225,237,247,271,273-277,288,302,324,329-332,338-342,348,351,360-361,367-547
+lib/inventory/osPackagePurl.js
+  s_e2efdd49f2b559::t_b1b76a2b4e81ac 253-282
+lib/inventory/pacmanInstalledDb.js
+  s_e2efdd49f2b559::t_fd0ed1dde9fef1 22-23,103,243-245,289-291
+lib/inventory/xbpsInstalledDb.js
+  s_e2efdd49f2b559::t_5f8af61fff108c 24-26,116-119,141,213-215,238-240,260,275-276,283-284
+types/lib/inventory/apkInstalledDb.d.ts
+  s_e2efdd49f2b559::t_b57b53e71c0c98 17-18,35
+types/lib/inventory/apkInstalledDb.d.ts.map
+  s_e2efdd49f2b559::t_59d6cd4131f9a4 1
+types/lib/inventory/firmwareModel.d.ts
+  s_e2efdd49f2b559::t_6721ce7735a103 1-11
+types/lib/inventory/firmwareModel.d.ts.map
+  s_e2efdd49f2b559::t_d319b6a8607c50 1
+types/lib/inventory/openwrtPackages.d.ts
+  s_e2efdd49f2b559::t_595a2462abfe92 2,4-5,7,9-12,14-15,17-33,41,43-47,54,56-58,64-134
+types/lib/inventory/openwrtPackages.d.ts.map
+  s_e2efdd49f2b559::t_b8537b6c00ea00 1
+types/lib/inventory/osPackagePurl.d.ts
+  s_e2efdd49f2b559::t_7a57717786d5c8 99-120
+types/lib/inventory/osPackagePurl.d.ts.map
+  s_e2efdd49f2b559::t_9b25a9a4eae44f 1
+types/lib/inventory/pacmanInstalledDb.d.ts.map
+  s_e2efdd49f2b559::t_024fdf2a788a00 1
+types/lib/inventory/xbpsInstalledDb.d.ts
+  s_e2efdd49f2b559::t_3789c766d98aea 34
+types/lib/inventory/xbpsInstalledDb.d.ts.map
+  s_e2efdd49f2b559::t_5e6a52e966dc70 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "d62988bc686614094f1d506631afcdd5f1ae7877",
+  "prompts": {},
+  "sessions": {
+    "s_e2efdd49f2b559": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "37b9288b-9568-4149-9642-87554adec5cf",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
