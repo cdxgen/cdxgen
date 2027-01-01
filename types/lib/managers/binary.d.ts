@@ -180,22 +180,23 @@ export declare function createMergedUsrAlias(basePath: string): (filePath: strin
  */
 export declare function dedupeServices(services: Object[]): Object[];
 /**
- * Collect the dependency edges trivy recorded for one OS package component.
+ * Collect the dependency edges trivy recorded for one component.
  *
- * Trivy keys its `dependencies` by its own bom-refs, which may leave the `+` of
- * an rpm or deb version unescaped (`...libstdc%2B%2B6@14.2.0+git10526-...`), so
- * each ref is read structurally and re-rendered in cdxgen's decoded bom-ref
- * form with the component's type, namespace and distro qualifiers.
+ * Trivy keys its `dependencies` by its own bom-refs. Those are purls that differ
+ * from the ones cdxgen writes, or random UUIDs for a component that trivy lists
+ * more than once, such as a Go module that is in two programs. So no ref is read
+ * as a purl: `keptRefs` names the component each of them became.
  *
  * @param {Object<string, string[]>} tmpDependencies Trivy's refs mapped to the refs they depend on
  * @param {string} origBomRef The component's bom-ref as trivy wrote it
  * @param {object} comp The component after cdxgen rewrote its purl and bom-ref
- * @returns {{ref: string, dependsOn: string[]}|undefined} Dependency entry for the component
+ * @param {Map<string, string>} keptRefs Trivy's bom-refs mapped to the bom-refs of the components cdxgen keeps
+ * @returns {{ref: string, dependsOn: string[]}} Dependency entry for the component
  */
-export declare const retrieveDependencies: (tmpDependencies: Record<string, string[]>, origBomRef: string, comp: object) => {
+export declare const retrieveDependencies: (tmpDependencies: Record<string, string[]>, origBomRef: string, comp: object, keptRefs: Map<string, string>) => {
     ref: string;
     dependsOn: string[];
-} | undefined;
+};
 /**
  * Batch-enrich operating-system components with host-path trust data using the
  * `trustinspector` helper on darwin and Windows.
