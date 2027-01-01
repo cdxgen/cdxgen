@@ -43,8 +43,8 @@ jobs:
           pnpm run lint:check
         env:
           CI: true
-      - name: Test the fast lane classifier
-        run: node --test .github/scripts/docs-only.test.mjs
+      - name: Test the workflow scripts
+        run: node --test .github/scripts/docs-only.test.mjs .github/scripts/determine-rebuild-tags.test.mjs
 
   boundaries:
     runs-on: ubuntu-24.04
