@@ -1,4 +1,29 @@
 /**
+ * Locate every `<tagName ...> ... </tagName>` block in the source.
+ *
+ * The scanner matches the opening tag case-insensitively, tokenizes its
+ * attributes (quoted values may safely contain `>` and `/`), honours
+ * self-closing tags, and treats an unterminated block as extending to the
+ * end of the file so the leading statements of a truncated component are
+ * still recoverable. A block ends at the first closing tag, even one inside a
+ * string of the script, as it does for the Vue and Svelte compilers.
+ *
+ * @param {string} source Document to scan.
+ * @param {string} tagName Lowercase tag name such as "script" or "style".
+ * @param {number[][]} [comments] When given, a tag inside an HTML comment is
+ *   not a block, and the [start, end] pair of every comment outside the blocks
+ *   is added here, in order.
+ * @returns {Array<{start: number, contentStart: number, contentEnd: number, end: number, selfClosing: boolean, attributes: Object<string, string|true>}>}
+ */
+export declare const scanTagBlocks: (source: string, tagName: string, comments?: number[][]) => Array<{
+    start: number;
+    contentStart: number;
+    contentEnd: number;
+    end: number;
+    selfClosing: boolean;
+    attributes: Record<string, string | true>;
+}>;
+/**
  * Build a same-length masked buffer of a `.svelte` source where every byte
  * outside the `<script>` / `<script module>` / `<script context="module">`
  * bodies is replaced by a space (newlines preserved). Because nothing moves,
