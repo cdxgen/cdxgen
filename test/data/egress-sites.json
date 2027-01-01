@@ -1562,19 +1562,19 @@
     },
     {
       "file": "lib/managers/binary.js",
-      "function": "getOSPackages",
-      "callee": "safeSpawnSync",
-      "count": 1,
-      "sends": "none",
-      "protection": "Analyzer program over local files. Its own network traffic is outside the package policy."
-    },
-    {
-      "file": "lib/managers/binary.js",
       "function": "probeSourcekitten",
       "callee": "safeSpawnSync",
       "count": 1,
       "sends": "none",
       "protection": "Reads local input only."
+    },
+    {
+      "file": "lib/managers/binary.js",
+      "function": "runTrivy",
+      "callee": "safeSpawnSync",
+      "count": 1,
+      "sends": "none",
+      "protection": "Analyzer program over local files. Its own network traffic is outside the package policy."
     },
     {
       "file": "lib/managers/docker.js",
