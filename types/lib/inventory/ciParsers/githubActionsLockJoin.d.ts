@@ -9,7 +9,8 @@ export declare const ACTIONS_LOCKFILE_RELATIVE_PATH: string;
  * lockfile normalises to: the sub-action path is stripped, the owner and
  * repository are lower case, and the ref keeps its case. Values that are not
  * action pins (a scheme such as `docker://`, a missing ref, a single
- * segment) return undefined, because no lock entry can name them.
+ * segment) return undefined, because no lock entry can name them. Spaces
+ * around a quoted value are not part of it.
  *
  * @param {string} uses Raw `uses:` value of a step
  * @returns {string|undefined} Pin key such as `actions/cache@v4`
@@ -46,18 +47,27 @@ export declare function loadActionsLockForWorkflow(f: string): {
     lockReadable: boolean;
 } | undefined;
 /**
- * Compute the workflow path a lockfile key compares against: the
- * repository-relative path with "/" separators. The parser records that form
- * when a project root was given; otherwise it is derived from the lockfile
- * location, because the workflow file sits in the lockfile's own directory.
+ * The directory `./` and `$/` references of a workflow are read from. `$/`
+ * names the repository that holds the workflow, and `./` names the workspace,
+ * where a checkout without a `path` puts that same repository.
+ *
+ * @param {string} f Path to the workflow file
+ * @param {string} [rootDir] Scanned project root
+ * @returns {string|undefined} The directory above the workflow's own
+ *   `.github/workflows`, which also holds for one of several repositories
+ *   under the scan root, or else the scan root when one was given
+ */
+export declare function repositoryRootForWorkflow(f: string, rootDir?: string): string | undefined;
+/**
+ * Compute the workflow path a lockfile key compares against: the path relative
+ * to the workflow's own repository with "/" separators. The scan root can be a
+ * directory above that repository.
  *
  * @param {string} f Absolute path to the workflow file
- * @param {string} workflowFile Path the parser recorded for the workflow
- * @param {string} lockfilePath Absolute path of the lockfile
  * @param {string} [rootDir] Scanned project root
  * @returns {string} Repository-relative workflow path
  */
-export declare function resolveWorkflowLockKey(f: string, workflowFile: string, lockfilePath: string, rootDir?: string): string;
+export declare function resolveWorkflowLockKey(f: string, rootDir?: string): string;
 /**
  * Match one workflow `uses:` value to the lock entry that resolves it.
  *
@@ -69,7 +79,8 @@ export declare function resolveWorkflowLockKey(f: string, workflowFile: string, 
  * match wins, then a ref match (the workflow ref equals the key's ref or the
  * entry's resolved ref, which is how a workflow writing a tag reaches an
  * entry keyed by its commit), then a version-prefix match (`v4` covers the
- * locked `v4.2.1`).
+ * locked `v4.2.1`). Only entries of the repository the value names are
+ * considered, since unrelated actions often share a ref such as `v4`.
  *
  * @param {Object} lockfile Parsed lockfile from the reader
  * @param {string} workflowKey Repository-relative workflow path
@@ -96,19 +107,35 @@ export declare function matchLockEntry(lockfile: Object, workflowKey: string, us
  * candidate list under another ref is a ref mismatch, and one whose
  * repository the candidates never mention is a missing pin.
  *
+ * An entry is stale only when no step reaches it directly, through the `uses`
+ * lists of the lockfile, or through local actions. References found inside
+ * local actions and `parallel` groups only mark entries as reached; they are
+ * never reported as missing or mismatched. When some of those references
+ * cannot be known, no entry is called stale and the unreached ones are
+ * returned as `unverifiedPins`. The actions of a reusable workflow do not
+ * count for its caller, because the lockfile lists them under the called
+ * workflow.
+ *
  * @param {Object} lockfile Parsed lockfile from the reader
  * @param {string} workflowKey Repository-relative workflow path
  * @param {string[]} stepUses Every step-level `uses:` value of the workflow
- * @returns {{ missingPins: string[], refMismatches: string[], stalePins: string[] }}
+ * @param {{ repositoryRoot?: string, parallelUses?: string[] }} [context]
+ *   Directory local action references are read from, without which their
+ *   contents are unknown, and the `uses:` values of steps in `parallel` groups
+ * @returns {{ missingPins: string[], refMismatches: string[], stalePins: string[], unverifiedPins: string[] }}
  *   The pin keys with no lock entry at all, the pin keys that only an entry
- *   under another ref could cover, and the workflow's own pin list entries
- *   reached by no step directly or through a composite action. Empty lists
- *   for an unreadable lockfile.
+ *   under another ref could cover, the workflow's own pin list entries that
+ *   nothing reaches, and the entries that only an unreadable reference could
+ *   reach. Empty lists for an unreadable lockfile.
  */
-export declare function analyzeWorkflowDrift(lockfile: Object, workflowKey: string, stepUses: string[]): {
+export declare function analyzeWorkflowDrift(lockfile: Object, workflowKey: string, stepUses: string[], context?: {
+    repositoryRoot?: string;
+    parallelUses?: string[];
+}): {
     missingPins: string[];
     refMismatches: string[];
     stalePins: string[];
+    unverifiedPins: string[];
 };
 /**
  * One-line drift summary of a workflow, listing only the findings that
@@ -126,6 +153,24 @@ export declare function summarizeWorkflowDrift(drift: {
     refMismatches: string[];
     stalePins: string[];
 }, onboarded: boolean): string;
+/**
+ * Record the drift of one parsed workflow and print its one-line summary. A
+ * run that lists action components and a formulation parses every workflow
+ * twice, so an identical line about the same workflow is printed once.
+ *
+ * @param {string} lockfilePath Path of the lockfile
+ * @param {string} workflowFile Path the parser recorded for the workflow
+ * @param {{ missingPins: string[], refMismatches: string[], stalePins: string[], unverifiedPins: string[] }} drift
+ *   Findings of `analyzeWorkflowDrift`
+ * @param {boolean} onboarded Whether the lockfile onboards the workflow
+ * @returns {void}
+ */
+export declare function reportWorkflowDrift(lockfilePath: string, workflowFile: string, drift: {
+    missingPins: string[];
+    refMismatches: string[];
+    stalePins: string[];
+    unverifiedPins: string[];
+}, onboarded: boolean): void;
 /**
  * Build the lock properties recorded on one matched action component, in the
  * documented order. The hostname is recorded only when the entry carries

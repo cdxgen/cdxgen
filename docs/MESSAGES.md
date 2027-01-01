@@ -653,6 +653,14 @@ JavaScript, warning.
 
 **What to do:** Install blint with pip or set BLINT_CMD, or use the cdxgen container image.
 
+## CDX1321
+
+JavaScript, warning.
+
+No deno.lock was found for the Deno project in {path}, which declares external dependencies, so the BOM may lack them or their exact versions.
+
+**What to do:** Run deno install there and commit deno.lock, or set "lock" to false in the manifest to work without one. Packages imported only by npm:, jsr: or https: specifiers in source files are not checked.
+
 ## CDX1401
 
 Python, error.
