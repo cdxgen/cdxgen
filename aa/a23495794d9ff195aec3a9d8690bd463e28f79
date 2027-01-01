@@ -1,0 +1,44 @@
+types/lib/cli/jsBom.d.ts.map
+  h_6a4cc5cdf68def 1
+types/lib/cli/managedBom.d.ts.map
+  h_6a4cc5cdf68def 1
+types/lib/ecosystems/ecosystems.d.ts
+  h_6a4cc5cdf68def 156,158,393-395
+types/lib/ecosystems/ecosystems.d.ts.map
+  h_6a4cc5cdf68def 1
+types/lib/ecosystems/installedDependencies.d.ts
+  h_6a4cc5cdf68def 1-52
+types/lib/ecosystems/installedDependencies.d.ts.map
+  h_6a4cc5cdf68def 1
+types/lib/ecosystems/minjs.d.ts.map
+  h_6a4cc5cdf68def 1
+types/lib/ecosystems/npmBundled.d.ts.map
+  h_6a4cc5cdf68def 1
+types/lib/ecosystems/parsers-js.d.ts
+  h_6a4cc5cdf68def 42-43,51
+types/lib/ecosystems/parsers-js.d.ts.map
+  h_6a4cc5cdf68def 1
+types/lib/ecosystems/parsers-python.d.ts
+  h_6a4cc5cdf68def 275-286
+types/lib/ecosystems/parsers-python.d.ts.map
+  h_6a4cc5cdf68def 1
+types/lib/inventory/deps.d.ts
+  h_6a4cc5cdf68def 251-258
+types/lib/inventory/deps.d.ts.map
+  h_6a4cc5cdf68def 1
+types/lib/inventory/osPackageResolver.d.ts.map
+  h_6a4cc5cdf68def 1
+types/lib/inventory/spdxExpression.d.ts.map
+  h_6a4cc5cdf68def 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "aaa23495794d9ff195aec3a9d8690bd463e28f79",
+  "prompts": {},
+  "humans": {
+    "h_6a4cc5cdf68def": {
+      "author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
