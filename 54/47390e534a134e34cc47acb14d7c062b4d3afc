@@ -1,0 +1,178 @@
+types/lib/inventory/aiModelCalls.d.ts
+  s_2c71fd598f6a89::t_251556517801b8 1-79
+types/lib/inventory/aiEmbeddedSource.d.ts
+  s_2c71fd598f6a89::t_251556517801b8 1-65
+types/lib/inventory/svelteUtils.d.ts
+  s_2c71fd598f6a89::t_251556517801b8 2-25
+  s_2c71fd598f6a89::t_8779c098237127 1
+types/lib/inventory/aiModelReferences.d.ts
+  s_2c71fd598f6a89::t_251556517801b8 1-25
+types/lib/inventory/aiSourceStructure.d.ts
+  s_2c71fd598f6a89::t_251556517801b8 1-13
+types/lib/inventory/aiProjectImports.d.ts
+  s_2c71fd598f6a89::t_251556517801b8 1-19
+types/lib/inventory/aiEndpoints.d.ts
+  s_2c71fd598f6a89::t_251556517801b8 100-124
+contrib/check-jsr-size.js
+  s_2c71fd598f6a89::t_9b88227144cb39 41-44
+types/lib/inventory/aiSourceMask.d.ts
+  s_2c71fd598f6a89::t_251556517801b8 2-4
+docs/AI_BOM.md
+  s_2c71fd598f6a89::t_d9e24b788fe065 82-87,90-92
+docs/CUSTOM_PROPERTIES.md
+  s_2c71fd598f6a89::t_e558542680878a 1600,1637
+lib/cli/aibomModelReferences.poku.js
+  s_2c71fd598f6a89::t_6de574f23f8201 1-164
+lib/inventory/aiCatalog.js
+  s_2c71fd598f6a89::t_11e07d87b2901e 370
+lib/inventory/aiCollector.js
+  s_2c71fd598f6a89::t_4613c2cf854fdc 70-74,80-81,86-92,97,105,348,363,433,1102-1104,1108-1110,1114,1117-1121,1123,1126,2443-2446,2472-2473,2882-2897,2904-2905,2908-2909,2911,2918-2924,2939,3061-3082,3085-3100,3103-3108,3112-3116,3469-3480,3524-3619,3626,3630,3633-3636,3639-3650,3657-3692,3695,3815-3817,3902-3908,3924-3926,4021-4222,4226,4234-4236,4246,4273-4276,4814-5049,5055,5061-5064,5075,5082-5083,5085,5121,5129-5138,5154,5175,5189,5193-5202,5214,5226,5228-5239,5251,5254-5260,5262-5269,5271,5284,5366,5371-5375,5378-5382,5384-5396,5425,5429-5430,5433,5437,5448,5489-5490,5492-5493,5498,5566,5573,5577-5578,5594,5663,5674-5681,5757,5760,5764-5765,5778,5887,5940,5944-5945,5994,6025,6029-6030,6033,6037,6040,6042,6046-6047,6055,6058,6060,6064-6065,6068,6071,6073-6077,6200
+lib/inventory/aiEmbeddedSource.js
+  s_2c71fd598f6a89::t_062240cdc48530 1-966
+lib/inventory/aiEmbeddedSource.poku.js
+  s_2c71fd598f6a89::t_bde069554d3447 1-339
+lib/inventory/aiEmbeddedSource.repo.poku.js
+  s_2c71fd598f6a89::t_427f3e16beed11 1-168
+lib/inventory/aiEndpoints.js
+  s_2c71fd598f6a89::t_a3827b39d4ff82 176-281
+lib/inventory/aiEndpoints.poku.js
+  s_2c71fd598f6a89::t_3860efb4ec104e 14-15,194-247
+lib/inventory/aiModelCalls.js
+  s_2c71fd598f6a89::t_85ebdcc8c130e3 1-847
+lib/inventory/aiModelCalls.poku.js
+  s_2c71fd598f6a89::t_4136c2ff1e4156 1-185
+lib/inventory/aiModelReferences.js
+  s_2c71fd598f6a89::t_330c6e54c85781 1-1268
+lib/inventory/aiModelReferences.poku.js
+  s_2c71fd598f6a89::t_d048994f97b3a6 1-131
+lib/inventory/aiProjectImports.js
+  s_2c71fd598f6a89::t_4ce021d5e2c564 1-202
+lib/inventory/aiProviders.js
+  s_2c71fd598f6a89::t_042096f07b9d58 121-125,235
+lib/inventory/aiSourceMask.js
+  s_2c71fd598f6a89::t_5a5e701f4e16d3 55-57,124-143,145-154,157-160,162-173,211,230,232-236,280-282
+lib/inventory/aiSourceMask.poku.js
+  s_2c71fd598f6a89::t_80ce6d220f97ed 21-67
+lib/inventory/aiSourceStructure.js
+  s_2c71fd598f6a89::t_724e7fdea4b192 1-1694
+lib/inventory/aiSourceStructure.poku.js
+  s_2c71fd598f6a89::t_c4dc169075c0f1 1-65
+lib/inventory/cyclonedx20.poku.js
+  s_2c71fd598f6a89::t_7ae624456818f9 193
+lib/inventory/svelteUtils.js
+  s_2c71fd598f6a89::t_753e39c150c2dd 40-45,53-54,58-60,63,65,69-79,81-89,253,371
+lib/inventory/svelteUtils.poku.js
+  s_2c71fd598f6a89::t_1f01f81ef596d1 24-34
+test/data/aibom-embedded/addresses/inference.js
+  s_2c71fd598f6a89::t_1ef7d014467532 1-7
+test/data/aibom-embedded/addresses/web.js
+  s_2c71fd598f6a89::t_44c83ea36a14a1 1-8
+test/data/aibom-embedded/components/Chat.svelte
+  s_2c71fd598f6a89::t_c20841bc5bb871 1-14
+test/data/aibom-embedded/components/Chat.vue
+  s_2c71fd598f6a89::t_d973ad112cc194 1-18
+test/data/aibom-embedded/model-cards/bad/README.md
+  s_2c71fd598f6a89::t_0915a354086362 1-6
+test/data/aibom-embedded/model-cards/good/README.md
+  s_2c71fd598f6a89::t_b251c2e89c5b26 1-6
+test/data/aibom-embedded/notebooks/broken.ipynb
+  s_2c71fd598f6a89::t_0587ca70bbacb5 1
+test/data/aibom-embedded/notebooks/chat.ipynb
+  s_2c71fd598f6a89::t_e9f46ec78f0952 1-128
+test/data/aibom-embedded/notebooks/deno.ipynb
+  s_2c71fd598f6a89::t_fd1c3f228f9ed5 1-29
+test/data/aibom-embedded/notebooks/format3.ipynb
+  s_2c71fd598f6a89::t_0cc75e85eccf93 1-33
+test/data/aibom-embedded/notebooks/one-line.ipynb
+  s_2c71fd598f6a89::t_667b9d52407303 1
+test/data/aibom-embedded/prompts/agents/helper.md
+  s_2c71fd598f6a89::t_b608acd89d85fe 1-4
+test/data/aibom-embedded/prompts/agents/reviewer.md
+  s_2c71fd598f6a89::t_3863c3930b294a 1-11
+test/data/aibom-embedded/prompts/run.sh
+  s_2c71fd598f6a89::t_99ac15a7f6214e 1-4
+test/data/aibom-embedded/prompts/schema.yaml
+  s_2c71fd598f6a89::t_fa50690ccc1a9c 1-11
+test/data/aibom-model-references/01-literal/app.py
+  s_2c71fd598f6a89::t_696d9565106f66 1-4
+test/data/aibom-model-references/02-lowercase-variable/app.py
+  s_2c71fd598f6a89::t_1a02047239d5d5 1-5
+test/data/aibom-model-references/03-uppercase-constant/app.py
+  s_2c71fd598f6a89::t_d3008046418c4d 1-5
+test/data/aibom-model-references/04-prefixed-name/app.py
+  s_2c71fd598f6a89::t_c205de858cbc7f 1-5
+test/data/aibom-model-references/05-getenv-default/app.py
+  s_2c71fd598f6a89::t_036750e2d006ee 1-8
+test/data/aibom-model-references/06-js-constant/app.js
+  s_2c71fd598f6a89::t_e8a4eb2023a12a 1-4
+test/data/aibom-model-references/07-js-env-default/app.js
+  s_2c71fd598f6a89::t_e99141ffcbd4e7 1-6
+test/data/aibom-model-references/08-from-pretrained-literal/app.py
+  s_2c71fd598f6a89::t_6e6cc066a52295 1-3
+test/data/aibom-model-references/09-from-pretrained-constant/app.py
+  s_2c71fd598f6a89::t_854afada15d737 1-4
+test/data/aibom-model-references/10-sentence-transformer/app.py
+  s_2c71fd598f6a89::t_b35a3c79f0f6ae 1-3
+test/data/aibom-model-references/11-constant-inline-client/app.py
+  s_2c71fd598f6a89::t_3afe029a3c463a 1-4
+test/data/aibom-model-references/bedrock/app.py
+  s_2c71fd598f6a89::t_95c2c1c12200b5 1-9
+test/data/aibom-model-references/environment-only/app.py
+  s_2c71fd598f6a89::t_c2bc2097fa1bf4 1-6
+test/data/aibom-model-references/other-file-js/src/app.ts
+  s_2c71fd598f6a89::t_2ec9de554f19cc 1-9
+test/data/aibom-model-references/other-file-js/src/models.ts
+  s_2c71fd598f6a89::t_45c45b031df146 1
+test/data/aibom-model-references/other-file-python/app/config.py
+  s_2c71fd598f6a89::t_523f933bf926ba 1-7
+test/data/aibom-model-references/other-file-python/app/main.py
+  s_2c71fd598f6a89::t_f256228efe5b1b 1-7
+test/data/aibom-model-references/request-body/app.py
+  s_2c71fd598f6a89::t_a50c44a25e7d70 1-5
+test/data/aibom-model-references/sentence-transformer-short/app.py
+  s_2c71fd598f6a89::t_e2cb2deca7c1b8 1-5
+test/data/aibom-model-references/unrelated/cars.js
+  s_2c71fd598f6a89::t_0d7b6cc7746e1c 1-6
+test/data/aibom-model-references/unrelated/garage.py
+  s_2c71fd598f6a89::t_cf5641e23e34e4 1-9
+test/data/aibom-model-references/unrelated/hub.py
+  s_2c71fd598f6a89::t_fe1e77d369c474 1-6
+types/lib/inventory/aiCatalog.d.ts.map
+  s_2c71fd598f6a89::t_3296c9dbb25d09 1
+types/lib/inventory/aiCollector.d.ts.map
+  s_2c71fd598f6a89::t_dd64e9d8dc58a5 1
+types/lib/inventory/aiEmbeddedSource.d.ts.map
+  s_2c71fd598f6a89::t_b3438def03a0be 1
+types/lib/inventory/aiEndpoints.d.ts.map
+  s_2c71fd598f6a89::t_f02525e1f76222 1
+types/lib/inventory/aiModelCalls.d.ts.map
+  s_2c71fd598f6a89::t_ae840bf7ff3ff4 1
+types/lib/inventory/aiModelReferences.d.ts.map
+  s_2c71fd598f6a89::t_7032a8b775150f 1
+types/lib/inventory/aiProjectImports.d.ts.map
+  s_2c71fd598f6a89::t_dfa92b456567d6 1
+types/lib/inventory/aiProviders.d.ts.map
+  s_2c71fd598f6a89::t_4d781eac3fdac6 1
+types/lib/inventory/aiSourceMask.d.ts.map
+  s_2c71fd598f6a89::t_f21e421d77fc8a 1
+types/lib/inventory/aiSourceStructure.d.ts.map
+  s_2c71fd598f6a89::t_da4204a55fc02d 1
+types/lib/inventory/svelteUtils.d.ts.map
+  s_2c71fd598f6a89::t_212928123f62f5 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "5447390e534a134e34cc47acb14d7c062b4d3afc",
+  "prompts": {},
+  "sessions": {
+    "s_2c71fd598f6a89": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "80fa9ce9-896e-4bb5-ae64-46c66bf5bfd8",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
