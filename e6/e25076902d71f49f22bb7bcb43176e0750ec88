@@ -1,0 +1,29 @@
+lib/managers/binaryRootfsCerts.poku.js
+  s_e2efdd49f2b559::t_c7aba8764dff29 1218-1484
+lib/managers/binary.js
+  s_5586c844365fbc::t_4a107bed3ce11c 193,2987-2989,2991-2993,2996,3007-3014,3018-3026,3357-3403,3425-3427,3430-3432,3438-3445,3461-3464,3471-3473,3486-3488,3490-3498,3650-3674,3692,3694-3696
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "e6e25076902d71f49f22bb7bcb43176e0750ec88",
+  "prompts": {},
+  "sessions": {
+    "s_5586c844365fbc": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-a75af5be15eee6997",
+        "model": "unknown"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    },
+    "s_e2efdd49f2b559": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "37b9288b-9568-4149-9642-87554adec5cf",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}

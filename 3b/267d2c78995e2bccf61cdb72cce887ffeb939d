@@ -1,0 +1,45 @@
+docs/CBOM_CERTIFICATES.md
+  s_e2efdd49f2b559::t_d284900a0c507b 600-630
+docs/CUSTOM_PROPERTIES.md
+  s_e2efdd49f2b559::t_b7d5f98262e410 406,3016
+lib/cli/managedBom.js
+  s_e2efdd49f2b559::t_c20095e8937a10 246,4263-4265,5386-5388,5391
+lib/inventory/rootfsCerts.js
+  s_e2efdd49f2b559::t_ab6a5ddd6aafb8 60-71,78,80,83-103,107,109-127,129,131,184-208,223-233,272-274,285-286,289-294,368,789-795
+lib/inventory/rootfsCerts.poku.js
+  s_e2efdd49f2b559::t_cd7cb0ca027588 19,165-219
+lib/managers/binary.js
+  s_5586c844365fbc::t_f941789b394345 191-195,2523-2525,2530,2606-2613,2616-2621,2624-2631,2634-2636,2675,2776-2780,2828-2831
+types/lib/cli/managedBom.d.ts.map
+  s_5586c844365fbc::t_ca6bfb3d7ff95f 1
+types/lib/inventory/rootfsCerts.d.ts
+  s_5586c844365fbc::t_18ea8d8e77da52 9-46,60-65,96-98
+types/lib/inventory/rootfsCerts.d.ts.map
+  s_5586c844365fbc::t_600127b79431b6 1
+types/lib/managers/binary.d.ts.map
+  s_5586c844365fbc::t_261632402275df 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "3b267d2c78995e2bccf61cdb72cce887ffeb939d",
+  "prompts": {},
+  "sessions": {
+    "s_5586c844365fbc": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-a75af5be15eee6997",
+        "model": "unknown"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    },
+    "s_e2efdd49f2b559": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "37b9288b-9568-4149-9642-87554adec5cf",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
