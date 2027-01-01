@@ -1443,6 +1443,14 @@ cargo changed {file} during the scan, and the file could not be put back.
 
 **What to do:** Check that the current user can write to it, and restore it from version control.
 
+## CDX1920
+
+Source and binary analysis, warning.
+
+The AI inventory of {path} is incomplete, because the file could not be scanned: {reason}.
+
+**What to do:** Check that the file is valid. If it is, report it with the file or a part of it that gives the same message.
+
 ## CDX1950
 
 Source and binary analysis, warning.
