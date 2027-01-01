@@ -1159,6 +1159,14 @@ The helper {tool} failed.
 
 **What to do:** Check that @cdxgen/cdxgen-plugins-bin is installed, or run with --verbose.
 
+## CDX1734
+
+Containers and operating system packages, warning.
+
+The operating system packages of {path} were not read completely: {reason}.
+
+**What to do:** Scan again, raise CDXGEN_TIMEOUT_MS if the time ran out, or run with --verbose for the output of trivy.
+
 ## CDX1801
 
 Downloads, registries and submission, warning.
