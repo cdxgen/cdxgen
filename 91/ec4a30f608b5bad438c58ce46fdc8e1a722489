@@ -1,0 +1,23 @@
+.github/workflows/npm-release.yml
+  s_2c71fd598f6a89::t_ac3bdd179aa7e2 247-250,287,318,336,367,385,498,529,549,580,600,696,727,745,776,794,951,981,999,1029,1047
+.github/workflows/build-images.yml
+  s_2c71fd598f6a89::t_ac3bdd179aa7e2 322
+.github/workflows/image-build.yml
+  s_2c71fd598f6a89::t_ac3bdd179aa7e2 263,324,498,559,805,903
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "91ec4a30f608b5bad438c58ce46fdc8e1a722489",
+  "prompts": {},
+  "sessions": {
+    "s_2c71fd598f6a89": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "80fa9ce9-896e-4bb5-ae64-46c66bf5bfd8",
+        "model": "unknown"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
