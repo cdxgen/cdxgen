@@ -81,14 +81,15 @@ export declare function createHostDotnetRuntimeComponent(entry: {
     frameworkDir: string;
 }): Object;
 /**
- * Find the .NET shared frameworks installed under a root that no package
- * manager owns, and return one platform component per runtime pack.
+ * Find the .NET shared frameworks installed under a root, and return one
+ * platform component per runtime pack. Those an OS package installed are listed
+ * too, since no distro names the runtime pack; the caller marks them with their
+ * package (see markOsInstalledOccurrences).
  *
  * @param {string} rootDir extracted root file system
- * @param {string[]} [ownedPaths] root-relative paths a package database owns
  * @returns {Object[]} platform components
  */
-export declare function collectDotnetRuntimes(rootDir: string, ownedPaths?: string[]): Object[];
+export declare function collectDotnetRuntimes(rootDir: string): Object[];
 /**
  * The entry of `targets` that lists what an application runs with.
  *
@@ -127,7 +128,8 @@ export declare function componentsFromDepsJson(depsJson: Object, file: string, c
  * system, or one that lost its mode when it was copied.
  *
  * @param {string} rootDir extracted root file system
- * @param {string[]} [ownedPaths] root-relative paths a package database owns
+ * @param {string[]} [ownedPaths] root-relative paths a package database owns.
+ *   Executables among them are not searched for a bundle
  * @param {Object} [run] what else the caller needs
  * @param {(bundle: {file: string, files: import("./dotnetBundle.js").BundledFile[]}) => void} [run.onBundle]
  *   called with each single-file application, by its path relative to the root.

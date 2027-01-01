@@ -103,6 +103,20 @@ export declare function collectNativeExtensions(basePath: string, excludePaths?:
  */
 export declare function markOsInstalledLanguagePackages(components: Object[], ownerByPath: Map<string, string> | undefined, rootDir?: string): number;
 /**
+ * Mark the runtimes and applications that an OS package installed, by the files
+ * they were read from. As for a language package, `cdx:os:installedBy` names the
+ * package to judge the component by, and only a component whose every
+ * occurrence belongs to a package is marked. It loses its CPE, because a distro
+ * fixes such software by backporting under the old upstream version.
+ *
+ * @param {Object[]} components Components with the absolute paths of their
+ *   files as occurrences, mutated in place
+ * @param {Map<string, string>|undefined} ownerByPath root-relative file path to
+ *   owning OS package bom-ref
+ * @returns {void}
+ */
+export declare function markOsInstalledOccurrences(components: Object[], ownerByPath: Map<string, string> | undefined): void;
+/**
  * Name the OS package that installed the files of cryptographic assets, such
  * as the CA bundle python3-botocore ships. One asset is often found in files of
  * several packages and in files that no package owns, so the owner is stated
