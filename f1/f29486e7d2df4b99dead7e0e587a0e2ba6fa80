@@ -1,0 +1,41 @@
+docs/README.md
+  s_e2efdd49f2b559::t_9dd1b93467e541 262
+lib/inventory/osPackagePurl.js
+  s_e2efdd49f2b559::t_ca6f7ea7181a4a 317-319,384-392
+lib/inventory/osPackagePurl.poku.js
+  s_e2efdd49f2b559::t_673505df317f6a 759-785
+lib/inventory/osinfo.js
+  s_e2efdd49f2b559::t_ea9143ea94596b 129-133,141
+lib/inventory/osinfo.poku.js
+  s_e2efdd49f2b559::t_506d47742a9516 457-475
+lib/managers/binary.js
+  s_e2efdd49f2b559::t_ca9a15206229d4 1500-1505
+lib/managers/binary.poku.js
+  s_e2efdd49f2b559::t_d63a1bf6ac661e 4853-4854,4878-4900,5760-5823
+types/lib/inventory/osPackagePurl.d.ts
+  s_e2efdd49f2b559::t_e5ed7bf76308e9 127-129
+types/lib/inventory/osPackagePurl.d.ts.map
+  s_e2efdd49f2b559::t_d61bd61afbe14c 1
+types/lib/inventory/osinfo.d.ts
+  s_e2efdd49f2b559::t_70a776be47585a 122-126,134
+types/lib/inventory/osinfo.d.ts.map
+  s_e2efdd49f2b559::t_6f4cdeacdcd2ca 1
+types/lib/managers/binary.d.ts.map
+  s_e2efdd49f2b559::t_d3600b10eda7f7 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "f1f29486e7d2df4b99dead7e0e587a0e2ba6fa80",
+  "prompts": {},
+  "sessions": {
+    "s_e2efdd49f2b559": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "37b9288b-9568-4149-9642-87554adec5cf",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
