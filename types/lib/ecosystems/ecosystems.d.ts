@@ -344,6 +344,13 @@ export declare function getDartMetadata(pkgList: any[], options?: {
  */
 export declare function normalizeCargoIntegrity(integrity: string): string | undefined;
 /**
+ * Find the Maven version at the end of a file name, with its qualifiers.
+ *
+ * @param {string} stem File name without the extension
+ * @returns {string|undefined}
+ */
+export declare function versionOfFileName(stem: string): string | undefined;
+/**
  * The Maven coordinates that an archive states without a Maven descriptor: in
  * the manifest title the Nebula plugins for Gradle write, or in the file name
  * of a library in a Quarkus application, `<groupId>.<artifactId>-<version>.jar`.
