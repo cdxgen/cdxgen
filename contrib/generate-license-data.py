@@ -3,6 +3,7 @@ import gzip
 import os
 import json
 import re
+import sys
 import urllib.request
 from pathlib import Path
 
@@ -10,23 +11,24 @@ from pathlib import Path
 WORKSPACE_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = WORKSPACE_DIR / "data"
 
-# The reference license toolkit checkout is located via the SCANCODE_DIR
-# environment variable. Falls back to a sibling checkout next to this repo.
-LICENSE_TOOLKIT_DIR_ENV = os.environ.get("SCANCODE_DIR")
-if LICENSE_TOOLKIT_DIR_ENV:
-    LICENSE_TOOLKIT_DIR = Path(LICENSE_TOOLKIT_DIR_ENV).resolve()
-else:
-    LICENSE_TOOLKIT_DIR = (WORKSPACE_DIR.parent / "scancode-toolkit").resolve()
+def load_toolkit_licenses():
+    """Load the licenses of the reference license toolkit checkout.
 
-if not (LICENSE_TOOLKIT_DIR / "src" / "licensedcode").exists():
-    raise SystemExit(
-        "Could not locate the reference license toolkit. "
-        "Set the SCANCODE_DIR environment variable to a valid checkout."
-    )
+    The checkout is located via the SCANCODE_DIR environment variable. Falls
+    back to a sibling checkout next to this repo.
+    """
+    toolkit_dir = Path(
+        os.environ.get("SCANCODE_DIR") or WORKSPACE_DIR.parent / "scancode-toolkit"
+    ).resolve()
+    if not (toolkit_dir / "src" / "licensedcode").exists():
+        raise SystemExit(
+            "Could not locate the reference license toolkit. "
+            "Set the SCANCODE_DIR environment variable to a valid checkout."
+        )
+    sys.path.insert(0, str(toolkit_dir / "src"))
+    from licensedcode.models import load_licenses
 
-import sys
-sys.path.insert(0, str(LICENSE_TOOLKIT_DIR / "src"))
-from licensedcode.models import load_licenses
+    return load_licenses(with_deprecated=True)
 
 def normalize_key(name):
     if not name:
@@ -45,7 +47,131 @@ def fetch_spdx_data():
         
     return spdx_licenses, spdx_exceptions
 
+GNU_LICENSES = ["GPL-1.0", "GPL-2.0", "GPL-3.0", "LGPL-2.0", "LGPL-2.1", "LGPL-3.0", "AGPL-1.0", "AGPL-3.0", "GFDL-1.1", "GFDL-1.2", "GFDL-1.3"]
+
+# What replaces the deprecated identifiers of SPDX. "GPL-2.0" in the names with
+# an exception is read as GPL-2.0-only, as in the deprecated GPL-2.0 itself. The
+# terms of eCos-2.0 and wxWindows allow later versions.
+SPDX_REPLACEMENTS = {
+    # Without '+' is deprecated in favor of '-only'
+    **{base: f"{base}-only" for base in GNU_LICENSES},
+    # With '+' is deprecated in favor of '-or-later'
+    **{f"{base}+": f"{base}-or-later" for base in GNU_LICENSES},
+    "BSD-2-Clause-FreeBSD": "BSD-2-Clause-Views",
+    "BSD-2-Clause-NetBSD": "BSD-2-Clause",
+    "Nunit": "zlib-acknowledgement",
+    "StandardML-NJ": "SMLNJ",
+    "bzip2-1.0.5": "bzip2-1.0.6",
+    "GPL-2.0-with-autoconf-exception": "GPL-2.0-only WITH Autoconf-exception-2.0",
+    "GPL-2.0-with-bison-exception": "GPL-2.0-only WITH Bison-exception-2.2",
+    "GPL-2.0-with-classpath-exception": "GPL-2.0-only WITH Classpath-exception-2.0",
+    "GPL-2.0-with-font-exception": "GPL-2.0-only WITH Font-exception-2.0",
+    "GPL-2.0-with-GCC-exception": "GPL-2.0-only WITH GCC-exception-2.0",
+    "GPL-3.0-with-autoconf-exception": "GPL-3.0-only WITH Autoconf-exception-3.0",
+    "GPL-3.0-with-GCC-exception": "GPL-3.0-only WITH GCC-exception-3.1",
+    "eCos-2.0": "GPL-2.0-or-later WITH eCos-exception-2.0",
+    "wxWindows": "LGPL-2.0-or-later WITH WxWindows-exception-3.1",
+}
+
+
+def read_license_db():
+    with gzip.open(DATA_DIR / "license-db.json.gz") as f:
+        return json.load(f)
+
+
+def build_license_aliases(spdx_license_list, license_db):
+    """Map normalised names to SPDX identifiers.
+
+    A name of SPDX always means the license SPDX gives it. ScanCode uses some
+    of the same words for other licenses, such as x11 for ICU, so its names
+    only add to those of SPDX. Within SPDX an identifier wins over a full name,
+    and a current license over a deprecated one with the same name.
+    """
+    spdx_names = {}
+    entries = [
+        *spdx_license_list["exceptions"].items(),
+        *spdx_license_list["licenses"].items(),
+    ]
+    entries.sort(key=lambda entry: not entry[1]["isDeprecated"])
+    for by_name in (True, False):
+        for spdx_id, meta in entries:
+            replacement = SPDX_REPLACEMENTS.get(spdx_id, spdx_id)
+            # An alias is one identifier. The deprecations give expressions.
+            spdx_names[normalize_key(meta["name"] if by_name else spdx_id)] = (
+                spdx_id if " " in replacement else replacement
+            )
+
+    toolkit_names = {}
+    for key, lic_info in license_db.items():
+        names = [
+            key,
+            lic_info.get("name"),
+            lic_info.get("short_name"),
+            *lic_info.get("key_aliases", []),
+            *lic_info.get("other_spdx_license_keys", []),
+        ]
+        for name in filter(None, names):
+            toolkit_names[normalize_key(name)] = lic_info["spdx_license_key"]
+
+    mapped_names = {}
+    lic_mapping_path = DATA_DIR / "lic-mapping.json"
+    if lic_mapping_path.exists():
+        for entry in json.loads(lic_mapping_path.read_text()):
+            for name in entry.get("names", []):
+                if entry.get("exp") and normalize_key(name):
+                    mapped_names[normalize_key(name)] = entry["exp"]
+    return {**mapped_names, **spdx_names, **toolkit_names, **spdx_names}
+
+
+def to_spdx_expression(expression, license_db):
+    """Replace the ScanCode keys of an expression with SPDX identifiers."""
+    return "".join(
+        license_db[word.lower()]["spdx_license_key"]
+        if word.lower() in license_db
+        else word
+        for word in re.split(r"([\s()]+)", expression)
+    )
+
+
+def build_license_deprecations(license_db):
+    license_deprecations = {}
+    # ScanCode replaced_by mappings
+    for key, lic_info in license_db.items():
+        if lic_info["is_deprecated"] and lic_info["replaced_by"]:
+            canonical = lic_info["spdx_license_key"]
+            expr = SPDX_REPLACEMENTS.get(canonical) or " OR ".join(
+                to_spdx_expression(r, license_db) for r in lic_info["replaced_by"]
+            )
+            license_deprecations[canonical] = expr
+            # Also index by key
+            license_deprecations[key] = expr
+    license_deprecations.update(SPDX_REPLACEMENTS)
+    return license_deprecations
+
+
+def write_derived_files(spdx_license_list, license_db):
+    for name, data in (
+        ("license-aliases.json", build_license_aliases(spdx_license_list, license_db)),
+        ("license-deprecations.json", build_license_deprecations(license_db)),
+    ):
+        # The entries keep their place in the file, so a diff shows the changes.
+        path = DATA_DIR / name
+        kept = json.loads(path.read_text()) if path.exists() else {}
+        data = {key: data[key] for key in [*kept, *data] if key in data}
+        with open(path, "w") as f:
+            json.dump(data, f, indent=2)
+        print(f"Wrote {DATA_DIR / name}")
+
+
 def main():
+    # --derived rebuilds the two derived files from the shipped SPDX list and
+    # license database, without the network or the toolkit.
+    if "--derived" in sys.argv[1:]:
+        write_derived_files(
+            json.loads((DATA_DIR / "spdx-license-list.json").read_text()),
+            read_license_db(),
+        )
+        return
     spdx_raw_licenses, spdx_raw_exceptions = fetch_spdx_data()
     
     # 1. Build spdx-license-list.json
@@ -105,7 +231,7 @@ def main():
 
     # Load ScanCode licenses
     print("Loading ScanCode licenses...")
-    scancode_licenses = load_licenses(with_deprecated=True)
+    scancode_licenses = load_toolkit_licenses()
     
     # 2. Build license-db.json
     license_db = {}
@@ -143,104 +269,8 @@ def main():
     compressed[9] = 3
     db_path.write_bytes(compressed)
     print(f"Wrote {db_path}")
-    
-    # 3. Build license-aliases.json
-    license_aliases = {}
-    
-    # Load existing lic-mapping.json if present
-    lic_mapping_path = DATA_DIR / "lic-mapping.json"
-    if lic_mapping_path.exists():
-        with open(lic_mapping_path, "r") as f:
-            lic_mapping = json.load(f)
-            for entry in lic_mapping:
-                exp = entry.get("exp")
-                if exp:
-                    for name in entry.get("names", []):
-                        norm = normalize_key(name)
-                        if norm:
-                            license_aliases[norm] = exp
-                            
-    # Add SPDX licenses and exceptions
-    for lic_id, meta in spdx_license_list["licenses"].items():
-        license_aliases[normalize_key(lic_id)] = lic_id
-        license_aliases[normalize_key(meta["name"])] = lic_id
-        
-    for exc_id, meta in spdx_license_list["exceptions"].items():
-        license_aliases[normalize_key(exc_id)] = exc_id
-        license_aliases[normalize_key(meta["name"])] = exc_id
-        
-    # Add ScanCode keys and aliases
-    for key, lic_info in license_db.items():
-        canonical = lic_info["spdx_license_key"]
-        
-        # Add key itself
-        license_aliases[normalize_key(key)] = canonical
-        # Add names
-        if lic_info.get("name"):
-            license_aliases[normalize_key(lic_info["name"])] = canonical
-        if lic_info.get("short_name"):
-            license_aliases[normalize_key(lic_info["short_name"])] = canonical
-            
-        # Add key_aliases
-        for alias in lic_info.get("key_aliases", []):
-            license_aliases[normalize_key(alias)] = canonical
-            
-        # Add other_spdx_license_keys
-        for other_spdx in lic_info.get("other_spdx_license_keys", []):
-            license_aliases[normalize_key(other_spdx)] = canonical
-            
-    aliases_path = DATA_DIR / "license-aliases.json"
-    with open(aliases_path, "w") as f:
-        json.dump(license_aliases, f, indent=2)
-    print(f"Wrote {aliases_path}")
-    
-    # 4. Build license-deprecations.json
-    license_deprecations = {}
-    
-    # Standard GNU/SPDX deprecation rules
-    gnu_licenses = ["GPL-1.0", "GPL-2.0", "GPL-3.0", "LGPL-2.0", "LGPL-2.1", "LGPL-3.0", "AGPL-1.0", "AGPL-3.0", "GFDL-1.1", "GFDL-1.2", "GFDL-1.3"]
-    for base in gnu_licenses:
-        # Without '+' is deprecated in favor of '-only'
-        license_deprecations[base] = f"{base}-only"
-        # With '+' is deprecated in favor of '-or-later'
-        license_deprecations[f"{base}+"] = f"{base}-or-later"
-        
-    # ScanCode replaced_by mappings
-    for key, lic_info in license_db.items():
-        if lic_info["is_deprecated"] and lic_info["replaced_by"]:
-            canonical = lic_info["spdx_license_key"]
-            repls = []
-            for r in lic_info["replaced_by"]:
-                # Check if r is already a complex expression, else resolve key to spdx_license_key
-                if " " in r or "WITH" in r or "AND" in r or "OR" in r:
-                    # It's an expression. Let's try to map scancode keys inside it
-                    # Tokenize by word and replace known scancode keys
-                    words = re.split(r'(\s+|\b)', r)
-                    mapped_words = []
-                    for w in words:
-                        w_lower = w.lower()
-                        if w_lower in license_db:
-                            mapped_words.append(license_db[w_lower]["spdx_license_key"])
-                        else:
-                            mapped_words.append(w)
-                    repls.append("".join(mapped_words))
-                else:
-                    r_lower = r.lower()
-                    if r_lower in license_db:
-                        repls.append(license_db[r_lower]["spdx_license_key"])
-                    else:
-                        repls.append(r)
-            if repls:
-                # Combine multiple replacements with OR
-                expr = " OR ".join(repls) if len(repls) > 1 else repls[0]
-                license_deprecations[canonical] = expr
-                # Also index by key
-                license_deprecations[key] = expr
 
-    deprecations_path = DATA_DIR / "license-deprecations.json"
-    with open(deprecations_path, "w") as f:
-        json.dump(license_deprecations, f, indent=2)
-    print(f"Wrote {deprecations_path}")
+    write_derived_files(spdx_license_list, license_db)
 
 if __name__ == "__main__":
     main()
