@@ -81,7 +81,7 @@ cdxgen runs neither `make` nor any other code of the project to find the setting
 
 When one of `--golem-overlay`, `--golem-mod`, `--golem-tags` and `--golem-goexperiment` is given, cdxgen passes all of them to `go list -deps`, and the modules of its answer are the Go components. A module that `vendor/modules.txt` or `go.mod` names but the build does not use is left out, and so are its edges in the dependency tree. The packages of `--golem-patterns` decide which modules a build has, so with one of the four settings the component list follows the patterns too, and only the module in the scanned directory is read. Without any of the four settings the patterns apply to golem alone and the component list does not change.
 
-The go commands also follow `-tags`, `-overlay`, `-mod` and `-modfile` in `GOFLAGS`, and with one of them the vendored modules that the build does not use are left out in the same way. `GOFLAGS` does not make the component list follow `--golem-patterns`.
+The go commands also follow `GOFLAGS`. With `-tags`, `-overlay` or `-modfile` there, the vendored modules that the build does not use are left out in the same way. `-mod` in `GOFLAGS` keeps them as `optional` components. `GOFLAGS` does not make the component list follow `--golem-patterns`.
 
 If go cannot list the build, for example because the overlay file is missing or the vendor directory does not match `go.mod`, cdxgen reports it, fails under `--fail-on-error`, and reads the components from `go.mod`. That list can hold modules the build does not have. The `cdx:go:dependencySource` property is then `go-mod-graph` or `go-mod` and not `go-list`.
 

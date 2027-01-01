@@ -22,7 +22,7 @@ export declare function goBuildSettings(options?: Object): {
     patterns: string[];
 } | undefined;
 /**
- * Whether GOFLAGS holds a build setting: `-tags`, `-overlay`, `-mod` or
+ * Whether GOFLAGS holds a build setting: `-tags`, `-overlay` or
  * `-modfile` with a value. Of a flag given twice, go uses the last one.
  *
  * @param {string} [goflags] Value of GOFLAGS, as `go env GOFLAGS` prints it
