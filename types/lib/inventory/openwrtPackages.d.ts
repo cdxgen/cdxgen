@@ -41,6 +41,10 @@ export declare function parseApkNames(text: string | undefined): string[][];
  * @param {string} [context.namespace] Distribution id
  * @param {(record: Object) => string|null} context.purlOf Purl of a record
  * @param {(record: Object) => Object[]} [context.propertiesOf] Properties of a record
+ * @param {(record: Object) => Object[]|undefined} [context.licensesOf] CycloneDX
+ *   licences of a record, when its licence field is not in the form of opkg or apk
+ * @param {(record: Object) => string|undefined} [context.cpeOf] CPE of a
+ *   record, when the names of OpenWrt and Yocto sources do not apply
  * @returns {{components: Object[], dependencies: Object[], entries: Object[]}}
  *   `entries` has the bom-ref, the installed files and the maintainer of every
  *   package
@@ -50,6 +54,8 @@ export declare function buildPackageInventory(records: Object[], context: {
     namespace?: string;
     purlOf: (record: Object) => string | null;
     propertiesOf?: (record: Object) => Object[];
+    licensesOf?: (record: Object) => Object[] | undefined;
+    cpeOf?: (record: Object) => string | undefined;
 }): {
     components: Object[];
     dependencies: Object[];
