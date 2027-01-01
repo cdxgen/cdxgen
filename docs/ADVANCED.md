@@ -365,7 +365,7 @@ With `--deep`, cdxgen also reads the programs and archives that installed npm pa
 | Rust program                   | The crates that `cargo auditable` recorded. Without that record, the crates whose source paths are in the program. A crate from a git repository or another registry has no purl, since the program does not name its source |
 | Any other program              | The .NET runtime, and libraries such as OpenSSL or zlib that leave their version in the program |
 | `*.deps.json`                  | The NuGet packages of a .NET program, and the .NET runtime when it is shipped with it. The one inside a single-file program is read as well |
-| `.jar`, `.war` or `.ear`       | The Maven package, the libraries folded into it, and the archives in `BOOT-INF/lib` and `WEB-INF/lib` |
+| `.jar`, `.war` or `.ear`       | The Maven package, the libraries folded into it, and the jars inside it |
 | `*.cdx.json` or `bom.json`     | The software components the CycloneDX document lists |
 
 ```shell
