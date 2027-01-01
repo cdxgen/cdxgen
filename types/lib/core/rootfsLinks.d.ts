@@ -37,6 +37,15 @@ export declare function rootfsReadPath(rootDir: string, relativePath: string): s
  */
 export declare function rootfsEntryPath(rootDir: string, relativePath: string): string;
 /**
+ * Check whether an unpacked root file system has an entry at a path, whatever
+ * it is. A link counts even when its target is missing.
+ *
+ * @param {string} rootDir Directory holding the root file system
+ * @param {string} relativePath Path below the root, with or without a leading separator
+ * @returns {boolean} false as well when the entry cannot be read
+ */
+export declare function hasRootfsEntry(rootDir: string, relativePath: string): boolean;
+/**
  * Name the files of an unpacked root file system by the directory they are in.
  * One directory can have several names, such as /bin and /usr/bin where /usr is
  * merged, and two lists of files can use different ones. The links in the
