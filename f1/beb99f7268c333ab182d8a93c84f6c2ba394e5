@@ -1,0 +1,55 @@
+docs/BOM_AUDIT.md
+  s_e2efdd49f2b559::t_f96eff5d7e9e3f 865
+docs/ENV.md
+  s_e2efdd49f2b559::t_0315c10a433df8 31
+docs/MESSAGES.md
+  s_e2efdd49f2b559::t_34f7658fb6bae8 1138-1145
+docs/README.md
+  s_e2efdd49f2b559::t_c771489b50ca8c 291,295-298
+lib/cli/index.js
+  s_e2efdd49f2b559::t_5c70bd1a4f4c92 1297,1326,1369
+lib/core/messages.js
+  s_e2efdd49f2b559::t_b84a0122480edf 935-940
+lib/core/messages.poku.js
+  s_e2efdd49f2b559::t_00be0d8eaf1e08 157
+lib/managers/binary.js
+  s_e2efdd49f2b559::t_745cbebbead566 217-222,1464,1482-1489,1907-1910,2208-2215,2235,4504-4505,4509,4511-4513,4553,4555-4590,4607,4622-4625,4661,4718-4808,4815,4818,4823-4831,4836-4843,4887-4889,4924-4927
+lib/managers/binaryTrivy.poku.js
+  s_e2efdd49f2b559::t_e4ca869af05ba7 108,111,131-132,135-136,285-362
+lib/managers/docker.js
+  s_e2efdd49f2b559::t_ea12f081545731 73-79,2054,2250-2264,3926,3948,4035,4102-4103,4115-4116,4128,4131,4136,4147,4157-4171,4189,4201,4224-4249,4425-4427,4554-4555
+lib/managers/imageExtraction.poku.js
+  s_e2efdd49f2b559::t_7477b5a915f25b 21,457-752
+lib/managers/imageFiles.js
+  s_e2efdd49f2b559::t_8ecabc96cda782 1-539
+types/lib/cli/index.d.ts.map
+  s_e2efdd49f2b559::t_6fab3d7a9e6673 1
+types/lib/inventory/osPackageResolver.d.ts.map
+  s_e2efdd49f2b559::t_e3ebc8a1643f01 1
+types/lib/managers/binary.d.ts.map
+  s_e2efdd49f2b559::t_e409fa6c280722 1
+types/lib/managers/docker.d.ts
+  s_e2efdd49f2b559::t_85764e85b0ea94 3,259-262
+types/lib/managers/docker.d.ts.map
+  s_e2efdd49f2b559::t_7526b81f857202 1
+types/lib/managers/imageFiles.d.ts
+  s_e2efdd49f2b559::t_7997998b019279 1-144
+types/lib/managers/imageFiles.d.ts.map
+  s_e2efdd49f2b559::t_295e6d6ee42c71 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "f1beb99f7268c333ab182d8a93c84f6c2ba394e5",
+  "prompts": {},
+  "sessions": {
+    "s_e2efdd49f2b559": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "37b9288b-9568-4149-9642-87554adec5cf",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
