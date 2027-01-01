@@ -1,0 +1,25 @@
+contrib/maven-vendor-alias/README.md
+  s_e2efdd49f2b559::t_8ca849bdb76ada 3,61
+contrib/maven-vendor-alias/generate_json.py
+  s_e2efdd49f2b559::t_f48d6573d99f17 1,5,44-48
+data/README.md
+  s_e2efdd49f2b559::t_b460eace298948 57
+lib/core/state.js
+  s_e2efdd49f2b559::t_23cf54df7cf23d 3,7,9-11
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "1de1cb5af63ef15137deb01576133ccb5d0824ee",
+  "prompts": {},
+  "sessions": {
+    "s_e2efdd49f2b559": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "37b9288b-9568-4149-9642-87554adec5cf",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
