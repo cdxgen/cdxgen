@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       rebuild-images-only:
-        description: 'Rebuild container images only (skip NPM/JSR publish)'
+        description: 'Rebuild container images only (skip NPM publish)'
         required: false
         type: boolean
         default: true
@@ -57,30 +57,13 @@ jobs:
           # carrying `_authToken`, and a credential in that file competes with
           # the OIDC exchange that trusted publishing depends on. The package
           # is published to the default registry, which is npmjs.
-      - name: Setup deno
-        # `npx jsr publish` bundles its own pinned Deno (0.14.x ships
-        # v2.6.7), which predates the minimumDependencyAge config that
-        # exempts first-party scopes (@cdxgen/*, @appthreat/*) from the
-        # dependency-freshness gate. A 2.6.7 publish ignores that exclude
-        # and rejects freshly-released first-party deps. Use a current
-        # Deno (>= 2.9) via setup-deno so deno.json's config is honored.
-        if: startsWith(github.ref, 'refs/tags/')
-        uses: denoland/setup-deno@22d081ff2d3a40755e97629de92e3bcbfa7cf2ed  # v2.0.5
-        with:
-          deno-version: v2.x
       - name: Install dependencies
         if: startsWith(github.ref, 'refs/tags/')
         run: pnpm install:frozen
       - name: Compact the data files
-        # Both packages below are published from this checkout.
+        # The package below is published from this checkout.
         if: startsWith(github.ref, 'refs/tags/')
         run: node ci/compact-data-files.js
-      - name: JSR package size check
-        # JSR rejects a package over 20 MiB only at upload time. Checking
-        # before the npm publish keeps an oversized package from leaving npm
-        # and JSR on different versions.
-        if: startsWith(github.ref, 'refs/tags/')
-        run: node contrib/check-jsr-size.js --top 10
       - name: Release npm package
         # Trusted publishing: npm exchanges the Actions OIDC token (id-token:
         # write, above) for a short-lived publish token, so no NODE_AUTH_TOKEN
@@ -90,13 +73,6 @@ jobs:
         # explanation of which field is wrong.
         if: startsWith(github.ref, 'refs/tags/')
         run: NPM_CONFIG_PROVENANCE=true pnpm publish --access=public --no-git-checks
-      - name: jsr publish
-        # JSR verifies the repository claim on the same OIDC token. A failure
-        # here leaves npm and JSR on different versions, so it fails the job
-        # rather than being swallowed as it was while JSR was best-effort.
-        if: startsWith(github.ref, 'refs/tags/')
-        run: |
-          deno publish --allow-dirty
 
   source-sbom:
     # The release ships a source SBOM next to the OCI image SBOMs, generated
