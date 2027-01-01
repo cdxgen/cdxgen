@@ -1,0 +1,92 @@
+test/data/aibom-embedded/prompts/agents/reviewer.md
+  s_2c71fd598f6a89::t_6dbce93c4a50e4 1-11
+lib/inventory/aiCollector.js
+  s_2c71fd598f6a89::t_6dbce93c4a50e4 71-74,80-81,1102-1104,1108-1110,1114,1117-1121,1123,1126,2882-2897,2904-2905,2908-2909,2911,2918-2924,2939,3472,3474,4226,4234-4236,4960-4979,5022-5049,5064,5075,5082-5083,5154,5175,5195-5202,5251,5284,5366,5371-5375,5378-5382,5425,5429-5430,5433,5437,5448,5489-5490,5492-5493,5498,5566,5573,5577-5578,5594,5663,5674-5681,5757,5760,5764-5765,5778,5887,5940,5944-5945,5994,6025,6029-6030,6033,6037,6040,6042,6046-6047,6055,6058,6060,6064-6065,6068,6071,6073-6077,6200
+  s_2c71fd598f6a89::t_f078dac9211ec1 4021-4039,5189,5384-5389
+  s_2c71fd598f6a89::t_33322d95f88ff8 70,4040
+types/lib/inventory/aiEmbeddedSource.d.ts
+  s_2c71fd598f6a89::t_6dbce93c4a50e4 1-65
+lib/inventory/aiSourceMask.poku.js
+  s_2c71fd598f6a89::t_6dbce93c4a50e4 21-67
+test/data/aibom-embedded/model-cards/good/README.md
+  s_2c71fd598f6a89::t_6dbce93c4a50e4 1-6
+test/data/aibom-embedded/prompts/schema.yaml
+  s_2c71fd598f6a89::t_6dbce93c4a50e4 1-11
+lib/inventory/aiEmbeddedSource.poku.js
+  s_2c71fd598f6a89::t_6dbce93c4a50e4 1-339
+lib/inventory/aiSourceMask.js
+  s_2c71fd598f6a89::t_6dbce93c4a50e4 55-57,124-143,145-154,157-160,162-173,211,230,232-236,280-282
+test/data/aibom-embedded/notebooks/broken.ipynb
+  s_2c71fd598f6a89::t_6dbce93c4a50e4 1
+types/lib/inventory/svelteUtils.d.ts
+  s_2c71fd598f6a89::t_6dbce93c4a50e4 2-25
+  s_2c71fd598f6a89::t_4dbfc5efeaaaa1 1
+test/data/aibom-embedded/components/Chat.svelte
+  s_2c71fd598f6a89::t_6dbce93c4a50e4 1-14
+docs/AI_BOM.md
+  s_2c71fd598f6a89::t_6dbce93c4a50e4 90-92
+lib/inventory/svelteUtils.js
+  s_2c71fd598f6a89::t_6dbce93c4a50e4 40-45,53-54,58-60,63,65,69-79,81-89,253,371
+types/lib/inventory/aiEndpoints.d.ts
+  s_2c71fd598f6a89::t_6dbce93c4a50e4 100-124
+lib/inventory/aiEmbeddedSource.js
+  s_2c71fd598f6a89::t_6dbce93c4a50e4 1-966
+lib/inventory/svelteUtils.poku.js
+  s_2c71fd598f6a89::t_6dbce93c4a50e4 24-34
+test/data/aibom-embedded/addresses/inference.js
+  s_2c71fd598f6a89::t_6dbce93c4a50e4 1-7
+test/data/aibom-embedded/addresses/web.js
+  s_2c71fd598f6a89::t_6dbce93c4a50e4 1-8
+test/data/aibom-embedded/model-cards/bad/README.md
+  s_2c71fd598f6a89::t_6dbce93c4a50e4 1-6
+test/data/aibom-embedded/notebooks/chat.ipynb
+  s_2c71fd598f6a89::t_6dbce93c4a50e4 1-128
+lib/inventory/cyclonedx20.poku.js
+  s_2c71fd598f6a89::t_6dbce93c4a50e4 193
+lib/inventory/aiEndpoints.poku.js
+  s_2c71fd598f6a89::t_6dbce93c4a50e4 14-15,194-247
+test/data/aibom-embedded/notebooks/one-line.ipynb
+  s_2c71fd598f6a89::t_6dbce93c4a50e4 1
+types/lib/inventory/aiSourceMask.d.ts
+  s_2c71fd598f6a89::t_6dbce93c4a50e4 2-4
+lib/inventory/aiEmbeddedSource.repo.poku.js
+  s_2c71fd598f6a89::t_6dbce93c4a50e4 1-168
+test/data/aibom-embedded/prompts/run.sh
+  s_2c71fd598f6a89::t_6dbce93c4a50e4 1-4
+test/data/aibom-embedded/notebooks/deno.ipynb
+  s_2c71fd598f6a89::t_6dbce93c4a50e4 1-29
+test/data/aibom-embedded/components/Chat.vue
+  s_2c71fd598f6a89::t_6dbce93c4a50e4 1-18
+test/data/aibom-embedded/prompts/agents/helper.md
+  s_2c71fd598f6a89::t_6dbce93c4a50e4 1-4
+test/data/aibom-embedded/notebooks/format3.ipynb
+  s_2c71fd598f6a89::t_6dbce93c4a50e4 1-33
+lib/inventory/aiEndpoints.js
+  s_2c71fd598f6a89::t_6dbce93c4a50e4 176-281
+types/lib/inventory/aiCollector.d.ts.map
+  s_2c71fd598f6a89::t_fc357b1218ceab 1
+types/lib/inventory/aiEmbeddedSource.d.ts.map
+  s_2c71fd598f6a89::t_7250b8333386ed 1
+types/lib/inventory/aiEndpoints.d.ts.map
+  s_2c71fd598f6a89::t_00306b3c18e80c 1
+types/lib/inventory/aiSourceMask.d.ts.map
+  s_2c71fd598f6a89::t_6c7733042c3e1b 1
+types/lib/inventory/svelteUtils.d.ts.map
+  s_2c71fd598f6a89::t_23ea3da039c315 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "0d0c1471bc04360eedefb5e26d2364dc7fa04c5f",
+  "prompts": {},
+  "sessions": {
+    "s_2c71fd598f6a89": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "80fa9ce9-896e-4bb5-ae64-46c66bf5bfd8",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
