@@ -39,6 +39,8 @@ export declare function isInsideNodeModulesDir(filePath: string): boolean;
  * @param {boolean} [options.skipUnidentified] When true, a manifest with
  *   neither a name nor a version gives no component. It configures a tool or a
  *   source tree, and is not named after its directory.
+ * @param {Object[]} [options.installed] Receives the component together with
+ *   the packages its manifest needs at run time, for linkInstalledNpmPackages
  * @returns {Promise<Array<object>>} Parsed component list, enriched with npm
  *   registry metadata when available and not in simple mode.
  */
@@ -46,6 +48,7 @@ export declare function parsePkgJson(pkgJsonFile: string, simple?: boolean, secu
     fetchMetadata?: boolean;
     scanRoot?: string;
     skipUnidentified?: boolean;
+    installed?: Object[];
 }): Promise<Array<object>>;
 /**
  * Parse the npm-style dependency maps of a package.json manifest

@@ -153,9 +153,9 @@ export declare function getPyMetadata(pkgList: any[], fetchDepsInfo: boolean, op
  *
  * @param {string} mDataFile bdist_wheel metadata file
  * @param {string} rawMetadata Raw metadata
- *
+ * @param {string[]} [requires] Receives the Requires-Dist values
  */
-export declare function parseBdistMetadata(mDataFile: string, rawMetadata?: string): {
+export declare function parseBdistMetadata(mDataFile: string, rawMetadata?: string, requires?: string[]): {
     name: string;
     version: string;
     description: string;
@@ -390,7 +390,9 @@ export declare function inferJarCoordinates(jarMetadata: Object, jarname: string
     technique: string | undefined;
 };
 /**
- * Method to extract a war or ear file
+ * Method to extract a war or ear file, and to list the packages of the
+ * archives inside it at any place, such as `executable/winstone.jar` in the
+ * war of Jenkins.
  *
  * @param {string} jarFile Path to jar file
  * @param {string} tempDir Temporary directory to use for extraction
