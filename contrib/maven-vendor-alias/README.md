@@ -1,6 +1,6 @@
 # Maven Central Alias Generation
 
-This guide explains how to regenerate `vendor-alias.json` by mining the Maven Central index. This file maps Jar artifact names to their correct Maven Group IDs, improving identification for jars lacking embedded pom files (e.g. Eclipse OSGi bundles).
+This guide explains how to regenerate `vendor-alias.json.gz` by mining the Maven Central index. This file maps Jar artifact names to their correct Maven Group IDs, improving identification for jars lacking embedded pom files (e.g. Eclipse OSGi bundles).
 
 ## Prerequisites
 
@@ -58,7 +58,7 @@ Run the Python script to parse the extracted text file and generate the final JS
 python generate_json.py
 ```
 
-This creates `vendor-alias.json`.
+This creates `vendor-alias.json.gz`, a compressed JSON file. Copy it to the `data` directory. To read it, run `gunzip -c vendor-alias.json.gz`.
 
 ## Known issues
 

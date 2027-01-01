@@ -1,4 +1,4 @@
-/** Loaded vendor alias mapping from data/vendor-alias.json. */
+/** Loaded vendor alias mapping from data/vendor-alias.json.gz. */
 declare const vendorAliases: any;
 /** Loaded Meson WrapDB releases from data/wrapdb-releases.json. */
 declare const mesonWrapDB: any;
