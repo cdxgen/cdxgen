@@ -1,0 +1,37 @@
+lib/inventory/evidenceUtils.js
+  s_e2efdd49f2b559::t_6b74fa7e9703fb 1276-1284
+lib/inventory/openwrtPackages.js
+  s_e2efdd49f2b559::t_f3e8943efe43b9 3-4,274-277,329-332,335-338
+lib/inventory/pacmanInstalledDb.js
+  s_e2efdd49f2b559::t_514e2ad7d54977 1-303
+lib/inventory/pacmanInstalledDb.poku.js
+  s_e2efdd49f2b559::t_505afdd206a6e1 1-310
+types/lib/inventory/evidenceUtils.d.ts
+  s_e2efdd49f2b559::t_c2286b399236fb 156-164
+types/lib/inventory/evidenceUtils.d.ts.map
+  s_e2efdd49f2b559::t_aad7a1ee7733f9 1
+types/lib/inventory/openwrtPackages.d.ts
+  s_e2efdd49f2b559::t_bcce7176649aed 44-47,57-58
+types/lib/inventory/openwrtPackages.d.ts.map
+  s_e2efdd49f2b559::t_00525f079260e5 1
+types/lib/inventory/pacmanInstalledDb.d.ts
+  s_e2efdd49f2b559::t_04001402207520 1-32
+types/lib/inventory/pacmanInstalledDb.d.ts.map
+  s_e2efdd49f2b559::t_59a6a8a0387f0a 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "17fdea2805b0cc2a2437a831d5a875b126f983cb",
+  "prompts": {},
+  "sessions": {
+    "s_e2efdd49f2b559": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "37b9288b-9568-4149-9642-87554adec5cf",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
