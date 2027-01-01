@@ -1,6 +1,6 @@
 {
   "name": "@cdxgen/cdxgen",
-  "version": "13.12.1",
+  "version": "13.13.0",
   "exports": "./lib/cli/index.js",
   "compilerOptions": {
     "lib": ["deno.window"],
@@ -45,6 +45,9 @@
       "data/README.md",
       "data/bom-1.4.schema.json",
       "data/bom-1.5.schema.json",
+      "data/cryptography-order-bits.schema.json",
+      "data/egress-report.schema.json",
+      "lib/server/openapi.yaml",
       "lib/third-party/arborist/README.md",
       "lib/third-party/arborist/snapshots/"
     ]
