@@ -1,0 +1,22 @@
+lib/inventory/programBom.poku.js
+  s_e2efdd49f2b559::t_c05f42829d5bc9 66-72,89,95
+  s_e2efdd49f2b559::t_b84246a7952510 64-65,73-88,90-94,96-111
+lib/inventory/programBom.js
+  s_e2efdd49f2b559::t_8dbfa661756e11 24-34,46-48,52-54,70,75-76,78-80,86-89,91
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "643b80eb8d12eed30499d695255cc5689773b4e6",
+  "prompts": {},
+  "sessions": {
+    "s_e2efdd49f2b559": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "37b9288b-9568-4149-9642-87554adec5cf",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
