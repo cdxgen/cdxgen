@@ -165,8 +165,16 @@ export declare function parseGoModuleDirs(data: string): {
 };
 /**
  * Parses a Go modules text file (e.g. vendor/modules.txt) and returns a list of
- * Go package components. Cross-references the go.sum map for integrity hashes and
- * sets scope and confidence based on hash availability.
+ * Go package components. Cross-references the go.sum map for integrity hashes,
+ * whose availability decides the confidence.
+ *
+ * The file cannot show that the project needs a module directly, so no scope is
+ * `required` here. A module is `optional` when the file shows that it is not: no
+ * package follows a module of go.mod that nothing in the project imports, tests
+ * and other platforms included, and a module without the `explicit` annotation
+ * is one that go.mod does not name. Any other scope is left to go list and
+ * go.mod. Go before 1.14 wrote no annotations, so a file without any says
+ * nothing about go.mod.
  *
  * Only the modules the vendor tree holds become components: a module line
  * followed by its `##` annotations or its packages. `go mod vendor` also
