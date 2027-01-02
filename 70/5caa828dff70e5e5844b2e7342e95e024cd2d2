@@ -1,0 +1,25 @@
+lib/ecosystems/languageStores.js
+  s_e2efdd49f2b559::t_bf2dc820c61101 7,421-454,464,469,480
+lib/ecosystems/languageStores.poku.js
+  s_e2efdd49f2b559::t_559eb9c9cd871b 303-333
+types/lib/ecosystems/languageStores.d.ts
+  s_e2efdd49f2b559::t_aaffb148fb298c 3
+types/lib/ecosystems/languageStores.d.ts.map
+  s_e2efdd49f2b559::t_56b3cdcd46a01f 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "705caa828dff70e5e5844b2e7342e95e024cd2d2",
+  "prompts": {},
+  "sessions": {
+    "s_e2efdd49f2b559": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "37b9288b-9568-4149-9642-87554adec5cf",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
