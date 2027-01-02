@@ -21,4 +21,13 @@ export declare function pinnedVendoredPackages(text: string, vendorFile: string,
  *   read as an archive
  */
 export declare function readWheelPackages(wheel: string, rootDir: string, withVendored: boolean): Object[] | undefined;
+/**
+ * List the Python packages in a jar. Java programs that run Python code, such as
+ * Metabase, have them unpacked or as wheels.
+ *
+ * @param {string} jar Absolute path of the jar
+ * @param {string} rootDir Directory that the jar must be in
+ * @returns {Promise<Object[]>} Components with purls
+ */
+export declare function readJarPythonPackages(jar: string, rootDir: string): Promise<Object[]>;
 //# sourceMappingURL=vendoredPython.d.ts.map
