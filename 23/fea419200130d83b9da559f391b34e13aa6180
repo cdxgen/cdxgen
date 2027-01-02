@@ -1,0 +1,72 @@
+bin/cdxgen.js
+  h_6a4cc5cdf68def 856
+docs/ADVANCED.md
+  h_6a4cc5cdf68def 400-426
+docs/ALLOWED_HOSTS_AND_COMMANDS.md
+  h_6a4cc5cdf68def 94
+docs/CUSTOM_PROPERTIES.md
+  h_6a4cc5cdf68def 596,805-806
+docs/ENV.md
+  h_6a4cc5cdf68def 15,167
+docs/THREAT_MODEL.md
+  h_6a4cc5cdf68def 345
+lib/cli/index.js
+  h_6a4cc5cdf68def 128,1153-1154,1292-1301,2332
+lib/cli/managedBom.js
+  h_6a4cc5cdf68def 134,975,1428-1432
+lib/cli/rustCrates.poku.js
+  h_6a4cc5cdf68def 1-234
+lib/ecosystems/npmBundled.js
+  h_6a4cc5cdf68def 854-855,942-945,1021,1028,1048-1056,1063-1065
+lib/ecosystems/npmBundled.poku.js
+  h_6a4cc5cdf68def 25,127-157
+lib/ecosystems/pep770.js
+  h_6a4cc5cdf68def 529-568,596,599,608
+lib/inventory/programBom.js
+  h_6a4cc5cdf68def 1-2,11-15,20-24,126-302,307,309-310,349-357,377
+lib/inventory/programBom.poku.js
+  h_6a4cc5cdf68def 8,181-190
+lib/inventory/rustPrograms.js
+  h_6a4cc5cdf68def 1-243
+lib/inventory/rustPrograms.poku.js
+  h_6a4cc5cdf68def 1-365
+lib/managers/binary.js
+  h_6a4cc5cdf68def 14,42,47,213-218,2307-2324,2330-2331,2334,5796,5799,5801,5803,5813,5815,5824-5854,6385-6386,6396-6415,6464,6491-6650,7060-7086,7184
+lib/managers/programReader.poku.js
+  h_6a4cc5cdf68def 33-38,61-108,122,127
+test/helpers/rustFixtures.js
+  h_6a4cc5cdf68def 1-128
+types/lib/cli/index.d.ts.map
+  h_6a4cc5cdf68def 1
+types/lib/cli/managedBom.d.ts.map
+  h_6a4cc5cdf68def 1
+types/lib/ecosystems/npmBundled.d.ts.map
+  h_6a4cc5cdf68def 1
+types/lib/ecosystems/pep770.d.ts
+  h_6a4cc5cdf68def 41-55,83,89
+types/lib/ecosystems/pep770.d.ts.map
+  h_6a4cc5cdf68def 1
+types/lib/inventory/programBom.d.ts
+  h_6a4cc5cdf68def 1-21,26,28-29,37
+types/lib/inventory/programBom.d.ts.map
+  h_6a4cc5cdf68def 1
+types/lib/inventory/rustPrograms.d.ts
+  h_6a4cc5cdf68def 1-58
+types/lib/inventory/rustPrograms.d.ts.map
+  h_6a4cc5cdf68def 1
+types/lib/managers/binary.d.ts
+  h_6a4cc5cdf68def 298-320
+types/lib/managers/binary.d.ts.map
+  h_6a4cc5cdf68def 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "23fea419200130d83b9da559f391b34e13aa6180",
+  "prompts": {},
+  "humans": {
+    "h_6a4cc5cdf68def": {
+      "author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
