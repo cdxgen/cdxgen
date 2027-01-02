@@ -39,6 +39,21 @@ export declare function collectEmbeddedSboms({ metadataFiles, whlFiles, scanRoot
     citations: Object[];
 }>;
 /**
+ * Give embedded components the bom-refs under which the scan of the image
+ * around the distributions listed the same packages already. A document can
+ * use any text as a bom-ref, such as the package ids of Cargo, so the packages
+ * are matched by their purls.
+ *
+ * @param {{groups: Object[], dependencies: Object[]}} embedded Result of
+ *   collectEmbeddedSboms, changed in place
+ * @param {Map<string, string>} [imageRefs] bom-refs of the image by purl
+ * @returns {void}
+ */
+export declare function adoptImageRefs(embedded: {
+    groups: Object[];
+    dependencies: Object[];
+}, imageRefs?: Map<string, string>): void;
+/**
  * Attach the components an embedded SBOM declared to the distribution that
  * carried them, as nested components of it.
  *
@@ -65,12 +80,13 @@ export declare function collectEmbeddedSboms({ metadataFiles, whlFiles, scanRoot
  *
  * @param {{distributionRef: (string|undefined), components: Object[]}[]} groups Groups from collectEmbeddedSboms
  * @param {Object[]} pkgList Components collected for the scan, searched for the distributions
+ * @param {Map<string, string>} [imageRefs] bom-refs by purl that the scan of the image around the distributions listed already
  * @returns {{pkgList: Object[], nestedCount: number, orphans: Object[]}} The components to emit at the top level (the list with the nested ones held back), how many were nested, and the components that found no distribution
  */
 export declare function nestEmbeddedComponents(groups: {
     distributionRef: (string | undefined);
     components: Object[];
-}[], pkgList: Object[]): {
+}[], pkgList: Object[], imageRefs?: Map<string, string>): {
     pkgList: Object[];
     nestedCount: number;
     orphans: Object[];

@@ -853,6 +853,7 @@ const args = _yargs
       "jvm-tool-setup",
       "go-mod-only",
       "bundler-metadata",
+      "image-rust-crates",
     ],
   })
   .option("min-confidence", {
