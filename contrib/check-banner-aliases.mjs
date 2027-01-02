@@ -53,7 +53,7 @@ const packages = new Map();
 /** The versions and the repository of an npm package, if there is one. */
 function npmPackage(name) {
   if (!packages.has(name)) {
-    const url = `https://registry.npmjs.org/${name.replace("/", "%2f")}`;
+    const url = `https://registry.npmjs.org/${name.replaceAll("/", "%2f")}`;
     packages.set(
       name,
       (async () => {
