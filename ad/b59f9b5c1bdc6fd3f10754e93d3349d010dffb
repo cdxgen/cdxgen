@@ -1,0 +1,29 @@
+lib/cli/managedBom.js
+  s_e2efdd49f2b559::t_b948874b3c8a82 45,78-81,441-442,450-472,689,754-761
+lib/ecosystems/installedDependencies.js
+  s_e2efdd49f2b559::t_4c9658bffe5622 149,153,276-316,322,331,341
+lib/ecosystems/installedDependencies.poku.js
+  s_e2efdd49f2b559::t_e45a7638e338f9 183-222,273-274
+types/lib/cli/managedBom.d.ts.map
+  s_e2efdd49f2b559::t_796f466cfc9550 1
+types/lib/ecosystems/installedDependencies.d.ts
+  s_e2efdd49f2b559::t_1201f97082b5c4 36-47,53
+types/lib/ecosystems/installedDependencies.d.ts.map
+  s_e2efdd49f2b559::t_0dfd0c8ca3f9e1 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "adb59f9b5c1bdc6fd3f10754e93d3349d010dffb",
+  "prompts": {},
+  "sessions": {
+    "s_e2efdd49f2b559": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "37b9288b-9568-4149-9642-87554adec5cf",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
