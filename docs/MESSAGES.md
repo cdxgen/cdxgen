@@ -1175,6 +1175,14 @@ The operating system packages of {path} were not read completely: {reason}.
 
 **What to do:** Scan again, raise CDXGEN_TIMEOUT_MS if the time ran out, or run with --verbose for the output of trivy.
 
+## CDX1735
+
+Containers and operating system packages, warning.
+
+The crates of {count} Rust programs in the image are not listed: {reason}.
+
+**What to do:** Install a current blint or set BLINT_CMD, and raise CDXGEN_TIMEOUT_MS if the time ran out.
+
 ## CDX1801
 
 Downloads, registries and submission, warning.
