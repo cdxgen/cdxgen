@@ -295,6 +295,29 @@ export declare function createProgramReader(limits?: {
     read: (file: string) => Object | undefined;
     unread: Map<string, number>;
 };
+/**
+ * Have one blint run describe all Rust programs of an image. Starting blint
+ * takes longer than reading a small program, so one run for each would
+ * multiply the time.
+ *
+ * The same rules as in `createProgramReader` keep the untrusted programs in
+ * check. blint gets a directory with a numbered link to each program, so that
+ * its BOM tells them apart whatever their names are.
+ *
+ * @param {{file: string}[]} programs Programs with their path on this host
+ * @param {{bomBytes?: number, timeoutMs?: number}} [limits] Bounds on the size
+ *   of what blint writes and on its time
+ * @returns {{bom?: Object, failure?: string}} The parsed BOM, or why there is none
+ */
+export declare function readProgramsTogether(programs: {
+    file: string;
+}[], limits?: {
+    bomBytes?: number;
+    timeoutMs?: number;
+}): {
+    bom?: Object;
+    failure?: string;
+};
 export type ImageFileReader = {
     /**
      * Digests of the files read so far
