@@ -1,0 +1,14 @@
+lib/cli/index.js
+  h_6a4cc5cdf68def 1257,1260-1261
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "6179c68d44d39fa42208ba8cf54ded824cfa77c4",
+  "prompts": {},
+  "humans": {
+    "h_6a4cc5cdf68def": {
+      "author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
