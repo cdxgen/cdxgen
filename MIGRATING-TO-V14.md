@@ -203,4 +203,4 @@ The first two entries are additions, and existing calls work as before. `createB
 
 `ui.pause(fn)` in `lib/core/ui.js` draws nothing until `fn` has finished. Before, the display could return while `fn` was still running.
 
-The package no longer has the file `data/license-db.json`. The same content is in `data/license-db.json.gz`, which keeps the package small. Code that reads the file directly has to decompress it first.
+The package no longer has the files `data/license-db.json` and `data/license-aliases.json`. The same content is in `data/license-db.json.gz` and `data/license-aliases.json.gz`, which keeps the package small. Code that reads the files directly has to decompress them first.

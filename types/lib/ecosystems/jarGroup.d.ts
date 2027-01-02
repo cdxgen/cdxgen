@@ -9,7 +9,8 @@ export declare function publishersOf(name: string): string[];
  * The Maven coordinates of a jar in a directory with the layout of a Maven
  * repository, `<group>/<artifact>/<version>/<artifact>-<version>.jar`, such as
  * the jar-dependencies of a JRuby gem. The path does not show where the group
- * begins, so it has to be one that publishes the artifact, or its first two
+ * begins, unless the repository is in a directory named `jar-dependencies`.
+ * Elsewhere it has to be one that publishes the artifact, or its first two
  * labels have to be those of a package or a name that the jar states, or it has
  * to be a published group of two labels or more.
  *
