@@ -1,0 +1,41 @@
+lib/cli/index.js
+  s_e2efdd49f2b559::t_dcdbd8fc183ad6 172,1297-1298,1324-1326
+lib/ecosystems/erlangApplications.poku.js
+  s_e2efdd49f2b559::t_29a8c77d65c37b 7
+lib/ecosystems/parsers-misc.js
+  s_e2efdd49f2b559::t_f34b43d7355e28 7716-7718,7720,7727-7753
+lib/ecosystems/pearRegistry.js
+  s_e2efdd49f2b559::t_d9baf40c652615 1-175
+lib/ecosystems/pearRegistry.poku.js
+  s_e2efdd49f2b559::t_418327bc267821 1-122
+lib/ecosystems/pharPackages.js
+  s_e2efdd49f2b559::t_7d362bca24c217 1-402
+lib/ecosystems/pharPackages.poku.js
+  s_e2efdd49f2b559::t_f8210f54ee3fa3 1-212
+lib/inventory/deps.js
+  s_e2efdd49f2b559::t_1bd5a8e2195f94 1283
+lib/managers/binary.js
+  s_e2efdd49f2b559::t_bc8dc159fa6693 87-88,2271-2282,2301
+lib/parsers/phpData.js
+  s_e2efdd49f2b559::t_7008ec20a67736 1-195
+lib/parsers/phpData.poku.js
+  s_e2efdd49f2b559::t_0169db2bb71920 1-107
+test/helpers/zipFixture.js
+  s_e2efdd49f2b559::t_57bff01a0a2df4 1-49
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "f48fb16fbd5985103dbe05f837cd8f925e9d76cf",
+  "prompts": {},
+  "sessions": {
+    "s_e2efdd49f2b559": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "37b9288b-9568-4149-9642-87554adec5cf",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
