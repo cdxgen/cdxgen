@@ -108,16 +108,20 @@ export declare function runtimeTargetOf(depsJson: Object | undefined): Object | 
  *   left out, and the files of this document are added.
  * @param {(published: string) => boolean} [isShipped] whether a file of the
  *   application is there. A package without any such file is left out
+ * @param {(published: string, fileVersion: string) => string|undefined} [findCopy]
+ *   where another directory has a file with the same name and file version
  * @returns {Object[]} library and platform components
  */
-export declare function componentsFromDepsJson(depsJson: Object, file: string, claimed?: Set<string>, isShipped?: (published: string) => boolean): Object[];
+export declare function componentsFromDepsJson(depsJson: Object, file: string, claimed?: Set<string>, isShipped?: (published: string) => boolean, findCopy?: (published: string, fileVersion: string) => string | undefined): Object[];
 /**
  * List the NuGet packages and the runtime a published .NET application ships.
  *
  * `dotnet publish` writes <app>.deps.json beside the application. Its runtime
  * target lists the files each package contributes. A package without files was
  * replaced by the runtime and is not in the image, so it is left out, and so
- * is one whose files are not beside the deps.json. A self-contained application
+ * is one whose files are not beside the deps.json. The .NET SDK keeps some of
+ * them in another directory: a file with the name and the file version that the
+ * deps.json states is proof of the package as well. A self-contained application
  * also names the runtime packs it carries.
  *
  * A directory can also hold the deps.json of class libraries, which name the
