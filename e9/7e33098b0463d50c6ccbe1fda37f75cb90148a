@@ -1,0 +1,21 @@
+lib/ecosystems/vendoredPython.js
+  s_e2efdd49f2b559::t_c160b7563bc1b7 6-7,10,32-35,236,239-248,251-257
+lib/ecosystems/vendoredPython.poku.js
+  s_e2efdd49f2b559::t_c160b7563bc1b7 2-8,11,218-220,226-228,241,245
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "e97e33098b0463d50c6ccbe1fda37f75cb90148a",
+  "prompts": {},
+  "sessions": {
+    "s_e2efdd49f2b559": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "37b9288b-9568-4149-9642-87554adec5cf",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
