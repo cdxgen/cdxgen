@@ -1355,6 +1355,26 @@ Container image and root filesystem scans list the compiled Erlang and Elixir ap
 
 The applications of Erlang/OTP itself are listed one by one, since each has its own version and advisories name them, for example `pkg:otp/ssh`. An installation with a `releases/<major>/OTP_VERSION` file also becomes the platform component `pkg:generic/erlang@<version>`, which depends on the applications in its `lib` directory.
 
+## Language runtimes and package stores in container images
+
+Many images build the runtime of a language from source or unpack it below `/usr/local` or `/opt`, where no operating system package owns it. Container image and root filesystem scans list such a runtime as a `platform` component, for example `pkg:generic/python@3.13.18`, with a CPE where the NVD has a product for it. Besides PHP, Node.js, Ruby and Perl, this covers Python, PyPy, Deno, Bun, Lua, LuaJIT, R, Julia and Dart. The version is read from a file of the installation, such as `patchlevel.h` in the headers of Python, or from a string in the executable, and is never found by running it. Installations of pyenv, uv and similar tools count as well. A virtual environment adds no runtime of its own, and neither does a runtime that an operating system package owns. When the version cannot be read with certainty, there is no component.
+
+The packages that were installed for these languages are listed from the records of their package managers, with the licence and the dependencies between them when the records state these:
+
+| Packages                | Read from                                                                       | purl type  |
+| ----------------------- | ------------------------------------------------------------------------------- | ---------- |
+| R libraries             | `DESCRIPTION` of each built package, without the base packages of R             | `cran`     |
+| LuaRocks trees          | `rocks-5.x/<name>/<version>/rock_manifest` and the rockspec beside it           | `luarocks` |
+| Julia depots            | `packages/<name>/<slug>/Project.toml`                                           | `julia`    |
+| pub cache of Dart       | `hosted/pub.dev/<name>-<version>/pubspec.yaml`                                  | `pub`      |
+| Haskell                 | `package.conf.d` of GHC and `package.db` of the store of cabal                  | `hackage`  |
+| opam switches           | `.opam-switch/switch-state` and the opam file of each installed package         | `opam`     |
+| npm packages of Deno    | `npm/registry.npmjs.org/<name>/<version>/package.json` in the cache of Deno     | `npm`      |
+
+Only packages whose files are in the image are listed, not those that an environment or a lockfile merely declares. The libraries that come with GHC have versions of their own and are listed as dependencies of the platform component `pkg:generic/ghc@<version>`. Packages of opam without a source, such as `base-unix` and `conf-gmp`, only stand for a choice or for something the system has, and are left out.
+
+An application that is only named after the directory it was found in and states no version is not listed in an image scan. Its dependencies are those of the image.
+
 ## Nydus - next-generation container image
 
 [Nydus](https://github.com/dragonflyoss/nydus) enhances the current OCI image specification by improving container launch speed, image space and network bandwidth efficiency, and data integrity. cdxgen container images are available in nydus format with the `-nydus` suffix.
