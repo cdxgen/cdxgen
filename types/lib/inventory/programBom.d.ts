@@ -3,17 +3,16 @@
  * directory of Rust programs.
  *
  * @param {Object|undefined} bom Parsed BOM. It is changed
- * @returns {{isTooOld: boolean, programs: Map<string, {crateList: string|undefined, dependsOn: string[]}>, crates: Object[]}}
+ * @returns {{programs: Map<string, {crateList: string|undefined, dependsOn: string[]}>, crates: Object[]}}
  *   `programs` has the programs by file name. `crateList` is `embedded` when
  *   cargo auditable wrote the list into the program, `partial` when blint
  *   recognised the crates by the paths of their source files, and undefined
- *   when it found none. `dependsOn` has the keys of the crates that the program
+ *   when it does not say. `dependsOn` has the keys of the crates that the program
  *   uses itself. Each crate has its `key`, the `programs` it is in, the keys it
- *   depends on, and its evidence. `isTooOld` is true when blint does not tell
- *   how it knows the crates
+ *   depends on, and its evidence. Its `crateList` is undefined when nothing
+ *   tells how it is known
  */
 export declare function readRustPrograms(bom: Object | undefined): {
-    isTooOld: boolean;
     programs: Map<string, {
         crateList: string | undefined;
         dependsOn: string[];
