@@ -1,0 +1,21 @@
+lib/core/messages.poku.js
+  s_e2efdd49f2b559::t_0729418a95815c 162
+lib/managers/binary.js
+  s_e2efdd49f2b559::t_443863d85edaf4 2330-2337
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "fc316536e67a4a9be863b6d004b5bb700be2dae8",
+  "prompts": {},
+  "sessions": {
+    "s_e2efdd49f2b559": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "37b9288b-9568-4149-9642-87554adec5cf",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
