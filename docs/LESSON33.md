@@ -78,8 +78,9 @@ one more layer. Each distribution in `cpanfile.snapshot` lists what it
 provides and what it requires, so cdxgen can wire requirements to the
 distributions that provide them and reconstruct a dependency graph the file
 only implies. Distributions are identified with `pkg:cpan/<author>/<name>`
-purls because the cpan type requires the PAUSE author id as a namespace, and
-the author id is sitting right there in the archive pathname.
+purls, because the author id is sitting right there in the archive pathname. A
+distribution whose pathname is missing keeps its purl without the author, as in
+`pkg:cpan/<name>`.
 
 Standard libraries deserve attention too. Julia's manifest pins registry
 packages with versions but lists standard libraries like `Dates` without one,
