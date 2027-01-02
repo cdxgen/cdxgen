@@ -1335,6 +1335,12 @@ Container image and root filesystem scans list the Composer packages inside PHP 
 
 The packages that the PEAR and PECL installers put in an image are read from their registry, the `.reg` files below `.registry` in the PHP library directory. The purl specification has no type for them, so they are `pkg:generic/<channel>/<name>@<version>` components, such as `pkg:generic/pear.php.net/Archive_Tar@1.6.0`, with `cdx:purl:proposedType` = `pear`. Their dependencies are the packages of the same registry that they require.
 
+## Lockfiles and build files in container images
+
+An image often holds files that name packages it does not contain. In container image and root filesystem scans, cdxgen leaves out the manifests, lockfiles and build files inside an installed package, for example the `pom.xml` of a gem or the `go.mod` of an npm package, because they describe how that package was developed.
+
+A `Gemfile.lock` lists the gems of every Bundler group, including test tools. When at least a quarter of its gems are installed in the image, only those that are there are listed, together with gems that the lockfile takes from git or from a directory of the project. When the bundle is not in the image, the lockfile is the only record of it and all its gems are listed.
+
 ## Perl and CPAN distributions in container images
 
 Container image and root filesystem scans list the distributions that CPAN clients installed, and read no more than text files for it. Where cpanm left its records (`.meta/<distribution>/install.json` and `MYMETA.json` in the library directory), they give the name, version, author and licence of a distribution and the other distributions it needs. Otherwise, the `.packlist` that every installer writes names a module, and `perllocal.pod` or the `$VERSION` of the module gives the version. The name of the distribution is then derived from the module, so the confidence is 0.8 and no dependencies are known. A distribution whose files are gone, or whose version cannot be read, is left out, and so are the modules that come with Perl.
