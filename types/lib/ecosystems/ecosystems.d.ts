@@ -395,8 +395,8 @@ export declare function inferJarCoordinates(jarMetadata: Object, jarname: string
     stated: string[];
 };
 /**
- * Ask the search once more about the jars it gave no answer for, when its pause
- * is short enough to wait for.
+ * Ask again about the jars that the search gave no answer for: deps.dev first,
+ * and then the search itself, when its pause is short enough to wait for.
  *
  * @returns {Promise<Set<string>>} Archives that hold a jar with a new answer,
  *   which have to be read again

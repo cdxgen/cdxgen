@@ -434,6 +434,14 @@
     },
     {
       "file": "lib/ecosystems/ecosystems.js",
+      "function": "ask",
+      "callee": "prefetchJson",
+      "count": 1,
+      "sends": "hash",
+      "protection": "Not at strict. Only for jars that mayIdentifyJarBySearch lets pass for api.deps.dev itself; trust in the search host is not enough."
+    },
+    {
+      "file": "lib/ecosystems/ecosystems.js",
       "function": "batchedJsonDocument",
       "callee": "gatedGet",
       "count": 1,

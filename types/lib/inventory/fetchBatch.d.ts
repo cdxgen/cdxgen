@@ -150,14 +150,15 @@ export type BatchEntry = {
  * keyed by URL with the same entry shape, so callers do not know — and do not
  * need to know — which one ran.
  *
- * @param {Array<{url: string, accept?: string, authRealm?: string, responseType?: ("json"|"text"|"buffer"), headers?: Object, ambientGitHubAuth?: boolean, identifier?: {type: string, namespace?: string, name: string}}>} requests
+ * @param {Array<{url: string, accept?: string, authRealm?: string, responseType?: ("json"|"text"|"buffer"), headers?: Object, ambientGitHubAuth?: boolean, deadlineMs?: number, identifier?: {type: string, namespace?: string, name: string}}>} requests
  *   URLs to fetch. `identifier` names the package the URL asks about. A request
  *   that would tell an untrusted host an internal name is answered
  *   `{ok: false, status: 451, definite: true, internal: true}` without
  *   reaching the network or the disk cache. Duplicates are fine; they are coalesced. Set
  *   `ambientGitHubAuth` only on a URL cdxgen composed itself from the GitHub
  *   API base, never on one taken from the scanned project: it lets the
- *   request carry `GITHUB_TOKEN`.
+ *   request carry `GITHUB_TOKEN`. `deadlineMs` shortens the time that the JS
+ *   pool gives the request and its retries.
  * @param {Object} [options]
  * @param {number} [options.timeoutMs] Override the Rust batch timeout.
  * @returns {Promise<Map<string, BatchEntry>>} Map keyed by URL. Empty when
@@ -171,6 +172,7 @@ export declare function prefetchJson(requests: Array<{
     responseType?: ("json" | "text" | "buffer");
     headers?: Object;
     ambientGitHubAuth?: boolean;
+    deadlineMs?: number;
     identifier?: {
         type: string;
         namespace?: string;
