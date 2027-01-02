@@ -1,0 +1,21 @@
+lib/inventory/deps.js
+  s_e2efdd49f2b559::t_f8803e52161562 995-999
+lib/inventory/deps.poku.js
+  s_e2efdd49f2b559::t_c761651183fada 57-59
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "5193712c21be51f204f4fea5effe2582c3025f8c",
+  "prompts": {},
+  "sessions": {
+    "s_e2efdd49f2b559": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "37b9288b-9568-4149-9642-87554adec5cf",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
