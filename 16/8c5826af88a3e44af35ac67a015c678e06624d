@@ -1,0 +1,51 @@
+contrib/generate-license-data.py
+  s_e2efdd49f2b559::t_60376e83c53340 2,78-79,152-159,162,167-171,173-178,276-282
+data/README.md
+  s_e2efdd49f2b559::t_262c436bd710ca 52-53
+lib/cli/installedPackages.validation.poku.js
+  s_e2efdd49f2b559::t_15f061054f7ec9 1-111
+lib/core/dataFiles.js
+  s_e2efdd49f2b559::t_5536c3d7c3e3c4 11,36,49-51
+lib/ecosystems/jarGroup.js
+  s_e2efdd49f2b559::t_53b438a2731a12 138-139,158,173
+lib/ecosystems/jarGroup.poku.js
+  s_e2efdd49f2b559::t_7c62412cd639e1 510-516,518-519
+lib/ecosystems/languageStores.js
+  s_e2efdd49f2b559::t_abfc16790a03a0 147-150,163-166
+lib/ecosystems/languageStores.poku.js
+  s_e2efdd49f2b559::t_faa54198711ba6 96-99,104-109,117-119
+lib/inventory/deps.js
+  s_e2efdd49f2b559::t_835f48d40a61b4 1971
+lib/inventory/licenseData.js
+  s_e2efdd49f2b559::t_f7218dc49862d5 24,27
+lib/inventory/shippedData.poku.js
+  s_e2efdd49f2b559::t_a6a351caca2c2a 54,76,78,82
+types/lib/core/dataFiles.d.ts
+  s_e2efdd49f2b559::t_4b70ae9725ebfb 19
+types/lib/core/dataFiles.d.ts.map
+  s_e2efdd49f2b559::t_332a5130731c39 1
+types/lib/ecosystems/jarGroup.d.ts
+  s_e2efdd49f2b559::t_99e19e513c6e8c 12-13
+types/lib/ecosystems/jarGroup.d.ts.map
+  s_e2efdd49f2b559::t_3066bfdc722eb3 1
+types/lib/ecosystems/languageStores.d.ts.map
+  s_e2efdd49f2b559::t_698505646c35d7 1
+types/lib/inventory/licenseData.d.ts.map
+  s_e2efdd49f2b559::t_16acb67bfb4bbd 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "168c5826af88a3e44af35ac67a015c678e06624d",
+  "prompts": {},
+  "sessions": {
+    "s_e2efdd49f2b559": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "37b9288b-9568-4149-9642-87554adec5cf",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
