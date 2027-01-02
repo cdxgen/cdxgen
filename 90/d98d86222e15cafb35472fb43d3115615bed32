@@ -1,0 +1,23 @@
+lib/ecosystems/rubyInstalledGems.poku.js
+  s_e2efdd49f2b559::t_37f223cf333475 274-305
+lib/ecosystems/rubyutils.js
+  s_e2efdd49f2b559::t_6d60d182c2cfa2 4052-4070,4079,4081
+types/lib/ecosystems/rubyutils.d.ts.map
+  s_e2efdd49f2b559::t_c1ac2e3422844b 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "90d98d86222e15cafb35472fb43d3115615bed32",
+  "prompts": {},
+  "sessions": {
+    "s_e2efdd49f2b559": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "37b9288b-9568-4149-9642-87554adec5cf",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
