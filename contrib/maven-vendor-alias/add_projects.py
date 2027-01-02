@@ -9,6 +9,7 @@ the same artifactId. No file of a scanned image goes into the list.
 usage: python3 -I add_projects.py ../../data/vendor-alias.json
 """
 
+import gzip
 import json
 import pathlib
 import re
@@ -112,10 +113,13 @@ def main():
             poms.add((group, name, latest_release(group, name)))
         except Exception as error:
             print(f"{project} was not read: {error}", file=sys.stderr)
-    aliases = json.loads(target.read_text())
+    packed = target.suffix == ".gz"
+    content = target.read_bytes()
+    aliases = json.loads(gzip.decompress(content) if packed else content)
     for name, groups in poms.groups.items():
         aliases[name] = sorted(groups) if len(groups) > 1 else next(iter(groups))
-    target.write_text(json.dumps(dict(sorted(aliases.items())), indent=2) + "\n")
+    content = (json.dumps(dict(sorted(aliases.items())), indent=2) + "\n").encode()
+    target.write_bytes(gzip.compress(content, mtime=0) if packed else content)
     print(f"{len(poms.groups)} artifacts of {len(projects)} projects, {len(aliases)} in all")
 
 
