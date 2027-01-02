@@ -1343,6 +1343,14 @@ The search of Maven Central did not answer for {count} archives: {named} have a 
 
 **What to do:** Scan again later to have them confirmed by their checksum.
 
+## CDX1821
+
+Downloads, registries and submission, warning.
+
+The archive {path} names too many files (limit {limit} MB), so packages inside it may be missing.
+
+**What to do:** Unpack the archive and scan the directory.
+
 ## CDX1901
 
 Source and binary analysis, warning.
