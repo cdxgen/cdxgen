@@ -503,8 +503,7 @@ export declare function listInstalledGems(rootDir: string): {
 /**
  * Leave out the gems of a lockfile that an image does not hold. Bundler locks
  * the gems of every group, and an image usually has only those to run the
- * program. When the bundle is not in the image at all, the lockfile is the only
- * record of the gems, and everything is kept.
+ * program.
  *
  * @param {{pkgList: Object[], dependenciesList: Object[], rootList: string[],
  *   projectGemRefs: string[]}} locked What parseGemfileLockData() returned
@@ -512,6 +511,8 @@ export declare function listInstalledGems(rootDir: string): {
  * @param {string} rootDir Root filesystem
  * @param {{specs: Map<string, boolean>, checkouts: string[]}} installed
  *   listInstalledGems() of it
+ * @param {boolean} installedOnly When false, everything is kept of a lockfile
+ *   whose bundle is not in the image at all
  * @returns {{locked: Object, isInstalled: boolean}} The gems to list, and
  *   whether the bundle is installed
  */
@@ -523,7 +524,7 @@ export declare function keepInstalledGems(locked: {
 }, lockFile: string, rootDir: string, installed: {
     specs: Map<string, boolean>;
     checkouts: string[];
-}): {
+}, installedOnly?: boolean): {
     locked: Object;
     isInstalled: boolean;
 };
