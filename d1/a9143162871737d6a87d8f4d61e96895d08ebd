@@ -1,0 +1,25 @@
+docs/ADVANCED.md
+  s_e2efdd49f2b559::t_982e7927ffe0a1 423
+lib/inventory/rustPrograms.js
+  s_e2efdd49f2b559::t_e9553bc4570b3f 53-57,63,66-73
+lib/inventory/rustPrograms.poku.js
+  s_e2efdd49f2b559::t_7800eda94793f9 76-90,102
+types/lib/inventory/rustPrograms.d.ts.map
+  s_e2efdd49f2b559::t_620c634c7e46a3 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "d1a9143162871737d6a87d8f4d61e96895d08ebd",
+  "prompts": {},
+  "sessions": {
+    "s_e2efdd49f2b559": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "37b9288b-9568-4149-9642-87554adec5cf",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
