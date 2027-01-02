@@ -257,6 +257,14 @@ export declare function readEmbeddedJarMetadata(jarFile: string, coordinates: {
  */
 export declare function isApplicationLibraryEntry(entryName: string): boolean;
 /**
+ * Add the Java package of a class file, as a dotted name with its parents,
+ * since a Maven groupId is usually a parent of the packages it holds.
+ *
+ * @param {string} entry Name of the class file in its archive
+ * @param {Set<string>} packages Set the packages are added to
+ */
+export declare function addClassPackage(entry: string, packages: Set<string>): void;
+/**
  * Read what a Java archive says about its own identity, straight from the
  * archive and without extracting it: the Maven descriptors, the manifest and
  * the names of the archives it holds. Every entry is read under a size bound,
@@ -265,15 +273,16 @@ export declare function isApplicationLibraryEntry(entryName: string): boolean;
  * @param {string} jarFile Path to the archive
  * @param {string} [jarName] File name of the archive, which tells its own
  *   Maven descriptor from those of the libraries folded into it
- * @returns {Promise<{own?: Object, embedded: Object[], manifest: Object, hasClasses: boolean, nestedJars: string[]}|undefined>}
+ * @returns {Promise<{own?: Object, embedded: Object[], manifest: Object, packages: Set<string>, hasClasses: boolean, nestedJars: string[]}|undefined>}
  *   the properties of the archive's own descriptor, those of the others, the
- *   manifest, whether it holds classes, and the entry names of nested jars;
+ *   manifest, the packages of its classes, whether it holds any, and the entry names of nested jars;
  *   undefined when the archive cannot be read
  */
 export declare function readJarIdentity(jarFile: string, jarName?: string): Promise<{
     own?: Object;
     embedded: Object[];
     manifest: Object;
+    packages: Set<string>;
     hasClasses: boolean;
     nestedJars: string[];
 } | undefined>;
