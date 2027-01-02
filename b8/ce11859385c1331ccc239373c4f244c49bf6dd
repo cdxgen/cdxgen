@@ -1,0 +1,39 @@
+lib/core/rootfsFiles.js
+  s_e2efdd49f2b559::t_b0f16f09590daa 1-32
+lib/core/rootfsFiles.poku.js
+  s_e2efdd49f2b559::t_728609b9e2b344 1-92
+lib/core/rootfsLinks.js
+  s_e2efdd49f2b559::t_1b6907a8347ba7 182-220
+lib/ecosystems/dotnetApplications.js
+  s_e2efdd49f2b559::t_0f8e1f84b683c5 17,77,80-84,90-92
+lib/ecosystems/erlangApplications.js
+  s_e2efdd49f2b559::t_517cf973024143 20,196,201,203,321,325-329
+lib/inventory/dotnetBundle.poku.js
+  s_e2efdd49f2b559::t_96c21fd2983724 356,362,383,411,463
+lib/inventory/dotnetRuntime.js
+  s_e2efdd49f2b559::t_3c339ce3f003b8 21,380-385,440-441,444-449,490-492,535-558,589-591,612-614,620-625,636-638,640-650,678-702,708-711,738-739,746-747,755-778
+lib/inventory/dotnetRuntime.poku.js
+  s_e2efdd49f2b559::t_40846bfce81330 11,688-692,755,772,791,798,807,810,821-932
+lib/inventory/osPackageResolver.js
+  s_e2efdd49f2b559::t_d3f61c86206e55 653-669,671
+lib/managers/binary.js
+  s_e2efdd49f2b559::t_f5a53fd55b2e64 64,66,2200,2207,2209-2210,2226-2230,2234,2265,4670,4712,4824,4834,4855,4866,4879,4882-4884,4892,4905,4919,7013,7017,7026-7049,7053,7055,7074,7088,7110
+lib/managers/binary.poku.js
+  s_e2efdd49f2b559::t_7987e0cf113059 355-358,361-364,367-369,383-391
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "b8ce11859385c1331ccc239373c4f244c49bf6dd",
+  "prompts": {},
+  "sessions": {
+    "s_e2efdd49f2b559": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "37b9288b-9568-4149-9642-87554adec5cf",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
