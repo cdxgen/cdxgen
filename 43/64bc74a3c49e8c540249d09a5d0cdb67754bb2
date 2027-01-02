@@ -1,0 +1,25 @@
+lib/ecosystems/jarGroup.js
+  s_0cb376f166bfad::t_2aa54dba178c0b 286-287,295
+lib/ecosystems/jarGroup.poku.js
+  s_0cb376f166bfad::t_054fb92597e07d 71-72,75,77-83
+lib/ecosystems/jarStatedName.poku.js
+  s_0cb376f166bfad::t_ed3f65c9a37549 248,257-260
+lib/ecosystems/nestedArchives.poku.js
+  s_0cb376f166bfad::t_ed1212607c05d7 124,126,137-138
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "4364bc74a3c49e8c540249d09a5d0cdb67754bb2",
+  "prompts": {},
+  "sessions": {
+    "s_0cb376f166bfad": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "fe27f5f6-4694-4b85-b55d-421de68e0181",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
