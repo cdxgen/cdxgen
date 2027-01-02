@@ -10,9 +10,11 @@ export declare const CRATE_LIST_PROPERTY = "cdx:cargo:crateList";
  * @param {string} rootDir Directory holding the root file system
  * @param {string[]} files Paths of its files from `listRootfsFiles`
  * @param {Set<string>} [knownPrograms] Paths of files that are programs
- *   whatever their name and mode, for hosts that keep no mode
- * @param {{bytes?: number, programs?: number}} [limits] Bounds on the bytes
- *   that are searched and the programs that are returned
+ *   whatever their name and mode
+ * @param {{bytes?: number, programs?: number, hasModes?: boolean}} [limits]
+ *   Bounds on the bytes that are searched and the programs that are returned,
+ *   and whether this host keeps the execute permission. On Windows, which does
+ *   not, every file without an extension can be a program
  * @returns {{programs: {file: string, paths: string[]}[], unread: Map<string, number>}}
  *   The path of each program on this host and its paths in the image, and the
  *   number of files that were not searched by the reason
@@ -20,6 +22,7 @@ export declare const CRATE_LIST_PROPERTY = "cdx:cargo:crateList";
 export declare function findRustPrograms(rootDir: string, files: string[], knownPrograms?: Set<string>, limits?: {
     bytes?: number;
     programs?: number;
+    hasModes?: boolean;
 }): {
     programs: {
         file: string;
