@@ -149,18 +149,33 @@ def build_license_deprecations(license_db):
     return license_deprecations
 
 
+def write_compressed(path, text):
+    """Write a gzip file that is the same on every run and platform."""
+    # A zero mtime and a fixed OS byte leave nothing of the machine in the header.
+    compressed = bytearray(gzip.compress(text.encode(), 9, mtime=0))
+    compressed[9] = 3
+    path.write_bytes(compressed)
+
+
 def write_derived_files(spdx_license_list, license_db):
     for name, data in (
-        ("license-aliases.json", build_license_aliases(spdx_license_list, license_db)),
+        ("license-aliases.json.gz", build_license_aliases(spdx_license_list, license_db)),
         ("license-deprecations.json", build_license_deprecations(license_db)),
     ):
         # The entries keep their place in the file, so a diff shows the changes.
         path = DATA_DIR / name
-        kept = json.loads(path.read_text()) if path.exists() else {}
+        is_compressed = path.suffix == ".gz"
+        kept = {}
+        if path.exists():
+            content = path.read_bytes()
+            kept = json.loads(gzip.decompress(content) if is_compressed else content)
         data = {key: data[key] for key in [*kept, *data] if key in data}
-        with open(path, "w") as f:
-            json.dump(data, f, indent=2)
-        print(f"Wrote {DATA_DIR / name}")
+        text = json.dumps(data, indent=2)
+        if is_compressed:
+            write_compressed(path, text)
+        else:
+            path.write_text(text)
+        print(f"Wrote {path}")
 
 
 def main():
@@ -264,10 +279,7 @@ def main():
         f"{json.dumps(key)}:{json.dumps(entry, separators=(',', ':'))}"
         for key, entry in license_db.items()
     )
-    # A zero mtime and a fixed OS byte keep the header the same on every run and platform.
-    compressed = bytearray(gzip.compress(f"{{\n{rows}\n}}\n".encode(), 9, mtime=0))
-    compressed[9] = 3
-    db_path.write_bytes(compressed)
+    write_compressed(db_path, f"{{\n{rows}\n}}\n")
     print(f"Wrote {db_path}")
 
     write_derived_files(spdx_license_list, license_db)
