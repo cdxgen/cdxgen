@@ -31,6 +31,25 @@ export declare const createDefaultParentComponent: (path: string, type?: string,
     type: string;
 };
 /**
+ * Leave out the applications of an image that are only named after a directory
+ * that was scanned and state no version, such as `pkg:gem/logstash@latest` for
+ * the Gemfile.lock in /usr/share/logstash. What they depend on becomes a
+ * dependency of the image.
+ *
+ * @param {{components: Object[], parentComponent: Object, dependencies: Object[]}} bom
+ *   Inventory of the image, whose parent component is changed in place
+ * @param {string[]} pathList Scanned directories
+ * @returns {{components: Object[], dependencies: Object[]}} Inventory without them
+ */
+export declare const dropDirectoryApplications: ({ components, parentComponent, dependencies }: {
+    components: Object[];
+    parentComponent: Object;
+    dependencies: Object[];
+}, pathList: string[]) => {
+    components: Object[];
+    dependencies: Object[];
+};
+/**
  * Create the component of a container image from its inspect data.
  *
  * @param {object|undefined} inspectData Inspect data of the image
