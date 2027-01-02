@@ -1,0 +1,25 @@
+lib/core/zipArchive.js
+  s_e2efdd49f2b559::t_36af8096688386 1-183
+lib/core/zipArchive.poku.js
+  s_e2efdd49f2b559::t_c59049dcf7650c 1-137
+lib/ecosystems/erlangApplications.js
+  s_e2efdd49f2b559::t_2520c1fea9eeff 8-9,11,17,20,23,33-34,169-178,180-183,186-214,238,241,244-246,263-268,323-324,326,330
+lib/ecosystems/erlangApplications.poku.js
+  s_e2efdd49f2b559::t_2b93f023efd560 32,215-264
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "3f2d57037f678e46a501307e49eaf73f1982cb39",
+  "prompts": {},
+  "sessions": {
+    "s_e2efdd49f2b559": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "37b9288b-9568-4149-9642-87554adec5cf",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
