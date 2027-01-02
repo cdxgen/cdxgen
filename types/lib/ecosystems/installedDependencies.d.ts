@@ -34,11 +34,23 @@ export declare function linkInstalledNpmPackages(installed: {
  */
 export declare function evaluateMarker(marker: string, environment?: Object): boolean | undefined;
 /**
+ * The requirements of a distribution in a `.egg-info` directory. setuptools
+ * wrote them to `requires.txt` before it began to write them to PKG-INFO. Those
+ * of an extra are in a section `[name]`, and those with a marker in a section
+ * `[:marker]`.
+ * https://setuptools.pypa.io/en/latest/deprecated/python_eggs.html
+ *
+ * @param {string} text Text of `requires.txt`
+ * @returns {string[]} Requirements in the form of Requires-Dist, without those
+ *   of extras
+ */
+export declare function parseEggRequirements(text: string): string[];
+/**
  * Link Python distributions to those they require in the same directory of
  * packages.
  *
  * @param {{file: string, component: Object, requires: string[]}[]} installed
- *   Distributions with the path of their METADATA or .egg-info file and their
+ *   Distributions with the path of their METADATA, PKG-INFO or .egg-info file and their
  *   Requires-Dist values
  * @param {(component: Object) => string|undefined} refOf Gives the bom-ref that
  *   a distribution has in the BOM, if it is there
