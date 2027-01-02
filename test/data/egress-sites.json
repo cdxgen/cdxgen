@@ -186,17 +186,17 @@
     },
     {
       "file": "lib/cli/nativeBom.js",
-      "function": "createClojureBom",
+      "function": "createCargoProjectBom",
       "callee": "safeSpawnSync",
-      "count": 2,
+      "count": 1,
       "sends": "name",
       "protection": "Package tool: safeSpawnSync asks the pre-flight of lib/core/packageTools.js before it runs."
     },
     {
       "file": "lib/cli/nativeBom.js",
-      "function": "createCargoProjectBom",
+      "function": "createClojureBom",
       "callee": "safeSpawnSync",
-      "count": 1,
+      "count": 2,
       "sends": "name",
       "protection": "Package tool: safeSpawnSync asks the pre-flight of lib/core/packageTools.js before it runs."
     },
@@ -226,14 +226,6 @@
     },
     {
       "file": "lib/cli/nativeBom.js",
-      "function": "runGoModWhy",
-      "callee": "safeSpawnSync",
-      "count": 1,
-      "sends": "name",
-      "protection": "Package tool: safeSpawnSync asks the pre-flight of lib/core/packageTools.js before it runs."
-    },
-    {
-      "file": "lib/cli/nativeBom.js",
       "function": "resolvedGoVersion",
       "callee": "safeSpawnSync",
       "count": 1,
@@ -251,6 +243,14 @@
     {
       "file": "lib/cli/nativeBom.js",
       "function": "runGoModGraph",
+      "callee": "safeSpawnSync",
+      "count": 1,
+      "sends": "name",
+      "protection": "Package tool: safeSpawnSync asks the pre-flight of lib/core/packageTools.js before it runs."
+    },
+    {
+      "file": "lib/cli/nativeBom.js",
+      "function": "runGoModWhy",
       "callee": "safeSpawnSync",
       "count": 1,
       "sends": "name",
@@ -450,19 +450,19 @@
     },
     {
       "file": "lib/ecosystems/ecosystems.js",
-      "function": "extractJarArchive",
-      "callee": "cdxgenAgent.get",
-      "count": 1,
-      "sends": "hash",
-      "protection": "Not at strict. mayIdentifyJarBySearch judges the file name, manifest, coordinates and class packages of the jar, and of the jars an aar or hpi carries, unless the search host is trusted."
-    },
-    {
-      "file": "lib/ecosystems/ecosystems.js",
       "function": "fetchRemotePomXml",
       "callee": "pooledDocument",
       "count": 1,
       "sends": "purl",
       "protection": "Identifier of each coordinate, parents included, passed to the gate."
+    },
+    {
+      "file": "lib/ecosystems/ecosystems.js",
+      "function": "findInRepository",
+      "callee": "cdxgenAgent.get",
+      "count": 1,
+      "sends": "purl",
+      "protection": "Only for jars that mayIdentifyJarBySearch lets pass. Each name goes through isWithheld. A name that is not in the public list of artifacts is sent only when package metadata is fetched."
     },
     {
       "file": "lib/ecosystems/ecosystems.js",
@@ -599,6 +599,14 @@
       "count": 1,
       "sends": "repository",
       "protection": "Repository identifier at the gate; callers apply the package level check before passing the URL."
+    },
+    {
+      "file": "lib/ecosystems/ecosystems.js",
+      "function": "searchJar",
+      "callee": "cdxgenAgent.get",
+      "count": 1,
+      "sends": "hash",
+      "protection": "Not at strict. mayIdentifyJarBySearch judges the file name, manifest, coordinates and class packages of the jar, and of the jars an aar or hpi carries, unless the search host is trusted."
     },
     {
       "file": "lib/ecosystems/goLocalVcs.js",
