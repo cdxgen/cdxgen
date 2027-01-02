@@ -1,0 +1,29 @@
+lib/ecosystems/ecosystems.js
+  s_e2efdd49f2b559::t_1a4b89cea9d3f3 134-138,5000-5004
+lib/ecosystems/jarGroup.js
+  s_e2efdd49f2b559::t_0b301559e6fd0f 11,109-113,126,132-184
+lib/ecosystems/jarGroup.poku.js
+  s_e2efdd49f2b559::t_da59308c5ab3d4 24,358-401
+types/lib/ecosystems/ecosystems.d.ts.map
+  s_e2efdd49f2b559::t_4e67658b16d9e4 1
+types/lib/ecosystems/jarGroup.d.ts
+  s_e2efdd49f2b559::t_7d98a652ebaee6 8-28
+types/lib/ecosystems/jarGroup.d.ts.map
+  s_e2efdd49f2b559::t_348c1e6d5b7511 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "a79b84ba63c61f206fe198e46ec93bec03cf2041",
+  "prompts": {},
+  "sessions": {
+    "s_e2efdd49f2b559": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "37b9288b-9568-4149-9642-87554adec5cf",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
