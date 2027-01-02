@@ -1,0 +1,21 @@
+lib/cli/rootfsPackages.poku.js
+  s_e2efdd49f2b559::t_ae5be11aa40474 15-18,42
+lib/ecosystems/jarGroup.poku.js
+  s_e2efdd49f2b559::t_80fa30d42cab98 144-150
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "428a51a288fddb277b07cf605fe21de80c1cad10",
+  "prompts": {},
+  "sessions": {
+    "s_e2efdd49f2b559": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "37b9288b-9568-4149-9642-87554adec5cf",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
