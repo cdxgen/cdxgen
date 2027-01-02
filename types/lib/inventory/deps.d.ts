@@ -222,6 +222,19 @@ export declare function readZipEntryBounded(zip: Object, entryName: string, limi
     read: number;
 }): Promise<Buffer | undefined>;
 /**
+ * Read the coordinates of the libraries whose descriptors are deeper in a jar.
+ * They are read from the archive and not from the directory it was extracted
+ * to, because that directory can hold files of other archives.
+ *
+ * @param {Object} zip An open node-stream-zip async archive.
+ * @returns {Promise<Array<{file: string, properties: Object}>>} Descriptors
+ *   with complete coordinates, in the order of their names
+ */
+export declare function readDeepMavenDescriptors(zip: Object): Promise<Array<{
+    file: string;
+    properties: Object;
+}>>;
+/**
  * The licences a MANIFEST.MF `Bundle-License` value names. The value is a
  * comma-separated list; each item is an SPDX id, a licence name or a URL,
  * optionally followed by `;link=` and `;description=` attributes, and any
