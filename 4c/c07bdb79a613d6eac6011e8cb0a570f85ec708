@@ -1,0 +1,65 @@
+types/lib/inventory/aiModelReferences.d.ts
+  s_9836669cd0d977::t_7d6d74d11e3db9 2-16,25
+  s_9836669cd0d977::t_b550149e4784cc 1
+lib/inventory/opencodeConfig.js
+  s_9836669cd0d977::t_7d6d74d11e3db9 40-57,311,314,316-318,322-325,463-467,469,472-475,477,494,544,557,568
+lib/inventory/agentToolNames.js
+  s_9836669cd0d977::t_7d6d74d11e3db9 53-56
+lib/inventory/agentToolNames.poku.js
+  s_9836669cd0d977::t_7d6d74d11e3db9 20
+lib/inventory/opencodeConfig.poku.js
+  s_9836669cd0d977::t_7d6d74d11e3db9 348-376
+lib/core/yaml.js
+  s_9836669cd0d977::t_7d6d74d11e3db9 32-35,39,41,57-92,96-97,100-102,105,107-114,116-118,194,198,222
+lib/core/yaml.poku.js
+  s_9836669cd0d977::t_7d6d74d11e3db9 138-158
+types/lib/core/yaml.d.ts
+  s_9836669cd0d977::t_7d6d74d11e3db9 32-35
+lib/inventory/communityAiConfigParser.poku.js
+  s_9836669cd0d977::t_1ee4350a8c7a0c 1557-1579,1582,1586
+lib/inventory/aiEmbeddedSource.repo.poku.js
+  s_9836669cd0d977::t_7d6d74d11e3db9 6,157-173,182-187
+  s_9836669cd0d977::t_d621addc882681 188
+types/lib/core/yaml.d.ts.map
+  s_9836669cd0d977::t_f7aff09fa698ad 1
+types/lib/inventory/agentToolNames.d.ts.map
+  s_9836669cd0d977::t_29556832ec0022 1
+types/lib/inventory/aiCatalog.d.ts.map
+  s_9836669cd0d977::t_b3662bb5eda601 1
+types/lib/inventory/aiCollector.d.ts.map
+  s_9836669cd0d977::t_61d073c4d24850 1
+types/lib/inventory/aiEmbeddedSource.d.ts.map
+  s_9836669cd0d977::t_23802eff54861e 1
+types/lib/inventory/aiEndpoints.d.ts.map
+  s_9836669cd0d977::t_8b8a176a1e66a4 1
+types/lib/inventory/aiInventory.d.ts.map
+  s_9836669cd0d977::t_90992c0150b674 1
+types/lib/inventory/aiModelCalls.d.ts.map
+  s_9836669cd0d977::t_a359018ae35787 1
+types/lib/inventory/aiModelReferences.d.ts.map
+  s_9836669cd0d977::t_247ab599c2dfc7 1
+types/lib/inventory/aiProjectImports.d.ts.map
+  s_9836669cd0d977::t_324497c26dc40f 1
+types/lib/inventory/aiSourceStructure.d.ts.map
+  s_9836669cd0d977::t_bc079b18f4c4a3 1
+types/lib/inventory/communityAiConfigParser.d.ts.map
+  s_9836669cd0d977::t_ca2454844b76f0 1
+types/lib/inventory/opencodeConfig.d.ts.map
+  s_9836669cd0d977::t_378f5972e54ecb 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "4cc07bdb79a613d6eac6011e8cb0a570f85ec708",
+  "prompts": {},
+  "sessions": {
+    "s_9836669cd0d977": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "31efb9a7-8739-4d0e-8253-9274b4b9e0df",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
