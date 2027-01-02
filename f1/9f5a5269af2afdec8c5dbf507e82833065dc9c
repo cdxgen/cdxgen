@@ -1,0 +1,35 @@
+lib/ecosystems/cpanInstalled.js
+  s_e2efdd49f2b559::t_90dc3b5ebd31a8 19-20,293,378-384,386
+lib/ecosystems/erlangApplications.js
+  s_e2efdd49f2b559::t_40bcebbe4f6537 23,127,292-306,309-314,319,323-326,328-329,331-339
+lib/ecosystems/installedPackages.js
+  s_e2efdd49f2b559::t_dc87f30c79237d 1-142
+lib/ecosystems/pearRegistry.js
+  s_e2efdd49f2b559::t_948e423899927b 11,13,93,95-116,118-121
+types/lib/ecosystems/cpanInstalled.d.ts.map
+  s_e2efdd49f2b559::t_af69f913d19548 1
+types/lib/ecosystems/erlangApplications.d.ts.map
+  s_e2efdd49f2b559::t_b5d491e123e8a1 1
+types/lib/ecosystems/installedPackages.d.ts
+  s_e2efdd49f2b559::t_1cebb7c1386fa7 1-68
+types/lib/ecosystems/installedPackages.d.ts.map
+  s_e2efdd49f2b559::t_038e16d6df55c5 1
+types/lib/ecosystems/pearRegistry.d.ts.map
+  s_e2efdd49f2b559::t_763c3d032f2331 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "f19f5a5269af2afdec8c5dbf507e82833065dc9c",
+  "prompts": {},
+  "sessions": {
+    "s_e2efdd49f2b559": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "37b9288b-9568-4149-9642-87554adec5cf",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
