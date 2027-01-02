@@ -1,0 +1,25 @@
+lib/inventory/dotnetRuntime.js
+  s_e2efdd49f2b559::t_7be6e36ea661ec 20,413-434,464-465,473,513-528,556-559,628-630,722-743,753,771-778
+lib/inventory/dotnetRuntime.poku.js
+  s_e2efdd49f2b559::t_66d728b0e1513d 737-804
+types/lib/inventory/dotnetRuntime.d.ts
+  s_e2efdd49f2b559::t_1e7f3feb4ee0d1 111-112,115,122-124
+types/lib/inventory/dotnetRuntime.d.ts.map
+  s_e2efdd49f2b559::t_fa9ac0ad6c6c24 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "57caf8abbd2f7d93fd8a17b7c54559141fcf5ef8",
+  "prompts": {},
+  "sessions": {
+    "s_e2efdd49f2b559": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "37b9288b-9568-4149-9642-87554adec5cf",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
