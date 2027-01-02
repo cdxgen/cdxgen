@@ -402,11 +402,11 @@ The collection runs only when `--deep` is passed on the command line, in the con
 A compiled Rust program contains its dependencies, and no package manager has a record of them. With the `image-rust-crates` feature flag, a scan of a container image or an unpacked root file system lists the crates of the Rust programs in it.
 
 ```shell
-pip install "git+https://github.com/owasp-dep-scan/blint"
+pip install blint
 cdxgen -t oci --feature-flags image-rust-crates -o bom.json <image>
 ```
 
-The `IMAGE_RUST_CRATES` environment variable set to `true` is the same switch. [blint](https://github.com/owasp-dep-scan/blint) reads the crates and has to be installed. A version later than 4.2.4 is needed, because 4.2.4 does not say how it knows a crate; until one is released, install blint from its repository as shown. Set `BLINT_CMD` when blint is not on the `PATH`. Without the flag, cdxgen neither looks for Rust programs in an image nor starts blint for them.
+The `IMAGE_RUST_CRATES` environment variable set to `true` is the same switch. [blint](https://github.com/owasp-dep-scan/blint) reads the crates and has to be installed. Set `BLINT_CMD` when blint is not on the `PATH`. Without the flag, cdxgen neither looks for Rust programs in an image nor starts blint for them.
 
 cdxgen searches the programs and native libraries of the image for text that the Rust compiler leaves in them, and hands the ones that have it to a single run of blint. That includes programs that an operating system package installed, as it does for Go programs, and native extensions of Python, Node.js and Ruby packages. blint reads the programs and starts none of them.
 
@@ -416,13 +416,13 @@ There are two ways to know the crates of a program, and the `cdx:cargo:crateList
 | ---------- | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------- |
 | `embedded` | `cargo auditable` wrote the list of crates into the program when it was built                                | At least one program has it in such a list. The confidence is 0.9                      |
 | `partial`  | blint recognised crates by the paths of source files in the program. It has more crates than the BOM lists   | It is known from such paths alone. The confidence is 0.6                              |
-| `unknown`  | The program is at least partly written in Rust, and blint named no crate of it, or could not be run          | Not used                                                                              |
+| `unknown`  | blint named no crate of the program, does not say how it knows them, or could not be run | blint does not say how it knows the crate |
 
 The program depends on the crates that it uses itself. With an embedded list, the crates also depend on each other. The occurrences of a crate are the programs that hold it. Crates that were only used to build a program, and the crates of its own source, are left out. A crate from a git repository or another registry is listed without a purl, and `cdx:cargo:sourceKind` names the kind of source. Crates that came with the standard library have `cdx:cargo:standardLibrary`; a newer Rust version updates those. A crate that the [embedded SBOM](#pep-770-embedded-sboms-python) of a Python wheel names as well is listed once, at the top level.
 
 A program is not found when it was built so that it has neither the list nor any source path, for example with `panic=immediate-abort`, or when it was packed with a tool such as UPX. Removing the symbols alone does not hide it.
 
-The scan takes longer: the search reads every program of the image once, and blint then takes from a few seconds to several minutes, depending on the size of the Rust programs. It is stopped after the time in `CDXGEN_TIMEOUT_MS`, which is 20 minutes by default. Programs larger than 512 MB are left out. When blint is missing, too old, too slow or fails, one warning names the reason and the number of programs whose crates are missing, and the scan goes on.
+The scan takes longer: the search reads every program of the image once, and blint then takes from a few seconds to several minutes, depending on the size of the Rust programs. It is stopped after the time in `CDXGEN_TIMEOUT_MS`, which is 20 minutes by default. Programs larger than 512 MB are left out. When blint is missing, too slow or fails, one warning names the reason and the number of programs whose crates are missing, and the scan goes on.
 
 ## JavaScript bundles
 
