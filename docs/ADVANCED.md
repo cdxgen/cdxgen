@@ -1260,6 +1260,14 @@ Container image and root filesystem scans list the Composer packages inside PHP 
 
 The packages that the PEAR and PECL installers put in an image are read from their registry, the `.reg` files below `.registry` in the PHP library directory. The purl specification has no type for them, so they are `pkg:generic/<channel>/<name>@<version>` components, such as `pkg:generic/pear.php.net/Archive_Tar@1.6.0`, with `cdx:purl:proposedType` = `pear`. Their dependencies are the packages of the same registry that they require.
 
+## Perl and CPAN distributions in container images
+
+Container image and root filesystem scans list the distributions that CPAN clients installed, and read no more than text files for it. Where cpanm left its records (`.meta/<distribution>/install.json` and `MYMETA.json` in the library directory), they give the name, version, author and licence of a distribution and the other distributions it needs. Otherwise, the `.packlist` that every installer writes names a module, and `perllocal.pod` or the `$VERSION` of the module gives the version. The name of the distribution is then derived from the module, so the confidence is 0.8 and no dependencies are known. A distribution whose files are gone, or whose version cannot be read, is left out, and so are the modules that come with Perl.
+
+The purl is `pkg:cpan/<author>/<name>@<version>` when the author is known and `pkg:cpan/<name>@<version>` otherwise. A distribution that an operating system package installed has `cdx:os:installedBy`, as in the other ecosystems.
+
+A `perl` that no package owns, such as `/usr/local/bin/perl` of the Docker Official image, also gets a `platform` component, `pkg:generic/perl@<version>` with a CPE. Its version is read from `Config.pm`, or from `CORE/patchlevel.h`, in the library directory below the same prefix.
+
 ## Erlang applications in container images
 
 Container image and root filesystem scans list the compiled Erlang and Elixir applications they find, such as the plugins of RabbitMQ or the content of a mix release. Each has a resource file `ebin/<name>.app`, from which cdxgen reads the name, the version, the description and the applications it needs, without evaluating the file. Archives with the extension `.ez` are read as well. The applications are `pkg:otp/<name>@<version>` components with dependencies between them. An application is a `pkg:hex` component only when the `hex_metadata.config` of its Hex package lies beside `ebin`, because nothing else in an image says where it came from.

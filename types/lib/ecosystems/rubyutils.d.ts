@@ -489,6 +489,45 @@ export declare function linkInstalledGems(installedGems: Array<{
     dependsOn: string[];
 }>;
 /**
+ * List the gems a root filesystem holds.
+ *
+ * @param {string} rootDir Root filesystem
+ * @returns {{specs: Map<string, boolean>, checkouts: string[]}} The full name
+ *   of each installed gem, with whether it only came with Ruby, and the names
+ *   of the git checkouts Bundler made
+ */
+export declare function listInstalledGems(rootDir: string): {
+    specs: Map<string, boolean>;
+    checkouts: string[];
+};
+/**
+ * Leave out the gems of a lockfile that an image does not hold. Bundler locks
+ * the gems of every group, and an image usually has only those to run the
+ * program. When the bundle is not in the image at all, the lockfile is the only
+ * record of the gems, and everything is kept.
+ *
+ * @param {{pkgList: Object[], dependenciesList: Object[], rootList: string[],
+ *   projectGemRefs: string[]}} locked What parseGemfileLockData() returned
+ * @param {string} lockFile Path of the lockfile
+ * @param {string} rootDir Root filesystem
+ * @param {{specs: Map<string, boolean>, checkouts: string[]}} installed
+ *   listInstalledGems() of it
+ * @returns {{locked: Object, isInstalled: boolean}} The gems to list, and
+ *   whether the bundle is installed
+ */
+export declare function keepInstalledGems(locked: {
+    pkgList: Object[];
+    dependenciesList: Object[];
+    rootList: string[];
+    projectGemRefs: string[];
+}, lockFile: string, rootDir: string, installed: {
+    specs: Map<string, boolean>;
+    checkouts: string[];
+}): {
+    locked: Object;
+    isInstalled: boolean;
+};
+/**
  * Read the Ruby a `.ruby-version` file selects, as rbenv, chruby, rvm, asdf
  * and mise read it: `3.3.6`, `ruby-3.3.6`, `3.3`, `jruby-9.4.8.0`,
  * `truffleruby-24.1.0`, `truffleruby+graalvm-24.1.0`. Only the first word
