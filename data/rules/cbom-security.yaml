@@ -500,7 +500,7 @@
 # that NIST disallows earlier; PQC-006 has the date of each key.
 - id: CBC-005
   name: "Classical-only CA certificate valid past the post-quantum transition"
-  description: "A CA certificate whose key and signature algorithms are both classical, and neither is a row of the shared post-quantum algorithm table (the FIPS 203/204/205 sets and their pre-hash forms, the RFC 10073 composites, and the stateful hash-based signatures HSS/LMS, XMSS and XMSS^MT), stays valid past 2032 (its notValidAfter is 2033-01-01T00:00:00Z or later), after which NIST plans to disallow quantum-vulnerable algorithms (Cryptographic Algorithm Transitions page, December 2026)."
+  description: "A CA certificate whose key and signature algorithms are both classical, and neither is a row of the shared post-quantum algorithm table (the FIPS 203/204/205 sets and their pre-hash forms, the RFC 10073 composites, and the stateful hash-based signatures HSS/LMS, XMSS and XMSS^MT), stays valid past 2032 (its notValidAfter is 2033-01-01T00:00:00Z or later), after which NIST plans to disallow quantum-vulnerable algorithms (Cryptographic Algorithm Transitions page, December 2026). A CA that the system distrusts is left out."
   severity: low
   category: cbom-security
   dry-run-support: full
@@ -510,6 +510,7 @@
       components[
         cryptoProperties.assetType = 'certificate'
         and $prop($, 'cdx:crypto:certRole') in ['root', 'intermediate']
+        and $certificateTrust($) != 'distrusted'
         and $prop($, 'cdx:crypto:publicKeyAlgorithmOid') != null
         and $prop($, 'cdx:crypto:signatureAlgorithmOid') != null
         and $not($quantumResistantOid($prop($, 'cdx:crypto:publicKeyAlgorithmOid')))
@@ -712,11 +713,12 @@
 # host CA directories with cdx:crypto:sourceType ca-store, which CBC-012
 # treats the same way. Each domain names a system location of the coverage
 # table in lib/inventory/rootfsCerts.js: ca-store the directories
-# update-ca-trust(8) and update-ca-certificates(8) maintain, and apt, rpm
-# and apk the repository-keyring rows of the same table with the domains
-# the plugin's deriveTrustDomain gives them today (etc/apt/trusted.gpg.d
-# and usr/share/keyrings, etc/pki/rpm-gpg and
-# usr/share/distribution-gpg-keys, etc/apk/keys). A project's own
+# update-ca-trust(8) and update-ca-certificates(8) maintain, and apt, rpm,
+# apk, pacman, xbps and portage the key directories of these package
+# managers. ca-distrusted names a CA the system distrusts, which is in no
+# rule about trusted or deployed CAs: $certificateTrust decides it for every
+# rule, so that distrust in one place wins over trust in another and a CA
+# that a store only lists is not trusted either. A project's own
 # deploy/ca-certificates or deploy/keyrings directory is a plain
 # directory scan and never counts as a trust store.
 # An OpenSSH certificate is evidence for neither CBC-011 nor CBC-012, because
@@ -732,7 +734,7 @@
 # in a store, so a P-256 CA gets exactly one of the two findings.
 - id: CBC-011
   name: "CA certificate with an ECDSA P-256 key, which Chrome stops trusting on 15 March 2027"
-  description: "Chrome stops trusting certification authority keys that use ECDSA P-256 (secp256r1) on 15 March 2027, and a site whose certificate chains through such a CA gets a full-page interstitial from that date. A CA that sits in a host trust store is reported at low severity by CBC-012; this rule is for a CA a server presents or a bundle ships. A CA counts as deployed, and keeps this severity wherever the trust facts put it, when a tls:// occurrence shows a server presenting the certificate, when a non-CA certificate of the BOM names it as issuer (by authorityKeyId against its subjectKeyId, or by an issuer SPKI hash against the key's SPKI hash, wherever the two files sit), or when the file it came from holds a leaf that names no issuer: that is a chain such as fullchain.pem a server was configured with, not trust-store shipping. A leaf that names another certificate of the BOM does not vouch for a CA of its file that the leaf did not name. ca-store itself is only written for a system CA store location, the directories update-ca-trust(8) and update-ca-certificates(8) maintain, and a trust domain is kept only for such a system location, the repository keyring directories of the same coverage table for apt, rpm and apk; a project directory whose name contains ca-certificates or keyrings is not one."
+  description: "Chrome stops trusting certification authority keys that use ECDSA P-256 (secp256r1) on 15 March 2027, and a site whose certificate chains through such a CA gets a full-page interstitial from that date. A CA that sits in a host trust store is reported at low severity by CBC-012; this rule is for a CA a server presents or a bundle ships. A CA counts as deployed, and keeps this severity wherever the trust facts put it, when a tls:// occurrence shows a server presenting the certificate, when a non-CA certificate of the BOM names it as issuer (by authorityKeyId against its subjectKeyId, or by an issuer SPKI hash against the key's SPKI hash, wherever the two files sit), or when the file it came from holds a leaf that names no issuer: that is a chain such as fullchain.pem a server was configured with, not trust-store shipping. A leaf that names another certificate of the BOM does not vouch for a CA of its file that the leaf did not name. ca-store itself is only written for a system CA store location, the directories update-ca-trust(8) and update-ca-certificates(8) maintain, and a trust domain is kept only for such a system location, the key directories of the package managers in the same coverage table; a project directory whose name contains ca-certificates or keyrings is not one. A CA that the system distrusts is in neither rule, and one that a store lists without trusting it is reported here only when it is deployed."
   severity: high
   category: cbom-security
   dry-run-support: full
@@ -741,6 +743,7 @@
       $distinct(components[
         cryptoProperties.assetType = 'certificate'
         and $not($isOpenSshCertificate($))
+        and $certificateTrust($) != 'distrusted'
         and $prop($, 'cdx:crypto:certRole') = 'leaf'
         and $count(properties[name = 'cdx:crypto:authorityKeyId' or name = 'cdx:crypto:issuerSpkiSha256' or name = 'cdx:crypto:unverifiedIssuerSpkiSha256'].value[$ != null]) = 0
       ].evidence.occurrences.location)
@@ -748,6 +751,7 @@
       $distinct(components[
         cryptoProperties.assetType = 'certificate'
         and $not($isOpenSshCertificate($))
+        and $certificateTrust($) != 'distrusted'
         and $not($prop($, 'cdx:crypto:certRole') in ['root', 'intermediate'])
         and $prop($, 'cdx:crypto:isCA') != 'true'
       ].properties[name = 'cdx:crypto:authorityKeyId'].value[$ != null].$lowercase($))
@@ -755,6 +759,7 @@
       $distinct(components[
         cryptoProperties.assetType = 'certificate'
         and $not($isOpenSshCertificate($))
+        and $certificateTrust($) != 'distrusted'
         and $not($prop($, 'cdx:crypto:certRole') in ['root', 'intermediate'])
         and $prop($, 'cdx:crypto:isCA') != 'true'
       ].properties[name = 'cdx:crypto:issuerSpkiSha256' or name = 'cdx:crypto:unverifiedIssuerSpkiSha256'].value[$ != null].$lowercase($))
@@ -772,6 +777,7 @@
       ]."bom-ref";
       components[
         cryptoProperties.assetType = 'certificate'
+        and $certificateTrust($) != 'distrusted'
         and ($prop($, 'cdx:crypto:certRole') in ['root', 'intermediate'] or $prop($, 'cdx:crypto:isCA') = 'true')
         and (
           cryptoProperties.certificateProperties.subjectPublicKeyRef in $p256
@@ -788,14 +794,7 @@
             or cryptoProperties.certificateProperties.subjectPublicKeyRef in $issuedKeyRefs
             or $exists(cryptoProperties.certificateProperties.relatedCryptographicAssets[type = 'publicKey' and ref in $issuedKeyRefs])
           )
-          or $not(
-            $prop($, 'cdx:crypto:hostStore') != null
-            or (
-              $prop($, 'cdx:crypto:trustDomain') != null
-              and $prop($, 'cdx:crypto:trustDomain') != 'generic'
-            )
-            or $exists(properties[name = 'cdx:crypto:sourceType'].value[$ = 'ca-store'])
-          )
+          or $certificateTrust($) = 'none'
         )
       ]
     )
@@ -815,7 +814,7 @@
 
 - id: CBC-012
   name: "Host trust store holds a CA certificate with an ECDSA P-256 key"
-  description: "A host trust store (a named cdx:crypto:trustDomain such as ca-store, apt, rpm or apk, a cdx:crypto:hostStore entry, or a certificate whose cdx:crypto:sourceType is ca-store, which is how a bundle from the system CA store locations reports when the scan runs without the plugin) contains a CA certificate whose key is ECDSA P-256 (secp256r1), which Chrome stops trusting on 15 March 2027. Each of the named trust domains means a system location, the CA store directories update-ca-trust(8) and update-ca-certificates(8) maintain for ca-store and the repository keyring directories of the same coverage table for apt, rpm and apk, and never a project directory. Shipping the root is not itself a mistake; the finding marks the trust that goes away, and the services that must not chain through it any more. A CA with deployed evidence is what the path-only detection cannot tell from shipping, so CBC-011 reports it at high severity and this rule stays quiet: a tls:// occurrence showing a server presenting the certificate, a non-CA certificate of the BOM naming it as issuer wherever the two files sit, or the file it came from holding a leaf that names no issuer (a deployed chain such as fullchain.pem). A root whose intermediate and leaf are deployed elsewhere keeps the low severity of this rule."
+  description: "A host trust store (a cdx:crypto:trustDomain such as ca-store, apt, rpm or apk, a cdx:crypto:hostStore entry, or a certificate whose cdx:crypto:sourceType is ca-store, which is how a bundle from the system CA store locations reports when the scan runs without the plugin) contains a CA certificate whose key is ECDSA P-256 (secp256r1), which Chrome stops trusting on 15 March 2027. Each of the named trust domains means a system location, the CA store directories update-ca-trust(8) and update-ca-certificates(8) maintain for ca-store and the key directories of the package managers in the same coverage table, and never a project directory. A CA that the system distrusts (cdx:crypto:trustDomain ca-distrusted, cdx:crypto:sourceType ca-blocklist, or a reject list that leaves no purpose) is not trusted, whichever other store holds it, and neither is one a store only lists (ca-deselected). Shipping the root is not itself a mistake; the finding marks the trust that goes away, and the services that must not chain through it any more. A CA with deployed evidence is what the path-only detection cannot tell from shipping, so CBC-011 reports it at high severity and this rule stays quiet: a tls:// occurrence showing a server presenting the certificate, a non-CA certificate of the BOM naming it as issuer wherever the two files sit, or the file it came from holding a leaf that names no issuer (a deployed chain such as fullchain.pem). A root whose intermediate and leaf are deployed elsewhere keeps the low severity of this rule."
   severity: low
   category: cbom-security
   dry-run-support: full
@@ -824,6 +823,7 @@
       $distinct(components[
         cryptoProperties.assetType = 'certificate'
         and $not($isOpenSshCertificate($))
+        and $certificateTrust($) != 'distrusted'
         and $prop($, 'cdx:crypto:certRole') = 'leaf'
         and $count(properties[name = 'cdx:crypto:authorityKeyId' or name = 'cdx:crypto:issuerSpkiSha256' or name = 'cdx:crypto:unverifiedIssuerSpkiSha256'].value[$ != null]) = 0
       ].evidence.occurrences.location)
@@ -831,6 +831,7 @@
       $distinct(components[
         cryptoProperties.assetType = 'certificate'
         and $not($isOpenSshCertificate($))
+        and $certificateTrust($) != 'distrusted'
         and $not($prop($, 'cdx:crypto:certRole') in ['root', 'intermediate'])
         and $prop($, 'cdx:crypto:isCA') != 'true'
       ].properties[name = 'cdx:crypto:authorityKeyId'].value[$ != null].$lowercase($))
@@ -838,6 +839,7 @@
       $distinct(components[
         cryptoProperties.assetType = 'certificate'
         and $not($isOpenSshCertificate($))
+        and $certificateTrust($) != 'distrusted'
         and $not($prop($, 'cdx:crypto:certRole') in ['root', 'intermediate'])
         and $prop($, 'cdx:crypto:isCA') != 'true'
       ].properties[name = 'cdx:crypto:issuerSpkiSha256' or name = 'cdx:crypto:unverifiedIssuerSpkiSha256'].value[$ != null].$lowercase($))
@@ -871,14 +873,7 @@
             or cryptoProperties.certificateProperties.subjectPublicKeyRef in $issuedKeyRefs
             or $exists(cryptoProperties.certificateProperties.relatedCryptographicAssets[type = 'publicKey' and ref in $issuedKeyRefs])
           )
-          and (
-            $prop($, 'cdx:crypto:hostStore') != null
-            or (
-              $prop($, 'cdx:crypto:trustDomain') != null
-              and $prop($, 'cdx:crypto:trustDomain') != 'generic'
-            )
-            or $exists(properties[name = 'cdx:crypto:sourceType'].value[$ = 'ca-store'])
-          )
+          and $certificateTrust($) = 'trusted'
         )
       ]
     )
@@ -923,6 +918,7 @@
       components[
         cryptoProperties.assetType = 'certificate'
         and $not($isOpenSshCertificate($))
+        and $certificateTrust($) != 'distrusted'
         and $not($prop($, 'cdx:crypto:certRole') in ['root', 'intermediate'])
         and $prop($, 'cdx:crypto:isCA') != 'true'
         and (

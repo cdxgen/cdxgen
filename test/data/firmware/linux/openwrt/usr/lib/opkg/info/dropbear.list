@@ -1,0 +1,6 @@
+/lib/preinit/99_10_failsafe_dropbear
+/usr/bin/dbclient
+/etc/init.d/dropbear
+/usr/bin/dropbearkey
+/etc/config/dropbear
+/usr/sbin/dropbear

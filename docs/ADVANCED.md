@@ -311,6 +311,10 @@ npm packages can ship Go files that are no part of the module around them. `aws-
 
 `go list` answers for the GOOS, GOARCH and build tags of the host that runs the scan, so one commit can give different components on Linux and on macOS. A dependency that only a `linux` file imports is absent from a scan made on macOS. When `go list` matches no package of a module, that module is read from its `go.mod` and `go mod graph` too. This happens when only the manifests were checked out, and when every Go file is excluded for the host, for example by a `//go:build windows` line on Linux or by `import "C"` with `CGO_ENABLED=0`. In the second case cdxgen prints a warning that names the module, because the components can include modules this host does not build. Set `GOOS`, `GOARCH`, `CGO_ENABLED` or `GOFLAGS=-tags=...` to scan for another target.
 
+A project with a `vendor` directory also keeps the modules that `vendor/modules.txt` names and `go list` does not. Tests, other platforms or unset build tags use them, or nothing does, so they are scoped `optional` and `--required-only` leaves them out. When `go list` cannot answer, and with the `go-mod-only` feature flag, the scopes come from `go.mod`: a direct requirement is `required` and an `// indirect` one is `optional`. A direct requirement for which `vendor/modules.txt` lists no package is `optional` too, because nothing in the project imports it on any platform.
+
+Build settings narrow that list. When `GOFLAGS`, from the environment or from `go env -w`, holds `-tags`, `-overlay` or `-modfile`, or one of the `--golem-*` build settings is given, the vendored modules that `go list` does not name are left out, because the settings describe one build. `-mod` in `GOFLAGS` does not narrow the list, because it selects no packages and CI images often set `-mod=vendor` for every command; `--golem-mod` does. If `go list` fails for the vendored module, all of its vendored modules stay. `GOOS`, `GOARCH`, `CGO_ENABLED` and `GOEXPERIMENT` from the environment do not narrow the list: they select the platform or the toolchain, CI images often set them for every command, and the modules of the other platforms stay as `optional` components. Use `--required-only` to leave them out, or `--golem-goexperiment` to describe the build of an experiment.
+
 For components that depend on the repository alone, use the `go-mod-only` feature flag:
 
 ```shell
@@ -361,7 +365,7 @@ With `--deep`, cdxgen also reads the programs and archives that installed npm pa
 | Rust program                   | The crates that `cargo auditable` recorded. Without that record, the crates whose source paths are in the program. A crate from a git repository or another registry has no purl, since the program does not name its source |
 | Any other program              | The .NET runtime, and libraries such as OpenSSL or zlib that leave their version in the program |
 | `*.deps.json`                  | The NuGet packages of a .NET program, and the .NET runtime when it is shipped with it. The one inside a single-file program is read as well |
-| `.jar`, `.war` or `.ear`       | The Maven package, the libraries folded into it, and the archives in `BOOT-INF/lib` and `WEB-INF/lib` |
+| `.jar`, `.war` or `.ear`       | The Maven package, the libraries folded into it, and the jars inside it |
 | `*.cdx.json` or `bom.json`     | The software components the CycloneDX document lists |
 
 ```shell
@@ -392,6 +396,33 @@ The coordinates of a Java archive without a Maven descriptor come from its manif
 The work is bounded: cdxgen visits up to 500,000 directories below the `node_modules` directories and reads files of up to 4 GB together. When one of these bounds is reached, a warning says that components are missing. blint reads one program at a time. Most take a second or two, but one of 100 MB can take most of a minute and more than 1 GB of memory. A program larger than 256 MB, or one that takes longer than two minutes, is left out, and after ten minutes no more programs are read. The warning about unread programs names the reason. A file that cannot be read costs only its own components, and `CDXGEN_DEBUG_MODE=debug` names it.
 
 The collection runs only when `--deep` is passed on the command line, in the config file, in `CDXGEN_DEEP` or as the `deep` parameter of a server request. Options that switch deep mode on themselves, such as `--evidence`, `--profile appsec`, `cbom` and `saasbom`, do not start it. `--bundled-components` starts it without a deep scan, and `--no-bundled-components` keeps it off in one.
+
+## Rust programs in images
+
+A compiled Rust program contains its dependencies, and no package manager has a record of them. With the `image-rust-crates` feature flag, a scan of a container image or an unpacked root file system lists the crates of the Rust programs in it.
+
+```shell
+pip install blint
+cdxgen -t oci --feature-flags image-rust-crates -o bom.json <image>
+```
+
+The `IMAGE_RUST_CRATES` environment variable set to `true` is the same switch. [blint](https://github.com/owasp-dep-scan/blint) reads the crates and has to be installed. Set `BLINT_CMD` when blint is not on the `PATH`. Without the flag, cdxgen neither looks for Rust programs in an image nor starts blint for them.
+
+cdxgen searches the programs and native libraries of the image for text that the Rust compiler leaves in them, and hands the ones that have it to a single run of blint. That includes programs that an operating system package installed, as it does for Go programs, and native extensions of Python, Node.js and Ruby packages. blint reads the programs and starts none of them.
+
+There are two ways to know the crates of a program, and the `cdx:cargo:crateList` property on the file component of the program and on each crate tells them apart:
+
+| Value      | On a program                                                                                                 | On a crate                                                                            |
+| ---------- | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------- |
+| `embedded` | `cargo auditable` wrote the list of crates into the program when it was built                                | At least one program has it in such a list. The confidence is 0.9                      |
+| `partial`  | blint recognised crates by the paths of source files in the program. It has more crates than the BOM lists   | It is known from such paths alone. The confidence is 0.6                              |
+| `unknown`  | blint named no crate of the program, does not say how it knows them, or could not be run | blint does not say how it knows the crate |
+
+The program depends on the crates that it uses itself. With an embedded list, the crates also depend on each other. The occurrences of a crate are the programs that hold it. Crates that were only used to build a program, and the crates of its own source, are left out. A crate from a git repository or another registry is listed without a purl, and `cdx:cargo:sourceKind` names the kind of source. Crates that came with the standard library have `cdx:cargo:standardLibrary`; a newer Rust version updates those. A crate that the [embedded SBOM](#pep-770-embedded-sboms-python) of a Python wheel names as well is listed once, at the top level.
+
+A program is not found when it was built so that it has neither the list nor any source path, for example with `panic=immediate-abort`, or when it was packed with a tool such as UPX. Removing the symbols alone does not hide it. A Go program with a linked Rust library is read only when the library names a crate: reading a large one takes minutes, and only the Rust standard library would be listed.
+
+The scan takes longer: the search reads every program of the image once, and blint then takes from a few seconds to several minutes, depending on the size of the Rust programs. It is stopped after the time in `CDXGEN_TIMEOUT_MS`, which is 20 minutes by default. Programs larger than 512 MB are left out. When blint is missing, too slow or fails, one warning names the reason and the number of programs whose crates are missing, and the scan goes on.
 
 ## JavaScript bundles
 
@@ -1210,6 +1241,7 @@ Maven Central answers heavy consumers with HTTP 429 and keeps an IP blocked for 
 - A jar also carries its own metadata: the `pom.xml` under `META-INF/maven` inside it, chosen by the `pom.properties` that matches the jar's own coordinates even in a shaded jar, and the `Bundle-License` the MANIFEST names. Both are read in the local phase, before any remote POM, and a licence the package already has always wins.
 - License enrichment fetches POMs remotely only with `FETCH_LICENSE=true`, and never for snapshots or the project's own modules.
 - A Maven reactor is resolved once, from its aggregator: the recursive `dependency:tree` writes one tree per module, and a member `pom.xml` whose tree came back is not run again. Poms outside the reactor, and every pom after a failed aggregator run, still run on their own.
+- The search for jars by their SHA-1 is throttled soon. While it is paused, cdxgen asks deps.dev, which knows the files of Maven Central by their SHA-1 too. Only the checksum is sent.
 - After the first 429, cdxgen stops contacting that host for ten minutes, or for as long as `Retry-After` asks, and prints one warning. The jar hash search on central.sonatype.com treats a throttled client the same way: that host answers an over-eager consumer with HTTP 404 and a `Retry-After` header, so a 404 that carries `Retry-After` opens the same circuit as a 429, while a 404 without the header stays a genuine miss. Only the `Retry-After` header turns a 404 into a throttle; rate-limit reset headers that some hosts send with every answer never do.
 - The build tools are stopped as well. When Maven, Gradle or sbt reports an HTTP 429 from its repository, cdxgen runs no further resolution with that tool in the scan: no text-format `dependency:tree` retry, no parent `-N` retry, no Maven run for the remaining pom files, no `copy-dependencies`, no further Gradle task or properties round, no per-subproject sbt retry and no further sbt build. The direct dependencies each remaining `pom.xml` declares are still parsed. Mill and scala-cli resolve in one run, which is reported the same way. In every case one warning names the setting that moves that tool to a mirror: a `<mirror>` in the Maven `settings.xml` or `MVNW_REPOURL` for the wrapper, a repository in a Gradle init script, `~/.sbt/repositories` with `-Dsbt.override.build.repos=true` for sbt, or Coursier's `mirror.properties` with `central.from` and `central.to` for Mill and scala-cli, where several `from` URLs are separated by semicolons. The finding is recorded under the `build.rate-limited` remediation, and a 429 is never read as a missing artifact.
 
@@ -1219,7 +1251,7 @@ When enrichment needs the network and Central is limiting you, point cdxgen at a
 export MAVEN_CENTRAL_URL=https://maven-central.storage-download.googleapis.com/maven2/
 export MVN_ARGS="-o"            # Maven resolves from ~/.m2 only
 export GRADLE_ARGS="--offline"  # Gradle resolves from its cache only
-export SEARCH_MAVEN_ORG=false   # skip the jar hash search on central.sonatype.com
+export SEARCH_MAVEN_ORG=false   # skip the jar lookups on Maven Central and deps.dev
 cdxgen -t java -o bom.json .
 ```
 
@@ -1248,7 +1280,62 @@ The affected components keep the metadata found in lockfiles, manifests and loca
 
 ## Published .NET applications in container images
 
-Container image and root filesystem scans read the `<app>.deps.json` that `dotnet publish` writes beside a .NET application and list the NuGet packages it ships as `pkg:nuget` components. A self-contained application also gets a `platform` component for each .NET runtime pack it carries. A package for which `deps.json` lists no files is left out, because the runtime replaced its files and the image does not contain them. When a class library's `deps.json` in the same folder names another version of a package, the version the application lists is kept. An application published as a single file (`PublishSingleFile`) keeps `deps.json` inside the executable. cdxgen reads it from there, without running the program, and gives the path of the executable as the location of the packages. This covers Linux, Windows and macOS programs built for .NET Core 3.0 and later, wherever they are in the image. A program compiled with Native AOT, one published without a `deps.json`, and a macOS universal binary list no packages. When the `deps.json` of an application cannot be read, `CDXGEN_DEBUG_MODE=debug` names the file and the reason.
+Container image and root filesystem scans read the `<app>.deps.json` that `dotnet publish` writes beside a .NET application and list the NuGet packages it ships as `pkg:nuget` components. A self-contained application also gets a `platform` component for each .NET runtime pack it carries. A package for which `deps.json` lists no files is left out, because the runtime replaced its files and the image does not contain them. So is one whose files are not beside the `deps.json`. The dependencies that `deps.json` states between the remaining packages are kept. The tools of the .NET SDK, such as MSBuild and `dotnet format`, are published applications too, so an image with the SDK lists the packages that they ship. When a class library's `deps.json` in the same folder names another version of a package, the version the application lists is kept. An application published as a single file (`PublishSingleFile`) keeps `deps.json` inside the executable. cdxgen reads it from there, without running the program, and gives the path of the executable as the location of the packages. This covers Linux, Windows and macOS programs built for .NET Core 3.0 and later, wherever they are in the image. A program compiled with Native AOT, one published without a `deps.json`, and a macOS universal binary list no packages. When the `deps.json` of an application cannot be read, `CDXGEN_DEBUG_MODE=debug` names the file and the reason.
+
+## PHP archives and PEAR packages in container images
+
+Container image and root filesystem scans list the Composer packages inside PHP archives, such as `composer.phar`, PHPUnit and PHPStan. These are files with the extension `.phar`, and PHP archives without an extension in a `bin` or `sbin` directory. cdxgen reads their table of contents and a few files that describe the packages, and runs no PHP. The packages come from Composer's `installed.json`. An archive without it can have an `installed.php`, which states no licences and no dependencies, or the `composer.lock` and `manifest.txt` that PHPUnit puts in its archives. A package whose files are not in the archive is left out. The program itself is a component of the type `application`. Archives in the phar, tar and zip formats are read, with single files compressed by deflate. An archive that is compressed as a whole, or with bzip2, is not read.
+
+The packages that the PEAR and PECL installers put in an image are read from their registry, the `.reg` files below `.registry` in the PHP library directory. The purl specification has no type for them, so they are `pkg:generic/<channel>/<name>@<version>` components, such as `pkg:generic/pear.php.net/Archive_Tar@1.6.0`, with `cdx:purl:proposedType` = `pear`. Their dependencies are the packages of the same registry that they require.
+
+## Lockfiles and build files in container images
+
+An image often holds files that name packages it does not contain. In container image and root filesystem scans, cdxgen leaves out the manifests, lockfiles and build files inside an installed package, for example the `pom.xml` of a gem or the `go.mod` of an npm package, because they describe how that package was developed.
+
+A `Gemfile.lock` lists the gems of every Bundler group, including test tools. When at least a quarter of its gems are installed in the image, only those that are there are listed, together with gems that the lockfile takes from git or from a directory of the project. When the bundle is not in the image, the lockfile is the only record of it and all its gems are listed.
+
+## Perl and CPAN distributions in container images
+
+Container image and root filesystem scans list the distributions that CPAN clients installed, and read no more than text files for it. Where cpanm left its records (`.meta/<distribution>/install.json` and `MYMETA.json` in the library directory), they give the name, version, author and licence of a distribution and the other distributions it needs. Otherwise, the `.packlist` that every installer writes names a module, and `perllocal.pod` or the `$VERSION` of the module gives the version. The name of the distribution is then derived from the module, so the confidence is 0.8 and no dependencies are known. A distribution whose files are gone, or whose version cannot be read, is left out, and so are the modules that come with Perl.
+
+The purl is `pkg:cpan/<author>/<name>@<version>` when the author is known and `pkg:cpan/<name>@<version>` otherwise. A distribution that an operating system package installed has `cdx:os:installedBy`, as in the other ecosystems.
+
+A `perl` that no package owns, such as `/usr/local/bin/perl` of the Docker Official image, also gets a `platform` component, `pkg:generic/perl@<version>` with a CPE. Its version is read from `Config.pm`, or from `CORE/patchlevel.h`, in the library directory below the same prefix.
+
+PHP extensions that were compiled without the PECL installer have no entry in the registry, and nothing beside them states a version. They are listed as `file` components with their path and hashes, for example `pkg:generic/apcu.so#usr/local/lib/php/extensions/no-debug-non-zts-20250925/apcu.so`. This applies to `/usr/local` and `/opt` too, and `CDXGEN_MAX_UNPACKAGED_FILES` does not limit it. An extension that the registry names is listed as its package only.
+
+## Python packages inside wheels
+
+Distributions keep wheels of pip and setuptools, for example below `/usr/share/python-wheels` or in `ensurepip/_bundled`, from which Python fills new virtual environments. These wheels hold copies of other packages in a `_vendor` directory, such as urllib3 in pip. Scans of images, root filesystems and projects with several parts list the wheel and the copies, like those of an installed pip or setuptools. The versions come from `vendor.txt` or from the metadata of each copy, and a copy whose files are not in the wheel is left out. The evidence of each component names the wheel and the file inside it. Nothing is extracted or run.
+
+## Erlang applications in container images
+
+Container image and root filesystem scans list the compiled Erlang and Elixir applications they find, such as the plugins of RabbitMQ or the content of a mix release. Each has a resource file `ebin/<name>.app`, from which cdxgen reads the name, the version, the description and the applications it needs, without evaluating the file. The applications are `pkg:otp/<name>@<version>` components with dependencies between them. An application is a `pkg:hex` component only when the `hex_metadata.config` of its Hex package lies beside `ebin`, because nothing else in an image says where it came from. Applications inside `.ez` archives and inside escripts, such as `rabbitmqctl` and `rebar3`, are read from the archive, and the path of the archive is their occurrence. An escript is found in directories named `bin`, `sbin`, `escript` or `escripts`, or by the extension `.escript`.
+
+The applications of Erlang/OTP itself are listed one by one, since each has its own version and advisories name them, for example `pkg:otp/ssh`. An installation with a `releases/<major>/OTP_VERSION` file also becomes the platform component `pkg:generic/erlang@<version>`, which depends on the applications in its `lib` directory.
+
+## Language runtimes and package stores in container images
+
+Many images build the runtime of a language from source or unpack it below `/usr/local` or `/opt`, where no operating system package owns it. Container image and root filesystem scans list such a runtime as a `platform` component, for example `pkg:generic/python@3.13.18`, with a CPE where the NVD has a product for it. Besides PHP, Node.js, Ruby and Perl, this covers Python, PyPy, Deno, Bun, Lua, LuaJIT, R, Julia and Dart. The version is read from a file of the installation, such as `patchlevel.h` in the headers of Python, or from a string in the executable, and is never found by running it. Installations of pyenv, uv and similar tools count as well. A virtual environment adds no runtime of its own, and neither does a runtime that an operating system package owns. When the version cannot be read with certainty, there is no component.
+
+The packages that were installed for these languages are listed from the records of their package managers, with the licence and the dependencies between them when the records state these:
+
+| Packages                | Read from                                                                       | purl type  |
+| ----------------------- | ------------------------------------------------------------------------------- | ---------- |
+| R libraries             | `DESCRIPTION` of each built package, without the base packages of R             | `cran`     |
+| LuaRocks trees          | `rocks-5.x/<name>/<version>/rock_manifest` and the rockspec beside it           | `luarocks` |
+| Julia depots            | `packages/<name>/<slug>/Project.toml`                                           | `julia`    |
+| pub cache of Dart       | `hosted/pub.dev/<name>-<version>/pubspec.yaml`                                  | `pub`      |
+| Haskell                 | `package.conf.d` of GHC and `package.db` of the store of cabal                  | `hackage`  |
+| opam switches           | `.opam-switch/switch-state` and the opam file of each installed package         | `opam`     |
+| npm packages of Deno    | `npm/registry.npmjs.org/<name>/<version>/package.json` in the cache of Deno     | `npm`      |
+| ROS 1 and ROS 2         | `share/<name>/package.xml` of an installation, such as `/opt/ros/jazzy`         | `generic`  |
+
+Only packages whose files are in the image are listed, not those that an environment or a lockfile merely declares. The libraries that come with GHC have versions of their own and are listed as dependencies of the platform component `pkg:generic/ghc@<version>`. Packages of opam without a source, such as `base-unix` and `conf-gmp`, only stand for a choice or for something the system has, and are left out.
+
+The purl specification has no type for ROS, so its packages are listed as `pkg:generic/ros/<name>@<version>` with the property `cdx:purl:proposedType=ros`. Vulnerability databases do not know these purls. The dependencies are those that a package needs when it runs, and a `package.xml` in a source tree is not read.
+
+An application that is only named after the directory it was found in and states no version is not listed in an image scan. Its dependencies are those of the image.
 
 ## Nydus - next-generation container image
 

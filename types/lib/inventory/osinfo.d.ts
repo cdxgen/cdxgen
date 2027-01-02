@@ -119,6 +119,11 @@ export declare const OS_DISTRO_ALIAS: {
  * publish (AppThreat vuln-list `amazon`): the os-release ID is `amzn` and
  * trivy emits `amazon`, and the previous `amazonlinux` mapping here matched
  * neither, so live-host Amazon Linux purls matched nothing at all.
+ *
+ * Red Hat Hardened Images have the os-release ID `hummingbird`. Red Hat
+ * publishes the advisories for their packages as `pkg:rpm/redhat/<name>` with
+ * `distro=hummingbird-<VERSION_ID>`. The ID is therefore not in
+ * OS_DISTRO_QUALIFIER_ALIAS: the qualifier tells the packages from RHEL's.
  */
 export declare const OS_NAMESPACE_ALIAS: {
     alma: string;
@@ -126,6 +131,7 @@ export declare const OS_NAMESPACE_ALIAS: {
     amzn: string;
     azurelinux: string;
     "cbl-mariner": string;
+    hummingbird: string;
     mariner: string;
     ol: string;
     "opensuse-leap": string;

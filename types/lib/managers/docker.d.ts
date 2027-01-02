@@ -1,5 +1,6 @@
 import "../core/directoryOrder.js";
 import { Buffer } from "node:buffer";
+import { LayerFiles } from "./imageFiles.js";
 /** True when the current operating system is Windows. */
 export declare const isWin: boolean;
 /**
@@ -133,8 +134,13 @@ export declare const parseImageName: (fullImageName: any) => {
 export declare const getContainerCliCmd: () => string;
 /**
  * Method to get image to the local registry by pulling from the remote if required
+ *
+ * @param {string} fullImageName Image reference
+ * @param {string} [platform] Platform to pull when the image is not there yet,
+ *   such as `linux/amd64`. Defaults to the one the container engine chooses
+ * @returns {Promise<Object|undefined>} Inspect data of the image
  */
-export declare const getImage: (fullImageName: any) => Promise<any>;
+export declare const getImage: (fullImageName: string, platform?: string) => Promise<Object | undefined>;
 export type TarReadEntryLike = {
     path: string;
 };
@@ -229,6 +235,31 @@ export declare const scanLayerFileModes: (layerPath: string, budget?: ExtractBud
  * @returns {Promise<Map<string, number>>} Special mode bits by in-image path, empty when any layer is unreadable to the scanner
  */
 export declare const collectLayerFileModes: (layerPaths: string[], budget?: ExtractBudget) => Promise<Map<string, number>>;
+export type LayerTreeFacts = {
+    /**
+     * Symbolic links among the
+     * documentation directories and copyright files, link path to target
+     */
+    docLinks: Map<string, string>;
+    /**
+     * On a file system
+     * that ignores case, the path of every file by its case-folded form
+     */
+    pathsByFoldedName: Map<string, string> | undefined;
+    /**
+     *   Digests of the files that share one place on such a file system, keyed by
+     *   in-image path such as `/usr/bin/demo`. Undefined means not known.
+     */
+    fileDigests: Map<string, {
+        md5: string;
+        sha1: string;
+        sha256: string;
+    } | undefined>;
+    /**
+     * Files that are not extracted
+     */
+    layerFiles: LayerFiles;
+};
 /**
  * Parse a Docker/containerd manifest file and extract all image layers into a
  * single merged directory. Resolves the last layer's config to determine the
@@ -243,12 +274,13 @@ export declare const collectLayerFileModes: (layerPaths: string[], budget?: Extr
  * @param {ExtractBudget} [budget] Budget of the archive the image was
  *   unpacked from, shared by its layers. Defaults to one derived from the
  *   size of the layers in `tempDir`
+ * @param {Object} [platform] Platform to take from an archive that holds several
  * @returns {Promise<Object>} Export data object containing `manifest`,
  *   `allLayersDir`, `allLayersExplodedDir`, `lastLayerConfig`,
  *   `lastWorkingDir`, `binPaths`, `fileCapabilities`, `fileModes`, and
  *   `pkgPathList`
  */
-export declare const extractFromManifest: (manifestFile: string, localData: Object, tempDir: string, allLayersExplodedDir: string, options: Object, budget?: ExtractBudget) => Promise<Object>;
+export declare const extractFromManifest: (manifestFile: string, localData: Object, tempDir: string, allLayersExplodedDir: string, options: Object, budget?: ExtractBudget, platform?: Object) => Promise<Object>;
 /**
  * A hint for an image the engine could not export: an image pulled for
  * another platform than the host's, such as `docker pull --platform
@@ -265,7 +297,7 @@ export declare function containerExportHint(localData: Object | undefined, image
  * Method to export a container image by using the export feature in docker or podman service.
  * Returns the location of the layers with additional packages related metadata
  */
-export declare const exportImage: (fullImageName: any, options: any) => Promise<any>;
+export declare const exportImage: (fullImageName: any, options: any) => Promise<Object | undefined>;
 /**
  * The gem directories an image's environment names in GEM_HOME, GEM_PATH and
  * BUNDLE_PATH. Only absolute paths without `..` segments are kept, so an image

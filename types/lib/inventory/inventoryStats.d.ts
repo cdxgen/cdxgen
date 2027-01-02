@@ -10,16 +10,20 @@ export declare function getPropertyValue(propertiesOrObject: Object[] | Object, 
  * Filter components down to unpackaged executable file components.
  *
  * @param {Object[]} [components=[]] CycloneDX components
+ * @param {Object[]} [dependencies=[]] CycloneDX dependencies of the same BOM
  * @returns {Object[]} File components flagged `internal:is_executable=true`
+ *   that no package provides
  */
-export declare function getUnpackagedExecutableComponents(components?: Object[]): Object[];
+export declare function getUnpackagedExecutableComponents(components?: Object[], dependencies?: Object[]): Object[];
 /**
  * Filter components down to unpackaged shared-library file components.
  *
  * @param {Object[]} [components=[]] CycloneDX components
+ * @param {Object[]} [dependencies=[]] CycloneDX dependencies of the same BOM
  * @returns {Object[]} File components flagged `internal:is_shared_library=true`
+ *   that no package provides
  */
-export declare function getUnpackagedSharedLibraryComponents(components?: Object[]): Object[];
+export declare function getUnpackagedSharedLibraryComponents(components?: Object[], dependencies?: Object[]): Object[];
 /**
  * Filter components down to source-derived (js-ast) cryptographic-asset components.
  *
@@ -31,9 +35,10 @@ export declare function getSourceDerivedCryptoComponents(components?: Object[]):
  * Compute counts and lists of unpackaged executables and shared libraries.
  *
  * @param {Object[]} [components=[]] CycloneDX components
+ * @param {Object[]} [dependencies=[]] CycloneDX dependencies of the same BOM
  * @returns {{unpackagedExecutables: Object[], unpackagedSharedLibraries: Object[], unpackagedExecutableCount: number, unpackagedSharedLibraryCount: number}} Container file inventory stats
  */
-export declare function getContainerFileInventoryStats(components?: Object[]): {
+export declare function getContainerFileInventoryStats(components?: Object[], dependencies?: Object[]): {
     unpackagedExecutables: Object[];
     unpackagedSharedLibraries: Object[];
     unpackagedExecutableCount: number;

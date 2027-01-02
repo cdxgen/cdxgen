@@ -458,10 +458,19 @@ export declare function satisfiesRubyRequirements(version: string, requirements:
 export declare function installedGemHome(gemspecFile: string): string | undefined;
 /**
  * Link installed gems to their runtime dependencies. An edge is added only
- * when exactly one gem installed in the same gem home satisfies the
- * requirement. Nothing is resolved across homes and no component is added.
+ * when exactly one installed gem satisfies the requirement, and no component is
+ * added.
  *
- * @param {Array<{home: string, name: string, version: (string|undefined),
+ * The gem home of the gem itself comes first. RubyGems also finds the gems that
+ * are installed with the interpreter, its default gems in any case, so a
+ * dependency that the home does not satisfy is looked for there. The homes of an
+ * interpreter are those with default gems. With several, a home such as
+ * `vendor/bundle/ruby/3.4.0` names the one it is for. A gem of the interpreter
+ * can lack a dependency that is installed only in the home for it, as irb in the
+ * JRuby of Logstash lacks reline, and is linked there when there is one such
+ * home and Bundler named it after a version of Ruby. No other home is searched, since nothing says that a program uses both.
+ *
+ * @param {Array<{home: string, isDefault: (boolean|undefined), name: string, version: (string|undefined),
  *   ref: string, dependencies: Array<{name: string, requirements:
  *   (string[]|undefined)}>}>} installedGems One entry per installed gemspec
  * @returns {Array<{ref: string, dependsOn: string[]}>} Dependency entries of
@@ -469,6 +478,7 @@ export declare function installedGemHome(gemspecFile: string): string | undefine
  */
 export declare function linkInstalledGems(installedGems: Array<{
     home: string;
+    isDefault: (boolean | undefined);
     name: string;
     version: (string | undefined);
     ref: string;
@@ -480,6 +490,46 @@ export declare function linkInstalledGems(installedGems: Array<{
     ref: string;
     dependsOn: string[];
 }>;
+/**
+ * List the gems a root filesystem holds.
+ *
+ * @param {string} rootDir Root filesystem
+ * @returns {{specs: Map<string, boolean>, checkouts: string[]}} The full name
+ *   of each installed gem, with whether it only came with Ruby, and the names
+ *   of the git checkouts Bundler made
+ */
+export declare function listInstalledGems(rootDir: string): {
+    specs: Map<string, boolean>;
+    checkouts: string[];
+};
+/**
+ * Leave out the gems of a lockfile that an image does not hold. Bundler locks
+ * the gems of every group, and an image usually has only those to run the
+ * program.
+ *
+ * @param {{pkgList: Object[], dependenciesList: Object[], rootList: string[],
+ *   projectGemRefs: string[]}} locked What parseGemfileLockData() returned
+ * @param {string} lockFile Path of the lockfile
+ * @param {string} rootDir Root filesystem
+ * @param {{specs: Map<string, boolean>, checkouts: string[]}} installed
+ *   listInstalledGems() of it
+ * @param {boolean} installedOnly When false, everything is kept of a lockfile
+ *   whose bundle is not in the image at all
+ * @returns {{locked: Object, isInstalled: boolean}} The gems to list, and
+ *   whether the bundle is installed
+ */
+export declare function keepInstalledGems(locked: {
+    pkgList: Object[];
+    dependenciesList: Object[];
+    rootList: string[];
+    projectGemRefs: string[];
+}, lockFile: string, rootDir: string, installed: {
+    specs: Map<string, boolean>;
+    checkouts: string[];
+}, installedOnly?: boolean): {
+    locked: Object;
+    isInstalled: boolean;
+};
 /**
  * Read the Ruby a `.ruby-version` file selects, as rbenv, chruby, rvm, asdf
  * and mise read it: `3.3.6`, `ruby-3.3.6`, `3.3`, `jruby-9.4.8.0`,

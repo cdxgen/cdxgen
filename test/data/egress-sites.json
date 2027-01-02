@@ -186,22 +186,6 @@
     },
     {
       "file": "lib/cli/nativeBom.js",
-      "function": "createClojureBom",
-      "callee": "safeSpawnSync",
-      "count": 2,
-      "sends": "name",
-      "protection": "Package tool: safeSpawnSync asks the pre-flight of lib/core/packageTools.js before it runs."
-    },
-    {
-      "file": "lib/cli/nativeBom.js",
-      "function": "createGoBom",
-      "callee": "safeSpawnSync",
-      "count": 1,
-      "sends": "name",
-      "protection": "Package tool: safeSpawnSync asks the pre-flight of lib/core/packageTools.js before it runs."
-    },
-    {
-      "file": "lib/cli/nativeBom.js",
       "function": "createCargoProjectBom",
       "callee": "safeSpawnSync",
       "count": 1,
@@ -210,7 +194,23 @@
     },
     {
       "file": "lib/cli/nativeBom.js",
+      "function": "createClojureBom",
+      "callee": "safeSpawnSync",
+      "count": 2,
+      "sends": "name",
+      "protection": "Package tool: safeSpawnSync asks the pre-flight of lib/core/packageTools.js before it runs."
+    },
+    {
+      "file": "lib/cli/nativeBom.js",
       "function": "createSwiftBom",
+      "callee": "safeSpawnSync",
+      "count": 1,
+      "sends": "name",
+      "protection": "Package tool: safeSpawnSync asks the pre-flight of lib/core/packageTools.js before it runs."
+    },
+    {
+      "file": "lib/cli/nativeBom.js",
+      "function": "goFlagsSetBuild",
       "callee": "safeSpawnSync",
       "count": 1,
       "sends": "name",
@@ -243,6 +243,14 @@
     {
       "file": "lib/cli/nativeBom.js",
       "function": "runGoModGraph",
+      "callee": "safeSpawnSync",
+      "count": 1,
+      "sends": "name",
+      "protection": "Package tool: safeSpawnSync asks the pre-flight of lib/core/packageTools.js before it runs."
+    },
+    {
+      "file": "lib/cli/nativeBom.js",
+      "function": "runGoModWhy",
       "callee": "safeSpawnSync",
       "count": 1,
       "sends": "name",
@@ -426,6 +434,14 @@
     },
     {
       "file": "lib/ecosystems/ecosystems.js",
+      "function": "ask",
+      "callee": "prefetchJson",
+      "count": 1,
+      "sends": "hash",
+      "protection": "Not at strict. Only for jars that mayIdentifyJarBySearch lets pass for api.deps.dev itself; trust in the search host is not enough."
+    },
+    {
+      "file": "lib/ecosystems/ecosystems.js",
       "function": "batchedJsonDocument",
       "callee": "gatedGet",
       "count": 1,
@@ -442,19 +458,19 @@
     },
     {
       "file": "lib/ecosystems/ecosystems.js",
-      "function": "extractJarArchive",
-      "callee": "cdxgenAgent.get",
-      "count": 1,
-      "sends": "hash",
-      "protection": "Not at strict. mayIdentifyJarBySearch judges the file name, manifest, coordinates and class packages of the jar, and of the jars an aar or hpi carries, unless the search host is trusted."
-    },
-    {
-      "file": "lib/ecosystems/ecosystems.js",
       "function": "fetchRemotePomXml",
       "callee": "pooledDocument",
       "count": 1,
       "sends": "purl",
       "protection": "Identifier of each coordinate, parents included, passed to the gate."
+    },
+    {
+      "file": "lib/ecosystems/ecosystems.js",
+      "function": "findInRepository",
+      "callee": "cdxgenAgent.get",
+      "count": 1,
+      "sends": "purl",
+      "protection": "Only for jars that mayIdentifyJarBySearch lets pass. Each name goes through isWithheld. A name that is not in the public list of artifacts is sent only when package metadata is fetched."
     },
     {
       "file": "lib/ecosystems/ecosystems.js",
@@ -591,6 +607,14 @@
       "count": 1,
       "sends": "repository",
       "protection": "Repository identifier at the gate; callers apply the package level check before passing the URL."
+    },
+    {
+      "file": "lib/ecosystems/ecosystems.js",
+      "function": "searchJar",
+      "callee": "cdxgenAgent.get",
+      "count": 1,
+      "sends": "hash",
+      "protection": "Not at strict. mayIdentifyJarBySearch judges the file name, manifest, coordinates and class packages of the jar, and of the jars an aar or hpi carries, unless the search host is trusted."
     },
     {
       "file": "lib/ecosystems/goLocalVcs.js",
@@ -1554,19 +1578,19 @@
     },
     {
       "file": "lib/managers/binary.js",
-      "function": "getOSPackages",
-      "callee": "safeSpawnSync",
-      "count": 1,
-      "sends": "none",
-      "protection": "Analyzer program over local files. Its own network traffic is outside the package policy."
-    },
-    {
-      "file": "lib/managers/binary.js",
       "function": "probeSourcekitten",
       "callee": "safeSpawnSync",
       "count": 1,
       "sends": "none",
       "protection": "Reads local input only."
+    },
+    {
+      "file": "lib/managers/binary.js",
+      "function": "runTrivy",
+      "callee": "safeSpawnSync",
+      "count": 1,
+      "sends": "none",
+      "protection": "Analyzer program over local files. Its own network traffic is outside the package policy."
     },
     {
       "file": "lib/managers/docker.js",
@@ -1586,14 +1610,6 @@
     },
     {
       "file": "lib/managers/docker.js",
-      "function": "exportImage",
-      "callee": "safeSpawnSync",
-      "count": 1,
-      "sends": "name",
-      "protection": "Container CLI: the pre-flight judges the image reference of a pull; inspect and save are local."
-    },
-    {
-      "file": "lib/managers/docker.js",
       "function": "getCredsFromHelper",
       "callee": "safeSpawnSync",
       "count": 1,
@@ -1604,9 +1620,17 @@
       "file": "lib/managers/docker.js",
       "function": "getImage",
       "callee": "safeSpawnSync",
-      "count": 3,
+      "count": 4,
       "sends": "name",
       "protection": "Container CLI: the pre-flight judges the image reference of a pull; inspect and save are local."
+    },
+    {
+      "file": "lib/managers/docker.js",
+      "function": "inspectOtherPlatforms",
+      "callee": "safeSpawnSync",
+      "count": 1,
+      "sends": "name",
+      "protection": "Container CLI: inspects an image that is already local."
     },
     {
       "file": "lib/managers/docker.js",
@@ -1623,6 +1647,22 @@
       "count": 1,
       "sends": "none",
       "protection": "Version or help probe that names no package."
+    },
+    {
+      "file": "lib/managers/docker.js",
+      "function": "save",
+      "callee": "safeSpawnSync",
+      "count": 1,
+      "sends": "name",
+      "protection": "Container CLI: saves an image that is already local."
+    },
+    {
+      "file": "lib/managers/docker.js",
+      "function": "saveImageWithCli",
+      "callee": "safeSpawnSync",
+      "count": 2,
+      "sends": "name",
+      "protection": "Container CLI: the pre-flight judges the image reference of a pull; inspect and save are local."
     },
     {
       "file": "lib/managers/dockerConnection.js",

@@ -10,7 +10,6 @@
  * The scanned tree is untrusted. Assemblies are never run, and each must be a
  * file that resolves inside the root of the scan.
  */
-import "../core/directoryOrder.js";
 export declare const DOTNET_APP_VERSION_SOURCE_PROPERTY = "cdx:dotnet:appVersionSource";
 export declare const MAX_APPLICATIONS = 16;
 /**
@@ -68,9 +67,10 @@ export type DotnetApplication = {
  *
  * @param {string} rootDir Extracted root filesystem
  * @param {string[]} [ownedPaths] Root-relative paths a package database owns
+ * @param {string[]} [files] listRootfsFiles() of the root
  * @returns {DotnetApplication[]} Applications, in path order
  */
-export declare function findDotnetApplications(rootDir: string, ownedPaths?: string[]): DotnetApplication[];
+export declare function findDotnetApplications(rootDir: string, ownedPaths?: string[], files?: string[]): DotnetApplication[];
 /**
  * Tell whether a single-file application is a known one.
  * The executable can have any name, so the application is known by the main

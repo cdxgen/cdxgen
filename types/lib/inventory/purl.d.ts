@@ -254,7 +254,30 @@ export declare function nixBomRef(name: string): string;
  */
 export declare function genericPurl(name: string): string | null;
 /**
- * Report whether a string is a valid purl according to cdx-purl.
+ * Build the purl of a CPAN distribution.
+ *
+ * The purl specification made the author optional, but the rules of cdx-purl
+ * still require it. An installed distribution often does not say who released
+ * it, so its purl is put together here from the parts of a valid one.
+ * {@link isValidPurl} accepts it.
+ *
+ * @param {string} name Distribution name, such as `Net-SSLeay`
+ * @param {string} [version] Version
+ * @param {string} [author] CPAN id of the author, such as `CHRISN`
+ * @returns {string|null} Canonical purl, or null when it is not valid
+ */
+export declare function cpanPurl(name: string, version?: string, author?: string): string | null;
+/**
+ * Whether a string is the purl of a CPAN distribution without an author, as
+ * made by {@link cpanPurl}.
+ *
+ * @param {string} candidate String to test
+ * @returns {boolean}
+ */
+export declare function isAuthorlessCpanPurl(candidate: string): boolean;
+/**
+ * Report whether a string is a valid purl according to cdx-purl, or the purl
+ * of a CPAN distribution without an author.
  *
  * Use this before writing anything into a CycloneDX `purl` field that did not
  * come from `build()` — notably when recovering a purl from a `bom-ref`, which

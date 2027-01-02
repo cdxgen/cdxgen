@@ -36,12 +36,19 @@ export declare function isInsideNodeModulesDir(filePath: string): boolean;
  * @param {string} [options.scanRoot] When set, the file is read only when it
  *   resolves inside this directory, is a regular file and is no larger than
  *   MAX_PACKAGE_JSON_BYTES.
+ * @param {boolean} [options.skipUnidentified] When true, a manifest without a
+ *   name gives no component. It configures a tool or a source tree, or a
+ *   directory of a package, and is not named after its directory.
+ * @param {Object[]} [options.installed] Receives the component together with
+ *   the packages its manifest needs at run time, for linkInstalledNpmPackages
  * @returns {Promise<Array<object>>} Parsed component list, enriched with npm
  *   registry metadata when available and not in simple mode.
  */
 export declare function parsePkgJson(pkgJsonFile: string, simple?: boolean, securityProps?: boolean, options?: {
     fetchMetadata?: boolean;
     scanRoot?: string;
+    skipUnidentified?: boolean;
+    installed?: Object[];
 }): Promise<Array<object>>;
 /**
  * Parse the npm-style dependency maps of a package.json manifest

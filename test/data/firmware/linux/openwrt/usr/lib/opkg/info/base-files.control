@@ -1,0 +1,12 @@
+Package: base-files
+Version: 1655~6df0e3d02a
+Depends: libc, netifd, jsonfilter, usign, openwrt-keyring, fstools, fwtool, procd, procd-seccomp, busybox
+Source: feeds/base/base-files
+SourceName: base-files
+License: GPL-2.0
+Section: base
+SourceDateEpoch: 1738624235
+URL: http://openwrt.org/
+Architecture: x86_64
+Installed-Size: 276480
+Description:  This package contains a base filesystem and system scripts for OpenWrt.

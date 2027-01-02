@@ -69,7 +69,8 @@ export declare function compareGoVersions(a: string, b: string): number;
  * @param {string} group Package group (module path prefix, may be empty)
  * @param {string} name Package name (full module path when group is empty)
  * @param {string} version Package version string
- * @param {string} hash Integrity hash (e.g. "sha256-…"), used as _integrity
+ * @param {string} hash Integrity string of the module's `h1:` checksum
+ *   ("sha256-…"), used as _integrity
  * @param {Object} [options] Options
  * @param {boolean} [options.skipRegistryLookups] Leave the licence and VCS
  *   URL unset instead of asking pkg.go.dev. Used for the main module, which
@@ -163,9 +164,29 @@ export declare function parseGoModuleDirs(data: string): {
     }[];
 };
 /**
+ * The replace directives of a go.mod or go.work file that put a module version
+ * in the place of a module.
+ *
+ * @param {string} data Contents of a go.mod or go.work file
+ * @returns {{path: string, newPath: string}[]} The path of each replaced module
+ *   and of its replacement
+ */
+export declare function parseGoModuleReplacements(data: string): {
+    path: string;
+    newPath: string;
+}[];
+/**
  * Parses a Go modules text file (e.g. vendor/modules.txt) and returns a list of
- * Go package components. Cross-references the go.sum map for integrity hashes and
- * sets scope and confidence based on hash availability.
+ * Go package components. Cross-references the go.sum map for integrity hashes,
+ * whose availability decides the confidence.
+ *
+ * The file cannot show that the project needs a module directly, so no scope is
+ * `required` here. A module is `optional` when the file shows that it is not: no
+ * package follows a module of go.mod that nothing in the project imports, tests
+ * and other platforms included, and a module without the `explicit` annotation
+ * is one that go.mod does not name. Any other scope is left to go list and
+ * go.mod. Go before 1.14 wrote no annotations, so a file without any says
+ * nothing about go.mod.
  *
  * Only the modules the vendor tree holds become components: a module line
  * followed by its `##` annotations or its packages. `go mod vendor` also
@@ -179,10 +200,13 @@ export declare function parseGoModuleDirs(data: string): {
  * @param {Map<string, Object>} [options.noticeDirs] The licence notice
  *   directories this scan has read, shared with the other Go parsers of the
  *   scan (see {@link readLocalGoLicenses})
+ * @param {string} [options.presentIn] Scanned directory. When given, only the
+ *   modules that have a directory in the vendor tree are listed
  * @returns {Promise<Object[]>} List of Go package component objects with evidence
  */
 export declare function parseGoModulesTxt(txtFile: string, gosumMap: Object, options?: {
     noticeDirs?: Map<string, Object>;
+    presentIn?: string;
 }): Promise<Object[]>;
 /**
  * Parse go list output

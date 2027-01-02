@@ -7,8 +7,8 @@
  * requirements it was resolved against. The declared `cpanfile` lists the
  * project's own requirements.
  *
- * Distributions are identified with the registered `cpan` purl type, whose
- * rules require the author id as the namespace
+ * Distributions are identified with the registered `cpan` purl type, with the
+ * author id as the namespace where the snapshot states it
  * (`pkg:cpan/<AUTHOR>/<Distribution>@<version>`).
  */
 /**

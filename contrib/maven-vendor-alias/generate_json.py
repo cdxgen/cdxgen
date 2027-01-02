@@ -1,7 +1,8 @@
+import gzip
 import json
 
 INPUT_FILE = "eclipse_artifacts.txt"
-OUTPUT_FILE = "vendor-alias.json"
+OUTPUT_FILE = "vendor-alias.json.gz"
 
 def main():
     alias_map = {}
@@ -40,8 +41,11 @@ def main():
 
     print(f"Generated {len(alias_map)} aliases.")
 
-    with open(OUTPUT_FILE, 'w') as out:
-        json.dump(alias_map, out, indent=2, sort_keys=True)
+    # The list takes 2 MiB, which the size limit of JSR has no room for. Without a
+    # time in the header, the same list gives the same file.
+    text = json.dumps(alias_map, separators=(",", ":"), sort_keys=True) + "\n"
+    with open(OUTPUT_FILE, "wb") as out:
+        out.write(gzip.compress(text.encode("utf-8"), 9, mtime=0))
         print(f"Written to {OUTPUT_FILE}")
 
 if __name__ == "__main__":

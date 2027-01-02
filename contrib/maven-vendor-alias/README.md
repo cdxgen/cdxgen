@@ -1,6 +1,6 @@
 # Maven Central Alias Generation
 
-This guide explains how to regenerate `vendor-alias.json` by mining the Maven Central index. This file maps Jar artifact names to their correct Maven Group IDs, improving identification for jars lacking embedded pom files (e.g. Eclipse OSGi bundles).
+This guide explains how to regenerate `vendor-alias.json.gz` by mining the Maven Central index. This file maps Jar artifact names to their correct Maven Group IDs, improving identification for jars lacking embedded pom files (e.g. Eclipse OSGi bundles).
 
 ## Prerequisites
 
@@ -58,7 +58,15 @@ Run the Python script to parse the extracted text file and generate the final JS
 python generate_json.py
 ```
 
-This creates `vendor-alias.json`.
+This creates `vendor-alias.json.gz`, a compressed JSON file. Copy it to the `data` directory. To read it, run `gunzip -c vendor-alias.json.gz`.
+
+### 4. Add the artifacts of popular projects
+
+```bash
+python3 -I add_projects.py ../../data/vendor-alias.json.gz
+```
+
+The script reads the POM of the latest release of every project in `projects.txt`, and adds the artifacts that these projects and their BOMs depend on. An artifact that several groups publish gets a list of groups, and cdxgen chooses between them by what the jar states. Add a project to the list when it is used widely. Never add the jars of a single image, since the list has to hold for any of them.
 
 ## Known issues
 

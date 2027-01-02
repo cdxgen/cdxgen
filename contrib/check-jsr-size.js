@@ -39,9 +39,10 @@ const JSR_LIMIT = 20 * MIB;
 // the gzip-compressed model index (about 0.35 MiB), and from 19 MiB for the
 // internal package policy and its checks of the package tools (about 0.5 MiB of
 // runtime code), and from 19.5 MiB for the AI-BOM scan that follows constants
-// and reads notebooks (about 0.2 MiB). The budget stays below the registry limit
-// so future growth still shows up in a pull request.
-const BUDGET = 19.8 * MIB;
+// and reads notebooks (about 0.2 MiB), and from 19.8 MiB for the readers of the
+// pacman, xbps, opkg and OpenWrt apk databases. The budget stays below the
+// registry limit so future growth still shows up in a pull request.
+const BUDGET = 19.9 * MIB;
 
 const topArg = process.argv.indexOf("--top");
 const topCount =

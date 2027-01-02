@@ -177,7 +177,7 @@ export declare function parsePomProperties(pomProperties: string): Object;
  * A shaded or fat jar carries a `pom.properties` for every artifact folded
  * into it. When the jar's file name is known, the descriptor whose
  * `artifactId-version` (or `artifactId`) starts the file name is the jar's
- * own; otherwise the first descriptor is used, as before.
+ * own; otherwise the first descriptor that can be the jar's own is used.
  *
  * @param {string} mavenDir Path to maven directory
  * @param {string} [jarName] File name of the jar the directory came from
@@ -203,6 +203,37 @@ export declare function getEmbeddedMavenDescriptors(mavenDir: string, jarName?: 
     file: string;
     properties: Object;
 }>;
+/**
+ * Read a zip entry, giving up once more than `limit` bytes have come out of
+ * the inflater. The size an entry declares is the archive's own claim, and
+ * node-stream-zip does not hold an entry to it when bit 3 of the entry's
+ * flags is set, which is how Java tools write archives, so testing the
+ * declared size before reading is not a bound by itself. Leaving the loop
+ * early destroys the stream, which stops the inflater.
+ *
+ * @param {Object} zip An open node-stream-zip async archive.
+ * @param {string} entryName Entry name.
+ * @param {number} limit Size bound in bytes.
+ * @param {{read: number}} [progress] Receives the number of bytes that came
+ *   out, also when the entry is given up.
+ * @returns {Promise<Buffer|undefined>} Entry contents, or undefined when larger than the bound.
+ */
+export declare function readZipEntryBounded(zip: Object, entryName: string, limit: number, progress?: {
+    read: number;
+}): Promise<Buffer | undefined>;
+/**
+ * Read the coordinates of the libraries whose descriptors are deeper in a jar.
+ * They are read from the archive and not from the directory it was extracted
+ * to, because that directory can hold files of other archives.
+ *
+ * @param {Object} zip An open node-stream-zip async archive.
+ * @returns {Promise<Array<{file: string, properties: Object}>>} Descriptors
+ *   with complete coordinates, in the order of their names
+ */
+export declare function readDeepMavenDescriptors(zip: Object): Promise<Array<{
+    file: string;
+    properties: Object;
+}>>;
 /**
  * The licences a MANIFEST.MF `Bundle-License` value names. The value is a
  * comma-separated list; each item is an SPDX id, a licence name or a URL,
@@ -249,6 +280,22 @@ export declare function readEmbeddedJarMetadata(jarFile: string, coordinates: {
     manifestLicenses?: string[];
 } | undefined>;
 /**
+ * Whether an entry of an archive is in a directory where web and Spring Boot
+ * applications keep their libraries.
+ *
+ * @param {string} entryName Name of the entry
+ * @returns {boolean}
+ */
+export declare function isApplicationLibraryEntry(entryName: string): boolean;
+/**
+ * Add the Java package of a class file, as a dotted name with its parents,
+ * since a Maven groupId is usually a parent of the packages it holds.
+ *
+ * @param {string} entry Name of the class file in its archive
+ * @param {Set<string>} packages Set the packages are added to
+ */
+export declare function addClassPackage(entry: string, packages: Set<string>): void;
+/**
  * Read what a Java archive says about its own identity, straight from the
  * archive and without extracting it: the Maven descriptors, the manifest and
  * the names of the archives it holds. Every entry is read under a size bound,
@@ -257,15 +304,16 @@ export declare function readEmbeddedJarMetadata(jarFile: string, coordinates: {
  * @param {string} jarFile Path to the archive
  * @param {string} [jarName] File name of the archive, which tells its own
  *   Maven descriptor from those of the libraries folded into it
- * @returns {Promise<{own?: Object, embedded: Object[], manifest: Object, hasClasses: boolean, nestedJars: string[]}|undefined>}
+ * @returns {Promise<{own?: Object, embedded: Object[], manifest: Object, packages: Set<string>, hasClasses: boolean, nestedJars: string[]}|undefined>}
  *   the properties of the archive's own descriptor, those of the others, the
- *   manifest, whether it holds classes, and the entry names of nested jars;
+ *   manifest, the packages of its classes, whether it holds any, and the entry names of nested jars;
  *   undefined when the archive cannot be read
  */
 export declare function readJarIdentity(jarFile: string, jarName?: string): Promise<{
     own?: Object;
     embedded: Object[];
     manifest: Object;
+    packages: Set<string>;
     hasClasses: boolean;
     nestedJars: string[];
 } | undefined>;

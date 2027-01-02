@@ -19,7 +19,7 @@ older `github.com/Azure/go-ansiterm` than the one selected.
 | `go-mod-graph.txt`          | `go mod graph`                                                                     |
 | `go-version-m.txt`          | `go version -m` of the binary `go build` made                                      |
 | `vendor/modules.txt`        | `go mod vendor` (the vendored packages are left out)                               |
-| `go-mod-why.txt`            | `go mod why -m -vendor` for every module of `go.sum`, each after a `=== module` line |
+| `go-mod-why.txt`            | `go mod why -m -vendor` for every module of `go.sum` and the replaced module, each after a `=== module` line |
 | `untidy/`                   | a go.mod naming an older direct require than the one selected, and its `go mod graph`; `go list` refuses it |
 | `workspace/`                | a go.work workspace, and `go list -deps` and `go mod graph` run in member `a`      |
 

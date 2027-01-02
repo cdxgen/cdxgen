@@ -31,6 +31,33 @@ export declare const createDefaultParentComponent: (path: string, type?: string,
     type: string;
 };
 /**
+ * Leave out the applications of an image that are only named after a directory
+ * that was scanned and state no version, such as `pkg:gem/logstash@latest` for
+ * the Gemfile.lock in /usr/share/logstash. What they depend on becomes a
+ * dependency of the image.
+ *
+ * @param {{components: Object[], parentComponent: Object, dependencies: Object[]}} bom
+ *   Inventory of the image, whose parent component is changed in place
+ * @param {string[]} pathList Scanned directories
+ * @returns {{components: Object[], dependencies: Object[]}} Inventory without them
+ */
+export declare const dropDirectoryApplications: ({ components, parentComponent, dependencies }: {
+    components: Object[];
+    parentComponent: Object;
+    dependencies: Object[];
+}, pathList: string[]) => {
+    components: Object[];
+    dependencies: Object[];
+};
+/**
+ * Create the component of a container image from its inspect data.
+ *
+ * @param {object|undefined} inspectData Inspect data of the image
+ * @returns {object|undefined} Component, or undefined when the image has no
+ *   repository digest
+ */
+export declare const createImageComponent: (inspectData: object | undefined) => object | undefined;
+/**
  * Builds the parent (metadata.component) for the BOM from the
  * `--project-name`/`--project-version`/`--project-group` CLI options,
  * constructing a purl and bom-ref. Returns the caller-supplied
@@ -365,6 +392,17 @@ export declare function splitCryptoSubjectProperties(metadataProperties?: Object
     subjectProperties: Object[];
     documentProperties: Object[];
 };
+/**
+ * Leave out the nested components that the BOM has in another place already. A
+ * bom-ref must be unique in the whole document, and two scanned directories can
+ * find the same package differently: the crates of a Python package are nested
+ * below it in one, and stand alone in the other, where a conda record describes
+ * the package. What a left out component holds itself moves to its parent.
+ *
+ * @param {Object[]} components Top-level components, changed in place
+ * @returns {void}
+ */
+export declare function dropRepeatedNestedComponents(components: Object[]): void;
 /**
  * Dedupe components
  *

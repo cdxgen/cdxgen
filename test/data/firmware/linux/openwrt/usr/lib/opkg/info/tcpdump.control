@@ -1,0 +1,10 @@
+Package: tcpdump
+Version: 4.99.5-r1
+Depends: libc, libpcap1
+Source: feeds/base/network/utils/tcpdump
+SourceName: tcpdump
+License: BSD-3-Clause
+Section: net
+URL: http://www.tcpdump.org/
+Architecture: x86_64
+Description:  Network monitoring and data acquisition tool

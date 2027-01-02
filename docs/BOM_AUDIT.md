@@ -818,7 +818,7 @@ Rules that evaluate reconstructed root filesystems, mounted images, and other of
 
 Use this category when you want image-baseline checks that do not depend on live osquery collection.
 
-Generated image and rootfs BOMs also carry `cdx:container:unpackagedExecutableCount` and `cdx:container:unpackagedSharedLibraryCount` metadata properties, plus a metadata annotation sentence summarizing the same counts. These counts track executable and shared-library file components discovered from `collectExecutables()` and `collectSharedLibs()` after OS package ownership has been excluded.
+Generated image and rootfs BOMs also carry `cdx:container:unpackagedExecutableCount` and `cdx:container:unpackagedSharedLibraryCount` metadata properties, plus a metadata annotation sentence summarizing the same counts. These counts track executable and shared-library file components discovered from `collectExecutables()` and `collectSharedLibs()` after OS package ownership has been excluded. A package can list a file by a link to its directory, such as `/bin/cat` where `/bin` is a link to `usr/bin`, so the links between the directories of the image are followed before the paths are compared. cdxgen extracts image layers without their links. Where `/bin`, `/sbin`, `/lib*` or `/usr/sbin` is missing for that reason, the file is looked up in the directory of a merged `/usr`. A file that no package lists is still counted, also in such a directory. The `file` components of packages carry `internal:is_executable` and `internal:is_shared_library` too, so use the dependencies to tell them apart: a packaged file is in the `provides` of its package. Any other file that no package owns, such as `/etc/os-release` of an Alpine image, has `internal:is_file`, also when it has the executable bit, and is not counted. CycloneDX 1.5 and earlier have no `provides`, and there only the counts tell.
 
 | Rule    | Severity | Description                                                     |
 | ------- | -------- | --------------------------------------------------------------- |
@@ -972,19 +972,30 @@ issue asks to keep quiet is its own rule id: CBC-011 reports a P-256 CA a
 server presents or a bundle ships at high severity, and CBC-012 reports
 one that sits in a host trust store at low. A certificate counts as in a
 trust store when `cdx:crypto:hostStore` is set or `cdx:crypto:trustDomain`
-is one of the named domains (ca-store, apt, rpm, apk); `generic` is what
+is ca-store or a package manager; `generic` is what
 a plain directory scan writes and keeps the full severity, otherwise
 every scanned CA would read as trust material. A scan without the plugin
 has no `trustDomain` fact, so the certificates its reader took from the
 host CA directories count through `cdx:crypto:sourceType` `ca-store`
 instead, the fact the Node reader writes for those directories.
 
-Each of the four domains names a system location of the coverage table in
+A CA that the system distrusts is never trust material, whichever other
+store holds it, and neither CBC-011 nor CBC-012 reports it. It carries the
+trust domain `ca-distrusted`, the source type `ca-blocklist`, or a list of
+rejected purposes that leaves none a CA store trusts. CBC-005, CBC-013 and
+PQC-006 leave distrusted certificates out too, and a distrusted leaf is no
+sign that its issuer is deployed. A CA that a store only lists
+(`ca-deselected`, such as a line that starts with `!` in
+`etc/ca-certificates.conf`) is not in the trust store either, so CBC-012
+stays quiet, and CBC-011 reports it only with the deployed evidence below.
+The rules read this from `$certificateTrust`.
+
+Each of the domains names a system location of the coverage table in
 `lib/inventory/rootfsCerts.js` (the rows of trustinspector's rootfs mode):
 ca-store the CA store directories update-ca-trust(8) and
-update-ca-certificates(8) maintain, and apt, rpm and apk the
-repository-keyring locations `etc/apt/trusted.gpg.d`, `usr/share/keyrings`,
-`etc/pki/rpm-gpg`, `usr/share/distribution-gpg-keys` and `etc/apk/keys`.
+update-ca-certificates(8) maintain, and apt, rpm, apk, pacman, xbps and
+portage the key locations of these package managers, which
+[CBOM_CERTIFICATES.md](CBOM_CERTIFICATES.md) lists.
 The plugin derives the domains from the file path, so cdxgen keeps a
 value only where one of the material's paths lies in that domain's
 location, and writes `generic` for one the scanned tree does not confirm;
@@ -1267,6 +1278,7 @@ The rule engine registers custom functions for working with CycloneDX properties
 | `$transitionCutoff(component)` | RFC 3339 moment from which a certificate or key that is still valid outlives the next change of its NIST status: `2028-01-01T00:00:00Z` when its key, or its issuer's key where the BOM records it, is on a curve under 384 bits, `2026-12-30T00:00:00Z` (the catalog date) when that key is disallowed today, otherwise `2029-01-01T00:00:00Z`. Gives nothing for a component that is not a cryptographic asset. It does not say whether the algorithm is quantum-vulnerable. | `$certEndMillis(cryptoProperties.certificateProperties.notValidAfter) >= $toMillis($transitionCutoff($))` |
 | `$certificateLabel(obj)` | The words that name a certificate component at the start of a message, as CBC-001 and CBC-002 use them. | `$certificateLabel($)` |
 | `$isOpenSshCertificate(obj)` | `true` for an OpenSSH certificate, `false` for an X.509 one. A component that states no format counts as X.509 unless its other facts say SSH. | `$not($isOpenSshCertificate($))` |
+| `$certificateTrust(obj)` | What the trust stores of the scanned system say about a certificate: `distrusted`, `trusted`, `deselected` (a store lists it without trusting it) or `none` (it is in no trust store). Distrust in one place wins over trust in another. | `$certificateTrust($) = 'trusted'` |
 | `$transitionCutoff(obj)` | The date from which a certificate or key that is still valid outlives the next change of its NIST status: `2028-01-01T00:00:00Z` for a curve under 384 bits, `2029-01-01T00:00:00Z` for any other classical key, and `2026-12-30T00:00:00Z` for one NIST disallows already. A certificate takes the earliest date of its own key and its issuer's key. Gives nothing for a component that is not a cryptographic asset. | `$certEndMillis(cryptoProperties.certificateProperties.notValidAfter) >= $toMillis($transitionCutoff($))` |
 | `$timeMillis(val)`            | An ISO 8601 date or date-time in epoch milliseconds; a date and time without a zone is UTC. Unlike `$toMillis`, a value it cannot read gives nothing instead of an error, so the rule skips that component only. | `$timeMillis($prop($, 'cdx:npm:latestPublishTime')) < $toMillis($now())` |
 | `$startsWith(str, prefix)`    | String prefix check                                                                                                                             | `$startsWith(purl, 'pkg:nix/')`                                                            |

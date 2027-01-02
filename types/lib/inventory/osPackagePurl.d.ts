@@ -96,4 +96,46 @@ export declare function buildOsPackagePurl(pkg: {
     distroId?: string;
     distroName?: string;
 }): string | null;
+/**
+ * Build the purl of a package that opkg installed.
+ *
+ * The purl specification has no `opkg` type: the proposal
+ * (package-url/purl-spec pull request 279) is open and its qualifiers are not
+ * agreed. The registered `yocto` type names recipes and layers, which an opkg
+ * database does not record. The package is therefore named with the registered
+ * `generic` type, with the distribution as the namespace, and the component
+ * carries `cdx:purl:proposedType=opkg`. The generic type permits neither
+ * `arch` nor `distro` as a qualifier, so both are component properties.
+ *
+ * The purl stays the same when `opkg` is registered later, because stored
+ * BOMs and advisories refer to it. That is why the type is not looked up.
+ *
+ * @param {{name: string, version?: string}} pkg Package as opkg names it
+ * @param {string} [namespace] Distribution id, such as `openwrt` or `poky`
+ * @returns {string|null} The purl, or null when the parts do not form a valid one
+ */
+export declare function buildOpkgPackagePurl(pkg: {
+    name: string;
+    version?: string;
+}, namespace?: string): string | null;
+/**
+ * Give the OS packages of a distro that trivy does not recognise the purl that
+ * trivy gives those of any other distro, in place.
+ *
+ * Trivy knows a fixed list of os-release IDs. It reads the package database of
+ * every other distro too, but names its packages with a UUID and no purl. The
+ * vendor is the ID of the distro itself, or the namespace that
+ * OS_NAMESPACE_ALIAS has for it, never its `ID_LIKE` parent, since the packages
+ * are not the parent's. A package whose type or distro cannot be told
+ * stays without a purl, and so does a package that is not an OS package.
+ *
+ * Docker Hardened Images (`ID=dhi`) hold packages of two vendors. Those that
+ * Docker built get the namespace `dhi`, also when trivy took the image for
+ * Debian and named them, and the others `alpine` or `debian`.
+ *
+ * @param {Object} bom CycloneDX document that trivy wrote for the filesystem
+ * @param {string} rootDir Root filesystem that trivy scanned
+ * @returns {void}
+ */
+export declare function addMissingOsPackagePurls(bom: Object, rootDir: string): void;
 //# sourceMappingURL=osPackagePurl.d.ts.map

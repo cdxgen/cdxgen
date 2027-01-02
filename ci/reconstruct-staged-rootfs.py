@@ -11,54 +11,22 @@ when reconstructing a merged root filesystem for offline/rootfs tests.
 
 import json
 import os
+import re
 import shutil
 import stat
 import sys
 import tarfile
 from pathlib import Path, PurePosixPath
 
-# Mirrors EXTRACT_EXCLUDE_PATHS in lib/managers/docker.js. CA-store paths are
-# deliberately absent there: their regular files are extracted (only symlink
-# and hardlink entries are dropped, by type), so the same certificate files
-# appear in the archive scan and in this reconstructed rootfs.
-EXTRACT_EXCLUDE_PATHS = (
-    "etc/machine-id",
-    "etc/gshadow",
-    "etc/shadow",
-    "etc/passwd",
-    "usr/lib64/libdevmapper.so",
-    "logs/",
-    "dev/",
-    "proc/",
-    "sys/",
-    "usr/share/zoneinfo/",
-    "usr/share/doc/",
-    "usr/share/man/",
-    "usr/share/icons/",
-    "usr/share/i18n/",
-    "root/.gnupg",
-    "root/.dotnet",
-    "usr/share/licenses/device-mapper-libs",
+# Mirrors the paths that lib/managers/docker.js neither extracts nor hashes.
+# What it hashes without extracting it, such as the manual pages below /usr and
+# media files, is written here, so that both scans must list the same files.
+EXCLUDE_ROOT_DIRS = {"dev", "proc", "sys", "logs"}
+EXCLUDE_DIRS = ("root/.dotnet", "root/.gnupg")
+EXCLUDE_FILES = re.compile(
+    r"^etc/(?:g?shadow|passwd|machine-id)|/etc/(?:g?shadow|passwd|machine-id)[-~]?$"
 )
-MEDIA_EXTENSIONS = {
-    ".jpg",
-    ".jpeg",
-    ".png",
-    ".gif",
-    ".bmp",
-    ".tiff",
-    ".ico",
-    ".svg",
-    ".mp3",
-    ".wav",
-    ".mp4",
-    ".avi",
-    ".mov",
-    ".ttf",
-    ".woff",
-    ".woff2",
-    ".eot",
-}
+DOC_DIR = "usr/share/doc"
 SKIP_TYPES = {
     tarfile.BLKTYPE,
     tarfile.CHRTYPE,
@@ -93,8 +61,19 @@ def remove_path(path):
         shutil.rmtree(path, ignore_errors=True)
 
 
+def is_excluded(path):
+    parts = path.split("/")
+    return (
+        parts[0] in EXCLUDE_ROOT_DIRS
+        or any(path == d or path.startswith(f"{d}/") for d in EXCLUDE_DIRS)
+        or EXCLUDE_FILES.search(path) is not None
+    )
+
+
 def copy_regular_file(tar_handle, member, destination):
     destination.parent.mkdir(parents=True, exist_ok=True)
+    # Writing into a file that has a second name would change both
+    remove_path(destination)
     source = tar_handle.extractfile(member)
     if source is None:
         raise ValueError(f"Unable to read archive member contents: {member.name}")
@@ -160,13 +139,44 @@ def reconstruct_staged_rootfs(archive, extracted_dir, rootfs_dir):
         basename = PurePosixPath(normalized).name
         if basename.startswith(".wh."):
             return True
-        if PurePosixPath(normalized).suffix.lower() in MEDIA_EXTENSIONS:
-            return True
-        if any(excluded in normalized for excluded in EXTRACT_EXCLUDE_PATHS):
+        if is_excluded(normalized):
             return True
         if member.type in SKIP_TYPES:
             return True
         return not (member.isdir() or member.isreg())
+
+    def create_hard_link(member):
+        normalized = normalize_name(member.name)
+        target = to_rootfs_path(member.linkname)
+        if is_excluded(normalized):
+            return
+        destination = to_rootfs_path(normalized)
+        if target.is_file() and not (
+            destination.exists() and destination.samefile(target)
+        ):
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            remove_path(destination)
+            os.link(target, destination)
+
+    # Symbolic links are not created, but a package whose documentation
+    # directory is a link gets the copyright file the link leads to.
+    doc_links = {}
+
+    def copy_linked_copyright(link):
+        directory = link
+        for _ in range(8):
+            if directory not in doc_links:
+                break
+            directory = os.path.normpath(
+                os.path.join(DOC_DIR, doc_links[directory])
+            ).lstrip("/")
+        source = rootfs_dir / directory / "copyright"
+        destination = rootfs_dir / link / "copyright"
+        if PurePosixPath(directory).parent == PurePosixPath(DOC_DIR) and (
+            source.is_file() and not destination.exists()
+        ):
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(source, destination)
 
     with tarfile.open(archive) as archive_tar:
         extract_safe_members(archive_tar, extracted_dir)
@@ -181,6 +191,11 @@ def reconstruct_staged_rootfs(archive, extracted_dir, rootfs_dir):
             for member in members:
                 apply_whiteout(member.name)
             for member in members:
+                normalized = normalize_name(member.name)
+                if str(PurePosixPath(normalized).parent) == DOC_DIR:
+                    doc_links.pop(normalized, None)
+                    if member.issym():
+                        doc_links[normalized] = member.linkname
                 if should_skip(member):
                     continue
                 destination = to_rootfs_path(member.name)
@@ -188,6 +203,11 @@ def reconstruct_staged_rootfs(archive, extracted_dir, rootfs_dir):
                     destination.mkdir(parents=True, exist_ok=True)
                     continue
                 copy_regular_file(layer_tar, member, destination)
+            for member in members:
+                if member.islnk():
+                    create_hard_link(member)
+    for link in doc_links:
+        copy_linked_copyright(link)
 
 
 if __name__ == "__main__":

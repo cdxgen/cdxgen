@@ -2,6 +2,7 @@ name: Reachables tests
 
 on:
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
     paths:
       - '.github/workflows/java-reachables-test.yml'
       - '.nvmrc'
@@ -21,8 +22,11 @@ concurrency:
 # https://docs.github.com/en/actions/writing-workflows/choosing-what-your-workflow-does/controlling-permissions-for-github_token
 permissions: {}
 
+# A draft pull request skips these jobs, unless it has the label ci:full. They
+# run when it is marked ready for review.
 jobs:
   java-js-sample-tests:
+    if: ${{ (!github.event.pull_request.draft || contains(github.event.pull_request.labels.*.name, 'ci:full')) }}
     strategy:
       fail-fast: false
       matrix:
