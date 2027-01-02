@@ -1,0 +1,71 @@
+docs/ADVANCED.md
+  s_e2efdd49f2b559::t_75d7462514d29b 400-426
+docs/ALLOWED_HOSTS_AND_COMMANDS.md
+  s_e2efdd49f2b559::t_6198f703adbb16 94
+docs/CLI.md
+  s_e2efdd49f2b559::t_a8235213530250 513
+docs/CUSTOM_PROPERTIES.md
+  s_e2efdd49f2b559::t_9395bdd4091d22 597,808-809
+docs/ENV.md
+  s_e2efdd49f2b559::t_6fe1a4983addc5 15,167
+docs/MESSAGES.md
+  s_e2efdd49f2b559::t_748aff835c937b 1178-1185
+docs/THREAT_MODEL.md
+  s_e2efdd49f2b559::t_d88cc42fee0b66 344
+lib/cli/index.js
+  s_e2efdd49f2b559::t_533be9c182c624 135,1174-1175,1331-1340,2499
+lib/cli/managedBom.js
+  s_e2efdd49f2b559::t_9eabcbb4f3a09a 135,979,1441-1445
+lib/cli/options/cdxgen.js
+  s_e2efdd49f2b559::t_3e5de0cca11f36 627
+lib/cli/rustCrates.poku.js
+  s_e2efdd49f2b559::t_5e579eead62671 1-250
+lib/core/messages.js
+  s_e2efdd49f2b559::t_d1e97f25cfce2e 965-970
+lib/ecosystems/pep770.js
+  s_e2efdd49f2b559::t_d5fca356748a35 529-568,596,599,608
+lib/inventory/rustPrograms.js
+  s_e2efdd49f2b559::t_b8642b5d7af98b 1-259
+lib/inventory/rustPrograms.poku.js
+  s_e2efdd49f2b559::t_083c49d87e3249 1-330
+lib/managers/binary.js
+  s_e2efdd49f2b559::t_f0395b0bd1b901 14,42,47,221-226,2322-2333,2339-2340,2343,5840,5843,5845,5847,5857,5859,5868-5898,6430-6431,6441-6460,6509,6536-6699,7109-7135,7233
+lib/managers/programReader.poku.js
+  s_e2efdd49f2b559::t_0414b4f63a55e0 33-38,61-108,122,127
+types/lib/cli/index.d.ts.map
+  s_e2efdd49f2b559::t_2c9825e2cca729 1
+types/lib/cli/managedBom.d.ts.map
+  s_e2efdd49f2b559::t_6695cbf115c0be 1
+types/lib/cli/options/cdxgen.d.ts.map
+  s_e2efdd49f2b559::t_f8bcdcd7463a86 1
+types/lib/core/messages.d.ts.map
+  s_e2efdd49f2b559::t_b32522c155f72c 1
+types/lib/ecosystems/pep770.d.ts
+  s_e2efdd49f2b559::t_c65f7f12d251ae 41-55,83,89
+types/lib/ecosystems/pep770.d.ts.map
+  s_e2efdd49f2b559::t_b2f029e7b4e4e3 1
+types/lib/inventory/rustPrograms.d.ts
+  s_e2efdd49f2b559::t_450c6687c75e28 1-61
+types/lib/inventory/rustPrograms.d.ts.map
+  s_e2efdd49f2b559::t_e1df071ae07bc3 1
+types/lib/managers/binary.d.ts
+  s_e2efdd49f2b559::t_489638dcf8d8dc 298-320
+types/lib/managers/binary.d.ts.map
+  s_e2efdd49f2b559::t_2f0db4119832bb 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "30dc03a9362e92fd8ddfdacfa5faf15cd08a50d7",
+  "prompts": {},
+  "sessions": {
+    "s_e2efdd49f2b559": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "37b9288b-9568-4149-9642-87554adec5cf",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
