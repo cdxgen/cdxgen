@@ -1,0 +1,25 @@
+lib/cli/index.js
+  s_e2efdd49f2b559::t_42aac06ca672c7 79,1367-1371,2305-2317
+lib/cli/managedBom.js
+  s_e2efdd49f2b559::t_2d1232aeaf8822 2939,3006-3010
+lib/ecosystems/rubyInstalledGems.poku.js
+  s_e2efdd49f2b559::t_430c773d32f3f8 213-246
+lib/ecosystems/rubyutils.js
+  s_e2efdd49f2b559::t_e7bdc21ab8b125 3816-3817,3822-3823,3825,3830,3839,3841,3846-3854,3856,3864-3868,3878-3899,3905,3914
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "82f119033647e21380c7fab43e4d06f73d17ce7b",
+  "prompts": {},
+  "sessions": {
+    "s_e2efdd49f2b559": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "37b9288b-9568-4149-9642-87554adec5cf",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
