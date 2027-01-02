@@ -25,11 +25,11 @@ export declare function parseErlangApp(text: string): {
  *
  * @param {string} rootDir Root filesystem
  * @param {string[]} [files] listRootfsFiles() of it
- * @returns {Promise<{components: Object[], dependencies: Object[]}>} Components,
- *   and a dependency entry for each
+ * @returns {{components: Object[], dependencies: Object[]}} Components, and a
+ *   dependency entry for each
  */
-export declare function collectErlangApplications(rootDir: string, files?: string[]): Promise<{
+export declare function collectErlangApplications(rootDir: string, files?: string[]): {
     components: Object[];
     dependencies: Object[];
-}>;
+};
 //# sourceMappingURL=erlangApplications.d.ts.map
