@@ -1,0 +1,23 @@
+lib/cli/jvmBom.js
+  s_e2efdd49f2b559::t_3db9dcb450fa4e 141,405-412,880,886,892,1929,2581,2783,2801,2822
+lib/cli/nativeBom.js
+  s_e2efdd49f2b559::t_ba529fb0dc7ac1 179,2652-2655
+lib/inventory/installedPackagePath.js
+  s_e2efdd49f2b559::t_8d7d27ca159c8d 8,70-88
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "ddfdc10e3103ee58a6864763bb762f02dab95ac1",
+  "prompts": {},
+  "sessions": {
+    "s_e2efdd49f2b559": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "37b9288b-9568-4149-9642-87554adec5cf",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
