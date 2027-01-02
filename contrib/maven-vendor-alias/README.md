@@ -60,6 +60,14 @@ python generate_json.py
 
 This creates `vendor-alias.json.gz`, a compressed JSON file. Copy it to the `data` directory. To read it, run `gunzip -c vendor-alias.json.gz`.
 
+### 4. Add the artifacts of popular projects
+
+```bash
+python3 -I add_projects.py ../../data/vendor-alias.json.gz
+```
+
+The script reads the POM of the latest release of every project in `projects.txt`, and adds the artifacts that these projects and their BOMs depend on. An artifact that several groups publish gets a list of groups, and cdxgen chooses between them by what the jar states. Add a project to the list when it is used widely. Never add the jars of a single image, since the list has to hold for any of them.
+
 ## Known issues
 
 - Does not handle relocations. Example: `org.eclipse.scout.sdk.deps` was relocated to `org.eclipse.platform`

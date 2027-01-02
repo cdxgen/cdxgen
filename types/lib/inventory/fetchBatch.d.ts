@@ -40,6 +40,13 @@
  *    404 or 410 is remembered for the rest of the run.
  */
 /**
+ * How long requests to a host are still paused.
+ *
+ * @param {string} host Hostname.
+ * @returns {number} Milliseconds, 0 for a host that may be asked.
+ */
+export declare function hostPauseMs(host: string): number;
+/**
  * Whether requests to a host are paused.
  *
  * @param {string|null} host Hostname.

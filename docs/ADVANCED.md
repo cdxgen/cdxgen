@@ -1223,7 +1223,7 @@ When enrichment needs the network and Central is limiting you, point cdxgen at a
 export MAVEN_CENTRAL_URL=https://maven-central.storage-download.googleapis.com/maven2/
 export MVN_ARGS="-o"            # Maven resolves from ~/.m2 only
 export GRADLE_ARGS="--offline"  # Gradle resolves from its cache only
-export SEARCH_MAVEN_ORG=false   # skip the jar hash search on central.sonatype.com
+export SEARCH_MAVEN_ORG=false   # skip the jar lookups on Maven Central
 cdxgen -t java -o bom.json .
 ```
 
