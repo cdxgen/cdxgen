@@ -81,14 +81,15 @@ export declare function createHostDotnetRuntimeComponent(entry: {
     frameworkDir: string;
 }): Object;
 /**
- * Find the .NET shared frameworks installed under a root that no package
- * manager owns, and return one platform component per runtime pack.
+ * Find the .NET shared frameworks installed under a root, and return one
+ * platform component per runtime pack. Those an OS package installed are listed
+ * too, since no distro names the runtime pack; the caller marks them with their
+ * package (see markOsInstalledOccurrences).
  *
  * @param {string} rootDir extracted root file system
- * @param {string[]} [ownedPaths] root-relative paths a package database owns
  * @returns {Object[]} platform components
  */
-export declare function collectDotnetRuntimes(rootDir: string, ownedPaths?: string[]): Object[];
+export declare function collectDotnetRuntimes(rootDir: string): Object[];
 /**
  * The entry of `targets` that lists what an application runs with.
  *
@@ -105,16 +106,23 @@ export declare function runtimeTargetOf(depsJson: Object | undefined): Object | 
  * @param {Set<string>} [claimed] files other deps.json documents of the same
  *   directory already account for. A package that only names such files is
  *   left out, and the files of this document are added.
+ * @param {(published: string) => boolean} [isShipped] whether a file of the
+ *   application is there. A package without any such file is left out
+ * @param {(published: string, fileVersion: string) => string|undefined} [findCopy]
+ *   where another directory has a file with the same name and file version
  * @returns {Object[]} library and platform components
  */
-export declare function componentsFromDepsJson(depsJson: Object, file: string, claimed?: Set<string>): Object[];
+export declare function componentsFromDepsJson(depsJson: Object, file: string, claimed?: Set<string>, isShipped?: (published: string) => boolean, findCopy?: (published: string, fileVersion: string) => string | undefined): Object[];
 /**
  * List the NuGet packages and the runtime a published .NET application ships.
  *
  * `dotnet publish` writes <app>.deps.json beside the application. Its runtime
  * target lists the files each package contributes. A package without files was
- * replaced by the runtime and is not in the image, so it is left out. A
- * self-contained application also names the runtime packs it carries.
+ * replaced by the runtime and is not in the image, so it is left out, and so
+ * is one whose files are not beside the deps.json. The .NET SDK keeps some of
+ * them in another directory: a file with the name and the file version that the
+ * deps.json states is proof of the package as well. A self-contained application
+ * also names the runtime packs it carries.
  *
  * A directory can also hold the deps.json of class libraries, which name the
  * versions those were built against. The directory has one file of each name,
@@ -127,16 +135,20 @@ export declare function componentsFromDepsJson(depsJson: Object, file: string, c
  * system, or one that lost its mode when it was copied.
  *
  * @param {string} rootDir extracted root file system
- * @param {string[]} [ownedPaths] root-relative paths a package database owns
+ * @param {string[]} [ownedPaths] root-relative paths a package database owns.
+ *   Executables among them are not searched for a bundle
  * @param {Object} [run] what else the caller needs
  * @param {(bundle: {file: string, files: import("./dotnetBundle.js").BundledFile[]}) => void} [run.onBundle]
  *   called with each single-file application, by its path relative to the root.
  *   The list of its files can be long and is not kept here
  * @param {{left: number}} [run.budget] bytes that may be read from executables,
  *   reduced by those that were
+ * @param {string[]} [run.files] listRootfsFiles() of the root
+ * @param {(ref: string, dependsOn: string[]) => void} [run.onDependencies]
+ *   called with each package that needs others of its application
  * @returns {Object[]} library and platform components
  */
-export declare function collectDotnetAppPackages(rootDir: string, ownedPaths?: string[], { onBundle, budget }?: {
+export declare function collectDotnetAppPackages(rootDir: string, ownedPaths?: string[], { onBundle, onDependencies, budget, files, }?: {
     onBundle?: (bundle: {
         file: string;
         files: import("./dotnetBundle.js").BundledFile[];
@@ -144,5 +156,7 @@ export declare function collectDotnetAppPackages(rootDir: string, ownedPaths?: s
     budget?: {
         left: number;
     };
+    files?: string[];
+    onDependencies?: (ref: string, dependsOn: string[]) => void;
 }): Object[];
 //# sourceMappingURL=dotnetRuntime.d.ts.map

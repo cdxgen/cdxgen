@@ -6,6 +6,18 @@ import "../../core/directoryOrder.js";
 import { parseCertificateEndMillis } from "../../core/certificateTime.js";
 export { parseCertificateEndMillis };
 /**
+ * What the trust stores of the scanned system say about a certificate.
+ * Distrust in one place wins over trust in any other, as it does on the
+ * system: a blocklist, a file that marks the certificate as distrusted, or an
+ * OpenSSL reject list that leaves no purpose of a CA store. A certificate that
+ * a store only lists is `deselected`.
+ *
+ * @param {object} component Certificate component
+ * @returns {string} `distrusted`, `trusted`, `deselected`, or `none` for a
+ *   certificate that is in no trust store
+ */
+export declare function certificateTrust(component: object): string;
+/**
  * Whether a certificate component is an OpenSSH certificate and not an X.509
  * one. A `cdx:crypto:ssh:*` property or the stated format settles it. A
  * `cdx:crypto:sourceType` of `ssh` counts only when neither a format nor a

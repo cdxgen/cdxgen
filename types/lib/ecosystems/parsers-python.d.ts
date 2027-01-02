@@ -273,6 +273,18 @@ export type RequirementsScan = {
  */
 export declare function parseReqFile(reqFile: string, fetchDepsInfo?: boolean, installedMetadata?: Object[], scan?: RequirementsScan): Promise<Array<Object>>;
 /**
+ * Split a requirement into the text before its environment marker and the
+ * marker. A URL can hold a `;`, so there the separator stands beside white
+ * space.
+ *
+ * @param {string} requirement Requirement without options
+ * @returns {{body: string, marker: string}} Both parts, stripped
+ */
+export declare function splitRequirementMarker(requirement: string): {
+    body: string;
+    marker: string;
+};
+/**
  * Parse environment markers into structured format
  *
  * @param {String} markersStr Raw markers string

@@ -597,12 +597,37 @@ from the plugin). ca-store means a system CA store location, the
 directories update-ca-trust(8) and update-ca-certificates(8) maintain, the
 same locations the rootfs producer covers; a project's own
 `deploy/ca-certificates` directory is not one and keeps the plain
-`generic` source type. The plugin's `apt`, `rpm` and `apk` trust domains
-likewise name only the repository-keyring locations of that coverage
-table (`etc/apt/trusted.gpg.d`, `usr/share/keyrings`, `etc/pki/rpm-gpg`,
-`usr/share/distribution-gpg-keys`, `etc/apk/keys`), never a project
-directory, and cdxgen writes `generic` for any of the four values the
-scanned tree does not confirm.
+`generic` source type.
+
+The p11-kit trust sources (`etc/pki/ca-trust/source`,
+`usr/share/pki/ca-trust-source`, `etc/pki/trust`, `usr/share/pki/trust`,
+`etc/ca-certificates/trust-source` and `usr/share/ca-certificates/trust-source`)
+hold trusted and distrusted certificates side by side. A certificate in
+`anchors` is trusted. One in `blocklist` or `blacklist` carries
+`cdx:crypto:sourceType=ca-blocklist` and `cdx:crypto:trustDomain=ca-distrusted`.
+A plain certificate file directly in the source is listed by p11-kit but not
+trusted, and carries `cdx:crypto:sourceType=ca-deselected`. The `*.p11-kit`
+files state the trust of each certificate in their own format, which only the
+plugin reads. Where the plugin calls a certificate distrusted or deselected and
+names every store file it is in, its answer stands over the location.
+
+**Package signing keys.** The trust domain of a key names the package manager
+that trusts it, by the location of its file, never by a project directory:
+
+| Trust domain | Locations |
+| ------------ | --------- |
+| `apt`        | `etc/apt/trusted.gpg`, `etc/apt/trusted.gpg.d`, `etc/apt/keyrings`, `etc/apt/sources.list.d`, `usr/share/keyrings` |
+| `rpm`        | `etc/pki/rpm-gpg`, `usr/share/pki/rpm-gpg`, `usr/share/distribution-gpg-keys`, `usr/lib/rpm/gnupg/keys`, `usr/lib/rpm/pqkeys`, `usr/lib/alt-gpgkeys` |
+| `apk`        | `etc/apk/keys`, `usr/share/apk/keys`, `usr/lib/apk/keys` |
+| `pacman`     | `usr/share/pacman/keyrings`, `etc/pacman.d/gnupg/pubring.gpg` |
+| `xbps`       | `var/db/xbps/keys` |
+| `portage`    | `usr/share/openpgp-keys/gentoo-release.asc` |
+
+cdxgen writes `generic` for a value of the plugin that the scanned tree does
+not confirm. A key is one component however many files hold it and whichever
+reader found it: an OpenPGP key is named by its fingerprint, and any other key
+by the SHA-256 digest of its SubjectPublicKeyInfo. The property lists of xbps
+are read by the plugin only.
 
 **Container layers.** Whiteouts are applied while the layers are extracted:
 `.wh.<name>` removes `<name>` and `.wh..wh..opq` empties a directory, both for

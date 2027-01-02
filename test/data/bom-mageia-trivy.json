@@ -1,0 +1,804 @@
+{
+ "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+ "bomFormat": "CycloneDX",
+ "specVersion": "1.7",
+ "version": 1,
+ "metadata": {
+  "component": {
+   "bom-ref": "rootfs-target",
+   "name": "rootfs",
+   "type": "application"
+  },
+  "tools": {
+   "components": [
+    {
+     "group": "aquasecurity",
+     "name": "trivy",
+     "type": "application",
+     "version": "0.77.0-cdx"
+    }
+   ]
+  }
+ },
+ "components": [
+  {
+   "bom-ref": "b3f83b00-f90b-411a-9eff-6dfb106f589e",
+   "type": "operating-system",
+   "name": "none",
+   "properties": [
+    {
+     "name": "aquasecurity:trivy:Class",
+     "value": "os-pkgs"
+    },
+    {
+     "name": "aquasecurity:trivy:OSEOL",
+     "value": "false"
+    },
+    {
+     "name": "aquasecurity:trivy:OSExtendedSupport",
+     "value": "false"
+    },
+    {
+     "name": "aquasecurity:trivy:OSFamily",
+     "value": "none"
+    },
+    {
+     "name": "aquasecurity:trivy:Type",
+     "value": "none"
+    }
+   ]
+  },
+  {
+   "bom-ref": "60e17cec-3c2d-4c47-a4aa-80188bd7d18d",
+   "type": "library",
+   "supplier": {
+    "name": "Mageia.Org"
+   },
+   "name": "bash",
+   "version": "5.2.15-2.mga9",
+   "hashes": [
+    {
+     "alg": "MD5",
+     "content": "63186198567cab7373d7debe33d2f7fc"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "GPL-2.0-or-later"
+     }
+    }
+   ],
+   "properties": [
+    {
+     "name": "aquasecurity:trivy:PackageArchitecture",
+     "value": "x86_64"
+    },
+    {
+     "name": "aquasecurity:trivy:PackageSource",
+     "value": "bash-5.2.15-2.mga9.src.rpm"
+    },
+    {
+     "name": "aquasecurity:trivy:PackageVendor",
+     "value": "Mageia.Org"
+    },
+    {
+     "name": "aquasecurity:trivy:PkgID",
+     "value": "bash@5.2.15-2.mga9.x86_64"
+    },
+    {
+     "name": "aquasecurity:trivy:PkgType",
+     "value": "none"
+    },
+    {
+     "name": "aquasecurity:trivy:RepositoryClass",
+     "value": "third-party"
+    },
+    {
+     "name": "aquasecurity:trivy:SourcedDigest",
+     "value": "rpm-sigmd5:md5:63186198567cab7373d7debe33d2f7fc"
+    },
+    {
+     "name": "aquasecurity:trivy:SrcName",
+     "value": "bash"
+    },
+    {
+     "name": "aquasecurity:trivy:SrcRelease",
+     "value": "2.mga9"
+    },
+    {
+     "name": "aquasecurity:trivy:SrcVersion",
+     "value": "5.2.15"
+    }
+   ]
+  },
+  {
+   "bom-ref": "8c377fbd-bcb3-4250-87bc-1c9cac8b19c4",
+   "type": "library",
+   "supplier": {
+    "name": "Mageia.Org"
+   },
+   "name": "filesystem",
+   "version": "2.1.9-36.mga9",
+   "hashes": [
+    {
+     "alg": "MD5",
+     "content": "3fd3599fc33932b9817a6176483c6981"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "name": "Public-Domain"
+     }
+    }
+   ],
+   "properties": [
+    {
+     "name": "aquasecurity:trivy:PackageArchitecture",
+     "value": "x86_64"
+    },
+    {
+     "name": "aquasecurity:trivy:PackageSource",
+     "value": "filesystem-2.1.9-36.mga9.src.rpm"
+    },
+    {
+     "name": "aquasecurity:trivy:PackageVendor",
+     "value": "Mageia.Org"
+    },
+    {
+     "name": "aquasecurity:trivy:PkgID",
+     "value": "filesystem@2.1.9-36.mga9.x86_64"
+    },
+    {
+     "name": "aquasecurity:trivy:PkgType",
+     "value": "none"
+    },
+    {
+     "name": "aquasecurity:trivy:RepositoryClass",
+     "value": "third-party"
+    },
+    {
+     "name": "aquasecurity:trivy:SourcedDigest",
+     "value": "rpm-sigmd5:md5:3fd3599fc33932b9817a6176483c6981"
+    },
+    {
+     "name": "aquasecurity:trivy:SrcName",
+     "value": "filesystem"
+    },
+    {
+     "name": "aquasecurity:trivy:SrcRelease",
+     "value": "36.mga9"
+    },
+    {
+     "name": "aquasecurity:trivy:SrcVersion",
+     "value": "2.1.9"
+    }
+   ]
+  },
+  {
+   "bom-ref": "bb9e9a7b-3508-4011-99cb-446111bc3932",
+   "type": "library",
+   "supplier": {
+    "name": "Mageia.Org"
+   },
+   "name": "glibc",
+   "version": "6:2.36-59.mga9",
+   "hashes": [
+    {
+     "alg": "MD5",
+     "content": "66ad3e74766ee0fc07b9cc8f11840746"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "LGPL-2.0-or-later"
+     }
+    }
+   ],
+   "properties": [
+    {
+     "name": "aquasecurity:trivy:PackageArchitecture",
+     "value": "x86_64"
+    },
+    {
+     "name": "aquasecurity:trivy:PackageSource",
+     "value": "glibc-2.36-59.mga9.src.rpm"
+    },
+    {
+     "name": "aquasecurity:trivy:PackageVendor",
+     "value": "Mageia.Org"
+    },
+    {
+     "name": "aquasecurity:trivy:PkgID",
+     "value": "glibc@2.36-59.mga9.x86_64"
+    },
+    {
+     "name": "aquasecurity:trivy:PkgType",
+     "value": "none"
+    },
+    {
+     "name": "aquasecurity:trivy:RepositoryClass",
+     "value": "third-party"
+    },
+    {
+     "name": "aquasecurity:trivy:SourcedDigest",
+     "value": "rpm-sigmd5:md5:66ad3e74766ee0fc07b9cc8f11840746"
+    },
+    {
+     "name": "aquasecurity:trivy:SrcEpoch",
+     "value": "6"
+    },
+    {
+     "name": "aquasecurity:trivy:SrcName",
+     "value": "glibc"
+    },
+    {
+     "name": "aquasecurity:trivy:SrcRelease",
+     "value": "59.mga9"
+    },
+    {
+     "name": "aquasecurity:trivy:SrcVersion",
+     "value": "2.36"
+    }
+   ]
+  },
+  {
+   "bom-ref": "36781134-e4ca-4a70-9865-a54dfb1f4cca",
+   "type": "library",
+   "name": "gpg-pubkey",
+   "version": "80420f66-4d4fe123",
+   "licenses": [
+    {
+     "license": {
+      "name": "pubkey"
+     }
+    }
+   ],
+   "properties": [
+    {
+     "name": "aquasecurity:trivy:PkgID",
+     "value": "gpg-pubkey@80420f66-4d4fe123."
+    },
+    {
+     "name": "aquasecurity:trivy:PkgType",
+     "value": "none"
+    },
+    {
+     "name": "aquasecurity:trivy:RepositoryClass",
+     "value": "third-party"
+    }
+   ]
+  },
+  {
+   "bom-ref": "a5844419-7d56-47f5-b571-d795fa54dc9e",
+   "type": "library",
+   "supplier": {
+    "name": "Mageia.Org"
+   },
+   "name": "grep",
+   "version": "3.11-4.mga9",
+   "hashes": [
+    {
+     "alg": "MD5",
+     "content": "17e671a1cee33bb8b5106986eb95c8e3"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "GPL-3.0-only"
+     }
+    }
+   ],
+   "properties": [
+    {
+     "name": "aquasecurity:trivy:PackageArchitecture",
+     "value": "x86_64"
+    },
+    {
+     "name": "aquasecurity:trivy:PackageSource",
+     "value": "grep-3.11-4.mga9.src.rpm"
+    },
+    {
+     "name": "aquasecurity:trivy:PackageVendor",
+     "value": "Mageia.Org"
+    },
+    {
+     "name": "aquasecurity:trivy:PkgID",
+     "value": "grep@3.11-4.mga9.x86_64"
+    },
+    {
+     "name": "aquasecurity:trivy:PkgType",
+     "value": "none"
+    },
+    {
+     "name": "aquasecurity:trivy:RepositoryClass",
+     "value": "third-party"
+    },
+    {
+     "name": "aquasecurity:trivy:SourcedDigest",
+     "value": "rpm-sigmd5:md5:17e671a1cee33bb8b5106986eb95c8e3"
+    },
+    {
+     "name": "aquasecurity:trivy:SrcName",
+     "value": "grep"
+    },
+    {
+     "name": "aquasecurity:trivy:SrcRelease",
+     "value": "4.mga9"
+    },
+    {
+     "name": "aquasecurity:trivy:SrcVersion",
+     "value": "3.11"
+    }
+   ]
+  },
+  {
+   "bom-ref": "db770e9d-1488-41a1-a954-7a541e8dc385",
+   "type": "library",
+   "supplier": {
+    "name": "Mageia.Org"
+   },
+   "name": "lib64openssl3",
+   "version": "3.0.22-1.mga9",
+   "hashes": [
+    {
+     "alg": "MD5",
+     "content": "4e0ab94f999d6d40791f804ac97a798c"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ],
+   "properties": [
+    {
+     "name": "aquasecurity:trivy:PackageArchitecture",
+     "value": "x86_64"
+    },
+    {
+     "name": "aquasecurity:trivy:PackageSource",
+     "value": "openssl-3.0.22-1.mga9.src.rpm"
+    },
+    {
+     "name": "aquasecurity:trivy:PackageVendor",
+     "value": "Mageia.Org"
+    },
+    {
+     "name": "aquasecurity:trivy:PkgID",
+     "value": "lib64openssl3@3.0.22-1.mga9.x86_64"
+    },
+    {
+     "name": "aquasecurity:trivy:PkgType",
+     "value": "none"
+    },
+    {
+     "name": "aquasecurity:trivy:RepositoryClass",
+     "value": "third-party"
+    },
+    {
+     "name": "aquasecurity:trivy:SourcedDigest",
+     "value": "rpm-sigmd5:md5:4e0ab94f999d6d40791f804ac97a798c"
+    },
+    {
+     "name": "aquasecurity:trivy:SrcName",
+     "value": "openssl"
+    },
+    {
+     "name": "aquasecurity:trivy:SrcRelease",
+     "value": "1.mga9"
+    },
+    {
+     "name": "aquasecurity:trivy:SrcVersion",
+     "value": "3.0.22"
+    }
+   ]
+  },
+  {
+   "bom-ref": "072f3e34-3dc0-4247-82c8-eca583ee8c30",
+   "type": "library",
+   "supplier": {
+    "name": "Mageia.Org"
+   },
+   "name": "lib64xcrypt1",
+   "version": "4.4.33-3.mga9",
+   "hashes": [
+    {
+     "alg": "MD5",
+     "content": "37b197727c1430164414f85cf43a6919"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "name": "LGPL-2.1-or-later AND BSD-2-Clause AND BSD-3-Clause AND SUSE-Public-Domain"
+     }
+    }
+   ],
+   "properties": [
+    {
+     "name": "aquasecurity:trivy:PackageArchitecture",
+     "value": "x86_64"
+    },
+    {
+     "name": "aquasecurity:trivy:PackageSource",
+     "value": "libxcrypt-4.4.33-3.mga9.src.rpm"
+    },
+    {
+     "name": "aquasecurity:trivy:PackageVendor",
+     "value": "Mageia.Org"
+    },
+    {
+     "name": "aquasecurity:trivy:PkgID",
+     "value": "lib64xcrypt1@4.4.33-3.mga9.x86_64"
+    },
+    {
+     "name": "aquasecurity:trivy:PkgType",
+     "value": "none"
+    },
+    {
+     "name": "aquasecurity:trivy:RepositoryClass",
+     "value": "third-party"
+    },
+    {
+     "name": "aquasecurity:trivy:SourcedDigest",
+     "value": "rpm-sigmd5:md5:37b197727c1430164414f85cf43a6919"
+    },
+    {
+     "name": "aquasecurity:trivy:SrcName",
+     "value": "libxcrypt"
+    },
+    {
+     "name": "aquasecurity:trivy:SrcRelease",
+     "value": "3.mga9"
+    },
+    {
+     "name": "aquasecurity:trivy:SrcVersion",
+     "value": "4.4.33"
+    }
+   ]
+  },
+  {
+   "bom-ref": "6d37f9a8-6acd-42d9-9b2a-2bf5205861de",
+   "type": "library",
+   "supplier": {
+    "name": "Mageia.Org"
+   },
+   "name": "libstdc++6",
+   "version": "12.3.0-3.mga9",
+   "hashes": [
+    {
+     "alg": "MD5",
+     "content": "34f5e15f52a764e9eee1458b3f85f41f"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "GPL-3.0-or-later"
+     }
+    }
+   ],
+   "properties": [
+    {
+     "name": "aquasecurity:trivy:PackageArchitecture",
+     "value": "x86_64"
+    },
+    {
+     "name": "aquasecurity:trivy:PackageSource",
+     "value": "gcc-12.3.0-3.mga9.src.rpm"
+    },
+    {
+     "name": "aquasecurity:trivy:PackageVendor",
+     "value": "Mageia.Org"
+    },
+    {
+     "name": "aquasecurity:trivy:PkgID",
+     "value": "libstdc++6@12.3.0-3.mga9.x86_64"
+    },
+    {
+     "name": "aquasecurity:trivy:PkgType",
+     "value": "none"
+    },
+    {
+     "name": "aquasecurity:trivy:RepositoryClass",
+     "value": "third-party"
+    },
+    {
+     "name": "aquasecurity:trivy:SourcedDigest",
+     "value": "rpm-sigmd5:md5:34f5e15f52a764e9eee1458b3f85f41f"
+    },
+    {
+     "name": "aquasecurity:trivy:SrcName",
+     "value": "gcc"
+    },
+    {
+     "name": "aquasecurity:trivy:SrcRelease",
+     "value": "3.mga9"
+    },
+    {
+     "name": "aquasecurity:trivy:SrcVersion",
+     "value": "12.3.0"
+    }
+   ]
+  },
+  {
+   "bom-ref": "ffc87d01-85d1-4b9b-a390-0ecefa0c9e87",
+   "type": "library",
+   "supplier": {
+    "name": "Mageia.Org"
+   },
+   "name": "sed",
+   "version": "4.9-1.1.mga9",
+   "hashes": [
+    {
+     "alg": "MD5",
+     "content": "fec773a81ffbdaba7d9de8223e2ad110"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "GPL-2.0-or-later"
+     }
+    }
+   ],
+   "properties": [
+    {
+     "name": "aquasecurity:trivy:PackageArchitecture",
+     "value": "x86_64"
+    },
+    {
+     "name": "aquasecurity:trivy:PackageSource",
+     "value": "sed-4.9-1.1.mga9.src.rpm"
+    },
+    {
+     "name": "aquasecurity:trivy:PackageVendor",
+     "value": "Mageia.Org"
+    },
+    {
+     "name": "aquasecurity:trivy:PkgID",
+     "value": "sed@4.9-1.1.mga9.x86_64"
+    },
+    {
+     "name": "aquasecurity:trivy:PkgType",
+     "value": "none"
+    },
+    {
+     "name": "aquasecurity:trivy:RepositoryClass",
+     "value": "third-party"
+    },
+    {
+     "name": "aquasecurity:trivy:SourcedDigest",
+     "value": "rpm-sigmd5:md5:fec773a81ffbdaba7d9de8223e2ad110"
+    },
+    {
+     "name": "aquasecurity:trivy:SrcName",
+     "value": "sed"
+    },
+    {
+     "name": "aquasecurity:trivy:SrcRelease",
+     "value": "1.1.mga9"
+    },
+    {
+     "name": "aquasecurity:trivy:SrcVersion",
+     "value": "4.9"
+    }
+   ]
+  },
+  {
+   "bom-ref": "8d81471c-07cd-440e-b300-3c18a628834a",
+   "type": "library",
+   "supplier": {
+    "name": "Mageia.Org"
+   },
+   "name": "setup",
+   "version": "2.7.25-2.mga9",
+   "hashes": [
+    {
+     "alg": "MD5",
+     "content": "d003660948140b83d46c9c9d810e63b0"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "name": "Public-Domain"
+     }
+    }
+   ],
+   "properties": [
+    {
+     "name": "aquasecurity:trivy:PackageArchitecture",
+     "value": "noarch"
+    },
+    {
+     "name": "aquasecurity:trivy:PackageSource",
+     "value": "setup-2.7.25-2.mga9.src.rpm"
+    },
+    {
+     "name": "aquasecurity:trivy:PackageVendor",
+     "value": "Mageia.Org"
+    },
+    {
+     "name": "aquasecurity:trivy:PkgID",
+     "value": "setup@2.7.25-2.mga9.noarch"
+    },
+    {
+     "name": "aquasecurity:trivy:PkgType",
+     "value": "none"
+    },
+    {
+     "name": "aquasecurity:trivy:RepositoryClass",
+     "value": "third-party"
+    },
+    {
+     "name": "aquasecurity:trivy:SourcedDigest",
+     "value": "rpm-sigmd5:md5:d003660948140b83d46c9c9d810e63b0"
+    },
+    {
+     "name": "aquasecurity:trivy:SrcName",
+     "value": "setup"
+    },
+    {
+     "name": "aquasecurity:trivy:SrcRelease",
+     "value": "2.mga9"
+    },
+    {
+     "name": "aquasecurity:trivy:SrcVersion",
+     "value": "2.7.25"
+    }
+   ]
+  },
+  {
+   "bom-ref": "cebb8531-8755-49b7-acc5-d6ad49b1b51c",
+   "type": "library",
+   "supplier": {
+    "name": "Mageia.Org"
+   },
+   "name": "shadow-utils",
+   "version": "3:4.13-1.1.mga9",
+   "hashes": [
+    {
+     "alg": "MD5",
+     "content": "e094a4b665d011eca02e6ddbfda14efc"
+    }
+   ],
+   "licenses": [
+    {
+     "expression": "BSD-3-Clause AND GPL-2.0-or-later"
+    }
+   ],
+   "properties": [
+    {
+     "name": "aquasecurity:trivy:PackageArchitecture",
+     "value": "x86_64"
+    },
+    {
+     "name": "aquasecurity:trivy:PackageSource",
+     "value": "shadow-utils-4.13-1.1.mga9.src.rpm"
+    },
+    {
+     "name": "aquasecurity:trivy:PackageVendor",
+     "value": "Mageia.Org"
+    },
+    {
+     "name": "aquasecurity:trivy:PkgID",
+     "value": "shadow-utils@4.13-1.1.mga9.x86_64"
+    },
+    {
+     "name": "aquasecurity:trivy:PkgType",
+     "value": "none"
+    },
+    {
+     "name": "aquasecurity:trivy:RepositoryClass",
+     "value": "third-party"
+    },
+    {
+     "name": "aquasecurity:trivy:SourcedDigest",
+     "value": "rpm-sigmd5:md5:e094a4b665d011eca02e6ddbfda14efc"
+    },
+    {
+     "name": "aquasecurity:trivy:SrcEpoch",
+     "value": "3"
+    },
+    {
+     "name": "aquasecurity:trivy:SrcName",
+     "value": "shadow-utils"
+    },
+    {
+     "name": "aquasecurity:trivy:SrcRelease",
+     "value": "1.1.mga9"
+    },
+    {
+     "name": "aquasecurity:trivy:SrcVersion",
+     "value": "4.13"
+    }
+   ]
+  }
+ ],
+ "dependencies": [
+  {
+   "ref": "072f3e34-3dc0-4247-82c8-eca583ee8c30",
+   "dependsOn": [
+    "bb9e9a7b-3508-4011-99cb-446111bc3932"
+   ]
+  },
+  {
+   "ref": "36781134-e4ca-4a70-9865-a54dfb1f4cca",
+   "dependsOn": []
+  },
+  {
+   "ref": "60e17cec-3c2d-4c47-a4aa-80188bd7d18d",
+   "dependsOn": [
+    "bb9e9a7b-3508-4011-99cb-446111bc3932"
+   ]
+  },
+  {
+   "ref": "6d37f9a8-6acd-42d9-9b2a-2bf5205861de",
+   "dependsOn": [
+    "bb9e9a7b-3508-4011-99cb-446111bc3932"
+   ]
+  },
+  {
+   "ref": "8c377fbd-bcb3-4250-87bc-1c9cac8b19c4",
+   "dependsOn": [
+    "8d81471c-07cd-440e-b300-3c18a628834a"
+   ]
+  },
+  {
+   "ref": "8d81471c-07cd-440e-b300-3c18a628834a",
+   "dependsOn": [
+    "60e17cec-3c2d-4c47-a4aa-80188bd7d18d",
+    "bb9e9a7b-3508-4011-99cb-446111bc3932"
+   ]
+  },
+  {
+   "ref": "a5844419-7d56-47f5-b571-d795fa54dc9e",
+   "dependsOn": [
+    "bb9e9a7b-3508-4011-99cb-446111bc3932"
+   ]
+  },
+  {
+   "ref": "b3f83b00-f90b-411a-9eff-6dfb106f589e",
+   "dependsOn": [
+    "36781134-e4ca-4a70-9865-a54dfb1f4cca"
+   ]
+  },
+  {
+   "ref": "bb9e9a7b-3508-4011-99cb-446111bc3932",
+   "dependsOn": [
+    "072f3e34-3dc0-4247-82c8-eca583ee8c30",
+    "8c377fbd-bcb3-4250-87bc-1c9cac8b19c4",
+    "a5844419-7d56-47f5-b571-d795fa54dc9e"
+   ]
+  },
+  {
+   "ref": "cebb8531-8755-49b7-acc5-d6ad49b1b51c",
+   "dependsOn": [
+    "072f3e34-3dc0-4247-82c8-eca583ee8c30",
+    "60e17cec-3c2d-4c47-a4aa-80188bd7d18d",
+    "8d81471c-07cd-440e-b300-3c18a628834a",
+    "bb9e9a7b-3508-4011-99cb-446111bc3932",
+    "ffc87d01-85d1-4b9b-a390-0ecefa0c9e87"
+   ]
+  },
+  {
+   "ref": "db770e9d-1488-41a1-a954-7a541e8dc385",
+   "dependsOn": [
+    "bb9e9a7b-3508-4011-99cb-446111bc3932"
+   ]
+  },
+  {
+   "ref": "ffc87d01-85d1-4b9b-a390-0ecefa0c9e87",
+   "dependsOn": [
+    "bb9e9a7b-3508-4011-99cb-446111bc3932"
+   ]
+  }
+ ]
+}

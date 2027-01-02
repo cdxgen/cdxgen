@@ -118,4 +118,24 @@ export declare function buildOpkgPackagePurl(pkg: {
     name: string;
     version?: string;
 }, namespace?: string): string | null;
+/**
+ * Give the OS packages of a distro that trivy does not recognise the purl that
+ * trivy gives those of any other distro, in place.
+ *
+ * Trivy knows a fixed list of os-release IDs. It reads the package database of
+ * every other distro too, but names its packages with a UUID and no purl. The
+ * vendor is the ID of the distro itself, or the namespace that
+ * OS_NAMESPACE_ALIAS has for it, never its `ID_LIKE` parent, since the packages
+ * are not the parent's. A package whose type or distro cannot be told
+ * stays without a purl, and so does a package that is not an OS package.
+ *
+ * Docker Hardened Images (`ID=dhi`) hold packages of two vendors. Those that
+ * Docker built get the namespace `dhi`, also when trivy took the image for
+ * Debian and named them, and the others `alpine` or `debian`.
+ *
+ * @param {Object} bom CycloneDX document that trivy wrote for the filesystem
+ * @param {string} rootDir Root filesystem that trivy scanned
+ * @returns {void}
+ */
+export declare function addMissingOsPackagePurls(bom: Object, rootDir: string): void;
 //# sourceMappingURL=osPackagePurl.d.ts.map

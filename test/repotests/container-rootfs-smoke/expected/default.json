@@ -2,6 +2,650 @@
   "bomFormat": "CycloneDX",
   "components": [
     {
+      "bom-ref": "pkg:generic/cmd-1.1.gz_usr/share/man/man1/cmd-1.1.gz",
+      "evidence": {
+        "identity": [
+          {
+            "concludedValue": "/usr/share/man/man1/cmd-1.1.gz",
+            "confidence": 0,
+            "field": "purl",
+            "methods": [
+              {
+                "confidence": 0,
+                "technique": "filename",
+                "value": "/usr/share/man/man1/cmd-1.1.gz"
+              }
+            ]
+          }
+        ]
+      },
+      "hashes": [
+        {
+          "alg": "MD5",
+          "content": "784ca07a93f97bcc8daad7acb95d8117"
+        },
+        {
+          "alg": "SHA-1",
+          "content": "f28027e5c0fe6f8f36f1a94e22802141f3005a5d"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "0b7e00af43cfbef650a33467c29c0243dbb5f77a30535f26a579729d103dd432"
+        }
+      ],
+      "name": "cmd-1.1.gz",
+      "properties": [
+        {
+          "name": "internal:SrcFile",
+          "value": "/usr/share/man/man1/cmd-1.1.gz"
+        },
+        {
+          "name": "internal:is_file",
+          "value": "true"
+        }
+      ],
+      "purl": "pkg:generic/cmd-1.1.gz#usr/share/man/man1/cmd-1.1.gz",
+      "type": "file"
+    },
+    {
+      "bom-ref": "pkg:generic/cmd-2.1.gz_usr/share/man/man1/cmd-2.1.gz",
+      "evidence": {
+        "identity": [
+          {
+            "concludedValue": "/usr/share/man/man1/cmd-2.1.gz",
+            "confidence": 0,
+            "field": "purl",
+            "methods": [
+              {
+                "confidence": 0,
+                "technique": "filename",
+                "value": "/usr/share/man/man1/cmd-2.1.gz"
+              }
+            ]
+          }
+        ]
+      },
+      "hashes": [
+        {
+          "alg": "MD5",
+          "content": "243c7631f11b4a553e5b7d50d8b2bbc2"
+        },
+        {
+          "alg": "SHA-1",
+          "content": "39cb6f0769dac01d5cd87dc025514a56243b4191"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "e88795fe5f505fd6816cd9a6a3a61cbf5444b74ae144512da2775cfa547b1487"
+        }
+      ],
+      "name": "cmd-2.1.gz",
+      "properties": [
+        {
+          "name": "internal:SrcFile",
+          "value": "/usr/share/man/man1/cmd-2.1.gz"
+        },
+        {
+          "name": "internal:is_file",
+          "value": "true"
+        }
+      ],
+      "purl": "pkg:generic/cmd-2.1.gz#usr/share/man/man1/cmd-2.1.gz",
+      "type": "file"
+    },
+    {
+      "bom-ref": "pkg:generic/cmd-3.1.gz_usr/share/man/man1/cmd-3.1.gz",
+      "evidence": {
+        "identity": [
+          {
+            "concludedValue": "/usr/share/man/man1/cmd-3.1.gz",
+            "confidence": 0,
+            "field": "purl",
+            "methods": [
+              {
+                "confidence": 0,
+                "technique": "filename",
+                "value": "/usr/share/man/man1/cmd-3.1.gz"
+              }
+            ]
+          }
+        ]
+      },
+      "hashes": [
+        {
+          "alg": "MD5",
+          "content": "e29a9647488bc8ebc09b216f67155979"
+        },
+        {
+          "alg": "SHA-1",
+          "content": "66ed0a9e4f058becad2aa22866651a8fb650bb08"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "ca036bc5547e4ddefe8debba5517613ad6247438bbf47b934f3fa2a10be30412"
+        }
+      ],
+      "name": "cmd-3.1.gz",
+      "properties": [
+        {
+          "name": "internal:SrcFile",
+          "value": "/usr/share/man/man1/cmd-3.1.gz"
+        },
+        {
+          "name": "internal:is_file",
+          "value": "true"
+        }
+      ],
+      "purl": "pkg:generic/cmd-3.1.gz#usr/share/man/man1/cmd-3.1.gz",
+      "type": "file"
+    },
+    {
+      "bom-ref": "pkg:generic/data-1.json_usr/share/data-1.json",
+      "evidence": {
+        "identity": [
+          {
+            "concludedValue": "/usr/share/data-1.json",
+            "confidence": 0,
+            "field": "purl",
+            "methods": [
+              {
+                "confidence": 0,
+                "technique": "filename",
+                "value": "/usr/share/data-1.json"
+              }
+            ]
+          }
+        ]
+      },
+      "hashes": [
+        {
+          "alg": "MD5",
+          "content": "b4e7630455aee586fd60d882ce47af69"
+        },
+        {
+          "alg": "SHA-1",
+          "content": "8c53091c6591fa3531670aaee3c5082337debdea"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "157391902a4b8f64d7dbb6afa65de9cb8921600d63bc23c501a2ffe35cd37e79"
+        }
+      ],
+      "name": "data-1.json",
+      "properties": [
+        {
+          "name": "internal:SrcFile",
+          "value": "/usr/share/data-1.json"
+        },
+        {
+          "name": "internal:is_file",
+          "value": "true"
+        }
+      ],
+      "purl": "pkg:generic/data-1.json#usr/share/data-1.json",
+      "type": "file"
+    },
+    {
+      "bom-ref": "pkg:generic/data-2.json_usr/share/data-2.json",
+      "evidence": {
+        "identity": [
+          {
+            "concludedValue": "/usr/share/data-2.json",
+            "confidence": 0,
+            "field": "purl",
+            "methods": [
+              {
+                "confidence": 0,
+                "technique": "filename",
+                "value": "/usr/share/data-2.json"
+              }
+            ]
+          }
+        ]
+      },
+      "hashes": [
+        {
+          "alg": "MD5",
+          "content": "5bc6a60e26753401ee8312a0d8386b00"
+        },
+        {
+          "alg": "SHA-1",
+          "content": "f8db9b771165f466876c311b93864ca6cbc465bd"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "bc3c702a2671ecc800ab8741baaf561674a06690cec1409d1110e698e72cb5fc"
+        }
+      ],
+      "name": "data-2.json",
+      "properties": [
+        {
+          "name": "internal:SrcFile",
+          "value": "/usr/share/data-2.json"
+        },
+        {
+          "name": "internal:is_file",
+          "value": "true"
+        }
+      ],
+      "purl": "pkg:generic/data-2.json#usr/share/data-2.json",
+      "type": "file"
+    },
+    {
+      "bom-ref": "pkg:generic/data-3.json_usr/share/data-3.json",
+      "evidence": {
+        "identity": [
+          {
+            "concludedValue": "/usr/share/data-3.json",
+            "confidence": 0,
+            "field": "purl",
+            "methods": [
+              {
+                "confidence": 0,
+                "technique": "filename",
+                "value": "/usr/share/data-3.json"
+              }
+            ]
+          }
+        ]
+      },
+      "hashes": [
+        {
+          "alg": "MD5",
+          "content": "7cce5eacad0addeff949022bb47d7f2e"
+        },
+        {
+          "alg": "SHA-1",
+          "content": "694daa264a6ec5e3cefac000db9a4c9bb8a15e42"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "234e0a9df46e76b8f59dc5faf5512e82db333b72b5c6a449b62c29dd7179b927"
+        }
+      ],
+      "name": "data-3.json",
+      "properties": [
+        {
+          "name": "internal:SrcFile",
+          "value": "/usr/share/data-3.json"
+        },
+        {
+          "name": "internal:is_file",
+          "value": "true"
+        }
+      ],
+      "purl": "pkg:generic/data-3.json#usr/share/data-3.json",
+      "type": "file"
+    },
+    {
+      "bom-ref": "pkg:generic/data-4.json_usr/share/data-4.json",
+      "evidence": {
+        "identity": [
+          {
+            "concludedValue": "/usr/share/data-4.json",
+            "confidence": 0,
+            "field": "purl",
+            "methods": [
+              {
+                "confidence": 0,
+                "technique": "filename",
+                "value": "/usr/share/data-4.json"
+              }
+            ]
+          }
+        ]
+      },
+      "hashes": [
+        {
+          "alg": "MD5",
+          "content": "c9a65a8c4cfa8886434f45a7d67ffa2f"
+        },
+        {
+          "alg": "SHA-1",
+          "content": "0ede8fb543a59241e31ed8be90e2b45c3105d884"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "43a9bc6fae637374054458d4b68f45f4ec63b0f14ad2db908d3bad37b0eda034"
+        }
+      ],
+      "name": "data-4.json",
+      "properties": [
+        {
+          "name": "internal:SrcFile",
+          "value": "/usr/share/data-4.json"
+        },
+        {
+          "name": "internal:is_file",
+          "value": "true"
+        }
+      ],
+      "purl": "pkg:generic/data-4.json#usr/share/data-4.json",
+      "type": "file"
+    },
+    {
+      "bom-ref": "pkg:generic/data-5.json_usr/share/data-5.json",
+      "evidence": {
+        "identity": [
+          {
+            "concludedValue": "/usr/share/data-5.json",
+            "confidence": 0,
+            "field": "purl",
+            "methods": [
+              {
+                "confidence": 0,
+                "technique": "filename",
+                "value": "/usr/share/data-5.json"
+              }
+            ]
+          }
+        ]
+      },
+      "hashes": [
+        {
+          "alg": "MD5",
+          "content": "d42dd115f68e9d6789253829f967b77e"
+        },
+        {
+          "alg": "SHA-1",
+          "content": "afa66a9b69dcf79712e13ec8b3ab13b453c3821c"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "7c0b6e5b921e55cf6baef59b8eeaca577ffc682e4e3132c4df78a7cc86441e8b"
+        }
+      ],
+      "name": "data-5.json",
+      "properties": [
+        {
+          "name": "internal:SrcFile",
+          "value": "/usr/share/data-5.json"
+        },
+        {
+          "name": "internal:is_file",
+          "value": "true"
+        }
+      ],
+      "purl": "pkg:generic/data-5.json#usr/share/data-5.json",
+      "type": "file"
+    },
+    {
+      "bom-ref": "pkg:generic/msg-1.mo_usr/share/locale/en/msg-1.mo",
+      "evidence": {
+        "identity": [
+          {
+            "concludedValue": "/usr/share/locale/en/msg-1.mo",
+            "confidence": 0,
+            "field": "purl",
+            "methods": [
+              {
+                "confidence": 0,
+                "technique": "filename",
+                "value": "/usr/share/locale/en/msg-1.mo"
+              }
+            ]
+          }
+        ]
+      },
+      "hashes": [
+        {
+          "alg": "MD5",
+          "content": "5b3e524dec3da410e7372b44a0decff1"
+        },
+        {
+          "alg": "SHA-1",
+          "content": "6d1d5c088f6d019085615fc66fa8732b1f734318"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "e52a3811288ead8f2c6b9f5085ac53a49fa662464f584db28ede43c712bbeb9b"
+        }
+      ],
+      "name": "msg-1.mo",
+      "properties": [
+        {
+          "name": "internal:SrcFile",
+          "value": "/usr/share/locale/en/msg-1.mo"
+        },
+        {
+          "name": "internal:is_file",
+          "value": "true"
+        }
+      ],
+      "purl": "pkg:generic/msg-1.mo#usr/share/locale/en/msg-1.mo",
+      "type": "file"
+    },
+    {
+      "bom-ref": "pkg:generic/msg-2.mo_usr/share/locale/en/msg-2.mo",
+      "evidence": {
+        "identity": [
+          {
+            "concludedValue": "/usr/share/locale/en/msg-2.mo",
+            "confidence": 0,
+            "field": "purl",
+            "methods": [
+              {
+                "confidence": 0,
+                "technique": "filename",
+                "value": "/usr/share/locale/en/msg-2.mo"
+              }
+            ]
+          }
+        ]
+      },
+      "hashes": [
+        {
+          "alg": "MD5",
+          "content": "a309b7d4910f09e8548348deef827a97"
+        },
+        {
+          "alg": "SHA-1",
+          "content": "4392dd20208bdffa88e77e3c78c841ce8465aa77"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "e340adb711e257ad46011c605ae9a745bfd2e3fd6380be488e1ad287240cc66c"
+        }
+      ],
+      "name": "msg-2.mo",
+      "properties": [
+        {
+          "name": "internal:SrcFile",
+          "value": "/usr/share/locale/en/msg-2.mo"
+        },
+        {
+          "name": "internal:is_file",
+          "value": "true"
+        }
+      ],
+      "purl": "pkg:generic/msg-2.mo#usr/share/locale/en/msg-2.mo",
+      "type": "file"
+    },
+    {
+      "bom-ref": "pkg:generic/msg-3.mo_usr/share/locale/en/msg-3.mo",
+      "evidence": {
+        "identity": [
+          {
+            "concludedValue": "/usr/share/locale/en/msg-3.mo",
+            "confidence": 0,
+            "field": "purl",
+            "methods": [
+              {
+                "confidence": 0,
+                "technique": "filename",
+                "value": "/usr/share/locale/en/msg-3.mo"
+              }
+            ]
+          }
+        ]
+      },
+      "hashes": [
+        {
+          "alg": "MD5",
+          "content": "213e019110ee75f9f126473ca9a03c8d"
+        },
+        {
+          "alg": "SHA-1",
+          "content": "f08a182d3a480cbe94647f6a6a7b742062a3f48a"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "d327f007f051757f392306b7395088f265b6dac9575431f8f6a03287486789d3"
+        }
+      ],
+      "name": "msg-3.mo",
+      "properties": [
+        {
+          "name": "internal:SrcFile",
+          "value": "/usr/share/locale/en/msg-3.mo"
+        },
+        {
+          "name": "internal:is_file",
+          "value": "true"
+        }
+      ],
+      "purl": "pkg:generic/msg-3.mo#usr/share/locale/en/msg-3.mo",
+      "type": "file"
+    },
+    {
+      "bom-ref": "pkg:generic/os-release_etc/os-release",
+      "evidence": {
+        "identity": [
+          {
+            "concludedValue": "/etc/os-release",
+            "confidence": 0,
+            "field": "purl",
+            "methods": [
+              {
+                "confidence": 0,
+                "technique": "filename",
+                "value": "/etc/os-release"
+              }
+            ]
+          }
+        ]
+      },
+      "hashes": [
+        {
+          "alg": "MD5",
+          "content": "07d31e7e63800ab1b7966980709c51eb"
+        },
+        {
+          "alg": "SHA-1",
+          "content": "0e9520774f5eb1aee37ff786286d30f934347488"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "59a77b5f2666d9c85c489bd1911a6eebbd91ef22fe48b90a3b75f1b21f3844d4"
+        }
+      ],
+      "name": "os-release",
+      "properties": [
+        {
+          "name": "internal:SrcFile",
+          "value": "/etc/os-release"
+        },
+        {
+          "name": "internal:is_file",
+          "value": "true"
+        }
+      ],
+      "purl": "pkg:generic/os-release#etc/os-release",
+      "type": "file"
+    },
+    {
+      "bom-ref": "pkg:generic/sources.list_etc/apt/sources.list",
+      "evidence": {
+        "identity": [
+          {
+            "concludedValue": "/etc/apt/sources.list",
+            "confidence": 0,
+            "field": "purl",
+            "methods": [
+              {
+                "confidence": 0,
+                "technique": "filename",
+                "value": "/etc/apt/sources.list"
+              }
+            ]
+          }
+        ]
+      },
+      "hashes": [
+        {
+          "alg": "MD5",
+          "content": "fafc86a10c9a901a7c3cb34e0033578c"
+        },
+        {
+          "alg": "SHA-1",
+          "content": "891976cd4e9da195adb03656e73f537b96ea465a"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "672ba5dacdbabbaeecb19edef9eb4dbe92a4d61518bec02c9f932a691b6631b7"
+        }
+      ],
+      "name": "sources.list",
+      "properties": [
+        {
+          "name": "internal:SrcFile",
+          "value": "/etc/apt/sources.list"
+        },
+        {
+          "name": "internal:is_file",
+          "value": "true"
+        }
+      ],
+      "purl": "pkg:generic/sources.list#etc/apt/sources.list",
+      "type": "file"
+    },
+    {
+      "bom-ref": "pkg:generic/status_var/lib/dpkg/status",
+      "evidence": {
+        "identity": [
+          {
+            "concludedValue": "/var/lib/dpkg/status",
+            "confidence": 0,
+            "field": "purl",
+            "methods": [
+              {
+                "confidence": 0,
+                "technique": "filename",
+                "value": "/var/lib/dpkg/status"
+              }
+            ]
+          }
+        ]
+      },
+      "hashes": [
+        {
+          "alg": "MD5",
+          "content": "d6f99d931d5a55e53991e90733ec1bd2"
+        },
+        {
+          "alg": "SHA-1",
+          "content": "0ea624dc8a397480c75f197b60bfc1491135f551"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "c503a917bbfade5839a6f66de53f16cc041f2d837e86a69b408709218f2058df"
+        }
+      ],
+      "name": "status",
+      "properties": [
+        {
+          "name": "internal:SrcFile",
+          "value": "/var/lib/dpkg/status"
+        },
+        {
+          "name": "internal:is_file",
+          "value": "true"
+        }
+      ],
+      "purl": "pkg:generic/status#var/lib/dpkg/status",
+      "type": "file"
+    },
+    {
       "bom-ref": "pkg:npm/container-app@1.2.3",
       "description": "Container rootfs golden fixture app",
       "evidence": {
@@ -171,6 +815,12 @@
     {
       "dependsOn": [],
       "ref": "pkg:container/fixture@latest"
+    },
+    {
+      "dependsOn": [
+        "pkg:npm/left-pad@1.3.0"
+      ],
+      "ref": "pkg:npm/container-app@1.2.3"
     }
   ],
   "metadata": {

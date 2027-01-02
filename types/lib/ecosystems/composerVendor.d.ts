@@ -69,6 +69,16 @@ export declare function readComposerInstalled(installedFile: string, scanRoot?: 
  */
 export declare function composerPackageNames(directory: string, scanRoot: string): Set<string>;
 /**
+ * Create a test for the entries of a composer.lock that are installed. In an
+ * image a lock also names what its project was developed with, or what nobody
+ * installed at all.
+ *
+ * @param {string[]} vendorDirs Directories the project can have installed to
+ * @param {string} scanRoot Directory the files must resolve inside
+ * @returns {(entry: Object, isDev: boolean) => boolean}
+ */
+export declare function installedComposerTest(vendorDirs: string[], scanRoot: string): (entry: Object, isDev: boolean) => boolean;
+/**
  * The vendor directories that hold a `composer/installed.json`, whatever they
  * are named. Without `multiProject`, only those of the scanned directory.
  *

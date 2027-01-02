@@ -312,6 +312,10 @@ for Go sums) and `processHashes` converts it into a CycloneDX `hashes[]` entry
 with the digest hex-encoded, so the same artefact hashes identically whichever
 collector found it.
 
+A Go sum is a hash over the module's file list, not the digest of an archive.
+Convert it with `goSumIntegrity` and mark the component with
+`labelGoModuleHash`, both from `lib/inventory/goModuleHash.js`.
+
 ### Custom properties
 
 Every `cdx:` property must be described in `docs/CUSTOM_PROPERTIES.md`.

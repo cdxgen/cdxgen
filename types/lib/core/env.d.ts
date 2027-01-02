@@ -297,6 +297,17 @@ export declare function isFeatureEnabled(cliOptions: Object, feature: string): b
  */
 export declare function hasAnyProjectType(projectTypes: any[], options: Object, defaultStatus?: boolean): any;
 /**
+ * Whether only installed packages of these types are listed. Lock files and
+ * project files name what a project was built, tested or developed with, so in a
+ * container image or a rootfs they are read only when one of the types is asked
+ * for, as in `-t oci -t ruby`.
+ *
+ * @param {string[]} projectTypes Project types of an ecosystem
+ * @param {Object} options CLI options
+ * @returns {boolean}
+ */
+export declare function listsInstalledOnly(projectTypes: string[], options: Object): boolean;
+/**
  * Whether the scan targets a container image, an unpacked rootfs, or an OS
  * installation rather than a source tree. Source analyzers such as atom have
  * nothing to parse there: the layers hold installed packages instead of

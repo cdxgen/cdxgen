@@ -216,6 +216,18 @@ You can also pass `-t docker` for simple labels. Only the `latest` tag would be 
 cdxgen ghcr.io/owasp-dep-scan/depscan:nightly -o bom.json -t docker
 ```
 
+### Images for several platforms
+
+An image that is present for the platform of the host is scanned for that platform. When the local image store holds it only for others, for example after `docker pull --platform linux/amd64` on an arm64 Mac, cdxgen scans one of those and says which in the log. It prefers linux, then amd64, then arm64, and then goes by name. Pass `--platform` to choose. A platform that is not present is pulled, and cdxgen never scans another one in its place.
+
+```shell
+cdxgen -t docker --platform linux/amd64 openeuler/openeuler:24.03-lts -o bom.json
+```
+
+The option also applies to an image archive with several platforms and to the images that a scanned Dockerfile, compose file or Kubernetes manifest names. The SBOM records the platform in the properties `oci:image:Architecture` and `oci:image:Os`.
+
+Docker with the containerd image store needs version 28 (API version 1.48) or later to export a platform other than the host's. With an older one, pull the image for the host's platform. The classic image store and Podman keep one platform for each image name, so a pull for another platform replaces it.
+
 For offline or staged scans, point cdxgen at a locally reconstructed root filesystem directory. The container pipeline accepts `-t docker`, `-t rootfs`, or `-t oci-dir` for this mode.
 
 ```shell
@@ -259,6 +271,8 @@ This feature is powered by osquery, which is [installed](https://github.com/cdxg
 
 The operating system packages of an OBOM are named the way a container scan names them, so a package found by `cdxgen -t docker <image>` and by `obom` run inside that image has the same purl. A deb, rpm or apk package takes the vendor of the distro as its namespace, the `arch`, `distro` and `distro_name` qualifiers, and `epoch` when it has one. A pacman package takes the vendor and the `arch` qualifier, the only one the alpm type defines. None of them has a subpath.
 
+A container or rootfs scan also names the packages of a distro that Trivy does not recognise, such as Mageia, openEuler and Anolis OS. The namespace is then the `ID` in the image's `os-release` in lower case, for example `pkg:rpm/openeuler/bash@5.2.15-9.oe2403?arch=x86_64&distro=openeuler-24.03`, or the vendor that publishes the advisories where that is known under another name: the packages of Red Hat Hardened Images (`ID=hummingbird`) are `pkg:rpm/redhat/...` with `distro=hummingbird-<VERSION_ID>`. It is never the parent distro in `ID_LIKE`, whose advisories cover other builds. Docker Hardened Images with `ID=dhi` are the exception, because they can hold packages of two vendors: a package whose maintainer is `Docker Hardened Images <dhi@docker.com>` is `pkg:apk/dhi/...` or `pkg:deb/dhi/...`, as in Docker's advisories, and any other one is `pkg:apk/alpine/...` or `pkg:deb/debian/...`, all with `distro=dhi-<VERSION_ID>`. An OBOM made inside such an image names all its packages `dhi`. If `os-release` has no usable `ID`, these packages are left out. Trivy lists no files for rpms of vendors it does not know, so the files of such packages are reported as unpackaged, and the purl of a deb can lack its `arch`.
+
 | Package manager | Example purl                                                                                         | Read from                                                                                                                                                                                                                                                    |
 | --------------- | ---------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | deb             | `pkg:deb/ubuntu/php8.3-cli@8.3.6-0ubuntu0.24.04.13?arch=amd64&distro=ubuntu-24.04&distro_name=noble` | osquery `deb_packages`; the version is as dpkg reports it, epoch included                                                                                                                                                                                    |
@@ -271,6 +285,16 @@ The operating system packages of an OBOM are named the way a container scan name
 | flatpak         | `pkg:flatpak/org.gnome.Calculator@48.1?arch=x86_64&branch=stable`                                    | osquery `flatpak_packages`, system-wide and per user; named by the application ID, with the AppStream name in `cdx:flatpak:displayName`                                                                                                                      |
 
 The apk packages carry `cdx:osquery:category` = `apk_packages` like the packages of the other categories. If the apk database exists but cannot be read, for example because the scan does not run as root, the OBOM has no apk packages and the `os.apk-installed-db.unreadable` degradation is recorded when introspection is on.
+
+Scans of container images and root filesystems read the databases of pacman (`/var/lib/pacman/local`, or below the `DBPath` of `/etc/pacman.conf`) and xbps (`/var/db/xbps`) without running a package manager. They list the packages of Arch Linux, of the distributions built on it, such as Manjaro and SteamOS, and of Void Linux, with their licences, dependencies and files. The purl specification has no type for xbps, so a package of Void Linux is `pkg:generic/void/<name>@<version>_<revision>`, such as `pkg:generic/void/openssl@3.5.10_1`, with `cdx:purl:proposedType` = `xbps`. osquery has no table for xbps, so an OBOM does not list these packages.
+
+A Debian or Ubuntu package states its licences only in `/usr/share/doc/<package>/copyright`. cdxgen lists every licence this file names, for any part of the source package, so the list does not say that all of them apply to the installed files. A name gets an SPDX id only when it means one licence: `GPL-2+` becomes `GPL-2.0-or-later`, while `Artistic` or `BSD` stays a name. An older file that only points to `/usr/share/common-licenses/GPL-2`, without saying whether a later version may be used, is reported as `common-licenses/GPL-2`. Of an image, no other file of `/usr/share/doc` is extracted, but the files are listed with their hashes.
+
+The layers of an image are extracted without `/dev`, `/proc`, `/sys`, `/logs`, the manual pages, icons, locale sources and time zones, the home directories of GnuPG and .NET below `/root`, the account files in `/etc`, media files, and symbolic links. These paths count from the root of the image, so a directory with the same name inside an application is scanned. Hard links are created when their target is an extracted file of the image. Where two files differ only in the case of their names and the disk of the scanning machine ignores case, as on macOS and Windows, their hashes are computed from the layers.
+
+The SBOM of an image or a root filesystem has a `file` component with MD5, SHA-1 and SHA-256 for the regular files of each operating system package, and the package `provides` them. That includes the files an image scan does not extract, such as manual pages, time zones and icons, which are hashed while the layers are read. For a Debian package, cdxgen also reads the list of dpkg, because the checksums of dpkg leave out configuration files, and adds what dpkg keeps about the package in `/var/lib/dpkg/info`. Files that no package owns are listed for the system only: `/etc`, `/usr`, `/lib*`, the databases of apk, dpkg, pacman, rpm and xbps, and `/opt/docker`. In these places `/usr/local`, `/usr/src`, `/usr/share/doc` and the directories named `node_modules`, `site-packages`, `dist-packages` and `gems` are left out, as are applications elsewhere, so that a large application does not fill the SBOM. At most 5,000 such files are listed, starting with `/etc`. Set `CDXGEN_MAX_UNPACKAGED_FILES` to another number, or to `0` for none.
+
+Files that can hold a secret are never hashed or listed this way: the accounts and the machine identity in `/etc`, directories such as `.ssh`, `.gnupg` and `private`, private keys, keystores and credential files. What a package ships below `/usr` or `/opt`, such as the test keys of Python, is public and stays listed.
 
 The npm and pypi packages that osquery finds (`npm_packages`, `python_packages`) are named without the path they were found at, for example `pkg:npm/%40npmcli/agent@4.0.2` or `pkg:pypi/pyyaml@6.0`. Each path is an occurrence in `evidence.occurrences` (and the `path` property), so a package installed in several places, such as under two Node.js versions, is listed once with all of its locations.
 

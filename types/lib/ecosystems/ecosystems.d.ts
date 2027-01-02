@@ -153,9 +153,9 @@ export declare function getPyMetadata(pkgList: any[], fetchDepsInfo: boolean, op
  *
  * @param {string} mDataFile bdist_wheel metadata file
  * @param {string} rawMetadata Raw metadata
- *
+ * @param {string[]} [requires] Receives the Requires-Dist values
  */
-export declare function parseBdistMetadata(mDataFile: string, rawMetadata?: string): {
+export declare function parseBdistMetadata(mDataFile: string, rawMetadata?: string, requires?: string[]): {
     name: string;
     version: string;
     description: string;
@@ -344,29 +344,74 @@ export declare function getDartMetadata(pkgList: any[], options?: {
  */
 export declare function normalizeCargoIntegrity(integrity: string): string | undefined;
 /**
- * Work out the Maven coordinates of a jar without a Maven descriptor from its
- * manifest and its file name.
+ * Find the Maven version at the end of a file name, with its qualifiers.
  *
- * @param {Object} jarMetadata Parsed manifest. Its Bundle-SymbolicName is
- *   cut down to the name in place
+ * @param {string} stem File name without the extension
+ * @returns {string|undefined}
+ */
+export declare function versionOfFileName(stem: string): string | undefined;
+/**
+ * The Maven coordinates that an archive states without a Maven descriptor: in
+ * the manifest title the Nebula plugins for Gradle write, or in the file name
+ * of a library in a Quarkus application, `<groupId>.<artifactId>-<version>.jar`.
+ * The same file name elsewhere can belong to an artifact with dots in its name.
+ *
+ * @param {Object} jarMetadata Parsed manifest
+ * @param {string} jarFile Path of the archive in the scanned tree
+ * @returns {{group: string, name: string, version: string, classifier?: string, technique: string}|undefined}
+ */
+export declare function statedJarCoordinates(jarMetadata: Object, jarFile: string): {
+    group: string;
+    name: string;
+    version: string;
+    classifier?: string;
+    technique: string;
+} | undefined;
+/**
+ * Work out the Maven coordinates of a jar without a Maven descriptor from its
+ * manifest, its classes and its file name.
+ *
+ * @param {Object} jarMetadata Main attributes of the manifest
  * @param {string} jarname File name of the jar
- * @param {{group?: string, name?: string, version?: string, technique?: string}} known
+ * @param {{group?: string, name?: string, version?: string, technique?: string}} [known]
  *   Coordinates known so far, which are kept, and how they were found
- * @returns {{group: string, name: string|undefined, version: string|undefined, technique: string|undefined}}
+ * @param {Iterable<string>} [packages] Java packages of the classes in the jar
+ * @returns {{group: string|undefined, name: string|undefined, version: string|undefined, classifier: string|undefined, technique: string|undefined, listed: string[], stated: string[]}}
+ *   No group when the evidence does not settle it. `listed` and `stated` are the
+ *   groups of inferJarGroup that a repository can be asked about
  */
 export declare function inferJarCoordinates(jarMetadata: Object, jarname: string, known?: {
     group?: string;
     name?: string;
     version?: string;
     technique?: string;
-}): {
-    group: string;
+}, packages?: Iterable<string>): {
+    group: string | undefined;
     name: string | undefined;
     version: string | undefined;
+    classifier: string | undefined;
     technique: string | undefined;
+    listed: string[];
+    stated: string[];
 };
 /**
- * Method to extract a war or ear file
+ * Ask again about the jars that the search gave no answer for: deps.dev first,
+ * and then the search itself, when its pause is short enough to wait for.
+ *
+ * @returns {Promise<Set<string>>} Archives that hold a jar with a new answer,
+ *   which have to be read again
+ */
+export declare function searchUnansweredJars(): Promise<Set<string>>;
+/**
+ * Tell once how many jars Maven Central could not be asked about.
+ *
+ * @returns {void}
+ */
+export declare function reportUnconfirmedJars(): void;
+/**
+ * Method to extract a war or ear file, and to list the packages of the
+ * archives inside it at any place, such as `executable/winstone.jar` in the
+ * war of Jenkins.
  *
  * @param {string} jarFile Path to jar file
  * @param {string} tempDir Temporary directory to use for extraction

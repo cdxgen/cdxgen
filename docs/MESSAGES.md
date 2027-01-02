@@ -1111,6 +1111,38 @@ The login in {name} was not sent to {host}, because it belongs to another regist
 
 **What to do:** If the login is for {host}, set DOCKER_SERVER_ADDRESS to that host, and correct the serveraddress inside DOCKER_AUTH_CONFIG when it has one. Otherwise log in to {host} with docker login.
 
+## CDX1712
+
+Containers and operating system packages, error.
+
+No platform of the image {name} is complete in the local copy.
+
+**What to do:** Run {command}, then scan it again.
+
+## CDX1713
+
+Containers and operating system packages, error.
+
+The image {name} is not available for the platform {platform}.
+
+**What to do:** Try {command}.
+
+## CDX1714
+
+Containers and operating system packages, error.
+
+{name} is not an image platform.
+
+**What to do:** Pass --platform as os/architecture, such as linux/amd64 or linux/arm/v7.
+
+## CDX1715
+
+Containers and operating system packages, warning.
+
+The image has more than {count} system files that no package owns, and only these were listed.
+
+**What to do:** Set CDXGEN_MAX_UNPACKAGED_FILES to a larger number.
+
 ## CDX1731
 
 Containers and operating system packages, warning.
@@ -1134,6 +1166,22 @@ Containers and operating system packages, warning.
 The helper {tool} failed.
 
 **What to do:** Check that @cdxgen/cdxgen-plugins-bin is installed, or run with --verbose.
+
+## CDX1734
+
+Containers and operating system packages, warning.
+
+The operating system packages of {path} were not read completely: {reason}.
+
+**What to do:** Scan again, raise CDXGEN_TIMEOUT_MS if the time ran out, or run with --verbose for the output of trivy.
+
+## CDX1735
+
+Containers and operating system packages, warning.
+
+The crates of {count} Rust programs in the image are not listed: {reason}.
+
+**What to do:** Install blint or set BLINT_CMD, and raise CDXGEN_TIMEOUT_MS if the time ran out.
 
 ## CDX1801
 
@@ -1286,6 +1334,22 @@ Downloads, registries and submission, security.
 {name} has no checksum that can be checked, {reason}.
 
 **What to do:** Check the source of the file before you use it.
+
+## CDX1820
+
+Downloads, registries and submission, warning.
+
+The search of Maven Central did not answer for {count} archives: {named} have a likely name, and {files} are listed as files.
+
+**What to do:** Scan again later to have them confirmed by their checksum.
+
+## CDX1821
+
+Downloads, registries and submission, warning.
+
+The archive {path} names too many files (limit {limit} MB), so packages inside it may be missing.
+
+**What to do:** Unpack the archive and scan the directory.
 
 ## CDX1901
 

@@ -10,8 +10,11 @@ import { fileURLToPath } from "node:url";
 
 const RECORDER = fileURLToPath(new URL("./record.py", import.meta.url));
 
-/** Default limit after which a recorded command counts as hung. */
-export const HANG_LIMIT_MS = 60_000;
+/**
+ * Default limit after which a recorded command counts as hung. It only ends a
+ * command that never returns, so it is far above what a busy machine needs.
+ */
+export const HANG_LIMIT_MS = 300_000;
 
 /** What appears on the terminal when a command with job control is suspended. */
 export const STOPPED = "[stopped]";

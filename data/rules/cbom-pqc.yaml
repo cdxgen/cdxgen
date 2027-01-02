@@ -257,7 +257,7 @@
 
 - id: PQC-006
   name: "Long-lived signing authority is quantum-vulnerable and valid past its NIST transition date"
-  description: "A root or intermediate CA certificate, or a code-signing certificate (extended key usage codeSigning), whose key and signature algorithms are both classical stays valid past the NIST transition date of its key. When its key, or its issuer's key where the BOM records it, is on a curve under 384 bits, the date is the end of 2027, after which NIST disallows those curves (a notValidAfter of 2028-01-01T00:00:00Z or later). For every other classical key it is the end of 2028, after which NIST deprecates RSA, P-384 and P-521 (2029-01-01T00:00:00Z or later). A key that NIST disallows today, such as RSA-1024 or P-192, is reported while the certificate is valid at all after the catalog date, 2026-12-30, and the message then says so instead of naming a year. An ecdsa-with-SHA* signature OID names no curve, so it does not move the date. Classical means outside the shared post-quantum algorithm table: the FIPS 203/204/205 sets and their pre-hash forms, the RFC 10073 composites, and the stateful hash-based signatures HSS/LMS, XMSS and XMSS^MT of SP 800-208 are all quantum-resistant here. A CA or code-signing key cannot be replaced quickly, and what it signs is verified for years, so this is the migration to start first."
+  description: "A root or intermediate CA certificate, or a code-signing certificate (extended key usage codeSigning), whose key and signature algorithms are both classical stays valid past the NIST transition date of its key. When its key, or its issuer's key where the BOM records it, is on a curve under 384 bits, the date is the end of 2027, after which NIST disallows those curves (a notValidAfter of 2028-01-01T00:00:00Z or later). For every other classical key it is the end of 2028, after which NIST deprecates RSA, P-384 and P-521 (2029-01-01T00:00:00Z or later). A key that NIST disallows today, such as RSA-1024 or P-192, is reported while the certificate is valid at all after the catalog date, 2026-12-30, and the message then says so instead of naming a year. An ecdsa-with-SHA* signature OID names no curve, so it does not move the date. Classical means outside the shared post-quantum algorithm table: the FIPS 203/204/205 sets and their pre-hash forms, the RFC 10073 composites, and the stateful hash-based signatures HSS/LMS, XMSS and XMSS^MT of SP 800-208 are all quantum-resistant here. A CA or code-signing key cannot be replaced quickly, and what it signs is verified for years, so this is the migration to start first. A CA that the system distrusts is left out."
   severity: medium
   category: cbom-pqc
   policy: nist-ir-8547
@@ -291,6 +291,7 @@
     (
       components[
         cryptoProperties.assetType = 'certificate'
+        and $certificateTrust($) != 'distrusted'
         and (
           $prop($, 'cdx:crypto:certRole') in ['root', 'intermediate']
           or $count(cryptoProperties.certificateProperties.certificateExtensions[

@@ -163,6 +163,8 @@ Scans of container images and Linux root filesystems now read the package databa
 
 The purl specification has no `opkg` type, so a package of an opkg database is written as `pkg:generic/<distribution>/<name>@<version>`, such as `pkg:generic/openwrt/dropbear@2024.86-r1`, with the property `cdx:purl:proposedType`. A comparison with a BOM from v13 shows the new components as added. Create the baseline again, and check policies that count components or reject `pkg:generic`.
 
+The packages of Arch Linux and its derivatives, such as Manjaro, and of Void Linux are listed as well, with their licences, dependencies and files. Until now these scans reported the programs and libraries of such a system as files without a package. A pacman package is written as an OBOM writes it, such as `pkg:alpm/arch/zlib@1:1.3.2-4?arch=x86_64`. There is no purl type for xbps, so a package of Void Linux is written as `pkg:generic/void/openssl@3.5.10_1`, with the same property.
+
 ## BOMs of JavaScript projects have more components
 
 When the npm packages of a project are installed, cdxgen also lists what they carry in Java archives, `*.deps.json` files and CycloneDX documents. These components have a `cdx:npm:bundledIn` property that names the npm package. With `-t js -t binary` it also lists what is in compiled programs, such as the Go modules and the Go standard library inside esbuild. blint reads the programs, which can add a minute or more to a scan. When it is not installed, the warning `CDX1320` says that they were not read. Pass `--no-bundled-components` for the previous result. [Code inside npm packages](docs/ADVANCED.md#code-inside-npm-packages) lists the files that are read.
@@ -201,4 +203,4 @@ The first two entries are additions, and existing calls work as before. `createB
 
 `ui.pause(fn)` in `lib/core/ui.js` draws nothing until `fn` has finished. Before, the display could return while `fn` was still running.
 
-The package no longer has the file `data/license-db.json`. The same content is in `data/license-db.json.gz`, which keeps the package small. Code that reads the file directly has to decompress it first.
+The package no longer has the files `data/license-db.json` and `data/license-aliases.json`. The same content is in `data/license-db.json.gz` and `data/license-aliases.json.gz`, which keeps the package small. Code that reads the files directly has to decompress them first.

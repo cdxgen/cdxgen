@@ -36,6 +36,7 @@
   { "host": "repo.typesafe.com", "ecosystem": "maven", "decoder": "maven" },
   { "host": "search.maven.org", "ecosystem": "maven", "decoder": "mavenSearch" },
   { "host": "central.sonatype.com", "ecosystem": "maven", "decoder": "mavenSearch" },
+  { "host": "api.deps.dev", "ecosystem": "maven", "decoder": "depsDev" },
   { "host": "proxy.golang.org", "ecosystem": "golang", "decoder": "goproxy" },
   { "host": "goproxy.io", "ecosystem": "golang", "decoder": "goproxy" },
   { "host": "goproxy.cn", "ecosystem": "golang", "decoder": "goproxy" },
