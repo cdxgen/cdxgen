@@ -1,0 +1,29 @@
+contrib/check-banner-aliases.mjs
+  s_e2efdd49f2b559::t_39d6ac36c235d3 1-178
+types/lib/ecosystems/minjs.d.ts
+  s_e2efdd49f2b559::t_77bb6da4d99157 18-19,24,26-38
+data/js-banner-aliases.json
+  s_e2efdd49f2b559::t_17b56b93826eb3 2-3,59-61,64-66,69-70,89-91,93-104,106-109,111-116,118-122,124-128,130,132-133,135-146,148-149,151,153-165,173-178,181-182,184-185,187,190,192-195,198-203,205,208-210,212-213,215-217,219,221-240,242,244-250,252-254,256-269,271-301,304-310,317-320,323-326,328-334,337-340,342-347,349-360,362-365,368,371-383,385-386,388-389,411-420,422-440,442-443,445,448-453,462-465,467-470,472-475,482,484-485,487-497,500-511,513-520
+types/lib/ecosystems/minjs.d.ts.map
+  s_e2efdd49f2b559::t_124bd586964509 1
+lib/ecosystems/minjs.js
+  s_e2efdd49f2b559::t_29776630d2b31a 143-144,175-180,350-352,354,435-439,451-452,468,663-678,689
+lib/ecosystems/minjs.poku.js
+  s_e2efdd49f2b559::t_ee1141a0a2adb0 106-138
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "5167d49d9d8a1194731c1ed9a5d43105bdf7730a",
+  "prompts": {},
+  "sessions": {
+    "s_e2efdd49f2b559": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "37b9288b-9568-4149-9642-87554adec5cf",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
