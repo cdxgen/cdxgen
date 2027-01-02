@@ -1,0 +1,27 @@
+lib/ecosystems/npmBundled.js
+  s_e2efdd49f2b559::t_cffc58533c13a4 854-855,942-945,1021,1028,1048-1056,1063-1065
+lib/ecosystems/npmBundled.poku.js
+  s_e2efdd49f2b559::t_20493688e8fe54 25,127-157
+lib/inventory/programBom.js
+  s_e2efdd49f2b559::t_91b471dbfa5916 1-2,11-15,20-24,126-288,293,295-296,335-343,363
+lib/inventory/programBom.poku.js
+  s_e2efdd49f2b559::t_eb27eacb6f0a8d 8,181-190
+test/helpers/rustFixtures.js
+  s_e2efdd49f2b559::t_7fa7169216c630 1-128
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "d1906d131b5542432f2ad336e4abe34ae89c4a7c",
+  "prompts": {},
+  "sessions": {
+    "s_e2efdd49f2b559": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "37b9288b-9568-4149-9642-87554adec5cf",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
