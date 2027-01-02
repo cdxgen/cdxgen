@@ -1,0 +1,21 @@
+lib/ecosystems/ecosystems.js
+  s_e2efdd49f2b559::t_fe2b4832dd4453 5133-5139
+lib/ecosystems/jarEmbeddedMetadata.poku.js
+  s_e2efdd49f2b559::t_7a5ddb9510d204 155,213-227
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "35ae582c2d507fee5fbfc222bd545f5106171a41",
+  "prompts": {},
+  "sessions": {
+    "s_e2efdd49f2b559": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "37b9288b-9568-4149-9642-87554adec5cf",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
