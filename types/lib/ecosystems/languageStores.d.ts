@@ -1,6 +1,6 @@
 /**
  * List the packages in the stores of R, LuaRocks, Julia, Dart, Haskell, opam and
- * Deno in a root file system.
+ * Deno, and the JavaScript libraries of MediaWiki, in a root file system.
  *
  * @param {string} rootDir Root file system
  * @param {string[]} files listRootfsFiles() of it
