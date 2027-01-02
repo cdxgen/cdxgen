@@ -1,0 +1,33 @@
+docs/ADVANCED.md
+  s_e2efdd49f2b559::t_7dcdde0820cd1a 1263-1268
+lib/cli/jvmBom.js
+  s_e2efdd49f2b559::t_5a728ad487ce4d 141
+lib/cli/managedBom.js
+  s_e2efdd49f2b559::t_993cbc74ba6f75 235,496,603,620,625,633,641,649,660,720,2168,2720,2728,2837,3497,3502,3507,3512,3531
+lib/cli/nativeBom.js
+  s_e2efdd49f2b559::t_04b2809b399500 179,1561,1617,1624,2138,2244,2527,2532,2652,2654,3477
+lib/cli/rootfsPackages.poku.js
+  s_e2efdd49f2b559::t_1fcc9e376fab39 113-124,172-178
+lib/inventory/installedPackagePath.js
+  s_e2efdd49f2b559::t_222f14ad5e5a75 9,72-74,77,79,81-82
+types/lib/inventory/installedPackagePath.d.ts
+  s_e2efdd49f2b559::t_34525199f8af55 13-15,18,20,22
+types/lib/inventory/installedPackagePath.d.ts.map
+  s_e2efdd49f2b559::t_58e89635936d33 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "cd3ff73a698c9be9e0365f5f8507ed694be350bf",
+  "prompts": {},
+  "sessions": {
+    "s_e2efdd49f2b559": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "37b9288b-9568-4149-9642-87554adec5cf",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
