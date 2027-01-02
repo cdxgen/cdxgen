@@ -465,8 +465,10 @@ export declare function installedGemHome(gemspecFile: string): string | undefine
  * are installed with the interpreter, its default gems in any case, so a
  * dependency that the home does not satisfy is looked for there. The homes of an
  * interpreter are those with default gems. With several, a home such as
- * `vendor/bundle/ruby/3.4.0` names the one it is for. No other home is searched,
- * since nothing says that a program uses both.
+ * `vendor/bundle/ruby/3.4.0` names the one it is for. A gem of the interpreter
+ * can lack a dependency that is installed only in the home for it, as irb in the
+ * JRuby of Logstash lacks reline, and is linked there when there is one such
+ * home and Bundler named it after a version of Ruby. No other home is searched, since nothing says that a program uses both.
  *
  * @param {Array<{home: string, isDefault: (boolean|undefined), name: string, version: (string|undefined),
  *   ref: string, dependencies: Array<{name: string, requirements:
