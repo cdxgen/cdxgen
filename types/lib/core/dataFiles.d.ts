@@ -16,7 +16,7 @@ export declare class DataFileError extends Error {
     constructor(filePath: string, reason: string, cause?: Error);
 }
 /**
- * Read and parse one JSON file of `data/`. The content must be an object with
+ * Read and parse one JSON file of `data/`, which may be gzip-compressed. The content must be an object with
  * at least one entry, and each of the `tables` in it must be one too.
  *
  * @param {string} fileName Name of the file inside `data/`
