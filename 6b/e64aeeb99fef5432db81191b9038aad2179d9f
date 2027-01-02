@@ -1,0 +1,43 @@
+docs/ADVANCED.md
+  s_e2efdd49f2b559::t_ff55a3849bc6ee 405,409,419,425
+docs/CUSTOM_PROPERTIES.md
+  s_e2efdd49f2b559::t_6c164a557756da 808
+docs/MESSAGES.md
+  s_e2efdd49f2b559::t_71ef5d82cf7e65 1184
+lib/cli/rustCrates.poku.js
+  s_e2efdd49f2b559::t_c6854e1fd8673d 226,230-236
+lib/core/messages.js
+  s_e2efdd49f2b559::t_a9449c4ea532a5 969
+lib/inventory/programBom.js
+  s_e2efdd49f2b559::t_5d9f385017c00e 221,225,227-228,260-267,272,275-285,293-294
+lib/inventory/rustPrograms.js
+  s_e2efdd49f2b559::t_b622825ea0a354 53,60,93,143-144,158,163,170,183,191,209,230
+lib/inventory/rustPrograms.poku.js
+  s_e2efdd49f2b559::t_14b2faafb35006 60,131-132,139-141,211,226-228,230-240,242-284,287-293,297
+lib/managers/binary.js
+  s_e2efdd49f2b559::t_3055362aea7da1 6650-6651
+types/lib/inventory/programBom.d.ts
+  s_e2efdd49f2b559::t_269c4ebd356f2e 6,10,12-13
+types/lib/inventory/programBom.d.ts.map
+  s_e2efdd49f2b559::t_c88852c5e0dfa7 1
+types/lib/inventory/rustPrograms.d.ts
+  s_e2efdd49f2b559::t_6fb3709e3841e2 16,33,38
+types/lib/inventory/rustPrograms.d.ts.map
+  s_e2efdd49f2b559::t_31b29d28bf2c40 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "6be64aeeb99fef5432db81191b9038aad2179d9f",
+  "prompts": {},
+  "sessions": {
+    "s_e2efdd49f2b559": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "37b9288b-9568-4149-9642-87554adec5cf",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
