@@ -2,6 +2,7 @@ name: docker tests
 
 on:
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
     paths:
       - '.github/workflows/dockertests.yml'
       - 'ci/assertions.sh'
@@ -31,8 +32,11 @@ env:
   ALPINE_IMAGE: alpine:3.24@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf
   SCAN_SLIM_IMAGE: shiftleft/scan-slim@sha256:1d6fdd871ae0bc80972aa4cc741bd202635c6b4d3c696d0aa15f36f6a2890e3a
 
+# A draft pull request skips these jobs, unless it has the label ci:full. They
+# run when it is marked ready for review.
 jobs:
   linux-tests:
+    if: ${{ (!github.event.pull_request.draft || contains(github.event.pull_request.labels.*.name, 'ci:full')) }}
     strategy:
       fail-fast: true
       matrix:
@@ -113,6 +117,7 @@ jobs:
           path: bomresults
           if-no-files-found: warn
   linux-dockertar-tests:
+    if: ${{ (!github.event.pull_request.draft || contains(github.event.pull_request.labels.*.name, 'ci:full')) }}
     strategy:
       fail-fast: true
       matrix:
@@ -140,6 +145,7 @@ jobs:
         env:
           CDXGEN_DEBUG_MODE: debug
   linux-podman-tests:
+    if: ${{ (!github.event.pull_request.draft || contains(github.event.pull_request.labels.*.name, 'ci:full')) }}
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
@@ -164,6 +170,7 @@ jobs:
         env:
           CDXGEN_DEBUG_MODE: debug
   linux-nerdctl-tests:
+    if: ${{ (!github.event.pull_request.draft || contains(github.event.pull_request.labels.*.name, 'ci:full')) }}
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
@@ -188,6 +195,7 @@ jobs:
         env:
           CDXGEN_DEBUG_MODE: debug
   os-tests:
+    if: ${{ (!github.event.pull_request.draft || contains(github.event.pull_request.labels.*.name, 'ci:full')) }}
     strategy:
       fail-fast: true
       matrix:
@@ -221,6 +229,7 @@ jobs:
           if-no-files-found: warn
 
   win-tests:
+    if: ${{ (!github.event.pull_request.draft || contains(github.event.pull_request.labels.*.name, 'ci:full')) }}
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
