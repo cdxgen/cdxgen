@@ -1,4 +1,5 @@
 import "../core/directoryOrder.js";
+import { createRootfsFileLookup } from "../core/rootfsLinks.js";
 /**
  * Look up plugin manifest entries for the given tool names and return their
  * CycloneDX tool component objects, de-duplicated by bom-ref.
@@ -293,5 +294,15 @@ export declare function createProgramReader(limits?: {
 }): {
     read: (file: string) => Object | undefined;
     unread: Map<string, number>;
+};
+export type ImageFileReader = {
+    /**
+     * Digests of the files read so far
+     */
+    digestsByFile: Map<string, Promise<Object>>;
+    /**
+     * Lookup of a path
+     */
+    locate: ReturnType<typeof createRootfsFileLookup>;
 };
 //# sourceMappingURL=binary.d.ts.map

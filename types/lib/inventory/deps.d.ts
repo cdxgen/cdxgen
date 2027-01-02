@@ -204,6 +204,24 @@ export declare function getEmbeddedMavenDescriptors(mavenDir: string, jarName?: 
     properties: Object;
 }>;
 /**
+ * Read a zip entry, giving up once more than `limit` bytes have come out of
+ * the inflater. The size an entry declares is the archive's own claim, and
+ * node-stream-zip does not hold an entry to it when bit 3 of the entry's
+ * flags is set, which is how Java tools write archives, so testing the
+ * declared size before reading is not a bound by itself. Leaving the loop
+ * early destroys the stream, which stops the inflater.
+ *
+ * @param {Object} zip An open node-stream-zip async archive.
+ * @param {string} entryName Entry name.
+ * @param {number} limit Size bound in bytes.
+ * @param {{read: number}} [progress] Receives the number of bytes that came
+ *   out, also when the entry is given up.
+ * @returns {Promise<Buffer|undefined>} Entry contents, or undefined when larger than the bound.
+ */
+export declare function readZipEntryBounded(zip: Object, entryName: string, limit: number, progress?: {
+    read: number;
+}): Promise<Buffer | undefined>;
+/**
  * The licences a MANIFEST.MF `Bundle-License` value names. The value is a
  * comma-separated list; each item is an SPDX id, a licence name or a URL,
  * optionally followed by `;link=` and `;description=` attributes, and any

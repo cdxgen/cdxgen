@@ -432,6 +432,26 @@ export declare function parseComposerInstalled(installedFile: string, rootRequir
     unreadable?: boolean;
 } | undefined;
 /**
+ * Turn the entries of an installed.json into components and edges. Entries that
+ * do not name a package are skipped.
+ *
+ * @param {unknown[]} entries Package entries
+ * @param {unknown[]} devPackageNames Names of the optional packages
+ * @param {string} srcFile File the entries were read from
+ * @param {Object} [rootRequires] require sections of the composer.json
+ * @param {{vendorDir: string, scanRoot: string}} [installation] As for
+ *   parseComposerLock
+ * @returns {{pkgList: Object[], dependenciesList: Object[], rootList: Object[]}}
+ */
+export declare function parseComposerEntries(entries: unknown[], devPackageNames: unknown[], srcFile: string, rootRequires?: Object, installation?: {
+    vendorDir: string;
+    scanRoot: string;
+}): {
+    pkgList: Object[];
+    dependenciesList: Object[];
+    rootList: Object[];
+};
+/**
  * Method to execute dpkg --listfiles to determine the files provided by a given package
  *
  * @param {string} pkgName deb package name
