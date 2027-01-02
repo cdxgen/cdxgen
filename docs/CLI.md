@@ -510,7 +510,7 @@ The tables below are generated from the same definitions as `--help`, by
 | `--compile-commands <value>` | Path to the compile_commands.json of a C/C++ build, or a directory holding one. atom then parses each file with its build's include paths, macros and language. Overrides the lookup in the project root and its build directories (those of the CMake presets, build*/, out/, builddir/, cmake-build-*/), which is skipped in secure mode. |
 | `--install-deps` | Install dependencies automatically for some projects. Defaults to true but disabled for containers, oci and AI scans (the types ai, mcp and ai-skill, alone or combined), where it is opt-in. Use --no-install-deps to disable this feature. |
 | `--package-extensions` | Apply npm packageExtensions manifest repairs on --deep scans. Defaults to true, matching npm. Pass --no-package-extensions to produce a BOM that reflects manifests as published. |
-| `--feature-flags <value>` | Experimental feature flags to enable. Advanced users only. Choices: safe-pip-install, suggest-build-tools, ruby-docker-install, resolve-gradle-distribution, gradle-prefer-lockfile, gradle-verification-fallback, jvm-tool-setup, go-mod-only, bundler-metadata. |
+| `--feature-flags <value>` | Experimental feature flags to enable. Advanced users only. Choices: safe-pip-install, suggest-build-tools, ruby-docker-install, resolve-gradle-distribution, gradle-prefer-lockfile, gradle-verification-fallback, jvm-tool-setup, go-mod-only, bundler-metadata, image-rust-crates. |
 
 #### cdxgen: Evidence and analysis (`--help analysis`)
 
