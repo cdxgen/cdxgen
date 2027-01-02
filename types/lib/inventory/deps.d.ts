@@ -177,7 +177,7 @@ export declare function parsePomProperties(pomProperties: string): Object;
  * A shaded or fat jar carries a `pom.properties` for every artifact folded
  * into it. When the jar's file name is known, the descriptor whose
  * `artifactId-version` (or `artifactId`) starts the file name is the jar's
- * own; otherwise the first descriptor is used, as before.
+ * own; otherwise the first descriptor that can be the jar's own is used.
  *
  * @param {string} mavenDir Path to maven directory
  * @param {string} [jarName] File name of the jar the directory came from
