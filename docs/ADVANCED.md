@@ -1404,8 +1404,11 @@ The packages that were installed for these languages are listed from the records
 | Haskell                 | `package.conf.d` of GHC and `package.db` of the store of cabal                  | `hackage`  |
 | opam switches           | `.opam-switch/switch-state` and the opam file of each installed package         | `opam`     |
 | npm packages of Deno    | `npm/registry.npmjs.org/<name>/<version>/package.json` in the cache of Deno     | `npm`      |
+| ROS 1 and ROS 2         | `share/<name>/package.xml` of an installation, such as `/opt/ros/jazzy`         | `generic`  |
 
 Only packages whose files are in the image are listed, not those that an environment or a lockfile merely declares. The libraries that come with GHC have versions of their own and are listed as dependencies of the platform component `pkg:generic/ghc@<version>`. Packages of opam without a source, such as `base-unix` and `conf-gmp`, only stand for a choice or for something the system has, and are left out.
+
+The purl specification has no type for ROS, so its packages are listed as `pkg:generic/ros/<name>@<version>` with the property `cdx:purl:proposedType=ros`. Vulnerability databases do not know these purls. The dependencies are those that a package needs when it runs, and a `package.xml` in a source tree is not read.
 
 An application that is only named after the directory it was found in and states no version is not listed in an image scan. Its dependencies are those of the image.
 
