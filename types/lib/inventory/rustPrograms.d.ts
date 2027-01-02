@@ -13,7 +13,7 @@ export declare const CRATE_LIST_PROPERTY = "cdx:cargo:crateList";
  *   whatever their name and mode, for hosts that keep no mode
  * @param {{bytes?: number, programs?: number}} [limits] Bounds on the bytes
  *   that are searched and the programs that are returned
- * @returns {{programs: {file: string, paths: string[], namesCrates: boolean}[], unread: Map<string, number>}}
+ * @returns {{programs: {file: string, paths: string[]}[], unread: Map<string, number>}}
  *   The path of each program on this host and its paths in the image, and the
  *   number of files that were not searched by the reason
  */
@@ -24,28 +24,25 @@ export declare function findRustPrograms(rootDir: string, files: string[], known
     programs: {
         file: string;
         paths: string[];
-        namesCrates: boolean;
     }[];
     unread: Map<string, number>;
 };
 /**
  * Describe the crates of Rust programs from the BOM that blint wrote for them.
  *
- * @param {{paths: string[], namesCrates: boolean}[]} programs Programs from
+ * @param {{paths: string[]}[]} programs Programs from
  *   `findRustPrograms`
  * @param {Object|undefined} bom Parsed BOM of the run. It is changed
  * @param {(program: Object, index: number) => string} nameOf Returns the file
  *   name under which blint saw a program
- * @returns {{isTooOld: boolean, unreadCount: number, components: Object[], dependencies: {ref: string, dependsOn: string[]}[], programs: {path: string, crateList: string, dependsOn: string[]}[]}}
+ * @returns {{unreadCount: number, components: Object[], dependencies: {ref: string, dependsOn: string[]}[], programs: {path: string, crateList: string, dependsOn: string[]}[]}}
  *   The crates with the edges between them, and for every path of a program how
  *   its crates are known and the refs of those it uses itself. `unreadCount` is
  *   the number of programs that the BOM does not have
  */
 export declare function describeRustPrograms(programs: {
     paths: string[];
-    namesCrates: boolean;
 }[], bom: Object | undefined, nameOf: (program: Object, index: number) => string): {
-    isTooOld: boolean;
     unreadCount: number;
     components: Object[];
     dependencies: {

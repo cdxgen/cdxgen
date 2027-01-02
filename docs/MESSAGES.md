@@ -1181,7 +1181,7 @@ Containers and operating system packages, warning.
 
 The crates of {count} Rust programs in the image are not listed: {reason}.
 
-**What to do:** Install a current blint or set BLINT_CMD, and raise CDXGEN_TIMEOUT_MS if the time ran out.
+**What to do:** Install blint or set BLINT_CMD, and raise CDXGEN_TIMEOUT_MS if the time ran out.
 
 ## CDX1801
 
