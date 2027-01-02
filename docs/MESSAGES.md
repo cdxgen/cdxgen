@@ -1327,6 +1327,14 @@ Downloads, registries and submission, security.
 
 **What to do:** Check the source of the file before you use it.
 
+## CDX1820
+
+Downloads, registries and submission, warning.
+
+The search of Maven Central did not answer for {count} archives: {named} have a likely name, and {files} are listed as files.
+
+**What to do:** Scan again later to have them confirmed by their checksum.
+
 ## CDX1901
 
 Source and binary analysis, warning.
