@@ -393,6 +393,17 @@ export declare function splitCryptoSubjectProperties(metadataProperties?: Object
     documentProperties: Object[];
 };
 /**
+ * Leave out the nested components that the BOM has in another place already. A
+ * bom-ref must be unique in the whole document, and two scanned directories can
+ * find the same package differently: the crates of a Python package are nested
+ * below it in one, and stand alone in the other, where a conda record describes
+ * the package. What a left out component holds itself moves to its parent.
+ *
+ * @param {Object[]} components Top-level components, changed in place
+ * @returns {void}
+ */
+export declare function dropRepeatedNestedComponents(components: Object[]): void;
+/**
  * Dedupe components
  *
  * @param {Object} options Options
