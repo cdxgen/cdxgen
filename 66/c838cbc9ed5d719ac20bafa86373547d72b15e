@@ -1,0 +1,29 @@
+lib/cli/jvmBom.js
+  s_e2efdd49f2b559::t_cc27ccd41eb2fa 122,529-536
+lib/ecosystems/vendoredPython.js
+  s_e2efdd49f2b559::t_26e29e6729e1ea 6-8,10,12,22-24,81-89,92-99,175,184-259
+lib/ecosystems/vendoredPython.poku.js
+  s_e2efdd49f2b559::t_b6b02498237659 8-12,146-188
+types/lib/cli/jvmBom.d.ts.map
+  s_e2efdd49f2b559::t_c3c07c668638a5 1
+types/lib/ecosystems/vendoredPython.d.ts
+  s_e2efdd49f2b559::t_edb079d0554a8d 24-32
+types/lib/ecosystems/vendoredPython.d.ts.map
+  s_e2efdd49f2b559::t_409caa54349fa0 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "66c838cbc9ed5d719ac20bafa86373547d72b15e",
+  "prompts": {},
+  "sessions": {
+    "s_e2efdd49f2b559": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "37b9288b-9568-4149-9642-87554adec5cf",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
