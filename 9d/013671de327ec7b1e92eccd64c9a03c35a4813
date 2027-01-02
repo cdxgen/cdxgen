@@ -1,0 +1,19 @@
+lib/ecosystems/parsers-js.js
+  s_e2efdd49f2b559::t_e299eb5e1517b5 642-644,674
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "9d013671de327ec7b1e92eccd64c9a03c35a4813",
+  "prompts": {},
+  "sessions": {
+    "s_e2efdd49f2b559": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "37b9288b-9568-4149-9642-87554adec5cf",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
