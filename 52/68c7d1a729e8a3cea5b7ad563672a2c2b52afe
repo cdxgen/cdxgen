@@ -1,0 +1,48 @@
+lib/cli/index.js
+  s_e2efdd49f2b559::t_42aac06ca672c7 79,1372-1376,2310-2322
+  s_e2efdd49f2b559::t_dcdbd8fc183ad6 165,1264-1265,1285-1287
+lib/cli/managedBom.js
+  s_e2efdd49f2b559::t_2d1232aeaf8822 2939,3006-3010
+lib/ecosystems/rubyInstalledGems.poku.js
+  s_e2efdd49f2b559::t_430c773d32f3f8 213-246
+lib/ecosystems/rubyutils.js
+  s_e2efdd49f2b559::t_e7bdc21ab8b125 3816-3817,3822-3823,3825,3830,3839,3841,3846-3854,3856,3864-3868,3878-3899,3905,3914
+lib/ecosystems/erlangApplications.poku.js
+  s_e2efdd49f2b559::t_29a8c77d65c37b 7
+lib/ecosystems/parsers-misc.js
+  s_e2efdd49f2b559::t_f34b43d7355e28 7688-7690,7692,7699-7725
+lib/ecosystems/pearRegistry.js
+  s_e2efdd49f2b559::t_d9baf40c652615 1-175
+lib/ecosystems/pearRegistry.poku.js
+  s_e2efdd49f2b559::t_418327bc267821 1-122
+lib/ecosystems/pharPackages.js
+  s_e2efdd49f2b559::t_7d362bca24c217 1-402
+lib/ecosystems/pharPackages.poku.js
+  s_e2efdd49f2b559::t_f8210f54ee3fa3 1-212
+lib/inventory/deps.js
+  s_e2efdd49f2b559::t_1bd5a8e2195f94 1285
+lib/managers/binary.js
+  s_e2efdd49f2b559::t_bc8dc159fa6693 85-86,2256-2267,2286
+lib/parsers/phpData.js
+  s_e2efdd49f2b559::t_7008ec20a67736 1-195
+lib/parsers/phpData.poku.js
+  s_e2efdd49f2b559::t_0169db2bb71920 1-107
+test/helpers/zipFixture.js
+  s_e2efdd49f2b559::t_57bff01a0a2df4 1-49
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "5268c7d1a729e8a3cea5b7ad563672a2c2b52afe",
+  "prompts": {},
+  "sessions": {
+    "s_e2efdd49f2b559": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "37b9288b-9568-4149-9642-87554adec5cf",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
