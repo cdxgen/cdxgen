@@ -1,0 +1,29 @@
+docs/ENV.md
+  s_e2efdd49f2b559::t_820ca4449d3dd0 50-51
+docs/PROJECT_TYPES.md
+  s_e2efdd49f2b559::t_044b0d42c7a5ab 27
+lib/cli/jvmBom.js
+  s_e2efdd49f2b559::t_d354719b406a58 13,467-474
+lib/ecosystems/ecosystems.js
+  s_e2efdd49f2b559::t_43426e2e34ee5e 4766-4771,4800-4816,4885,5001,5092-5094,5099,5192-5194
+lib/ecosystems/nestedArchives.poku.js
+  s_e2efdd49f2b559::t_99a5a3aa424f15 68-102
+lib/inventory/deps.js
+  s_e2efdd49f2b559::t_7142b3b7688d9a 1228
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "c2c25c97d937ded4d87c24da466c50cc32cb51c0",
+  "prompts": {},
+  "sessions": {
+    "s_e2efdd49f2b559": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "37b9288b-9568-4149-9642-87554adec5cf",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
