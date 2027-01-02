@@ -1,0 +1,29 @@
+MIGRATING-TO-V14.md
+  s_e2efdd49f2b559::t_805fe52b1ef844 206
+contrib/generate-license-data.py
+  s_e2efdd49f2b559::t_ba641e95b2216e 152-159,162,167-171,173-178,282
+data/README.md
+  s_e2efdd49f2b559::t_72d7fddf9e825f 54
+lib/inventory/licenseData.js
+  s_e2efdd49f2b559::t_37ca5616d19f2a 27
+lib/inventory/shippedData.poku.js
+  s_e2efdd49f2b559::t_15fff9132c1eae 78,82
+types/lib/inventory/licenseData.d.ts.map
+  s_e2efdd49f2b559::t_940c79790e15bb 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "6f77961c406b25878cba8a112877e26611a06104",
+  "prompts": {},
+  "sessions": {
+    "s_e2efdd49f2b559": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "37b9288b-9568-4149-9642-87554adec5cf",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
