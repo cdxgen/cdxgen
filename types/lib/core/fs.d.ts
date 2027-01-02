@@ -198,11 +198,12 @@ export declare function createUnzipBudget(zipFile: string): {
  * @param {string} zipFile Path to the zip archive.
  * @param {string} targetPath Directory to extract into.
  * @param {{remainingBytes: number}} [budget] Budget shared with the enclosing archive. Defaults to one for this archive.
+ * @param {(name: string) => boolean} [isWanted] Tells the entries to extract. All of them by default. The others are not counted.
  * @returns {Promise<void>}
  */
 export declare function extractZipWithinBudget(zip: Object, zipFile: string, targetPath: string, budget?: {
     remainingBytes: number;
-}): Promise<void>;
+}, isWanted?: (name: string) => boolean): Promise<void>;
 /** Set of temporary file paths written by cdxgen that are removed on process exit. */
 export declare const temporaryFiles: Set<any>;
 /** Set accumulating every executable command spawned via safeSpawnSync. */
