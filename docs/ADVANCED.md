@@ -1289,6 +1289,7 @@ Maven Central answers heavy consumers with HTTP 429 and keeps an IP blocked for 
 - A jar also carries its own metadata: the `pom.xml` under `META-INF/maven` inside it, chosen by the `pom.properties` that matches the jar's own coordinates even in a shaded jar, and the `Bundle-License` the MANIFEST names. Both are read in the local phase, before any remote POM, and a licence the package already has always wins.
 - License enrichment fetches POMs remotely only with `FETCH_LICENSE=true`, and never for snapshots or the project's own modules.
 - A Maven reactor is resolved once, from its aggregator: the recursive `dependency:tree` writes one tree per module, and a member `pom.xml` whose tree came back is not run again. Poms outside the reactor, and every pom after a failed aggregator run, still run on their own.
+- The search for jars by their SHA-1 is throttled soon. While it is paused, cdxgen asks deps.dev, which knows the files of Maven Central by their SHA-1 too. Only the checksum is sent.
 - After the first 429, cdxgen stops contacting that host for ten minutes, or for as long as `Retry-After` asks, and prints one warning. The jar hash search on central.sonatype.com treats a throttled client the same way: that host answers an over-eager consumer with HTTP 404 and a `Retry-After` header, so a 404 that carries `Retry-After` opens the same circuit as a 429, while a 404 without the header stays a genuine miss. Only the `Retry-After` header turns a 404 into a throttle; rate-limit reset headers that some hosts send with every answer never do.
 - The build tools are stopped as well. When Maven, Gradle or sbt reports an HTTP 429 from its repository, cdxgen runs no further resolution with that tool in the scan: no text-format `dependency:tree` retry, no parent `-N` retry, no Maven run for the remaining pom files, no `copy-dependencies`, no further Gradle task or properties round, no per-subproject sbt retry and no further sbt build. The direct dependencies each remaining `pom.xml` declares are still parsed. Mill and scala-cli resolve in one run, which is reported the same way. In every case one warning names the setting that moves that tool to a mirror: a `<mirror>` in the Maven `settings.xml` or `MVNW_REPOURL` for the wrapper, a repository in a Gradle init script, `~/.sbt/repositories` with `-Dsbt.override.build.repos=true` for sbt, or Coursier's `mirror.properties` with `central.from` and `central.to` for Mill and scala-cli, where several `from` URLs are separated by semicolons. The finding is recorded under the `build.rate-limited` remediation, and a 429 is never read as a missing artifact.
 
@@ -1298,7 +1299,7 @@ When enrichment needs the network and Central is limiting you, point cdxgen at a
 export MAVEN_CENTRAL_URL=https://maven-central.storage-download.googleapis.com/maven2/
 export MVN_ARGS="-o"            # Maven resolves from ~/.m2 only
 export GRADLE_ARGS="--offline"  # Gradle resolves from its cache only
-export SEARCH_MAVEN_ORG=false   # skip the jar lookups on Maven Central
+export SEARCH_MAVEN_ORG=false   # skip the jar lookups on Maven Central and deps.dev
 cdxgen -t java -o bom.json .
 ```
 
