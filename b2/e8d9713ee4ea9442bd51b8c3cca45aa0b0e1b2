@@ -1,0 +1,73 @@
+docs/ADVANCED.md
+  s_e2efdd49f2b559::t_156df4d2bc5645 1301
+docs/ENV.md
+  s_e2efdd49f2b559::t_bc39add020bf66 99
+docs/MESSAGES.md
+  s_e2efdd49f2b559::t_51ec12a4d028ab 1330-1337
+lib/cli/index.js
+  s_e2efdd49f2b559::t_f6a63815caf642 60,2447
+lib/cli/jvmBom.js
+  s_e2efdd49f2b559::t_44f722a5387a6c 53-58,482-483,499,513-523
+lib/core/messages.js
+  s_e2efdd49f2b559::t_c820c0a0aa8117 1081-1086
+lib/ecosystems/ecosystems.js
+  s_e2efdd49f2b559::t_c28cce7bf38b5b 13,21,61,79,134,4118,4120,4122,4124-4127,4129-4135,4146-4147,4149,4152-4164,4168-4190,4192-4196,4198-4206,4210-4211,4218-4219,4344-4638,4757,4821,4994-5020,5023-5024,5151
+lib/ecosystems/ecosystemsInternal.poku.js
+  s_e2efdd49f2b559::t_9b9c594469ebd1 674-680
+lib/ecosystems/jarGroup.js
+  s_e2efdd49f2b559::t_d6b227d5e6a287 1-239
+lib/ecosystems/jarGroup.poku.js
+  s_e2efdd49f2b559::t_66c275262c1484 1-281
+lib/ecosystems/jarStatedName.poku.js
+  s_e2efdd49f2b559::t_eeced7fffe2be1 193-195,199-200,209
+lib/ecosystems/nestedArchives.poku.js
+  s_e2efdd49f2b559::t_ca3949b90693d5 87,89-91,102-103
+lib/ecosystems/npmBundled.js
+  s_e2efdd49f2b559::t_6b090faed154e2 644-649
+lib/ecosystems/npmBundled.poku.js
+  s_e2efdd49f2b559::t_17e2a78f036f26 531,539
+lib/inventory/deps.js
+  s_e2efdd49f2b559::t_702ce8ad730d23 1587-1611,1621,1623,1636,1644,1683
+lib/inventory/fetchBatch.js
+  s_e2efdd49f2b559::t_5d191cd2f627a1 227-237,297
+types/lib/cli/index.d.ts.map
+  s_e2efdd49f2b559::t_ce47a6af54e0fa 1
+types/lib/cli/jvmBom.d.ts.map
+  s_e2efdd49f2b559::t_210814246550d5 1
+types/lib/core/messages.d.ts.map
+  s_e2efdd49f2b559::t_73427727a205ca 1
+types/lib/ecosystems/ecosystems.d.ts
+  s_e2efdd49f2b559::t_d6471c01853283 372,374,376,378-381,388-389,392,394-395,397-410
+types/lib/ecosystems/ecosystems.d.ts.map
+  s_e2efdd49f2b559::t_7810f0e3c46ea3 1
+types/lib/ecosystems/jarGroup.d.ts
+  s_e2efdd49f2b559::t_cecd960aa4b960 1-16
+types/lib/ecosystems/jarGroup.d.ts.map
+  s_e2efdd49f2b559::t_6921954067247a 1
+types/lib/ecosystems/npmBundled.d.ts.map
+  s_e2efdd49f2b559::t_802bb136ca124a 1
+types/lib/inventory/deps.d.ts
+  s_e2efdd49f2b559::t_0550ebeac6d22f 259-266,276,278,285
+types/lib/inventory/deps.d.ts.map
+  s_e2efdd49f2b559::t_3feeb8009e9367 1
+types/lib/inventory/fetchBatch.d.ts
+  s_e2efdd49f2b559::t_00e2df8c852e4d 42-48
+types/lib/inventory/fetchBatch.d.ts.map
+  s_e2efdd49f2b559::t_17a51da3e90f09 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "b2e8d9713ee4ea9442bd51b8c3cca45aa0b0e1b2",
+  "prompts": {},
+  "sessions": {
+    "s_e2efdd49f2b559": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "37b9288b-9568-4149-9642-87554adec5cf",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
