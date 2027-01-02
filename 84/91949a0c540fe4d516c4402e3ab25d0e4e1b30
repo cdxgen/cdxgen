@@ -1,0 +1,19 @@
+lib/inventory/aiEmbeddedSource.repo.poku.js
+  s_9836669cd0d977::t_d621addc882681 170
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "8491949a0c540fe4d516c4402e3ab25d0e4e1b30",
+  "prompts": {},
+  "sessions": {
+    "s_9836669cd0d977": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "31efb9a7-8739-4d0e-8253-9274b4b9e0df",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
