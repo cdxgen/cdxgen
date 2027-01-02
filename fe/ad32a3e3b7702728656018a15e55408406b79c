@@ -1,0 +1,33 @@
+docs/CUSTOM_PROPERTIES.md
+  s_e2efdd49f2b559::t_60939eb97a2f1f 618,3042
+lib/inventory/languageRuntimes.js
+  s_e2efdd49f2b559::t_c31579a2f29415 1-370
+lib/inventory/languageRuntimes.poku.js
+  s_e2efdd49f2b559::t_04b42378990de1 1-224
+lib/inventory/perlBuildInfo.poku.js
+  s_e2efdd49f2b559::t_4c75c93e3e5702 7
+types/lib/inventory/languageRuntimes.d.ts
+  s_e2efdd49f2b559::t_f25b2061dc4c45 1-33
+types/lib/inventory/languageRuntimes.d.ts.map
+  s_e2efdd49f2b559::t_0ce9facc1e86b8 1
+types/lib/inventory/perlBuildInfo.d.ts.map
+  s_e2efdd49f2b559::t_eca6a6ca547984 1
+types/lib/managers/binary.d.ts.map
+  s_e2efdd49f2b559::t_68b7238c097932 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "fead32a3e3b7702728656018a15e55408406b79c",
+  "prompts": {},
+  "sessions": {
+    "s_e2efdd49f2b559": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "37b9288b-9568-4149-9642-87554adec5cf",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
