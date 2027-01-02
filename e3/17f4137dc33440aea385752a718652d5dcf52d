@@ -1,0 +1,31 @@
+docs/PROJECT_TYPES.md
+  s_e2efdd49f2b559::t_a89e034d9174b0 80-83
+lib/cli/index.js
+  s_e2efdd49f2b559::t_3904ffb061bd16 40,1468-1471,1517,1556,1566,1623,1633,1644,1654,1666,1677,1689,1700,1733,1740,3361-3362
+lib/cli/installedOnly.poku.js
+  s_e2efdd49f2b559::t_1fd36dafdc9946 1-121
+lib/cli/managedBom.js
+  s_e2efdd49f2b559::t_28fc0de08def8a 34,557-561,569,573,575,581,612,627,630,636,642,648,657,695,716,791,795,1034-1036,2905,2926-2934,2936,3527-3532,3535,3538,3541-3543,3547-3549,3551,3554
+lib/core/env.js
+  s_e2efdd49f2b559::t_7d02e6412de2bf 822-842
+lib/ecosystems/rubyInstalledGems.poku.js
+  s_e2efdd49f2b559::t_c2509d7cf15ab3 228,241,274,283,286
+lib/ecosystems/rubyutils.js
+  s_e2efdd49f2b559::t_d4f6f0a3de2d80 3984,3992-3993,3997-4003,4029-4032,4045-4048
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "e317f4137dc33440aea385752a718652d5dcf52d",
+  "prompts": {},
+  "sessions": {
+    "s_e2efdd49f2b559": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "37b9288b-9568-4149-9642-87554adec5cf",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
