@@ -1,0 +1,62 @@
+lib/core/rootfsFiles.js
+  s_e2efdd49f2b559::t_b0f16f09590daa 1-32
+lib/core/rootfsFiles.poku.js
+  s_e2efdd49f2b559::t_728609b9e2b344 1-92
+lib/core/rootfsLinks.js
+  s_e2efdd49f2b559::t_1b6907a8347ba7 182-220
+lib/ecosystems/dotnetApplications.js
+  s_e2efdd49f2b559::t_0f8e1f84b683c5 17,77,80-84,90-92
+lib/ecosystems/erlangApplications.js
+  s_e2efdd49f2b559::t_517cf973024143 20,196,201,203,321,325-329
+lib/inventory/dotnetBundle.poku.js
+  s_e2efdd49f2b559::t_96c21fd2983724 356,362,383,411,463
+lib/inventory/dotnetRuntime.js
+  s_e2efdd49f2b559::t_3c339ce3f003b8 21,380-385,440-441,444-449,490-492,535-558,589-591,612-614,620-625,636-638,640-650,678-702,708-711,738-739,746-747,755-778
+lib/inventory/dotnetRuntime.poku.js
+  s_e2efdd49f2b559::t_40846bfce81330 11,688-692,755,772,791,798,807,810,821-932
+lib/inventory/osPackageResolver.js
+  s_e2efdd49f2b559::t_d3f61c86206e55 653-669,671
+lib/managers/binary.js
+  s_e2efdd49f2b559::t_f5a53fd55b2e64 64,66,2202,2209,2211-2212,2228-2232,2236,2267,4685,4727,4839,4849,4870,4881,4894,4897-4899,4907,4920,4934,7027,7031,7040-7063,7067,7069,7088,7102,7124
+  s_e2efdd49f2b559::t_bc8dc159fa6693 87-88,2271-2282,2301
+lib/managers/binary.poku.js
+  s_e2efdd49f2b559::t_7987e0cf113059 355-358,361-364,367-369,383-391
+lib/cli/index.js
+  s_e2efdd49f2b559::t_dcdbd8fc183ad6 172,1297-1298,1324-1326
+lib/ecosystems/erlangApplications.poku.js
+  s_e2efdd49f2b559::t_29a8c77d65c37b 7
+lib/ecosystems/parsers-misc.js
+  s_e2efdd49f2b559::t_f34b43d7355e28 7716-7718,7720,7727-7753
+lib/ecosystems/pearRegistry.js
+  s_e2efdd49f2b559::t_d9baf40c652615 1-175
+lib/ecosystems/pearRegistry.poku.js
+  s_e2efdd49f2b559::t_418327bc267821 1-122
+lib/ecosystems/pharPackages.js
+  s_e2efdd49f2b559::t_7d362bca24c217 1-402
+lib/ecosystems/pharPackages.poku.js
+  s_e2efdd49f2b559::t_f8210f54ee3fa3 1-212
+lib/inventory/deps.js
+  s_e2efdd49f2b559::t_1bd5a8e2195f94 1283
+lib/parsers/phpData.js
+  s_e2efdd49f2b559::t_7008ec20a67736 1-195
+lib/parsers/phpData.poku.js
+  s_e2efdd49f2b559::t_0169db2bb71920 1-107
+test/helpers/zipFixture.js
+  s_e2efdd49f2b559::t_57bff01a0a2df4 1-49
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "3031ef92284fb2d6355c19c6347dfebdba905058",
+  "prompts": {},
+  "sessions": {
+    "s_e2efdd49f2b559": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "37b9288b-9568-4149-9642-87554adec5cf",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
