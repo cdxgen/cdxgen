@@ -2,6 +2,7 @@ name: Repo tests
 
 on:
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
     paths:
       - '.github/workflows/repotests.yml'
       - 'ci/assertions.sh'
@@ -90,6 +91,10 @@ permissions: {}
 #                        check counts as green). For changes that cannot
 #                        affect these tests (docs, CI-only edits) while a
 #                        pull request is iterating.
+#   ci:full            - run this suite, the docker tests, the binary builds,
+#                        the reachables tests and the Python atom tests on a
+#                        draft. Without it a draft skips them, and they run
+#                        when it is marked ready for review.
 #   ci:skip-windows    - drop the windows legs. Windows is
 #                        the slowest leg by far; label a PR when the change is
 #                        unix-only and the windows coverage can wait for the
@@ -107,7 +112,9 @@ jobs:
     # included. matrix.os keeps its value because the steps below test it.
     runs-on: ${{ matrix.os == 'self-hosted-ubuntu' && fromJSON('["self-hosted", "ubuntu"]') || matrix.os }}
     timeout-minutes: 210
-    if: ${{ !contains(github.event.pull_request.labels.*.name, 'ci:skip-repotests') }}
+    if: >-
+      ${{ !contains(github.event.pull_request.labels.*.name, 'ci:skip-repotests') &&
+      (!github.event.pull_request.draft || contains(github.event.pull_request.labels.*.name, 'ci:full')) }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
@@ -1814,7 +1821,9 @@ jobs:
         os: ${{ fromJSON(github.event_name == 'pull_request' && '["self-hosted-ubuntu"]' || '["self-hosted-ubuntu", "ubuntu-24.04-arm", "macos-15"]') }}
     runs-on: ${{ matrix.os == 'self-hosted-ubuntu' && fromJSON('["self-hosted", "ubuntu"]') || matrix.os }}
     timeout-minutes: 75
-    if: ${{ !contains(github.event.pull_request.labels.*.name, 'ci:skip-repotests') }}
+    if: >-
+      ${{ !contains(github.event.pull_request.labels.*.name, 'ci:skip-repotests') &&
+      (!github.event.pull_request.draft || contains(github.event.pull_request.labels.*.name, 'ci:full')) }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
@@ -1943,7 +1952,9 @@ jobs:
         os: ${{ fromJSON(contains(github.event.pull_request.labels.*.name, 'ci:skip-windows') && '["ubuntu-24.04"]' || '["ubuntu-24.04", "windows-latest"]') }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 60
-    if: ${{ !contains(github.event.pull_request.labels.*.name, 'ci:skip-repotests') }}
+    if: >-
+      ${{ !contains(github.event.pull_request.labels.*.name, 'ci:skip-repotests') &&
+      (!github.event.pull_request.draft || contains(github.event.pull_request.labels.*.name, 'ci:full')) }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
@@ -2027,8 +2038,9 @@ jobs:
     runs-on: windows-latest
     timeout-minutes: 45
     if: >-
-      !contains(github.event.pull_request.labels.*.name, 'ci:skip-repotests') &&
-      !contains(github.event.pull_request.labels.*.name, 'ci:skip-windows')
+      ${{ (!contains(github.event.pull_request.labels.*.name, 'ci:skip-repotests') &&
+      !contains(github.event.pull_request.labels.*.name, 'ci:skip-windows')) &&
+      (!github.event.pull_request.draft || contains(github.event.pull_request.labels.*.name, 'ci:full')) }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
@@ -2085,7 +2097,9 @@ jobs:
         os: ${{ fromJSON(contains(github.event.pull_request.labels.*.name, 'ci:skip-windows') && '["ubuntu-24.04-arm", "macos-15"]' || '["ubuntu-24.04-arm", "windows-latest", "macos-15"]') }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 25
-    if: ${{ !contains(github.event.pull_request.labels.*.name, 'ci:skip-repotests') }}
+    if: >-
+      ${{ !contains(github.event.pull_request.labels.*.name, 'ci:skip-repotests') &&
+      (!github.event.pull_request.draft || contains(github.event.pull_request.labels.*.name, 'ci:full')) }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
@@ -2332,7 +2346,9 @@ jobs:
   go-dataflow-fixture-hosted:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
-    if: ${{ !contains(github.event.pull_request.labels.*.name, 'ci:skip-repotests') }}
+    if: >-
+      ${{ !contains(github.event.pull_request.labels.*.name, 'ci:skip-repotests') &&
+      (!github.event.pull_request.draft || contains(github.event.pull_request.labels.*.name, 'ci:full')) }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
@@ -2590,7 +2606,9 @@ jobs:
   rust-dataflow-fixture-hosted:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
-    if: ${{ !contains(github.event.pull_request.labels.*.name, 'ci:skip-repotests') }}
+    if: >-
+      ${{ !contains(github.event.pull_request.labels.*.name, 'ci:skip-repotests') &&
+      (!github.event.pull_request.draft || contains(github.event.pull_request.labels.*.name, 'ci:full')) }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
@@ -2844,7 +2862,9 @@ jobs:
   gradle-fixture-hosted:
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    if: ${{ !contains(github.event.pull_request.labels.*.name, 'ci:skip-repotests') }}
+    if: >-
+      ${{ !contains(github.event.pull_request.labels.*.name, 'ci:skip-repotests') &&
+      (!github.event.pull_request.draft || contains(github.event.pull_request.labels.*.name, 'ci:full')) }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
@@ -2981,7 +3001,9 @@ jobs:
   jvm-tools-repotest:
     runs-on: ubuntu-latest
     timeout-minutes: 60
-    if: ${{ !contains(github.event.pull_request.labels.*.name, 'ci:skip-repotests') }}
+    if: >-
+      ${{ !contains(github.event.pull_request.labels.*.name, 'ci:skip-repotests') &&
+      (!github.event.pull_request.draft || contains(github.event.pull_request.labels.*.name, 'ci:full')) }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
@@ -3053,7 +3075,9 @@ jobs:
         os: ['ubuntu-24.04', 'ubuntu-24.04-arm', 'macos-15']
     runs-on: ${{ matrix.os }}
     timeout-minutes: 45
-    if: ${{ !contains(github.event.pull_request.labels.*.name, 'ci:skip-repotests') }}
+    if: >-
+      ${{ !contains(github.event.pull_request.labels.*.name, 'ci:skip-repotests') &&
+      (!github.event.pull_request.draft || contains(github.event.pull_request.labels.*.name, 'ci:full')) }}
     env:
       CDXGEN_DEBUG_MODE: verbose
     steps:
@@ -3185,7 +3209,9 @@ jobs:
         os: ${{ fromJSON(contains(github.event.pull_request.labels.*.name, 'ci:skip-windows') && '["ubuntu-latest"]' || '["ubuntu-latest", "windows-latest"]') }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 30
-    if: ${{ !contains(github.event.pull_request.labels.*.name, 'ci:skip-repotests') }}
+    if: >-
+      ${{ !contains(github.event.pull_request.labels.*.name, 'ci:skip-repotests') &&
+      (!github.event.pull_request.draft || contains(github.event.pull_request.labels.*.name, 'ci:full')) }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
@@ -3297,7 +3323,9 @@ jobs:
         os: [ubuntu-latest, macos-latest, windows-latest]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 30
-    if: ${{ !contains(github.event.pull_request.labels.*.name, 'ci:skip-repotests') }}
+    if: >-
+      ${{ !contains(github.event.pull_request.labels.*.name, 'ci:skip-repotests') &&
+      (!github.event.pull_request.draft || contains(github.event.pull_request.labels.*.name, 'ci:full')) }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:

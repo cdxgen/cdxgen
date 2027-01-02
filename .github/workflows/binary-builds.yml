@@ -2,6 +2,7 @@ name: Binary builds
 
 on:
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
     paths:
       - '.github/scripts/**'
       - '.github/workflows/binary-builds.yml'
@@ -42,9 +43,13 @@ concurrency:
 # https://docs.github.com/en/actions/writing-workflows/choosing-what-your-workflow-does/controlling-permissions-for-github_token
 permissions: {}
 
+# A draft pull request skips these jobs, unless it has the label ci:full. They
+# run when it is marked ready for review.
 jobs:
   binaries:
-    if: github.repository == 'cdxgen/cdxgen'
+    if: >-
+      ${{ github.repository == 'cdxgen/cdxgen' &&
+      (!github.event.pull_request.draft || contains(github.event.pull_request.labels.*.name, 'ci:full')) }}
     strategy:
       fail-fast: false
       matrix:
@@ -416,7 +421,9 @@ jobs:
   # Experimental Bun builds of the smaller tools, in a job of their own so that
   # they cannot hold back the Node.js binaries. Their names end in -bun.
   bun-binaries:
-    if: github.repository == 'cdxgen/cdxgen'
+    if: >-
+      ${{ github.repository == 'cdxgen/cdxgen' &&
+      (!github.event.pull_request.draft || contains(github.event.pull_request.labels.*.name, 'ci:full')) }}
     strategy:
       fail-fast: false
       matrix:
