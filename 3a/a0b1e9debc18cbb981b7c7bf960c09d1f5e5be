@@ -1,0 +1,30 @@
+lib/ecosystems/languageStores.js
+  s_e2efdd49f2b559::t_95c013b3e9f552 14,458-463,468-469,471-475,478-512,523,540-541,550,558-560
+  s_e2efdd49f2b559::t_e16f34917efa70 464-467,470,476-477,561
+docs/ADVANCED.md
+  s_e2efdd49f2b559::t_5878f15b8c3cb2 1407,1411-1412
+docs/CUSTOM_PROPERTIES.md
+  s_e2efdd49f2b559::t_16f88b0bda8880 147
+lib/ecosystems/languageStores.poku.js
+  s_e2efdd49f2b559::t_b2ade7e2705e10 51-55,57-116
+types/lib/ecosystems/languageStores.d.ts
+  s_e2efdd49f2b559::t_a3e903c6a3e7fd 2-3
+types/lib/ecosystems/languageStores.d.ts.map
+  s_e2efdd49f2b559::t_dde38b259042ed 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "3aa0b1e9debc18cbb981b7c7bf960c09d1f5e5be",
+  "prompts": {},
+  "sessions": {
+    "s_e2efdd49f2b559": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "37b9288b-9568-4149-9642-87554adec5cf",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
