@@ -200,10 +200,13 @@ export declare function parseGoModuleReplacements(data: string): {
  * @param {Map<string, Object>} [options.noticeDirs] The licence notice
  *   directories this scan has read, shared with the other Go parsers of the
  *   scan (see {@link readLocalGoLicenses})
+ * @param {string} [options.presentIn] Scanned directory. When given, only the
+ *   modules that have a directory in the vendor tree are listed
  * @returns {Promise<Object[]>} List of Go package component objects with evidence
  */
 export declare function parseGoModulesTxt(txtFile: string, gosumMap: Object, options?: {
     noticeDirs?: Map<string, Object>;
+    presentIn?: string;
 }): Promise<Object[]>;
 /**
  * Parse go list output
