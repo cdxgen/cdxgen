@@ -1,0 +1,96 @@
+contrib/maven-vendor-alias/README.md
+  s_e2efdd49f2b559::t_ec9c8a243006b7 63-70
+test/data/egress-sites.json
+  s_e2efdd49f2b559::t_ec9c8a243006b7 189,191,197,199,229,237,245,253,453-454,456-457,461-462,465,603-609
+  s_e2efdd49f2b559::t_7fe366b9bd81e2 610
+lib/ecosystems/minjs.poku.js
+  s_e2efdd49f2b559::t_ec9c8a243006b7 106-138
+lib/inventory/deps.poku.js
+  s_e2efdd49f2b559::t_ec9c8a243006b7 57-59
+lib/inventory/fetchBatch.js
+  s_e2efdd49f2b559::t_ec9c8a243006b7 226-235,293
+  s_e2efdd49f2b559::t_4dc141f1acb768 225
+contrib/check-banner-aliases.mjs
+  s_e2efdd49f2b559::t_ec9c8a243006b7 1-178
+lib/cli/jvmBom.js
+  s_e2efdd49f2b559::t_ec9c8a243006b7 49-53,476-477,493,507-517
+  s_e2efdd49f2b559::t_6261ec7202129d 48
+types/lib/ecosystems/minjs.d.ts
+  s_e2efdd49f2b559::t_ec9c8a243006b7 18-19,24,26-38
+lib/inventory/deps.js
+  s_e2efdd49f2b559::t_ec9c8a243006b7 995-999,1589-1613,1623,1625,1638,1646,1685
+lib/ecosystems/jarStatedName.poku.js
+  s_e2efdd49f2b559::t_ec9c8a243006b7 193-195,199-200,209
+lib/ecosystems/npmBundled.poku.js
+  s_e2efdd49f2b559::t_ec9c8a243006b7 531,539
+lib/ecosystems/ecosystems.js
+  s_e2efdd49f2b559::t_ec9c8a243006b7 13,21,60,78,133,4117,4119,4121,4123-4126,4128-4134,4145-4146,4148,4151-4163,4167-4189,4191-4195,4197-4205,4209-4210,4217-4218,4343-4635,4754,4818,4991-5017,5020-5021,5148
+lib/ecosystems/jarGroup.js
+  s_e2efdd49f2b559::t_ec9c8a243006b7 1-263
+types/lib/inventory/deps.d.ts
+  s_e2efdd49f2b559::t_ec9c8a243006b7 278-284,294,296,303
+  s_e2efdd49f2b559::t_ca350a918b69fb 277
+lib/ecosystems/npmBundled.js
+  s_e2efdd49f2b559::t_ec9c8a243006b7 644-649
+data/README.md
+  s_e2efdd49f2b559::t_ec9c8a243006b7 38,57
+lib/cli/index.js
+  s_e2efdd49f2b559::t_ec9c8a243006b7 57,2291
+docs/ENV.md
+  s_e2efdd49f2b559::t_ec9c8a243006b7 99
+contrib/maven-vendor-alias/add_projects.py
+  s_e2efdd49f2b559::t_ec9c8a243006b7 1-127
+types/lib/inventory/fetchBatch.d.ts
+  s_e2efdd49f2b559::t_ec9c8a243006b7 43-48
+  s_e2efdd49f2b559::t_0d372eb79a2d86 42
+lib/ecosystems/minjs.js
+  s_e2efdd49f2b559::t_ec9c8a243006b7 143-144,175-180,350-352,354,435-439,451-452,468,663-678,689
+types/lib/ecosystems/ecosystems.d.ts
+  s_e2efdd49f2b559::t_ec9c8a243006b7 372,374,376,378-381,388-389,392,394-395,397-410
+types/lib/ecosystems/jarGroup.d.ts
+  s_e2efdd49f2b559::t_ec9c8a243006b7 1-16
+lib/ecosystems/nestedArchives.poku.js
+  s_e2efdd49f2b559::t_ec9c8a243006b7 87,89-91,102-103
+contrib/maven-vendor-alias/projects.txt
+  s_e2efdd49f2b559::t_ec9c8a243006b7 1-217
+lib/ecosystems/jarGroup.poku.js
+  s_e2efdd49f2b559::t_ec9c8a243006b7 1-303
+docs/ADVANCED.md
+  s_e2efdd49f2b559::t_ec9c8a243006b7 1226
+lib/ecosystems/ecosystemsInternal.poku.js
+  s_e2efdd49f2b559::t_ec9c8a243006b7 674-680
+data/js-banner-aliases.json
+  s_e2efdd49f2b559::t_ec9c8a243006b7 2-3,59-61,64-66,69-70,89-91,93-104,106-109,111-116,118-122,124-128,130,132-133,135-146,148-149,151,153-165,173-178,181-182,184-185,187,190,192-195,198-203,205,208-210,212-213,215-217,219,221-240,242,244-250,252-254,256-269,271-301,304-310,317-320,323-326,328-334,337-340,342-347,349-360,362-365,368,371-383,385-386,388-389,411-420,422-440,442-443,445,448-453,462-465,467-470,472-475,482,484-485,487-497,500-511,513-520
+types/lib/cli/index.d.ts.map
+  s_e2efdd49f2b559::t_177ae6edd37016 1
+types/lib/cli/jvmBom.d.ts.map
+  s_e2efdd49f2b559::t_384c35123dd4a0 1
+types/lib/ecosystems/ecosystems.d.ts.map
+  s_e2efdd49f2b559::t_60c13166acefd8 1
+types/lib/ecosystems/jarGroup.d.ts.map
+  s_e2efdd49f2b559::t_22012560d3fffe 1
+types/lib/ecosystems/minjs.d.ts.map
+  s_e2efdd49f2b559::t_426f9bf0f8d64c 1
+types/lib/ecosystems/npmBundled.d.ts.map
+  s_e2efdd49f2b559::t_f109f30c90dc19 1
+types/lib/inventory/deps.d.ts.map
+  s_e2efdd49f2b559::t_e23981a8629dbf 1
+types/lib/inventory/fetchBatch.d.ts.map
+  s_e2efdd49f2b559::t_d9b295deade163 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "e6f02b9d2519d0b30ba5468304a5ffb8be2b76cd",
+  "prompts": {},
+  "sessions": {
+    "s_e2efdd49f2b559": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "37b9288b-9568-4149-9642-87554adec5cf",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
