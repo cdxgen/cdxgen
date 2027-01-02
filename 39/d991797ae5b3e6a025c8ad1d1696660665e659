@@ -1,0 +1,43 @@
+lib/core/fs.js
+  s_e2efdd49f2b559::t_140177bd666d06 914,922,928-930
+types/lib/core/fs.d.ts.map
+  s_e2efdd49f2b559::t_788cba2cb61cbd 1
+lib/ecosystems/jarGroup.poku.js
+  s_e2efdd49f2b559::t_eb241195228b50 345-346,353,392-455
+lib/ecosystems/nestedArchives.poku.js
+  s_e2efdd49f2b559::t_507743d0444d45 179
+lib/ecosystems/jarEmbeddedMetadata.poku.js
+  s_e2efdd49f2b559::t_9be0a65b37624f 345-346,348
+  s_000e4234adb03e::t_6c20a2bcfc00cb 343-344
+lib/ecosystems/ecosystems.js
+  s_e2efdd49f2b559::t_dc30270d719f54 4434,4438,4444-4449,4467-4468,4475-4476,4481-4493
+  s_e2efdd49f2b559::t_763daa8cb4c5f3 4395-4396,4401,4428-4433,4435-4437,4494-4495,4752-4754,4779-4781,4804,4814-4825,4948-4954,5023-5029,5193-5215
+types/lib/ecosystems/ecosystems.d.ts.map
+  s_e2efdd49f2b559::t_4829f6f4ba6360 1
+types/lib/core/fs.d.ts
+  s_e2efdd49f2b559::t_eb23a4b6269f03 201,206
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "39d991797ae5b3e6a025c8ad1d1696660665e659",
+  "prompts": {},
+  "sessions": {
+    "s_000e4234adb03e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "02037648-4bba-493b-a180-b7ddf3261a96",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    },
+    "s_e2efdd49f2b559": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "37b9288b-9568-4149-9642-87554adec5cf",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
