@@ -1,0 +1,39 @@
+docs/ADVANCED.md
+  s_e2efdd49f2b559::t_1d77f87ad3b06e 405,409,419,425
+docs/CUSTOM_PROPERTIES.md
+  s_e2efdd49f2b559::t_7d529b96394588 805
+lib/cli/rustCrates.poku.js
+  s_e2efdd49f2b559::t_0cf7ab75302aea 222,226-232
+lib/inventory/programBom.js
+  s_e2efdd49f2b559::t_3680b37cce8661 221,225,227-228,260-267,272,275-285,293-294
+lib/inventory/rustPrograms.js
+  s_e2efdd49f2b559::t_b0c26df6000826 53,60,93,143-144,158,163,170,183,191,209,230
+lib/inventory/rustPrograms.poku.js
+  s_e2efdd49f2b559::t_804bdf5f203db1 60,131-132,139-141,211,226-228,230-240,242-284,287-293,297
+lib/managers/binary.js
+  s_e2efdd49f2b559::t_fd1956b99e3113 6599-6600,6645
+types/lib/inventory/programBom.d.ts
+  s_e2efdd49f2b559::t_c7a820350562ea 6,10,12-13
+types/lib/inventory/programBom.d.ts.map
+  s_e2efdd49f2b559::t_39d8f65c6fe3d3 1
+types/lib/inventory/rustPrograms.d.ts
+  s_e2efdd49f2b559::t_b542b435ffe61b 16,33,38
+types/lib/inventory/rustPrograms.d.ts.map
+  s_e2efdd49f2b559::t_462c429e7cb7bf 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "2eea6d4524ad7448daca8767459627db7ea11c5e",
+  "prompts": {},
+  "sessions": {
+    "s_e2efdd49f2b559": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "37b9288b-9568-4149-9642-87554adec5cf",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
