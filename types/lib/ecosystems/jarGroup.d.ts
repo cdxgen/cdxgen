@@ -1,4 +1,11 @@
 /**
+ * The groups that publish an artifact of this name.
+ *
+ * @param {string} name artifactId
+ * @returns {string[]}
+ */
+export declare function publishersOf(name: string): string[];
+/**
  * Work out the groupId of a jar.
  *
  * @param {string} name artifactId, from the file name or the manifest
