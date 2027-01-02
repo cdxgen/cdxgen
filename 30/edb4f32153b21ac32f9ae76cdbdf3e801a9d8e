@@ -1,0 +1,25 @@
+docs/ADVANCED.md
+  s_e2efdd49f2b559::t_85c90f3e6ce22f 1332,1336-1337
+docs/CUSTOM_PROPERTIES.md
+  s_e2efdd49f2b559::t_7fca073d0d256c 146
+lib/ecosystems/languageStores.js
+  s_e2efdd49f2b559::t_648e4cdf69e0b5 14,458-512,523,540-541,550,558-561
+lib/ecosystems/languageStores.poku.js
+  s_e2efdd49f2b559::t_6ffbc1186b553a 51-55,57-116
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "30edb4f32153b21ac32f9ae76cdbdf3e801a9d8e",
+  "prompts": {},
+  "sessions": {
+    "s_e2efdd49f2b559": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "37b9288b-9568-4149-9642-87554adec5cf",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
