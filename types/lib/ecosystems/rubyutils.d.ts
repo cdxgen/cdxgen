@@ -443,10 +443,17 @@ export declare function satisfiesRubyRequirements(version: string, requirements:
 export declare function installedGemHome(gemspecFile: string): string | undefined;
 /**
  * Link installed gems to their runtime dependencies. An edge is added only
- * when exactly one gem installed in the same gem home satisfies the
- * requirement. Nothing is resolved across homes and no component is added.
+ * when exactly one installed gem satisfies the requirement, and no component is
+ * added.
  *
- * @param {Array<{home: string, name: string, version: (string|undefined),
+ * The gem home of the gem itself comes first. RubyGems also finds the gems that
+ * are installed with the interpreter, its default gems in any case, so a
+ * dependency that the home does not satisfy is looked for there. The homes of an
+ * interpreter are those with default gems. With several, a home such as
+ * `vendor/bundle/ruby/3.4.0` names the one it is for. No other home is searched,
+ * since nothing says that a program uses both.
+ *
+ * @param {Array<{home: string, isDefault: (boolean|undefined), name: string, version: (string|undefined),
  *   ref: string, dependencies: Array<{name: string, requirements:
  *   (string[]|undefined)}>}>} installedGems One entry per installed gemspec
  * @returns {Array<{ref: string, dependsOn: string[]}>} Dependency entries of
@@ -454,6 +461,7 @@ export declare function installedGemHome(gemspecFile: string): string | undefine
  */
 export declare function linkInstalledGems(installedGems: Array<{
     home: string;
+    isDefault: (boolean | undefined);
     name: string;
     version: (string | undefined);
     ref: string;

@@ -60,6 +60,21 @@ export declare function hasRootfsEntry(rootDir: string, relativePath: string): b
  */
 export declare function createRootfsPathResolver(rootDir: string): (filePath: string) => string | undefined;
 /**
+ * Look up many files of an unpacked root file system. The links in a directory
+ * are resolved once, so each further file in it costs one lstat.
+ *
+ * @param {string} rootDir Directory holding the root file system, which must not
+ *   change while the function is in use
+ * @returns {(relativePath: string) => {path: (string|undefined), entryPath: (string|undefined), isLink: boolean}}
+ *   Takes a path below the root. `path` is what resolveInRootfs() gives for it,
+ *   and `entryPath` the entry itself, as rootfsEntryPath() names it
+ */
+export declare function createRootfsFileLookup(rootDir: string): (relativePath: string) => {
+    path: (string | undefined);
+    entryPath: (string | undefined);
+    isLink: boolean;
+};
+/**
  * Check that a path below an unpacked root file system leads to the same
  * place for the image and for this host, so that a read by the host path
  * reads what the image would.

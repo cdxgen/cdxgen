@@ -1,4 +1,3 @@
-import "../core/directoryOrder.js";
 /**
  * Read the name, the version, the description and the needed applications out
  * of the text of an `.app` file.
@@ -25,10 +24,11 @@ export declare function parseErlangApp(text: string): {
  * runtime depends on those in its own library directory.
  *
  * @param {string} rootDir Root filesystem
+ * @param {string[]} [files] listRootfsFiles() of it
  * @returns {Promise<{components: Object[], dependencies: Object[]}>} Components,
  *   and a dependency entry for each
  */
-export declare function collectErlangApplications(rootDir: string): Promise<{
+export declare function collectErlangApplications(rootDir: string, files?: string[]): Promise<{
     components: Object[];
     dependencies: Object[];
 }>;
