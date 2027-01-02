@@ -1,0 +1,21 @@
+lib/core/messages.poku.js
+  s_e2efdd49f2b559::t_7a7c2dc877d513 181
+test/data/egress-sites.json
+  s_e2efdd49f2b559::t_ddf3d9c6494f45 189,191,197,199,229,237,245,253,453-454,456-457,461-462,465,603-610
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "5ac36be192a4efde63af089218a4def1fd766772",
+  "prompts": {},
+  "sessions": {
+    "s_e2efdd49f2b559": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "37b9288b-9568-4149-9642-87554adec5cf",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
