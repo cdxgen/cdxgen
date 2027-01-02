@@ -30,4 +30,17 @@ export declare function readWheelPackages(wheel: string, rootDir: string, withVe
  * @returns {Promise<Object[]>} Components with purls
  */
 export declare function readJarPythonPackages(jar: string, rootDir: string): Promise<Object[]>;
+/**
+ * List the packages in the Python programs of a root file system that are one
+ * archive with a first line for the interpreter, as zipapp and PEX write them.
+ *
+ * @param {string} rootDir Root file system
+ * @param {string[]} files listRootfsFiles() of it
+ * @returns {Promise<{components: Object[], dependencies: Object[]}>}
+ *   Components with purls, and a dependency entry for each
+ */
+export declare function collectPythonPrograms(rootDir: string, files: string[]): Promise<{
+    components: Object[];
+    dependencies: Object[];
+}>;
 //# sourceMappingURL=vendoredPython.d.ts.map
