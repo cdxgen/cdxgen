@@ -1,0 +1,18 @@
+lib/ecosystems/erlangApplications.poku.js
+  h_6a4cc5cdf68def 96-104
+lib/ecosystems/installedPackages.js
+  h_6a4cc5cdf68def 80-82
+types/lib/ecosystems/installedPackages.d.ts.map
+  h_6a4cc5cdf68def 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "b0494990ed03fb1db6d0cff77aeaeedad72dd4ee",
+  "prompts": {},
+  "humans": {
+    "h_6a4cc5cdf68def": {
+      "author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
