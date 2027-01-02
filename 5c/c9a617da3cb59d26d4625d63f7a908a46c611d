@@ -1,0 +1,46 @@
+lib/ecosystems/cpanInstalled.js
+  s_e2efdd49f2b559::t_a7fed87eedcbc3 1-461
+lib/inventory/perlBuildInfo.js
+  s_e2efdd49f2b559::t_1a3734b951a4f3 1-145
+types/lib/ecosystems/cpanInstalled.d.ts
+  s_e2efdd49f2b559::t_7ec5a9eff571ac 1-23
+lib/ecosystems/cpanInstalled.poku.js
+  s_e2efdd49f2b559::t_bd642dc4338b60 1-295
+types/lib/ecosystems/cpanInstalled.d.ts.map
+  s_e2efdd49f2b559::t_db3ada32dda434 1
+docs/CUSTOM_PROPERTIES.md
+  s_e2efdd49f2b559::t_2e2d85d649dd69 618,3040
+types/lib/inventory/perlBuildInfo.d.ts.map
+  s_e2efdd49f2b559::t_76a9307b10f450 1
+types/lib/inventory/perlBuildInfo.d.ts
+  s_e2efdd49f2b559::t_98048fb6e3d0d4 2-44
+  s_e2efdd49f2b559::t_76e1ea4cc77de8 1
+lib/managers/binary.js
+  s_e2efdd49f2b559::t_15433a8228a5e7 79,186-191,2209-2213,2284,2286,2290,2293,2314,6887-6920
+docs/ADVANCED.md
+  s_e2efdd49f2b559::t_48366950410907 1338-1345
+types/lib/managers/binary.d.ts.map
+  s_e2efdd49f2b559::t_2c41dafa601e80 1
+lib/inventory/perlBuildInfo.poku.js
+  s_e2efdd49f2b559::t_6ad14e50094332 1-107
+lib/cli/index.js
+  s_e2efdd49f2b559::t_4fa7d71fc78173 1299,1326
+lib/cli/rootfsPackages.poku.js
+  s_e2efdd49f2b559::t_3f01d411c4a4ba 27-29,113-120,164-180
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "5cc9a617da3cb59d26d4625d63f7a908a46c611d",
+  "prompts": {},
+  "sessions": {
+    "s_e2efdd49f2b559": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "37b9288b-9568-4149-9642-87554adec5cf",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
