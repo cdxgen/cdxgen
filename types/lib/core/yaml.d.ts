@@ -29,6 +29,10 @@
  * nodes is an error, because the package recomputes the alias budget over the
  * anchored node for every alias, and that count stays zero for an anchored
  * empty collection, so its own `maxAliasCount` limit never applies.
+ *
+ * The package also compares every key of a mapping with all the keys before it,
+ * to report one that is used twice. The wrappers look for such keys themselves,
+ * in one pass over the document.
  */
 export { isAlias, isMap, isPair, isScalar, isSeq } from "yaml";
 /**
