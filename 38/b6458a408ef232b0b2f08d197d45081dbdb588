@@ -1,0 +1,80 @@
+lib/ecosystems/jarGroup.poku.js
+  s_e2efdd49f2b559::t_97521d2e05df3a 140-213,215-216,294,308-309
+  s_e2efdd49f2b559::t_d2b3466df3d7c2 217,219-222,232-238,243-254
+  s_e2efdd49f2b559::t_1abe0da5867d9b 218
+  s_e2efdd49f2b559::t_fe428c2816aa03 16-19,223-231,239-242
+  s_e2efdd49f2b559::t_5a4ace92659c2c 214
+  s_e2efdd49f2b559::t_c2b65725e3c3ac 295,306-307
+lib/core/registryUrlDecoders.poku.js
+  s_e2efdd49f2b559::t_d2b3466df3d7c2 207
+docs/ADVANCED.md
+  s_e2efdd49f2b559::t_9ba8332d3d6186 1292,1302
+data/public-registry-hosts.json
+  s_e2efdd49f2b559::t_d2b3466df3d7c2 39
+types/lib/inventory/fetchBatch.d.ts.map
+  s_0cb376f166bfad::t_063b9e00248693 1
+lib/core/registryUrlDecoders.js
+  s_e2efdd49f2b559::t_d2b3466df3d7c2 213-221,742
+lib/ecosystems/ecosystems.js
+  s_e2efdd49f2b559::t_8ba1d977c4397f 92,196-197,4533-4616,4657,4703-4704,4712-4715
+  s_e2efdd49f2b559::t_fe428c2816aa03 4385,4711
+  s_e2efdd49f2b559::t_5a4ace92659c2c 4287,4289-4291
+  s_e2efdd49f2b559::t_291840058468b4 4283-4284,4288
+  s_e2efdd49f2b559::t_d2b3466df3d7c2 4338,4347,4413,4422,4448,5138-5148
+types/lib/inventory/fetchRate.d.ts.map
+  s_0cb376f166bfad::t_32a6ee9be5476e 1
+lib/inventory/fetchBatch.js
+  s_e2efdd49f2b559::t_4b086bad0e91e7 568-570,702,709-710,890-891,923-925,1362-1364,1466
+lib/inventory/fetchBatch.routing.poku.js
+  s_e2efdd49f2b559::t_86820cd0d2628e 337-396
+types/lib/ecosystems/ecosystems.d.ts.map
+  s_0cb376f166bfad::t_d2f9495587ff4d 1
+types/lib/inventory/fetchBatch.d.ts
+  s_0cb376f166bfad::t_3a4119734b4f6d 153,160-161,175
+types/lib/core/activity.d.ts.map
+  s_e4bffa3192817f::t_5c2bf8ad57fdea 1
+types/lib/core/registryUrlDecoders.d.ts.map
+  s_e2efdd49f2b559::t_771db2bf35d776 1
+lib/core/activity.js
+  s_e2efdd49f2b559::t_d2b3466df3d7c2 1082
+lib/inventory/fetchRate.poku.js
+  s_e2efdd49f2b559::t_2484bc3d5a8343 98-104
+lib/inventory/fetchRate.js
+  s_e2efdd49f2b559::t_462109f14c2c89 157-165
+docs/ENV.md
+  s_e2efdd49f2b559::t_74bf7cbff9a815 99
+types/lib/ecosystems/ecosystems.d.ts
+  s_0cb376f166bfad::t_dccb53d45c19be 398-399
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "38b6458a408ef232b0b2f08d197d45081dbdb588",
+  "prompts": {},
+  "sessions": {
+    "s_0cb376f166bfad": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "fe27f5f6-4694-4b85-b55d-421de68e0181",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    },
+    "s_e2efdd49f2b559": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "37b9288b-9568-4149-9642-87554adec5cf",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": null
+    },
+    "s_e4bffa3192817f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5b791e18-989c-4c8c-85d2-47effab9d80d",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
