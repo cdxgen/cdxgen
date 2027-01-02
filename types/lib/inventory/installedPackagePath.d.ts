@@ -10,14 +10,14 @@
  */
 export declare function isInsideInstalledPackage(file: string, rootDir: string): boolean;
 /**
- * Leave out the build files of installed packages in the scan of an image or an
- * operating system. Such a file names what the package was developed or built
- * with, and nothing that is installed.
+ * Find the manifests and lockfiles of projects. In the scan of an image or an
+ * operating system those of installed packages are left out, since they name
+ * what a package was developed or built with, and nothing that is installed.
  *
- * @param {string[]} files Files found in the scanned directory
  * @param {string} path Scanned directory
+ * @param {string} pattern Glob pattern
  * @param {Object} options CLI options
- * @returns {string[]} The files of projects, which are all files in any other scan
+ * @returns {string[]} Files, as getAllFiles() returns them
  */
-export declare function withoutInstalledPackageFiles(files: string[], path: string, options: Object): string[];
+export declare function findProjectFiles(path: string, pattern: string, options: Object): string[];
 //# sourceMappingURL=installedPackagePath.d.ts.map
