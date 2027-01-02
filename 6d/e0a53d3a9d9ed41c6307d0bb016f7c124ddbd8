@@ -1,0 +1,23 @@
+lib/core/rootfsLinks.js
+  s_e2efdd49f2b559::t_3e5a3f4ba21379 195-196,201
+contrib/check-banner-aliases.mjs
+  s_e2efdd49f2b559::t_3e5a3f4ba21379 56
+lib/core/rootfsFiles.poku.js
+  s_e2efdd49f2b559::t_6590cbbc63185a 10,56-61
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "6de0a53d3a9d9ed41c6307d0bb016f7c124ddbd8",
+  "prompts": {},
+  "sessions": {
+    "s_e2efdd49f2b559": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "37b9288b-9568-4149-9642-87554adec5cf",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
